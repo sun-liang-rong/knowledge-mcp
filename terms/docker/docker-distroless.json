@@ -1,0 +1,19 @@
+{
+  "id": "docker_distroless",
+  "term": "Distroless Image",
+  "translation": "无发行版镜像",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "Google 维护的极简容器镜像，仅包含应用运行时依赖，不包含包管理器、shell 等系统工具，显著减少攻击面。",
+  "actual_meaning": "Distroless 镜像通过移除所有非必要组件，实现最小攻击面。适合生产环境，但调试困难，需配合 ephemeral container 或 debug 标签版本。",
+  "when_used": "生产环境部署、安全敏感应用、合规要求严格的环境、Java/Python/Go/Node.js 应用。",
+  "example": "FROM gcr.io/distroless/java17-debian12\nCOPY target/app.jar /app.jar\nCMD [\"app.jar\"]",
+  "best_practices": ["生产环境优先使用 distroless", "开发环境使用带 shell 的镜像调试", "配合多阶段构建使用", "使用 debug 标签版本进行故障排查"],
+  "common_mistakes": ["在 distroless 中尝试执行 shell 命令", "忘记在构建阶段安装所有运行时依赖", "选择错误的语言版本镜像"],
+  "error_cases": [{"error": "/bin/sh: not found", "solution": "distroless 不含 shell，使用 debug 版本或改用 exec 形式"}, {"error": "library not found", "solution": "确认应用依赖的共享库在 distroless 中可用"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["docker-alpine", "multi-stage-build"], "next_skills": ["scratch-image", "docker-security"], "related_skills": ["scratch-image", "non-root-user", "docker-security"], "scenarios": ["生产环境部署", "安全合规", "最小攻击面"]},
+  "related_terms": ["scratch-image", "docker-alpine", "multi-stage-build", "docker-security"],
+  "tags": ["docker", "image", "security", "production", "google"],
+  "source": "https://github.com/GoogleContainerTools/distroless"
+}

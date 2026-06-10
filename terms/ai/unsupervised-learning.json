@@ -1,0 +1,21 @@
+{
+  "id": "unsupervised_learning",
+  "term": "Unsupervised Learning",
+  "translation": "无监督学习",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "intermediate",
+  "definition": "无监督学习是一种机器学习范式，从没有标签的数据中自动发现隐藏的结构、模式或规律，常见任务包括聚类、降维和异常检测。",
+  "actual_meaning": "在实际开发中，无监督学习用于探索数据内在结构。常见应用包括客户分群（聚类）、数据可视化（降维）、异常检测等。由于没有标签，评估模型效果比较困难，通常需要结合业务指标或人工审查来判断结果质量。",
+  "when_used": "1. 客户分群/用户画像，发现不同用户群体特征\n2. 数据降维以便可视化或减少计算量\n3. 异常检测，如欺诈交易识别\n4. 数据预处理，为监督学习提供特征",
+  "example": "```python\nfrom sklearn.cluster import KMeans\nfrom sklearn.decomposition import PCA\nimport numpy as np\n\n# 聚类：自动发现数据分组\nkmeans = KMeans(n_clusters=3, random_state=42)\nclusters = kmeans.fit_predict(X)\nprint(f\"各簇样本数: {np.bincount(clusters)}\")\n\n# 降维：将高维数据压缩到2维用于可视化\npca = PCA(n_components=2)\nX_2d = pca.fit_transform(X)\nprint(f\"保留方差比: {pca.explained_variance_ratio_.sum():.2%}\")\n```",
+  "common_misunderstanding": "1. 认为无监督学习不需要任何调参，实际上聚类数、降维维度等超参数仍需选择\n2. 认为无监督学习结果一定客观，实际上算法选择和参数设置会显著影响结果",
+  "error_cases": [{"error": "聚类数选择不当", "description": "K值过大或过小导致聚类结果无意义", "solution": "使用肘部法则、轮廓系数等方法辅助选择K值"}, {"error": "特征尺度不一致", "description": "不同特征量纲差异大导致距离计算偏差", "solution": "对特征进行标准化或归一化处理"}],
+  "related_terms": ["supervised_learning", "clustering", "dimensionality_reduction", "anomaly_detection"],
+  "tags": ["ai", "人工智能", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

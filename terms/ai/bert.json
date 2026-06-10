@@ -1,0 +1,19 @@
+{
+  "id": "ai_bert",
+  "term": "BERT",
+  "translation": "BERT模型",
+  "layer": "框架层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "Google提出的预训练语言模型，通过双向Transformer编码器学习上下文相关的词表示，开创了预训练-微调范式。",
+  "actual_meaning": "BERT（Bidirectional Encoder Representations from Transformers）使用Masked Language Model和Next Sentence Prediction两个预训练任务。与之前的单向模型不同，BERT能同时利用左右上下文信息。预训练后的BERT只需在下游任务上添加简单分类头并微调即可达到SOTA效果。",
+  "when_used": "1. 文本分类和情感分析\n2. 命名实体识别\n3. 问答系统\n4. 句子相似度计算\n5. 搜索排序",
+  "example": "```python\nfrom transformers import BertTokenizer, BertModel, BertForSequenceClassification\nimport torch\n\n# 加载预训练BERT\ntokenizer = BertTokenizer.from_pretrained(\"bert-base-chinese\")\nmodel = BertModel.from_pretrained(\"bert-base-chinese\")\n\n# 获取上下文相关嵌入\ntext = \"深度学习是人工智能的核心技术\"\ninputs = tokenizer(text, return_tensors=\"pt\", padding=True, truncation=True)\n\nwith torch.no_grad():\n    outputs = model(**inputs)\n    # last_hidden_state: [batch, seq_len, hidden_size]\n    # pooler_output: [batch, hidden_size] (CLS token的表示)\n    embeddings = outputs.last_hidden_state\n    cls_embedding = outputs.pooler_output\n\nprint(f\"序列嵌入形状: {embeddings.shape}\")\nprint(f\"CLS嵌入形状: {cls_embedding.shape}\")\n\n# 文本分类微调\nmodel = BertForSequenceClassification.from_pretrained(\n    \"bert-base-chinese\",\n    num_labels=2  # 二分类\n)\n\n# 训练循环\nfrom transformers import AdamW\n\noptimizer = AdamW(model.parameters(), lr=2e-5)\n\nfor epoch in range(3):\n    for batch in train_dataloader:\n        outputs = model(\n            input_ids=batch[\"input_ids\"],\n            attention_mask=batch[\"attention_mask\"],\n            labels=batch[\"labels\"]\n        )\n        loss = outputs.loss\n        loss.backward()\n        optimizer.step()\n        optimizer.zero_grad()\n\n# 句子相似度\nfrom sentence_transformers import SentenceTransformer\n\nmodel = SentenceTransformer(\"paraphrase-multilingual-MiniLM-L12-v2\")\nsentences = [\"机器学习很有趣\", \"深度学习是AI的核心\"]\nembeddings = model.encode(sentences)\nsimilarity = torch.nn.functional.cosine_similarity(\n    torch.tensor(embeddings[0:1]),\n    torch.tensor(embeddings[1:2])\n)\nprint(f\"相似度: {similarity.item():.4f}\")\n```",
+  "best_practices": ["根据语言选择对应的BERT模型", "微调时使用较小学习率（2e-5到5e-5）", "使用[CLS] token表示做句子级任务", "冻结底层参数减少过拟合风险"],
+  "common_mistakes": ["学习率过大导致灾难性遗忘", "不做padding和truncation导致维度不匹配", "混淆BERT的pooler_output和last_hidden_state", "使用英文BERT处理中文"],
+  "error_cases": [{"error": "微调过拟合", "solution": "使用更小学习率，增加dropout，早停"}, {"error": "序列长度超限", "solution": "截断或分段处理长文本"}, {"error": "推理速度慢", "solution": "使用DistilBERT或量化加速"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["transformer", "attention", "nlp基础"], "next_skills": ["gpt-architecture", "t5", "llm"], "related_skills": ["text-classification", "ner", "question-answering"], "scenarios": ["文本分类", "NER", "问答系统"]},
+  "related_terms": ["transformer", "gpt-architecture", "t5", "attention", "word-embedding"],
+  "tags": ["AI", "NLP", "BERT", "预训练模型"],
+  "source": "BERT(Devlin et al. 2019), Hugging Face Transformers"
+}

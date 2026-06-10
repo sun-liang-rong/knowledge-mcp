@@ -1,0 +1,19 @@
+{
+  "id": "rag_query_routing",
+  "term": "Query Routing",
+  "translation": "查询路由",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "根据查询特征将其路由到最合适的检索管道或数据源",
+  "actual_meaning": "在实际开发中，通过查询分析决定使用向量搜索、图数据库、SQL查询还是直接回答，将查询导向最优处理路径",
+  "when_used": "当系统包含多个数据源或检索管道，需要根据查询特点智能选择时",
+  "example": "```python\nclass QueryRouter:\n    def __init__(self):\n        self.routes = {\n            'vector': VectorRetriever(),\n            'graph': GraphRetriever(),\n            'sql': SQLRetriever(),\n            'direct': DirectAnswerer()\n        }\n        self.classifier = QueryClassifier()\n    \n    def route(self, query):\n        analysis = self.classifier.analyze(query)\n        \n        if analysis.confidence > 0.9 and analysis.needs_no_retrieval:\n            return self.routes['direct'].answer(query)\n        elif analysis.is_relational:\n            return self.routes['graph'].retrieve(query)\n        elif analysis.is_structured:\n            return self.routes['sql'].retrieve(query)\n        else:\n            return self.routes['vector'].retrieve(query)\n```",
+  "best_practices": ["基于查询分析进行路由决策", "实现路由回退机制", "监控各路由的使用和效果", "支持多路由并行"],
+  "common_mistakes": ["路由决策过于简单", "未实现路由失败的回退", "路由模型未随数据变化更新"],
+  "error_cases": [{"error": "查询被路由到无法处理的数据源", "solution": "实现路由结果验证和自动回退到通用检索"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["query-classification"], "next_skills": ["multi-index-retrieval"], "related_skills": ["ensemble-retrieval", "agentic-rag"], "scenarios": ["多数据源系统", "企业搜索", "智能路由"]},
+  "related_terms": ["query-classification", "agentic-rag", "multi-index-retrieval"],
+  "tags": ["query", "routing", "architecture", "multi-source"],
+  "source": "Query Routing + RAG Architecture"
+}

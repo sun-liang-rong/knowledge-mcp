@@ -1,0 +1,19 @@
+{
+  "id": "typescript_tsconfig_paths",
+  "term": "tsconfig paths",
+  "translation": "tsconfig 路径映射",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "tsconfig.json 中的 paths 选项允许配置模块路径别名，简化 import 路径。",
+  "实际含义": "paths 配置路径映射仅在编译时生效，运行时需要打包工具（webpack/vite）或 tsconfig-paths 包配合解析。baseUrl 是 paths 的基础路径。",
+  "when_used": "简化深层嵌套的相对路径、monorepo 项目、构建清晰的模块引用结构时。",
+  "example": "// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"baseUrl\": \".\",\n    \"paths\": {\n      \"@/components/*\": [\"src/components/*\"],\n      \"@/utils/*\": [\"src/utils/*\"],\n      \"@shared/*\": [\"packages/shared/src/*\"]\n    }\n  }\n}\n\n// 使用\nimport { Button } from '@/components/Button';\nimport { formatDate } from '@/utils/date';",
+  "best_practices": ["使用 @ 前缀标识别名", "配合打包工具的 alias 配置", "在 monorepo 中映射共享包"],
+  "common_mistakes": ["仅配置 paths 未配置打包工具的 alias", "忘记设置 baseUrl", "运行时找不到模块"],
+  "error_cases": [{"error": "Cannot find module '@/components/Button'", "solution": "在 webpack/vite 中配置对应的 alias 映射，或安装 tsconfig-paths 包"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["tsconfig", "module-resolution-ts"], "next_skills": ["project-references"], "related_skills": ["barrel-files"], "scenarios": ["路径简化", "monorepo 配置", "模块组织"]},
+  "related_terms": ["tsconfig", "module-resolution-ts", "barrel-files"],
+  "tags": ["tsconfig", "paths", "module"],
+  "source": "https://www.typescriptlang.org/tsconfig#paths"
+}

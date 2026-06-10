@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_csv_parser",
+  "term": "csv-parser",
+  "translation": "csv-parser",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "csv-parser 是 Node.js 的流式 CSV 解析库，将 CSV 数据转换为 JavaScript 对象流。",
+  "实际含义": "csv-parser 基于流式处理，可以高效处理大型 CSV 文件。自动将第一行作为列名，每行数据转换为对象。",
+  "when_used": "CSV 文件导入、数据迁移、报表处理、批量数据处理时。",
+  "example": "const csv = require('csv-parser');\nconst fs = require('fs');\n\nconst results = [];\nfs.createReadStream('data.csv')\n  .pipe(csv())\n  .on('data', (row) => {\n    results.push(row);\n  })\n  .on('end', () => {\n    console.log(`解析了 ${results.length} 行数据`);\n  });\n\n// 自定义列名\nfs.createReadStream('data.csv')\n  .pipe(csv({ headers: ['name', 'age', 'city'] }))\n  .on('data', (row) => console.log(row));",
+  "best_practices": ["使用流式处理大型 CSV", "自定义 headers 处理无表头文件", "处理编码问题（BOM）"],
+  "common_mistakes": ["将整个文件读入内存", "不处理 CSV 中的特殊字符", "忽略编码问题"],
+  "error_cases": [{"error": "CSV 解析结果有乱码", "solution": "指定正确的编码，使用 strip-bom-stream 处理 BOM"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["exceljs"], "related_skills": ["xml2js"], "scenarios": ["数据导入", "报表处理", "数据迁移"]},
+  "related_terms": ["exceljs", "xml2js"],
+  "tags": ["csv", "parser", "stream"],
+  "source": "https://github.com/mafintosh/csv-parser"
+}

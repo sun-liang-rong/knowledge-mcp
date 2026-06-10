@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-memory-episodic",
+  "term": "Agent Episodic Memory",
+  "translation": "Agent情景记忆",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent存储的具体交互事件和经验片段，记录了特定时间点发生的事情及其上下文",
+  "actual_meaning": "类似人类的记忆方式，记住具体发生了什么、在哪里、什么时间。每个episode包含完整的场景描述，包括输入、决策、结果和反馈。用于从过去经验中学习",
+  "when_used": "从成功/失败案例中学习、复现过去的问题解决过程、用户行为模式分析",
+  "example": "episode = {\n  timestamp: '2024-01-15T10:30:00Z',\n  context: '用户询问React性能优化',\n  actions: ['分析组件渲染', '建议useMemo', '提供代码示例'],\n  outcome: 'success',\n  feedback: '用户采纳了建议'\n};",
+  "best_practices": ["记录完整的决策上下文", "标注成功/失败结果", "定期回顾和总结episodes", "与反思机制结合"],
+  "common_mistakes": ["只记录结果不记录过程", "episodes过多导致检索困难", "未标注结果无法用于学习"],
+  "error_cases": [{"error": "无法从过去的成功案例中提取可复用的经验", "solution": "在episode中增加抽象总结字段，提取通用模式"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-memory-long"], "next_skills": ["agent-reflection-adv"], "related_skills": ["agent-memory-semantic", "agent-self-critique"], "scenarios": ["经验学习", "案例库构建"]},
+  "related_terms": ["agent-memory-long", "agent-memory-semantic", "agent-reflection-adv"],
+  "tags": ["memory", "episodic", "experience", "learning"],
+  "source": "Agent架构设计"
+}

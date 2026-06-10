@@ -1,0 +1,19 @@
+{
+  "id": "devops_jenkins_agent",
+  "term": "Jenkins Agent",
+  "translation": "Jenkins 代理节点",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "Jenkins中执行Pipeline Job的工作节点，可配置为固定节点、Docker容器或Kubernetes Pod，通过标签（label）分配任务。",
+  "actual_meaning": "Jenkins Agent是分布式构建的核心概念。Master节点负责调度和管理，Agent节点负责实际执行。Agent可以是物理机、虚拟机、Docker容器或Kubernetes Pod。通过label标签匹配Job的需求。Kubernetes Plugin支持动态创建Pod作为Agent，实现弹性伸缩。",
+  "when_used": "1. 需要在特定操作系统上构建（如macOS/iOS）\n2. 需要GPU或特殊硬件的构建任务\n3. 使用Kubernetes动态伸缩构建节点\n4. 隔离不同项目或团队的构建环境",
+  "example": "```groovy\n// 固定标签Agent\npipeline {\n    agent { label 'linux && docker' }\n    stages {\n        stage('Build') {\n            steps { sh 'docker build -t myapp .' }\n        }\n    }\n}\n\n// Kubernetes动态Agent\npipeline {\n    agent {\n        kubernetes {\n            yaml \"\"\"\n            spec:\n              containers:\n              - name: node\n                image: node:18\n                command: ['cat']\n                tty: true\n            \"\"\"\n        }\n    }\n    stages {\n        stage('Test') {\n            steps {\n                container('node') {\n                    sh 'npm ci && npm test'\n                }\n            }\n        }\n    }\n}\n```",
+  "best_practices": ["使用有意义的label标签便于任务分配", "使用Kubernetes Plugin实现弹性伸缩", "为Agent设置超时避免资源占用"],
+  "common_mistakes": ["label拼写错误导致Job无法分配节点", "Agent节点磁盘空间不足导致构建失败", "未配置超时导致Agent长时间占用"],
+  "error_cases": [{"error": "No nodes with label", "solution": "检查Agent节点的label配置是否与Job匹配"}, {"error": "Agent offline", "solution": "检查Agent节点的网络连接和Jenkins Agent服务状态"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["jenkins"], "next_skills": ["jenkins-pipeline", "jenkins-multibranch"], "related_skills": ["tekton-task"], "scenarios": ["分布式构建", "Kubernetes动态构建"]},
+  "related_terms": ["devops_jenkins"],
+  "tags": ["devops", "CI/CD", "Jenkins", "分布式构建", "Kubernetes"],
+  "source": "开发者知识图谱"
+}

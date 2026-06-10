@@ -1,0 +1,19 @@
+{
+  "id": "javascript_equality_comparison",
+  "term": "Equality Comparison",
+  "translation": "相等性比较",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "JavaScript 提供四种相等比较：==（宽松相等，会类型转换）、===（严格相等，不转换）、Object.is()（SameValue）、SameValueZero（内部算法）。",
+  "actual_meaning": "== 因隐式转换产生大量意外结果，几乎总是应该使用 ===。Object.is 处理了 === 的两个特例（NaN 和 ±0）。",
+  "when_used": "所有需要比较两个值是否相等的场景。日常开发优先使用 ===，特殊场景使用 Object.is。",
+  "example": "// == 宽松相等（不推荐）\n0 == ''; // true\n0 == '0'; // true\nnull == undefined; // true\n'\\n' == 0; // true\n\n// === 严格相等（推荐）\n0 === ''; // false\n0 === '0'; // false\nnull === undefined; // false\nNaN === NaN; // false（特例）\n+0 === -0; // true（特例）\n\n// Object.is（最严格）\nObject.is(NaN, NaN); // true\nObject.is(+0, -0); // false\nObject.is('hello', 'hello'); // true\n\n// 判断 NaN\nNumber.isNaN(NaN); // true",
+  "best_practices": ["始终使用 === 替代 ==", "NaN 判断使用 Number.isNaN()", "+0/-0 区分使用 Object.is()", "使用 ESLint eqeqeq 规则强制 ==="],
+  "common_mistakes": ["使用 == 导致隐式类型转换", "NaN === NaN 为 false，需要 Number.isNaN()", "+0 === -0 为 true，如需区分用 Object.is()"],
+  "error_cases": [{"error": "NaN !== NaN 导致循环条件异常", "solution": "使用 Number.isNaN() 判断 NaN"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_types", "javascript_type_coercion"], "next_skills": ["javascript_typeof_instanceof", "javascript_truthy_falsy"], "related_skills": ["javascript_type_coercion"], "scenarios": ["条件判断", "数据验证", "switch case"]},
+  "related_terms": ["type-coercion", "typeof-instanceof", "Object.is"],
+  "tags": ["comparison", "equality", "operator", "coercion"],
+  "source": "ECMAScript Specification"
+}

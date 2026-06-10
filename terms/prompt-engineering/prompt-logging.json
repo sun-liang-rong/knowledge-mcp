@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-logging",
+  "term": "Prompt Logging",
+  "translation": "提示日志",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "记录提示的输入、输出、元数据和性能数据的技术，用于调试、审计、分析和合规。",
+  "actual_meaning": "Prompt Logging在实际开发中是AI应用可观测性的基础，提供完整的请求-响应链路用于问题排查和效果分析。",
+  "when_used": "当需要追踪提示使用情况、排查问题或满足合规要求时启用提示日志。",
+  "example": "// Prompt Logging实现\nclass PromptLogger {\n  log(request, response, metadata) {\n    const entry = {\n      timestamp: new Date().toISOString(),\n      requestId: uuid(),\n      prompt: {\n        system: request.systemPrompt,\n        user: request.userInput,\n        template: request.templateId\n      },\n      response: {\n        content: response.text,\n        tokenUsage: response.usage,\n        model: response.model,\n        finishReason: response.finishReason\n      },\n      metadata: {\n        latency: metadata.duration,\n        userId: metadata.userId,\n        sessionId: metadata.sessionId\n      }\n    };\n    \n    // 结构化日志\n    logger.info('prompt_execution', entry);\n    \n    // 敏感信息脱敏\n    if (containsPII(entry.prompt.user)) {\n      entry.prompt.user = maskPII(entry.prompt.user);\n    }\n  }\n}\n\n// 配置\nLOG_LEVEL=INFO\nLOG_FORMAT=json\nLOG_RETENTION=30d\nLOG_INCLUDE_PROMPT=true\nLOG_MASK_PII=true",
+  "best_practices": ["结构化JSON格式记录", "敏感信息脱敏处理", "设置合理的保留期限", "包含完整的请求上下文"],
+  "common_mistakes": ["不脱敏导致隐私泄露", "日志量过大影响性能", "不记录足够的调试信息"],
+  "error_cases": [{"error": "日志包含敏感信息", "solution": "实现PII检测和自动脱敏"}, {"error": "日志存储成本过高", "solution": "设置保留策略，压缩旧日志"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-engineering_prompt-debugging"], "next_skills": ["prompt-engineering_prompt-monitoring"], "related_skills": ["prompt-engineering_prompt-analytics"], "scenarios": ["调试排查", "审计合规", "效果分析"]},
+  "related_terms": ["prompt-monitoring", "prompt-analytics", "streaming"],
+  "tags": ["logging", "observability", "audit"],
+  "source": "LLM应用日志最佳实践"
+}

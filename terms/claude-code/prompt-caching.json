@@ -1,0 +1,24 @@
+{
+  "id": "claude_code_prompt_caching",
+  "term": "Prompt Caching",
+  "translation": "提示缓存",
+  "layer": "概念层",
+  "category": "claude-code",
+  "sub_category": "性能优化",
+  "difficulty": "intermediate",
+  "definition": "提示缓存是Claude API的一项优化特性，允许将频繁使用的提示前缀（如系统提示、工具定义）在服务端缓存，后续请求直接复用缓存内容以降低成本和延迟。",
+  "actual_meaning": "在很多应用场景中，每次API调用都会携带大量相同的系统提示和工具定义。提示缓存将这些重复内容在Anthropic服务端进行缓存，缓存命中时只需处理新增的用户消息。缓存的提示前缀成本降低90%，首token延迟也显著降低。缓存内容有效期为5分钟，每次缓存的最小长度为1024 tokens（Haiku为2048）。对于RAG、对话系统和工具密集型应用，提示缓存可以带来巨大的成本节省。",
+  "when_used": "1. API调用包含大量重复的系统提示或工具定义\n2. RAG应用中频繁发送相似的上下文文档\n3. 需要降低API调用成本和首token延迟",
+  "example": "```python\nimport anthropic\n\nclient = anthropic.Anthropic()\n\n# 提示缓存自动生效 - 带有cache_control标记的内容会被缓存\nresponse = client.messages.create(\n    model=\"claude-sonnet-4-20250514\",\n    max_tokens=1024,\n    system=[\n        {\n            \"type\": \"text\",\n            \"text\": \"你是一个专业的技术文档助手...（大量系统提示）\",\n            \"cache_control\": {\"type\": \"ephemeral\"}  # 标记为可缓存\n        }\n    ],\n    tools=[\n        {\n            \"name\": \"search\",\n            \"description\": \"搜索文档...\",  # 工具定义也会被缓存\n            \"input_schema\": {...},\n            \"cache_control\": {\"type\": \"ephemeral\"}\n        }\n    ],\n    messages=[{\"role\": \"user\", \"content\": \"查询内容\"}]\n)\n\n# 查看缓存使用情况\nprint(f\"缓存创建: {response.usage.cache_creation_input_tokens}\")\nprint(f\"缓存命中: {response.usage.cache_read_input_tokens}\")\n```",
+  "common_misunderstanding": "1. 以为提示缓存需要手动管理缓存生命周期，实际上Anthropic服务端自动管理，开发者只需标记哪些内容可缓存\n2. 认为所有内容都会被缓存，实际上只有标记了cache_control且达到最小长度的内容才会被缓存",
+  "error_cases": [
+    {"error": "缓存未命中导致成本未降低", "description": "缓存内容在5分钟有效期后过期，或内容长度未达到最小要求", "solution": "确保缓存内容超过最小token要求，对于高频调用保持缓存热度"},
+    {"error": "缓存控制标记位置错误", "description": "cache_control标记放在了消息列表而非系统提示或工具定义中", "solution": "将cache_control标记放在system参数和tools参数中，而非messages中"}
+  ],
+  "related_terms": ["claude_api", "claude_model", "batch_api", "token_optimization"],
+  "tags": ["claude-code", "性能优化", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

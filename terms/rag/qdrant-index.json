@@ -1,0 +1,19 @@
+{
+  "id": "rag_qdrant-index",
+  "term": "Qdrant Index",
+  "translation": "Qdrant向量索引",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "Qdrant开源向量数据库的索引系统，基于Rust实现，提供高性能的向量检索和丰富的过滤功能。",
+  "actual_meaning": "Qdrant在实际开发中以高性能和Rust实现的可靠性著称，支持Payload过滤、推荐API和分布式部署。",
+  "when_used": "当需要高性能向量检索、丰富的过滤功能或Rust级别的可靠性时使用Qdrant。",
+  "example": "// Qdrant使用\nimport { QdrantClient } from '@qdrant/js-client-rest';\n\nconst client = new QdrantClient({ url: 'http://localhost:6333' });\n\n// 创建集合\nawait client.createCollection('documents', {\n  vectors: {\n    size: 1536,\n    distance: 'Cosine'\n  },\n  optimizers_config: {\n    indexing_threshold: 20000\n  },\n  hnsw_config: {\n    m: 32,\n    ef_construct: 200\n  }\n});\n\n// 插入\nawait client.upsert('documents', {\n  points: [{\n    id: 1,\n    vector: embedding,\n    payload: { source: 'guide.pdf', page: 1, text: '...' }\n  }]\n});\n\n// 带过滤的查询\nconst results = await client.search('documents', {\n  vector: queryEmbedding,\n  filter: {\n    must: [\n      { key: 'source', match: { value: 'guide.pdf' } },\n      { key: 'page', range: { gte: 1, lte: 10 } }\n    ]\n  },\n  limit: 10\n});",
+  "best_practices": ["利用Payload过滤优化检索", "配置HNSW参数平衡精度速度", "使用推荐API发现相关内容", "监控集合健康状态"],
+  "common_mistakes": ["Payload字段未索引导致过滤慢", "HNSW参数未优化", "不利用推荐API"],
+  "error_cases": [{"error": "过滤查询慢", "solution": "为Payload字段创建索引"}, {"error": "内存使用过高", "solution": "调整HNSW的m参数或使用磁盘索引"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag_vector-index"], "next_skills": [], "related_skills": ["rag_pinecone-index", "rag_weaviate-index"], "scenarios": ["高性能向量检索", "混合查询", "推荐系统"]},
+  "related_terms": ["vector-index", "vector-database", "hnsw-index"],
+  "tags": ["index", "qdrant", "rust"],
+  "source": "Qdrant文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "javascript_strategy_pattern",
+  "term": "Strategy Pattern",
+  "translation": "策略模式",
+  "layer": "架构层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "策略模式定义一系列算法，将它们封装为独立的函数或对象，使它们可以互相替换。客户端代码不直接依赖具体的算法实现。",
+  "actual_meaning": "在 JavaScript 中，函数是一等公民，策略模式可以简化为传递不同的函数。常用于表单验证、排序规则、支付方式、权限检查等。",
+  "when_used": "需要根据不同条件选择不同算法、避免大量 if-else、实现可扩展的业务规则时使用。",
+  "example": "// 验证策略\nconst validators = {\n  required: (value) => value !== undefined && value !== '',\n  email: (value) => /^[^@]+@[^@]+$/.test(value),\n  minLength: (min) => (value) => value.length >= min,\n  maxLength: (max) => (value) => value.length <= max\n};\n\nfunction validate(value, rules) {\n  return rules.every(([rule, ...args]) => {\n    const validator = typeof rule === 'function' ? rule : validators[rule];\n    return validator(...args)(value);\n  });\n}\n\nvalidate('test@email.com', [\n  ['required'],\n  ['email'],\n  ['minLength', 5]\n]); // true\n\n// 排序策略\nconst sortStrategies = {\n  byName: (a, b) => a.name.localeCompare(b.name),\n  byAge: (a, b) => a.age - b.age,\n  byDate: (a, b) => new Date(a.date) - new Date(b.date)\n};\n\nitems.sort(sortStrategies.byName);",
+  "best_prategies": ["使用对象或 Map 存储策略", "策略函数应该是纯函数", "可以使用闭包创建参数化策略", "配合工厂模式动态选择策略"],
+  "common_mistakes": ["策略对象过大导致难以维护", "策略之间有隐式依赖", "忘记处理未知策略"],
+  "error_cases": [{"error": "Unknown strategy", "solution": "添加默认策略或抛出有意义的错误"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_class", "javascript_closure"], "next_skills": ["javascript_command_pattern"], "related_skills": ["javascript_factory_pattern", "javascript_observer_pattern"], "scenarios": ["表单验证", "排序规则", "支付方式", "权限检查"]},
+  "related_terms": ["factory-pattern", "command-pattern", "composition"],
+  "tags": ["pattern", "strategy", "algorithm", "behavioral"],
+  "source": "Design Patterns"
+}

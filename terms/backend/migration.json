@@ -1,0 +1,32 @@
+{
+  "id": "backend_migration",
+  "term": "Migration",
+  "translation": "数据迁移",
+  "layer": "框架层",
+  "category": "backend",
+  "sub_category": "后端开发",
+  "difficulty": "intermediate",
+  "definition": "数据迁移是一种版本化管理数据库结构变更的方式，通过一系列有序的脚本来创建、修改或删除表和字段，使数据库结构与代码保持同步。",
+  "actual_meaning": "在实际开发中，迁移文件记录了数据库 Schema 的每次变更（如新建表、添加字段、修改索引等）。每个迁移文件有唯一的版本号，系统按顺序执行，记录已执行的迁移避免重复运行。迁移可以在不同环境（开发、测试、生产）中复现相同的数据库结构，也支持回滚操作。主流框架如 Laravel、Django、Rails、Knex、Prisma 都内置了迁移系统。",
+  "when_used": "1. 新功能需要新增数据库表或字段\n2. 修改已有表的结构（重命名列、更改类型）\n3. 创建或修改数据库索引以优化查询\n4. 团队协作时同步数据库结构变更",
+  "example": "```javascript\n// Knex.js 迁移示例\n// 创建迁移文件: knex migrate:make create_users_table\n\n// 迁移文件 20260608_create_users.js\nexports.up = function(knex) {\n  return knex.schema.createTable('users', (table) => {\n    table.increments('id').primary();\n    table.string('name', 100).notNullable();\n    table.string('email', 255).unique().notNullable();\n    table.integer('age').defaultTo(0);\n    table.enum('status', ['active', 'inactive']).defaultTo('active');\n    table.timestamps(true, true); // created_at, updated_at\n  });\n};\n\nexports.down = function(knex) {\n  return knex.schema.dropTableIfExists('users');\n};\n\n// 执行迁移\n// npx knex migrate:latest\n// 回滚迁移\n// npx knex migrate:rollback\n```",
+  "common_misunderstanding": "1. 认为迁移可以替代数据库备份 — 迁移只管理结构变更，不包含数据内容，生产环境变更前仍需备份\n2. 认为可以直接修改已执行的迁移文件 — 已执行的迁移不应修改，应创建新的迁移文件来修正，否则会导致不同环境的结构不一致",
+  "error_cases": [
+    {
+      "error": "迁移执行顺序冲突",
+      "description": "多人协作时生成了相同时间戳的迁移文件，导致执行顺序不确定",
+      "solution": "拉取最新代码后再创建迁移，或手动调整迁移文件的版本号前缀确保顺序正确"
+    },
+    {
+      "error": "回滚导致数据丢失",
+      "description": "迁移回滚操作删除了表或列，导致生产数据丢失",
+      "solution": "在 down 方法中谨慎使用 dropTable，回滚前确认数据已备份，生产环境回滚需人工审核"
+    }
+  ],
+  "related_terms": ["orm", "seeding", "database-schema"],
+  "tags": ["backend", "后端", "数据库", "版本控制", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

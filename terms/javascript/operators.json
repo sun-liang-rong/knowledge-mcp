@@ -1,0 +1,25 @@
+{
+  "id": "js_operators",
+  "term": "JavaScript Operators",
+  "translation": "JavaScript运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "JavaScript中用于操作数据的符号。",
+  "实际含义": "JavaScript运算符包括算术、比较、逻辑、赋值、位运算等。理解运算符的优先级和行为对于编写正确的代码非常重要。",
+  "when_used": "1. 数据计算\n2. 条件判断\n3. 逻辑操作\n4. 赋值操作\n5. 位操作",
+  "example": "```javascript\n// 1. 算术运算符\n+ - * / % **\n\n// 2. 比较运算符\n== === != !== > < >= <=\n\n// 3. 逻辑运算符\n&& || !\n\n// 4. 赋值运算符\n= += -= *= /= %= **=\n\n// 5. 位运算符\n& | ^ ~ << >> >>>\n\n// 6. 其他运算符\n// 三元运算符\ncondition ? value1 : value2\n\n// 空值合并\nvalue ?? defaultValue\n\n// 可选链\nobj?.property\n\n// typeof\ntypeof value\n\n// instanceof\nvalue instanceof Type\n\n// delete\ndelete obj.property\n\n// void\nvoid expression\n\n// 7. 运算符优先级\n// 从高到低:\n// () . []\n// ! ~ ++ -- typeof void delete\n// * / %\n// + -\n// << >> >>>\n// < <= > >= in instanceof\n// == != === !==\n// &\n// ^\n// |\n// &&\n// ||\n// ?:\n// = += -= etc.\n// yield\n// ...\n// ,\n```",
+  "best_practices": ["使用括号明确优先级", "使用===代替==", "理解短路求值"],
+  "common_mistakes": ["优先级错误", "==导致bug", "不理解短路求值"],
+  "error_cases": [{"error": "优先级错误", "solution": "使用括号明确优先级"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": [],
+    "next_skills": ["expressions", "statements"],
+    "related_skills": ["types", "comparison", "logic"],
+    "scenarios": ["数据计算", "条件判断", "逻辑操作"]
+  },
+  "related_terms": ["precedence", "short_circuit", "ternary", "optional_chaining"],
+  "tags": ["JavaScript", "运算符", "基础"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_perf_hooks",
+  "term": "Performance Hooks",
+  "translation": "性能钩子",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 的 perf_hooks 模块，提供高精度计时、性能标记、性能度量和 PerformanceObserver 等性能测量能力。",
+  "actual_meaning": "perf_hooks 兼容浏览器的 Performance API，提供 performance.now()（微秒精度计时）、performance.mark()（标记）、performance.measure()（度量）和 PerformanceObserver（异步监听）。Node.js 特有的 monitorEventLoopDelay() 可以测量事件循环延迟。",
+  "when_used": "1. 高精度代码执行计时\n2. 事件循环延迟监控\n3. 自定义性能指标采集\n4. 性能瓶颈定位",
+  "example": "```javascript\nconst { performance, PerformanceObserver, monitorEventLoopDelay } = require('perf_hooks');\n\n// 高精度计时\nconst start = performance.now();\nawait someAsyncOperation();\nconst duration = performance.now() - start;\nconsole.log(`耗时: ${duration.toFixed(2)}ms`);\n\n// 性能标记和度量\nperformance.mark('db-query-start');\nawait db.query('SELECT * FROM users');\nperformance.mark('db-query-end');\nperformance.measure('db-query', 'db-query-start', 'db-query-end');\n\n// 监听性能度量\nconst observer = new PerformanceObserver((list) => {\n  for (const entry of list.getEntries()) {\n    console.log(`${entry.name}: ${entry.duration.toFixed(2)}ms`);\n  }\n});\nobserver.observe({ type: 'measure' });\n\n// 事件循环延迟监控（Node.js 特有）\nconst histogram = monitorEventLoopDelay({ resolution: 20 });\nhistogram.enable();\n\nsetInterval(() => {\n  console.log({\n    min: (histogram.min / 1e6).toFixed(2) + 'ms',\n    max: (histogram.max / 1e6).toFixed(2) + 'ms',\n    mean: (histogram.mean / 1e6).toFixed(2) + 'ms',\n    p99: (histogram.percentile(99) / 1e6).toFixed(2) + 'ms'\n  });\n  histogram.reset();\n}, 5000);\n```",
+  "best_practices": ["使用 monitorEventLoopDelay 监控事件循环健康", "使用 performance.mark/measure 标记业务关键路径", "PerformanceObserver 异步收集避免轮询", "microtask 阶段使用 queueMicrotask 而非 process.nextTick"],
+  "common_mistakes": ["performance.now() 单调递增但与 Date.now() 基准不同", "事件循环延迟 histogram 需要 enable() 后才开始采集", "忘记 reset() histogram 导致数据累积", "在高并发场景大量 mark/measure 导致内存增长"],
+  "error_cases": [{"error": "事件循环延迟 > 100ms", "solution": "排查同步阻塞操作，使用异步方式处理 CPU 密集任务"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["event-loop"], "next_skills": ["diagnostics-channel"], "related_skills": ["process-cpu-usage", "cpu-profile"], "scenarios": ["性能监控", "事件循环分析", "自定义指标"]},
+  "related_terms": ["process-cpu-usage", "event-loop", "diagnostics-channel"],
+  "tags": ["nodejs", "性能", "监控", "计时"],
+  "source": "开发者知识图谱"
+}

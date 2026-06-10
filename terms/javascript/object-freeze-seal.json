@@ -1,0 +1,19 @@
+{
+  "id": "javascript_object_freeze_seal",
+  "term": "Object.freeze/seal",
+  "translation": "Object.freeze 和 Object.seal",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "Object.freeze() 冻结对象使其完全不可变（不能增删改属性），Object.seal() 密封对象使其不能增删属性但可修改现有属性值。",
+  "actual_meaning": "用于实现对象不可变性的内置方法。freeze 提供最强保护（浅冻结），seal 是较宽松的版本。两者都是浅操作，嵌套对象不受影响。",
+  "when_used": "需要保护配置对象不被意外修改、实现常量对象、防止对象属性被篡改时使用。",
+  "example": "// Object.freeze - 完全冻结\nconst config = { host: 'localhost', port: 3000 };\nObject.freeze(config);\nconfig.port = 8080; // 静默失败（严格模式报错）\nconfig.newProp = 'test'; // 静默失败\ndelete config.host; // 静默失败\nconsole.log(Object.isFrozen(config)); // true\n\n// Object.seal - 密封\nconst obj = { a: 1, b: 2 };\nObject.seal(obj);\nobj.a = 10; // 可以修改\nobj.c = 3; // 静默失败\ndelete obj.a; // 静默失败\nconsole.log(Object.isSealed(obj)); // true",
+  "best_practices": ["冻结对象后在严格模式下才能抛出错误", "freeze 是浅冻结，嵌套对象需要递归冻结", "React 中可用于防止意外的 state 修改", "配置对象和常量适合使用 freeze"],
+  "common_mistakes": ["误以为 freeze 是深冻结，嵌套对象仍可修改", "冻结后修改在非严格模式下静默失败", "冻结数组与冻结对象行为一致"],
+  "error_cases": [{"error": "Cannot assign to read only property", "solution": "严格模式下对冻结对象的修改会抛出此错误，检查是否需要解冻或使用副本"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_objects", "javascript_immutability"], "next_skills": ["javascript_immutable_update", "javascript_deep_clone"], "related_skills": ["javascript_proxy_pattern", "javascript_object_assign"], "scenarios": ["配置保护", "常量定义", "状态管理安全"]},
+  "related_terms": ["Object.freeze", "Object.seal", "Object.preventExtensions", "immutability"],
+  "tags": ["object", "freeze", "seal", "immutable", "es5"],
+  "source": "ECMAScript Specification"
+}

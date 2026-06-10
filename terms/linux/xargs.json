@@ -1,0 +1,19 @@
+{
+  "id": "linux_xargs",
+  "term": "xargs",
+  "translation": "参数构造器",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "Linux 命令，用于将标准输入转换为命令行参数，常与其他命令配合实现批量操作。",
+  "actual_meaning": "xargs 是管道（pipe）的补充。管道传递的是数据流，而 xargs 将数据流转换为命令参数。它解决了\"命令不支持管道输入\"的问题，是批量文件操作的利器。",
+  "when_used": "批量删除文件、批量修改文件、将管道输出作为命令参数、处理含空格的文件名。",
+  "example": "# 批量删除文件\nfind /tmp -name \"*.tmp\" -mtime +7 | xargs rm -f\n\n# 处理含空格的文件名\nfind . -name \"*.log\" -print0 | xargs -0 rm\n\n# 并行执行\nfind . -name \"*.jpg\" | xargs -P 4 -I {} convert {} -resize 50% small_{}\n\"when_used\": \n# 限制每行参数数量\nls *.txt | xargs -n 3 echo\n\n# 确认执行\nfind /var/log -name \"*.log\" -mtime +30 | xargs -p rm",
+  "best_practices": ["使用 -print0 和 -0 处理含空格的文件名", "使用 -I {} 指定参数插入位置", "使用 -P 实现并行执行", "使用 -p 确认后再执行（危险操作）"],
+  "common_mistakes": ["未处理含空格的文件名", "参数过多导致 ARG_MAX 超限（使用 -n 限制）", "混淆 xargs 和管道的使用场景", "未使用 -0 处理特殊字符文件名"],
+  "error_cases": [{"error": "xargs: argument line too long", "solution": "使用 -n 限制每次传递的参数数量"}, {"error": "xargs rm 删除了错误的文件", "solution": "先不执行命令测试输出：find ... | xargs echo"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["find", "pipes"], "next_skills": ["awk", "sed"], "related_skills": ["find", "grep-linux", "pipes"], "scenarios": ["批量清理过期文件", "批量修改文件权限", "并行处理文件"]},
+  "related_terms": ["find", "pipes", "grep-linux"],
+  "tags": ["linux", "commands", "batch-processing", "automation"],
+  "source": "Linux 命令手册"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_resize_observer",
+  "term": "useResizeObserver",
+  "translation": "useResizeObserver 尺寸观察钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "VueUse 提供的组合式函数，封装 ResizeObserver API，响应式地监听元素尺寸变化。",
+  "actual_meaning": "useResizeObserver 可以精确监听元素的宽高变化，比 window.resize 事件更精确，适合响应式组件。",
+  "when_used": "图表自适应、响应式布局、拖拽调整大小、动态计算容器尺寸。",
+  "example": "import { useResizeObserver } from '@vueuse/core';\nimport { ref } from 'vue';\n\nconst target = ref(null);\nconst width = ref(0);\nconst height = ref(0);\n\nuseResizeObserver(target, (entries) => {\n  const entry = entries[0];\n  width.value = entry.contentRect.width;\n  height.value = entry.contentRect.height;\n});\n\n// 模板\n// <div ref=\"target\">Size: {{ width }}x{{ height }}</div>",
+  "best_practices": ["配合 debounce 处理高频变化", "用于图表组件自适应", "监听具体元素而非 window"],
+  "common_mistakes": ["使用 window.resize 替代", "未处理初始尺寸", "回调中执行复杂计算"],
+  "error_cases": [{"error": "ResizeObserver loop limit exceeded", "solution": "在回调中使用 requestAnimationFrame 批量处理"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["use-mutation-observer"], "next_skills": ["use-mouse-vue"], "related_skills": ["use-intersection-observer"], "scenarios": ["图表自适应", "响应式布局", "拖拽调整"]},
+  "related_terms": ["vue", "vueuse", "resize-observer", "responsive"],
+  "tags": ["vue", "vueuse", "observer", "responsive"],
+  "source": "VueUse 官方文档"
+}

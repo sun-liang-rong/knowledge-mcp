@@ -1,0 +1,19 @@
+{
+  "id": "agent_human_feedback",
+  "term": "Agent Human Feedback",
+  "translation": "Agent人类反馈",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "Agent与人类交互获取反馈以改进决策和行为的机制",
+  "actual_meaning": "在实际开发中，Agent在关键决策点请求人类确认、纠错或指导，将人类反馈整合到决策循环中",
+  "when_used": "当决策有重大影响、Agent不确定或需要人类判断时",
+  "example": "```python\ndef human_feedback_loop(task, plan):\n    # 请求确认\n    confirmation = request_human_approval(plan)\n    if not confirmation.approved:\n        revised_plan = incorporate_feedback(plan, confirmation.feedback)\n        return human_feedback_loop(task, revised_plan)\n    \n    # 执行并报告\n    result = execute_plan(plan)\n    \n    # 请求评估\n    evaluation = request_human_evaluation(result)\n    store_feedback_for_learning(task, plan, result, evaluation)\n    return result\n```",
+  "best_practices": ["设计清晰的反馈接口", "支持多种反馈类型(确认/纠错/指导)", "记录反馈用于模型改进", "设置反馈超时和默认行为"],
+  "common_mistakes": ["过度频繁请求反馈影响效率", "反馈接口不直观", "未利用历史反馈改进"],
+  "error_cases": [{"error": "人类反馈延迟导致任务超时", "solution": "设置合理的反馈超时和默认行为策略"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-safety"], "next_skills": ["agent-active-learning"], "related_skills": ["agent-fallback-strategy", "agent-self-correction"], "scenarios": ["关键决策确认", "模型对齐", "人机协作"]},
+  "related_terms": ["rlhf-pe", "agent-safety", "agent-self-correction"],
+  "tags": ["feedback", "human-in-the-loop", "alignment"],
+  "source": "Human-in-the-Loop AI"
+}

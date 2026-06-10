@@ -1,0 +1,19 @@
+{
+  "id": "cloud_pubsub",
+  "term": "Pub/Sub",
+  "translation": "发布/订阅",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Google Cloud Pub/Sub 是完全托管的消息传递服务，支持发布-订阅模式和消息队列模式，提供全球级消息传递能力。",
+  "actual_meaning": "Pub/Sub 是 Google Cloud 中事件驱动架构的核心组件，支持异步解耦和事件扇出。",
+  "when_used": "需要在服务之间异步传递消息或构建事件驱动系统时使用。",
+  "example": "# 创建主题和订阅\ngcloud pubsub topics create my-topic\ngcloud pubsub subscriptions create my-sub \\\n  --topic=my-topic \\\n  --ack-deadline=30\n\n# 发布消息 (Python)\npublisher = pubsub_v1.PublisherClient()\nfuture = publisher.publish('projects/my-project/topics/my-topic',\n  data=b'hello',\n  attr1='value1')",
+  "best_practices": ["设置合理的 ack-deadline 避免消息重复处理", "使用 dead-letter topic 处理失败消息", "配置消息过滤减少不必要的处理", "使用 ordering key 保证消息顺序"],
+  "common_mistakes": ["ack-deadline 过短导致消息被重复投递", "未使用 dead-letter topic 导致毒消息循环", "订阅者处理速度不足导致消息积压", "未处理幂等性导致消息重复消费"],
+  "error_cases": [{"error": "DeadlineExceeded: subscriber not acknowledging messages", "solution": "增加 ack-deadline 或优化消息处理速度"}, {"error": "Resource exhausted: topic message size exceeded", "solution": "减少单条消息大小或使用 Cloud Storage 存储大数据"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["message-queue", "event-driven"], "next_skills": ["cloud-tasks", "eventbridge"], "related_skills": ["sqs", "kafka"], "scenarios": ["事件驱动架构", "服务解耦", "日志收集", "流处理"]},
+  "related_terms": ["cloud-tasks", "cloud-functions", "dataflow"],
+  "tags": ["messaging", "event-driven", "async", "google-cloud"],
+  "source": "Google Cloud Pub/Sub Documentation"
+}

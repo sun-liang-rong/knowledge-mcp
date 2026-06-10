@@ -1,0 +1,25 @@
+{
+  "id": "ai_siamese_network",
+  "term": "Siamese Network",
+  "translation": "孪生网络",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "使用两个共享权重的神经网络比较两个输入相似度的架构",
+  "actual_meaning": "通过学习输入对的相似度函数，用于验证、匹配和检索任务",
+  "when_used": "人脸识别、签名验证、图像检索、文本相似度",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nclass SiameseNetwork(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.feature_extractor = nn.Sequential(\n            nn.Conv2d(1, 64, 3, padding=1),\n            nn.ReLU(),\n            nn.MaxPool2d(2),\n            nn.Conv2d(64, 128, 3, padding=1),\n            nn.ReLU(),\n            nn.MaxPool2d(2),\n            nn.Flatten(),\n            nn.Linear(128 * 7 * 7, 256)\n        )\n    \n    def forward_one(self, x):\n        return self.feature_extractor(x)\n    \n    def forward(self, x1, x2):\n        out1 = self.forward_one(x1)\n        out2 = self.forward_one(x2)\n        return out1, out2\n\nclass ContrastiveLoss(nn.Module):\n    def __init__(self, margin=2.0):\n        super().__init__()\n        self.margin = margin\n    \n    def forward(self, output1, output2, label):\n        euclidean_distance = F.pairwise_distance(output1, output2)\n        loss = torch.mean(\n            label * torch.pow(euclidean_distance, 2) +\n            (1 - label) * torch.pow(torch.clamp(self.margin - euclidean_distance, min=0.0), 2)\n        )\n        return loss\n\n# 训练\nmodel = SiameseNetwork()\ncriterion = ContrastiveLoss(margin=2.0)\noptimizer = torch.optim.Adam(model.parameters(), lr=0.001)\n\n# 输入一对图像\nimg1 = torch.randn(1, 1, 28, 28)\nimg2 = torch.randn(1, 1, 28, 28)\nlabel = torch.tensor([1.0])  # 1表示相同，0表示不同\n\nout1, out2 = model(img1, img2)\nloss = criterion(out1, out2, label)\nloss.backward()\noptimizer.step()\n```",
+  "best_practices": ["选择合适的损失函数", "使用难样本挖掘", "平衡正负样本对"],
+  "common_mistakes": ["样本对构造不合理", "损失函数选择不当", "没有使用难样本"],
+  "error_cases": [{"error": "模型无法区分相似样本", "solution": "使用更难的负样本，调整margin参数"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["深度学习", "对比学习", "度量学习"],
+    "next_skills": ["对比学习", "自监督学习", "检索系统"],
+    "related_skills": ["人脸识别", "图像检索", "文本匹配"],
+    "scenarios": ["人脸识别", "签名验证", "相似搜索"]
+  },
+  "related_terms": ["ai_contrastive_learning", "ai_metric_learning", "ai_face_recognition"],
+  "tags": ["孪生网络", "对比学习", "度量学习", "匹配"],
+  "source": "度量学习方法"
+}

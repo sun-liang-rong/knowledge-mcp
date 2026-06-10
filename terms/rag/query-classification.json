@@ -1,0 +1,19 @@
+{
+  "id": "rag_query_classification",
+  "term": "Query Classification",
+  "translation": "查询分类",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "对用户查询进行类型识别和分类，以选择最合适的检索和生成策略",
+  "actual_meaning": "在实际开发中，将查询分为事实型、分析型、比较型、操作型等类别，根据类别路由到不同的处理管道",
+  "when_used": "当RAG系统需要对不同类型查询采用差异化处理策略时",
+  "example": "```python\ndef classify_query(query):\n    # 基于规则的分类\n    if contains_comparison_keywords(query):\n        return 'comparison'\n    if is_how_to(query):\n        return 'procedural'\n    if is_what_is(query):\n        return 'factual'\n    \n    # 基于模型的分类\n    category = classifier.predict(query)\n    return category\n\n# 根据分类路由\nroute_map = {\n    'factual': 'single_hop_retrieval',\n    'comparison': 'multi_hop_retrieval',\n    'procedural': 'step_by_step_retrieval',\n    'analytical': 'iterative_retrieval'\n}\n```",
+  "best_practices": ["结合规则和模型进行分类", "支持多标签分类", "分类结果可解释", "持续优化分类准确率"],
+  "common_mistakes": ["分类粒度过粗导致策略不精确", "边界查询分类不稳定", "分类模型未定期更新"],
+  "error_cases": [{"error": "查询被错误分类导致使用了不合适的检索策略", "solution": "实现多策略并行和结果融合作为后备"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["query-routing-rag", "query-decomposition"], "related_skills": ["query-routing-rag", "metadata-enrichment"], "scenarios": ["智能客服", "企业搜索", "多类型问答系统"]},
+  "related_terms": ["query-routing-rag", "query-decomposition", "query-rewriting"],
+  "tags": ["query", "classification", "routing", "intent"],
+  "source": "Query Understanding Research"
+}

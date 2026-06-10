@@ -1,0 +1,19 @@
+{
+  "id": "backend_graphql-fragments",
+  "term": "GraphQL Fragments",
+  "translation": "GraphQL 片段",
+  "layer": "术语层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "GraphQL Fragments 是可复用的字段集合定义，允许在多个查询中共享相同的字段选择，减少重复代码。",
+  "actual_meaning": "Fragments 是 GraphQL 的 DRY 机制，将常用的字段集合提取为可复用单元，提高查询的可维护性。",
+  "when_used": "多个查询需要相同的字段集合时使用。",
+  "example": "fragment UserFields on User {\n  id\n  name\n  email\n  avatar\n  role\n}\n\nfragment PostFields on Post {\n  id\n  title\n  content\n  createdAt\n  author {\n    ...UserFields\n  }\n}\n\nquery GetPosts {\n  posts {\n    ...PostFields\n  }\n}\n\nquery GetUserPosts($userId: ID!) {\n  user(id: $userId) {\n    ...UserFields\n    posts {\n      ...PostFields\n    }\n  }\n}",
+  "best_practices": ["将常用字段集合提取为 Fragments", "Fragment 命名使用 TypeFields 格式", "使用内联片段 ... on Type 处理联合类型", "将 Fragments 放在单独文件中管理"],
+  "common_mistakes": ["Fragment 循环引用导致查询失败", "Fragment 名称冲突导致覆盖", "未在查询中展开 Fragment 导致字段缺失"],
+  "error_cases": [{"error": "Unknown fragment 'UserFields'", "solution": "确保 Fragment 定义在查询之前或导入正确"}, {"error": "Fragment cannot be spread on type", "solution": "检查 Fragment 的类型是否与目标类型匹配"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["graphql"], "next_skills": ["graphql-directive"], "related_skills": ["graphql-persisted-query"], "scenarios": ["查询复用", "类型共享", "代码组织"]},
+  "related_terms": ["graphql-subscription", "graphql-directive"],
+  "tags": ["graphql", "fragments", "reusability", "query"],
+  "source": "GraphQL Specification"
+}

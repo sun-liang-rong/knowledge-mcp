@@ -1,0 +1,20 @@
+{
+  "id": "react_use-transition",
+  "term": "useTransition",
+  "translation": "过渡钩子",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "React 18提供的钩子，允许将状态更新标记为低优先级过渡（transition），避免阻塞用户输入等高优先级更新。",
+  "实际_meaning": "在实际开发中用于搜索过滤、标签页切换、大列表渲染等场景，确保用户输入不因大量计算而卡顿。",
+  "实际_meaning": "在实际开发中用于搜索过滤、标签页切换、大列表渲染等场景，确保用户输入不因大量计算而卡顿。",
+  "when_used": "搜索框实时过滤大量数据、标签页内容切换、图表重新渲染等需要保持输入响应性的场景。",
+  "example": "function SearchList({ items }) {\n  const [query, setQuery] = useState('')\n  const [isPending, startTransition] = useTransition()\n  const handleChange = (e) => {\n    setQuery(e.target.value) // 高优先级\n    startTransition(() => {\n      setFiltered(items.filter(i => i.name.includes(e.target.value))) // 低优先级\n    })\n  }\n  return <input value={query} onChange={handleChange} />\n}",
+  "best_practices": ["将非紧急的UI更新放入startTransition", "使用isPending显示加载状态", "配合useDeferredValue处理派生状态"],
+  "common_mistakes": ["在transition中执行副作用", "将用户输入事件放入transition", "混淆useTransition和useDeferredValue的使用场景"],
+  "error_cases": [{"error": "transition中的更新未批处理", "solution": "确保在startTransition回调中同步调用setState，不要在里面使用await"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["react_concurrent-mode", "react_use-state"], "next_skills": ["react_use-deferred-value", "react_suspense-pattern"], "related_skills": ["react_use-deferred-value", "react_concurrent-features"], "scenarios": ["搜索过滤", "标签切换", "大列表", "图表更新"]},
+  "related_terms": ["useDeferredValue", "startTransition", "Suspense", "concurrent"],
+  "tags": ["并发特性", "性能优化", "React 18", "过渡"],
+  "source": "React官方文档"
+}

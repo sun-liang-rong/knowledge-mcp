@@ -1,0 +1,19 @@
+{
+  "id": "security_public_key_pinning",
+  "term": "Public Key Pinning",
+  "translation": "公钥固定",
+  "layer": "最佳实践层",
+  "category": "security",
+  "difficulty": "expert",
+  "definition": "公钥固定是通过在HTTP头部声明网站证书公钥的哈希值，浏览器后续访问时仅接受包含匹配公钥的证书，防止CA被攻破后的中间人攻击。",
+  "actual_meaning": "HPKP已被Chrome弃用（2018年），因为配置错误会导致网站不可用。现代替代方案是Certificate Transparency（证书透明度）和Expect-CT头部。Android的Network Security Config仍支持类似功能。",
+  "when_used": "高安全要求的应用、移动应用网络安全配置、防止CA攻击。",
+  "example": "# 已废弃的HPKP配置（仅供参考）\nPublic-Key-Pins: pin-sha256=\"base64+primary==\"; pin-sha256=\"base64+backup==\"; max-age=5184000; includeSubDomains\n\n# 现代替代：Certificate Transparency\nExpect-CT: max-age=86400, enforce, report-uri=\"https://example.com/report\"\n\n# Android Network Security Config\n# res/xml/network_security_config.xml\n<network-security-config>\n    <domain-config>\n        <domain includeSubdomains=\"true\">example.com</domain>\n        <pin-set expiration=\"2024-01-01\">\n            <pin digest=\"SHA-256\">base64+primary==</pin>\n            <pin digest=\"SHA-256\">base64+backup==</pin>\n        </pin-set>\n    </domain-config>\n</network-security-config>",
+  "best_practices": ["使用Certificate Transparency监控证书颁发", "Android应用使用Network Security Config", "监控证书颁发异常", "准备备用密钥"],
+  "common_mistakes": ["使用HPKP导致网站不可用（配置错误时）", "未准备备用pin导致证书更新后被锁定", "忽略pin过期时间", "在不了解风险的情况下启用HPKP"],
+  "error_cases": [{"error": "HPKP配置错误导致网站不可访问", "solution": "使用Report-Only模式先测试"}, {"error": "证书更新后pin不匹配", "solution": "提前部署新证书的pin，确保过渡期"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["certificate-chain", "ssl-tls-handshake"], "next_skills": [], "related_skills": ["http-strict-transport", "ocsp"], "scenarios": ["高级安全防护", "移动应用安全", "合规要求"]},
+  "related_terms": ["hsts", "certificate-transparency", "certificate-chain", "pin"],
+  "tags": ["安全", "证书", "公钥固定", "高级"],
+  "source": "RFC 7469 / Android"
+}

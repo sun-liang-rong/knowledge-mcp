@@ -1,0 +1,32 @@
+{
+  "id": "acl",
+  "term": "ACL",
+  "translation": "访问控制列表",
+  "layer": "概念层",
+  "category": "security",
+  "sub_category": "安全",
+  "difficulty": "intermediate",
+  "definition": "ACL（Access Control List）是一种权限控制机制，通过维护一个列表来定义哪些主体（用户或进程）可以对哪些资源执行哪些操作。",
+  "actual_meaning": "ACL在实际开发中通常表现为资源级别的权限配置表。每个资源（文件、API端点、数据库表）关联一个列表，记录谁可以访问以及可以执行什么操作（读、写、删除等）。操作系统文件权限、网络防火墙规则、数据库权限都是ACL的典型应用。相比RBAC，ACL更细粒度但管理成本更高。",
+  "when_used": "1. 文件系统中控制用户对文件/目录的读写执行权限\n2. 网络安全中配置防火墙的入站出站规则\n3. 数据库中设置用户对表/视图的操作权限\n4. 云存储（如S3 Bucket）中配置对象级别的访问策略",
+  "example": "```javascript\n// 简单的 ACL 实现\nconst acl = {\n  'document:123': {\n    'user:alice': ['read', 'write', 'delete'],\n    'user:bob': ['read'],\n    'role:admin': ['read', 'write', 'delete', 'share']\n  },\n  'document:456': {\n    'user:alice': ['read'],\n    'user:bob': ['read', 'write']\n  }\n};\n\nfunction checkPermission(resource, user, action) {\n  const permissions = acl[resource];\n  if (!permissions || !permissions[user]) return false;\n  return permissions[user].includes(action);\n}\n\n// 使用示例\nconsole.log(checkPermission('document:123', 'user:bob', 'write'));\n// 输出: false\nconsole.log(checkPermission('document:123', 'user:alice', 'write'));\n// 输出: true\n```",
+  "common_misunderstanding": "1. 认为ACL和RBAC是同一回事 — ACL是资源维度的权限列表，RBAC是角色维度的权限分配，两者视角不同\n2. 认为ACL适用于所有场景 — 当资源数量和用户数量很大时，ACL的管理复杂度会急剧上升，此时RBAC或ABAC更合适",
+  "error_cases": [
+    {
+      "error": "权限配置遗漏",
+      "description": "新资源创建后忘记配置ACL，导致无人能访问或所有人可访问",
+      "solution": "设置默认ACL策略（默认拒绝或默认继承父级权限）；在资源创建流程中加入ACL初始化步骤"
+    },
+    {
+      "error": "权限膨胀",
+      "description": "长期积累的ACL规则变得庞大混乱，难以审计和维护",
+      "solution": "定期审计ACL规则；考虑迁移到RBAC等更易管理的模型；清理过期和冗余的权限条目"
+    }
+  ],
+  "related_terms": ["rbac", "permission", "authorization", "abac"],
+  "tags": ["security", "安全", "intermediate", "权限", "访问控制"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ts_as_const",
+  "term": "as Const",
+  "translation": "常量断言",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "TypeScript",
+  "difficulty": "intermediate",
+  "definition": "as const 是 TypeScript 3.4 引入的常量断言语法，用于将表达式的所有属性标记为 readonly，并将字面量值推断为最具体的字面量类型而非宽泛的基础类型。",
+  "actual_meaning": "as const 让 TypeScript 从值中推断出最窄的类型。对原始类型，它推断为字面量类型（如 'hello' 而非 string）；对数组，推断为只读元组；对对象，推断为只读对象，所有属性为字面量类型。这在定义配置常量、联合类型、枚举替代方案等场景中非常有用。",
+  "when_used": "1. 定义不可变的配置对象或常量集合\n2. 创建字面量类型的联合类型（替代枚举）\n3. 配合 satisfies 操作符使用\n4. 将数组推断为只读元组类型",
+  "example": "```typescript\n// 对象常量断言\nconst config = {\n  host: 'localhost',\n  port: 3000,\n  debug: true\n} as const;\n// 类型: { readonly host: 'localhost'; readonly port: 3000; readonly debug: true }\n\n// 数组常量断言\nconst colors = ['red', 'green', 'blue'] as const;\n// 类型: readonly ['red', 'green', 'blue']\ntype Color = typeof colors[number]; // 'red' | 'green' | 'blue'\n\n// 替代枚举\nconst DIRECTION = {\n  UP: 'UP',\n  DOWN: 'DOWN',\n  LEFT: 'LEFT',\n  RIGHT: 'RIGHT'\n} as const;\ntype Direction = typeof DIRECTION[keyof typeof DIRECTION];\n```",
+  "common_misunderstanding": "1. 以为 as const 只能用于变量声明——它可以用于任何表达式（如函数参数中的字面量）\n2. 以为 as const 会让变量可以在运行时被修改为其他类型——它只影响类型推断，不改变运行时行为\n3. 混淆 as const 与 readonly——as const 是推断层面的，readonly 是显式类型修饰符",
+  "error_cases": [
+    {"error": "Cannot assign to 'xxx' because it is a read-only property", "description": "尝试修改 as const 断言对象的属性", "solution": "as const 使对象只读，如需修改应移除 as const 或创建可变副本"},
+    {"error": "Argument of type 'string' is not assignable to parameter of type '\"hello\"'", "description": "as const 推断的字面量类型比预期更窄", "solution": "确认是否需要字面量类型，如不需要则移除 as const"}
+  ],
+  "related_terms": ["satisfies", "type-assertion", "type-inference", "enum"],
+  "tags": ["typescript", "类型系统", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

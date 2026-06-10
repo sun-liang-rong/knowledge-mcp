@@ -1,0 +1,25 @@
+{
+  "id": "js_error_handling",
+  "term": "Error Handling",
+  "translation": "错误处理",
+  "layer": "最佳实践层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "捕获和处理程序运行时错误的机制。",
+  "实际含义": "错误处理是编写健壮程序的关键。JavaScript提供了try/catch/finally、Error对象、自定义错误等机制。良好的错误处理可以提高程序的稳定性和可调试性。",
+  "when_used": "1. 异步操作\n2. 文件操作\n3. 网络请求\n4. 数据解析\n5. 第三方库调用",
+  "example": "```javascript\n// 1. try/catch/finally\ntry {\n  const data = JSON.parse(jsonString);\n} catch (error) {\n  console.error('Parse error:', error.message);\n} finally {\n  console.log('Always executed');\n}\n\n// 2. 自定义错误\nclass ValidationError extends Error {\n  constructor(message, field) {\n    super(message);\n    this.name = 'ValidationError';\n    this.field = field;\n  }\n}\n\n// 3. async错误处理\nasync function fetchData() {\n  try {\n    const response = await fetch('/api/data');\n    if (!response.ok) {\n      throw new Error(`HTTP error! status: ${response.status}`);\n    }\n    return await response.json();\n  } catch (error) {\n    console.error('Fetch error:', error);\n    throw error;\n  }\n}\n\n// 4. 全局错误处理\nwindow.onerror = (msg, url, line, col, error) => {\n  console.error('Global error:', error);\n};\n\nwindow.addEventListener('unhandledrejection', (event) => {\n  console.error('Unhandled rejection:', event.reason);\n});\n\n// 5. 错误边界 (React)\nclass ErrorBoundary extends React.Component {\n  state = { hasError: false };\n  \n  static getDerivedStateFromError(error) {\n    return { hasError: true };\n  }\n  \n  componentDidCatch(error, errorInfo) {\n    console.error(error, errorInfo);\n  }\n  \n  render() {\n    if (this.state.hasError) {\n      return <h1>Something went wrong.</h1>;\n    }\n    return this.props.children;\n  }\n}\n```",
+  "best_practices": ["总是处理错误", "使用自定义错误类", "记录错误日志"],
+  "common_mistakes": ["忽略错误", "错误信息不清晰", "不清理资源"],
+  "error_cases": [{"error": "未捕获的Promise错误", "solution": "添加catch或使用async/await"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "promise"],
+    "next_skills": ["logging", "monitoring"],
+    "related_skills": ["try_catch", "promise", "async_await"],
+    "scenarios": ["异常处理", "错误恢复", "调试"]
+  },
+  "related_terms": ["try_catch", "throw", "error_boundary", "stack_trace"],
+  "tags": ["JavaScript", "错误处理", "最佳实践"],
+  "source": "MDN JavaScript文档, JavaScript高级程序设计"
+}

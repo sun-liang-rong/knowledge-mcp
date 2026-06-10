@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-reranking",
+  "term": "Codex Reranking",
+  "translation": "Codex重排序",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "在RAG系统中对初步检索结果进行二次排序，使用更精确的相关性评估模型提升检索质量。",
+  "actual_meaning": "Reranking是RAG pipeline的关键优化环节。初步向量检索可能返回语义相关但实际不匹配的结果，reranker模型（如Cohere Rerank、bge-reranker）对结果重新评分，提高最终送入LLM的上下文质量。",
+  "when_used": "1. RAG系统的检索优化\n2. 搜索结果质量提升\n3. 减少LLM处理的无关信息\n4. 提高回答准确性\n5. 混合检索的结果融合",
+  "example": "```python\nfrom openai import OpenAI\nimport numpy as np\n\nclient = OpenAI()\n\nclass RAGWithReranking:\n    def __init__(self):\n        self.documents = []\n        self.embeddings = []\n\n    def add_documents(self, docs: list[str]):\n        \"\"\"添加文档并生成embedding\"\"\"\n        response = client.embeddings.create(\n            input=docs, model=\"text-embedding-3-small\"\n        )\n        self.documents.extend(docs)\n        self.embeddings.extend([d.embedding for d in response.data])\n\n    def retrieve(self, query: str, top_k: int = 10) -> list:\n        \"\"\"初步向量检索\"\"\"\n        query_emb = client.embeddings.create(\n            input=query, model=\"text-embedding-3-small\"\n        ).data[0].embedding\n\n        similarities = [\n            np.dot(query_emb, doc_emb) / (np.linalg.norm(query_emb) * np.linalg.norm(doc_emb))\n            for doc_emb in self.embeddings\n        ]\n\n        top_indices = np.argsort(similarities)[-top_k:][::-1]\n        return [(self.documents[i], similarities[i]) for i in top_indices]\n\n    def rerank(self, query: str, candidates: list, top_k: int = 3) -> list:\n        \"\"\"使用LLM进行重排序\"\"\"\n        scored = []\n        for doc, _ in candidates:\n            response = client.chat.completions.create(\n                model=\"gpt-3.5-turbo\",\n                messages=[\n                    {\"role\": \"system\", \"content\": \"Rate relevance 0-10. Reply only with the number.\"},\n                    {\"role\": \"user\", \"content\": f\"Query: {query}\\nDocument: {doc}\"}\n                ],\n                max_tokens=2\n            )\n            score = float(response.choices[0].message.content.strip())\n            scored.append((doc, score))\n\n        return sorted(scored, key=lambda x: x[1], reverse=True)[:top_k]\n\n    def query(self, question: str) -> str:\n        \"\"\"完整的RAG流程\"\"\"\n        candidates = self.retrieve(question, top_k=10)\n        reranked = self.rerank(question, candidates, top_k=3)\n\n        context = \"\\n---\\n\".join([doc for doc, _ in reranked])\n        response = client.chat.completions.create(\n            model=\"gpt-4\",\n            messages=[\n                {\"role\": \"system\", \"content\": f\"Based on context:\\n{context}\"},\n                {\"role\": \"user\", \"content\": question}\n            ]\n        )\n        return response.choices[0].message.content\n```",
+  "best_practices": ["先用向量检索粗筛，再用rerank精排", "限制rerank的候选数量控制成本", "使用专用reranker模型而非LLM"],
+  "common_mistakes": ["对所有文档都做rerank（成本高）", "rerank后top_k设置过小丢失信息", "不用rerank导致检索质量差"],
+  "error_cases": [{"error": "Rerank latency too high", "solution": "减少候选数量或使用更快的reranker"}, {"error": "Rerank scores inconsistent", "solution": "使用专用reranker模型而非LLM评分"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-embedding-model", "codex-hybrid-search"], "next_skills": [], "related_skills": ["codex-knowledge-base"], "scenarios": ["RAG优化", "搜索质量"]},
+  "related_terms": ["codex-embedding-model", "codex-hybrid-search", "codex-knowledge-base"],
+  "tags": ["codex", "reranking", "rag", "search"],
+  "source": "RAG最佳实践"
+}

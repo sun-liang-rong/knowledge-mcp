@@ -1,0 +1,38 @@
+{
+  "id": "database_migration",
+  "term": "Migration",
+  "translation": "数据库迁移",
+  "category": "database",
+  "sub_category": "版本控制",
+  "difficulty": "intermediate",
+  "definition": "管理数据库结构变更的版本控制机制。",
+  "实际含义": "数据库迁移是管理数据库结构演进的标准方式。它将数据库变更（如创建表、添加列、修改索引）组织成有序的迁移文件，可以版本控制、团队协作、自动化执行。迁移确保所有环境（开发、测试、生产）的数据库结构一致。",
+  "when_used": "1. 数据库结构变更时\n2. 团队协作开发时\n3. 多环境部署时\n4. 数据库版本控制时\n5. 回滚数据库变更时",
+  "example": "```javascript\n// 1. Knex.js迁移\n// 创建迁移文件\n// npx knex migrate:create create_users_table\n\n// migrations/20240101_create_users_table.js\nexports.up = function(knex) {\n  return knex.schema.createTable('users', table => {\n    table.increments('id').primary();\n    table.string('name').notNullable();\n    table.string('email').unique().notNullable();\n    table.string('password').notNullable();\n    table.boolean('is_active').defaultTo(true);\n    table.timestamps(true, true); // created_at, updated_at\n  });\n};\n\nexports.down = function(knex) {\n  return knex.schema.dropTableIfExists('users');\n};\n\n// migrations/20240102_create_posts_table.js\nexports.up = function(knex) {\n  return knex.schema.createTable('posts', table => {\n    table.increments('id').primary();\n    table.integer('user_id').unsigned().references('id').inTable('users').onDelete('CASCADE');\n    table.string('title').notNullable();\n    table.text('content');\n    table.enum('status', ['draft', 'published', 'archived']).defaultTo('draft');\n    table.timestamps(true, true);\n  });\n};\n\nexports.down = function(knex) {\n  return knex.schema.dropTableIfExists('posts');\n};\n\n// 运行迁移\n// npx knex migrate:latest\n// npx knex migrate:rollback\n```\n\n```typescript\n// 2. TypeORM迁移\n// 创建迁移文件\n// npx typeorm migration:create src/migrations/CreateUserTable\n\n// src/migrations/20240101-CreateUserTable.ts\nimport { MigrationInterface, QueryRunner, Table } from 'typeorm';\n\nexport class CreateUserTable20240101 implements MigrationInterface {\n  public async up(queryRunner: QueryRunner): Promise<void> {\n    await queryRunner.createTable(new Table({\n      name: 'users',\n      columns: [\n        {\n          name: 'id',\n          type: 'int',\n          isPrimary: true,\n          isGenerated: true,\n          generationStrategy: 'increment'\n        },\n        {\n          name: 'name',\n          type: 'varchar',\n          length: '255',\n          isNullable: false\n        },\n        {\n          name: 'email',\n          type: 'varchar',\n          length: '255',\n          isUnique: true,\n          isNullable: false\n        },\n        {\n          name: 'created_at',\n          type: 'timestamp',\n          default: 'now()'\n        },\n        {\n          name: 'updated_at',\n          type: 'timestamp',\n          default: 'now()'\n        }\n      ]\n    }), true);\n  }\n  \n  public async down(queryRunner: QueryRunner): Promise<void> {\n    await queryRunner.dropTable('users');\n  }\n}\n\n// 运行迁移\n// npx typeorm migration:run\n// npx typeorm migration:revert\n```\n\n```python\n# 3. Alembic迁移 (SQLAlchemy)\n# 初始化\n# alembic init alembic\n\n# 创建迁移\n# alembic revision --autogenerate -m \"create users table\"\n\n# alembic/versions/20240101_create_users_table.py\n\"\"\"create users table\n\nRevision ID: abc123\nRevises: \nCreate Date: 2024-01-01 00:00:00.000000\n\"\"\"\nfrom alembic import op\nimport sqlalchemy as sa\n\nrevision = 'abc123'\ndown_revision = None\nbranch_labels = None\ndepends_on = None\n\ndef upgrade():\n    op.create_table(\n        'users',\n        sa.Column('id', sa.Integer(), nullable=False),\n        sa.Column('name', sa.String(length=255), nullable=False),\n        sa.Column('email', sa.String(length=255), nullable=False),\n        sa.Column('created_at', sa.DateTime(), server_default=sa.text('now()')),\n        sa.Column('updated_at', sa.DateTime(), server_default=sa.text('now()')),\n        sa.PrimaryKeyConstraint('id'),\n        sa.UniqueConstraint('email')\n    )\n\ndef downgrade():\n    op.drop_table('users')\n\n# 运行迁移\n# alembic upgrade head\n# alembic downgrade -1\n```\n\n```ruby\n# 4. Rails迁移\n# 创建迁移文件\n# rails generate migration CreateUsers name:string email:string\n\n# db/migrate/20240101000000_create_users.rb\nclass CreateUsers < ActiveRecord::Migration[7.0]\n  def change\n    create_table :users do |t|\n      t.string :name, null: false\n      t.string :email, null: false, index: { unique: true }\n      t.boolean :is_active, default: true\n      t.timestamps\n    end\n  end\nend\n\n# 运行迁移\n# rails db:migrate\n# rails db:rollback\n```\n\n```bash\n# 5. Prisma迁移\n# 创建迁移\n# npx prisma migrate dev --name create_users\n\n# prisma/migrations/20240101000000_create_users/migration.sql\nCREATE TABLE \"users\" (\n    \"id\" SERIAL NOT NULL,\n    \"name\" VARCHAR(255) NOT NULL,\n    \"email\" VARCHAR(255) NOT NULL,\n    \"created_at\" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,\n    \"updated_at\" TIMESTAMP(3) NOT NULL,\n    \n    CONSTRAINT \"users_pkey\" PRIMARY KEY (\"id\")\n);\n\nCREATE UNIQUE INDEX \"users_email_key\" ON \"users\"(\"email\");\n\n# 运行迁移\n# npx prisma migrate deploy\n# npx prisma migrate reset\n```\n\n```javascript\n// 6. 迁移最佳实践\n// 每个迁移只做一个变更\n// 迁移应该是可逆的\n// 测试迁移脚本\n// 备份数据库再迁移\n// 使用事务\n\n// 7. 迁移策略\n// 向后兼容\n// 避免破坏性变更\n// 分阶段迁移\n// 使用特性开关\n\n// 8. 生产环境迁移\n// 在低峰期执行\n// 监控迁移过程\n// 准备回滚计划\n// 通知相关团队\n```",
+  "common_misunderstanding": "1. 迁移只是DDL：迁移也可以包含数据迁移\n2. 迁移不需要测试：迁移脚本需要测试\n3. 手动修改数据库：应该通过迁移修改\n4. 迁移文件可以修改：已执行的迁移不应该修改\n5. 忽略回滚：每个迁移都应该有回滚",
+  "error_cases": [
+    {
+      "error": "迁移失败",
+      "description": "迁移脚本执行失败",
+      "solution": "检查错误，修复后重新执行"
+    },
+    {
+      "error": "数据丢失",
+      "description": "迁移导致数据丢失",
+      "solution": "备份数据库，测试迁移"
+    },
+    {
+      "error": "迁移冲突",
+      "description": "多人同时创建迁移",
+      "solution": "解决冲突，合并迁移"
+    }
+  ],
+  "related_terms": ["database", "schema", "version_control", "rollback", "deployment"],
+  "upstream_concepts": ["数据库设计", "版本控制", "CI/CD"],
+  "downstream_concepts": ["数据库管理", "自动化部署", "团队协作"],
+  "tags": ["数据库", "迁移", "版本控制", "DevOps"],
+  "source": "Knex.js文档, TypeORM文档, Alembic文档, Prisma文档",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

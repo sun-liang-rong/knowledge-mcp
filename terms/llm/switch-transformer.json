@@ -1,0 +1,19 @@
+{
+  "id": "llm_switch_transformer",
+  "term": "Switch Transformer",
+  "translation": "Switch Transformer",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "expert",
+  "definition": "使用Top-1路由的稀疏MoE Transformer，每个token只路由到一个专家，简化MoE设计并提升训练效率。",
+  "actual_meaning": "在实际开发中，Switch Transformer通过只选择1个专家简化了MoE的实现和通信。使用容量因子控制每个专家处理的最大token数，溢出的token直接通过残差连接传递。",
+  "when_used": "构建大规模MoE模型、简化MoE实现、预训练大模型时使用。",
+  "example": "# Switch Transformer路由\ndef switch_routing(x, gate, num_experts, capacity_factor=1.0):\n    router_logits = gate(x)  # [B*T, num_experts]\n    router_probs = torch.softmax(router_logits, dim=-1)\n    # Top-1路由\n    expert_index = torch.argmax(router_probs, dim=-1)\n    expert_weight = router_probs.gather(-1, expert_index.unsqueeze(-1))\n    # 容量控制\n    capacity = int(x.shape[0] * capacity_factor / num_experts)\n    # 负载均衡损失\n    f = router_probs.mean(dim=0)  # 每个专家的平均概率\n    aux_loss = num_experts * (f * f).sum()",
+  "best_practices": ["容量因子设为1.0-2.0", "使用辅助损失平衡负载", "从小模型开始验证MoE设计"],
+  "common_mistakes": ["容量因子过大浪费计算", "不使用辅助损失导致负载不均", "Top-1路由信息损失过多"],
+  "error_cases": [{"error": "训练不稳定", "solution": "降低学习率，使用Router z-loss稳定训练"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["sparse-moe", "transformer"], "next_skills": ["mixtral-architecture"], "related_skills": ["sparse-moe", "mixtral-architecture"], "scenarios": ["MoE模型设计", "大规模预训练"]},
+  "related_terms": ["sparse-moe", "mixtral-architecture", "mixture-of-experts"],
+  "tags": ["moe", "routing", "scaling"],
+  "source": "Fedus et al. 2022"
+}

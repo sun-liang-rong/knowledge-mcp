@@ -1,0 +1,21 @@
+{
+  "id": "frontend_css_filter",
+  "term": "CSS Filter",
+  "translation": "CSS滤镜",
+  "layer": "术语层",
+  "category": "frontend",
+  "sub_category": "CSS",
+  "difficulty": "intermediate",
+  "definition": "CSS Filter是对元素应用视觉效果的属性，支持模糊、亮度、对比度、灰度、饱和度、色相旋转等图像处理操作，可叠加多个滤镜效果。",
+  "actual_meaning": "CSS滤镜可以在不修改原始图像的情况下实现各种视觉效果，常用于图片处理、UI状态指示和视觉增强。滤镜由GPU加速处理，性能较好。backdrop-filter还可以对元素背后的区域应用滤镜效果，实现毛玻璃等高级UI效果。",
+  "when_used": "1. 图片的灰度、模糊、亮度等效果处理\n2. 实现毛玻璃（磨砂玻璃）UI效果\n3. 表示禁用状态的灰度化处理",
+  "example": "```css\n/* 图片悬停效果 */\n.photo {\n  filter: grayscale(100%);\n  transition: filter 0.3s ease;\n}\n.photo:hover {\n  filter: grayscale(0);\n}\n\n/* 模糊背景 */\n.overlay {\n  backdrop-filter: blur(10px);\n  background: rgba(255, 255, 255, 0.3);\n}\n\n/* 多滤镜叠加 */\n.vintage {\n  filter: sepia(0.4) contrast(1.2) brightness(0.9) saturate(0.8);\n}\n\n/* 禁用状态 */\n.disabled {\n  filter: grayscale(100%) opacity(50%);\n  pointer-events: none;\n}\n```",
+  "common_misunderstanding": "1. backdrop-filter兼容性很好——部分浏览器和移动端对backdrop-filter的支持仍有差异\n2. filter性能开销大——简单的filter操作由GPU高效处理，但大面积模糊可能影响性能",
+  "error_cases": [{"error": "backdrop-filter不生效", "description": "设置了backdrop-filter但没有模糊效果", "solution": "确保元素背景有透明度，且父元素没有overflow:hidden裁剪"}, {"error": "滤镜导致边缘裁切", "description": "drop-shadow等滤镜效果被容器裁切", "solution": "给应用滤镜的元素或容器添加足够的padding"}],
+  "related_terms": ["css-blend-mode", "backdrop-filter", "mix-blend-mode", "css-animations"],
+  "tags": ["frontend", "css", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

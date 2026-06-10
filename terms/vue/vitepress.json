@@ -1,0 +1,27 @@
+{
+  "id": "vue_vitepress",
+  "term": "VitePress",
+  "translation": "VitePress 文档生成器",
+  "layer": "框架层",
+  "category": "vue",
+  "sub_category": "文档生成",
+  "difficulty": "intermediate",
+  "definition": "VitePress是基于Vite和Vue的静态站点生成器，专注于技术文档，支持Markdown扩展、Vue组件嵌入、全文搜索、多语言等文档特性。",
+  "actual_meaning": "VitePress的核心理念是在Markdown中嵌入Vue组件，实现文档与交互的融合。它支持自定义容器（提示、警告、危险）、代码块高亮与行号、侧边栏和导航自动生成、全文搜索（本地或Algolia）、多语言国际化等。VitePress构建速度极快（基于Vite），生成的站点是静态HTML，SEO友好。Vue.js官方文档、Vite文档等都使用VitePress构建。",
+  "when_used": "1. 为开源项目或团队项目构建技术文档站点\n2. 需要在Markdown文档中嵌入交互式Vue组件\n3. 追求极快的构建速度和开发体验",
+  "example": "```markdown\n<!-- docs/index.md -->\n---\nlayout: home\nhero:\n  name: My Project\n  tagline: 项目简介\n  actions:\n    - theme: brand\n      text: 快速开始\n      link: /guide/getting-started\nfeatures:\n  - title: 高性能\n    details: 基于Vite，极速构建\n  - title: Vue驱动\n    details: 在Markdown中使用Vue组件\n---\n\n<!-- docs/guide/getting-started.md -->\n# 快速开始\n\n::: tip 提示\n这是一个提示框\n:::\n\n::: warning 警告\n请注意这个事项\n:::\n\n<<< @/components/Counter.vue\n```\n\n```js\n// docs/.vitepress/config.ts\nimport { defineConfig } from 'vitepress';\n\nexport default defineConfig({\n  title: 'My Project',\n  description: '项目描述',\n  themeConfig: {\n    nav: [\n      { text: '指南', link: '/guide/' },\n    ],\n    sidebar: {\n      '/guide/': [\n        { text: '快速开始', link: '/guide/getting-started' },\n        { text: '配置', link: '/guide/configuration' },\n      ],\n    },\n    search: { provider: 'local' },\n  },\n});\n```",
+  "common_misunderstanding": "1. 认为VitePress只能写文档，实际上它可以生成任何静态站点，包括博客和营销页面\n2. 将VitePress与VuePress混淆，VitePress基于Vite且性能远优于VuePress",
+  "error_cases": [
+    {
+      "error": "Vue component not rendering in Markdown",
+      "description": "在Markdown中嵌入的Vue组件未正确注册或导入",
+      "solution": "在.vitepress/theme/index.ts中全局注册组件，或在Markdown中使用<script setup>导入组件"
+    }
+  ],
+  "related_terms": ["vue_nuxt", "vue_component"],
+  "tags": ["vue", "文档生成", "SSG", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "frontend_css_nesting",
+  "term": "CSS Nesting",
+  "translation": "CSS嵌套",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "beginner",
+  "definition": "CSS原生支持的选择器嵌套语法，无需预处理器",
+  "actual_meaning": "CSS Nesting让原生CSS支持嵌套写法，减少重复选择器，提高可读性。语法类似Sass/Less但有区别：必须使用&符号引用父选择器",
+  "when_used": "1. 组件样式编写\n2. 减少选择器重复\n3. 提高CSS可维护性",
+  "example": "```css\n/* 基础嵌套 */\n.card {\n  background: white;\n  & .title {\n    font-size: 1.5rem;\n  }\n  & .content {\n    padding: 1rem;\n  }\n  &:hover {\n    box-shadow: 0 2px 8px rgba(0,0,0,0.1);\n  }\n}\n\n/* 媒体查询嵌套 */\n.container {\n  max-width: 1200px;\n  @media (max-width: 768px) {\n    max-width: 100%;\n  }\n}\n```",
+  "best_practices": ["保持嵌套层级不超过3层", "使用&明确父选择器引用", "渐进增强提供回退"],
+  "common_mistakes": ["嵌套层级过深导致特异性过高", "忘记使用&符号", "过度嵌套影响性能"],
+  "error_cases": [{"error": "CSS嵌套不生效", "solution": "确保使用&符号引用父选择器，检查浏览器支持"}],
+  "skill_tree": {
+    "level": "beginner",
+    "prerequisites": ["css-selectors", "css-basics"],
+    "next_skills": ["css-custom-properties", "css-modules"],
+    "related_skills": ["sass", "less"],
+    "scenarios": ["样式编写", "CSS架构"]
+  },
+  "related_terms": ["css", "styling"],
+  "tags": ["CSS Nesting", "CSS嵌套", "原生CSS"],
+  "source": "MDN Web Docs"
+}

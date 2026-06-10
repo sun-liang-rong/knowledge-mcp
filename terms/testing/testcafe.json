@@ -1,0 +1,19 @@
+{
+  "id": "testing_testcafe",
+  "term": "TestCafe",
+  "translation": "TestCafe自动化测试",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "DevExpress开发的端到端Web测试框架，无需WebDriver或浏览器插件，通过代理注入JavaScript控制浏览器。",
+  "actual_meaning": "TestCafe的独特之处在于不需要WebDriver或浏览器插件。它启动一个代理服务器，在页面中注入测试代码控制浏览器。支持所有主流浏览器（包括移动浏览器）。内置自动等待、断言库和截图功能。配置简单，开箱即用。",
+  "when_used": "1. 快速搭建E2E测试\n2. 不想配置WebDriver的场景\n3. 移动浏览器测试\n4. 团队技术栈多样化的项目",
+  "example": "```javascript\nimport { Selector, t } from 'testcafe';\n\nfixture('Todo App')\n  .page('http://localhost:3000/todos');\n\ntest('should add a new todo', async (t) => {\n  const todoInput = Selector('[data-testid=\"todo-input\"]');\n  const todoList = Selector('[data-testid=\"todo-list\"]');\n\n  await t\n    .typeText(todoInput, 'Buy groceries')\n    .pressKey('enter')\n    .expect(todoList.textContent).contains('Buy groceries');\n});\n\ntest('should mark todo as complete', async (t) => {\n  const checkbox = Selector('[data-testid=\"todo-checkbox\"]').nth(0);\n  const todoItem = Selector('[data-testid=\"todo-item\"]').nth(0);\n\n  await t\n    .click(checkbox)\n    .expect(todoItem.hasClass('completed')).ok();\n});\n\n// .testcaferc.json配置\n// {\n//   \"browsers\": [\"chrome\", \"firefox\"],\n//   \"src\": [\"tests/**/*.test.js\"],\n//   \"screenshots\": {\n//     \"path\": \"screenshots\",\n//     \"takeOnFails\": true\n//   }\n// }\n```",
+  "best_practices": ["使用Selector的过滤方法提高稳定性", "使用t.expect进行断言而非Node.js assert", "配置截图和视频录制用于调试"],
+  "common_mistakes": ["选择器过于脆弱导致测试不稳定", "未使用await导致异步操作不同步", "测试间共享状态导致依赖"],
+  "error_cases": [{"error": "Element not found", "solution": "使用更稳定的选择器或增加等待时间"}, {"error": "Test timeout", "solution": "增加超时配置或优化页面加载"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["playwright-test", "cypress-test"], "related_skills": ["selenium-test"], "scenarios": ["快速E2E测试", "跨浏览器测试"]},
+  "related_terms": [],
+  "tags": ["testing", "TestCafe", "E2E", "无WebDriver", "DevExpress"],
+  "source": "开发者知识图谱"
+}

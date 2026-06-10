@@ -1,0 +1,38 @@
+{
+  "id": "security_csrf",
+  "term": "CSRF",
+  "translation": "跨站请求伪造",
+  "category": "security",
+  "sub_category": "Web安全",
+  "difficulty": "intermediate",
+  "definition": "Cross-Site Request Forgery，攻击者诱导用户在已认证的网站上执行非本意的操作。",
+  "实际含义": "CSRF是一种常见的Web安全漏洞。攻击者通过诱导用户点击恶意链接或访问恶意网站，利用用户已认证的会话发起请求。例如，用户登录银行网站后，访问恶意网站，恶意网站可能发起转账请求。防护措施包括CSRF Token、SameSite Cookie等。",
+  "when_used": "1. 开发Web表单时\n2. 实现API接口时\n3. 处理状态修改操作时\n4. 安全审计时\n5. 实现身份验证时",
+  "example": "```javascript\n// 1. CSRF攻击示例\n// 恶意网站的HTML\n// <form action=\"https://bank.com/transfer\" method=\"POST\">\n//   <input type=\"hidden\" name=\"to\" value=\"attacker\" />\n//   <input type=\"hidden\" name=\"amount\" value=\"10000\" />\n// </form>\n// <script>document.forms[0].submit()</script>\n\n// 2. 防护方法一：CSRF Token\nconst crypto = require('crypto');\n\n// 生成CSRF Token\nfunction generateCSRFToken() {\n  return crypto.randomBytes(32).toString('hex');\n}\n\n// Express中间件\nconst csrf = require('csurf');\nconst csrfProtection = csrf({ cookie: true });\n\napp.get('/form', csrfProtection, (req, res) => {\n  res.render('form', { csrfToken: req.csrfToken() });\n});\n\napp.post('/process', csrfProtection, (req, res) => {\n  // Token验证通过\n  res.send('Form processed');\n});\n\n// 3. 防护方法二：SameSite Cookie\napp.use(session({\n  secret: 'your-secret',\n  cookie: {\n    httpOnly: true,\n    secure: true,\n    sameSite: 'strict' // 或 'lax'\n  }\n}));\n\n// 4. 防护方法三：检查Referer和Origin头\nfunction checkCSRF(req, res, next) {\n  const referer = req.headers.referer || req.headers.origin;\n  \n  if (!referer || !referer.startsWith('https://yourdomain.com')) {\n    return res.status(403).json({ error: 'CSRF detected' });\n  }\n  \n  next();\n}\n\n// 5. 双重提交Cookie防护\nfunction doubleSubmitCookie(req, res, next) {\n  const cookieToken = req.cookies.csrfToken;\n  const headerToken = req.headers['x-csrf-token'];\n  \n  if (!cookieToken || !headerToken || cookieToken !== headerToken) {\n    return res.status(403).json({ error: 'CSRF detected' });\n  }\n  \n  next();\n}\n\n// 设置Cookie\napp.get('/csrf-token', (req, res) => {\n  const token = generateCSRFToken();\n  res.cookie('csrfToken', token, { httpOnly: false, secure: true });\n  res.json({ token });\n});\n\n// 6. 前端实现\n// React组件\nimport { useState, useEffect } from 'react';\n\nfunction Form() {\n  const [csrfToken, setCsrfToken] = useState('');\n  \n  useEffect(() => {\n    // 获取CSRF Token\n    fetch('/csrf-token')\n      .then(res => res.json())\n      .then(data => setCsrfToken(data.token));\n  }, []);\n  \n  const handleSubmit = async (e) => {\n    e.preventDefault();\n    \n    const response = await fetch('/api/transfer', {\n      method: 'POST',\n      headers: {\n        'Content-Type': 'application/json',\n        'X-CSRF-Token': csrfToken\n      },\n      body: JSON.stringify({ to: 'user', amount: 100 })\n    });\n    \n    if (response.ok) {\n      alert('Transfer successful');\n    }\n  };\n  \n  return (\n    <form onSubmit={handleSubmit}>\n      <input type=\"hidden\" name=\"_csrf\" value={csrfToken} />\n      <button type=\"submit\">Transfer</button>\n    </form>\n  );\n}\n\n// 7. Next.js CSRF防护\n// pages/api/csrf-token.js\nimport { randomBytes } from 'crypto';\n\nexport default function handler(req, res) {\n  const token = randomBytes(32).toString('hex');\n  \n  // 存储在session中\n  req.session.csrfToken = token;\n  await req.session.save();\n  \n  res.status(200).json({ token });\n}\n\n// middleware.js\nexport function middleware(request) {\n  if (request.method === 'POST') {\n    const cookieToken = request.cookies.get('csrfToken');\n    const headerToken = request.headers.get('x-csrf-token');\n    \n    if (cookieToken !== headerToken) {\n      return new Response('CSRF detected', { status: 403 });\n    }\n  }\n}\n\n// 8. GraphQL CSRF防护\nconst { ApolloServer } = require('apollo-server-express');\n\nconst server = new ApolloServer({\n  typeDefs,\n  resolvers,\n  context: ({ req }) => {\n    // 验证CSRF Token\n    const token = req.headers['x-csrf-token'];\n    if (req.method === 'POST' && !token) {\n      throw new Error('CSRF token required');\n    }\n    \n    return { user: req.user };\n  }\n});\n```\n\n```html\n<!-- 9. HTML表单中的CSRF防护 -->\n<form action=\"/transfer\" method=\"POST\">\n  <input type=\"hidden\" name=\"_csrf\" value=\"{{csrfToken}}\" />\n  <input type=\"text\" name=\"to\" />\n  <input type=\"number\" name=\"amount\" />\n  <button type=\"submit\">Transfer</button>\n</form>\n```",
+  "common_misunderstanding": "1. GET请求不需要CSRF防护：只有状态修改操作需要\n2. HTTPS能防CSRF：HTTPS不能防止CSRF攻击\n3. 忽略SameSite Cookie：SameSite是重要的防护层\n4. Token存储在localStorage：应该存储在Cookie或session中\n5. 不验证Token来源：应该验证Token的完整性和来源",
+  "error_cases": [
+    {
+      "error": "CSRF攻击成功",
+      "description": "用户在已登录网站时访问恶意网站导致操作被伪造",
+      "solution": "实现CSRF Token、SameSite Cookie、检查Referer"
+    },
+    {
+      "error": "Token验证失败",
+      "description": "合法请求被误判为CSRF攻击",
+      "solution": "确保Token正确传递和验证，处理Token过期"
+    },
+    {
+      "error": "跨域问题",
+      "description": "跨域请求无法携带CSRF Token",
+      "solution": "使用CORS配置，允许特定域名访问"
+    }
+  ],
+  "related_terms": ["xss", "cors", "same_site_cookie", "csrf_token", "referer_header", "origin_header"],
+  "upstream_concepts": ["Web安全", "HTTP协议", "Cookie"],
+  "downstream_concepts": ["安全编码", "Web应用防火墙", "身份验证"],
+  "tags": ["安全", "CSRF", "Web安全", "漏洞", "防护"],
+  "source": "OWASP CSRF防护指南, MDN Web安全, Express安全最佳实践",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

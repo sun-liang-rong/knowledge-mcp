@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-parallel",
+  "term": "Claude Code Parallel Execution",
+  "translation": "Claude Code 并行执行",
+  "layer": "Agent层",
+  "category": "claude-code",
+  "difficulty": "expert",
+  "definition": "Claude Code 中多个代理或任务同时执行的能力，利用 Git Worktree 和子代理实现真正的并行处理。",
+  "actual_meaning": "并行执行是 Claude Code 处理大型项目的高级能力，通过将独立任务分配到不同的 worktree 或子代理中同时进行，大幅提高处理效率。",
+  "when_used": "大型项目中需要同时处理多个独立功能模块、批量更新或并行测试时。",
+  "example": "```bash\n# 启动多个并行任务\nclaude --parallel \"同时进行以下任务：\n1. 更新 API 文档\n2. 修复 lint 错误\n3. 为 utils 添加测试\"\n\n# 使用 dispatch 并行子代理\nclaude\n> dispatch: [task1, task2, task3]\n```",
+  "best_practices": ["确保并行任务间无文件冲突", "为每个任务指定独立的工作目录", "在并行完成后进行整合验证"],
+  "common_mistakes": ["并行任务修改同一文件导致冲突", "不等待所有并行任务完成就进行下一步", "过度并行导致资源争用"],
+  "error_cases": [{"error": "Parallel tasks conflict on same file", "solution": "重新规划任务边界，确保文件不重叠"}, {"error": "Parallel execution timeout", "solution": "减少并行任务数量或增加超时时间"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["claude-subagent-delegation", "claude-worktree"], "next_skills": [], "related_skills": ["claude-teams", "ci-integration"], "scenarios": ["批量处理", "大规模重构", "并行测试"]},
+  "related_terms": ["claude-subagent-delegation", "claude-worktree", "orchestration"],
+  "tags": ["parallel", "performance", "agent", "scalability"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/parallel"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "llm_ollama-deploy",
+  "term": "Ollama Deploy",
+  "translation": "Ollama部署",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "使用Ollama工具在本地一键部署和运行大语言模型的方案，支持macOS、Linux和Windows。",
+  "actual_meaning": "Ollama封装了llama.cpp等推理引擎，提供了极其简单的命令行和API接口。用户只需一条命令即可下载并运行模型（如ollama run llama3）。Ollama自动处理模型下载、量化格式选择、GPU加速等复杂配置。支持OpenAI兼容API，可以无缝替换OpenAI接口。",
+  "when_used": "1. 本地开发和测试LLM应用\n2. 私有化部署保护数据安全\n3. 离线环境使用LLM\n4. 快速原型开发\n5. 个人AI助手",
+  "example": "```bash\n# 安装Ollama\n# macOS/Linux: curl -fsSL https://ollama.com/install.sh | sh\n# Windows: 下载安装包 https://ollama.com/download\n\n# 运行模型\nollama run llama3\nollama run mistral\nollama run codellama\nollama run qwen2.5:7b\n\n# 列出已安装模型\nollama list\n\n# 查看模型信息\nollama show llama3\n\n# 删除模型\nollama rm llama3\n\n# 创建自定义模型（Modelfile）\n# Modelfile:\n# FROM llama3\n# SYSTEM \"你是一个专业的技术助手。\"\n# PARAMETER temperature 0.7\n# PARAMETER num_ctx 4096\n\nollama create my-assistant -f Modelfile\nollama run my-assistant\n```\n\n```python\n# Python API使用\nimport ollama\n\n# 基础对话\nresponse = ollama.chat(\n    model=\"llama3\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"你是一个有帮助的助手。\"},\n        {\"role\": \"user\", \"content\": \"解释什么是微服务架构\"}\n    ]\n)\nprint(response[\"message\"][\"content\"])\n\n# 流式输出\nstream = ollama.chat(\n    model=\"llama3\",\n    messages=[{\"role\": \"user\", \"content\": \"写一首诗\"}],\n    stream=True\n)\nfor chunk in stream:\n    print(chunk[\"message\"][\"content\"], end=\"\", flush=True)\n\n# 使用OpenAI兼容API\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"http://localhost:11434/v1\",\n    api_key=\"ollama\"  # 任意值\n)\n\nresponse = client.chat.completions.create(\n    model=\"llama3\",\n    messages=[{\"role\": \"user\", \"content\": \"你好\"}]\n)\nprint(response.choices[0].message.content)\n```",
+  "best_practices": ["根据硬件选择合适的模型大小", "使用Modelfile自定义系统提示和参数", "利用OpenAI兼容API简化迁移", "使用ollama pull预下载模型"],
+  "common_mistakes": ["模型太大超出硬件限制", "不设置num_ctx导致默认上下文太短", "忽略GPU加速配置", "不更新Ollama版本"],
+  "error_cases": [{"error": "模型加载失败", "solution": "检查内存/显存是否足够，使用更小的量化版本"}, {"error": "推理速度慢", "solution": "确保GPU加速已启用，减少上下文长度"}, {"error": "API连接失败", "solution": "检查Ollama服务是否运行，默认端口11434"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["gguf-format"], "next_skills": ["vllm-deploy", "model-serving"], "related_skills": ["gguf-format", "llama-cpp", "local-inference"], "scenarios": ["本地开发", "私有化部署", "原型开发"]},
+  "related_terms": ["gguf-format", "llama-cpp", "vllm-deploy", "local-inference"],
+  "tags": ["LLM", "部署", "Ollama", "本地推理"],
+  "source": "Ollama官方文档"
+}

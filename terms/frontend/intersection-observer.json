@@ -1,0 +1,25 @@
+{
+  "id": "frontend_intersection_observer",
+  "term": "Intersection Observer",
+  "translation": "交叉观察器",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "异步观察目标元素与祖先或视口的交叉状态变化",
+  "actual_meaning": "Intersection Observer是实现懒加载、无限滚动、吸顶效果的核心API。比scroll事件监听更高效，因为它在浏览器空闲时执行回调，不会造成性能问题",
+  "when_used": "1. 图片懒加载\n2. 无限滚动\n3. 广告曝光检测\n4. 动画触发动画",
+  "example": "```javascript\n// 图片懒加载\nconst observer = new IntersectionObserver((entries) => {\n  entries.forEach(entry => {\n    if (entry.isIntersecting) {\n      const img = entry.target;\n      img.src = img.dataset.src;\n      observer.unobserve(img);\n    }\n  });\n}, { rootMargin: '200px' });\n\ndocument.querySelectorAll('img[data-src]').forEach(img => {\n  observer.observe(img);\n});\n\n// 无限滚动\nconst sentinel = document.querySelector('#sentinel');\nconst scrollObserver = new IntersectionObserver((entries) => {\n  if (entries[0].isIntersecting) {\n    loadMoreItems();\n  }\n});\nscrollObserver.observe(sentinel);\n```",
+  "best_practices": ["及时unobserve已处理的元素", "设置合理的rootMargin", "处理容器滚动的情况"],
+  "common_mistakes": ["忘记unobserve导致重复触发", "不设置rootMargin导致加载过晚", "在频繁变化的场景不加节流"],
+  "error_cases": [{"error": "懒加载图片重复触发", "solution": "在回调中调用unobserve取消观察"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["dom-api", "scroll-events"],
+    "next_skills": ["performance-optimization", "lazy-loading"],
+    "related_skills": ["resize-observer", "mutation-observer"],
+    "scenarios": ["懒加载", "无限滚动"]
+  },
+  "related_terms": ["lazy-loading", "performance", "dom-api"],
+  "tags": ["Intersection Observer", "懒加载", "性能"],
+  "source": "MDN Web Docs"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "typescript_tuples",
+  "term": "Tuples",
+  "translation": "元组",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "固定长度和每个位置类型的数组类型，每个元素有独立的类型定义。",
+  "实际含义": "比数组更精确的类型约束，确保每个位置的元素类型正确，常用于函数多返回值。",
+  "when_used": "React 的 useState 返回值、函数返回多个不同类型值、CSV 行数据。",
+  "example": "type Point = [number, number];\ntype UserEntry = [string, number, boolean];\n\nconst point: Point = [10, 20];\nconst user: UserEntry = ['Alice', 30, true];\n\n// React useState\nconst [count, setCount] = useState(0); // [number, Dispatch<...>]",
+  "best_practices": ["使用具名元组成员提升可读性：[name: string, age: number]", "用 readonly 修饰不可变元组", "用 as const 推导元组类型而非手动标注"],
+  "common_mistakes": ["将元组当普通数组使用导致类型丢失", "解构元组时位置对应错误", "不理解元组的 length 属性是字面量类型"],
+  "error_cases": [{"error": "TS2322: Type '[string, number]' is not assignable to type '[number, string]'", "solution": "确保元组元素的类型和顺序完全匹配"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["readonly-arrays"], "next_skills": ["variadic-tuple-types", "readonly-arrays"], "related_skills": ["readonly-arrays", "destructuring", "as-const"], "scenarios": ["函数多返回值", "React hooks", "坐标/颜色表示"]},
+  "related_terms": ["readonly-arrays", "variadic-tuple-types", "destructuring", "as-const"],
+  "tags": ["type-system", "array", "data-structure"],
+  "source": "TypeScript Handbook"
+}

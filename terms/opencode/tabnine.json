@@ -1,0 +1,19 @@
+{
+  "id": "opencode_tabnine",
+  "term": "Tabnine",
+  "translation": "Tabnine 智能补全",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "AI 驱动的代码补全工具，支持多种 IDE，强调隐私保护和本地模型支持。",
+  "actual_meaning": "Tabnine 是最早的 AI 代码补全工具之一，提供云端和本地两种模式，企业版支持在私有代码库上训练定制模型。",
+  "when_used": "需要隐私优先的 AI 补全、企业环境需要本地部署、或需要团队定制模型时。",
+  "example": "```json\n// Tabnine 功能:\n// - 全行代码补全\n// - 自然语言转代码\n// - 本地模型支持\n// - 团队学习\n\n// VS Code settings.json\n{\n  \"tabnine.receiveBetaChannelUpdates\": false,\n  \"tabnine.experimentalAutoImports\": true\n}\n\n// 使用场景:\n// 输入: // 创建一个 Express 路由处理函数\n// Tabnine: 自动生成完整的路由处理代码\n\n// 企业版:\n// - 私有代码库训练\n// - SSO 认证\n// - 合规审计\n```",
+  "best_practices": ["敏感项目使用本地模型模式", "企业环境配置团队模型", "利用自然语言描述生成代码"],
+  "common_mistakes": ["不了解本地和云端模式的区别", "不配置团队模型导致补全不相关"],
+  "error_cases": [{"error": "Tabnine not suggesting", "solution": "检查网络连接和扩展状态"}, {"error": "Irrelevant suggestions", "solution": "配置团队模型或调整设置"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": [], "related_skills": ["supermaven", "codeium", "github-copilot-oc"], "scenarios": ["代码补全", "隐私保护", "企业部署"]},
+  "related_terms": ["supermaven", "codeium"],
+  "tags": ["tabnine", "completion", "privacy"],
+  "source": "https://www.tabnine.com"
+}

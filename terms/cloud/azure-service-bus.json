@@ -1,0 +1,19 @@
+{
+  "id": "cloud_azure_service_bus",
+  "term": "Azure Service Bus",
+  "translation": "Azure 服务总线",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Azure的全托管企业级消息中间件服务，支持队列（Queue）、主题（Topic）和订阅（Subscription），提供可靠的消息传递。",
+  "actual_meaning": "Service Bus是Azure的企业级消息服务。Queue提供点对点消息传递。Topic/Subscription提供发布/订阅模式。支持消息排序、会话、死信队列、消息延迟和重复检测。与Azure Functions、Logic Apps深度集成。Premium层支持消息大小达100MB。",
+  "when_used": "1. 企业级异步消息传递\n2. 微服务间可靠通信\n3. 事件扇出分发\n4. 工作流编排",
+  "example": "```csharp\n// 发送消息\nusing Azure.Messaging.ServiceBus;\n\nawait using var client = new ServiceBusClient(connectionString);\nvar sender = client.CreateSender(\"myqueue\");\n\nvar message = new ServiceBusMessage(\"Hello World\")\n{\n    ContentType = \"application/json\",\n    Subject = \"greeting\"\n};\n\nawait sender.SendMessageAsync(message);\n\n// 接收消息\nvar processor = client.CreateProcessor(\"myqueue\", new ServiceBusProcessorOptions());\nprocessor.ProcessMessageAsync += async args =>\n{\n    Console.WriteLine($\"Received: {args.Message.Body}\");\n    await args.CompleteMessageAsync(args.Message);\n};\nprocessor.ProcessErrorAsync += args =>\n{\n    Console.WriteLine($\"Error: {args.Exception.Message}\");\n};\nawait processor.StartProcessingAsync();\n```",
+  "best_practices": ["使用Dead Letter Queue处理失败消息", "配置Session实现消息有序处理", "使用Auto-Lock Renewal避免消息锁超时"],
+  "common_mistakes": ["消息锁超时导致重复处理", "未配置死信队列导致消息丢失", "队列大小超限导致发送失败"],
+  "error_cases": [{"error": "MessageLockLostException", "solution": "使用AutoLockRenew或减少处理时间"}, {"error": "QuotaExceededException", "solution": "清理队列或升级到Premium层"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["azure-cosmos-db"], "related_skills": ["aws-sns-sqs"], "scenarios": ["企业消息传递", "微服务通信"]},
+  "related_terms": ["cloud_sqs"],
+  "tags": ["cloud", "Azure", "消息队列", "Service Bus", "企业集成"],
+  "source": "开发者知识图谱"
+}

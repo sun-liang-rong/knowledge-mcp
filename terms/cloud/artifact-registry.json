@@ -1,0 +1,19 @@
+{
+  "id": "cloud_artifact-registry",
+  "term": "Artifact Registry",
+  "translation": "制品仓库",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Artifact Registry 是 Google Cloud 的统一制品管理服务，支持 Docker、Maven、npm、Python 等多种包格式，是 Container Registry 的继任者。",
+  "actual_meaning": "Artifact Registry 统一管理所有类型的构建产物，支持区域级和多区域级复制，提供漏洞扫描。",
+  "when_used": "需要存储和管理容器镜像、语言包或通用文件时使用。",
+  "example": "# 创建 Docker 仓库\ngcloud artifacts repositories create my-repo \\\n  --repository-format=docker \\\n  --location=us-central1\n\n# 推送镜像\ndocker tag my-image us-central1-docker.pkg.dev/my-project/my-repo/my-image:v1\ndocker push us-central1-docker.pkg.dev/my-project/my-repo/my-image:v1\n\n# 配置认证\ngcloud auth configure-docker us-central1-docker.pkg.dev",
+  "best_practices": ["使用虚拟仓库聚合多个物理仓库", "配置清理策略自动删除旧版本", "启用漏洞扫描检查镜像安全", "使用 IAM 控制仓库访问权限"],
+  "common_mistakes": ["未配置清理策略导致存储成本持续增长", "使用过期的认证令牌导致推送失败", "仓库格式选择错误", "未配置复制导致跨区域访问延迟"],
+  "error_cases": [{"error": "unauthorized: authentication failed", "solution": "运行 gcloud auth configure-docker 重新配置认证"}, {"error": "denied: Permission \"artifactregistry.repositories.uploadArtifacts\" denied", "solution": "检查 IAM 角色是否包含 Artifact Registry Writer 权限"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker", "ci-cd"], "next_skills": ["cloud-build"], "related_skills": ["container-registry", "ecr"], "scenarios": ["容器镜像管理", "Maven/npm 包管理", "制品存储"]},
+  "related_terms": ["container-registry", "cloud-build"],
+  "tags": ["registry", "artifacts", "docker", "google-cloud"],
+  "source": "Google Artifact Registry Documentation"
+}

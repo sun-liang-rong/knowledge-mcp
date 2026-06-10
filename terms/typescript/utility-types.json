@@ -1,0 +1,27 @@
+{
+  "id": "typescript_utility-types",
+  "term": "Utility Types",
+  "translation": "工具类型",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "类型系统",
+  "difficulty": "intermediate",
+  "definition": "工具类型是TypeScript内置的一组泛型类型，用于对现有类型进行常见的类型变换，如将属性变为可选、必填、只读，或提取函数返回类型等，无需手动重新定义完整类型。",
+  "actual_meaning": "工具类型是日常TypeScript开发中最常用的类型特性，它们基于泛型、条件类型、映射类型等底层机制封装而成。合理使用工具类型可以大幅减少重复的类型定义，保持类型的一致性和可维护性。常用工具类型包括Partial、Required、Readonly、Pick、Omit、Record、ReturnType等。",
+  "when_used": "1. 定义API请求/响应的部分更新类型，使用Partial使所有字段可选\n2. 从已有类型中选择部分字段定义新类型，使用Pick或Omit\n3. 使用Record定义键值对映射的类型",
+  "example": "```typescript\ninterface User {\n  id: number;\n  name: string;\n  age: number;\n  email: string;\n}\n\n// Partial - 所有属性变为可选\ntype UpdateUser = Partial<User>;\n// { id?: number; name?: string; age?: number; email?: string }\n\n// Required - 所有属性变为必填\ntype RequiredUser = Required<UpdateUser>;\n\n// Pick - 选择部分属性\ntype UserBasic = Pick<User, 'id' | 'name'>;\n// { id: number; name: string }\n\n// Omit - 排除部分属性\ntype UserWithoutEmail = Omit<User, 'email'>;\n\n// Record - 键值对类型\ntype UserMap = Record<string, User>;\n\n// ReturnType - 提取函数返回类型\nfunction getUser() { return { id: 1, name: 'test' }; }\ntype UserResult = ReturnType<typeof getUser>;\n\n// Extract / Exclude\ntype T = 'a' | 'b' | 'c';\ntype OnlyAB = Extract<T, 'a' | 'b'>; // 'a' | 'b'\ntype WithoutA = Exclude<T, 'a'>; // 'b' | 'c'\n```",
+  "common_misunderstanding": "1. 认为Partial会递归地将嵌套对象的属性也变为可选，实际上只影响第一层\n2. 混淆Pick和Omit的语义，Pick是选择保留的字段，Omit是选择排除的字段",
+  "error_cases": [
+    {
+      "error": "Type 'X' does not satisfy the constraint 'keyof T'",
+      "description": "Pick/Omit的第二个参数传入了目标类型不存在的属性名",
+      "solution": "检查属性名拼写，确保传入的是目标类型已有的属性名"
+    }
+  ],
+  "related_terms": ["typescript_generics", "typescript_conditional-types", "typescript_mapped-types"],
+  "tags": ["typescript", "类型系统", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

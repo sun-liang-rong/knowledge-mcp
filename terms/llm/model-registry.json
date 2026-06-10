@@ -1,0 +1,19 @@
+{
+  "id": "llm_model_registry",
+  "term": "Model Registry",
+  "translation": "模型注册中心",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "集中管理和版本化存储模型资产的系统，记录模型元数据、版本和部署状态。",
+  "actual_meaning": "MLOps的核心组件。管理模型从训练到部署的全生命周期，包括版本控制、A/B测试、灰度发布、回滚等。常见工具包括MLflow、Weights & Biases、HuggingFace Hub。",
+  "when_used": "团队协作管理多个模型版本；模型上线前的审批流程；A/B测试不同模型；模型回滚和审计。",
+  "example": "# MLflow Model Registry\nimport mlflow\n# 注册模型\nmlflow.register_model(\n    'runs:/abc123/model',\n    'production-sentiment-model'\n)\n# 版本管理\nclient = mlflow.tracking.MlflowClient()\nclient.transition_model_version_stage(\n    'production-sentiment-model',\n    version=3,\n    stage='Production'\n)\n# HuggingFace Hub\nfrom huggingface_hub import HfApi\napi = HfApi()\napi.upload_folder(\n    folder_path='./model',\n    repo_id='org/model-name',\n    repo_type='model'\n)",
+  "best_practices": ["每个模型版本记录训练数据、超参数和评估指标", "使用模型别名(staging/production)管理部署状态", "自动化模型验证流水线", "保留模型回滚能力"],
+  "common_mistakes": ["模型版本混乱无法复现", "未记录模型训练的完整上下文", "直接覆盖生产模型不做灰度发布"],
+  "error_cases": [{"error": "生产模型需要回滚", "solution": "使用模型注册中心的版本管理快速回滚"}, {"error": "模型效果下降但不知道原因", "solution": "检查模型注册中心的版本变更记录"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["model-serving", "experiment-tracking"], "next_skills": ["ab-testing", "canary-deployment"], "related_skills": ["model-versioning", "model-serving"], "scenarios": ["MLOps", "模型管理", "生产部署"]},
+  "related_terms": ["model-versioning", "model-serving", "experiment-tracking"],
+  "tags": ["MLOps", "工程化", "管理"],
+  "source": "MLOps实践"
+}

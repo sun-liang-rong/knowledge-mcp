@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_automatic-prompt-engineering",
+  "term": "Automatic Prompt Engineering (APE)",
+  "translation": "自动提示工程",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "使用LLM自动搜索、生成和优化提示词的技术，通过候选提示生成、评估和选择的迭代过程找到最优提示。",
+  "actual_meaning": "APE在实际开发中用于大规模提示优化，通过自动化替代人工试错，特别是在需要处理大量任务变体时。",
+  "when_used": "当需要系统性优化提示词效果、减少人工试错成本或处理多样化输入时使用APE。",
+  "example": "// APE流程\n// 1. 生成候选提示\nconst candidatePrompts = await llm.generate(`\n  以下是一些将指令转换为提示词的示例:\n  指令: 将英文翻译为中文\n  提示: 将以下英文文本翻译为中文:\n  \n  指令: {target_instruction}\n  提示:\n`);\n\n// 2. 评估每个候选提示\nconst scores = candidatePrompts.map(prompt => {\n  const results = testCases.map(tc => {\n    const output = llm.generate(prompt + tc.input);\n    return evaluate(output, tc.expected);\n  });\n  return { prompt, score: average(results) };\n});\n\n// 3. 选择最优提示\nconst bestPrompt = scores.sort((a, b) => b.score - a.score)[0];",
+  "best_practices": ["准备多样化的测试用例", "使用多个评估指标", "迭代优化而非一次生成", "结合人类反馈验证结果"],
+  "common_mistakes": ["测试用例不够多样化", "评估指标过于单一", "忽略边界情况的测试"],
+  "error_cases": [{"error": "生成的提示在测试集上过拟合", "solution": "增加测试用例多样性和交叉验证"}, {"error": "评估结果不稳定", "solution": "增加测试用例数量，使用统计显著性检验"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-engineering_prompt-optimization", "prompt-engineering_few-shot"], "next_skills": ["prompt-engineering_prompt-distillation"], "related_skills": ["prompt-engineering_prompt-calibration"], "scenarios": ["大规模提示优化", "A/B测试自动化", "提示模板生成"]},
+  "related_terms": ["prompt-optimization", "prompt-ensemble", "prompt-calibration"],
+  "tags": ["automation", "optimization", "ape"],
+  "source": "Large Language Models are Human-Level Prompt Engineers"
+}

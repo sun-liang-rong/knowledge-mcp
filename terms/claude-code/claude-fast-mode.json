@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-fast-mode",
+  "term": "Claude Code Fast Mode",
+  "translation": "Claude Code快速模式",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "使用较小、较快的模型（如Haiku）处理任务的模式，优先响应速度和成本效率",
+  "actual_meaning": "在需要快速反馈的场景（如简单问答、代码格式化、文件查找）使用轻量模型。响应更快、成本更低，但推理能力不如大模型",
+  "when_used": "简单查询、文件操作、快速原型、批量处理简单任务",
+  "example": "// 使用Haiku处理简单任务\n/model haiku\n\n// 适合的场景:\n// - 查找文件中的某个函数\n// - 简单的代码格式化\n// - 快速回答API用法问题",
+  "best_practices": ["简单任务用快速模式", "复杂任务切回标准模式", "批量简单操作时使用"],
+  "common_mistakes": ["复杂推理任务也用快速模式导致质量不佳", "忘记切回标准模式"],
+  "error_cases": [{"error": "快速模式输出质量不满足需求", "solution": "切换到Sonnet或Opus模型处理复杂任务"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["claude-model-switch"], "next_skills": [], "related_skills": ["claude-slow-mode", "claude-cost-estimate"], "scenarios": ["快速查询", "成本优化"]},
+  "related_terms": ["claude-slow-mode", "claude-model-switch"],
+  "tags": ["mode", "fast", "speed", "haiku"],
+  "source": "Claude Code文档"
+}

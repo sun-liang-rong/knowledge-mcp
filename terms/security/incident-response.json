@@ -1,0 +1,19 @@
+{
+  "id": "security_incident_response",
+  "term": "Incident Response",
+  "translation": "安全事件响应",
+  "layer": "架构层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "安全事件响应是组织在检测到安全事件后采取的系统化流程，包括识别、遏制、根除、恢复和事后总结五个阶段。",
+  "actual_meaning": "事件响应能力是组织安全成熟度的关键指标，良好的 IR 流程可以最大限度减少安全事件的影响和恢复时间。",
+  "when_used": "安全事件发生时、定期演练、建立应急响应流程、安全事件复盘。",
+  "example": "# 事件响应流程\n1. 识别：确认安全事件的性质和范围\n2. 遏制：隔离受影响系统防止扩散\n3. 根除：移除威胁因素\n4. 恢复：恢复正常运营\n5. 总结：记录教训改进流程",
+  "best_practices": ["制定并定期更新 IR 计划", "定期进行桌面演练和实战演练", "建立事件分级和升级机制"],
+  "common_mistakes": ["没有预先制定 IR 计划", "遏制不及时导致事件扩大", "未保留足够证据进行事后分析"],
+  "error_cases": [{"error": "事件响应混乱导致损失扩大", "solution": "预先建立 IR Playbook，明确角色职责和沟通渠道"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["digital-forensics"], "next_skills": ["blue-team-ops", "security-orchestration"], "related_skills": ["digital-forensics", "siem-integration"], "scenarios": ["安全事件处理", "应急响应", "事件复盘"]},
+  "related_terms": ["digital-forensics", "siem-integration", "soar-integration"],
+  "tags": ["security", "incident-response", "operations"],
+  "source": "https://www.nist.gov/cyberframework"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "js_array_flat",
+  "term": "Array.prototype.flat",
+  "translation": "数组扁平化",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "ES2019 引入的数组方法，将嵌套数组按指定深度展平为一维数组。",
+  "actual_meaning": "flat(depth) 方法创建一个新数组，将所有子数组元素递归连接到指定深度。默认深度为 1，使用 Infinity 展平所有层级。不修改原数组。空位会被跳过。",
+  "when_used": "1. 展平嵌套数组\n2. 处理多维数据\n3. API 响应数据整理\n4. 树形结构转扁平列表",
+  "example": "```javascript\nconst nested = [1, [2, 3], [4, [5, 6]]];\n\n// 默认深度 1\nconsole.log(nested.flat());     // [1, 2, 3, 4, [5, 6]]\n\n// 指定深度\nconsole.log(nested.flat(2));     // [1, 2, 3, 4, 5, 6]\nconsole.log(nested.flat(Infinity)); // [1, 2, 3, 4, 5, 6]\n\n// 实际应用\nconst results = [\n  [1, 2],\n  [3, 4],\n  [5, 6]\n];\nconst all = results.flat(); // [1, 2, 3, 4, 5, 6]\n\n// API 响应整理\nconst pages = [\n  [{ id: 1 }, { id: 2 }],\n  [{ id: 3 }, { id: 4 }],\n  [{ id: 5 }]\n];\nconst allItems = pages.flat();\n\n// 处理空位\nconst sparse = [1, , 3, [4, , 6]];\nconsole.log(sparse.flat()); // [1, 3, 4, 6]（空位被跳过）\n\n// 替代方案（ES6）\nconst flat6 = [].concat(...nested); // 仅一层\n\n// 递归扁平化\nfunction deepFlat(arr) {\n  return arr.reduce((acc, val) =>\n    Array.isArray(val) ? acc.concat(deepFlat(val)) : acc.concat(val), []);\n}\n```",
+  "best_practices": ["使用 flat(Infinity) 展平所有层级", "flat() 不修改原数组", "空位会被自动跳过", "结合 flatMap 使用更高效"],
+  "common_mistakes": ["忘记 flat() 默认只展平一层", "误以为 flat() 会修改原数组", "对非数组元素使用 flat()", "忽略空位的处理"],
+  "error_cases": [{"error": "arr.flat is not a function", "solution": "需要 polyfill 或使用 [].concat(...arr) 替代"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["arrays"], "next_skills": ["array-flatmap"], "related_skills": ["array-at", "array-flatmap"], "scenarios": ["数据整理", "API 处理", "嵌套数组"]},
+  "related_terms": ["array-flatmap", "arrays", "array-at"],
+  "tags": ["javascript", "ES2019", "数组", "扁平化"],
+  "source": "开发者知识图谱"
+}

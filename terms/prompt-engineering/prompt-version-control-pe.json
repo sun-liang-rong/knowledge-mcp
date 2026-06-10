@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_version_control",
+  "term": "Prompt Version Control",
+  "translation": "提示版本控制",
+  "layer": "架构层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "对提示模板进行版本管理，跟踪变更历史，支持协作和回滚",
+  "actual_meaning": "在实际开发中，像管理代码一样管理提示，使用版本号、变更日志、分支和合并等机制",
+  "when_used": "当团队协作开发提示，或需要管理多个版本和环境时",
+  "example": "```python\nclass PromptVersionControl:\n    def __init__(self):\n        self.versions = {}  # prompt_name -> [versions]\n    \n    def commit(self, prompt_name, prompt_content, message, author):\n        version = {\n            'id': generate_version_id(),\n            'content': prompt_content,\n            'message': message,\n            'author': author,\n            'timestamp': datetime.now(),\n            'parent': self.get_latest_version(prompt_name)\n        }\n        if prompt_name not in self.versions:\n            self.versions[prompt_name] = []\n        self.versions[prompt_name].append(version)\n        return version['id']\n    \n    def diff(self, version_a, version_b):\n        return compute_diff(\n            self.get_content(version_a),\n            self.get_content(version_b)\n        )\n    \n    def tag(self, version_id, tag_name):\n        self.tags[tag_name] = version_id\n```",
+  "best_practices": ["使用语义化版本号", "记录详细的变更日志", "支持分支和合并", "集成到CI/CD流程"],
+  "common_mistakes": ["版本信息不完整", "未记录变更原因", "多人协作时冲突未解决"],
+  "error_cases": [{"error": "多人同时修改同一提示导致冲突", "solution": "实现锁定机制或自动合并策略"}],
+  "skill_tree": {"level": "senior", "prerequisites": [], "next_skills": ["prompt-ci-cd-pe"], "related_skills": ["prompt-diff-pe", "prompt-merge-pe"], "scenarios": ["团队协作", "多环境管理", "变更追踪"]},
+  "related_terms": ["prompt-versioning", "prompt-version-control", "prompt-diff-pe"],
+  "tags": ["version-control", "collaboration", "management", "traceability"],
+  "source": "PromptOps Version Control"
+}

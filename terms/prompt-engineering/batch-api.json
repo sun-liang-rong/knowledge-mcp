@@ -1,0 +1,32 @@
+{
+  "id": "prompt-engineering_batch-api",
+  "term": "Batch API",
+  "translation": "批量API",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "sub_category": "API使用",
+  "difficulty": "intermediate",
+  "definition": "将多个请求打包成一个批次提交，由 API 提供商异步处理并返回结果的接口模式。",
+  "actual_meaning": "Batch API 是处理大量 LLM 请求的经济方案。Anthropic 和 OpenAI 都提供 Batch API，支持将成百上千个请求一次性提交，通常享受 50% 的价格折扣。适合不需要实时响应的场景，如数据标注、批量分析等。处理时间通常在24小时内完成。",
+  "when_used": "1. 批量处理大量文本分类、情感分析任务\n2. 为训练数据集生成标注\n3. 非实时的数据处理和分析 pipeline",
+  "example": "```python\nimport anthropic\nimport json\n\nclient = anthropic.Anthropic()\n\n# 创建批量请求\nrequests = []\nfor i, text in enumerate(texts):\n    requests.append({\n        \"custom_id\": f\"task-{i}\",\n        \"params\": {\n            \"model\": \"claude-sonnet-4-20250514\",\n            \"max_tokens\": 100,\n            \"messages\": [{\"role\": \"user\", \"content\": f\"分类：{text}\"}]\n        }\n    })\n\n# 提交批量任务\nbatch = client.batches.create(requests=requests)\nprint(f\"Batch ID: {batch.id}\")\n```",
+  "common_misunderstanding": "1. 认为 Batch API 就是并发请求——Batch API 是异步离线处理，不是并发调用\n2. 认为 Batch API 结果会立即返回——需要等待处理完成，通常数小时",
+  "error_cases": [
+    {
+      "error": "批次大小超限",
+      "description": "单次提交的请求数量超过 API 限制",
+      "solution": "查阅 API 文档了解批次大小限制，必要时拆分为多个批次"
+    },
+    {
+      "error": "部分请求失败",
+      "description": "批次中个别请求因内容问题被拒绝",
+      "solution": "检查结果中标记为失败的请求，分析原因后重新提交"
+    }
+  ],
+  "related_terms": ["rate-limit", "cost-optimization", "streaming"],
+  "tags": ["prompt-engineering", "API使用", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

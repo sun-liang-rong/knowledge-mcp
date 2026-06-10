@@ -1,0 +1,19 @@
+{
+  "id": "testing_k6_test",
+  "term": "k6",
+  "translation": "k6性能测试工具",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "Grafana Labs开发的现代性能测试工具，使用JavaScript编写测试脚本，支持高并发负载测试和性能基准测试。",
+  "actual_meaning": "k6使用Go语言开发，性能远超JMeter等基于JVM的工具。使用JavaScript ES2015+编写测试脚本。支持HTTP、WebSocket、gRPC等协议。提供CLI和Cloud两种运行模式。通过Thresholds定义性能基线。与Grafana集成进行结果可视化。",
+  "when_used": "1. API性能测试\n2. 负载测试和压力测试\n3. 性能基准测试\n4. CI/CD中的性能门禁",
+  "example": "```javascript\nimport http from 'k6/http';\nimport { check, sleep } from 'k6';\nimport { Rate, Trend } from 'k6/metrics';\n\nconst errorRate = new Rate('errors');\nconst latency = new Trend('latency');\n\nexport const options = {\n  stages: [\n    { duration: '30s', target: 20 }, // 升到20用户\n    { duration: '1m', target: 20 },  // 保持20用户\n    { duration: '30s', target: 0 },  // 降到0\n  ],\n  thresholds: {\n    http_req_duration: ['p(95)<500'], // 95%请求<500ms\n    errors: ['rate<0.1'],             // 错误率<10%\n  },\n};\n\nexport default function () {\n  const res = http.get('https://api.example.com/users');\n\n  check(res, {\n    'status is 200': (r) => r.status === 200,\n    'response time < 500ms': (r) => r.timings.duration < 500,\n  });\n\n  errorRate.add(res.status !== 200);\n  latency.add(res.timings.duration);\n\n  sleep(1);\n}\n```",
+  "best_practices": ["使用Thresholds定义性能基线", "使用Scenarios模拟真实用户行为", "将k6集成到CI/CD作为性能门禁"],
+  "common_mistakes": ["未设置sleep导致请求过于密集", "Thresholds设置不合理导致误报", "本地运行时并发数过高导致本机成为瓶颈"],
+  "error_cases": [{"error": "Threshold failed", "solution": "优化API性能或调整Thresholds配置"}, {"error": "VU limit exceeded", "solution": "使用k6 Cloud进行大规模分布式测试"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["performance-testing"], "next_skills": ["artillery-test"], "related_skills": ["jmeter-test"], "scenarios": ["API性能测试", "负载测试"]},
+  "related_terms": ["devops_performance_testing"],
+  "tags": ["testing", "k6", "性能测试", "负载测试", "Grafana"],
+  "source": "开发者知识图谱"
+}

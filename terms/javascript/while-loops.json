@@ -1,0 +1,19 @@
+{
+  "id": "javascript_while_loops",
+  "term": "while Loop",
+  "translation": "while 循环",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "while 语句在条件表达式为 true 时重复执行代码块，先判断条件再执行循环体。",
+  "actual_meaning": "最基本的循环结构之一，适合不确定循环次数的场景。常用于消费队列、轮询等待、递归替代等。",
+  "when_used": "循环次数不确定、需要条件驱动的重复操作、消费数据队列、轮询状态等场景。",
+  "example": "// 基本用法\nlet i = 0;\nwhile (i < 5) {\n  console.log(i);\n  i++;\n}\n\n// 消费队列\nconst queue = [1, 2, 3, 4, 5];\nwhile (queue.length > 0) {\n  const item = queue.shift();\n  console.log(item);\n}\n\n// 轮询\nasync function poll(fn, interval, maxAttempts) {\n  let attempts = 0;\n  while (attempts < maxAttempts) {\n    const result = await fn();\n    if (result) return result;\n    await new Promise(r => setTimeout(r, interval));\n    attempts++;\n  }\n  throw new Error('Polling timeout');\n}",
+  "best_practices": ["确保循环条件最终会变为 false，避免无限循环", "在循环体中更新条件变量", "复杂条件提取为有意义的变量", "异步轮询配合 await 和延时"],
+  "common_mistakes": ["忘记更新条件变量导致无限循环", "while(true) 没有 break 条件", "在异步循环中忘记 await 导致并发问题"],
+  "error_cases": [{"error": "Maximum call stack size exceeded 或页面冻结", "solution": "检查循环条件是否能终止，添加 break 安全阀"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["javascript_do_while", "javascript_for_of"], "related_skills": ["javascript_loops"], "scenarios": ["队列消费", "轮询状态", "条件循环"]},
+  "related_terms": ["do-while", "for-loop", "break", "continue"],
+  "tags": ["loop", "control-flow", "basic"],
+  "source": "ECMAScript Specification"
+}

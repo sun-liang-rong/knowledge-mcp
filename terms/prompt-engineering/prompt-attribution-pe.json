@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_attribution",
+  "term": "Prompt Attribution",
+  "translation": "提示归因",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "设计提示使模型的每个输出声明都能准确归因到特定的输入信息或来源",
+  "actual_meaning": "在实际开发中，不仅要求引用来源，还要验证归因的正确性，确保模型不会错误地将信息归因到不相关的来源",
+  "when_used": "当需要高可信度的归因系统，如法律文档分析、学术研究辅助时",
+  "example": "```python\ndef attribution_prompt(question, sources):\n    return f\"\"\"回答以下问题，为每个声明提供归因。\n\n来源材料:\n{format_sources(sources)}\n\n问题: {question}\n\n归因要求:\n1. 将每个事实声明归因到具体的来源段落\n2. 标注归因置信度(高/中/低)\n3. 区分直接引用和推断\n4. 无法归因的声明标记为[未归因]\n\n格式:\n声明: [内容]\n归因: [来源编号:段落]\n置信度: [高/中/低]\n类型: [直接引用/推断]\n\"\"\"\n```",
+  "best_practices": ["要求细粒度归因", "区分直接引用和推断", "评估归因准确性", "标记无法归因的声明"],
+  "common_mistakes": ["归因粒度太粗", "未区分引用和推断", "归因准确性未验证"],
+  "error_cases": [{"error": "声明被错误归因到不相关来源", "solution": "后处理验证归因准确性，使用蕴含模型交叉检查"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-citation-pe"], "next_skills": [], "related_skills": ["source-attribution", "prompt-verifiability-pe"], "scenarios": ["法律分析", "学术研究", "合规审计"]},
+  "related_terms": ["prompt-attribution", "source-attribution", "prompt-citation-pe"],
+  "tags": ["attribution", "traceability", "verification", "compliance"],
+  "source": "Attribution Research"
+}

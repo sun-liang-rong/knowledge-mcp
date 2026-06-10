@@ -1,0 +1,38 @@
+{
+  "id": "git_rebase",
+  "term": "Rebase",
+  "translation": "变基",
+  "category": "git",
+  "sub_category": "高级操作",
+  "difficulty": "advanced",
+  "definition": "将一系列提交移动到新的基础提交上，重新应用提交历史。",
+  "实际含义": "变基是Git中用于整理提交历史的强大工具。它可以将分支的起点移动到另一个位置，创建线性的提交历史。变基与合并（merge）的主要区别在于：合并保留完整的历史，变基创建线性的历史。变基需要谨慎使用，特别是已经推送到远程的提交。",
+  "when_used": "1. 整理提交历史时\n2. 保持线性历史时\n3. 同步主分支变更时\n4. 准备合并前整理分支时\n5. 清理本地提交时",
+  "example": "```bash\n# 1. 基础变基\n# 当前在feature分支\ngit checkout feature\n\n# 将feature分支变基到main分支上\ngit rebase main\n\n# 等同于\ngit checkout feature\ngit merge main\n# 但历史更干净\n\n# 2. 交互式变基\ngit rebase -i HEAD~3\n\n# 打开编辑器，可以看到最近3个提交\n# pick abc1234 First commit\n# pick def5678 Second commit\n# pick ghi9012 Third commit\n\n# 可以执行的操作：\n# p, pick = 保留提交\n# r, reword = 修改提交信息\n# e, edit = 暂停提交，允许修改\n# s, squash = 合并到上一个提交\n# f, fixup = 合并到上一个提交，丢弃提交信息\n# d, drop = 删除提交\n\n# 3. 变基示例场景\n# 场景：整理多个小提交\ngit rebase -i HEAD~5\n\n# 编辑器内容：\n# pick abc1234 Fix typo\n# pick def5678 Add feature A\n# pick ghi9012 Fix feature A bug\n# pick jkl3456 Add feature B\n# pick mno7890 Fix feature B bug\n\n# 修改为：\n# pick abc1234 Fix typo\n# squash def5678 Add feature A\n# squash ghi9012 Fix feature A bug\n# pick jkl3456 Add feature B\n# squash mno7890 Fix feature B bug\n\n# 结果：3个提交\n# Fix typo\n# Add feature A (合并了3个提交)\n# Add feature B (合并了2个提交)\n\n# 4. 变基到特定分支\ngit rebase main feature\n# 等同于\ngit checkout feature\ngit rebase main\n\n# 5. 中断变基\ngit rebase --abort\n\n# 6. 继续变基（解决冲突后）\ngit add .\ngit rebase --continue\n\n# 7. 跳过当前提交\ngit rebase --skip\n\n# 8. 变基远程分支\ngit fetch origin\ngit rebase origin/main\n\n# 9. 自动变基\ngit pull --rebase origin main\n# 等同于\ngit fetch origin\ngit rebase origin/main\n\n# 10. 设置默认变基策略\ngit config --global pull.rebase true\n\n# 11. 变基标签\ngit rebase --onto new-base old-base feature\n\n# 12. 变基特定范围\ngit rebase -i abc1234..def5678\n\n# 13. 保留合并提交的变基\ngit rebase --preserve-merges main\n\n# 14. 自动合并的变基\ngit rebase --autosquash main\n\n# 15. 变基脚本示例\n#!/bin/bash\n\n# 同步主分支并变基\necho \"Fetching latest changes...\"\ngit fetch origin\n\necho \"Rebasing feature branch onto main...\"\ngit rebase origin/main\n\nif [ $? -ne 0 ]; then\n    echo \"Rebase conflict detected. Please resolve conflicts and run:\"\n    echo \"git rebase --continue\"\n    exit 1\nfi\n\necho \"Rebase completed successfully!\"\ngit log --oneline -5\n```\n\n```bash\n# 16. 变基工作流程\n# 功能分支工作流程\n# 1. 创建功能分支\ngit checkout -b feature/new-feature main\n\n# 2. 开发并提交\ngit add .\ngit commit -m \"Add new feature\"\n\n# 3. 定期同步主分支\ngit fetch origin\ngit rebase origin/main\n\n# 4. 整理提交历史\ngit rebase -i HEAD~3\n\n# 5. 推送到远程\ngit push origin feature/new-feature\n\n# 6. 如果远程分支已存在，需要强制推送\ngit push --force-with-lease origin feature/new-feature\n\n# 17. 变基与合并的选择\n# 使用变基：\n# - 想要线性历史\n# - 本地分支整理提交\n# - 同步主分支变更\n\n# 使用合并：\n# - 保留完整历史\n# - 共享的分支\n# - 需要看到分支点\n\n# 18. 变基最佳实践\n# 1. 不要变基已推送的提交\n# 2. 使用--force-with-lease代替--force\n# 3. 变基前先备份分支\ngit branch backup-feature\n\n# 4. 使用交互式变基整理提交\n# 5. 变基后运行测试\n```",
+  "common_misunderstanding": "1. 变基会修改历史：变基确实会修改提交哈希\n2. 变基总是安全的：已推送的变基可能导致问题\n3. 变基和合并一样：它们有不同的使用场景\n4. 忽略冲突解决：变基冲突需要手动解决\n5. 不备份就变基：变基前应该备份分支",
+  "error_cases": [
+    {
+      "error": "变基冲突",
+      "description": "变基过程中遇到冲突",
+      "solution": "解决冲突后执行git rebase --continue"
+    },
+    {
+      "error": "丢失提交",
+      "description": "变基后某些提交丢失",
+      "solution": "使用git reflog找回提交，或从备份分支恢复"
+    },
+    {
+      "error": "推送失败",
+      "description": "变基后推送到远程失败",
+      "solution": "使用--force-with-lease强制推送"
+    }
+  ],
+  "related_terms": ["merge", "cherry_pick", "squash", "force_push", "reflog", "interactive_rebase"],
+  "upstream_concepts": ["Git基础", "分支策略", "提交历史"],
+  "downstream_concepts": ["代码审查", "PR工作流", "发布管理"],
+  "tags": ["Git", "变基", "高级操作", "版本控制"],
+  "source": "Git官方文档, Pro Git书籍, Atlassian Git教程",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

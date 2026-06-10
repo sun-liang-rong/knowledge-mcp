@@ -1,0 +1,19 @@
+{
+  "id": "system-design_cache-aside-sd",
+  "term": "Cache-Aside Pattern",
+  "translation": "旁路缓存模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "应用同时维护缓存和数据库，读时先查缓存，缓存未命中再查数据库并填充缓存",
+  "actual_meaning": "最常用的缓存策略，应用层控制缓存逻辑，灵活但需要处理一致性问题",
+  "when_used": "通用缓存场景、读多写少的应用",
+  "example": "// Cache-Aside读写\nasync function getUser(id) {\n  let user = await redis.get(`user:${id}`);\n  if (!user) {\n    user = await db.findUser(id);\n    await redis.setex(`user:${id}`, 3600, JSON.stringify(user));\n  }\n  return JSON.parse(user);\n}\nasync function updateUser(id, data) {\n  await db.updateUser(id, data);\n  await redis.del(`user:${id}`); // 失效缓存\n}",
+  "best_practices": ["写时删除缓存而非更新", "设置合理TTL", "缓存null值防穿透"],
+  "common_mistakes": ["先删缓存再更新数据库导致不一致"],
+  "error_cases": [{"error": "高并发下缓存与数据库数据不一致", "solution": "采用先更新数据库再删缓存的策略"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["Redis", "SQL"], "next_skills": ["cache-invalidation", "write-behind-sd"], "related_skills": ["read-replica-sd"], "scenarios": ["Web应用", "API服务"]},
+  "related_terms": ["cache-invalidation", "write-behind-sd", "read-replica-sd"],
+  "tags": ["缓存", "模式"],
+  "source": "系统设计"
+}

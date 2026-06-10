@@ -1,0 +1,19 @@
+{
+  "id": "devops_argocd-sync",
+  "term": "ArgoCD Sync",
+  "translation": "ArgoCD 同步",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "ArgoCD Sync 是将 Git 仓库中的期望状态应用到目标集群的过程，支持手动同步、自动同步和同步窗口等策略。",
+  "actual_meaning": "同步是 ArgoCD 的核心操作，比较 Git 中的期望状态与集群中的实际状态，执行必要的 kubectl apply 操作使其一致。",
+  "when_used": "每次 Git 仓库中的清单变更时触发，或手动触发同步操作时。",
+  "example": "spec:\n  syncPolicy:\n    automated:\n      prune: true\n      selfHeal: true\n      allowEmpty: false\n    syncOptions:\n      - CreateNamespace=true\n      - PrunePropagationPolicy=foreground\n    retry:\n      limit: 5\n      backoff:\n        duration: 5s\n        factor: 2\n        maxDuration: 3m",
+  "best_practices": ["生产环境谨慎启用 automated sync", "始终启用 selfHeal 防止手动修改漂移", "使用 syncOptions 控制同步行为", "配置 retry 策略应对临时故障"],
+  "common_mistakes": ["未启用 prune 导致删除的资源残留在集群", "自动同步时未设置 selfHeal 导致配置漂移", "同步失败未配置重试策略"],
+  "error_cases": [{"error": "Sync failed: one or more synchronization tasks are invalid", "solution": "检查清单文件语法是否正确，资源是否存在冲突"}, {"error": "Failed sync attempt: ... exceeded backoff limit", "solution": "检查同步失败的具体原因，增加 retry limit 或调整 backoff"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["argocd-app"], "next_skills": ["argocd-rollback"], "related_skills": ["gitops", "progressive-delivery"], "scenarios": ["自动部署", "配置漂移修复", "同步窗口管理"]},
+  "related_terms": ["argocd-app", "argocd-rollback"],
+  "tags": ["gitops", "sync", "deployment", "argocd"],
+  "source": "ArgoCD Official Documentation"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-config-env",
+  "term": "MCP Environment Config",
+  "translation": "MCP环境变量配置",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "beginner",
+  "definition": "通过环境变量配置MCP服务器的方式，支持敏感信息的安全注入和不同环境的配置切换。",
+  "actual_meaning": "MCP Environment Config在实际开发中用于管理API密钥、服务器地址等敏感配置，避免硬编码。",
+  "when_used": "当需要安全管理敏感配置、支持多环境部署或容器化部署时使用环境变量配置。",
+  "example": "// MCP环境变量配置\n// .env文件\nMCP_SERVER_PORT=3000\nMCP_SERVER_HOST=localhost\nMCP_API_KEY=sk-abc123\nMCP_LOG_LEVEL=info\nMCP_MAX_CONNECTIONS=100\n\n// 服务端读取\nconst config = {\n  port: parseInt(process.env.MCP_SERVER_PORT || '3000'),\n  host: process.env.MCP_SERVER_HOST || 'localhost',\n  apiKey: process.env.MCP_API_KEY,\n  logLevel: process.env.MCP_LOG_LEVEL || 'info',\n  maxConnections: parseInt(process.env.MCP_MAX_CONNECTIONS || '100')\n};\n\n// 配置文件中使用环境变量\n// claude_desktop_config.json\n{\n  \"mcpServers\": {\n    \"my-server\": {\n      \"command\": \"node\",\n      \"args\": [\"server.js\"],\n      \"env\": {\n        \"API_KEY\": \"${MY_API_KEY}\",\n        \"DEBUG\": \"mcp:*\"\n      }\n    }\n  }\n}\n\n// Docker环境\ndocker run -e MCP_API_KEY=xxx -e MCP_SERVER_PORT=3000 mcp-server",
+  "best_practices": ["使用.env文件管理本地配置", "敏感信息不提交到版本控制", "提供默认值", "验证必要的环境变量"],
+  "common_mistakes": [".env文件提交到git", "不验证环境变量", "环境变量名不规范"],
+  "error_cases": [{"error": "环境变量未设置", "solution": "提供默认值或在启动时验证"}, {"error": ".env文件泄露", "solution": "添加.gitignore，轮换泄露的密钥"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["mcp_mcp-config-file"], "next_skills": ["mcp_mcp-config-dynamic"], "related_skills": ["mcp_mcp-security"], "scenarios": ["安全配置", "多环境部署", "容器化"]},
+  "related_terms": ["mcp-config-file", "mcp-security"],
+  "tags": ["config", "environment", "security"],
+  "source": "MCP配置最佳实践"
+}

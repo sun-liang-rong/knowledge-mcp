@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-resource-subscription",
+  "term": "MCP Resource Subscription",
+  "translation": "MCP资源订阅",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中客户端订阅资源变更通知的机制，当资源内容发生变化时服务端主动通知客户端。",
+  "actual_meaning": "MCP Resource Subscription在实际开发中用于实时监听资源变化，如文件修改、数据更新、状态变更等场景。",
+  "when_used": "当客户端需要实时感知资源变化、减少轮询开销或实现响应式UI时使用资源订阅。",
+  "example": "// 服务端实现订阅\nserver.setRequestHandler(SubscribeRequestSchema, async (request) => {\n  const { uri } = request.params;\n  \n  // 注册变更监听\n  watchResource(uri, (change) => {\n    server.notification({\n      method: 'notifications/resources/updated',\n      params: { uri: change.uri }\n    });\n  });\n  \n  return {};\n});\n\n// 取消订阅\nserver.setRequestHandler(UnsubscribeRequestSchema, async (request) => {\n  unwatchResource(request.params.uri);\n  return {};\n});\n\n// 客户端订阅\nawait client.subscribeResource({ uri: 'file:///config.json' });\n\nclient.setNotificationHandler(\n  ResourceUpdatedNotificationSchema,\n  async (notification) => {\n    console.log('Resource updated:', notification.params.uri);\n    const content = await client.readResource({\n      uri: notification.params.uri\n    });\n    updateUI(content);\n  }\n);",
+  "best_practices": ["实现高效的变更检测", "支持批量通知减少开销", "处理连接断开后的重新订阅", "限制同时订阅数"],
+  "common_mistakes": ["不处理订阅清理导致资源泄漏", "通知频率过高导致客户端过载", "不支持重新订阅"],
+  "error_cases": [{"error": "订阅泄漏导致内存增长", "solution": "实现订阅超时和自动清理"}, {"error": "通知丢失", "solution": "实现确认机制和重试"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-resource-template"], "next_skills": ["mcp_mcp-resource-update"], "related_skills": ["mcp_mcp-resource"], "scenarios": ["实时数据更新", "文件监控", "状态同步"]},
+  "related_terms": ["mcp-resource", "mcp-resource-template", "mcp-resource-update"],
+  "tags": ["resource", "subscription", "real-time"],
+  "source": "MCP规范 - Subscriptions"
+}

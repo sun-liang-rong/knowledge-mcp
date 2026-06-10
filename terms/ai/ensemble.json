@@ -1,0 +1,21 @@
+{
+  "id": "ensemble",
+  "term": "Ensemble Methods",
+  "translation": "集成方法",
+  "layer": "框架层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "advanced",
+  "definition": "集成方法通过组合多个基学习器来构建一个更强的预测模型，主要有Bagging（降低方差）、Boosting（降低偏差）和Stacking三种策略。",
+  "actual_meaning": "在实际开发中，集成方法是提升模型性能的重要手段。Bagging（如随机森林）通过并行训练多个模型并投票/平均来降低方差；Boosting（如XGBoost、LightGBM）通过串行训练、每轮关注前一轮的错误来降低偏差；Stacking使用一个元模型来组合多个不同模型的预测。XGBoost和LightGBM在结构化数据竞赛和实际业务中表现优异。",
+  "when_used": "1. 需要更高预测精度时，组合多个模型的优势\n2. 单个模型方差大时，使用Bagging降低方差\n3. 单个模型偏差大时，使用Boosting降低偏差\n4. 数据竞赛和业务建模中，集成方法通常是最佳选择",
+  "example": "```python\nfrom sklearn.ensemble import (\n    RandomForestClassifier, GradientBoostingClassifier,\n    VotingClassifier, StackingClassifier\n)\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.svm import SVC\n\n# Bagging: 随机森林\nrf = RandomForestClassifier(n_estimators=100, random_state=42)\n\n# Boosting: 梯度提升\ngb = GradientBoostingClassifier(n_estimators=100, random_state=42)\n\n# Voting: 投票集成\nvoting = VotingClassifier(\n    estimators=[('rf', rf), ('gb', gb), ('lr', LogisticRegression())],\n    voting='soft'\n)\n\n# Stacking: 堆叠集成\nstacking = StackingClassifier(\n    estimators=[('rf', rf), ('gb', gb)],\n    final_estimator=LogisticRegression()\n)\n\nfor name, model in [('RF', rf), ('GB', gb), ('Voting', voting), ('Stacking', stacking)]:\n    scores = cross_val_score(model, X, y, cv=5, scoring='accuracy')\n    print(f\"{name}: {scores.mean():.4f} +/- {scores.std():.4f}\")\n```",
+  "common_misunderstanding": "1. 认为集成总是比单模型好，实际上如果基模型太差或高度相关，集成效果可能有限\n2. 混淆Bagging和Boosting的区别，Bagging并行训练降方差，Boosting串行训练降偏差",
+  "error_cases": [{"error": "基模型过于相似", "description": "集成的模型高度相关，多样性不足导致集成效果差", "solution": "使用不同算法、不同特征子集或不同数据采样来增加多样性"}, {"error": "Boosting过拟合", "description": "Boosting轮数过多导致过拟合", "solution": "使用早停法、减小学习率、限制树深度"}],
+  "related_terms": ["random_forest", "bias_variance", "bagging", "boosting", "xgboost"],
+  "tags": ["ai", "人工智能", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

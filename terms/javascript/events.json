@@ -1,0 +1,25 @@
+{
+  "id": "js_events",
+  "term": "Events",
+  "translation": "事件",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "用户或浏览器触发的动作。",
+  "实际含义": "事件是JavaScript交互的核心。用户点击、键盘输入、页面加载等都会触发事件。事件冒泡、捕获、委托是重要的事件处理机制。",
+  "when_used": "1. 用户交互\n2. 表单处理\n3. 键盘快捷键\n4. 页面加载\n5. 滚动处理",
+  "example": "```javascript\n// 1. 事件监听\nelement.addEventListener('click', (e) => {\n  console.log(e.target);\n});\n\n// 2. 事件对象\nelement.addEventListener('click', (e) => {\n  e.preventDefault(); // 阻止默认行为\n  e.stopPropagation(); // 阻止冒泡\n  e.target; // 触发元素\n  e.currentTarget; // 绑定元素\n});\n\n// 3. 事件委托\ndocument.getElementById('list').addEventListener('click', (e) => {\n  if (e.target.tagName === 'LI') {\n    console.log(e.target.textContent);\n  }\n});\n\n// 4. 常用事件\n// 鼠标: click, dblclick, mouseenter, mouseleave\n// 键盘: keydown, keyup, keypress\n// 表单: submit, change, input, focus, blur\n// 窗口: load, resize, scroll, unload\n\n// 5. 自定义事件\nconst event = new CustomEvent('myEvent', {\n  detail: { key: 'value' }\n});\nelement.dispatchEvent(event);\n\n// 6. 事件监听选项\nelement.addEventListener('click', handler, {\n  once: true, // 只触发一次\n  passive: true, // 不会阻止默认行为\n  capture: true // 捕获阶段触发\n});\n```",
+  "best_practices": ["使用事件委托", "及时移除事件监听", "使用passive选项"],
+  "common_mistakes": ["内存泄漏", "不理解事件冒泡", "阻止默认行为不当"],
+  "error_cases": [{"error": "事件监听未移除", "solution": "在组件卸载时移除监听"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["javascript", "dom"],
+    "next_skills": ["event_delegation", "performance_optimization"],
+    "related_skills": ["dom", "bom", "async"],
+    "scenarios": ["用户交互", "表单处理", "页面交互"]
+  },
+  "related_terms": ["event_bubbling", "event_capturing", "event_delegation", "prevent_default"],
+  "tags": ["JavaScript", "事件", "交互"],
+  "source": "MDN JavaScript文档, DOM事件规范"
+}

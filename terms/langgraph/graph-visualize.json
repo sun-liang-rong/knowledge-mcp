@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_graph_visualize",
+  "term": "Graph Visualization",
+  "translation": "图可视化",
+  "layer": "术语层",
+  "category": "langgraph",
+  "difficulty": "beginner",
+  "definition": "LangGraph提供的图结构可视化能力，将编译后的图渲染为节点-边的图形表示，帮助开发者理解和调试图的结构。支持Mermaid格式和图片导出。",
+  "实际_mean义": "LangGraph可以将图渲染为Mermaid图表或PNG图片，直观展示节点间的关系和执行流。在开发调试中非常有用，可以快速验证图结构是否正确。LangGraph Studio提供了更强大的可视化开发环境。",
+  "when_used": "理解和调试图结构、向团队展示Agent架构、文档和演示。",
+  "example": "# 获取Mermaid表示\nmermaid_str = app.get_graph().draw_mermaid()\nprint(mermaid_str)\n\n# 导出为PNG图片\npng_data = app.get_graph().draw_mermaid_png()\nwith open('graph.png', 'wb') as f:\n    f.write(png_data)\n\n# 在Jupyter中直接显示\nfrom IPython.display import Image, display\ndisplay(Image(png_data))\n\n# LangGraph Studio（推荐）\n# langgraph dev  # 启动本地Studio\n# 在浏览器中可视化编辑和调试图",
+  "best_practices": ["开发时使用LangGraph Studio进行可视化调试", "复杂图的可视化要标注节点职责", "将图可视化纳入项目文档"],
+  "common_mistakes": ["复杂图的Mermaid渲染效果差", "不使用Studio错过可视化调试能力", "图变更后不更新可视化"],
+  "error_cases": [{"error": "Mermaid渲染失败因为图结构过于复杂", "solution": "使用子图封装复杂部分，或使用LangGraph Studio的交互式可视化"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["graph-compile"], "next_skills": ["graph-testing", "graph-deployment"], "related_skills": ["graph-builder", "graph-compile"], "scenarios": ["图结构理解", "开发调试", "文档演示"]},
+  "related_terms": ["graph-compile", "graph-testing", "graph-builder"],
+  "tags": ["langgraph", "visualization", "debugging", "tooling"],
+  "source": "LangGraph Documentation - Visualization"
+}

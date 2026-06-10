@@ -1,0 +1,19 @@
+{
+  "id": "system-design_crash-fault",
+  "term": "Crash Fault",
+  "translation": "崩溃故障",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "节点停止工作但不会发送错误消息，是最常见的故障模型",
+  "actual_meaning": "Paxos和Raft等共识算法处理的故障类型，比拜占庭故障简单，实际系统中大部分故障属于此类",
+  "when_used": "主从复制、共识算法、故障恢复",
+  "example": "// 崩溃故障检测 - 心跳机制\nfunction monitor(node) {\n  setInterval(async () => {\n    const alive = await heartbeat(node, { timeout: 5000 });\n    if (!alive) {\n      markAsCrashed(node);\n      triggerFailover(node);\n    }\n  }, 10000);\n}",
+  "best_practices": ["使用心跳检测", "设置合理的超时", "准备故障转移方案"],
+  "common_mistakes": ["超时太短导致误判", "不区分慢节点和已崩溃节点"],
+  "error_cases": [{"error": "GC暂停导致心跳超时被误判为崩溃", "solution": "使用合理的超时时间，配合任期机制避免误判"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["分布式基础"], "next_skills": ["byzantine-fault", "consensus-sd"], "related_skills": ["leader-election", "split-brain"], "scenarios": ["集群管理", "主从复制"]},
+  "related_terms": ["byzantine-fault", "leader-election", "split-brain"],
+  "tags": ["故障", "容错"],
+  "source": "分布式系统设计"
+}

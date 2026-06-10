@@ -1,0 +1,32 @@
+{
+  "id": "idempotency",
+  "term": "Idempotency",
+  "translation": "幂等性",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "advanced",
+  "definition": "幂等性是指一个操作执行一次和执行多次的效果完全相同。在分布式系统中，幂等性是保证请求重试、消息重复消费安全性的基础。",
+  "actual_meaning": "在实际开发中，幂等性是分布式系统正确性的基石。HTTP方法天然具有幂等语义：GET、PUT、DELETE是幂等的，POST不是。对于非幂等操作（如创建订单、扣款），需要通过唯一请求ID、去重表、乐观锁等机制实现幂等。支付系统、消息队列消费端、回调接口是最需要保证幂等性的场景。",
+  "when_used": "1. 支付和转账等金融操作，防止重复扣款\n2. 消息队列消费端，防止重复消费导致数据不一致\n3. 分布式系统中的重试机制，确保重试安全\n4. 第三方回调接口，防止重复通知导致重复处理",
+  "example": "```\n幂等实现方案:\n\n方案1: 唯一请求ID\nPOST /api/orders\nIdempotency-Key: uuid-12345\n\n服务端:\nif (redis.exists(key)) {\n    return redis.get(key); // 返回之前的结果\n}\nresult = process();\nredis.set(key, result, TTL=24h);\nreturn result;\n\n方案2: 数据库唯一约束\nCREATE UNIQUE INDEX idx_request ON orders(request_id);\nINSERT时如果request_id重复则报错，捕获后返回已有记录\n\n方案3: 乐观锁版本号\nUPDATE account SET balance=balance-100, version=version+1\nWHERE id=1 AND version=5;\n-- version不匹配则更新失败\n```",
+  "common_misunderstanding": "1. 认为HTTP的PUT天然幂等所以不需要额外处理——PUT的幂等是指资源状态幂等，如果操作有副作用（如发送通知）仍需额外处理\n2. 认为加了去重就万事大吉——去重只是实现手段，幂等的核心是业务语义设计（结果而非过程）",
+  "error_cases": [
+    {
+      "error": "幂等键过期导致重复执行",
+      "description": "请求ID的TTL设置过短，第二次重试时原记录已过期，被当作新请求处理",
+      "solution": "幂等键的TTL应大于最大可能的重试时间窗口，通常设为24小时或更长"
+    },
+    {
+      "error": "并发请求导致幂等检查失效",
+      "description": "两个相同请求同时到达，都检查到不存在，都执行了操作",
+      "solution": "使用数据库唯一约束做最终保障，或用分布式锁保证检查和执行的原子性"
+    }
+  ],
+  "related_terms": ["retry-pattern", "distributed-lock", "message-deduplication", "eventual-consistency"],
+  "tags": ["system-design", "架构", "分布式", "数据一致性", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

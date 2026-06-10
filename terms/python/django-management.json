@@ -1,0 +1,19 @@
+{
+  "id": "python_django-management",
+  "term": "Django Management Command",
+  "translation": "Django 管理命令",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Django Management Command 是自定义的 Django 命令行工具，继承 BaseCommand 类，可以通过 manage.py 调用。",
+  "actual_meaning": "Management Command 用于创建自定义的 CLI 工具，如数据导入、定时任务、系统维护等。",
+  "when_used": "需要创建命令行脚本或定时任务时使用。",
+  "example": "# myapp/management/commands/import_data.py\nfrom django.core.management.base import BaseCommand, CommandError\nfrom myapp.models import Product\nimport csv\n\nclass Command(BaseCommand):\n    help = 'Import products from CSV file'\n\n    def add_arguments(self, parser):\n        parser.add_argument('csv_file', type=str, help='Path to CSV file')\n        parser.add_argument('--batch-size', type=int, default=100)\n\n    def handle(self, *args, **options):\n        csv_file = options['csv_file']\n        batch_size = options['batch_size']\n\n        try:\n            with open(csv_file, 'r') as f:\n                reader = csv.DictReader(f)\n                batch = []\n                for row in reader:\n                    batch.append(Product(**row))\n                    if len(batch) >= batch_size:\n                        Product.objects.bulk_create(batch)\n                        batch = []\n                if batch:\n                    Product.objects.bulk_create(batch)\n            self.stdout.write(self.style.SUCCESS('Import completed!'))\n        except FileNotFoundError:\n            raise CommandError(f'File not found: {csv_file}')",
+  "best_practices": ["使用 add_arguments 定义命令行参数", "使用 self.stdout 输出结果", "使用 CommandError 抛出用户友好的错误", "批量操作使用 bulk_create 优化性能"],
+  "common_mistakes": ["未创建 management/commands 目录结构", "命令文件名包含连字符", "未处理异常导致命令静默失败"],
+  "error_cases": [{"error": "Unknown command: my_command", "solution": "确认命令文件在 management/commands/ 目录下且目录有 __init__.py"}, {"error": "CommandError", "solution": "检查命令参数和实现逻辑"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["django"], "next_skills": ["django-signals"], "related_skills": ["click", "argparse"], "scenarios": ["数据导入", "定时任务", "系统维护", "数据迁移"]},
+  "related_terms": ["django-model", "django-admin"],
+  "tags": ["django", "management", "cli", "command"],
+  "source": "Django Documentation"
+}

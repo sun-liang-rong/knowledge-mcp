@@ -1,0 +1,19 @@
+{
+  "id": "backend_graphql_schema_stitching",
+  "term": "GraphQL Schema Stitching",
+  "translation": "GraphQL Schema 拼接",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "GraphQL Schema Stitching 是将多个 GraphQL Schema 合并成一个统一 Schema 的技术，允许跨服务查询。",
+  "actual_meaning": "Schema Stitching 是 Federation 的前身，通过手动配置将多个 Schema 合并，需要处理类型冲突和解析器委托。",
+  "when_used": "需要整合多个 GraphQL 服务、遗留系统迁移、渐进式重构。",
+  "example": "import { stitchSchemas } from '@graphql-tools/stitch';\n\nconst gatewaySchema = stitchSchemas({\n  subschemas: [\n    { schema: usersSchema, executor: usersExecutor },\n    { schema: postsSchema, executor: postsExecutor }\n  ],\n  typeMergingConfig: {\n    User: {\n      selectionSet: '{ id }',\n      fieldName: 'userById'\n    }\n  }\n});",
+  "best_practices": ["使用 typeMergingConfig 解决类型冲突", "合理设计合并策略", "测试合并后的 Schema"],
+  "common_mistakes": ["类型冲突未解决", "合并策略不合理", "性能问题（N+1 查询）"],
+  "error_cases": [{"error": "Schema merge conflict", "solution": "检查类型冲突并配置合并策略"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["graphql", "graphql-federation"], "next_skills": [], "related_skills": ["graphql-federation"], "scenarios": ["Schema 合并", "遗留系统迁移", "渐进式重构"]},
+  "related_terms": ["graphql", "schema-stitching", "merge", "gateway"],
+  "tags": ["graphql", "schema", "stitching", "merge"],
+  "source": "GraphQL Tools Documentation"
+}

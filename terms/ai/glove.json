@@ -1,0 +1,19 @@
+{
+  "id": "ai_glove",
+  "term": "GloVe",
+  "translation": "GloVe词向量",
+  "layer": "框架层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "Stanford提出的全局词向量表示方法，通过分解词共现矩阵来学习词向量，结合了全局统计和局部上下文信息。",
+  "actual_meaning": "GloVe（Global Vectors）的核心思想是：词向量的关系应该由词共现概率的比率决定。它先统计整个语料库中词的共现矩阵，然后通过优化目标函数学习词向量。相比Word2Vec，GloVe利用了全局统计信息，在词类比任务上表现优异。",
+  "when_used": "1. NLP任务的预训练词向量\n2. 词义关系分析\n3. 文本分类和情感分析\n4. 作为下游任务的初始化特征\n5. 跨语言词向量对齐",
+  "example": "```python\nimport numpy as np\nfrom gensim.scripts.glove2word2vec import glove2word2vec\nfrom gensim.models import KeyedVectors\n\n# 加载预训练GloVe向量\n# 下载: https://nlp.stanford.edu/projects/glove/\n# glove.6B.300d.txt 包含6B tokens, 300维\n\nglove_input = \"glove.6B.300d.txt\"\nword2vec_output = \"glove.6B.300d.word2vec.txt\"\nglove2word2vec(glove_input, word2vec_output)\nmodel = KeyedVectors.load_word2vec_format(word2vec_output, binary=False)\n\n# 使用方式与Word2Vec相同\nprint(model.most_similar(\"computer\", topn=5))\nprint(model.similarity(\"king\", \"queen\"))\nprint(model.most_similar(positive=[\"king\", \"woman\"], negative=[\"man\"]))\n\n# 在PyTorch中使用GloVe\nimport torch\nimport torch.nn as nn\n\ndef load_glove_embeddings(glove_path, word2idx, embed_dim=300):\n    \"\"\"加载GloVe嵌入到PyTorch嵌入层\"\"\"\n    embeddings = np.random.normal(0, 0.1, (len(word2idx), embed_dim))\n    \n    with open(glove_path, encoding=\"utf-8\") as f:\n        for line in f:\n            values = line.split()\n            word = values[0]\n            if word in word2idx:\n                vector = np.array(values[1:], dtype=np.float32)\n                embeddings[word2idx[word]] = vector\n    \n    return torch.FloatTensor(embeddings)\n\n# 创建嵌入层\nembedding_matrix = load_glove_embeddings(\"glove.6B.300d.txt\", word2idx)\nembedding = nn.Embedding.from_pretrained(embedding_matrix, freeze=False)\n```",
+  "best_practices": ["根据语料规模选择合适的GloVe版本", "冻结或微调嵌入层根据任务决定", "处理OOV词时使用随机初始化或子词信息", "评估词向量质量使用内置评估脚本"],
+  "common_mistakes": ["下载错误的GloVe版本导致维度不匹配", "不处理未登录词导致运行时错误", "混淆GloVe和Word2Vec的训练方式", "忽略大小写敏感性问题"],
+  "error_cases": [{"error": "内存不足", "solution": "使用较小维度的版本或按需加载"}, {"error": "OOV处理", "solution": "使用FastText子词信息或默认向量"}, {"error": "语义偏见", "solution": "使用去偏技术处理词向量中的偏见"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["线性代数", "nlp基础"], "next_skills": ["word2vec", "fasttext", "bert"], "related_skills": ["word-embedding", "nlp", "text-classification"], "scenarios": ["文本表示", "语义分析", "迁移学习"]},
+  "related_terms": ["word-embedding", "word2vec", "fasttext", "co-occurrence-matrix"],
+  "tags": ["AI", "NLP", "词嵌入", "GloVe"],
+  "source": "GloVe(Pennington et al. 2014), Stanford NLP"
+}

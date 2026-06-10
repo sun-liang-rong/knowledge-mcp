@@ -1,0 +1,19 @@
+{
+  "id": "security_blue_team_ops",
+  "term": "Blue Team Operations",
+  "translation": "蓝队运营",
+  "layer": "架构层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "蓝队运营是组织的防御性安全团队，负责安全监控、威胁检测、事件响应和安全防御体系的建设和维护。",
+  "actual_meaning": "蓝队是组织安全的第一道防线，负责 SOC 运营、安全监控、威胁狩猎和事件响应，持续改进安全防御能力。",
+  "when_used": "安全运营中心（SOC）建设、威胁检测和响应、安全监控和告警管理。",
+  "example": "# 蓝队日常运营\n- 监控 SIEM 告警\n- 分析可疑活动\n- 威胁狩猎\n- 事件响应\n- 安全工具调优\n- 检测规则更新",
+  "best_practices": ["建立分层防御策略", "持续优化检测规则减少误报", "定期进行威胁狩猎"],
+  "common_mistakes": ["告警疲劳导致忽略真实威胁", "检测规则过于宽松", "缺乏威胁狩猎主动性"],
+  "error_cases": [{"error": "安全事件未被及时检测", "solution": "审查检测规则覆盖度，增加威胁狩猎频率，优化 SIEM 配置"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["incident-response", "siem-integration"], "next_skills": ["security-orchestration", "purple-team"], "related_skills": ["red-team-ops", "threat-intelligence"], "scenarios": ["SOC 运营", "威胁检测", "事件响应"]},
+  "related_terms": ["red-team-ops", "purple-team", "siem-integration"],
+  "tags": ["security", "blue-team", "defensive", "soc"],
+  "source": "https://www.sans.org/blue-team/"
+}

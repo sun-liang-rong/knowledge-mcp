@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-mcp-protocol",
+  "term": "Claude MCP Protocol",
+  "translation": "Claude MCP 协议",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "Model Context Protocol (MCP) 是 Anthropic 定义的开放协议，允许 Claude Code 连接外部工具和数据源。",
+  "actual_meaning": "MCP 协议使 Claude Code 能够通过标准化接口访问数据库、API、文件系统等外部资源，实现可扩展的工具生态系统，而不仅仅是内置的 Read/Write/Bash 工具。",
+  "when_used": "需要让 Claude Code 访问项目特有的工具、数据库、内部 API 或第三方服务时。",
+  "example": "```json\n// .claude/settings.json 中配置 MCP 服务器\n{\n  \"mcpServers\": {\n    \"postgres\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-postgres\", \"postgresql://localhost/mydb\"]\n    },\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/path/to/dir\"]\n    }\n  }\n}\n```",
+  "best_practices": ["仅连接可信的 MCP 服务器", "使用 SSE 传输方式实现远程 MCP 服务", "为 MCP 工具配置适当的权限控制"],
+  "common_mistakes": ["MCP 服务器配置错误导致连接失败", "未限制 MCP 工具的权限范围", "在生产环境中暴露敏感的 MCP 端点"],
+  "error_cases": [{"error": "MCP server connection failed", "solution": "检查服务器进程是否正常运行，确认端口和路径配置正确"}, {"error": "MCP tool not available", "solution": "确认 MCP 服务器已正确启动且工具已注册"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["mcp-integration", "mcp-configuration"], "next_skills": ["mcp-tool-development", "claude-teams"], "related_skills": ["claude-tool-use", "claude-permissions-scope"], "scenarios": ["数据库查询", "外部 API 集成", "自定义工具开发"]},
+  "related_terms": ["mcp-integration", "mcp-configuration", "mcp-tool-development"],
+  "tags": ["mcp", "protocol", "integration", "tools"],
+  "source": "https://modelcontextprotocol.io"
+}

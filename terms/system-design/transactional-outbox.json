@@ -1,0 +1,32 @@
+{
+  "id": "transactional_outbox",
+  "term": "Transactional Outbox",
+  "translation": "事务性发件箱",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "expert",
+  "definition": "在数据库事务中同时完成业务数据写入和消息记录写入（写入 outbox 表），然后由独立的进程（Relay/Polling Publisher）读取 outbox 表并将消息发送到消息队列，从而保证数据库操作和消息发送的原子性。",
+  "actual_meaning": "Transactional Outbox 解决了分布式系统中\"本地数据库操作\"和\"发送消息到消息队列\"之间的原子性问题。在实际开发中，它避免了\"数据库写成功但消息发送失败\"或\"消息发送成功但数据库回滚\"导致的数据不一致。outbox 表通常包含消息 ID、聚合根类型、事件类型、payload 和状态字段。配合 CDC（变更数据捕获）可以实现更高效的事件发布。",
+  "when_used": "1. 微服务架构中需要保证本地事务和事件发布的原子性时\n2. 使用 Event Sourcing 但需要将事件发布到外部消息队列时\n3. 替代两阶段提交（2PC）来实现分布式事务的最终一致性时",
+  "example": "```\n-- outbox 表结构\nCREATE TABLE outbox (\n  id BIGINT PRIMARY KEY AUTO_INCREMENT,\n  aggregate_type VARCHAR(255),  -- 如 'Order'\n  aggregate_id VARCHAR(255),    -- 如订单ID\n  event_type VARCHAR(255),      -- 如 'OrderCreated'\n  payload JSON,                 -- 事件数据\n  status VARCHAR(20) DEFAULT 'PENDING',\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\n-- 应用代码：在同一事务中写入业务数据和 outbox\n@Transactional\npublic void createOrder(CreateOrderRequest request) {\n  Order order = new Order(request);\n  orderRepository.save(order);\n  \n  OutboxEvent event = new OutboxEvent(\n    \"Order\", order.getId(), \"OrderCreated\", order.toPayload()\n  );\n  outboxRepository.save(event);  // 同一事务\n}\n\n// Relay 进程：轮询 outbox 表发送消息\n@Scheduled(fixedDelay = 1000)\npublic void publishPendingEvents() {\n  List<OutboxEvent> events = outboxRepository.findByStatus(\"PENDING\");\n  for (OutboxEvent event : events) {\n    messageQueue.send(event.getPayload());\n    event.setStatus(\"SENT\");\n    outboxRepository.save(event);\n  }\n}\n```",
+  "common_misunderstanding": "1. 误认为 outbox 表会成为性能瓶颈，实际上可以通过批量读取、分片和配合 CDC 来优化\n2. 误认为只需要发消息就行，不需要 outbox 表，实际上没有 outbox 就无法保证数据库操作和消息发送的原子性",
+  "error_cases": [
+    {
+      "error": "消息重复发送",
+      "description": "Relay 进程发送消息后崩溃，重启后会重新发送同一条消息",
+      "solution": "消费者端实现幂等处理，或在 outbox 表中记录消息发送状态并使用乐观锁"
+    },
+    {
+      "error": "outbox 表数据膨胀",
+      "description": "大量已发送的事件记录未清理，导致 outbox 表越来越大",
+      "solution": "定期归档或删除已发送超过一定时间的 outbox 记录"
+    }
+  ],
+  "related_terms": ["change-data-capture", "event-sourcing", "eventual-consistency", "saga-pattern"],
+  "tags": ["system-design", "架构", "分布式事务", "expert"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "security_security_champion",
+  "term": "Security Champion",
+  "translation": "安全冠军",
+  "layer": "架构层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "Security Champion 是开发团队中接受过安全培训的成员，负责在团队中推广安全实践、协助安全审查和充当安全团队的联络人。",
+  "actual_meaning": "安全冠军是 DevSecOps 文化的关键角色，不需要是安全专家，但需要了解基本安全知识并在日常开发中融入安全意识。",
+  "when_used": "建立 DevSecOps 文化、推动安全左移、跨团队安全协作、安全培训推广。",
+  "example": "# 安全冠军职责示例\n- 参与代码审查时关注安全问题\n- 推动团队使用 SAST/DAST 工具\n- 组织安全培训和 CTF 活动\n- 协助威胁建模会议",
+  "best_practices": ["每个开发团队至少一名安全冠军", "提供定期安全培训和认证支持", "建立安全冠军社区促进经验分享"],
+  "common_mistakes": ["安全冠军职责不明确导致形同虚设", "缺乏管理层支持和激励", "培训不足导致无法有效履行职责"],
+  "error_cases": [{"error": "安全冠军参与度低", "solution": "明确职责并纳入绩效考核，提供专项时间投入安全工作"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["threat-modeling", "security-testing-sdl"], "related_skills": ["devsecops-pipeline", "shift-left-security"], "scenarios": ["DevSecOps 建设", "安全文化推广", "团队安全能力建设"]},
+  "related_terms": ["devsecops-pipeline", "shift-left-security", "threat-modeling"],
+  "tags": ["security", "culture", "devsecops", "role"],
+  "source": "https://owasp.org/www-community/Security_Champions"
+}

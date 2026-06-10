@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_debug-workflow",
+  "term": "Debug Workflow",
+  "translation": "调试工作流",
+  "layer": "最佳实践层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "使用 Claude Code 进行系统化调试的标准流程。",
+  "actual_meaning": "Claude 可以分析错误信息、定位 bug 根因、提出修复方案并验证。",
+  "when_used": "遇到难以定位的 bug、运行时错误、逻辑错误时。",
+  "example": "```bash\n# 调试工作流\nclaude \"运行 npm test 并分析失败的测试\"\n\n# Claude 会:\n# 1. 执行测试命令\n# 2. 分析失败原因\n# 3. 定位问题代码\n# 4. 提出修复方案\n# 5. 应用修复并重新验证\n```",
+  "best_practices": ["提供完整的错误信息", "让 Claude 运行测试验证修复", "分步骤调试复杂问题"],
+  "common_mistakes": ["不提供足够的上下文信息", "一次性要求修复多个不相关的 bug"],
+  "error_cases": [{"error": "Claude 的修复引入新 bug", "solution": "要求 Claude 运行完整测试套件验证修复"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-code_project-context"], "next_skills": ["claude-code_test-generation"], "related_skills": ["claude-code_codebase-search"], "scenarios": ["bug 修复", "错误排查"]},
+  "related_terms": ["claude-code_test-generation", "claude-code_codebase-search"],
+  "tags": ["debug", "workflow", "调试"],
+  "source": "Claude Code 最佳实践"
+}

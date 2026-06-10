@@ -1,0 +1,19 @@
+{
+  "id": "python_asyncio-barrier",
+  "term": "asyncio.Barrier",
+  "translation": "asyncio 栅栏",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "asyncio.Barrier 是 Python 3.11+ 引入的同步原语，阻塞一组协程直到所有参与者都到达栅栏点，然后同时释放。",
+  "actual_meaning": "Barrier 用于确保多个协程在某个同步点等待，直到所有协程都准备好后一起继续执行。",
+  "when_used": "需要多个协程同步开始或在某个点汇合时使用。",
+  "example": "import asyncio\n\nasync def worker(barrier, id):\n    print(f'Worker {id}: preparing...')\n    await asyncio.sleep(id * 0.5)  # 不同的准备时间\n    print(f'Worker {id}: ready, waiting at barrier')\n    async with barrier:\n        print(f'Worker {id}: passed barrier, starting work!')\n\nasync def main():\n    barrier = asyncio.Barrier(3)\n    tasks = [asyncio.create_task(worker(barrier, i)) for i in range(3)]\n    await asyncio.gather(*tasks)",
+  "best_practices": ["参与者数量必须与 Barrier 参数匹配", "使用 async with 确保正确通过栅栏", "使用 abort() 取消等待中的协程"],
+  "common_mistakes": ["参与者数量不匹配导致永远阻塞", "某个协程异常导致其他协程永远等待", "忘记 Barrier 是 Python 3.11+ 特性"],
+  "error_cases": [{"error": "Barrier hangs forever", "solution": "检查是否有协程未到达栅栏点或抛出异常"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["asyncio-condition"], "next_skills": [], "related_skills": ["threading.Barrier"], "scenarios": ["协程同步启动", "并行任务同步", "批量处理"]},
+  "related_terms": ["asyncio-condition", "asyncio-event"],
+  "tags": ["asyncio", "barrier", "synchronization", "python3.11"],
+  "source": "Python asyncio Documentation"
+}

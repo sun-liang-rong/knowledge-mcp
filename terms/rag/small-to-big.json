@@ -1,0 +1,19 @@
+{
+  "id": "rag_small_to_big",
+  "term": "Small-to-Big Retrieval",
+  "translation": "小到大检索",
+  "layer": "框架层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "使用小粒度chunk进行精确检索，然后映射到更大的上下文chunk提供给LLM",
+  "actual_meaning": "在实际开发中，建立小chunk(句子/短段落)的索引用于精确匹配，检索后返回包含该小chunk的大段落或完整章节",
+  "when_used": "当需要精确检索的同时提供充分上下文，平衡检索精度和生成质量时",
+  "example": "```python\nclass SmallToBigRetriever:\n    def __init__(self):\n        self.small_chunks = []   # 用于检索的小chunk\n        self.big_chunks = {}     # 用于生成的大chunk\n        self.mapping = {}        # small->big映射\n    \n    def index(self, documents):\n        for doc in documents:\n            small = split_small(doc)  # 句子级别\n            big = split_big(doc)      # 段落级别\n            \n            for s in small:\n                self.small_chunks.append(s)\n                # 找到包含该小chunk的大chunk\n                parent = find_parent(s, big)\n                self.mapping[s.id] = parent.id\n                self.big_chunks[parent.id] = parent\n    \n    def retrieve(self, query, top_k=5):\n        small_results = search(query, self.small_chunks, top_k)\n        big_results = [self.big_chunks[self.mapping[s.id]] for s in small_results]\n        return deduplicate(big_results)\n```",
+  "best_practices": ["小chunk保持语义完整性", "建立准确的大小chunk映射", "去重避免重复内容", "根据任务选择合适的粒度组合"],
+  "common_mistakes": ["小chunk过大失去精确性", "映射关系不准确", "返回的大chunk过多超出上下文窗口"],
+  "error_cases": [{"error": "多个小chunk映射到同一大chunk导致重复", "solution": "对映射结果去重，只返回唯一的大chunk"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["sentence-window", "auto-merging"], "next_skills": [], "related_skills": ["parent-document", "chunk-hierarchical"], "scenarios": ["精确问答", "长文档检索", "混合粒度搜索"]},
+  "related_terms": ["sentence-window", "auto-merging", "parent-child-chunking"],
+  "tags": ["retrieval", "small-to-big", "granularity", "mapping"],
+  "source": "Small-to-Big Retrieval Research"
+}

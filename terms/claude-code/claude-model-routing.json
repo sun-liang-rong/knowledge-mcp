@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-model-routing",
+  "term": "Claude Model Routing",
+  "translation": "Claude 模型路由",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code 中根据任务复杂度自动或手动选择最适合的模型的功能。",
+  "actual_meaning": "不同任务对模型能力的需求不同：简单代码补全可用 Haiku，复杂架构设计需要 Opus。模型路由帮助平衡成本和质量。",
+  "when_used": "需要在成本和质量之间权衡，或在不同任务类型间切换模型时。",
+  "example": "```bash\n# 在 CLAUDE.md 中配置模型偏好\n# model: claude-sonnet-4-20250514\n\n# 命令行指定模型\nclaude --model claude-opus-4-20250514\n\n# 交互式切换模型\n/model claude-haiku-3-5-20241022\n/model claude-sonnet-4-20250514\n```",
+  "best_practices": ["日常开发使用 Sonnet 平衡成本和质量", "复杂架构任务切换到 Opus", "批量简单任务使用 Haiku 降低成本"],
+  "common_mistakes": ["所有任务都使用 Opus 导致成本过高", "不了解不同模型的能力差异"],
+  "error_cases": [{"error": "Model not available", "solution": "检查 API key 是否有该模型的访问权限"}, {"error": "Unexpected model behavior", "solution": "确认模型版本是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-cli", "claude-thinking-mode"], "next_skills": ["cost-optimization", "claude-extended-thinking-params"], "related_skills": ["model-selection", "token-usage"], "scenarios": ["成本优化", "任务适配"]},
+  "related_terms": ["model-selection", "token-usage", "cost-optimization"],
+  "tags": ["model", "routing", "optimization"],
+  "source": "https://docs.anthropic.com/en/docs/about-claude/models"
+}

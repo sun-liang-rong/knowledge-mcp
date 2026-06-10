@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-linter",
+  "term": "VS Code Linter",
+  "translation": "VS Code代码检查",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "VS Code的代码检查系统，集成ESLint、Pylint、Ruff等lint工具，实时显示错误、警告和代码质量问题。",
+  "actual_meaning": "Linter在编辑时实时检查代码质量。通过波浪线标记问题，Quick Fix提供自动修复建议。支持多种语言的lint工具，是代码质量保证的第一道防线。",
+  "when_used": "1. 实时代码检查\n2. 代码质量问题提示\n3. 自动修复建议\n4. 团队代码规范\n5. 保存时自动修复",
+  "example": "```json\n// .vscode/settings.json\n{\n  \"editor.codeActionsOnSave\": {\n    \"source.fixAll.eslint\": \"explicit\",\n    \"source.fixAll.ruff\": \"explicit\"\n  },\n  \"eslint.validate\": [\n    \"javascript\",\n    \"typescript\",\n    \"javascriptreact\",\n    \"typescriptreact\"\n  ],\n  \"python.linting.enabled\": true,\n  \"python.linting.ruffEnabled\": true\n}\n```\n\n```json\n// .eslintrc.json\n{\n  \"extends\": [\n    \"eslint:recommended\",\n    \"plugin:@typescript-eslint/recommended\"\n  ],\n  \"rules\": {\n    \"no-console\": \"warn\",\n    \"@typescript-eslint/no-unused-vars\": \"error\"\n  }\n}\n```\n\n```bash\n# 安装lint扩展\ncode --install-extension dbaeumer.vscode-eslint\ncode --install-extension charliermarsh.ruff\n\n# 手动运行lint\n# Ctrl+Shift+P > ESLint: Fix all\n```",
+  "best_practices": ["配置保存时自动修复", "团队统一lint规则", "将lint配置提交到git"],
+  "common_mistakes": ["不配置自动修复", "lint规则过于宽松", "不同项目使用不同规则"],
+  "error_cases": [{"error": "Linter not working", "solution": "检查扩展是否安装和启用"}, {"error": "False positives", "solution": "调整lint规则或添加忽略注释"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vscode"], "next_skills": [], "related_skills": ["vscode-formatter"], "scenarios": ["代码质量", "实时检查"]},
+  "related_terms": ["vscode-formatter"],
+  "tags": ["vscode", "linter", "eslint", "code-quality"],
+  "source": "VS Code文档 Linting"
+}

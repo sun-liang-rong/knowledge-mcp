@@ -1,0 +1,25 @@
+{
+  "id": "js_design_patterns",
+  "term": "JavaScript Design Patterns",
+  "translation": "JavaScript设计模式",
+  "layer": "架构层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "解决常见JavaScript开发问题的可重用方案。",
+  "实际含义": "设计模式是经过验证的软件设计解决方案。JavaScript常用的设计模式包括单例、工厂、观察者、策略、装饰器等。理解设计模式有助于编写可维护、可扩展的代码。",
+  "when_used": "1. 架构设计\n2. 代码组织\n3. 问题解决\n4. 框架开发\n5. 团队协作",
+  "example": "```javascript\n// 1. 单例模式\nclass Singleton {\n  static instance;\n  static getInstance() {\n    if (!Singleton.instance) {\n      Singleton.instance = new Singleton();\n    }\n    return Singleton.instance;\n  }\n}\n\n// 2. 工厂模式\nclass UserFactory {\n  static create(type) {\n    switch(type) {\n      case 'admin': return new Admin();\n      case 'user': return new User();\n    }\n  }\n}\n\n// 3. 观察者模式\nclass EventEmitter {\n  constructor() {\n    this.events = {};\n  }\n  on(event, callback) {\n    this.events[event] = this.events[event] || [];\n    this.events[event].push(callback);\n  }\n  emit(event, ...args) {\n    (this.events[event] || []).forEach(cb => cb(...args));\n  }\n}\n\n// 4. 策略模式\nconst strategies = {\n  add: (a, b) => a + b,\n  subtract: (a, b) => a - b\n};\n\n// 5. 装饰器模式\nfunction readonly(target, key, descriptor) {\n  descriptor.writable = false;\n  return descriptor;\n}\n\n// 6. 代理模式\nconst handler = {\n  get(target, prop) {\n    console.log(`Getting ${prop}`);\n    return Reflect.get(target, prop);\n  }\n};\nconst proxy = new Proxy({}, handler);\n```",
+  "best_practices": ["选择合适的模式", "不要过度设计", "理解模式适用场景"],
+  "common_mistakes": ["过度设计", "不理解模式意图", "生搬硬套"],
+  "error_cases": [{"error": "设计模式误用", "solution": "理解问题再选择模式"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "oop"],
+    "next_skills": ["architecture", "frameworks"],
+    "related_skills": ["oop", "solid", "refactoring"],
+    "scenarios": ["架构设计", "代码组织", "框架开发"]
+  },
+  "related_terms": ["singleton", "factory", "observer", "strategy", "decorator"],
+  "tags": ["JavaScript", "设计模式", "架构"],
+  "source": "Learning JavaScript Design Patterns, Head First Design Patterns"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_conflict-resolution",
+  "term": "Conflict Resolution",
+  "translation": "冲突解决",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "expert",
+  "definition": "在多主复制或分布式数据库中，检测和解决并发写入冲突的策略",
+  "actual_meaning": "冲突不可避免，需要预先定义解决策略：最后写入获胜(LWW)、合并、应用层解决等",
+  "when_used": "多主复制、分布式数据库、离线同步",
+  "example": "// 冲突解决策略\nconst conflictStrategies = {\n  lastWriteWins: (a, b) => a.timestamp > b.timestamp ? a : b,\n  merge: (a, b) => ({ ...a, ...b }),\n  applicationLevel: (a, b) => {\n    // 应用层自定义合并逻辑\n    return mergeObjects(a, b, { prefer: 'local' });\n  }\n};",
+  "best_practices": ["预先定义冲突解决策略", "记录冲突日志用于审计", "尽量设计为避免冲突"],
+  "common_mistakes": ["忽略冲突导致数据丢失", "LWW策略下数据可能被覆盖"],
+  "error_cases": [{"error": "冲突解决导致用户数据丢失", "solution": "使用CRDT数据结构自动合并，或记录冲突由用户手动解决"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["多主复制", "分布式一致性"], "next_skills": ["crdt-db"], "related_skills": ["last-write-wins", "merge-replication"], "scenarios": ["分布式数据库", "离线同步"]},
+  "related_terms": ["last-write-wins", "merge-replication", "crdt-db"],
+  "tags": ["冲突", "分布式", "一致性"],
+  "source": "数据库架构"
+}

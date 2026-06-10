@@ -1,0 +1,27 @@
+{
+  "id": "llm_top_k",
+  "term": "Top-K Sampling",
+  "translation": "Top-K采样",
+  "layer": "概念层",
+  "category": "llm",
+  "sub_category": "大语言模型",
+  "difficulty": "intermediate",
+  "definition": "Top-K采样是一种文本生成策略，每一步只从概率最高的K个候选Token中进行采样，忽略其余低概率Token。",
+  "actual_meaning": "Top-K采样通过限制候选Token的数量来控制生成的多样性。K值越小，生成越确定和保守；K值越大，生成越多样和随机。例如K=1等同于贪心解码，K=50则允许更多样的输出。该参数常与temperature配合使用。",
+  "when_used": "1. 控制文本生成的多样性\n2. 减少低质量或不相关输出\n3. 在创造性和准确性之间找平衡",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# OpenAI API通过top_logprobs参数间接使用\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"写一个创意故事开头\"}],\n    temperature=0.8,\n    top_p=0.9  # 常与Top-K配合使用\n)\n```",
+  "common_misunderstanding": "1. Top-K不是唯一参数，通常与temperature和top_p配合使用\n2. 固定的K值不能适应所有概率分布情况",
+  "error_cases": [
+    {
+      "error": "K值设置不当",
+      "description": "K值太小导致输出单调重复，太大导致输出不连贯",
+      "solution": "根据任务调整K值，一般建议20-50之间"
+    }
+  ],
+  "related_terms": ["temperature", "nucleus_sampling", "sampling"],
+  "tags": ["llm", "大语言模型", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

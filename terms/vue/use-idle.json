@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_idle",
+  "term": "useIdle",
+  "translation": "useIdle 空闲状态钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "VueUse 提供的组合式函数，响应式地检测用户是否处于空闲状态（无鼠标/键盘/触摸活动）。",
+  "actual_meaning": "useIdle 监听用户交互事件，在指定时间无活动后将状态设为 idle，用户交互后恢复。",
+  "when_used": "自动登出、屏幕保护、暂停实时更新、减少后台请求。",
+  "example": "import { useIdle } from '@vueuse/core';\n\nconst { idle, lastActive } = useIdle(5 * 60 * 1000); // 5 分钟\n\n// 模板\n// <div v-if=\"idle\" class=\"idle-overlay\">\n//   Are you still there?\n// </div>\n\n// 配合 watch 实现自动登出\nwatch(idle, (isIdle) => {\n  if (isIdle) {\n    logout();\n  }\n});",
+  "best_practices": ["设置合理的空闲超时时间", "空闲时减少 API 请求", "提供用户活动恢复的反馈"],
+  "common_mistakes": ["超时时间过短", "未监听所有交互事件", "空闲状态切换时的闪烁"],
+  "error_cases": [{"error": "空闲检测不准确", "solution": "确保监听了 mousemove、keydown、mousedown、touchstart 等事件"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["use-online"], "next_skills": ["use-dark-mode"], "related_skills": ["use-online"], "scenarios": ["自动登出", "屏幕保护", "暂停更新"]},
+  "related_terms": ["vue", "vueuse", "idle", "inactivity"],
+  "tags": ["vue", "vueuse", "idle", "session"],
+  "source": "VueUse 官方文档"
+}

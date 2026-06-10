@@ -1,0 +1,19 @@
+{
+  "id": "security_insecure_deserialization",
+  "term": "Insecure Deserialization",
+  "translation": "不安全的反序列化",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "expert",
+  "definition": "不安全的反序列化是应用在反序列化不可信数据时未进行验证，导致远程代码执行、权限提升或注入攻击的漏洞。",
+  "actual_meaning": "Java的ObjectInputStream、Python的pickle、PHP的unserialize、.NET的BinaryFormatter都存在反序列化漏洞风险。攻击者可构造恶意序列化数据执行任意代码。",
+  "when_used": "Session管理、RPC通信、缓存读取、消息队列消费、文件读取。",
+  "example": "# Python pickle反序列化漏洞\nimport pickle\nimport os\n\nclass Exploit:\n    def __reduce__(self):\n        return (os.system, ('whoami',))\n\n# 攻击者构造恶意数据\nmalicious = pickle.dumps(Exploit())\npickle.loads(malicious)  # 执行命令\n\n# 安全替代方案\nimport json  # 使用JSON替代pickle\ndata = json.loads(untrusted_data)  # JSON不会执行代码\n\n# Java安全配置\n# 使用ObjectInputFilter限制可反序列化的类\nObjectInputFilter filter = ObjectInputFilter.Config.createFilter(\n    \"com.example.MyClass;!*\"\n);",
+  "best_practices": ["使用JSON等安全格式替代二进制序列化", "实现类白名单过滤", "完整性校验（签名/HMAC）", "隔离反序列化环境"],
+  "common_mistakes": ["直接反序列化用户输入", "使用默认的Java ObjectInputStream", "未限制可反序列化的类", "忽略PHP phar://反序列化"],
+  "error_cases": [{"error": "通过反序列化执行系统命令", "solution": "使用JSON替代，或实现严格的类白名单"}, {"error": "Session数据被篡改", "solution": "对Session数据签名，使用安全的Session存储"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["command-injection"], "next_skills": ["security-misconfiguration"], "related_skills": ["prototype-pollution", "input-sanitization"], "scenarios": ["安全审计", "RPC安全", "Session安全"]},
+  "related_terms": ["rce", "prototype-pollution", "serialization"],
+  "tags": ["安全", "漏洞", "反序列化", "高危"],
+  "source": "OWASP Top 10"
+}

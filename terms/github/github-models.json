@@ -1,0 +1,32 @@
+{
+  "id": "github_github_models",
+  "term": "GitHub Models",
+  "translation": "AI模型平台",
+  "layer": "框架层",
+  "category": "github",
+  "sub_category": "版本控制",
+  "difficulty": "intermediate",
+  "definition": "GitHub提供的AI模型托管和试用平台，允许开发者在GitHub上直接访问和测试各种AI大语言模型，用于应用开发和原型验证。",
+  "actual_meaning": "GitHub Models是GitHub推出的AI模型即服务平台，提供了包括OpenAI GPT、Meta Llama、Mistral、Microsoft Phi等多种模型的访问接口。开发者可以在GitHub上免费试用这些模型，通过Playground进行交互测试，也可以通过API集成到自己的应用中。它降低了AI模型试用的门槛，适合快速原型开发和模型对比评估。",
+  "when_used": "1. 快速试用和对比不同AI模型\n2. 在应用开发中集成AI能力\n3. 构建AI应用的原型验证\n4. 学习和研究不同模型的行为特征",
+  "example": "```bash\n# 1. 访问GitHub Models\n# https://github.com/marketplace?type=apps&query=models\n# 或在仓库的Settings中启用\n\n# 2. 使用Playground测试模型\n# 在GitHub Models页面选择模型\n# 输入提示词进行交互测试\n# 调整参数：temperature, max_tokens等\n\n# 3. 通过API调用模型\n# 使用OpenAI兼容的API格式\ncurl https://models.inference.ai.azure.com/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer YOUR_GITHUB_TOKEN\" \\\n  -d '{\n    \"model\": \"gpt-4o-mini\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}],\n    \"max_tokens\": 100\n  }'\n\n# 4. Python SDK示例\n# pip install openai\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"https://models.inference.ai.azure.com\",\n    api_key=\"YOUR_GITHUB_TOKEN\"\n)\n\nresponse = client.chat.completions.create(\n    model=\"gpt-4o-mini\",\n    messages=[{\"role\": \"user\", \"content\": \"你好\"}]\n)\nprint(response.choices[0].message.content)\n\n# 5. 支持的模型类型\n# - 文本生成: GPT-4o, GPT-4o-mini, Llama, Mistral\n# - 嵌入模型: text-embedding-3-small\n# - 图像模型: DALL-E\n```",
+  "common_misunderstanding": "1. GitHub Models完全免费：有使用配额限制，超出后需要等待重置\n2. 可以替代OpenAI API：GitHub Models适合试用和原型，生产环境建议使用正式API\n3. 所有模型都可用：可用模型列表会随时间变化",
+  "error_cases": [
+    {
+      "error": "配额超限",
+      "description": "请求次数或token数超出免费配额",
+      "solution": "等待配额重置，或升级到付费计划获取更多配额"
+    },
+    {
+      "error": "模型不可用",
+      "description": "请求的模型暂时不可用或已下线",
+      "solution": "查看GitHub Models页面确认可用模型列表，尝试其他模型"
+    }
+  ],
+  "related_terms": ["github", "copilot", "ai", "api", "actions"],
+  "tags": ["github", "AI", "模型", "机器学习", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

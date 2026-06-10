@@ -1,0 +1,19 @@
+{
+  "id": "javascript_this_keyword",
+  "term": "this Keyword",
+  "translation": "this 关键字",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "this 关键字引用当前执行上下文的对象，其值取决于函数的调用方式而非定义位置。包括全局 this、函数 this、方法 this、构造函数 this、箭头函数 this 等情况。",
+  "actual_meaning": "this 是 JavaScript 中最容易混淆的概念之一。在不同调用方式下指向不同对象，箭头函数继承外层 this。类方法中的 this 也需要特别注意绑定问题。",
+  "when_used": "对象方法中访问自身属性、构造函数中初始化实例、事件处理器中访问组件、类方法中访问实例。",
+  "example": "// 全局 this\nconsole.log(this); // window（浏览器）/ global（Node.js）\n\n// 方法 this\nconst obj = {\n  name: 'Alice',\n  greet() { return `Hi, I'm ${this.name}`; }\n};\nobj.greet(); // 'Hi, I'm Alice'\n\n// 函数 this（非严格模式）\nfunction standalone() { return this; }\nstandalone(); // window（非严格模式）/ undefined（严格模式）\n\n// 箭头函数 this（继承外层）\nconst obj2 = {\n  name: 'Bob',\n  greet: () => this.name // this 是外层的 window！\n};\n\n// 构造函数 this\nfunction Person(name) { this.name = name; }\nnew Person('Charlie'); // this 是新创建的实例\n\n// 类 this\nclass User {\n  constructor(name) { this.name = name; }\n  greet() { return this.name; }\n}",
+  "best_practices": ["类方法中使用箭头函数自动绑定 this", "事件处理器中使用 bind 或箭头函数", "避免在回调中丢失 this 上下文", "使用严格模式避免全局 this 混淆"],
+  "common_mistakes": ["类方法作为回调传递时丢失 this", "箭头函数不绑定自己的 this", "定时器回调中的 this 指向 window", "解构方法后 this 丢失"],
+  "error_cases": [{"error": "Cannot read properties of undefined (reading 'xxx')", "solution": "this 丢失绑定，使用箭头函数、bind() 或类字段语法绑定"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_objects", "javascript_scope"], "next_skills": ["javascript_call_apply_bind", "javascript_class"], "related_skills": ["javascript_closure", "javascript_execution_context"], "scenarios": ["对象方法", "类方法", "事件处理", "回调函数"]},
+  "related_terms": ["call-apply-bind", "new-operator", "class", "arrow-function"],
+  "tags": ["this", "context", "binding", "scope"],
+  "source": "ECMAScript Specification"
+}

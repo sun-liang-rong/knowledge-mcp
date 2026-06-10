@@ -1,0 +1,19 @@
+{
+  "id": "linux_swap-space",
+  "term": "Swap Space",
+  "translation": "交换空间",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "Swap Space 是 Linux 的虚拟内存扩展，当物理内存不足时将不活跃的内存页交换到磁盘上的交换空间。",
+  "实际_meaning": "Swap 是系统的内存安全网，但过度依赖 swap 会导致严重性能下降。对于数据库等延迟敏感服务，通常禁用 swap。",
+  "when_used": "需要配置系统虚拟内存或优化内存管理时了解。",
+  "example": "# 创建 swap 文件\nsudo fallocate -l 4G /swapfile\nsudo chmod 600 /swapfile\nsudo mkswap /swapfile\nsudo swapon /swapfile\n\n# 永久配置 (fstab)\necho '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab\n\n# 查看 swap 使用\nswapon --show\nfree -h\n\n# 调整 swappiness\necho 'vm.swappiness=10' | sudo tee -a /etc/sysctl.conf\nsudo sysctl -p\n\n# 禁用 swap\nsudo swapoff -a",
+  "best_practices": ["服务器设置 swappiness=10 减少 swap 使用", "数据库服务器考虑禁用 swap", "使用 SSD 作为 swap 时注意写入寿命", "监控 swap 使用率"],
+  "common_mistakes": ["swappiness 默认值 60 导致过度使用 swap", "swap 文件权限不正确导致安全风险", "数据库服务器启用 swap 导致性能抖动"],
+  "error_cases": [{"error": "Out of memory even with swap", "solution": "增加物理内存或优化应用内存使用"}, {"error": "Swap not activating", "solution": "检查 swap 文件权限和 mkswap 是否执行"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["linux-basics"], "next_skills": ["sysctl-tuning"], "related_skills": ["mount-fstab"], "scenarios": ["内存管理", "系统优化", "云服务器配置"]},
+  "related_terms": ["sysctl-tuning", "ulimit-cgroup"],
+  "tags": ["swap", "memory", "virtual-memory", "performance"],
+  "source": "Linux Kernel Documentation - Swap"
+}

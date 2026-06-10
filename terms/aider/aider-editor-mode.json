@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-editor-mode",
+  "term": "Aider Editor Mode",
+  "translation": "Aider编辑器模式",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider的编辑器模式，AI直接在代码文件中进行修改，使用特殊的编辑格式（SEARCH/REPLACE）确保精确的代码变更。",
+  "actual_meaning": "Editor Mode是Aider的核心编辑方式。AI输出SEARCH/REPLACE格式的代码块，Aider在文件中找到匹配的代码并替换。这种方式比直接输出完整文件更安全、更精确。",
+  "when_used": "1. 日常代码修改\n2. bug修复\n3. 功能添加\n4. 代码重构\n5. 任何需要精确修改代码的场景",
+  "example": "```bash\n# 启动aider（默认就是editor模式）\naider\n\n# 添加文件到编辑会话\ncat src/main.py\n\n# 用户请求修改\n> 在main函数中添加日志记录\n\n# Aider输出SEARCH/REPLACE格式:\n# <<<<<<< SEARCH\n# def main():\n#     print('Hello')\n# =======\n# import logging\n# def main():\n#     logging.info('Starting application')\n#     print('Hello')\n# >>>>>>> REPLACE\n\n# Aider自动应用修改\n```\n\n```bash\n# 使用不同的编辑格式\naider --edit-format whole     # 输出完整文件\naider --edit-format diff      # 使用diff格式\naider --edit-format udiff     # 使用unified diff\n\n# 推荐的编辑格式\naider --edit-format diff      # 平衡精确性和可读性\n```\n\n```\n# SEARCH/REPLACE格式示例\n<<<<<<< SEARCH\ndef calculate(a, b):\n    return a + b\n=======\ndef calculate(a: int, b: int) -> int:\n    \"\"\"Add two numbers.\"\"\"\n    return a + b\n>>>>>>> REPLACE\n```",
+  "best_practices": ["保持SEARCH块足够独特以精确匹配", "一次只修改一个逻辑变更", "审查AI的SEARCH/REPLACE再确认"],
+  "common_mistakes": ["SEARCH块匹配到多处导致意外修改", "不审查直接接受所有修改", "SEARCH块包含过时的代码"],
+  "error_cases": [{"error": "SEARCH block not found", "solution": "文件内容已变化，刷新文件后重试"}, {"error": "Multiple matches for SEARCH", "solution": "提供更多上下文使SEARCH块唯一"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider"], "next_skills": ["aider-architect-mode", "aider-code-mode"], "related_skills": ["aider-diff"], "scenarios": ["日常编码", "代码修改"]},
+  "related_terms": ["aider-architect-mode", "aider-diff", "aider-code-mode"],
+  "tags": ["aider", "editor", "mode", "search-replace"],
+  "source": "Aider文档 Edit Formats"
+}

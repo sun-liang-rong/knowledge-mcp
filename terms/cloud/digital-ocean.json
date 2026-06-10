@@ -1,0 +1,19 @@
+{
+  "id": "cloud_digital_ocean",
+  "term": "DigitalOcean",
+  "translation": "DigitalOcean云平台",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "beginner",
+  "definition": "面向开发者的简化云基础设施平台，提供Droplet（虚拟机）、Kubernetes、App Platform、Managed Database等服务。",
+  "actual_meaning": "DigitalOcean以简洁易用和透明定价著称。Droplet是其虚拟机产品，支持多种配置。App Platform是PaaS服务，支持从代码仓库直接部署。Managed Database支持PostgreSQL、MySQL、Redis和MongoDB。Kubernetes托管服务简化了K8s集群管理。适合初创公司和独立开发者。",
+  "when_used": "1. 初创公司和独立开发者的云基础设施\n2. 简单的Web应用部署\n3. 托管数据库服务\n4. 低预算的Kubernetes部署",
+  "example": "```bash\n# 使用doctl CLI\n# 创建Droplet\ndoctl compute droplet create my-server \\\n  --size s-1vcpu-1gb \\\n  --image ubuntu-22-04-x64 \\\n  --region nyc1\n\n# 部署到App Platform\ndoctl apps create --spec app-spec.yaml\n\n# app-spec.yaml示例\n# name: my-app\n# services:\n#   - name: web\n#     github:\n#       repo: myorg/myapp\n#       branch: main\n#     instance_size_slug: basic-xxs\n#     instance_count: 1\n\n# 创建Kubernetes集群\ndoctl kubernetes cluster create my-cluster \\\n  --region nyc1 \\\n  --size s-1vcpu-2gb \\\n  --count 3\n```",
+  "best_practices": ["使用App Platform简化部署流程", "使用Managed Database避免自行维护数据库", "配置Firewall限制访问"],
+  "common_mistakes": ["未配置备份导致数据丢失", "选择过小的实例导致性能不足", "未配置域名和SSL导致安全问题"],
+  "error_cases": [{"error": "Droplet creation failed", "solution": "检查区域配额和账户余额"}, {"error": "App deployment failed", "solution": "检查构建日志和应用配置"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["vercel-cloud"], "related_skills": ["railway-cloud"], "scenarios": ["初创公司云基础设施", "简单应用部署"]},
+  "related_terms": [],
+  "tags": ["cloud", "DigitalOcean", "PaaS", "IaaS", "初创"],
+  "source": "开发者知识图谱"
+}

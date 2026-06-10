@@ -1,0 +1,20 @@
+{
+  "id": "react_react-refs-pattern",
+  "term": "Refs Pattern",
+  "translation": "引用模式",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "React中使用useRef或createRef引用DOM节点或组件实例的技术模式，用于命令式操作、保存不触发重渲染的值。",
+  "实际_meaning": "在实际开发中用于焦点管理、动画触发、测量元素尺寸、保存定时器ID、与第三方DOM库集成等场景。",
+  "实际_meaning": "在实际开发中用于焦点管理、动画触发、测量元素尺寸、保存定时器ID、与第三方DOM库集成等场景。",
+  "when_used": "需要直接操作DOM、保存不触发渲染的值、与第三方库集成、性能优化（缓存值）时使用。",
+  "example": "function TextInputWithFocus() {\n  const inputRef = useRef(null)\n  const timerRef = useRef(null)\n  useEffect(() => {\n    inputRef.current.focus()\n    timerRef.current = setInterval(() => {}, 1000)\n    return () => clearInterval(timerRef.current)\n  }, [])\n  return <input ref={inputRef} />\n}",
+  "best_practices": ["使用useRef保存定时器ID等可变值", "通过forwardRef和useImperativeHandle暴露有限的API", "避免过度使用ref操作DOM"],
+  "common_mistakes": ["在render中读写ref.current", "忘记ref在组件卸载后变为null", "使用ref存储应触发渲染的状态"],
+  "error_cases": [{"error": "ref.current在首次render时为null", "solution": "在useEffect或事件处理函数中访问ref，而非render阶段"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["react_hooks", "react_component"], "next_skills": ["react_forward-ref", "react_dom-manipulation"], "related_skills": ["react_forward-ref", "react_use-effect"], "scenarios": ["焦点管理", "动画", "尺寸测量", "定时器"]},
+  "related_terms": ["useRef", "forwardRef", "useImperativeHandle", "callback-ref"],
+  "tags": ["引用", "DOM", "模式", "命令式"],
+  "source": "React官方文档"
+}

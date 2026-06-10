@@ -1,0 +1,32 @@
+{
+  "id": "git_submodule",
+  "term": "Submodule (子模块)",
+  "translation": "子模块",
+  "layer": "术语层",
+  "category": "git",
+  "sub_category": "高级操作",
+  "difficulty": "advanced",
+  "definition": "Git提供的在一个仓库中嵌入另一个Git仓库的功能，允许将外部项目作为子目录引入主项目，同时保持各自独立的版本历史和提交记录。",
+  "actual_meaning": "Submodule适用于管理项目的外部依赖或共享组件。主仓库只记录子模块的引用（特定提交哈希），不存储子模块的实际代码。团队成员需要额外执行git submodule update来拉取子模块代码。虽然submodule功能强大，但使用起来较为复杂，容易出现子模块版本不同步等问题。现代项目中，monorepo方案或包管理器（npm/pip）往往是更简单的替代方案。",
+  "when_used": "1. 引入外部库的特定版本作为项目依赖\n2. 多个项目共享公共组件库\n3. 大型项目的模块化管理",
+  "example": "```bash\n# 添加子模块\ngit submodule add https://github.com/lib/lib.git vendor/lib\n\n# 克隆包含子模块的仓库\ngit clone --recurse-submodules https://github.com/project/project.git\n\n# 已克隆仓库后初始化子模块\ngit submodule init\ngit submodule update\n\n# 更新子模块到最新提交\ngit submodule update --remote\n\n# 更新所有子模块\ngit submodule update --init --recursive\n\n# 查看子模块状态\ngit submodule status\n\n# 删除子模块\ngit rm vendor/lib\nrm -rf .git/modules/vendor/lib\n\n# 在.gitmodules中配置子模块\n# [submodule \"vendor/lib\"]\n#   path = vendor/lib\n#   url = https://github.com/lib/lib.git\n```",
+  "common_misunderstanding": "1. 认为clone时会自动拉取子模块：默认不会，需要--recurse-submodules或后续手动init/update\n2. 认为submodule是最佳的依赖管理方案：对于大多数场景，包管理器（npm/pip/cargo）更简单高效",
+  "error_cases": [
+    {
+      "error": "fatal: no submodule mapping found in .gitmodules",
+      "description": "子模块配置文件缺失或损坏",
+      "solution": "检查.gitmodules文件是否存在且内容正确，或重新添加子模块"
+    },
+    {
+      "error": "Submodule is not initialized",
+      "description": "子模块目录存在但内容为空",
+      "solution": "执行git submodule init && git submodule update初始化和拉取子模块代码"
+    }
+  ],
+  "related_terms": ["monorepo", "package-manager", "dependency"],
+  "tags": ["git", "高级操作", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

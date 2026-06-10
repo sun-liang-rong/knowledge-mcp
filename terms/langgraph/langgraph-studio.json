@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-studio",
+  "term": "LangGraph Studio",
+  "translation": "LangGraph Studio",
+  "layer": "框架层",
+  "category": "langgraph",
+  "difficulty": "beginner",
+  "definition": "LangGraph提供的可视化IDE，用于设计、调试和测试LangGraph图，支持可视化图结构、检查状态、单步调试。",
+  "实际_meaning": "在实际开发中用于快速原型设计、调试图的执行流程、检查每一步的状态变化、测试不同的输入场景。",
+  "实际_meaning": "在实际开发中用于快速原型设计、调试图的执行流程、检查每一步的状态变化、测试不同的输入场景。",
+  "when_used": "开发LangGraph应用时的可视化调试、图结构设计、执行流程检查、状态检查等场景。",
+  "example": "# 启动LangGraph Studio\nlanggraph dev\n# 浏览器打开 http://localhost:2024\n# 可视化查看图结构、执行流程、状态变化",
+  "best_practices": ["使用Studio进行图的初始设计和调试", "利用时间旅行功能回放执行历史", "使用Studio测试不同的输入场景"],
+  "common_mistakes": ["未正确配置langgraph.json导致Studio无法加载", "Studio与实际部署环境配置不一致", "未利用Studio的调试功能导致问题排查困难"],
+  "error_cases": [{"error": "Studio无法连接到LangGraph服务器", "solution": "检查langgraph.json配置是否正确，确保服务器已启动"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["langgraph_basics"], "next_skills": ["langgraph_debug", "langgraph_testing"], "related_skills": ["langgraph_debug", "langgraph_visualize"], "scenarios": ["图设计", "调试", "测试", "原型开发"]},
+  "related_terms": ["langgraph-dev", "visualization", "debugging", "time-travel"],
+  "tags": ["Studio", "IDE", "调试", "可视化"],
+  "source": "LangGraph官方文档"
+}

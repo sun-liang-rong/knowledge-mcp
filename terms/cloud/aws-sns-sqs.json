@@ -1,0 +1,19 @@
+{
+  "id": "cloud_aws_sns_sqs",
+  "term": "AWS SNS + SQS Fan-out Pattern",
+  "translation": "AWS SNS+SQS扇出模式",
+  "layer": "架构层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "结合SNS（Simple Notification Service）和SQS（Simple Queue Service）实现消息的扇出分发和可靠消费的架构模式。",
+  "actual_meaning": "SNS作为发布/订阅消息中心，将消息同时分发到多个SQS队列（Fan-out模式）。每个SQS队列独立消费，实现不同服务对同一事件的独立处理。支持消息过滤（Filter Policy）减少不必要的处理。相比直接SNS到Lambda，SQS提供了缓冲、重试和死信队列能力。",
+  "when_used": "1. 一个事件需要多个服务独立处理\n2. 需要消息缓冲和可靠投递\n3. 不同消费者需要不同的处理速度\n4. 需要死信队列处理失败消息",
+  "example": "```yaml\n# CloudFormation配置\nResources:\n  OrderTopic:\n    Type: AWS::SNS::Topic\n    Properties:\n      TopicName: order-events\n\n  EmailQueue:\n    Type: AWS::SQS::Queue\n    Properties:\n      QueueName: email-notifications\n      RedrivePolicy:\n        deadLetterTargetArn: !GetAtt EmailDLQ.Arn\n        maxReceiveCount: 3\n\n  EmailSubscription:\n    Type: AWS::SNS::Subscription\n    Properties:\n      TopicArn: !Ref OrderTopic\n      Protocol: sqs\n      Endpoint: !GetAtt EmailQueue.Arn\n      FilterPolicy:\n        eventType:\n          - order_created\n\n  InventoryQueue:\n    Type: AWS::SQS::Queue\n    Properties:\n      QueueName: inventory-updates\n\n  InventorySubscription:\n    Type: AWS::SNS::Subscription\n    Properties:\n      TopicArn: !Ref OrderTopic\n      Protocol: sqs\n      Endpoint: !GetAtt InventoryQueue.Arn\n```",
+  "best_practices": ["为SQS队列配置死信队列（DLQ）", "使用Filter Policy减少不必要的消息投递", "配置消息保留时间和可见性超时"],
+  "common_mistakes": ["未配置DLQ导致失败消息丢失", "SNS到SQS的访问策略配置不正确", "消息大小超过256KB限制"],
+  "error_cases": [{"error": "Message not delivered to SQS", "solution": "检查SNS订阅的访问策略和SQS队列策略"}, {"error": "Messages accumulating in DLQ", "solution": "分析DLQ中的消息，修复处理逻辑后重新处理"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["sns", "sqs"], "next_skills": ["aws-eventbridge"], "related_skills": ["aws-kinesis"], "scenarios": ["事件扇出分发", "微服务消息传递"]},
+  "related_terms": ["cloud_sns", "cloud_sqs"],
+  "tags": ["cloud", "AWS", "消息队列", "SNS", "SQS", "扇出"],
+  "source": "开发者知识图谱"
+}

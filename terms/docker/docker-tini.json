@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-tini",
+  "term": "Tini",
+  "translation": "Tini 初始化进程",
+  "layer": "最佳实践层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "一个轻量级的 init 进程，用于容器中正确处理信号转发和僵尸进程回收",
+  "actual_meaning": "Tini 解决了容器中 PID 1 进程不处理子进程回收和信号转发的问题，是 Docker 官方推荐的 init 方案",
+  "when_used": "容器中运行的应用可能产生子进程，或需要确保正确处理停止信号时",
+  "example": "# Dockerfile 方式\nFROM node:18-alpine\nRUN apk add --no-cache tini\nENTRYPOINT [\"/sbin/tini\", \"--\"]\nCMD [\"node\", \"server.js\"]\n# 或使用 docker run --init",
+  "best_practices": ["始终在生产镜像中使用 tini", "使用 JSON 数组形式的 ENTRYPOINT", "配合 --init 参数使用"],
+  "common_mistakes": ["未使用 exec 形式导致 tini 无法正确转发信号", "在不需要 init 的单进程容器中过度使用", "忘记在 ENTRYPOINT 中指定 tini"],
+  "error_cases": [{"error": "僵尸进程在容器中堆积", "solution": "添加 tini 作为 init 进程，它会自动回收僵尸进程"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-init-process", "docker-cmd"], "next_skills": ["docker-s6-overlay"], "related_skills": ["docker-init-process", "docker-supervisord"], "scenarios": ["生产镜像优化", "进程管理"]},
+  "related_terms": ["docker-init-process", "docker-supervisord"],
+  "tags": ["init", "process", "zombie", "signal"],
+  "source": "https://github.com/krallin/tini"
+}

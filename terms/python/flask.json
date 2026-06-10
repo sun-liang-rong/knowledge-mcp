@@ -1,0 +1,32 @@
+{
+  "id": "python_flask",
+  "term": "Flask",
+  "translation": "Flask框架",
+  "layer": "框架层",
+  "category": "python",
+  "sub_category": "Web框架",
+  "difficulty": "beginner",
+  "definition": "Flask是一个轻量级的Python Web微框架，核心简洁只提供路由和请求处理，通过扩展（如Flask-SQLAlchemy、Flask-Login）按需添加功能。基于Werkzeug WSGI工具库和Jinja2模板引擎。",
+  "actual_meaning": "Flask是最受欢迎的Python微框架，以简洁灵活著称。它不限制项目结构和组件选择，非常适合小型项目、原型开发和API服务。但随着项目规模增长，缺乏内置功能可能成为劣势，此时可考虑迁移到Django或FastAPI。",
+  "when_used": "1. 快速原型开发和小型Web应用\n2. 轻量级RESTful API服务\n3. 学习Web开发入门框架\n4. 微服务架构中的单个服务",
+  "example": "```python\nfrom flask import Flask, jsonify, request\n\napp = Flask(__name__)\n\n# 简单路由\n@app.route('/')\ndef hello():\n    return 'Hello, World!'\n\n# RESTful API\n@app.route('/api/users', methods=['POST'])\ndef create_user():\n    data = request.get_json()\n    # 验证和保存数据...\n    return jsonify({\"message\": \"用户创建成功\", \"user\": data}), 201\n\n# 带参数的路由\n@app.route('/api/users/<int:user_id>')\ndef get_user(user_id):\n    return jsonify({\"id\": user_id, \"name\": \"张三\"})\n\n# 蓝图组织路由\nfrom flask import Blueprint\napi = Blueprint('api', __name__, url_prefix='/api')\n\n@api.route('/health')\ndef health():\n    return jsonify({\"status\": \"ok\"})\n\napp.register_blueprint(api)\n\nif __name__ == '__main__':\n    app.run(debug=True)\n```",
+  "common_misunderstanding": "1. 在生产环境使用Flask内置服务器——Flask的开发服务器不适合生产环境，应使用Gunicorn或uWSGI\n2. 在应用实例上直接定义所有路由——应使用Blueprint组织路由，保持代码结构清晰\n3. 认为Flask不支持异步——Flask 2.0+已支持async视图函数",
+  "error_cases": [
+    {
+      "error": "循环导入导致ImportError",
+      "description": "Flask应用中模块间相互引用容易产生循环导入",
+      "solution": "使用Flask的工厂模式（create_app函数）延迟导入"
+    },
+    {
+      "error": "SECRET_KEY未设置安全风险",
+      "description": "未设置SECRET_KEY时session和CSRF保护不安全",
+      "solution": "设置随机的SECRET_KEY，生产环境从环境变量读取"
+    }
+  ],
+  "related_terms": ["python_django", "python_fastapi", "python_werkzeug", "python_jinja2"],
+  "tags": ["python", "Web框架", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

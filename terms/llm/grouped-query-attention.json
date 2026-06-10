@@ -1,0 +1,19 @@
+{
+  "id": "llm_grouped_query_attention",
+  "term": "Grouped Query Attention",
+  "translation": "分组查询注意力",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "将查询头分成多组，每组共享一组Key和Value头的注意力机制，在多头注意力和多查询注意力之间取得平衡。",
+  "actual_meaning": "在实际开发中，GQA将KV头数量从H减少到G（G<H），显著减少KV Cache的内存占用，同时保持接近MHA的质量。LLaMA 2 70B、Qwen等模型采用GQA，是大模型推理优化的关键技术。",
+  "when_used": "大模型推理优化、减少KV Cache内存、平衡质量和效率时使用。",
+  "example": "class GroupedQueryAttention(nn.Module):\n    def __init__(self, d_model, n_heads, n_kv_heads):\n        super().__init__()\n        self.n_heads = n_heads\n        self.n_kv_heads = n_kv_heads\n        self.n_rep = n_heads // n_kv_heads  # 每组共享的头数\n        self.wq = nn.Linear(d_model, n_heads * d_head, bias=False)\n        self.wk = nn.Linear(d_model, n_kv_heads * d_head, bias=False)\n        self.wv = nn.Linear(d_model, n_kv_heads * d_head, bias=False)\n    def forward(self, x):\n        q = self.wq(x).view(B, T, self.n_heads, D)\n        k = self.wk(x).view(B, T, self.n_kv_heads, D)\n        v = self.wv(x).view(B, T, self.n_kv_heads, D)\n        # 扩展KV头以匹配Q头数\n        k = k.repeat_interleave(self.n_rep, dim=2)\n        v = v.repeat_interleave(self.n_rep, dim=2)",
+  "best_practices": ["KV头数设为Q头数的1/4到1/8", "配合Flash Attention使用", "在大模型（>7B）上效果更明显"],
+  "common_mistakes": ["KV头数设置过少导致质量下降", "不理解repeat_interleave的作用", "忽略GQA对训练和推理的不同影响"],
+  "error_cases": [{"error": "GQA模型质量明显不如MHA", "solution": "增加KV头数或使用MQA"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["multi-head-attention", "attention"], "next_skills": ["multi-query-attention", "flash-attention-v2"], "related_skills": ["multi-query-attention", "flash-attention-v2"], "scenarios": ["推理优化", "内存优化"]},
+  "related_terms": ["multi-query-attention", "flash-attention-v2", "llama-architecture"],
+  "tags": ["attention", "efficiency", "gqa"],
+  "source": "Ainslie et al. 2023"
+}

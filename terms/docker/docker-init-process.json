@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-init-process",
+  "term": "Docker Init Process",
+  "translation": "Docker 初始化进程",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "容器中 PID 1 的进程，负责信号处理和僵尸进程回收",
+  "actual_meaning": "容器中 PID 1 进程承担 init 角色，需要正确处理信号转发和子进程回收，否则会导致僵尸进程堆积和信号无法传递",
+  "when_used": "容器中运行多进程应用，或需要确保优雅关闭时",
+  "example": "# 使用 --init 参数\ndocker run --init myapp\n# 或在 Dockerfile 中使用 tini\nRUN apk add --no-cache tini\nENTRYPOINT [\"/sbin/tini\", \"--\"]\nCMD [\"node\", \"server.js\"]",
+  "best_practices": ["使用 docker run --init 启用 tini", "在 Dockerfile 中显式使用 tini", "避免在容器中运行多个需要独立管理的进程"],
+  "common_mistakes": ["PID 1 进程不处理 SIGTERM 导致无法优雅关闭", "多进程容器中僵尸进程未回收", "shell 脚本作为 ENTRYPOINT 导致信号传递失败"],
+  "error_cases": [{"error": "容器停止时应用未收到 SIGTERM 信号", "solution": "使用 exec 形式的 CMD 或 ENTRYPOINT，或使用 tini 作为 init 进程"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-cmd", "docker-entrypoint"], "next_skills": ["docker-tini", "docker-s6-overlay"], "related_skills": ["docker-tini", "docker-supervisord"], "scenarios": ["信号处理", "僵尸进程回收", "优雅关闭"]},
+  "related_terms": ["docker-tini", "docker-s6-overlay", "docker-supervisord"],
+  "tags": ["process", "init", "signal", "pid1"],
+  "source": "Docker 官方文档"
+}

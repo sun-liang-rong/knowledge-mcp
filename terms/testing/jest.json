@@ -1,0 +1,37 @@
+{
+  "id": "testing_jest",
+  "term": "Jest",
+  "translation": "Jest测试框架",
+  "layer": "框架层",
+  "category": "testing",
+  "sub_category": "测试框架",
+  "difficulty": "beginner",
+  "definition": "Facebook开发的JavaScript测试框架，提供零配置、内置断言、Mock、覆盖率等完整的测试功能。",
+  "actual_meaning": "Jest是JavaScript/TypeScript生态中最流行的测试框架，开箱即用。它内置了断言库、Mock系统、快照测试和覆盖率工具，无需额外配置。Jest支持并行测试执行、智能重试失败测试、交互式监听模式。广泛用于React、Node.js项目的单元测试和集成测试。",
+  "when_used": "1. React项目单元测试时\n2. Node.js项目测试时\n3. 需要开箱即用的测试方案时\n4. 需要内置Mock功能时\n5. 需要快照测试时",
+  "example": "```typescript\n// 基础测试\nimport { sum, multiply } from './math';\n\ndescribe('Math functions', () => {\n  test('adds 1 + 2 to equal 3', () => {\n    expect(sum(1, 2)).toBe(3);\n  });\n\n  test('multiplies 2 * 3 to equal 6', () => {\n    expect(multiply(2, 3)).toBe(6);\n  });\n\n  test('throws on invalid input', () => {\n    expect(() => sum('a', 1)).toThrow();\n  });\n});\n\n// 异步测试\ndescribe('Async operations', () => {\n  test('fetches user data', async () => {\n    const user = await fetchUser(1);\n    expect(user).toEqual({ id: 1, name: 'John' });\n  });\n\n  test('resolves promise', () => {\n    return expect(Promise.resolve('hello')).resolves.toBe('hello');\n  });\n});\n\n// Mock\ndescribe('Mock functions', () => {\n  test('mocks implementation', () => {\n    const mockFn = jest.fn((x) => x * 2);\n    expect(mockFn(5)).toBe(10);\n    expect(mockFn).toHaveBeenCalledWith(5);\n    expect(mockFn).toHaveBeenCalledTimes(1);\n  });\n\n  test('mocks module', () => {\n    jest.mock('./api');\n    const { fetchUser } = require('./api');\n    fetchUser.mockResolvedValue({ id: 1, name: 'Mocked' });\n\n    return expect(fetchUser(1)).resolves.toEqual({ id: 1, name: 'Mocked' });\n  });\n\n  test('spies on method', () => {\n    const obj = { calculate: (x: number) => x * 2 };\n    const spy = jest.spyOn(obj, 'calculate');\n    obj.calculate(5);\n    expect(spy).toHaveBeenCalledWith(5);\n    spy.mockRestore();\n  });\n});\n\n// 生命周期\ndescribe('Setup and teardown', () => {\n  beforeAll(() => { /* 全局准备 */ });\n  afterAll(() => { /* 全局清理 */ });\n  beforeEach(() => { /* 每个测试前 */ });\n  afterEach(() => { /* 每个测试后 */ });\n\n  test('example', () => {\n    expect(true).toBe(true);\n  });\n});\n\n// 快照测试\ndescribe('Snapshot', () => {\n  test('renders correctly', () => {\n    const config = { debug: false, port: 3000 };\n    expect(config).toMatchSnapshot();\n  });\n});\n```\n\n```javascript\n// jest.config.js\nmodule.exports = {\n  testEnvironment: 'node',\n  roots: ['<rootDir>/src'],\n  testMatch: ['**/__tests__/**/*.ts', '**/?(*.)+(spec|test).ts'],\n  transform: { '^.+\\.ts$': 'ts-jest' },\n  collectCoverageFrom: ['src/**/*.ts', '!src/index.ts'],\n  coverageThreshold: {\n    global: { branches: 80, functions: 80, lines: 80, statements: 80 }\n  },\n  setupFilesAfterSetup: ['<rootDir>/src/test/setup.ts']\n};\n```",
+  "common_misunderstanding": "1. Jest只能测试React：Jest可以测试任何JavaScript/TypeScript代码\n2. Jest和Mocha一样：Jest是全功能框架，Mocha需要搭配其他库\n3. 快照测试很可靠：快照测试容易流于形式，应谨慎使用",
+  "error_cases": [
+    {
+      "error": "测试超时",
+      "description": "异步操作未在默认5秒内完成",
+      "solution": "使用jest.setTimeout()或test('name', async () => {...}, timeout)"
+    },
+    {
+      "error": "Mock泄漏",
+      "description": "Mock状态影响后续测试",
+      "solution": "使用afterEach中的jest.restoreAllMocks()清理"
+    },
+    {
+      "error": "模块解析失败",
+      "description": "TypeScript或ESM模块无法正确解析",
+      "solution": "配置transform和moduleNameMapper"
+    }
+  ],
+  "related_terms": ["testing", "vitest", "mocha", "snapshot", "mock", "coverage"],
+  "tags": ["测试", "Jest", "JavaScript", "框架"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

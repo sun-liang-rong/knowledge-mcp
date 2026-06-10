@@ -1,0 +1,19 @@
+{
+  "id": "networking_ipsec",
+  "term": "IPsec (Internet Protocol Security)",
+  "translation": "互联网协议安全",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "在网络层对 IP 数据包进行加密和认证的安全协议族",
+  "actual_meaning": "IPsec 提供传输模式和隧道模式两种加密方式，通过 IKE 协商密钥，是站点间 VPN 的标准协议",
+  "when_used": "站点间 VPN、云 VPN 连接、网络层加密",
+  "example": "# strongSwan IPsec 配置\n# /etc/ipsec.conf\nconfig setup\n  charondebug=\"ike 2, knl 2, cfg 2\"\n\nconn site-to-site\n  authby=secret\n  left=203.0.113.1\n  leftsubnet=10.0.0.0/24\n  right=198.51.100.1\n  rightsubnet=10.1.0.0/24\n  ike=aes256-sha256-modp2048!\n  esp=aes256-sha256!\n  keyexchange=ikev2\n  auto=start\n\n# /etc/ipsec.secrets\n203.0.113.1 198.51.100.1 : PSK \"shared-secret\"\n\n# 启动\nipsec start\nipsec up site-to-site\nipsec statusall",
+  "best_practices": ["使用 IKEv2 替代 IKEv1", "使用强加密算法（AES-256）", "定期轮换预共享密钥"],
+  "common_mistakes": ["防火墙未放行 ESP（IP 协议 50）和 UDP 500/4500", "加密算法不匹配导致协商失败", "NAT-T 配置不当"],
+  "error_cases": [{"error": "IPsec SA 协商失败", "solution": "检查 IKE 配置（加密算法、DH 组、认证方式）是否与对端匹配"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["vpn-net", "ssl-tls-handshake"], "next_skills": [], "related_skills": ["wireguard", "openvpn", "vpn-net"], "scenarios": ["站点间 VPN", "云连接"]},
+  "related_terms": ["wireguard", "openvpn", "vpn-net"],
+  "tags": ["ipsec", "vpn", "encryption", "ike"],
+  "source": "RFC 4301"
+}

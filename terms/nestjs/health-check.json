@@ -1,0 +1,38 @@
+{
+  "id": "nestjs_health-check",
+  "term": "Health Check",
+  "translation": "健康检查",
+  "layer": "最佳实践层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "健康检查用于监控应用及其依赖服务的运行状态。NestJS 通过 @nestjs/terminus 包提供健康检查功能，支持数据库、Redis、内存、磁盘等多种检查指标。",
+  "actual_meaning": "健康检查端点通常被负载均衡器、Kubernetes 探针或监控系统调用，用于判断应用是否正常运行。@nestjs/terminus 提供 HealthCheckService 和各种指示器（TypeOrmHealthIndicator、MemoryHealthIndicator 等）。",
+  "when_used": "Kubernetes liveness/readiness 探针、负载均衡器健康检查、监控告警、服务可用性报告。",
+  "example": "```typescript\nimport { HealthCheckService, TypeOrmHealthIndicator, HealthCheck } from '@nestjs/terminus';\n\n@Controller('health')\nexport class HealthController {\n  constructor(\n    private health: HealthCheckService,\n    private db: TypeOrmHealthIndicator,\n  ) {}\n\n  @Get()\n  @HealthCheck()\n  check() {\n    return this.health.check([\n      () => this.db.pingCheck('database'),\n      () => this.memory.checkRSS('memory_rss', 300 * 1024 * 1024),\n    ]);\n  }\n}\n```",
+  "best_practices": [
+    "区分 liveness 和 readiness 检查",
+    "健康检查应快速响应，避免复杂计算",
+    "监控所有关键依赖（数据库、缓存、消息队列）"
+  ],
+  "common_mistakes": [
+    "健康检查端点未设置超时导致监控系统超时",
+    "检查项过多导致响应时间过长影响负载均衡判断",
+    "未区分存活检查和就绪检查导致问题容器未被移除"
+  ],
+  "error_cases": [
+    {
+      "error": "Health check timeout",
+      "solution": "为每个检查项设置合理的超时时间，或减少检查项数量"
+    }
+  ],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["NestJS 控制器", "监控概念"],
+    "next_skills": ["custom-health-indicator", "kubernetes-probes", "prometheus-metrics"],
+    "related_skills": ["typeorm", "redis", "monitoring"],
+    "scenarios": ["Kubernetes 探针", "监控告警", "服务状态报告"]
+  },
+  "related_terms": ["nestjs_terminus", "nestjs_monitoring", "nestjs_kubernetes"],
+  "tags": ["health", "monitoring", "devops", "observability"],
+  "source": "https://docs.nestjs.com/recipes/terminus"
+}

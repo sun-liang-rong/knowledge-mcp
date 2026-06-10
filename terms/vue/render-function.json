@@ -1,0 +1,20 @@
+{
+  "id": "vue_render-function",
+  "term": "Render Function",
+  "翻译": "渲染函数",
+  "translation": "渲染函数",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "advanced",
+  "definition": "使用h()函数直接创建VNode的编程方式，绕过模板编译，提供更灵活的渲染控制。",
+  "actual_meaning": "在实际开发中用于需要高度动态渲染逻辑的场景，如递归组件、高阶组件、动态标签渲染等模板难以表达的情况。",
+  "when_used": "需要动态决定渲染结构、创建高阶组件、实现递归渲染或编写组件库时使用。",
+  "example": "import { h } from 'vue'\nexport default {\n  props: ['level'],\n  render() {\n    return h('h' + this.level, { class: 'heading' }, this.$slots.default())\n  }\n}",
+  "best_practices": ["优先使用模板，仅在必要时使用渲染函数", "配合withDirectives/useSlots等辅助函数", "使用Fragment返回多个根节点"],
+  "common_mistakes": ["在h()中错误传递事件监听器的格式", "忘记处理slots导致子内容丢失", "在渲染函数中直接修改响应式状态"],
+  "error_cases": [{"error": "渲染函数返回多个根节点报错", "solution": "使用Fragment包装多个子节点：return h(Fragment, null, [...])"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["vue_component", "vue_vnode"], "next_skills": ["vue_jsx", "vue_library-dev"], "related_skills": ["vue_jsx", "vue_functional-component"], "scenarios": ["组件库开发", "动态渲染", "高阶组件"]},
+  "related_terms": ["h()", "VNode", "JSX", "Fragment"],
+  "tags": ["渲染函数", "高级", "底层API", "VNode"],
+  "source": "Vue.js官方文档"
+}

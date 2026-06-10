@@ -1,0 +1,19 @@
+{
+  "id": "llm_litellm",
+  "term": "LiteLLM",
+  "translation": "LiteLLM",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "统一的LLM API代理层，用OpenAI兼容格式调用100+个不同提供商的模型。",
+  "actual_meaning": "解决多模型切换痛点的开源库。一套代码兼容OpenAI、Anthropic、Google、Azure等所有主流提供商。支持负载均衡、fallback、成本追踪等企业级功能。",
+  "when_used": "需要同时使用多个LLM提供商；快速切换不同模型做对比；需要统一的成本监控和日志；构建LLM网关/代理服务。",
+  "example": "import litellm\n# 统一调用方式\nresponse = litellm.completion(\n    model='claude-sonnet-4-20250514',  # Anthropic\n    messages=[{'role': 'user', 'content': 'Hello'}]\n)\nresponse = litellm.completion(\n    model='gpt-4o',  # OpenAI\n    messages=[{'role': 'user', 'content': 'Hello'}]\n)\nresponse = litellm.completion(\n    model='gemini/gemini-pro',  # Google\n    messages=[{'role': 'user', 'content': 'Hello'}]\n)\n# 设置fallback\nresponse = litellm.completion(\n    model='gpt-4o',\n    messages=[{'role': 'user', 'content': 'Hello'}],\n    fallbacks=['claude-sonnet-4-20250514', 'gemini/gemini-pro']\n)",
+  "best_practices": ["使用LiteLLM做多模型切换和fallback", "通过LiteLLM Proxy搭建统一API网关", "利用成本追踪功能监控不同模型的费用", "配置超时和重试策略"],
+  "common_mistakes": ["模型名称格式不正确(不同提供商格式不同)", "未正确配置API Key", "忽略LiteLLM自身的版本兼容性"],
+  "error_cases": [{"error": "Model not found", "solution": "检查模型名称格式，参考LiteLLM文档"}, {"error": "不同模型输出格式不一致", "solution": "LiteLLM统一为OpenAI格式，检查是否正确使用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["openai-api", "claude-api"], "next_skills": ["llm-gateway", "load-balancing"], "related_skills": ["openai-api", "claude-api"], "scenarios": ["多模型管理", "API网关", "成本优化"]},
+  "related_terms": ["openai-api", "claude-api", "model-registry"],
+  "tags": ["工具", "API代理", "开源"],
+  "source": "LiteLLM Documentation"
+}

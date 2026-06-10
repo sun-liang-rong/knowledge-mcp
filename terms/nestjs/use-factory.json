@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_use-factory",
+  "term": "Use Factory",
+  "translation": "工厂模式提供者",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "通过工厂函数动态创建提供者实例的自定义提供者方式，支持同步和异步创建逻辑",
+  "actual_meaning": "当提供者实例需要根据配置、环境变量或其他依赖动态决定时使用。工厂函数可以接收注入的依赖并返回最终实例",
+  "when_used": "需要异步初始化、根据环境动态配置服务、组合多个依赖创建实例时",
+  "example": "{\n  provide: 'DATABASE',\n  useFactory: async (configService: ConfigService) => {\n    const conn = await createConnection(configService.get('DB_URL'));\n    return conn;\n  },\n  inject: [ConfigService]\n}",
+  "best_practices": ["明确inject数组顺序", "工厂函数内做好错误处理", "使用async/await处理异步初始化"],
+  "common_mistakes": ["忘记在inject中声明依赖", "工厂函数返回undefined导致注入失败", "异步工厂未正确await"],
+  "error_cases": [{"error": "TypeError: Cannot read property of undefined", "solution": "确保工厂函数中的inject依赖已正确注册"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["custom-provider"], "next_skills": ["module-ref", "discover-service"], "related_skills": ["use-value", "use-existing"], "scenarios": ["数据库连接池初始化", "动态API客户端创建"]},
+  "related_terms": ["custom-provider", "use-value", "use-existing"],
+  "tags": ["di", "factory", "provider", "async"],
+  "source": "NestJS官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "opencode_cursor-context",
+  "term": "Cursor Context",
+  "translation": "Cursor上下文",
+  "layer": "概念层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "Cursor IDE中AI理解代码的上下文系统，包括当前文件、选中代码、项目结构、@引用等。",
+  "actual_meaning": "Cursor Context决定了AI能\"看到\"多少信息。通过@file、@codebase、@docs等引用，开发者可以精确控制AI的上下文范围。更好的上下文意味着更准确的AI输出。",
+  "when_used": "1. 提供AI理解代码的上下文\n2. 引用相关文件\n3. 搜索代码库\n4. 引用文档\n5. 控制AI的视野范围",
+  "example": "```\n# Cursor上下文引用\n\n# @file - 引用特定文件\n@file src/main.py\n@file src/utils/helper.ts\n\n# @codebase - 搜索整个代码库\n@codebase 搜索所有使用JWT的地方\n@codebase 找出所有TODO注释\n\n# @docs - 引用文档\n@docs https://docs.python.org/3/\n@docs React文档\n\n# @web - 搜索网络\n@web 最新的React最佳实践\n\n# @definitions - 引用定义\n@definitions User类的定义\n\n# 组合使用\n@file src/auth.ts @file src/models/user.ts\n用户: 这两个文件之间有什么关联？\n\n# 上下文大小控制\n# Settings > Cursor > Context Lines\n# 默认50行，可调整\n```\n\n```json\n// Cursor上下文设置\n{\n  \"cursor.context.codebaseSearch\": true,\n  \"cursor.context.maxFiles\": 20,\n  \"cursor.context.includeHidden\": false\n}\n```\n\n```bash\n# 上下文最佳实践\n# 1. 引用相关文件\n# 2. 使用@codebase搜索\n# 3. 引用官方文档\n# 4. 控制上下文大小\n# 5. 组合多个引用\n```",
+  "best_practices": ["使用@引用提供精确上下文", "@codebase用于全局搜索", "引用官方文档确保准确性"],
+  "common_mistakes": ["上下文不足导致AI理解错误", "上下文过多浪费token", "不使用@引用"],
+  "error_cases": [{"error": "AI answer inaccurate", "solution": "提供更多相关文件的@引用"}, {"error": "Search not finding", "solution": "使用@codebase而非@file"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["cursor-ide"], "next_skills": [], "related_skills": ["cursor-chat"], "scenarios": ["上下文管理", "AI优化"]},
+  "related_terms": ["cursor-chat", "cursor-composer"],
+  "tags": ["cursor", "context", "ai", "reference"],
+  "source": "Cursor文档 Context"
+}

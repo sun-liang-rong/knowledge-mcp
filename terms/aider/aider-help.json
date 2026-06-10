@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-help",
+  "term": "Aider Help System",
+  "translation": "Aider 帮助系统",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider 内置的帮助系统，提供命令说明、使用指南和故障排除信息。",
+  "actual_meaning": "/help 命令显示所有可用的斜杠命令及其说明，--help 参数显示命令行选项，是快速学习 Aider 的入口。",
+  "when_used": "不确定某个命令的用法、需要查看所有可用命令、或遇到问题需要帮助时。",
+  "example": "```bash\n# 命令行帮助\naider --help\n\n# 会话中查看帮助\n/help\n\n# 特定主题帮助\n/help models    # 模型相关帮助\n/help git       # Git 相关帮助\n/help files     # 文件管理帮助\n\n# 常见问题排查\n# Q: 如何切换模型？\n# A: /model gpt-4\n\n# Q: 如何撤销修改？\n# A: /undo\n\n# Q: 如何查看修改？\n# A: /diff\n```",
+  "best_practices": ["遇到问题先查看 /help", "使用 --help 了解命令行选项", "收藏常用命令提高效率"],
+  "common_mistakes": ["不查看帮助直接尝试", "忽略命令行参数的帮助信息"],
+  "error_cases": [{"error": "Unknown command", "solution": "使用 /help 查看所有可用命令"}, {"error": "Feature not working as expected", "solution": "查看 --help 确认参数用法"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["aider-install"], "next_skills": ["aider-config", "aider-chat"], "related_skills": ["aider-chat"], "scenarios": ["学习入门", "问题排查"]},
+  "related_terms": ["aider-chat"],
+  "tags": ["help", "documentation", "reference"],
+  "source": "https://aider.chat/docs/usage.html"
+}

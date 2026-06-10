@@ -1,0 +1,19 @@
+{
+  "id": "networking_dns_record_types",
+  "term": "DNS Record Types",
+  "translation": "DNS记录类型",
+  "layer": "术语层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "DNS记录类型定义了域名系统中不同种类的资源记录，包括A（IPv4地址）、AAAA（IPv6地址）、CNAME（别名）、MX（邮件）、TXT（文本）、NS（域名服务器）等。",
+  "actual_meaning": "理解DNS记录类型是域名管理和Web部署的基础。A/AAAA用于指向服务器IP，CNAME用于别名（如www），MX用于邮件服务器，TXT用于域名验证和SPF/DKIM配置。",
+  "when_used": "域名配置、邮件服务设置、CDN配置、SSL证书验证、域名所有权验证。",
+  "example": "# 常见DNS记录\n# A记录 - 指向IPv4\nexample.com.    IN  A     93.184.216.34\n\n# AAAA记录 - 指向IPv6\nexample.com.    IN  AAAA  2606:2800:220:1:248:1893:25c8:1946\n\n# CNAME记录 - 别名\nwww.example.com. IN CNAME example.com.\n\n# MX记录 - 邮件\nexample.com.    IN  MX  10 mail.example.com.\n\n# TXT记录 - 验证\nexample.com.    IN  TXT  \"v=spf1 include:_spf.google.com ~all\"\n\n# 查看记录\ndig example.com ANY +noall +answer",
+  "best_practices": ["使用CNAME简化域名管理", "配置SPF/DKIM/DMARC防邮件欺诈", "TXT记录用于域名所有权验证", "定期审计DNS记录清理无用条目"],
+  "common_mistakes": ["CNAME用于根域名（违反RFC规范）", "MX记录优先级设置不当", "TXT记录未转义特殊字符", "忘记更新DNS记录导致服务中断"],
+  "error_cases": [{"error": "CNAME与其他记录冲突", "solution": "CNAME不能与同名的其他记录共存，使用A/AAAA记录替代"}, {"error": "邮件被标记为垃圾邮件", "solution": "检查SPF、DKIM、DMARC的TXT记录配置是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dns-resolution"], "next_skills": ["cdn-net", "ssl-tls-handshake"], "related_skills": ["certificate-chain"], "scenarios": ["域名管理", "邮件配置", "SSL证书申请"]},
+  "related_terms": ["dns-resolution", "a-record", "cname", "mx-record"],
+  "tags": ["DNS", "记录", "域名配置", "基础"],
+  "source": "RFC 1035"
+}

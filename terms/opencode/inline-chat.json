@@ -1,0 +1,19 @@
+{
+  "id": "opencode_inline-chat",
+  "term": "Inline Chat",
+  "translation": "内联聊天",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "在代码编辑器内部直接与 AI 聊天的功能，无需切换到单独面板。",
+  "actual_meaning": "内联聊天让开发者在代码上下文中直接与 AI 交互，AI 可以看到当前文件和选中的代码，提供更精准的帮助。",
+  "when_used": "需要快速询问代码问题、请求修改建议、或在不离开编辑器的情况下获取 AI 帮助时。",
+  "example": "```typescript\n// VS Code Inline Chat (Ctrl+I)\n// 在代码中直接输入问题:\n\nfunction calculateDiscount(price: number, discount: number) {\n  // Ctrl+I: \"这个函数有什么问题？如何改进？\"\n  return price * discount;\n}\n\n// Cursor Inline Chat (Cmd+K)\n// 选中代码后 Cmd+K:\nfunction processData(data: any[]) {\n  // 选中这段代码，Cmd+K: \"添加类型安全和错误处理\"\n  return data.map(item => item.value);\n}\n\n// GitHub Copilot Inline Chat\n// Ctrl+I 在编辑器中打开\n```",
+  "best_practices": ["选中相关代码再打开内联聊天", "使用简明的描述获取更好结果", "接受修改前预览 diff"],
+  "common_mistakes": ["不选中代码导致 AI 缺少上下文", "描述过于模糊"],
+  "error_cases": [{"error": "Inline chat not available", "solution": "检查 AI 扩展是否安装并启用"}, {"error": "Response not relevant", "solution": "选中更多相关代码或提供更清晰描述"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": [], "related_skills": ["code-completion", "code-actions"], "scenarios": ["快速问答", "代码修改", "实时帮助"]},
+  "related_terms": ["code-actions", "github-copilot-oc"],
+  "tags": ["inline-chat", "ai", "interaction"],
+  "source": "https://code.visualstudio.com/docs/copilot/copilot-chat"
+}

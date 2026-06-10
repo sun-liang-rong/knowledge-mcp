@@ -1,0 +1,38 @@
+{
+  "id": "react_performance",
+  "term": "React Performance",
+  "translation": "React性能优化",
+  "category": "react",
+  "sub_category": "性能优化",
+  "difficulty": "advanced",
+  "definition": "通过技术手段减少React应用的重新渲染次数、提高渲染效率和用户体验。",
+  "actual_meaning": "React性能优化是前端开发的重要技能。核心策略包括：使用React.memo避免不必要的重新渲染、使用useMemo和useCallback缓存计算结果和函数引用、代码分割和懒加载、虚拟列表处理大数据、优化Context使用等。React 18引入了并发特性，进一步提升了性能。",
+  "when_used": "1. 应用响应慢时\n2. 大列表渲染卡顿时\n3. 频繁不必要的重新渲染时\n4. 包体积过大时\n5. 用户体验需要提升时",
+  "example": "```jsx\nimport React, { memo, useMemo, useCallback, useState, useEffect } from 'react';\n\n// 1. React.memo优化\nconst ExpensiveComponent = memo(({ data, onClick }) => {\n  console.log('ExpensiveComponent rendered');\n  \n  // 昂贵的计算\n  const processedData = useMemo(() => {\n    return data.map(item => ({\n      ...item,\n      processed: true\n    }));\n  }, [data]);\n  \n  return (\n    <div>\n      {processedData.map(item => (\n        <div key={item.id} onClick={() => onClick(item.id)}>\n          {item.name}\n        </div>\n      ))}\n    </div>\n  );\n});\n\n// 2. useCallback优化\nconst ParentComponent = () => {\n  const [count, setCount] = useState(0);\n  const [items, setItems] = useState([]);\n  \n  // 不好的例子：每次渲染都创建新函数\n  // const handleClick = (id) => { ... };\n  \n  // 好的例子：使用useCallback缓存函数\n  const handleClick = useCallback((id) => {\n    console.log('Clicked item:', id);\n    // 处理点击\n  }, []);\n  \n  // 依赖变化时更新\n  const handleAddItem = useCallback(() => {\n    setItems(prev => [...prev, { id: Date.now(), name: 'New Item' }]);\n  }, []);\n  \n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button onClick={() => setCount(c => c + 1)}>Increment</button>\n      <button onClick={handleAddItem}>Add Item</button>\n      <ExpensiveComponent data={items} onClick={handleClick} />\n    </div>\n  );\n};\n\n// 3. 虚拟列表\nimport { FixedSizeList } from 'react-window';\n\nconst VirtualList = memo(({ items }) => {\n  const Row = memo(({ index, style }) => (\n    <div style={style} className=\"list-item\">\n      {items[index].name}\n    </div>\n  ));\n  \n  return (\n    <FixedSizeList\n      height={600}\n      itemCount={items.length}\n      itemSize={50}\n      width=\"100%\"\n    >\n      {Row}\n    </FixedSizeList>\n  );\n});\n\n// 4. 代码分割和懒加载\nconst LazyComponent = React.lazy(() => import('./HeavyComponent'));\n\nconst App = () => {\n  const [showComponent, setShowComponent] = useState(false);\n  \n  return (\n    <div>\n      <button onClick={() => setShowComponent(true)}>\n        Load Component\n      </button>\n      \n      {showComponent && (\n        <Suspense fallback={<div>Loading...</div>}>\n          <LazyComponent />\n        </Suspense>\n      )}\n    </div>\n  );\n};\n\n// 5. 图片懒加载\nconst LazyImage = memo(({ src, alt }) => {\n  const [loaded, setLoaded] = useState(false);\n  const imgRef = useRef();\n  \n  useEffect(() => {\n    const observer = new IntersectionObserver(\n      ([entry]) => {\n        if (entry.isIntersecting) {\n          setLoaded(true);\n          observer.disconnect();\n        }\n      },\n      { threshold: 0.1 }\n    );\n    \n    if (imgRef.current) {\n      observer.observe(imgRef.current);\n    }\n    \n    return () => observer.disconnect();\n  }, []);\n  \n  return (\n    <div ref={imgRef} className=\"image-container\">\n      {loaded && (\n        <img \n          src={src} \n          alt={alt} \n          loading=\"lazy\"\n          onLoad={() => setLoaded(true)}\n        />\n      )}\n    </div>\n  );\n});\n\n// 6. 优化Context\nconst ThemeContext = React.createContext();\n\nconst ThemeProvider = memo(({ children }) => {\n  const [theme, setTheme] = useState('light');\n  \n  // 使用useMemo缓存context值\n  const contextValue = useMemo(() => ({\n    theme,\n    setTheme\n  }), [theme]);\n  \n  return (\n    <ThemeContext.Provider value={contextValue}>\n      {children}\n    </ThemeContext.Provider>\n  );\n});\n\n// 7. 避免内联对象和函数\nconst BadComponent = () => {\n  // 不好的例子：每次渲染都创建新对象\n  return (\n    <div style={{ color: 'red' }}>\n      <button onClick={() => console.log('clicked')}>\n        Click me\n      </button>\n    </div>\n  );\n};\n\nconst GoodComponent = memo(() => {\n  // 好的例子：缓存对象和函数\n  const style = useMemo(() => ({ color: 'red' }), []);\n  const handleClick = useCallback(() => console.log('clicked'), []);\n  \n  return (\n    <div style={style}>\n      <button onClick={handleClick}>\n        Click me\n      </button>\n    </div>\n  );\n});\n\n// 8. 使用React.Profiler测量性能\nconst ProfilerWrapper = ({ children, id }) => {\n  const onRenderCallback = (\n    id,\n    phase,\n    actualDuration,\n    baseDuration,\n    startTime,\n    commitTime\n  ) => {\n    console.log(`Profiler ${id}:`);\n    console.log(`  Phase: ${phase}`);\n    console.log(`  Actual duration: ${actualDuration}`);\n    console.log(`  Base duration: ${baseDuration}`);\n  };\n  \n  return (\n    <React.Profiler id={id} onRender={onRenderCallback}>\n      {children}\n    </React.Profiler>\n  );\n};\n\n// 9. 使用React.memo的自定义比较函数\nconst MemoizedComponent = memo(\n  ({ data, config }) => {\n    return <div>{data.name}</div>;\n  },\n  (prevProps, nextProps) => {\n    // 自定义比较逻辑\n    return (\n      prevProps.data.id === nextProps.data.id &&\n      prevProps.config.theme === nextProps.config.theme\n    );\n  }\n);\n\n// 10. 状态下沉\nconst BadParent = () => {\n  const [count, setCount] = useState(0);\n  \n  // 不好的例子：状态在父组件，导致子组件重新渲染\n  return (\n    <div>\n      <input \n        type=\"number\" \n        value={count} \n        onChange={(e) => setCount(Number(e.target.value))}\n      />\n      <ChildComponent count={count} />\n    </div>\n  );\n};\n\nconst GoodParent = () => {\n  // 好的例子：状态下沉到需要的组件\n  return (\n    <div>\n      <CounterInput />\n      <ExpensiveComponent />\n    </div>\n  );\n};\n\nconst CounterInput = () => {\n  const [count, setCount] = useState(0);\n  \n  return (\n    <input \n      type=\"number\" \n      value={count} \n      onChange={(e) => setCount(Number(e.target.value))}\n    />\n  );\n};\n```",
+  "common_misunderstanding": "1. 过度优化：不是所有组件都需要memo\n2. 滥用useMemo/useCallback：简单计算不需要缓存\n3. 忽略React 18并发特性：自动批处理、startTransition等\n4. 不测量就优化：应该先用Profiler找出瓶颈\n5. 忽略包大小：代码分割同样重要",
+  "error_cases": [
+    {
+      "error": "内存泄漏",
+      "description": "未清理的事件监听器或定时器",
+      "solution": "在useEffect返回清理函数"
+    },
+    {
+      "error": "过度重新渲染",
+      "description": "组件频繁不必要的重新渲染",
+      "solution": "使用React.memo、useMemo、useCallback优化"
+    },
+    {
+      "error": "包体积过大",
+      "description": "打包后文件过大，加载慢",
+      "solution": "使用代码分割、Tree Shaking、动态导入"
+    }
+  ],
+  "related_terms": ["react_memo", "use_memo", "use_callback", "virtual_list", "code_splitting", "profiler"],
+  "upstream_concepts": ["React组件", "JavaScript性能", "浏览器渲染"],
+  "downstream_concepts": ["用户体验", "Web性能", "Core Web Vitals"],
+  "tags": ["React", "性能优化", "前端", "最佳实践"],
+  "source": "React官方文档, React性能优化指南, Kent C. Dodds博客",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

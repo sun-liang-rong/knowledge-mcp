@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-stop-signal",
+  "term": "Docker STOPSIGNAL",
+  "translation": "Docker 停止信号指令",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "Dockerfile 中的 STOPSIGNAL 指令，指定发送给容器主进程的停止信号",
+  "actual_meaning": "默认 Docker 发送 SIGTERM 信号，某些应用需要自定义信号（如 Nginx 使用 SIGQUIT）实现优雅关闭",
+  "when_used": "应用需要特定信号来优雅关闭，而非默认的 SIGTERM 时",
+  "example": "STOPSIGNAL SIGQUIT\n# Nginx 示例：SIGQUIT 优雅关闭，SIGTERM 强制关闭\nSTOPSIGNAL SIGWINCH",
+  "best_practices": ["了解应用支持的信号类型", "使用 SIGQUIT 实现优雅关闭", "在应用代码中正确处理停止信号"],
+  "common_mistakes": ["使用应用不支持的信号导致无法停止", "忽略信号处理导致容器强制终止", "混淆 SIGTERM 和 SIGKILL 的区别"],
+  "error_cases": [{"error": "容器停止超时后被 SIGKILL 强制终止", "solution": "确保应用正确处理停止信号，在超时前完成清理工作"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dockerfile", "docker-cmd"], "next_skills": ["docker-init-process", "docker-tini"], "related_skills": ["docker-init-process", "docker-tini"], "scenarios": ["优雅关闭配置", "进程信号管理"]},
+  "related_terms": ["dockerfile", "docker-init-process"],
+  "tags": ["build", "signal", "shutdown"],
+  "source": "Docker 官方文档"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "mcp_mcp_security",
+  "term": "MCP Security",
+  "translation": "MCP安全",
+  "layer": "概念层",
+  "category": "mcp",
+  "sub_category": "安全",
+  "difficulty": "intermediate",
+  "definition": "MCP安全是指在Model Context Protocol中保护数据传输、访问控制和资源保护的安全实践，包括认证、授权、数据加密和输入验证等多个层面。",
+  "actual_meaning": "MCP协议本身不强制特定的安全机制，但规范和最佳实践要求在多个层面保障安全：传输层安全（TLS加密）、身份认证（OAuth 2.0等）、访问控制（权限最小化原则）、输入验证（防止提示注入和工具滥用）。由于MCP服务器可以访问本地资源和执行工具调用，安全漏洞可能导致数据泄露或任意代码执行。生产环境中部署MCP服务必须重视这些安全问题。",
+  "when_used": "1. 部署MCP服务器到生产环境时进行安全评估和加固\n2. 设计MCP服务器时规划认证和授权机制\n3. 处理敏感数据（如API密钥、用户数据）的MCP场景",
+  "example": "```python\n# MCP服务器安全实践示例\nfrom mcp.server import Server\nimport hashlib\nimport hmac\n\napp = Server(\"secure-server\")\n\n# 输入验证 - 防止注入攻击\ndef validate_input(params: dict) -> bool:\n    if not isinstance(params.get(\"query\"), str):\n        return False\n    if len(params[\"query\"]) > 10000:  # 防止过长输入\n        return False\n    return True\n\n# 权限最小化 - 只暴露必要的工具和资源\n@app.tool()\ndef safe_tool(query: str) -> str:\n    if not validate_input({\"query\": query}):\n        raise ValueError(\"Invalid input\")\n    # 处理逻辑...\n```",
+  "common_misunderstanding": "1. 以为MCP协议内置了完整的安全机制，实际上规范只提供框架，具体安全措施需要开发者自行实现\n2. 认为本地运行的MCP服务器不需要安全考虑，实际上本地服务同样可能被恶意利用",
+  "error_cases": [
+    {"error": "提示注入攻击", "description": "恶意输入通过MCP工具调用注入到模型的上下文中", "solution": "对所有工具输入进行验证和清洗，使用分隔符隔离用户输入和系统指令"},
+    {"error": "未授权的资源访问", "description": "MCP服务器暴露了过多的本地资源访问能力", "solution": "遵循最小权限原则，只暴露必要的资源和工具"}
+  ],
+  "related_terms": ["mcp_authentication", "mcp_gateway", "transport_layer_security", "access_control"],
+  "tags": ["mcp", "安全", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

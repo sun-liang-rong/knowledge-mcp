@@ -1,0 +1,25 @@
+{
+  "id": "frontend_content_visibility",
+  "term": "Content Visibility",
+  "translation": "内容可见性",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "CSS属性，控制元素是否渲染其内容，提升页面渲染性能",
+  "actual_meaning": "content-visibility: auto可以让浏览器跳过屏幕外元素的渲染，显著提升长列表和复杂页面的首次加载性能。配合contain-intrinsic-size设置占位尺寸",
+  "when_used": "1. 长列表优化\n2. 复杂页面首屏加速\n3. 折叠面板性能优化",
+  "example": "```css\n/* 长列表优化 */\n.list-item {\n  content-visibility: auto;\n  contain-intrinsic-size: 0 50px;\n}\n\n/* 折叠面板 */\n.panel-content {\n  content-visibility: hidden;\n}\n.panel-content.active {\n  content-visibility: visible;\n}\n\n/* 文章页面优化 */\n.article-section {\n  content-visibility: auto;\n  contain-intrinsic-size: auto 300px;\n}\n```",
+  "best_practices": ["设置合理的contain-intrinsic-size", "仅对屏幕外元素使用auto", "测试可访问性影响"],
+  "common_mistakes": ["不设置contain-intrinsic-size导致布局跳动", "对可见元素使用hidden", "忽略对可访问性的影响"],
+  "error_cases": [{"error": "页面加载时布局跳动", "solution": "设置contain-intrinsic-size提供占位尺寸"}],
+  "skill_tree": {
+    "level": "advanced",
+    "prerequisites": ["css-layout", "rendering-performance"],
+    "next_skills": ["virtual-scrolling", "progressive-rendering"],
+    "related_skills": ["contain", "will-change"],
+    "scenarios": ["性能优化", "长列表"]
+  },
+  "related_terms": ["performance", "css", "rendering"],
+  "tags": ["Content Visibility", "CSS性能", "渲染优化"],
+  "source": "Web.dev"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "event_sourcing_pattern",
+  "term": "Event Sourcing Pattern",
+  "translation": "事件溯源模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "expert",
+  "definition": "不存储实体的当前状态，而是存储所有导致状态变更的事件序列。实体的当前状态可以通过回放所有历史事件来重建，事件日志成为系统的唯一数据源（Single Source of Truth）。",
+  "actual_meaning": "事件溯源的核心理念是\"存储事实而非状态\"。在实际开发中，每次业务操作都会产生一个不可变的事件（如 OrderCreated、ItemAdded、PaymentReceived），这些事件按顺序存储在事件存储（Event Store）中。当前状态通过重播事件流来构建，同时可以创建快照（Snapshot）来优化重建性能。它天然提供了完整的审计追踪能力。",
+  "when_used": "1. 需要完整的审计追踪和历史回溯能力时（如金融、医疗系统）\n2. 需要支持时间旅行查询（查看任意历史时刻的状态）时\n3. 与 CQRS 结合，实现复杂的事件驱动架构时",
+  "example": "```\n// 事件定义\npublic class OrderCreatedEvent {\n  String orderId;\n  String userId;\n  List<OrderItem> items;\n  LocalDateTime occurredAt;\n}\n\npublic class OrderShippedEvent {\n  String orderId;\n  String trackingNumber;\n  LocalDateTime occurredAt;\n}\n\n// 事件溯源：通过重播事件重建状态\npublic class Order {\n  private OrderStatus status;\n  private List<OrderItem> items;\n  \n  public static Order fromEvents(List<Event> events) {\n    Order order = new Order();\n    for (Event event : events) {\n      order.apply(event);  // 依次应用每个事件\n    }\n    return order;\n  }\n  \n  private void apply(Event event) {\n    if (event instanceof OrderCreatedEvent e) {\n      this.items = e.getItems();\n      this.status = OrderStatus.CREATED;\n    } else if (event instanceof OrderShippedEvent e) {\n      this.status = OrderStatus.SHIPPED;\n    }\n  }\n}\n```",
+  "common_misunderstanding": "1. 误认为事件溯源就是消息队列，实际上消息队列是传输通道且消息会被消费删除，事件溯源的事件是持久化存储且不可变的\n2. 误认为事件溯源会让系统变慢，实际上通过快照机制可以避免每次都从头回放所有事件",
+  "error_cases": [
+    {
+      "error": "事件模式演进困难",
+      "description": "已存储的旧事件格式需要变更，但历史事件不可修改",
+      "solution": "使用事件版本号和事件升级器（Event Upcaster），在读取旧事件时将其转换为新格式"
+    },
+    {
+      "error": "事件流过长导致重建缓慢",
+      "description": "实体经历了成千上万次状态变更，从头回放所有事件耗时过长",
+      "solution": "定期创建快照（Snapshot），重建时从最近的快照开始回放后续事件"
+    }
+  ],
+  "related_terms": ["cqrs-pattern", "event-store", "eventual-consistency", "domain-driven-design"],
+  "tags": ["system-design", "架构", "设计模式", "expert"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

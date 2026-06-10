@@ -1,0 +1,19 @@
+{
+  "id": "javascript_bit_operators",
+  "term": "Bitwise Operators",
+  "translation": "位运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "位运算符对操作数的二进制位进行操作，包括 AND(&)、OR(|)、XOR(^)、NOT(~)、左移(<<)、右移(>>)、无符号右移(>>>)。",
+  "actual_meaning": "位运算在 JavaScript 中主要用于权限管理（位掩码）、性能优化（~~取整）、标志位操作等特定场景，日常开发中较少直接使用。",
+  "when_used": "权限系统（位掩码）、快速取整、标志位组合判断、底层数据处理、某些算法优化。",
+  "example": "// 基本位运算\n5 & 3; // 1 (0101 & 0011 = 0001)\n5 | 3; // 7 (0101 | 0011 = 0111)\n5 ^ 3; // 6 (0101 ^ 0011 = 0110)\n~5; // -6 (按位取反)\n5 << 1; // 10 (左移一位)\n5 >> 1; // 2 (右移一位)\n\n// 快速取整\n~~3.7; // 3\n3.7 | 0; // 3\n\n// 权限掩码\nconst READ = 1; // 001\nconst WRITE = 2; // 010\nconst EXEC = 4; // 100\nlet perm = READ | WRITE; // 011\nif (perm & READ) console.log('Can read');\nperm |= EXEC; // 添加执行权限\nperm &= ~WRITE; // 移除写权限",
+  "best_practices": ["位运算会将操作数转为 32 位整数", "权限系统使用位掩码节省空间", "~~ 比 Math.trunc() 更快但可读性差", "大数位运算可能溢出"],
+  "common_mistakes": ["忘记位运算会转为 32 位整数", "对浮点数使用位运算会丢失小数部分", "~(-1) 是 0，常用于 indexOf 判断"],
+  "error_cases": [{"error": "位运算结果异常", "solution": "JavaScript 的位运算基于 32 位有符号整数，超过范围会溢出"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_numbers"], "next_skills": ["javascript_math_object"], "related_skills": ["javascript_logical_operators"], "scenarios": ["权限管理", "标志位操作", "性能优化", "算法"]},
+  "related_terms": ["logical-operators", "Math", "number-methods"],
+  "tags": ["bitwise", "operator", "binary", "performance"],
+  "source": "ECMAScript Specification"
+}

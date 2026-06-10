@@ -1,0 +1,19 @@
+{
+  "id": "vue_use-async-data",
+  "term": "useAsyncData",
+  "translation": "异步数据钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "Nuxt 3提供的组合式函数，用于在服务端和客户端统一获取异步数据，支持缓存、去重和自动刷新。",
+  "actual_meaning": "在实际开发中用于页面和组件的数据获取层，自动处理SSR/CSR数据序列化、请求去重、缓存管理，是Nuxt数据获取的核心API。",
+  "when_used": "Nuxt 3项目中需要获取API数据、服务端渲染时预取数据、需要数据缓存时使用。",
+  "example": "const { data, pending, error, refresh } = await useAsyncData(\n  'users',\n  () => $fetch('/api/users'),\n  { transform: (data) => data.items, watch: [filters] }\n)",
+  "best_practices": ["提供唯一的key用于缓存去重", "使用transform预处理数据", "配置watch选项自动刷新"],
+  "common_mistakes": ["多个组件使用相同key导致数据冲突", "未await useAsyncData导致SSR数据丢失", "在非setup顶层调用导致上下文错误"],
+  "error_cases": [{"error": "SSR和CSR数据不一致", "solution": "确保key唯一，使用lazy选项控制刷新时机，检查API返回一致性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_composition-api", "nuxt_basics"], "next_skills": ["vue_use-fetch", "vue_ssr"], "related_skills": ["vue_use-fetch", "vue_ssr"], "scenarios": ["Nuxt数据获取", "SSR预取", "数据缓存"]},
+  "related_terms": ["useFetch", "useLazyAsyncData", "$fetch", "SSR"],
+  "tags": ["Nuxt", "异步数据", "SSR", "缓存"],
+  "source": "Nuxt 3官方文档"
+}

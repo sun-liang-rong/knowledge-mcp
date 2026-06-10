@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_constraint_prompting",
+  "term": "Constraint Prompting",
+  "translation": "约束提示",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "difficulty": "beginner",
+  "definition": "在prompt中明确设定输出的限制条件，如长度、格式、内容范围等。",
+  "actual_meaning": "通过约束提高输出的可控性和一致性。约束越明确，输出越可预期。常见约束包括：字数限制、禁止/必须包含的内容、格式要求、语言风格等。",
+  "when_used": "控制输出长度(如推文140字)；限定回答范围(只回答技术问题)；格式约束(JSON、Markdown)；内容安全约束。",
+  "example": "# 约束提示示例\nconstraints = \"\"\"请回答以下问题，遵守以下约束：\n1. 字数限制: 100-200字\n2. 必须包含: 至少一个代码示例\n3. 禁止内容: 不要使用专业缩写\n4. 格式: 使用Markdown，包含标题和列表\n5. 语言: 使用中文\n6. 视角: 面向初学者\"\"\"\n\n# 负面约束(避免什么)\nnegative_constraints = \"\"\"注意：\n- 不要给出投资建议\n- 不要使用'可能'、'也许'等不确定词汇\n- 不要引用未经验证的数据\n- 不要输出代码执行结果\"\"\"",
+  "best_practices": ["约束要具体可验证", "区分必须遵守和建议遵守的约束", "约束数量适中(5-10个)", "将约束放在prompt的显眼位置"],
+  "common_mistakes": ["约束过多导致模型无法同时满足", "约束之间相互矛盾", "约束描述模糊无法验证"],
+  "error_cases": [{"error": "输出违反了某些约束", "solution": "将重要约束重复强调或放在最后"}, {"error": "约束互相矛盾", "solution": "检查并解决约束间的冲突"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["persona"], "next_skills": ["prompt-specificity", "prompt-scoring"], "related_skills": ["persona", "tone-instruction"], "scenarios": ["输出控制", "内容安全", "格式规范"]},
+  "related_terms": ["tone-instruction", "persona", "prompt-specificity"],
+  "tags": ["输出控制", "基础", "质量保证"],
+  "source": "Prompt Engineering实践"
+}

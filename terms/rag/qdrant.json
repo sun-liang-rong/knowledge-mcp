@@ -1,0 +1,24 @@
+{
+  "id": "rag_qdrant",
+  "term": "Qdrant",
+  "translation": "Qdrant向量数据库",
+  "layer": "框架层",
+  "category": "rag",
+  "sub_category": "向量数据库",
+  "difficulty": "intermediate",
+  "definition": "Qdrant是一个用Rust编写的高性能开源向量数据库，支持丰富的负载数据类型和高级过滤功能，同时提供云服务和自托管两种部署模式。",
+  "actual_meaning": "Qdrant以Rust编写，在性能和内存效率方面表现出色。它支持丰富的数据类型（包括地理坐标、日期时间等）和复杂的过滤条件，可以在向量搜索的同时进行精确的元数据筛选。Qdrant同时提供云服务和Docker自托管方案，灵活性很高。它的Quantization（量化）功能可以在保持精度的同时大幅减少内存占用，非常适合需要在性能和成本之间平衡的生产环境。",
+  "when_used": "1. 需要高性能且支持复杂过滤条件的向量搜索场景\n2. 希望在本地或私有云自托管向量数据库\n3. 需要内存优化（量化）能力来处理大规模向量数据",
+  "example": "```python\nfrom qdrant_client import QdrantClient\nfrom qdrant_client.models import VectorParams, Distance, Filter, FieldCondition\n\n# 连接Qdrant\nclient = QdrantClient(url=\"http://localhost:6333\")\n\n# 创建集合\nclient.create_collection(\n    collection_name=\"documents\",\n    vectors_config=VectorParams(size=1536, distance=Distance.COSINE)\n)\n\n# 带过滤条件的搜索\nresults = client.search(\n    collection_name=\"documents\",\n    query_vector=query_embedding,\n    query_filter=Filter(must=[\n        FieldCondition(key=\"category\", match={\"value\": \"AI\"})\n    ]),\n    limit=5\n)\n```",
+  "common_misunderstanding": "1. 以为Qdrant只能通过Docker部署，实际上它也提供Qdrant Cloud云服务\n2. 认为Qdrant的过滤功能是后过滤（先检索再过滤），实际上它支持预过滤和同时过滤，效率更高",
+  "error_cases": [
+    {"error": "内存溢出", "description": "大量高维向量存储导致内存不足", "solution": "启用Scalar或Product量化压缩，或使用磁盘存储模式"},
+    {"error": "集合创建时维度不匹配", "description": "向量维度与集合配置不一致", "solution": "确保嵌入模型输出维度与创建集合时指定的维度一致"}
+  ],
+  "related_terms": ["chroma", "pinecone", "weaviate", "vector_search", "quantization"],
+  "tags": ["rag", "向量数据库", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

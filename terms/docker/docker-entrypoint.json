@@ -1,0 +1,19 @@
+{
+  "id": "docker_entrypoint",
+  "term": "ENTRYPOINT",
+  "translation": "入口点指令",
+  "layer": "术语层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "Dockerfile 中指定容器启动时执行的主命令，docker run 传入的参数会追加到 ENTRYPOINT 之后。",
+  "actual_meaning": "ENTRYPOINT 定义容器的核心用途和启动行为。与 CMD 配合使用时，CMD 提供默认参数，ENTRYPOINT 执行主命令。",
+  "when_used": "定义容器主进程、创建可执行的 Docker 镜像、需要启动前执行初始化逻辑时。",
+  "example": "ENTRYPOINT [\"/entrypoint.sh\"]\n# entrypoint.sh 中执行初始化后 exec 主进程\n# docker run myapp arg1 arg2 → /entrypoint.sh arg1 arg2",
+  "best_practices": ["使用 exec 格式确保信号正确传递", "在 entrypoint 脚本中使用 exec 启动主进程", "配合 CMD 提供可覆盖的默认参数", "确保 entrypoint 脚本有执行权限"],
+  "common_mistakes": ["使用 shell 格式导致信号无法传递给子进程", "entrypoint 脚本未使用 exec 导致进程 PID 不为 1", "忘记给 entrypoint 脚本添加执行权限"],
+  "error_cases": [{"error": "permission denied", "solution": "RUN chmod +x /entrypoint.sh"}, {"error": "container exits immediately", "solution": "检查 entrypoint 脚本是否正确 exec 主进程"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dockerfile"], "next_skills": ["docker-cmd", "docker-arg"], "related_skills": ["docker-cmd", "docker-arg", "docker-healthcheck"], "scenarios": ["镜像启动流程设计", "初始化脚本编写", "信号处理"]},
+  "related_terms": ["docker-cmd", "docker-arg", "dockerfile", "docker-healthcheck"],
+  "tags": ["docker", "dockerfile", "entrypoint", "command"],
+  "source": "https://docs.docker.com/engine/reference/builder/#entrypoint"
+}

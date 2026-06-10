@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_scout_cves",
+  "term": "Docker Scout CVEs",
+  "translation": "Docker Scout CVE 漏洞分析",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "docker scout cves 命令详细列出镜像中所有已知的 CVE（通用漏洞披露），包括漏洞详情、严重程度和受影响的包。",
+  "actual_meaning": "深入分析镜像的安全漏洞，提供 CVE 编号、CVSS 评分、受影响包版本和可用修复版本等详细信息。",
+  "when_used": "安全审计、漏洞排查、合规性检查、安全事件响应时的深入分析。",
+  "example": "docker scout cves myapp:latest\ndocker scout cves --only-severity critical --format json myapp:latest",
+  "best_practices": ["按严重程度过滤优先处理高危漏洞", "使用 JSON 格式输出便于自动化处理", "定期扫描生产镜像"],
+  "common_mistakes": ["忽略低危漏洞的累积风险", "未验证 CVE 是否真正影响运行时"],
+  "error_cases": [{"error": "无法获取漏洞数据库", "solution": "检查网络连接和 Docker Hub 认证状态"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-scout-quickview"], "next_skills": ["docker-scout-recommendations", "docker-scout-sbom"], "related_skills": ["image-scan", "vulnerability-scanning"], "scenarios": ["安全审计", "漏洞排查", "合规检查"]},
+  "related_terms": ["docker-scout-quickview", "docker-scout-sbom", "docker-scout-recommendations"],
+  "tags": ["docker", "scout", "security", "cve"],
+  "source": "https://docs.docker.com/scout/cves/"
+}

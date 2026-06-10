@@ -1,0 +1,19 @@
+{
+  "id": "networking_anycast",
+  "term": "Anycast",
+  "translation": "任播",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "多个节点共享同一 IP 地址，请求被路由到最近的节点",
+  "actual_meaning": "Anycast 通过 BGP 在多个位置宣告相同 IP 前缀，实现天然的负载均衡和就近访问，广泛用于 DNS 和 CDN",
+  "when_used": "DNS 服务器部署、CDN 边缘节点、DDoS 防护等需要就近访问的场景",
+  "example": "# Anycast DNS 服务器部署\n# 多个数据中心配置相同的 IP 地址\n# 数据中心 A\ndns-server: 1.1.1.1\n# 数据中心 B\ndns-server: 1.1.1.1\n# BGP 宣告相同前缀\n# 各数据中心通过 BGP 向上游宣告 1.1.1.0/24\n# Cloudflare DNS (1.1.1.1) 就是 Anycast",
+  "best_practices": ["使用 BGP 实现动态路由", "确保所有节点提供一致的服务", "监控各节点健康状态"],
+  "common_mistakes": ["节点间状态不一致导致请求结果不同", "BGP 路由收敛慢导致切换延迟", "未考虑非对称路由问题"],
+  "error_cases": [{"error": "Anycast 流量分布不均", "solution": "检查 BGP 路由宣告和 AS 路径，调整路由策略优化流量分布"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["bgp"], "next_skills": [], "related_skills": ["bgp", "multicast", "dns"], "scenarios": ["DNS 部署", "CDN 架构", "DDoS 防护"]},
+  "related_terms": ["bgp", "dns", "multicast"],
+  "tags": ["anycast", "routing", "cdn", "dns"],
+  "source": "RFC 4786"
+}

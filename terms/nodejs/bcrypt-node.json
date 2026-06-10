@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_bcrypt_node",
+  "term": "bcrypt",
+  "translation": "bcrypt",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "bcrypt 是 Node.js 中用于密码哈希的库，使用 bcrypt 算法进行安全的密码存储。",
+  "实际含义": "bcrypt.hash() 生成密码哈希，bcrypt.compare() 验证密码。自动处理 salt 生成，cost factor 控制计算强度。",
+  "when_used": "用户注册密码存储、登录密码验证、密码安全处理时。",
+  "example": "const bcrypt = require('bcrypt');\nconst saltRounds = 12;\n\n// 注册时哈希密码\nasync function hashPassword(password) {\n  return await bcrypt.hash(password, saltRounds);\n}\n\n// 登录时验证密码\nasync function verifyPassword(password, hash) {\n  return await bcrypt.compare(password, hash);\n}\n\n// 使用示例\nconst hash = await hashPassword('mypassword');\nconst isValid = await verifyPassword('mypassword', hash); // true",
+  "best_practices": ["salt rounds 设为 10-12", "使用异步版本避免阻塞事件循环", "不要自己生成 salt，让 bcrypt 自动处理"],
+  "common_mistakes": ["使用同步版本阻塞事件循环", "salt rounds 过高导致登录慢", "使用 MD5/SHA 替代 bcrypt"],
+  "error_cases": [{"error": "bcrypt 性能问题导致请求超时", "solution": "降低 salt rounds 或使用 bcryptjs 纯 JS 实现（但性能更低）"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["jsonwebtoken-node"], "related_skills": ["passport"], "scenarios": ["密码存储", "用户认证", "安全哈希"]},
+  "related_terms": ["jsonwebtoken-node", "passport"],
+  "tags": ["security", "password", "hash"],
+  "source": "https://github.com/kelektiv/node.bcrypt.js"
+}

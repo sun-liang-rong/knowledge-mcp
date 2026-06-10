@@ -1,0 +1,19 @@
+{
+  "id": "testing_unit-test",
+  "term": "Unit Test",
+  "translation": "单元测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "对软件中最小可测试单元（函数、方法、类）进行独立验证的测试方法。",
+  "actual_meaning": "单元测试是测试金字塔的基础层，测试单个函数或方法的行为是否符合预期。好的单元测试应该快速、独立、可重复。使用测试框架（Jest、Vitest、pytest）编写，通常使用AAA模式（Arrange-Act-Assert）。单元测试覆盖率是衡量代码质量的重要指标。",
+  "when_used": "1. 开发过程中验证函数逻辑\n2. 重构前后的回归验证\n3. CI/CD管道中的自动化测试\n4. 测试驱动开发（TDD）",
+  "example": "```javascript\n// JavaScript/Vitest单元测试\nimport { describe, it, expect } from 'vitest';\nimport { calculateDiscount, validateEmail, formatCurrency } from './utils';\n\n// AAA模式: Arrange-Act-Assert\ndescribe('calculateDiscount', () => {\n  it('should apply 10% discount for orders over 100', () => {\n    // Arrange\n    const price = 150;\n    const discountRate = 0.1;\n    \n    // Act\n    const result = calculateDiscount(price, discountRate);\n    \n    // Assert\n    expect(result).toBe(135);\n  });\n  \n  it('should not apply discount for orders under 100', () => {\n    expect(calculateDiscount(50, 0.1)).toBe(50);\n  });\n  \n  it('should throw error for negative price', () => {\n    expect(() => calculateDiscount(-10, 0.1)).toThrow('Price must be positive');\n  });\n});\n\ndescribe('validateEmail', () => {\n  it.each([\n    ['test@example.com', true],\n    ['invalid-email', false],\n    ['@no-local.com', false],\n    ['no-at-sign.com', false]\n  ])('validateEmail(%s) should return %s', (input, expected) => {\n    expect(validateEmail(input)).toBe(expected);\n  });\n});\n\n// Python/pytest单元测试\n// test_utils.py\nimport pytest\nfrom utils import calculate_discount, validate_email\n\nclass TestCalculateDiscount:\n    def test_apply_discount_above_threshold(self):\n        assert calculate_discount(150, 0.1) == 135\n    \n    def test_no_discount_below_threshold(self):\n        assert calculate_discount(50, 0.1) == 50\n    \n    def test_negative_price_raises_error(self):\n        with pytest.raises(ValueError, match=\"Price must be positive\"):\n            calculate_discount(-10, 0.1)\n    \n    @pytest.mark.parametrize(\"price,rate,expected\", [\n        (100, 0.1, 90),\n        (200, 0.2, 160),\n        (0, 0.1, 0),\n    ])\n    def test_various_discounts(self, price, rate, expected):\n        assert calculate_discount(price, rate) == expected\n```",
+  "best_practices": ["遵循AAA模式（Arrange-Act-Assert）", "每个测试只测试一个行为", "测试边界条件和异常情况", "使用描述性的测试名称"],
+  "common_mistakes": ["测试多个行为在一个测试中", "不测试边界条件", "测试依赖外部系统", "测试名称不清晰"],
+  "error_cases": [{"error": "测试不稳定", "solution": "确保测试独立，不依赖执行顺序"}, {"error": "测试覆盖不足", "solution": "使用覆盖率工具，关注边界条件"}, {"error": "测试速度慢", "solution": "避免I/O操作，使用mock"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["programming-basics"], "next_skills": ["integration-test", "tdd", "mock"], "related_skills": ["test-coverage", "tdd", "mock"], "scenarios": ["函数验证", "回归测试", "TDD"]},
+  "related_terms": ["integration-test", "tdd", "mock", "test-coverage"],
+  "tags": ["测试", "单元测试", "自动化测试", "TDD"],
+  "source": "xUnit Test Patterns, Pragmatic Unit Testing"
+}

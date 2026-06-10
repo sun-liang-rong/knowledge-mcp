@@ -1,0 +1,19 @@
+{
+  "id": "backend_sse_retry",
+  "term": "SSE Retry Mechanism",
+  "translation": "SSE 重试机制",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "Server-Sent Events 中通过 retry 字段控制客户端断线重连间隔的机制，配合 Last-Event-ID 实现断点续传。",
+  "actual_meaning": "SSE 规范内置了重试机制，服务端发送 retry: 3000 告知客户端 3 秒后重连，客户端自动携带 Last-Event-ID。",
+  "when_used": "需要保证消息不丢失的实时推送场景，如通知推送、实时数据更新、日志流等。",
+  "example": "// 服务端\nres.write('retry: 3000\\n');\nres.write('id: 123\\n');\nres.write('event: update\\n');\nres.write('data: {\"value\": 42}\\n\\n');\n\n// 客户端\nconst es = new EventSource('/events');\nes.onmessage = (e) => console.log(e.data);\n// 断线后自动重连，携带 Last-Event-ID: 123",
+  "best_practices": ["服务端设置合理的 retry 间隔", "使用 id 字段实现断点续传", "服务端根据 Last-Event-ID 恢复消息"],
+  "common_mistakes": ["未设置 retry 导致默认重连间隔不合适", "未实现 Last-Event-ID 导致消息丢失", "retry 间隔过短导致服务器压力过大"],
+  "error_cases": [{"error": "客户端频繁断线重连", "solution": "增大 retry 间隔，检查网络稳定性，实现指数退避"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["server-sent-events"], "next_skills": ["sse-auth", "websocket-fallback"], "related_skills": ["server-sent-events"], "scenarios": ["实时通知", "数据流推送", "日志流"]},
+  "related_terms": ["sse", "server-sent-events", "retry", "reconnect"],
+  "tags": ["sse", "retry", "reconnect", "realtime"],
+  "source": "SSE 规范文档"
+}

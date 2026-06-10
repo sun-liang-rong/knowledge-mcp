@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-compose-profiles",
+  "term": "Docker Compose Profiles",
+  "translation": "Docker Compose 配置文件",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "通过 profiles 机制按需启动服务组，避免所有服务同时运行",
+  "actual_meaning": "允许将服务分组到不同的 profile 中，只有激活对应 profile 时才会启动该组服务，适合开发、调试、测试等不同场景",
+  "when_used": "项目中包含调试工具、可选组件或环境特定服务，不想每次启动全部容器时",
+  "example": "services:\n  web:\n    image: nginx\n  debug:\n    image: busybox\n    profiles: [\"debug\"]\n# docker compose --profile debug up",
+  "best_practices": ["用 profiles 隔离开发和生产服务", "为调试工具设置 debug profile", "在 CI/CD 中按需激活 profile"],
+  "common_mistakes": ["忘记给依赖服务也设置相同 profile", "在生产环境意外激活 debug profile"],
+  "error_cases": [{"error": "依赖服务未在同一 profile 中导致启动失败", "solution": "确保被依赖的服务也包含在相同 profile 中或无 profile 限制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-compose"], "next_skills": ["docker-compose-v3", "docker-stack"], "related_skills": ["docker-compose-env-file"], "scenarios": ["按需启动调试服务", "环境差异化配置"]},
+  "related_terms": ["docker-compose", "docker-compose-v3"],
+  "tags": ["compose", "profiles", "development"],
+  "source": "Docker 官方文档"
+}

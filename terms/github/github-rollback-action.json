@@ -1,0 +1,19 @@
+{
+  "id": "github_github-rollback-action",
+  "term": "GitHub rollback action",
+  "translation": "GitHub回滚操作",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "advanced",
+  "definition": "在GitHub Actions中实现部署回滚的机制，支持手动触发回滚到之前的部署版本，或在部署失败时自动回滚。",
+  "actual_meaning": "回滚是生产安全的最后防线。可以通过workflow_dispatch手动触发、failure条件自动触发、或GitHub Deployments API触发。通常结合Kubernetes、容器镜像tag等实现版本切换。",
+  "when_used": "1. 生产部署失败后回滚\n2. 发现bug后快速回退\n3. 手动触发回滚到指定版本\n4. 部署健康检查失败自动回滚\n5. 紧急情况下的快速恢复",
+  "example": "```yaml\nname: Deploy with Rollback\non:\n  workflow_dispatch:\n    inputs:\n      version:\n        description: 'Version to deploy/rollback to'\n        required: true\n        type: string\n      rollback:\n        description: 'Is this a rollback?'\n        required: false\n        type: boolean\n        default: false\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment:\n      name: production\n      url: https://example.com\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Deploy\n        id: deploy\n        run: |\n          echo \"Deploying version ${{ inputs.version }}\"\n          kubectl set image deployment/myapp \\\n            myapp=myapp:${{ inputs.version }}\n\n      - name: Health check\n        id: health\n        run: |\n          for i in $(seq 1 10); do\n            STATUS=$(curl -s -o /dev/null -w '%{http_code}' https://example.com/health)\n            if [ \"$STATUS\" = \"200\" ]; then\n              echo \"healthy=true\" >> $GITHUB_OUTPUT\n              exit 0\n            fi\n            sleep 10\n          done\n          echo \"healthy=false\" >> $GITHUB_OUTPUT\n          exit 1\n\n      - name: Auto rollback on failure\n        if: failure()\n        run: |\n          PREVIOUS=$(kubectl rollout history deployment/myapp | tail -2 | head -1 | awk '{print $1}')\n          kubectl rollout undo deployment/myapp --to-revision=$PREVIOUS\n          echo \"Rolled back to revision $PREVIOUS\"\n\n      - name: Record rollback\n        if: inputs.rollback\n        uses: actions/github-script@v7\n        with:\n          script: |\n            await github.rest.repos.createDeploymentStatus({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              deployment_id: context.payload.deployment.id,\n              state: 'inactive',\n              description: 'Rolled back'\n            });\n```",
+  "best_practices": ["每次部署记录版本号便于回滚", "实现自动健康检查和回滚", "回滚操作也需要审批和日志"],
+  "common_mistakes": ["没有记录前一版本导致无法回滚", "回滚后未通知团队", "回滚操作本身也失败"],
+  "error_cases": [{"error": "Previous version unknown", "solution": "维护部署历史或使用Kubernetes的revision history"}, {"error": "Rollback deployment failed", "solution": "手动干预并记录问题"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["github-auto-deploy", "github-deployment-status"], "next_skills": [], "related_skills": ["github-deployment-protection"], "scenarios": ["故障恢复", "生产安全"]},
+  "related_terms": ["github-auto-deploy", "github-deployment-status", "github-deployment-protection"],
+  "tags": ["github", "actions", "rollback", "deployment", "safety"],
+  "source": "GitHub Actions文档 deployment rollback"
+}

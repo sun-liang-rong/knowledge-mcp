@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-content-filtering",
+  "term": "Codex Content Filtering",
+  "translation": "Codex内容过滤",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "Codex API内置的安全过滤机制，自动检测和阻止生成有害、违规或敏感内容，包括仇恨言论、暴力、色情等。",
+  "actual_meaning": "Content Filtering是OpenAI的安全防护层。当模型输出触发安全策略时，API会返回content_filter错误。开发者需要理解过滤机制，合理设计prompt避免误触发，同时处理被过滤的情况。",
+  "when_used": "1. 面向用户的应用安全防护\n2. 处理content_filter错误\n3. 设计安全的prompt策略\n4. 企业合规要求\n5. 内容审核系统",
+  "example": "```python\nfrom openai import OpenAI, BadRequestError\n\nclient = OpenAI()\n\ndef safe_generate(prompt: str) -> dict:\n    try:\n        response = client.chat.completions.create(\n            model=\"gpt-4\",\n            messages=[{\"role\": \"user\", \"content\": prompt}]\n        )\n        return {\n            \"success\": True,\n            \"content\": response.choices[0].message.content,\n            \"finish_reason\": response.choices[0].finish_reason\n        }\n\n    except BadRequestError as e:\n        if \"content_filter\" in str(e):\n            return {\n                \"success\": False,\n                \"error\": \"内容触发安全过滤\",\n                \"suggestion\": \"请调整输入内容后重试\"\n            }\n        raise\n\n# 检查finish_reason\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"...\"}]\n)\n\nfinish = response.choices[0].finish_reason\nif finish == \"content_filter\":\n    print(\"输出被内容过滤器拦截\")\nelif finish == \"stop\":\n    print(\"正常完成\")\nelif finish == \"length\":\n    print(\"达到max_tokens限制\")\n\n# 自定义内容审核\nmoderation_response = client.moderations.create(\n    input=\"用户输入的文本\"\n)\nresult = moderation_response.results[0]\nif result.flagged:\n    print(\"内容被标记:\", [k for k, v in result.categories if v])\n```",
+  "best_practices": ["在用户输入前先用moderation API检查", "为content_filter错误提供友好提示", "记录被过滤的内容用于改进"],
+  "common_mistakes": ["不处理content_filter导致应用崩溃", "试图绕过安全过滤", "不区分内容过滤和正常错误"],
+  "error_cases": [{"error": "content_filter triggered", "solution": "调整prompt避免敏感内容，或用moderation API预检"}, {"error": "finish_reason is content_filter", "solution": "向用户展示友好提示并建议修改输入"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api", "codex-error-handling"], "next_skills": [], "related_skills": ["codex-safety"], "scenarios": ["安全开发", "内容审核"]},
+  "related_terms": ["codex-error-handling", "codex-safety"],
+  "tags": ["codex", "content-filter", "safety", "moderation"],
+  "source": "OpenAI API文档 Moderations"
+}

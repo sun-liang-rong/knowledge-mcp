@@ -1,0 +1,51 @@
+{
+  "id": "ai_vector_database",
+  "term": "Vector Database",
+  "translation": "向量数据库",
+  "category": "ai_engineer",
+  "sub_category": "数据存储",
+  "difficulty": "intermediate",
+  "definition": "专门用于存储和查询高维向量的数据库。",
+  "实际含义": "向量数据库是RAG系统的核心组件。它存储文本、图像等数据的嵌入向量，并支持高效的相似性搜索。常见的向量数据库包括Pinecone、Weaviate、Qdrant、Milvus、Chroma等。选择合适的向量数据库需要考虑性能、成本、易用性等因素。",
+  "skill_tree": {
+    "level": "ai_engineer",
+    "prerequisites": ["embeddings"],
+    "next_skills": ["rag", "semantic_search"],
+    "related_skills": ["databases", "indexing", "similarity_search"],
+    "scenarios": ["RAG系统", "语义搜索", "推荐系统", "图像搜索"]
+  },
+  "when_used": [
+    "构建RAG系统时",
+    "实现语义搜索时",
+    "构建推荐系统时",
+    "处理大规模向量数据时"
+  ],
+  "example": "```typescript\n// 1. Pinecone\nimport { PineconeClient } from '@pinecone-database/pinecone';\n\nconst pinecone = new PineconeClient();\nawait pinecone.init({\n  apiKey: process.env.PINECONE_API_KEY,\n  environment: 'us-east1-gcp'\n});\n\nconst index = pinecone.Index('my-index');\n\n// 插入向量\nasync function upsertVectors(vectors: {\n  id: string;\n  values: number[];\n  metadata: Record<string, any>;\n}[]) {\n  await index.upsert({\n    upsertRequest: {\n      vectors,\n      namespace: 'my-namespace'\n    }\n  });\n}\n\n// 查询向量\nasync function queryVectors(queryVector: number[], topK: number = 5) {\n  const queryResponse = await index.query({\n    queryRequest: {\n      vector: queryVector,\n      topK,\n      includeMetadata: true,\n      namespace: 'my-namespace'\n    }\n  });\n  \n  return queryResponse.matches;\n}\n\n// 2. Weaviate\nimport weaviate from 'weaviate-ts-client';\n\nconst client = weaviate.client({\n  scheme: 'https',\n  host: 'localhost:8080'\n});\n\n// 创建集合\nasync function createCollection() {\n  await client.schema\n    .classCreator()\n    .withClass({\n      class: 'Document',\n      vectorizer: 'text2vec-openai',\n      properties: [\n        { name: 'content', dataType: ['text'] },\n        { name: 'source', dataType: ['string'] }\n      ]\n    })\n    .do();\n}\n\n// 插入文档\nasync function insertDocument(content: string, source: string) {\n  await client.data\n    .creator()\n    .withClassName('Document')\n    .withProperties({ content, source })\n    .do();\n}\n\n// 语义搜索\nasync function searchDocuments(query: string, limit: number = 5) {\n  const result = await client.graphql\n    .get()\n    .withClassName('Document')\n    .withFields('content source _additional { distance }')\n    .withNearText({ concepts: [query] })\n    .withLimit(limit)\n    .do();\n  \n  return result.data.Get.Document;\n}\n\n// 3. Chroma (LangChain集成)\nimport { Chroma } from '@langchain/community/vectorstores/chroma';\nimport { OpenAIEmbeddings } from '@langchain/openai';\nimport { Document } from '@langchain/core/documents';\n\nasync function createChromaStore(docs: Document[]) {\n  const embeddings = new OpenAIEmbeddings();\n  \n  const vectorStore = await Chroma.fromDocuments(\n    docs,\n    embeddings,\n    { collectionName: 'my-collection' }\n  );\n  \n  return vectorStore;\n}\n\n// 查询\nasync function searchChroma(query: string) {\n  const vectorStore = await createChromaStore(documents);\n  const results = await vectorStore.similaritySearchWithScore(query, 5);\n  \n  return results;\n}\n\n// 4. Qdrant\nimport { QdrantClient } from '@qdrant/js-client-rest';\n\nconst qdrant = new QdrantClient({ url: 'http://localhost:6333' });\n\n// 创建集合\nasync function createQdrantCollection() {\n  await qdrant.createCollection('documents', {\n    vectors: {\n      size: 1536,\n      distance: 'Cosine'\n    }\n  });\n}\n\n// 插入向量\nasync function insertQdrantVectors(points: {\n  id: string;\n  vector: number[];\n  payload: Record<string, any>;\n}[]) {\n  await qdrant.upsert('documents', {\n    points\n  });\n}\n\n// 搜索\nasync function searchQdrant(queryVector: number[], limit: number = 5) {\n  const results = await qdrant.search('documents', {\n    vector: queryVector,\n    limit,\n    with_payload: true\n  });\n  \n  return results;\n}\n```\n\n```python\n# 5. Python向量数据库\nimport chromadb\nfrom chromadb.utils import embedding_functions\n\n# 创建客户端\nclient = chromadb.Client()\n\n# 创建集合\nef = embedding_functions.OpenAIEmbeddingFunction(\n    api_key=os.environ.get('OPENAI_API_KEY'),\n    model_name=\"text-embedding-3-small\"\n)\n\ncollection = client.create_collection(\n    name=\"documents\",\n    embedding_function=ef\n)\n\n# 添加文档\ncollection.add(\n    documents=[\"文档1内容\", \"文档2内容\"],\n    ids=[\"doc1\", \"doc2\"],\n    metadatas=[{\"source\": \"web\"}, {\"source\": \"api\"}]\n)\n\n# 查询\nresults = collection.query(\n    query_texts=[\"查询内容\"],\n    n_results=5\n)\n```",
+  "common_misunderstanding": [
+    "向量数据库可以替代传统数据库：向量数据库专注于向量搜索",
+    "所有向量数据库都一样：不同数据库有不同的特性和适用场景",
+    "向量数据库不需要索引：高效的索引对性能至关重要"
+  ],
+  "error_cases": [
+    {
+      "error": "查询性能差",
+      "description": "向量搜索速度慢",
+      "solution": "优化索引参数，使用近似最近邻算法"
+    },
+    {
+      "error": "内存不足",
+      "description": "大规模向量数据超出内存",
+      "solution": "使用分布式向量数据库，或分片存储"
+    },
+    {
+      "error": "维度不匹配",
+      "description": "插入和查询时向量维度不一致",
+      "solution": "确保使用同一嵌入模型"
+    }
+  ],
+  "related_terms": ["embeddings", "rag", "similarity_search", "pinecone", "weaviate"],
+  "tags": ["AI", "向量数据库", "RAG", "语义搜索"],
+  "source": "Pinecone文档, Weaviate文档, Chroma文档, Qdrant文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

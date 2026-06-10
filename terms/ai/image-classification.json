@@ -1,0 +1,19 @@
+{
+  "id": "ai_image_classification",
+  "term": "Image Classification",
+  "translation": "图像分类",
+  "layer": "应用层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "将图像分配到预定义类别的计算机视觉任务，是计算机视觉中最基础的任务之一。",
+  "actual_meaning": "在实际开发中，图像分类通常使用CNN或Vision Transformer，通过迁移学习在预训练模型上微调。常用数据集包括ImageNet、CIFAR，常用指标包括Top-1和Top-5准确率。",
+  "when_used": "图像识别、内容审核、医学影像分析、质量检测时使用。",
+  "example": "import torchvision.models as models\nmodel = models.resnet50(pretrained=True)\nmodel.fc = nn.Linear(2048, num_classes)  # 替换分类头\n# 推理\nfrom PIL import Image\nfrom torchvision import transforms\ntransform = transforms.Compose([transforms.Resize(256), transforms.CenterCrop(224), transforms.ToTensor()])\nimage = transform(Image.open('cat.jpg')).unsqueeze(0)\npred = model(image).argmax(dim=1)",
+  "best_practices": ["使用预训练模型进行迁移学习", "数据增强提升泛化能力", "使用混合精度训练加速"],
+  "common_mistakes": ["不使用预训练权重从头训练", "忽略数据预处理的差异", "类别不平衡不处理"],
+  "error_cases": [{"error": "分类准确率上不去", "solution": "检查数据质量、增加数据增强、调整学习率"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["convolution", "transfer-learning"], "next_skills": ["object-detection-adv", "semantic-segmentation"], "related_skills": ["transfer-learning", "data-augmentation"], "scenarios": ["图像识别", "内容分类"]},
+  "related_terms": ["object-detection-adv", "semantic-segmentation", "transfer-learning"],
+  "tags": ["computer-vision", "classification", "cnn"],
+  "source": "计算机视觉"
+}

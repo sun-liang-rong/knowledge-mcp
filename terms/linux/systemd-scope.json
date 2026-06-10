@@ -1,0 +1,19 @@
+{
+  "id": "linux_systemd-scope",
+  "term": "systemd Scope",
+  "translation": "systemd 作用域",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "systemd Scope 是用于管理外部创建的进程组的 cgroup 单元，与 Slice 不同，Scope 不负责启动进程，只管理已有进程的资源。",
+  "actual_meaning": "Scope 通常由会话管理器或容器运行时创建，用于将用户会话或容器进程组织到 cgroup 中。",
+  "when_used": "需要将外部进程纳入 systemd 资源管理时使用。",
+  "example": "# 用户会话自动创建的 scope\nsystemctl --user status\n# 会显示 user@1000.service 使用的 scope\n\n# 创建自定义 scope\nsudo systemd-run --scope --unit=my-scope -p MemoryMax=1G bash\n\n# 查看 scope\ncat /sys/fs/cgroup/user.slice/user-1000.slice/session-1.scope/memory.max\n\n# 在容器运行时中的应用\n# Docker 默认创建 docker-<id>.scope\nsystemd-cgls | grep docker",
+  "best_practices": ["理解 Scope 与 Slice 的区别", "使用 systemd-run --scope 管理临时进程", "监控用户会话的资源使用", "容器运行时与 systemd cgroup 集成"],
+  "common_mistakes": ["混淆 Scope 和 Slice 的使用场景", "Scope 中的进程被意外 kill", "未配置资源限制导致 Scope 无限制"],
+  "error_cases": [{"error": "Scope creation failed", "solution": "检查 systemd 版本和 cgroup 配置"}, {"error": "Process killed by OOM in scope", "solution": "增加 Scope 的 MemoryMax 限制"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["systemd-slice", "cgroup"], "next_skills": [], "related_skills": ["systemd-slice"], "scenarios": ["用户会话管理", "容器资源管理", "临时进程管理"]},
+  "related_terms": ["systemd-slice", "cgroup"],
+  "tags": ["systemd", "scope", "cgroup", "process-management"],
+  "source": "systemd Documentation"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_process",
+  "term": "process",
+  "translation": "进程对象",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "Node.js 的全局进程对象，提供当前 Node.js 进程的信息和控制能力。",
+  "实际含义": "每个 Node 应用都是一个进程，process 提供环境变量访问、命令行参数、标准 I/O、信号处理、内存使用等核心功能。",
+  "when_used": "读取环境变量、获取命令行参数、监听进程事件、优雅退出处理。",
+  "example": "console.log(process.pid);           // 进程 ID\nconsole.log(process.env.NODE_ENV);   // 环境变量\nconsole.log(process.argv);           // 命令行参数\nconsole.log(process.cwd());          // 当前工作目录\nconsole.log(process.memoryUsage());  // 内存使用\n\n// 优雅退出\nprocess.on('SIGTERM', () => {\n  server.close(() => process.exit(0));\n});",
+  "best_practices": ["使用 process.env 读取环境变量而非硬编码", "监听 SIGTERM/SIGINT 实现优雅退出", "使用 process.exitCode 而非直接 process.exit()"],
+  "common_mistakes": ["在 process.exit() 后的异步操作不会执行", "直接修改 process.env 不会影响子进程", "不处理未捕获异常导致进程崩溃"],
+  "error_cases": [{"error": "process is not defined", "solution": "在浏览器环境中不存在 process，需用 polyfill 或条件判断"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["child-process", "env-variables"], "related_skills": ["child-process", "env-variables", "event-emitter"], "scenarios": ["环境配置", "进程管理", "CLI 参数解析"]},
+  "related_terms": ["process.env", "process.argv", "process.exit", "SIGTERM"],
+  "tags": ["global", "process", "runtime"],
+  "source": "Node.js Documentation"
+}

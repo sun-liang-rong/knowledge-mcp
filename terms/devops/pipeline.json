@@ -1,0 +1,19 @@
+{
+  "id": "devops_pipeline",
+  "term": "Pipeline",
+  "translation": "流水线",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "beginner",
+  "definition": "将软件交付过程自动化的一系列有序阶段，从代码提交到生产部署。",
+  "actual_meaning": "在实际开发中，Pipeline 是 CI/CD 的核心载体，定义了代码从构建、测试、扫描到部署的完整自动化流程，任何阶段失败都会阻断后续步骤。",
+  "when_used": "每次代码提交、合并请求或发布时自动触发，用于确保代码质量和交付效率。",
+  "example": "# GitHub Actions Pipeline 示例\nname: CI Pipeline\non: [push]\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci\n      - run: npm test\n      - run: npm run build",
+  "best_practices": ["保持 Pipeline 阶段简洁，每个阶段职责单一", "并行执行无依赖的阶段以加速反馈", "对 Pipeline 配置本身进行版本控制和代码审查", "设置合理的超时时间防止 Pipeline 挂起"],
+  "common_mistakes": ["Pipeline 阶段过多导致维护困难", "未缓存依赖导致每次构建耗时过长", "忽略 Pipeline 失败的通知机制", "将所有逻辑写在一个阶段中"],
+  "error_cases": [{"error": "Pipeline 超时失败", "solution": "检查是否有死循环或资源不足，设置合理的 timeout 参数"}, {"error": "依赖安装失败", "solution": "使用 lock 文件锁定版本，配置私有 registry 镜像"}, {"error": "并行任务竞争资源", "solution": "使用锁机制或调整并行度"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["git", "ci-cd"], "next_skills": ["deployment-strategy", "gitops", "progressive-delivery"], "related_skills": ["jenkins", "github-actions", "gitlab-ci"], "scenarios": ["代码提交后自动运行测试", "合并到主分支后自动部署到预发布环境", "定时执行安全扫描"]},
+  "related_terms": ["ci-cd", "build-pipeline", "deployment-strategy", "artifact"],
+  "tags": ["devops", "ci-cd", "automation", "pipeline"],
+  "source": "DevOps 实践指南"
+}

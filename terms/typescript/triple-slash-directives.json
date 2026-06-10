@@ -1,0 +1,19 @@
+{
+  "id": "typescript_triple-slash-directives",
+  "term": "Triple-Slash Directives",
+  "translation": "三斜线指令",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "以 /// 开头的特殊注释指令，告诉编译器如何处理文件间的依赖关系和类型引用。",
+  "actual_meaning": "TypeScript 早期的依赖管理机制，现在大多已被 ES module import 和 tsconfig 的 types/references 替代。",
+  "when_used": "当需要手动控制类型文件加载顺序或引用全局类型包时使用。",
+  "example": "/// <reference path=\"./global.d.ts\" />\n/// <reference types=\"node\" />\n/// <reference lib=\"es2022\" />\n\n// 项目引用\n/// <reference path=\"../core/tsconfig.json\" />",
+  "best_practices": ["现代项目优先使用 tsconfig 的 types 和 references", "仅在需要精确控制时使用三斜线指令", "了解 path、types、lib 三种指令的区别"],
+  "common_mistakes": ["在 ES module 文件中使用三斜线指令（通常不需要）", "path 指令使用相对路径时出错", "混淆 types 指令和 tsconfig 的 types 配置"],
+  "error_cases": [{"error": "TS6053: File not found", "solution": "检查三斜线指令中的路径是否正确"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["ambient-declarations", "tsconfig"], "next_skills": ["project-references"], "related_skills": ["ambient-declarations", "global-types", "module-augmentation"], "scenarios": ["旧项目维护", "全局类型声明", "monorepo 项目引用"]},
+  "related_terms": ["reference", "ambient-declarations", "project-references", ".d.ts"],
+  "tags": ["directive", "compiler", "legacy"],
+  "source": "TypeScript Handbook"
+}

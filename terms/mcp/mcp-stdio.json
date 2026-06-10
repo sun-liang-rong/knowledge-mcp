@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_stdio",
+  "term": "MCP stdio Transport",
+  "translation": "MCP标准输入输出传输",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "beginner",
+  "definition": "MCP支持的一种传输层方式，通过标准输入(stdin)和标准输出(stdout)进行JSON-RPC消息通信，适用于本地进程间的简单集成场景。",
+  "actual_meaning": "Client直接启动Server进程，通过管道(pipe)的stdin/stdout交换JSON-RPC消息。这是最简单的MCP传输方式，无需网络配置，适合本地工具集成。Claude Desktop就使用这种方式连接本地MCP Server。",
+  "when_used": "本地AI工具集成、开发调试阶段、单机环境下的MCP Server连接。",
+  "example": "# Python MCP Server (stdio模式)\nimport asyncio\nfrom mcp.server import Server\nfrom mcp.server.stdio import stdio_server\n\nserver = Server('my-server')\n\nasync def main():\n    async with stdio_server() as (read, write):\n        await server.run(read, write, server.create_initialization_options())\n\nasyncio.run(main())\n\n# 启动方式：由MCP Client自动启动\n# 配置: {\"command\": \"python\", \"args\": [\"server.py\"]}",
+  "best_practices": ["Server进程的stdout只输出MCP消息，日志输出到stderr", "处理好进程生命周期管理", "设置合理的超时机制"],
+  "common_mistakes": ["在Server中使用print导致stdout被非MCP消息污染", "不处理SIGTERM导致Server进程残留", "多个Client连接同一个stdio Server"],
+  "error_cases": [{"error": "Server的print输出干扰JSON-RPC消息解析", "solution": "将所有日志输出到stderr，确保stdout只包含MCP协议消息"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["mcp-protocol"], "next_skills": ["mcp-sse", "mcp-http"], "related_skills": ["mcp-server", "mcp-lifecycle"], "scenarios": ["本地MCP Server开发", "Claude Desktop集成", "本地工具链"]},
+  "related_terms": ["mcp-sse", "mcp-http", "mcp-server"],
+  "tags": ["mcp", "transport", "stdio", "local"],
+  "source": "MCP Specification - Transports"
+}

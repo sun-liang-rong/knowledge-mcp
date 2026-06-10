@@ -1,0 +1,19 @@
+{
+  "id": "security_xxe",
+  "term": "XXE",
+  "translation": "XML外部实体注入",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "XXE是通过在XML输入中注入外部实体引用，利用XML解析器读取服务器文件、执行SSRF攻击或导致拒绝服务的漏洞。",
+  "actual_meaning": "XXE常见于接受XML输入的功能，如SOAP接口、XML-RPC、文件上传解析、Office文档处理。可读取/etc/passwd、内网探测、通过billion laughs攻击造成DoS。",
+  "when_used": "处理XML格式输入、SOAP Web服务、XML-RPC、SVG文件上传、Office文档解析。",
+  "example": "# XXE攻击示例\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE foo [\n  <!ENTITY xxe SYSTEM \"file:///etc/passwd\">\n]>\n<user>&xxe;</user>\n\n# SSRF via XXE\n<!DOCTYPE foo [\n  <!ENTITY xxe SYSTEM \"http://internal-server/api\">\n]>\n\n# Billion Laughs DoS\n<!DOCTYPE lolz [\n  <!ENTITY lol \"lol\">\n  <!ENTITY lol2 \"&lol;&lol;&lol;\">\n  <!ENTITY lol3 \"&lol2;&lol2;&lol2;\">\n]\n<root>&lol3;</root>\n\n# 防御：禁用外部实体\nimport xml.etree.ElementTree as ET\ndefusedxml.defuse_stdlib()",
+  "best_practices": ["禁用DTD和外部实体解析", "使用JSON替代XML", "使用安全的XML解析库（defusedxml）", "输入验证和白名单过滤"],
+  "common_mistakes": ["仅过滤DOCTYPE关键字可被编码绕过", "使用默认XML解析器未禁用外部实体", "忽略SOAP消息中的XXE风险", "未考虑XInclude和XPointer注入"],
+  "error_cases": [{"error": "XML解析时读取服务器文件", "solution": "使用defusedxml库或显式禁用外部实体解析"}, {"error": "通过XXE进行SSRF攻击", "solution": "禁用外部实体，对XML输入进行验证"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["http"], "next_skills": ["insecure-deserialization"], "related_skills": ["ssrf", "input-sanitization"], "scenarios": ["安全审计", "API安全", "文件处理安全"]},
+  "related_terms": ["ssrf", "xml", "soap", "injection"],
+  "tags": ["安全", "漏洞", "XML", "注入"],
+  "source": "OWASP Top 10"
+}

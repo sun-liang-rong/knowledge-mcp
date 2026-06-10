@@ -1,0 +1,19 @@
+{
+  "id": "database_pt-online-schema-change",
+  "term": "pt-online-schema-change",
+  "translation": "Percona在线Schema变更工具",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "Percona Toolkit提供的在线DDL工具，通过创建影子表、使用触发器同步数据来实现无锁Schema变更",
+  "actual_meaning": "MySQL生态最成熟的在线DDL工具之一，使用触发器实现数据同步，对写入有一定开销",
+  "when_used": "MySQL大表DDL变更、生产环境Schema修改",
+  "example": "# pt-online-schema-change使用\npt-online-schema-change \\\n  --alter 'ADD COLUMN status INT DEFAULT 0' \\\n  --host localhost \\\n  --database mydb \\\n  --table orders \\\n  --user root \\\n  --ask-pass \\\n  --execute",
+  "best_practices": ["先在测试环境验证", "监控复制延迟", "设置合理的chunk大小"],
+  "common_mistakes": ["不检查外键约束", "chunk太大导致长时间锁"],
+  "error_cases": [{"error": "触发器开销导致主库写入变慢", "solution": "使用gh-ost替代，gh-ost使用binlog而非触发器"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["MySQL", "在线DDL"], "next_skills": ["gh-ost"], "related_skills": ["online-schema-change", "zero-downtime-migration"], "scenarios": ["MySQL运维"]},
+  "related_terms": ["gh-ost", "online-schema-change"],
+  "tags": ["MySQL", "工具", "DDL"],
+  "source": "数据库运维"
+}

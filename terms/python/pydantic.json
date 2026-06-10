@@ -1,0 +1,51 @@
+{
+  "id": "python_pydantic",
+  "term": "Pydantic",
+  "translation": "Pydantic",
+  "category": "python",
+  "sub_category": "数据验证",
+  "difficulty": "intermediate",
+  "definition": "Python数据验证和设置管理库，使用类型提示进行数据验证。",
+  "实际含义": "Pydantic是Python生态中最流行的数据验证库，广泛用于FastAPI、SQLAlchemy等框架。它使用Python类型提示进行数据验证、序列化和反序列化。Pydantic v2性能大幅提升，成为Python数据处理的标准工具。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["python"],
+    "next_skills": ["fastapi", "data_processing"],
+    "related_skills": ["python", "fastapi", "validation"],
+    "scenarios": ["API数据验证", "配置管理", "数据处理"]
+  },
+  "when_used": [
+    "构建API时验证请求数据",
+    "管理应用配置时",
+    "处理外部数据时",
+    "需要类型安全时"
+  ],
+  "example": "```python\n# 1. 基础模型\nfrom pydantic import BaseModel, Field, validator\nfrom typing import Optional, List\nfrom datetime import datetime\n\nclass User(BaseModel):\n    id: int\n    name: str = Field(..., min_length=1, max_length=100)\n    email: str = Field(..., pattern=r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+$')\n    age: Optional[int] = Field(None, ge=0, le=150)\n    tags: List[str] = []\n    created_at: datetime = Field(default_factory=datetime.now)\n\n# 创建实例\nuser = User(\n    id=1,\n    name='John Doe',\n    email='john@example.com',\n    age=30\n)\n\n# 自动验证\ntry:\n    invalid_user = User(\n        id=1,\n        name='',  # 违反min_length\n        email='invalid-email'  # 违反pattern\n    )\nexcept ValidationError as e:\n    print(e.errors())\n\n# 2. 自定义验证器\nclass Order(BaseModel):\n    product: str\n    quantity: int = Field(gt=0)\n    price: float = Field(gt=0)\n    total: Optional[float] = None\n    \n    @validator('total', always=True)\n    def calculate_total(cls, v, values):\n        if v is None:\n            return values['quantity'] * values['price']\n        return v\n    \n    @validator('quantity')\n    def validate_quantity(cls, v):\n        if v > 1000:\n            raise ValueError('Quantity cannot exceed 1000')\n        return v\n\n# 3. 嵌套模型\nfrom typing import List\n\nclass Address(BaseModel):\n    street: str\n    city: str\n    zip_code: str\n    country: str = 'US'\n\nclass UserWithAddress(BaseModel):\n    name: str\n    email: str\n    addresses: List[Address] = []\n\n# 4. 配置模型\nfrom pydantic_settings import BaseSettings\n\nclass Settings(BaseSettings):\n    app_name: str = 'My App'\n    debug: bool = False\n    database_url: str\n    redis_url: str = 'redis://localhost:6379'\n    secret_key: str\n    \n    class Config:\n        env_file = '.env'\n        env_file_encoding = 'utf-8'\n\n# 使用\nsettings = Settings()  # 自动从环境变量读取\n\n# 5. 序列化\nuser = User(id=1, name='John', email='john@example.com')\n\n# 转换为字典\nuser_dict = user.model_dump()\n# {'id': 1, 'name': 'John', 'email': 'john@example.com', ...}\n\n# 转换为JSON\nuser_json = user.model_dump_json()\n\n# 从字典创建\nuser = User.model_validate({'id': 1, 'name': 'John', 'email': 'john@example.com'})\n\n# 从JSON创建\nuser = User.model_validate_json('{\"id\": 1, \"name\": \"John\", \"email\": \"john@example.com\"}')\n\n# 6. FastAPI集成\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.post('/users/', response_model=UserResponse)\nasync def create_user(user: UserCreate):\n    # 自动验证请求数据\n    # 自动生成API文档\n    return await save_user(user)\n\n# 7. 动态模型\nfrom pydantic import create_model\n\nUserModel = create_model(\n    'UserModel',\n    name=(str, ...),\n    email=(str, ...),\n    age=(int, 0)\n)\n\n# 8. 泛型模型\nfrom typing import TypeVar, Generic\n\nT = TypeVar('T')\n\nclass Response(BaseModel, Generic[T]):\n    data: T\n    status: int\n    message: str\n\n# 使用\nUserResponse = Response[List[User]]\n\n# 9. 模型继承\nclass BaseUser(BaseModel):\n    name: str\n    email: str\n\nclass CreateUser(BaseUser):\n    password: str\n\nclass UpdateUser(BaseModel):\n    name: Optional[str] = None\n    email: Optional[str] = None\n\nclass UserInDB(BaseUser):\n    id: int\n    hashed_password: str\n    created_at: datetime\n\n# 10. 自定义类型\nfrom pydantic import GetCoreSchemaHandler\nfrom pydantic_core import CoreSchema\n\nclass EmailStr(str):\n    @classmethod\n    def __get_pydantic_core_schema__(cls, source_type, handler: GetCoreSchemaHandler) -> CoreSchema:\n        return handler(str)\n\n# 11. 模型配置\nclass User(BaseModel):\n    name: str\n    email: str\n    \n    class Config:\n        # 允许从ORM对象创建\n        from_attributes = True\n        # 验证赋值\n        validate_assignment = True\n        # 使用枚举值\n        use_enum_values = True\n        # 额外属性\n        extra = 'forbid'  # 禁止额外属性\n```\n\n```python\n# 12. 错误处理\nfrom pydantic import ValidationError\n\ntry:\n    user = User(id=1, name='', email='invalid')\nexcept ValidationError as e:\n    # 获取所有错误\n    errors = e.errors()\n    for error in errors:\n        print(f\"{error['loc']}: {error['msg']}\")\n    \n    # 获取JSON格式错误\n    error_json = e.json()\n```",
+  "common_misunderstanding": [
+    "Pydantic只是验证库：Pydantic也用于序列化和配置管理",
+    "Pydantic很慢：Pydantic v2性能大幅提升",
+    "Pydantic不适合生产环境：很多大公司在生产环境使用"
+  ],
+  "error_cases": [
+    {
+      "error": "验证失败",
+      "description": "数据不符合模型定义",
+      "solution": "检查数据格式，调整验证规则"
+    },
+    {
+      "error": "性能问题",
+      "description": "大量数据验证导致性能下降",
+      "solution": "使用model_validator优化，或使用v2版本"
+    },
+    {
+      "error": "类型错误",
+      "description": "类型不匹配导致验证失败",
+      "solution": "检查类型定义，使用Optional处理可选值"
+    }
+  ],
+  "related_terms": ["python", "fastapi", "validation", "serialization"],
+  "tags": ["Python", "Pydantic", "数据验证", "FastAPI"],
+  "source": "Pydantic官方文档, FastAPI文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

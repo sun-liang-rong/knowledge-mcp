@@ -1,0 +1,21 @@
+{
+  "id": "pe_tree_of_thought",
+  "term": "Tree of Thought",
+  "translation": "思维树",
+  "layer": "框架层",
+  "category": "prompt-engineering",
+  "sub_category": "推理策略",
+  "difficulty": "advanced",
+  "definition": "将推理过程组织为树状结构，允许模型探索多条推理路径并选择最优方案。",
+  "actual_meaning": "Tree of Thought (ToT) 是CoT的进阶版本，通过生成多个候选推理步骤，评估每条路径的前景，选择最优路径继续推理。特别适合需要规划和探索的复杂问题，如数学证明、创意写作和策略规划。",
+  "when_used": "1. 需要探索多条解题路径\n2. 创意写作和头脑风暴\n3. 复杂规划和决策问题\n4. 数学证明和逻辑推理",
+  "example": "```\n问题：用1,5,6,7通过加减乘除得到24\n\n路径1: (6-1)*7-5=30 ✗\n路径2: (7-1)*(6-5)=6 ✗\n路径3: (6/(1-5/7))=21 ✗\n路径4: 6*7-5*1=37 ✗\n...\n最终: (7-1)*5-6=24 ✓\n```",
+  "common_misunderstanding": "1. ToT不适用于简单问题\n2. 忽略路径评估的重要性\n3. 计算成本远高于CoT",
+  "error_cases": [{"error": "路径爆炸", "description": "分支过多导致计算成本失控", "solution": "限制分支数量和搜索深度"}],
+  "related_terms": ["chain_of_thought", "graph_of_thought", "self_consistency", "beam_search"],
+  "tags": ["prompt-engineering", "推理策略", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "opencode_symbol-search",
+  "term": "Symbol Search",
+  "translation": "符号搜索",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "在代码库中按符号名称（函数、类、变量等）搜索的功能。",
+  "实际_meaning": "符号搜索比文本搜索更精确，能够识别代码结构而非仅匹配文本，支持跨文件和工作区搜索。",
+  "when_used": "查找特定函数或类的定义、在大型代码库中定位符号、或了解符号的使用情况时。",
+  "example": "```typescript\n// VS Code 符号搜索:\n// Ctrl+Shift+O: 当前文件符号\n// Ctrl+T: 工作区符号\n// @: 当前文件符号过滤\n// #: 工作区符号搜索\n\n// 使用示例:\n// Ctrl+T -> \"UserService\" -> 显示所有 UserService 相关符号\n// Ctrl+Shift+O -> \"@:m\" -> 显示当前文件所有方法\n\n// Neovim 符号搜索:\n// :Telescope lsp_document_symbols\n// :Telescope lsp_workspace_symbols\n// :Telescope lsp_dynamic_workspace_symbols\n\n// 符号类型过滤:\n// c - 类\n// f - 函数\n// m - 方法\n// v - 变量\n// i - 接口\n```",
+  "best_practices": ["使用符号搜索而非文本搜索定位代码", "利用类型过滤精确查找", "结合引用搜索了解使用情况"],
+  "common_mistakes": ["用文本搜索替代符号搜索", "不使用过滤功能"],
+  "error_cases": [{"error": "No symbols found", "solution": "检查语言服务器是否正常运行"}, {"error": "Symbols outdated", "solution": "重新索引项目"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["code-navigation"], "related_skills": ["code-navigation", "code-outline", "workspace-search"], "scenarios": ["符号定位", "代码搜索", "项目浏览"]},
+  "related_terms": ["code-navigation", "code-outline", "workspace-search"],
+  "tags": ["search", "symbols", "navigation"],
+  "source": "https://code.visualstudio.com/docs/editor/editingevolved"
+}

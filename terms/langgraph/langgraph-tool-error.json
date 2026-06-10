@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-tool-error",
+  "term": "LangGraph Tool Error",
+  "translation": "LangGraph工具错误",
+  "layer": "错误案例层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中工具节点执行失败时的错误处理机制，包括工具调用异常、参数错误、外部服务不可用等情况的处理。",
+  "实际_meaning": "在实际开发中用于处理工具执行的各种异常，确保Agent不会因为单个工具失败而完全停止。",
+  "实际_meaning": "在实际开发中用于处理工具执行的各种异常，确保Agent不会因为单个工具失败而完全停止。",
+  "when_used": "工具调用失败、参数验证错误、外部API不可用、权限不足等场景。",
+  "example": "from langgraph.prebuilt import ToolNode\nfrom langchain_core.messages import ToolMessage\n\ndef safe_tool_node(state):\n    try:\n        result = tool_node.invoke(state)\n        return result\n    except Exception as e:\n        # 返回错误信息而非崩溃\n        return {\n            \"messages\": [\n                ToolMessage(\n                    content=f\"工具执行失败: {str(e)}\",\n                    tool_call_id=state['messages'][-1].tool_calls[0]['id']\n                )\n            ]\n        }",
+  "best_practices": ["为每个工具实现错误处理", "返回有意义的错误信息给Agent", "使用try-except包装工具调用"],
+  "common_mistakes": ["工具错误未被捕获导致图中断", "错误信息不够详细难以调试", "未向Agent返回错误信息导致决策失误"],
+  "error_cases": [{"error": "工具执行失败导致整个图停止", "solution": "使用try-except捕获工具错误，返回ToolMessage告知Agent错误原因"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_tool-node", "langgraph_error-handling"], "next_skills": ["langgraph_retry", "langgraph_fault-tolerance"], "related_skills": ["langgraph_tool-node", "langgraph_error-handling"], "scenarios": ["工具调用", "错误处理", "降级"]},
+  "related_terms": ["ToolNode", "ToolMessage", "error-handling", "try-except"],
+  "tags": ["工具错误", "错误处理", "降级", "容错"],
+  "source": "LangGraph官方文档"
+}

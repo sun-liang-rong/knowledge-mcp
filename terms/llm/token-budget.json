@@ -1,0 +1,19 @@
+{
+  "id": "llm_token_budget",
+  "term": "Token Budget",
+  "translation": "Token预算",
+  "layer": "最佳实践层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "为LLM请求分配的token数量上限，包括输入和输出token。",
+  "actual_meaning": "控制LLM使用成本的核心手段。需要在context window限制、输出长度需求和成本之间平衡。max_tokens控制输出长度，输入token由prompt长度决定。",
+  "when_used": "设计LLM应用时规划成本；设定max_tokens控制输出长度；在context window内合理分配system prompt、历史消息和当前问题的空间。",
+  "example": "# Token预算规划示例\nbudget = {\n    'context_window': 200000,  # Claude 200K\n    'system_prompt': 2000,\n    'history_messages': 8000,\n    'current_input': 500,\n    'reserved_for_output': 4000,\n    'available': 200000 - 2000 - 8000 - 500 - 4000  # 185500\n}\n# API调用时设置max_tokens\nresponse = client.messages.create(\n    model='claude-sonnet-4-20250514',\n    max_tokens=4000,  # 输出token上限\n    messages=[...]\n)\n# 检查usage\nprint(f'Input tokens: {response.usage.input_tokens}')\nprint(f'Output tokens: {response.usage.output_tokens}')",
+  "best_practices": ["为输出预留足够的token空间", "监控实际token使用量优化预算分配", "使用prompt caching减少输入token成本", "长对话定期做摘要压缩历史"],
+  "common_mistakes": ["max_tokens设太小导致输出被截断", "未考虑输入token的cost", "system prompt太长挤占了对话空间"],
+  "error_cases": [{"error": "输出被截断", "solution": "增大max_tokens或精简输入"}, {"error": "超出context window报错", "solution": "精简system prompt或减少历史消息"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["tokenization", "context-window"], "next_skills": ["cost-optimization", "prompt-caching"], "related_skills": ["tokenization", "context-window"], "scenarios": ["成本控制", "应用设计"]},
+  "related_terms": ["tokenization", "context-window", "max-tokens"],
+  "tags": ["成本", "规划", "最佳实践"],
+  "source": "LLM应用开发"
+}

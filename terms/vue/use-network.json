@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_network",
+  "term": "useNetwork",
+  "translation": "useNetwork 网络状态钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "VueUse 提供的组合式函数，响应式地监测网络连接状态，包括在线/离线、网络类型、下行速度等。",
+  "actual_meaning": "useNetwork 封装了 Navigator.connection API 和 online/offline 事件，返回响应式的网络状态信息。",
+  "when_used": "离线模式检测、网络质量监控、弱网优化、数据同步策略。",
+  "example": "import { useNetwork } from '@vueuse/core';\n\nconst {\n  isSupported,\n  isOnline,\n  type,\n  effectiveType,\n  downlink,\n  rtt,\n  saveData\n} = useNetwork();\n\n// 模板\n// <div>\n//   Status: {{ isOnline ? 'Online' : 'Offline' }}\n//   Type: {{ effectiveType }}\n//   Speed: {{ downlink }}Mbps\n// </div>",
+  "best_practices": ["检查 isSupported 兼容性", "弱网时降级加载策略", "离线时缓存数据"],
+  "common_mistakes": ["仅依赖 online 事件", "未处理 API 不支持的情况", "网络类型检测不准确"],
+  "error_cases": [{"error": "网络状态不准确", "solution": "结合 isOnline 和 effectiveType 综合判断"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["use-battery-vue"], "next_skills": ["use-online"], "related_skills": ["use-online"], "scenarios": ["离线检测", "弱网优化", "网络监控"]},
+  "related_terms": ["vue", "vueuse", "network", "online"],
+  "tags": ["vue", "vueuse", "network", "connectivity"],
+  "source": "VueUse 官方文档"
+}

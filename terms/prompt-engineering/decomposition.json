@@ -1,0 +1,32 @@
+{
+  "id": "prompt-engineering_decomposition",
+  "term": "Task Decomposition",
+  "translation": "任务分解",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "sub_category": "提示策略",
+  "difficulty": "intermediate",
+  "definition": "将复杂任务拆分为多个更小、更易管理的子任务，逐步完成的提示策略。",
+  "actual_meaning": "任务分解是处理复杂 Prompt 工程的核心策略。大模型在处理单一明确任务时表现最好，将复杂任务拆解为子任务链可以显著提高准确率。这也是 Prompt Chaining 和 Agent 工作流的基础思想。",
+  "when_used": "1. 处理需要多个步骤才能完成的复杂任务，如长文写作、代码重构\n2. 需要不同子任务使用不同提示策略时\n3. 构建 Agent 工作流和自动化 pipeline 时",
+  "example": "```\n任务：分析一段代码并生成测试用例\n\n分解步骤：\n步骤1：请分析以下代码的功能和边界条件\n步骤2：基于分析结果，列出需要测试的场景\n步骤3：为每个场景编写具体的测试用例\n步骤4：检查测试用例的覆盖率\n```",
+  "common_misunderstanding": "1. 认为任务分解就是简单地把一句话拆成多句话——关键是拆分逻辑边界\n2. 忽略子任务之间的依赖关系，导致后续步骤缺少必要信息",
+  "error_cases": [
+    {
+      "error": "子任务拆分粒度不当",
+      "description": "拆得太粗导致子任务仍然复杂，拆得太细导致上下文碎片化",
+      "solution": "根据模型能力调整粒度，确保每个子任务模型可以独立高质量完成"
+    },
+    {
+      "error": "子任务间信息丢失",
+      "description": "前一个子任务的输出没有正确传递给下一个子任务",
+      "solution": "设计清晰的输出格式，确保关键信息在任务链中正确传递"
+    }
+  ],
+  "related_terms": ["prompt-chaining", "tree-of-thought", "function-calling"],
+  "tags": ["prompt-engineering", "提示策略", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

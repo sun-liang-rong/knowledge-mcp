@@ -1,0 +1,19 @@
+{
+  "id": "cloud_security-groups",
+  "term": "Security Groups",
+  "translation": "安全组",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "beginner",
+  "definition": "AWS 中作为虚拟防火墙控制 EC2 实例入站和出站流量的访问控制列表。",
+  "actual_meaning": "安全组是有状态的虚拟防火墙，默认拒绝所有入站流量、允许所有出站流量。它是实例级别的网络访问控制，与 NACL（子网级别）互补。安全组规则基于白名单机制，只允许指定的流量。",
+  "when_used": "配置 EC2/ECS/RDS 等资源的网络访问控制时、实现最小权限网络隔离时。",
+  "example": "# 安全组规则配置\n# 允许 HTTP 入站\naws ec2 authorize-security-group-ingress \\\n  --group-id sg-0123456789abcdef0 \\\n  --protocol tcp \\\n  --port 80 \\\n  --cidr 0.0.0.0/0\n\n# 允许来自其他安全组的 SSH\naws ec2 authorize-security-group-ingress \\\n  --group-id sg-0123456789abcdef0 \\\n  --protocol tcp \\\n  --port 22 \\\n  --source-group sg-0987654321fedcba0",
+  "best_practices": ["遵循最小权限原则，只开放必要端口", "使用安全组引用而非 IP 地址实现服务间通信", "不同环境（dev/staging/prod）使用不同安全组", "定期审计安全组规则清理过期规则"],
+  "common_mistakes": ["安全组规则过于宽松（0.0.0.0/0:22）", "修改安全组影响所有关联实例", "安全组规则数量超限未提前规划", "忘记安全组是有状态的（返回流量自动放行）"],
+  "error_cases": [{"error": "无法 SSH 连接到 EC2 实例", "solution": "检查安全组是否允许 22 端口入站，确认源 IP 是否正确"}, {"error": "应用无法访问外部服务", "solution": "检查出站规则是否允许目标端口和协议"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["ec2", "vpc"], "next_skills": ["nat-gateway", "iam"], "related_skills": ["vpc", "ec2", "nat-gateway"], "scenarios": ["Web 服务器的网络访问控制", "数据库实例的访问隔离", "多层应用的安全组设计"]},
+  "related_terms": ["vpc", "ec2", "nat-gateway", "iam"],
+  "tags": ["cloud", "security", "networking", "aws"],
+  "source": "AWS VPC 文档"
+}

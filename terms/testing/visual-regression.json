@@ -1,0 +1,19 @@
+{
+  "id": "testing_visual-regression",
+  "term": "Visual Regression Test",
+  "translation": "视觉回归测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "通过截图对比来检测UI视觉变化的自动化测试方法，发现像素级的意外变更。",
+  "actual_meaning": "视觉回归测试在不同环境（浏览器、分辨率、主题）下截图，与基线图片进行像素级对比。常用工具包括Percy、Chromatic、BackstopJS、Playwright的截图功能。特别适合检测CSS回归、响应式布局问题和跨浏览器兼容性。",
+  "when_used": "1. CSS样式变更验证\n2. 响应式布局测试\n3. 跨浏览器兼容性\n4. 设计系统组件测试",
+  "example": "```javascript\n// Playwright视觉回归测试\nimport { test, expect } from '@playwright/test';\n\ntest.describe('Visual Regression', () => {\n  test('homepage should match screenshot', async ({ page }) => {\n    await page.goto('/');\n    await page.waitForLoadState('networkidle');\n    await expect(page).toHaveScreenshot('homepage.png', {\n      maxDiffPixelRatio: 0.01  // 允许1%的像素差异\n    });\n  });\n  \n  test('button variants', async ({ page }) => {\n    await page.goto('/design-system/buttons');\n    const button = page.locator('[data-testid=button-primary]');\n    await expect(button).toHaveScreenshot('button-primary.png');\n  });\n  \n  test('responsive layout', async ({ page }) => {\n    // 桌面\n    await page.setViewportSize({ width: 1280, height: 720 });\n    await page.goto('/');\n    await expect(page).toHaveScreenshot('homepage-desktop.png');\n    \n    // 平板\n    await page.setViewportSize({ width: 768, height: 1024 });\n    await expect(page).toHaveScreenshot('homepage-tablet.png');\n    \n    // 手机\n    await page.setViewportSize({ width: 375, height: 667 });\n    await expect(page).toHaveScreenshot('homepage-mobile.png');\n  });\n});\n\n// BackstopJS配置\n// backstop.json\n// {\n//   \"viewports\": [\n//     { \"label\": \"phone\", \"width\": 375, \"height\": 667 },\n//     { \"label\": \"tablet\", \"width\": 768, \"height\": 1024 },\n//     { \"label\": \"desktop\", \"width\": 1280, \"height\": 720 }\n//   ],\n//   \"scenarios\": [\n//     {\n//       \"label\": \"Homepage\",\n//       \"url\": \"http://localhost:3000\",\n//       \"selectors\": [\"document\"]\n//     }\n//   ]\n// }\n// backstop test  # 运行测试\n// backstop approve  # 更新基线\n```",
+  "best_practices": ["忽略动态内容区域", "设置合理的差异阈值", "在CI/CD中自动运行", "使用组件级别的视觉测试"],
+  "common_mistakes": ["差异阈值太严格导致误报", "不处理动画和过渡效果", "跨平台字体渲染差异", "不维护基线图片"],
+  "error_cases": [{"error": "误报率高", "solution": "调整差异阈值，忽略动态区域"}, {"error": "跨平台差异", "solution": "使用Docker统一测试环境"}, {"error": "基线过时", "solution": "定期更新基线，审查变更"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["e2e-test", "playwright"], "next_skills": ["accessibility-test", "cross-browser-testing"], "related_skills": ["snapshot-test", "playwright", "cypress"], "scenarios": ["CSS回归", "响应式测试", "设计系统"]},
+  "related_terms": ["snapshot-test", "playwright", "percy", "backstopjs"],
+  "tags": ["测试", "视觉测试", "回归测试", "UI测试"],
+  "source": "Playwright视觉比较, Percy文档, BackstopJS"
+}

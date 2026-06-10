@@ -1,0 +1,19 @@
+{
+  "id": "rag_answer_correctness",
+  "term": "Answer Correctness",
+  "translation": "回答正确性",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "RAG端到端评估指标之一，衡量生成的回答与标准答案之间的一致性和准确性，综合评估信息的正确性和完整性。",
+  "actual_meaning": "与忠实度不同，回答正确性直接与标准答案对比，而非与检索上下文对比。它评估最终回答是否正确地包含了标准答案中的关键信息，同时没有添加错误信息。",
+  "when_used": "端到端评估RAG系统质量、对比不同RAG方案的整体效果、产品发布前的最终验证。",
+  "example": "from ragas.metrics import AnswerCorrectness\n\ncorrectness_score = AnswerCorrectness().score({\n    'question': '...问题...',\n    'answer': '...RAG生成的回答...',\n    'ground_truth': '...标准答案...'\n})\n# 综合衡量回答中正确信息和错误信息的比例",
+  "best_practices": ["构建高质量的ground truth数据集", "将正确性分解为事实正确性和语义正确性", "对低正确性样本做系统性分析"],
+  "common_mistakes": ["ground truth不够全面导致正确回答被误判", "忽略表述差异对正确性评估的影响", "只关注正确性忽略用户体验"],
+  "error_cases": [{"error": "回答在语义上正确但措辞不同被评估为不正确", "solution": "使用语义相似度而非精确匹配来评估正确性，或使用LLM-as-Judge进行柔性评估"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag-evaluation", "faithfulness"], "next_skills": ["hallucination-detection"], "related_skills": ["relevancy", "context-precision", "context-recall"], "scenarios": ["系统上线前验证", "A/B测试评估", "质量回归测试"]},
+  "related_terms": ["faithfulness", "relevancy", "hallucination-detection"],
+  "tags": ["rag", "evaluation", "metric", "end-to-end"],
+  "source": "RAGAS Answer Correctness Metric"
+}

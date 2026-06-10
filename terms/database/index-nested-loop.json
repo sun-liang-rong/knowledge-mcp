@@ -1,0 +1,19 @@
+{
+  "id": "database_index-nested-loop",
+  "term": "Index Nested Loop Join",
+  "translation": "索引嵌套循环连接",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "嵌套循环连接的优化版本，内表通过索引而非全表扫描来查找匹配行",
+  "actual_meaning": "OLTP场景最常见的连接方式，内表连接列有索引时每次查找只需几次IO",
+  "when_used": "OLTP查询、有索引的主外键连接",
+  "example": "-- Index Nested Loop\n-- 外表: orders (扫描)\n-- 内表: customers (索引查找)\n-- 每个order通过customer_id索引快速找到customer\nSELECT * FROM orders o\nJOIN customers c ON o.customer_id = c.id; -- c.id有主键索引",
+  "best_practices": ["内表连接列必须有索引", "选择性高的列做外表"],
+  "common_mistakes": ["内表连接列没有索引退化为普通嵌套循环"],
+  "error_cases": [{"error": "外表数据量大时索引查找次数过多", "solution": "使用Hash Join替代或减少外表数据量"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["嵌套循环连接", "索引"], "next_skills": ["hash-join", "merge-join"], "related_skills": ["index-scan", "index-only-scan-db"], "scenarios": ["OLTP", "索引优化"]},
+  "related_terms": ["nested-loop-join", "index-scan", "index-only-scan-db"],
+  "tags": ["连接", "索引", "性能"],
+  "source": "数据库内部原理"
+}

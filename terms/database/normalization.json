@@ -1,0 +1,32 @@
+{
+  "id": "database_normalization",
+  "term": "Normalization",
+  "translation": "规范化",
+  "layer": "概念层",
+  "category": "database",
+  "sub_category": "数据库",
+  "difficulty": "intermediate",
+  "definition": "通过分解表结构来消除数据冗余和依赖异常，使数据库设计达到一定范式要求的过程。",
+  "actual_meaning": "规范化是关系数据库设计的核心方法论，通过将大表拆分为多个小表并建立关联，消除数据冗余、更新异常、插入异常和删除异常。常见的范式有第一范式（1NF，属性不可再分）、第二范式（2NF，消除部分依赖）、第三范式（3NF，消除传递依赖）和BCNF。实际开发中通常满足第三范式即可。",
+  "when_used": "1. 新建数据库表结构设计时\n2. 存在大量数据冗余需要优化时\n3. 数据更新出现不一致问题时\n4. 重构遗留系统的数据库结构时",
+  "example": "```sql\n-- 未规范化的订单表（存在冗余）\nCREATE TABLE orders_unnormalized (\n  order_id INT PRIMARY KEY,\n  customer_name VARCHAR(100),\n  customer_phone VARCHAR(20),\n  product_name VARCHAR(100),\n  product_price DECIMAL(10,2),\n  quantity INT\n);\n\n-- 规范化后：拆分为三张表\n-- 1. 客户表（满足3NF）\nCREATE TABLE customers (\n  customer_id INT PRIMARY KEY AUTO_INCREMENT,\n  name VARCHAR(100) NOT NULL,\n  phone VARCHAR(20)\n);\n\n-- 2. 产品表（满足3NF）\nCREATE TABLE products (\n  product_id INT PRIMARY KEY AUTO_INCREMENT,\n  name VARCHAR(100) NOT NULL,\n  price DECIMAL(10,2) NOT NULL\n);\n\n-- 3. 订单表（通过外键关联）\nCREATE TABLE orders (\n  order_id INT PRIMARY KEY AUTO_INCREMENT,\n  customer_id INT NOT NULL,\n  product_id INT NOT NULL,\n  quantity INT NOT NULL,\n  FOREIGN KEY (customer_id) REFERENCES customers(customer_id),\n  FOREIGN KEY (product_id) REFERENCES products(product_id)\n);\n```",
+  "common_misunderstanding": "1. 范式越高越好：过度规范化会导致大量JOIN查询，降低查询性能\n2. 规范化只在设计阶段做：实际上业务变化后可能需要重新规范化\n3. 所有表都必须满足最高范式：实际开发中第三范式通常是合理的目标",
+  "error_cases": [
+    {
+      "error": "过度规范化",
+      "description": "表拆分过多导致查询需要大量JOIN，性能严重下降",
+      "solution": "在查询频繁的场景适当反规范化，增加冗余字段"
+    },
+    {
+      "error": "更新异常",
+      "description": "未规范化的表中修改一处数据需要更新多行",
+      "solution": "通过规范化将重复数据提取到独立表中"
+    }
+  ],
+  "related_terms": ["denormalization", "primary_key", "foreign_key", "functional_dependency"],
+  "tags": ["database", "数据库", "规范化", "范式", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

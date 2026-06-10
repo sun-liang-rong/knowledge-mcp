@@ -1,0 +1,25 @@
+{
+  "id": "js_proxy_reflect",
+  "term": "Proxy/Reflect",
+  "translation": "Proxy/Reflect",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "ES6引入的元编程特性。",
+  "actual_meaning": "Proxy可以拦截对象的基本操作（属性访问、赋值、函数调用等）。Reflect提供了与Proxy陷阱对应的方法。它们是Vue 3响应式系统、数据验证、日志记录等的基础。",
+  "when_used": "1. 响应式系统\n2. 数据验证\n3. 日志记录\n4. 权限控制\n5. 默认值处理",
+  "example": "```javascript\n// 1. 基础Proxy\nconst handler = {\n  get(target, prop) {\n    console.log(`Getting ${prop}`);\n    return Reflect.get(target, prop);\n  },\n  set(target, prop, value) {\n    console.log(`Setting ${prop} to ${value}`);\n    return Reflect.set(target, prop, value);\n  }\n};\n\nconst proxy = new Proxy({ name: 'John' }, handler);\nproxy.name; // Getting name\nproxy.age = 25; // Setting age to 25\n\n// 2. 数据验证\nconst validator = {\n  set(target, prop, value) {\n    if (prop === 'age' && typeof value !== 'number') {\n      throw new TypeError('Age must be a number');\n    }\n    return Reflect.set(target, prop, value);\n  }\n};\n\n// 3. 默认值\nconst defaults = {\n  get(target, prop) {\n    return prop in target ? Reflect.get(target, prop) : 'default';\n  }\n};\n\n// 4. Vue 3响应式原理\nfunction reactive(obj) {\n  return new Proxy(obj, {\n    get(target, key, receiver) {\n      track(target, key);\n      return Reflect.get(target, key, receiver);\n    },\n    set(target, key, value, receiver) {\n      const result = Reflect.set(target, key, value, receiver);\n      trigger(target, key);\n      return result;\n    }\n  });\n}\n\n// 5. Reflect方法\nconst obj = { a: 1 };\nReflect.has(obj, 'a'); // true\nReflect.deleteProperty(obj, 'a');\nReflect.ownKeys(obj); // []\n```",
+  "best_practices": ["使用Reflect保持默认行为", "避免过度使用Proxy", "理解性能影响"],
+  "common_mistakes": ["忘记返回值", "递归代理", "性能问题"],
+  "error_cases": [{"error": "Proxy陷阱错误", "solution": "正确使用Reflect方法"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "prototype"],
+    "next_skills": ["vue_reactivity", "framework_development"],
+    "related_skills": ["reflect", "metaprogramming", "symbol"],
+    "scenarios": ["响应式系统", "数据验证", "框架开发"]
+  },
+  "related_terms": ["reflect", "metaprogramming", "symbol", "trap"],
+  "tags": ["JavaScript", "ES6", "元编程"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "react_concurrent-mode",
+  "term": "Concurrent Mode",
+  "translation": "并发模式",
+  "layer": "架构层",
+  "category": "react",
+  "sub_category": "渲染架构",
+  "difficulty": "advanced",
+  "definition": "并发模式是React 18引入的底层渲染机制，允许React同时准备多个版本的UI，实现可中断的渲染，优先处理用户交互等高优先级更新，从而提升应用的响应性。",
+  "actual_meaning": "并发模式不是通过一个API开关启用的，而是通过使用支持并发的API（如startTransition、useDeferredValue、Suspense）自动获得的。在并发模式下，React可以暂停、恢复和放弃低优先级的渲染工作，确保用户输入等高优先级操作不被阻塞。这对于大型列表渲染、搜索过滤等计算密集型场景特别有价值。",
+  "when_used": "1. 搜索框输入时，希望输入响应流畅而搜索结果可以延迟更新\n2. 大型列表或复杂页面渲染时，需要保持UI交互的流畅性\n3. Tab切换等场景，不希望切换动画被阻塞",
+  "example": "```jsx\nimport { useState, startTransition, useDeferredValue, useTransition } from 'react';\n\n// startTransition标记低优先级更新\nfunction SearchList({ query }) {\n  const [input, setInput] = useState(query);\n  const [deferredQuery, setDeferredQuery] = useState(query);\n\n  function handleChange(e) {\n    setInput(e.target.value); // 高优先级：立即更新输入框\n    startTransition(() => {\n      setDeferredQuery(e.target.value); // 低优先级：延迟更新列表\n    });\n  }\n\n  return (\n    <>\n      <input value={input} onChange={handleChange} />\n      <HeavyList query={deferredQuery} />\n    </>\n  );\n}\n\n// useDeferredValue\nfunction SearchResults({ query }) {\n  const deferredQuery = useDeferredValue(query);\n  const isStale = query !== deferredQuery;\n  return (\n    <div style={{ opacity: isStale ? 0.7 : 1 }}>\n      <HeavyList query={deferredQuery} />\n    </div>\n  );\n}\n\n// useTransition\nfunction TabContainer() {\n  const [tab, setTab] = useState('home');\n  const [isPending, startTransition] = useTransition();\n\n  function selectTab(nextTab) {\n    startTransition(() => setTab(nextTab));\n  }\n\n  return (\n    <div>\n      <TabBar onSelect={selectTab} />\n      {isPending && <Spinner />}\n      <TabContent tab={tab} />\n    </div>\n  );\n}\n```",
+  "common_misunderstanding": "1. 认为并发模式是一个独立的API需要手动启用，实际上它是使用特定API时自动获得的底层能力\n2. 混淆useTransition和useDeferredValue的使用场景，前者用于包裹状态更新，后者用于延迟值的传递",
+  "error_cases": [
+    {
+      "error": "Unexpected state mutation in concurrent rendering",
+      "description": "在并发渲染期间直接修改了状态或DOM，导致不一致",
+      "solution": "确保渲染过程是纯函数式的，不产生副作用，状态更新通过setState进行"
+    }
+  ],
+  "related_terms": ["react_suspense", "react_server-components"],
+  "tags": ["react", "渲染架构", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

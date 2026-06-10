@@ -1,0 +1,19 @@
+{
+  "id": "rag_json-splitter",
+  "term": "JSON Splitter",
+  "translation": "JSON分割器",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "按照JSON数据的结构层次进行智能分割的策略，基于对象、数组等JSON结构元素划分内容块。",
+  "actual_meaning": "JSON Splitter在实际开发中用于处理API响应、配置文件、结构化数据等JSON格式内容，保持数据结构的完整性。",
+  "when_used": "当处理JSON格式数据(如API文档、配置文件、数据库导出)时使用JSON分割器。",
+  "example": "// JSON Splitter\nimport { RecursiveJsonSplitter } from 'langchain/text_splitter';\n\nconst splitter = new RecursiveJsonSplitter({\n  maxSize: 2000,\n  minSize: 100\n});\n\nconst chunks = await splitter.splitJson(jsonData);\n\n// 输入JSON:\n// { \"users\": [{ \"name\": \"张三\", \"orders\": [...] }, ...] }\n\n// 输出chunks:\n// [{ \"users\": [{ \"name\": \"张三\" }] },\n//  { \"users\": [{ \"orders\": [...] }] }]\n\n// 自定义实现\nfunction jsonSplit(obj, maxSize = 1000) {\n  const chunks = [];\n  \n  function traverse(current, path = '') {\n    const serialized = JSON.stringify(current);\n    if (serialized.length <= maxSize) {\n      chunks.push({ path, data: current });\n      return;\n    }\n    \n    // 递归拆分大对象\n    for (const [key, value] of Object.entries(current)) {\n      if (typeof value === 'object') {\n        traverse(value, `${path}.${key}`);\n      } else {\n        chunks.push({ path: `${path}.${key}`, data: value });\n      }\n    }\n  }\n  \n  traverse(obj);\n  return chunks;\n}",
+  "best_practices": ["保持JSON对象的完整性", "保留路径信息作为元数据", "处理嵌套和数组结构", "考虑序列化后的大小"],
+  "common_mistakes": ["在JSON对象中间截断", "丢失数据的层次关系", "不处理数组元素"],
+  "error_cases": [{"error": "分割后JSON格式无效", "solution": "确保每个chunk是有效的JSON片段"}, {"error": "深层嵌套被展平", "solution": "保留路径信息，支持重建结构"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag_html-splitter"], "next_skills": ["rag_code-splitter"], "related_skills": ["rag_markdown-splitter"], "scenarios": ["API文档处理", "配置文件索引", "结构化数据"]},
+  "related_terms": ["text-splitter", "document-loader", "metadata"],
+  "tags": ["splitting", "json", "structured"],
+  "source": "LangChain JSON Splitter"
+}

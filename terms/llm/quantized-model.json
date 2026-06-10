@@ -1,0 +1,19 @@
+{
+  "id": "llm_quantized-model",
+  "term": "Quantized Model",
+  "translation": "量化模型",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "将模型权重从高精度浮点数（FP32/FP16）转换为低精度表示（INT8/INT4）以减小模型大小和加速推理。",
+  "actual_meaning": "模型量化是最常用的LLM压缩方法。常见精度包括INT8（8位整数）和INT4（4位整数）。量化方法包括：动态量化（推理时量化激活值）、静态量化（使用校准数据预先量化）、GPTQ（训练后量化）和AWQ（激活感知量化）。量化后模型大小可减少2-4倍，推理速度提升1.5-3倍。",
+  "when_used": "1. 在消费级GPU上运行大模型\n2. 降低推理显存需求\n3. 加速模型推理\n4. 移动端和边缘设备部署\n5. 降低云服务成本",
+  "example": "```python\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig\n\n# 4bit量化加载（使用bitsandbytes）\nbnb_config = BitsAndBytesConfig(\n    load_in_4bit=True,\n    bnb_4bit_quant_type=\"nf4\",  # NormalFloat4\n    bnb_4bit_compute_dtype=torch.bfloat16,\n    bnb_4bit_use_double_quant=True  # 双重量化\n)\n\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"meta-llama/Llama-2-7b-hf\",\n    quantization_config=bnb_config,\n    device_map=\"auto\"\n)\n\n# GPTQ量化\nfrom transformers import GPTQConfig\n\nquantization_config = GPTQConfig(\n    bits=4,\n    dataset=\"c4\",  # 校准数据集\n    group_size=128,\n    desc_act=True\n)\n\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"meta-llama/Llama-2-7b-hf\",\n    quantization_config=quantization_config\n)\n\n# AWQ量化\nfrom awq import AutoAWQForCausalLM\n\nmodel = AutoAWQForCausalLM.from_pretrained(\n    \"meta-llama/Llama-2-7b-hf\",\n    safetensors=True\n)\nmodel.quantize(\n    tokenizer,\n    quant_config={\"zero_point\": True, \"q_group_size\": 128, \"w_bit\": 4}\n)\nmodel.save_quantized(\"llama-2-7b-awq\")\n\n# GGUF格式量化（用于llama.cpp）\n# python convert-hf-to-gguf.py model --outtype q4_K_M\n# 量化级别: Q2_K, Q3_K_M, Q4_0, Q4_K_M, Q5_K_M, Q6_K, Q8_0\n```",
+  "best_practices": ["INT4量化（NF4/GPTQ/AWQ）在显存和质量间取得最佳平衡", "使用双重量化进一步压缩", "量化后评估模型质量", "根据硬件选择合适的量化格式"],
+  "common_mistakes": ["过度量化导致质量严重下降", "不评估量化后模型的特定任务表现", "混淆不同量化方法的适用场景", "忽略量化对不同层的影响差异"],
+  "error_cases": [{"error": "量化后质量差", "solution": "使用更高精度或更好的量化方法（AWQ/GPTQ）"}, {"error": "推理速度未提升", "solution": "检查硬件是否支持量化加速"}, {"error": "兼容性问题", "solution": "确保量化工具版本与模型兼容"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["llm", "gguf-format"], "next_skills": ["gguf-format", "safetensors", "vllm-deploy"], "related_skills": ["gguf-format", "pruned-model", "model-distillation"], "scenarios": ["模型部署", "显存优化", "推理加速"]},
+  "related_terms": ["gguf-format", "gptq", "awq", "bitsandbytes", "pruned-model"],
+  "tags": ["LLM", "量化", "模型压缩", "部署优化"],
+  "source": "GPTQ(Frantar et al. 2022), AWQ(Lin et al. 2023), bitsandbytes"
+}

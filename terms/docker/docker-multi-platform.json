@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-multi-platform",
+  "term": "Docker Multi-Platform Build",
+  "translation": "Docker 多平台构建",
+  "layer": "最佳实践层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "使用 docker buildx 构建支持多种 CPU 架构（amd64、arm64 等）的镜像",
+  "actual_meaning": "通过 QEMU 模拟或远程构建器为不同架构生成镜像，最终推送包含多架构 manifest 的镜像，适配不同硬件环境",
+  "when_used": "需要在 ARM（如 M1/M2 Mac、树莓派）和 x86 服务器上运行相同镜像时",
+  "example": "# 创建构建器\ndocker buildx create --name mybuilder --use\n# 构建多平台镜像\ndocker buildx build --platform linux/amd64,linux/arm64 -t myapp:latest --push .",
+  "best_practices": ["使用 buildx 替代传统 build", "为不同架构优化 Dockerfile", "在 CI/CD 中自动化多平台构建"],
+  "common_mistakes": ["未创建 buildx 构建器实例", "构建时未指定 --push 导致多平台镜像仅在本地", "某些基础镜像不支持目标架构"],
+  "error_cases": [{"error": "platform 不支持错误", "solution": "确认基础镜像支持目标平台，或使用 --platform 指定正确的架构"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["dockerfile", "docker-image"], "next_skills": ["docker-manifest-list"], "related_skills": ["docker-manifest-list", "buildkit"], "scenarios": ["跨架构 CI/CD", "ARM 服务器部署"]},
+  "related_terms": ["docker-manifest-list", "buildkit"],
+  "tags": ["build", "platform", "arm", "multi-arch"],
+  "source": "Docker 官方文档"
+}

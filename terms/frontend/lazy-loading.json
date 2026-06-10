@@ -1,0 +1,19 @@
+{
+  "id": "frontend_lazy_loading",
+  "term": "Lazy Loading",
+  "translation": "懒加载",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "延迟加载非关键资源，直到需要时才加载的技术。",
+  "actual_meaning": "懒加载通过推迟图片、组件、路由等资源的加载时机，减少初始页面加载时间，提升首屏渲染速度。是前端性能优化的核心手段之一。",
+  "when_used": "1. 图片密集型页面\n2. 路由级别的代码分割\n3. 长列表中的组件加载",
+  "example": "```javascript\n// 图片懒加载\nconst observer = new IntersectionObserver((entries) => {\n  entries.forEach(entry => {\n    if (entry.isIntersecting) {\n      const img = entry.target;\n      img.src = img.dataset.src;\n      observer.unobserve(img);\n    }\n  });\n});\ndocument.querySelectorAll('img[data-src]').forEach(img => observer.observe(img));\n\n// React路由懒加载\nconst Home = React.lazy(() => import('./Home'));\n```",
+  "best_practices": ["使用IntersectionObserver API", "添加占位符避免布局偏移"],
+  "common_mistakes": ["懒加载时机过晚影响用户体验", "未处理加载失败的降级方案"],
+  "error_cases": [{"error": "懒加载图片导致CLS", "solution": "预留固定尺寸的占位空间"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_basics"], "next_skills": ["code_splitting"], "related_skills": ["performance_optimization"], "scenarios": ["图片优化", "路由分割"]},
+  "related_terms": ["intersection_observer", "code_splitting", "performance"],
+  "tags": ["performance", "optimization", "loading"],
+  "source": "开发者知识图谱"
+}

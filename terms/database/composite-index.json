@@ -1,0 +1,19 @@
+{
+  "id": "database_composite-index",
+  "term": "Composite Index",
+  "translation": "复合索引",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "在多个列上创建的索引，按照定义时的列顺序组织数据，支持对多列组合条件的高效查询。",
+  "actual_meaning": "遵循最左前缀原则，查询条件必须从索引的第一列开始连续匹配才能使用索引。列的顺序直接影响索引的使用效率。",
+  "when_used": "查询条件经常涉及多个列的组合；需要优化多列WHERE子句的查询；需要同时优化排序和过滤。",
+  "example": "CREATE INDEX idx_name_age ON users(last_name, first_name, age);\n-- 可以使用索引的查询\nSELECT * FROM users WHERE last_name = 'Zhang';\nSELECT * FROM users WHERE last_name = 'Zhang' AND first_name = 'San';\nSELECT * FROM users WHERE last_name = 'Zhang' AND first_name = 'San' AND age = 25;\n-- 无法使用索引的查询\nSELECT * FROM users WHERE first_name = 'San';",
+  "best_practices": ["将选择性最高的列放在索引最前面", "根据查询模式设计索引列顺序", "利用覆盖索引避免回表查询", "一个复合索引尽量覆盖多个查询场景"],
+  "common_mistakes": ["不理解最左前缀原则", "索引列顺序与查询模式不匹配", "创建(a,b)和(a)两个索引造成冗余", "忽略排序需求对列顺序的要求"],
+  "error_cases": [{"error": "复合索引未被使用", "solution": "检查查询条件是否满足最左前缀原则，WHERE子句中是否有函数或类型转换导致索引失效"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_b-tree-index", "database_index"], "next_skills": ["database_covering-index", "database_query-plan", "database_explain-analyze"], "related_skills": ["database_covering-index", "database_partial-index"], "scenarios": ["多条件联合查询优化", "OLTP系统高频查询加速", "报表查询性能提升"]},
+  "related_terms": ["b-tree-index", "covering-index", "query-optimization"],
+  "tags": ["index", "composite", "database-performance", "query-optimization"],
+  "source": "数据库索引设计与优化"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "javascript_promise_race",
+  "term": "Promise.race",
+  "translation": "Promise.race",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "Promise.race() 接收一组 Promise，返回第一个 settled（无论 fulfilled 还是 rejected）的 Promise 的结果。",
+  "actual_meaning": "「竞速」模式，第一个完成的 Promise 决定结果。常用于实现超时控制，配合 setTimeout 的 Promise 使用。",
+  "when_used": "需要实现超时控制、竞速请求、限时操作等场景。",
+  "example": "// 超时控制\nfunction fetchWithTimeout(url, ms) {\n  return Promise.race([\n    fetch(url),\n    new Promise((_, reject) =>\n      setTimeout(() => reject(new Error('Timeout')), ms)\n    )\n  ]);\n}\n\n// 使用\ntry {\n  const response = await fetchWithTimeout('/api/data', 5000);\n  const data = await response.json();\n} catch (error) {\n  console.log(error.message); // 'Timeout' 或网络错误\n}\n\n// 竞速请求\nconst result = await Promise.race([\n  fetch('/api/v1'),\n  fetch('/api/v2')\n]);",
+  "best_practices": ["使用 race 实现超时控制是最常见用法", "注意 race 的结果可能是 reject（如超时）", "配合 AbortController 在超时时取消实际请求", "race 的参数为空数组时会永远 pending"],
+  "common_mistakes": ["race 空数组永远不会 resolve/reject", "race 返回第一个 settled 的结果，可能是 reject", "忘记处理 race 的 reject 情况"],
+  "error_cases": [{"error": "Unhandled promise rejection", "solution": "为 race 的结果添加 catch 处理或使用 try-catch"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_promise"], "next_skills": ["javascript_promise_any", "javascript_promise_all_settled"], "related_skills": ["javascript_async_await", "javascript_abort_controller"], "scenarios": ["超时控制", "竞速请求", "限时操作"]},
+  "related_terms": ["Promise.all", "Promise.any", "setTimeout", "AbortController"],
+  "tags": ["promise", "async", "race", "timeout"],
+  "source": "ECMAScript 2015"
+}

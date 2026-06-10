@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_persistent_volume_claim",
+  "term": "PersistentVolumeClaim",
+  "translation": "持久卷声明",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Kubernetes 中用户对持久化存储的请求声明，指定所需的存储容量、访问模式和存储类，由系统自动匹配或创建 PersistentVolume。",
+  "actual_meaning": "PVC 是 K8s 存储抽象的核心，用户通过 PVC 声明存储需求，无需关心底层存储实现。PVC 与 PV 的绑定由 K8s 自动完成。",
+  "when_used": "数据库持久化存储、文件系统共享、状态ful应用存储、需要跨节点共享的存储。",
+  "example": "apiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: db-pvc\nspec:\n  accessModes:\n    - ReadWriteOnce\n  storageClassName: fast-ssd\n  resources:\n    requests:\n      storage: 10Gi",
+  "best_practices": ["使用 StorageClass 实现动态供应", "选择合适的 accessModes", "PVC 删除策略要谨慎（Retain/Delete）", "监控 PVC 使用率"],
+  "common_mistakes": ["PVC 一直 Pending 未检查 StorageClass", "误删 PVC 导致数据丢失", "accessModes 选择错误导致挂载失败"],
+  "error_cases": [{"error": "persistentvolumeclaim not found", "solution": "确认 PVC 在 Pod 同一命名空间中"}, {"error": "waiting for first consumer", "solution": "StorageClass 设置了 WaitForFirstConsumer，需要创建使用该 PVC 的 Pod"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["persistent-volume", "storage-class"], "next_skills": [], "related_skills": ["persistent-volume", "storage-class"], "scenarios": ["数据库部署", "文件存储", "有状态应用"]},
+  "related_terms": ["persistent-volume", "storage-class"],
+  "tags": ["kubernetes", "storage", "pvc", "persistence"],
+  "source": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+}

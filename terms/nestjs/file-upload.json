@@ -1,0 +1,38 @@
+{
+  "id": "nestjs_file-upload",
+  "term": "File Upload",
+  "translation": "文件上传",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "beginner",
+  "definition": "NestJS 通过 @UseInterceptors(FileInterceptor()) 支持文件上传，基于 multer 中间件实现。支持单文件、多文件和文件字段上传。",
+  "actual_meaning": "文件上传通过 FileInterceptor、FilesInterceptor 或 FileFieldsInterceptor 拦截器实现。上传的文件通过 @UploadedFile() 或 @UploadedFiles() 装饰器注入到控制器方法。可以配置文件大小限制、文件类型过滤等。",
+  "when_used": "用户头像上传、文档上传、图片处理、CSV 导入。",
+  "example": "```typescript\nimport { FileInterceptor, FilesInterceptor } from '@nestjs/platform-express';\nimport { UploadedFile, UseInterceptors, ParseFilePipe, MaxFileSizeValidator, FileTypeValidator } from '@nestjs/common';\n\n@Post('upload')\n@UseInterceptors(FileInterceptor('file'))\nuploadFile(\n  @UploadedFile(\n    new ParseFilePipe({\n      validators: [\n        new MaxFileSizeValidator({ maxSize: 1024 * 1024 }), // 1MB\n        new FileTypeValidator({ fileType: /(jpg|jpeg|png)$/ }),\n      ],\n    }),\n  )\n  file: Express.Multer.File,\n) {\n  return { filename: file.originalname, size: file.size };\n}\n\n@Post('upload-multiple')\n@UseInterceptors(FilesInterceptor('files', 10)) // 最多 10 个文件\nuploadFiles(@UploadedFiles() files: Express.Multer.File[]) {\n  return files.map(f => f.originalname);\n}\n```",
+  "best_practices": [
+    "使用 ParseFilePipe 验证文件大小和类型",
+    "将文件存储到云存储（S3、OSS）而非本地磁盘",
+    "为上传接口设置合理的文件大小限制"
+  ],
+  "common_mistakes": [
+    "忘记在模块中导入 MulterModule 导致拦截器不生效",
+    "未设置文件大小限制导致大文件上传占用过多内存",
+    "文件类型验证过于宽松导致安全风险"
+  ],
+  "error_cases": [
+    {
+      "error": "File too large",
+      "solution": "调整 MaxFileSizeValidator 的 maxSize 配置或客户端压缩文件后重试"
+    }
+  ],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["NestJS 拦截器", "multipart/form-data"],
+    "next_skills": ["cloud-storage", "stream-upload", "file-processing"],
+    "related_skills": ["interceptor", "validation", "stream"],
+    "scenarios": ["图片上传", "文档导入", "批量文件处理"]
+  },
+  "related_terms": ["nestjs_interceptor", "nestjs_multer", "nestjs_stream"],
+  "tags": ["file-upload", "multer", "http", "storage"],
+  "source": "https://docs.nestjs.com/techniques/file-upload"
+}

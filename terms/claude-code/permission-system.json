@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_permission-system",
+  "term": "Permission System",
+  "translation": "权限系统",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "Claude Code 的安全机制，控制 AI 可以执行的操作范围。",
+  "actual_meaning": "决定 Claude 是否可以读写文件、执行命令、访问网络等，是安全使用 Claude Code 的基础。",
+  "when_used": "每次 Claude 尝试执行敏感操作（如写文件、运行命令）时触发权限检查。",
+  "example": "```bash\n# 在 settings.json 中配置权限\n{\n  \"permissions\": {\n    \"allow\": [\"Read\", \"Write\", \"Bash(npm test)\"],\n    \"deny\": [\"Bash(rm -rf *)\"]\n  }\n}\n```",
+  "best_practices": ["最小权限原则，只授予必要权限", "拒绝危险命令如 rm -rf", "项目级别配置权限而非全局"],
+  "common_mistakes": ["为了方便授予全部权限", "在共享项目中提交个人权限配置"],
+  "error_cases": [{"error": "Claude 被拒绝执行必要操作", "solution": "在 .claude/settings.json 中添加相应权限"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["claude-code_cli-interface"], "next_skills": ["claude-code_settings-json", "claude-code_allowlist"], "related_skills": ["claude-code_settings-json"], "scenarios": ["团队协作", "CI/CD 集成", "安全敏感项目"]},
+  "related_terms": ["claude-code_settings-json", "claude-code_allowlist"],
+  "tags": ["security", "permissions", "配置"],
+  "source": "Claude Code 官方文档"
+}

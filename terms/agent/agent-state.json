@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_state",
+  "term": "Agent State",
+  "translation": "智能体状态",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "Agent在运行过程中维护的内部状态信息，包括对话历史、任务进度、中间结果、工具调用记录等，是Agent实现连贯行为和上下文感知的基础。",
+  "actual_meaning": "Agent State管理Agent的\"记忆\"：当前对话消息列表、已完成的步骤、待处理的计划、工具调用的结果等。状态管理直接影响Agent的连贯性和可靠性。常见实现包括消息列表、键值存储和图结构状态。",
+  "when_used": "构建需要保持上下文的Agent、实现多轮对话、管理复杂的多步骤任务状态。",
+  "example": "from typing import TypedDict, Annotated\nfrom langgraph.graph import add_messages\n\nclass AgentState(TypedDict):\n    messages: Annotated[list, add_messages]  # 对话历史\n    current_plan: list[str]  # 当前执行计划\n    completed_steps: list[str]  # 已完成步骤\n    tool_results: dict  # 工具调用结果\n    context: dict  # 自定义上下文\n\n# 在LangGraph中使用状态\ndef agent_node(state: AgentState):\n    messages = state['messages']\n    response = llm.invoke(messages)\n    return {'messages': [response]}",
+  "best_practices": ["状态设计要覆盖Agent的所有关键信息", "实现状态的序列化和持久化", "控制状态大小避免内存溢出"],
+  "common_mistakes": ["状态设计不完整导致Agent丢失关键上下文", "状态无限增长导致性能下降", "多线程环境下状态不一致"],
+  "error_cases": [{"error": "对话历史过长导致LLM上下文窗口溢出", "solution": "实现消息压缩或摘要机制，保留关键信息的同时控制状态大小"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-loop", "agent-context"], "next_skills": ["checkpoint-lg", "persistence-lg"], "related_skills": ["agent-context", "agent-memory"], "scenarios": ["多轮对话Agent", "复杂任务管理", "Agent状态持久化"]},
+  "related_terms": ["agent-context", "state-graph", "agent-memory"],
+  "tags": ["agent", "state", "memory", "context-management"],
+  "source": "LangGraph State Management"
+}

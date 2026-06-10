@@ -1,0 +1,25 @@
+{
+  "id": "js_booleans",
+  "term": "JavaScript Booleans",
+  "translation": "JavaScript布尔值",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "真/假值的表示。",
+  "实际含义": "布尔值只有true和false两个值。理解真值/假值（truthy/falsy）对于条件判断非常重要。JavaScript中有很多值在布尔上下文中被视为false。",
+  "when_used": "1. 条件判断\n2. 逻辑操作\n3. 表单验证\n4. 状态管理\n5. 控制流",
+  "example": "```javascript\n// 1. 布尔值\nconst isTrue = true;\nconst isFalse = false;\n\n// 2. 比较返回布尔值\n1 === 1; // true\n1 > 2; // false\n\n// 3. 逻辑运算符\ntrue && true; // true\ntrue || false; // true\n!true; // false\n\n// 4. 假值 (Falsy)\nfalse\n0\n-0\n0n\n'' \"\"\nnull\nundefined\nNaN\n\n// 5. 真值 (Truthy)\n// 除了假值都是真值\ntrue\n1\n-1\n'hello'\n[]\n{}\nfunction(){}\n\n// 6. Boolean构造函数\nBoolean(1); // true\nBoolean(0); // false\n!!1; // true\n\n// 7. 短路求值\nconst value = someValue || 'default';\nconst value = someValue ?? 'default';\n\n// 8. 条件判断\nif (value) {\n  // 真值\n}\n\nif (!value) {\n  // 假值\n}\n```",
+  "best_practices": ["使用===比较", "理解真值/假值", "使用??代替||"],
+  "common_mistakes": ["混淆==和===", "不理解真值/假值", "短路求值误用"],
+  "error_cases": [{"error": "条件判断错误", "solution": "理解真值/假值规则"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": [],
+    "next_skills": ["logic_operators", "control_flow"],
+    "related_skills": ["operators", "comparison", "truthy_falsy"],
+    "scenarios": ["条件判断", "逻辑操作", "状态管理"]
+  },
+  "related_terms": ["truthy", "falsy", "short_circuit", "nullish_coalescing"],
+  "tags": ["JavaScript", "布尔值", "逻辑"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

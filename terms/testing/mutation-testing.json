@@ -1,0 +1,37 @@
+{
+  "id": "testing_mutation_testing",
+  "term": "Mutation Testing",
+  "translation": "变异测试",
+  "layer": "概念层",
+  "category": "testing",
+  "sub_category": "测试质量",
+  "difficulty": "advanced",
+  "definition": "通过修改源代码中的小部分（变异体）来评估测试套件质量的测试方法。如果测试能检测到变异并失败，说明测试有效。",
+  "actual_meaning": "变异测试通过自动修改代码（如改变运算符、删除语句、修改条件）生成变异体，然后运行测试套件。如果测试能杀死（检测到）变异体，说明测试质量高；如果变异体存活，说明测试存在盲区。变异测试是评估测试套件有效性的重要手段，比单纯的代码覆盖率更能反映测试质量。",
+  "when_used": "1. 评估测试套件质量时\n2. 代码覆盖率高但仍有bug时\n3. 关键业务逻辑需要高质量测试时\n4. 重构前评估测试保护程度时\n5. 安全敏感代码的质量审计时",
+  "example": "```typescript\n// 被测代码\nexport function calculateDiscount(price: number, isVip: boolean): number {\n  if (price > 100 && isVip) {\n    return price * 0.8;\n  } else if (price > 100) {\n    return price * 0.9;\n  }\n  return price;\n}\n\n// 变异体示例\n// 变异体1: 改变运算符 > -> >=\n// if (price >= 100 && isVip)\n\n// 变异体2: 改变逻辑运算符 && -> ||\n// if (price > 100 || isVip)\n\n// 变异体3: 修改数值 0.8 -> 0.9\n// return price * 0.9;\n\n// 变异体4: 删除语句\n// return price; (删除return price * 0.8)\n\n// 不充分的测试 - 变异体存活\ndescribe('calculateDiscount (weak)', () => {\n  test('VIP gets discount', () => {\n    expect(calculateDiscount(200, true)).toBe(160);\n  });\n  // 变异体1存活：没有测试price=100的边界\n  // 变异体3存活：没有验证具体的折扣值\n});\n\n// 充分的测试 - 杀死所有变异体\ndescribe('calculateDiscount (strong)', () => {\n  test('VIP gets 20% discount for price > 100', () => {\n    expect(calculateDiscount(200, true)).toBe(160); // 杀死变异体3\n  });\n\n  test('non-VIP gets 10% discount for price > 100', () => {\n    expect(calculateDiscount(200, false)).toBe(180); // 杀死变异体2\n  });\n\n  test('no discount for price <= 100', () => {\n    expect(calculateDiscount(100, true)).toBe(100); // 杀死变异体1\n    expect(calculateDiscount(50, false)).toBe(50);\n  });\n\n  test('boundary: price exactly 100', () => {\n    expect(calculateDiscount(100, true)).toBe(100);\n    expect(calculateDiscount(101, true)).toBeCloseTo(80.8);\n  });\n});\n```\n\n```bash\n# 使用Stryker进行变异测试\n# 安装\nnpm install -D @stryker-mutator/core @stryker-mutator/jest-runner\n\n# 配置 stryker.config.js\nmodule.exports = {\n  mutate: ['src/**/*.ts', '!src/**/*.test.ts', '!src/**/*.spec.ts'],\n  testRunner: 'jest',\n  jest: {\n    configFile: 'jest.config.js'\n  },\n  reporters: ['html', 'clear-text', 'progress'],\n  coverageAnalysis: 'perTest',\n  thresholds: {\n    high: 80,\n    low: 60,\n    break: 50\n  }\n};\n\n# 运行\nnpx stryker run\n```\n\n```bash\n# Python变异测试 - mutmut\npip install mutmut\n\n# 配置 setup.cfg\n# [mutmut]\n# paths_to_mutate=src/\n# tests_dir=tests/\n\n# 运行\nmutmut run\nmutmut results\nmutmut show 1\n```",
+  "common_misunderstanding": "1. 变异测试等同于模糊测试：变异测试修改代码而非输入数据\n2. 100%变异杀死率是目标：应追求合理的杀死率，等价变异体不需要被杀死\n3. 变异测试很慢不实用：可以只对关键模块运行，或使用增量变异测试",
+  "error_cases": [
+    {
+      "error": "等价变异体",
+      "description": "变异后代码行为与原始代码相同，无法被杀死",
+      "solution": "标记等价变异体，或优化变异策略避免生成无效变异"
+    },
+    {
+      "error": "变异测试执行时间长",
+      "description": "大量变异体导致测试运行时间过长",
+      "solution": "限制变异范围，使用并行执行，只对关键模块运行"
+    },
+    {
+      "error": "变异体产生无限循环",
+      "description": "变异导致代码进入死循环",
+      "solution": "配置超时机制，Stryker默认有超时检测"
+    }
+  ],
+  "related_terms": ["test-coverage", "test-quality", "stryker", "mutmut", "equivalent-mutant"],
+  "tags": ["测试", "变异测试", "测试质量", "高级测试"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

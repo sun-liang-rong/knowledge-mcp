@@ -1,0 +1,19 @@
+{
+  "id": "testing_test-ci",
+  "term": "Test CI",
+  "translation": "持续集成测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "在持续集成/持续部署（CI/CD）管道中自动运行测试的实践，确保每次代码变更都经过验证。",
+  "实际_mean义": "CI测试是现代软件开发的核心实践。每次代码提交或PR都触发自动化测试，包括单元测试、集成测试、lint检查、安全扫描等。测试失败则阻止合并。常用CI工具包括GitHub Actions、GitLab CI、Jenkins、CircleCI。",
+  "when_used": "1. PR合并前验证\n2. 自动化回归测试\n3. 部署前质量门禁\n4. 持续质量监控",
+  "example": "```yaml\n# GitHub Actions CI测试配置\nname: CI Tests\n\non:\n  push:\n    branches: [main, develop]\n  pull_request:\n    branches: [main]\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    \n    strategy:\n      matrix:\n        node-version: [18, 20]\n    \n    steps:\n      - uses: actions/checkout@v4\n      \n      - name: Setup Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n          cache: 'npm'\n      \n      - name: Install dependencies\n        run: npm ci\n      \n      - name: Lint\n        run: npm run lint\n      \n      - name: Type check\n        run: npm run type-check\n      \n      - name: Unit tests\n        run: npm run test:unit -- --coverage\n      \n      - name: Integration tests\n        run: npm run test:integration\n      \n      - name: Upload coverage\n        uses: codecov/codecov-action@v3\n        with:\n          file: ./coverage/lcov.info\n      \n      - name: E2E tests\n        if: github.event_name == 'pull_request'\n        run: npm run test:e2e\n      \n      - name: Security audit\n        run: npm audit --audit-level=high\n```\n\n```javascript\n// CI测试质量门禁\nconst qualityGates = {\n  // 必须通过\n  unitTests: { status: 'passed', minCoverage: 80 },\n  integrationTests: { status: 'passed' },\n  lint: { errors: 0, warnings: 0 },\n  typeCheck: { errors: 0 },\n  securityAudit: { high: 0, critical: 0 },\n  \n  // PR检查\n  prChecks: [\n    'test:unit',\n    'test:integration',\n    'lint',\n    'type-check',\n    'security:audit'\n  ]\n};\n\n// 测试结果通知\n// Slack通知失败的测试\n// if: failure()\n// uses: 8398a7/action-slack@v3\n// with:\n//   status: failure\n//   fields: repo,message,commit,author\n```",
+  "best_practices": ["测试失败阻止合并", "并行执行测试加速CI", "缓存依赖减少安装时间", "只运行受影响的测试"],
+  "common_mistakes": ["CI测试太慢影响开发效率", "不缓存依赖", "测试失败不阻止合并", "不监控CI执行时间"],
+  "error_cases": [{"error": "CI执行时间长", "solution": "并行执行，测试分片，缓存依赖"}, {"error": "测试不稳定", "solution": "识别并修复flaky tests"}, {"error": "CI成本高", "solution": "优化测试范围，使用自托管runner"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["test-runner", "ci-cd"], "next_skills": ["test-parallel", "test-sharding"], "related_skills": ["test-runner", "test-coverage", "regression-test"], "scenarios": ["PR验证", "自动化测试", "质量门禁"]},
+  "related_terms": ["test-runner", "ci-cd", "test-coverage", "github-actions"],
+  "tags": ["测试", "CI/CD", "持续集成", "自动化测试"],
+  "source": "GitHub Actions文档, CI/CD最佳实践"
+}

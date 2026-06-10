@@ -1,0 +1,19 @@
+{
+  "id": "opencode_jetbrains-inspection",
+  "term": "JetBrains Inspection",
+  "translation": "JetBrains代码检查",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "JetBrains IDE的静态代码分析系统，实时检查代码质量问题、潜在bug、性能问题和代码风格。",
+  "actual_meaning": "Inspection是JetBrains IDE的核心代码质量功能。它在编辑时实时分析代码，用不同颜色标记问题（红色=错误，黄色=警告，灰色=建议）。支持Quick Fix自动修复。",
+  "when_used": "1. 实时代码检查\n2. 代码质量问题提示\n3. 自动修复建议\n4. 重构建议\n5. 安全漏洞检测",
+  "example": "```xml\n<!-- inspection配置 -->\n<!-- .idea/inspectionProfiles/Project_Default.xml -->\n<component name=\"InspectionProjectProfileManager\">\n  <profile version=\"1.0\">\n    <option name=\"myName\" value=\"Project Default\" />\n    <inspection_tool class=\"JavaDoc\" enabled=\"true\" level=\"WARNING\" />\n    <inspection_tool class=\"UnusedDeclaration\" enabled=\"true\" level=\"WARNING\" />\n    <inspection_tool class=\"SpellCheckingInspection\" enabled=\"false\" />\n  </profile>\n</component>\n```\n\n```bash\n# Inspection操作\n# 1. 实时检查: 编辑时自动显示\n# 2. 手动检查: Analyze > Inspect Code\n# 3. Quick Fix: Alt+Enter\n\n# Inspection级别\n# Error: 编译错误\n# Warning: 潜在问题\n# Weak Warning: 代码风格\n# Server Problem: 服务器端问题\n# Typo: 拼写错误\n```\n\n```bash\n# 常用Inspection\n# 1. Unused import\n# 2. Unused variable\n# 3. Null pointer dereference\n# 4. Resource leak\n# 5. Thread safety\n# 6. Performance issues\n\n# 快捷键\nAlt+Enter: Quick Fix\nCtrl+Alt+Shift+I: 搜索Inspection\nAlt+Shift+I: 运行单个Inspection\n```",
+  "best_practices": ["配置适合项目的Inspection级别", "使用Quick Fix自动修复", "定期运行全局Inspection"],
+  "common_mistakes": ["禁用太多Inspection", "忽略Warning级别问题", "不自定义Inspection配置"],
+  "error_cases": [{"error": "False positive", "solution": "抑制特定Inspection或调整规则"}, {"error": "Too many warnings", "solution": "调整Inspection级别"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["jetbrains-ai"], "next_skills": [], "related_skills": ["jetbrains-refactoring"], "scenarios": ["代码质量", "静态分析"]},
+  "related_terms": ["jetbrains-refactoring", "jetbrains-plugin"],
+  "tags": ["jetbrains", "inspection", "static-analysis", "quality"],
+  "source": "JetBrains文档 Inspections"
+}

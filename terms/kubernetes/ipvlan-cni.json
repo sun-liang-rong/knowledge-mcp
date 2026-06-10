@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_ipvlan_cni",
+  "term": "IPVlan CNI",
+  "translation": "IPVlan 容器网络接口",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "IPVlan CNI 在物理网卡上创建虚拟接口，与 Macvlan 不同的是所有接口共享宿主机的 MAC 地址，通过 IP 地址区分流量。",
+  "actual_meaning": "IPVlan 解决了 Macvlan 的 MAC 地址限制问题，所有虚拟接口共享同一 MAC 地址，避免了交换机 MAC 表溢出和云环境的 MAC 过滤问题。",
+  "when_used": "云环境中的二层网络扩展、MAC 地址数量受限的场景、需要共享 MAC 地址的网络拓扑。",
+  "example": "apiVersion: k8s.cni.cncf.io/v1\nkind: NetworkAttachmentDefinition\nmetadata:\n  name: ipvlan-conf\nspec:\n  config: '{\"cniVersion\":\"0.3.1\",\"type\":\"ipvlan\",\"master\":\"eth0\",\"mode\":\"l2\",\"ipam\":{\"type\":\"whereabouts\",\"range\":\"10.0.2.0/24\"}}'",
+  "best_practices": ["选择合适的模式（l2/l3）", "在云环境中优先于 Macvlan 使用", "合理规划 IP 子网"],
+  "common_mistakes": ["混淆 l2 和 l3 模式的路由行为", "与 Macvlan 的适用场景混淆"],
+  "error_cases": [{"error": "ipvlan 接口配置失败", "solution": "确认内核版本 >= 4.2 并加载 ipvlan 模块"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["multus-cni", "macvlan-cni"], "next_skills": [], "related_skills": ["sr-iov-cni", "host-device-cni"], "scenarios": ["云环境网络", "二层网络扩展", "MAC 地址优化"]},
+  "related_terms": ["multus-cni", "macvlan-cni", "host-device-cni"],
+  "tags": ["kubernetes", "cni", "ipvlan", "layer2"],
+  "source": "https://github.com/containernetworking/plugins/tree/main/plugins/main/ipvlan"
+}

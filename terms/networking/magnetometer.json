@@ -1,0 +1,19 @@
+{
+  "id": "networking_magnetometer",
+  "term": "Magnetometer Sensor",
+  "translation": "磁力计传感器",
+  "layer": "术语层",
+  "category": "networking",
+  "difficulty": "beginner",
+  "definition": "Magnetometer API 读取设备磁力计数据，返回设备周围磁场在三个轴（X/Y/Z）上的强度值（微特斯拉）。",
+  "actual_meaning": "磁力计用于检测地球磁场实现电子罗盘功能，常与加速度计配合计算设备的绝对方向（偏航、俯仰、翻滚）。",
+  "when_used": "电子罗盘、AR 应用的方向参考、导航应用、磁场检测。",
+  "example": "const sensor = new Magnetometer({ frequency: 60 });\nsensor.addEventListener('reading', () => {\n  const heading = Math.atan2(sensor.y, sensor.x) * (180 / Math.PI);\n  console.log('Heading:', heading);\n});\nsensor.start();",
+  "best_practices": ["远离磁性物体以获得准确读数", "与加速度计融合计算姿态", "定期校准消除硬铁和软铁干扰"],
+  "common_mistakes": ["未校准导致方向偏移", "在磁性物体附近使用导致读数不准", "仅依赖磁力计计算方向"],
+  "error_cases": [{"error": "Magnetometer not available", "solution": "确认设备有磁力计，使用 DeviceOrientationEvent 作为回退"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["sensor-api"], "next_skills": [], "related_skills": ["accelerometer", "gyroscope"], "scenarios": ["电子罗盘", "AR 方向", "导航"]},
+  "related_terms": ["accelerometer", "gyroscope", "sensor-api"],
+  "tags": ["networking", "sensor", "magnetometer", "compass"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Magnetometer"
+}

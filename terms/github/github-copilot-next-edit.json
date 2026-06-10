@@ -1,0 +1,19 @@
+{
+  "id": "github_github-copilot-next-edit",
+  "term": "GitHub Copilot Next Edit Suggestions",
+  "translation": "GitHub Copilot下一步编辑建议",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "Copilot基于当前编辑上下文预测并建议下一步可能需要的编辑操作，实现连续的智能编码引导。",
+  "actual_meaning": "Next Edit Suggestions（NES）是Copilot的预测性编辑功能。当开发者完成一处修改后，Copilot会预测接下来需要的修改并主动建议，形成连续的编辑流。特别适合需要连续修改的场景如重构。",
+  "when_used": "1. 重构时连续修改相关代码\n2. 添加新接口后更新实现\n3. 修改函数签名后更新调用方\n4. 连续的代码风格调整\n5. 修改测试后更新被测代码",
+  "example": "```typescript\n// 场景：修改了接口定义\ntype UserService = {\n  // 原: getUser(id: string): User\n  // 修改为:\n  getUser(id: string, options?: GetOptions): Promise<User>\n};\n\n// Copilot NES会建议修改实现类:\nclass UserServiceImpl implements UserService {\n  async getUser(id: string, options?: GetOptions): Promise<User> {\n    // Copilot建议添加异步处理和options逻辑\n    const user = await this.userRepo.findById(id);\n    if (options?.includeProfile) {\n      user.profile = await this.profileService.get(id);\n    }\n    return user;\n  }\n}\n\n// 然后继续建议修改调用方:\n// const user = userService.getUser(id)\n// 修改为:\n// const user = await userService.getUser(id, { includeProfile: true })\n\n// Tab接受建议，继续下一个编辑点\n```",
+  "best_practices": ["理解NES的建议是预测而非要求", "快速Tab接受形成流畅编码节奏", "不满意时Esc跳过，Copilot会学习偏好"],
+  "common_mistakes": ["盲目接受所有预测导致代码偏差", "忽略NES只使用基础补全", "不理解NES需要连续编辑上下文"],
+  "error_cases": [{"error": "NES建议不出现", "solution": "确保Copilot版本支持NES，在设置中启用"}, {"error": "建议与意图不符", "solution": "手动编辑后Copilot会重新预测"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["github-copilot-inline", "github-copilot-edits"], "next_skills": [], "related_skills": ["github-copilot-chat-agent"], "scenarios": ["连续编辑", "重构"]},
+  "related_terms": ["github-copilot-inline", "github-copilot-edits"],
+  "tags": ["github", "copilot", "next-edit", "prediction", "ai"],
+  "source": "GitHub Copilot文档"
+}

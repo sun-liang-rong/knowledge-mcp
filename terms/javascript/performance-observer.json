@@ -1,0 +1,32 @@
+{
+  "id": "js_performance_observer",
+  "term": "Performance Observer",
+  "translation": "性能观察器",
+  "layer": "概念层",
+  "category": "javascript",
+  "sub_category": "JavaScript核心",
+  "difficulty": "advanced",
+  "definition": "PerformanceObserver 接口用于异步观察性能相关的事件（PerformanceEntry），当浏览器记录新的性能条目时自动触发回调，无需轮询 Performance Timeline。",
+  "actual_meaning": "在实际开发中，PerformanceObserver 是 Web 性能监控的核心 API，用于采集 LCP（最大内容绘制）、FID（首次输入延迟）、CLS（布局偏移）等 Core Web Vitals 指标。它也是自定义性能标记（mark）和度量（measure）的监听方式，常用于将性能数据上报到后端监控平台。",
+  "when_used": "1. 采集 Core Web Vitals（LCP、FID、CLS、INP 等）指标\n2. 监听资源加载性能（长任务、资源加载时间）\n3. 监听自定义 performance.mark() 和 performance.measure()\n4. 检测长任务（longtask），识别主线程阻塞\n5. 监控导航和绘制时间",
+  "example": "```javascript\n// 监听 LCP（最大内容绘制）\nconst lcpObserver = new PerformanceObserver((entryList) => {\n  const entries = entryList.getEntries();\n  const lastEntry = entries[entries.length - 1];\n  console.log('LCP:', lastEntry.startTime);\n});\nlcpObserver.observe({ type: 'largest-contentful-paint', buffered: true });\n\n// 监听长任务\nconst longTaskObserver = new PerformanceObserver((entryList) => {\n  entryList.getEntries().forEach(entry => {\n    console.log('长任务:', entry.duration, 'ms');\n  });\n});\nlongTaskObserver.observe({ type: 'longtask', buffered: true });\n\n// 监听自定义标记\nconst markObserver = new PerformanceObserver((entryList) => {\n  entryList.getEntries().forEach(entry => {\n    console.log(entry.name, entry.startTime);\n  });\n});\nmarkObserver.observe({ type: 'mark' });\n```",
+  "common_misunderstanding": "1. 认为所有浏览器都支持所有类型的 PerformanceEntry，实际上不同浏览器支持的 entryType 有差异（如 longtask 在 Safari 中不支持）\n2. 忘记设置 buffered: true，导致错过在 observer 创建之前已记录的性能条目",
+  "error_cases": [
+    {
+      "error": "observe() 参数错误",
+      "description": "同时指定 type 和 entryTypes 导致报错，这两个参数互斥",
+      "solution": "使用 type（推荐）或 entryTypes 其中之一，不要同时使用"
+    },
+    {
+      "error": "某些指标未触发",
+      "description": "未设置 buffered: true，丢失了 observer 注册前的性能数据",
+      "solution": "对于需要获取历史数据的指标，添加 buffered: true 参数"
+    }
+  ],
+  "related_terms": ["request-idle-callback", "request-animation-frame", "performance", "events"],
+  "tags": ["javascript", "核心", "性能", "dom-api", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

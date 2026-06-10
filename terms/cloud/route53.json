@@ -1,0 +1,19 @@
+{
+  "id": "cloud_route53",
+  "term": "Route 53",
+  "translation": "Route 53 DNS 服务",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS 提供的高可用 DNS  Web 服务，支持域名注册、DNS 路由、健康检查和流量管理。",
+  "actual_meaning": "Route 53 不只是域名解析，更是流量调度的核心。通过多种路由策略（简单、加权、延迟、故障转移、地理位置）实现全球流量优化、灾备切换和 A/B 测试。结合健康检查实现自动故障转移。",
+  "when_used": "域名注册和解析、多区域部署的流量路由、灾备切换、蓝绿部署的 DNS 切换。",
+  "example": "# Route 53 故障转移路由\n# 主记录\ncurl -X POST \"https://route53.amazonaws.com/2013-04-01/hostedzone/Z1234/rrset\" \\\n  -d '\n    <ChangeResourceRecordSetsRequest>\n      <ChangeBatch>\n        <Changes>\n          <Change>\n            <Action>CREATE</Action>\n            <ResourceRecordSet>\n              <Name>api.example.com</Name>\n              <Type>A</Type>\n              <SetIdentifier>primary</SetIdentifier>\n              <Failover>PRIMARY</Failover>\n              <HealthCheckId>abc123</HealthCheckId>\n              <ResourceRecords><Value>1.2.3.4</Value></ResourceRecords>\n            </ResourceRecordSet>\n          </Change>\n        </Changes>\n      </ChangeBatch>\n    </ChangeResourceRecordSetsRequest>'",
+  "best_practices": ["关键服务配置健康检查实现自动故障转移", "使用别名记录（Alias）指向 AWS 资源避免额外费用", "合理设置 TTL 平衡缓存和切换速度", "使用 Route 53 Resolver 管理混合云 DNS"],
+  "common_mistakes": ["TTL 设置过长导致 DNS 切换延迟", "未配置健康检查导致故障时无法自动切换", "DNS 记录变更后忘记等待全球传播", "混用 CNAME 和 Alias 记录"],
+  "error_cases": [{"error": "DNS 解析指向旧 IP", "solution": "检查 TTL 设置，DNS 变更需要等待 TTL 过期后才全球生效"}, {"error": "健康检查频繁误报", "solution": "调整健康检查的失败阈值和检查间隔"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["cloud-basics"], "next_skills": ["cloudfront", "auto-scaling-group"], "related_skills": ["cloudfront", "load-balancer-cloud", "ec2"], "scenarios": ["多区域部署的智能路由", "灾备环境的自动切换", "蓝绿部署的流量切换"]},
+  "related_terms": ["cloudfront", "load-balancer-cloud", "ec2", "vpc"],
+  "tags": ["cloud", "dns", "networking", "aws"],
+  "source": "AWS Route 53 文档"
+}

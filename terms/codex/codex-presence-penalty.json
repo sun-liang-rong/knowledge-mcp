@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-presence-penalty",
+  "term": "Codex Presence Penalty",
+  "translation": "Codex存在惩罚",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "Codex API的存在惩罚参数，对已出现在文本中的token施加惩罚，鼓励模型讨论新话题，值范围-2.0到2.0。",
+  "actual_meaning": "Presence Penalty通过增加已出现token的采样概率惩罚来鼓励多样性。与Frequency Penalty不同，它只关心token是否出现过，不关心出现次数。适合创意写作和头脑风暴场景。",
+  "when_used": "1. 创意写作避免重复\n2. 头脑风暴产生更多想法\n3. 长文本生成保持多样性\n4. 列表生成避免重复项\n5. 对话中避免车轱辘话",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 无惩罚（默认）- 模型倾向重复常见模式\nresponse_default = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"List 5 creative uses for a paperclip\"}],\n    presence_penalty=0.0\n)\n\n# 高惩罚 - 鼓励更多创意\nresponse_creative = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"List 5 creative uses for a paperclip\"}],\n    presence_penalty=1.5\n)\n\n# 负惩罚 - 鼓励聚焦主题\nresponse_focused = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"Explain Python decorators in detail\"}],\n    presence_penalty=-0.5\n)\n\n# 组合使用temperature和presence_penalty\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"Write a creative story\"}],\n    temperature=0.9,        # 高随机性\n    presence_penalty=1.0,   # 鼓励新话题\n    frequency_penalty=0.5   # 减少重复\n)\n\n# 对比不同惩罚值的效果\nfor penalty in [0.0, 0.5, 1.0, 1.5, 2.0]:\n    response = client.chat.completions.create(\n        model=\"gpt-4\",\n        messages=[{\"role\": \"user\", \"content\": \"Brainstorm startup ideas\"}],\n        presence_penalty=penalty,\n        max_tokens=100\n    )\n    print(f\"\\nPenalty {penalty}:\")\n    print(response.choices[0].message.content)\n```",
+  "best_practices": ["创意任务用高presence_penalty（1.0-2.0）", "技术文档用低或负值", "与temperature配合使用"],
+  "common_mistakes": ["与frequency_penalty混淆", "所有场景使用相同值", "值过高导致输出不连贯"],
+  "error_cases": [{"error": "Output too random", "solution": "降低presence_penalty值"}, {"error": "Output too repetitive", "solution": "增加presence_penalty值"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": ["codex-frequency-penalty"], "related_skills": ["codex-stop-sequences"], "scenarios": ["创意写作", "多样性控制"]},
+  "related_terms": ["codex-frequency-penalty", "codex-seed-parameter"],
+  "tags": ["codex", "presence-penalty", "diversity", "sampling"],
+  "source": "OpenAI API文档 Chat Completions"
+}

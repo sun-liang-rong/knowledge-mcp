@@ -1,0 +1,19 @@
+{
+  "id": "networking_dnssec",
+  "term": "DNSSEC",
+  "translation": "DNS 安全扩展",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "为 DNS 响应提供数字签名验证，防止 DNS 缓存投毒和欺骗攻击",
+  "actual_meaning": "DNSSEC 通过公钥加密为 DNS 记录添加签名，验证 DNS 响应的真实性和完整性，但不加密查询内容",
+  "when_used": "域名安全防护、防止 DNS 劫持、合规要求",
+  "example": "# 检查 DNSSEC 签名\ndig +dnssec example.com A\n# 验证 DNSSEC 链\ndig +dnssec +multi example.com DNSKEY\ndig +dnssec +multi example.com DS\n# 使用 delv 验证\ndelv example.com @8.8.8.8\n# DNSSEC 签名记录示例\n# RRSIG: 区域签名\n# DNSKEY: 公钥\n# DS: 委托签名者\n# NSEC/NSEC3: 不存在证明",
+  "best_practices": ["为所有域名启用 DNSSEC", "定期轮换签名密钥", "监控 DNSSEC 签名过期"],
+  "common_mistakes": ["签名过期导致域名解析失败", "密钥管理不当导致无法更新", "未测试 DNSSEC 导致部署后问题"],
+  "error_cases": [{"error": "DNSSEC 验证失败: SERVFAIL", "solution": "检查 DNSSEC 签名是否过期，确认 DS 记录与 DNSKEY 匹配"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["dns"], "next_skills": [], "related_skills": ["dns-over-https", "dns-over-tls"], "scenarios": ["域名安全", "DNS 防护"]},
+  "related_terms": ["dns", "dns-over-https", "dns-over-tls"],
+  "tags": ["dns", "security", "dnssec", "authentication"],
+  "source": "RFC 4033-4035"
+}

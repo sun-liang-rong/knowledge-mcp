@@ -1,0 +1,19 @@
+{
+  "id": "vue_custom-directive",
+  "term": "Custom Directive",
+  "translation": "自定义指令",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "允许开发者注册自定义的v-指令，直接操作底层DOM元素，扩展Vue模板语法。",
+  "actual_meaning": "在实际开发中用于封装DOM操作逻辑，如自动聚焦、点击外部关闭、拖拽、权限控制等需要直接操作DOM的场景。",
+  "when_used": "需要对DOM元素进行底层操作时，如v-focus、v-click-outside、v-permission、v-lazy等。",
+  "example": "const vFocus = {\n  mounted: (el) => el.focus(),\n  updated: (el, binding) => {\n    if (binding.value) el.focus()\n  }\n}\napp.directive('focus', vFocus)",
+  "best_practices": ["将复杂DOM逻辑封装为指令复用", "使用binding.value传递数据", "在unmounted中清理副作用"],
+  "common_mistakes": ["在指令中修改响应式状态导致循环更新", "忘记在unmounted中移除事件监听器", "过度使用指令替代组件逻辑"],
+  "error_cases": [{"error": "指令的updated钩子无限触发", "solution": "避免在updated中修改触发更新的响应式数据"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_directives", "dom_api"], "next_skills": ["vue_plugin", "vue_composable"], "related_skills": ["vue_directives", "vue_plugin"], "scenarios": ["DOM操作封装", "权限控制", "懒加载", "自动聚焦"]},
+  "related_terms": ["directive", "v-bind", "v-on", "mounted"],
+  "tags": ["指令", "DOM操作", "自定义", "复用"],
+  "source": "Vue.js官方文档"
+}

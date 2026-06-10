@@ -1,0 +1,19 @@
+{
+  "id": "system-design_event-schema",
+  "term": "Event Schema",
+  "translation": "事件模式/事件结构",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "定义事件的数据结构、字段和类型的规范，是事件系统的契约",
+  "actual_meaning": "使用Avro、Protobuf或JSON Schema管理事件格式，确保生产者和消费者的兼容性",
+  "when_used": "事件驱动架构、数据集成、微服务通信",
+  "example": "// Avro事件Schema\n{\n  \"type\": \"record\",\n  \"name\": \"OrderCreated\",\n  \"fields\": [\n    {\"name\": \"orderId\", \"type\": \"string\"},\n    {\"name\": \"amount\", \"type\": \"long\"},\n    {\"name\": \"timestamp\", \"type\": \"long\"}\n  ]\n}",
+  "best_practices": ["使用Schema Registry管理版本", "事件字段只增不删", "使用默认值处理缺失字段"],
+  "common_mistakes": ["不使用Schema管理", "修改已有字段的类型"],
+  "error_cases": [{"error": "消费者无法解析新版本的事件", "solution": "使用Schema Registry进行兼容性检查"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["事件驱动", "数据格式"], "next_skills": ["event-versioning"], "related_skills": ["event-store", "event-stream"], "scenarios": ["微服务通信", "数据集成"]},
+  "related_terms": ["event-versioning", "event-store", "event-stream"],
+  "tags": ["事件", "Schema", "契约"],
+  "source": "系统设计"
+}

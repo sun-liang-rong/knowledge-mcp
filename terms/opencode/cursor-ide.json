@@ -1,0 +1,19 @@
+{
+  "id": "opencode_cursor-ide",
+  "term": "Cursor IDE",
+  "translation": "Cursor 编辑器",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "基于 VS Code 的 AI 优先代码编辑器，深度集成大语言模型进行编程辅助。",
+  "actual_meaning": "Cursor 是 VS Code 的 AI 增强分支，保留了 VS Code 的所有功能同时添加了强大的 AI 能力，包括内联编辑、聊天、代码库理解等。",
+  "when_used": "需要 AI 深度集成的编辑器、从 VS Code 迁移到 AI 增强编辑器、或进行 AI 辅助编程时。",
+  "example": "```json\n// Cursor 特色功能:\n\n// 1. Cmd+K 内联编辑\n// 选中代码后 Cmd+K 描述修改\n\n// 2. Cmd+L 聊天面板\n// 与 AI 对话，可引用文件和代码\n\n// 3. Cmd+I Composer\n// 跨文件编辑，描述需求自动修改多个文件\n\n// 4. @ 符号引用\n// @file main.ts     - 引用文件\n// @codebase         - 引用整个代码库\n// @web              - 搜索网络\n// @docs             - 引用文档\n\n// cursor-settings.json\n{\n  \"cursor.ai.model\": \"claude-3.5-sonnet\",\n  \"cursor.ai.enableCodeActions\": true\n}\n```",
+  "best_practices": ["使用 @ 符号提供精确上下文", "利用 Composer 进行跨文件编辑", "配置合适的 AI 模型"],
+  "common_mistakes": ["不使用 @ 引用导致 AI 缺少上下文", "不了解 Cursor 特有的快捷键"],
+  "error_cases": [{"error": "AI response too slow", "solution": "切换到更快的模型或检查网络"}, {"error": "Context too large", "solution": "使用 @ 精确引用而非整个代码库"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vscode-basics"], "next_skills": [], "related_skills": ["github-copilot-oc", "code-completion"], "scenarios": ["AI 编程", "快速原型", "跨文件编辑"]},
+  "related_terms": ["github-copilot-oc", "windsurf"],
+  "tags": ["cursor", "ai-ide", "editor"],
+  "source": "https://cursor.sh"
+}

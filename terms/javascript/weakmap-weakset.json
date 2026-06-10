@@ -1,0 +1,25 @@
+{
+  "id": "js_weakmap_weakset",
+  "term": "WeakMap/WeakSet",
+  "translation": "WeakMap/WeakSet",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "弱引用的Map和Set集合。",
+  "实际含义": "WeakMap和WeakSet使用弱引用，不会阻止垃圾回收。WeakMap的键必须是对象，WeakSet的值必须是对象。它们适用于缓存、私有数据、DOM关联数据等场景。",
+  "when_used": "1. 缓存\n2. 私有数据\n3. DOM关联\n4. 防止内存泄漏\n5. 元数据存储",
+  "example": "```javascript\n// 1. WeakMap\nconst cache = new WeakMap();\n\nfunction process(obj) {\n  if (cache.has(obj)) {\n    return cache.get(obj);\n  }\n  const result = expensiveOperation(obj);\n  cache.set(obj, result);\n  return result;\n}\n\n// 2. 私有数据\nconst privateData = new WeakMap();\n\nclass User {\n  constructor(name) {\n    privateData.set(this, { name });\n  }\n  \n  getName() {\n    return privateData.get(this).name;\n  }\n}\n\n// 3. WeakSet\nconst visited = new WeakSet();\n\nfunction processNode(node) {\n  if (visited.has(node)) return;\n  visited.add(node);\n  // 处理节点\n}\n\n// 4. DOM关联\nconst elementData = new WeakMap();\n\nfunction setData(element, data) {\n  elementData.set(element, data);\n}\n\nfunction getData(element) {\n  return elementData.get(element);\n}\n\n// 5. 垃圾回收\nlet obj = {};\nconst weakMap = new WeakMap();\nweakMap.set(obj, 'value');\nobj = null; // 自动垃圾回收\n```",
+  "best_practices": ["WeakMap用于缓存", "WeakSet用于跟踪", "理解弱引用"],
+  "common_mistakes": ["WeakMap键不能是原始值", "不能遍历WeakMap", "不理解垃圾回收"],
+  "error_cases": [{"error": "WeakMap键必须是对象", "solution": "使用对象作为键"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "map_set"],
+    "next_skills": ["memory_management", "performance_optimization"],
+    "related_skills": ["map_set", "garbage_collection", "memory_leak"],
+    "scenarios": ["缓存", "私有数据", "内存管理"]
+  },
+  "related_terms": ["weak_ref", "garbage_collection", "memory_leak", "finalization_registry"],
+  "tags": ["JavaScript", "ES6", "WeakMap"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

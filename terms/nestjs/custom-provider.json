@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_custom-provider",
+  "term": "Custom Provider",
+  "translation": "自定义提供者",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "NestJS中除标准类提供者外，通过useFactory、useValue、useExisting等方式自定义依赖注入行为的机制",
+  "actual_meaning": "当标准的类实例化无法满足需求时（如需要动态创建、返回常量、复用已有实例），通过自定义提供者灵活控制IoC容器的注入逻辑",
+  "when_used": "需要注入常量值、动态计算的实例、第三方库实例、或跨模块复用已有提供者时",
+  "example": "@Module({ providers: [\n  { provide: 'API_KEY', useValue: 'abc123' },\n  { provide: 'ASYNC_SERVICE', useFactory: async (config: ConfigService) => {\n    return new AsyncService(config.get('API_URL'));\n  }, inject: [ConfigService] }\n]})",
+  "best_practices": ["优先使用useFactory处理异步初始化", "用useValue注入配置常量", "使用useExisting实现别名提供者", "为自定义提供者使用Token而非字符串"],
+  "common_mistakes": ["在useFactory中忘记注入依赖", "混用provide和useClass导致语义不清", "未考虑异步提供者的启动顺序"],
+  "error_cases": [{"error": "UnknownDependenciesException: 无法解析依赖", "solution": "检查inject数组中的Token是否正确注册"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["dependency-injection", "module"], "next_skills": ["inject-scope", "module-ref"], "related_skills": ["use-factory", "use-value", "use-existing"], "scenarios": ["动态配置注入", "第三方库集成"]},
+  "related_terms": ["use-factory", "use-value", "use-existing", "dependency-injection"],
+  "tags": ["di", "provider", "ioc", "module"],
+  "source": "NestJS官方文档"
+}

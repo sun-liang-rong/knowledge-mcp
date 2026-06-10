@@ -1,0 +1,19 @@
+{
+  "id": "git_remote",
+  "term": "git remote",
+  "translation": "Git 远程仓库",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "Git 管理远程仓库引用的命令，用于添加、删除、查看远程仓库配置。",
+  "actual_meaning": "origin 是默认远程仓库名。可以配置多个远程仓库实现多平台推送、备份或 fork 同步。",
+  "when_used": "添加远程仓库、管理多个远程、fork 项目同步上游、仓库迁移。",
+  "example": "# 查看远程仓库\ngit remote -v\n# 添加远程仓库\ngit remote add upstream https://github.com/original/repo.git\n# 推送到特定远程\ngit push origin main\n# 同步上游\ngit fetch upstream\ngit merge upstream/main",
+  "best_practices": ["fork 项目添加 upstream 远程", "定期同步 upstream 更新", "使用 SSH URL 而非 HTTPS", "多个远程管理用不同名称"],
+  "common_mistakes": ["混淆 origin 和 upstream", "远程 URL 配置错误", "忘记 fetch 就 merge"],
+  "error_cases": [{"error": "fatal: remote origin already exists", "solution": "git remote set-url origin NEW_URL"}, {"error": "fatal: no remote configured", "solution": "git remote add origin URL"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["git-ssh", "git-credential"], "related_skills": ["git-ssh", "git-credential"], "scenarios": ["仓库管理", "Fork 同步", "多平台推送"]},
+  "related_terms": ["git-ssh", "git-credential"],
+  "tags": ["git", "remote", "repository", "management"],
+  "source": "https://git-scm.com/docs/git-remote"
+}

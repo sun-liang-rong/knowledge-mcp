@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-auto-commit",
+  "term": "Aider Auto Commit",
+  "translation": "Aider 自动提交",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider 在 AI 修改文件后自动创建 Git commit 的功能。",
+  "actual_meaning": "自动提交是 Aider 的默认行为，每次 AI 修改代码后自动创建一个有意义的 commit message，形成清晰的修改历史。",
+  "when_used": "默认启用，使用 Aider 编辑代码时自动触发。",
+  "example": "```bash\n# 默认启用自动提交\naider main.py\n# AI 修改后自动 commit:\n# \"aider: Add error handling to main function\"\n\n# 禁用自动提交\naider --no-auto-commits main.py\n\n# 启用脏文件提交（提交已有的未暂存修改）\naider --dirty-commits main.py\n\n# 配置文件设置\n# auto-commits: true\n# dirty-commits: false\n\n# 查看自动提交历史\ngit log --oneline --grep=\"aider:\"\n```",
+  "best_practices": ["保持自动提交启用", "使用 --dirty-commits 处理已有的修改", "定期审查自动提交的 commit"],
+  "common_mistakes": ["禁用自动提交导致无法撤销 AI 修改", "不检查自动提交的 commit 内容"],
+  "error_cases": [{"error": "Auto-commit failed", "solution": "检查 Git 配置和仓库状态"}, {"error": "Commit message not descriptive", "solution": "提供更清晰的编辑指令让 AI 生成更好的 message"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["aider-install", "aider-git"], "next_skills": ["aider-undo", "aider-diff"], "related_skills": ["aider-git", "aider-undo"], "scenarios": ["版本控制", "修改追踪"]},
+  "related_terms": ["aider-git", "aider-undo"],
+  "tags": ["auto-commit", "git", "automation"],
+  "source": "https://aider.chat/docs/git.html"
+}

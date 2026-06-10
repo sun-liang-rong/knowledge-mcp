@@ -1,0 +1,19 @@
+{
+  "id": "github_github-if-condition",
+  "term": "GitHub Actions if condition",
+  "translation": "GitHub Actions条件执行",
+  "layer": "术语层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "在工作流的作业（job）和步骤（step）级别使用if条件，基于表达式结果决定是否执行。",
+  "actual_meaning": "if条件使用表达式语法控制执行流程。支持事件类型判断、分支过滤、步骤结果检查等。步骤的if默认检查前置步骤是否成功（success()），自定义if会覆盖此默认行为。",
+  "when_used": "1. 仅在特定分支上执行\n2. 仅在push/PR事件时执行\n3. 根据步骤结果决定后续步骤\n4. 根据矩阵参数条件化\n5. 跳过失败步骤的清理操作",
+  "example": "```yaml\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    # job级别条件\n    if: github.event_name == 'push' && github.ref == 'refs/heads/main'\n    steps:\n      - uses: actions/checkout@v4\n\n      # 仅PR时运行\n      - name: PR check\n        if: github.event_name == 'pull_request'\n        run: echo \"This is a PR\"\n\n      # 仅特定作者\n      - name: Admin deploy\n        if: github.actor == 'admin'\n        run: echo \"Admin deploy\"\n\n      # 检查前置步骤结果\n      - id: test\n        run: npm test\n        continue-on-error: true\n\n      - name: Deploy if tests pass\n        if: steps.test.outcome == 'success'\n        run: echo \"Deploying...\"\n\n      - name: Report failure\n        if: failure()\n        run: echo \"Tests failed!\"\n\n      # always() - 无论前置步骤是否成功\n      - name: Cleanup\n        if: always()\n        run: echo \"Cleaning up...\"\n\n      # cancelled()\n      - name: Handle cancel\n        if: cancelled()\n        run: echo \"Workflow was cancelled\"\n\n  # 跳过fork的PR中的secrets\n  build:\n    if: >-\n      github.event_name != 'pull_request' ||\n      github.event.pull_request.head.repo.full_name == github.repository\n    runs-on: ubuntu-latest\n```",
+  "best_practices": ["用failure()和always()处理错误和清理", "fork PR中不使用secrets", "复杂条件用>-多行格式化"],
+  "common_mistakes": ["自定义if覆盖了默认的success()检查", "字符串比较忘记用单引号", "混淆github.ref和github.ref_name"],
+  "error_cases": [{"error": "Step skipped unexpectedly", "solution": "检查if表达式是否隐式包含了success()"}, {"error": "Syntax error in expression", "solution": "检查引号和运算符语法"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["github-expression", "github-context"], "next_skills": ["github-concurrency"], "related_skills": ["github-step-output"], "scenarios": ["条件流水线", "安全控制"]},
+  "related_terms": ["github-expression", "github-context", "github-concurrency"],
+  "tags": ["github", "actions", "if", "conditions", "control-flow"],
+  "source": "GitHub Actions文档 jobs.<job_id>.if"
+}

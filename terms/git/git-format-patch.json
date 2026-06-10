@@ -1,0 +1,19 @@
+{
+  "id": "git_git-format-patch",
+  "term": "git format-patch",
+  "translation": "Git补丁格式化",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "将提交转换为标准的邮箱补丁格式（mbox），每个提交生成一个.patch文件，包含提交信息和差异内容。",
+  "actual_meaning": "format-patch是Git邮件工作流的核心工具，广泛用于Linux内核等开源项目的代码审查。生成的补丁文件可以通过邮件发送，接收方用git am应用并保留完整的提交信息。",
+  "when_used": "1. 开源项目邮件列表提交代码\n2. 无法直接推送时分享变更\n3. 代码审查工作流\n4. 跨仓库迁移提交\n5. 离线环境中分享代码变更",
+  "example": "```bash\n# 生成最近1个提交的补丁\ngit format-patch -1\n\n# 生成最近3个提交的补丁\ngit format-patch -3\n# 输出: 0001-xxx.patch, 0002-xxx.patch, 0003-xxx.patch\n\n# 生成指定范围的补丁\ngit format-patch main..feature\n\n# 输出到指定目录\ngit format-patch -3 -o patches/\n\n# 生成单个文件（合并所有补丁）\ngit format-patch -3 --stdout > all-changes.patch\n\n# 包含二进制文件差异\ngit format-patch -1 --binary\n\n# 从特定提交开始\ngit format-patch abc1234\n\n# 添加封面信\ngit format-patch --cover-letter -3\n\n# 指定主题前缀\ngit format-patch -1 --subject-prefix='PATCH v2'\n\n# 生成带签名的补丁\ngit format-patch -1 --signoff\n```",
+  "best_practices": ["用-o指定输出目录保持整洁", "版本迭代时用--subject-prefix标记版本", "用--cover-letter添加变更概述"],
+  "common_mistakes": ["不指定范围导致生成过多补丁", "忘记--binary导致二进制文件丢失", "补丁编号被打乱时不用--start-number"],
+  "error_cases": [{"error": "empty commit", "solution": "确认提交有实际变更内容"}, {"error": "补丁序列不完整", "solution": "确保基于正确的基点，使用正确的范围"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["git-diff", "git-apply"], "next_skills": ["git-am", "git-send-email"], "related_skills": ["git-commit"], "scenarios": ["开源贡献", "邮件工作流"]},
+  "related_terms": ["git-am", "git-send-email", "git-apply"],
+  "tags": ["git", "patch", "format-patch", "email"],
+  "source": "Git官方文档 git-format-patch(1)"
+}

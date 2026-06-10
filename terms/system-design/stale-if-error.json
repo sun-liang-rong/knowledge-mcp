@@ -1,0 +1,19 @@
+{
+  "id": "system-design_stale-if-error",
+  "term": "Stale-If-Error",
+  "translation": "错误时返回过期数据",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "HTTP缓存策略，当后端服务不可用或返回错误时，允许CDN或缓存层继续返回过期的缓存数据作为降级方案。",
+  "actual_meaning": "Stale-If-Error在实际开发中提供了优雅的缓存降级能力，在后端故障时保证用户仍能获得数据(虽然可能过期)。",
+  "when_used": "当后端服务可能临时不可用且希望缓存层提供降级响应时使用此策略。",
+  "example": "// HTTP配置\nCache-Control: max-age=60, stale-while-revalidate=300, stale-if-error=86400\n// 含义:\n// - 60秒内: 使用缓存\n// - 60-360秒: 异步刷新\n// - 后端错误时: 最多返回86400秒内的过期缓存\n\n// Nginx配置\nproxy_cache_use_stale error timeout updating\n               http_500 http_502 http_503 http_504;\nproxy_cache_background_update on;\n\n// 应用层实现\npublic Response handleRequest(Request req) {\n  try {\n    return backend.fetch(req);\n  } catch (Exception e) {\n    // 后端失败，尝试返回过期缓存\n    CacheEntry stale = cache.getStale(req.getKey());\n    if (stale != null && stale.isWithinStaleIfError()) {\n      return stale.toResponse();  // 降级响应\n    }\n    throw e;  // 无可用缓存，抛出异常\n  }\n}",
+  "best_practices": ["设置合理的stale-if-error时间", "在响应中标记数据为过期", "监控降级触发频率", "结合告警通知后端故障"],
+  "common_mistakes": ["stale-if-error时间过长导致长期返回过期数据", "不标记数据新鲜度导致用户困惑", "不监控降级触发情况"],
+  "error_cases": [{"error": "长期返回过期数据", "solution": "缩短stale-if-error时间，增加告警"}, {"error": "用户不知道数据是过期的", "solution": "在响应头或UI中标记数据新鲜度"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_stale-while-revalidate"], "next_skills": [], "related_skills": ["system-design_fallback-pattern"], "scenarios": ["CDN降级", "API容错", "高可用缓存"]},
+  "related_terms": ["stale-while-revalidate", "fallback-pattern", "caching"],
+  "tags": ["cache", "http", "fallback"],
+  "source": "RFC 5861 - HTTP Cache-Control Extensions"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_bloom-index",
+  "term": "Bloom Index",
+  "translation": "布隆索引",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "基于布隆过滤器原理的索引类型，使用位数组快速判断某个值是否**可能**存在于表中，存在假阳性但无假阴性。",
+  "actual_meaning": "PostgreSQL的Bloom索引适合多列等值查询的AND条件，能快速排除不匹配的行，但需要二次验证确认。",
+  "when_used": "当查询涉及多个列的等值AND条件且需要快速排除不匹配行时使用Bloom索引。",
+  "example": "-- PostgreSQL Bloom索引\nCREATE INDEX idx_bloom ON orders USING BLOOM(customer_id, product_id, warehouse_id)\n  WITH (length=80, col1=2, col2=2, col3=2);\n\n-- 多列等值AND查询\nSELECT * FROM orders\nWHERE customer_id = 1234\nAND product_id = 5678\nAND warehouse_id = 42;\n\n-- 布隆索引快速排除不匹配行\n-- 可能返回假阳性，需二次验证",
+  "best_practices": ["在多列等值AND查询场景使用", "调整length和各列的签名大小", "理解假阳性特性", "结合其他索引使用"],
+  "common_mistakes": ["将Bloom索引用于范围查询", "不理解假阳性导致性能问题", "签名大小设置不合理"],
+  "error_cases": [{"error": "Bloom索引假阳性率过高", "solution": "增加索引length参数或调整各列签名大小"}, {"error": "Bloom索引占用过多空间", "solution": "减少length参数，但会增加假阳性率"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_index", "database_bitmap-index"], "next_skills": [], "related_skills": ["database_gin-index"], "scenarios": ["多列等值查询", "数据仓库筛选", "ETL过滤"]},
+  "related_terms": ["index", "bloom-filter", "bitmap-index"],
+  "tags": ["index", "bloom", "probabilistic", "postgresql"],
+  "source": "PostgreSQL Bloom索引文档"
+}

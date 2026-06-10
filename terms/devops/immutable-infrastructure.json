@@ -1,0 +1,19 @@
+{
+  "id": "devops_immutable-infrastructure",
+  "term": "Immutable Infrastructure",
+  "translation": "不可变基础设施",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "基础设施部署后不再修改，任何变更都通过替换整个实例而非原地更新来实现。",
+  "actual_meaning": "不可变基础设施消除了配置漂移和雪花服务器问题。服务器/容器一旦部署就不再 SSH 上去修改，需要变更时构建新的镜像/AMI 并替换旧实例。容器化天然支持这一理念。",
+  "when_used": "大规模基础设施管理、容器化部署、需要确保环境一致性时、安全合规要求禁止运行时修改时。",
+  "example": "# 不可变基础设施工作流\n1. 修改基础设施代码（Dockerfile/Terraform）\n2. 构建新的镜像/AMI\n3. 用新镜像启动新实例\n4. 将流量切换到新实例\n5. 销毁旧实例\n\n# 而不是：\n# ssh into server\n# apt-get update\n# 修改配置文件\n# restart service",
+  "best_practices": ["所有变更通过代码和 CI/CD 流程执行", "禁止直接 SSH 到服务器进行修改", "使用蓝绿部署或滚动更新替换实例", "将配置和密钥注入而非写入实例"],
+  "common_mistakes": ["仍保留 SSH 调试的习惯", "日志和数据未持久化导致实例替换后丢失", "镜像构建过程不安全引入漏洞", "替换实例时服务出现短暂中断"],
+  "error_cases": [{"error": "需要紧急修复但构建新镜像耗时过长", "solution": "优化镜像构建缓存策略，预构建基础镜像"}, {"error": "有状态服务无法简单替换", "solution": "将状态外置到持久化存储，应用层保持无状态"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["docker", "infrastructure-as-code", "environment-parity"], "next_skills": ["gitops", "cattle-vs-pets"], "related_skills": ["docker", "terraform", "deployment-strategy"], "scenarios": ["容器化微服务的不可变部署", "AMI 自动化构建和替换", "数据库实例的不可变更新策略"]},
+  "related_terms": ["cattle-vs-pets", "environment-parity", "infrastructure-as-code", "docker"],
+  "tags": ["devops", "infrastructure", "immutable", "cloud-native"],
+  "source": "不可变基础设施实践"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "frontend_long_task_api",
+  "term": "Long Task API",
+  "translation": "长任务 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "浏览器提供的用于检测主线程上执行超过 50ms 的任务的 API，帮助开发者识别影响交互响应的长时间阻塞。",
+  "actual_meaning": "Long Task API 通过 PerformanceObserver 监听 'longtask' 类型的条目，当浏览器主线程上连续执行超过 50ms 的任务时触发。每个长任务条目包含 duration、attribution（来源信息，如脚本 URL、容器框架）等数据。长任务是影响 INP 和 FID 指标的主要原因。",
+  "when_used": "1. 检测主线程阻塞任务\n2. 分析 INP/FID 指标不佳的原因\n3. 定位需要拆分的长耗时代码\n4. 监控第三方脚本的性能影响",
+  "example": "```javascript\n// 监控长任务\nconst observer = new PerformanceObserver((list) => {\n  for (const entry of list.getEntries()) {\n    console.warn('Long task detected:', {\n      duration: entry.duration,\n      startTime: entry.startTime,\n      attribution: entry.attribution.map(a => ({\n        name: a.name,\n        containerType: a.containerType,\n        containerSrc: a.containerSrc\n      }))\n    });\n  }\n});\ntry {\n  observer.observe({ type: 'longtask', buffered: true });\n} catch (e) { /* 不支持 */ }\n\n// 统计长任务频率\nlet longTaskCount = 0;\nlet totalBlockingTime = 0;\nconst ltObserver = new PerformanceObserver((list) => {\n  for (const entry of list.getEntries()) {\n    longTaskCount++;\n    totalBlockingTime += entry.duration - 50; // 超过 50ms 的部分\n  }\n});\nltObserver.observe({ type: 'longtask' });\n```",
+  "best_practices": ["在开发环境监控长任务并及时拆分", "将长任务拆分为 < 50ms 的小任务（使用 requestIdleCallback 或 setTimeout）", "关注第三方脚本产生的长任务", "结合 Total Blocking Time (TBT) 指标评估交互响应"],
+  "common_mistakes": ["仅在实验室环境监控，忽略了真实用户的长任务情况", "长任务阈值固定 50ms 但不代表 < 50ms 的任务没有影响", "未分析 attribution 信息定位具体来源", "仅关注数量不关注 duration 总量"],
+  "error_cases": [{"error": "浏览器不支持 Long Task API", "solution": "该 API 主要 Chromium 内核支持，Firefox/Safari 支持有限，使用 try/catch 包裹 observe 调用"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["performance-observer", "performance-timeline"], "next_skills": ["interaction-to-paint", "time-to-interactive"], "related_skills": ["input-delay", "speed-index"], "scenarios": ["交互响应优化", "主线程分析", "第三方脚本监控"]},
+  "related_terms": ["performance-observer", "interaction-to-paint", "time-to-interactive"],
+  "tags": ["frontend", "性能", "主线程", "交互"],
+  "source": "开发者知识图谱"
+}

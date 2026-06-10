@@ -1,0 +1,25 @@
+{
+  "id": "ai_named_entity_recognition",
+  "term": "Named Entity Recognition",
+  "translation": "命名实体识别",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "识别文本中具有特定意义的实体（人名、地名、组织名等）的NLP任务",
+  "actual_meaning": "信息抽取的基础任务，是知识图谱构建、问答系统的关键步骤",
+  "when_used": "信息抽取、知识图谱构建、搜索引擎、智能客服",
+  "example": "```python\nfrom transformers import AutoTokenizer, AutoModelForTokenClassification\nfrom transformers import pipeline\nimport torch\n\n# 使用预训练模型\nner_pipeline = pipeline('ner', model='bert-base-chinese', grouped_entities=True)\ntext = '马云在杭州创办了阿里巴巴集团'\nresult = ner_pipeline(text)\nprint(result)\n# [{'entity_group': 'PER', 'word': '马云', ...}, {'entity_group': 'ORG', 'word': '阿里巴巴集团', ...}]\n\n# 自定义训练\nclass NERDataset(torch.utils.data.Dataset):\n    def __init__(self, texts, tags, tokenizer, max_length=128):\n        self.encodings = tokenizer(texts, truncation=True, padding=True, max_length=max_length, is_split_into_words=True)\n        self.tags = tags\n    \n    def __getitem__(self, idx):\n        item = {key: torch.tensor(val[idx]) for key, val in self.encodings.items()}\n        item['labels'] = torch.tensor(self.tags[idx])\n        return item\n    \n    def __len__(self):\n        return len(self.tags)\n\n# BIO标注格式\n# B-PER: 人名开始, I-PER: 人名内部, O: 非实体\ntags = ['O', 'B-PER', 'I-PER', 'O', 'B-ORG', 'I-ORG', 'I-ORG']\n\n# 训练模型\nmodel = AutoModelForTokenClassification.from_pretrained('bert-base-chinese', num_labels=len(tag2id))\n```",
+  "best_practices": ["使用BIO/BIOES标注格式", "处理子词对齐问题", "使用CRF层提升效果"],
+  "common_mistakes": ["标注格式不一致", "没有处理子词对齐", "忽略嵌套实体"],
+  "error_cases": [{"error": "实体边界识别错误", "solution": "使用CRF层或调整标注格式"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["NLP基础", "序列标注", "BERT"],
+    "next_skills": ["关系抽取", "事件抽取", "知识图谱"],
+    "related_skills": ["信息抽取", "知识图谱", "问答系统"],
+    "scenarios": ["搜索引擎", "知识图谱", "智能客服"]
+  },
+  "related_terms": ["ai_nlp", "ai_bert", "ai_information_extraction"],
+  "tags": ["NLP", "NER", "序列标注", "信息抽取"],
+  "source": "NLP进阶教程"
+}

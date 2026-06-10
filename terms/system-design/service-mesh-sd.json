@@ -1,0 +1,19 @@
+{
+  "id": "system-design_service-mesh-sd",
+  "term": "Service Mesh",
+  "translation": "服务网格",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "expert",
+  "definition": "一种基础设施层，通过在每个服务实例旁部署代理（Sidecar）来处理服务间通信，提供流量管理、安全通信和可观测性。",
+  "actual_meaning": "将服务通信逻辑从业务代码中剥离到基础设施层。主流实现：Istio（基于Envoy）、Linkerd、Consul Connect。通过控制面和数据面分离实现管理。",
+  "when_used": "大规模微服务架构的通信治理；需要零信任网络安全；需要细粒度的流量控制和灰度发布；需要统一的服务可观测性。",
+  "example": "# Istio VirtualService流量路由\napiVersion: networking.istio.io/v1beta1\nkind: VirtualService\nmetadata:\n  name: user-service\nspec:\n  hosts:\n    - user-service\n  http:\n    - match:\n        - headers:\n            x-version:\n              exact: v2\n      route:\n        - destination:\n            host: user-service\n            subset: v2\n    - route:\n        - destination:\n            host: user-service\n            subset: v1\n          weight: 90",
+  "best_practices": ["从非关键服务开始逐步引入", "使用托管服务网格降低运维复杂度", "监控Sidecar代理的资源消耗", "制定明确的流量管理策略"],
+  "common_mistakes": ["全量引入服务网格导致运维复杂度暴增", "忽略Sidecar代理的延迟开销", "不监控服务网格自身的健康状态", "过度依赖服务网格而忽略应用层治理"],
+  "error_cases": [{"error": "引入服务网格后延迟增加5-10ms", "solution": "优化Sidecar资源配置，调整连接池参数，评估是否所有服务都需要网格化"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["system-design_microservices", "system-design_api-gateway-sd", "system-design_sidecar-pattern"], "next_skills": ["system-design_chaos-engineering", "system-design_observability"], "related_skills": ["system-design_sidecar-pattern", "system-design_api-gateway-sd"], "scenarios": ["大规模微服务治理", "零信任网络架构", "灰度发布和流量管理"]},
+  "related_terms": ["microservices", "sidecar-pattern", "api-gateway-sd", "observability"],
+  "tags": ["service-mesh", "istio", "microservices", "infrastructure"],
+  "source": "云原生架构"
+}

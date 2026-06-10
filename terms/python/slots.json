@@ -1,0 +1,32 @@
+{
+  "id": "python_slots",
+  "term": "__slots__",
+  "translation": "属性限制",
+  "layer": "概念层",
+  "category": "python",
+  "sub_category": "Python",
+  "difficulty": "advanced",
+  "definition": "__slots__是类变量，用于显式声明实例属性，避免使用实例字典(__dict__)存储属性，从而节省内存并提升属性访问速度。",
+  "actual_meaning": "默认情况下，Python实例的属性存储在__dict__字典中，灵活但占用内存。通过定义__slots__，Python使用更紧凑的底层结构（类似C结构体）存储属性。这在创建大量实例时能显著节省内存（通常减少40%-50%），同时属性访问速度也有小幅提升。但代价是失去了动态添加属性的能力和多重继承的灵活性。",
+  "when_used": "1. 创建大量实例时节省内存（如数据点、坐标对象）\n2. 需要固定的属性集合，防止意外添加新属性\n3. 对属性访问速度有极高要求的场景\n4. 数据类的轻量级替代方案",
+  "example": "```python\nclass Point:\n    __slots__ = ('x', 'y')\n\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\np = Point(1, 2)\nprint(p.x, p.y)  # 1 2\n# p.z = 3  # AttributeError: 'Point' object has no attribute 'z'\n\n# 对比普通类\nimport sys\nclass PointDict:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\nprint(sys.getsizeof(Point(1,2).__slots__))       # 有slots\nprint(sys.getsizeof(PointDict(1,2).__dict__))     # 有dict，更大\n```",
+  "common_misunderstanding": "1. 认为__slots__不能与继承一起使用，实际上可以但有继承顺序限制\n2. 使用__slots__后忘记子类也需要定义__slots__，否则子类仍然有__dict__\n3. 认为__slots__类不能使用property，实际上可以但需要在__slots__中声明\n4. 混淆__slots__和类变量，slots中列出的是实例属性名",
+  "error_cases": [
+    {
+      "error": "AttributeError: 'X' object has no attribute 'y'",
+      "description": "尝试访问__slots__中未声明的属性",
+      "solution": "将需要的属性名添加到__slots__元组中"
+    },
+    {
+      "error": "TypeError: multiple bases have instance lay-out conflict",
+      "description": "多个基类都有__slots__且布局不兼容",
+      "solution": "重新设计继承结构，避免多个有__slots__的基类冲突"
+    }
+  ],
+  "related_terms": ["python_class", "python_dataclass", "python_memory", "python_type"],
+  "tags": ["python", "Python", "advanced", "内存优化", "面向对象"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

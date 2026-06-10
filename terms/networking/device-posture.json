@@ -1,0 +1,19 @@
+{
+  "id": "networking_device_posture",
+  "term": "Device Posture API",
+  "translation": "设备姿态 API",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "Device Posture API 允许 Web 应用检测可折叠设备的物理姿态（如折叠角度、折叠状态），实现基于设备形态的自适应体验。",
+  "actual_meaning": "与 Viewport Segmentation 配合，Device Posture 提供设备物理状态信息，使应用能够根据设备是展开、折叠还是半折叠状态调整布局和交互。",
+  "when_used": "折叠屏应用开发、设备感知的 UI 适配、多形态设备的用户体验优化。",
+  "example": "navigator.devicePosture.addEventListener('change', () => {\n  if (navigator.devicePosture.type === 'folded') {\n    // 紧凑布局\n  } else {\n    // 展开布局\n  }\n});",
+  "best_practices": ["监听 posture 变化事件实时响应", "提供基于 CSS @media 的渐进增强方案", "考虑不同的折叠角度场景"],
+  "common_mistakes": ["仅使用 JavaScript 而忽略 CSS 媒体查询", "未处理 API 不可用的回退", "假设固定的折叠角度"],
+  "error_cases": [{"error": "navigator.devicePosture is undefined", "solution": "确认浏览器支持 Device Posture API（Chrome 109+），使用特性检测提供回退"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["viewport-segmentation"], "next_skills": [], "related_skills": ["viewport-segmentation", "client-hints"], "scenarios": ["折叠屏应用", "设备自适应", "响应式交互"]},
+  "related_terms": ["viewport-segmentation", "client-hints"],
+  "tags": ["networking", "device", "posture", "foldable"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/DevicePosture"
+}

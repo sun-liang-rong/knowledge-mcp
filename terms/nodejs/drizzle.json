@@ -1,0 +1,24 @@
+{
+  "id": "nodejs_drizzle",
+  "term": "Drizzle ORM",
+  "translation": "Drizzle ORM",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Node.js",
+  "difficulty": "intermediate",
+  "definition": "一个轻量级TypeScript ORM，采用SQL-like的API设计，支持关系型和非关系型数据库，无需代码生成步骤，完全类型安全。",
+  "actual_meaning": "Drizzle的设计哲学是\"如果你会SQL，你就会Drizzle\"，API风格接近原生SQL，不会隐藏SQL的底层能力。与Prisma不同，它不需要代码生成步骤，Schema定义即TypeScript代码，支持Drizzle Kit进行数据库迁移和管理。",
+  "when_used": "1. 希望ORM API贴近原生SQL的项目\n2. 不想引入代码生成步骤的轻量级场景\n3. 需要同时支持SQL和NoSQL数据库\n4. 追求极致性能和小包体积的场景",
+  "example": "```javascript\nimport { drizzle } from 'drizzle-orm/node-postgres';\nimport { pgTable, serial, text, integer } from 'drizzle-orm/pg-core';\nimport { eq } from 'drizzle-orm';\n\nconst users = pgTable('users', {\n  id: serial('id').primaryKey(),\n  name: text('name').notNull(),\n  age: integer('age'),\n});\n\nconst db = drizzle(process.env.DATABASE_URL);\n\nconst result = await db.select().from(users).where(eq(users.name, 'Alice'));\nawait db.insert(users).values({ name: 'Bob', age: 25 });\n```",
+  "common_misunderstanding": "1. 误以为Drizzle和Prisma一样需要代码生成，实际上Drizzle的Schema就是TypeScript代码\n2. 误以为Drizzle的SQL-like API意味着功能简单，实际上它支持复杂的查询构建和关联查询",
+  "error_cases": [
+    {"error": "TypeError: Cannot read property of undefined", "description": "Schema字段类型定义与实际数据库表结构不匹配", "solution": "运行drizzle-kit push同步Schema，确保表结构一致"},
+    {"error": "DrizzleError: table not found", "description": "数据库中不存在对应表", "solution": "运行drizzle-kit push:pg创建表，或检查表名拼写"}
+  ],
+  "related_terms": ["prisma", "typeorm", "kysely"],
+  "tags": ["nodejs", "Node.js", "orm", "database", "typescript", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

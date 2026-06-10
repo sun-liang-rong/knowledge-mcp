@@ -1,0 +1,19 @@
+{
+  "id": "typescript_composite_project",
+  "term": "Composite Project",
+  "translation": "组合项目",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "composite 选项使项目成为一个可被其他项目引用的组合项目，强制开启增量编译和声明文件生成。",
+  "实际含义": "composite: true 要求项目必须开启 declaration，所有源文件必须被 include 或 files 覆盖。用于 Project References 场景中的子项目配置。",
+  "when_used": "monorepo 子项目配置、需要被其他项目引用的库项目时。",
+  "example": "// packages/shared/tsconfig.json\n{\n  \"compilerOptions\": {\n    \"composite\": true,\n    \"declaration\": true,\n    \"declarationMap\": true,\n    \"outDir\": \"./dist\",\n    \"rootDir\": \"./src\"\n  },\n  \"include\": [\"src/**/*\"]\n}",
+  "best_practices": ["库项目始终开启 composite", "配合 declarationMap 使用", "明确指定 rootDir 和 outDir"],
+  "common_mistakes": ["未开启 declaration 导致 composite 报错", "include 未覆盖所有源文件", "忘记设置 outDir"],
+  "error_cases": [{"error": "Composite projects may not disable declaration", "solution": "在 tsconfig 中设置 declaration: true"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["incremental-compilation"], "next_skills": ["tsconfig-references"], "related_skills": ["declaration-map"], "scenarios": ["库开发", "monorepo", "项目拆分"]},
+  "related_terms": ["tsconfig-references", "declaration-map"],
+  "tags": ["tsconfig", "composite", "build"],
+  "source": "https://www.typescriptlang.org/tsconfig#composite"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_csi_expansion",
+  "term": "CSI Volume Expansion",
+  "translation": "CSI 卷扩展",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "CSI Volume Expansion 允许在线或离线扩展已有的 PVC 容量，无需重建卷或迁移数据。",
+  "actual_meaning": "当存储空间不足时可以直接扩展 PVC，CSI 驱动会调用存储后端 API 扩展底层卷，然后调整文件系统大小。",
+  "when_used": "存储空间不足需要扩容、应用数据增长超出预期、存储规划调整。",
+  "example": "apiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: data-pvc\nspec:\n  accessModes:\n    - ReadWriteOnce\n  storageClassName: gp3\n  resources:\n    requests:\n      storage: 100Gi  # 从 50Gi 扩展到 100Gi",
+  "best_practices": ["使用支持在线扩展的存储类", "在 StorageClass 中启用 allowVolumeExpansion", "监控扩展进度"],
+  "common_mistakes": ["StorageClass 未启用 allowVolumeExpansion", "尝试缩小卷容量（不支持）", "忽略文件系统扩展的兼容性"],
+  "error_cases": [{"error": "expansion failed: volume plugin does not support expansion", "solution": "确认 CSI 驱动和 StorageClass 支持卷扩展"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["csi-driver", "storage-class"], "next_skills": [], "related_skills": ["csi-snapshot", "csi-clone"], "scenarios": ["存储扩容", "容量管理", "运维操作"]},
+  "related_terms": ["csi-driver", "storage-class", "persistent-volume-claim"],
+  "tags": ["kubernetes", "storage", "csi", "expansion"],
+  "source": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/#expanding-persistent-volumes-claims"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-rollback",
+  "term": "Prompt Rollback",
+  "translation": "提示回滚",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "将提示从问题版本快速恢复到上一个稳定版本的操作机制，是生产环境提示管理的关键安全网。",
+  "actual_meaning": "Prompt Rollback在实际开发中是提示变更的最后一道防线，需要能在分钟级别完成回滚以减少影响范围。",
+  "when_used": "当新版本提示出现质量问题、性能下降或用户投诉时快速回滚。",
+  "example": "// Prompt Rollback机制\nclass PromptVersionManager {\n  private versions: Map<string, PromptVersion>;\n  private currentVersion: string;\n  \n  // 快速回滚\n  rollback(targetVersion?: string) {\n    const version = targetVersion || this.getPreviousVersion();\n    \n    // 验证目标版本\n    if (!this.versions.has(version)) {\n      throw new Error(`Version ${version} not found`);\n    }\n    \n    // 切换版本\n    this.currentVersion = version;\n    this.deployVersion(version);\n    \n    // 记录回滚原因\n    this.logRollback({\n      from: this.currentVersion,\n      to: version,\n      timestamp: new Date(),\n      reason: 'manual' | 'auto'\n    });\n  }\n  \n  // 自动回滚\n  autoRollback(metrics) {\n    if (metrics.errorRate > 0.05 || metrics.latency > 5000) {\n      this.rollback();\n      alert('Auto-rollback triggered');\n    }\n  }\n}\n\n// 版本存储\nconst promptVersions = {\n  'v1.0': { prompt: '...', createdAt: '2024-01-01', status: 'stable' },\n  'v1.1': { prompt: '...', createdAt: '2024-01-15', status: 'canary' },\n  'v2.0': { prompt: '...', createdAt: '2024-02-01', status: 'draft' }\n};",
+  "best_practices": ["保留最近5个稳定版本", "支持分钟级回滚", "自动化回滚触发条件", "记录回滚原因便于分析"],
+  "common_mistakes": ["不保留历史版本", "回滚流程过于复杂", "不测试回滚流程"],
+  "error_cases": [{"error": "回滚目标版本也有问题", "solution": "保留多个历史版本，选择更早的稳定版本"}, {"error": "回滚后数据不一致", "solution": "设计无状态的提示切换机制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-engineering_prompt-canary"], "next_skills": [], "related_skills": ["prompt-engineering_prompt-version-control"], "scenarios": ["紧急修复", "版本管理", "风险控制"]},
+  "related_terms": ["prompt-canary", "prompt-version-control", "prompt-ci-cd"],
+  "tags": ["rollback", "safety", "deployment"],
+  "source": "提示版本管理最佳实践"
+}

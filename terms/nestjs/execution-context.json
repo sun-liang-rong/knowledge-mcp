@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_execution-context",
+  "term": "Execution Context",
+  "translation": "执行上下文",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "描述当前请求执行环境的抽象，提供对处理程序、类、传输层类型等元信息的访问",
+  "actual_meaning": "在守卫、拦截器中通过ExecutionContext获取当前处理函数、控制器类、传输层类型(HTTP/WS/RPC)。通过switchToHttp/switchToWs/switchToRpc切换到特定传输层上下文",
+  "when_used": "守卫中获取路由信息、拦截器中访问请求/响应对象、日志记录当前处理程序",
+  "example": "@Injectable()\nexport class RolesGuard implements CanActivate {\n  canActivate(context: ExecutionContext): boolean {\n    const handler = context.getHandler();\n    const roles = this.reflector.get<string[]>('roles', handler);\n    return roles.includes(requiredRole);\n  }\n}",
+  "best_practices": ["使用reflector配合ExecutionContext读取元数据", "根据传输层类型分别处理", "避免在ExecutionContext上存储状态"],
+  "common_mistakes": ["假设所有请求都是HTTP类型", "未使用getClass()和getHandler()区分层级"],
+  "error_cases": [{"error": "在WebSocket守卫中调用switchToHttp()报错", "solution": "使用context.getType()判断传输层类型后再切换"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["guard", "interceptor"], "next_skills": ["arguments-host", "switch-to-http"], "related_skills": ["call-handler"], "scenarios": ["动态权限控制", "多传输层处理"]},
+  "related_terms": ["arguments-host", "switch-to-http", "switch-to-ws", "switch-to-rpc"],
+  "tags": ["context", "execution", "meta", "runtime"],
+  "source": "NestJS官方文档"
+}

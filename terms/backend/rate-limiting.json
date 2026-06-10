@@ -1,0 +1,21 @@
+{
+  "id": "backend_rate_limiting",
+  "term": "Rate Limiting",
+  "translation": "速率限制",
+  "layer": "概念层",
+  "category": "backend",
+  "sub_category": "安全与防护",
+  "difficulty": "intermediate",
+  "definition": "速率限制是控制客户端在一定时间窗口内允许发送请求数量的策略，用于防止API滥用、保护服务不被过载，是API网关和微服务的基本防护机制。",
+  "actual_meaning": "速率限制通过令牌桶、漏桶、滑动窗口等算法实现。它保护后端服务不被恶意请求或突发流量打垮。通常在API网关层（Nginx、Kong）或应用中间件层实现。需要向客户端返回429状态码和Retry-After头部，告知限流信息和重试时间。",
+  "when_used": "1. 公开API需要防止恶意调用和DDoS攻击\n2. 保护后端服务不被突发流量打垮\n3. 按用户/租户分配API调用配额",
+  "example": "```javascript\n// Express中间件实现速率限制\nconst rateLimit = require('express-rate-limit');\nconst RedisStore = require('rate-limit-redis');\n\nconst limiter = rateLimit({\n  store: new RedisStore({ client: redisClient }),\n  windowMs: 15 * 60 * 1000, // 15分钟窗口\n  max: 100, // 每个IP最多100次请求\n  standardHeaders: true,\n  legacyHeaders: false,\n  message: { error: '请求过于频繁，请稍后重试' }\n});\n\napp.use('/api/', limiter);\n\n// 自定义：按用户ID限流\nconst userLimiter = rateLimit({\n  keyGenerator: (req) => req.user.id,\n  windowMs: 60 * 1000,\n  max: 60\n});\n\napp.use('/api/premium/', userLimiter);\n```",
+  "common_misunderstanding": "1. 速率限制只需要在应用层实现——分布式部署需要使用Redis等共享存储来跨实例计数\n2. 固定窗口算法足够使用——固定窗口在窗口边界可能允许两倍的请求量（边界突发），滑动窗口更平滑",
+  "error_cases": [{"error": "限流在多实例间不生效", "description": "内存计数器在不同服务器实例间不共享", "solution": "使用Redis等集中式存储保存计数器"}, {"error": "合法用户被误限", "description": "使用NAT的多个用户共享同一IP被当作一个用户限流", "solution": "结合用户认证信息（如API Key、Token）作为限流键"}],
+  "related_terms": ["api-gateway", "token-bucket", "sliding-window", "nginx-limit"],
+  "tags": ["backend", "安全与防护", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

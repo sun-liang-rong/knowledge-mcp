@@ -1,0 +1,19 @@
+{
+  "id": "ai_transfer_learning",
+  "term": "Transfer Learning",
+  "translation": "迁移学习",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "将在一个任务上学到的知识迁移到另一个相关任务上的学习范式。",
+  "actual_meaning": "现代AI开发的核心范式。在大数据集上预训练通用特征，再在目标任务上微调。大幅减少目标任务所需的数据和计算。BERT、GPT等预训练模型就是迁移学习的产物。",
+  "when_used": "目标任务数据不足时；利用预训练模型加速开发；计算机视觉中使用ImageNet预训练模型；NLP中使用预训练语言模型。",
+  "example": "from transformers import AutoModelForSequenceClassification, AutoTokenizer\n# NLP迁移学习\nmodel = AutoModelForSequenceClassification.from_pretrained(\n    'bert-base-chinese',\n    num_labels=10\n)\n# 冻结底层参数，只微调顶层\nfor param in model.base_model.parameters():\n    param.requires_grad = False\nfor param in model.classifier.parameters():\n    param.requires_grad = True",
+  "best_practices": ["数据少时冻结大部分层只训练分类头", "数据中等时微调所有层但使用小学习率", "选择与目标任务领域相近的预训练模型", "逐步解冻(渐进式微调)效果更好"],
+  "common_mistakes": ["目标任务与预训练任务差异太大导致负迁移", "微调时学习率过大破坏预训练知识", "直接使用ImageNet模型处理完全不同领域的图像"],
+  "error_cases": [{"error": "微调后性能反而下降", "solution": "减小学习率或冻结更多层"}, {"error": "模型在新领域表现差", "solution": "选择更接近目标领域的预训练模型或增加目标数据"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["supervised-learning", "neural-network"], "next_skills": ["fine-tuning", "lora", "few-shot-learning"], "related_skills": ["model-fine-tuning", "regularization"], "scenarios": ["小样本学习", "模型快速开发", "领域适配"]},
+  "related_terms": ["model-fine-tuning", "neural-network", "regularization"],
+  "tags": ["学习范式", "核心概念", "实践"],
+  "source": "迁移学习综述"
+}

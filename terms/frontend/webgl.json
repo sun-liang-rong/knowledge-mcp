@@ -1,0 +1,21 @@
+{
+  "id": "frontend_webgl",
+  "term": "WebGL",
+  "translation": "Web图形库",
+  "layer": "术语层",
+  "category": "frontend",
+  "sub_category": "图形渲染",
+  "difficulty": "advanced",
+  "definition": "WebGL（Web Graphics Library）是基于OpenGL ES的JavaScript API，允许在浏览器中通过GPU进行硬件加速的2D和3D图形渲染，无需安装任何插件。",
+  "actual_meaning": "WebGL直接操作GPU进行图形计算，可以渲染复杂的3D场景、粒子效果和数据可视化。它使用GLSL着色器语言编写顶点和片元着色器，编程模型较为底层。通常通过Three.js、Babylon.js等高级封装库使用，直接编写原生WebGL代码的门槛较高。",
+  "when_used": "1. 开发3D网页游戏和交互式3D展示\n2. 大规模数据可视化（万级数据点的散点图）\n3. 图像和视频的GPU加速处理",
+  "example": "```javascript\n// 使用Three.js简化WebGL开发\nimport * as THREE from 'three';\n\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);\nconst renderer = new THREE.WebGLRenderer();\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst geometry = new THREE.BoxGeometry();\nconst material = new THREE.MeshBasicMaterial({ color: 0x4285f4 });\nconst cube = new THREE.Mesh(geometry, material);\nscene.add(cube);\n\ncamera.position.z = 5;\nfunction animate() {\n  requestAnimationFrame(animate);\n  cube.rotation.x += 0.01;\n  cube.rotation.y += 0.01;\n  renderer.render(scene, camera);\n}\nanimate();\n```",
+  "common_misunderstanding": "1. WebGL只能做3D——WebGL同样擅长2D渲染，在大量粒子等场景下性能优于Canvas 2D\n2. 必须精通着色器才能使用WebGL——通过Three.js等库可以不直接编写GLSL代码",
+  "error_cases": [{"error": "WebGL上下文丢失", "description": "GPU资源被浏览器回收导致渲染中断", "solution": "监听webglcontextlost和webglcontextrestored事件，实现资源恢复机制"}, {"error": "着色器编译错误", "description": "GLSL语法错误不会抛出JavaScript异常", "solution": "使用gl.getShaderInfoLog()检查着色器编译日志"}],
+  "related_terms": ["canvas", "webgpu", "three-js", "webgl2"],
+  "tags": ["frontend", "图形渲染", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

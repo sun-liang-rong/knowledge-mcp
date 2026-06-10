@@ -1,0 +1,51 @@
+{
+  "id": "security_oauth",
+  "term": "OAuth",
+  "translation": "OAuth",
+  "category": "security",
+  "sub_category": "身份认证",
+  "difficulty": "advanced",
+  "definition": "开放授权标准，允许用户授权第三方应用访问其资源，而不共享密码。",
+  "实际含义": "OAuth是现代Web应用授权的行业标准。它允许用户授权第三方应用访问其在另一服务上的资源，而无需共享密码。OAuth 2.0是当前主流版本，支持多种授权流程，适用于Web应用、移动应用、单页应用等场景。",
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["jwt", "authentication"],
+    "next_skills": ["oidc", "sso"],
+    "related_skills": ["jwt", "security", "api_security"],
+    "scenarios": ["第三方登录", "API授权", "单点登录"]
+  },
+  "when_used": [
+    "实现第三方登录时",
+    "构建API授权时",
+    "单点登录（SSO）时",
+    "移动应用授权时"
+  ],
+  "example": "```typescript\n// 1. OAuth 2.0授权码流程\nimport express from 'express';\nimport axios from 'axios';\nimport crypto from 'crypto';\n\nconst app = express();\n\n// OAuth配置\nconst oauthConfig = {\n  clientId: process.env.OAUTH_CLIENT_ID,\n  clientSecret: process.env.OAUTH_CLIENT_SECRET,\n  redirectUri: process.env.OAUTH_REDIRECT_URI,\n  authorizationEndpoint: 'https://provider.com/oauth/authorize',\n  tokenEndpoint: 'https://provider.com/oauth/token',\n  userInfoEndpoint: 'https://provider.com/oauth/userinfo'\n};\n\n// 生成随机state\nfunction generateState() {\n  return crypto.randomBytes(32).toString('hex');\n}\n\n// 1. 重定向到授权服务器\napp.get('/auth/login', (req, res) => {\n  const state = generateState();\n  req.session.oauthState = state;\n  \n  const params = new URLSearchParams({\n    response_type: 'code',\n    client_id: oauthConfig.clientId,\n    redirect_uri: oauthConfig.redirectUri,\n    scope: 'openid profile email',\n    state: state\n  });\n  \n  res.redirect(`${oauthConfig.authorizationEndpoint}?${params}`);\n});\n\n// 2. 处理授权回调\napp.get('/auth/callback', async (req, res) => {\n  const { code, state } = req.query;\n  \n  // 验证state\n  if (state !== req.session.oauthState) {\n    return res.status(400).json({ error: 'Invalid state' });\n  }\n  \n  try {\n    // 3. 用授权码换取访问令牌\n    const tokenResponse = await axios.post(oauthConfig.tokenEndpoint, {\n      grant_type: 'authorization_code',\n      code: code,\n      redirect_uri: oauthConfig.redirectUri,\n      client_id: oauthConfig.clientId,\n      client_secret: oauthConfig.clientSecret\n    });\n    \n    const { access_token, refresh_token, id_token } = tokenResponse.data;\n    \n    // 4. 使用访问令牌获取用户信息\n    const userResponse = await axios.get(oauthConfig.userInfoEndpoint, {\n      headers: { Authorization: `Bearer ${access_token}` }\n    });\n    \n    const user = userResponse.data;\n    \n    // 5. 创建会话\n    req.session.user = {\n      id: user.sub,\n      name: user.name,\n      email: user.email,\n      accessToken: access_token,\n      refreshToken: refresh_token\n    };\n    \n    res.redirect('/dashboard');\n  } catch (error) {\n    res.status(500).json({ error: 'Authentication failed' });\n  }\n});\n\n// 6. 刷新令牌\nasync function refreshAccessToken(refreshToken: string) {\n  const response = await axios.post(oauthConfig.tokenEndpoint, {\n    grant_type: 'refresh_token',\n    refresh_token: refreshToken,\n    client_id: oauthConfig.clientId,\n    client_secret: oauthConfig.clientSecret\n  });\n  \n  return response.data;\n}\n\n// 7. 中间件：验证访问令牌\nfunction requireAuth(req, res, next) {\n  if (!req.session.user) {\n    return res.status(401).json({ error: 'Not authenticated' });\n  }\n  \n  // 检查令牌是否过期\n  if (isTokenExpired(req.session.user.accessToken)) {\n    // 刷新令牌\n    refreshAccessToken(req.session.user.refreshToken)\n      .then(tokens => {\n        req.session.user.accessToken = tokens.access_token;\n        req.session.user.refreshToken = tokens.refresh_token;\n        next();\n      })\n      .catch(() => {\n        res.status(401).json({ error: 'Token expired' });\n      });\n  } else {\n    next();\n  }\n}\n```\n\n```typescript\n// 2. JWT令牌验证\nimport jwt from 'jsonwebtoken';\nimport jwksClient from 'jwks-rsa';\n\nconst client = jwksClient({\n  jwksUri: 'https://provider.com/.well-known/jwks.json'\n});\n\nfunction getKey(header, callback) {\n  client.getSigningKey(header.kid, (err, key) => {\n    const signingKey = key.getPublicKey();\n    callback(null, signingKey);\n  });\n}\n\nfunction verifyToken(token: string): Promise<any> {\n  return new Promise((resolve, reject) => {\n    jwt.verify(\n      token,\n      getKey,\n      {\n        audience: oauthConfig.clientId,\n        issuer: 'https://provider.com',\n        algorithms: ['RS256']\n      },\n      (err, decoded) => {\n        if (err) reject(err);\n        else resolve(decoded);\n      }\n    );\n  });\n}\n\n// 中间件\nasync function authMiddleware(req, res, next) {\n  const authHeader = req.headers.authorization;\n  \n  if (!authHeader || !authHeader.startsWith('Bearer ')) {\n    return res.status(401).json({ error: 'No token provided' });\n  }\n  \n  const token = authHeader.split(' ')[1];\n  \n  try {\n    const decoded = await verifyToken(token);\n    req.user = decoded;\n    next();\n  } catch (error) {\n    res.status(401).json({ error: 'Invalid token' });\n  }\n}\n```\n\n```python\n# 3. Python OAuth (Authlib)\nfrom authlib.integrations.flask_client import OAuth\n\noauth = OAuth(app)\n\ngoogle = oauth.register(\n    name='google',\n    client_id='your-client-id',\n    client_secret='your-client-secret',\n    access_token_url='https://oauth2.googleapis.com/token',\n    authorize_url='https://accounts.google.com/o/oauth2/auth',\n    api_base_url='https://www.googleapis.com/oauth2/v1/',\n    client_kwargs={'scope': 'openid profile email'}\n)\n\n@app.route('/login')\ndef login():\n    redirect_uri = url_for('authorize', _external=True)\n    return google.authorize_redirect(redirect_uri)\n\n@app.route('/authorize')\ndef authorize():\n    token = google.authorize_access_token()\n    user_info = google.get('userinfo').json()\n    \n    # 创建会话\n    session['user'] = user_info\n    \n    return redirect('/dashboard')\n```\n\n```typescript\n// 4. NextAuth.js\nimport NextAuth from 'next-auth';\nimport GithubProvider from 'next-auth/providers/github';\nimport GoogleProvider from 'next-auth/providers/google';\n\nexport default NextAuth({\n  providers: [\n    GithubProvider({\n      clientId: process.env.GITHUB_ID,\n      clientSecret: process.env.GITHUB_SECRET\n    }),\n    GoogleProvider({\n      clientId: process.env.GOOGLE_ID,\n      clientSecret: process.env.GOOGLE_SECRET\n    })\n  ],\n  callbacks: {\n    async jwt({ token, account }) {\n      if (account) {\n        token.accessToken = account.access_token;\n      }\n      return token;\n    },\n    async session({ session, token }) {\n      session.accessToken = token.accessToken;\n      return session;\n    }\n  }\n});\n```\n\n```yaml\n# 5. OAuth 2.0授权类型\n# Authorization Code: Web应用\n# Implicit: 单页应用（已弃用）\n# Client Credentials: 服务间通信\n# Resource Owner Password: 受信任应用\n# Device Code: 设备授权\n\n# 6. OAuth安全最佳实践\n# 使用PKCE（Proof Key for Code Exchange）\n# 验证state参数\n# 使用HTTPS\n# 定期轮换密钥\n# 最小权限原则\n```",
+  "common_misunderstanding": [
+    "OAuth是认证协议：OAuth是授权协议，OpenID Connect才是认证",
+    "忽略state参数：state参数防止CSRF攻击",
+    "存储令牌在localStorage：应该使用HttpOnly Cookie"
+  ],
+  "error_cases": [
+    {
+      "error": "CSRF攻击",
+      "description": "未验证state参数导致CSRF攻击",
+      "solution": "生成和验证state参数"
+    },
+    {
+      "error": "令牌泄露",
+      "description": "访问令牌被窃取",
+      "solution": "使用短期令牌，定期轮换"
+    },
+    {
+      "error": "授权码拦截",
+      "description": "授权码被中间人攻击",
+      "solution": "使用PKCE，强制HTTPS"
+    }
+  ],
+  "related_terms": ["jwt", "openid_connect", "authentication", "authorization", "pkce"],
+  "tags": ["安全", "OAuth", "授权", "身份认证"],
+  "source": "OAuth 2.0规范, Auth0文档, NextAuth.js文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

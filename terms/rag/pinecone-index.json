@@ -1,0 +1,19 @@
+{
+  "id": "rag_pinecone-index",
+  "term": "Pinecone Index",
+  "translation": "Pinecone向量索引",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "Pinecone全托管向量数据库的索引服务，提供开箱即用的向量检索能力，自动管理索引构建、扩展和优化。",
+  "actual_meaning": "Pinecone在实际开发中以零运维和易用性著称，适合快速原型和中小规模生产环境，无需管理基础设施。",
+  "when_used": "当需要快速搭建向量检索、不想管理基础设施或团队规模较小时使用Pinecone。",
+  "example": "// Pinecone使用\nimport { Pinecone } from '@pinecone-database/pinecone';\n\nconst pinecone = new Pinecone({ apiKey: 'YOUR_API_KEY' });\nconst index = pinecone.index('my-rag-index');\n\n// 插入向量\nawait index.upsert([{\n  id: 'doc-1',\n  values: embeddingVector,\n  metadata: {\n    source: 'guide.pdf',\n    page: 1,\n    text: '向量数据库是...'\n  }\n}]);\n\n// 查询\nconst results = await index.query({\n  vector: queryEmbedding,\n  topK: 10,\n  includeMetadata: true,\n  filter: {\n    source: { $eq: 'guide.pdf' },\n    page: { $gte: 1, $lte: 10 }\n  }\n});",
+  "best_practices": ["使用命名空间(namespace)隔离数据", "合理设置元数据过滤", "监控使用量和成本", "使用Pod索引优化成本"],
+  "common_mistakes": ["不使用namespace导致数据混乱", "元数据字段过多影响性能", "忽略成本控制"],
+  "error_cases": [{"error": "查询延迟不稳定", "solution": "检查Pod类型和负载，考虑升级"}, {"error": "插入速度慢", "solution": "批量插入，使用异步API"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag_vector-index"], "next_skills": [], "related_skills": ["rag_weaviate-index", "rag_qdrant-index"], "scenarios": ["快速原型", "中小规模RAG", "零运维向量检索"]},
+  "related_terms": ["vector-index", "vector-database", "embedding"],
+  "tags": ["index", "pinecone", "managed"],
+  "source": "Pinecone文档"
+}

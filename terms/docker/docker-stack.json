@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-stack",
+  "term": "Docker Stack",
+  "translation": "Docker Stack 堆栈",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "使用 docker stack deploy 通过 Compose 文件在 Swarm 集群上部署一组相关服务",
+  "actual_meaning": "Stack 是 Swarm 中多服务编排的高层抽象，基于 Compose V3 文件定义，支持 secrets、configs、deploy 配置等生产功能",
+  "when_used": "需要在 Swarm 集群上部署完整的应用栈（多个服务、网络、卷）时",
+  "example": "# 部署堆栈\ndocker stack deploy -c docker-compose.yml myapp\n# 查看堆栈\ndocker stack ls\ndocker stack services myapp\n# 移除堆栈\ndocker stack rm myapp",
+  "best_practices": ["使用 Compose V3.8+ 格式", "配置 deploy 资源限制和更新策略", "使用 secrets 和 configs 管理敏感配置"],
+  "common_mistakes": ["使用不支持 build 指令的 stack deploy", "未使用外部网络导致跨节点通信失败", "忽略 deploy 配置导致无资源限制"],
+  "error_cases": [{"error": "stack deploy 失败: network not found", "solution": "确保在 stack 文件中声明网络，或预先创建外部网络"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["docker-swarm-service", "docker-compose-v3"], "next_skills": [], "related_skills": ["docker-swarm-service", "docker-secret"], "scenarios": ["生产环境多服务部署", "集群应用编排"]},
+  "related_terms": ["docker-swarm-service", "docker-compose-v3", "docker-secret"],
+  "tags": ["swarm", "stack", "orchestration", "deployment"],
+  "source": "Docker 官方文档"
+}

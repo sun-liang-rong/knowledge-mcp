@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_compose_links",
+  "term": "Docker Compose Links",
+  "translation": "Docker Compose 链接配置",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "links 关键字用于定义服务间的连接和依赖关系，允许容器通过服务名相互访问并设置环境变量别名。",
+  "actual_meaning": "在现代 Compose 中，links 已非必需，因为同一网络中的服务默认可通过服务名访问。links 的主要遗留价值是提供环境变量和控制启动顺序。",
+  "when_used": "需要服务间通信、遗留项目维护、需要服务别名的场景。",
+  "example": "services:\n  web:\n    image: nginx\n    links:\n      - api:backend\n  api:\n    image: node:18",
+  "best_practices": ["优先使用自定义网络替代 links", "使用 depends_on 控制启动顺序", "为需要的服务设置明确的网络别名"],
+  "common_mistakes": ["过度依赖 links 而忽略网络配置", "混淆 links 和 depends_on 的作用", "在不需要别名时仍使用 links"],
+  "error_cases": [{"error": "服务间无法通过服务名通信", "solution": "确保服务在同一网络中，使用 networks 替代 links"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-compose-v2", "docker-compose-networks"], "next_skills": ["docker-compose-aliases"], "related_skills": ["docker-network", "docker-compose-networks"], "scenarios": ["服务间通信", "遗留系统维护"]},
+  "related_terms": ["docker-compose-networks", "docker-compose-aliases", "docker-compose-depends-on"],
+  "tags": ["docker", "compose", "networking"],
+  "source": "https://docs.docker.com/compose/compose-file/05-services/#links"
+}

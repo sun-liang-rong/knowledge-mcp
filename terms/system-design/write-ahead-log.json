@@ -1,0 +1,19 @@
+{
+  "id": "system-design_write-ahead-log",
+  "term": "Write-Ahead Log (WAL)",
+  "translation": "预写日志",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "一种持久化机制，要求在修改实际数据之前，必须先将变更操作记录到顺序写入的日志文件中，用于崩溃恢复和数据复制。",
+  "actual_meaning": "WAL是数据库、消息队列和分布式存储系统的基石。Kafka的Segment、MySQL的Redo Log、PostgreSQL的WAL、Elasticsearch的Translog都是WAL的实现。",
+  "when_used": "数据库事务持久性保证；分布式系统的状态机复制；消息队列的消息持久化；崩溃恢复机制设计。",
+  "example": "// 简化的WAL实现\nclass WriteAheadLog {\n  private final FileChannel logFile;\n\n  public void append(LogEntry entry) {\n    ByteBuffer buffer = entry.serialize();\n    logFile.write(buffer);    // 先写日志\n    logFile.force(true);      // 强制刷盘\n  }\n\n  public void apply(StateMachine sm) {\n    // 崩溃恢复时重放日志\n    for (LogEntry entry : readEntries()) {\n      sm.apply(entry);\n    }\n  }\n}",
+  "best_practices": ["日志采用顺序写入以最大化I/O性能", "设置合理的刷盘策略（fsync频率）", "实现日志分段和归档清理机制", "日志格式设计要考虑前向和后向兼容性"],
+  "common_mistakes": ["日志未强制刷盘导致崩溃时数据丢失", "日志文件无限增长不清理", "日志格式不可扩展导致升级困难", "不考虑日志写入的并发安全"],
+  "error_cases": [{"error": "系统崩溃后丢失最近的写入操作", "solution": "确保每次写入后调用fsync，检查WAL的同步策略配置"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_distributed-systems", "system-design_event-sourcing"], "next_skills": ["system-design_event-sourcing", "system-design_distributed-tracing"], "related_skills": ["system-design_event-sourcing", "system-design_eventual-consistency"], "scenarios": ["数据库存储引擎设计", "分布式一致性协议", "消息持久化"]},
+  "related_terms": ["event-sourcing", "distributed-systems", "eventual-consistency"],
+  "tags": ["wal", "logging", "persistence", "crash-recovery"],
+  "source": "分布式系统设计"
+}

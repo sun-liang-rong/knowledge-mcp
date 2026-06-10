@@ -1,0 +1,28 @@
+{
+  "id": "backend_idempotency",
+  "term": "Idempotency",
+  "translation": "幂等性",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "幂等性是指同一个操作执行一次和执行多次的效果相同，是分布式系统中保证数据一致性的关键特性。",
+  "actual_meaning": "网络超时重试时保证不会重复扣款、重复创建订单，是支付和订单系统的核心要求。",
+  "when_used": "支付接口、订单创建、消息处理等不能重复执行的操作。",
+  "example": "POST /api/payments\nIdempotency-Key: 550e8400-e29b-41d4-a716-446655440000\n\n# 服务端：检查key是否已处理\nif redis.exists(f'idempotency:{key}'):\n    return cached_result\nresult = process_payment()\nredis.set(f'idempotency:{key}', result, ex=86400)",
+  "best_practices": [
+    "使用Idempotency-Key请求头",
+    "将幂等key与处理结果一起存储",
+    "设置合理的key过期时间"
+  ],
+  "common_mistakes": [
+    "GET请求不应有副作用但实际有",
+    "幂等key存储未设置过期时间导致无限增长"
+  ],
+  "error_cases": [
+    {"error": "重试导致重复扣款", "solution": "实现幂等key机制，相同key返回之前的结果"}
+  ],
+  "skill_tree": {"level": "senior", "prerequisites": ["rest-api", "retry-policy"], "next_skills": ["distributed-transactions", "eventual-consistency"], "related_skills": ["retry-policy", "message-queue"], "scenarios": ["支付系统", "订单处理"]},
+  "related_terms": ["retry-policy", "timeout", "circuit-breaker"],
+  "tags": ["分布式系统", "一致性", "可靠性"],
+  "source": "分布式系统设计"
+}

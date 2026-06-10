@@ -1,0 +1,19 @@
+{
+  "id": "testing_test-runner",
+  "term": "Test Runner",
+  "translation": "测试运行器",
+  "layer": "术语层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "执行测试代码并收集测试结果的工具或框架，负责发现、执行和报告测试。",
+  "实际_mean义": "测试运行器提供测试发现、执行、断言、mock、覆盖率等功能。JavaScript生态的Jest、Vitest、Mocha，Python的pytest，Java的JUnit都是测试运行器。现代测试运行器支持并行执行、快照测试、代码覆盖率等高级功能。",
+  "when_used": "1. 执行单元测试\n2. CI/CD集成\n3. 代码覆盖率收集\n4. 测试报告生成",
+  "example": "```javascript\n// Vitest配置\n// vitest.config.ts\nimport { defineConfig } from 'vitest/config';\n\nexport default defineConfig({\n  test: {\n    globals: true,\n    environment: 'node',\n    include: ['**/*.test.ts', '**/*.spec.ts'],\n    exclude: ['**/node_modules/**', '**/dist/**'],\n    coverage: {\n      provider: 'v8',\n      reporter: ['text', 'json', 'html', 'lcov'],\n      exclude: ['**/node_modules/**', '**/*.test.ts']\n    },\n    reporters: ['default', 'html'],\n    setupFiles: ['./tests/setup.ts'],\n    testTimeout: 10000\n  }\n});\n\n// Jest配置\n// jest.config.js\nmodule.exports = {\n  testEnvironment: 'node',\n  roots: ['<rootDir>/src'],\n  testMatch: ['**/*.test.ts'],\n  transform: {\n    '^.+\\.tsx?$': 'ts-jest'\n  },\n  coverageThreshold: {\n    global: {\n      branches: 80,\n      functions: 80,\n      lines: 80\n    }\n  },\n  setupFilesAfterSetup: ['./jest.setup.js']\n};\n\n// pytest配置\n// pyproject.toml\n// [tool.pytest.ini_options]\n// testpaths = [\"tests\"]\n// python_files = [\"test_*.py\"]\n// addopts = \"-v --tb=short --cov=src --cov-report=html\"\n// markers = [\n//     \"slow: marks tests as slow\",\n//     \"integration: marks integration tests\"\n// ]\n\n// package.json脚本\n// {\n//   \"scripts\": {\n//     \"test\": \"vitest\",\n//     \"test:unit\": \"vitest run src/unit\",\n//     \"test:integration\": \"vitest run src/integration\",\n//     \"test:coverage\": \"vitest run --coverage\",\n//     \"test:watch\": \"vitest watch\"\n//   }\n// }\n```",
+  "best_practices": ["选择与项目技术栈匹配的运行器", "配置合理的超时时间", "启用代码覆盖率", "支持并行执行加速测试"],
+  "common_mistakes": ["不配置覆盖率阈值", "测试超时设置不当", "不使用并行执行", "运行器配置与项目不匹配"],
+  "error_cases": [{"error": "测试执行慢", "solution": "启用并行执行，排除慢测试"}, {"error": "覆盖率不足", "solution": "配置覆盖率阈值，补充测试"}, {"error": "配置冲突", "solution": "统一测试配置，避免多套配置"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["unit-test"], "next_skills": ["test-ci", "test-coverage"], "related_skills": ["test-suite", "test-ci", "test-coverage"], "scenarios": ["测试执行", "CI/CD集成", "覆盖率报告"]},
+  "related_terms": ["jest", "vitest", "pytest", "test-ci"],
+  "tags": ["测试", "测试运行器", "自动化测试", "CI/CD"],
+  "source": "Jest, Vitest, pytest文档"
+}

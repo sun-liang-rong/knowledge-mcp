@@ -1,0 +1,25 @@
+{
+  "id": "js_debugging",
+  "term": "JavaScript Debugging",
+  "translation": "JavaScript调试",
+  "layer": "最佳实践层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "查找和修复JavaScript代码错误的技术。",
+  "实际含义": "调试是开发过程中不可避免的环节。掌握调试工具和技术可以大大提高开发效率。Chrome DevTools是最强大的JavaScript调试工具。",
+  "when_used": "1. 修复bug\n2. 性能优化\n3. 代码分析\n4. 错误追踪\n5. 开发调试",
+  "example": "```javascript\n// 1. debugger语句\nfunction buggy() {\n  debugger; // 执行到这里会暂停\n  // 代码\n}\n\n// 2. 断点\n// 在Chrome DevTools中设置\n// 行断点\n// 条件断点\n// DOM断点\n// XHR断点\n// 事件断点\n\n// 3. console调试\nconsole.log(value);\nconsole.table(array);\nconsole.time('label');\nconsole.timeEnd('label');\nconsole.trace();\n\n// 4. Source面板\n// 查看源代码\n// 设置断点\n// 单步执行\n// 查看变量\n// 调用栈\n\n// 5. Network面板\n// 查看请求\n// 查看响应\n// 查看时间\n// 模拟网络\n\n// 6. Performance面板\n// 录制性能\n// 分析瓶颈\n// 查看火焰图\n\n// 7. Memory面板\n// 录制内存\n// 查看内存泄漏\n// 分析堆快照\n\n// 8. 调试异步代码\nasync function debug() {\n  console.log('Start');\n  await delay(1000);\n  console.log('End');\n}\n\n// 9. 远程调试\n// Chrome DevTools Protocol\n// VS Code调试\n```",
+  "best_practices": ["使用断点", "使用条件断点", "使用调用栈"],
+  "common_mistakes": ["只使用console.log", "不使用断点", "不分析调用栈"],
+  "error_cases": [{"error": "调试困难", "solution": "使用断点和调用栈"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "console"],
+    "next_skills": ["performance_profiling", "memory_analysis"],
+    "related_skills": ["console", "devtools", "error_handling"],
+    "scenarios": ["修复bug", "性能优化", "代码分析"]
+  },
+  "related_terms": ["devtools", "breakpoint", "stack_trace", "profiler"],
+  "tags": ["JavaScript", "调试", "开发工具"],
+  "source": "Chrome DevTools文档, 调试技巧"
+}

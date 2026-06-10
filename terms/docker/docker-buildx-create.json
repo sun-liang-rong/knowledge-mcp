@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_buildx_create",
+  "term": "Docker Buildx Create",
+  "translation": "Docker Buildx 创建构建器",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "docker buildx create 命令用于创建一个新的构建器实例，支持使用不同的驱动（docker-container、remote 等）和节点配置。",
+  "actual_meaning": "创建自定义构建器实例是使用 Buildx 高级功能的前提，如跨平台构建、远程构建和多节点构建。",
+  "when_used": "需要跨平台构建、使用远程构建节点、配置多节点构建集群时。",
+  "example": "docker buildx create --name mybuilder --driver docker-container --bootstrap\ndocker buildx create --name remote --node remote-node tcp://remote:2376",
+  "best_practices": ["使用 docker-container 驱动获得完整功能", "为不同项目创建独立构建器", "定期清理构建缓存"],
+  "common_mistakes": ["未 bootstrap 导致构建器未就绪", "混淆不同驱动的能力差异", "未管理构建器生命周期导致资源浪费"],
+  "error_cases": [{"error": "could not create a builder instance", "solution": "检查 Docker daemon 是否运行，确认驱动所需依赖已安装"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["docker-multi-platform"], "next_skills": ["docker-buildx-use", "docker-bake"], "related_skills": ["docker-multi-platform", "docker-manifest-list"], "scenarios": ["跨平台构建", "远程构建配置", "CI/CD 构建基础设施"]},
+  "related_terms": ["docker-buildx-use", "docker-buildx-inspect", "docker-buildx-ls"],
+  "tags": ["docker", "buildx", "builder"],
+  "source": "https://docs.docker.com/engine/reference/commandline/buildx_create/"
+}

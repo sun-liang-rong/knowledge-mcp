@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-quota",
+  "term": "MCP Quota",
+  "translation": "MCP配额管理",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP服务器对客户端的资源使用量进行配额管理的机制，包括请求总数、工具调用次数、token使用量等。",
+  "actual_meaning": "MCP Quota在实际开发中用于控制成本、防止资源滥用和实现多租户的资源隔离。",
+  "when_used": "当需要控制API使用成本、实现多租户隔离或设置资源使用上限时使用配额管理。",
+  "example": "// MCP配额管理\nconst quotas = new Map();\n\n// 配额定义\nconst quotaConfig = {\n  'free': {\n    dailyRequests: 1000,\n    dailyToolCalls: 100,\n    maxTokens: 100000\n  },\n  'pro': {\n    dailyRequests: 10000,\n    dailyToolCalls: 1000,\n    maxTokens: 1000000\n  }\n};\n\n// 配额检查\nasync function checkQuota(clientId, action) {\n  const usage = await getUsage(clientId);\n  const plan = await getClientPlan(clientId);\n  const limits = quotaConfig[plan];\n  \n  if (usage.requests >= limits.dailyRequests) {\n    throw new McpError(ErrorCode.QuotaExceeded, 'Daily request limit reached');\n  }\n  \n  if (action === 'tool_call' && usage.toolCalls >= limits.dailyToolCalls) {\n    throw new McpError(ErrorCode.QuotaExceeded, 'Daily tool call limit reached');\n  }\n}\n\n// 记录使用量\nasync function recordUsage(clientId, action, tokens = 0) {\n  await db.usage.increment(clientId, {\n    requests: 1,\n    toolCalls: action === 'tool_call' ? 1 : 0,\n    tokens\n  });\n}\n\n// 配额信息响应\nconst usageInfo = {\n  plan: 'pro',\n  used: { requests: 500, toolCalls: 50, tokens: 50000 },\n  limits: { requests: 10000, toolCalls: 1000, tokens: 1000000 },\n  resetAt: '2024-01-02T00:00:00Z'\n};",
+  "best_practices": ["按计划(Plan)设置不同配额", "提供配额使用查询接口", "实现配额告警", "支持配额重置周期"],
+  "common_mistakes": ["配额检查性能差", "不提供配额查询接口", "配额重置逻辑错误"],
+  "error_cases": [{"error": "配额超限", "solution": "返回清晰的错误信息和升级建议"}, {"error": "配额统计不准确", "solution": "使用原子计数器保证一致性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-rate-limit"], "next_skills": [], "related_skills": ["mcp_mcp-security"], "scenarios": ["成本控制", "多租户", "资源管理"]},
+  "related_terms": ["mcp-rate-limit", "mcp-security"],
+  "tags": ["quota", "billing", "multi-tenant"],
+  "source": "MCP配额管理最佳实践"
+}

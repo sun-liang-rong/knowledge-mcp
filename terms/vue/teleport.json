@@ -1,0 +1,19 @@
+{
+  "id": "vue_teleport",
+  "term": "Teleport",
+  "translation": "传送门",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "Vue内置组件，允许将组件的DOM结构渲染到DOM树中其他位置，而非父组件的DOM层级内。",
+  "actual_meaning": "在实际开发中用于模态框、通知、工具提示、全屏遮罩等需要脱离当前DOM层级渲染到body或特定容器的场景。",
+  "when_used": "实现模态框、弹窗、Toast通知、Tooltip、下拉菜单等需要突破CSS层叠上下文的UI时使用。",
+  "example": "<Teleport to=\"body\">\n  <div class=\"modal-overlay\" v-if=\"showModal\">\n    <div class=\"modal\">模态框内容</div>\n  </div>\n</Teleport>",
+  "best_practices": ["使用disabled属性控制是否传送", "配合v-if控制显示隐藏", "to属性使用有效的CSS选择器"],
+  "common_mistakes": ["Teleport的目标元素不存在导致渲染失败", "未处理SSR场景中body不可用的情况", "Teleport内的组件作用域理解错误"],
+  "error_cases": [{"error": "Teleport目标容器未找到", "solution": "确保to指向的DOM元素在Teleport渲染前已存在于页面中"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_component", "vue_lifecycle"], "next_skills": ["vue_modal-pattern", "vue_portal-pattern"], "related_skills": ["vue_component", "vue_ssr"], "scenarios": ["模态框", "通知", "Tooltip", "下拉菜单"]},
+  "related_terms": ["portal", "modal", "SSR", "disabled"],
+  "tags": ["传送门", "DOM", "内置组件", "模态框"],
+  "source": "Vue.js官方文档"
+}

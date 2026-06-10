@@ -1,0 +1,51 @@
+{
+  "id": "networking_https",
+  "term": "HTTPS",
+  "translation": "超文本传输安全协议",
+  "category": "networking",
+  "sub_category": "网络协议",
+  "difficulty": "beginner",
+  "definition": "HTTP的安全版本，通过SSL/TLS加密传输数据，确保通信安全。",
+  "实际含义": "HTTPS是现代Web的安全基础。它在HTTP基础上增加了SSL/TLS加密层，提供数据加密、身份验证和数据完整性保护。HTTPS使用443端口，需要SSL证书。现代浏览器会标记HTTP网站为'不安全'，HTTPS已成为SEO排名因素。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["http", "networking"],
+    "next_skills": ["ssl_tls", "security"],
+    "related_skills": ["security", "certificates", "encryption"],
+    "scenarios": ["Web安全", "API安全", "数据保护"]
+  },
+  "when_used": [
+    "保护用户数据传输时",
+    "处理敏感信息时",
+    "满足合规要求时",
+    "提升SEO排名时"
+  ],
+  "example": "```javascript\n// 1. Node.js HTTPS服务器\nconst https = require('https');\nconst fs = require('fs');\nconst express = require('express');\n\nconst app = express();\n\n// SSL证书配置\nconst sslOptions = {\n  key: fs.readFileSync('./ssl/private.key'),\n  cert: fs.readFileSync('./ssl/certificate.crt'),\n  ca: fs.readFileSync('./ssl/ca_bundle.crt') // 中间证书\n};\n\n// 中间件：强制HTTPS\napp.use((req, res, next) => {\n  if (req.header('x-forwarded-proto') !== 'https') {\n    res.redirect(301, `https://${req.header('host')}${req.url}`);\n  } else {\n    next();\n  }\n});\n\n// 安全头设置\napp.use((req, res, next) => {\n  // HSTS - 强制HTTPS\n  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');\n  \n  // 防止点击劫持\n  res.setHeader('X-Frame-Options', 'DENY');\n  \n  // 防止MIME类型嗅探\n  res.setHeader('X-Content-Type-Options', 'nosniff');\n  \n  // XSS保护\n  res.setHeader('X-XSS-Protection', '1; mode=block');\n  \n  next();\n});\n\napp.get('/', (req, res) => {\n  res.send('Secure Hello World!');\n});\n\n// 创建HTTPS服务器\nconst server = https.createServer(sslOptions, app);\n\nserver.listen(443, () => {\n  console.log('HTTPS Server running on port 443');\n});\n```\n\n```nginx\n# 2. Nginx HTTPS配置\nserver {\n    listen 80;\n    server_name example.com;\n    return 301 https://$server_name$request_uri;\n}\n\nserver {\n    listen 443 ssl http2;\n    server_name example.com;\n    \n    # SSL证书\n    ssl_certificate /etc/nginx/ssl/example.com.crt;\n    ssl_certificate_key /etc/nginx/ssl/example.com.key;\n    \n    # SSL优化\n    ssl_protocols TLSv1.2 TLSv1.3;\n    ssl_ciphers ECDHE-RSA-AES256-GCM-SHA512:DHE-RSA-AES256-GCM-SHA512;\n    ssl_prefer_server_ciphers off;\n    \n    # HSTS\n    add_header Strict-Transport-Security \"max-age=63072000; includeSubDomains; preload\";\n    \n    # OCSP Stapling\n    ssl_stapling on;\n    ssl_stapling_verify on;\n    \n    # 会话缓存\n    ssl_session_cache shared:SSL:10m;\n    ssl_session_timeout 10m;\n    \n    location / {\n        proxy_pass http://localhost:3000;\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n}\n```\n\n```bash\n# 3. Let's Encrypt免费SSL证书\n# 安装Certbot\nsudo apt install certbot python3-certbot-nginx\n\n# 获取证书\nsudo certbot --nginx -d example.com -d www.example.com\n\n# 自动续期\nsudo certbot renew --dry-run\n\n# 检查证书信息\ncurl -vI https://example.com 2>&1 | grep -A 6 \"SSL connection\"\n\n# 测试SSL配置\n# 使用SSL Labs: https://www.ssllabs.com/ssltest/\n```",
+  "common_misunderstanding": [
+    "HTTPS很慢：现代硬件上HTTPS开销很小",
+    "只有登录页需要HTTPS：全站都应该使用HTTPS",
+    "忽略证书续期：证书过期会导致网站不可访问"
+  ],
+  "error_cases": [
+    {
+      "error": "证书过期",
+      "description": "SSL证书过期导致网站显示安全警告",
+      "solution": "设置自动续期，监控证书过期时间"
+    },
+    {
+      "error": "混合内容",
+      "description": "页面加载HTTP资源导致安全警告",
+      "solution": "使用协议相对URL或强制HTTPS资源"
+    },
+    {
+      "error": "SSL握手失败",
+      "description": "客户端无法建立SSL连接",
+      "solution": "检查证书链完整性，确保中间证书正确配置"
+    }
+  ],
+  "related_terms": ["ssl_tls", "certificate", "hsts", "mixed_content", "lets_encrypt"],
+  "tags": ["网络", "安全", "HTTPS", "SSL/TLS"],
+  "source": "Mozilla SSL配置生成器, Let's Encrypt文档, OWASP安全指南",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

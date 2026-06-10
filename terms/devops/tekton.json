@@ -1,0 +1,21 @@
+{
+  "id": "devops_tekton",
+  "term": "Tekton",
+  "translation": "Tekton（云原生CI/CD）",
+  "layer": "框架层",
+  "category": "devops",
+  "sub_category": "DevOps",
+  "difficulty": "advanced",
+  "definition": "Tekton是一个Kubernetes原生的CI/CD框架，由CNCF孵化，提供标准化的构建块（Task、Pipeline）来定义和运行跨云平台的CI/CD工作流。",
+  "actual_meaning": "Tekton的核心理念是将CI/CD流水线完全容器化和Kubernetes原生化。它通过Task定义单个步骤、Pipeline编排多个Task、PipelineRun触发执行。所有组件以CRD形式存在，天然支持容器化构建、分布式执行。Tekton非常适合构建可复用的CI/CD组件库，支持Tekton Hub共享社区任务。",
+  "when_used": "1. 需要Kubernetes原生的CI/CD执行引擎\n2. 构建平台级CI/CD基础设施，支持多团队共享\n3. 需要高度可定制和可复用的流水线组件\n4. 与Argo CD或Flux配合构建完整的云原生CI/CD体系",
+  "example": "```yaml\n# Tekton Pipeline 示例\napiVersion: tekton.dev/v1beta1\nkind: Task\nmetadata:\n  name: build-and-push\nspec:\n  params:\n    - name: image\n      type: string\n  workspaces:\n    - name: source\n  steps:\n    - name: build\n      image: gcr.io/kaniko-project/executor:latest\n      args:\n        - --dockerfile=$(workspaces.source.path)/Dockerfile\n        - --destination=$(params.image)\n        - --context=$(workspaces.source.path)\n---\napiVersion: tekton.dev/v1beta1\nkind: Pipeline\nmetadata:\n  name: build-test-deploy\nspec:\n  params:\n    - name: repo-url\n      type: string\n  workspaces:\n    - name: shared-data\n  tasks:\n    - name: fetch-source\n      taskRef:\n        name: git-clone\n      workspaces:\n        - name: output\n          workspace: shared-data\n    - name: build\n      taskRef:\n        name: build-and-push\n      runAfter: [fetch-source]\n```",
+  "common_misunderstanding": "1. 认为Tekton是Jenkins的替代品——Tekton更偏向底层构建引擎，通常需要配合上层平台（如Tekton Dashboard）使用\n2. 认为Tekton只能在GCP上使用——Tekton是跨云平台的，可在任何Kubernetes集群上运行",
+  "error_cases": [{"error": "Task执行失败但无明确错误信息", "description": "容器内应用错误被Tekton封装，日志不够清晰", "solution": "使用tkn命令行工具查看详细日志：tkn taskrun logs <name>，检查step容器的输出"}, {"error": "Workspace权限问题", "description": "PVC挂载失败或工作空间在多个Task间数据不可见", "solution": "确认PersistentVolumeClaim配置正确，使用emptyDir作为临时共享卷测试"}],
+  "related_terms": ["argo_cd", "flux", "kubernetes", "ci_cd", "jenkins_x"],
+  "tags": ["devops", "DevOps", "CI/CD", "Kubernetes", "CNCF", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

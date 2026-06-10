@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-file-write",
+  "term": "Claude Code File Write",
+  "translation": "Claude Code文件写入",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "Claude Code创建新文件或完全重写现有文件的工具",
+  "actual_meaning": "Write工具将完整内容写入指定路径的文件。如果文件已存在会被覆盖。对于已有文件，Claude Code优先使用Edit工具进行精确修改，Write主要用于创建新文件或完全重写",
+  "when_used": "创建新文件、完全重写现有文件、生成配置文件",
+  "example": "// 创建新文件\nWrite(\n  file_path: '/project/src/config.ts',\n  content: 'export const config = {\\n  port: 3000,\\n  db: \"postgres://localhost/mydb\"\\n};'\n)\n\n// 注意：对于已有文件，Read后才能Write\n// Claude会先 Read 了解文件状态，再决定使用 Write 还是 Edit",
+  "best_practices": ["新文件使用Write", "已有文件优先使用Edit", "Write前确认路径正确"],
+  "common_mistakes": ["对已有文件使用Write覆盖了不需要修改的部分", "路径使用相对路径导致写入位置错误"],
+  "error_cases": [{"error": "Write覆盖了手动修改过的内容", "solution": "使用git检查变更，或改用Edit工具进行精确修改"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["claude-file-read"], "next_skills": ["claude-file-edit"], "related_skills": ["claude-file-read"], "scenarios": ["文件创建", "代码生成"]},
+  "related_terms": ["claude-file-read", "claude-file-edit"],
+  "tags": ["file", "write", "create", "tool"],
+  "source": "Claude Code文档"
+}

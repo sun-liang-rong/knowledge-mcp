@@ -1,0 +1,20 @@
+{
+  "id": "react_use-insertion-effect",
+  "term": "useInsertionEffect",
+  "translation": "插入效果钩子",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "expert",
+  "definition": "React 18提供的钩子，在DOM变更之前同步执行，专为CSS-in-JS库插入动态样式设计。在useLayoutEffect之前执行。",
+  "实际_meaning": "在实际开发中仅在开发CSS-in-JS库（如styled-components、emotion）时使用，应用开发者几乎不需要直接使用。",
+  "实际_meaning": "在实际开发中仅在开发CSS-in-JS库（如styled-components、emotion）时使用，应用开发者几乎不需要直接使用。",
+  "when_used": "CSS-in-JS库需要在DOM变更前插入样式标签、避免样式闪烁时使用。",
+  "example": "function useCSS(rule) {\n  useInsertionEffect(() => {\n    const style = document.createElement('style')\n    style.textContent = rule\n    document.head.appendChild(style)\n    return () => { document.head.removeChild(style) }\n  })\n}",
+  "best_practices": ["仅在CSS-in-JS库中使用", "不要在其中触发状态更新", "使用ref引用DOM元素而非直接查询"],
+  "common_mistakes": ["在应用代码中滥用useInsertionEffect", "在effect中调用setState", "混淆与useLayoutEffect的执行时机"],
+  "error_cases": [{"error": "useInsertionEffect中的setState不生效", "solution": "useInsertionEffect中不允许触发更新，使用useLayoutEffect替代"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["react_use-effect", "react_hooks"], "next_skills": ["react_css-in-js", "react_library-dev"], "related_skills": ["react_use-effect", "react_css-in-js"], "scenarios": ["CSS-in-JS库开发", "动态样式注入"]},
+  "related_terms": ["useLayoutEffect", "useEffect", "CSS-in-JS", "styled-components"],
+  "tags": ["React 18", "副作用", "CSS-in-JS", "底层API"],
+  "source": "React官方文档"
+}

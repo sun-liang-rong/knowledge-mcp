@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_monitoring",
+  "term": "Prompt Monitoring",
+  "translation": "提示监控",
+  "layer": "架构层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "对提示在生产环境中的性能、质量和使用情况进行持续监控",
+  "actual_meaning": "在实际开发中，建立监控系统追踪提示的响应质量、延迟、成本和用户满意度等指标",
+  "when_used": "当提示部署到生产环境后需要持续监控其表现时",
+  "example": "```python\nclass PromptMonitor:\n    def __init__(self):\n        self.metrics = MetricsCollector()\n        self.alerts = AlertManager()\n    \n    def log_request(self, prompt_id, input_text, output, metadata):\n        self.metrics.record({\n            'prompt_id': prompt_id,\n            'latency': metadata['latency'],\n            'tokens_used': metadata['tokens'],\n            'cost': metadata['cost'],\n            'quality_score': self.evaluate_quality(output),\n            'timestamp': datetime.now()\n        })\n        \n        # 质量下降告警\n        recent_quality = self.metrics.get_recent_quality(prompt_id)\n        if recent_quality < self.thresholds['quality']:\n            self.alerts.trigger('quality_drop', prompt_id)\n```",
+  "best_practices": ["监控质量和性能指标", "设置异常告警阈值", "追踪成本和使用趋势", "支持实时和历史分析"],
+  "common_mistakes": ["监控指标不全面", "告警阈值设置不合理", "监控数据未用于优化"],
+  "error_cases": [{"error": "质量持续下降未被及时发现", "solution": "设置滑动窗口质量告警和趋势分析"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-debugging-pe"], "next_skills": ["prompt-logging-pe"], "related_skills": ["prompt-analytics-pe", "agent-observability"], "scenarios": ["生产监控", "质量保证", "运维管理"]},
+  "related_terms": ["prompt-monitoring", "prompt-analytics-pe", "agent-observability"],
+  "tags": ["monitoring", "observability", "metrics", "production"],
+  "source": "LLMOps + Prompt Monitoring"
+}

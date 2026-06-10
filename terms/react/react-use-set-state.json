@@ -1,0 +1,19 @@
+{
+  "id": "react_use_set_state",
+  "term": "useSetState",
+  "translation": "useSetState 对象状态合并钩子",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "自定义 Hook，模仿 Class Component 的 this.setState 行为，支持对象状态的部分合并更新。",
+  "actual_meaning": "React 的 useState 不支持自动合并对象，useSetState 允许传入部分状态自动与现有状态合并。",
+  "when_used": "表单状态管理、多字段表单、复杂对象状态更新等场景。",
+  "example": "import { useState, useCallback } from 'react';\n\nfunction useSetState(initialValue = {}) {\n  const [state, setState] = useState(initialValue);\n\n  const setPartialState = useCallback((partial) => {\n    setState((prev) => {\n      const nextState = typeof partial === 'function' ? partial(prev) : partial;\n      return { ...prev, ...nextState };\n    });\n  }, []);\n\n  return [state, setPartialState];\n}\n\n// 使用\nfunction UserForm() {\n  const [form, setForm] = useSetState({\n    name: '',\n    email: '',\n    age: 0\n  });\n\n  return (\n    <form>\n      <input value={form.name} onChange={(e) => setForm({ name: e.target.value })} />\n      <input value={form.email} onChange={(e) => setForm({ email: e.target.value })} />\n      <span>{form.name} - {form.email}</span>\n    </form>\n  );\n}",
+  "best_practices": ["支持函数式更新", "用于表单状态管理", "替代大型表单库"],
+  "common_mistakes": ["嵌套对象只做浅合并", "与 useState 混用导致混乱", "过度使用导致状态管理复杂"],
+  "error_cases": [{"error": "嵌套对象更新不正确", "solution": "对于嵌套对象，需要手动处理深层合并"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["react-use-boolean"], "next_skills": ["react-use-event-listener"], "related_skills": ["react-use-boolean"], "scenarios": ["表单状态", "对象合并更新", "多字段表单"]},
+  "related_terms": ["react", "setState", "state-merge", "custom-hook"],
+  "tags": ["react", "state", "merge", "hook"],
+  "source": "自定义 Hook 实践"
+}

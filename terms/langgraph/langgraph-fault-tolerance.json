@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-fault-tolerance",
+  "term": "LangGraph Fault Tolerance",
+  "translation": "LangGraph容错",
+  "layer": "架构层",
+  "category": "langgraph",
+  "difficulty": "advanced",
+  "definition": "LangGraph应用的容错机制，通过检查点恢复、重试策略、超时处理和错误边界确保Agent在异常情况下能恢复或优雅降级。",
+  "实际_meaning": "在实际开发中用于处理LLM API超时、网络故障、工具执行失败等异常，确保Agent能重试或降级处理。",
+  "实际_meaning": "在实际开发中用于处理LLM API超时、网络故障、工具执行失败等异常，确保Agent能重试或降级处理。",
+  "when_used": "生产环境Agent部署、需要处理各种异常情况、需要确保Agent高可用时使用。",
+  "example": "from langgraph.graph import StateGraph\nfrom langgraph.checkpoint.postgres import PostgresSaver\n\ncheckpointer = PostgresSaver.from_conn_string(DB_URL)\ngraph = builder.compile(\n  checkpointer=checkpointer,\n  interrupt_before=['human_review'],  # 人工审核点\n  interrupt_after=['critical_action']\n)\n\n# 使用检查点恢复失败的执行\nconfig = {\"configurable\": {\"thread_id\": \"failed-run-123\"}}\n# 从上次检查点继续执行\nresult = graph.invoke(None, config=config)",
+  "best_practices": ["配置检查点支持执行恢复", "设置合理的重试策略", "使用interrupt进行人工审核"],
+  "common_mistakes": ["未配置检查点导致失败后需完全重试", "重试策略过于激进导致API限流", "未处理不可恢复的错误"],
+  "error_cases": [{"error": "Agent执行失败后无法恢复", "solution": "确保检查点已正确配置，使用thread_id恢复到上次成功的检查点"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["langgraph_checkpoint", "langgraph_error-handling"], "next_skills": ["langgraph_retry", "langgraph_timeout"], "related_skills": ["langgraph_retry", "langgraph_checkpoint"], "scenarios": ["高可用", "故障恢复", "降级处理"]},
+  "related_terms": ["checkpoint", "retry", "timeout", "interrupt"],
+  "tags": ["容错", "高可用", "恢复", "生产"],
+  "source": "LangGraph官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_expression-index",
+  "term": "Expression Index",
+  "translation": "表达式索引",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "基于表达式或函数计算结果创建的索引，而非直接基于列值，使得涉及函数调用的查询也能利用索引。",
+  "actual_meaning": "表达式索引在实际开发中用于优化包含函数调用的WHERE条件，如大小写不敏感搜索、日期提取、字符串截取等。",
+  "when_used": "当查询WHERE条件中包含函数调用且希望利用索引加速时创建表达式索引。",
+  "example": "-- 大小写不敏感搜索\nCREATE INDEX idx_lower_email ON users(LOWER(email));\n\nSELECT * FROM users WHERE LOWER(email) = 'test@example.com';\n\n-- 日期部分提取\nCREATE INDEX idx_year ON orders(EXTRACT(YEAR FROM created_at));\n\nSELECT * FROM orders WHERE EXTRACT(YEAR FROM created_at) = 2024;\n\n-- JSON字段提取\nCREATE INDEX idx_json_name ON data((payload->>'name'));\n\nSELECT * FROM data WHERE payload->>'name' = '张三';\n\n-- 计算列索引\nCREATE INDEX idx_fullname ON users((first_name || ' ' || last_name));",
+  "best_practices": ["确保索引表达式与查询表达式完全一致", "使用IMMUTABLE函数确保索引稳定性", "考虑函数索引的维护成本", "在JSON字段上使用表达式索引"],
+  "common_mistakes": ["索引表达式与查询表达式不匹配", "使用非IMMUTABLE函数导致索引不可靠", "过度使用表达式索引增加写入开销"],
+  "error_cases": [{"error": "表达式索引未被使用", "solution": "检查查询中的表达式是否与索引定义完全一致"}, {"error": "索引值与实际值不一致", "solution": "确保函数是IMMUTABLE的，重建索引"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_index"], "next_skills": ["database_functional-index"], "related_skills": ["database_partial-index-adv"], "scenarios": ["大小写搜索", "JSON字段查询", "日期计算查询"]},
+  "related_terms": ["index", "functional-index", "covering-index"],
+  "tags": ["index", "expression", "functional", "postgresql"],
+  "source": "PostgreSQL表达式索引文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "linux_fail2ban",
+  "term": "Fail2ban",
+  "translation": "Fail2ban",
+  "layer": "框架层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "Fail2ban 是入侵防护工具，监控日志文件中的失败登录尝试，自动更新防火墙规则封禁恶意 IP 地址。",
+  "actual_meaning": "Fail2ban 是保护服务器免受暴力破解攻击的标准工具，支持 SSH、Web 服务、邮件等多种服务。",
+  "when_used": "需要保护服务器免受暴力破解和恶意扫描时使用。",
+  "example": "# /etc/fail2ban/jail.local\n[DEFAULT]\nbantime = 3600\nfindtime = 600\nmaxretry = 5\n\n[sshd]\nenabled = true\nport = ssh\nfilter = sshd\nlogpath = /var/log/auth.log\nmaxretry = 3\nbantime = 86400\n\n[nginx-http-auth]\nenabled = true\nport = http,https\nfilter = nginx-http-auth\nlogpath = /var/log/nginx/error.log\n\n# 常用命令\nsudo fail2ban-client status\nsudo fail2ban-client status sshd\nsudo fail2ban-client set sshd unbanip 192.168.1.100\nsudo fail2ban-client set sshd banip 192.168.1.200",
+  "best_practices": ["为关键服务配置独立的 jail", "使用自定义 filter 匹配特定日志模式", "配置邮件通知告警", "定期检查封禁列表"],
+  "common_mistakes": ["日志路径配置错误导致无法检测", "maxretry 设置过低导致误封", "未配置 ignoreip 导致自己被封"],
+  "error_cases": [{"error": "fail2ban not starting", "solution": "检查配置文件语法和日志路径"}, {"error": "IP not being banned", "solution": "检查 filter 正则表达式和日志格式匹配"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["linux-security"], "next_skills": ["audit-log"], "related_skills": ["iptables"], "scenarios": ["暴力破解防护", "IP 封禁", "安全监控"]},
+  "related_terms": ["audit-log", "pam-module"],
+  "tags": ["security", "intrusion-prevention", "firewall", "automation"],
+  "source": "Fail2ban Documentation"
+}

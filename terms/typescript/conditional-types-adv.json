@@ -1,0 +1,19 @@
+{
+  "id": "typescript_conditional_types_adv",
+  "term": "Conditional Types (Advanced)",
+  "translation": "条件类型（进阶）",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "expert",
+  "definition": "TypeScript 条件类型的高级用法，包括分配条件类型、嵌套条件类型、递归条件类型和与 infer 结合的类型推导。",
+  "actual_meaning": "条件类型的基本形式 T extends U ? X : Y 在进阶中结合：1) 分配律（Distributive）对联合类型逐个应用；2) 嵌套条件类型模拟 switch/case；3) 递归条件类型处理深层嵌套结构；4) infer 在 extends 子句中提取类型。这些组合构成了 TypeScript 类型体操的核心。",
+  "when_used": "1. 实现复杂的类型转换和映射\n2. 类型安全的深层属性访问\n3. 条件类型分配过滤联合类型\n4. 递归处理嵌套数据结构",
+  "example": "```typescript\n// 分配条件类型过滤\ntype NonNullable<T> = T extends null | undefined ? never : T;\ntype Clean = NonNullable<string | null | number | undefined>;\n// string | number\n\n// 嵌套条件类型\ntype TypeName<T> =\n  T extends string ? 'string' :\n  T extends number ? 'number' :\n  T extends boolean ? 'boolean' :\n  T extends Function ? 'function' :\n  'object';\n\n// 条件类型 + infer 提取函数参数\ntype Parameters<T extends (...args: any) => any> =\n  T extends (...args: infer P) => any ? P : never;\n\n// 条件类型 + infer 提取 Promise 解包类型\ntype UnwrapPromise<T> =\n  T extends Promise<infer U> ? UnwrapPromise<U> : T;\n\ntype Deep = Promise<Promise<string>>;\ntype Flat = UnwrapPromise<Deep>; // string\n\n// 条件类型 + 映射类型过滤可选属性\ntype RequiredKeys<T> = {\n  [K in keyof T]-?: undefined extends T[K] ? never : K\n}[keyof T];\n\ntype Opt = { a: string; b?: number; c: boolean };\ntype Req = RequiredKeys<Opt>; // 'a' | 'c'\n```",
+  "best_practices": ["用分配条件类型替代手动过滤联合类型", "递归条件类型设置深度限制防止无限递归", "结合 infer 实现类型解构和提取", "将复杂条件类型拆分为多个辅助类型提高可读性"],
+  "common_mistakes": ["不理解分配条件类型的行为（联合类型逐个应用）", "递归条件类型缺少终止条件", "嵌套过深影响编译性能", "在 extends 子句中使用方括号包裹防止分配"],
+  "error_cases": [{"error": "Type instantiation is excessively deep", "solution": "为递归条件类型添加深度限制或使用尾递归优化"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["conditional-types", "infer"], "next_skills": ["recursive-conditional", "distributive-conditional"], "related_skills": ["mapped-types", "template-literal-types-adv"], "scenarios": ["类型过滤", "类型提取", "深层类型操作"]},
+  "related_terms": ["conditional-types", "infer", "mapped-types"],
+  "tags": ["typescript", "类型体操", "高级", "条件类型"],
+  "source": "开发者知识图谱"
+}

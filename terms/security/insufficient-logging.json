@@ -1,0 +1,19 @@
+{
+  "id": "security_insufficient_logging",
+  "term": "Insufficient Logging & Monitoring",
+  "translation": "日志记录与监控不足",
+  "layer": "最佳实践层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "日志记录与监控不足是指应用未记录安全相关事件、缺乏实时监控和告警机制，导致安全事件无法及时发现和响应，平均检测时间长达数月。",
+  "actual_meaning": "OWASP Top 10将此列为关键风险。有效的安全日志应记录认证事件、权限变更、输入验证失败、异常错误等，并配合SIEM系统实现实时告警。",
+  "when_used": "安全审计、事件响应、合规要求、系统监控、威胁检测。",
+  "example": "# 安全日志记录最佳实践\nimport logging\nimport json\nfrom datetime import datetime\n\nsecurity_logger = logging.getLogger('security')\n\ndef log_security_event(event_type, user, details, ip):\n    security_logger.warning(json.dumps({\n        'timestamp': datetime.utcnow().isoformat(),\n        'event_type': event_type,\n        'user_id': user.id if user else None,\n        'ip_address': ip,\n        'details': details\n    }))\n\n# 记录关键事件\ndef on_login_failed(username, ip, reason):\n    log_security_event('LOGIN_FAILED', None, {\n        'username': username, 'reason': reason\n    }, ip)\n\ndef on_permission_denied(user, resource, ip):\n    log_security_event('PERMISSION_DENIED', user, {\n        'resource': resource\n    }, ip)",
+  "best_practices": ["记录所有认证和授权事件", "日志包含时间戳、用户ID、IP、操作", "实现异常行为告警", "日志存储在独立的安全位置", "设置日志保留策略"],
+  "common_mistakes": ["仅在本地记录日志", "日志中记录敏感数据", "缺乏实时告警机制", "日志保留时间过短", "未监控登录失败频率"],
+  "error_cases": [{"error": "安全事件发生数月后才被发现", "solution": "部署SIEM系统，配置实时告警规则"}, {"error": "日志被攻击者删除无法追溯", "solution": "使用集中式日志系统，配置日志防篡改机制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["security-misconfiguration"], "next_skills": ["rate-limiting-security"], "related_skills": ["broken-authentication", "sensitive-data-exposure"], "scenarios": ["安全运营", "事件响应", "合规审计"]},
+  "related_terms": ["siem", "audit-log", "monitoring", "incident-response"],
+  "tags": ["安全", "日志", "监控", "OWASP"],
+  "source": "OWASP Top 10"
+}

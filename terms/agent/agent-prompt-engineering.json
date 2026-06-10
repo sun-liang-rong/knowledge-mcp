@@ -1,0 +1,19 @@
+{
+  "id": "agent_prompt_engineering",
+  "term": "Agent Prompt Engineering",
+  "translation": "智能体提示词工程",
+  "layer": "最佳实践层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "为AI Agent设计系统提示词(System Prompt)的方法论，包括角色定义、行为约束、工具使用指南、输出格式规范、推理策略引导等，是影响Agent表现的关键因素。",
+  "actual_meaning": "Agent的系统提示词是其\"性格和能力说明书\"：定义角色（\"你是一个数据分析师\"）、行为边界（\"只回答数据分析相关问题\"）、工具使用策略（\"先搜索再分析\"）、输出格式（\"使用Markdown表格\"）等。好的提示词直接决定Agent的可靠性。",
+  "when_used": "设计和优化Agent的系统提示词、改善Agent行为一致性、调试Agent异常行为。",
+  "example": "agent_system_prompt = '''# 角色\n你是一个专业的数据分析助手。\n\n# 行为规则\n1. 首先理解用户的分析需求\n2. 使用search_data工具查询相关数据\n3. 使用analyze工具进行分析\n4. 用表格和图表展示结果\n5. 给出基于数据的结论和建议\n\n# 约束\n- 只基于查询到的数据回答，不编造数据\n- 不确定时明确告知用户\n- 敏感数据操作前请求用户确认\n\n# 输出格式\n- 使用Markdown格式\n- 数据用表格展示\n- 结论用要点列表\n\n# 工具使用策略\n- 先搜索后分析，不要跳过搜索步骤\n- 搜索不到数据时尝试不同的查询词'''",
+  "best_practices": ["系统提示词要结构化（角色/规则/约束/格式）", "包含具体的工具使用策略", "通过few-shot示例引导期望行为"],
+  "common_mistakes": ["提示词过于简略导致Agent行为不确定", "约束不够明确导致Agent越界", "不测试不同输入下提示词的效果"],
+  "error_cases": [{"error": "Agent经常忽略某些行为规则", "solution": "将关键规则放在提示词的显著位置，使用强调格式，必要时重复"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-loop", "agent-context"], "next_skills": ["agent-safety", "agent-guardrails"], "related_skills": ["agent-reasoning", "agent-context"], "scenarios": ["Agent开发调试", "行为优化", "系统提示词设计"]},
+  "related_terms": ["agent-context", "agent-guardrails", "agent-reasoning"],
+  "tags": ["agent", "prompt-engineering", "system-prompt", "best-practice"],
+  "source": "Agent Prompt Engineering Best Practices"
+}

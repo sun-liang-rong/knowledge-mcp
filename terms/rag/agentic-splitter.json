@@ -1,0 +1,19 @@
+{
+  "id": "rag_agentic-splitter",
+  "term": "Agentic Splitter",
+  "translation": "智能体分割器",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "expert",
+  "definition": "使用LLM作为决策者的智能文本分割策略，根据内容语义和下游任务需求动态决定分割点和块大小。",
+  "actual_meaning": "Agentic Splitter在实际开发中利用LLM理解文档结构和语义，生成最优的分割方案，效果最好但成本最高。",
+  "when_used": "当文档结构复杂、对分割质量要求极高或需要根据特定任务优化分割时使用。",
+  "example": "// Agentic Splitter\nasync function agenticSplit(document, task) {\n  // LLM分析文档结构\n  const analysis = await llm.generate(`\n    分析以下文档的结构，识别最佳分割点:\n    \n    文档:\n    ${document.substring(0, 3000)}...\n    \n    任务: ${task}\n    \n    输出JSON格式的分割方案:\n    {\n      \"sections\": [\n        {\n          \"title\": \"...\",\n          \"start\": 0,\n          \"end\": 500,\n          \"importance\": \"high|medium|low\",\n          \"topic\": \"...\"\n        }\n      ]\n    }\n  `);\n  \n  const plan = JSON.parse(analysis);\n  \n  // 按方案分割\n  return plan.sections.map(section => ({\n    content: document.slice(section.start, section.end),\n    metadata: {\n      title: section.title,\n      topic: section.topic,\n      importance: section.importance\n    }\n  }));\n}",
+  "best_practices": ["仅在高价值文档上使用", "缓存分割方案避免重复计算", "结合人工验证", "监控成本效益比"],
+  "common_mistakes": ["在所有文档上使用导致成本过高", "LLM分析结果不稳定", "不验证分割质量"],
+  "error_cases": [{"error": "LLM生成的分割方案不合理", "solution": "添加示例和约束引导LLM"}, {"error": "成本过高", "solution": "仅对高价值文档使用，其他使用规则分割"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["rag_semantic-splitter"], "next_skills": [], "related_skills": ["rag_chunk-metadata"], "scenarios": ["高价值文档", "复杂结构文档", "任务特定优化"]},
+  "related_terms": ["semantic-splitter", "text-splitter", "prompt-engineering"],
+  "tags": ["splitting", "agentic", "llm-powered"],
+  "source": "Agentic RAG研究"
+}

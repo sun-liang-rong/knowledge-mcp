@@ -1,0 +1,19 @@
+{
+  "id": "agent_in_context_learning",
+  "term": "Agent In-Context Learning",
+  "translation": "Agent上下文学习",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "Agent通过在提示中提供上下文信息来学习和适应任务的能力，无需修改模型参数",
+  "actual_meaning": "在实际开发中，通过动态组装相关上下文（示例、知识、历史），使Agent在推理时临时获得新能力或知识",
+  "when_used": "当需要Agent快速适应新任务风格或临时获取领域知识时",
+  "example": "```python\ndef in_context_learning(task, context_store):\n    # 检索相关上下文\n    relevant_context = context_store.retrieve(task, top_k=10)\n    \n    # 组装上下文窗口\n    context_window = {\n        'examples': select_diverse_examples(relevant_context, k=3),\n        'knowledge': select_relevant_knowledge(relevant_context),\n        'history': get_recent_history(task.session_id)\n    }\n    \n    # 构建带上下文的提示\n    prompt = build_contextualized_prompt(task, context_window)\n    \n    return llm.generate(prompt)\n```",
+  "best_practices": ["动态选择最相关上下文", "控制上下文窗口大小", "保持上下文多样性", "定期更新上下文库"],
+  "common_mistakes": ["上下文过多淹没关键信息", "上下文过旧不再相关", "上下文选择策略不优化"],
+  "error_cases": [{"error": "无关上下文干扰模型输出", "solution": "使用相关性评分过滤上下文，设置最低相关性阈值"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["in-context-learning"], "next_skills": ["agent-few-shot-adv"], "related_skills": ["agent-memory-retrieval", "agent-active-learning"], "scenarios": ["动态任务适应", "知识注入", "个性化"]},
+  "related_terms": ["in-context-learning", "few-shot", "agent-memory-retrieval"],
+  "tags": ["learning", "in-context", "adaptation", "dynamic"],
+  "source": "In-Context Learning Research"
+}

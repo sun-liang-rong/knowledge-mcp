@@ -1,0 +1,19 @@
+{
+  "id": "typescript_types",
+  "term": "@types",
+  "translation": "@types 类型包",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "@types 是 DefinitelyTyped 仓库发布的类型定义包的 npm 作用域，为没有内置类型的 JavaScript 库提供 TypeScript 类型。",
+  "实际含义": "安装 @types/xxx 包后，TypeScript 自动从 node_modules/@types 加载类型定义。如 @types/react、@types/node、@types/lodash 等。",
+  "when_used": "使用无类型的 JS 库、需要类型提示和检查、安装第三方库类型时。",
+  "example": "# 安装类型包\nnpm install --save-dev @types/react @types/node\nnpm install --save-dev @types/lodash\n\n# tsconfig.json 配置自动加载\n{\n  \"compilerOptions\": {\n    \"types\": [\"node\", \"jest\"],  // 只加载指定类型\n    \"typeRoots\": [\"./custom-types\", \"./node_modules/@types\"]\n  }\n}",
+  "best_practices": ["类型包放在 devDependencies", "使用 types 选项限制自动加载", "检查库是否自带类型"],
+  "common_mistakes": ["将 @types 放在 dependencies", "不理解 typeRoots 和 types 的区别", "安装了自带类型的库的 @types 包"],
+  "error_cases": [{"error": "Cannot find name 'describe'", "solution": "安装 @types/jest 或在 tsconfig types 中添加 \"jest\""}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["DefinitelyTyped", "ambient-modules"], "related_skills": ["type-acquisition"], "scenarios": ["第三方库类型", "开发环境配置"]},
+  "related_terms": ["DefinitelyTyped", "ambient-modules"],
+  "tags": ["types", "npm", "types"],
+  "source": "https://www.typescriptlang.org/docs/handbook/declaration-files/consumption.html"
+}

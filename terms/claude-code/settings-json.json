@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_settings-json",
+  "term": "settings.json",
+  "translation": "设置配置文件",
+  "layer": "术语层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "Claude Code 的配置文件，定义权限、模型参数、工具设置等。",
+  "actual_meaning": "通过 JSON 文件自定义 Claude Code 的行为，支持全局和项目级别配置。",
+  "when_used": "需要自定义 Claude Code 行为、配置权限、设置环境变量时。",
+  "example": "```json\n// .claude/settings.json\n{\n  \"permissions\": {\n    \"allow\": [\"Read\", \"Write\"],\n    \"deny\": []\n  },\n  \"env\": {\n    \"NODE_ENV\": \"development\"\n  },\n  \"model\": \"claude-sonnet-4-20250514\"\n}\n```",
+  "best_practices": ["项目配置提交到版本控制", "敏感信息使用环境变量", "区分全局和项目级配置"],
+  "common_mistakes": ["在 settings.json 中硬编码 API 密钥", "全局配置覆盖项目需求"],
+  "error_cases": [{"error": "JSON 格式错误导致配置无效", "solution": "使用 JSON 验证工具检查格式"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["claude-code_permission-system"], "next_skills": ["claude-code_hooks", "claude-code_custom-commands"], "related_skills": ["claude-code_permission-system", "claude-code_claude-md"], "scenarios": ["项目配置", "团队标准化"]},
+  "related_terms": ["claude-code_permission-system", "claude-code_hooks"],
+  "tags": ["config", "settings", "json"],
+  "source": "Claude Code 官方文档"
+}

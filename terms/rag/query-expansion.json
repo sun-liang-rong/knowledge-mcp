@@ -1,0 +1,19 @@
+{
+  "id": "rag_query_expansion",
+  "term": "Query Expansion",
+  "translation": "查询扩展",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "通过生成原始查询的多个变体或同义表述来扩大检索覆盖面，提高召回率的技术。通常利用LLM生成多个语义等价但表述不同的查询。",
+  "actual_meaning": "将一个用户查询扩展为多个不同角度的表述，分别进行检索后合并去重。例如将\"如何优化数据库性能\"扩展为\"数据库调优方法\"、\"SQL查询优化技巧\"、\"数据库索引最佳实践\"等。",
+  "when_used": "单一查询召回率不足、需要覆盖多种表述方式、知识库文档用词多样化的场景。",
+  "example": "from langchain.retrievers import MultiQueryRetriever\n\nmulti_query_retriever = MultiQueryRetriever.from_llm(\n    retriever=vectorstore.as_retriever(),\n    llm=llm\n)\n# 自动生成多个查询变体并合并检索结果\ndocs = multi_query_retriever.invoke(user_query)",
+  "best_practices": ["控制扩展查询数量(3-5个)平衡效果和性能", "对扩展查询结果进行去重和融合", "使用不同策略扩展(同义词、角度变换、抽象层级)"],
+  "common_mistakes": ["扩展查询过多导致检索噪声增加", "不验证扩展查询的质量就直接使用", "忽略去重导致同一文档被重复检索"],
+  "error_cases": [{"error": "扩展查询偏离原始意图导致检索结果不相关", "solution": "对扩展查询与原始查询做语义相似度校验，过滤偏离过大的变体"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["naive-rag", "query-rewriting"], "next_skills": ["multi-vector-retrieval", "hybrid-search"], "related_skills": ["multi-query", "hypothetical-document-embedding"], "scenarios": ["提高知识库搜索召回率", "多语言检索优化", "领域术语覆盖"]},
+  "related_terms": ["query-rewriting", "multi-query", "multi-vector-retrieval"],
+  "tags": ["rag", "retrieval", "query-optimization"],
+  "source": "Baek et al., 2023 - Knowledge-Augmented Language Model Prompting for Zero-Shot Knowledge Graph Question Answering"
+}

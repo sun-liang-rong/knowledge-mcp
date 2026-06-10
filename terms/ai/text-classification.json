@@ -1,0 +1,25 @@
+{
+  "id": "ai_text_classification",
+  "term": "Text Classification",
+  "translation": "文本分类",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "将文本文档分配到预定义类别的NLP任务",
+  "actual_meaning": "NLP最基础的任务之一，是信息检索、内容过滤、意图识别的基础",
+  "when_used": "垃圾邮件过滤、新闻分类、意图识别、主题标注",
+  "example": "```python\nfrom transformers import AutoTokenizer, AutoModelForSequenceClassification, Trainer, TrainingArguments\nimport torch\nfrom torch.utils.data import Dataset\n\nclass TextClassificationDataset(Dataset):\n    def __init__(self, texts, labels, tokenizer, max_length=256):\n        self.encodings = tokenizer(texts, truncation=True, padding=True, max_length=max_length)\n        self.labels = labels\n    \n    def __getitem__(self, idx):\n        item = {key: torch.tensor(val[idx]) for key, val in self.encodings.items()}\n        item['labels'] = torch.tensor(self.labels[idx])\n        return item\n    \n    def __len__(self):\n        return len(self.labels)\n\n# 加载模型和分词器\nmodel_name = 'bert-base-chinese'\ntokenizer = AutoTokenizer.from_pretrained(model_name)\nmodel = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=4)\n\n# 准备数据\ntexts = ['科技新闻', '体育赛事', '财经报道', '娱乐八卦']\nlabels = [0, 1, 2, 3]\ndataset = TextClassificationDataset(texts, labels, tokenizer)\n\n# 训练\ntraining_args = TrainingArguments(\n    output_dir='./results',\n    num_train_epochs=3,\n    per_device_train_batch_size=16,\n    learning_rate=2e-5,\n    weight_decay=0.01,\n)\n\ntrainer = Trainer(\n    model=model,\n    args=training_args,\n    train_dataset=dataset,\n)\ntrainer.train()\n\n# 推理\ninputs = tokenizer('今天的股市行情如何？', return_tensors='pt')\noutputs = model(**inputs)\nprediction = torch.argmax(outputs.logits, dim=1)\n```",
+  "best_practices": ["使用预训练模型微调", "处理文本长度限制", "使用数据增强"],
+  "common_mistakes": ["类别标签映射错误", "忽略文本预处理", "没有处理类别不平衡"],
+  "error_cases": [{"error": "分类效果差", "solution": "增加数据量，使用更好的预训练模型，优化超参数"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["NLP基础", "分类基础", "PyTorch基础"],
+    "next_skills": ["多标签分类", "层级分类", "少样本分类"],
+    "related_skills": ["情感分析", "意图识别", "文本预处理"],
+    "scenarios": ["新闻分类", "垃圾过滤", "内容审核"]
+  },
+  "related_terms": ["ai_nlp", "ai_sentiment_analysis", "ai_bert"],
+  "tags": ["NLP", "文本分类", "基础任务", "分类"],
+  "source": "NLP基础教程"
+}

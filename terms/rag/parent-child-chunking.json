@@ -1,0 +1,19 @@
+{
+  "id": "rag_parent_child_chunking",
+  "term": "Parent-Child Chunking",
+  "translation": "父子分块策略",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "一种文档分块策略：创建小粒度的子块用于精确检索，同时保留其所属的大粒度父块。检索时匹配子块，返回时提供父块的完整上下文。",
+  "actual_meaning": "解决分块粒度的矛盾——小块检索精度高但上下文不足，大块上下文丰富但检索精度低。通过小块检索定位相关内容，返回父块获取完整语境。",
+  "when_used": "需要精确检索同时保证上下文完整性的场景，如长文档问答、法律条文检索、技术手册查询。",
+  "example": "from langchain.text_splitter import RecursiveCharacterTextSplitter\n\n# 创建子块splitter\nchild_splitter = RecursiveCharacterTextSplitter(chunk_size=200)\n# 创建父块splitter\nparent_splitter = RecursiveCharacterTextSplitter(chunk_size=1000)\n\nfrom langchain.retrievers import ParentDocumentRetriever\nretriever = ParentDocumentRetriever(\n    vectorstore=vectorstore,\n    docstore=store,\n    child_splitter=child_splitter,\n    parent_splitter=parent_splitter\n)",
+  "best_practices": ["子块大小应匹配embedding模型的最佳输入长度", "父块大小应包含足够的上下文信息", "在子块中保留父块引用以便快速定位"],
+  "common_mistakes": ["父子块大小差距过小导致优化效果不明显", "父块过大导致LLM上下文窗口被大量占用", "未维护父子映射关系导致无法返回父块"],
+  "error_cases": [{"error": "子块检索匹配但父块包含过多无关信息", "solution": "引入中间层chunk粒度，或对父块做进一步的上下文裁剪"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["chunking", "naive-rag"], "next_skills": ["semantic-chunking", "multi-vector-retrieval"], "related_skills": ["recursive-splitting", "metadata-filtering"], "scenarios": ["长文档精确问答", "法律合同检索", "技术手册查询"]},
+  "related_terms": ["chunking", "recursive-splitting", "semantic-chunking"],
+  "tags": ["rag", "chunking", "retrieval-optimization"],
+  "source": "LangChain ParentDocumentRetriever"
+}

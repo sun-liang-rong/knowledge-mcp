@@ -1,0 +1,19 @@
+{
+  "id": "github_github-token-permissions",
+  "term": "GITHUB_TOKEN permissions",
+  "translation": "GitHub Token权限控制",
+  "layer": "术语层",
+  "category": "github",
+  "difficulty": "advanced",
+  "definition": "在工作流文件中显式声明GITHUB_TOKEN的权限范围，遵循最小权限原则，限制工作流对仓库和组织资源的访问。",
+  "actual_meaning": "permissions关键字控制GITHUB_TOKEN可以执行的操作（read/write/none）。默认token有广泛的写权限，通过显式声明可以收紧到最小必需权限，提高安全性。",
+  "when_used": "1. 安全加固工作流\n2. 限制PR工作流的权限\n3. 只读操作（lint、test）中禁用写权限\n4. 组织级别的权限策略\n5. 开源项目的安全配置",
+  "example": "```yaml\n# 全局权限设置\npermissions: read-all\n\n# 或精细控制\npermissions:\n  contents: read\n  issues: write\n  pull-requests: write\n  actions: read\n  checks: write\n  deployments: read\n  packages: read\n  security-events: write\n  id-token: write  # OIDC token\n\njobs:\n  # 只读作业\n  lint:\n    permissions:\n      contents: read\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm run lint\n\n  # 需要写权限的作业\n  create-release:\n    permissions:\n      contents: write\n      discussions: write\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Create Release\n        uses: softprops/action-gh-release@v1\n        with:\n          generate_release_notes: true\n\n  # PR评论权限\n  pr-comment:\n    permissions:\n      pull-requests: write\n    if: github.event_name == 'pull_request'\n    runs-on: ubuntu-latest\n    steps:\n      - name: Comment on PR\n        uses: actions/github-script@v7\n        with:\n          script: |\n            github.rest.issues.createComment({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              issue_number: context.issue.number,\n              body: 'Build completed!'\n            })\n```",
+  "best_practices": ["始终显式声明permissions而非依赖默认", "全局设read-all再按job收紧", "开源项目严格限制写权限"],
+  "common_mistakes": ["忘记声明导致使用过宽的默认权限", "job级别权限覆盖了需要的全局权限", "id-token权限未设置导致OIDC不可用"],
+  "error_cases": [{"error": "Resource not accessible by integration", "solution": "在permissions中添加所需资源的write权限"}, {"error": "Token does not have required scope", "solution": "检查organization settings中的token策略限制"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["github-context", "actions-workflow"], "next_skills": ["github-concurrency"], "related_skills": ["github-secrets"], "scenarios": ["安全加固", "开源项目"]},
+  "related_terms": ["github-concurrency", "github-secrets", "github-expression"],
+  "tags": ["github", "actions", "security", "permissions", "token"],
+  "source": "GitHub Actions文档 permissions"
+}

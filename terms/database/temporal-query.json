@@ -1,0 +1,19 @@
+{
+  "id": "database_temporal-query",
+  "term": "Temporal Query",
+  "translation": "时态查询",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "查询数据在特定时间点或时间段内的状态，基于时态数据库特性",
+  "actual_meaning": "SQL:2011标准引入的时态表特性，自动维护数据的生效时间范围，支持历史查询",
+  "when_used": "历史数据分析、合规审计、数据版本管理",
+  "example": "-- SQL:2011 Temporal Query\n-- 查询2023年1月1日的产品价格\nSELECT * FROM products\nFOR SYSTEM_TIME AS OF '2023-01-01'\nWHERE product_id = 100;\n\n-- 查询时间范围内的变更历史\nSELECT * FROM products\nFOR SYSTEM_TIME BETWEEN '2023-01-01' AND '2023-12-31';",
+  "best_practices": ["使用系统版本化时态表", "合理配置历史数据保留策略"],
+  "common_mistakes": ["历史表占用过多存储空间", "不理解valid time和transaction time的区别"],
+  "error_cases": [{"error": "历史数据膨胀导致查询缓慢", "solution": "配置历史表分区和数据归档策略"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["SQL标准", "MVCC"], "next_skills": ["bi-temporal"], "related_skills": ["flashback-query", "temporal-tables"], "scenarios": ["合规审计", "历史分析"]},
+  "related_terms": ["bi-temporal", "flashback-query", "temporal-tables"],
+  "tags": ["时态", "历史", "SQL标准"],
+  "source": "数据库功能"
+}

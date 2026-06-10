@@ -1,0 +1,51 @@
+{
+  "id": "frontend_server_components",
+  "term": "Server Components",
+  "translation": "服务端组件",
+  "category": "frontend",
+  "sub_category": "React高级",
+  "difficulty": "advanced",
+  "definition": "在服务端执行的React组件，可以访问后端资源，减少客户端JavaScript。",
+  "实际含义": "React Server Components（RSC）是React的革命性特性。它允许组件在服务端执行，直接访问数据库、文件系统等后端资源。RSC减少了客户端JavaScript大小，提高了首屏加载速度，同时保持了组件化开发模式。Next.js App Router默认使用Server Components。",
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["react", "nextjs", "ssr"],
+    "next_skills": ["streaming", "suspense"],
+    "related_skills": ["react", "nextjs", "ssr", "streaming"],
+    "scenarios": ["数据密集型应用", "SEO优化", "性能优化"]
+  },
+  "when_used": [
+    "需要直接访问数据库时",
+    "需要减少客户端JavaScript时",
+    "需要优化首屏加载时",
+    "构建数据密集型应用时"
+  ],
+  "example": "```tsx\n// 1. 服务端组件（默认）\n// app/users/page.tsx\nimport { db } from '@/lib/db';\n\n// 这是服务端组件，可以直接访问数据库\nexport default async function UsersPage() {\n  // 直接查询数据库\n  const users = await db.user.findMany({\n    include: { posts: true }\n  });\n  \n  return (\n    <div>\n      <h1>Users</h1>\n      <ul>\n        {users.map(user => (\n          <li key={user.id}>\n            {user.name} - {user.posts.length} posts\n          </li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n\n// 2. 客户端组件\n// components/Counter.tsx\n'use client';\n\nimport { useState } from 'react';\n\nexport function Counter() {\n  const [count, setCount] = useState(0);\n  \n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button onClick={() => setCount(count + 1)}>\n        Increment\n      </button>\n    </div>\n  );\n}\n\n// 3. 服务端组件包含客户端组件\n// app/page.tsx\nimport { Counter } from '@/components/Counter';\nimport { db } from '@/lib/db';\n\nexport default async function Page() {\n  // 服务端获取数据\n  const stats = await db.stats.findFirst();\n  \n  return (\n    <div>\n      <h1>Dashboard</h1>\n      <p>Total users: {stats.userCount}</p>\n      {/* 客户端交互组件 */}\n      <Counter />\n    </div>\n  );\n}\n\n// 4. 服务端组件传递数据给客户端组件\n// components/UserList.tsx\n'use client';\n\nimport { User } from '@/types';\n\ninterface UserListProps {\n  users: User[];\n  onSelect: (user: User) => void;\n}\n\nexport function UserList({ users, onSelect }: UserListProps) {\n  return (\n    <ul>\n      {users.map(user => (\n        <li key={user.id} onClick={() => onSelect(user)}>\n          {user.name}\n        </li>\n      ))}\n    </ul>\n  );\n}\n\n// app/users/page.tsx\nimport { UserList } from '@/components/UserList';\nimport { db } from '@/lib/db';\n\nexport default async function UsersPage() {\n  const users = await db.user.findMany();\n  \n  // 将服务端数据传递给客户端组件\n  return <UserList users={users} onSelect={handleSelect} />;\n}\n\n// 5. 服务端动作（Server Actions）\n// app/actions.ts\n'use server';\n\nimport { db } from '@/lib/db';\nimport { revalidatePath } from 'next/cache';\n\nexport async function createUser(formData: FormData) {\n  const name = formData.get('name') as string;\n  const email = formData.get('email') as string;\n  \n  await db.user.create({\n    data: { name, email }\n  });\n  \n  revalidatePath('/users');\n}\n\n// app/users/new/page.tsx\nimport { createUser } from '@/app/actions';\n\nexport default function NewUserPage() {\n  return (\n    <form action={createUser}>\n      <input name=\"name\" placeholder=\"Name\" />\n      <input name=\"email\" placeholder=\"Email\" />\n      <button type=\"submit\">Create User</button>\n    </form>\n  );\n}\n\n// 6. 流式渲染\n// app/users/page.tsx\nimport { Suspense } from 'react';\nimport { UserList } from '@/components/UserList';\n\nasync function UserListWrapper() {\n  // 模拟慢查询\n  await new Promise(resolve => setTimeout(resolve, 2000));\n  const users = await db.user.findMany();\n  return <UserList users={users} />;\n}\n\nexport default function UsersPage() {\n  return (\n    <div>\n      <h1>Users</h1>\n      <Suspense fallback={<div>Loading users...</div>}>\n        <UserListWrapper />\n      </Suspense>\n    </div>\n  );\n}\n```",
+  "common_misunderstanding": [
+    "所有组件都是服务端的：客户端组件需要'use client'",
+    "服务端组件不能有交互：可以通过客户端组件实现交互",
+    "服务端组件总是更快：取决于具体场景"
+  ],
+  "error_cases": [
+    {
+      "error": "在服务端组件中使用useState",
+      "description": "服务端组件不能使用React Hooks",
+      "solution": "将组件标记为客户端组件，或重构为服务端+客户端组合"
+    },
+    {
+      "error": "在客户端组件中直接访问数据库",
+      "description": "客户端组件不能访问服务端资源",
+      "solution": "通过Server Actions或API路由访问"
+    },
+    {
+      "error": "hydration错误",
+      "description": "服务端和客户端渲染不一致",
+      "solution": "确保服务端和客户端渲染结果一致"
+    }
+  ],
+  "related_terms": ["react", "nextjs", "ssr", "streaming", "suspense", "server_actions"],
+  "tags": ["前端", "React", "Next.js", "服务端组件"],
+  "source": "React官方文档, Next.js文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

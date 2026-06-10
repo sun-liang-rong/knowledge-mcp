@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_pod_security_standards",
+  "term": "Pod Security Standards",
+  "translation": "Pod 安全标准",
+  "layer": "架构层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Pod Security Standards 定义了三个安全级别（Privileged、Baseline、Restricted），用于限制 Pod 的安全敏感配置。",
+  "actual_meaning": "替代了已废弃的 PodSecurityPolicy，通过命名空间标签控制 Pod 的安全约束，是 Kubernetes 原生的安全策略框架。",
+  "when_used": "集群安全加固、多租户环境的安全隔离、合规性要求。",
+  "example": "apiVersion: v1\nkind: Namespace\nmetadata:\n  name: production\n  labels:\n    pod-security.kubernetes.io/enforce: restricted\n    pod-security.kubernetes.io/audit: restricted\n    pod-security.kubernetes.io/warn: restricted",
+  "best_practices": ["从 Baseline 开始逐步迁移到 Restricted", "使用 warn 和 audit 模式评估影响后再启用 enforce", "为不同环境设置不同安全级别"],
+  "common_mistakes": ["直接在所有命名空间启用 Restricted 导致服务无法启动", "未考虑系统组件的特殊需求", "忽略 audit 和 warn 模式的日志分析"],
+  "error_cases": [{"error": "pods xxx is forbidden: violates PodSecurity", "solution": "检查 Pod 配置是否违反安全标准，调整安全上下文或降低安全级别"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["rbac", "admission-webhook"], "next_skills": ["pod-security-admission-adv"], "related_skills": ["network-policy", "security-audit"], "scenarios": ["集群安全加固", "多租户隔离", "合规审计"]},
+  "related_terms": ["pod-security-admission-adv", "rbac", "admission-webhook"],
+  "tags": ["kubernetes", "security", "policy"],
+  "source": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+}

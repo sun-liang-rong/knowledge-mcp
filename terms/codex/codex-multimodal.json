@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-multimodal",
+  "term": "Codex Multimodal",
+  "translation": "Codex 多模态",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "Codex 模型处理多种输入类型的能力，包括文本、图像、代码等多种模态的联合理解。",
+  "actual_meaning": "多模态能力使 Codex 可以从截图生成代码、理解手绘草图转为 UI 代码、或根据错误截图诊断问题。",
+  "when_used": "需要从图像生成代码、理解 UI 设计稿、或根据截图调试问题时。",
+  "example": "```python\nfrom openai import OpenAI\nimport base64\n\nclient = OpenAI()\n\n# 图像转代码\ndef image_to_code(image_path: str) -> str:\n    with open(image_path, \"rb\") as f:\n        image_data = base64.b64encode(f.read()).decode()\n    \n    response = client.chat.completions.create(\n        model=\"gpt-4-vision-preview\",\n        messages=[\n            {\n                \"role\": \"user\",\n                \"content\": [\n                    {\"type\": \"text\", \"text\": \"Generate HTML/CSS code for this UI design\"},\n                    {\"type\": \"image_url\", \"image_url\": {\"url\": f\"data:image/png;base64,{image_data}\"}}\n                ]\n            }\n        ]\n    )\n    return response.choices[0].message.content\n```",
+  "best_practices": ["提供高质量清晰的图像输入", "在提示中明确期望的输出格式", "结合文本描述增强图像理解"],
+  "common_mistakes": ["图像质量过低导致识别不准确", "不指定输出格式导致结果不一致"],
+  "error_cases": [{"error": "Image too large", "solution": "压缩图像或降低分辨率"}, {"error": "Cannot understand image content", "solution": "添加文本描述辅助理解"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-api"], "next_skills": ["codex-agents"], "related_skills": ["codex-chat", "codex-completions"], "scenarios": ["UI 代码生成", "截图调试", "设计转代码"]},
+  "related_terms": ["codex-chat", "codex-completions"],
+  "tags": ["multimodal", "vision", "image-to-code"],
+  "source": "https://platform.openai.com/docs/guides/vision"
+}

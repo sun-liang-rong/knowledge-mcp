@@ -1,0 +1,19 @@
+{
+  "id": "rag_ensemble_retrieval",
+  "term": "Ensemble Retrieval",
+  "translation": "集成检索",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "组合多个不同检索器的输出，通过集成策略产生更高质量的检索结果",
+  "actual_meaning": "在实际开发中，部署多个不同算法或参数的检索器，通过投票、加权平均或学习型融合等方式综合结果",
+  "when_used": "当单一检索器性能不足，需要提高检索鲁棒性和准确性时",
+  "example": "```python\nclass EnsembleRetriever:\n    def __init__(self, retrievers, weights):\n        self.retrievers = retrievers\n        self.weights = weights\n    \n    def retrieve(self, query, top_k=10):\n        all_results = []\n        for retriever, weight in zip(self.retrievers, self.weights):\n            results = retriever.search(query)\n            for doc in results:\n                doc.score *= weight\n            all_results.extend(results)\n        \n        # 合并去重并重排序\n        merged = self.merge_and_deduplicate(all_results)\n        return merged[:top_k]\n    \n    def merge_and_deduplicate(self, results):\n        doc_scores = {}\n        for doc in results:\n            if doc.id in doc_scores:\n                doc_scores[doc.id].score += doc.score\n            else:\n                doc_scores[doc.id] = doc\n        return sorted(doc_scores.values(), key=lambda x: x.score, reverse=True)\n```",
+  "best_practices": ["选择互补性强的检索器", "通过验证集学习最优权重", "实现高效的合并去重", "监控每个检索器的贡献"],
+  "common_mistakes": ["检索器高度相关导致冗余", "权重设置不合理", "合并策略过于简单"],
+  "error_cases": [{"error": "某个检索器持续返回低质量结果", "solution": "实现自适应权重调整，降低低质量检索器的权重"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["hybrid-search-rag"], "next_skills": ["multi-index-retrieval"], "related_skills": ["reranking-model", "query-routing-rag"], "scenarios": ["高精度检索", "多源数据融合", "鲁棒性要求高的系统"]},
+  "related_terms": ["hybrid-search-rag", "reranking-model"],
+  "tags": ["retrieval", "ensemble", "fusion", "robustness"],
+  "source": "Information Retrieval + Ensemble Methods"
+}

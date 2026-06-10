@@ -1,0 +1,38 @@
+{
+  "id": "nestjs_rabbitmq",
+  "term": "RabbitMQ Integration",
+  "translation": "RabbitMQ 集成",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "RabbitMQ 是流行的消息代理。NestJS 通过 Transport.RMQ 提供 RabbitMQ 集成，支持队列、交换器、路由键等 AMQP 概念。",
+  "actual_meaning": "RabbitMQ 适用于可靠的消息传递场景。NestJS 通过 ClientProxy 的 RMQ 传输层发送消息，使用 @MessagePattern 消费消息。支持消息确认、持久化、死信队列等企业级特性。",
+  "when_used": "任务队列、异步处理、可靠消息传递、微服务通信、延迟消息。",
+  "example": "```typescript\nimport { Transport, ClientsModule } from '@nestjs/microservices';\n\n@Module({\n  imports: [\n    ClientsModule.register([{\n      name: 'RMQ_SERVICE',\n      transport: Transport.RMQ,\n      options: {\n        urls: ['amqp://localhost:5672'],\n        queue: 'main_queue',\n        queueOptions: {\n          durable: true,\n        },\n      },\n    }]),\n  ],\n})\nexport class AppModule {}\n\n// 发送消息\n@Injectable()\nexport class OrderService {\n  constructor(@Inject('RMQ_SERVICE') private client: ClientProxy) {}\n\n  async createOrder(dto: CreateOrderDto) {\n    const order = await this.ordersRepo.save(dto);\n    this.client.emit('order.processed', order);\n    return order;\n  }\n}\n\n// 消费消息\n@Controller()\nexport class OrderController {\n  @MessagePattern({ cmd: 'get_order' })\n  getOrder(@Payload() id: string) {\n    return this.ordersService.findById(id);\n  }\n}\n```",
+  "best_practices": [
+    "启用队列持久化（durable: true）防止消息丢失",
+    "使用消息确认机制确保消息被正确处理",
+    "配置死信队列处理消费失败的消息"
+  ],
+  "common_mistakes": [
+    "未设置队列持久化导致 RabbitMQ 重启后消息丢失",
+    "消息处理异常未 nack 导致消息被重复消费",
+    "连接 URL 格式错误导致连接失败"
+  ],
+  "error_cases": [
+    {
+      "error": "AMQPConnectionError",
+      "solution": "检查 RabbitMQ 服务是否启动，连接 URL 和凭证是否正确"
+    }
+  ],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["AMQP 概念", "NestJS 微服务", "消息队列"],
+    "next_skills": ["dead-letter-queue", "priority-queue", "delayed-message"],
+    "related_skills": ["microservice", "kafka", "event-emitter"],
+    "scenarios": ["任务队列", "可靠消息传递", "延迟处理"]
+  },
+  "related_terms": ["nestjs_microservice", "nestjs_kafka", "nestjs_transport"],
+  "tags": ["rabbitmq", "amqp", "messaging", "queue"],
+  "source": "https://docs.nestjs.com/microservices/rabbitmq"
+}

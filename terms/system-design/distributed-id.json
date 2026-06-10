@@ -1,0 +1,19 @@
+{
+  "id": "system-design_distributed-id",
+  "term": "Distributed ID Generation",
+  "translation": "分布式ID生成",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "在分布式环境下生成全局唯一且有序的标识符",
+  "actual_meaning": "常见方案包括UUID、雪花算法、数据库自增、Leaf等，需要在唯一性、有序性和性能间权衡",
+  "when_used": "订单号生成、数据库主键、消息ID",
+  "example": "// Twitter Snowflake ID\nclass Snowflake {\n  constructor(datacenterId, workerId) {\n    this.epoch = 1609459200000;\n    this.datacenterId = datacenterId;\n    this.workerId = workerId;\n    this.sequence = 0;\n    this.lastTimestamp = -1;\n  }\n  nextId() {\n    let ts = Date.now();\n    if (ts === this.lastTimestamp) {\n      this.sequence = (this.sequence + 1) & 0xFFF;\n    } else {\n      this.sequence = 0;\n    }\n    this.lastTimestamp = ts;\n    return BigInt(ts - this.epoch) << 22n |\n           BigInt(this.datacenterId) << 17n |\n           BigInt(this.workerId) << 12n |\n           BigInt(this.sequence);\n  }\n}",
+  "best_practices": ["根据业务需求选择方案", "考虑时钟回拨问题", "ID中嵌入业务信息"],
+  "common_mistakes": ["分布式ID暴露业务量", "不考虑时钟回拨导致ID重复"],
+  "error_cases": [{"error": "时钟回拨导致雪花算法生成重复ID", "solution": "检测时钟回拨并等待或抛异常"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["分布式基础"], "next_skills": ["snowflake-id", "uuid-sd"], "related_skills": ["consistent-hashing-sd"], "scenarios": ["电商订单", "数据库主键"]},
+  "related_terms": ["snowflake-id", "uuid-sd", "ulid-sd"],
+  "tags": ["分布式", "ID", "算法"],
+  "source": "系统设计"
+}

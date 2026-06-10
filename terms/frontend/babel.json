@@ -1,0 +1,32 @@
+{
+  "id": "frontend_babel",
+  "term": "Babel",
+  "translation": "Babel JavaScript 编译器",
+  "layer": "框架层",
+  "category": "frontend",
+  "sub_category": "前端开发",
+  "difficulty": "intermediate",
+  "definition": "一个 JavaScript 编译器（转译器），将新版 JavaScript 语法转换为向后兼容的版本，使开发者能使用最新语法而不必担心浏览器兼容性。",
+  "actual_meaning": "Babel 通过插件系统将 ES2015+ 的语法（箭头函数、解构、可选链等）转译为目标环境支持的语法。@babel/preset-env 根据 browserslist 配置自动确定需要哪些转换插件。虽然现代打包工具（Vite、esbuild）已内置大部分转译能力，Babel 在需要精细控制转换逻辑、支持 Stage 提案语法、或作为 Webpack Loader 使用时仍不可替代。",
+  "when_used": "1. 项目需要兼容旧版浏览器（如 IE11）时\n2. 需要使用尚未进入标准的 TC39 提案语法时\n3. Webpack 项目中通过 babel-loader 转译代码时\n4. 需要自定义语法转换（如国际化插件自动替换字符串）时",
+  "example": "```javascript\n// babel.config.js\nmodule.exports = {\n  presets: [\n    ['@babel/preset-env', {\n      targets: '> 0.5%, last 2 versions, not dead',\n      useBuiltIns: 'usage',\n      corejs: 3,\n    }],\n    ['@babel/preset-react', { runtime: 'automatic' }],\n    '@babel/preset-typescript',\n  ],\n  plugins: [\n    '@babel/plugin-proposal-decorators',\n  ],\n};\n```",
+  "common_misunderstanding": "1. 认为 Babel 在现代开发中已被完全替代，实际上在 Webpack 生态和需要精细控制的场景中仍广泛使用\n2. 认为 preset-env 会转换所有新语法，实际上它只转换目标环境不支持的语法，已支持的会保留",
+  "error_cases": [
+    {
+      "error": "SyntaxError: Unexpected token",
+      "description": "Babel 未配置对应的语法插件，无法识别新语法",
+      "solution": "安装对应的 @babel/plugin 或使用包含该语法的 preset"
+    },
+    {
+      "error": "polyfill 污染全局",
+      "description": "使用 core-js 2 的全量引入方式导致全局污染",
+      "solution": "使用 core-js 3 配合 useBuiltIns: 'usage' 按需注入，或使用 @babel/plugin-transform-runtime 避免全局污染"
+    }
+  ],
+  "related_terms": ["bundler", "webpack", "postcss"],
+  "tags": ["frontend", "前端", "工程化", "编译器", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

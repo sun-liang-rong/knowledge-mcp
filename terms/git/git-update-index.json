@@ -1,0 +1,19 @@
+{
+  "id": "git_git-update-index",
+  "term": "git update-index",
+  "translation": "Git暂存区索引更新",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "advanced",
+  "definition": "手动操作Git暂存区（index），将文件的blob对象注册到索引中。是git add命令的底层实现。",
+  "actual_meaning": "update-index直接操作.git/index文件，控制哪些文件的哪个版本被暂存。通过--add、--remove、--cacheinfo等参数可以精细控制暂存区内容，是理解git add内部机制的关键。",
+  "when_used": "1. 理解git add的底层实现\n2. 脚本中精确控制暂存区\n3. 将外部blob对象添加到索引\n4. 刷新文件的stat信息缓存\n5. 自动化Git操作中管理暂存区",
+  "example": "```bash\n# 将文件添加到暂存区（模拟git add）\ngit update-index --add file.txt\n\n# 从暂存区移除文件\ngit update-index --remove file.txt\n\n# 添加一个blob对象到索引\ngit update-index --add --cacheinfo 100644 abc1234 file.txt\n# 100644 = 普通文件权限\n\n# 刷新文件stat信息\ngit update-index --refresh\n\n# 假装文件未修改（assume-unchanged）\ngit update-index --assume-unchanged config.local.yml\n# 取消\ngit update-index --no-assume-unchanged config.local.yml\n\n# skip-worktree标记（工作树不更新）\ngit update-index --skip-worktree config.env\n\n# 查看索引信息\ngit ls-files --stage\n\n# 完整模拟git add流程\ngit hash-object -w file.txt\n# 输出哈希abc1234\ngit update-index --add --cacheinfo 100644 abc1234 file.txt\n```",
+  "best_practices": ["用--assume-unchanged忽略本地配置文件的修改", "用--skip-worktree保持本地文件不被覆盖", "结合hash-object理解完整的add流程"],
+  "common_mistakes": ["混淆--assume-unchanged和--skip-worktree的用途", "忘记--add参数导致新文件不被追踪", "直接修改index文件导致损坏"],
+  "error_cases": [{"error": "fatal: unable to index file", "solution": "检查文件路径和权限"}, {"error": "error: object file is empty", "solution": "先用hash-object将内容写入对象库"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["git-hash-object"], "next_skills": ["git-write-tree", "git-commit-tree"], "related_skills": ["git-cat-file"], "scenarios": ["Git内部原理学习", "自动化脚本"]},
+  "related_terms": ["git-hash-object", "git-write-tree", "git-commit-tree"],
+  "tags": ["git", "plumbing", "index", "staging"],
+  "source": "Git官方文档 git-update-index(1)"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "api_websocket",
+  "term": "WebSocket",
+  "translation": "WebSocket",
+  "category": "api",
+  "sub_category": "实时通信",
+  "difficulty": "intermediate",
+  "definition": "全双工通信协议，允许客户端和服务器之间进行实时双向通信。",
+  "实际含义": "WebSocket提供了客户端和服务器之间的持久连接，支持实时双向通信。它适用于聊天应用、实时数据、在线游戏、协作编辑等场景。与HTTP轮询相比，WebSocket延迟更低、效率更高。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["http", "javascript"],
+    "next_skills": ["socket_io", "real_time"],
+    "related_skills": ["event_driven", "streaming", "pub_sub"],
+    "scenarios": ["聊天应用", "实时数据", "在线游戏", "协作编辑"]
+  },
+  "when_used": [
+    "构建聊天应用时",
+    "实现实时数据推送时",
+    "开发在线游戏时",
+    "构建协作编辑工具时"
+  ],
+  "example": "```typescript\n// 1. Node.js WebSocket服务器\nimport { WebSocketServer, WebSocket } from 'ws';\n\nconst wss = new WebSocketServer({ port: 8080 });\n\nwss.on('connection', (ws: WebSocket) => {\n  console.log('Client connected');\n  \n  // 接收消息\n  ws.on('message', (data: Buffer) => {\n    const message = JSON.parse(data.toString());\n    console.log('Received:', message);\n    \n    // 广播给所有客户端\n    wss.clients.forEach(client => {\n      if (client.readyState === WebSocket.OPEN) {\n        client.send(JSON.stringify({\n          type: 'broadcast',\n          data: message\n        }));\n      }\n    });\n  });\n  \n  // 发送欢迎消息\n  ws.send(JSON.stringify({\n    type: 'welcome',\n    message: 'Connected to server'\n  }));\n  \n  // 关闭连接\n  ws.on('close', () => {\n    console.log('Client disconnected');\n  });\n});\n\n// 2. 客户端WebSocket\nclass WebSocketClient {\n  private ws: WebSocket;\n  private reconnectAttempts = 0;\n  private maxReconnectAttempts = 5;\n  \n  constructor(private url: string) {\n    this.connect();\n  }\n  \n  private connect() {\n    this.ws = new WebSocket(this.url);\n    \n    this.ws.onopen = () => {\n      console.log('Connected');\n      this.reconnectAttempts = 0;\n    };\n    \n    this.ws.onmessage = (event) => {\n      const message = JSON.parse(event.data);\n      this.handleMessage(message);\n    };\n    \n    this.ws.onclose = () => {\n      console.log('Disconnected');\n      this.reconnect();\n    };\n    \n    this.ws.onerror = (error) => {\n      console.error('WebSocket error:', error);\n    };\n  }\n  \n  private reconnect() {\n    if (this.reconnectAttempts < this.maxReconnectAttempts) {\n      this.reconnectAttempts++;\n      setTimeout(() => this.connect(), 1000 * this.reconnectAttempts);\n    }\n  }\n  \n  send(message: any) {\n    if (this.ws.readyState === WebSocket.OPEN) {\n      this.ws.send(JSON.stringify(message));\n    }\n  }\n  \n  private handleMessage(message: any) {\n    console.log('Received:', message);\n  }\n}\n\n// 3. Socket.IO\nimport { Server } from 'socket.io';\nimport { createServer } from 'http';\n\nconst httpServer = createServer();\nconst io = new Server(httpServer, {\n  cors: {\n    origin: 'http://localhost:3000',\n    methods: ['GET', 'POST']\n  }\n});\n\nio.on('connection', (socket) => {\n  console.log('User connected:', socket.id);\n  \n  // 加入房间\n  socket.on('join-room', (roomId) => {\n    socket.join(roomId);\n    console.log(`User ${socket.id} joined room ${roomId}`);\n  });\n  \n  // 发送消息到房间\n  socket.on('send-message', (roomId, message) => {\n    io.to(roomId).emit('receive-message', {\n      userId: socket.id,\n      message,\n      timestamp: new Date()\n    });\n  });\n  \n  // 断开连接\n  socket.on('disconnect', () => {\n    console.log('User disconnected:', socket.id);\n  });\n});\n\nhttpServer.listen(3001);\n\n// 4. React WebSocket Hook\nimport { useEffect, useRef, useState } from 'react';\n\nfunction useWebSocket(url: string) {\n  const [messages, setMessages] = useState<any[]>([]);\n  const [connected, setConnected] = useState(false);\n  const wsRef = useRef<WebSocket | null>(null);\n  \n  useEffect(() => {\n    const ws = new WebSocket(url);\n    wsRef.current = ws;\n    \n    ws.onopen = () => {\n      setConnected(true);\n    };\n    \n    ws.onmessage = (event) => {\n      const message = JSON.parse(event.data);\n      setMessages(prev => [...prev, message]);\n    };\n    \n    ws.onclose = () => {\n      setConnected(false);\n    };\n    \n    return () => {\n      ws.close();\n    };\n  }, [url]);\n  \n  const send = (message: any) => {\n    if (wsRef.current?.readyState === WebSocket.OPEN) {\n      wsRef.current.send(JSON.stringify(message));\n    }\n  };\n  \n  return { messages, connected, send };\n}\n\n// 使用\nfunction Chat() {\n  const { messages, connected, send } = useWebSocket('ws://localhost:8080');\n  const [input, setInput] = useState('');\n  \n  const handleSend = () => {\n    send({ type: 'message', content: input });\n    setInput('');\n  };\n  \n  return (\n    <div>\n      <div>Connected: {connected ? 'Yes' : 'No'}</div>\n      <div>\n        {messages.map((msg, i) => (\n          <div key={i}>{msg.content}</div>\n        ))}\n      </div>\n      <input value={input} onChange={e => setInput(e.target.value)} />\n      <button onClick={handleSend}>Send</button>\n    </div>\n  );\n}\n```",
+  "common_misunderstanding": [
+    "WebSocket总是比HTTP好：不适合请求-响应模式",
+    "WebSocket不需要心跳：需要心跳检测保持连接",
+    "WebSocket很安全：需要实现认证和授权"
+  ],
+  "error_cases": [
+    {
+      "error": "连接断开",
+      "description": "WebSocket连接意外断开",
+      "solution": "实现重连机制和心跳检测"
+    },
+    {
+      "error": "消息丢失",
+      "description": "消息在传输过程中丢失",
+      "solution": "实现消息确认和重试机制"
+    },
+    {
+      "error": "内存泄漏",
+      "description": "未正确关闭连接导致内存泄漏",
+      "solution": "在组件卸载时关闭连接"
+    }
+  ],
+  "related_terms": ["socket_io", "real_time", "chat", "event_driven"],
+  "tags": ["API", "WebSocket", "实时通信", "Socket.IO"],
+  "source": "WebSocket RFC, Socket.IO文档, MDN WebSocket文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

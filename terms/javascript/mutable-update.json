@@ -1,0 +1,19 @@
+{
+  "id": "javascript_mutable_update",
+  "term": "Mutable Update",
+  "translation": "可变更新",
+  "layer": "错误案例层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "可变更新是指直接修改原始对象/数组的数据操作方式，如 obj.prop = val、arr.push()、arr.sort() 等。在某些场景下会导致意外的 bug。",
+  "actual_meaning": "可变更新在纯 JavaScript 中是正常的操作方式，但在 React/Vue 等框架的状态管理中会导致问题，因为框架无法检测到引用未变的数据变化。",
+  "when_used": "了解可变更新的风险，在框架状态管理中避免使用，在性能敏感的非状态数据中可以使用。",
+  "example": "// 可变更新（直接修改）\nconst state = { users: [], count: 0 };\nstate.count = 1; // 直接修改\nstate.users.push({ name: 'Alice' }); // 直接修改数组\n\n// 问题：React 检测不到变化\nconst [state, setState] = useState({ items: [] });\n\n// 错误：直接修改\nstate.items.push(newItem);\nsetState(state); // React 不会重渲染（引用相同）\n\n// 正确：不可变更新\nsetState({\n  ...state,\n  items: [...state.items, newItem]\n});\n\n// 性能考虑\n// 对于不需要框架追踪的大数据，可变更新更高效\nconst largeDataset = fetchLargeData();\nlargeDataset.forEach(item => {\n  item.processed = true; // 直接修改（不触发渲染）\n});",
+  "best_practices": ["框架状态使用不可变更新", "非状态数据可以使用可变更新", "使用 Object.freeze 在开发中检测意外变异", "区分「需要追踪」和「不需要追踪」的数据"],
+  "common_mistakes": ["在 React/Vue 中直接修改 state", "忘记 push/splice/sort 是变异操作", "以为 setState(state) 会触发重渲染"],
+  "error_cases": [{"error": "组件不更新/不重渲染", "solution": "确保状态更新创建了新引用"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_objects", "javascript_arrays"], "next_skills": ["javascript_immutable_update"], "related_skills": ["javascript_array_mutation", "javascript_spread_rest"], "scenarios": ["状态管理 bug", "React 不重渲染", "意外的数据变化"]},
+  "related_terms": ["immutable-update", "array-mutation", "immutability"],
+  "tags": ["mutable", "update", "state", "bug"],
+  "source": "Common Mistakes"
+}

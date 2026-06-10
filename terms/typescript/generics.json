@@ -1,0 +1,19 @@
+{
+  "id": "typescript_generics",
+  "term": "Generics",
+  "translation": "泛型",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "允许函数、接口和类在定义时不指定具体类型，使用时再确定的类型参数化机制。",
+  "actual_meaning": "泛型让代码在保持类型安全的同时实现复用。通过类型参数<T>，同一个函数或类可以处理多种类型，避免重复代码和any类型。",
+  "when_used": "1. 通用工具函数\n2. 容器类型（Array、Map）\n3. API响应类型\n4. React组件props",
+  "example": "```typescript\n// 泛型函数\nfunction identity<T>(arg: T): T {\n  return arg;\n}\n\n// 泛型约束\ninterface Lengthwise {\n  length: number;\n}\nfunction logLength<T extends Lengthwise>(arg: T): T {\n  console.log(arg.length);\n  return arg;\n}\n\n// 泛型接口\ninterface ApiResponse<T> {\n  data: T;\n  status: number;\n  message: string;\n}\n\nconst userRes: ApiResponse<User> = await fetchUser();\n```",
+  "best_practices": ["用有意义的名称代替T（如TItem、TResponse）", "使用约束限制泛型范围"],
+  "common_mistakes": ["过度使用泛型导致代码难读", "忘记传递类型参数"],
+  "error_cases": [{"error": "Type 'T' is not assignable", "solution": "添加泛型约束 extends"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["typescript_basics"], "next_skills": ["conditional_types", "mapped_types"], "related_skills": ["utility_types"], "scenarios": ["类型复用", "库开发"]},
+  "related_terms": ["utility_types", "conditional_types", "mapped_types"],
+  "tags": ["typescript", "types", "generics"],
+  "source": "开发者知识图谱"
+}

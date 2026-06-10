@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_selector",
+  "term": "Label Selector",
+  "translation": "标签选择器",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "beginner",
+  "definition": "Kubernetes 中基于标签匹配资源的查询机制，支持等式选择器和集合选择器两种语法。",
+  "actual_meaning": "标签选择器是 K8s 资源关联的核心机制。Service 使用 selector 匹配 Pod，Deployment 使用 selector 管理副本集。理解选择器是理解 K8s 工作原理的基础。",
+  "when_used": "Service 关联 Pod、Deployment 管理副本、kubectl 查询过滤、NetworkPolicy 应用规则。",
+  "example": "# 等式选择器\nselector:\n  matchLabels:\n    app: myapp\n# 集合选择器\nselector:\n  matchExpressions:\n    - key: environment\n      operator: In\n      values: [production, staging]",
+  "best_practices": ["Deployment selector 一旦创建不要修改", "使用 matchExpressions 实现复杂选择", "Service selector 要精确匹配 Pod 标签", "kubectl 中使用 -l 参数过滤"],
+  "common_mistakes": ["修改 Deployment selector 导致 Pod 失联", "selector 不匹配导致 Service 无后端", "标签拼写错误导致选择失败"],
+  "error_cases": [{"error": "selector does not match template labels", "solution": "确认 Deployment 的 selector 和 template.metadata.labels 一致"}, {"error": "no endpoints", "solution": "检查 Service selector 是否与 Pod labels 匹配"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["label"], "next_skills": ["affinity", "taint-toleration"], "related_skills": ["label", "affinity"], "scenarios": ["服务发现", "资源管理", "网络策略"]},
+  "related_terms": ["label", "affinity", "taint-toleration", "network-policy"],
+  "tags": ["kubernetes", "selector", "label", "matching"],
+  "source": "https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors"
+}

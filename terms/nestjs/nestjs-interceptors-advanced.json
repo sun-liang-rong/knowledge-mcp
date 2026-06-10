@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_nestjs-interceptors-advanced",
+  "term": "NestJS Advanced Interceptors",
+  "translation": "NestJS 高级拦截器",
+  "layer": "最佳实践层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "NestJS 拦截器的高级用法，包括响应映射、异常转换、缓存拦截器和日志拦截器。",
+  "actual_meaning": "高级拦截器模式实现了 AOP（面向切面编程）的核心功能，支持响应转换、异常处理、性能监控和缓存等横切关注点。",
+  "when_used": "需要统一响应格式、实现缓存策略、记录请求日志、或处理异常转换时。",
+  "example": "```typescript\nimport { Injectable, NestInterceptor, ExecutionContext, CallHandler } from '@nestjs/common';\nimport { Observable } from 'rxjs';\nimport { map, tap, catchError } from 'rxjs/operators';\n\n// 响应映射拦截器\n@Injectable()\nexport class TransformInterceptor<T> implements NestInterceptor<T, Response<T>> {\n  intercept(context: ExecutionContext, next: CallHandler): Observable<Response<T>> {\n    return next.handle().pipe(\n      map(data => ({\n        code: 200,\n        message: 'success',\n        data,\n        timestamp: new Date().toISOString()\n      }))\n    );\n  }\n}\n\n// 日志拦截器\n@Injectable()\nexport class LoggingInterceptor implements NestInterceptor {\n  intercept(context: ExecutionContext, next: CallHandler): Observable<any> {\n    const now = Date.now();\n    const req = context.switchToHttp().getRequest();\n    \n    return next.handle().pipe(\n      tap(() => {\n        const elapsed = Date.now() - now;\n        console.log(`${req.method} ${req.url} ${elapsed}ms`);\n      })\n    );\n  }\n}\n\n// 缓存拦截器\n@Injectable()\nexport class CacheInterceptor implements NestInterceptor {\n  private cache = new Map();\n\n  intercept(context: ExecutionContext, next: CallHandler): Observable<any> {\n    const key = this.generateCacheKey(context);\n    \n    if (this.cache.has(key)) {\n      return of(this.cache.get(key));\n    }\n    \n    return next.handle().pipe(\n      tap(response => this.cache.set(key, response))\n    );\n  }\n}\n```",
+  "best_practices": ["使用拦截器统一响应格式", "实现缓存拦截器提高性能", "使用日志拦截器监控请求"],
+  "common_mistakes": ["拦截器顺序混乱", "不处理拦截器中的异常"],
+  "error_cases": [{"error": "Response format incorrect", "solution": "检查拦截器的 map 操作"}, {"error": "Cache not working", "solution": "检查缓存 key 生成逻辑"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["interceptor", "call-handler"], "next_skills": ["cache-nestjs"], "related_skills": ["interceptor", "cache-nestjs"], "scenarios": ["响应转换", "缓存", "日志"]},
+  "related_terms": ["interceptor", "call-handler", "cache-nestjs"],
+  "tags": ["interceptors", "aop", "transformation"],
+  "source": "https://docs.nestjs.com/interceptors"
+}

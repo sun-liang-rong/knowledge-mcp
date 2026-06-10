@@ -1,0 +1,19 @@
+{
+  "id": "cloud_azure_ai_services",
+  "term": "Azure AI Services",
+  "translation": "Azure AI服务",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Azure提供的预构建AI能力集合，包括视觉、语音、语言、决策和搜索等认知服务，通过REST API和SDK调用。",
+  "actual_meaning": "Azure AI Services（原Cognitive Services）提供开箱即用的AI能力。Computer Vision处理图像识别和OCR。Speech Service处理语音转文本和文本转语音。Language Service处理文本分析、翻译和问答。Decision Service处理内容审核和个性化。所有服务通过统一的REST API访问。",
+  "when_used": "1. 图像识别和OCR\n2. 语音转文本/文本转语音\n3. 文本分析和情感分析\n4. 内容审核和安全过滤",
+  "example": "```python\nfrom azure.ai.textanalytics import TextAnalyticsClient\nfrom azure.core.credentials import AzureKeyCredential\n\nclient = TextAnalyticsClient(\n    endpoint=\"https://myinstance.cognitiveservices.azure.com/\",\n    credential=AzureKeyCredential(\"your-key\")\n)\n\n# 情感分析\ndocuments = [\"I love this product!\", \"This is terrible.\"]\nresults = client.analyze_sentiment(documents)\nfor result in results:\n    print(f\"Sentiment: {result.sentiment}, Score: {result.confidence_scores}\")\n\n# 命名实体识别\nresults = client.recognize_entities(documents)\nfor result in results:\n    for entity in result.entities:\n        print(f\"Entity: {entity.text}, Category: {entity.category}\")\n```",
+  "best_practices": ["使用Managed Identity替代API密钥", "配置内容审核过滤不当内容", "使用多服务资源统一管理"],
+  "common_mistakes": ["API密钥硬编码在代码中", "未处理速率限制导致请求失败", "区域选择不当导致延迟高"],
+  "error_cases": [{"error": "429 Too Many Requests", "solution": "实现指数退避重试或增加配额"}, {"error": "InvalidRegion", "solution": "检查服务在目标区域的可用性"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["azure-openai"], "related_skills": ["aws-bedrock"], "scenarios": ["AI能力集成", "智能应用开发"]},
+  "related_terms": ["cloud_azure_openai"],
+  "tags": ["cloud", "Azure", "AI", "认知服务", "机器学习"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "frontend_service_worker",
+  "term": "Service Worker",
+  "translation": "服务工作者",
+  "layer": "概念层",
+  "category": "frontend",
+  "sub_category": "Web API",
+  "difficulty": "intermediate",
+  "definition": "Service Worker是一个运行在浏览器后台的JavaScript脚本，独立于Web页面，可以拦截网络请求、缓存资源、推送通知，是实现PWA离线功能的核心技术。",
+  "actual_meaning": "Service Worker本质上是一个可编程的网络代理，它能拦截和处理所有来自页面的网络请求。开发者可以利用它实现精细的缓存策略（Cache First、Network First等），实现离线访问、资源预加载和后台同步等功能。",
+  "when_used": "1. 实现Web应用的离线缓存功能\n2. 拦截和修改网络请求以实现自定义缓存策略\n3. 处理后台同步和推送通知",
+  "example": "```javascript\n// sw.js - Service Worker脚本\nconst CACHE_NAME = 'v1';\nconst ASSETS = ['/', '/styles.css', '/app.js'];\n\n// 安装阶段：预缓存关键资源\nself.addEventListener('install', event => {\n  event.waitUntil(\n    caches.open(CACHE_NAME)\n      .then(cache => cache.addAll(ASSETS))\n  );\n});\n\n// 拦截请求：Cache First策略\nself.addEventListener('fetch', event => {\n  event.respondWith(\n    caches.match(event.request)\n      .then(cached => cached || fetch(event.request))\n  );\n});\n```",
+  "common_misunderstanding": "1. Service Worker可以访问DOM——它运行在独立线程中，无法访问window、document等DOM API\n2. Service Worker可以自由请求任何域名——它受同源策略限制，只能控制同源的页面",
+  "error_cases": [{"error": "Service Worker更新不生效", "description": "修改了Service Worker代码但浏览器仍使用旧版本", "solution": "修改缓存版本号，或在开发者工具中勾选'Update on reload'选项"}, {"error": "Service Worker作用域问题", "description": "Service Worker只能控制其所在路径下的页面", "solution": "将sw.js放在网站根目录下，或通过scope选项指定作用域"}],
+  "related_terms": ["progressive-web-app", "cache-api", "fetch-api", "web-push"],
+  "tags": ["frontend", "web-api", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

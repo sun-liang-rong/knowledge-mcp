@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_resource_quota",
+  "term": "Resource Quota",
+  "translation": "资源配额",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Kubernetes 命名空间级别的资源使用限制，控制命名空间内所有 Pod 的 CPU、内存及其他资源的总用量。",
+  "actual_meaning": "ResourceQuota 防止单个命名空间消耗过多集群资源，是多租户环境的必备机制。配合 LimitRange 可以同时限制单个 Pod 和命名空间总量。",
+  "when_used": "多租户集群、资源预算控制、防止资源滥用、成本分摊管理。",
+  "example": "apiVersion: v1\nkind: ResourceQuota\nmetadata:\n  name: team-quota\n  namespace: team-a\nspec:\n  hard:\n    requests.cpu: \"10\"\n    requests.memory: 20Gi\n    limits.cpu: \"20\"\n    limits.memory: 40Gi\n    pods: \"50\"",
+  "best_practices": ["每个命名空间设置资源配额", "配合 LimitRange 设置默认值", "监控配额使用率", "为不同团队设置差异化配额"],
+  "common_mistakes": ["未设置 LimitRange 导致无 requests/limits 的 Pod 被拒绝", "配额设置过紧影响正常部署", "忘记考虑 GPU 等特殊资源配额"],
+  "error_cases": [{"error": "exceeded quota", "solution": "kubectl describe resourcequota 查看使用情况，清理资源或增加配额"}, {"error": "pods is forbidden", "solution": "Pod 数量达到配额上限，需要删除旧 Pod 或增加配额"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["kubectl"], "next_skills": ["limit-range"], "related_skills": ["limit-range", "service-account"], "scenarios": ["多租户管理", "资源管控", "成本控制"]},
+  "related_terms": ["limit-range", "service-account", "rbac"],
+  "tags": ["kubernetes", "resource", "quota", "multi-tenant"],
+  "source": "https://kubernetes.io/docs/concepts/policy/resource-quotas/"
+}

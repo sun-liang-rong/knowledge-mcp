@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_streaming",
+  "term": "Agent Streaming",
+  "translation": "智能体流式输出",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "Agent在执行过程中实时输出中间结果（思考过程、工具调用状态、生成内容等）的能力，让用户能够看到Agent的实时进展而非等待最终结果。",
+  "实际_mean义": "Agent Streaming解决了多轮推理带来的长等待问题：实时输出LLM的思考文本、展示正在调用的工具和参数、流式返回最终回答。技术实现基于SSE或WebSocket，逐token或逐事件推送。",
+  "when_used": "改善Agent用户体验、实时展示Agent思考过程、长任务的进度反馈。",
+  "example": "from langchain.agents import AgentExecutor\n\n# Agent流式输出\nasync def stream_agent(agent_executor, input):\n    async for event in agent_executor.astream_events(input, version='v2'):\n        kind = event['event']\n        if kind == 'on_chat_model_stream':\n            # 流式输出LLM文本\n            yield event['data']['chunk'].content\n        elif kind == 'on_tool_start':\n            # 展示工具调用\n            yield f'\\n[调用工具: {event[\"name\"]}]\\n'\n        elif kind == 'on_tool_end':\n            # 展示工具结果\n            yield f'\\n[工具返回: {event[\"data\"][\"output\"][:100]}]\\n'\n\n# 使用\nasync for chunk in stream_agent(executor, {'input': '...'}):\n    print(chunk, end='', flush=True)",
+  "best_practices": ["区分文本流和状态事件的展示方式", "流式输出要保持格式一致性", "处理流式中断的情况"],
+  "common_mistakes": ["只流式输出最终回答不展示中间过程", "流式事件处理不当导致乱序", "不处理流式连接中断"],
+  "error_cases": [{"error": "流式输出中间工具调用结果过长影响体验", "solution": "对工具结果做摘要截断，只展示关键信息"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-loop", "function-calling-agent"], "next_skills": ["agent-observability"], "related_skills": ["streaming-lg", "agent-latency"], "scenarios": ["交互式Agent界面", "实时调试Agent", "用户体验优化"]},
+  "related_terms": ["streaming-lg", "agent-latency", "agent-observability"],
+  "tags": ["agent", "streaming", "real-time", "ux"],
+  "source": "LangChain Agent Streaming"
+}

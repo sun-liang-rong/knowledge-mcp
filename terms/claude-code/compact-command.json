@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_compact-command",
+  "term": "Compact Command",
+  "translation": "压缩命令",
+  "layer": "术语层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "用于压缩当前会话历史的内置命令，减少上下文 token 消耗。",
+  "actual_meaning": "在长会话中保持上下文精炼，避免 token 浪费。",
+  "when_used": "会话历史过长、需要优化 token 使用时。",
+  "example": "```bash\n# 在 Claude Code 会话中使用\n/compact\n\n# 或带自定义提示\n/compact 保留关于 UserService 重构的讨论\n```",
+  "best_practices": ["在任务切换时使用", "结合自定义提示保留关键信息", "定期使用避免上下文膨胀"],
+  "common_mistakes": ["压缩后丢失关键上下文", "在任务进行中过早压缩"],
+  "error_cases": [{"error": "压缩后 Claude 忘记当前任务状态", "solution": "使用自定义提示指定需要保留的信息"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["claude-code_cli-interface"], "next_skills": ["claude-code_context-management"], "related_skills": ["claude-code_token-usage"], "scenarios": ["长会话优化", "token 节省"]},
+  "related_terms": ["claude-code_context-management", "claude-code_token-usage"],
+  "tags": ["compact", "context", "命令"],
+  "source": "Claude Code 官方文档"
+}

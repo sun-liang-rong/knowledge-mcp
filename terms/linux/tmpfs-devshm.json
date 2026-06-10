@@ -1,0 +1,19 @@
+{
+  "id": "linux_tmpfs-devshm",
+  "term": "tmpfs and /dev/shm",
+  "translation": "tmpfs 和 /dev/shm",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "tmpfs 是基于内存的临时文件系统，数据存储在内存和 swap 中，/dev/shm 是默认的 tmpfs 挂载点，用于进程间共享内存。",
+  "实际_mean性": "tmpfs 提供高性能的临时存储，/dev/shm 是 POSIX 共享内存的标准位置，Docker 容器默认有 64MB 的 /dev/shm。",
+  "when_used": "需要高性能临时存储或进程间共享内存时使用。",
+  "example": "# 挂载 tmpfs\nsudo mount -t tmpfs -o size=2G tmpfs /mnt/ramdisk\n\n# fstab 中配置\ntmpfs /tmp tmpfs defaults,size=2G 0 0\n\n# Docker 中配置 /dev/shm 大小\ndocker run --shm-size=256m my-image\n\n# 查看 tmpfs 使用\ndf -h /dev/shm\nmount | grep tmpfs\n\n# 使用 /dev/shm 共享数据\necho 'shared data' > /dev/shm/myfile\n\n# 常见 tmpfs 挂载点\n# /tmp - 临时文件\n# /dev/shm - POSIX 共享内存\n# /run - 运行时数据",
+  "best_practices": ["使用 tmpfs 存储频繁读写的临时数据", "为 Docker 容器设置足够的 /dev/shm", "监控 tmpfs 使用量避免内存溢出", "使用 noexec 选项增强安全性"],
+  "common_mistakes": ["Docker 容器 /dev/shm 默认 64MB 不够用", "tmpfs 数据重启后丢失未做持久化", "tmpfs 使用过多内存影响系统"],
+  "error_cases": [{"error": "No space left on /dev/shm", "solution": "增加 --shm-size 或清理 /dev/shm 数据"}, {"error": "Cannot allocate memory on tmpfs", "solution": "减少 tmpfs 大小或增加系统内存"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["linux-filesystem"], "next_skills": ["proc-filesystem"], "related_skills": ["overlay-fs"], "scenarios": ["临时存储", "共享内存", "高性能缓存"]},
+  "related_terms": ["overlay-fs", "proc-filesystem"],
+  "tags": ["tmpfs", "shared-memory", "filesystem", "performance"],
+  "source": "Linux Kernel Documentation - tmpfs"
+}

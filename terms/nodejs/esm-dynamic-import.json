@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_esm_dynamic_import",
+  "term": "ESM Dynamic Import",
+  "translation": "ESM 动态导入",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "使用 import() 表达式在运行时按需加载 ES Module，返回 Promise，支持条件加载和懒加载。",
+  "actual_meaning": "动态 import() 在运行时评估，可以出现在代码的任何位置（函数内、条件分支中）。返回 Promise<module>，解包后获取模块的命名导出和默认导出。适合代码分割、按需加载、条件加载。与静态 import 不同，动态 import 不影响 tree shaking。",
+  "when_used": "1. 按需加载大型模块\n2. 条件加载不同实现\n3. 插件系统动态加载\n4. 路由懒加载",
+  "example": "```javascript\n// 基础动态导入\nconst { readFile } = await import('node:fs/promises');\nconst data = await readFile('file.txt', 'utf8');\n\n// 条件加载\nlet db;\nif (process.env.DB_TYPE === 'postgres') {\n  db = await import('./postgres-driver.js');\n} else {\n  db = await import('./mysql-driver.js');\n}\n\n// 懒加载\nasync function handleRequest(req) {\n  if (req.path.startsWith('/admin')) {\n    const admin = await import('./admin-module.js');\n    return admin.handle(req);\n  }\n}\n\n// 插件系统\nasync function loadPlugins(pluginNames) {\n  const plugins = await Promise.all(\n    pluginNames.map(name => import(`./plugins/${name}.js`))\n  );\n  return plugins;\n}\n\n// 错误处理\ntry {\n  const module = await import('./optional-feature.js');\n  module.init();\n} catch (error) {\n  if (error.code === 'ERR_MODULE_NOT_FOUND') {\n    console.log('可选功能未安装');\n  }\n}\n\n// 获取默认导出\nconst { default: MyComponent } = await import('./MyComponent.js');\n```",
+  "best_practices": ["使用动态 import() 实现代码分割", "配合 React.lazy() 实现路由懒加载", "错误处理捕获模块不存在的情况", "使用 import.meta.resolve() 解析模块路径"],
+  "common_mistakes": ["在循环中无限制并发动态导入", "忘记动态 import 返回 Promise 需要 await", "动态导入路径不支持变量插值（需要完整路径）", "在热路径中使用动态导入影响性能"],
+  "error_cases": [{"error": "ERR_MODULE_NOT_FOUND", "solution": "检查模块路径是否正确，确保模块文件存在"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["esm-import", "esm-export"], "next_skills": [], "related_skills": ["code-splitting", "commonjs-require"], "scenarios": ["懒加载", "代码分割", "插件系统"]},
+  "related_terms": ["esm-import", "esm-export", "code-splitting"],
+  "tags": ["nodejs", "ESM", "动态导入", "懒加载"],
+  "source": "开发者知识图谱"
+}

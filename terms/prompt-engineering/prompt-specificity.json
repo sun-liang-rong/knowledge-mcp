@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_prompt_specificity",
+  "term": "Prompt Specificity",
+  "translation": "提示具体性",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "beginner",
+  "definition": "prompt指令的精确和详细程度，越具体越能引导LLM产生期望的输出。",
+  "actual_meaning": "prompt engineering的第一原则。模糊的指令导致不确定的输出，具体的指令导致可预期的输出。从\"写一篇文章\"到\"用300字写一篇面向初学者的Python列表推导式教程，包含2个代码示例\"。",
+  "when_used": "设计任何prompt时；输出质量不稳定时；需要可预期的输出格式和内容时。",
+  "example": "# 从模糊到具体\n# 模糊\nbad = '写一篇文章'\n\n# 具体\ngood = \"\"\"写一篇关于Python列表推导式的技术博客。\n要求：\n- 字数: 300-500字\n- 目标读者: 有基础Python知识的初学者\n- 结构: 1.简介 2.语法 3.示例 4.常见错误\n- 必须包含: 2个代码示例\n- 格式: Markdown\n- 语气: 教学式，友好专业\"\"\"\n\n# 评分标准具体化\nscoring_prompt = \"\"\"评估这个回复的质量。\n5分: 准确、完整、格式完美、有代码示例\n4分: 基本准确，格式正确\n3分: 有小错误或缺少部分要求\n2分: 多处错误\n1分: 不相关或严重错误\"\"\"",
+  "best_practices": ["使用5W1H(Who/What/When/Where/Why/How)框架", "明确输出格式和长度", "提供评分标准量化期望", "示例比描述更有效"],
+  "common_mistakes": ["过度具体导致prompt过长", "具体到限制了模型的创造性", "忽略了说明不想要什么"],
+  "error_cases": [{"error": "输出总是不符合预期", "solution": "增加具体的格式要求和示例"}, {"error": "输出质量不稳定", "solution": "增加约束条件减少不确定性"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["constraint-prompting", "prompt-optimization"], "related_skills": ["constraint-prompting", "tone-instruction"], "scenarios": ["prompt设计", "输出质量控制"]},
+  "related_terms": ["constraint-prompting", "prompt-optimization", "tone-instruction"],
+  "tags": ["基础原则", "质量", "设计"],
+  "source": "Prompt Engineering最佳实践"
+}

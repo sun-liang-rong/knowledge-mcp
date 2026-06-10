@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_esm_import",
+  "term": "ESM Import",
+  "translation": "ESM 导入",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 中使用 ES Modules 的 import 语法导入模块，是 CommonJS require 的现代替代方案。",
+  "actual_meaning": "ESM 是 JavaScript 的官方模块标准。Node.js 支持 ESM 需要：package.json 中设置 \"type\": \"module\" 或文件使用 .mjs 扩展名。ESM 的 import 是静态的（编译时确定依赖），支持 tree shaking。与 CommonJS 不同，ESM 中 require 和 import 不能混用。",
+  "when_used": "1. 新项目模块化\n2. 需要 tree shaking 的场景\n3. 浏览器和 Node.js 共享代码\n4. 使用 top-level await",
+  "example": "```javascript\n// 命名导入\nimport { readFile, writeFile } from 'node:fs/promises';\nimport express from 'express';\nimport { customAlphabet } from 'nanoid';\n\n// 默认导入\nimport React from 'react';\n\n// 命名空间导入\nimport * as fs from 'node:fs';\n\n// 具名和默认混合\nimport axios, { AxiosError } from 'axios';\n\n// 仅执行副作用\nimport './setup.js';\n\n// 动态导入\nconst module = await import('./heavy-module.js');\n\n// import.meta 获取模块元数据\nconsole.log(import.meta.url);  // file:///path/to/module.js\nconsole.log(import.meta.dirname); // /path/to/\n\n// JSON 导入（需要 assert）\nimport data from './data.json' with { type: 'json' };\n\n// package.json 配置\n// { \"type\": \"module\" }\n// 或使用 .mjs 扩展名\n```",
+  "best_practices": ["新项目优先使用 ESM", "使用 node: 协议导入内置模块", "使用 import.meta.url 替代 __filename/__dirname", "动态 import() 处理条件加载"],
+  "common_mistakes": ["ESM 中没有 __dirname 和 __filename", "ESM 中不能使用 require()", "忘记 package.json 设置 \"type\": \"module\"", "CommonJS 包的 ESM 兼容性问题"],
+  "error_cases": [{"error": "ERR_REQUIRE_ESM", "solution": "尝试 require 一个 ESM 包，改用 import 或动态 import()"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["module-system"], "next_skills": ["esm-export", "esm-dynamic-import"], "related_skills": ["module-resolution", "commonjs-require"], "scenarios": ["模块化", "代码共享", "tree shaking"]},
+  "related_terms": ["esm-export", "esm-dynamic-import", "commonjs-require"],
+  "tags": ["nodejs", "ESM", "模块", "导入"],
+  "source": "开发者知识图谱"
+}

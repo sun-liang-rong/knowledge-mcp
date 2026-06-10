@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_grpcroute",
+  "term": "GRPCRoute",
+  "translation": "gRPC 路由",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Gateway API 中定义 gRPC 流量路由规则的资源",
+  "actual_meaning": "GRPCRoute 专门处理 gRPC 协议流量，支持基于服务名和方法名的路由匹配，以及 gRPC 特定的错误处理",
+  "when_used": "微服务间使用 gRPC 通信，需要精细的 gRPC 流量管理时",
+  "example": "apiVersion: gateway.networking.k8s.io/v1alpha2\nkind: GRPCRoute\nmetadata:\n  name: grpc-route\nspec:\n  parentRefs:\n    - name: my-gateway\n  rules:\n    - matches:\n        - method:\n            service: myapp.UserService\n            method: GetUser\n      backendRefs:\n        - name: user-service\n          port: 50051",
+  "best_practices": ["使用 service 和 method 精确匹配 gRPC 调用", "配合 TLS 实现 gRPC 安全通信", "利用 header 匹配进行版本路由"],
+  "common_mistakes": ["混淆 HTTPRoute 和 GRPCRoute 的使用场景", "gRPC method 匹配语法错误", "未配置 TLS 导致 gRPC 降级为 HTTP/1.1"],
+  "error_cases": [{"error": "gRPC 调用返回 UNAVAILABLE 错误", "solution": "检查 GRPCRoute 配置，确认后端服务端口和协议正确"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kubernetes_httproute", "kubernetes_gateway-class"], "next_skills": [], "related_skills": ["kubernetes_httproute", "grpc-protocol"], "scenarios": ["gRPC 流量管理", "微服务通信"]},
+  "related_terms": ["httproute", "gateway-class", "grpc-protocol"],
+  "tags": ["gateway-api", "grpc", "routing"],
+  "source": "Kubernetes Gateway API 文档"
+}

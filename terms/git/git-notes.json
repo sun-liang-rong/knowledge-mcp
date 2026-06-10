@@ -1,0 +1,19 @@
+{
+  "id": "git_notes",
+  "term": "git notes",
+  "translation": "Git 注释",
+  "layer": "工具层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "Git 的注释功能，允许为提交附加额外的元数据信息而不修改提交本身，支持独立的推送和拉取。",
+  "actual_meaning": "git notes 在不改变提交哈希的情况下为提交添加额外信息，如代码审查结果、测试报告、构建信息等。需要单独推送（git push origin refs/notes/*）。",
+  "when_used": "代码审查记录、构建信息附加、测试结果标注、提交元数据扩展。",
+  "example": "# 添加注释\ngit notes add -m \"Reviewed by John\" HEAD\n# 查看注释\ngit log --show-notes\n# 推送注释\ngit push origin refs/notes/*\n# 编辑注释\ngit notes edit HEAD",
+  "best_practices": ["团队约定注释格式", "推送时同步 notes", "不要用 notes 替代提交信息", "使用 notes-ref 管理不同类型注释"],
+  "common_mistakes": ["忘记推送 notes 导致不同步", "误以为 notes 会随 push 自动推送", "notes 内容过长影响查看"],
+  "error_cases": [{"error": "notes not found", "solution": "git fetch origin refs/notes/*:refs/notes/*"}, {"error": "cannot add notes", "solution": "确认对象存在且 notes 功能未被禁用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["git-commit-amend"], "next_skills": [], "related_skills": ["git-commit-amend"], "scenarios": ["代码审查", "构建集成", "元数据管理"]},
+  "related_terms": ["git-commit-amend"],
+  "tags": ["git", "notes", "metadata", "review"],
+  "source": "https://git-scm.com/docs/git-notes"
+}

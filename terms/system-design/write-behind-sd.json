@@ -1,0 +1,19 @@
+{
+  "id": "system-design_write-behind-sd",
+  "term": "Write-Behind Pattern",
+  "translation": "写回模式/后写模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "写操作先写入缓存，异步批量地写入底层存储",
+  "actual_meaning": "通过异步写入降低写延迟，批量写入提升吞吐量，但存在数据丢失风险",
+  "when_used": "高频写入场景、日志系统、IoT数据采集",
+  "example": "// Write-Behind缓存\nasync function writeData(key, value) {\n  await cache.set(key, value); // 先写缓存\n  writeBuffer.add({ key, value }); // 加入写缓冲\n  if (writeBuffer.size >= BATCH_SIZE) {\n    await flushToDatabase(writeBuffer);\n    writeBuffer.clear();\n  }\n}",
+  "best_practices": ["写缓冲设置大小和时间限制", "使用WAL保证持久性", "监控缓冲区积压"],
+  "common_mistakes": ["不处理缓冲区满的情况", "没有持久化机制导致数据丢失"],
+  "error_cases": [{"error": "服务崩溃导致缓冲区数据丢失", "solution": "使用WAL或消息队列保证写入的持久性"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["缓存模式", "异步编程"], "next_skills": ["event-sourcing"], "related_skills": ["cache-aside-sd"], "scenarios": ["高频写入", "IoT"]},
+  "related_terms": ["cache-aside-sd", "event-stream"],
+  "tags": ["缓存", "异步", "写优化"],
+  "source": "系统设计"
+}

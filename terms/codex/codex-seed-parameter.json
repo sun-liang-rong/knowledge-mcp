@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-seed-parameter",
+  "term": "Codex Seed Parameter",
+  "translation": "Codex种子参数",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "Codex API的seed参数，用于设置随机数种子以获得可复现的输出。相同seed+相同输入倾向于产生相同结果。",
+  "actual_meaning": "Seed参数控制模型采样的随机性。设置固定seed可以使输出更确定性，便于调试和测试。但不保证100%一致（取决于其他因素如系统负载）。Beta功能，行为可能变化。",
+  "when_used": "1. 调试时复现特定输出\n2. 测试中确保结果一致\n3. 评估prompt变更的影响\n4. A/B测试中控制变量\n5. 演示和文档中的确定性输出",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 使用seed获得可复现结果\nresponse1 = client.chat.completions.create(\n    model=\"gpt-4-turbo\",\n    messages=[{\"role\": \"user\", \"content\": \"Write a haiku about coding\"}],\n    seed=42,\n    temperature=0.7\n)\n\nresponse2 = client.chat.completions.create(\n    model=\"gpt-4-turbo\",\n    messages=[{\"role\": \"user\", \"content\": \"Write a haiku about coding\"}],\n    seed=42,\n    temperature=0.7\n)\n\n# 比较结果（通常相同，但不保证）\nprint(response1.choices[0].message.content)\nprint(response2.choices[0].message.content)\n\n# 检查系统指纹（判断是否可复现）\nprint(f\"System fingerprint: {response1.system_fingerprint}\")\nif response1.system_fingerprint == response2.system_fingerprint:\n    print(\"Same backend - results should match\")\nelse:\n    print(\"Different backend - results may differ\")\n\n# 测试prompt变更的影响\ndef test_prompt(prompt: str, seed: int = 42) -> str:\n    response = client.chat.completions.create(\n        model=\"gpt-4-turbo\",\n        messages=[{\"role\": \"user\", \"content\": prompt}],\n        seed=seed,\n        temperature=0\n    )\n    return response.choices[0].message.content\n\n# A/B测试\nresult_a = test_prompt(\"Version A of prompt\")\nresult_b = test_prompt(\"Version B of prompt\")\n```",
+  "best_practices": ["调试和测试时使用seed", "结合temperature=0最大化确定性", "检查system_fingerprint确认一致性"],
+  "common_mistakes": ["过度依赖seed保证一致性", "不同请求间system_fingerprint变化导致不一致", "忽略seed是beta功能"],
+  "error_cases": [{"error": "Results differ despite same seed", "solution": "检查system_fingerprint，确认使用相同模型版本"}, {"error": "Seed not effective", "solution": "降低temperature值"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": [], "related_skills": ["codex-structured-output"], "scenarios": ["调试测试", "结果复现"]},
+  "related_terms": ["codex-streaming-response", "codex-structured-output"],
+  "tags": ["codex", "seed", "reproducibility", "testing"],
+  "source": "OpenAI API文档 Chat Completions"
+}

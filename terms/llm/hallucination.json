@@ -1,0 +1,38 @@
+{
+  "id": "llm_hallucination",
+  "term": "Hallucination",
+  "translation": "幻觉",
+  "category": "llm",
+  "sub_category": "问题与挑战",
+  "difficulty": "intermediate",
+  "definition": "大语言模型生成看似合理但实际上不正确、虚构或无根据的内容。",
+  "actual_meaning": "幻觉是LLM最棘手的问题之一。模型基于统计概率生成文本，而非基于事实理解。当训练数据不足或问题超出训练分布时，模型会'编造'看起来可信的内容。这在医疗、法律、金融等关键领域尤其危险。",
+  "when_used": "1. 评估LLM输出可靠性时\n2. 设计RAG系统减少幻觉时\n3. 实现事实检查机制时\n4. 构建关键领域AI应用时",
+  "example": "```python\n# 幻觉检测策略\nimport re\nfrom typing import Dict, List\n\nclass HallucinationDetector:\n    def __init__(self):\n        self.confidence_indicators = [\n            '可能', '也许', '据我所知', '我不确定',\n            'I think', 'maybe', 'perhaps', 'I'm not sure'\n        ]\n        self.certainty_indicators = [\n            '确定', '肯定', '绝对', '显然',\n            'definitely', 'certainly', 'absolutely', 'obviously'\n        ]\n    \n    def analyze_response(self, response: str, source_docs: List[str] = None) -> Dict:\n        # 检查不确定性语言\n        uncertainty_count = sum(1 for indicator in self.confidence_indicators \n                             if indicator.lower() in response.lower())\n        \n        # 检查过度自信语言\n        overconfidence_count = sum(1 for indicator in self.certainty_indicators \n                                if indicator.lower() in response.lower())\n        \n        # 如果有源文档，检查内容一致性\n        consistency_score = 1.0\n        if source_docs:\n            consistency_score = self._check_consistency(response, source_docs)\n        \n        return {\n            'uncertainty_signals': uncertainty_count,\n            'overconfidence_signals': overconfidence_count,\n            'consistency_score': consistency_score,\n            'hallucination_risk': self._calculate_risk(\n                uncertainty_count, overconfidence_count, consistency_score\n            )\n        }\n    \n    def _check_consistency(self, response: str, source_docs: List[str]) -> float:\n        # 简化的一致性检查：检查关键实体是否在源文档中\n        response_entities = set(re.findall(r'\\b[A-Z][a-z]+\\b', response))\n        source_text = ' '.join(source_docs)\n        \n        if not response_entities:\n            return 1.0\n        \n        found_in_source = sum(1 for entity in response_entities \n                           if entity in source_text)\n        return found_in_source / len(response_entities)\n    \n    def _calculate_risk(self, uncertainty: int, overconfidence: int, \n                       consistency: float) -> str:\n        risk_score = (overconfidence * 2) + (1 - consistency) * 3 - uncertainty\n        \n        if risk_score > 3:\n            return 'HIGH'\n        elif risk_score > 1:\n            return 'MEDIUM'\n        else:\n            return 'LOW'\n\n# 使用示例\ndetector = HallucinationDetector()\nresponse = '根据文档，该公司2023年收入为100亿美元，增长率达到了50%。'\nsource_docs = ['公司财报显示2023年收入为95亿美元...']\n\nresult = detector.analyze_response(response, source_docs)\nprint(f'幻觉风险: {result[\"hallucination_risk\"]}')  # HIGH\n```",
+  "common_misunderstanding": "1. 以为幻觉是随机的：幻觉往往有模式，如过度自信、虚构细节\n2. 认为RAG完全解决幻觉：RAG只能减少，不能完全消除\n3. 忽略幻觉的领域特异性：某些领域（如医疗）幻觉更危险\n4. 以为大模型不会幻觉：所有LLM都有幻觉问题，只是程度不同",
+  "error_cases": [
+    {
+      "error": "虚构引用",
+      "description": "模型生成不存在的论文引用或数据来源",
+      "solution": "实现引用验证机制，要求模型提供可验证的来源"
+    },
+    {
+      "error": "事实错误",
+      "description": "模型生成看似合理但事实错误的信息",
+      "solution": "结合RAG和事实检查工具，对关键信息进行验证"
+    },
+    {
+      "error": "逻辑矛盾",
+      "description": "同一回答中出现逻辑矛盾",
+      "solution": "实现一致性检查，分析回答内部逻辑"
+    }
+  ],
+  "related_terms": ["rag", "fact_checking", "grounding", "verification", "confidence_score"],
+  "upstream_concepts": ["概率生成", "训练数据分布", "模型校准"],
+  "downstream_concepts": ["RAG系统", "事实检查", "可信AI", "人机协作"],
+  "tags": ["LLM", "问题", "质量", "可靠性", "安全"],
+  "source": "Google Research论文, OpenAI安全文档, Anthropic研究",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

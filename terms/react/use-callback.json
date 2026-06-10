@@ -1,0 +1,25 @@
+{
+  "id": "react_use_callback",
+  "term": "useCallback",
+  "translation": "回调缓存钩子",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "React Hook，缓存函数引用避免子组件不必要的重渲染",
+  "actual_meaning": "useCallback返回一个记忆化的函数，只有依赖变化时才会更新。主要用于传递给使用React.memo的子组件，避免因函数引用变化导致子组件重渲染",
+  "when_used": "1. 传递回调给子组件\n2. 事件处理函数\n3. useEffect依赖",
+  "example": "```jsx\nimport { useCallback, useState, memo } from 'react';\n\nconst ExpensiveChild = memo(({ onClick, data }) => {\n  console.log('child render');\n  return <button onClick={onClick}>{data.name}</button>;\n});\n\nfunction Parent() {\n  const [count, setCount] = useState(0);\n  \n  const handleClick = useCallback(() => {\n    setCount(c => c + 1);\n  }, []);\n  \n  return (\n    <>\n      <ExpensiveChild onClick={handleClick} data={{name: 'test'}} />\n    </>\n  );\n}\n```",
+  "best_practices": ["配合React.memo使用", "依赖数组要完整", "仅对传递给子组件的回调使用"],
+  "common_mistakes": ["对不传递的函数使用useCallback", "依赖数组遗漏变量", "过度使用增加复杂度"],
+  "error_cases": [{"error": "子组件仍然频繁重渲染", "solution": "检查子组件是否使用React.memo，检查props是否都是稳定引用"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["react-hooks", "react-memo"],
+    "next_skills": ["react-optimization", "state-management"],
+    "related_skills": ["use-memo", "react-memo"],
+    "scenarios": ["性能优化", "组件优化"]
+  },
+  "related_terms": ["performance", "hooks"],
+  "tags": ["useCallback", "性能优化", "React"],
+  "source": "React官方文档"
+}

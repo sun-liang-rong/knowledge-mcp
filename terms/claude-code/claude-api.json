@@ -1,0 +1,24 @@
+{
+  "id": "claude_code_claude_api",
+  "term": "Claude API",
+  "translation": "Claude接口",
+  "layer": "框架层",
+  "category": "claude-code",
+  "sub_category": "API接口",
+  "difficulty": "intermediate",
+  "definition": "Claude API是Anthropic公司提供的RESTful API接口，用于访问Claude系列大语言模型，支持文本生成、对话、工具调用、图像理解等多种能力。",
+  "actual_meaning": "Claude API采用消息（Messages）接口设计，支持多轮对话、系统提示词、工具使用和流式响应等特性。它提供了Python和TypeScript官方SDK，并兼容OpenAI SDK格式以降低迁移成本。API的关键特性包括：支持200K上下文窗口、可调用自定义工具、支持提示缓存降低成本、支持批量API处理大量请求。在实际开发中，建议使用官方Anthropic SDK而非直接调用REST API，以获得更好的类型安全和错误处理。",
+  "when_used": "1. 开发需要集成Claude大模型能力的应用程序\n2. 构建基于Claude的聊天机器人、内容生成或数据分析工具\n3. 需要使用Claude的高级特性如工具调用、提示缓存或批量处理",
+  "example": "```python\nimport anthropic\n\n# 初始化客户端（自动支持提示缓存）\nclient = anthropic.Anthropic()\n\n# 基本调用\nmessage = client.messages.create(\n    model=\"claude-sonnet-4-20250514\",\n    max_tokens=1024,\n    system=\"你是一个专业的技术助手。\",\n    messages=[{\"role\": \"user\", \"content\": \"解释什么是RAG\"}]\n)\nprint(message.content[0].text)\n\n# 流式响应\nwith client.messages.stream(\n    model=\"claude-sonnet-4-20250514\",\n    max_tokens=1024,\n    messages=[{\"role\": \"user\", \"content\": \"写一首关于编程的诗\"}]\n) as stream:\n    for text in stream.text_stream:\n        print(text, end=\"\", flush=True)\n```",
+  "common_misunderstanding": "1. 以为Claude API只能处理文本，实际上它支持图像理解、PDF解析等多模态输入\n2. 认为每次调用都需要从头构建提示词，实际上可以通过提示缓存大幅降低重复系统提示的成本",
+  "error_cases": [
+    {"error": "RateLimitError: 请求频率超限", "description": "API调用频率超过了账户的速率限制", "solution": "实现指数退避重试机制，或申请提高API速率限制"},
+    {"error": "BadRequestError: 消息格式错误", "description": "消息列表中角色交替不正确或缺少必需字段", "solution": "确保消息严格遵循user/assistant交替格式，system提示通过system参数传递"}
+  ],
+  "related_terms": ["claude_model", "prompt_caching", "batch_api", "tool_use"],
+  "tags": ["claude-code", "API接口", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "security_api-security-top10",
+  "term": "API Security Top 10",
+  "translation": "API安全十大风险",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "OWASP发布的API安全十大风险清单，专门针对RESTful、GraphQL等API的安全威胁。",
+  "actual_meaning": "API Security Top 10（2023版）包括：API1-对象级别授权失效、API2-认证失效、API3-对象属性级别授权失效、API4-资源消耗不受限制、API5-功能级别授权失效、API6-敏感业务流不受限制访问、API7-服务端请求伪造、API8-安全配置错误、API9-资产管理不当、API10-不安全的消费端API。随着微服务和API经济的发展，API安全日益重要。",
+  "when_used": "1. API安全设计和审查\n2. 微服务安全架构\n3. API网关安全配置\n4. 第三方API集成安全评估\n5. API渗透测试",
+  "example": "```javascript\n// API1: 对象级别授权失效\n// 错误：直接使用用户提供的ID查询\napp.get('/api/orders/:id', async (req, res) => {\n  const order = await Order.findById(req.params.id);\n  res.json(order); // 可能泄露其他用户的订单\n});\n\n// 正确：验证对象所有权\napp.get('/api/orders/:id', authenticate, async (req, res) => {\n  const order = await Order.findOne({ \n    _id: req.params.id, \n    userId: req.user.id \n  });\n  if (!order) return res.status(404).json({ error: 'Not found' });\n  res.json(order);\n});\n\n// API4: 资源消耗不受限制\n// 错误：无限制的分页\napp.get('/api/products', async (req, res) => {\n  const products = await Product.find(); // 可能返回百万条记录\n  res.json(products);\n});\n\n// 正确：限制分页大小\napp.get('/api/products', async (req, res) => {\n  const page = parseInt(req.query.page) || 1;\n  const limit = Math.min(parseInt(req.query.limit) || 20, 100);\n  const products = await Product.find().skip((page-1)*limit).limit(limit);\n  res.json({ data: products, page, limit });\n});\n\n// API7: SSRF\n// 错误：直接请求用户提供的URL\napp.get('/api/fetch-url', async (req, res) => {\n  const response = await fetch(req.query.url); // SSRF风险\n  res.send(await response.text());\n});\n\n// 正确：验证和限制URL\napp.get('/api/fetch-url', async (req, res) => {\n  const url = new URL(req.query.url);\n  if (!['https:'].includes(url.protocol)) {\n    return res.status(400).json({ error: 'Invalid protocol' });\n  }\n  // 验证不是内网地址\n  if (isPrivateIP(url.hostname)) {\n    return res.status(403).json({ error: 'Private IP not allowed' });\n  }\n  // ...\n});\n```",
+  "best_practices": ["实施对象级别授权检查", "限制API速率和分页大小", "验证所有用户输入的URL", "使用API网关统一安全策略"],
+  "common_mistakes": ["忽略对象级别授权", "不限制API调用频率", "直接信任客户端数据", "不监控API异常行为"],
+  "error_cases": [{"error": "越权访问", "solution": "实施对象所有权验证，使用ABAC策略"}, {"error": "API滥用", "solution": "实施速率限制，监控异常调用模式"}, {"error": "SSRF攻击", "solution": "验证URL白名单，禁止内网地址访问"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["api-design", "authentication"], "next_skills": ["threat-modeling", "penetration-testing-methodology"], "related_skills": ["api-key", "rate-limiting-security", "oauth2"], "scenarios": ["API安全设计", "微服务安全", "API网关配置"]},
+  "related_terms": ["owasp-top10", "api-key", "oauth2", "rate-limiting-security"],
+  "tags": ["安全", "API安全", "OWASP", "微服务"],
+  "source": "OWASP API Security Top 10 (2023)"
+}

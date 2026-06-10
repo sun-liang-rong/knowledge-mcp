@@ -1,0 +1,38 @@
+{
+  "id": "testing_unit_testing",
+  "term": "Unit Testing",
+  "translation": "单元测试",
+  "category": "testing",
+  "sub_category": "测试方法",
+  "difficulty": "intermediate",
+  "definition": "对软件中最小可测试单元进行检查和验证的测试方法。",
+  "实际含义": "单元测试是软件质量保证的基础。它针对函数、方法或类进行测试，确保每个单元按预期工作。好的单元测试能快速发现问题、支持重构、提供文档。单元测试通常使用测试框架（如Jest、pytest）编写，遵循AAA模式（Arrange-Act-Assert）。",
+  "when_used": "1. 编写新功能时\n2. 修复bug时\n3. 重构代码时\n4. 持续集成时\n5. 确保代码质量时",
+  "example": "```javascript\n// 1. JavaScript单元测试（Jest）\n// math.js\nexport const add = (a, b) => a + b;\nexport const subtract = (a, b) => a - b;\nexport const multiply = (a, b) => a * b;\nexport const divide = (a, b) => {\n  if (b === 0) throw new Error('Division by zero');\n  return a / b;\n};\n\n// math.test.js\nimport { add, subtract, multiply, divide } from './math';\n\ndescribe('Math functions', () => {\n  test('add returns sum of two numbers', () => {\n    expect(add(1, 2)).toBe(3);\n    expect(add(-1, 1)).toBe(0);\n    expect(add(0, 0)).toBe(0);\n  });\n  \n  test('subtract returns difference', () => {\n    expect(subtract(5, 3)).toBe(2);\n    expect(subtract(3, 5)).toBe(-2);\n  });\n  \n  test('multiply returns product', () => {\n    expect(multiply(2, 3)).toBe(6);\n    expect(multiply(-2, 3)).toBe(-6);\n  });\n  \n  test('divide returns quotient', () => {\n    expect(divide(6, 2)).toBe(3);\n    expect(divide(5, 2)).toBe(2.5);\n  });\n  \n  test('divide throws error for division by zero', () => {\n    expect(() => divide(1, 0)).toThrow('Division by zero');\n  });\n});\n\n// 2. 异步测试\n// api.js\nexport const fetchUser = async (id) => {\n  const response = await fetch(`/api/users/${id}`);\n  if (!response.ok) throw new Error('User not found');\n  return response.json();\n};\n\n// api.test.js\nimport { fetchUser } from './api';\n\n// Mock fetch\nglobal.fetch = jest.fn();\n\ndescribe('fetchUser', () => {\n  beforeEach(() => {\n    fetch.mockClear();\n  });\n  \n  test('returns user data on success', async () => {\n    const mockUser = { id: 1, name: 'John' };\n    fetch.mockResolvedValueOnce({\n      ok: true,\n      json: () => Promise.resolve(mockUser)\n    });\n    \n    const user = await fetchUser(1);\n    expect(user).toEqual(mockUser);\n    expect(fetch).toHaveBeenCalledWith('/api/users/1');\n  });\n  \n  test('throws error on failure', async () => {\n    fetch.mockResolvedValueOnce({ ok: false });\n    \n    await expect(fetchUser(1)).rejects.toThrow('User not found');\n  });\n});\n\n// 3. Vue组件测试\nimport { mount } from '@vue/test-utils';\nimport Counter from './Counter.vue';\n\ndescribe('Counter.vue', () => {\n  test('renders correctly', () => {\n    const wrapper = mount(Counter);\n    expect(wrapper.text()).toContain('Count: 0');\n  });\n  \n  test('increments count on button click', async () => {\n    const wrapper = mount(Counter);\n    await wrapper.find('button').trigger('click');\n    expect(wrapper.text()).toContain('Count: 1');\n  });\n  \n  test('emits event on increment', async () => {\n    const wrapper = mount(Counter);\n    await wrapper.find('button').trigger('click');\n    expect(wrapper.emitted('increment')).toBeTruthy();\n  });\n});\n\n// 4. React组件测试\nimport { render, screen, fireEvent } from '@testing-library/react';\nimport Counter from './Counter';\n\ndescribe('Counter', () => {\n  test('renders initial count', () => {\n    render(<Counter initialCount={0} />);\n    expect(screen.getByText('Count: 0')).toBeInTheDocument();\n  });\n  \n  test('increments count on click', () => {\n    render(<Counter initialCount={0} />);\n    fireEvent.click(screen.getByRole('button'));\n    expect(screen.getByText('Count: 1')).toBeInTheDocument();\n  });\n});\n```\n\n```python\n# 5. Python单元测试（pytest）\n# math.py\ndef add(a, b):\n    return a + b\n\ndef divide(a, b):\n    if b == 0:\n        raise ValueError('Division by zero')\n    return a / b\n\n# test_math.py\nimport pytest\nfrom math import add, divide\n\ndef test_add():\n    assert add(1, 2) == 3\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0\n\ndef test_divide():\n    assert divide(6, 2) == 3\n    assert divide(5, 2) == 2.5\n\ndef test_divide_by_zero():\n    with pytest.raises(ValueError, match='Division by zero'):\n        divide(1, 0)\n\n# 6. 使用fixture\n@pytest.fixture\ndef sample_data():\n    return {'name': 'John', 'age': 30}\n\ndef test_sample_data(sample_data):\n    assert sample_data['name'] == 'John'\n    assert sample_data['age'] == 30\n\n# 7. 参数化测试\n@pytest.mark.parametrize('a, b, expected', [\n    (1, 2, 3),\n    (-1, 1, 0),\n    (0, 0, 0),\n])\ndef test_add_parametrized(a, b, expected):\n    assert add(a, b) == expected\n```\n\n```bash\n# 8. 运行测试\n# JavaScript\nnpm test\nnpm test -- --coverage\nnpm test -- --watch\n\n# Python\npytest\npytest --cov\npytest -v\n\n# 9. 测试覆盖率\n# JavaScript (Jest)\nnpm test -- --coverage\n\n# Python (pytest-cov)\npytest --cov=src --cov-report=html\n\n# 10. 测试最佳实践\n# AAA模式\n# Arrange: 准备测试数据\n# Act: 执行被测试的操作\n# Assert: 验证结果\n\n# 测试命名\ntest('should return sum when adding two numbers', () => {})\n\n# 测试独立性\n# 每个测试应该独立运行\n# 不依赖其他测试的结果\n\n# 测试可读性\n# 测试代码应该清晰易读\n# 作为文档使用\n```\n\n```json\n// 11. Jest配置\n// jest.config.js\nmodule.exports = {\n  testEnvironment: 'jsdom',\n  setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],\n  moduleNameMapper: {\n    '^@/(.*)$': '<rootDir>/src/$1'\n  },\n  collectCoverageFrom: [\n    'src/**/*.{js,jsx,ts,tsx}',\n    '!src/**/*.d.ts'\n  ],\n  coverageThreshold: {\n    global: {\n      branches: 80,\n      functions: 80,\n      lines: 80,\n      statements: 80\n    }\n  }\n};\n```",
+  "common_misunderstanding": "1. 测试浪费时间：测试实际上节省时间\n2. 只测试 happy path：应该测试边界和错误情况\n3. 测试太复杂：应该保持测试简单\n4. 忽略测试覆盖率：覆盖率是质量指标\n5. 不维护测试：测试需要随代码更新",
+  "error_cases": [
+    {
+      "error": "测试不稳定",
+      "description": "测试时而通过时而失败",
+      "solution": "隔离测试，避免依赖外部状态"
+    },
+    {
+      "error": "测试太慢",
+      "description": "测试执行时间过长",
+      "solution": "并行运行，mock外部依赖"
+    },
+    {
+      "error": "测试难以维护",
+      "description": "测试代码过于复杂",
+      "solution": "重构测试，使用辅助函数"
+    }
+  ],
+  "related_terms": ["integration_testing", "e2e_testing", "tdd", "mock", "assertion", "coverage"],
+  "upstream_concepts": ["软件测试", "质量保证", "持续集成"],
+  "downstream_concepts": ["测试驱动开发", "持续部署", "代码质量"],
+  "tags": ["测试", "单元测试", "质量保证", "TDD"],
+  "source": "Jest文档, pytest文档, 测试驱动开发",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

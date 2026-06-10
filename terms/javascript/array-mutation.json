@@ -1,0 +1,19 @@
+{
+  "id": "javascript_array_mutation",
+  "term": "Array Mutation Methods",
+  "translation": "数组变异方法",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "会直接修改原数组的方法，包括 push、pop、shift、unshift、splice、sort、reverse、fill 等。",
+  "actual_meaning": "这些方法直接修改原数组，在函数式编程和状态管理（如 React/Redux）中需要特别注意，通常需要结合展开运算符或 slice 创建副本后再操作。",
+  "when_used": "需要向数组添加/删除元素、排序、反转、填充等操作时使用。在需要保持不可变性的场景中应避免直接使用。",
+  "example": "const arr = [1, 2, 3, 4, 5];\n\n// 添加/删除\narr.push(6); // [1,2,3,4,5,6] 返回新长度\narr.pop(); // [1,2,3,4,5] 返回被删元素\narr.unshift(0); // [0,1,2,3,4,5]\narr.shift(); // [1,2,3,4,5]\n\n// splice 删除/插入/替换\narr.splice(2, 1, 'a', 'b'); // [1,2,'a','b',4,5]\n\n// 排序和反转\narr.reverse();\narr.sort((a, b) => a - b);",
+  "best_practices": ["在 React/Redux 等框架中避免直接变异，使用展开运算符创建副本", "使用 toSorted()、toReversed()、toSpliced() 等非变异替代方法（ES2023）", "sort() 默认按 Unicode 排序，数字排序需要比较函数"],
+  "common_mistakes": ["sort() 不传比较函数导致数字排序错误 [1,10,2,3]", "splice 返回被删除元素而非新数组", "在 React state 中直接使用 push 导致不触发重渲染"],
+  "error_cases": [{"error": "arr.push is not a function", "solution": "确认变量是数组类型，可使用 Array.isArray() 检查"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["javascript_arrays"], "next_skills": ["javascript_immutable_update", "javascript_array_sort"], "related_skills": ["javascript_spread_rest", "javascript_array_iteration"], "scenarios": ["列表增删改", "队列/栈实现", "数据排序"]},
+  "related_terms": ["Array.prototype.push", "Array.prototype.splice", "Array.prototype.sort", "spread-operator"],
+  "tags": ["array", "mutation", "mutable", "es5"],
+  "source": "ECMAScript Specification"
+}

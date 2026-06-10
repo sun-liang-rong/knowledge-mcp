@@ -1,0 +1,25 @@
+{
+  "id": "ai_question_answering",
+  "term": "Question Answering",
+  "translation": "问答系统",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "根据给定的上下文或知识库回答用户问题的NLP任务",
+  "actual_meaning": "从文档或知识库中抽取或生成答案，是智能助手和搜索引擎的核心能力",
+  "when_used": "智能客服、搜索引擎、知识管理、智能助手",
+  "example": "```python\nfrom transformers import AutoTokenizer, AutoModelForQuestionAnswering\nimport torch\n\n# 抽取式问答\nmodel_name = 'bert-base-chinese'\ntokenizer = AutoTokenizer.from_pretrained(model_name)\nmodel = AutoModelForQuestionAnswering.from_pretrained(model_name)\n\nquestion = '谁创立了阿里巴巴？'\ncontext = '阿里巴巴集团由马云于1999年在杭州创立，是全球最大的电子商务公司之一。'\n\ninputs = tokenizer(question, context, return_tensors='pt')\nwith torch.no_grad():\n    outputs = model(**inputs)\n\nstart_idx = torch.argmax(outputs.start_logits)\nend_idx = torch.argmax(outputs.end_logits) + 1\nanswer = tokenizer.convert_tokens_to_string(\n    tokenizer.convert_ids_to_tokens(inputs['input_ids'][0][start_idx:end_idx])\n)\nprint(f'答案: {answer}')  # 马云\n\n# 使用pipeline\nfrom transformers import pipeline\nqa_pipeline = pipeline('question-answering', model=model_name)\nresult = qa_pipeline(question=question, context=context)\nprint(result)\n\n# 生成式问答（使用LLM）\nfrom transformers import AutoModelForCausalLM\nqa_model = AutoModelForCausalLM.from_pretrained('gpt2-chinese')\nprompt = f'问题：{question}\\n背景：{context}\\n答案：'\ninputs = tokenizer(prompt, return_tensors='pt')\noutputs = qa_model.generate(**inputs, max_length=200)\nanswer = tokenizer.decode(outputs[0], skip_special_tokens=True)\n```",
+  "best_practices": ["选择合适的问答范式（抽取式/生成式）", "处理长文档的分段", "评估答案质量"],
+  "common_mistakes": ["上下文太长超过限制", "没有处理无答案情况", "答案边界不准确"],
+  "error_cases": [{"error": "答案不准确", "solution": "增加上下文质量，使用更强的预训练模型"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["NLP基础", "BERT", "文本理解"],
+    "next_skills": ["多轮对话", "知识图谱问答", "开放域问答"],
+    "related_skills": ["信息检索", "阅读理解", "对话系统"],
+    "scenarios": ["智能客服", "搜索引擎", "知识管理"]
+  },
+  "related_terms": ["ai_nlp", "ai_bert", "ai_information_retrieval"],
+  "tags": ["NLP", "问答", "信息抽取", "智能助手"],
+  "source": "NLP应用实践"
+}

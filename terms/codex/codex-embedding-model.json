@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-embedding-model",
+  "term": "Codex Embedding Model",
+  "translation": "Codex嵌入模型",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "将文本转换为高维向量表示的专用模型，用于语义搜索、相似度计算、聚类和RAG系统。",
+  "actual_meaning": "Embedding模型将文本映射到向量空间，语义相近的文本在向量空间中距离也近。text-embedding-3-small和text-embedding-3-large是OpenAI最新的嵌入模型，支持降维和多语言。",
+  "when_used": "1. RAG系统的文档检索\n2. 语义搜索\n3. 文本相似度计算\n4. 文档聚类和分类\n5. 推荐系统",
+  "example": "```python\nfrom openai import OpenAI\nimport numpy as np\n\nclient = OpenAI()\n\n# 生成单个文本的embedding\nresponse = client.embeddings.create(\n    input=\"Python is a programming language\",\n    model=\"text-embedding-3-small\"\n)\nembedding = response.data[0].embedding\nprint(f\"Dimension: {len(embedding)}\")  # 1536\n\n# 批量生成embeddings\ntexts = [\n    \"How to learn Python\",\n    \"Python tutorial for beginners\",\n    \"JavaScript vs Python comparison\",\n    \"Cooking recipes for dinner\"\n]\nresponse = client.embeddings.create(\n    input=texts,\n    model=\"text-embedding-3-small\"\n)\nembeddings = [item.embedding for item in response.data]\n\n# 计算余弦相似度\ndef cosine_similarity(a, b):\n    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))\n\n# 语义搜索\ndef semantic_search(query: str, documents: list, top_k=3):\n    # 生成query的embedding\n    query_emb = client.embeddings.create(\n        input=query, model=\"text-embedding-3-small\"\n    ).data[0].embedding\n\n    # 计算与每个文档的相似度\n    similarities = []\n    for doc, doc_emb in zip(documents, embeddings):\n        sim = cosine_similarity(query_emb, doc_emb)\n        similarities.append((doc, sim))\n\n    # 返回top_k结果\n    return sorted(similarities, key=lambda x: x[1], reverse=True)[:top_k]\n\nresults = semantic_search(\"Python学习教程\", texts)\nfor doc, score in results:\n    print(f\"{score:.3f}: {doc}\")\n```",
+  "best_practices": ["small模型适合大多数场景（性价比高）", "批量请求减少API调用次数", "缓存embedding避免重复计算"],
+  "common_mistakes": ["混淆embedding和chat模型", "不缓存导致重复调用浪费成本", "embedding维度选择不当"],
+  "error_cases": [{"error": "Input too long", "solution": "分割文本或使用chunking策略"}, {"error": "Dimension mismatch", "solution": "确保所有embedding使用相同模型"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-api"], "next_skills": ["codex-reranking", "codex-hybrid-search"], "related_skills": ["codex-knowledge-base"], "scenarios": ["RAG系统", "语义搜索"]},
+  "related_terms": ["codex-reranking", "codex-hybrid-search", "codex-knowledge-base"],
+  "tags": ["codex", "embedding", "vector", "semantic-search"],
+  "source": "OpenAI API文档 Embeddings"
+}

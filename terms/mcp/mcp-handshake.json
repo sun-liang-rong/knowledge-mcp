@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_handshake",
+  "term": "MCP Handshake",
+  "translation": "MCP握手",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "beginner",
+  "definition": "MCP连接建立时Client和Server之间交换初始化消息的过程，包括协议版本协商、能力声明和客户端信息交换，是MCP生命周期的第一个阶段。",
+  "actual_meaning": "MCP握手过程：1)Client发送initialize请求，包含协议版本、支持的能力和客户端信息；2)Server响应自身支持的能力和服务器信息；3)Client发送initialized通知确认握手完成。握手成功后双方才能进行正常的工具调用和资源访问。",
+  "when_used": "MCP连接建立时、排查初始化失败问题、理解MCP通信流程。",
+  "example": "# MCP握手完整流程\n# Step 1: Client → Server (initialize)\n{\n  \"method\": \"initialize\",\n  \"params\": {\n    \"protocolVersion\": \"2025-03-26\",\n    \"capabilities\": {\"roots\": {\"listChanged\": true}},\n    \"clientInfo\": {\"name\": \"Claude\", \"version\": \"1.0\"}\n  }\n}\n\n# Step 2: Server → Client (initialize response)\n{\n  \"result\": {\n    \"protocolVersion\": \"2025-03-26\",\n    \"capabilities\": {\"tools\": {}, \"resources\": {}},\n    \"serverInfo\": {\"name\": \"MyMCP\", \"version\": \"2.0\"}\n  }\n}\n\n# Step 3: Client → Server (initialized notification)\n{\"method\": \"notifications/initialized\"}",
+  "best_practices": ["握手前检查协议版本兼容性", "准确声明自身能力避免后续不兼容", "设置握手超时避免无限等待"],
+  "common_mistakes": ["跳过initialized通知直接发送业务请求", "声明了不支持的能力导致后续错误", "不处理握手失败导致连接处于不确定状态"],
+  "error_cases": [{"error": "协议版本不匹配导致握手失败", "solution": "Client和Server都应支持多个协议版本，在握手时选择双方都支持的最高版本"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["mcp-protocol"], "next_skills": ["mcp-lifecycle", "mcp-initialization"], "related_skills": ["mcp-stdio", "mcp-sse"], "scenarios": ["MCP连接建立", "协议兼容性检查", "初始调试"]},
+  "related_terms": ["mcp-lifecycle", "mcp-initialization", "mcp-protocol"],
+  "tags": ["mcp", "handshake", "initialization", "protocol"],
+  "source": "MCP Specification - Initialization"
+}

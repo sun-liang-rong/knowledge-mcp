@@ -1,0 +1,19 @@
+{
+  "id": "backend_graphql_federation",
+  "term": "GraphQL Federation",
+  "translation": "GraphQL 联邦",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "expert",
+  "definition": "Apollo Federation 是一种 GraphQL 架构模式，允许多个独立的 GraphQL 服务组合成一个统一的 API 网关。",
+  "actual_meaning": "联邦架构解决大型 GraphQL Schema 的组织问题，每个团队维护自己的子图，通过网关聚合。",
+  "when_used": "微服务架构、多团队协作、大型 GraphQL API、需要独立部署和扩展。",
+  "example": "# 子图定义\n# users-subgraph\ntype User @key(fields: \"id\") {\n  id: ID!\n  name: String!\n}\n\n# posts-subgraph\ntype Post {\n  id: ID!\n  author: User!\n}\n\nextend type User @key(fields: \"id\") {\n  id: ID! @external\n  posts: [Post!]!\n}",
+  "best_practices": ["合理划分子图边界", "使用 @key 定义实体主键", "避免循环依赖"],
+  "common_mistakes": ["子图划分不合理", "实体解析性能差", "网关配置复杂"],
+  "error_cases": [{"error": "Federation resolution failed", "solution": "检查 @key 指令和实体解析器是否正确"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["graphql", "graphql-subscription"], "next_skills": ["graphql-schema-stitching"], "related_skills": ["graphql-schema-stitching"], "scenarios": ["微服务 GraphQL", "多团队协作", "大型 API 网关"]},
+  "related_terms": ["graphql", "federation", "microservices", "gateway"],
+  "tags": ["graphql", "federation", "microservices", "architecture"],
+  "source": "Apollo Federation Documentation"
+}

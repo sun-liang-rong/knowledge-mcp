@@ -1,0 +1,37 @@
+{
+  "id": "database_read_write_splitting",
+  "term": "Read-Write Splitting",
+  "translation": "读写分离",
+  "layer": "架构层",
+  "category": "database",
+  "sub_category": "性能优化",
+  "difficulty": "advanced",
+  "definition": "将数据库的读操作和写操作分配到不同服务器上的架构模式，主库负责写，从库负责读。",
+  "actual_meaning": "读写分离是基于主从复制的架构优化方案。主库处理所有写操作和强一致性读，从库处理普通读请求。这种架构能有效分散数据库负载，提升系统整体吞吐量。实现方式包括应用层路由、中间件代理（如ProxySQL、MyCat）和ORM框架内置支持。",
+  "when_used": "1. 读请求远多于写请求时\n2. 数据库读压力成为瓶颈时\n3. 已有主从复制架构时\n4. 部分读请求可以接受短暂延迟时\n5. 需要分析查询不影响主库时",
+  "example": "```typescript\n// 应用层读写分离路由\nimport mysql from 'mysql2/promise';\n\nconst masterPool = mysql.createPool({\n  host: 'master-host',\n  port: 3306,\n  user: 'app',\n  password: 'password',\n  database: 'mydb',\n  connectionLimit: 20\n});\n\nconst slavePool = mysql.createPool({\n  host: 'slave-host',\n  port: 3306,\n  user: 'app',\n  password: 'password',\n  database: 'mydb',\n  connectionLimit: 50\n});\n\nclass DatabaseRouter {\n  async query(sql: string, params?: any[]) {\n    const isRead = /^\\s*SELECT/i.test(sql);\n    const pool = isRead ? slavePool : masterPool;\n    return pool.query(sql, params);\n  }\n\n  // 强制从主库读取（写后读场景）\n  async queryFromMaster(sql: string, params?: any[]) {\n    return masterPool.query(sql, params);\n  }\n\n  // 事务中的所有操作都走主库\nn  async transaction(callback: (conn: any) => Promise<any>) {\n    const conn = await masterPool.getConnection();\n    try {\n      await conn.beginTransaction();\n      const result = await callback(conn);\n      await conn.commit();\n      return result;\n    } catch (error) {\n      await conn.rollback();\n      throw error;\n    } finally {\n      conn.release();\n    }\n  }\n}\n\n// 使用示例\nconst db = new DatabaseRouter();\n\n// 读操作走从库\nconst users = await db.query('SELECT * FROM users WHERE status = ?', ['active']);\n\n// 写操作走主库\nawait db.query('INSERT INTO users (name, email) VALUES (?, ?)', ['John', 'john@example.com']);\n\n// 写后读：强制从主库读取\nawait db.query('UPDATE users SET name = ? WHERE id = ?', ['Jane', 1]);\nconst user = await db.queryFromMaster('SELECT * FROM users WHERE id = ?', [1]);\n```\n\n```yaml\n# ProxySQL读写分离配置\nmysql_servers:\n  - hostgroup_id: 10  # 写组\n    hostname: master-host\n    port: 3306\n  - hostgroup_id: 20  # 读组\n    hostname: slave1-host\n    port: 3306\n  - hostgroup_id: 20\n    hostname: slave2-host\n    port: 3306\n\nmysql_query_rules:\n  - rule_id: 1\n    match_pattern: \"^SELECT.*FOR UPDATE$\"\n    destination_hostgroup: 10  # SELECT FOR UPDATE走主库\n  - rule_id: 2\n    match_pattern: \"^SELECT\"\n    destination_hostgroup: 20  # 普通SELECT走从库\n  - rule_id: 3\n    match_pattern: \"^(INSERT|UPDATE|DELETE)\"\n    destination_hostgroup: 10  # 写操作走主库\n```",
+  "common_misunderstanding": "1. 读写分离后不需要主从复制：读写分离依赖主从复制作为基础\n2. 所有读都可以走从库：写后读必须走主库，否则可能读到旧数据\n3. 读写分离能无限扩展：单主库写入仍然是瓶颈",
+  "error_cases": [
+    {
+      "error": "主从延迟导致读到旧数据",
+      "description": "写入主库后立即从从库读取，读到未同步的数据",
+      "solution": "关键读操作强制走主库，或引入延迟检测机制"
+    },
+    {
+      "error": "从库过载",
+      "description": "所有读请求集中到一个从库",
+      "solution": "配置多个从库并做负载均衡，或使用连接池控制并发"
+    },
+    {
+      "error": "主库意外接收大量读请求",
+      "description": "路由规则配置错误导致主库压力过大",
+      "solution": "检查路由配置，确保读写规则正确匹配"
+    }
+  ],
+  "related_terms": ["replication", "master-slave", "load-balancing", "proxy-sql", "connection-pool"],
+  "tags": ["数据库", "读写分离", "性能优化", "架构模式"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

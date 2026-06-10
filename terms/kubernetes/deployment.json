@@ -1,0 +1,51 @@
+{
+  "id": "kubernetes_deployment",
+  "term": "Deployment",
+  "translation": "部署",
+  "category": "kubernetes",
+  "sub_category": "工作负载",
+  "difficulty": "intermediate",
+  "definition": "Kubernetes中用于管理无状态应用的工作负载，提供声明式更新、滚动发布和回滚能力。",
+  "实际含义": "Deployment是Kubernetes中最常用的工作负载类型。它管理Pod的副本集，确保指定数量的Pod始终运行。Deployment支持滚动更新、回滚、扩缩容等操作，是实现零停机部署的关键。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["kubernetes_pod"],
+    "next_skills": ["service", "ingress"],
+    "related_skills": ["kubernetes", "rolling_update", "scaling"],
+    "scenarios": ["应用部署", "滚动更新", "自动扩缩容", "回滚"]
+  },
+  "when_used": [
+    "部署无状态应用时",
+    "需要自动扩缩容时",
+    "实现滚动更新时",
+    "需要回滚能力时"
+  ],
+  "example": "```yaml\n# 1. 基础Deployment\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: my-app\n  labels:\n    app: my-app\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: my-app\n  template:\n    metadata:\n      labels:\n        app: my-app\n    spec:\n      containers:\n      - name: my-app\n        image: my-app:1.0.0\n        ports:\n        - containerPort: 8080\n        resources:\n          requests:\n            memory: \"64Mi\"\n            cpu: \"250m\"\n          limits:\n            memory: \"128Mi\"\n            cpu: \"500m\"\n        livenessProbe:\n          httpGet:\n            path: /health\n            port: 8080\n          initialDelaySeconds: 30\n          periodSeconds: 10\n        readinessProbe:\n          httpGet:\n            path: /ready\n            port: 8080\n          initialDelaySeconds: 5\n          periodSeconds: 5\n\n# 2. 滚动更新配置\nspec:\n  replicas: 3\n  strategy:\n    type: RollingUpdate\n    rollingUpdate:\n      maxSurge: 1        # 最大超出副本数\n      maxUnavailable: 0  # 最大不可用副本数\n\n# 3. 环境变量\nspec:\n  containers:\n  - name: my-app\n    image: my-app:1.0.0\n    env:\n    - name: NODE_ENV\n      value: \"production\"\n    - name: DATABASE_URL\n      valueFrom:\n        secretKeyRef:\n          name: db-secret\n          key: url\n    - name: CONFIG_VALUE\n      valueFrom:\n        configMapKeyRef:\n          name: app-config\n          key: config\n\n# 4. 卷挂载\nspec:\n  containers:\n  - name: my-app\n    image: my-app:1.0.0\n    volumeMounts:\n    - name: config-volume\n      mountPath: /app/config\n    - name: data-volume\n      mountPath: /app/data\n  volumes:\n  - name: config-volume\n    configMap:\n      name: app-config\n  - name: data-volume\n    persistentVolumeClaim:\n      claimName: app-data-pvc\n\n# 5. HPA自动扩缩容\napiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: my-app-hpa\nspec:\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: my-app\n  minReplicas: 2\n  maxReplicas: 10\n  metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 70\n  - type: Resource\n    resource:\n      name: memory\n      target:\n        type: Utilization\n        averageUtilization: 80\n```\n\n```bash\n# 常用命令\n# 创建Deployment\nkubectl apply -f deployment.yaml\n\n# 查看Deployment\nkubectl get deployments\nkubectl describe deployment my-app\n\n# 扩缩容\nkubectl scale deployment my-app --replicas=5\n\n# 滚动更新\nkubectl set image deployment/my-app my-app=my-app:2.0.0\n\n# 查看滚动更新状态\nkubectl rollout status deployment/my-app\n\n# 回滚\nkubectl rollout undo deployment/my-app\nkubectl rollout undo deployment/my-app --to-revision=2\n\n# 查看历史版本\nkubectl rollout history deployment/my-app\n\n# 暂停/恢复滚动更新\nkubectl rollout pause deployment/my-app\nkubectl rollout resume deployment/my-app\n```",
+  "common_misunderstanding": [
+    "直接创建Pod：应该使用Deployment管理Pod",
+    "忽略资源限制：可能导致资源竞争",
+    "不配置健康检查：无法自动检测故障"
+  ],
+  "error_cases": [
+    {
+      "error": "Deployment卡住",
+      "description": "Deployment状态一直是Waiting或Progressing",
+      "solution": "检查Pod事件，查看是否有镜像拉取失败或资源不足"
+    },
+    {
+      "error": "回滚失败",
+      "description": "回滚到之前的版本失败",
+      "solution": "检查revision历史，确保有可回滚的版本"
+    },
+    {
+      "error": "扩缩容不生效",
+      "description": "HPA没有按预期扩缩容",
+      "solution": "检查metrics-server是否正常，确保资源请求配置正确"
+    }
+  ],
+  "related_terms": ["pod", "replicaset", "service", "hpa", "rolling_update"],
+  "tags": ["Kubernetes", "Deployment", "容器编排", "云原生"],
+  "source": "Kubernetes官方文档, Kubernetes in Action",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

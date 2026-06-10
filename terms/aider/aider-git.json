@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-git",
+  "term": "Aider Git Integration",
+  "translation": "Aider Git 集成",
+  "layer": "概念层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider 与 Git 的深度集成，自动提交 AI 修改、支持撤销和历史管理。",
+  "actual_meaning": "Aider 的 Git 集成是其核心特性之一，每次 AI 修改文件后自动创建 commit，形成清晰的修改历史，便于审查和回滚。",
+  "when_used": "使用 Aider 编辑代码时自动生效，需要撤销 AI 修改或查看修改历史时。",
+  "example": "```bash\n# Aider 自动 Git 提交\naider main.py\n# AI 修改文件后自动 commit:\n# \"aider: Updated main.py to add error handling\"\n\n# 撤销最后一次 AI 修改\n/undo\n\n# 查看 Aider 的修改历史\ngit log --oneline --grep=\"aider:\"\n\n# 回滚特定的 AI 修改\ngit revert <commit-hash>\n\n# 禁用自动提交\naider --no-auto-commits main.py\n\n# 脏文件自动提交\naider --dirty-commits main.py\n```",
+  "best_practices": ["保持自动提交启用便于追踪", "在大修改前创建 checkpoint", "定期审查 AI 的 commit 内容"],
+  "common_mistakes": ["禁用自动提交后忘记手动 commit", "不检查 AI 修改就继续下一步"],
+  "error_cases": [{"error": "Auto-commit failed", "solution": "检查 Git 状态和权限"}, {"error": "Cannot undo AI changes", "solution": "使用 git reflog 找回修改"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-install"], "next_skills": ["aider-auto-commit", "aider-undo"], "related_skills": ["aider-undo", "aider-diff"], "scenarios": ["版本控制", "修改追踪", "回滚"]},
+  "related_terms": ["aider-auto-commit", "aider-undo", "aider-diff"],
+  "tags": ["git", "version-control", "auto-commit"],
+  "source": "https://aider.chat/docs/git.html"
+}

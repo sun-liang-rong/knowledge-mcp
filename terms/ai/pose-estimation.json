@@ -1,0 +1,19 @@
+{
+  "id": "ai_pose_estimation",
+  "term": "Pose Estimation",
+  "translation": "姿态估计",
+  "layer": "应用层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "从图像或视频中检测人体关键点（如关节位置）并推断姿态的计算机视觉任务。",
+  "actual_meaning": "在实际开发中，姿态估计分为2D姿态估计（如OpenPose、HRNet）和3D姿态估计。需要处理遮挡、多人交互等挑战。广泛应用于动作识别、运动分析、人机交互。",
+  "when_used": "动作识别、运动分析、健身应用、动画制作、人机交互时使用。",
+  "example": "# MediaPipe姿态估计\nimport mediapipe as mp\nmp_pose = mp.solutions.pose\nwith mp_pose.Pose(static_image_mode=True) as pose:\n    results = pose.process(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))\n    landmarks = results.pose_landmarks.landmark\n    # 获取关键点坐标\n    left_shoulder = landmarks[mp_pose.PoseLandmark.LEFT_SHOULDER]",
+  "best_practices": ["根据精度和速度需求选择模型", "处理遮挡情况", "使用时序信息提升稳定性"],
+  "common_mistakes": ["忽略遮挡导致关键点抖动", "不处理多人场景", "2D到3D提升时误差累积"],
+  "error_cases": [{"error": "关键点检测不稳定", "solution": "使用时序平滑或增加置信度阈值"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["object-detection-adv", "convolution"], "next_skills": ["optical-flow"], "related_skills": ["optical-flow", "depth-estimation"], "scenarios": ["动作识别", "运动分析"]},
+  "related_terms": ["object-detection-adv", "optical-flow", "depth-estimation"],
+  "tags": ["computer-vision", "pose", "keypoint"],
+  "source": "计算机视觉"
+}

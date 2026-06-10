@@ -1,0 +1,19 @@
+{
+  "id": "llm_model_soup",
+  "term": "Model Soup",
+  "translation": "模型汤",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "将同一模型在不同超参数或数据下训练的多个检查点进行权重平均，获得泛化性能更好的单一模型。",
+  "actual_meaning": "在实际开发中，Model Soup通过对多个训练好的模型权重取平均，通常能获得比单个模型更好的泛化性能。不需要额外推理成本，因为结果是单一模型。Uniform Soup是最简单的方法。",
+  "when_used": "提升模型泛化性能、无需额外推理成本的模型改进、集成学习的替代方案时使用。",
+  "example": "import torch\ndef uniform_soup(model_paths):\n    models = [torch.load(p) for p in model_paths]\n    soup = {}\n    for key in models[0].keys():\n        soup[key] = sum(m[key] for m in models) / len(models)\n    return soup\n# 使用不同随机种子训练多个模型\n# 然后合并\nsoup = uniform_soup(['model_seed1.pt', 'model_seed2.pt', 'model_seed3.pt'])\ntorch.save(soup, 'soup_model.pt')",
+  "best_practices": ["使用不同随机种子训练", "选择损失最低的检查点", "评估每个检查点的质量"],
+  "common_mistakes": ["合并质量差异大的检查点", "不评估合并效果", "混淆Model Soup和模型集成"],
+  "error_cases": [{"error": "Soup效果不如最佳单模型", "solution": "选择更高质量的检查点，使用Greedy Soup"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["model-merging-llm"], "next_skills": ["model-ensemble"], "related_skills": ["model-merging-llm", "model-ensemble"], "scenarios": ["泛化提升", "模型优化"]},
+  "related_terms": ["model-merging-llm", "model-ensemble"],
+  "tags": ["merging", "ensemble", "averaging"],
+  "source": "Wortsman et al. 2022"
+}

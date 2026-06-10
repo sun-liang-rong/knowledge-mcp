@@ -1,0 +1,32 @@
+{
+  "id": "ai_regularization",
+  "term": "Regularization",
+  "translation": "正则化",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "训练技术",
+  "difficulty": "intermediate",
+  "definition": "通过在损失函数中添加惩罚项或在网络结构中引入约束，防止模型过拟合的技术。",
+  "actual_meaning": "正则化是控制模型复杂度的核心手段。L1 正则化促使权重稀疏化，L2 正则化(权重衰减)促使权重值变小。在 LLM 训练中，AdamW 优化器内置了权重衰减。此外 Dropout、数据增强、Early Stopping 等都是广义的正则化手段。",
+  "when_used": "1. 模型出现过拟合迹象时添加正则化\n2. 微调大模型时防止灾难性遗忘\n3. 训练过程中选择合适的正则化强度",
+  "example": "```python\nimport torch.nn as nn\n\n# L2 正则化 (权重衰减)\noptimizer = torch.optim.AdamW(\n    model.parameters(),\n    lr=1e-3,\n    weight_decay=0.01  # L2 正则化系数\n)\n\n# Dropout 正则化\nclass Model(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.layers = nn.Sequential(\n            nn.Linear(768, 256),\n            nn.ReLU(),\n            nn.Dropout(0.1),  # 10% 的神经元随机丢弃\n            nn.Linear(256, 10)\n        )\n\n# Early Stopping (伪代码)\nbest_val_loss = float('inf')\npatience_counter = 0\nfor epoch in range(max_epochs):\n    val_loss = validate(model)\n    if val_loss < best_val_loss:\n        best_val_loss = val_loss\n        save_checkpoint(model)\n        patience_counter = 0\n    else:\n        patience_counter += 1\n        if patience_counter >= patience:\n            print(\"Early stopping!\")\n            break\n```",
+  "common_misunderstanding": "1. 认为正则化越多越好——过度正则化会导致欠拟合\n2. 认为只有 L1/L2 是正则化——Dropout、数据增强、Early Stopping 都是正则化",
+  "error_cases": [
+    {
+      "error": "正则化过强导致欠拟合",
+      "description": "模型在训练集和验证集上都表现差",
+      "solution": "降低正则化强度(weight_decay、Dropout rate)"
+    },
+    {
+      "error": "正则化方法选择不当",
+      "description": "某些正则化方法不适合特定模型架构",
+      "solution": "根据模型类型选择合适的正则化，如 Transformer 通常用 Dropout + Weight Decay"
+    }
+  ],
+  "related_terms": ["overfitting", "dropout", "batch-normalization"],
+  "tags": ["ai", "训练技术", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

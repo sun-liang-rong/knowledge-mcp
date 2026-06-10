@@ -1,0 +1,19 @@
+{
+  "id": "networking_webtransport",
+  "term": "WebTransport",
+  "translation": "WebTransport 协议",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "基于 HTTP/3 和 QUIC 的浏览器 API，提供低延迟的双向通信能力",
+  "actual_meaning": "WebTransport 结合了 WebSocket 和 WebRTC 的优点，支持可靠和不可靠的双向数据流、数据报和单向流",
+  "when_used": "需要浏览器与服务器之间的低延迟双向通信，如实时游戏、音视频流、实时协作时",
+  "example": "// 客户端 JavaScript\nconst transport = new WebTransport('https://example.com:443/transport');\nawait transport.ready;\nconst stream = await transport.createBidirectionalStream();\nconst writer = stream.writable.getWriter();\nawait writer.write(new Uint8Array([1, 2, 3]));\n// 接收数据\nconst reader = stream.readable.getReader();\nconst { value, done } = await reader.read();",
+  "best_practices": ["优先使用可靠流传输重要数据", "使用不可靠数据报传输实时音视频", "处理连接关闭和错误事件"],
+  "common_mistakes": ["浏览器兼容性未考虑", "混淆可靠流和不可靠数据报的使用场景", "未处理连接迁移事件"],
+  "error_cases": [{"error": "WebTransport 连接失败", "solution": "检查浏览器是否支持 WebTransport，确认服务器正确配置 HTTP/3 和 QUIC"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["http3", "quic"], "next_skills": [], "related_skills": ["websocket-protocol", "webrtc"], "scenarios": ["实时游戏", "音视频传输", "实时协作"]},
+  "related_terms": ["http3", "quic", "websocket-protocol"],
+  "tags": ["real-time", "bidirectional", "quic", "browser"],
+  "source": "W3C WebTransport 规范"
+}

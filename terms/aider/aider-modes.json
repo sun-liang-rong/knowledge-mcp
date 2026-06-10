@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-modes",
+  "term": "Aider Modes",
+  "translation": "Aider 工作模式",
+  "layer": "概念层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider 的不同工作模式，包括代码模式、询问模式和架构师模式，适应不同开发场景。",
+  "actual_meaning": "Aider 提供三种核心模式：Code 模式进行代码编辑，Ask 模式只读讨论，Architect 模式分离规划和执行。选择合适的模式可以提高效率和质量。",
+  "when_used": "根据任务类型选择最合适的工作模式时。",
+  "example": "```bash\n# 代码模式 (默认) - 编辑文件\naider main.py\n/code  # 在会话中切换到代码模式\n\n# 询问模式 - 只读讨论\naider --ask main.py\n/ask   # 在会话中切换到询问模式\n\n# 架构师模式 - 规划+执行分离\naider --model gpt-4 --editor-model gpt-4-turbo\n/architect  # 在会话中切换\n\n# 模式选择指南:\n# - 日常编码 -> Code 模式\n# - 代码理解 -> Ask 模式\n# - 复杂架构 -> Architect 模式\n# - 简单问题 -> Ask 模式\n# - 大规模重构 -> Architect 模式\n```",
+  "best_practices": ["根据任务类型选择模式", "先用 Ask 模式分析再用 Code 模式修改", "复杂任务使用 Architect 模式"],
+  "common_mistakes": ["在 Ask 模式下期望文件修改", "简单任务也用 Architect 模式浪费成本"],
+  "error_cases": [{"error": "Cannot switch mode", "solution": "使用 /code, /ask 或 /architect 命令"}, {"error": "Wrong mode for task", "solution": "参考模式选择指南切换"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-install", "aider-editor"], "next_skills": ["aider-architect"], "related_skills": ["aider-editor", "aider-ask", "aider-architect"], "scenarios": ["任务适配", "效率优化"]},
+  "related_terms": ["aider-editor", "aider-ask", "aider-architect"],
+  "tags": ["modes", "workflow", "productivity"],
+  "source": "https://aider.chat/docs/usage.html"
+}

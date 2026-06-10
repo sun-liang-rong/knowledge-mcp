@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_gateway-class",
+  "term": "GatewayClass",
+  "translation": "网关类",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Gateway API 中定义网关控制器实现的集群级资源，是 Gateway 资源的模板",
+  "actual_meaning": "GatewayClass 是 Gateway API 的基础设施层，由平台管理员定义，指定使用哪个网关控制器实现来处理 Gateway 资源",
+  "when_used": "部署和配置 Gateway API 控制器，定义网关的基础设施模板时",
+  "example": "apiVersion: gateway.networking.k8s.io/v1\nkind: GatewayClass\nmetadata:\n  name: istio\nspec:\n  controllerName: istio.io/gateway-controller\n  parametersRef:\n    name: istio-config\n    group: install.istio.io\n    kind: IstioOperator",
+  "best_practices": ["由平台管理员统一管理 GatewayClass", "使用 parametersRef 引用控制器配置", "设置默认 GatewayClass"],
+  "common_mistakes": ["混淆 GatewayClass 和 Gateway 的作用域", "controllerName 与实际控制器不匹配", "未安装对应的网关控制器"],
+  "error_cases": [{"error": "Gateway 处于 Waiting 状态", "solution": "检查 GatewayClass 是否存在且 controllerName 是否正确"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kubernetes_ingress-class"], "next_skills": ["kubernetes_httproute", "kubernetes_grpcroute"], "related_skills": ["kubernetes_httproute", "kubernetes_grpcroute"], "scenarios": ["Gateway API 部署", "平台级网关管理"]},
+  "related_terms": ["ingress-class", "httproute", "grpcroute"],
+  "tags": ["gateway-api", "networking", "controller"],
+  "source": "Kubernetes Gateway API 文档"
+}

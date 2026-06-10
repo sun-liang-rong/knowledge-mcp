@@ -1,0 +1,19 @@
+{
+  "id": "github_auto_merge",
+  "term": "GitHub Auto-merge",
+  "translation": "GitHub 自动合并",
+  "layer": "工具层",
+  "category": "github",
+  "difficulty": "beginner",
+  "definition": "GitHub 的自动合并功能，当 PR 满足所有分支保护条件（审查通过、CI 通过）后自动合并，无需手动操作。",
+  "actual_meaning": "Auto-merge 减少等待合并的手动操作。启用后 GitHub 会在条件满足时自动合并 PR，适合审查通过后等待 CI 的场景。",
+  "when_used": "依赖更新 PR、审查通过后等待 CI、批量 PR 管理、自动化工作流。",
+  "example": "# 在 PR 页面启用 Auto-merge\n# 选择 \"Squash and merge\" 或 \"Merge pull request\"\n# 或使用 gh CLI\ngh pr merge --auto --squash\n# 启用仓库的 Auto-merge\n# Settings > General > Allow auto-merge",
+  "best_practices": ["依赖更新 PR 使用 auto-merge", "配合分支保护规则使用", "审查后再启用 auto-merge", "定期检查 auto-merge 的 PR 状态"],
+  "common_mistakes": ["仓库未启用 auto-merge 功能", "未配置分支保护规则导致 auto-merge 无意义", "auto-merge 的 PR 有冲突未解决"],
+  "error_cases": [{"error": "auto-merge not enabled", "solution": "在仓库 Settings 中启用 Allow auto-merge"}, {"error": "auto-merge requirements not met", "solution": "检查审查和 CI 状态是否满足"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["pull-request"], "next_skills": ["github-merge-queue"], "related_skills": ["github-merge-queue", "github-branch-protection"], "scenarios": ["依赖更新", "自动化合并", "PR 管理"]},
+  "related_terms": ["github-merge-queue", "github-branch-protection", "pull-request"],
+  "tags": ["github", "auto-merge", "automation", "workflow"],
+  "source": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/merging-a-pull-request"
+}

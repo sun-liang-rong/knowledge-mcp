@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_job",
+  "term": "Job",
+  "translation": "作业",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Kubernetes 中运行一次性批处理任务的控制器，确保指定数量的 Pod 成功完成任务后终止。",
+  "actual_meaning": "Job 适用于数据处理、迁移脚本、批量计算等一次性任务。与 CronJob 配合可实现定时任务。Job 确保任务完成，失败时自动重试。",
+  "when_used": "数据库迁移、批量数据处理、ETL 任务、一次性脚本执行、机器学习训练任务。",
+  "example": "apiVersion: batch/v1\nkind: Job\nmetadata:\n  name: db-migration\nspec:\n  completions: 1\n  backoffLimit: 3\n  template:\n    spec:\n      containers:\n        - name: migrate\n          image: myapp:latest\n          command: [\"python\", \"migrate.py\"]\n      restartPolicy: Never",
+  "best_practices": ["设置合理的 backoffLimit", "使用 completions 和 parallelism 控制并发", "配合 CronJob 实现定时任务", "设置 activeDeadlineSeconds 防止任务卡死"],
+  "common_mistakes": ["忘记设置 restartPolicy: Never 或 OnFailure", "Job 完成后未清理导致资源占用", "未设置超时导致任务无限运行"],
+  "error_cases": [{"error": "backoff limit reached", "solution": "检查任务失败原因，增加 backoffLimit 或修复任务逻辑"}, {"error": "job deadline exceeded", "solution": "增加 activeDeadlineSeconds 或优化任务执行时间"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["replicaset"], "next_skills": ["cronjob"], "related_skills": ["cronjob", "init-container"], "scenarios": ["数据迁移", "批量处理", "定时任务"]},
+  "related_terms": ["cronjob", "replicaset", "init-container"],
+  "tags": ["kubernetes", "job", "batch", "task"],
+  "source": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+}

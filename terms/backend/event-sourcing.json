@@ -1,0 +1,19 @@
+{
+  "id": "backend_event_sourcing",
+  "term": "Event Sourcing",
+  "translation": "事件溯源",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "expert",
+  "definition": "以事件序列作为数据唯一真相源的架构模式，而非存储当前状态。",
+  "actual_meaning": "Event Sourcing将所有状态变更记录为不可变的事件序列。当前状态通过重放事件得到，支持时间旅行、审计追踪和事件驱动架构。",
+  "when_used": "1. 金融交易系统\n2. 审计要求严格的场景\n3. 需要时间旅行调试\n4. 事件驱动微服务",
+  "example": "```javascript\nclass EventStore {\n  constructor() { this.events = []; }\n  append(aggregateId, event) {\n    this.events.push({ aggregateId, ...event, timestamp: Date.now() });\n  }\n  getEvents(aggregateId) {\n    return this.events.filter(e => e.aggregateId === aggregateId);\n  }\n  replay(aggregateId) {\n    return this.getEvents(aggregateId).reduce((state, event) => {\n      return this.applyEvent(state, event);\n    }, initialState);\n  }\n}\n```",
+  "best_practices": ["事件设计为不可变", "使用快照优化重放性能"],
+  "common_mistakes": ["事件schema变更未做版本兼容", "事件存储无限增长"],
+  "error_cases": [{"error": "事件重放结果不一致", "solution": "确保事件处理函数是确定性的"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["ddd", "cqrs"], "next_skills": ["event_driven_architecture"], "related_skills": ["cqrs", "message_broker"], "scenarios": ["金融系统", "审计系统"]},
+  "related_terms": ["cqrs", "event_driven", "message_broker", "saga_pattern"],
+  "tags": ["architecture", "patterns", "backend"],
+  "source": "开发者知识图谱"
+}

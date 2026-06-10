@@ -1,0 +1,25 @@
+{
+  "id": "vue_test_utils",
+  "term": "Vue Test Utils",
+  "translation": "Vue测试工具",
+  "layer": "工具层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "Vue.js组件的官方单元测试库",
+  "actual_meaning": "Vue Test Utils提供挂载组件、模拟交互、断言输出的API。配合Jest或Vitest进行组件单元测试，支持Vue 2和Vue 3",
+  "when_used": "1. 组件单元测试\n2. 事件测试\n3. 插槽测试\n4. 异步测试",
+  "example": "```javascript\nimport { mount } from '@vue/test-utils';\nimport { describe, it, expect } from 'vitest';\nimport Counter from './Counter.vue';\n\ndescribe('Counter', () => {\n  it('increments on click', async () => {\n    const wrapper = mount(Counter);\n    await wrapper.find('button').trigger('click');\n    expect(wrapper.text()).toContain('Count: 1');\n  });\n\n  it('emits event', async () => {\n    const wrapper = mount(Counter);\n    await wrapper.find('button').trigger('click');\n    expect(wrapper.emitted('update')).toHaveLength(1);\n  });\n});\n```",
+  "best_practices": ["使用mount而非shallowMount", "测试用户行为而非实现细节", "使用async/await测试异步"],
+  "common_mistakes": ["测试实现细节", "不清理全局状态", "忽略异步操作"],
+  "error_cases": [{"error": "组件挂载失败", "solution": "检查是否正确注册全局插件和组件"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["vue-components", "testing-basics"],
+    "next_skills": ["e2e-testing", "test-strategies"],
+    "related_skills": ["vitest", "jest"],
+    "scenarios": ["单元测试", "组件测试"]
+  },
+  "related_terms": ["vue", "testing"],
+  "tags": ["Vue Test Utils", "单元测试", "Vue"],
+  "source": "Vue Test Utils文档"
+}

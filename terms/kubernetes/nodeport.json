@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_nodeport",
+  "term": "NodePort",
+  "translation": "节点端口",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "beginner",
+  "definition": "Kubernetes Service 类型之一，在每个节点上开放一个静态端口（30000-32767），外部通过节点 IP:NodePort 访问服务。",
+  "actual_meaning": "NodePort 是最简单的外部访问方式，但端口范围有限且直接暴露节点 IP。生产环境通常配合 LoadBalancer 或 Ingress 使用。",
+  "when_used": "开发测试环境、简单外部访问、调试服务、配合云厂商 LoadBalancer。",
+  "example": "apiVersion: v1\nkind: Service\nmetadata:\n  name: myapp\nspec:\n  type: NodePort\n  selector:\n    app: myapp\n  ports:\n    - port: 80\n      targetPort: 8080\n      nodePort: 30080",
+  "best_practices": ["生产环境使用 Ingress 替代", "指定 nodePort 避免端口冲突", "配合防火墙限制访问", "考虑使用 LoadBalancer 类型"],
+  "common_mistakes": ["NodePort 端口范围记错（30000-32767）", "直接暴露 NodePort 到公网", "NodePort 与防火墙规则冲突"],
+  "error_cases": [{"error": "provided port is not in the valid range", "solution": "NodePort 必须在 30000-32767 范围内"}, {"error": "port is already allocated", "solution": "指定的 nodePort 已被使用，更换端口或让系统自动分配"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["service"], "next_skills": ["headless-service", "ingress"], "related_skills": ["service", "ingress"], "scenarios": ["开发测试", "外部访问", "调试"]},
+  "related_terms": ["service", "ingress", "headless-service"],
+  "tags": ["kubernetes", "service", "nodeport", "networking"],
+  "source": "https://kubernetes.io/docs/concepts/services-networking/service/#nodeport"
+}

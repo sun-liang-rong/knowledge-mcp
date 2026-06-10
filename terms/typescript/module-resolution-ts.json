@@ -1,0 +1,19 @@
+{
+  "id": "typescript_module_resolution_ts",
+  "term": "Module Resolution (TypeScript)",
+  "translation": "模块解析（TypeScript）",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "TypeScript 的模块解析策略决定了如何查找 import 语句引用的模块文件，支持 classic 和 node 两种策略。",
+  "实际含义": "moduleResolution 选项控制解析策略。node 模仿 Node.js 的解析逻辑（查找 node_modules、package.json），classic 是旧策略。现代项目推荐使用 bundler 或 node16/nodenext。",
+  "when_used": "配置 tsconfig、解决模块找不到错误、迁移模块系统时。",
+  "example": "// tsconfig.json 常见配置\n{\n  \"compilerOptions\": {\n    \"module\": \"esnext\",\n    \"moduleResolution\": \"bundler\"  // 推荐用于打包工具\n  }\n}\n\n// 或 Node.js 项目\n{\n  \"compilerOptions\": {\n    \"module\": \"node16\",\n    \"moduleResolution\": \"node16\"\n  }\n}",
+  "best_practices": ["现代前端项目使用 bundler 策略", "Node.js 项目使用 node16/nodenext", "理解不同策略对路径解析的影响"],
+  "common_mistakes": ["module 和 moduleResolution 不匹配", "使用过时的 classic 策略", "不理解 bundler 策略的省略扩展名行为"],
+  "error_cases": [{"error": "Cannot find module", "solution": "检查 moduleResolution 设置是否与运行环境匹配"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["tsconfig"], "next_skills": ["node-next", "bundler-resolution"], "related_skills": ["path-mapping"], "scenarios": ["模块配置", "迁移", "构建配置"]},
+  "related_terms": ["node-next", "bundler-resolution", "tsconfig"],
+  "tags": ["tsconfig", "module", "resolution"],
+  "source": "https://www.typescriptlang.org/docs/handbook/modules/reference.html#module-resolution"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-undo-all",
+  "term": "Aider Undo All",
+  "translation": "Aider撤销所有修改",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider的/undo-all命令，撤销当前会话中AI做出的所有代码修改，恢复到会话开始时的状态。",
+  "actual_meaning": "Undo All是Aider的安全网功能。如果AI的修改不符合预期，可以用/undo-all一次性恢复所有文件。它利用Git的暂存区和提交历史实现精确回滚。",
+  "when_used": "1. AI修改不符合预期\n2. 想要重新开始\n3. 探索性修改后回退\n4. 错误修改的快速恢复\n5. 对比不同方案后回退",
+  "example": "```bash\n# 在aider会话中\n> 添加用户认证功能\n# AI修改了多个文件...\n\n# 如果不满意，撤销所有修改\n/undo-all\n\n# 确认撤销\n# 所有文件恢复到会话开始时的状态\n\n# 撤销最近一次修改\n/undo\n\n# 查看修改历史\n/diff\n\n# 重新开始\n> 我想换个方式实现，重新来\n/undo-all\n> 用OAuth2而不是JWT实现认证\n```\n\n```bash\n# 结合git使用\n# aider的修改都是基于git的\n# /undo-all = git checkout到修改前的状态\n\n# 如果已经auto-commit了\n/undo-all  # 会回退到最近一次aider提交之前\n\n# 查看所有aider的提交\n/git log --oneline\n\n# 手动回退到特定提交\n/git reset --hard <commit-hash>\n```",
+  "best_practices": ["大改动前先确认小改动", "用/diff查看修改再决定是否undo", "探索性开发可以大胆尝试后undo"],
+  "common_mistakes": ["混淆/undo和/undo-all", "undo后丢失了好的修改", "不理解undo-all的作用范围"],
+  "error_cases": [{"error": "Undo not working", "solution": "检查是否有未提交的外部修改"}, {"error": "Lost changes after undo", "solution": "用git reflog找回"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider-code-mode"], "next_skills": [], "related_skills": ["aider-diff"], "scenarios": ["错误恢复", "探索开发"]},
+  "related_terms": ["aider-undo", "aider-diff"],
+  "tags": ["aider", "undo", "safety", "recovery"],
+  "source": "Aider文档 Undo"
+}

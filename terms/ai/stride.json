@@ -1,0 +1,19 @@
+{
+  "id": "ai_stride",
+  "term": "Stride",
+  "translation": "步长",
+  "layer": "术语层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "卷积核或池化窗口在输入上每次移动的距离。",
+  "actual_meaning": "stride=1为标准卷积，stride>1可实现下采样(替代池化层)。步长越大输出尺寸越小，计算量越少。现代CNN常用stride=2的卷积替代池化层进行下采样。",
+  "when_used": "CNN中控制特征图分辨率；使用stride>1进行下采样替代池化；调整输出尺寸。",
+  "example": "import torch.nn as nn\n# 标准卷积 stride=1\nconv1 = nn.Conv2d(64, 128, kernel_size=3, stride=1, padding=1)\n# 下采样卷积 stride=2\nconv_down = nn.Conv2d(64, 128, kernel_size=3, stride=2, padding=1)\n# 输出尺寸计算\n# output_size = (input_size - kernel_size + 2*padding) / stride + 1\n# 例: (224 - 3 + 2) / 2 + 1 = 112",
+  "best_practices": ["下采样优先使用stride=2卷积而非池化", "stride>1时配合padding保持尺寸对齐", "第一个卷积层常用stride=4或stride=2快速降低分辨率"],
+  "common_mistakes": ["stride设置导致输出尺寸非整数", "忘记padding导致尺寸计算错误", "stride过大丢失过多空间信息"],
+  "error_cases": [{"error": "输出尺寸与预期不符", "solution": "使用公式重新计算，或添加padding"}, {"error": "特征图尺寸变为0", "solution": "减小stride或增大输入尺寸"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["convolution"], "next_skills": ["pooling", "dilated-convolution"], "related_skills": ["convolution", "padding"], "scenarios": ["CNN架构设计", "特征图尺寸控制"]},
+  "related_terms": ["convolution", "padding", "pooling"],
+  "tags": ["CNN", "卷积", "基础参数"],
+  "source": "卷积神经网络"
+}

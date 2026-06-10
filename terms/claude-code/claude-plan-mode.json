@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-plan-mode",
+  "term": "Claude Code Plan Mode",
+  "translation": "Claude Code计划模式",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code只进行分析和规划而不执行实际修改的只读模式",
+  "actual_meaning": "在Plan模式下，Claude只分析代码、制定计划、给出建议，但不会修改文件或执行命令。适合在执行前先审查Claude的计划，确保方向正确后再切换到执行模式",
+  "when_used": "复杂任务执行前的方案审查、不确定Claude会如何操作时、想先了解分析结果",
+  "example": "// 进入Plan模式\nShift+Tab  # 或使用快捷键切换\n\n// Claude在Plan模式下的行为:\n// 1. 分析代码库\n// 2. 制定修改计划\n// 3. 列出将要执行的操作\n// 4. 不实际执行任何修改\n\n// 用户审查后切换回执行模式\nTab  # 切换回执行模式",
+  "best_practices": ["复杂任务先用Plan模式审查", "确认计划合理后再切换到执行模式", "利用Plan模式学习Claude的思考过程"],
+  "common_mistakes": ["忘记从Plan模式切回导致Claude不执行", "简单任务也用Plan模式浪费时间"],
+  "error_cases": [{"error": "Claude一直在分析不执行修改", "solution": "检查是否在Plan模式，切换到执行模式"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["plan-mode"], "next_skills": [], "related_skills": ["claude-slow-mode", "extended-thinking"], "scenarios": ["方案审查", "安全执行"]},
+  "related_terms": ["plan-mode", "claude-slow-mode"],
+  "tags": ["mode", "plan", "readonly", "planning"],
+  "source": "Claude Code文档"
+}

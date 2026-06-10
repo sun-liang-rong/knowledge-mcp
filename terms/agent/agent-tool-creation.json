@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-tool-creation",
+  "term": "Agent Tool Creation",
+  "translation": "Agent工具创建",
+  "layer": "框架层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent根据任务需求动态创建新工具的能力，而非仅使用预定义的工具集",
+  "actual_meaning": "高级Agent能够分析任务需求，生成工具的代码/配置，验证工具功能后投入使用。包括生成API调用、编写脚本、配置MCP工具等。是Agent自适应能力的体现",
+  "when_used": "遇到现有工具无法满足的需求、需要组合多个API的复合操作、自动化新领域任务",
+  "example": "tool_spec = agent.create_tool({\n  name: 'check_stock_price',\n  description: '查询指定股票的实时价格',\n  parameters: { symbol: { type: 'string', required: true } },\n  implementation: async (params) => {\n    const resp = await fetch(`https://api.stock.com/price/${params.symbol}`);\n    return resp.json();\n  }\n});",
+  "best_practices": ["创建前验证工具的可行性", "为工具添加详细的参数描述", "设置工具的使用限制和安全检查", "复用已有工具而非重复创建"],
+  "common_mistakes": ["创建的工具缺少错误处理", "工具参数定义不完整", "未测试工具就投入使用"],
+  "error_cases": [{"error": "动态创建的工具执行失败", "solution": "在创建后先使用测试输入验证工具，确认正常后再正式使用"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["tool-calling", "function-calling-agent"], "next_skills": ["agent-tool-validation", "agent-tool-composition-adv"], "related_skills": ["agent-tool-fallback"], "scenarios": ["自适应Agent", "工具生态扩展"]},
+  "related_terms": ["agent-tool-validation", "agent-tool-composition-adv", "tool-calling"],
+  "tags": ["tool", "creation", "dynamic", "self-adaptive"],
+  "source": "Agent架构设计"
+}

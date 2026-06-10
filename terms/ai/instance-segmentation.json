@@ -1,0 +1,19 @@
+{
+  "id": "ai_instance_segmentation",
+  "term": "Instance Segmentation",
+  "translation": "实例分割",
+  "layer": "应用层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "结合目标检测和语义分割，对图像中每个目标实例生成独立的像素级掩码的计算机视觉任务。",
+  "actual_meaning": "在实际开发中，实例分割需要同时检测目标并为每个实例生成掩码。Mask R-CNN是经典方法，SAM（Segment Anything Model）实现了零样本分割。比语义分割更细粒度。",
+  "when_used": "需要区分同类不同实例的场景，如实例计数、机器人抓取、视频分析时使用。",
+  "example": "# Mask R-CNN\nimport torchvision\nmodel = torchvision.models.detection.maskrcnn_resnet50_fpn(pretrained=True)\noutput = model(images)  # 包含boxes, labels, scores, masks\n# SAM零样本分割\nfrom segment_anything import SamPredictor, sam_model_registry\npredictor = SamPredictor(sam_model_registry['vit_h'](checkpoint='sam_vit_h.pth'))\npredictor.set_image(image)\nmasks, scores, logits = predictor.predict(point_coords=input_point, point_labels=input_label)",
+  "best_practices": ["根据需求选择Mask R-CNN或SAM", "使用高质量标注数据", "后处理时使用NMS过滤重叠掩码"],
+  "common_mistakes": ["标注质量差导致掩码不准确", "NMS阈值设置不当", "忽略掩码的后处理"],
+  "error_cases": [{"error": "重叠实例分割不准确", "solution": "使用更严格的NMS或改进的掩码头"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["semantic-segmentation", "object-detection-adv"], "next_skills": ["pose-estimation"], "related_skills": ["semantic-segmentation", "object-detection-adv"], "scenarios": ["实例计数", "机器人视觉"]},
+  "related_terms": ["semantic-segmentation", "object-detection-adv"],
+  "tags": ["computer-vision", "segmentation", "instance-level"],
+  "source": "He et al. 2017 (Mask R-CNN)"
+}

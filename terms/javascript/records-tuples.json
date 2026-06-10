@@ -1,0 +1,25 @@
+{
+  "id": "js_records_tuples",
+  "term": "Records & Tuples",
+  "translation": "Records & Tuples",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "不可变的复合数据类型（提案中）。",
+  "实际含义": "Records & Tuples是JavaScript的提案，引入了不可变的记录（类似对象）和元组（类似数组）。它们使用#前缀，通过值比较而不是引用比较。这将简化状态管理和性能优化。",
+  "when_used": "1. 状态管理\n2. 不可变数据\n3. 性能优化\n4. 缓存键\n5. React状态",
+  "example": "```javascript\n// 1. Records (不可变记录)\nconst record = #{ x: 1, y: 2 };\nrecord.x; // 1\n// record.z = 3; // 错误\n\n// 2. Tuples (不可变元组)\nconst tuple = #[1, 2, 3];\ntuple[0]; // 1\n// tuple[3] = 4; // 错误\n\n// 3. 值比较\n#{ x: 1 } === #{ x: 1 }; // true\n#[1, 2] === #[1, 2]; // true\n\n// 4. 嵌套\nconst point = #{ x: 1, y: 2 };\nconst line = #{ start: point, end: #{ x: 3, y: 4 } };\n\n// 5. 展开\nconst newRecord = #{ ...record, z: 3 };\nconst newTuple = #[...tuple, 4];\n\n// 6. React状态\nfunction App() {\n  const [state, setState] = useState(#{ count: 0 });\n  \n  return (\n    <button onClick={() => setState(#{ count: state.count + 1 })}>\n      {state.count}\n    </button>\n  );\n}\n\n// 7. 缓存键\nconst cache = new Map();\nfunction memoize(key, value) {\n  cache.set(key, value);\n}\n\n// 8. 好处\n// 不可变性\n// 值比较\n// 性能优化\n// 内存效率\n```",
+  "best_practices": ["使用Records & Tuples", "理解值比较", "用于状态管理"],
+  "common_mistakes": ["不理解值比较", "不理解不可变性", "不支持polyfill"],
+  "error_cases": [{"error": "Records & Tuples不支持", "solution": "使用polyfill"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "immutability"],
+    "next_skills": ["react_state", "performance"],
+    "related_skills": ["immutability", "react", "performance"],
+    "scenarios": ["状态管理", "不可变数据", "性能优化"]
+  },
+  "related_terms": ["immutability", "value_semantics", "react_state", "performance"],
+  "tags": ["JavaScript", "Records", "Tuples", "提案"],
+  "source": "TC39提案, Records & Tuples文档"
+}

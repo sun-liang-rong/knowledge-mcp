@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_playwright_node",
+  "term": "Playwright",
+  "translation": "Playwright",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Playwright 是 Microsoft 开发的浏览器自动化库，支持 Chrome、Firefox、Safari 多浏览器。",
+  "实际含义": "Playwright 是 Puppeteer 的现代替代品，支持更多浏览器、更好的等待机制、自动重试、网络拦截等功能。是 E2E 测试的首选工具。",
+  "when_used": "跨浏览器 E2E 测试、网页自动化、爬虫、性能测试时。",
+  "example": "const { chromium } = require('playwright');\n\nconst browser = await chromium.launch();\nconst page = await browser.newPage();\n\nawait page.goto('https://example.com');\n\n// 自动等待元素\nawait page.click('button.submit');\nawait page.fill('#email', 'test@example.com');\n\n// 网络拦截\nawait page.route('**/api/data', route => {\n  route.fulfill({ body: JSON.stringify({ data: [] }) });\n});\n\n// 截图\nawait page.screenshot({ path: 'screenshot.png' });\n\nawait browser.close();",
+  "best_practices": ["使用 Playwright Test 框架进行 E2E 测试", "使用 auto-waiting 机制减少 flaky tests", "使用 codegen 录制测试脚本"],
+  "common_mistakes": ["不使用 Playwright Test 的自动等待", "手动添加 waitForTimeout", "不配置浏览器矩阵"],
+  "error_cases": [{"error": "Test timeout waiting for selector", "solution": "使用 Playwright 的 auto-waiting，或增加 timeout 配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["puppeteer-node"], "next_skills": [], "related_skills": ["puppeteer-node", "cheerio"], "scenarios": ["E2E 测试", "跨浏览器测试", "自动化"]},
+  "related_terms": ["puppeteer-node", "selenium-node"],
+  "tags": ["testing", "automation", "browser"],
+  "source": "https://playwright.dev/"
+}

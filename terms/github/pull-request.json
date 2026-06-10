@@ -1,0 +1,38 @@
+{
+  "id": "github_pull_request",
+  "term": "Pull Request",
+  "translation": "拉取请求",
+  "category": "github",
+  "sub_category": "协作流程",
+  "difficulty": "beginner",
+  "definition": "GitHub中用于提议更改、审查代码和合并分支的工作流程。",
+  "实际含义": "Pull Request（PR）是GitHub协作的核心。开发者在分支上完成开发后，通过PR请求将更改合并到主分支。PR提供了代码审查、讨论、自动化测试和合并的完整工作流程。良好的PR实践能提高代码质量和团队协作效率。",
+  "when_used": "1. 提交代码更改时\n2. 进行代码审查时\n3. 协作开发时\n4. 修复bug或添加功能时\n5. 准备发布时",
+  "example": "```bash\n# 1. 创建Pull Request的工作流\n# 创建功能分支\ngit checkout -b feature/new-feature main\n\n# 开发并提交\ngit add .\ngit commit -m \"feat: add new feature\"\n\n# 推送到远程\ngit push origin feature/new-feature\n\n# 在GitHub上创建PR\n# 使用GitHub CLI\ngh pr create \\\n  --title \"feat: add new feature\" \\\n  --body \"This PR adds a new feature...\" \\\n  --base main \\\n  --head feature/new-feature\n\n# 2. PR模板\n# .github/pull_request_template.md\n# ## 描述\n# 请描述此PR的更改内容。\n# \n# ## 更改类型\n# - [ ] Bug修复\n# - [ ] 新功能\n# - [ ] 重构\n# - [ ] 文档更新\n# - [ ] 测试\n# \n# ## 测试\n# 请描述如何测试这些更改。\n# \n# ## 相关Issue\n# Closes #123\n\n# 3. PR最佳实践\n# 保持PR小而专注\n# 一个PR只做一件事\n\n# 编写清晰的PR描述\n# 说明做了什么、为什么做、如何测试\n\n# 使用草稿PR\ngh pr create --draft\n\n# 请求特定人审查\ngh pr create --reviewer @username\n\n# 4. PR自动化\n# .github/workflows/pr-check.yml\nname: PR Check\non:\n  pull_request:\n    types: [opened, synchronize]\n\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n      - name: Run tests\n        run: npm test\n      - name: Run linter\n        run: npm run lint\n      - name: Check PR title\n        uses: amannn/action-semantic-pull-request@v5\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n```\n\n```bash\n# 5. PR管理命令\n# 查看PR列表\ngh pr list\n\n# 查看PR详情\ngh pr view 123\n\n# 检出PR分支\ngh pr checkout 123\n\n# 合并PR\ngh pr merge 123 --merge\ngh pr merge 123 --squash\ngh pr merge 123 --rebase\n\n# 关闭PR\ngh pr close 123\n\n# 重新打开PR\ngh pr reopen 123\n\n# 6. Code Review\n# 在PR中添加评论\ngh pr review 123 --comment --body \"Looks good!\"\n\n# 批准PR\ngh pr review 123 --approve\n\n# 请求更改\ngh pr review 123 --request-changes --body \"Please fix...\"\n\n# 7. PR状态检查\n# 查看检查状态\ngh pr checks 123\n\n# 等待检查完成\ngh pr checks 123 --watch\n\n# 8. PR合并策略\n# Merge commit：保留所有历史\ngh pr merge 123 --merge\n\n# Squash：压缩为一个提交\ngh pr merge 123 --squash\n\n# Rebase：线性历史\ngh pr merge 123 --rebase\n\n# 9. PR自动化流程\n# 自动分配审查者\n# .github/CODEOWNERS\n# * @team-lead\n# /src/frontend @frontend-team\n# /src/backend @backend-team\n\n# 自动标签\n# .github/workflows/labeler.yml\nname: Label PR\non:\n  pull_request:\n    types: [opened]\n\njobs:\n  label:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/labeler@v4\n        with:\n          repo-token: ${{ secrets.GITHUB_TOKEN }}\n\n# 10. PR指标跟踪\n# 查看PR统计\ngh pr list --state merged --limit 100\n\n# 平均合并时间\ngh pr list --state merged --json mergedAt,createdAt \\\n  | jq '.[] | (.mergedAt | fromdateiso8601) - (.createdAt | fromdateiso8601)' \\\n  | jq -s 'add / length'\n```",
+  "common_misunderstanding": "1. PR只是合并代码：PR是代码审查和讨论的平台\n2. PR可以很大：应该保持PR小而专注\n3. 忽略PR描述：好的描述帮助审查者理解\n4. 不回应审查意见：应该积极回应和讨论\n5. 合并后删除分支：应该清理已合并的分支",
+  "error_cases": [
+    {
+      "error": "合并冲突",
+      "description": "PR与目标分支有冲突",
+      "solution": "更新分支，解决冲突后推送"
+    },
+    {
+      "error": "检查失败",
+      "description": "自动化检查未通过",
+      "solution": "查看检查日志，修复问题后推送"
+    },
+    {
+      "error": "审查延迟",
+      "description": "PR长时间无人审查",
+      "solution": "请求审查，或在团队中提醒"
+    }
+  ],
+  "related_terms": ["code_review", "merge", "branch", "conflict", "github_actions", "issue"],
+  "upstream_concepts": ["Git分支", "GitHub仓库", "协作开发"],
+  "downstream_concepts": ["代码审查", "持续集成", "发布管理"],
+  "tags": ["GitHub", "Pull Request", "协作", "代码审查"],
+  "source": "GitHub官方文档, GitHub Flow, GitHub CLI",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

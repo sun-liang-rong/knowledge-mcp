@@ -1,0 +1,19 @@
+{
+  "id": "ai_fasttext",
+  "term": "FastText",
+  "translation": "FastText",
+  "layer": "框架层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "Facebook开发的文本分类和词向量学习工具，通过子词（subword）信息处理未登录词和形态丰富的语言。",
+  "actual_meaning": "FastText在Word2Vec基础上引入了字符n-gram特征。每个词的向量由其子词向量之和表示，这使得它能处理未登录词（OOV）和形态丰富的语言（如德语、土耳其语）。FastText同时也是高效的文本分类工具，训练和推理速度极快。",
+  "when_used": "1. 快速文本分类（情感分析、垃圾邮件检测）\n2. 多语言词向量训练\n3. 处理含未登录词的场景\n4. 形态丰富语言的NLP任务\n5. 大规模文本处理",
+  "example": "```python\nimport fasttext\nimport fasttext.util\n\n# 文本分类\n# 训练数据格式: __label__positive This movie is great.\n#                __label__negative Terrible film.\n\nmodel = fasttext.train_supervised(\n    input=\"train.txt\",\n    lr=1.0,\n    epoch=25,\n    wordNgrams=2,  # 使用bigram\n    dim=100,\n    loss=\"softmax\"\n)\n\n# 预测\ntext = \"This movie is amazing!\"\nlabels, probabilities = model.predict(text)\nprint(f\"标签: {labels[0]}, 概率: {probabilities[0]:.4f}\")\n\n# 批量预测\nwith open(\"test.txt\") as f:\n    lines = f.readlines()\nfor line in lines:\n    labels, probs = model.predict(line.strip())\n    print(f\"{line.strip()} -> {labels[0]}\")\n\n# 评估\nresult = model.test(\"test.txt\")\nprint(f\"样本数: {result[0]}, 精确率: {result[1]:.4f}, 召回率: {result[2]:.4f}\")\n\n# 保存和加载\nmodel.save_model(\"classifier.bin\")\nmodel = fasttext.load_model(\"classifier.bin\")\n\n# 词向量训练\nmodel = fasttext.train_unsupervised(\n    input=\"corpus.txt\",\n    model=\"skipgram\",  # 或cbow\n    dim=300,\n    epoch=5,\n    minCount=5\n)\n\n# 获取词向量（包括OOV词）\nvector = model.get_word_vector(\"unseenword\")  # 子词组合\n\n# 下载预训练多语言词向量\nfasttext.util.download_model(\"zh\", if_exists=\"ignore\")\nmodel = fasttext.load_model(\"cc.zh.300.bin\")\n\n# 计算词相似度\nsimilarity = model.get_nearest_neighbors(\"计算机\")\n```",
+  "best_practices": ["使用bigram和trigram提升分类效果", "对训练数据进行预处理和平衡", "利用子词信息处理形态丰富语言", "使用量化模型减少内存占用"],
+  "common_mistakes": ["训练数据格式不正确导致训练失败", "不调整学习率和epoch导致过拟合", "忽略子词参数对结果的影响", "直接用于句子相似度计算（应使用句向量模型）"],
+  "error_cases": [{"error": "分类准确率低", "solution": "增加训练数据，使用bigram，调整超参数"}, {"error": "训练速度慢", "solution": "减少词向量维度，使用CBOW模型"}, {"error": "多语言效果差", "solution": "使用语言特定的预训练模型"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["nlp基础", "文本分类"], "next_skills": ["bert", "transformer", "sentence-transformers"], "related_skills": ["word2vec", "glove", "word-embedding"], "scenarios": ["文本分类", "词向量训练", "多语言NLP"]},
+  "related_terms": ["word-embedding", "word2vec", "glove", "text-classification"],
+  "tags": ["AI", "NLP", "FastText", "文本分类"],
+  "source": "FastText(Bojanowski et al. 2017), Facebook AI Research"
+}

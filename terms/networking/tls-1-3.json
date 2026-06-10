@@ -1,0 +1,19 @@
+{
+  "id": "networking_tls-1-3",
+  "term": "TLS 1.3",
+  "translation": "传输层安全协议 1.3 版",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "TLS 协议的最新版本，提供更快的握手速度和更强的安全性",
+  "actual_meaning": "TLS 1.3 简化握手为 1-RTT，移除不安全的加密套件，支持 0-RTT 恢复连接，是当前推荐的最低 TLS 版本",
+  "when_used": "配置 HTTPS 服务、API 网关或 CDN 时需要选择 TLS 版本",
+  "example": "# Nginx 配置\nssl_protocols TLSv1.3;\nssl_ciphers TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256;\n# Node.js\nconst server = tls.createServer({ minVersion: 'TLSv1.3' });",
+  "best_practices": ["优先使用 TLS 1.3", "仅在兼容性需要时保留 TLS 1.2", "禁用 TLS 1.0 和 1.1"],
+  "common_mistakes": ["仍支持已不安全的 TLS 1.0/1.1", "0-RTT 存在重放攻击风险未做防护", "未更新客户端导致兼容性问题"],
+  "error_cases": [{"error": "客户端报 TLS 版本不支持", "solution": "确认客户端和服务器都支持 TLS 1.3，或临时保留 TLS 1.2 兼容"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ssl-tls-handshake"], "next_skills": ["certificate-transparency"], "related_skills": ["ssl-tls-handshake", "certificate-chain"], "scenarios": ["HTTPS 配置", "API 安全", "安全合规"]},
+  "related_terms": ["ssl-tls-handshake", "certificate-chain", "https"],
+  "tags": ["tls", "security", "encryption"],
+  "source": "RFC 8446"
+}

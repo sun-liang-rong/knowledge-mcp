@@ -1,0 +1,19 @@
+{
+  "id": "database_rule-based-optimizer",
+  "term": "Rule-Based Optimizer",
+  "translation": "基于规则的优化器",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "通过预定义的规则和启发式方法来选择查询执行计划的优化器",
+  "actual_meaning": "早期数据库使用，不依赖统计信息，结果确定但不一定最优，已被CBO取代但部分场景仍有价值",
+  "when_used": "嵌入式数据库、统计信息不可用时、优化器调试",
+  "example": "-- Oracle RBO的规则优先级(简化)\n-- 1. ROWID访问\n-- 2. 唯一索引扫描\n-- 3. 非唯一索引扫描\n-- 4. 全表扫描",
+  "best_practices": ["了解RBO的规则优先级", "逐步迁移到CBO"],
+  "common_mistakes": ["在生产环境依赖RBO", "不理解RBO和CBO的差异"],
+  "error_cases": [{"error": "RBO选择低效的执行计划", "solution": "迁移到CBO或使用查询提示"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["查询优化基础"], "next_skills": ["cost-based-optimizer"], "related_skills": ["query-execution-plan"], "scenarios": ["优化器原理", "数据库内核"]},
+  "related_terms": ["cost-based-optimizer", "query-execution-plan"],
+  "tags": ["优化器", "数据库内核"],
+  "source": "数据库内部原理"
+}

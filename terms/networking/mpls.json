@@ -1,0 +1,19 @@
+{
+  "id": "networking_mpls",
+  "term": "MPLS (Multiprotocol Label Switching)",
+  "translation": "多协议标签交换",
+  "layer": "架构层",
+  "category": "networking",
+  "difficulty": "expert",
+  "definition": "使用标签而非 IP 地址进行数据包转发的高性能网络技术",
+  "actual_meaning": "MPLS 在 IP 包前添加标签，通过标签交换实现快速转发，支持 VPN、流量工程和 QoS",
+  "when_used": "企业 VPN、ISP 骨干网、流量工程、QoS 保障",
+  "example": "# MPLS LSP 配置（JunOS）\nset protocols mpls label-switched-path lsp-to-site-b to 10.0.0.2\nset protocols rsvp interface ge-0/0/0\nset protocols ospf area 0 interface ge-0/0/0\n# 验证\nshow mpls lsp\nshow rsvp session",
+  "best_practices": ["合理规划标签空间", "配置 LDP 或 RSVP-TE 建立 LSP", "使用 MPLS VPN 隔离客户流量"],
+  "common_mistakes": ["标签空间冲突", "LSP 未正确建立导致转发失败", "未配置 PHP 导致最后一跳性能下降"],
+  "error_cases": [{"error": "MPLS LSP 建立失败", "solution": "检查 IGP 路由可达性，确认 LDP/RSVP 邻居状态"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["ospf", "bgp"], "next_skills": ["sdwan"], "related_skills": ["bgp", "ospf", "sdwan"], "scenarios": ["ISP 骨干网", "企业 VPN", "流量工程"]},
+  "related_terms": ["bgp", "ospf", "sdwan"],
+  "tags": ["mpls", "label-switching", "vpn", "isp"],
+  "source": "RFC 3031"
+}

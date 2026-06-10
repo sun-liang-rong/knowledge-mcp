@@ -1,0 +1,32 @@
+{
+  "id": "ai_dropout",
+  "term": "Dropout",
+  "translation": "随机丢弃",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "正则化技术",
+  "difficulty": "intermediate",
+  "definition": "在训练过程中随机将一部分神经元的输出置零，以防止过拟合的正则化技术。",
+  "actual_meaning": "Dropout 是最简单有效的正则化方法之一。训练时每个神经元有概率 p 被暂时\"关闭\"，迫使网络学习更鲁棒的特征表示。可以理解为训练了多个子网络的集成。在 Transformer 中，Dropout 应用于注意力权重和全连接层。推理时不使用 Dropout。",
+  "when_used": "1. 防止神经网络过拟合\n2. Transformer 模型中正则化注意力层和 FFN 层\n3. 全连接层后面添加 Dropout 提高泛化能力",
+  "example": "```python\nimport torch.nn as nn\n\n# Dropout 使用示例\nclass TransformerBlock(nn.Module):\n    def __init__(self, d_model=768, dropout=0.1):\n        super().__init__()\n        self.attention = MultiHeadAttention(d_model)\n        self.ffn = nn.Sequential(\n            nn.Linear(d_model, d_model * 4),\n            nn.GELU(),\n            nn.Dropout(dropout),     # FFN 中的 Dropout\n            nn.Linear(d_model * 4, d_model)\n        )\n        self.dropout = nn.Dropout(dropout)\n\n    def forward(self, x):\n        # 注意力后 Dropout\n        attn_out = self.dropout(self.attention(x))\n        x = x + attn_out\n        # FFN 后 Dropout\n        ffn_out = self.dropout(self.ffn(x))\n        return x + ffn_out\n\n# 训练时 Dropout 生效，推理时自动关闭\nmodel.train()   # Dropout 开启\nmodel.eval()    # Dropout 关闭\n```",
+  "common_misunderstanding": "1. 认为推理时也需要 Dropout——推理时应关闭 Dropout\n2. 认为 Dropout rate 越高正则化效果越好——过高的 rate 会导致欠拟合",
+  "error_cases": [
+    {
+      "error": "推理时忘记关闭 Dropout",
+      "description": "未调用 model.eval() 导致推理时随机丢弃神经元，输出不稳定",
+      "solution": "推理前调用 model.eval()，训练前调用 model.train()"
+    },
+    {
+      "error": "Dropout rate 设置不当",
+      "description": "rate 过高导致模型欠拟合，过低则正则化效果不足",
+      "solution": "常用值 0.1-0.5，根据模型大小和数据量调整"
+    }
+  ],
+  "related_terms": ["regularization", "overfitting", "batch-normalization"],
+  "tags": ["ai", "正则化技术", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

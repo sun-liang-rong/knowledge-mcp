@@ -1,0 +1,19 @@
+{
+  "id": "system-design_consistent-hashing",
+  "term": "Consistent Hashing",
+  "translation": "一致性哈希",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "一种特殊的哈希算法，当哈希表大小变化时，平均只需要重新映射K/n个键（K为键数，n为节点数），而非全部重新映射。",
+  "actual_meaning": "将节点和数据都映射到同一个哈希环上，数据由顺时针方向最近的节点负责。节点增减时只影响相邻节点的数据分布。广泛用于分布式缓存（Memcached集群）和负载均衡。",
+  "when_used": "分布式缓存集群的路由；需要最小化节点变动时的数据迁移；无中心节点的分布式系统数据分片。",
+  "example": "// 一致性哈希核心逻辑\npublic class ConsistentHash<T> {\n  private final SortedMap<Long, T> ring = new TreeMap<>();\n  private final int replicas; // 虚拟节点数\n\n  public void addNode(T node) {\n    for (int i = 0; i < replicas; i++) {\n      long hash = hash(node.toString() + i);\n      ring.put(hash, node);\n    }\n  }\n\n  public T getNode(String key) {\n    long hash = hash(key);\n    // 找到顺时针方向第一个节点\n    SortedMap<Long, T> tailMap = ring.tailMap(hash);\n    long targetHash = tailMap.isEmpty() ? ring.firstKey() : tailMap.firstKey();\n    return ring.get(targetHash);\n  }\n}",
+  "best_practices": ["使用虚拟节点改善数据分布均匀性", "虚拟节点数建议150-200个", "选择分布均匀的哈希函数", "监控各节点的数据分布情况"],
+  "common_mistakes": ["虚拟节点数太少导致数据倾斜", "哈希函数选择不当导致分布不均", "不考虑节点权重差异", "忽略哈希环的动态平衡维护"],
+  "error_cases": [{"error": "节点增减后数据分布严重不均", "solution": "增加虚拟节点数量，使用更均匀的哈希函数如MurmurHash3"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_distributed-systems", "system-design_load-balancing"], "next_skills": ["system-design_database-sharding", "system-design_caching"], "related_skills": ["system-design_load-balancing", "system-design_caching"], "scenarios": ["分布式缓存集群设计", "分布式存储数据路由", "负载均衡策略"]},
+  "related_terms": ["distributed-systems", "sharding", "load-balancing", "caching"],
+  "tags": ["consistent-hashing", "distributed", "caching", "load-balancing"],
+  "source": "分布式系统设计"
+}

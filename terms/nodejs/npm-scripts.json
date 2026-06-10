@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_npm-scripts",
+  "term": "npm Scripts",
+  "translation": "npm 脚本",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "在 package.json 的 scripts 字段中定义的命令别名，通过 npm run <script-name> 执行。",
+  "实际含义": "Node.js 项目的标准任务运行机制。scripts 中可以运行任何 shell 命令，且能访问 node_modules/.bin 中的可执行文件。pre/post 前缀可定义生命周期钩子。",
+  "when_used": "启动开发服务器、运行测试、构建项目、代码格式化、部署等项目任务。",
+  "example": "{\n  \"scripts\": {\n    \"dev\": \"tsx watch src/index.ts\",\n    \"build\": \"tsup src/index.ts --format cjs,esm --dts\",\n    \"test\": \"vitest\",\n    \"test:ci\": \"vitest run --coverage\",\n    \"lint\": \"eslint src/ --fix\",\n    \"prepublishOnly\": \"npm run build\",\n    \"postinstall\": \"husky install\"\n  }\n}\n\n// 执行：npm run dev\n// 生命周期：npm publish 时自动先执行 prepublishOnly",
+  "best_practices": ["使用 npm scripts 替代 Makefile/Grunt 等工具", "用 pre/post 前缀定义生命周期钩子", "将常用命令组合为脚本简化开发流程"],
+  "common_mistakes": ["脚本中引用的命令不在 PATH 或 devDependencies 中", "不理解 pre/post 自动执行机制", "脚本命令过长应抽离为独立脚本文件"],
+  "error_cases": [{"error": "Missing script: \"dev\"", "solution": "检查 package.json 中的 scripts 字段是否包含该脚本名"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["package-json"], "next_skills": ["npx"], "related_skills": ["package-json", "npx", "pnpm"], "scenarios": ["开发流程自动化", "CI/CD 流水线", "项目任务管理"]},
+  "related_terms": ["npm run", "prepublishOnly", "postinstall", "lifecycle"],
+  "tags": ["npm", "task-runner", "automation"],
+  "source": "npm Documentation"
+}

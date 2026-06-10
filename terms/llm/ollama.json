@@ -1,0 +1,32 @@
+{
+  "id": "llm_ollama",
+  "term": "Ollama",
+  "translation": "Ollama本地部署",
+  "layer": "框架层",
+  "category": "llm",
+  "sub_category": "部署工具",
+  "difficulty": "beginner",
+  "definition": "一个简化本地大语言模型下载、安装和运行的命令行工具。",
+  "actual_meaning": "Ollama 是本地运行 LLM 最简单的方案，类似 Docker 的使用体验。一条命令就能下载并运行模型，自动处理量化格式和依赖。支持 macOS、Linux、Windows，提供 REST API 接口。是开发者本地测试和开发 LLM 应用的首选工具。",
+  "when_used": "1. 本地开发和测试 LLM 应用\n2. 在个人电脑上体验开源模型\n3. 搭建私有 AI 服务，数据不出本地",
+  "example": "```bash\n# 安装 Ollama 后，一条命令运行模型\nollama run llama3:8b\n\n# 列出可用模型\nollama list\n\n# 拉取特定模型\nollama pull qwen2:7b\n\n# 使用 API 调用\ncurl http://localhost:11434/api/chat -d '{\n  \"model\": \"llama3:8b\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"你好\"}]\n}'\n\n# Python 调用\nimport requests\nresponse = requests.post(\"http://localhost:11434/api/chat\", json={\n    \"model\": \"llama3:8b\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"你好\"}]\n})\n```",
+  "common_misunderstanding": "1. 认为 Ollama 是模型——Ollama 是运行模型的工具，不是模型本身\n2. 认为 Ollama 只能运行小模型——支持各种大小的模型，受限于本地硬件",
+  "error_cases": [
+    {
+      "error": "模型下载失败",
+      "description": "网络问题导致模型下载中断",
+      "solution": "检查网络连接，使用代理，或手动下载 GGUF 文件导入"
+    },
+    {
+      "error": "运行速度太慢",
+      "description": "在纯 CPU 上运行大模型速度很慢",
+      "solution": "使用较小模型(7B以下)或确保有足够显存的 GPU"
+    }
+  ],
+  "related_terms": ["gguf", "quantization", "vllm"],
+  "tags": ["llm", "部署工具", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

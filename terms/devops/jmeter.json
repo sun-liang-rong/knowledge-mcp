@@ -1,0 +1,38 @@
+{
+  "id": "devops_jmeter",
+  "term": "Apache JMeter",
+  "translation": "JMeter性能测试工具",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "Apache开源的Java性能测试工具，支持对Web应用、API、数据库等多种协议进行负载测试和性能测量。",
+  "actual_meaning": "JMeter是历史最悠久的性能测试工具之一，功能非常强大。它支持HTTP、HTTPS、SOAP、REST、FTP、JDBC、JMS等多种协议。JMeter提供GUI界面设计测试计划，也可以在CLI模式下运行。虽然JMeter有学习曲线较重、资源消耗大等缺点，但其插件生态丰富，在企业中仍然广泛使用。",
+  "when_used": "1. 需要对Web应用进行性能测试时\n2. 需要测试API在高并发下的表现时\n3. 需要测试数据库查询性能时\n4. 企业级性能测试需要复杂场景时",
+  "example": "```xml\n<!-- JMeter测试计划 (test-plan.jmx) 示例结构 -->\n<!-- 通常通过GUI创建，这里展示CLI运行方式 -->\n\n<!-- 线程组配置 -->\n<ThreadGroup>\n  <num_threads>100</num_threads>   <!-- 并发用户数 -->\n  <ramp_time>60</ramp_time>         <!-- 启动时间 -->\n  <loop_count>10</loop_count>       <!-- 循环次数 -->\n</ThreadGroup>\n```\n\n```bash\n# JMeter CLI运行\njmeter -n -t test-plan.jmx \\\n  -l results.jtl \\\n  -e -o ./report \\\n  -Jthreads=100 \\\n  -Jrampup=60 \\\n  -Jduration=300\n\n# 参数说明\n# -n: 非GUI模式\n# -t: 测试计划文件\n# -l: 结果文件\n# -e -o: 生成HTML报告\n# -J: 传入参数\n\n# 分布式运行\njmeter -n -t test-plan.jmx \\\n  -R server1:1099,server2:1099 \\\n  -l results.jtl\n\n# 常用JMeter插件\n# 1. Custom Thread Groups - 更灵活的线程组\n# 2. JSON Plugins - JSON响应断言\n# 3. PerfMon - 服务器资源监控\n```\n\n```python\n# 使用Python的jmeter-api方式\n# 或者使用更现代的替代方案：Locust\nfrom locust import HttpUser, task, between\n\nclass WebsiteUser(HttpUser):\n    wait_time = between(1, 5)\n    \n    @task(3)\n    def view_products(self):\n        self.client.get(\"/api/products\")\n    \n    @task(1)\n    def view_product(self):\n        self.client.get(\"/api/products/1\")\n```",
+  "best_practices": [
+    "使用CLI模式而非GUI模式运行测试",
+    "合理设置线程数和Ramp-up时间",
+    "使用CSV Data Set Config管理测试数据",
+    "添加合适的断言验证响应正确性",
+    "使用分布式模式测试高并发场景"
+  ],
+  "common_mistakes": [
+    "在GUI模式下运行大规模测试导致JMeter自身成为瓶颈",
+    "没有设置合理的超时导致测试长时间挂起",
+    "忽略思考时间导致测试结果不真实"
+  ],
+  "error_cases": [
+    {"error": "JMeter自身内存溢出", "solution": "增大JVM内存（-Xmx4g），减少监听器使用，使用CLI模式"},
+    {"error": "分布式测试结果不准确", "solution": "确保所有测试机时钟同步，网络延迟一致"}
+  ],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["performance-testing-basics", "http-protocol"],
+    "next_skills": ["k6", "gatling", "performance-tuning"],
+    "related_skills": ["load-testing", "performance-testing", "monitoring"],
+    "scenarios": ["API性能测试", "Web应用压力测试", "数据库性能测试"]
+  },
+  "related_terms": ["devops_load_testing"],
+  "tags": ["devops", "performance", "testing", "jmeter"],
+  "source": "开发者知识图谱"
+}

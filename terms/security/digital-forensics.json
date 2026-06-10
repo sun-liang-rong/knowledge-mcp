@@ -1,0 +1,19 @@
+{
+  "id": "security_digital_forensics",
+  "term": "Digital Forensics",
+  "translation": "数字取证",
+  "layer": "架构层",
+  "category": "security",
+  "difficulty": "expert",
+  "definition": "数字取证是使用科学方法收集、保存、分析和报告数字证据的过程，用于安全事件调查、法律诉讼和合规审计。",
+  "actual_meaning": "数字取证需要遵循严格的证据链管理流程，确保证据的完整性和可采信性，涉及磁盘取证、内存取证、网络取证和恶意软件分析。",
+  "when_used": "安全事件调查、数据泄露分析、内部调查、法律诉讼支持。",
+  "example": "# 取证流程示例\n1. 证据识别和记录\n2. 证据获取（创建磁盘镜像）\n3. 证据保全（计算哈希值）\n4. 分析（使用 Autopsy/Sleuth Kit）\n5. 报告编写",
+  "best_practices": ["创建证据的完整哈希用于完整性验证", "使用写保护设备获取磁盘镜像", "维护详细的证据链记录"],
+  "common_mistakes": ["直接在原始证据上操作", "未记录证据链导致不可采信", "时间戳未同步导致时间线混乱"],
+  "error_cases": [{"error": "证据完整性被质疑", "solution": "使用 SHA-256 哈希验证证据完整性，提供完整的证据链记录"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["incident-response"], "next_skills": ["malware-analysis"], "related_skills": ["incident-response", "malware-analysis"], "scenarios": ["事件调查", "证据收集", "法律支持"]},
+  "related_terms": ["incident-response", "malware-analysis", "reverse-engineering"],
+  "tags": ["security", "forensics", "investigation"],
+  "source": "https://www.sans.org/digital-forensics/"
+}

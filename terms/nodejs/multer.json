@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_multer",
+  "term": "Multer",
+  "translation": "Multer",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "Multer 是 Express 的 multipart/form-data 处理中间件，用于文件上传。",
+  "实际含义": "Multer 解析 multipart 请求，将文件存储到磁盘或内存。通过 storage 配置控制存储方式，fileFilter 控制文件类型。",
+  "when_used": "文件上传、图片上传、文档上传、表单文件提交时。",
+  "example": "const multer = require('multer');\nconst path = require('path');\n\nconst storage = multer.diskStorage({\n  destination: './uploads/',\n  filename: (req, file, cb) => {\n    cb(null, Date.now() + path.extname(file.originalname));\n  }\n});\n\nconst upload = multer({\n  storage,\n  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB\n  fileFilter: (req, file, cb) => {\n    const allowed = ['.jpg', '.png', '.pdf'];\n    const ext = path.extname(file.originalname).toLowerCase();\n    cb(null, allowed.includes(ext));\n  }\n});\n\napp.post('/upload', upload.single('file'), (req, res) => {\n  res.json({ filename: req.file.filename });\n});\n\napp.post('/uploads', upload.array('files', 5), (req, res) => {\n  res.json({ count: req.files.length });\n});",
+  "best_practices": ["配置文件大小限制", "验证文件类型", "使用 diskStorage 控制文件名"],
+  "common_mistakes": ["不设置文件大小限制", "不验证文件类型导致安全问题", "上传路径未创建目录"],
+  "error_cases": [{"error": "MulterError: File too large", "solution": "在 limits 中设置更大的 fileSize 或在前端压缩文件"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["express"], "next_skills": ["formidable"], "related_skills": ["sharp"], "scenarios": ["文件上传", "图片上传", "文档管理"]},
+  "related_terms": ["formidable", "busboy"],
+  "tags": ["middleware", "upload", "express"],
+  "source": "https://github.com/expressjs/multer"
+}

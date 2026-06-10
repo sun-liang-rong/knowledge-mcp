@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-prompt-argument",
+  "term": "MCP Prompt Argument",
+  "translation": "MCP提示参数",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中提示模板的可配置参数，客户端在获取提示时提供参数值，服务端用实际值填充模板生成最终提示。",
+  "actual_meaning": "MCP Prompt Argument在实际开发中使提示模板可复用，通过参数化支持不同的输入场景。",
+  "when_used": "当定义MCP提示模板需要支持动态输入时使用提示参数。",
+  "example": "// MCP Prompt Argument定义\nconst prompt = {\n  name: 'code_review',\n  description: '代码审查提示',\n  arguments: [\n    {\n      name: 'language',\n      description: '编程语言',\n      required: true\n    },\n    {\n      name: 'focus',\n      description: '审查重点',\n      required: false\n    }\n  ]\n};\n\n// 服务端处理参数\nserver.setRequestHandler(GetPromptRequestSchema, async (request) => {\n  const { language, focus = '通用' } = request.params.arguments;\n  \n  return {\n    description: `代码审查 - ${language}`,\n    messages: [\n      {\n        role: 'user',\n        content: {\n          type: 'text',\n          text: `请审查以下${language}代码，重点关注${focus}方面:`\n        }\n      }\n    ]\n  };\n});\n\n// 客户端使用\nconst prompt = await client.getPrompt({\n  name: 'code_review',\n  arguments: {\n    language: 'TypeScript',\n    focus: '类型安全'\n  }\n});",
+  "best_practices": ["为参数添加清晰的description", "区分required和optional参数", "设置合理的默认值", "验证参数值"],
+  "common_mistakes": ["description不清晰", "不处理缺失的必填参数", "不验证参数值"],
+  "error_cases": [{"error": "必填参数缺失", "solution": "验证required参数并返回清晰错误"}, {"error": "参数值无效", "solution": "添加验证逻辑和错误提示"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-prompt"], "next_skills": ["mcp_mcp-prompt-message"], "related_skills": ["mcp_mcp-tool-input-schema"], "scenarios": ["提示模板", "动态提示", "参数化调用"]},
+  "related_terms": ["mcp-prompt", "mcp-prompt-message"],
+  "tags": ["prompt", "argument", "template"],
+  "source": "MCP规范 - Prompt Arguments"
+}

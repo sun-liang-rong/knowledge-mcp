@@ -1,0 +1,19 @@
+{
+  "id": "agent_meta_learning",
+  "term": "Agent Meta-Learning",
+  "translation": "Agent元学习",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "Agent学习如何学习的能力，通过在多个任务上的训练获得快速适应新任务的能力",
+  "actual_meaning": "在实际开发中，通过MAML、Prototypical Networks等元学习算法，使Agent能够从少量样本中快速学习新技能",
+  "when_used": "当需要Agent快速适应全新任务类型，且每个新任务只有少量样本时",
+  "example": "```python\ndef meta_learning_train(meta_learner, task_distribution, num_episodes=1000):\n    for episode in range(num_episodes):\n        # 从任务分布中采样\n        task = task_distribution.sample()\n        \n        # 内循环：在单个任务上快速适应\n        support_set = task.get_support_set(k_shot=5)\n        adapted_params = meta_learner.inner_adapt(support_set, num_steps=5)\n        \n        # 外循环：更新元学习器\n        query_set = task.get_query_set()\n        meta_loss = meta_learner.compute_meta_loss(adapted_params, query_set)\n        meta_learner.meta_update(meta_loss)\n    \n    return meta_learner\n```",
+  "best_practices": ["设计多样化的任务分布", "平衡内循环和外循环更新", "选择合适的少样本数量", "评估跨任务泛化能力"],
+  "common_mistakes": ["任务分布不够多样化", "内循环步数设置不合理", "计算开销过大未优化"],
+  "error_cases": [{"error": "元学习器在特定任务类型上过拟合", "solution": "增加任务分布多样性，使用正则化技术"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["agent-transfer-learning", "agent-active-learning"], "next_skills": [], "related_skills": ["agent-few-shot-adv", "agent-continual-learning"], "scenarios": ["快速技能获取", "新领域适应", "少样本学习"]},
+  "related_terms": ["agent-transfer-learning", "agent-few-shot-adv", "few-shot"],
+  "tags": ["learning", "meta", "few-shot", "adaptation"],
+  "source": "Meta-Learning Research (MAML, Prototypical Networks)"
+}

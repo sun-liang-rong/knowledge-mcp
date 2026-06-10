@@ -1,0 +1,19 @@
+{
+  "id": "system-design_sidecar-pattern",
+  "term": "Sidecar Pattern",
+  "translation": "边车模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "将应用的辅助功能（如日志、监控、通信代理）部署为与主应用并行运行的独立进程，通过进程间通信协作。",
+  "actual_meaning": "Kubernetes的Pod天然支持Sidecar模式。典型应用：Envoy代理（服务网格）、Fluentd日志收集、Prometheus exporter监控。",
+  "when_used": "需要为已有应用添加横切功能而不修改代码；异构技术栈需要统一的通信和监控方案；服务网格的数据面代理。",
+  "example": "# Kubernetes Sidecar容器配置\napiVersion: v1\nkind: Pod\nmetadata:\n  name: app-with-sidecar\nspec:\n  containers:\n    - name: main-app\n      image: my-app:latest\n      ports:\n        - containerPort: 8080\n    - name: log-collector\n      image: fluentd:latest\n      volumeMounts:\n        - name: logs\n          mountPath: /var/log/app\n    - name: envoy-proxy\n      image: envoyproxy/envoy:latest\n      ports:\n        - containerPort: 15001",
+  "best_practices": ["Sidecar保持轻量，避免过多资源占用", "定义清晰的进程间通信协议", "Sidecar的生命周期应与主应用绑定", "使用标准接口便于替换Sidecar实现"],
+  "common_mistakes": ["Sidecar资源消耗过大影响主应用", "Sidecar和主应用的启动顺序未处理", "进程间通信配置不当导致延迟增加", "不处理Sidecar崩溃对主应用的影响"],
+  "error_cases": [{"error": "Sidecar代理消耗过多内存导致Pod被OOMKilled", "solution": "为Sidecar容器设置合理的资源限制（requests/limits），优化代理配置减少内存占用"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_microservices", "system-design_ambassador-pattern"], "next_skills": ["system-design_service-mesh-sd", "system-design_observability"], "related_skills": ["system-design_ambassador-pattern", "system-design_service-mesh-sd"], "scenarios": ["服务网格数据面", "日志收集和监控", "异构服务统一治理"]},
+  "related_terms": ["ambassador-pattern", "service-mesh-sd", "microservices"],
+  "tags": ["sidecar", "kubernetes", "microservices", "cloud-native"],
+  "source": "云原生设计模式"
+}

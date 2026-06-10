@@ -1,0 +1,19 @@
+{
+  "id": "networking_sase",
+  "term": "SASE (Secure Access Service Edge)",
+  "translation": "安全访问服务边缘",
+  "layer": "架构层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "将网络功能和安全功能融合到云边缘的架构框架",
+  "actual_meaning": "SASE 将 SD-WAN、CASB、SWG、ZTNA、FWaaS 等网络和安全能力统一到云边缘，为分布式用户提供统一的安全访问",
+  "when_used": "企业网络安全架构转型、SaaS 安全访问、远程办公安全、分支机构安全",
+  "example": "# SASE 核心组件\n# 网络层: SD-WAN\n# 安全层:\n# - SWG (Secure Web Gateway)\n# - CASB (Cloud Access Security Broker)\n# - ZTNA (Zero Trust Network Access)\n# - FWaaS (Firewall as a Service)\n# 部署模式:\n# 1. 云端 PoP 节点\n# 2. 客户端 Agent\n# 3. 分支设备",
+  "best_practices": ["选择统一平台而非单点产品", "渐进式迁移策略", "统一身份管理和策略"],
+  "common_mistakes": ["仅关注网络安全忽略安全能力", "过度依赖传统 VPN", "未统一管理策略"],
+  "error_cases": [{"error": "SASE 部署后应用访问延迟增加", "solution": "优化 PoP 节点选择，配置本地分流策略，使用智能路由"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["sdwan", "zero-trust-network"], "next_skills": [], "related_skills": ["sdwan", "zero-trust-network"], "scenarios": ["企业网络安全转型", "云安全架构"]},
+  "related_terms": ["sdwan", "zero-trust-network"],
+  "tags": ["sase", "security", "cloud", "architecture"],
+  "source": "Gartner SASE 框架"
+}

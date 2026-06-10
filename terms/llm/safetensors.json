@@ -1,0 +1,19 @@
+{
+  "id": "llm_safetensors",
+  "term": "Safetensors",
+  "translation": "Safetensors格式",
+  "layer": "术语层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "Hugging Face开发的安全高效的张量存储格式，用于替代pickle格式存储模型权重。",
+  "actual_meaning": "Safetensors解决了pickle格式的安全问题（pickle可以执行任意代码）。它只存储张量数据和元信息，不支持代码执行，因此更安全。同时支持零拷贝加载（mmap），加载速度比pickle快得多。已成为Hugging Face模型分发的标准格式。",
+  "when_used": "1. 模型权重存储和分发\n2. 安全的模型加载\n3. 快速模型加载\n4. Hugging Face Hub上传\n5. 模型格式转换",
+  "example": "```python\nfrom safetensors.torch import save_file, load_file\nimport torch\n\n# 保存模型权重\ntensors = {\n    \"weight\": torch.randn(768, 768),\n    \"bias\": torch.zeros(768)\n}\n\nsave_file(tensors, \"model.safetensors\")\n\n# 加载模型权重\ntensors = load_file(\"model.safetensors\")\nprint(tensors[\"weight\"].shape)  # torch.Size([768, 768])\n\n# 在Transformers中使用\nfrom transformers import AutoModelForCausalLM\n\n# 自动使用safetensors格式\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"meta-llama/Llama-2-7b-hf\",\n    use_safetensors=True  # 默认为True\n)\n\n# 转换PyTorch模型为safetensors\nfrom transformers import AutoModel\n\nmodel = AutoModel.from_pretrained(\"bert-base-uncased\")\nmodel.save_pretrained(\"./bert-safetensors\", safe_serialization=True)\n\n# 合并分片的safetensors文件\nfrom safetensors.torch import load_file\nimport glob\n\nshards = sorted(glob.glob(\"model-*-of-*.safetensors\"))\nall_tensors = {}\nfor shard in shards:\n    tensors = load_file(shard)\n    all_tensors.update(tensors)\n\nsave_file(all_tensors, \"model.safetensors\")\n\n# 查看safetensors文件内容\nfrom safetensors import safe_open\n\nwith safe_open(\"model.safetensors\", framework=\"pt\") as f:\n    for key in f.keys():\n        tensor = f.get_tensor(key)\n        print(f\"{key}: {tensor.shape} {tensor.dtype}\")\n```",
+  "best_practices": ["始终使用safetensors替代pickle格式", "大模型使用分片存储", "上传到Hugging Face Hub时使用safetensors", "验证下载的模型文件完整性"],
+  "common_mistakes": ["混合使用pickle和safetensors格式", "不处理分片文件的合并", "忽略文件完整性验证", "不理解mmap加载的内存特性"],
+  "error_cases": [{"error": "加载速度慢", "solution": "确保使用mmap模式加载"}, {"error": "格式不兼容", "solution": "使用最新版本的safetensors库"}, {"error": "分片文件丢失", "solution": "检查所有分片文件是否完整"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["llm"], "next_skills": ["huggingface-hub", "model-serving"], "related_skills": ["huggingface-hub", "quantized-model", "gguf-format"], "scenarios": ["模型存储", "模型分发", "安全加载"]},
+  "related_terms": ["huggingface-hub", "gguf-format", "pickle", "pytorch"],
+  "tags": ["LLM", "模型格式", "安全", "HuggingFace"],
+  "source": "Hugging Face Safetensors文档"
+}

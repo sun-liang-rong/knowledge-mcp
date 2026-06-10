@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_readline",
+  "term": "readline",
+  "translation": "逐行读取模块",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "Node.js 内置模块，用于逐行读取可读流（如 stdin、文件流）的数据，也提供交互式命令行输入接口。",
+  "实际含义": "基于流的逐行解析器，常用于处理大文件逐行读取、CLI 交互式问答、日志文件分析。",
+  "when_used": "逐行处理大文件、CLI 工具的交互式问答、从标准输入读取用户输入。",
+  "example": "const readline = require('readline');\nconst fs = require('fs');\n\n// 逐行读取文件\nconst rl = readline.createInterface({\n  input: fs.createReadStream('large-file.log'),\n  crlfDelay: Infinity\n});\nrl.on('line', (line) => {\n  console.log(line);\n});\n\n// 交互式问答\nconst rl2 = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\nrl2.question('What is your name? ', (answer) => {\n  console.log(`Hello, ${answer}`);\n  rl2.close();\n});",
+  "best_practices": ["大文件处理使用 readline 而非 readFile 一次性加载", "设置 crlfDelay: Infinity 统一处理换行符", "使用完毕后及时调用 close()"],
+  "common_mistakes": ["一次性 readFile 大文件导致内存溢出", "忘记处理 close 事件", "不处理编码问题导致乱码"],
+  "error_cases": [{"error": "ERR_INVALID_ARG_TYPE: The 'path' argument must be of type string", "solution": "检查 createReadStream 的文件路径参数"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["streams-readable"], "next_skills": ["streams-pipeline"], "related_skills": ["streams-readable", "fs", "process"], "scenarios": ["大文件日志分析", "CLI 工具开发", "批量数据导入"]},
+  "related_terms": ["readline.createInterface", "process.stdin", "line", "close"],
+  "tags": ["core-module", "stream", "cli"],
+  "source": "Node.js Documentation"
+}

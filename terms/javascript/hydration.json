@@ -1,0 +1,25 @@
+{
+  "id": "js_hydration",
+  "term": "Hydration",
+  "translation": "Hydration",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "将静态HTML转换为可交互页面的过程。",
+  "实际含义": "Hydration是SSR的关键步骤。服务端渲染生成静态HTML，客户端JavaScript'注水'使其可交互。选择性Hydration和流式Hydration可以提高性能。",
+  "when_used": "1. SSR应用\n2. 首屏加载\n3. SEO\n4. 用户体验\n5. 性能优化",
+  "example": "```javascript\n// 1. 基础Hydration\nimport { hydrateRoot } from 'react-dom/client';\n\n// 服务端渲染的HTML\nconst html = '<div>Hello</div>';\n\n// 客户端注水\nhydrateRoot(document.getElementById('root'), <App />);\n\n// 2. 选择性Hydration\nfunction App() {\n  return (\n    <div>\n      <Header /> {/* 立即注水 */}\n      <Suspense fallback={<Skeleton />}>\n        <HeavyComponent /> {/* 延迟注水 */}\n      </Suspense>\n    </div>\n  );\n}\n\n// 3. 流式Hydration\n// 服务端逐步发送HTML\n// 客户端逐步注水\n\n// 4. 好处\n// 更快的首屏加载\n// 更好的SEO\n// 更好的用户体验\n\n// 5. 问题\n// Hydration不匹配\n// 性能问题\n// 代码重复\n\n// 6. 最佳实践\n// 最小化客户端JavaScript\n// 使用选择性Hydration\n// 使用流式Hydration\n\n// 7. React Server Components\n// 减少需要注水的组件\n```",
+  "best_practices": ["最小化客户端JS", "使用选择性Hydration", "使用流式Hydration"],
+  "common_mistakes": ["Hydration不匹配", "性能问题", "代码重复"],
+  "error_cases": [{"error": "Hydration不匹配", "solution": "检查服务端和客户端渲染是否一致"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "react", "ssr"],
+    "next_skills": ["react_server_components", "streaming"],
+    "related_skills": ["ssr", "react", "nextjs"],
+    "scenarios": ["SSR应用", "首屏加载", "SEO"]
+  },
+  "related_terms": ["ssr", "react", "nextjs", "selective_hydration"],
+  "tags": ["JavaScript", "Hydration", "SSR"],
+  "source": "React文档, Next.js文档"
+}

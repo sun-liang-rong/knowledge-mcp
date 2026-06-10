@@ -1,0 +1,19 @@
+{
+  "id": "docker_multi_stage_build",
+  "term": "Multi-stage Build",
+  "translation": "多阶段构建",
+  "layer": "最佳实践层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "在单个Dockerfile中使用多个FROM指令，只保留最终阶段的产物。",
+  "actual_meaning": "多阶段构建让编译环境和运行环境分离，构建阶段包含编译工具和依赖，最终镜像只包含运行所需的最小文件，大幅减小镜像体积。",
+  "when_used": "1. 编译型语言应用\n2. 前端项目构建\n3. 需要最小化镜像体积",
+  "example": "```dockerfile\n# 构建阶段\nFROM node:18 AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\n# 运行阶段\nFROM nginx:alpine\nCOPY --from=builder /app/dist /usr/share/nginx/html\nEXPOSE 80\nCMD [\"nginx\", \"-g\", \"daemon off;\"]\n```",
+  "best_practices": ["使用AS命名构建阶段", "合理安排COPY顺序利用缓存"],
+  "common_mistakes": ["未清理构建缓存导致镜像过大", "最终阶段使用了过大的基础镜像"],
+  "error_cases": [{"error": "COPY --from失败", "solution": "检查阶段名称是否匹配"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dockerfile_basics"], "next_skills": ["docker_security"], "related_skills": ["docker_compose"], "scenarios": ["镜像优化", "CI/CD"]},
+  "related_terms": ["dockerfile", "docker_image", "layer_caching"],
+  "tags": ["docker", "optimization", "build"],
+  "source": "开发者知识图谱"
+}

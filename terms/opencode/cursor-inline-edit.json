@@ -1,0 +1,19 @@
+{
+  "id": "opencode_cursor-inline-edit",
+  "term": "Cursor Inline Edit",
+  "translation": "Cursor行内编辑",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "Cursor IDE的行内AI编辑功能，选中代码后用自然语言描述修改，AI直接在代码中进行修改。",
+  "actual_meaning": "Inline Edit是Cursor最直接的代码修改方式。选中代码，按Ctrl+K，输入修改描述，AI直接修改选中的代码。适合局部修改和快速调整。",
+  "when_used": "1. 修改选中的代码\n2. 添加注释\n3. 重构局部代码\n4. 修复bug\n5. 代码优化",
+  "example": "```\n# 使用Inline Edit\n# 1. 选中代码\n# 2. Ctrl+K\n# 3. 输入修改描述\n# 4. AI修改选中代码\n\n# 示例:\n# 选中:\ndef calculate(a, b):\n    return a + b\n\n# Ctrl+K 输入: \"添加类型注解和文档字符串\"\n\n# AI修改为:\ndef calculate(a: int, b: int) -> int:\n    \"\"\"Add two numbers.\"\"\"\n    return a + b\n\n# 多行选中\n# 选中整个函数\n# Ctrl+K 输入: \"优化性能，使用列表推导\"\n\n# AI修改函数实现\n```\n\n```json\n// Inline Edit设置\n{\n  \"cursor.inlineEdit.enabled\": true,\n  \"cursor.inlineEdit.showPreview\": true\n}\n```\n\n```bash\n# Inline Edit快捷键\nCtrl+K: 打开Inline Edit\nEnter: 接受修改\nEscape: 拒绝修改\nTab: 查看下一个修改\n\n# 使用场景\n# 1. 快速修复\n# 2. 添加注释\n# 3. 代码优化\n# 4. 格式调整\n# 5. 类型注解\n```",
+  "best_practices": ["选中精确的代码范围", "描述清晰的修改意图", "审查后再接受"],
+  "common_mistakes": ["选中范围不精确", "描述模糊", "不审查就接受"],
+  "error_cases": [{"error": "Edit not applied", "solution": "重新选中代码并描述"}, {"error": "Wrong changes", "solution": "拒绝并重新描述"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["cursor-ide"], "next_skills": ["cursor-composer"], "related_skills": ["cursor-chat"], "scenarios": ["快速编辑", "局部修改"]},
+  "related_terms": ["cursor-composer", "cursor-chat"],
+  "tags": ["cursor", "inline-edit", "ai", "editing"],
+  "source": "Cursor文档 Inline Edit"
+}

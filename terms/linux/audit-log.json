@@ -1,0 +1,19 @@
+{
+  "id": "linux_audit-log",
+  "term": "Linux Audit Log",
+  "translation": "Linux 审计日志",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "Linux Audit 系统记录系统调用、文件访问、用户操作等安全相关事件，存储在 /var/log/audit/audit.log 中。",
+  "actual_meaning": "审计日志是安全合规的基础，用于检测异常行为、追踪安全事件和满足合规要求。",
+  "when_used": "需要监控系统安全事件或满足合规要求时使用。",
+  "example": "# 添加审计规则\nsudo auditctl -w /etc/passwd -p wa -k passwd_changes\nsudo auditctl -a always,exit -F arch=b64 -S execve -k program_exec\n\n# 永久规则 (audit.rules)\n-w /etc/shadow -p wa -k shadow_changes\n-a always,exit -F arch=b64 -S open -F path=/sensitive -k sensitive_access\n\n# 搜索审计日志\nsudo ausearch -k passwd_changes -ts recent\nsudo aureport --auth\nsudo aureport --file\n\n# 审计日志格式\ntype=SYSCALL msg=audit(1640000000.000:1234): arch=c000003e syscall=59 success=yes\n  exe=\"/usr/bin/cat\" key=\"sensitive_access\"",
+  "best_practices": ["为关键文件和目录添加审计规则", "定期审查审计报告", "将审计日志发送到远程日志服务器", "配置审计日志轮转防止磁盘满"],
+  "common_mistakes": ["审计规则过多导致性能下降", "审计日志未远程备份", "未配置日志轮转导致磁盘空间耗尽"],
+  "error_cases": [{"error": "Audit: backlog limit exceeded", "solution": "增加审计缓冲区大小或减少审计规则"}, {"error": "No audit entries found", "solution": "检查审计规则是否正确添加"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["linux-security"], "next_skills": ["fail2ban"], "related_skills": ["selinux-context"], "scenarios": ["安全监控", "合规审计", "入侵检测"]},
+  "related_terms": ["fail2ban", "selinux-context"],
+  "tags": ["audit", "security", "logging", "compliance"],
+  "source": "Linux Audit Documentation"
+}

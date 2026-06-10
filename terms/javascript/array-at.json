@@ -1,0 +1,19 @@
+{
+  "id": "js_array_at",
+  "term": "Array.prototype.at",
+  "translation": "数组 at 方法",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "ES2022 引入的数组方法，支持负索引访问数组元素，替代 arr[arr.length - 1] 的写法。",
+  "actual_meaning": "at() 方法接受一个整数索引，支持负索引（-1 表示最后一个元素）。适用于 Array、String、TypedArray。比 arr[arr.length - n] 更简洁直观。",
+  "when_used": "1. 获取数组最后一个元素\n2. 获取倒数第 N 个元素\n3. 字符串的负索引访问\n4. 简化数组索引操作",
+  "example": "```javascript\nconst arr = [1, 2, 3, 4, 5];\n\n// 正索引\nconsole.log(arr.at(0));   // 1\nconsole.log(arr.at(2));   // 3\n\n// 负索引\nconsole.log(arr.at(-1));  // 5（最后一个）\nconsole.log(arr.at(-2));  // 4（倒数第二个）\nconsole.log(arr.at(-5));  // 1（第一个）\n\n// 替代写法对比\nconst last = arr[arr.length - 1]; // 传统\nconst last2 = arr.at(-1);         // at 方法\n\n// 字符串也支持\nconst str = 'hello';\nconsole.log(str.at(-1));  // 'o'\nconsole.log(str.at(0));   // 'h'\n\n// 实际应用\nfunction getLastItem(arr) {\n  return arr.at(-1);\n}\n\n// 获取数组的最后 N 个元素\nfunction takeLast(arr, n) {\n  return arr.slice(-n);\n}\n\nconst items = [1, 2, 3, 4, 5];\nconsole.log(items.slice(-3)); // [3, 4, 5]\nconsole.log(items.at(-3));    // 3\n```",
+  "best_practices": ["使用 at(-1) 替代 arr[arr.length - 1]", "字符串也可以使用 at() 方法", "at() 不会修改原数组", "超出范围返回 undefined"],
+  "common_mistakes": ["混淆 at() 和 slice()（at 返回元素，slice 返回子数组）", "at() 对空数组返回 undefined", "负索引超出范围也返回 undefined", "TypedArray 也支持 at() 但不支持负索引（某些环境）"],
+  "error_cases": [{"error": "arr.at is not a function", "solution": "需要 polyfill 或 Node.js 16.6+"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["arrays"], "next_skills": [], "related_skills": ["array-flat", "array-flatmap"], "scenarios": ["数组访问", "简化代码", "最后一个元素"]},
+  "related_terms": ["array-flat", "array-flatmap", "arrays"],
+  "tags": ["javascript", "ES2022", "数组", "索引"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "tensorflow",
+  "term": "TensorFlow",
+  "translation": "TensorFlow（深度学习框架）",
+  "layer": "框架层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "intermediate",
+  "definition": "由Google开发的开源深度学习框架，支持静态计算图和动态图模式，提供从研究到生产部署的完整工具链。",
+  "actual_meaning": "TensorFlow是Google推出的深度学习框架，经历了从TF1.x（静态图、Session模式）到TF2.x（Eager Execution、Keras集成）的重大演进。在实际开发中，TensorFlow生态包括TF Serving（模型服务）、TF Lite（移动端部署）、TF.js（浏览器端推理）等完整部署链路，适合端到端的AI项目。",
+  "when_used": "1. 需要完整的从训练到部署工具链的企业级AI项目\n2. 移动端或边缘设备的模型部署（TF Lite）\n3. 浏览器端机器学习应用（TF.js）\n4. 大规模分布式训练场景\n5. Google Cloud AI平台集成项目",
+  "example": "```python\nimport tensorflow as tf\n\n# 使用Keras API构建模型\nmodel = tf.keras.Sequential([\n    tf.keras.layers.Dense(128, activation='relu', input_shape=(10,)),\n    tf.keras.layers.Dropout(0.2),\n    tf.keras.layers.Dense(1, activation='sigmoid')\n])\n\nmodel.compile(\n    optimizer='adam',\n    loss='binary_crossentropy',\n    metrics=['accuracy']\n)\n\n# 训练\nmodel.fit(x_train, y_train, epochs=10, batch_size=32, validation_split=0.2)\n\n# 保存模型用于部署\nmodel.save('my_model')\n```",
+  "common_misunderstanding": "1. 误以为TensorFlow 2.x仍然需要Session和静态图——TF2默认Eager Execution，图模式通过@tf.function显式启用\n2. 误以为TensorFlow和Keras是独立的——TF2已将Keras作为官方高级API（tf.keras）",
+  "error_cases": [
+    {"error": "ValueError: Shapes (None, 1) and (None, 10) are incompatible", "description": "模型输出维度与标签维度不匹配", "solution": "检查loss函数与输出层激活函数是否匹配，确保标签形状正确"},
+    {"error": "tf.function retracing warning", "description": "tf.function被反复追踪，通常因为传入了不同类型的参数", "solution": "确保每次调用时传入的TensorSpec一致，或使用input_signature固定签名"}
+  ],
+  "related_terms": ["pytorch", "keras", "tf-serving", "tf-lite"],
+  "tags": ["ai", "人工智能", "深度学习", "框架", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

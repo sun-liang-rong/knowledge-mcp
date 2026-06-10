@@ -1,0 +1,19 @@
+{
+  "id": "typescript_type_widening",
+  "term": "Type Widening",
+  "translation": "类型拓宽",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "TypeScript 将字面量类型自动扩展为其所属的基本类型的过程，如 'hello' 拓宽为 string，42 拓宽为 number。",
+  "actual_meaning": "类型拓宽发生在变量声明赋值时，const 声明的变量保留字面量类型，let 声明的变量自动拓宽。对象字面量的属性值也会拓宽。使用 as const 断言可以阻止拓宽。理解拓宽规则有助于控制类型推导的精确度。",
+  "when_used": "1. 理解变量类型推导行为\n2. 控制字面量类型的保留\n3. 函数参数类型设计\n4. 配置对象的类型约束",
+  "example": "```typescript\n// 拓宽示例\nlet s = 'hello'; // type: string（拓宽）\nconst cs = 'hello'; // type: 'hello'（保留字面量）\n\nlet n = 42; // type: number（拓宽）\nconst cn = 42; // type: 42（保留字面量）\n\n// 对象属性拓宽\nconst obj = { x: 0, y: 'hello' };\n// obj.x: number, obj.y: string\n\n// const 断言阻止拓宽\nconst obj2 = { x: 0, y: 'hello' } as const;\n// obj2.x: 0, obj2.y: 'hello', readonly\n\n// 函数参数拓宽\nfunction setAlignment(align: 'left' | 'center' | 'right') {}\nconst align = 'left'; // type: string\n// setAlignment(align); // Error: string 不能赋值给字面量联合\nsetAlignment(align as 'left'); // OK\nsetAlignment('left'); // OK: 字面量直接传入不拓宽\n\n// 数组拓宽\nconst arr = [1, 2, 3]; // type: number[]\nconst arr2 = [1, 2, 3] as const; // readonly [1, 2, 3]\n\n// 条件中的拓宽\nfunction padLeft(value: string, padding: string | number) {\n  if (typeof padding === 'number') {\n    // padding: number（收窄）\n  }\n}\n```",
+  "best_practices": ["使用 as const 保留字面量类型", "需要字面量类型时使用 const 声明", "函数参数使用联合字面量类型约束", "理解拓宽对类型收窄的影响"],
+  "common_mistakes": ["let 声明后传入期望字面量类型的函数", "对象字面量属性值被意外拓宽", "数组元素类型被拓宽丢失具体值", "混淆拓宽和收窄的触发条件"],
+  "error_cases": [{"error": "Argument of type 'string' is not assignable to parameter of type '\"left\" | \"center\" | \"right\"'", "solution": "使用 as const 声明或类型断言保留字面量类型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["type-inference"], "next_skills": ["type-narrowing-adv", "as-const"], "related_skills": ["type-assertion", "const-assertions"], "scenarios": ["类型推导", "配置约束", "字面量类型"]},
+  "related_terms": ["type-narrowing", "as-const", "const-assertions"],
+  "tags": ["typescript", "类型系统", "拓宽", "推导"],
+  "source": "开发者知识图谱"
+}

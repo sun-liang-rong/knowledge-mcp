@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_module_resolution",
+  "term": "Module Resolution",
+  "translation": "模块解析",
+  "layer": "概念层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 查找和加载模块文件的算法，根据模块标识符（路径、包名）确定模块的实际文件位置。",
+  "actual_meaning": "Node.js 的模块解析规则：1) 核心模块直接返回；2) 路径模块按相对/绝对路径查找；3) 第三方模块从 node_modules 逐级向上查找。CommonJS 和 ESM 的解析规则不同：ESM 要求显式文件扩展名，支持 package.json 的 exports/imports 字段。",
+  "when_used": "1. 理解模块加载失败的原因\n2. 配置 monorepo 的模块解析\n3. 使用 package.json 的 exports 字段\n4. TypeScript 路径映射",
+  "example": "```javascript\n// CommonJS 解析顺序\nrequire('lodash');\n// 1. node_modules/lodash.js\n// 2. node_modules/lodash/index.js\n// 3. node_modules/lodash/package.json -> main\n// 4. 上一级 node_modules/...\n\nrequire('./utils');\n// 1. ./utils.js\n// 2. ./utils.json\n// 3. ./utils.node\n// 4. ./utils/index.js\n// 5. ./utils/package.json -> main\n\n// ESM 解析\nimport { add } from './utils.js'; // 必须带扩展名\nimport express from 'express'; // 使用 package.json exports\n\n// package.json exports 字段\n// {\n//   \"exports\": {\n//     \".\": \"./dist/index.js\",\n//     \"./utils\": \"./dist/utils.js\",\n//     \"./package.json\": \"./package.json\"\n//   }\n// }\n\n// 解析模块路径\nconst resolvedPath = require.resolve('express');\nconsole.log(resolvedPath); // /path/to/node_modules/express/index.js\n\n// ESM 解析模块路径\nimport.meta.resolve('express');\n```",
+  "best_practices": ["使用 package.json exports 字段定义模块入口", "ESM 中始终使用完整文件扩展名", "使用 import.subpath 导入定义的子路径", "monorepo 使用 workspace 协议"],
+  "common_mistakes": ["ESM 中省略文件扩展名导致 ERR_MODULE_NOT_FOUND", "exports 字段限制了子路径访问", "CommonJS 和 ESM 解析规则不同导致迁移问题", "node_modules 查找方向理解错误"],
+  "error_cases": [{"error": "ERR_MODULE_NOT_FOUND", "solution": "ESM 中需要显式文件扩展名，检查 package.json 的 exports 字段"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["commonjs-require", "esm-import"], "next_skills": ["package-exports", "package-imports"], "related_skills": ["package-json", "npm-workspaces"], "scenarios": ["模块加载", "包设计", "monorepo"]},
+  "related_terms": ["package-exports", "package-imports", "commonjs-require"],
+  "tags": ["nodejs", "模块", "解析", "算法"],
+  "source": "开发者知识图谱"
+}

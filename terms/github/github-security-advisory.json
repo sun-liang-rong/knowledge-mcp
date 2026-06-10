@@ -1,0 +1,19 @@
+{
+  "id": "github_security_advisory",
+  "term": "GitHub Security Advisory",
+  "translation": "GitHub 安全公告",
+  "layer": "工具层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub 的安全漏洞公告系统，用于私下报告、讨论和修复安全漏洞，支持 CVE 分配和协调披露。",
+  "actual_meaning": "安全公告提供私密空间处理漏洞，避免公开前被利用。支持从 Dependabot 警报创建公告，自动分配 CVE 编号。",
+  "when_used": "发现安全漏洞时、协调漏洞修复、CVE 分配、安全披露流程。",
+  "example": "# 在仓库 Security 选项卡创建 Advisory\n# 1. 填写漏洞详情\n# 2. 邀请协作者私下讨论\n# 3. 发布修复版本\n# 4. 公开公告",
+  "best_practices": ["通过安全公告而非 issue 报告漏洞", "使用临时私有 fork 修复漏洞", "及时公开已修复的漏洞", "配合 Dependabot 自动检测"],
+  "common_mistakes": ["在公开 issue 中报告安全漏洞", "公告修复后未及时公开", "未分配 CVE 影响漏洞追踪"],
+  "error_cases": [{"error": "advisory creation failed", "solution": "确认有仓库管理员权限"}, {"error": "CVE request pending", "solution": "CVE 分配需要时间，通常 24-48 小时"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dependabot"], "next_skills": [], "related_skills": ["dependabot", "codeql"], "scenarios": ["漏洞管理", "安全披露", "CVE 管理"]},
+  "related_terms": ["dependabot", "codeql", "secret-scanning"],
+  "tags": ["github", "security", "advisory", "cve", "vulnerability"],
+  "source": "https://docs.github.com/en/code-security/security-advisories"
+}

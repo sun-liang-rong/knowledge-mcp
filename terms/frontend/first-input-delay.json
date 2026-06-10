@@ -1,0 +1,19 @@
+{
+  "id": "frontend_first_input_delay",
+  "term": "First Input Delay (FID)",
+  "translation": "首次输入延迟",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "已废弃的 Core Web Vitals 指标，测量用户首次与页面交互（点击、按键）到浏览器实际开始处理该事件之间的延迟时间。",
+  "actual_meaning": "FID 于 2024 年 3 月被 INP 正式替代。FID 仅测量首次交互的输入延迟（不含处理和渲染时间），无法反映页面整体交互响应质量。INP 测量所有交互的完整端到端延迟，更全面。FID 的目标值是 <= 100ms。理解 FID 有助于理解 INP 的演进背景。",
+  "when_used": "1. 了解历史性能指标演进\n2. 迁移到 INP 指标的参考\n3. 分析遗留监控系统中的 FID 数据",
+  "example": "```javascript\n// 历史用法（已被 INP 替代）\n// 使用 web-vitals 库\nimport { onFID } from 'web-vitals';\nonFID(({ name, value, entries }) => {\n  console.log(`FID: ${value}ms`);\n  console.log('事件类型:', entries[0].name);\n  console.log('目标元素:', entries[0].target);\n});\n\n// 使用 Event Timing API（推荐用于自定义监控）\nconst observer = new PerformanceObserver((list) => {\n  for (const entry of list.getEntries()) {\n    const delay = entry.processingStart - entry.startTime;\n    console.log(`${entry.name}: delay=${delay.toFixed(1)}ms`);\n  }\n});\ntry {\n  observer.observe({ type: 'first-input', buffered: true });\n} catch (e) {}\n\n// 迁移到 INP:\n// import { onINP } from 'web-vitals';\n// onINP(console.log);\n\n// FID 阈值（历史参考）:\n// Good: <= 100ms\n// Needs Improvement: 100ms - 300ms\n// Poor: > 300ms\n```",
+  "best_practices": ["迁移到 INP 指标替代 FID", "使用 scheduler.yield() 改善交互响应", "减少主线程长任务降低输入延迟"],
+  "common_mistakes": ["仍在使用 FID 而未迁移到 INP", "混淆 FID 和 INP 的测量范围", "认为 FID 达标就代表交互体验好（可能遗漏了后续交互的卡顿）"],
+  "error_cases": [{"error": "FID 数据不可用", "solution": "用户未与页面交互则无 FID 数据，INP 同理；确保页面有可交互元素"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["performance-observer"], "next_skills": ["interaction-to-paint", "input-delay"], "related_skills": ["long-task-api", "time-to-interactive"], "scenarios": ["历史指标了解", "指标迁移"]},
+  "related_terms": ["interaction-to-paint", "input-delay", "long-task-api"],
+  "tags": ["frontend", "性能", "已废弃", "Core Web Vitals"],
+  "source": "开发者知识图谱"
+}

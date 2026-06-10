@@ -1,0 +1,32 @@
+{
+  "id": "github_copilot_chat",
+  "term": "Copilot Chat (Copilot对话)",
+  "translation": "Copilot对话助手",
+  "layer": "术语层",
+  "category": "github",
+  "sub_category": "AI辅助开发",
+  "difficulty": "beginner",
+  "definition": "GitHub Copilot的对话式AI助手功能，允许开发者通过自然语言与AI交互，进行代码解释、调试、重构、测试生成等开发任务，集成在VS Code、JetBrains等IDE和GitHub网站中。",
+  "actual_meaning": "Copilot Chat是在代码补全基础上的深度AI交互能力。开发者可以在IDE中通过对话框提问，AI会结合当前代码上下文给出回答。支持的功能包括：解释选中的代码、生成单元测试、重构代码建议、修复Bug、生成文档注释、回答编程问题等。在GitHub.com上还可以用于PR摘要生成、Issue分析和代码审查辅助。它是AI辅助开发的核心交互方式，降低了开发者使用AI的门槛。",
+  "when_used": "1. 理解不熟悉的代码库或复杂函数的逻辑\n2. 为现有代码快速生成单元测试\n3. 重构代码或获取优化建议\n4. 调试时获取Bug分析和修复建议\n5. 学习新技术或框架的使用方式",
+  "example": "```\n// Copilot Chat 常用命令和用法\n\n// 1. 在VS Code中打开Chat\n// Ctrl+Shift+P -> \"Copilot: Open Chat\"\n// 或使用快捷键 Ctrl+I（内联聊天）\n\n// 2. 代码解释\n// 选中代码后输入：\n// @workspace 解释这段代码的作用\n\n// 3. 生成测试\n// 选中函数后输入：\n// 为这个函数生成单元测试\n\n// 4. 修复Bug\n// 选中报错代码后输入：\n// 这段代码有Bug，请帮我修复\n\n// 5. 代码重构\n// 选中代码后输入：\n// 将这段代码重构为更简洁的写法\n\n// 6. 生成文档\n// 选中函数后输入：\n// 为这个函数生成JSDoc注释\n\n// 7. @workspace 特殊上下文\n// @workspace 项目中有哪些API端点？\n// @workspace 搜索所有使用了lodash的文件\n\n// 8. Slash命令\n// /explain - 解释代码\n// /fix - 修复问题\n// /tests - 生成测试\n// /doc - 生成文档\n// /simplify - 简化代码\n```",
+  "common_misunderstanding": "1. 认为Copilot Chat的回答总是正确的：AI可能生成不准确或有安全风险的代码，需要人工审查\n2. 只用Copilot写代码而不用它理解代码：Copilot Chat在代码解释和学习方面的价值同样巨大",
+  "error_cases": [
+    {
+      "error": "Copilot Chat响应不相关",
+      "description": "AI回答与问题上下文不匹配",
+      "solution": "提供更详细的上下文，使用@workspace指定代码范围，或选中相关代码后再提问"
+    },
+    {
+      "error": "生成的代码存在安全问题",
+      "description": "AI建议的代码可能存在注入漏洞等安全隐患",
+      "solution": "始终审查AI生成的代码，使用安全扫描工具检查，不要盲目接受建议"
+    }
+  ],
+  "related_terms": ["copilot", "ai-coding", "code-completion", "chatgpt"],
+  "tags": ["github", "AI辅助开发", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "javascript_array_iteration",
+  "term": "Array Iteration",
+  "translation": "数组迭代方法",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "JavaScript 数组上用于遍历和迭代元素的一组高阶方法，包括 forEach、map、filter、reduce、every、some、find、findIndex 等。",
+  "actual_meaning": "函数式编程在数组操作中的核心体现，替代传统 for 循环，使代码更声明式、更易读、更安全（不直接操作索引）。",
+  "when_used": "需要遍历数组并对每个元素执行操作、转换数组、过滤数据、聚合计算、查找元素等场景。",
+  "example": "const nums = [1, 2, 3, 4, 5];\n\n// forEach 遍历\nnums.forEach((n, i) => console.log(i, n));\n\n// map 转换\nconst doubled = nums.map(n => n * 2); // [2, 4, 6, 8, 10]\n\n// filter 过滤\nconst evens = nums.filter(n => n % 2 === 0); // [2, 4]\n\n// reduce 聚合\nconst sum = nums.reduce((acc, n) => acc + n, 0); // 15\n\n// find 查找\nconst found = nums.find(n => n > 3); // 4\n\n// every/some 判断\nnums.every(n => n > 0); // true\nnums.some(n => n > 4); // true",
+  "best_practices": ["优先使用 map/filter/reduce 替代 for 循环", "reduce 初始值不要忘记", "链式调用时注意性能，可考虑单次遍历", "forEach 不能 break，需要提前退出时用 for...of"],
+  "common_mistakes": ["忘记 map 返回新数组，不修改原数组", "reduce 没有初始值且数组为空时报错", "在 forEach 中使用 async/await 不会等待完成"],
+  "error_cases": [{"error": "Reduce of empty array with no initial value", "solution": "为 reduce 提供初始值: arr.reduce(fn, 0)"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["javascript_arrays"], "next_skills": ["javascript_array_mutation", "javascript_for_of"], "related_skills": ["javascript_closure", "javascript_functional_programming"], "scenarios": ["数据转换管道", "列表过滤搜索", "统计计算", "状态管理"]},
+  "related_terms": ["Array.prototype.map", "Array.prototype.filter", "Array.prototype.reduce", "for...of"],
+  "tags": ["array", "iteration", "functional", "es5"],
+  "source": "ECMAScript Specification"
+}

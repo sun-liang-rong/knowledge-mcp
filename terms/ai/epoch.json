@@ -1,0 +1,19 @@
+{
+  "id": "ai_epoch",
+  "term": "Epoch",
+  "translation": "轮次/训练轮数",
+  "layer": "术语层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "模型完整遍历一次整个训练数据集称为一个epoch。",
+  "actual_meaning": "训练的基本计时单位。过多epoch导致过拟合，过少导致欠拟合。通常通过验证集损失监控来决定何时停止训练(早停法)。",
+  "when_used": "设定训练循环时；使用早停法防止过拟合；记录训练进度和模型检查点。",
+  "example": "for epoch in range(num_epochs):\n    train_loss = train_one_epoch(model, train_loader)\n    val_loss = evaluate(model, val_loader)\n    print(f'Epoch {epoch}: train_loss={train_loss:.4f}, val_loss={val_loss:.4f}')\n    # 早停法\n    if val_loss > best_val_loss:\n        patience_counter += 1\n        if patience_counter >= patience:\n            break\n    else:\n        best_val_loss = val_loss\n        patience_counter = 0\n        save_checkpoint(model)",
+  "best_practices": ["使用早停法(early stopping)自动停止训练", "每个epoch结束保存最佳模型检查点", "监控训练和验证损失曲线判断过拟合", "学习率调度器通常以epoch为单位更新"],
+  "common_mistakes": ["固定epoch数不使用早停导致过拟合", "未在每个epoch后shuffle数据", "混淆epoch和iteration(一个epoch包含多个iteration)"],
+  "error_cases": [{"error": "验证损失在某epoch后持续上升", "solution": "启用早停法或减小训练轮数"}, {"error": "训练多个epoch后损失不变", "solution": "检查数据加载是否正确，学习率是否合适"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["batch-size"], "next_skills": ["early-stopping", "checkpoint-saving"], "related_skills": ["learning-rate", "overfitting"], "scenarios": ["训练流程控制", "模型评估"]},
+  "related_terms": ["batch-size", "overfitting", "learning-rate"],
+  "tags": ["训练", "基础概念"],
+  "source": "深度学习基础"
+}

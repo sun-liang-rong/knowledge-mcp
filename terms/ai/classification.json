@@ -1,0 +1,21 @@
+{
+  "id": "classification",
+  "term": "Classification",
+  "translation": "分类",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "beginner",
+  "definition": "分类是监督学习的一种任务类型，将输入数据划分到预定义的离散类别中，输出是离散的类别标签。",
+  "actual_meaning": "在实际开发中，分类是最常见的机器学习任务。二分类（是/否）和多分类（多个类别）是两种基本形式。常用算法包括逻辑回归、决策树、随机森林、SVM等。评估指标包括准确率、精确率、召回率、F1-score和AUC-ROC。",
+  "when_used": "1. 垃圾邮件识别（二分类：垃圾/正常）\n2. 图像分类（多分类：猫/狗/鸟等）\n3. 情感分析（正面/负面/中性）\n4. 疾病诊断（患病/健康）",
+  "example": "```python\nfrom sklearn.ensemble import GradientBoostingClassifier\nfrom sklearn.metrics import confusion_matrix, f1_score\nfrom sklearn.preprocessing import StandardScaler\n\n# 数据预处理\nscaler = StandardScaler()\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)\n\n# 训练分类模型\nclf = GradientBoostingClassifier(n_estimators=200, max_depth=3)\nclf.fit(X_train_scaled, y_train)\n\n# 评估\ny_pred = clf.predict(X_test_scaled)\nprint(f\"F1 Score: {f1_score(y_test, y_pred, average='weighted'):.4f}\")\nprint(f\"混淆矩阵:\\n{confusion_matrix(y_test, y_pred)}\")\n```",
+  "common_misunderstanding": "1. 只关注准确率，忽略类别不平衡时准确率可能具有误导性\n2. 不区分精确率和召回率的业务含义，不同场景侧重点不同",
+  "error_cases": [{"error": "类别不平衡导致偏向多数类", "description": "正负样本比例悬殊时模型倾向于预测为多数类", "solution": "使用SMOTE过采样、调整class_weight参数、选择合适的评估指标"}, {"error": "多分类标签编码错误", "description": "标签未正确编码导致模型训练异常", "solution": "使用LabelEncoder或确保标签格式正确"}],
+  "related_terms": ["regression", "supervised_learning", "decision_tree", "random_forest"],
+  "tags": ["ai", "人工智能", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

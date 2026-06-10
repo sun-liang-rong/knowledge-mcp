@@ -1,0 +1,19 @@
+{
+  "id": "testing_chai_test",
+  "term": "Chai",
+  "translation": "Chai断言库",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "JavaScript的BDD/TDD断言库，提供expect、should和assert三种断言风格，支持链式调用和插件扩展。",
+  "actual_meaning": "Chai是Mocha生态中最常用的断言库。expect风格类似自然语言（expect(value).to.be.true）。should风格在对象上添加should属性。assert风格类似Node.js assert模块。支持deep、include、have等链式断言。通过chai-as-promised支持Promise断言。",
+  "when_used": "1. Mocha测试的断言\n2. 需要可读性强的断言\n3. BDD风格测试\n4. 与Sinon配合使用",
+  "example": "```javascript\nconst { expect } = require('chai');\n\ndescribe('Chai Assertions', () => {\n  // BDD风格（expect）\n  it('expect style', () => {\n    expect(1 + 1).to.equal(2);\n    expect('hello').to.be.a('string');\n    expect([1, 2, 3]).to.include(2);\n    expect({ a: 1 }).to.have.property('a');\n    expect(null).to.be.null;\n    expect(undefined).to.be.undefined;\n  });\n\n  // 链式断言\n  it('chainable assertions', () => {\n    expect(10)\n      .to.be.a('number')\n      .and.to.be.above(5)\n      .and.to.be.below(15);\n  });\n\n  // 深度比较\n  it('deep equality', () => {\n    expect({ a: { b: 1 } }).to.deep.equal({ a: { b: 1 } });\n  });\n\n  // 异常断言\n  it('throw assertion', () => {\n    expect(() => { throw new Error('fail'); })\n      .to.throw(Error, 'fail');\n  });\n\n  // Promise断言（需要chai-as-promised）\n  // it('promise assertion', async () => {\n  //   await expect(Promise.resolve(42)).to.eventually.equal(42);\n  // });\n});\n```",
+  "best_practices": ["使用expect风格获得最佳可读性", "使用deep.equal进行深度比较", "配合chai-as-promised处理Promise"],
+  "common_mistakes": ["使用.equal进行对象比较（应该用.deep.equal）", "链式断言中to和be的语义混淆", "未安装chai-as-promised就使用eventually"],
+  "error_cases": [{"error": "expected X to equal Y", "solution": "检查实际值和期望值，注意类型和深度比较"}, {"error": "cannot use property assertion", "solution": "确保使用了正确的断言风格和插件"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["mocha-test"], "next_skills": ["sinon-test"], "related_skills": ["jest-test"], "scenarios": ["BDD断言", "Mocha配合使用"]},
+  "related_terms": ["testing_mocha_test"],
+  "tags": ["testing", "Chai", "断言", "BDD", "JavaScript"],
+  "source": "开发者知识图谱"
+}

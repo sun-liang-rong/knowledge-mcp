@@ -1,0 +1,32 @@
+{
+  "id": "prompt-engineering_retrieval",
+  "term": "Retrieval",
+  "translation": "检索",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "sub_category": "信息获取",
+  "difficulty": "intermediate",
+  "definition": "从外部知识库中搜索和获取与用户查询相关信息的技术。",
+  "actual_meaning": "检索是 RAG 系统的核心环节。当用户提问时，系统首先从向量数据库或搜索引擎中检索相关文档片段，然后将这些片段作为上下文提供给 LLM。检索质量直接决定了最终回答的质量，涉及向量相似度搜索、关键词匹配、混合检索等技术。",
+  "when_used": "1. 构建企业知识库问答系统\n2. 实现文档搜索和信息检索功能\n3. 为 LLM 提供最新或私有数据的访问能力",
+  "example": "```python\n# 向量检索示例\nfrom sentence_transformers import SentenceTransformer\nimport numpy as np\n\nmodel = SentenceTransformer('all-MiniLM-L6-v2')\n\n# 编码文档\ndocuments = [\"公司成立于2020年\", \"产品主要面向B端客户\", \"总部位于北京\"]\ndoc_embeddings = model.encode(documents)\n\n# 编码查询\nquery = \"公司什么时候成立的？\"\nquery_embedding = model.encode([query])\n\n# 计算相似度\nsimilarities = np.dot(doc_embeddings, query_embedding.T)\nbest_idx = np.argmax(similarities)\nprint(f\"最相关文档: {documents[best_idx]}\")\n```",
+  "common_misunderstanding": "1. 认为检索只是简单的关键词匹配——现代检索主要基于语义向量相似度\n2. 认为检索到的内容越多越好——过多无关内容会干扰模型判断",
+  "error_cases": [
+    {
+      "error": "检索结果不相关",
+      "description": "向量相似度高但语义不匹配",
+      "solution": "优化 Embedding 模型，结合关键词和语义的混合检索"
+    },
+    {
+      "error": "语义漂移",
+      "description": "查询和文档使用不同表述，向量距离较远",
+      "solution": "查询改写(Query Rewriting)或使用 HyDE 技术"
+    }
+  ],
+  "related_terms": ["rag", "embedding", "vector-search"],
+  "tags": ["prompt-engineering", "信息获取", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

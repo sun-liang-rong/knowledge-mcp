@@ -1,0 +1,19 @@
+{
+  "id": "cloud_aurora",
+  "term": "Aurora",
+  "translation": "Aurora 数据库",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS 自研的 MySQL 和 PostgreSQL 兼容关系型数据库，提供比标准引擎高 5 倍的吞吐量和自动扩展存储。",
+  "actual_meaning": "Aurora 是 RDS 的高级版本，存储层自动扩展最高 128TB，计算层最多 15 个只读副本，支持全球数据库跨区域复制。Serverless v2 模式支持按需自动扩缩计算资源，适合负载波动的场景。",
+  "when_used": "需要高性能关系型数据库时、MySQL/PostgreSQL 兼容的云原生数据库时、需要自动扩展和高可用时。",
+  "example": "# 创建 Aurora Serverless v2 集群\naws rds create-db-cluster \\\n  --db-cluster-identifier my-aurora-cluster \\\n  --engine aurora-mysql \\\n  --engine-version 8.0.mysql_aurora.3.04.0 \\\n  --serverless-v2-scaling-configuration MinCapacity=0.5,MaxCapacity=16 \\\n  --master-username admin \\\n  --master-user-password xxx\n\n# 创建实例\naws rds create-db-instance \\\n  --db-instance-identifier my-aurora-instance \\\n  --db-cluster-identifier my-aurora-cluster \\\n  --db-instance-class db.serverless \\\n  --engine aurora-mysql",
+  "best_practices": ["使用 Aurora Serverless v2 应对负载波动", "配置 Global Database 实现跨区域灾备", "使用 Performance Insights 分析慢查询", "合理设置备份保留周期"],
+  "common_mistakes": ["Aurora Serverless 冷启动延迟影响首次查询", "只读副本过多导致复制延迟", "未使用连接池导致连接数超限", "存储自动扩展的费用未预估"],
+  "error_cases": [{"error": "Aurora 连接数达到上限", "solution": "使用 RDS Proxy 管理连接池，或优化应用的连接管理"}, {"error": "Aurora 只读副本复制延迟高", "solution": "检查写入负载，考虑升级实例规格或减少副本数"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rds"], "next_skills": ["dynamodb"], "related_skills": ["rds", "dynamodb", "ec2"], "scenarios": ["高性能 Web 应用数据库", "多区域灾备数据库架构", "负载波动的 Serverless 数据库"]},
+  "related_terms": ["rds", "dynamodb", "ec2", "s3"],
+  "tags": ["cloud", "database", "relational", "aws"],
+  "source": "AWS Aurora 文档"
+}

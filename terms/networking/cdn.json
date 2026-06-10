@@ -1,0 +1,32 @@
+{
+  "id": "networking_cdn",
+  "term": "CDN",
+  "translation": "内容分发网络",
+  "layer": "框架层",
+  "category": "networking",
+  "sub_category": "网络",
+  "difficulty": "intermediate",
+  "definition": "Content Delivery Network（内容分发网络），是由分布在全球各地的边缘节点服务器组成的网络系统，通过将内容缓存到离用户最近的节点，加速内容分发并降低源站压力。",
+  "actual_meaning": "CDN通过智能DNS解析将用户请求导向最近的边缘节点。边缘节点缓存静态资源（图片、CSS、JS、视频），热门资源命中缓存后直接返回，未命中则回源(Origin)获取并缓存。CDN还提供HTTPS加速、DDoS防护、WAF等安全能力。在实际开发中，CDN是提升网站性能的关键基础设施，几乎所有生产级网站都会使用。源站可以是对象存储（如S3）、Web服务器或负载均衡器。",
+  "when_used": "1. 网站需要加速静态资源（图片、CSS、JS）加载速度时\n2. 视频、音频等大文件需要分发给全球用户时\n3. 需要抵御DDoS攻击和恶意流量时\n4. 需要降低源站服务器带宽和计算压力时",
+  "example": "```\n# CloudFront配置示例（Terraform）\nresource \"aws_cloudfront_distribution\" \"cdn\" {\n  origin {\n    domain_name = aws_s3_bucket.website.bucket_regional_domain_name\n    origin_id   = \"S3Origin\"\n  }\n\n  enabled             = true\n  default_root_object = \"index.html\"\n\n  default_cache_behavior {\n    allowed_methods  = [\"GET\", \"HEAD\"]\n    cached_methods   = [\"GET\", \"HEAD\"]\n    target_origin_id = \"S3Origin\"\n    viewer_protocol_policy = \"redirect-to-https\"\n\n    forwarded_values {\n      query_string = false\n      cookies {\n        forward = \"none\"\n      }\n    }\n    min_ttl     = 0\n    default_ttl = 3600\n    max_ttl     = 86400\n  }\n\n  restrictions {\n    geo_restriction {\n      restriction_type = \"none\"\n    }\n  }\n\n  viewer_certificate {\n    cloudfront_default_certificate = true\n  }\n}\n\n# 常见CDN厂商：CloudFlare、AWS CloudFront、阿里云CDN、腾讯云CDN\n```",
+  "common_misunderstanding": "1. 认为CDN只能加速静态资源：现代CDN支持动态内容加速（路由优化、TCP优化）和API加速\n2. 认为配置CDN后立即全球生效：DNS解析和缓存预热需要时间，首次访问仍可能回源",
+  "error_cases": [
+    {
+      "error": "502 Bad Gateway",
+      "description": "CDN边缘节点无法连接源站",
+      "solution": "检查源站是否正常运行，安全组是否放行CDN回源IP段，源站端口是否正确"
+    },
+    {
+      "error": "缓存不一致",
+      "description": "更新了源站文件但CDN仍返回旧内容",
+      "solution": "执行CDN缓存刷新(Purge/Invalidation)，或在资源URL中加入版本号（如app.v2.js）强制更新"
+    }
+  ],
+  "related_terms": ["networking_dns", "networking_http", "cloud_s3", "cloud_cloudfront"],
+  "tags": ["networking", "网络", "intermediate", "CDN", "缓存", "性能优化"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "git_revert_vs_reset",
+  "term": "git revert vs git reset",
+  "translation": "Git 撤销与重置",
+  "layer": "概念层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "两种撤销提交的方式：revert 创建新提交来反转更改（安全），reset 移动 HEAD 指针丢弃提交（危险）。",
+  "actual_meaning": "revert 保留历史适合公共分支，reset 重写历史适合本地分支。理解两者区别是 Git 安全操作的关键。",
+  "when_used": "撤销错误提交、回滚功能、修复 bug、分支管理。",
+  "example": "# 安全撤销（创建新提交）\ngit revert abc123\n# 重置到某个提交（丢弃后续提交）\ngit reset --soft HEAD~1  # 保留更改在暂存区\ngit reset --mixed HEAD~1 # 保留更改在工作区\ngit reset --hard HEAD~1  # 丢弃所有更改",
+  "best_practices": ["公共分支使用 revert", "本地分支可使用 reset", "--hard 操作前确保已备份", "理解 soft/mixed/hard 的区别"],
+  "common_mistakes": ["在公共分支使用 reset --hard", "不了解 --soft/--mixed/--hard 区别", "revert 后不检查是否引入新问题"],
+  "error_cases": [{"error": "revert failed: conflict", "solution": "解决冲突后 git revert --continue"}, {"error": "reset --hard lost changes", "solution": "git reflog 查找丢失的提交，git reset --hard 恢复"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["reset", "revert"], "next_skills": ["git-reflog"], "related_skills": ["reset", "revert", "git-reflog"], "scenarios": ["错误修复", "版本回滚", "历史管理"]},
+  "related_terms": ["reset", "revert", "git-reflog"],
+  "tags": ["git", "revert", "reset", "undo"],
+  "source": "https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified"
+}

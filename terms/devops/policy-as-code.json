@@ -1,0 +1,19 @@
+{
+  "id": "devops_policy-as-code",
+  "term": "Policy as Code",
+  "translation": "策略即代码",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "将组织的安全策略、合规要求和运维规则以代码形式定义并自动执行的实践。",
+  "actual_meaning": "策略即代码将\"不允许在安全组开放 0.0.0.0/0:22\"这类规则从文档变为自动检查。通过 OPA/Rego、Sentinel、Kyverno 等工具，在 CI/CD 和部署阶段自动拦截违规配置。",
+  "when_used": "在 CI/CD 中自动检查安全合规性时、Kubernetes 准入控制时、基础设施部署前的策略验证时。",
+  "example": "# OPA/Rego 策略示例：禁止公开 S3 Bucket\ndeny[msg] {\n  input.resource_type == \"aws_s3_bucket\"\n  acl := input.resource.acl\n  acl == \"public-read\"\n  msg := \"S3 Bucket 不允许设置为公开访问\"\n}\n\n# Kubernetes Kyverno 策略：要求资源限制\napiVersion: kyverno.io/v1\nkind: ClusterPolicy\nspec:\n  rules:\n    - name: require-resource-limits\n      match:\n        resources:\n          kinds: [\"Pod\"]\n      validate:\n        message: \"所有容器必须设置资源限制\"\n        pattern:\n          spec:\n            containers:\n              - resources:\n                  limits:\n                    memory: \"?*\"\n                    cpu: \"?*\"",
+  "best_practices": ["策略规则版本化管理", "先警告后阻断的渐进式策略执行", "策略覆盖安全、成本、合规多个维度", "提供清晰的违规信息和修复建议"],
+  "common_mistakes": ["策略过于严格导致开发效率低下", "策略没有版本控制和变更审计", "缺乏例外处理机制", "策略规则不清晰导致误报"],
+  "error_cases": [{"error": "策略误拦截合法配置", "solution": "建立策略例外申请流程，支持按资源/命名空间豁免"}, {"error": "策略规则过多导致执行缓慢", "solution": "优化规则结构，使用索引和缓存，合并相似规则"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["infrastructure-as-code", "configuration-management-devops"], "next_skills": ["chaos-engineering"], "related_skills": ["terraform", "kubernetes", "drift-detection"], "scenarios": ["CI/CD 中的安全合规检查", "Kubernetes 集群的准入控制", "多云环境的统一策略管理"]},
+  "related_terms": ["drift-detection", "infrastructure-as-code", "gitops", "change-management"],
+  "tags": ["devops", "security", "compliance", "policy"],
+  "source": "策略即代码实践"
+}

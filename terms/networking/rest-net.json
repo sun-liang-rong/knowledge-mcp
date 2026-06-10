@@ -1,0 +1,19 @@
+{
+  "id": "networking_rest_net",
+  "term": "RESTful API",
+  "translation": "表述性状态转移API",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "beginner",
+  "definition": "REST是一种基于HTTP协议的API设计风格，使用标准HTTP方法（GET/POST/PUT/DELETE）操作资源，强调无状态性、统一接口和资源导向。",
+  "actual_meaning": "RESTful API是Web服务的主流设计模式，通过URL标识资源，HTTP方法定义操作，JSON/XML作为数据格式。实际开发中REST往往是对HTTP资源操作的规范化约定。",
+  "when_used": "构建Web API、前后端分离架构、移动端后端、第三方API集成。",
+  "example": "// Express.js RESTful API\napp.get('/api/users', getUsers);          // 获取列表\napp.get('/api/users/:id', getUser);       // 获取单个\napp.post('/api/users', createUser);        // 创建\napp.put('/api/users/:id', updateUser);     // 更新\napp.delete('/api/users/:id', deleteUser);  // 删除\n\n// 响应格式\n// GET /api/users/1 -> {\"id\": 1, \"name\": \"张三\", \"email\": \"zhang@example.com\"}",
+  "best_practices": ["使用名词复数形式命名资源", "正确使用HTTP状态码", "实现分页、过滤和排序", "版本化API（/v1/）", "使用HATEOAS提供导航链接"],
+  "common_mistakes": ["URL中使用动词（/getUsers）", "忽略HTTP状态码规范", "未处理错误响应格式", "过度嵌套资源路径", "GET请求修改数据"],
+  "error_cases": [{"error": "API返回405 Method Not Allowed", "solution": "检查HTTP方法是否与路由匹配"}, {"error": "PUT和PATCH语义混淆", "solution": "PUT用于全量替换，PATCH用于部分更新"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["http"], "next_skills": ["graphql-net", "grpc-net", "websocket-net"], "related_skills": ["cors-security", "rate-limiting-security"], "scenarios": ["Web API开发", "前后端分离", "API设计"]},
+  "related_terms": ["http", "json", "graphql-net", "openapi"],
+  "tags": ["API", "设计风格", "Web服务", "HTTP"],
+  "source": "Roy Fielding博士论文"
+}

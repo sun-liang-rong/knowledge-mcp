@@ -1,0 +1,19 @@
+{
+  "id": "cloud_aws_bedrock",
+  "term": "Amazon Bedrock",
+  "translation": "Amazon Bedrock生成式AI服务",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "AWS的全托管生成式AI服务，通过API访问多个基础模型（FM），支持模型定制、RAG和Agent构建。",
+  "actual_meaning": "Bedrock提供对Anthropic Claude、AI21 Labs、Cohere、Meta Llama、Stability AI等多个基础模型的统一API访问。支持知识库（RAG）、Agent（自动执行任务）、模型微调和模型评估。无需管理基础设施，按使用量付费。支持Guardrails过滤有害内容。",
+  "when_used": "1. 构建基于大模型的AI应用\n2. 实现RAG（检索增强生成）\n3. 构建自动化Agent\n4. 模型微调和评估",
+  "example": "```python\nimport boto3\nimport json\n\nclient = boto3.client('bedrock-runtime', region_name='us-east-1')\n\n# 调用Claude模型\nresponse = client.invoke_model(\n    modelId='anthropic.claude-3-sonnet-20240229-v1:0',\n    contentType='application/json',\n    accept='application/json',\n    body=json.dumps({\n        'anthropic_version': 'bedrock-2023-05-31',\n        'max_tokens': 1024,\n        'messages': [\n            {'role': 'user', 'content': 'Explain quantum computing'}\n        ]\n    })\n)\n\nresult = json.loads(response['body'].read())\nprint(result['content'][0]['text'])\n\n# 使用Converse API（统一接口）\nresponse = client.converse(\n    modelId='anthropic.claude-3-sonnet-20240229-v1:0',\n    messages=[{'role': 'user', 'content': [{'text': 'Hello'}]}],\n    inferenceConfig={'maxTokens': 1024}\n)\n```",
+  "best_practices": ["使用Converse API获得统一的模型调用接口", "配置Guardrails过滤有害内容", "使用Provisioned Throughput保证性能"],
+  "common_mistakes": ["模型ID格式不正确导致调用失败", "未配置Guardrails导致输出不安全", "直接传递大文档超出Token限制"],
+  "error_cases": [{"error": "Model access not enabled", "solution": "在Bedrock控制台中请求模型访问权限"}, {"error": "ThrottlingException", "solution": "配置Provisioned Throughput或实现指数退避重试"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["lambda", "iam"], "next_skills": ["aws-titan"], "related_skills": ["azure-openai", "gcp-gemini"], "scenarios": ["生成式AI应用", "RAG知识库"]},
+  "related_terms": ["cloud_sagemaker"],
+  "tags": ["cloud", "AWS", "Bedrock", "AI", "生成式AI", "LLM"],
+  "source": "开发者知识图谱"
+}

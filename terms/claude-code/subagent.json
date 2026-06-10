@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_subagent",
+  "term": "Subagent",
+  "translation": "子代理",
+  "layer": "Agent层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "Claude Code 中用于执行特定子任务的独立代理实例。",
+  "actual_meaning": "主代理可以派生子代理来并行处理复杂任务，提高效率和任务分解能力。",
+  "when_used": "处理大型重构、多文件变更、并行任务时。",
+  "example": "```bash\n# Claude 会自动使用子代理处理并行任务\n# 例如同时修改多个文件\n\n# 手动触发子代理场景\nclaude \"将项目中所有 class 组件重构为函数式组件\"\n# Claude 会为每个文件创建独立子任务\n```",
+  "best_practices": ["大型任务自动分解为子任务", "确保子任务间无冲突", "监控子代理执行结果"],
+  "common_mistakes": ["子任务间存在文件冲突", "子代理过多导致资源竞争"],
+  "error_cases": [{"error": "子代理间文件修改冲突", "solution": "确保子任务操作不同文件或使用锁机制"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["claude-code_multi-file-editing"], "next_skills": ["claude-code_orchestration"], "related_skills": ["claude-code_task-decomposition"], "scenarios": ["大规模重构", "并行代码生成"]},
+  "related_terms": ["claude-code_task-decomposition", "claude-code_multi-file-editing"],
+  "tags": ["agent", "subagent", "并行"],
+  "source": "Claude Code 官方文档"
+}

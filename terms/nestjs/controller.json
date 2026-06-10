@@ -1,0 +1,21 @@
+{
+  "id": "nestjs_controller",
+  "term": "Controller",
+  "translation": "控制器",
+  "layer": "术语层",
+  "category": "nestjs",
+  "sub_category": "NestJS框架",
+  "difficulty": "beginner",
+  "definition": "NestJS中处理HTTP请求的类，使用装饰器定义路由和请求处理方法。",
+  "actual_meaning": "Controller是NestJS中处理入站请求的第一层。它定义路由映射，解析请求参数，调用Service处理业务逻辑，返回响应。Controller应该保持轻量，将业务逻辑委托给Service。",
+  "when_used": "1. 定义API端点\n2. 处理HTTP请求\n3. 参数验证和转换\n4. 响应格式化",
+  "example": "```typescript\n@Controller('users')\nexport class UserController {\n  constructor(private readonly userService: UserService) {}\n\n  @Get()\n  findAll(): Promise<User[]> {\n    return this.userService.findAll();\n  }\n\n  @Get(':id')\n  findOne(@Param('id', ParseIntPipe) id: number): Promise<User> {\n    return this.userService.findOne(id);\n  }\n\n  @Post()\n  @UseGuards(AuthGuard)\n  create(@Body() createUserDto: CreateUserDto): Promise<User> {\n    return this.userService.create(createUserDto);\n  }\n}\n```",
+  "common_misunderstanding": "1. Controller不应包含业务逻辑\n2. 路由顺序影响匹配优先级\n3. 需要适当的参数验证",
+  "error_cases": [{"error": "路由冲突", "description": "多个路由匹配同一请求", "solution": "使用更具体的路由模式和参数类型"}],
+  "related_terms": ["nestjs_service", "nestjs_module", "nestjs_guard", "nestjs_pipe"],
+  "tags": ["nestjs", "NestJS框架", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

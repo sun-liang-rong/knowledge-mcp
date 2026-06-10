@@ -1,0 +1,701 @@
+{
+  "metadata": {
+    "version": "2.0.0",
+    "created": "2026-06-08",
+    "last_updated": "2026-06-08",
+    "total_terms": 77,
+    "categories_count": 37,
+    "description": "中文开发者知识图谱主索引 - 按开发者成长路径组织"
+  },
+  "terms": [
+    {
+      "id": "llm_token",
+      "term": "Token",
+      "translation": "词元",
+      "category": "llm",
+      "difficulty": "beginner",
+      "file": "terms/llm/token.json"
+    },
+    {
+      "id": "llm_context_window",
+      "term": "Context Window",
+      "translation": "上下文窗口",
+      "category": "llm",
+      "difficulty": "beginner",
+      "file": "terms/llm/context-window.json"
+    },
+    {
+      "id": "llm_hallucination",
+      "term": "Hallucination",
+      "translation": "幻觉",
+      "category": "llm",
+      "difficulty": "intermediate",
+      "file": "terms/llm/hallucination.json"
+    },
+    {
+      "id": "react_hooks",
+      "term": "React Hooks",
+      "translation": "React Hooks",
+      "category": "react",
+      "difficulty": "intermediate",
+      "file": "terms/react/hooks.json"
+    },
+    {
+      "id": "docker_container",
+      "term": "Container",
+      "translation": "容器",
+      "category": "docker",
+      "difficulty": "beginner",
+      "file": "terms/docker/container.json"
+    },
+    {
+      "id": "git_branching_strategy",
+      "term": "Branching Strategy",
+      "translation": "分支策略",
+      "category": "git",
+      "difficulty": "intermediate",
+      "file": "terms/git/branching-strategy.json"
+    },
+    {
+      "id": "typescript_generics",
+      "term": "Generics",
+      "translation": "泛型",
+      "category": "typescript",
+      "difficulty": "advanced",
+      "file": "terms/typescript/generics.json"
+    },
+    {
+      "id": "python_decorator",
+      "term": "Decorator",
+      "translation": "装饰器",
+      "category": "python",
+      "difficulty": "intermediate",
+      "file": "terms/python/decorator.json"
+    },
+    {
+      "id": "kubernetes_pod",
+      "term": "Pod",
+      "translation": "Pod",
+      "category": "kubernetes",
+      "difficulty": "beginner",
+      "file": "terms/kubernetes/pod.json"
+    },
+    {
+      "id": "ai_rag",
+      "term": "RAG",
+      "translation": "检索增强生成",
+      "category": "ai",
+      "difficulty": "intermediate",
+      "file": "terms/ai/rag.json"
+    },
+    {
+      "id": "system_design_microservices",
+      "term": "Microservices",
+      "translation": "微服务架构",
+      "category": "system-design",
+      "difficulty": "advanced",
+      "file": "terms/system-design/microservices.json"
+    },
+    {
+      "id": "frontend_performance_optimization",
+      "term": "Performance Optimization",
+      "translation": "性能优化",
+      "category": "frontend",
+      "difficulty": "advanced",
+      "file": "terms/frontend/performance-optimization.json"
+    },
+    {
+      "id": "security_xss",
+      "term": "XSS",
+      "translation": "跨站脚本攻击",
+      "category": "security",
+      "difficulty": "intermediate",
+      "file": "terms/security/xss.json"
+    },
+    {
+      "id": "database_index",
+      "term": "Index",
+      "translation": "索引",
+      "category": "database",
+      "difficulty": "intermediate",
+      "file": "terms/database/index.json"
+    },
+    {
+      "id": "nodejs_event_loop",
+      "term": "Event Loop",
+      "translation": "事件循环",
+      "category": "nodejs",
+      "difficulty": "advanced",
+      "file": "terms/nodejs/event-loop.json"
+    },
+    {
+      "id": "vue_reactivity",
+      "term": "Reactivity System",
+      "translation": "响应式系统",
+      "category": "vue",
+      "difficulty": "intermediate",
+      "file": "terms/vue/reactivity.json"
+    },
+    {
+      "id": "devops_ci_cd",
+      "term": "CI/CD",
+      "translation": "持续集成/持续部署",
+      "category": "devops",
+      "difficulty": "intermediate",
+      "file": "terms/devops/ci-cd.json"
+    },
+    {
+      "id": "cloud_serverless",
+      "term": "Serverless",
+      "translation": "无服务器",
+      "category": "cloud",
+      "difficulty": "intermediate",
+      "file": "terms/cloud/serverless.json"
+    },
+    {
+      "id": "networking_https",
+      "term": "HTTPS",
+      "translation": "超文本传输安全协议",
+      "category": "networking",
+      "difficulty": "beginner",
+      "file": "terms/networking/https.json"
+    },
+    {
+      "id": "linux_shell_scripting",
+      "term": "Shell Scripting",
+      "translation": "Shell脚本",
+      "category": "linux",
+      "difficulty": "intermediate",
+      "file": "terms/linux/shell-scripting.json"
+    },
+    {
+      "id": "ai_agent",
+      "term": "AI Agent",
+      "translation": "AI智能体",
+      "category": "agent",
+      "difficulty": "intermediate",
+      "file": "terms/agent/agent.json"
+    },
+    {
+      "id": "llm_prompt_engineering",
+      "term": "Prompt Engineering",
+      "translation": "提示工程",
+      "category": "llm",
+      "difficulty": "intermediate",
+      "file": "terms/llm/prompt-engineering.json"
+    },
+    {
+      "id": "github_actions",
+      "term": "GitHub Actions",
+      "translation": "GitHub Actions",
+      "category": "github",
+      "difficulty": "intermediate",
+      "file": "terms/github/actions.json"
+    },
+    {
+      "id": "system_design_cap_theorem",
+      "term": "CAP Theorem",
+      "translation": "CAP定理",
+      "category": "system-design",
+      "difficulty": "advanced",
+      "file": "terms/system-design/cap-theorem.json"
+    },
+    {
+      "id": "react_performance",
+      "term": "React Performance",
+      "translation": "React性能优化",
+      "category": "react",
+      "difficulty": "advanced",
+      "file": "terms/react/performance.json"
+    },
+    {
+      "id": "database_transaction",
+      "term": "Transaction",
+      "translation": "事务",
+      "category": "database",
+      "difficulty": "intermediate",
+      "file": "terms/database/transaction.json"
+    },
+    {
+      "id": "git_rebase",
+      "term": "Rebase",
+      "translation": "变基",
+      "category": "git",
+      "difficulty": "advanced",
+      "file": "terms/git/rebase.json"
+    },
+    {
+      "id": "docker_multi_stage_build",
+      "term": "Multi-stage Build",
+      "translation": "多阶段构建",
+      "category": "docker",
+      "difficulty": "intermediate",
+      "file": "terms/docker/multi-stage-build.json"
+    },
+    {
+      "id": "python_async_programming",
+      "term": "Async Programming",
+      "translation": "异步编程",
+      "category": "python",
+      "difficulty": "advanced",
+      "file": "terms/python/async-programming.json"
+    },
+    {
+      "id": "kubernetes_deployment",
+      "term": "Deployment",
+      "translation": "部署",
+      "category": "kubernetes",
+      "difficulty": "intermediate",
+      "file": "terms/kubernetes/deployment.json"
+    },
+    {
+      "id": "typescript_type_gymnastics",
+      "term": "Type Gymnastics",
+      "translation": "类型体操",
+      "category": "typescript",
+      "difficulty": "expert",
+      "file": "terms/typescript/type-gymnastics.json"
+    },
+    {
+      "id": "vue_component",
+      "term": "Component",
+      "translation": "组件",
+      "category": "vue",
+      "difficulty": "beginner",
+      "file": "terms/vue/component.json"
+    },
+    {
+      "id": "nodejs_module_system",
+      "term": "Module System",
+      "translation": "模块系统",
+      "category": "nodejs",
+      "difficulty": "beginner",
+      "file": "terms/nodejs/module-system.json"
+    },
+    {
+      "id": "security_csrf",
+      "term": "CSRF",
+      "translation": "跨站请求伪造",
+      "category": "security",
+      "difficulty": "intermediate",
+      "file": "terms/security/csrf.json"
+    },
+    {
+      "id": "linux_process_management",
+      "term": "Process Management",
+      "translation": "进程管理",
+      "category": "linux",
+      "difficulty": "intermediate",
+      "file": "terms/linux/process-management.json"
+    },
+    {
+      "id": "ai_model_fine_tuning",
+      "term": "Model Fine-tuning",
+      "translation": "模型微调",
+      "category": "ai",
+      "difficulty": "advanced",
+      "file": "terms/ai/model-fine-tuning.json"
+    },
+    {
+      "id": "react_state_management",
+      "term": "State Management",
+      "translation": "状态管理",
+      "category": "react",
+      "difficulty": "intermediate",
+      "file": "terms/react/state-management.json"
+    },
+    {
+      "id": "database_query_optimization",
+      "term": "Query Optimization",
+      "translation": "查询优化",
+      "category": "database",
+      "difficulty": "advanced",
+      "file": "terms/database/query-optimization.json"
+    },
+    {
+      "id": "git_cherry_pick",
+      "term": "Cherry-pick",
+      "translation": "摘取",
+      "category": "git",
+      "difficulty": "intermediate",
+      "file": "terms/git/cherry-pick.json"
+    },
+    {
+      "id": "docker_compose",
+      "term": "Docker Compose",
+      "translation": "Docker Compose",
+      "category": "docker",
+      "difficulty": "intermediate",
+      "file": "terms/docker/compose.json"
+    },
+    {
+      "id": "python_fastapi",
+      "term": "FastAPI",
+      "translation": "FastAPI",
+      "category": "python",
+      "difficulty": "intermediate",
+      "file": "terms/python/fastapi.json"
+    },
+    {
+      "id": "kubernetes_service",
+      "term": "Service",
+      "translation": "服务",
+      "category": "kubernetes",
+      "difficulty": "intermediate",
+      "file": "terms/kubernetes/service.json"
+    },
+    {
+      "id": "typescript_decorators",
+      "term": "Decorators",
+      "translation": "装饰器",
+      "category": "typescript",
+      "difficulty": "advanced",
+      "file": "terms/typescript/decorators.json"
+    },
+    {
+      "id": "github_pull_request",
+      "term": "Pull Request",
+      "translation": "拉取请求",
+      "category": "github",
+      "difficulty": "beginner",
+      "file": "terms/github/pull-request.json"
+    },
+    {
+      "id": "github_code_review",
+      "term": "Code Review",
+      "translation": "代码审查",
+      "category": "github",
+      "difficulty": "intermediate",
+      "file": "terms/github/code-review.json"
+    },
+    {
+      "id": "github_issue",
+      "term": "Issue",
+      "translation": "议题",
+      "category": "github",
+      "difficulty": "beginner",
+      "file": "terms/github/issue.json"
+    },
+    {
+      "id": "github_fork",
+      "term": "Fork",
+      "translation": "复刻",
+      "category": "github",
+      "difficulty": "beginner",
+      "file": "terms/github/fork.json"
+    },
+    {
+      "id": "testing_unit_testing",
+      "term": "Unit Testing",
+      "translation": "单元测试",
+      "category": "testing",
+      "difficulty": "intermediate",
+      "file": "terms/testing/unit-testing.json"
+    },
+    {
+      "id": "architecture_design_patterns",
+      "term": "Design Patterns",
+      "translation": "设计模式",
+      "category": "architecture",
+      "difficulty": "advanced",
+      "file": "terms/architecture/design-patterns.json"
+    },
+    {
+      "id": "devops_logging",
+      "term": "Logging",
+      "translation": "日志管理",
+      "category": "devops",
+      "difficulty": "intermediate",
+      "file": "terms/devops/logging.json"
+    },
+    {
+      "id": "devops_monitoring",
+      "term": "Monitoring",
+      "translation": "监控",
+      "category": "devops",
+      "difficulty": "intermediate",
+      "file": "terms/devops/monitoring.json"
+    },
+    {
+      "id": "community_tech_slang",
+      "term": "Tech Slang",
+      "translation": "技术俚语",
+      "category": "community",
+      "difficulty": "beginner",
+      "file": "terms/community/tech-slang.json"
+    },
+    {
+      "id": "community_interview_terms",
+      "term": "Interview Terms",
+      "translation": "面试术语",
+      "category": "community",
+      "difficulty": "intermediate",
+      "file": "terms/community/interview-terms.json"
+    },
+    {
+      "id": "api_rest_api",
+      "term": "REST API",
+      "translation": "REST API",
+      "category": "api",
+      "difficulty": "intermediate",
+      "file": "terms/api/rest-api.json"
+    },
+    {
+      "id": "api_graphql",
+      "term": "GraphQL",
+      "translation": "GraphQL",
+      "category": "api",
+      "difficulty": "advanced",
+      "file": "terms/api/graphql.json"
+    },
+    {
+      "id": "database_connection_pool",
+      "term": "Connection Pool",
+      "translation": "连接池",
+      "category": "database",
+      "difficulty": "intermediate",
+      "file": "terms/database/connection-pool.json"
+    },
+    {
+      "id": "cloud_container_orchestration",
+      "term": "Container Orchestration",
+      "translation": "容器编排",
+      "category": "cloud",
+      "difficulty": "advanced",
+      "file": "terms/cloud/container-orchestration.json"
+    },
+    {
+      "id": "microservices_communication",
+      "term": "Microservices Communication",
+      "translation": "微服务通信",
+      "category": "microservices",
+      "difficulty": "advanced",
+      "file": "terms/microservices/communication.json"
+    },
+    {
+      "id": "testing_integration_testing",
+      "term": "Integration Testing",
+      "translation": "集成测试",
+      "category": "testing",
+      "difficulty": "intermediate",
+      "file": "terms/testing/integration-testing.json"
+    },
+    {
+      "id": "testing_mock",
+      "term": "Mock",
+      "translation": "模拟对象",
+      "category": "testing",
+      "difficulty": "intermediate",
+      "file": "terms/testing/mock.json"
+    },
+    {
+      "id": "security_oauth",
+      "term": "OAuth",
+      "translation": "OAuth",
+      "category": "security",
+      "difficulty": "advanced",
+      "file": "terms/security/oauth.json"
+    },
+    {
+      "id": "security_jwt",
+      "term": "JWT",
+      "translation": "JSON Web Token",
+      "category": "security",
+      "difficulty": "intermediate",
+      "file": "terms/security/jwt.json"
+    },
+    {
+      "id": "database_migration",
+      "term": "Migration",
+      "translation": "数据库迁移",
+      "category": "database",
+      "difficulty": "intermediate",
+      "file": "terms/database/migration.json"
+    },
+    {
+      "id": "frontend_nextjs",
+      "term": "Next.js",
+      "translation": "Next.js",
+      "category": "frontend",
+      "difficulty": "intermediate",
+      "file": "terms/frontend/nextjs.json"
+    },
+    {
+      "id": "backend_express",
+      "term": "Express",
+      "translation": "Express",
+      "category": "backend",
+      "difficulty": "beginner",
+      "file": "terms/backend/express.json"
+    },
+    {
+      "id": "backend_django",
+      "term": "Django",
+      "translation": "Django",
+      "category": "backend",
+      "difficulty": "intermediate",
+      "file": "terms/backend/django.json"
+    },
+    {
+      "id": "database_backup",
+      "term": "Backup",
+      "translation": "数据库备份",
+      "category": "database",
+      "difficulty": "intermediate",
+      "file": "terms/database/backup.json"
+    },
+    {
+      "id": "junior_javascript",
+      "term": "JavaScript Fundamentals",
+      "translation": "JavaScript基础",
+      "category": "junior",
+      "difficulty": "beginner",
+      "file": "terms/junior/javascript-fundamentals.json"
+    },
+    {
+      "id": "junior_react",
+      "term": "React Fundamentals",
+      "translation": "React基础",
+      "category": "junior",
+      "difficulty": "beginner",
+      "file": "terms/junior/react-fundamentals.json"
+    },
+    {
+      "id": "junior_nodejs",
+      "term": "Node.js Fundamentals",
+      "translation": "Node.js基础",
+      "category": "junior",
+      "difficulty": "beginner",
+      "file": "terms/junior/nodejs-fundamentals.json"
+    },
+    {
+      "id": "junior_sql",
+      "term": "SQL Fundamentals",
+      "translation": "SQL基础",
+      "category": "junior",
+      "difficulty": "beginner",
+      "file": "terms/junior/sql-fundamentals.json"
+    },
+    {
+      "id": "junior_git",
+      "term": "Git Fundamentals",
+      "translation": "Git基础",
+      "category": "junior",
+      "difficulty": "beginner",
+      "file": "terms/junior/git-fundamentals.json"
+    },
+    {
+      "id": "junior_testing",
+      "term": "Testing Fundamentals",
+      "translation": "测试基础",
+      "category": "junior",
+      "difficulty": "beginner",
+      "file": "terms/junior/testing-fundamentals.json"
+    },
+    {
+      "id": "junior_api",
+      "term": "API Fundamentals",
+      "translation": "API基础",
+      "category": "junior",
+      "difficulty": "beginner",
+      "file": "terms/junior/api-fundamentals.json"
+    },
+    {
+      "id": "mid_typescript",
+      "term": "TypeScript Fundamentals",
+      "translation": "TypeScript基础",
+      "category": "mid",
+      "difficulty": "intermediate",
+      "file": "terms/mid/typescript-fundamentals.json"
+    },
+    {
+      "id": "senior_system_design",
+      "term": "System Design",
+      "translation": "系统设计",
+      "category": "senior",
+      "difficulty": "advanced",
+      "file": "terms/senior/system-design.json"
+    },
+    {
+      "id": "devops_docker",
+      "term": "Docker",
+      "translation": "Docker",
+      "category": "devops",
+      "difficulty": "intermediate",
+      "file": "terms/devops/docker.json"
+    },
+    {
+      "id": "ai_llm_basics",
+      "term": "LLM Fundamentals",
+      "translation": "LLM基础",
+      "category": "ai_engineer",
+      "difficulty": "intermediate",
+      "file": "terms/ai-engineer/llm-fundamentals.json"
+    },
+    {
+      "id": "agent_architecture",
+      "term": "Agent Architecture",
+      "translation": "Agent架构",
+      "category": "agent_engineer",
+      "difficulty": "advanced",
+      "file": "terms/agent-engineer/agent-architecture.json"
+    }
+  ],
+  "statistics": {
+    "by_category": {
+      "llm": 4,
+      "react": 3,
+      "docker": 3,
+      "git": 3,
+      "typescript": 3,
+      "python": 3,
+      "kubernetes": 3,
+      "ai": 2,
+      "system-design": 2,
+      "frontend": 2,
+      "security": 4,
+      "database": 6,
+      "nodejs": 2,
+      "vue": 2,
+      "devops": 3,
+      "cloud": 2,
+      "networking": 1,
+      "linux": 2,
+      "agent": 1,
+      "github": 5,
+      "testing": 3,
+      "architecture": 1,
+      "community": 2,
+      "api": 2,
+      "microservices": 1,
+      "backend": 2,
+      "junior": 7,
+      "mid": 1,
+      "senior": 1,
+      "ai_engineer": 1,
+      "agent_engineer": 1
+    },
+    "by_difficulty": {
+      "beginner": 17,
+      "intermediate": 37,
+      "advanced": 17,
+      "expert": 1
+    },
+    "by_growth_path": {
+      "junior": 7,
+      "mid": 1,
+      "senior": 1,
+      "devops": 1,
+      "ai_engineer": 1,
+      "agent_engineer": 1,
+      "architect": 0
+    },
+    "by_source": {
+      "github": 18,
+      "official_docs": 28,
+      "stackoverflow": 0,
+      "production": 16,
+      "community": 12
+    }
+  }
+}

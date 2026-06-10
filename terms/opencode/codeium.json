@@ -1,0 +1,19 @@
+{
+  "id": "opencode_codeium",
+  "term": "Codeium",
+  "translation": "Codeium AI 编程",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "免费的 AI 代码补全和聊天工具，支持 70+ 种编程语言和多种 IDE。",
+  "actual_meaning": "Codeium 以免费个人使用为核心卖点，提供代码补全、聊天、代码搜索等功能，企业版支持私有部署。",
+  "when_used": "需要免费 AI 代码助手、支持多种语言和 IDE、或需要企业级部署时。",
+  "example": "```json\n// Codeium 功能:\n// - 免费个人使用\n// - 70+ 语言支持\n// - 代码补全\n// - AI 聊天\n// - 代码搜索\n\n// VS Code 安装\n// 扩展市场搜索 \"Codeium\"\n\n// 功能使用:\n// Tab: 接受补全\n// Ctrl+Enter: 查看更多建议\n// /chat: 打开 AI 聊天\n\n// 企业版配置\n{\n  \"codeium.portalUrl\": \"https://your-enterprise.codeium.com\",\n  \"codeium.enableSearch\": true\n}\n```",
+  "best_practices": ["利用免费额度进行个人项目", "企业环境配置私有部署", "使用聊天功能获取代码解释"],
+  "common_mistakes": ["不了解免费和付费版的区别", "不配置企业版导致数据外泄"],
+  "error_cases": [{"error": "Codeium not working", "solution": "检查网络连接和认证状态"}, {"error": "Slow suggestions", "solution": "检查网络延迟或切换服务器"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": [], "related_skills": ["tabnine", "supermaven", "github-copilot-oc"], "scenarios": ["免费 AI 助手", "多语言支持", "企业部署"]},
+  "related_terms": ["tabnine", "windsurf"],
+  "tags": ["codeium", "free", "multi-language"],
+  "source": "https://codeium.com"
+}

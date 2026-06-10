@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-tool-input-schema",
+  "term": "MCP Tool Input Schema",
+  "translation": "MCP工具输入模式",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中使用JSON Schema定义工具输入参数的规范，描述工具接受的参数名称、类型、必填性和约束条件。",
+  "actual_meaning": "MCP Tool Input Schema在实际开发中是工具定义的核心，LLM根据此模式理解如何调用工具并构造正确的参数。",
+  "when_used": "当定义MCP工具时需要描述输入参数的结构和约束时使用。",
+  "example": "// MCP Tool Input Schema定义\nconst tool = {\n  name: 'search_database',\n  description: '搜索数据库中的记录',\n  inputSchema: {\n    type: 'object',\n    properties: {\n      table: {\n        type: 'string',\n        description: '表名',\n        enum: ['users', 'orders', 'products']\n      },\n      query: {\n        type: 'string',\n        description: '搜索关键词'\n      },\n      limit: {\n        type: 'number',\n        description: '返回结果数量',\n        default: 10,\n        minimum: 1,\n        maximum: 100\n      },\n      filters: {\n        type: 'object',\n        properties: {\n          status: { type: 'string' },\n          dateFrom: { type: 'string', format: 'date' }\n        }\n      }\n    },\n    required: ['table', 'query']\n  }\n};\n\n// 服务端验证输入\nfunction validateInput(schema, params) {\n  const ajv = new Ajv();\n  const validate = ajv.compile(schema);\n  if (!validate(params)) {\n    throw new McpError(ErrorCode.InvalidParams, validate.errors);\n  }\n}",
+  "best_practices": ["使用标准JSON Schema语法", "为每个参数添加description", "设置合理的默认值和约束", "使用required标记必填参数"],
+  "common_mistakes": ["description不清晰导致LLM误解", "缺少约束导致无效输入", "不验证输入参数"],
+  "error_cases": [{"error": "LLM构造了无效参数", "solution": "改进description和添加更严格的约束"}, {"error": "参数类型不匹配", "solution": "使用type和format严格定义类型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-tool"], "next_skills": ["mcp_mcp-tool-output"], "related_skills": ["mcp_mcp-tool-annotation"], "scenarios": ["工具定义", "参数验证", "LLM工具调用"]},
+  "related_terms": ["mcp-tool", "mcp-tool-output", "json-schema"],
+  "tags": ["tool", "schema", "validation"],
+  "source": "MCP规范 - Tool Input Schema"
+}

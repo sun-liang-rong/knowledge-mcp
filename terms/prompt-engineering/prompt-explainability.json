@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-explainability",
+  "term": "Prompt Explainability",
+  "translation": "提示可解释性",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "设计提示使模型输出包含推理过程和决策依据的技术，使用户能够理解和评估模型的决策逻辑。",
+  "actual_meaning": "Prompt Explainability在实际开发中用于构建透明的AI系统，特别在医疗、金融等高风险领域需要理解模型为何给出特定答案。",
+  "when_used": "当需要理解模型推理过程、满足监管要求或建立用户信任时使用提示可解释性。",
+  "example": "// Prompt Explainability实现\nconst explainablePrompt = `回答以下问题，并详细解释你的推理过程:\n\n问题: ${question}\n\n要求输出格式:\n{\n  \"answer\": \"最终答案\",\n  \"reasoning_steps\": [\n    {\"step\": 1, \"description\": \"首先分析...\", \"evidence\": \"...\"},\n    {\"step\": 2, \"description\": \"然后考虑...\", \"evidence\": \"...\"},\n    {\"step\": 3, \"description\": \"最终得出...\", \"evidence\": \"...\"}\n  ],\n  \"key_factors\": [\"因素1\", \"因素2\"],\n  \"assumptions\": [\"假设1\"],\n  \"limitations\": [\"局限性1\"]\n}`;\n\n// 评估解释质量\nfunction evaluateExplanation(explanation) {\n  return {\n    completeness: explanation.reasoning_steps.length >= 3,\n    logical_flow: checkLogicalFlow(explanation.reasoning_steps),\n    evidence_based: explanation.reasoning_steps.every(s => s.evidence),\n    honest_about_limits: explanation.limitations.length > 0\n  };\n}",
+  "best_practices": ["要求结构化的推理步骤", "每个步骤附带证据", "标注假设和局限性", "评估解释的完整性"],
+  "common_mistakes": ["不要求解释过程", "接受过于简化的解释", "不验证解释的逻辑性"],
+  "error_cases": [{"error": "解释与实际推理不一致", "solution": "使用链式验证检查解释的合理性"}, {"error": "解释过于复杂难以理解", "solution": "要求分层次的解释(简单版+详细版)"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-engineering_prompt-verifiability"], "next_skills": ["prompt-engineering_prompt-interpretability"], "related_skills": ["prompt-engineering_chain-of-thought"], "scenarios": ["医疗AI", "金融风控", "法律辅助"]},
+  "related_terms": ["chain-of-thought", "prompt-verifiability", "reasoning"],
+  "tags": ["explainability", "transparency", "xai"],
+  "source": "Explainable AI (XAI)研究"
+}

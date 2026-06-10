@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_safety",
+  "term": "Agent Safety",
+  "translation": "智能体安全",
+  "layer": "最佳实践层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "确保AI Agent在执行过程中不造成危害的技术和方法论，包括输入验证、输出过滤、权限控制、行为约束、人类监督等多个安全层面。",
+  "实际_mean义": "Agent Safety涵盖：防止prompt注入攻击、限制Agent可执行的操作范围、验证工具调用的参数安全性、过滤有害输出、高风险操作要求人类确认、监控异常行为模式等。是Agent系统上线的必要条件。",
+  "when_used": "Agent系统生产部署前、处理敏感数据或执行敏感操作、面向外部用户的Agent服务。",
+  "example": "class SafeAgent:\n    def __init__(self, agent):\n        self.agent = agent\n        self.input_validator = InputValidator()\n        self.output_filter = OutputFilter()\n        self.permission_checker = PermissionChecker()\n    \n    def run(self, user_input):\n        # 1. 输入验证（防注入）\n        if not self.input_validator.validate(user_input):\n            return '输入不合法'\n        \n        # 2. 执行Agent\n        result = self.agent.run(user_input)\n        \n        # 3. 权限检查（高风险操作需确认）\n        if self.permission_checker.needs_approval(result.tool_calls):\n            result = self.request_human_approval(result)\n        \n        # 4. 输出过滤\n        return self.output_filter.filter(result)",
+  "best_practices": ["实施纵深防御：输入层+执行层+输出层都做安全检查", "高风险操作必须有人类审批环节", "建立Agent行为日志和审计机制"],
+  "common_mistakes": ["只关注输入安全忽略输出安全", "安全检查过于严格影响正常使用", "缺乏安全监控导致问题发现滞后"],
+  "error_cases": [{"error": "Prompt注入导致Agent执行未授权操作", "solution": "实施输入清洗、系统提示词加固、工具权限最小化等多层防护"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-loop", "tool-use-agent"], "next_skills": ["agent-guardrails"], "related_skills": ["agent-observability", "agent-evaluation"], "scenarios": ["Agent生产部署", "敏感操作保护", "安全合规审计"]},
+  "related_terms": ["agent-guardrails", "mcp-security", "mcp-permissions"],
+  "tags": ["agent", "safety", "security", "best-practice"],
+  "source": "AI Agent Safety Research"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "js_intl",
+  "term": "Internationalization API",
+  "translation": "国际化API",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "处理国际化和本地化的API。",
+  "实际含义": "Intl API提供了日期格式化、数字格式化、字符串比较等国际化功能。它支持多语言、多地区，是构建国际化应用的基础。",
+  "when_used": "1. 日期格式化\n2. 数字格式化\n3. 字符串排序\n4. 货币显示\n5. 多语言支持",
+  "example": "```javascript\n// 1. 日期格式化\nconst date = new Date();\nnew Intl.DateTimeFormat('zh-CN').format(date);\nnew Intl.DateTimeFormat('en-US', {\n  year: 'numeric',\n  month: 'long',\n  day: 'numeric'\n}).format(date);\n\n// 2. 数字格式化\nnew Intl.NumberFormat('zh-CN').format(1234567.89);\nnew Intl.NumberFormat('en-US', {\n  style: 'currency',\n  currency: 'USD'\n}).format(1234567.89);\n\n// 3. 相对时间\nconst rtf = new Intl.RelativeTimeFormat('zh-CN', {\n  numeric: 'auto'\n});\nrtf.format(-1, 'day'); // '昨天'\nrtf.format(1, 'day'); // '明天'\n\n// 4. 列表格式\nconst list = new Intl.ListFormat('zh-CN', {\n  style: 'long',\n  type: 'conjunction'\n});\nlist.format(['苹果', '香蕉', '橙子']); // '苹果、香蕉和橙子'\n\n// 5. 复数规则\nconst pr = new Intl.PluralRules('zh-CN');\npr.select(0); // 'other'\npr.select(1); // 'other'\n\n// 6. 字符串排序\nconst collator = new Intl.Collator('zh-CN');\n['张三', '李四', '王五'].sort(collator.compare);\n\n// 7. 分段\nconst segmenter = new Intl.Segmenter('zh-CN', {\n  granularity: 'word'\n});\nconst segments = segmenter.segment('你好世界');\nfor (const segment of segments) {\n  console.log(segment.segment);\n}\n```",
+  "best_practices": ["使用Intl API", "支持多语言", "考虑地区差异"],
+  "common_mistakes": ["不使用Intl API", "忽略地区差异", "性能问题"],
+  "error_cases": [{"error": "Intl API不支持", "solution": "检查浏览器支持"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript"],
+    "next_skills": ["i18n", "localization"],
+    "related_skills": ["date", "number", "string"],
+    "scenarios": ["国际化", "本地化", "多语言"]
+  },
+  "related_terms": ["datetimeformat", "numberformat", "relative_time_format", "i18n"],
+  "tags": ["JavaScript", "国际化", "本地化"],
+  "source": "MDN JavaScript文档, Intl API规范"
+}

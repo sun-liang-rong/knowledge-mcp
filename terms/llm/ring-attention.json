@@ -1,0 +1,19 @@
+{
+  "id": "llm_ring_attention",
+  "term": "Ring Attention",
+  "translation": "环形注意力",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "expert",
+  "definition": "通过在多个GPU之间以环形拓扑传递KV块来分布式计算超长序列注意力的方法。",
+  "actual_meaning": "在实际开发中，Ring Attention将长序列分割成块，每个GPU计算一个块的注意力，同时通过环形通信接收下一个块的KV。理论上可以处理任意长的上下文，受限于GPU数量和通信带宽。",
+  "when_used": "处理超长上下文（>100K tokens）、分布式长序列训练、多GPU推理时使用。",
+  "example": "# Ring Attention概念实现\n# 每个GPU处理序列的一个块\nfor step in range(num_gpus):\n    # 计算当前块的注意力\n    local_output = flash_attention(local_q, remote_k, remote_v)\n    # 通过环形拓扑发送KV块\n    send_kv_to_next_gpu(kv_block)\n    receive_kv_from_prev_gpu(kv_block)\n    # 同步更新\n    update_output_with_new_attention(local_output, new_attention)",
+  "best_practices": ["确保GPU间通信带宽足够", "配合Flash Attention使用", "根据GPU数量调整块大小"],
+  "common_mistakes": ["通信带宽不足成为瓶颈", "块分割不当导致负载不均", "忽略通信延迟的影响"],
+  "error_cases": [{"error": "Ring Attention训练速度慢", "solution": "检查GPU间通信带宽，优化块大小分配"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["flash-attention-v2", "distributed-training"], "next_skills": ["long-context"], "related_skills": ["flash-attention-v2", "sparse-attention"], "scenarios": ["超长上下文", "分布式训练"]},
+  "related_terms": ["flash-attention-v2", "sliding-window-attention", "long-context"],
+  "tags": ["attention", "distributed", "long-context"],
+  "source": "Liu et al. 2023"
+}

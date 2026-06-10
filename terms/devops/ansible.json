@@ -1,0 +1,51 @@
+{
+  "id": "devops_ansible",
+  "term": "Ansible",
+  "translation": "Ansible",
+  "category": "devops",
+  "sub_category": "配置管理",
+  "difficulty": "intermediate",
+  "definition": "开源的自动化工具，用于配置管理、应用部署和任务自动化。",
+  "实际含义": "Ansible是Red Hat开发的自动化工具，使用YAML格式的Playbook定义任务。它无需在目标机器上安装代理，通过SSH连接执行任务。Ansible适合配置管理、应用部署、编排等场景。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["linux", "devops"],
+    "next_skills": ["terraform", "kubernetes"],
+    "related_skills": ["devops", "automation", "configuration_management"],
+    "scenarios": ["配置管理", "应用部署", "自动化运维"]
+  },
+  "when_used": [
+    "配置管理时",
+    "应用部署时",
+    "自动化运维时",
+    "批量执行任务时"
+  ],
+  "example": "```yaml\n# 1. Inventory文件\n# inventory/hosts.ini\n[webservers]\nweb1 ansible_host=192.168.1.10\nweb2 ansible_host=192.168.1.11\n\ndbservers:\n  hosts:\n    db1:\n      ansible_host: 192.168.1.20\n    db2:\n      ansible_host: 192.168.1.21\n  vars:\n    db_port: 5432\n\n# 2. Playbook\n# playbook.yml\n---\n- name: Configure web servers\n  hosts: webservers\n  become: yes\n  \n  vars:\n    http_port: 80\n    app_version: \"1.0.0\"\n  \n  tasks:\n    - name: Install Nginx\n      apt:\n        name: nginx\n        state: present\n        update_cache: yes\n      \n    - name: Copy Nginx config\n      template:\n        src: templates/nginx.conf.j2\n        dest: /etc/nginx/nginx.conf\n      notify: Restart Nginx\n      \n    - name: Start Nginx\n      service:\n        name: nginx\n        state: started\n        enabled: yes\n      \n    - name: Deploy application\n      copy:\n        src: ../app/\n        dest: /opt/app/\n      notify: Restart application\n  \n  handlers:\n    - name: Restart Nginx\n      service:\n        name: nginx\n        state: restarted\n      \n    - name: Restart application\n      service:\n        name: myapp\n        state: restarted\n\n# 3. 角色\n# roles/nginx/tasks/main.yml\n---\n- name: Install Nginx\n  apt:\n    name: nginx\n    state: present\n\n- name: Copy config\n  template:\n    src: nginx.conf.j2\n    dest: /etc/nginx/nginx.conf\n  notify: Restart Nginx\n\n# roles/nginx/handlers/main.yml\n---\n- name: Restart Nginx\n  service:\n    name: nginx\n    state: restarted\n\n# roles/nginx/templates/nginx.conf.j2\nserver {\n    listen {{ http_port }};\n    server_name {{ server_name }};\n    \n    location / {\n        proxy_pass http://localhost:{{ app_port }};\n    }\n}\n\n# 4. 变量\n# group_vars/webservers.yml\n---\nhttp_port: 80\napp_port: 3000\ndb_host: db1\n\n# host_vars/web1.yml\n---\nansible_host: 192.168.1.10\nhttp_port: 8080\n\n# 5. 条件和循环\n---\n- name: Install packages\n  apt:\n    name: \"{{ item }}\"\n    state: present\n  loop:\n    - nginx\n    - postgresql\n    - redis\n  when: ansible_os_family == \"Debian\"\n\n- name: Create users\n  user:\n    name: \"{{ item.name }}\"\n    groups: \"{{ item.groups }}\"\n  loop:\n    - { name: 'admin', groups: 'sudo' }\n    - { name: 'deploy', groups: 'www-data' }\n\n# 6. 模板\n# templates/nginx.conf.j2\nserver {\n    listen {{ http_port | default(80) }};\n    server_name {{ server_name }};\n    \n    {% if ssl_enabled %}\n    listen 443 ssl;\n    ssl_certificate {{ ssl_cert }};\n    ssl_certificate_key {{ ssl_key }};\n    {% endif %}\n    \n    location / {\n        proxy_pass http://localhost:{{ app_port }};\n    }\n}\n\n# 7. 加密\n# 使用Ansible Vault加密敏感数据\n# ansible-vault create secrets.yml\n# ansible-vault edit secrets.yml\n# ansible-playbook playbook.yml --ask-vault-pass\n\n# secrets.yml\n---\ndb_password: !vault |\n          $ANSIBLE_VAULT;1.1;AES256\n          ...\n\n# 8. 动态Inventory\n# inventory/aws_ec2.yml\nplugin: amazon.aws.aws_ec2\nregions:\n  - us-east-1\nfilters:\n  tag:Environment: production\nkeyed_groups:\n  - key: tags.Role\n    prefix: role\n\n# 9. 常用命令\n# 执行Playbook\nansible-playbook -i inventory/hosts.ini playbook.yml\n\n# 执行特定任务\nansible-playbook playbook.yml --tags \"deploy\"\n\n# 检查模式（不执行）\nansible-playbook playbook.yml --check\n\n# 限制主机\nansible-playbook playbook.yml --limit web1\n\n# 使用Vault\nansible-playbook playbook.yml --ask-vault-pass\n\n# Ad-hoc命令\nansible webservers -m ping\nansible webservers -m shell -a \"df -h\"\nansible webservers -m apt -a \"name=nginx state=present\"\n```\n\n```yaml\n# 10. 最佳实践\n# 目录结构\nansible/\n├── inventory/\n│   ├── production/\n│   │   ├── hosts\n│   │   └── group_vars/\n│   └── staging/\n│       ├── hosts\n│       └── group_vars/\n├── roles/\n│   ├── common/\n│   ├── nginx/\n│   └── app/\n├── playbooks/\n│   ├── site.yml\n│   ├── webservers.yml\n│   └── dbservers.yml\ngroup_vars/\nhost_vars/\nansible.cfg\n```",
+  "common_misunderstanding": [
+    "Ansible只是脚本：Ansible是声明式配置管理工具",
+    "Ansible很慢：对于大规模部署可以优化",
+    "Ansible不适合Windows：Ansible支持Windows管理"
+  ],
+  "error_cases": [
+    {
+      "error": "SSH连接失败",
+      "description": "无法通过SSH连接到目标机器",
+      "solution": "检查SSH配置，确保密钥正确"
+    },
+    {
+      "error": "任务执行失败",
+      "description": "Ansible任务执行失败",
+      "solution": "检查任务配置，查看错误输出"
+    },
+    {
+      "error": "变量未定义",
+      "description": "使用了未定义的变量",
+      "solution": "检查变量定义，设置默认值"
+    }
+  ],
+  "related_terms": ["devops", "automation", "configuration_management", "terraform"],
+  "tags": ["DevOps", "Ansible", "自动化", "配置管理"],
+  "source": "Ansible官方文档, Ansible最佳实践",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

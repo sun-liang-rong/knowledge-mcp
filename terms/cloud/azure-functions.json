@@ -1,0 +1,19 @@
+{
+  "id": "cloud_azure_functions",
+  "term": "Azure Functions",
+  "translation": "Azure 函数计算",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Azure的无服务器计算服务，支持事件驱动的函数执行，可由HTTP请求、队列消息、定时器等多种触发器触发。",
+  "actual_meaning": "Azure Functions是Microsoft的FaaS平台。支持C#、Java、JavaScript、Python和PowerShell。通过Function App组织函数，支持Consumption Plan（按执行付费）和Premium Plan（预热实例）。与Azure生态深度集成，可由Event Grid、Service Bus、Cosmos DB变更等触发。",
+  "when_used": "1. HTTP API和Webhook处理\n2. 消息队列消费\n3. 定时任务和批处理\n4. 事件驱动的数据处理",
+  "example": "```javascript\n// JavaScript Azure Function\nmodule.exports = async function (context, req) {\n    context.log('HTTP trigger function processed a request.');\n\n    const name = req.query.name || req.body?.name;\n\n    if (name) {\n        context.res = {\n            status: 200,\n            body: `Hello, ${name}!`\n        };\n    } else {\n        context.res = {\n            status: 400,\n            body: 'Please pass a name on the query string or in the request body'\n        };\n    }\n};\n\n// function.json配置\n// {\n//   \"bindings\": [\n//     {\n//       \"authLevel\": \"function\",\n//       \"type\": \"httpTrigger\",\n//       \"direction\": \"in\",\n//       \"methods\": [\"get\", \"post\"]\n//     },\n//     {\n//       \"type\": \"http\",\n//       \"direction\": \"out\"\n//     }\n//   ]\n// }\n```",
+  "best_practices": ["使用Durable Functions处理长时间运行的工作流", "配置Application Insights监控函数性能", "使用Premium Plan避免冷启动"],
+  "common_mistakes": ["Consumption Plan冷启动导致首次请求延迟高", "函数超时配置不当导致执行中断", "未处理函数重试导致消息丢失"],
+  "error_cases": [{"error": "Function timeout", "solution": "调整host.json中的functionTimeout配置"}, {"error": "Cold start latency", "solution": "使用Premium Plan或配置预热实例"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["azure-service-bus"], "related_skills": ["lambda"], "scenarios": ["无服务器API", "事件驱动处理"]},
+  "related_terms": ["cloud_lambda"],
+  "tags": ["cloud", "Azure", "Functions", "无服务器", "FaaS"],
+  "source": "开发者知识图谱"
+}

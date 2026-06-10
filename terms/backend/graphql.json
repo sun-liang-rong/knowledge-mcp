@@ -1,0 +1,21 @@
+{
+  "id": "backend_graphql",
+  "term": "GraphQL",
+  "translation": "图查询语言",
+  "layer": "概念层",
+  "category": "backend",
+  "sub_category": "API设计",
+  "difficulty": "intermediate",
+  "definition": "GraphQL是由Facebook开发的API查询语言和运行时，允许客户端精确指定需要的数据结构，一次请求获取多个资源，避免REST API中常见的过度获取或不足获取问题。",
+  "actual_meaning": "GraphQL不是数据库查询语言，而是API层的查询协议。客户端发送一个描述所需数据结构的查询字符串，服务端返回完全匹配的JSON。它通过Schema定义数据类型和关系，支持Query（查询）、Mutation（修改）和Subscription（订阅）三种操作类型。解决了REST API中一个页面需要调用多个端点的问题。",
+  "when_used": "1. 前端需要灵活查询不同字段组合的API（如移动端只取少量字段）\n2. 一个页面需要从多个相关资源获取数据\n3. API需要支持实时订阅功能",
+  "example": "```graphql\n# Schema定义\ntype User {\n  id: ID!\n  name: String!\n  posts: [Post!]\n}\n\ntype Query {\n  user(id: ID!): User\n  users(limit: Int): [User!]\n}\n\n# 查询：精确获取需要的字段\nquery {\n  user(id: \"1\") {\n    name\n    posts {\n      title\n      createdAt\n    }\n  }\n}\n```",
+  "common_misunderstanding": "1. GraphQL比REST更好——GraphQL有更高的学习曲线和复杂度，简单API用REST更合适\n2. GraphQL不需要后端数据库优化——N+1查询问题在GraphQL中可能更严重，需要DataLoader等优化",
+  "error_cases": [{"error": "N+1查询性能问题", "description": "嵌套查询导致数据库查询次数爆炸", "solution": "使用DataLoader进行批量查询和缓存，或使用JOIN预加载"}, {"error": "查询过于复杂导致超时", "description": "客户端可以构造深度嵌套的查询耗尽服务器资源", "solution": "设置查询深度限制、复杂度分析和超时控制"}],
+  "related_terms": ["rest-api", "apollo", "relay", "dataloader"],
+  "tags": ["backend", "api设计", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

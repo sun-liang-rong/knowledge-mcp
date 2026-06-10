@@ -1,0 +1,19 @@
+{
+  "id": "networking_ocsp",
+  "term": "OCSP",
+  "translation": "在线证书状态协议",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "OCSP是用于实时检查X.509数字证书吊销状态的协议，客户端向OCSP服务器查询证书是否已被吊销，替代了传统的CRL（证书吊销列表）方式。",
+  "actual_meaning": "OCSP Stapling是优化方案，由服务器定期查询OCSP响应并缓存，在TLS握手时一并发送给客户端，避免客户端单独查询OCSP服务器带来的延迟和隐私问题。",
+  "when_used": "HTTPS安全配置、证书吊销检查、TLS性能优化、安全合规要求。",
+  "example": "# Nginx启用OCSP Stapling\nssl_stapling on;\nssl_stapling_verify on;\nssl_trusted_certificate /etc/ssl/chain.pem;\nresolver 8.8.8.8 8.8.4.4 valid=300s;\nresolver_timeout 5s;\n\n# 手动查询OCSP状态\nopenssl s_client -connect example.com:443 -status\n\n# 离线查询OCSP\nopenssl ocsp -issuer intermediate.crt -cert server.crt \\\n  -url http://ocsp.ca.com -resp_text",
+  "best_practices": ["启用OCSP Stapling减少客户端查询延迟", "配置OCSP响应缓存", "监控OCSP响应有效性", "实现软失败机制避免OCSP服务器不可用影响服务"],
+  "common_mistakes": ["未启用OCSP Stapling导致握手延迟", "OCSP服务器不可用影响TLS握手", "未配置resolver导致OCSP Stapling失效", "忽略OCSP隐私泄露问题"],
+  "error_cases": [{"error": "OCSP Stapling不生效", "solution": "检查resolver配置，确认SSL证书链完整"}, {"error": "客户端验证OCSP超时", "solution": "启用OCSP Stapling，配置合理的OCSP响应缓存时间"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["ssl-tls-handshake", "certificate-chain"], "next_skills": ["http-strict-transport"], "related_skills": ["public-key-pinning"], "scenarios": ["HTTPS优化", "证书管理", "安全合规"]},
+  "related_terms": ["certificate-chain", "crl", "ca", "tls"],
+  "tags": ["安全", "证书", "吊销", "OCSP"],
+  "source": "RFC 6960"
+}

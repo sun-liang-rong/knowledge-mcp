@@ -1,0 +1,19 @@
+{
+  "id": "security_http_strict_transport",
+  "term": "HTTP Strict Transport Security",
+  "translation": "HTTP严格传输安全",
+  "layer": "最佳实践层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "HSTS是通过Strict-Transport-Security头部通知浏览器在指定时间内仅使用HTTPS访问网站的安全机制，防止SSL剥离攻击和协议降级攻击。",
+  "actual_meaning": "HSTS确保浏览器始终使用HTTPS连接，即使用户输入http://或点击http链接也会自动升级为https。首次访问仍可能被攻击，可通过HSTS Preload List解决。",
+  "when_used": "所有HTTPS网站的安全部署、防止中间人攻击、安全合规要求。",
+  "example": "# HSTS配置\n\n# Nginx\nadd_header Strict-Transport-Security \"max-age=31536000; includeSubDomains; preload\" always;\n\n# Apache\nHeader always set Strict-Transport-Security \"max-age=31536000; includeSubDomains; preload\"\n\n# Express.js\napp.use((req, res, next) => {\n    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');\n    next();\n});\n\n# HSTS Preload提交\n# 1. 配置HSTS头部（max-age >= 31536000, includeSubDomains, preload）\n# 2. 确保所有子域名支持HTTPS\n# 3. 提交到 https://hstspreload.org/",
+  "best_practices": ["设置较长的max-age（至少1年）", "包含includeSubDomains", "提交HSTS Preload List", "先使用较短max-age测试"],
+  "common_mistakes": ["max-age设置过短失去保护效果", "未包含includeSubDomains导致子域名不安全", "HTTP站点配置HSTS无效", "未在所有子域名准备好前启用includeSubDomains"],
+  "error_cases": [{"error": "HSTS导致HTTP资源无法访问", "solution": "确保所有资源支持HTTPS后再启用HSTS"}, {"error": "配置错误导致网站长时间无法访问", "solution": "先用短max-age测试，确认无问题后再延长"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ssl-tls-handshake"], "next_skills": ["public-key-pinning"], "related_skills": ["content-security-policy", "certificate-chain"], "scenarios": ["HTTPS部署", "安全加固", "合规要求"]},
+  "related_terms": ["hsts", "https", "ssl-strip", "preload"],
+  "tags": ["安全", "HTTPS", "HSTS", "传输安全"],
+  "source": "RFC 6797"
+}

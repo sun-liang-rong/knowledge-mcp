@@ -1,0 +1,32 @@
+{
+  "id": "git_merge",
+  "term": "Merge (合并)",
+  "translation": "合并",
+  "layer": "术语层",
+  "category": "git",
+  "sub_category": "基础操作",
+  "difficulty": "beginner",
+  "definition": "将一个分支的更改整合到另一个分支的Git操作，是团队协作开发中最基本的代码集成方式。",
+  "actual_meaning": "Git合并有两种主要方式：快进合并（Fast-forward）和三方合并（Three-way merge）。快进合并在目标分支是源分支的直接后继时发生，只需移动指针。三方合并在两个分支有分叉时发生，Git会自动创建一个新的合并提交。如果两个分支修改了同一文件的同一区域，则会产生冲突，需要手动解决。",
+  "when_used": "1. 功能分支开发完成后合并回主分支\n2. 将hotfix分支合并到生产分支和开发分支\n3. 同步不同分支间的代码变更",
+  "example": "```bash\n# 合并feature分支到当前分支\ngit checkout main\ngit merge feature/login\n\n# 快进合并（默认行为）\ngit merge feature/login\n\n# 禁止快进合并，始终创建合并提交\ngit merge --no-ff feature/login\n\n# 合并并编辑提交信息\ngit merge -e feature/login\n\n# 只合并特定文件\ngit checkout feature/login -- src/auth.js\n\n# 中止合并（冲突时）\ngit merge --abort\n\n# 解决冲突后继续合并\ngit add .\ngit merge --continue\n```",
+  "common_misunderstanding": "1. 认为合并和rebase是一样的：合并保留完整历史和分支关系，rebase重写提交历史使其线性化\n2. 认为快进合并和普通合并没有区别：快进合并不创建额外提交，历史更干净，但无法看出分支关系",
+  "error_cases": [
+    {
+      "error": "CONFLICT (content): Merge conflict in xxx",
+      "description": "两个分支修改了同一文件的同一区域，Git无法自动合并",
+      "solution": "手动编辑冲突文件，选择保留的代码，然后git add和git merge --continue"
+    },
+    {
+      "error": "error: Your local changes would be overwritten by merge",
+      "description": "本地有未提交的更改会与合并冲突",
+      "solution": "先git stash暂存本地更改，合并完成后再git stash pop恢复"
+    }
+  ],
+  "related_terms": ["branch", "rebase", "conflict", "fast-forward"],
+  "tags": ["git", "基础操作", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

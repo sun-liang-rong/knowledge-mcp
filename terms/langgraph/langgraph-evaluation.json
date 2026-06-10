@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-evaluation",
+  "term": "LangGraph Evaluation",
+  "translation": "LangGraph评估",
+  "layer": "最佳实践层",
+  "category": "langgraph",
+  "difficulty": "advanced",
+  "definition": "对LangGraph Agent的输出质量、决策准确性和整体效果进行系统性评估的方法，支持自动化评估和人工评估。",
+  "实际_meaning": "在实际开发中用于衡量Agent的准确性、评估不同提示词/模型的效果、进行A/B测试、持续改进Agent质量。",
+  "实际_meaning": "在实际开发中用于衡量Agent的准确性、评估不同提示词/模型的效果、进行A/B测试、持续改进Agent质量。",
+  "when_used": "评估Agent质量、对比不同实现方案、优化提示词、上线前的质量验证时使用。",
+  "example": "from langsmith import Client\nclient = Client()\n# 创建评估数据集\ndataset = client.create_dataset('agent-eval')\n# 运行评估\nfrom langsmith.evaluation import evaluate\ndef accuracy_evaluator(run, example):\n    return {'score': int(run.outputs['answer'] == example.outputs['answer'])}\nresults = evaluate(\n  lambda inputs: graph.invoke(inputs),\n  data=dataset,\n  evaluators=[accuracy_evaluator]\n)",
+  "best_practices": ["建立评估数据集并定期更新", "使用多个评估维度（准确率、延迟、成本）", "自动化回归评估"],
+  "common_mistakes": ["评估数据集太小不具代表性", "只评估准确率忽略其他维度", "未进行持续回归评估"],
+  "error_cases": [{"error": "评估结果与实际体验不一致", "solution": "增加评估数据集的多样性，加入人工评估环节，考虑端到端体验"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["langgraph_trace", "langgraph_benchmark"], "next_skills": ["langgraph_optimization", "langgraph_production"], "related_skills": ["langgraph_benchmark", "langgraph_trace"], "scenarios": ["质量评估", "A/B测试", "持续改进"]},
+  "related_terms": ["LangSmith", "evaluation", "dataset", "evaluator"],
+  "tags": ["评估", "质量", "LangSmith", "自动化"],
+  "source": "LangGraph官方文档"
+}

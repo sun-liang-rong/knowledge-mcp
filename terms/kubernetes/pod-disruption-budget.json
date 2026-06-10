@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_pod_disruption_budget",
+  "term": "PodDisruptionBudget",
+  "translation": "Pod 中断预算",
+  "layer": "最佳实践层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Kubernetes 中限制自愿中断（如节点维护、升级）期间同时不可用的 Pod 数量的策略，确保服务可用性。",
+  "actual_meaning": "PDB 保护应用在节点维护、集群升级等自愿中断期间的可用性。通过设置 minAvailable 或 maxUnavailable 控制中断范围。",
+  "when_used": "集群升级、节点维护、自动伸缩缩容、确保服务高可用。",
+  "example": "apiVersion: policy/v1\nkind: PodDisruptionBudget\nmetadata:\n  name: myapp-pdb\nspec:\n  minAvailable: 2\n  selector:\n    matchLabels:\n      app: myapp\n# 或使用 maxUnavailable\nspec:\n  maxUnavailable: 1",
+  "best_practices": ["关键服务配置 PDB", "minAvailable 与副本数匹配", "配合 HPA 和 Cluster Autoscaler 使用", "定期检查 PDB 状态"],
+  "common_mistakes": ["PDB 值设置导致节点无法维护", "minAvailable 大于副本数导致永不中断", "未配合节点维护流程使用"],
+  "error_cases": [{"error": "Cannot evict pod: disruption budget", "solution": "检查 PDB 设置，等待 Pod 数量满足条件或手动调整 PDB"}, {"error": "pdb prevents node drain", "solution": "增加可用 Pod 数或临时调整 PDB"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["taint-toleration", "affinity"], "next_skills": [], "related_skills": ["taint-toleration", "hpa"], "scenarios": ["集群升级", "节点维护", "高可用保障"]},
+  "related_terms": ["taint-toleration", "hpa", "replicaset"],
+  "tags": ["kubernetes", "availability", "disruption", "pdb"],
+  "source": "https://kubernetes.io/docs/tasks/run-application/configure-pdb/"
+}

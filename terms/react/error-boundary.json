@@ -1,0 +1,27 @@
+{
+  "id": "react_error-boundary",
+  "term": "Error Boundary",
+  "translation": "错误边界",
+  "layer": "概念层",
+  "category": "react",
+  "sub_category": "错误处理",
+  "difficulty": "intermediate",
+  "definition": "错误边界是React中用于捕获子组件树中JavaScript渲染错误的组件，它可以捕获错误并显示备用UI，防止整个应用崩溃。目前只有class组件可以作为错误边界。",
+  "actual_meaning": "错误边界通过static getDerivedStateFromError()和componentDidCatch()两个生命周期方法实现。它只能捕获渲染过程中的错误，无法捕获事件处理器、异步代码和服务端渲染中的错误。在实际项目中，通常会在路由级别和功能模块级别设置错误边界，配合react-error-boundary库使用更方便。",
+  "when_used": "1. 在页面级别设置错误边界，防止整个应用因某个组件错误而白屏\n2. 包裹可能出错的第三方组件或动态加载组件\n3. 在关键功能区域设置独立的错误边界，实现局部错误隔离",
+  "example": "```jsx\nimport React from 'react';\n\n// Class组件实现错误边界\nclass ErrorBoundary extends React.Component {\n  constructor(props) {\n    super(props);\n    this.state = { hasError: false, error: null };\n  }\n\n  static getDerivedStateFromError(error) {\n    return { hasError: true, error };\n  }\n\n  componentDidCatch(error, errorInfo) {\n    console.error('ErrorBoundary caught:', error, errorInfo);\n    // 上报错误监控\n    // reportError(error, errorInfo);\n  }\n\n  render() {\n    if (this.state.hasError) {\n      return (\n        <div>\n          <h2>出错了</h2>\n          <p>{this.state.error?.message}</p>\n          <button onClick={() => this.setState({ hasError: false })}>重试</button>\n        </div>\n      );\n    }\n    return this.props.children;\n  }\n}\n\n// 使用\nfunction App() {\n  return (\n    <ErrorBoundary>\n      <Header />\n      <ErrorBoundary>\n        <MainContent />\n      </ErrorBoundary>\n    </ErrorBoundary>\n  );\n}\n\n// 使用react-error-boundary库\nimport { ErrorBoundary } from 'react-error-boundary';\n\nfunction App() {\n  return (\n    <ErrorBoundary\n      fallbackRender={({ error, resetErrorBoundary }) => (\n        <div>\n          <p>{error.message}</p>\n          <button onClick={resetErrorBoundary}>重试</button>\n        </div>\n      )}\n    >\n      <MainContent />\n    </ErrorBoundary>\n  );\n}\n```",
+  "common_misunderstanding": "1. 认为错误边界可以捕获所有错误，实际上它无法捕获事件处理器、异步代码和自身抛出的错误\n2. 试图在函数组件中使用componentDidCatch，错误边界只能用class组件实现",
+  "error_cases": [
+    {
+      "error": "Error boundaries do not support event handlers",
+      "description": "在事件处理器中发生的错误不会被错误边界捕获",
+      "solution": "在事件处理器内部使用try-catch处理错误，或使用react-error-boundary库的useErrorBoundary Hook"
+    }
+  ],
+  "related_terms": ["react_suspense"],
+  "tags": ["react", "错误处理", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

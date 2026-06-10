@@ -1,0 +1,19 @@
+{
+  "id": "github_api",
+  "term": "GitHub REST API",
+  "translation": "GitHub REST API",
+  "layer": "工具层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub 提供的 RESTful API 接口，支持对仓库、Issue、PR、Actions 等资源进行编程访问和操作。",
+  "actual_meaning": "GitHub API 是自动化 GitHub 操作的基础。支持 Token 认证，分页查询，速率限制。通过 Octokit SDK 可在多种语言中使用。",
+  "when_used": "自动化仓库管理、CI/CD 集成、自定义工具开发、批量操作、数据分析。",
+  "example": "# 使用 gh CLI 调用 API\ngh api repos/{owner}/{repo}/issues\n# 创建 Issue\ngh api repos/{owner}/{repo}/issues -f title=\"Bug\" -f body=\"Details\"\n# 使用 curl\ncurl -H \"Authorization: token TOKEN\" https://api.github.com/user",
+  "best_practices": ["使用 gh CLI 简化 API 调用", "使用 Personal Access Token 认证", "注意 API 速率限制", "使用条件请求减少配额消耗"],
+  "common_mistakes": ["Token 权限不足", "未处理分页导致数据不完整", "超过 API 速率限制"],
+  "error_cases": [{"error": "403 rate limit exceeded", "solution": "等待速率限制重置或使用条件请求"}, {"error": "401 unauthorized", "solution": "检查 Token 是否有效且权限足够"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["gh-cli"], "next_skills": ["github-graphql"], "related_skills": ["github-graphql", "gh-cli", "github-apps"], "scenarios": ["自动化管理", "CI/CD 集成", "数据分析"]},
+  "related_terms": ["github-graphql", "gh-cli", "github-apps"],
+  "tags": ["github", "api", "rest", "automation"],
+  "source": "https://docs.github.com/en/rest"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ai_adam_optimizer",
+  "term": "Adam Optimizer",
+  "translation": "Adam优化器",
+  "layer": "框架层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "结合动量法和自适应学习率的优化算法，为每个参数维护独立的学习率。",
+  "actual_meaning": "目前最广泛使用的优化器，对默认超参数不敏感，通常lr=1e-3即可工作。结合了一阶矩估计(动量)和二阶矩估计(自适应学习率)。",
+  "when_used": "绝大多数深度学习训练任务的默认选择；NLP和Transformer模型训练首选；适合稀疏梯度场景。",
+  "example": "import torch.optim as optim\n# 标准Adam\noptimizer = optim.Adam(model.parameters(), lr=1e-3, betas=(0.9, 0.999))\n# AdamW (带解耦权重衰减，Transformer训练推荐)\noptimizer = optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)\nfor batch in dataloader:\n    loss = model(batch)\n    loss.backward()\n    optimizer.step()\n    optimizer.zero_grad()",
+  "best_practices": ["Transformer模型使用AdamW而非Adam", "配合学习率warmup使用", "权重衰减使用0.01-0.1", "需要更精确训练时可尝试SGD+动量"],
+  "common_mistakes": ["Adam和AdamW混用导致权重衰减行为不同", "使用默认beta参数不做调整", "在某些任务上Adam泛化不如SGD"],
+  "error_cases": [{"error": "训练后期loss不继续下降", "solution": "尝试减小学习率或使用学习率调度器"}, {"error": "权重衰减与Adam配合不生效", "solution": "改用AdamW实现解耦权重衰减"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["gradient-descent", "learning-rate"], "next_skills": ["learning-rate-scheduler", "mixed-precision"], "related_skills": ["batch-normalization"], "scenarios": ["模型训练", "超参数调优"]},
+  "related_terms": ["gradient-descent", "learning-rate", "batch-size"],
+  "tags": ["优化器", "训练", "框架层"],
+  "source": "Adam: A Method for Stochastic Optimization"
+}

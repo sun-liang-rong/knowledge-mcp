@@ -1,0 +1,19 @@
+{
+  "id": "frontend_payment_request",
+  "term": "Payment Request API",
+  "translation": "支付请求 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "Payment Request API 提供了标准化的支付流程接口，简化浏览器内的结账体验。",
+  "actual_meaning": "通过 PaymentRequest 对象创建支付请求，浏览器展示统一的支付界面，支持多种支付方式（信用卡、Google Pay、Apple Pay等）。",
+  "when_used": "电商结账、订阅付费、应用内购买时。",
+  "example": "async function requestPayment() {\n  const methodData = [{\n    supportedMethods: 'basic-card',\n    data: { supportedNetworks: ['visa', 'mastercard'] }\n  }];\n  \n  const details = {\n    total: { label: '总计', amount: { currency: 'CNY', value: '99.00' } }\n  };\n  \n  const request = new PaymentRequest(methodData, details);\n  try {\n    const response = await request.show();\n    await response.complete('success');\n    // 发送到服务器处理\n    await processPayment(response.details);\n  } catch (err) {\n    console.log('支付被取消或失败');\n  }\n}",
+  "best_practices": ["提供多种支付方式选项", "在服务器端验证支付结果", "处理用户取消支付的情况"],
+  "common_mistakes": ["仅在客户端验证支付", "不处理 canMakePayment 检查", "忽略不同地区的支付方式差异"],
+  "error_cases": [{"error": "PaymentRequest is not defined", "solution": "检查浏览器支持性，Safari 使用 Apple Pay JS 而非标准 PaymentRequest"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["credential-management"], "next_skills": ["web-authn"], "related_skills": ["credential-management"], "scenarios": ["电商支付", "订阅服务", "应用内购买"]},
+  "related_terms": ["credential-management", "web-authn"],
+  "tags": ["api", "payment", "browser"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Payment_Request_API"
+}

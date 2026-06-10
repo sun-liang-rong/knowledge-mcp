@@ -1,0 +1,32 @@
+{
+  "id": "database_vector_database",
+  "term": "Vector Database",
+  "translation": "向量数据库",
+  "layer": "框架层",
+  "category": "database",
+  "sub_category": "数据库",
+  "difficulty": "intermediate",
+  "definition": "专门用于存储、管理和检索高维向量数据的数据库，通过向量相似度搜索实现语义级别的检索。",
+  "actual_meaning": "向量数据库是AI时代的核心基础设施，主要用于存储Embedding模型生成的向量数据。它支持近似最近邻（ANN）搜索，能够快速找到语义相似的内容。典型应用场景包括：RAG（检索增强生成）、语义搜索、推荐系统、图片检索等。主流产品有Pinecone、Milvus、Weaviate、Qdrant、Chroma等。与传统数据库通过精确匹配查询不同，向量数据库通过余弦相似度、欧氏距离等度量方式查找最相似的结果。",
+  "when_used": "1. 构建RAG（检索增强生成）系统时\n2. 实现语义搜索功能时\n3. 构建推荐系统时\n4. 图片/视频/音频的相似性检索时\n5. 知识库和文档检索系统时",
+  "example": "```python\n# 使用Chroma向量数据库示例\nimport chromadb\nfrom sentence_transformers import SentenceTransformer\n\n# 初始化\nclient = chromadb.Client()\ncollection = client.create_collection('documents')\nmodel = SentenceTransformer('all-MiniLM-L6-v2')\n\n# 添加文档\ndocuments = ['Python是一种编程语言', '机器学习是AI的子领域', '向量数据库用于存储Embedding']\nembeddings = model.encode(documents).tolist()\n\ncollection.add(\n    documents=documents,\n    embeddings=embeddings,\n    ids=['doc1', 'doc2', 'doc3']\n)\n\n# 语义搜索\nquery = '什么是编程'\nquery_embedding = model.encode([query]).tolist()\nresults = collection.query(\n    query_embeddings=query_embedding,\n    n_results=2\n)\nprint(results['documents'])\n# 输出: [['Python是一种编程语言', '机器学习是AI的子领域']]\n```",
+  "common_misunderstanding": "1. 向量数据库可以替代传统数据库：向量数据库专注于相似性搜索，不擅长精确查询和事务处理\n2. 向量搜索是精确的：向量搜索是近似的，可能存在召回率和精度的权衡\n3. 只有大模型才需要向量数据库：任何需要语义搜索的场景都可以使用",
+  "error_cases": [
+    {
+      "error": "维度灾难",
+      "description": "向量维度过高导致索引效率下降和存储成本增加",
+      "solution": "使用PCA、降维算法或选择支持量化的向量数据库"
+    },
+    {
+      "error": "召回率低",
+      "description": "ANN索引参数设置不当导致相关结果未被召回",
+      "solution": "调整ef_search、nprobe等搜索参数，平衡召回率和速度"
+    }
+  ],
+  "related_terms": ["embedding", "rag", "ann", "similarity_search", "chromadb", "milvus"],
+  "tags": ["database", "数据库", "向量数据库", "AI", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

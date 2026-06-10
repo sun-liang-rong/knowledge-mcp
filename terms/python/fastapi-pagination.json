@@ -1,0 +1,19 @@
+{
+  "id": "python_fastapi_pagination",
+  "term": "FastAPI Pagination",
+  "translation": "FastAPI 分页",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "FastAPI 中实现 API 分页的方案，包括手动分页、使用 fastapi-pagination 库、游标分页和偏移量分页。",
+  "actual_meaning": "偏移量分页（offset/limit）简单但大数据量性能差；游标分页（cursor）性能稳定但实现复杂；fastapi-pagination 库简化了实现。",
+  "when_used": "列表接口需要分页返回数据、移动端下拉刷新、大数据量查询优化等场景。",
+  "example": "from fastapi import FastAPI, Query\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\nclass PaginatedResponse(BaseModel):\n    items: List[dict]\n    total: int\n    page: int\n    page_size: int\n\n@app.get('/items/', response_model=PaginatedResponse)\ndef list_items(page: int = 1, page_size: int = Query(default=20, le=100)):\n    skip = (page - 1) * page_size\n    items = Item.objects.all()[skip:skip + page_size]\n    total = Item.objects.count()\n    return {'items': items, 'total': total, 'page': page, 'page_size': page_size}",
+  "best_practices": ["限制最大 page_size 防止滥用", "大数据量使用游标分页", "返回 total 信息方便前端计算总页数"],
+  "common_mistakes": ["未限制 page_size 导致性能问题", "偏移量分页在大数据量时性能退化", "分页参数未做类型验证"],
+  "error_cases": [{"error": "性能随页码增大而下降", "solution": "改用游标分页（cursor-based pagination），避免 OFFSET 扫描"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["fastapi-query-params"], "next_skills": ["fastapi-response-model"], "related_skills": ["fastapi-query-params"], "scenarios": ["列表分页", "移动端加载", "数据导出"]},
+  "related_terms": ["fastapi", "pagination", "cursor", "offset"],
+  "tags": ["fastapi", "pagination", "api", "performance"],
+  "source": "FastAPI 社区最佳实践"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ai_optical_flow",
+  "term": "Optical Flow",
+  "translation": "光流",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "描述图像序列中像素运动模式的技术，计算每个像素在连续帧之间的位移向量。",
+  "actual_meaning": "在实际开发中，光流用于运动估计、视频稳定、动作识别和视频插帧。传统方法（Lucas-Kanade）适合稀疏光流，深度学习方法（RAFT）适合密集光流且精度更高。",
+  "when_used": "视频分析、运动估计、视频稳定、动作识别、自动驾驶时使用。",
+  "example": "import cv2\n# 稀疏光流\nprev_gray = cv2.cvtColor(prev_frame, cv2.COLOR_BGR2GRAY)\ncurr_gray = cv2.cvtColor(curr_frame, cv2.COLOR_BGR2GRAY)\nflow = cv2.calcOpticalFlowFarneback(prev_gray, curr_gray, None, 0.5, 3, 15, 3, 5, 1.2, 0)\n# 密集光流可视化\nhsv = np.zeros_like(prev_frame)\nhsv[..., 1] = 255\nmag, ang = cv2.cartToPolar(flow[..., 0], flow[..., 1])\nhsv[..., 0] = ang * 180 / np.pi / 2",
+  "best_practices": ["根据场景选择稀疏或密集光流", "使用GPU加速深度学习光流", "结合光流和其他特征"],
+  "common_mistakes": ["光照变化导致光流不准确", "大位移时光流估计失败", "忽略遮挡区域"],
+  "error_cases": [{"error": "光流在快速运动时失效", "solution": "使用金字塔方法或深度学习方法处理大位移"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["convolution", "image-processing"], "next_skills": ["depth-estimation"], "related_skills": ["pose-estimation", "depth-estimation"], "scenarios": ["视频分析", "运动估计"]},
+  "related_terms": ["depth-estimation", "pose-estimation"],
+  "tags": ["computer-vision", "motion", "video"],
+  "source": "计算机视觉"
+}

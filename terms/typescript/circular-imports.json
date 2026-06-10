@@ -1,0 +1,19 @@
+{
+  "id": "typescript_circular_imports",
+  "term": "Circular Imports",
+  "translation": "循环导入",
+  "layer": "错误案例层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "循环导入是指模块 A 导入模块 B，同时模块 B 也直接或间接导入模块 A，形成依赖环。",
+  "实际含义": "循环导入可能导致运行时值为 undefined、初始化顺序问题。TypeScript 编译不会报错但运行时可能出现问题。是常见的架构设计缺陷。",
+  "when_used": "模块设计时需要避免、排查 undefined 值、重构模块依赖时。",
+  "example": "// user.ts - 循环导入示例\nimport { Order } from './order'; // A -> B\nclass User {\n  orders: Order[];\n}\nexport { User };\n\n// order.ts\nimport { User } from './user'; // B -> A\nclass Order {\n  user: User;\n}\nexport { Order };\n\n// 解决方案：提取公共模块\n// types.ts\nexport interface IUser { orders: IOrder[]; }\nexport interface IOrder { user: IUser; }",
+  "best_practices": ["使用依赖图工具检测循环导入", "提取公共接口到独立模块", "使用 import type 减少运行时循环"],
+  "common_mistakes": ["忽略循环导入的运行时影响", "在桶文件中意外引入循环", "使用 import type 后仍访问值"],
+  "error_cases": [{"error": "Cannot access before initialization", "solution": "检查模块初始化顺序，提取公共接口打破循环"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["barrel-files", "module"], "next_skills": ["ambient-modules"], "related_skills": ["module-resolution-ts"], "scenarios": ["模块设计", "架构重构", "问题排查"]},
+  "related_terms": ["barrel-files", "module"],
+  "tags": ["module", "anti-pattern", "architecture"],
+  "source": "https://medium.com/visual-development/circular-dependencies-in-javascript-and-typescript-9b4d43b5b22"
+}

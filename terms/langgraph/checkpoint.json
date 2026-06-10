@@ -1,0 +1,21 @@
+{
+  "id": "langgraph_checkpoint",
+  "term": "Checkpoint",
+  "translation": "检查点",
+  "layer": "框架层",
+  "category": "langgraph",
+  "sub_category": "图工作流",
+  "difficulty": "advanced",
+  "definition": "LangGraph中用于保存和恢复工作流执行状态的机制，支持断点续执和状态回溯。",
+  "actual_meaning": "Checkpoint系统让LangGraph工作流具备持久化能力。每次状态变更都会保存快照，支持从任意节点恢复执行、查看历史状态、实现人机协作。支持多种后端存储，如SQLite、PostgreSQL、Redis等。",
+  "when_used": "1. 长时间运行的工作流\n2. 需要人工审批的流程\n3. 调试和故障恢复\n4. 审计和合规要求",
+  "example": "```python\nfrom langgraph.checkpoint.sqlite import SqliteSaver\n\nmemory = SqliteSaver.from_conn_string(\"checkpoints.db\")\napp = graph.compile(checkpointer=memory)\n\n# 从检查点恢复\nconfig = {\"configurable\": {\"thread_id\": \"user-123\"}}\nresult = app.invoke(input_state, config)\n```",
+  "common_misunderstanding": "1. 检查点会增加存储开销\n2. 需要选择合适的存储后端\n3. 并发访问需要考虑锁机制",
+  "error_cases": [{"error": "状态不一致", "description": "检查点保存失败导致状态丢失", "solution": "使用事务性存储和写入确认机制"}],
+  "related_terms": ["state_graph", "human_in_the_loop", "persistence", "thread"],
+  "tags": ["langgraph", "图工作流", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

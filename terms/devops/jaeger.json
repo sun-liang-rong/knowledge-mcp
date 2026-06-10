@@ -1,0 +1,21 @@
+{
+  "id": "devops_jaeger",
+  "term": "Jaeger",
+  "translation": "Jaeger（分布式追踪）",
+  "layer": "框架层",
+  "category": "devops",
+  "sub_category": "DevOps",
+  "difficulty": "advanced",
+  "definition": "Jaeger是由Uber开源、CNCF毕业的分布式追踪系统，用于监控和排查微服务架构中的请求链路、延迟问题和依赖关系。",
+  "actual_meaning": "Jaeger实现了OpenTracing/OpenTelemetry标准，通过在服务间传递Trace上下文来构建完整的请求链路图。它由Client SDK、Agent、Collector、Query Service和UI组成。Jaeger帮助开发者理解请求在分布式系统中的完整路径，定位延迟瓶颈，分析服务间依赖关系。支持自适应采样，在高流量场景下平衡追踪覆盖度和系统开销。",
+  "when_used": "1. 微服务架构下需要追踪请求的完整调用链路\n2. 排查跨服务的延迟问题和性能瓶颈\n3. 分析服务间依赖关系和调用拓扑\n4. 需要OpenTracing标准兼容的分布式追踪方案",
+  "example": "```yaml\n# Jaeger Kubernetes部署示例\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: jaeger\nspec:\n  selector:\n    matchLabels:\n      app: jaeger\n  template:\n    metadata:\n      labels:\n        app: jaeger\n    spec:\n      containers:\n        - name: jaeger\n          image: jaegertracing/all-in-one:1.53\n          ports:\n            - containerPort: 16686  # UI\n            - containerPort: 6831   # UDP Agent\n            - containerPort: 14268  # HTTP Collector\n            - containerPort: 4317   # OTLP gRPC\n          env:\n            - name: COLLECTOR_OTLP_ENABLED\n              value: \"true\"\n\n# 应用集成（Go示例）\n# import \"github.com/uber/jaeger-client-go\"\n# tracer, closer := jaeger.NewTracer(\"my-service\", ...)\n```",
+  "common_misunderstanding": "1. 认为Jaeger只适用于Uber规模——中小团队也可以用Jaeger排查微服务问题，有All-in-One部署模式\n2. 认为Jaeger与OpenTelemetry不兼容——Jaeger已全面支持OTLP协议，推荐使用OpenTelemetry SDK",
+  "error_cases": [{"error": "追踪数据未出现在Jaeger UI", "description": "SDK配置错误或Agent连接问题导致Span未上报", "solution": "检查应用中Jaeger Agent地址配置，确认UDP端口6831可达，查看Agent日志"}, {"error": "存储后端查询缓慢", "description": "Span数据量过大，Elasticsearch/Cassandra存储查询效率下降", "solution": "配置自适应采样降低数据量，设置合理的TTL自动清理历史数据，优化存储后端索引"}],
+  "related_terms": ["opentelemetry", "zipkin", "tempo", "distributed_tracing", "prometheus"],
+  "tags": ["devops", "DevOps", "tracing", "microservices", "CNCF", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

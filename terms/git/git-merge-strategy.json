@@ -1,0 +1,19 @@
+{
+  "id": "git_merge_strategy",
+  "term": "Git Merge Strategy",
+  "translation": "Git 合并策略",
+  "layer": "概念层",
+  "category": "git",
+  "difficulty": "advanced",
+  "definition": "Git 合并代码时使用的不同算法策略，包括 recursive、ort、ours、octopus 等，决定冲突解决和合并结果。",
+  "actual_meaning": "不同合并策略适用于不同场景。ort（默认）用于两分支合并，ours 丢弃对方更改，subtree 合并子项目。理解策略有助于处理复杂合并场景。",
+  "when_used": "复杂分支合并、冲突解决、子项目合并、批量合并多个分支。",
+  "example": "# 默认策略\ngit merge feature-branch\n# 使用 ours 策略（保留当前分支）\ngit merge -s ours legacy-branch\n# 使用 ort 策略\ngit merge -s ort -X theirs feature-branch",
+  "best_practices": ["了解默认策略的适用场景", "合并冲突时使用 -X theirs/ours 选项", "大项目考虑使用 ort 策略", "批量合并使用 octopus 策略"],
+  "common_mistakes": ["不了解策略差异导致意外结果", "误用 ours 策略丢弃重要更改", "忽略合并选项的细微差别"],
+  "error_cases": [{"error": "CONFLICT (add/add)", "solution": "使用 git merge -X theirs 或手动解决冲突"}, {"error": "merge: not something we can merge", "solution": "确认要合并的分支或引用存在"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["merge", "rebase"], "next_skills": ["git-rerere"], "related_skills": ["git-rerere", "git-flow"], "scenarios": ["复杂合并", "冲突解决", "分支管理"]},
+  "related_terms": ["git-rerere", "git-flow", "merge", "rebase"],
+  "tags": ["git", "merge", "strategy", "conflict"],
+  "source": "https://git-scm.com/docs/git-merge"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_replication-lag",
+  "term": "Replication Lag",
+  "translation": "复制延迟",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "主库写入数据到从库完成复制之间的时间差，是主从复制架构中不可避免的现象。",
+  "actual_meaning": "异步复制模式下必然存在。可能导致从库读到旧数据。受网络延迟、从库负载、大事务等因素影响。MySQL通过Seconds_Behind_Master监控。",
+  "when_used": "主从复制架构中监控从库状态；读写分离系统设计时需要考虑；保证数据一致性时。",
+  "example": "-- MySQL查看复制延迟\nSHOW SLAVE STATUS; -- Seconds_Behind_Master\n\n-- PostgreSQL查看延迟\nSELECT now() - pg_last_xact_replay_timestamp() AS replication_lag;\n\n-- 应用层处理延迟的策略\n-- 1. 关键读走主库\n-- 2. 写后读绑定主库\n-- 3. 使用半同步复制",
+  "best_practices": ["监控复制延迟并设置告警阈值", "关键业务读写都走主库", "使用半同步复制减少延迟风险", "优化从库硬件和配置减少延迟"],
+  "common_mistakes": ["读写分离后用户刚写入就读从库拿到旧数据", "不监控复制延迟导致数据不一致", "从库负载过高加剧延迟", "忽略大事务对复制延迟的影响"],
+  "error_cases": [{"error": "用户提交数据后立即查询看不到最新数据", "solution": "实现写后读一致性：写操作后短时间内将读路由到主库，或使用半同步复制确保从库已接收数据"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_replication", "database_wal"], "next_skills": ["database_read-replica", "database_connection-pooling-db"], "related_skills": ["database_replication", "database_read-replica"], "scenarios": ["读写分离架构设计", "高可用方案评估", "数据一致性保障"]},
+  "related_terms": ["replication", "read-replica", "read-write-splitting"],
+  "tags": ["replication", "lag", "consistency", "high-availability"],
+  "source": "数据库复制架构"
+}

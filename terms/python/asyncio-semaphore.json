@@ -1,0 +1,28 @@
+{
+  "id": "python_asyncio_semaphore",
+  "term": "asyncio.Semaphore",
+  "translation": "异步信号量",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "asyncio.Semaphore限制同时运行的协程数量，用于控制并发度和资源访问。",
+  "actual_meaning": "异步版本的并发限制器，防止同时发起过多请求导致服务器限流或资源耗尽。",
+  "when_used": "限制并发请求数、数据库连接池、爬虫限速。",
+  "example": "import asyncio\nsem = asyncio.Semaphore(5)\n\nasync def fetch(url):\n    async with sem:\n        await asyncio.sleep(1)\n        return f'{url} done'\n\nasync def main():\n    tasks = [fetch(f'http://api/{i}') for i in range(100)]\n    results = await asyncio.gather(*tasks)",
+  "best_practices": [
+    "使用async with语句管理信号量",
+    "根据目标服务承载能力设置并发数",
+    "配合gather使用实现批量限速"
+  ],
+  "common_mistakes": [
+    "信号量值设置过大导致目标服务过载",
+    "在信号量外await导致失去限流效果"
+  ],
+  "error_cases": [
+    {"error": "并发数超出预期", "solution": "确认semaphore在正确的作用域内使用"}
+  ],
+  "skill_tree": {"level": "senior", "prerequisites": ["asyncio-gather", "asyncio-task"], "next_skills": ["async-patterns", "rate-limiting"], "related_skills": ["threading-lock", "connection-pool"], "scenarios": ["API限速", "资源控制"]},
+  "related_terms": ["asyncio-gather", "threading-lock", "rate-limiting"],
+  "tags": ["异步编程", "并发控制", "限流"],
+  "source": "Python标准库asyncio模块"
+}

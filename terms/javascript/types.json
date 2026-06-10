@@ -1,0 +1,25 @@
+{
+  "id": "js_types",
+  "term": "JavaScript Types",
+  "translation": "JavaScript类型",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "JavaScript的数据类型系统。",
+  "实际含义": "JavaScript有7种原始类型（undefined、null、boolean、number、string、symbol、bigint）和1种引用类型（object）。理解类型系统对于避免bug和编写健壮代码至关重要。",
+  "when_used": "1. 类型检查\n2. 数据验证\n3. 条件判断\n4. 类型转换\n5. 调试问题",
+  "example": "```javascript\n// 1. 原始类型\ntypeof undefined; // 'undefined'\ntypeof null; // 'object' (bug)\ntypeof true; // 'boolean'\ntypeof 42; // 'number'\ntypeof 'hello'; // 'string'\ntypeof Symbol(); // 'symbol'\ntypeof 42n; // 'bigint'\n\n// 2. 引用类型\ntypeof {}; // 'object'\ntypeof []; // 'object'\ntypeof function(){}; // 'function'\n\n// 3. 类型检查\nArray.isArray([]); // true\ninstanceof Date;\nObject.prototype.toString.call(value);\n\n// 4. 类型转换\nNumber('42'); // 42\nString(42); // '42'\nBoolean(1); // true\n\n// 5. 隐式转换\n1 + '2'; // '12'\n1 - '2'; // -1\n!!0; // false\n\n// 6. 相等比较\n1 == '1'; // true (类型转换)\n1 === '1'; // false (严格比较)\n\n// 7. typeof局限\ntypeof null; // 'object'\ntypeof []; // 'object'\n\n// 8. 更好的类型检查\nfunction getType(value) {\n  return Object.prototype.toString.call(value)\n    .slice(8, -1)\n    .toLowerCase();\n}\n```",
+  "best_practices": ["使用===比较", "使用typeof检查", "理解隐式转换"],
+  "common_mistakes": ["==导致bug", "typeof null", "隐式转换陷阱"],
+  "error_cases": [{"error": "类型转换bug", "solution": "使用===和显式转换"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": [],
+    "next_skills": ["type_coercion", "truthy_falsy"],
+    "related_skills": ["operators", "comparison", "conversion"],
+    "scenarios": ["类型检查", "数据验证", "条件判断"]
+  },
+  "related_terms": ["typeof", "instanceof", "type_coercion", "primitive"],
+  "tags": ["JavaScript", "类型", "基础"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

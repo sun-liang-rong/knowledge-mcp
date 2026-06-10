@@ -1,0 +1,21 @@
+{
+  "id": "frontend_css_transform",
+  "term": "CSS Transform",
+  "translation": "CSS变换",
+  "layer": "术语层",
+  "category": "frontend",
+  "sub_category": "CSS",
+  "difficulty": "intermediate",
+  "definition": "CSS Transform是对元素进行2D或3D几何变换的属性，支持平移（translate）、旋转（rotate）、缩放（scale）和倾斜（skew）等操作，不影响文档流。",
+  "actual_meaning": "Transform只改变元素的视觉呈现，不改变其在文档流中的实际位置和大小。它是性能最好的动画属性之一，因为变换操作由GPU处理，不会触发重排（reflow）。translate替代top/left做位移、scale替代width/height做缩放是重要的性能优化手段。",
+  "when_used": "1. 实现元素位移、旋转、缩放等视觉效果\n2. 创建翻转卡片、轮播图等交互动画\n3. 用translate替代top/left进行高性能动画",
+  "example": "```css\n/* 2D变换 */\n.card {\n  transform: translateX(100px) rotate(10deg) scale(1.1);\n}\n\n/* hover悬浮效果 */\n.button:hover {\n  transform: translateY(-3px);\n  box-shadow: 0 4px 12px rgba(0,0,0,0.15);\n}\n\n/* 3D翻转卡片 */\n.flip-card {\n  perspective: 1000px;\n}\n.flip-card-inner {\n  transition: transform 0.6s;\n  transform-style: preserve-3d;\n}\n.flip-card:hover .flip-card-inner {\n  transform: rotateY(180deg);\n}\n\n/* 变换原点 */\n.rotate-element {\n  transform-origin: center center;\n  transform: rotate(45deg);\n}\n```",
+  "common_misunderstanding": "1. transform会影响元素的布局位置——transform只是视觉变换，元素的盒模型和文档流位置不变\n2. transform的顺序无关——多个变换函数的执行顺序从右到左，顺序不同结果不同",
+  "error_cases": [{"error": "变换后元素模糊", "description": "transform后元素边缘出现模糊", "solution": "对变换后的元素设置transform: translateZ(0)触发GPU合成层，或调整子像素偏移"}, {"error": "z-index失效", "description": "设置了z-index但元素堆叠顺序不对", "solution": "transform会创建新的层叠上下文，检查层叠上下文嵌套关系"}],
+  "related_terms": ["css-transitions", "css-animations", "will-change", "backface-visibility"],
+  "tags": ["frontend", "css", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

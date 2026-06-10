@@ -1,0 +1,19 @@
+{
+  "id": "frontend_tree_shaking",
+  "term": "Tree Shaking",
+  "translation": "树摇优化",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "通过静态分析移除未使用的JavaScript代码，减小打包体积。",
+  "actual_meaning": "Tree Shaking利用ES Module的静态结构，在打包时分析模块导出的使用情况，自动删除未被引用的代码。是现代前端构建工具的核心优化能力。",
+  "when_used": "1. 生产环境构建优化\n2. 第三方库按需引入\n3. 减少bundle体积",
+  "example": "```javascript\n// math.js - 两个导出\nexport function add(a, b) { return a + b; }\nexport function multiply(a, b) { return a * b; }\n\n// main.js - 只使用add\nimport { add } from './math';\nconsole.log(add(1, 2));\n// multiply会被tree shaking移除\n```",
+  "best_practices": ["使用ES Module语法", "在package.json中设置sideEffects: false"],
+  "common_mistakes": ["CommonJS模块无法被tree shaking", "副作用代码被误删"],
+  "error_cases": [{"error": "Tree shaking不生效", "solution": "确保使用ES Module且构建工具开启了production模式"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["es_modules"], "next_skills": ["code_splitting"], "related_skills": ["webpack", "vite"], "scenarios": ["构建优化", "库开发"]},
+  "related_terms": ["webpack", "vite", "code_splitting", "dead_code_elimination"],
+  "tags": ["performance", "build", "optimization"],
+  "source": "开发者知识图谱"
+}

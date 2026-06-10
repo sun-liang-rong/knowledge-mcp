@@ -1,0 +1,19 @@
+{
+  "id": "typescript_module-augmentation",
+  "term": "Module Augmentation",
+  "translation": "模块增强",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "使用 declare module 语法向已有模块的类型定义中添加新成员。",
+  "actual_meaning": "不修改原始源码的情况下扩展第三方库或内置类型的类型定义，是 TypeScript 生态中常见的类型补丁机制。",
+  "when_used": "给第三方库添加缺失类型、扩展 Express Request 对象、给全局类型添加属性。",
+  "example": "// augment-express.d.ts\nimport 'express';\ndeclare module 'express' {\n  interface Request {\n    userId?: string;\n  }\n}\n\n// 现在可以安全访问 req.userId",
+  "best_practices": ["将模块增强放在单独的 .d.ts 文件中", "确保增强文件被 tsconfig include", "在增强中不要重新声明已有成员"],
+  "common_mistakes": ["增强文件未被 tsconfig 包含导致不生效", "在同一文件中导入和增强同一模块导致循环引用", "增强的类型与原始类型冲突"],
+  "error_cases": [{"error": "TS2665: Invalid module name in augmentation", "solution": "确保增强的模块名与实际模块路径完全匹配"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["declaration", "module", "interface"], "next_skills": ["declaration-merging", "global-types"], "related_skills": ["declaration-merging", "ambient-declarations"], "scenarios": ["扩展 Express/Koa 中间件类型", "给 Vue/React 注入全局属性", "补全第三方库类型"]},
+  "related_terms": ["declaration-merging", "ambient-declarations", "interface", "declare"],
+  "tags": ["type-system", "module", "augmentation"],
+  "source": "TypeScript Handbook"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "devops_pulumi-state",
+  "term": "Pulumi State",
+  "translation": "Pulumi 状态",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "Pulumi State 是记录已部署基础设施资源及其当前配置的快照，用于计算代码变更与实际状态之间的差异。",
+  "actual_meaning": "State 是 Pulumi 能够知道哪些资源已创建、需要更新或删除的核心数据，丢失 State 会导致资源失控。",
+  "when_used": "理解 Pulumi 如何跟踪资源变更，以及处理 State 相关问题时需要了解。",
+  "example": "# 查看当前 stack 的状态\npulumi stack export --file state.json\n\n# 导入外部资源到状态\npulumi import aws:ec2/instance:Instance my-instance i-1234567890abcdef0\n\n# 删除状态中的资源（不删除实际资源）\nstate delete urn:pulumi:dev::my-stack::aws:s3/bucket:Bucket::my-bucket",
+  "best_practices": ["使用 Pulumi Cloud 存储状态而非本地文件", "定期备份状态", "使用 pulumi import 纳管已有资源", "不要手动修改状态文件"],
+  "common_mistakes": ["本地状态文件丢失导致无法管理资源", "手动编辑状态文件导致数据损坏", "未使用 Pulumi Cloud 导致团队状态不同步"],
+  "error_cases": [{"error": "failed to load saved plugin", "solution": "确保 Pulumi 插件版本与状态中记录的版本匹配"}, {"error": "resource not found in state", "solution": "使用 pulumi import 将资源重新导入状态"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["pulumi-stack"], "next_skills": ["pulumi-component"], "related_skills": ["terraform-state"], "scenarios": ["状态管理", "资源导入", "灾难恢复"]},
+  "related_terms": ["pulumi-stack", "pulumi-provider"],
+  "tags": ["pulumi", "state-management", "infrastructure-as-code"],
+  "source": "Pulumi Documentation"
+}

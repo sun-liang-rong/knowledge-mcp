@@ -1,0 +1,19 @@
+{
+  "id": "database_wal",
+  "term": "Write-Ahead Logging (WAL)",
+  "translation": "预写日志",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "一种确保数据持久性的机制，要求在修改数据页之前，必须先将变更记录写入持久化的日志文件中。",
+  "actual_meaning": "WAL是数据库ACID中持久性(Durability)的核心实现。所有数据修改先写入WAL日志，再异步刷入数据文件。崩溃恢复时通过重放WAL日志恢复数据。",
+  "when_used": "数据库崩溃恢复；事务提交保证；主从复制的日志传输；数据库性能优化中的刷盘策略配置。",
+  "example": "-- PostgreSQL WAL相关配置\nSHOW wal_level;          -- wal级别：minimal/replica/logical\nSHOW synchronous_commit; -- 是否同步提交\nSHOW wal_buffers;        -- WAL缓冲区大小\n\n-- MySQL的redo log就是WAL的实现\nSHOW VARIABLES LIKE 'innodb_log%';",
+  "best_practices": ["将WAL日志放在高速磁盘上", "合理配置WAL缓冲区大小", "根据业务需求选择同步/异步提交", "定期归档和清理旧的WAL日志"],
+  "common_mistakes": ["将WAL日志和数据文件放在同一磁盘", "设置过大的WAL缓冲区导致崩溃时丢失更多数据", "不了解WAL对写入性能的影响", "未正确配置WAL归档导致无法做时间点恢复"],
+  "error_cases": [{"error": "数据库崩溃后数据丢失", "solution": "检查WAL同步提交配置，确保synchronous_commit=on，WAL日志先于数据页刷入磁盘"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_acid", "database_transaction"], "next_skills": ["database_replication", "database_replication-lag"], "related_skills": ["database_mvcc", "database_vacuum"], "scenarios": ["数据库崩溃恢复", "主从复制架构", "数据持久性保障"]},
+  "related_terms": ["acid", "transaction", "replication", "mvcc"],
+  "tags": ["wal", "logging", "durability", "recovery"],
+  "source": "数据库系统实现"
+}

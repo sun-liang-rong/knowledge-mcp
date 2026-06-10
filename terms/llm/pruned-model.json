@@ -1,0 +1,19 @@
+{
+  "id": "llm_pruned-model",
+  "term": "Pruned Model",
+  "translation": "剪枝模型",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "通过移除模型中不重要的参数、注意力头或层来减小模型大小和加速推理的技术。",
+  "actual_meaning": "模型剪枝分为非结构化剪枝（移除单个权重）和结构化剪枝（移除整个注意力头、FFN神经元或层）。LLM剪枝的最新进展包括LLM-Pruner、SliceGPT等，可以在几乎不损失性能的情况下减少20-50%的参数。剪枝通常与量化和蒸馏结合使用。",
+  "when_used": "1. 减小模型大小\n2. 加速推理\n3. 降低部署成本\n4. 移动端和边缘设备部署\n5. 模型压缩流水线",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport torch.nn.utils.prune as prune\n\n# 非结构化剪枝（权重级别）\ndef unstructured_pruning(model, amount=0.3):\n    \"\"\"移除30%最小的权重\"\"\"\n    for name, module in model.named_modules():\n        if isinstance(module, nn.Linear):\n            prune.l1_unstructured(module, name=\"weight\", amount=amount)\n            prune.remove(module, \"weight\")  # 永久化剪枝\n    return model\n\n# 结构化剪枝（注意力头级别）\ndef prune_attention_heads(model, head_importance, heads_to_prune):\n    \"\"\"移除不重要的注意力头\"\"\"\n    for layer_idx, heads in heads_to_prune.items():\n        # 获取注意力层\n        attn = model.transformer.layers[layer_idx].attention\n        \n        # 保留重要的头\n        keep_heads = [i for i in range(attn.n_heads) if i not in heads]\n        \n        # 重新构建权重\n        new_q = nn.Linear(attn.d_model, len(keep_heads) * attn.d_head)\n        new_k = nn.Linear(attn.d_model, len(keep_heads) * attn.d_head)\n        new_v = nn.Linear(attn.d_model, len(keep_heads) * attn.d_head)\n        new_out = nn.Linear(len(keep_heads) * attn.d_head, attn.d_model)\n        \n        # 复制保留头的权重\n        for i, head_idx in enumerate(keep_heads):\n            start = head_idx * attn.d_head\n            end = start + attn.d_head\n            new_q.weight.data[i*attn.d_head:(i+1)*attn.d_head] = attn.q.weight.data[start:end]\n            # ... 类似地复制k, v, out\n    \n    return model\n\n# LLM层剪枝\ndef prune_layers(model, layers_to_remove):\n    \"\"\"移除整个Transformer层\"\"\"\n    # 基于层重要性分析\n    # 通常中间层比首尾层更不重要\n    new_layers = nn.ModuleList([\n        layer for i, layer in enumerate(model.transformer.layers)\n        if i not in layers_to_remove\n    ])\n    model.transformer.layers = new_layers\n    return model\n\n# 使用SparseGPT进行高效剪枝\n# pip install sparsegpt\n# 一键剪枝命令行工具\n```",
+  "best_practices": ["使用重要性指标指导剪枝", "剪枝后进行少量微调恢复性能", "结合量化和蒸馏使用", "渐进式剪枝避免性能骤降"],
+  "common_mistakes": ["剪枝比例过大导致性能崩溃", "不做微调直接使用剪枝模型", "忽略结构化剪枝的实现复杂度", "不评估剪枝对不同任务的影响"],
+  "error_cases": [{"error": "性能大幅下降", "solution": "降低剪枝比例，增加微调步骤"}, {"error": "加速不明显", "solution": "使用结构化剪枝而非非结构化"}, {"error": "层剪枝后输出异常", "solution": "使用层重要性分析选择要移除的层"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["llm", "model-distillation", "quantization"], "next_skills": ["quantized-model", "efficient-inference"], "related_skills": ["model-distillation", "quantization", "gguf-format"], "scenarios": ["模型压缩", "部署优化", "边缘计算"]},
+  "related_terms": ["quantized-model", "model-distillation", "gguf-format", "pruning"],
+  "tags": ["LLM", "模型压缩", "剪枝", "推理优化"],
+  "source": "LLM-Pruner(Ma et al. 2023), SliceGPT(Ashkboos et al. 2024)"
+}

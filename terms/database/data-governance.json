@@ -1,0 +1,19 @@
+{
+  "id": "database_data-governance",
+  "term": "Data Governance",
+  "translation": "数据治理",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "对数据资产进行管理和控制的框架，涵盖数据质量、安全、合规、生命周期管理等方面",
+  "actual_meaning": "确保数据可信、可用、安全的组织级能力，包括数据标准、数据质量、数据安全和主数据管理",
+  "when_used": "数据质量管理、合规要求、数据安全管控、企业数据管理",
+  "example": "// 数据治理框架\nconst governance = {\n  dataQuality: {\n    rules: ['非空校验', '格式校验', '一致性校验'],\n    metrics: ['完整性', '准确性', '及时性']\n  },\n  dataSecurity: {\n    classification: ['公开', '内部', '机密', '绝密'],\n    access: 'RBAC',\n    masking: ['全脱敏', '部分脱敏']\n  },\n  lifecycle: {\n    retention: '7年',\n    archival: '2年后归档',\n    deletion: '合规删除'\n  }\n};",
+  "best_practices": ["建立数据治理组织", "制定数据标准", "自动化数据质量检查"],
+  "common_mistakes": ["只关注技术不关注流程", "数据治理过于严格影响业务效率"],
+  "error_cases": [{"error": "数据质量问题导致报表错误", "solution": "建立数据质量监控和告警机制"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["数据管理", "元数据"], "next_skills": ["data-catalog"], "related_skills": ["data-lineage", "data-dictionary"], "scenarios": ["企业管理", "合规"]},
+  "related_terms": ["data-catalog", "data-lineage", "data-dictionary"],
+  "tags": ["治理", "管理", "合规"],
+  "source": "数据管理"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "kubernetes_storage_class",
+  "term": "Storage Class",
+  "translation": "存储类",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "sub_category": "存储",
+  "difficulty": "advanced",
+  "definition": "Storage Class定义了存储的类别和供给方式，允许管理员根据性能、成本等维度划分不同级别的存储，并支持PV的动态创建。",
+  "actual_meaning": "Storage Class是Kubernetes动态存储供给的核心组件。它定义了存储的provisioner（供给者）、参数（如磁盘类型、IOPS）和回收策略。当PVC指定StorageClass名称时，Kubernetes会自动调用对应的provisioner创建PV。不同的StorageClass可以代表不同的存储级别，如SSD高性能存储、HDD大容量存储、网络存储等。可以设置一个StorageClass为默认类（annotation: storageclass.kubernetes.io/is-default-class: true）。",
+  "when_used": "1. 提供不同性能级别的存储选项（SSD vs HDD）\n2. 自动化PV的创建，无需管理员手动供给\n3. 云环境中对接云存储服务（AWS EBS、Azure Disk、GCP PD）\n4. 按部门或项目划分不同的存储配额和策略",
+  "example": "```yaml\n# StorageClass - 高性能SSD存储\napiVersion: storage.k8s.io/v1\nkind: StorageClass\nmetadata:\n  name: fast-ssd\n  annotations:\n    storageclass.kubernetes.io/is-default-class: \"false\"\nprovisioner: kubernetes.io/aws-ebs\nparameters:\n  type: gp3\n  iopsPerGB: \"50\"\n  fsType: ext4\nreclaimPolicy: Delete\nvolumeBindingMode: WaitForFirstConsumer\nallowVolumeExpansion: true\n---\n# StorageClass - 标准存储（设为默认）\napiVersion: storage.k8s.io/v1\nkind: StorageClass\nmetadata:\n  name: standard\n  annotations:\n    storageclass.kubernetes.io/is-default-class: \"true\"\nprovisioner: kubernetes.io/aws-ebs\nparameters:\n  type: gp3\nreclaimPolicy: Retain\nvolumeBindingMode: WaitForFirstConsumer\n---\n# PVC使用StorageClass（动态供给）\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: fast-claim\nspec:\n  accessModes:\n    - ReadWriteOnce\n  storageClassName: fast-ssd\n  resources:\n    requests:\n      storage: 100Gi\n```\n\n```bash\n# 查看StorageClass\nkubectl get storageclass\nkubectl describe storageclass fast-ssd\n\n# 查看集群默认StorageClass\nkubectl get sc -o json | jq '.items[] | select(.metadata.annotations[\"storageclass.kubernetes.io/is-default-class\"]==\"true\") | .metadata.name'\n```",
+  "common_misunderstanding": "1. 不设置默认StorageClass，导致未指定storageClassName的PVC无法动态供给\n2. 混淆reclaimPolicy和volumeBindingMode的含义\n3. 误删StorageClass导致已有PVC无法动态供给新的PV",
+  "error_cases": [
+    {
+      "error": "PVC Pending: storageclass not found",
+      "description": "PVC引用的StorageClass不存在",
+      "solution": "检查storageClassName拼写是否正确，确认StorageClass已创建"
+    },
+    {
+      "error": "动态供给失败",
+      "description": "provisioner无法创建PV",
+      "solution": "检查provisioner Pod是否正常运行，确认云服务商权限配置正确，查看provisioner日志"
+    }
+  ],
+  "related_terms": ["kubernetes_persistent_volume", "kubernetes_statefulset"],
+  "tags": ["kubernetes", "存储", "存储类", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

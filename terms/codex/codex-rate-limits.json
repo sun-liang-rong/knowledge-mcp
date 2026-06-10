@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-rate-limits",
+  "term": "Codex Rate Limits",
+  "translation": "Codex 速率限制",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "OpenAI 对 Codex API 请求频率和并发数的限制，以确保服务稳定性和公平使用。",
+  "actual_meaning": "速率限制包括每分钟请求数(RPM)和每分钟 token 数(TPM)两个维度。超出限制会收到 429 错误，需要实现重试和限流策略。",
+  "when_used": "构建高并发应用、批量处理任务、或遇到速率限制错误时。",
+  "example": "```python\nimport time\nfrom openai import OpenAI\nfrom openai.error import RateLimitError\n\nclient = OpenAI()\n\ndef call_with_retry(func, *args, max_retries=3, **kwargs):\n    \"\"\"带重试的 API 调用\"\"\"\n    for attempt in range(max_retries):\n        try:\n            return func(*args, **kwargs)\n        except RateLimitError:\n            if attempt < max_retries - 1:\n                wait_time = 2 ** attempt  # 指数退避\n                print(f\"Rate limited, waiting {wait_time}s...\")\n                time.sleep(wait_time)\n            else:\n                raise\n\n# 使用示例\nresult = call_with_retry(\n    client.chat.completions.create,\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"Hello\"}]\n)\n\n# 速率限制层级 (示例):\n# Free: 3 RPM, 40K TPM\n# Tier 1: 500 RPM, 400K TPM\n# Tier 2: 5000 RPM, 800K TPM\n```",
+  "best_practices": ["实现指数退避重试机制", "使用令牌桶算法控制请求速率", "监控速率限制使用情况"],
+  "common_mistakes": ["不处理速率限制错误", "重试间隔过短加剧限流", "不考虑并发请求的累积效应"],
+  "error_cases": [{"error": "429 Too Many Requests", "solution": "实现指数退避重试或降低请求频率"}, {"error": "Rate limit consistently hit", "solution": "申请提高限制或优化请求批量"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api", "codex-pricing"], "next_skills": ["codex-safety"], "related_skills": ["codex-pricing", "codex-safety"], "scenarios": ["高并发应用", "批量处理", "错误处理"]},
+  "related_terms": ["codex-pricing", "codex-safety"],
+  "tags": ["rate-limit", "throttling", "error-handling"],
+  "source": "https://platform.openai.com/docs/guides/rate-limits"
+}

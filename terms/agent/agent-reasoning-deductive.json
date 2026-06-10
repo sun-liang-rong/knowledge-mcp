@@ -1,0 +1,19 @@
+{
+  "id": "agent_reasoning_deductive",
+  "term": "Deductive Reasoning",
+  "translation": "演绎推理",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "从一般性前提推导出特定结论的推理方式，结论在前提为真时必然为真",
+  "actual_meaning": "在实际开发中，Agent基于已知规则和事实进行逻辑推导，确保结论的正确性和可证明性",
+  "when_used": "当需要基于规则进行确定性推理，如逻辑验证、规则引擎、合规检查时",
+  "example": "```python\ndef deductive_reasoning(premises, query):\n    knowledge_base = build_kb(premises)\n    # 前向链推理\n    new_facts = set()\n    while True:\n        for rule in knowledge_base.rules:\n            if rule.conditions.issubset(knowledge_base.facts | new_facts):\n                new_facts.add(rule.conclusion)\n        if no_new_facts:\n            break\n    return query in knowledge_base.facts | new_facts\n```",
+  "best_practices": ["确保前提的正确性", "维护一致的知识库", "记录推理链便于解释", "处理矛盾和不确定性"],
+  "common_mistakes": ["前提错误导致结论必然错误", "忽略前提之间的隐含假设", "循环推理导致无限循环"],
+  "error_cases": [{"error": "规则冲突导致矛盾结论", "solution": "实现冲突检测和优先级机制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-reasoning-chain"], "next_skills": ["agent-reasoning-analogical"], "related_skills": ["agent-reasoning-inductive", "agent-reasoning-abductive"], "scenarios": ["规则引擎", "合规检查", "形式化验证"]},
+  "related_terms": ["agent-reasoning", "agent-reasoning-chain"],
+  "tags": ["reasoning", "deductive", "logic"],
+  "source": "Formal Logic + AI"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "networking_port-forwarding",
+  "term": "Port Forwarding",
+  "translation": "端口转发",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "beginner",
+  "definition": "将外部网络请求的特定端口转发到内部网络的指定设备和端口",
+  "actual_meaning": "端口转发通过 NAT 路由器将外部访问映射到内网服务，是暴露内网服务到公网的基本方法",
+  "when_used": "远程访问内网服务器、Web 服务发布、SSH 远程管理",
+  "example": "# iptables 端口转发\niptables -t nat -A PREROUTING -p tcp --dport 80 -j DNAT --to-destination 192.168.1.100:8080\niptables -t nat -A POSTROUTING -j MASQUERADE\n# SSH 隧道端口转发\nssh -L 8080:internal-server:80 user@jump-server\n# Docker 端口映射\ndocker run -p 8080:80 nginx\n# 反向代理\nserver {\n  listen 80;\n  location / {\n    proxy_pass http://192.168.1.100:8080;\n  }\n}",
+  "best_practices": ["限制源 IP 范围", "使用非标准端口减少扫描", "配合防火墙规则使用"],
+  "common_mistakes": ["暴露不必要的端口", "未配置防火墙规则", "端口冲突导致服务不可用"],
+  "error_cases": [{"error": "端口转发不生效", "solution": "检查防火墙规则，确认目标服务正在监听，检查 NAT 配置"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["nat-type"], "next_skills": ["firewall-rules"], "related_skills": ["nat-type", "firewall-rules"], "scenarios": ["服务发布", "远程访问"]},
+  "related_terms": ["nat-type", "firewall-rules"],
+  "tags": ["port-forwarding", "nat", "networking"],
+  "source": "网络工程实践"
+}

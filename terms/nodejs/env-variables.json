@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_env-variables",
+  "term": "Environment Variables",
+  "translation": "环境变量",
+  "layer": "概念层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "通过 process.env 访问的操作系统级变量，用于配置应用在不同环境（开发/测试/生产）下的行为。",
+  "实际含义": "12-Factor App 的核心原则之一。通过环境变量注入配置，而非硬编码在代码中，实现配置与代码分离。",
+  "when_used": "数据库连接串、API 密钥、端口号、功能开关、环境标识等配置项。",
+  "example": "// .env 文件（用 dotenv 包加载）\n// DB_HOST=localhost\n// DB_PORT=5432\n// API_KEY=secret123\n\nrequire('dotenv').config();\n\nconst dbHost = process.env.DB_HOST || 'localhost';\nconst dbPort = parseInt(process.env.DB_PORT || '5432', 10);\nconst apiKey = process.env.API_KEY;\n\nif (!apiKey) {\n  throw new Error('API_KEY is required');\n}",
+  "best_practices": ["敏感信息只通过环境变量传递，不提交到代码仓库", ".env 文件加入 .gitignore", "使用 zod 等库验证环境变量类型和必填项"],
+  "common_mistakes": ["将 .env 文件提交到 Git 仓库", "不验证必填环境变量是否存在", "环境变量始终是字符串，忘记做类型转换"],
+  "error_cases": [{"error": "process.env.DB_PORT 是 string '5432' 而非 number 5432", "solution": "使用 parseInt 或 Number() 显式转换类型"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["process"], "next_skills": ["package-json"], "related_skills": ["process", "package-json"], "scenarios": ["多环境配置", "密钥管理", "Docker 容器配置"]},
+  "related_terms": ["process.env", "dotenv", ".env", "12-factor"],
+  "tags": ["configuration", "security", "deployment"],
+  "source": "Node.js Documentation"
+}

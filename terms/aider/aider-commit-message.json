@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-commit-message",
+  "term": "Aider Commit Message",
+  "translation": "Aider提交信息",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider自动生成的Git提交信息，基于代码变更内容智能生成符合Conventional Commits规范的描述。",
+  "actual_meaning": "Aider在每次代码修改后自动生成提交信息。它分析变更的文件和内容，生成描述性的提交信息。支持自定义提交信息格式和前缀。",
+  "when_used": "1. 自动化提交流程\n2. 保持提交信息质量\n3. 符合团队规范\n4. 减少手动编写提交信息\n5. 代码变更的自动记录",
+  "example": "```bash\n# 自动生成提交信息\naider --auto-commits\n\n# 自定义提交信息前缀\naider --commit-prefix 'feat: '\n\n# 在会话中手动提交\n/commit feat: add user authentication\n\n# 查看生成的提交信息\n/git log --oneline -5\n\n# 自定义提交信息格式\naider --commit-prefix 'fix: ' src/bug.py\n```\n\n```yaml\n# .aider.conf.yml\nauto-commits: true\ncommit-prefix: \"feat: \"\n\n# 不同类型使用不同前缀\n# feat: 新功能\n# fix: Bug修复\n# refactor: 重构\n# docs: 文档\n# test: 测试\n```\n\n```\n# Aider生成的典型提交信息\nfeat: add JWT token validation\n\n- Created src/auth/jwt.ts\n- Updated src/middleware/auth.ts\n- Added tests for token validation\n\n# 查看详细提交信息\ngit log -1 --format=full\n```",
+  "best_practices": ["使用Conventional Commits规范", "保持提交信息简洁明确", "自动提交时审查信息质量"],
+  "common_mistakes": ["自动生成的信息过于笼统", "不审查就提交", "前缀不符合团队规范"],
+  "error_cases": [{"error": "Commit message too generic", "solution": "手动指定更具体的提交信息"}, {"error": "Auto-commit not working", "solution": "确认--auto-commits已启用"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider-auto-commit"], "next_skills": [], "related_skills": ["aider-auto-commit"], "scenarios": ["自动化提交", "版本管理"]},
+  "related_terms": ["aider-auto-commit"],
+  "tags": ["aider", "commit", "message", "git"],
+  "source": "Aider文档 Commit Messages"
+}

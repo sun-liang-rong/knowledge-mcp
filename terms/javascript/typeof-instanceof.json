@@ -1,0 +1,19 @@
+{
+  "id": "javascript_typeof_instanceof",
+  "term": "typeof and instanceof",
+  "translation": "typeof 和 instanceof 运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "typeof 返回操作数的类型字符串，instanceof 检测对象是否是某个构造函数的实例（通过原型链检查）。",
+  "actual_meaning": "类型检查的两种主要方式。typeof 适合基本类型检查，instanceof 适合对象类型检查。两者都有局限性，需要根据场景选择。",
+  "when_used": "需要判断变量类型、区分基本类型和对象类型、检查对象是否为特定类的实例时使用。",
+  "example": "// typeof - 基本类型检查\ntypeof 42; // 'number'\ntypeof 'hello'; // 'string'\ntypeof true; // 'boolean'\ntypeof undefined; // 'undefined'\ntypeof null; // 'object'（历史遗留 bug）\ntypeof []; // 'object'\ntypeof {}; // 'object'\ntypeof function(){}; // 'function'\n\n// instanceof - 对象类型检查\n[] instanceof Array; // true\nnew Date() instanceof Date; // true\n/abc/ instanceof RegExp; // true\n\n// 局限性\ntypeof null; // 'object'（需要单独判断）\n[] instanceof Object; // true（Array 也是 Object）",
+  "best_practices": ["基本类型用 typeof（注意 null 的特殊处理）", "对象类型用 instanceof 或 Array.isArray()", "null 判断使用 === null", "跨 iframe 检查使用 Object.prototype.toString.call()"],
+  "common_mistakes": ["typeof null === 'object' 是已知 bug", "typeof [] === 'object' 无法区分数组", "instanceof 在跨 iframe 时失效"],
+  "error_cases": [{"error": "typeof null 返回 'object'", "solution": "使用 value === null 判断 null"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_types"], "next_skills": ["javascript_equality_comparison", "javascript_type_coercion"], "related_skills": ["javascript_truthy_falsy"], "scenarios": ["类型检查", "参数验证", "条件分支"]},
+  "related_terms": ["typeof", "instanceof", "type-coercion", "equality-comparison"],
+  "tags": ["type-check", "operator", "typeof", "instanceof"],
+  "source": "ECMAScript Specification"
+}

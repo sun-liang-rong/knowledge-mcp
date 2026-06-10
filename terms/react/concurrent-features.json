@@ -1,0 +1,20 @@
+{
+  "id": "react_concurrent-features",
+  "term": "Concurrent Features",
+  "translation": "并发特性",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "React 18引入的一组特性（useTransition、useDeferredValue、Suspense等），允许React同时准备多个版本的UI，实现非阻塞渲染。",
+  "实际_meaning": "在实际开发中用于保持用户输入的响应性、延迟渲染非关键内容、实现流式SSR等，是React 18的核心架构升级。",
+  "实际_meaning": "在实际开发中用于保持用户输入的响应性、延迟渲染非关键内容、实现流式SSR等，是React 18的核心架构升级。",
+  "when_used": "大量计算导致输入卡顿、需要优先响应用户交互、流式服务端渲染等场景。",
+  "example": "// 使用createRoot启用并发模式\nimport { createRoot } from 'react-dom/client'\nconst root = createRoot(document.getElementById('root'))\nroot.render(<App />)\n// 此时useTransition、useDeferredValue等并发特性可用",
+  "best_practices": ["使用createRoot而非render启用并发模式", "理解startTransition的优先级模型", "配合Suspense使用以获得最佳体验"],
+  "common_mistakes": ["使用旧版ReactDOM.render无法启用并发特性", "滥用startTransition导致所有更新都延迟", "未理解transition的中断和重启机制"],
+  "error_cases": [{"error": "useTransition的isPending一直为false", "solution": "确认使用createRoot渲染，检查是否在startTransition中同步调用了setState"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["react_hooks", "react_performance"], "next_skills": ["react_server-components", "react_streaming"], "related_skills": ["react_use-transition", "react_use-deferred-value"], "scenarios": ["输入响应性", "延迟渲染", "流式SSR"]},
+  "related_terms": ["useTransition", "useDeferredValue", "Suspense", "createRoot"],
+  "tags": ["并发", "React 18", "性能", "架构"],
+  "source": "React官方文档"
+}

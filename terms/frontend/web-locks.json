@@ -1,0 +1,19 @@
+{
+  "id": "frontend_web_locks",
+  "term": "Web Locks API",
+  "translation": "Web 锁 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "Web Locks API 提供了在多个标签页或 Worker 之间协调共享资源访问的互斥锁机制。",
+  "actual_meaning": "navigator.locks.request() 获取命名锁，确保同一时间只有一个上下文能访问共享资源。常用于防止并发写入 IndexedDB 或 localStorage。",
+  "when_used": "多标签页数据同步、防止并发写入、资源竞争处理时。",
+  "example": "// 获取锁并执行操作\nnavigator.locks.request('my-resource', async (lock) => {\n  // 在持有锁期间执行操作\n  const data = await readFromDB();\n  data.count++;\n  await writeToDB(data);\n  return data;\n});\n\n// 检查锁状态\nnavigator.locks.query().then((state) => {\n  console.log('已持有的锁:', state.held);\n  console.log('等待中的锁:', state.pending);\n});",
+  "best_practices": ["使用描述性的锁名称", "在锁回调中使用 async/await", "设置锁模式（exclusive/shared）"],
+  "common_mistakes": ["锁内执行耗时操作导致阻塞", "不处理锁请求被中止的情况", "忘记锁会自动释放"],
+  "error_cases": [{"error": "锁请求超时", "solution": "检查是否有死锁，或使用 AbortSignal 设置超时取消"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["service-worker"], "next_skills": ["idle-detection"], "related_skills": ["broadcast-channel"], "scenarios": ["多标签同步", "并发控制", "资源协调"]},
+  "related_terms": ["broadcast-channel", "indexeddb"],
+  "tags": ["api", "locks", "concurrency"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API"
+}

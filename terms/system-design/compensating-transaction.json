@@ -1,0 +1,19 @@
+{
+  "id": "system-design_compensating-transaction",
+  "term": "Compensating Transaction",
+  "translation": "补偿事务",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "用于撤销之前已提交事务效果的操作，实现分布式事务的回滚语义",
+  "actual_meaning": "Saga模式的核心组成部分，不是数据库回滚，而是业务层面的逆向操作",
+  "when_used": "分布式事务回滚、订单取消、退款",
+  "example": "// 补偿事务示例\nasync function compensateOrder(orderId) {\n  const order = await getOrder(orderId);\n  // 反向操作\n  if (order.inventoryReserved) await releaseInventory(orderId);\n  if (order.paymentCharged) await refundPayment(orderId);\n  await updateOrderStatus(orderId, 'CANCELLED');\n}",
+  "best_practices": ["补偿操作必须幂等", "补偿顺序与原操作相反", "记录补偿状态避免重复执行"],
+  "common_mistakes": ["补偿操作失败不处理", "补偿逻辑遗漏某些步骤"],
+  "error_cases": [{"error": "补偿操作执行但原操作未被完全撤销", "solution": "使用状态机记录每个步骤的补偿状态"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["分布式事务", "Saga模式"], "next_skills": ["saga-sd", "outbox-pattern"], "related_skills": ["saga-sd"], "scenarios": ["退款", "取消操作"]},
+  "related_terms": ["saga-sd", "process-manager", "idempotency-sd"],
+  "tags": ["事务", "补偿", "回滚"],
+  "source": "系统设计"
+}

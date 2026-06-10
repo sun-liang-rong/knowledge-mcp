@@ -1,0 +1,19 @@
+{
+  "id": "devops_s2i",
+  "term": "Source-to-Image (S2I)",
+  "translation": "源码到镜像",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "Red Hat开发的从源代码直接构建可运行容器镜像的工具，无需编写Dockerfile，使用Builder Image作为构建模板。",
+  "actual_meaning": "S2I是OpenShift生态中的核心构建工具。通过Builder Image（包含语言运行时和构建逻辑）和源代码组合生成镜像。流程分为：inject（注入源码到Builder容器）、assemble（执行构建）、run（定义启动命令）。深度集成OpenShift BuildConfig，支持Webhook触发。",
+  "when_used": "1. OpenShift平台的应用构建\n2. 快速将源代码容器化\n3. 团队不熟悉Dockerfile\n4. 需要统一的构建标准",
+  "example": "```bash\n# 使用s2i CLI构建\ns2i build . nodejs:18 myapp\n\n# 运行构建的镜像\ndocker run -p 8080:8080 myapp\n\n# OpenShift BuildConfig中使用\n# oc new-build nodejs:18~https://github.com/myorg/myapp\n\n# 自定义Builder Image\n# 需要包含：\n# /usr/libexec/s2i/assemble - 构建脚本\n# /usr/libexec/s2i/run - 运行脚本\n# /usr/libexec/s2i/usage - 使用说明\n```",
+  "best_practices": ["使用官方Builder Image确保安全", "通过环境变量自定义构建行为", "将Builder Image版本锁定避免构建不可重现"],
+  "common_mistakes": ["Builder Image不包含所需语言版本", "源代码目录结构不符合Builder期望", "未正确配置.assembledir导致构建失败"],
+  "error_cases": [{"error": "No valid builder image", "solution": "检查Builder Image名称和Registry认证"}, {"error": "Assemble script failed", "solution": "检查源代码结构和依赖配置是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker"], "next_skills": ["buildpacks"], "related_skills": ["kaniko"], "scenarios": ["OpenShift应用构建", "快速容器化"]},
+  "related_terms": ["devops_buildpacks"],
+  "tags": ["devops", "容器", "Red Hat", "OpenShift", "S2I"],
+  "source": "开发者知识图谱"
+}

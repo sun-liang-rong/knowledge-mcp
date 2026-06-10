@@ -1,0 +1,19 @@
+{
+  "id": "python_django_cache",
+  "term": "Django Cache Framework",
+  "translation": "Django 缓存框架",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Django 内置的缓存框架，支持多种后端（Redis、Memcached、数据库、文件、内存），提供视图缓存、模板缓存、低级缓存 API 等。",
+  "actual_meaning": "通过 django.core.cache 统一缓存接口，支持 per-view、per-template、per-key 三种粒度的缓存策略。",
+  "when_used": "频繁查询的数据缓存、API 响应缓存、模板片段缓存、会话数据缓存等场景。",
+  "example": "from django.core.cache import cache\n\n# 低级缓存 API\ndef get_popular_posts():\n    data = cache.get('popular_posts')\n    if data is None:\n        data = list(Post.objects.order_by('-views')[:10])\n        cache.set('popular_posts', data, timeout=3600)\n    return data\n\n# 视图缓存\nfrom django.views.decorators.cache import cache_page\n\n@cache_page(60 * 15)\ndef my_view(request):\n    ...",
+  "best_practices": ["使用 cache.get/set 的默认值模式避免缓存穿透", "设置合理的过期时间", "使用 cache_key 前缀管理缓存命名空间"],
+  "common_mistakes": ["缓存过期时间设置不当导致数据不一致", "缓存大对象导致内存问题", "未处理缓存后端不可用的情况"],
+  "error_cases": [{"error": "ConnectionRefusedError: 无法连接 Redis", "solution": "检查 CACHES 配置和 Redis 服务状态"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["django-orm-adv"], "next_skills": ["django-testing", "django-channels"], "related_skills": ["caching"], "scenarios": ["性能优化", "高并发场景", "数据库压力减轻"]},
+  "related_terms": ["django", "cache", "redis", "memcached"],
+  "tags": ["django", "cache", "performance", "redis"],
+  "source": "Django 官方文档"
+}

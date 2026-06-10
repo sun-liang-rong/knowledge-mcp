@@ -1,0 +1,19 @@
+{
+  "id": "testing_stress-test",
+  "term": "Stress Test",
+  "translation": "压力测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "通过施加超出系统正常承载能力的负载来验证系统在极端条件下的行为和恢复能力。",
+  "actual_meaning": "压力测试的目标是找到系统的崩溃点，验证系统在过载时是否优雅降级而非完全崩溃。测试指标包括：系统何时开始降级、崩溃点在哪里、恢复需要多长时间。压力测试帮助制定容量规划和灾备策略。",
+  "when_used": "1. 确定系统承载极限\n2. 验证过载保护机制\n3. 灾难恢复能力评估\n4. 容量规划参考",
+  "example": "```javascript\n// k6压力测试 - 找到系统极限\nimport http from 'k6/http';\nimport { check, sleep } from 'k6';\nimport { Rate, Trend } from 'k6/metrics';\n\nconst errorRate = new Rate('errors');\nconst latency = new Trend('latency');\n\nexport const options = {\n  stages: [\n    { duration: '2m', target: 100 },   // 正常负载\n    { duration: '5m', target: 500 },   // 逐渐增加\n    { duration: '5m', target: 1000 },  // 高负载\n    { duration: '5m', target: 2000 },  // 极限负载\n    { duration: '5m', target: 5000 },  // 超出极限\n    { duration: '10m', target: 0 },    // 恢复测试\n  ],\n  thresholds: {\n    // 压力测试中不设置严格阈值，重点是观察行为\n  }\n};\n\nexport default function () {\n  const start = Date.now();\n  const response = http.get('http://api.example.com/api/data');\n  const duration = Date.now() - start;\n  \n  latency.add(duration);\n  errorRate.add(response.status >= 500);\n  \n  check(response, {\n    'status ok': (r) => r.status < 500,\n    'latency acceptable': (r) => r.timings.duration < 5000,\n  });\n  \n  sleep(1);\n}\n\n// 压力测试分析脚本\nfunction analyzeStressTestResults(results) {\n  const analysis = {\n    normalLoad: {\n      rps: results.filter(r => r.vus <= 100).reduce((sum, r) => sum + r.rps, 0) / results.filter(r => r.vus <= 100).length,\n      p95Latency: calculateP95(results.filter(r => r.vus <= 100)),\n      errorRate: calculateErrorRate(results.filter(r => r.vus <= 100))\n    },\n    peakLoad: {\n      rps: results.filter(r => r.vus >= 1000).reduce((sum, r) => sum + r.rps, 0) / results.filter(r => r.vus >= 1000).length,\n      p95Latency: calculateP95(results.filter(r => r.vus >= 1000)),\n      errorRate: calculateErrorRate(results.filter(r => r.vus >= 1000))\n    },\n    breakingPoint: results.find(r => r.errorRate > 0.5)?.vus || 'Not reached',\n    recoveryTime: calculateRecoveryTime(results)\n  };\n  \n  return analysis;\n}\n```",
+  "best_practices": ["渐进式增加负载", "监控系统资源和应用指标", "测试系统恢复能力", "在专用环境进行压力测试"],
+  "common_mistakes": ["直接施加最大负载", "不监控系统资源", "不测试恢复过程", "在生产环境进行压力测试"],
+  "error_cases": [{"error": "系统崩溃", "solution": "实施限流和熔断机制"}, {"error": "无法恢复", "solution": "优化重启策略，实现自动扩缩容"}, {"error": "数据丢失", "solution": "确保过载时的数据持久化"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["load-test", "performance-test"], "next_skills": ["chaos-test", "resilience-testing"], "related_skills": ["load-test", "chaos-test", "monitoring"], "scenarios": ["极限测试", "灾备验证", "容量规划"]},
+  "related_terms": ["load-test", "chaos-test", "performance-test"],
+  "tags": ["测试", "压力测试", "性能测试", "稳定性"],
+  "source": "压力测试最佳实践, k6文档"
+}

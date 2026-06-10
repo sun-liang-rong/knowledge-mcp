@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-lint-cmd",
+  "term": "Aider Lint Command",
+  "translation": "Aider代码检查命令",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "通过--lint-cmd参数指定Aider自动运行的代码检查命令，在每次修改后自动执行lint确保代码规范。",
+  "actual_meaning": "Lint Command让Aider在每次代码修改后自动运行lint工具。如果发现lint错误，Aider会自动尝试修复。支持ESLint、Pylint、Ruff等各种lint工具。",
+  "when_used": "1. 保持代码风格一致性\n2. 自动修复lint错误\n3. CI/CD前的本地检查\n4. 团队代码规范执行\n5. 代码质量自动化",
+  "example": "```bash\n# JavaScript/TypeScript\naider --lint-cmd 'eslint --fix src/'\n\n# Python\naider --lint-cmd 'ruff check . --fix'\n\n# Go\naider --lint-cmd 'golangci-lint run'\n\n# 多个lint工具\naider --lint-cmd 'ruff check . && mypy src/'\n\n# 结合auto-lint\naider --auto-lint --lint-cmd 'ruff check .'\n\n# 在会话中手动运行lint\n/lint\n\n# 查看lint结果并修复\n> lint报告有3个错误，请修复\n```\n\n```yaml\n# .aider.conf.yml\nlint-cmd: \"ruff check . --fix\"\nauto-lint: true\n\n# 不同文件类型不同lint\nlint-cmd: |\n  if [[ $FILE == *.py ]]; then\n    ruff check $FILE --fix\n  elif [[ $FILE == *.ts ]]; then\n    eslint $FILE --fix\n  fi\n```\n\n```\n# 典型工作流\n/add src/auth.py\n> 添加JWT验证中间件\n# AI生成代码\n# 自动运行: ruff check src/auth.py\n# 如果有lint错误，AI自动修复\n# 最终提交干净的代码\n```",
+  "best_practices": ["配置--auto-lint自动运行", "lint命令应支持自动修复", "在.aider.conf.yml中统一配置"],
+  "common_mistakes": ["lint命令不支持自动修复", "lint规则过于严格影响效率", "不区分warning和error"],
+  "error_cases": [{"error": "Lint command failed", "solution": "检查lint工具是否安装，配置是否正确"}, {"error": "Auto-fix introduces new errors", "solution": "使用更保守的自动修复选项"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-code-mode"], "next_skills": ["aider-auto-lint"], "related_skills": ["aider-test-cmd"], "scenarios": ["代码规范", "质量自动化"]},
+  "related_terms": ["aider-auto-lint", "aider-test-cmd", "aider-auto-test"],
+  "tags": ["aider", "lint", "code-quality", "automation"],
+  "source": "Aider文档 Lint Command"
+}

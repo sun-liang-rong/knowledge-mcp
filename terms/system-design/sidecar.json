@@ -1,0 +1,32 @@
+{
+  "id": "sidecar_pattern",
+  "term": "Sidecar Pattern",
+  "translation": "边车模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "advanced",
+  "definition": "边车模式将应用的辅助功能（如日志、监控、配置、网络代理）拆分为独立的伴生进程，与主应用部署在一起，通过进程间通信协作，实现关注点分离。",
+  "actual_meaning": "在实际开发中，边车模式最常见的应用是Service Mesh（如Istio的Envoy代理）。边车容器与主应用共享网络命名空间，拦截所有出入流量，提供服务发现、负载均衡、熔断、链路追踪等横切关注点，而主应用无需感知这些功能。Kubernetes的Sidecar容器是典型实现。",
+  "when_used": "1. 微服务架构中统一处理服务间通信的横切关注点\n2. 多语言技术栈中需要统一的监控和日志方案\n3. 需要对已有应用透明地添加网络策略和安全功能",
+  "example": "```\nKubernetes Pod 内部:\n┌──────────────────────────────┐\n│  Pod                         │\n│  ┌──────────┐ ┌──────────┐  │\n│  │ 主应用    │ │ Envoy    │  │\n│  │ Container │ │ Sidecar  │  │\n│  │          │←→│ Proxy    │  │\n│  │ Port:8080│ │ Port:15001│ │\n│  └──────────┘ └──────────┘  │\n└──────────────────────────────┘\n\nSidecar代理拦截所有流量，提供:\n- mTLS加密\n- 流量监控\n- 故障注入\n- 负载均衡\n```",
+  "common_misunderstanding": "1. 认为边车模式只适用于容器环境——实际上任何多进程部署场景都可以使用边车模式\n2. 混淆边车模式与微服务——边车是进程级别的伴生部署，不是服务拆分",
+  "error_cases": [
+    {
+      "error": "边车容器资源占用过高",
+      "description": "边车代理消耗过多CPU/内存，影响主应用性能",
+      "solution": "为边车容器设置合理的资源限制（resource limits），监控边车资源使用"
+    },
+    {
+      "error": "边车启动顺序导致主应用不可用",
+      "description": "边车尚未就绪时主应用已开始接收请求",
+      "solution": "使用init容器或就绪探针确保边车先于主应用启动完成"
+    }
+  ],
+  "related_terms": ["service-mesh", "ambassador", "proxy", "kubernetes"],
+  "tags": ["system-design", "架构", "容器", "微服务", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "javascript_async_iteration",
+  "term": "Async Iteration",
+  "translation": "异步迭代",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "异步迭代允许使用 for await...of 循环遍历异步可迭代对象（实现了 Symbol.asyncIterator 的对象），每次迭代可以返回 Promise。",
+  "actual_meaning": "处理异步数据流的标准方式，如分页 API、WebSocket 消息流、文件逐行读取、数据库游标等场景，每次迭代等待异步值就绪。",
+  "when_used": "需要逐个处理异步数据流、分页获取数据、处理 WebSocket 消息、逐行读取大文件等场景。",
+  "example": "// 异步生成器\nasync function* fetchPages(url) {\n  let page = 1;\n  while (true) {\n    const res = await fetch(`${url}?page=${page}`);\n    const data = await res.json();\n    if (data.length === 0) break;\n    yield data;\n    page++;\n  }\n}\n\n// for await...of 遍历\nfor await (const pageData of fetchPages('/api/items')) {\n  console.log('Page:', pageData);\n}\n\n// ReadableStream 异步迭代\nconst response = await fetch('/large-file');\nfor await (const chunk of response.body) {\n  processChunk(chunk);\n}",
+  "best_practices": ["使用异步生成器创建异步可迭代对象", "for await...of 会自动等待每个 Promise", "使用 break 或 return 提前终止迭代以释放资源", "处理错误使用 try-catch 包裹循环"],
+  "common_mistakes": ["在非异步函数中使用 for await...of", "忘记异步迭代器的 return() 方法用于清理", "混淆 Symbol.iterator 和 Symbol.asyncIterator"],
+  "error_cases": [{"error": "XXX is not async iterable", "solution": "确保对象实现了 Symbol.asyncIterator 方法"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["javascript_iterators", "javascript_generators", "javascript_async_await"], "next_skills": ["javascript_async_generators"], "related_skills": ["javascript_symbol_async_iterator", "javascript_streaming"], "scenarios": ["分页数据获取", "流式处理", "WebSocket 消息处理"]},
+  "related_terms": ["async-iterators", "Symbol.asyncIterator", "for-await-of", "async-generators"],
+  "tags": ["async", "iteration", "es2018", "stream"],
+  "source": "ECMAScript 2018"
+}

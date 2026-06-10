@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-swarm-service",
+  "term": "Docker Swarm Service",
+  "translation": "Docker Swarm 服务",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "Docker Swarm 中部署和管理应用的基本单元，定义了容器的运行方式和扩展策略",
+  "actual_meaning": "Swarm 服务声明式定义应用的期望状态，包括副本数、资源限制、更新策略等，Swarm 自动维护实际状态与期望一致",
+  "when_used": "在 Docker Swarm 集群中部署和管理容器化应用时",
+  "example": "# 创建服务\ndocker service create --name web --replicas 3 -p 80:80 nginx:latest\n# 更新服务\ndocker service update --image nginx:1.25 --update-parallelism 2 web\n# 查看服务\ndocker service ls\ndocker service ps web",
+  "best_practices": ["使用声明式 docker stack deploy", "配置滚动更新策略", "设置资源限制和健康检查"],
+  "common_mistakes": ["未设置 update_config 导致更新中断", "副本数过多导致资源不足", "未配置健康检查导致流量路由到不健康实例"],
+  "error_cases": [{"error": "服务任务反复重启", "solution": "检查 docker service logs 查看错误日志，确认镜像和配置正确"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["docker-swarm"], "next_skills": ["docker-stack"], "related_skills": ["docker-stack", "docker-compose-v3"], "scenarios": ["集群服务部署", "滚动更新"]},
+  "related_terms": ["docker-swarm", "docker-stack"],
+  "tags": ["swarm", "service", "orchestration"],
+  "source": "Docker 官方文档"
+}

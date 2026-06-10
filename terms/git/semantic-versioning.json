@@ -1,0 +1,32 @@
+{
+  "id": "git_semantic_versioning",
+  "term": "Semantic Versioning",
+  "translation": "语义化版本",
+  "layer": "概念层",
+  "category": "git",
+  "sub_category": "版本控制",
+  "difficulty": "beginner",
+  "definition": "一种版本号命名规范，格式为主版本号.次版本号.修订号（MAJOR.MINOR.PATCH），通过版本号传达代码变更的性质和兼容性。",
+  "actual_meaning": "语义化版本（SemVer）由Tom Preston-Werner提出，是目前最广泛使用的版本号规范。MAJOR表示不兼容的API变更，MINOR表示向后兼容的功能新增，PATCH表示向后兼容的问题修复。npm、Maven、NuGet等主流包管理器都遵循此规范，帮助开发者快速判断升级风险。",
+  "when_used": "1. 发布库/框架/SDK等供他人使用的软件\n2. 使用包管理器管理依赖\n3. 需要明确版本兼容性信息\n4. 开源项目发布新版本时",
+  "example": "```bash\n# 语义化版本格式: MAJOR.MINOR.PATCH\n# 例如: 1.4.2\n\n# 修订号升级 - 向后兼容的bug修复\n# 1.4.2 -> 1.4.3\ngit tag v1.4.3 -m \"fix: 修复登录超时问题\"\n\n# 次版本号升级 - 向后兼容的新功能\n# 1.4.3 -> 1.5.0\ngit tag v1.5.0 -m \"feat: 新增用户导出功能\"\n\n# 主版本号升级 - 不兼容的API变更\n# 1.5.0 -> 2.0.0\ngit tag v2.0.0 -m \"feat!: 重构认证模块，不兼容旧版本\"\n\n# 先行版本号\n# 1.0.0-alpha.1\n# 1.0.0-beta.2\n# 1.0.0-rc.1\n\n# 版本号元数据\n# 1.0.0+build.123\n\n# npm中指定版本\n# npm install package@^1.4.0  # 兼容1.4.x\n# npm install package@~1.4.0  # 兼容1.4.x\n# npm install package@1.4.2   # 精确版本\n```",
+  "common_misunderstanding": "1. 版本号0.x.x是稳定的：0.x版本表示初始开发阶段，API可能随时变更\n2. PATCH只是小改动：PATCH修复可能解决严重的安全漏洞\n3. MAJOR升级一定很大：MAJOR只表示不兼容，变更本身可能很小",
+  "error_cases": [
+    {
+      "error": "版本号跳跃",
+      "description": "直接从1.0.0跳到3.0.0，跳过了2.x",
+      "solution": "按顺序递增版本号，不要跳跃"
+    },
+    {
+      "error": "忘记更新版本号",
+      "description": "发布了新功能但忘记升级次版本号",
+      "solution": "使用自动化工具如standard-version或semantic-release"
+    }
+  ],
+  "related_terms": ["conventional_commits", "tag", "release", "package_manager"],
+  "tags": ["git", "版本控制", "版本号", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

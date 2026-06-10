@@ -1,0 +1,19 @@
+{
+  "id": "react_use_hook",
+  "term": "use() Hook",
+  "translation": "use() 钩子",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "React 19 引入的 use() 钩子，可以在渲染期间读取 Promise 和 Context 的值，支持条件调用。",
+  "actual_meaning": "use() 打破了 Hooks 不能条件调用的限制，可以直接在组件中读取异步数据，配合 Suspense 实现声明式数据获取。",
+  "when_used": "读取 Promise 的值（配合 Suspense）、在条件/循环中读取 Context、Server Components 数据读取。",
+  "example": "import { use, Suspense } from 'react';\n\nfunction UserProfile({ userPromise }) {\n  const user = use(userPromise);\n  return <h1>{user.name}</h1>;\n}\n\nfunction App() {\n  return (\n    <Suspense fallback={<Loading />}>\n      <UserProfile userPromise={fetchUser()} />\n    </Suspense>\n  );\n}",
+  "best_practices": ["配合 Suspense 使用处理 pending 状态", "在 Server Components 中使用 use() 读取数据", "利用条件调用简化组件逻辑"],
+  "common_mistakes": ["未包裹 Suspense 导致 Promise reject 时崩溃", "误以为 use() 会触发重新请求", "在循环中使用 use() 导致性能问题"],
+  "error_cases": [{"error": "A component suspended while responding to synchronous input", "solution": "使用 useTransition 或在 use() 外层包裹 Suspense"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["suspense", "use-transition"], "next_skills": [], "related_skills": ["react-use-resource", "react-server-components"], "scenarios": ["Server Components 数据读取", "条件数据获取", "Promise 读取"]},
+  "related_terms": ["react", "use-hook", "suspense", "promise"],
+  "tags": ["react", "use", "suspense", "react-19"],
+  "source": "React 19 官方文档"
+}

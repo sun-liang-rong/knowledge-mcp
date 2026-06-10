@@ -1,0 +1,19 @@
+{
+  "id": "llm_grammar_constrained",
+  "term": "Grammar Constrained Decoding",
+  "translation": "语法约束解码",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "使用上下文无关文法（CFG）或BNF语法约束LLM输出的技术，支持复杂的嵌套和递归结构。",
+  "actual_meaning": "在实际开发中，语法约束解码比JSON约束更灵活，可以定义任意复杂的输出格式。llama.cpp的GBNF（GGML BNF）语法是常用实现，支持SQL、代码、自定义DSL等格式约束。",
+  "when_used": "生成SQL、代码、自定义格式、复杂嵌套结构时使用。",
+  "example": "# llama.cpp GBNF语法示例\n# 定义简单SQL语法\ngrammar = \"\"\"root   ::= select_stmt\nselect_stmt ::= \"SELECT\" columns \"FROM\" table where_clause?\ncolumns     ::= column (\",\" column)*\ncolumn      ::= [a-zA-Z_]+\ntable       ::= [a-zA-Z_]+\nwhere_clause ::= \"WHERE\" condition\ncondition   ::= column operator value\noperator    ::= \"=\" | \">\" | \"<\"\nvalue       ::= [0-9]+ | \"'\" [^']+ \"'\"\n\"\"\"\n# 使用outlines的语法约束\nimport outlines\nmodel = outlines.models.transformers('model')\ngenerator = outlines.generate.cfg(model, grammar)\nresult = generator('Write a query to find all users')",
+  "best_practices": ["定义简洁明确的语法", "测试语法的各种边界情况", "使用成熟的语法约束库"],
+  "common_mistakes": ["语法定义有歧义", "不处理语法无法匹配的情况", "语法过于复杂导致性能下降"],
+  "error_cases": [{"error": "语法约束生成超时", "solution": "简化语法或使用更高效的解析器"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["constrained-decoding", "json-constrained"], "next_skills": ["function-calling-format"], "related_skills": ["structured-decoding", "constrained-decoding"], "scenarios": ["SQL生成", "代码生成"]},
+  "related_terms": ["constrained-decoding", "structured-decoding", "json-constrained"],
+  "tags": ["grammar", "constraint", "bnf"],
+  "source": "llama.cpp GBNF"
+}

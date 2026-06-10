@@ -1,0 +1,19 @@
+{
+  "id": "linux_systemd-timer",
+  "term": "systemd Timer",
+  "translation": "systemd 定时器",
+  "layer": "框架层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "systemd Timer 是 systemd 的定时任务单元，替代传统的 cron，支持日历时间和单调时间触发，与 journald 集成提供日志管理。",
+  "actual_meaning": "systemd Timer 是现代 Linux 系统推荐的定时任务方案，提供比 cron 更好的依赖管理和日志支持。",
+  "when_used": "需要在 systemd 管理的系统中设置定时任务时使用。",
+  "example": "# /etc/systemd/system/backup.timer\n[Unit]\nDescription=Daily backup timer\n\n[Timer]\nOnCalendar=daily\nPersistent=true\nRandomizedDelaySec=30min\n\n[Install]\nWantedBy=timers.target\n\n# /etc/systemd/system/backup.service\n[Unit]\nDescription=Backup service\n\n[Service]\nType=oneshot\nExecStart=/usr/local/bin/backup.sh\n\n# 管理命令\nsudo systemctl enable --now backup.timer\nsystemctl list-timers\njournalctl -u backup.service",
+  "best_practices": ["使用 Persistent=true 确保错过的任务补执行", "使用 RandomizedDelaySec 分散执行时间", "配合 service 单元执行实际任务", "使用 systemctl list-timers 监控定时器状态"],
+  "common_mistakes": ["忘记 enable timer 只是 start", "OnCalendar 语法错误导致不触发", "未设置 WantedBy 导致重启后不生效"],
+  "error_cases": [{"error": "Timer not triggering", "solution": "检查 OnCalendar 语法和 timer 是否 enabled"}, {"error": "Service failed", "solution": "使用 journalctl -u 查看服务日志"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["systemctl"], "next_skills": ["systemd-socket"], "related_skills": ["cron", "systemd-service"], "scenarios": ["定时备份", "定期清理", "定时报告", "系统维护"]},
+  "related_terms": ["systemd-socket", "systemd-path"],
+  "tags": ["systemd", "timer", "cron", "scheduling"],
+  "source": "systemd Documentation"
+}

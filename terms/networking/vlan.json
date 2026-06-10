@@ -1,0 +1,19 @@
+{
+  "id": "networking_vlan",
+  "term": "VLAN",
+  "translation": "虚拟局域网",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "VLAN是在物理网络基础设施上创建逻辑隔离网络段的技术，通过802.1Q标签在二层网络上划分广播域，实现不同部门或业务的网络隔离。",
+  "actual_meaning": "VLAN用于在共享物理网络上实现逻辑隔离，提高安全性和减少广播风暴。云环境中的VPC本质上是VLAN概念的延伸。",
+  "when_used": "企业网络隔离、多租户环境、安全合规要求、数据中心网络设计。",
+  "example": "# Linux VLAN配置\nip link add link eth0 name eth0.100 type vlan id 100\nip addr add 192.168.100.1/24 dev eth0.100\nip link set dev eth0.100 up\n\n# 查看VLAN配置\ncat /proc/net/vlan/config\n\n# 交换机配置（Cisco示例）\n# vlan 100\n#   name Engineering\n# interface GigabitEthernet0/1\n#   switchport mode access\n#   switchport access vlan 100",
+  "best_practices": ["使用VLAN进行安全域隔离", "保留VLAN 1作为默认VLAN不使用", "配置Native VLAN避免VLAN跳跃攻击", "文档化VLAN分配方案"],
+  "common_mistakes": ["未正确配置Trunk端口导致VLAN不通", "VLAN跳跃攻击未防护", "跨VLAN通信未配置三层路由", "VLAN ID冲突"],
+  "error_cases": [{"error": "同一VLAN内的主机无法通信", "solution": "检查交换机端口VLAN配置，确认Trunk链路允许该VLAN通过"}, {"error": "VLAN间流量未按预期隔离", "solution": "检查三层路由配置，确保ACL正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ip-address", "subnet"], "next_skills": ["vpn-net", "load-balancer-net"], "related_skills": ["proxy-net"], "scenarios": ["企业网络设计", "多租户隔离", "安全域划分"]},
+  "related_terms": ["subnet", "trunk", "switch", "broadcast-domain"],
+  "tags": ["二层网络", "隔离", "802.1Q", "企业网络"],
+  "source": "IEEE 802.1Q"
+}

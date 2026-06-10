@@ -1,0 +1,32 @@
+{
+  "id": "backend_orm",
+  "term": "ORM",
+  "translation": "对象关系映射",
+  "layer": "框架层",
+  "category": "backend",
+  "sub_category": "后端开发",
+  "difficulty": "intermediate",
+  "definition": "ORM（Object-Relational Mapping）是一种将数据库表映射为编程语言对象的技术，让开发者可以用面向对象的方式操作数据库，而无需编写原生 SQL。",
+  "actual_meaning": "在实际开发中，ORM 屏蔽了底层 SQL 的差异，让开发者通过操作对象和方法来完成数据库的增删改查。每个数据库表对应一个模型类，表中的行对应对象实例，列对应对象属性。主流框架如 Django 的 ORM、Sequelize、TypeORM、Prisma 都是 ORM 的典型实现。ORM 大幅提高了开发效率，但在复杂查询和性能敏感场景下可能不如原生 SQL 灵活。",
+  "when_used": "1. 快速开发 CRUD 密集型的业务系统\n2. 需要支持多种数据库的应用（如开发用 SQLite，生产用 PostgreSQL）\n3. 团队中 SQL 能力参差不齐，需要统一数据访问方式\n4. 需要利用模型层实现数据校验和业务逻辑封装",
+  "example": "```javascript\n// Sequelize ORM 示例（Node.js）\nconst { DataTypes } = require('sequelize');\nconst sequelize = new Sequelize('sqlite::memory:');\n\n// 定义模型（映射数据库表）\nconst User = sequelize.define('User', {\n  name: { type: DataTypes.STRING, allowNull: false },\n  email: { type: DataTypes.STRING, unique: true },\n  age: { type: DataTypes.INTEGER, defaultValue: 0 }\n});\n\n// 创建记录\nconst user = await User.create({ name: '张三', email: 'zhangsan@example.com' });\n\n// 查询记录\nconst users = await User.findAll({ where: { age: { [Op.gte]: 18 } } });\n\n// 关联查询\nUser.hasMany(Post);\nPost.belongsTo(User);\nconst userWithPosts = await User.findByPk(1, { include: [Post] });\n\n// 更新记录\nawait user.update({ age: 25 });\n\n// 删除记录\nawait user.destroy();\n```",
+  "common_misunderstanding": "1. 认为 ORM 完全替代了 SQL 的学习 — ORM 生成的 SQL 可能不是最优的，理解 SQL 有助于排查性能问题和编写复杂查询\n2. 认为 ORM 性能一定差 — 现代 ORM 都支持批量操作、延迟加载、原生 SQL 回退等优化手段，大多数场景性能完全够用",
+  "error_cases": [
+    {
+      "error": "N+1 查询问题",
+      "description": "查询关联数据时，每条主记录都触发一次额外的数据库查询，导致大量 SQL 请求",
+      "solution": "使用预加载（Eager Loading），如 Sequelize 的 include 选项或 Django 的 select_related/prefetch_related"
+    },
+    {
+      "error": "迁移时数据丢失",
+      "description": "修改模型字段后运行自动迁移，导致列被删除或类型不兼容",
+      "solution": "使用显式迁移文件而非自动同步，在生产环境中禁用 sync({ force: true })，手动编写迁移脚本"
+    }
+  ],
+  "related_terms": ["database-connection", "migration", "seeding", "query-builder"],
+  "tags": ["backend", "后端", "数据库", "ORM", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

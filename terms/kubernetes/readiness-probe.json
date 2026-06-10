@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_readiness_probe",
+  "term": "Readiness Probe",
+  "translation": "就绪探针",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Kubernetes 检测容器是否准备好接收流量的健康检查机制，探测失败时 Pod 会从 Service 端点中移除。",
+  "actual_meaning": "就绪探针控制流量分配，失败不会重启容器而是将 Pod 从负载均衡中摘除。适用于启动预热、依赖服务不可用等临时不可服务场景。",
+  "when_used": "应用启动预热、依赖服务检查、流量控制、滚动更新平滑过渡、临时过载保护。",
+  "example": "readinessProbe:\n  httpGet:\n    path: /ready\n    port: 8080\n  initialDelaySeconds: 5\n  periodSeconds: 5\n  failureThreshold: 3",
+  "best_practices": ["检查所有关键依赖是否就绪", "与 liveness probe 配合使用", "使用 readiness-gates 实现自定义就绪条件", "设置合理的检查频率"],
+  "common_mistakes": ["仅使用 liveness probe 不用 readiness probe", "就绪检查包含过重的逻辑", "readiness 探针与 liveness 探针使用相同端点"],
+  "error_cases": [{"error": "pod not ready", "solution": "kubectl describe pod 查看 readiness probe 失败原因"}, {"error": "service has no endpoints", "solution": "检查 Pod readiness probe 是否通过"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["liveness-probe"], "next_skills": ["startup-probe"], "related_skills": ["liveness-probe", "startup-probe"], "scenarios": ["流量管理", "滚动更新", "依赖检查"]},
+  "related_terms": ["liveness-probe", "startup-probe", "service", "pod"],
+  "tags": ["kubernetes", "probe", "health", "readiness"],
+  "source": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+}

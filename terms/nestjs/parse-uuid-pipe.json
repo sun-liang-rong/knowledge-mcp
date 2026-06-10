@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_parse-uuid-pipe",
+  "term": "Parse UUID Pipe",
+  "translation": "UUID解析管道",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "beginner",
+  "definition": "验证并解析UUID格式字符串的内置管道，支持UUID v3/v4/v5等版本",
+  "actual_meaning": "确保路由参数是合法的UUID格式（如550e8400-e29b-41d4-a716-446655440000），防止非法ID传入数据库查询。版本不指定则接受所有版本",
+  "when_used": "使用UUID作为实体ID的路由参数验证",
+  "example": "@Get(':id')\nfindOne(@Param('id', ParseUUIDPipe) id: string) {\n  return this.userService.findOne(id);\n}",
+  "best_practices": ["对所有UUID参数使用此管道", "可指定版本号如new ParseUUIDPipe({version:'4'})", "配合Prisma等使用UUID主键的ORM"],
+  "common_mistakes": ["将数字ID误用ParseUUIDPipe", "未指定version导致不同版本UUID混用"],
+  "error_cases": [{"error": "Validation failed (uuid is expected)", "solution": "确认参数为合法UUID格式，检查是否混用了数字ID"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["pipe"], "next_skills": ["parse-enum-pipe"], "related_skills": ["parse-int-pipe", "validation-pipe"], "scenarios": ["UUID主键验证", "资源标识符校验"]},
+  "related_terms": ["pipe", "parse-int-pipe", "validation-pipe"],
+  "tags": ["pipe", "parse", "uuid", "validation"],
+  "source": "NestJS官方文档"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "python_metaclass",
+  "term": "Metaclass",
+  "translation": "元类",
+  "layer": "概念层",
+  "category": "python",
+  "sub_category": "Python",
+  "difficulty": "advanced",
+  "definition": "元类是创建类的类，即类的模板。在Python中，type是最基本的元类，所有类都是由type或其子类创建的。",
+  "actual_meaning": "元类是Python对象模型的最高层级，控制类的创建行为。通过自定义元类，可以在类定义时拦截和修改类的创建过程，实现自动注册、属性校验、接口约束等高级功能。在大型框架（如Django ORM、SQLAlchemy）中被广泛使用。",
+  "when_used": "1. 框架开发中需要控制类的创建行为（如ORM字段映射）\n2. 实现自动注册机制（如插件系统）\n3. 强制子类实现特定方法或属性（接口约束）\n4. 自动为类添加方法或修改属性",
+  "example": "```python\n# 自定义元类示例：自动注册子类\nregistry = {}\n\nclass PluginMeta(type):\n    def __new__(mcs, name, bases, namespace):\n        cls = super().__new__(mcs, name, bases, namespace)\n        if bases:  # 不注册基类本身\n            registry[name] = cls\n        return cls\n\nclass Plugin(metaclass=PluginMeta):\n    pass\n\nclass AudioPlugin(Plugin):\n    pass\n\nprint(registry)  # {'AudioPlugin': <class 'AudioPlugin'>}\n```",
+  "common_misunderstanding": "1. 认为元类只能用type，实际上type的子类也可以作为元类\n2. 滥用元类解决问题，很多场景用装饰器或__init_subclass__就能解决\n3. 混淆__new__和__init__在元类中的作用，__new__创建类对象，__init__初始化类对象",
+  "error_cases": [
+    {
+      "error": "TypeError: metaclass conflict",
+      "description": "多个基类使用了不同的元类，导致冲突",
+      "solution": "创建一个合并了所有元类功能的新元类，或统一使用同一个元类"
+    },
+    {
+      "error": "元类中访问未定义的属性",
+      "description": "在__new__中访问namespace中可能不存在的属性",
+      "solution": "使用namespace.get('attr', default)进行安全访问"
+    }
+  ],
+  "related_terms": ["python_type", "python_class", "python_magic_methods", "python_descriptor"],
+  "tags": ["python", "Python", "advanced", "元类", "面向对象"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

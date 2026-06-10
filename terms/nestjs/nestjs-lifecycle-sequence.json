@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_nestjs-lifecycle-sequence",
+  "term": "NestJS Lifecycle Sequence",
+  "translation": "NestJS 生命周期顺序",
+  "layer": "概念层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS 应用和模块的完整生命周期顺序，从启动到关闭的各个阶段。",
+  "actual_meaning": "理解生命周期顺序对于正确初始化资源、注册事件和清理连接至关重要。",
+  "when_used": "初始化数据库连接、注册事件监听器、或需要在应用关闭时清理资源时。",
+  "example": "```typescript\nimport { OnModuleInit, OnModuleDestroy, OnApplicationBootstrap, OnApplicationShutdown } from '@nestjs/common';\n\n@Injectable()\nexport class UsersService implements \n  OnModuleInit, \n  OnModuleDestroy,\n  OnApplicationBootstrap,\n  OnApplicationShutdown \n{\n  private connection: Connection;\n\n  // 1. 模块初始化\n  onModuleInit() {\n    console.log('Module initialized');\n    this.connection = createConnection();\n  }\n\n  // 2. 应用启动完成\n  onApplicationBootstrap() {\n    console.log('Application bootstrapped');\n    // 注册事件监听器\n  }\n\n  // 3. 模块销毁\n  onModuleDestroy() {\n    console.log('Module destroying');\n    this.connection?.close();\n  }\n\n  // 4. 应用关闭\n  async onApplicationShutdown(signal?: string) {\n    console.log(`Application shutting down (${signal})`);\n    // 清理资源\n    await this.cleanup();\n  }\n}\n\n// 生命周期顺序:\n// 1. onModuleInit() - 模块初始化\n// 2. onApplicationBootstrap() - 应用启动完成\n// 3. [应用运行中]\n// 4. onModuleDestroy() - 模块销毁\n// 5. onApplicationShutdown() - 应用关闭\n```",
+  "best_practices": ["在 onModuleInit 中初始化资源", "在 onApplicationShutdown 中清理资源", "使用 async/await 处理异步清理"],
+  "common_mistakes": ["在构造函数中执行异步操作", "不处理应用关闭时的资源清理"],
+  "error_cases": [{"error": "Resource not initialized", "solution": "将初始化逻辑移到 onModuleInit"}, {"error": "Resource leak on shutdown", "solution": "在 onApplicationShutdown 中清理资源"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["lifecycle-hooks", "module"], "next_skills": [], "related_skills": ["lifecycle-hooks"], "scenarios": ["资源管理", "连接初始化", "优雅关闭"]},
+  "related_terms": ["lifecycle-hooks", "module"],
+  "tags": ["lifecycle", "hooks", "initialization"],
+  "source": "https://docs.nestjs.com/fundamentals/lifecycle-events"
+}

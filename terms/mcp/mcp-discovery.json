@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_discovery",
+  "term": "MCP Discovery",
+  "translation": "MCP发现",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP Client在连接Server后，通过标准化列表请求发现Server提供的所有工具(tools/list)、资源(resources/list)和提示词模板(prompts/list)的过程。",
+  "实际_meaning": "Client连接Server后，需要知道Server提供了哪些能力。MCP定义了标准化的发现接口：tools/list返回所有工具定义，resources/list返回所有资源URI，prompts/list返回所有模板。支持listChanged通知实现动态更新。",
+  "when_used": "AI应用启动时加载可用工具列表、动态更新工具集、构建工具选择界面。",
+  "example": "# MCP发现流程\n# 1. 发现工具\ntools = await client.list_tools()\n# [{name: 'search', description: '...', inputSchema: {...}}, ...]\n\n# 2. 发现资源\nresources = await client.list_resources()\n# [{uri: 'file:///docs/readme.md', name: 'README'}, ...]\n\n# 3. 发现提示词模板\nprompts = await client.list_prompts()\n# [{name: 'code_review', description: '...', arguments: [...]}, ...]\n\n# 4. 监听变更通知\n@server.on_tool_list_changed\ndef on_tools_changed():\n    tools = await client.list_tools()  # 重新获取",
+  "best_practices": ["缓存发现结果减少重复请求", "监听listChanged通知保持工具列表同步", "工具描述信息完整便于LLM选择"],
+  "common_mistakes": ["启动时不执行发现直接假设工具存在", "忽略listChanged通知导致工具列表过时", "发现结果不缓存导致频繁请求"],
+  "error_cases": [{"error": "Server动态添加了新工具但Client未感知", "solution": "注册tools/list_changed通知处理器，收到通知后重新获取工具列表"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-tools", "mcp-lifecycle"], "next_skills": ["mcp-annotations", "mcp-roots"], "related_skills": ["mcp-resources", "mcp-prompts"], "scenarios": ["AI应用工具加载", "动态工具管理", "MCP集成调试"]},
+  "related_terms": ["mcp-tools", "mcp-resources", "mcp-prompts"],
+  "tags": ["mcp", "discovery", "tools", "dynamic"],
+  "source": "MCP Specification - Discovery"
+}

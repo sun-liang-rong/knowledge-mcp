@@ -1,0 +1,19 @@
+{
+  "id": "frontend_time_to_interactive",
+  "term": "Time to Interactive (TTI)",
+  "translation": "可交互时间",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "Lighthouse 实验室指标，衡量页面从开始加载到完全可交互的时间点，即页面已完成渲染、事件处理器已注册、且主线程在 5 秒内没有超过 50ms 的长任务。",
+  "actual_meaning": "TTI 的计算从 First Contentful Paint 开始，向前查找第一个 5 秒安静窗口（无长任务），该安静窗口之前的最后一个长任务结束时间即为 TTI。TTI 在 Lighthouse 中权重较高，但在实际 Field Data 中很难测量，因此未成为 Core Web Vitals。TTI 适合衡量重度 JavaScript 应用的交互就绪时间。",
+  "when_used": "1. Lighthouse 性能评估\n2. 衡量 SPA 首次可交互时间\n3. 优化 JavaScript 加载策略\n4. 对比不同框架的启动性能",
+  "example": "```javascript\n// TTI 不能直接用 Performance API 测量\n// 使用 Lighthouse 或 web-vitals 库\n\n// 使用 web-vitals（实验室数据）\n// npx lighthouse https://example.com --output json\n\n// 手动估算 TTI\n// 1. 找到 FCP 时间点\n// 2. 从 FCP 向后找 5 秒安静窗口\n// 3. 安静窗口前最后长任务的结束时间 = TTI\n\n// 减少 TTI 的策略\n// 延迟加载非关键 JavaScript\n<script src='critical.js'></script>\n<script src='non-critical.js' defer></script>\n\n// 使用 dynamic import 拆分代码\nconst heavyModule = await import('./heavy-module.js');\n\n// 优化长任务\nfunction processItems(items) {\n  let i = 0;\n  function processChunk() {\n    const end = Math.min(i + 100, items.length);\n    for (; i < end; i++) doWork(items[i]);\n    if (i < items.length) {\n      setTimeout(processChunk, 0); // 让出主线程\n    }\n  }\n  processChunk();\n}\n```",
+  "best_practices": ["减少关键路径上的 JavaScript 体积", "使用 defer/async 加载非关键脚本", "将长任务拆分为 < 50ms 的小段", "关注 TTI 与 TBT（Total Blocking Time）的关系"],
+  "common_mistakes": ["混淆 TTI 和 FCP/FCI（首次内容绘制/首次 CPU 空闲）", "仅优化 TTI 而忽略用户感知（可能骨架屏已显示）", "TTI 在实验室和现场数据差异大", "将 TTI 作为唯一交互性指标"],
+  "error_cases": [{"error": "TTI 非常大（> 10s）", "solution": "分析 JavaScript 加载和执行，减少关键 JS 体积，延迟非关键资源"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["long-task-api", "speed-index"], "next_skills": [], "related_skills": ["interaction-to-paint", "input-delay"], "scenarios": ["SPA 性能优化", "Lighthouse 优化", "JavaScript 加载策略"]},
+  "related_terms": ["long-task-api", "speed-index", "interaction-to-paint"],
+  "tags": ["frontend", "性能", "Lighthouse", "交互"],
+  "source": "开发者知识图谱"
+}

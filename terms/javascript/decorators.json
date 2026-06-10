@@ -1,0 +1,25 @@
+{
+  "id": "js_decorators",
+  "term": "Decorators",
+  "translation": "装饰器",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "修改类和类成员的语法（提案中）。",
+  "实际含义": "装饰器是JavaScript的提案，使用@语法修改类和类成员。它在TypeScript、Angular、NestJS中已经广泛使用。装饰器可以用于日志、验证、权限控制等场景。",
+  "when_used": "1. 类装饰\n2. 方法装饰\n3. 属性装饰\n4. AOP编程\n5. 框架开发",
+  "example": "```javascript\n// 1. 类装饰器\n@logged\nclass MyClass {\n  // ...\n}\n\n// 2. 方法装饰器\nclass MyClass {\n  @log\n  method() {\n    // ...\n  }\n}\n\n// 3. 属性装饰器\nclass MyClass {\n  @observable\n  name = 'John';\n}\n\n// 4. 装饰器工厂\nfunction log(target, context) {\n  return function(...args) {\n    console.log(`Calling ${context.name}`);\n    return target.apply(this, args);\n  };\n}\n\n// 5. 实际应用\n// 日志\nfunction log(target, context) {\n  return function(...args) {\n    console.log(`${context.name} called with`, args);\n    const result = target.apply(this, args);\n    console.log(`${context.name} returned`, result);\n    return result;\n  };\n}\n\n// 验证\nfunction validate(target, context) {\n  return function(...args) {\n    if (args[0] < 0) {\n      throw new Error('Invalid value');\n    }\n    return target.apply(this, args);\n  };\n}\n\n// 权限\nfunction authorize(role) {\n  return function(target, context) {\n    return function(...args) {\n      if (user.role !== role) {\n        throw new Error('Unauthorized');\n      }\n      return target.apply(this, args);\n    };\n  };\n}\n\n// 6. TypeScript装饰器\n// experimentalDecorators: true\n```",
+  "best_practices": ["使用装饰器工厂", "保持装饰器简单", "理解执行顺序"],
+  "common_mistakes": ["不理解执行顺序", "过度使用装饰器", "不支持polyfill"],
+  "error_cases": [{"error": "装饰器不支持", "solution": "启用实验特性或使用TypeScript"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "class"],
+    "next_skills": ["typescript_decorators", "nestjs"],
+    "related_skills": ["class", "typescript", "aop"],
+    "scenarios": ["AOP编程", "框架开发", "日志记录"]
+  },
+  "related_terms": ["typescript_decorators", "nestjs", "angular", "aop"],
+  "tags": ["JavaScript", "装饰器", "提案"],
+  "source": "TC39提案, TypeScript文档"
+}

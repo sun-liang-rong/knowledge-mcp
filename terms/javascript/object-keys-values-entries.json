@@ -1,0 +1,19 @@
+{
+  "id": "javascript_object_keys_values_entries",
+  "term": "Object.keys/values/entries",
+  "translation": "Object 静态遍历方法",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "Object.keys() 返回对象自身可枚举属性名数组，Object.values() 返回值数组，Object.entries() 返回 [key, value] 键值对数组。",
+  "actual_meaning": "遍历对象属性的标准方式，将对象转换为数组进行操作，配合数组方法（map、filter、reduce）实现强大的对象处理能力。",
+  "when_used": "需要遍历对象属性、将对象转为数组、对对象进行过滤/映射/聚合操作时使用。",
+  "example": "const user = { name: 'Alice', age: 25, city: 'Beijing' };\n\nObject.keys(user); // ['name', 'age', 'city']\nObject.values(user); // ['Alice', 25, 'Beijing']\nObject.entries(user); // [['name','Alice'], ['age',25], ['city','Beijing']]\n\n// 遍历\nObject.entries(user).forEach(([key, val]) => {\n  console.log(`${key}: ${val}`);\n});\n\n// 过滤\nconst filtered = Object.fromEntries(\n  Object.entries(user).filter(([k, v]) => typeof v === 'string')\n);",
+  "best_practices": ["使用 Object.entries() 配合解构遍历", "需要包含继承属性时用 for...in", "Object.fromEntries() 是 entries 的逆操作", "Symbol 属性不会被这些方法返回"],
+  "common_mistakes": ["这三个方法只返回自身可枚举属性", "数字键会被排序到前面", "对 null/undefined 调用会报错"],
+  "error_errors": [{"error": "Cannot convert undefined or null to object", "solution": "使用可选链或空值合并: Object.keys(obj ?? {})"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["javascript_objects"], "next_skills": ["javascript_object_assign", "javascript_for_in"], "related_skills": ["javascript_array_iteration", "javascript_spread_rest"], "scenarios": ["对象遍历", "数据转换", "配置处理", "API 响应处理"]},
+  "related_terms": ["Object.fromEntries", "for...in", "hasOwnProperty"],
+  "tags": ["object", "iteration", "es2017", "entries"],
+  "source": "ECMAScript Specification"
+}

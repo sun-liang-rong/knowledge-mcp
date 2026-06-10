@@ -1,0 +1,19 @@
+{
+  "id": "opencode_cursor-chat",
+  "term": "Cursor Chat",
+  "translation": "Cursor对话",
+  "layer": "概念层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "Cursor IDE的AI对话功能，支持与AI讨论代码、询问问题、获取建议，理解整个代码库上下文。",
+  "actual_meaning": "Cursor Chat是与AI交互的主要方式。它能理解当前文件、选中的代码、整个项目结构。支持@引用文件、@引用文档、@codebase全局搜索。比普通ChatGPT更懂你的代码。",
+  "when_used": "1. 询问代码问题\n2. 获取实现建议\n3. 代码审查\n4. 学习新概念\n5. 调试帮助",
+  "example": "```\n# 在Cursor中使用Chat\n# Ctrl+L 打开Chat面板\n\n# 使用@引用\n@file src/main.py  # 引用特定文件\n@codebase 搜索整个代码库\n@docs 引用文档\n@web 搜索网络\n\n# 示例对话\n用户: @file src/auth.ts 这个函数有什么安全问题？\nAI: 我发现以下安全问题:\n1. 密码未加密存储\n2. JWT密钥硬编码\n3. 缺少输入验证\n\n用户: 如何修复？\nAI: 建议:\n1. 使用bcrypt加密密码\n2. 从环境变量读取密钥\n3. 添加joi验证\n\n# 代码审查\n@file src/api/users.ts\n用户: 审查这段代码的质量\nAI: \n- 缺少错误处理\n- 没有输入验证\n- 可以提取公共方法\n```\n\n```json\n// Cursor Chat设置\n{\n  \"cursor.chat.model\": \"gpt-4\",\n  \"cursor.chat.contextLines\": 50,\n  \"cursor.chat.useCodebase\": true\n}\n```",
+  "best_practices": ["使用@引用提供上下文", "明确描述问题", "结合代码库搜索"],
+  "common_mistakes": ["不提供足够上下文", "问题描述模糊", "不使用@引用"],
+  "error_cases": [{"error": "AI doesn't understand", "solution": "提供更多上下文和@引用"}, {"error": "Answer too generic", "solution": "更具体地描述问题"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["cursor-ide"], "next_skills": ["cursor-composer"], "related_skills": ["cursor-inline-edit"], "scenarios": ["代码问答", "学习理解"]},
+  "related_terms": ["cursor-composer", "cursor-inline-edit", "cursor-context"],
+  "tags": ["cursor", "chat", "ai", "conversation"],
+  "source": "Cursor文档 Chat"
+}

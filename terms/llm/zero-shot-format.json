@@ -1,0 +1,19 @@
+{
+  "id": "llm_zero_shot_format",
+  "term": "Zero-shot Format",
+  "translation": "零样本格式",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "不提供任何示例，直接通过指令描述任务期望的提示格式，依赖模型的预训练知识和指令遵循能力。",
+  "actual_meaning": "在实际开发中，zero-shot是最简单的提示方式，依赖模型的泛化能力。对于指令微调模型（如ChatGPT、Claude）效果通常不错。可以通过详细的任务描述和输出格式要求来提升效果。",
+  "when_used": "任务简单明确、模型能力强、不需要特定格式引导时使用。",
+  "example": "messages = [\n    {'role': 'system', 'content': 'You are a sentiment classifier.'},\n    {'role': 'user', 'content': 'Classify the sentiment of this review as positive, negative, or neutral. Reply with only the label.\\n\\nReview: This product exceeded my expectations!'}\n]\n# 简单的zero-shot任务\nresponse = client.chat.completions.create(\n    model='gpt-4o',\n    messages=[{'role': 'user', 'content': 'Translate to French: Hello, how are you?'}]\n)",
+  "best_practices": ["清晰描述任务和输出格式", "使用角色设定提升效果", "对于复杂任务考虑few-shot"],
+  "common_mistakes": ["任务描述过于模糊", "不指定输出格式", "对需要特定格式的任务不使用few-shot"],
+  "error_cases": [{"error": "零样本输出格式不稳定", "solution": "添加明确的格式要求或切换到few-shot"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["prompt-engineering"], "next_skills": ["few-shot-format", "chain-of-thought-format"], "related_skills": ["few-shot-format", "system-message-format"], "scenarios": ["简单任务", "快速原型"]},
+  "related_terms": ["few-shot-format", "chain-of-thought-format", "prompt-engineering"],
+  "tags": ["zero-shot", "prompt", "format"],
+  "source": "提示工程实践"
+}

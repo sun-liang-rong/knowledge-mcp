@@ -1,0 +1,19 @@
+{
+  "id": "rag_iterative_retrieval",
+  "term": "Iterative Retrieval",
+  "translation": "迭代检索",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "通过反复检索-生成-优化的循环逐步提高答案质量的检索策略",
+  "actual_meaning": "在实际开发中，初始检索后生成草稿答案，识别答案中的不足或需要补充的信息，再次检索补充，直到答案质量达标",
+  "when_used": "当单次检索不足以获得完整准确的答案，需要多轮优化时",
+  "example": "```python\ndef iterative_retrieval(question, max_iterations=3):\n    context = []\n    for i in range(max_iterations):\n        # 生成当前答案\n        current_answer = llm.generate(f\"问题: {question}\\n信息: {context}\")\n        \n        # 评估答案质量\n        gaps = llm.identify_gaps(question, current_answer)\n        if not gaps:\n            return current_answer\n        \n        # 针对性检索补充信息\n        new_results = retriever.retrieve(gaps)\n        context.extend(new_results)\n    \n    return current_answer\n```",
+  "best_practices": ["设置合理的迭代终止条件", "准确识别答案缺口", "避免信息过度累积", "记录每轮迭代的改进"],
+  "common_mistakes": ["迭代次数过多浪费资源", "缺口识别不准确导致无效检索", "上下文无限增长"],
+  "error_cases": [{"error": "迭代后答案质量反而下降", "solution": "保留每轮答案，使用评估函数选择最佳版本"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["multi-hop-retrieval"], "next_skills": ["recursive-retrieval"], "related_skills": ["corrective-rag", "self-rag"], "scenarios": ["高质量问答", "深度研究", "报告生成"]},
+  "related_terms": ["multi-hop-retrieval", "recursive-retrieval", "self-rag"],
+  "tags": ["retrieval", "iterative", "refinement", "quality"],
+  "source": "Iterative RAG Research"
+}

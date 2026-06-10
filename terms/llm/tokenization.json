@@ -1,0 +1,19 @@
+{
+  "id": "llm_tokenization",
+  "term": "Tokenization",
+  "translation": "分词/标记化",
+  "layer": "术语层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "将文本切分为模型可处理的最小单元(token)的过程。",
+  "actual_meaning": "LLM处理文本的第一步。中英文分词粒度不同，中文通常一个字占1-2个token，英文一个词可能占1-3个token。直接影响context window的有效利用和API成本。",
+  "when_used": "向LLM发送请求前计算token数量；优化prompt长度控制成本；理解为什么中英文消耗token不同；处理特殊字符和代码时。",
+  "example": "import tiktoken\n# OpenAI tokenizer\nenc = tiktoken.encoding_for_model('gpt-4')\ntokens = enc.encode('Hello world! 你好世界！')\nprint(tokens)  # [9906, 1917, 0, 57668, 53901, 3186, 233]\nprint(len(tokens))  # 7\nprint(enc.decode(tokens))  # 还原文本\n# 计算成本\n# GPT-4o: $2.50/1M input tokens",
+  "best_practices": ["发送前用tiktoken计算token数量", "优化prompt减少不必要token消耗", "了解目标模型的tokenizer差异", "中文场景考虑使用中文友好的模型"],
+  "common_mistakes": ["按字符数估算token导致成本预估不准", "不同模型tokenizer不同不能混用", "特殊token(如<|endoftext|>)占用额外空间"],
+  "error_cases": [{"error": "context window溢出报错", "solution": "先计算token数，必要时截断或分段"}, {"error": "API费用远超预期", "solution": "使用tiktoken预计算token数，优化prompt长度"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["bpe-tokenizer", "context-window"], "related_skills": ["bpe-tokenizer", "embeddings"], "scenarios": ["API调用", "成本优化", "prompt设计"]},
+  "related_terms": ["bpe-tokenizer", "context-window", "token"],
+  "tags": ["基础", "文本处理", "LLM"],
+  "source": "LLM基础"
+}

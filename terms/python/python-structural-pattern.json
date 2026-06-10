@@ -1,0 +1,19 @@
+{
+  "id": "python_python_structural_pattern",
+  "term": "Structural Pattern Matching",
+  "translation": "结构化模式匹配",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Python 3.10 引入的 match-case 语法，支持对数据结构进行模式匹配，包括字面量、序列、映射、类和守卫条件。",
+  "actual_meaning": "match-case 类似其他语言的 switch-case，但功能更强大，可以解构数据、绑定变量和添加守卫条件。",
+  "when_used": "命令解析、状态机、AST 处理、消息路由、复杂条件分支替代 if-elif 链等场景。",
+  "example": "def handle_command(command: dict):\n    match command:\n        case {'action': 'move', 'direction': str(d), 'steps': int(n)}:\n            print(f'Moving {d} {n} steps')\n        case {'action': 'attack', 'target': str(t)}:\n            print(f'Attacking {t}')\n        case {'action': 'quit'}:\n            print('Quitting')\n        case _:\n            print('Unknown command')",
+  "best_practices": ["使用 _ 作为通配符匹配默认情况", "利用模式解构简化嵌套数据访问", "守卫条件（if）用于额外约束"],
+  "common_mistakes": ["模式顺序错误导致永远无法匹配", "误用 = 而非 : 定义模式", "忘记 match-case 是语句而非表达式"],
+  "error_cases": [{"error": "SyntaxError: invalid syntax", "solution": "确认 Python 版本 >= 3.10，match-case 是新语法"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["match-case"], "next_skills": [], "related_skills": ["match-case"], "scenarios": ["命令解析", "状态机", "消息路由"]},
+  "related_terms": ["match-case", "pattern-matching", "destructuring"],
+  "tags": ["python", "match-case", "pattern-matching", "3.10"],
+  "source": "PEP 634"
+}

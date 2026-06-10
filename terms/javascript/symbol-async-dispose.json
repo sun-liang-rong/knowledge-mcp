@@ -1,0 +1,19 @@
+{
+  "id": "javascript_symbol_async_dispose",
+  "term": "Symbol.asyncDispose",
+  "translation": "Symbol.asyncDispose 异步释放",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "Symbol.asyncDispose（ES2024）是一个 well-known Symbol，用于定义对象的异步清理方法。配合 await using 声明使用，在异步作用域结束时自动调用。",
+  "actual_meaning": "处理异步资源清理的标准方式，如关闭数据库连接、断开 WebSocket、取消网络请求等需要等待的清理操作。",
+  "when_used": "需要异步清理资源（数据库连接、WebSocket、HTTP 连接）时使用。",
+  "example": "// 异步可释放资源\nclass DatabaseConnection {\n  #connection;\n\n  async connect(url) {\n    this.#connection = await createConnection(url);\n  }\n\n  async query(sql) {\n    return this.#connection.execute(sql);\n  }\n\n  async [Symbol.asyncDispose]() {\n    await this.#connection.close();\n    console.log('Connection closed');\n  }\n}\n\n// 使用 await using\nasync function processUser(userId) {\n  await using db = new DatabaseConnection();\n  await db.connect('postgres://localhost/mydb');\n\n  const user = await db.query(`SELECT * FROM users WHERE id = ${userId}`);\n  return user;\n} // db[Symbol.asyncDispose]() 被自动 await\n\n// WebSocket\nclass WebSocketClient {\n  #ws;\n  constructor(url) {\n    this.#ws = new WebSocket(url);\n  }\n\n  async [Symbol.asyncDispose]() {\n    await new Promise(resolve => {\n      this.#ws.onclose = resolve;\n      this.#ws.close();\n    });\n  }\n}",
+  "best_practices": ["异步资源使用 Symbol.asyncDispose", "配合 await using 声明使用", "dispose 方法应返回 Promise", "同时实现 Symbol.dispose 处理同步清理"],
+  "common_mistakes": ["使用 using 而非 await using 处理异步 dispose", "dispose 中的 Promise 未被正确 await", "忘记处理 dispose 中的错误"],
+  "error_cases": [{"error": "await using 声明的对象没有 Symbol.asyncDispose", "solution": "确保对象实现了 Symbol.asyncDispose 方法"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["javascript_symbol_dispose", "javascript_async_await"], "next_skills": ["javascript_explicit_resource_management"], "related_skills": ["javascript_promise", "javascript_class"], "scenarios": ["数据库连接", "WebSocket", "HTTP 连接"]},
+  "related_terms": ["symbol-dispose", "explicit-resource-management", "await-using"],
+  "tags": ["symbol", "async-dispose", "es2024", "resource"],
+  "source": "ECMAScript 2024"
+}

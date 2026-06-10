@@ -1,0 +1,19 @@
+{
+  "id": "devops_canary_deployment",
+  "term": "Canary Deployment",
+  "translation": "金丝雀部署",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "一种渐进式部署策略，先将新版本部署到少量服务器或用户，观察无问题后逐步扩大到全部流量。",
+  "actual_meaning": "金丝雀部署先让少量用户使用新版本，如果出现问题影响范围很小。通常先将5-10%的流量导向新版本，监控关键指标，正常则逐步增加（10%-25%-50%-100%），异常则立即回滚。这是大型互联网公司最常用的发布策略。",
+  "when_used": "1. 大规模系统发布需要降低风险时\n2. 需要真实用户流量验证新版本时\n3. 使用Istio等服务网格管理流量时",
+  "example": "```yaml\n# Istio VirtualService 金丝雀配置\napiVersion: networking.istio.io/v1beta1\nkind: VirtualService\nmetadata:\n  name: myapp\nspec:\n  hosts: [myapp.example.com]\n  http:\n  - route:\n    - destination:\n        host: myapp\n        subset: stable\n      weight: 90\n    - destination:\n        host: myapp\n        subset: canary\n      weight: 10\n```",
+  "best_practices": ["定义明确的自动回滚指标", "金丝雀比例从小开始", "使用Argo Rollouts或Flagger管理流程"],
+  "common_mistakes": ["观察时间太短数据不足", "没有自动回滚机制", "金丝雀比例设置不合理"],
+  "error_cases": [{"error": "金丝雀版本性能下降未触发回滚", "solution": "配置Prometheus告警规则，基于p99延迟和错误率自动回滚"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["blue-green-deployment", "monitoring"], "next_skills": ["gitops", "chaos-engineering"], "related_skills": ["feature-flag", "traffic-management"], "scenarios": ["大型Web应用发布", "API版本升级"]},
+  "related_terms": ["devops_blue_green_deployment", "devops_prometheus"],
+  "tags": ["devops", "deployment", "progressive-delivery"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "nodejs_worker_threads",
+  "term": "Worker Threads",
+  "translation": "工作线程",
+  "layer": "架构层",
+  "category": "nodejs",
+  "sub_category": "并发与性能",
+  "difficulty": "advanced",
+  "definition": "Worker Threads是Node.js 10.5+引入的多线程API，允许在单独的线程中执行JavaScript代码。与Cluster的多进程不同，Worker Threads共享内存（通过SharedArrayBuffer），适合CPU密集型计算。",
+  "actual_meaning": "Worker Threads解决了Node.js单线程无法高效处理CPU密集型任务的问题。相比Cluster的多进程方案，线程间通信更高效（可共享内存），启动开销更小。典型应用场景包括图像处理、加密计算、大数据排序等CPU密集型操作。",
+  "when_used": "1. CPU密集型计算（图像处理、加密、压缩）\n2. 大数据集排序和处理\n3. 机器学习模型推理\n4. 需要与主线程共享内存的并行计算",
+  "example": "```javascript\n// main.js - 主线程\nconst { Worker, isMainThread, parentPort, workerData } = require('worker_threads');\n\nif (isMainThread) {\n    // 主线程\n    const worker = new Worker(__filename, {\n        workerData: { numbers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] }\n    });\n\n    worker.on('message', (result) => {\n        console.log('计算结果:', result);\n    });\n\n    worker.on('error', (err) => {\n        console.error('Worker错误:', err);\n    });\n\n    worker.on('exit', (code) => {\n        if (code !== 0) console.error(`Worker退出码: ${code}`);\n    });\n\n} else {\n    // 工作线程\n    const { numbers } = workerData;\n    const result = numbers.reduce((sum, n) => sum + n * n, 0);\n    parentPort.postMessage(result); // 发送结果给主线程\n}\n```\n\n```javascript\n// worker-pool.js - 线程池模式\nconst { Worker } = require('worker_threads');\n\nclass WorkerPool {\n    constructor(workerScript, poolSize) {\n        this.workers = [];\n        this.queue = [];\n        for (let i = 0; i < poolSize; i++) {\n            this.workers.push(new Worker(workerScript));\n        }\n    }\n\n    runTask(taskData) {\n        return new Promise((resolve, reject) => {\n            const worker = this.workers.pop();\n            if (!worker) {\n                this.queue.push({ taskData, resolve, reject });\n                return;\n            }\n            worker.postMessage(taskData);\n            worker.once('message', (result) => {\n                resolve(result);\n                this.workers.push(worker);\n                this._processQueue();\n            });\n            worker.once('error', reject);\n        });\n    }\n\n    _processQueue() {\n        if (this.queue.length > 0 && this.workers.length > 0) {\n            const { taskData, resolve, reject } = this.queue.shift();\n            this.runTask(taskData).then(resolve).catch(reject);\n        }\n    }\n}\n```",
+  "common_misunderstanding": "1. 混淆Worker Threads和Cluster——Cluster是多进程适合IO密集型，Worker Threads是多线程适合CPU密集型\n2. 认为Worker Threads会阻塞主线程——Worker在独立线程运行，主线程继续处理事件循环\n3. 随意共享可变状态——线程间共享内存需要同步机制，否则会产生竞态条件",
+  "error_cases": [
+    {
+      "error": "数据序列化失败",
+      "description": "postMessage传递的对象包含不可序列化的数据（如函数）",
+      "solution": "只传递可序列化的数据，或使用SharedArrayBuffer共享内存"
+    },
+    {
+      "error": "线程泄漏",
+      "description": "创建Worker后未正确终止，导致线程数持续增长",
+      "solution": "使用worker.terminate()终止，或实现Worker Pool复用线程"
+    }
+  ],
+  "related_terms": ["nodejs_cluster", "nodejs_shared_array_buffer", "nodejs_atomics", "nodejs_event_loop"],
+  "tags": ["nodejs", "并发与性能", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_online-schema-change",
+  "term": "Online Schema Change",
+  "translation": "在线Schema变更",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "在不阻塞DML操作的情况下执行DDL变更的技术",
+  "actual_meaning": "MySQL的pt-online-schema-change和gh-ost是主流工具，通过影子表+触发器或binlog实现无锁变更",
+  "when_used": "大表结构修改、索引添加/删除、列类型变更",
+  "example": "-- MySQL 8.0 Online DDL\nALTER TABLE orders ADD INDEX idx_customer (customer_id), ALGORITHM=INPLACE, LOCK=NONE;\n\n-- 对于不支持INPLACE的操作，使用pt-osc\n-- pt-online-schema-change --alter 'ADD COLUMN status INT' D=mydb,t=orders",
+  "best_practices": ["优先使用数据库原生的Online DDL", "大表变更使用第三方工具", "避开业务高峰期"],
+  "common_mistakes": ["不加ALGORITHM=INPLACE导致锁表", "大表直接ALTER导致长时间阻塞"],
+  "error_cases": [{"error": "ALTER TABLE长时间阻塞DML操作", "solution": "使用gh-ost或pt-online-schema-change"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["Schema迁移", "DDL"], "next_skills": ["gh-ost", "pt-online-schema-change"], "related_skills": ["zero-downtime-migration"], "scenarios": ["大表变更", "生产环境"]},
+  "related_terms": ["gh-ost", "pt-online-schema-change", "zero-downtime-migration"],
+  "tags": ["DDL", "在线", "MySQL"],
+  "source": "数据库运维"
+}

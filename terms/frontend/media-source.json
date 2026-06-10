@@ -1,0 +1,19 @@
+{
+  "id": "frontend_media_source",
+  "term": "Media Source Extensions",
+  "translation": "媒体源扩展",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "Media Source Extensions (MSE) API 允许 JavaScript 动态构建媒体流，实现自适应流媒体播放。",
+  "actual_meaning": "通过 MediaSource 对象和 SourceBuffer 管理媒体数据的追加和移除，是 HLS/DASH 自适应播放的基础技术。",
+  "when_used": "视频流播放、自适应码率切换、直播流、自定义播放器时。",
+  "example": "const video = document.querySelector('video');\nconst mediaSource = new MediaSource();\nvideo.src = URL.createObjectURL(mediaSource);\n\nmediaSource.addEventListener('sourceopen', () => {\n  const sourceBuffer = mediaSource.addSourceBuffer('video/mp4; codecs=\"avc1.42E01E\"');\n  \n  fetch('/video/segment1.mp4')\n    .then(res => res.arrayBuffer())\n    .then(data => {\n      sourceBuffer.appendBuffer(data);\n    });\n  \n  sourceBuffer.addEventListener('updateend', () => {\n    // 可以追加下一个分片\n  });\n});",
+  "best_practices": ["使用分片方式追加数据", "监听 updateend 后再追加下一片", "处理 SourceBuffer 的 abort 和 remove 操作"],
+  "common_mistakes": ["在 SourceBuffer 更新中追加数据", "不处理 QuotaExceededError", "忽略编解码器格式兼容性"],
+  "error_cases": [{"error": "Failed to execute 'appendBuffer': This SourceBuffer has been removed", "solution": "检查 MediaSource 状态和 SourceBuffer 是否仍然有效"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["media-stream"], "next_skills": ["webrtc-api"], "related_skills": ["media-recorder"], "scenarios": ["视频播放器", "直播流", "自适应播放"]},
+  "related_terms": ["media-stream", "media-recorder", "webrtc-api"],
+  "tags": ["api", "media", "streaming"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Media_Source_Extensions_API"
+}

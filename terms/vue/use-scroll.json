@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_scroll",
+  "term": "useScroll",
+  "translation": "useScroll 滚动状态钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "VueUse 提供的组合式函数，响应式地监听元素或窗口的滚动位置，支持滚动方向检测和到达边界检测。",
+  "actual_meaning": "useScroll 返回响应式的 arrivedState、directions 和 x/y 滚动位置，支持平滑滚动控制。",
+  "when_used": "滚动监听、返回顶部按钮、无限滚动、滚动动画、吸顶导航。",
+  "example": "import { useScroll } from '@vueuse/core';\nimport { ref } from 'vue';\n\nconst target = ref(null);\nconst { x, y, isScrolling, arrivedState, directions } = useScroll(target);\n\n// 模板\n// <div ref=\"target\" class=\"scroll-container\">\n//   <div v-if=\"directions.top\" class=\"scroll-indicator\">Scrolling up</div>\n//   <div v-if=\"arrivedState.bottom\" class=\"load-more\">Loading...</div>\n// </div>",
+  "best_practices": ["使用 arrivedState 检测滚动到底部", "使用 throttle 优化回调频率", "配合 useIntersectionObserver 使用"],
+  "common_mistakes": ["未设置 overflow 属性", "滚动事件未节流", "到达边界检测不准确"],
+  "error_cases": [{"error": "useScroll 未响应滚动", "solution": "确保目标元素有 overflow: auto/scroll 且内容超出容器"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["use-color-scheme"], "next_skills": ["use-infinite-scroll-vue"], "related_skills": ["use-infinite-scroll-vue"], "scenarios": ["滚动监听", "返回顶部", "无限滚动"]},
+  "related_terms": ["vue", "vueuse", "scroll", "position"],
+  "tags": ["vue", "vueuse", "scroll", "interaction"],
+  "source": "VueUse 官方文档"
+}

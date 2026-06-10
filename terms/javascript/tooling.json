@@ -1,0 +1,25 @@
+{
+  "id": "js_tooling",
+  "term": "JavaScript Tooling",
+  "translation": "JavaScript工具链",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "JavaScript开发中使用的工具和环境。",
+  "实际含义": "现代JavaScript开发依赖于丰富的工具链，包括包管理器（npm、yarn、pnpm）、构建工具（Webpack、Vite、Rollup）、代码检查（ESLint、Prettier）、转译器（Babel、TypeScript）等。",
+  "when_used": "1. 项目初始化\n2. 依赖管理\n3. 代码构建\n4. 代码检查\n5. 自动化任务",
+  "example": "```javascript\n// 1. npm\nnpm init\nnpm install\nnpm run build\nnpm test\n\n// 2. package.json\n{\n  \"name\": \"my-project\",\n  \"version\": \"1.0.0\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"test\": \"jest\",\n    \"lint\": \"eslint src\"\n  },\n  \"dependencies\": {\n    \"react\": \"^18.0.0\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"^4.0.0\"\n  }\n}\n\n// 3. Webpack\n// webpack.config.js\nmodule.exports = {\n  entry: './src/index.js',\n  output: {\n    path: path.resolve(__dirname, 'dist'),\n    filename: 'bundle.js'\n  },\n  module: {\n    rules: [\n      { test: /\\.js$/, use: 'babel-loader' }\n    ]\n  }\n};\n\n// 4. Vite\n// vite.config.js\nexport default {\n  plugins: [react()]\n}\n\n// 5. ESLint\n// .eslintrc.js\nmodule.exports = {\n  extends: ['eslint:recommended', 'plugin:react/recommended'],\n  rules: {\n    'no-unused-vars': 'error'\n  }\n};\n\n// 6. Babel\n// babel.config.js\nmodule.exports = {\n  presets: ['@babel/preset-env', '@babel/preset-react']\n};\n```",
+  "best_practices": ["使用lock文件", "定期更新依赖", "配置CI/CD"],
+  "common_mistakes": ["不使用版本锁定", "依赖过多", "不配置构建优化"],
+  "error_cases": [{"error": "依赖冲突", "solution": "使用npm ls检查依赖树"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "nodejs"],
+    "next_skills": ["bundling", "deployment"],
+    "related_skills": ["npm", "webpack", "vite"],
+    "scenarios": ["项目构建", "依赖管理", "代码检查"]
+  },
+  "related_terms": ["npm", "webpack", "vite", "eslint", "babel"],
+  "tags": ["JavaScript", "工具链", "开发环境"],
+  "source": "npm文档, Webpack文档, Vite文档"
+}

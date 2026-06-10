@@ -1,0 +1,25 @@
+{
+  "id": "js_testing",
+  "term": "JavaScript Testing",
+  "translation": "JavaScript测试",
+  "layer": "最佳实践层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "JavaScript代码的测试方法和工具。",
+  "实际含义": "JavaScript测试包括单元测试、集成测试、E2E测试。常用工具有Jest、Mocha、Cypress、Playwright等。测试驱动开发（TDD）是提高代码质量的有效方法。",
+  "when_used": "1. 代码验证\n2. 回归测试\n3. 持续集成\n4. 重构保障\n5. 文档作用",
+  "example": "```javascript\n// 1. Jest测试\ndescribe('Calculator', () => {\n  test('adds 1 + 2 to equal 3', () => {\n    expect(add(1, 2)).toBe(3);\n  });\n});\n\n// 2. 异步测试\ntest('fetches data', async () => {\n  const data = await fetchData();\n  expect(data).toBeDefined();\n});\n\n// 3. Mock\njest.mock('./api');\napi.getUser.mockResolvedValue({ name: 'John' });\n\n// 4. 快照测试\ntest('renders correctly', () => {\n  const tree = renderer.create(<Component />).toJSON();\n  expect(tree).toMatchSnapshot();\n});\n\n// 5. 覆盖率\n// jest --coverage\n\n// 6. Cypress E2E\ndescribe('Login', () => {\n  it('should login successfully', () => {\n    cy.visit('/login');\n    cy.get('[data-testid=email]').type('user@example.com');\n    cy.get('[data-testid=password]').type('password');\n    cy.get('[data-testid=submit]').click();\n    cy.url().should('include', '/dashboard');\n  });\n});\n\n// 7. 测试工具\n// Jest: 单元测试\n// Mocha: 单元测试\n// Cypress: E2E测试\n// Playwright: E2E测试\n// Vitest: Vite测试\n```",
+  "best_practices": ["测试关键路径", "使用Mock", "保持测试独立"],
+  "common_mistakes": ["测试实现细节", "不清理测试数据", "测试太慢"],
+  "error_cases": [{"error": "测试不稳定", "solution": "使用waitFor或增加超时"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript"],
+    "next_skills": ["tdd", "ci_cd"],
+    "related_skills": ["jest", "cypress", "tdd"],
+    "scenarios": ["代码验证", "回归测试", "持续集成"]
+  },
+  "related_terms": ["jest", "mocha", "cypress", "playwright", "tdd"],
+  "tags": ["JavaScript", "测试", "质量保证"],
+  "source": "Jest文档, Cypress文档, Testing Library文档"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "js_generators",
+  "term": "Generators",
+  "translation": "生成器",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "可以暂停和恢复执行的特殊函数。",
+  "实际含义": "生成器函数使用function*定义，通过yield暂停执行。它可以按需生成值，节省内存。生成器是异步编程、迭代器实现、状态机的基础。",
+  "when_used": "1. 惰性求值\n2. 异步控制流\n3. 状态机\n4. 迭代器\n5. 无限序列",
+  "example": "```javascript\n// 1. 基础生成器\nfunction* counter() {\n  let i = 0;\n  while (true) {\n    yield i++;\n  }\n}\n\nconst gen = counter();\ngen.next(); // { value: 0, done: false }\ngen.next(); // { value: 1, done: false }\n\n// 2. 迭代器\nfunction* range(start, end) {\n  for (let i = start; i <= end; i++) {\n    yield i;\n  }\n}\n\nfor (const num of range(1, 5)) {\n  console.log(num); // 1, 2, 3, 4, 5\n}\n\n// 3. 异步生成器\nasync function* asyncGenerator() {\n  let i = 0;\n  while (i < 3) {\n    await new Promise(resolve => setTimeout(resolve, 1000));\n    yield i++;\n  }\n}\n\nfor await (const num of asyncGenerator()) {\n  console.log(num);\n}\n\n// 4. yield*\nfunction* concat(iter1, iter2) {\n  yield* iter1;\n  yield* iter2;\n}\n\n// 5. 状态机\nfunction* trafficLight() {\n  while (true) {\n    yield 'red';\n    yield 'yellow';\n    yield 'green';\n  }\n}\n```",
+  "best_practices": ["使用for...of遍历", "理解惰性求值", "使用yield*委托"],
+  "common_mistakes": ["忘记调用next()", "不理解done状态", "滥用生成器"],
+  "error_cases": [{"error": "生成器不执行", "solution": "调用next()方法"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "iterator"],
+    "next_skills": ["async_generators", "observables"],
+    "related_skills": ["iterator", "symbol", "async"],
+    "scenarios": ["惰性求值", "异步控制", "状态机"]
+  },
+  "related_terms": ["iterator", "yield", "async_iterator", "coroutine"],
+  "tags": ["JavaScript", "ES6", "生成器"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

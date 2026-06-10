@@ -1,0 +1,24 @@
+{
+  "id": "mcp_mcp_gateway",
+  "term": "MCP Gateway",
+  "translation": "MCP网关",
+  "layer": "架构层",
+  "category": "mcp",
+  "sub_category": "架构组件",
+  "difficulty": "advanced",
+  "definition": "MCP网关是位于MCP客户端和多个MCP服务器之间的中间层服务，统一管理认证、路由、负载均衡和访问控制，为MCP生态系统提供集中化的管理和安全能力。",
+  "actual_meaning": "当企业内部部署了大量MCP服务器时，直接让每个客户端连接每个服务器会导致管理复杂度爆炸。MCP网关作为统一入口，解决了以下关键问题：统一认证（客户端只需向网关认证一次）、路由分发（根据请求类型转发到对应的后端服务器）、负载均衡（同一服务的多个实例间分配请求）、监控审计（集中记录所有MCP调用日志）、协议转换（在不同传输协议间进行桥接）。这类似于微服务架构中的API Gateway角色。",
+  "when_used": "1. 企业内部有大量MCP服务器需要统一管理和访问\n2. 需要集中化的认证、授权和审计能力\n3. MCP服务需要高可用性，需要负载均衡和故障转移机制",
+  "example": "```python\n# MCP网关架构示例（伪代码）\nclass MCPGateway:\n    def __init__(self):\n        self.auth_service = AuthService()  # 统一认证\n        self.router = Router()  # 路由分发\n        self.load_balancer = LoadBalancer()  # 负载均衡\n        self.logger = AuditLogger()  # 审计日志\n    \n    async def handle_request(self, request, client_id):\n        # 1. 认证\n        if not self.auth_service.verify(client_id, request.token):\n            raise UnauthorizedError()\n        # 2. 路由到目标服务器\n        target_server = self.router.resolve(request.method)\n        # 3. 负载均衡选择实例\n        instance = self.load_balancer.select(target_server)\n        # 4. 转发请求\n        response = await instance.forward(request)\n        # 5. 记录审计日志\n        self.logger.log(client_id, request, response)\n        return response\n```",
+  "common_misunderstanding": "1. 以为MCP网关是MCP规范的必需组件，实际上它是企业级部署的可选架构模式\n2. 认为网关只是简单的代理转发，实际上它承载了认证、路由、限流、监控等多项关键功能",
+  "error_cases": [
+    {"error": "网关成为单点故障", "description": "网关宕机导致所有MCP服务不可用", "solution": "部署网关集群，实现高可用和故障自动转移"},
+    {"error": "网关引入额外延迟", "description": "所有请求经过网关转发增加了延迟开销", "solution": "优化网关性能，使用异步非阻塞架构，缓存认证结果减少重复验证"}
+  ],
+  "related_terms": ["mcp_server", "mcp_client", "mcp_authentication", "api_gateway"],
+  "tags": ["mcp", "架构组件", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

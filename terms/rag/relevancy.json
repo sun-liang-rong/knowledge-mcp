@@ -1,0 +1,19 @@
+{
+  "id": "rag_relevancy",
+  "term": "Answer Relevancy",
+  "translation": "回答相关性",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "RAG评估指标之一，衡量生成的回答与用户问题的相关程度，即回答是否切题、是否完整回应了用户的查询意图。",
+  "actual_meaning": "评估回答是否真正解答了用户的问题，而非答非所问或遗漏关键部分。通过让LLM从回答反推可能的问题，再计算反推问题与原始问题的语义相似度来衡量。",
+  "when_used": "评估RAG系统对用户问题的理解和回应质量、对比不同RAG策略的回答质量。",
+  "example": "from ragas.metrics import AnswerRelevancy\n\nrelevancy_score = AnswerRelevancy().score({\n    'question': 'Python如何实现多线程？',\n    'answer': 'Python可以使用threading模块实现多线程...',\n    'contexts': ['...']\n})\n# 通过生成多个模拟问题并与原问题对比计算相关性",
+  "best_practices": ["与忠实度指标配合使用避免过度拟合", "对低相关性回答做根因分析", "关注不同类型查询的相关性差异"],
+  "common_mistakes": ["将相关性等同于正确性", "忽略回答完整性只关注切题度", "评估标准不一致导致分数不可比"],
+  "error_cases": [{"error": "回答切题但不完整导致相关性分数虚高", "solution": "引入回答完整性评估维度，综合衡量相关性和完整性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag-evaluation"], "next_skills": ["context-precision", "answer-correctness"], "related_skills": ["faithfulness", "context-recall"], "scenarios": ["回答质量评估", "RAG策略对比", "用户满意度预测"]},
+  "related_terms": ["faithfulness", "answer-correctness", "context-precision"],
+  "tags": ["rag", "evaluation", "metric"],
+  "source": "RAGAS Answer Relevancy Metric"
+}

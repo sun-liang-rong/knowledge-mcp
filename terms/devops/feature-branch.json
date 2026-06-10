@@ -1,0 +1,19 @@
+{
+  "id": "devops_feature-branch",
+  "term": "Feature Branch",
+  "translation": "功能分支",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "beginner",
+  "definition": "为开发某个特定功能而从主分支创建的临时分支，开发完成后通过合并请求合回主分支。",
+  "actual_meaning": "功能分支是最常见的 Git 工作流模式。每个功能/修复在独立分支上开发，通过 PR/MR 进行代码审查后合并。关键是要保持分支生命周期短，避免长期分支导致的合并地狱。",
+  "when_used": "开发新功能、修复 Bug、进行实验性改动时，需要与主分支隔离开发。",
+  "example": "# 功能分支工作流\n# 创建功能分支\ngit checkout -b feature/user-auth main\n\n# 开发并提交\ngit add .\ngit commit -m \"feat: add user authentication\"\ngit push origin feature/user-auth\n\n# 创建 PR，Review 后合并\ngit checkout main\ngit merge --no-ff feature/user-auth\ngit branch -d feature/user-auth",
+  "best_practices": ["分支命名规范：feature/、fix/、chore/ 前缀", "保持分支生命周期短（建议不超过 2 天）", "频繁从主分支 rebase 减少合并冲突", "合并前必须通过 CI 检查和代码审查"],
+  "common_mistakes": ["分支存在时间过长导致合并冲突严重", "一个分支包含多个不相关的改动", "直接在主分支上开发跳过 PR 流程", "合并后不删除已合并的分支导致分支泛滥"],
+  "error_cases": [{"error": "合并冲突无法自动解决", "solution": "频繁 rebase 主分支，保持分支与主干差异最小"}, {"error": "功能分支与主分支差异过大", "solution": "拆分为更小的子功能分支，逐步合并"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["git"], "next_skills": ["trunk-based-dev", "ci-cd"], "related_skills": ["git", "ci-cd", "code-review"], "scenarios": ["团队日常功能开发", "多人协作的分支管理", "热修复的紧急分支处理"]},
+  "related_terms": ["trunk-based-dev", "ci-cd", "pipeline", "git"],
+  "tags": ["devops", "git", "branching", "workflow"],
+  "source": "Git 工作流实践"
+}

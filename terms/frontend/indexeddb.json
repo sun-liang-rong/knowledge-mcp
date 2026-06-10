@@ -1,0 +1,21 @@
+{
+  "id": "frontend_indexeddb",
+  "term": "IndexedDB",
+  "translation": "索引数据库",
+  "layer": "术语层",
+  "category": "frontend",
+  "sub_category": "数据存储",
+  "difficulty": "intermediate",
+  "definition": "IndexedDB是浏览器内置的低级API，用于在客户端存储大量结构化数据，支持索引、事务和游标操作，存储容量远大于Local Storage（可达数百MB甚至更大）。",
+  "actual_meaning": "IndexedDB是一个运行在浏览器中的NoSQL数据库，支持存储JavaScript对象、二进制数据等复杂数据类型。它采用异步API设计，支持事务、索引查询和游标遍历，适合需要离线存储大量数据的Web应用。常用封装库如idb、Dexie.js可简化其复杂的原生API。",
+  "when_used": "1. 离线Web应用需要存储大量本地数据\n2. 缓存API响应数据以减少网络请求\n3. 存储文件、图片等二进制大对象",
+  "example": "```javascript\n// 使用idb库简化操作\nimport { openDB } from 'idb';\n\nconst db = await openDB('myDB', 1, {\n  upgrade(db) {\n    const store = db.createObjectStore('users', { keyPath: 'id' });\n    store.createIndex('by-name', 'name');\n  }\n});\n\n// 写入数据\nawait db.put('users', { id: 1, name: '张三', age: 25 });\n\n// 查询数据\nconst user = await db.get('users', 1);\nconst all = await db.getAllFromIndex('users', 'by-name', '张三');\n```",
+  "common_misunderstanding": "1. IndexedDB是同步API——原生IndexedDB是基于事件的异步API，需要封装为Promise使用\n2. IndexedDB支持SQL查询——它是NoSQL数据库，不支持SQL语法，需要通过索引和游标查询",
+  "error_cases": [{"error": "数据库版本升级失败", "description": "修改数据库结构时未正确处理onupgradeneeded事件", "solution": "在versionchange事件中处理schema迁移"}, {"error": "事务被自动提交", "description": "异步操作之间穿插了其他微任务导致事务提前结束", "solution": "在事务回调中避免使用await，或将所有操作在事务创建后链式执行"}],
+  "related_terms": ["local-storage", "cache-api", "service-worker", "websql"],
+  "tags": ["frontend", "数据存储", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

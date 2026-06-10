@@ -1,0 +1,24 @@
+{
+  "id": "nodejs_prisma",
+  "term": "Prisma",
+  "translation": "Prisma ORM",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Node.js",
+  "difficulty": "intermediate",
+  "definition": "一个现代化的Node.js/TypeScript ORM工具，通过声明式的Schema定义数据库模型，提供类型安全的数据库查询客户端和自动迁移工具。",
+  "actual_meaning": "Prisma采用Schema-first的方式定义数据模型，通过Prisma Client生成完全类型安全的查询API。它支持多种数据库（PostgreSQL、MySQL、SQLite等），Prisma Migrate管理数据库迁移，Prisma Studio提供可视化数据管理界面。",
+  "when_used": "1. TypeScript项目需要类型安全的数据库操作\n2. 需要快速迭代数据库Schema变更\n3. 团队协作开发需要统一的数据访问层\n4. 需要支持多种数据库后端的项目",
+  "example": "```javascript\n// schema.prisma\n// model User {\n//   id    Int     @id @default(autoincrement())\n//   email String  @unique\n//   name  String?\n//   posts Post[]\n// }\n\nimport { PrismaClient } from '@prisma/client';\n\nconst prisma = new PrismaClient();\n\nconst user = await prisma.user.create({\n  data: {\n    email: 'alice@example.com',\n    name: 'Alice',\n  },\n});\n\nconst users = await prisma.user.findMany({\n  where: { name: { contains: 'Ali' } },\n  include: { posts: true },\n});\n```",
+  "common_misunderstanding": "1. 误以为Prisma会自动生成数据库表，实际上需要运行prisma migrate命令\n2. 误以为Prisma Client是通用ORM，实际上它是根据Schema自动生成的定制化客户端",
+  "error_cases": [
+    {"error": "PrismaClientInitializationError", "description": "数据库连接失败或Prisma Client未生成", "solution": "运行npx prisma generate生成客户端，检查数据库连接字符串"},
+    {"error": "Unique constraint failed on the fields", "description": "违反了唯一约束条件", "solution": "在插入前检查唯一性，或使用upsert操作"}
+  ],
+  "related_terms": ["drizzle", "typeorm", "sequelize"],
+  "tags": ["nodejs", "Node.js", "orm", "database", "typescript", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

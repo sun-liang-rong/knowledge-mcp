@@ -1,0 +1,32 @@
+{
+  "id": "git_git_flow",
+  "term": "Git Flow",
+  "translation": "Git工作流",
+  "layer": "框架层",
+  "category": "git",
+  "sub_category": "版本控制",
+  "difficulty": "intermediate",
+  "definition": "一种基于分支的Git工作流模型，定义了功能分支、发布分支、热修复分支等角色，用于规范团队协作开发流程。",
+  "actual_meaning": "Git Flow是由Vincent Driessen提出的分支管理策略，定义了main（生产）、develop（开发）、feature（功能）、release（发布）和hotfix（热修复）五种分支类型。它适合有明确发布周期的项目，但分支较多、流程较重，对于持续部署的项目可能过于复杂。",
+  "when_used": "1. 有固定发布周期的项目\n2. 需要同时维护多个版本的软件\n3. 团队规模较大需要规范分支管理\n4. 需要区分开发环境和生产环境",
+  "example": "```bash\n# 初始化Git Flow\ngit flow init\n\n# 创建功能分支\ngit flow feature start new-login\n# 等同于: git checkout -b feature/new-login develop\n\n# 完成功能分支\ngit flow feature finish new-login\n# 等同于: 合并到develop并删除feature分支\n\n# 创建发布分支\ngit flow release start 1.2.0\n# 等同于: git checkout -b release/1.2.0 develop\n\n# 完成发布\ngit flow release finish 1.2.0\n# 等同于: 合并到main和develop，打标签\n\n# 创建热修复分支\ngit flow hotfix start fix-crash\n# 等同于: git checkout -b hotfix/fix-crash main\n\n# 完成热修复\ngit flow hotfix finish fix-crash\n# 等同于: 合并到main和develop\n```",
+  "common_misunderstanding": "1. Git Flow适合所有项目：对于持续部署的小项目，Git Flow过于复杂\n2. 必须使用git flow命令：Git Flow只是一种分支命名和管理策略，可以用原生Git命令实现\n3. develop分支必须存在：小型团队可以直接在main上开发",
+  "error_cases": [
+    {
+      "error": "分支混乱",
+      "description": "长期未合并的分支导致冲突增多",
+      "solution": "定期同步develop分支，及时完成功能分支"
+    },
+    {
+      "error": "发布冲突",
+      "description": "release分支与develop分支差异过大",
+      "solution": "缩短发布周期，频繁从develop创建release分支"
+    }
+  ],
+  "related_terms": ["trunk_based", "branching_strategy", "merge", "tag"],
+  "tags": ["git", "版本控制", "工作流", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

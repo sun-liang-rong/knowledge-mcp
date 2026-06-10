@@ -1,0 +1,19 @@
+{
+  "id": "system-design_uuid-sd",
+  "term": "UUID",
+  "translation": "通用唯一标识符",
+  "layer": "术语层",
+  "category": "system-design",
+  "difficulty": "beginner",
+  "definition": "128位的标识符，标准格式为xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx，理论上全球唯一",
+  "actual_meaning": "最简单的分布式ID方案，无需协调即可生成，但UUIDv4无序不适合做数据库主键，UUIDv7是时间有序的",
+  "when_used": "分布式系统唯一标识、数据库主键、请求追踪ID",
+  "example": "// UUID生成\nimport { v4 as uuidv4, v7 as uuidv7 } from 'uuid';\nconst id = uuidv4(); // 随机UUID\nconst ordered = uuidv7(); // 时间有序UUID",
+  "best_practices": ["数据库主键优先使用UUIDv7", "存储为BINARY(16)节省空间", "避免在URL中暴露UUID"],
+  "common_mistakes": ["使用UUIDv4做数据库主键导致B+树页分裂", "将UUID存储为VARCHAR浪费空间"],
+  "error_cases": [{"error": "UUIDv4导致MySQL自增主键性能下降", "solution": "改用UUIDv7或雪花ID保证有序性"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["snowflake-id", "ulid-sd"], "related_skills": ["distributed-id"], "scenarios": ["通用唯一标识"]},
+  "related_terms": ["snowflake-id", "ulid-sd", "distributed-id"],
+  "tags": ["ID", "标准"],
+  "source": "系统设计"
+}

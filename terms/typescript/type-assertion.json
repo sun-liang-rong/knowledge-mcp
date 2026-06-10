@@ -1,0 +1,24 @@
+{
+  "id": "ts_type_assertion",
+  "term": "Type Assertion",
+  "translation": "类型断言",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "TypeScript",
+  "difficulty": "beginner",
+  "definition": "类型断言是一种告诉 TypeScript 编译器\"我比你更了解某个值的类型\"的机制，使用 as 语法或尖括号语法将值转换为更具体的类型。",
+  "actual_meaning": "类型断言不会进行任何运行时转换或检查，它纯粹是编译时的类型覆盖。最常见于处理 DOM 查询、第三方库返回值、联合类型收窄等场景。使用时应确保断言的类型是安全的，否则可能导致运行时错误。as 语法比尖括号语法更推荐，因为后者在 JSX 中会产生歧义。",
+  "when_used": "1. DOM 查询时确定元素类型（document.getElementById）\n2. 处理第三方库返回值的类型\n3. 从联合类型中收窄到具体类型\n4. 将 unknown 类型转换为已知类型",
+  "example": "```typescript\n// DOM 查询\nconst canvas = document.getElementById('canvas') as HTMLCanvasElement;\nconst ctx = canvas.getContext('2d');\n\n// 联合类型收窄\nfunction format(input: string | number) {\n  const str = input as string;\n  return str.toUpperCase();\n}\n\n// 尖括号语法（不推荐在 JSX 中使用）\nconst value = <string>someValue;\n```",
+  "common_misunderstanding": "1. 以为类型断言会进行运行时类型转换——类型断言只在编译时起作用，不改变运行时值\n2. 以为类型断言是安全的——错误的断言会导致运行时错误，应尽量使用类型守卫替代\n3. 滥用类型断言来绕过类型检查——这等于放弃了 TypeScript 的类型保护",
+  "error_cases": [
+    {"error": "Conversion of type 'X' to type 'Y' may be a mistake", "description": "断言的两个类型没有足够的重叠", "solution": "检查类型是否正确，或使用双重断言 as unknown as TargetType（需谨慎使用）"},
+    {"error": "Cannot perform an action on a non-object type", "description": "对断言后的类型调用了该类型不存在的方法", "solution": "断言不保证运行时安全，使用类型守卫进行运行时检查"}
+  ],
+  "related_terms": ["type-inference", "unknown", "type-guard", "satisfies"],
+  "tags": ["typescript", "类型系统", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

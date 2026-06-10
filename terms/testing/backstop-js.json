@@ -1,0 +1,19 @@
+{
+  "id": "testing_backstop_js",
+  "term": "BackstopJS",
+  "translation": "BackstopJS视觉回归测试",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "基于Puppeteer的开源视觉回归测试工具，通过截取页面快照并对比差异检测视觉变化。",
+  "actual_meaning": "BackstopJS是轻量级的视觉回归测试工具。使用Puppeteer截取页面快照，与基线图片进行像素级对比。支持响应式测试、交互测试（click、fill等操作）。配置简单，通过backstop.json定义测试场景。报告以HTML页面展示差异。适合小型项目的视觉测试。",
+  "when_used": "1. 小型项目的视觉回归测试\n2. CSS变更的影响检测\n3. 响应式设计验证\n4. 快速搭建视觉测试",
+  "example": "```json\n// backstop.json\n{\n  \"id\": \"my_project\",\n  \"viewports\": [\n    { \"label\": \"phone\", \"width\": 375, \"height\": 667 },\n    { \"label\": \"desktop\", \"width\": 1280, \"height\": 800 }\n  ],\n  \"scenarios\": [\n    {\n      \"label\": \"Homepage\",\n      \"url\": \"http://localhost:3000/\",\n      \"selectors\": [\"document\"],\n      \"misMatchThreshold\": 0.1\n    },\n    {\n      \"label\": \"Login Page\",\n      \"url\": \"http://localhost:3000/login\",\n      \"selectors\": [\"document\"],\n      \"clickSelector\": \"#login-btn\",\n      \"postInteractionWait\": 1000\n    }\n  ]\n}\n```\n\n```bash\n# 生成基线\nbackstop reference\n\n# 运行测试\nbackstop test\n\n# 接受变更\nbackstop approve\n```",
+  "best_practices": ["为关键页面创建测试场景", "使用selectors精确定位测试区域", "配置misMatchThreshold容忍像素差异"],
+  "common_mistakes": ["misMatchThreshold设置过低导致误报", "未更新基线就运行测试", "动态内容导致快照不稳定"],
+  "error_cases": [{"error": "Visual mismatch detected", "solution": "运行backstop approve接受变更，或修复CSS问题"}, {"error": "Puppeteer launch failed", "solution": "检查Chrome/Chromium是否正确安装"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["chromatic-test"], "related_skills": ["percy-test"], "scenarios": ["CSS回归测试", "响应式验证"]},
+  "related_terms": ["testing_visual_regression"],
+  "tags": ["testing", "BackstopJS", "视觉测试", "Puppeteer", "CSS"],
+  "source": "开发者知识图谱"
+}

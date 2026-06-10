@@ -1,0 +1,19 @@
+{
+  "id": "devops_packer-build",
+  "term": "Packer Build",
+  "translation": "Packer 构建",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "Packer Build 是使用 HashiCorp Packer 自动创建机器镜像（AMI、VM Image、Container Image 等）的过程，通过 HCL 模板定义构建步骤。",
+  "actual_meaning": "Packer 实现了基础设施镜像的自动化构建，确保所有服务器从相同的黄金镜像启动，是不可变基础设施的基础。",
+  "when_used": "需要为云环境自动化构建标准化机器镜像时使用。",
+  "example": "packer {\n  required_plugins {\n    amazon = {\n      version = \"~> 1.0\"\n      source  = \"github.com/hashicorp/amazon\"\n    }\n  }\n}\nsource \"amazon-ebs\" \"ubuntu\" {\n  ami_name      = \"my-app-{{timestamp}}\"\n  instance_type = \"t3.micro\"\n  source_ami_filter {\n    filters = {\n      name = \"ubuntu/images/*ubuntu-jammy-22.04-amd64-server-*\"\n    }\n    owners = [\"099720109477\"]\n  }\n  ssh_username = \"ubuntu\"\n}\nbuild {\n  sources = [\"source.amazon-ebs.ubuntu\"]\n  provisioner \"shell\" {\n    script = \"scripts/setup.sh\"\n  }\n}",
+  "best_practices": ["使用 HCL2 格式而非旧的 JSON 格式", "在 CI/CD 中自动化 Packer 构建", "使用 variables 参数化构建", "构建后进行镜像验证测试"],
+  "common_mistakes": ["source_ami_filter 匹配不到 AMI 导致构建失败", "provisioner 脚本缺少执行权限", "未设置足够的构建超时时间", "AMI 名称重复导致冲突"],
+  "error_cases": [{"error": "No AMI was found matching filters", "solution": "检查 source_ami_filter 的 filters 和 owners 是否正确"}, {"error": "Timeout waiting for SSH to become available", "solution": "检查安全组是否允许 SSH 访问，或增加 SSH 超时配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["infrastructure-as-code"], "next_skills": ["immutable-infrastructure"], "related_skills": ["terraform", "vagrant-vm"], "scenarios": ["云镜像构建", "黄金镜像创建", "CI/CD 镜像流水线"]},
+  "related_terms": ["vagrant-vm", "immutable-infrastructure"],
+  "tags": ["packer", "image-building", "infrastructure-as-code", "immutable"],
+  "source": "HashiCorp Packer Documentation"
+}

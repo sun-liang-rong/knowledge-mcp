@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_typeorm-nestjs",
+  "term": "TypeORM Integration",
+  "translation": "TypeORM 集成",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS 与 TypeORM 的集成，提供类型安全的数据库操作和实体关系管理。",
+  "actual_meaning": "TypeORM 是 NestJS 最常用的 ORM 之一，通过装饰器定义实体和关系，与 NestJS 的依赖注入系统深度集成。",
+  "when_used": "使用关系型数据库（MySQL、PostgreSQL 等）、需要类型安全的数据库操作、或管理复杂实体关系时。",
+  "example": "```typescript\nimport { TypeOrmModule } from '@nestjs/typeorm';\nimport { Entity, Column, PrimaryGeneratedColumn, ManyToOne } from 'typeorm';\n\n// 实体定义\n@Entity()\nexport class User {\n  @PrimaryGeneratedColumn('uuid')\n  id: string;\n\n  @Column()\n  name: string;\n\n  @Column({ unique: true })\n  email: string;\n\n  @ManyToOne(() => Department, dept => dept.users)\n  department: Department;\n}\n\n// 模块配置\n@Module({\n  imports: [\n    TypeOrmModule.forRoot({\n      type: 'postgres',\n      host: 'localhost',\n      port: 5432,\n      username: 'user',\n      password: 'pass',\n      database: 'mydb',\n      entities: [User],\n      synchronize: true, // 开发环境自动同步\n    }),\n    TypeOrmModule.forFeature([User]),\n  ],\n})\nexport class AppModule {}\n\n// Service 中使用\n@Injectable()\nexport class UsersService {\n  constructor(\n    @InjectRepository(User)\n    private usersRepo: Repository<User>,\n  ) {}\n\n  findAll() { return this.usersRepo.find(); }\n  findById(id: string) { return this.usersRepo.findOneBy({ id }); }\n}\n```",
+  "best_practices": ["生产环境关闭 synchronize", "使用 Repository 模式", "使用 Migration 管理数据库变更"],
+  "common_mistakes": ["生产环境开启 synchronize", "不使用事务处理复杂操作"],
+  "error_cases": [{"error": "Entity not found", "solution": "检查实体是否在 forFeature 中注册"}, {"error": "Connection failed", "solution": "检查数据库配置和连接"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["module", "dependency-injection"], "next_skills": [], "related_skills": ["prisma-nestjs", "mongoose-nestjs"], "scenarios": ["数据库操作", "ORM", "关系管理"]},
+  "related_terms": ["prisma-nestjs", "mongoose-nestjs"],
+  "tags": ["typeorm", "orm", "database"],
+  "source": "https://docs.nestjs.com/techniques/database"
+}

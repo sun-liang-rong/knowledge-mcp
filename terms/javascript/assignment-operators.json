@@ -1,0 +1,19 @@
+{
+  "id": "javascript_assignment_operators",
+  "term": "Assignment Operators",
+  "translation": "赋值运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "赋值运算符将右侧的值赋给左侧的变量。除了基本赋值(=)外，还有复合赋值运算符如 +=、-=、*=、/=、%=、**=、<<=、>>=、>>>=、&=、|=、^=，以及 ES2021 的逻辑赋值 &&=、||=、??=。",
+  "actual_meaning": "赋值运算符是编程的基础。复合赋值是语法糖，如 x += y 等价于 x = x + y。解构赋值是 ES6 引入的强大特性。",
+  "when_used": "所有需要给变量赋值、更新变量值、累加计算等场景。",
+  "example": "// 基本赋值\nlet x = 10;\n\n// 算术复合赋值\nx += 5; // x = x + 5 → 15\nx -= 3; // x = x - 3 → 12\nx *= 2; // x = x * 2 → 24\nx /= 4; // x = x / 4 → 6\nx %= 4; // x = x % 4 → 2\nx **= 3; // x = x ** 3 → 8\n\n// 位运算赋值\nlet flags = 0b1010;\nflags &= 0b1100; // 0b1000\nflags |= 0b0001; // 0b1001\nflags ^= 0b1111; // 0b0110\n\n// 逻辑赋值（ES2021）\nlet a = null;\na ??= 42; // 42\nlet b = '';\nb ||= 'default'; // 'default'\nlet c = 'hello';\nc &&= c.toUpperCase(); // 'HELLO'",
+  "best_practices": ["使用解构赋值简化对象/数组操作", "使用 ??= 替代 x = x ?? default", "避免在条件表达式中使用赋值", "const 用于不重新赋值的变量"],
+  "common_mistakes": ["在条件中误用 = 而非 ===", "解构赋值的默认值在 undefined 时触发", "+= 对字符串会进行拼接而非加法"],
+  "error_cases": [{"error": "Assignment to constant variable", "solution": "const 变量不能重新赋值，使用 let 或改变数据结构"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["javascript_logical_assignment_operators", "javascript_destructuring"], "related_skills": ["javascript_logical_operators"], "scenarios": ["变量赋值", "累加计算", "状态更新"]},
+  "related_terms": ["logical-assignment-operators", "destructuring", "const", "let"],
+  "tags": ["operator", "assignment", "compound"],
+  "source": "ECMAScript Specification"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "llm_claude_api",
+  "term": "Claude API",
+  "translation": "Claude API",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "Anthropic提供的Claude模型API接口，支持对话、工具使用、视觉等能力。",
+  "actual_meaning": "与OpenAI API并列的主流LLM API。Claude以安全性和长文本能力著称，支持200K上下文窗口。API格式与OpenAI不同，需要使用anthropic SDK。",
+  "when_used": "调用Claude模型进行文本生成；构建基于Claude的应用；需要长上下文处理的场景；需要高安全性的场景。",
+  "example": "import anthropic\nclient = anthropic.Anthropic()\n# 基本调用\nmessage = client.messages.create(\n    model='claude-sonnet-4-20250514',\n    max_tokens=1024,\n    system='你是一个有用的助手',\n    messages=[\n        {'role': 'user', 'content': '解释什么是RAG'}\n    ]\n)\nprint(message.content[0].text)\n# 流式调用\nwith client.messages.stream(\n    model='claude-sonnet-4-20250514',\n    max_tokens=1024,\n    messages=[{'role': 'user', 'content': '写一首诗'}]\n) as stream:\n    for text in stream.text_stream:\n        print(text, end='', flush=True)",
+  "best_practices": ["使用anthropic SDK而非直接HTTP调用", "system参数单独传而非放在messages中", "合理设置max_tokens避免输出被截断", "使用prompt caching降低重复prompt的成本"],
+  "common_mistakes": ["用OpenAI的格式调用Claude API", "忘记设置max_tokens导致输出不完整", "system prompt放在messages中而非system参数"],
+  "error_cases": [{"error": "API调用格式错误", "solution": "使用anthropic SDK，参考官方文档"}, {"error": "输出被截断", "solution": "增大max_tokens或检查是否触发了安全过滤"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["anthropic-sdk", "function-calling-llm"], "related_skills": ["openai-api", "anthropic-sdk"], "scenarios": ["API开发", "应用构建"]},
+  "related_terms": ["anthropic-sdk", "openai-api", "system-prompt"],
+  "tags": ["API", "Anthropic", "Claude"],
+  "source": "Anthropic Documentation"
+}

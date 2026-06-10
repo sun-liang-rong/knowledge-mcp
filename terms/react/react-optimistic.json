@@ -1,0 +1,20 @@
+{
+  "id": "react_react-optimistic",
+  "term": "Optimistic Updates",
+  "translation": "乐观更新",
+  "layer": "最佳实践层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "在异步操作完成前就更新UI的技术，假设操作会成功，失败时回滚。React 19提供useOptimistic钩子原生支持。",
+  "实际_meaning": "在实际开发中用于点赞、评论、购物车操作等场景，立即反映用户操作的结果，提升交互体验，失败时回滚并提示。",
+  "实际_meaning": "在实际开发中用于点赞、评论、购物车操作等场景，立即反映用户操作的结果，提升交互体验，失败时回滚并提示。",
+  "when_used": "社交互动（点赞、评论）、购物车操作、表单提交、状态切换等需要即时反馈的场景。",
+  "example": "function MessageThread({ messages, sendMessage }) {\n  const [optimisticMessages, addOptimistic] = useOptimistic(\n    messages,\n    (state, newMsg) => [...state, { text: newMsg, sending: true }]\n  )\n  async function handleSend(formData) {\n    addOptimistic(formData.get('message'))\n    await sendMessage(formData)\n  }\n  return <form action={handleSend}>...</form>\n}",
+  "best_practices": ["乐观更新UI同时在后台发送请求", "失败时回滚并显示错误提示", "使用useOptimistic简化乐观更新逻辑"],
+  "common_mistakes": ["乐观更新后未处理失败回滚", "乐观状态与服务器状态不同步", "多个乐观更新冲突导致数据错乱"],
+  "error_cases": [{"error": "乐观更新失败后UI未回滚", "solution": "在catch中恢复之前的状态，或使用useOptimistic自动回滚"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["react_state-management", "react_async"], "next_skills": ["react_form-action", "react_server-actions"], "related_skills": ["react_form-action", "react_server-actions"], "scenarios": ["社交互动", "购物车", "状态切换"]},
+  "related_terms": ["useOptimistic", "server-actions", "form-action", "rollback"],
+  "tags": ["乐观更新", "用户体验", "React 19", "异步"],
+  "source": "React官方文档"
+}

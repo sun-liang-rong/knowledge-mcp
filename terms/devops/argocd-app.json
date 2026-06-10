@@ -1,0 +1,19 @@
+{
+  "id": "devops_argocd-app",
+  "term": "ArgoCD Application",
+  "translation": "ArgoCD 应用",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "ArgoCD Application 是 ArgoCD 中的核心自定义资源，定义了 Git 仓库中的 Kubernetes 清单与目标集群之间的同步关系。",
+  "actual_meaning": "在实际开发中，ArgoCD Application 将 Git 仓库中的 Kubernetes 资源声明映射到目标集群，实现声明式 GitOps 部署。",
+  "when_used": "需要通过 Git 仓库自动管理 Kubernetes 应用部署时使用。",
+  "example": "apiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata:\n  name: my-app\n  namespace: argocd\nspec:\n  project: default\n  source:\n    repoURL: https://github.com/org/repo.git\n    targetRevision: HEAD\n    path: k8s/manifests\n  destination:\n    server: https://kubernetes.default.svc\n    namespace: my-app",
+  "best_practices": ["使用 App of Apps 模式管理多个应用", "为不同环境使用不同的 Application 资源", "配置自动同步策略时设置 selfHeal", "使用 Projects 限制应用的部署范围"],
+  "common_mistakes": ["未正确设置 namespace 导致找不到资源", "source.path 指向错误的目录", "忽略 syncPolicy 配置导致手动同步", "未配置 finalizer 导致删除时资源残留"],
+  "error_cases": [{"error": "application references project which does not exist", "solution": "确保 Application 的 spec.project 引用了已存在的 AppProject"}, {"error": "repository not accessible", "solution": "检查 repoURL 是否正确，以及是否配置了仓库凭证"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["kubernetes", "gitops"], "next_skills": ["argocd-project", "argocd-sync"], "related_skills": ["fluxcd-kustomization", "helm"], "scenarios": ["GitOps 持续部署", "多环境管理", "自动同步策略"]},
+  "related_terms": ["argocd-project", "argocd-sync", "argocd-rollback"],
+  "tags": ["gitops", "kubernetes", "cd", "argocd"],
+  "source": "ArgoCD Official Documentation"
+}

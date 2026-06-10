@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_knex",
+  "term": "Knex.js",
+  "translation": "Knex.js",
+  "layer": "框架层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Knex.js 是 Node.js 的 SQL 查询构建器和数据库迁移工具，支持 PostgreSQL、MySQL、SQLite 等多种数据库。",
+  "实际含义": "Knex 提供链式 API 构建 SQL 查询，内置迁移系统管理数据库 schema 变更。既可作为查询构建器也可作为完整 ORM 使用。",
+  "when_used": "数据库迁移管理、多数据库支持、查询构建器需求时。",
+  "example": "const knex = require('knex')({\n  client: 'pg',\n  connection: process.env.DATABASE_URL\n});\n\n// 查询构建\nconst users = await knex('users')\n  .where('age', '>', 18)\n  .orderBy('name')\n  .limit(10);\n\n// 插入\nawait knex('users').insert({ name: 'John', email: 'john@example.com' });\n\n// 事务\nawait knex.transaction(async (trx) => {\n  await trx('accounts').where('id', 1).decrement('balance', 100);\n  await trx('accounts').where('id', 2).increment('balance', 100);\n});\n\n// 迁移\n// npx knex migrate:make create_users\n// npx knex migrate:latest\n// npx knex migrate:rollback",
+  "best_practices": ["使用迁移管理 schema 变更", "使用参数化查询", "配合 TypeScript 使用类型支持"],
+  "common_mistakes": ["不使用迁移手动修改数据库", "链式查询不使用 await", "不处理事务回滚"],
+  "error_cases": [{"error": "Migration file not found", "solution": "检查 knexfile.js 的 migrations 目录配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["pg-node", "mysql2"], "next_skills": ["prisma-client"], "related_skills": ["prisma-client"], "scenarios": ["数据库迁移", "查询构建", "多数据库"]},
+  "related_terms": ["pg-node", "mysql2", "prisma-client"],
+  "tags": ["database", "query-builder", "migration"],
+  "source": "https://knexjs.org/"
+}

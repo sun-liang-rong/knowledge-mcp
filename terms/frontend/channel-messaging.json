@@ -1,0 +1,19 @@
+{
+  "id": "frontend_channel_messaging",
+  "term": "Channel Messaging API",
+  "translation": "频道消息 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "浏览器提供的通过 MessageChannel 在两个不同上下文（如主线程与 Worker、iframe）之间建立双向通信通道的 API。",
+  "actual_meaning": "MessageChannel 创建一对相互连接的 MessagePort 端口，一端发送消息另一端立即接收。相比 postMessage 的单向通信，MessageChannel 提供可靠的双向通道，适合需要频繁交互的场景。transferable 对象（如 ArrayBuffer）可以通过 ports 传输而无需复制。",
+  "when_used": "1. 主线程与 Web Worker 双向通信\n2. 与 iframe 安全通信\n3. Service Worker 与客户端通信\n4. 插件和宿主页面之间的通信",
+  "example": "```javascript\n// 创建消息通道\nconst channel = new MessageChannel();\n\n// port1 在主线程接收消息\nchannel.port1.onmessage = (event) => {\n  console.log('主线程收到:', event.data);\n};\n\n// port2 发送给 Worker\nworker.postMessage({ port: channel.port2 }, [channel.port2]);\n\n// Worker 中接收并回复\nself.onmessage = (e) => {\n  const port = e.data.port;\n  port.onmessage = (event) => {\n    const result = heavyComputation(event.data);\n    port.postMessage(result);\n  };\n};\n\n// 与 iframe 通信\nconst iframeChannel = new MessageChannel();\niframe.contentWindow.postMessage('init', '*', [iframeChannel.port2]);\niframeChannel.port1.onmessage = (e) => console.log('iframe says:', e.data);\n\n// 传输 ArrayBuffer（零拷贝）\nconst buffer = new ArrayBuffer(1024);\nchannel.port1.postMessage(buffer, [buffer]);\n```",
+  "best_practices": ["使用 Transferable 接口传输大数据避免复制开销", "通信完成后 close() 释放端口", "配合结构化克隆序列化复杂数据", "使用一个端口一对一路由消息"],
+  "common_mistakes": ["transfer 后原始 ArrayBuffer 变为不可用", "忘记将端口作为 transferable 传递给 Worker", "未 close 端口导致内存泄漏", "在 port close 后继续 postMessage"],
+  "error_cases": [{"error": "Failed to execute 'postMessage' on 'MessagePort'", "solution": "端口已关闭或被转移，检查端口生命周期"}, {"error": "ArrayBuffer at index 0 is already detached", "solution": "transfer 后原 ArrayBuffer 被分离，不能继续使用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["web-workers"], "next_skills": ["broadcast-channel", "service-worker"], "related_skills": ["shared-arraybuffer", "streaming"], "scenarios": ["Worker 通信", "iframe 通信", "插件系统"]},
+  "related_terms": ["broadcast-channel", "web-workers", "shared-arraybuffer"],
+  "tags": ["frontend", "通信", "Worker", "iframe"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_base-exception-filter",
+  "term": "Base Exception Filter",
+  "translation": "基础异常过滤器",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "NestJS提供的异常过滤器基类，提供默认的异常响应格式和日志记录行为",
+  "actual_meaning": "继承BaseExceptionFilter可复用默认的错误响应格式，同时自定义额外的处理逻辑（如日志、监控上报）。通过catch()方法捕获异常",
+  "when_used": "需要在默认异常处理基础上添加自定义行为（日志、监控、告警）时",
+  "example": "@Catch()\nexport class LoggingExceptionFilter extends BaseExceptionFilter {\n  private logger = new Logger('ExceptionFilter');\n  catch(exception: unknown, host: ArgumentsHost) {\n    this.logger.error(exception);\n    super.catch(exception, host);\n  }\n}",
+  "best_practices": ["继承而非重写以保持一致的错误格式", "在catch中添加日志和监控", "使用app.useGlobalFilters()全局注册"],
+  "common_mistakes": ["忘记调用super.catch()", "在继承链中多个过滤器重复处理同一异常"],
+  "error_cases": [{"error": "响应格式不一致", "solution": "确保继承BaseExceptionFilter并调用super.catch()"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["http-exception", "arguments-host"], "next_skills": ["external-exceptions-handler", "custom-exception"], "related_skills": ["exception-filters"], "scenarios": ["全局错误日志", "异常监控告警"]},
+  "related_terms": ["external-exceptions-handler", "custom-exception", "exception-filters"],
+  "tags": ["filter", "exception", "base-class", "error-handling"],
+  "source": "NestJS官方文档"
+}

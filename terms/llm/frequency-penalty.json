@@ -1,0 +1,19 @@
+{
+  "id": "llm_frequency_penalty",
+  "term": "Frequency Penalty",
+  "translation": "频率惩罚",
+  "layer": "术语层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "根据token在已生成文本中出现的频率降低其被选中概率的参数。",
+  "actual_meaning": "值越大，重复出现过的token越不容易再次被选中，减少重复内容。范围通常为-2.0到2.0，正值惩罚重复，负值鼓励重复。与presence_penalty的区别是：frequency_penalty按出现次数线性增加惩罚。",
+  "when_used": "生成长文本时防止重复；对话系统中避免重复回复；创意写作中增加多样性。",
+  "example": "import openai\n# 防止重复的设置\nresponse = openai.chat.completions.create(\n    model='gpt-4',\n    messages=[{'role': 'user', 'content': '写一篇关于AI的文章'}],\n    frequency_penalty=0.5,  # 适度惩罚重复\n    presence_penalty=0.3,   # 适度鼓励新话题\n    max_length=1000\n)",
+  "best_practices": ["frequency_penalty=0为默认值", "生成长文时设为0.3-0.8", "与presence_penalty配合使用", "过高会导致输出不连贯"],
+  "common_mistakes": ["设太高导致输出跳来跳去不连贯", "与presence_penalty混淆", "负值导致更多重复"],
+  "error_cases": [{"error": "输出内容跳跃不连贯", "solution": "降低frequency_penalty到0.3左右"}, {"error": "长文本仍然大量重复", "solution": "适当增大frequency_penalty并配合presence_penalty"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["temperature-sampling"], "next_skills": ["presence-penalty", "repetition-penalty"], "related_skills": ["presence-penalty", "top-p"], "scenarios": ["长文本生成", "对话系统"]},
+  "related_terms": ["presence-penalty", "temperature-sampling", "top-p"],
+  "tags": ["API参数", "生成控制", "LLM"],
+  "source": "OpenAI API"
+}

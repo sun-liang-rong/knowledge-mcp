@@ -1,0 +1,19 @@
+{
+  "id": "testing_chromatic_test",
+  "term": "Chromatic",
+  "translation": "Chromatic视觉测试",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "Storybook官方的视觉回归测试服务，自动捕获组件快照并对比差异，支持UI Review协作流程。",
+  "actual_meaning": "Chromatic是Storybook生态的视觉测试工具。每次代码变更自动捕获组件快照，与基线对比发现视觉回归。支持UI Review流程（团队成员审批视觉变更）。与Git集成，PR中直接展示视觉差异。云端运行，无需维护基础设施。",
+  "when_used": "1. 组件库视觉回归测试\n2. Storybook项目的UI质量保证\n3. PR中的视觉变更审查\n4. 设计系统一致性验证",
+  "example": "```bash\n# 安装\nnpm install -D chromatic\n\n# 运行\nnpx chromatic --project-token=<your-token>\n\n# CI中运行（GitHub Actions）\n# - name: Visual Testing\n#   run: npx chromatic --project-token=${{ secrets.CHROMATIC_TOKEN }}\n```\n\n```javascript\n// Button.stories.jsx\nexport default {\n  title: 'Components/Button',\n  component: Button,\n  argTypes: {\n    variant: { control: 'select', options: ['primary', 'secondary'] },\n    size: { control: 'select', options: ['sm', 'md', 'lg'] },\n  },\n};\n\nexport const Primary = { args: { variant: 'primary', label: 'Click me' } };\nexport const Secondary = { args: { variant: 'secondary', label: 'Click me' } };\nexport const Disabled = { args: { disabled: true, label: 'Click me' } };\n```",
+  "best_practices": ["为每个组件创建多个Story覆盖不同状态", "使用UI Review流程审批视觉变更", "配置threshold减少像素级误报"],
+  "common_mistakes": ["未覆盖组件的所有状态导致遗漏", "字体加载不一致导致快照差异", "动画效果导致快照不稳定"],
+  "error_cases": [{"error": "Visual changes detected", "solution": "在Chromatic UI中审查变更，Accept或Reject"}, {"error": "Storybook build failed", "solution": "检查Storybook配置和Story文件语法"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["storybook-test"], "next_skills": ["percy-test"], "related_skills": ["percy-test", "applitools"], "scenarios": ["视觉回归测试", "组件库质量保证"]},
+  "related_terms": ["testing_storybook_test"],
+  "tags": ["testing", "Chromatic", "视觉测试", "Storybook", "UI Review"],
+  "source": "开发者知识图谱"
+}

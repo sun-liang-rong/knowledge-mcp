@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-token-budget",
+  "term": "LangGraph Token Budget",
+  "translation": "LangGraph令牌预算",
+  "layer": "最佳实践层",
+  "category": "langgraph",
+  "difficulty": "advanced",
+  "definition": "LangGraph中控制和追踪LLM调用token使用量的机制，设置每个请求或会话的token预算上限，防止成本失控。",
+  "实际_meaning": "在实际开发中用于控制API成本、防止滥用、确保资源公平分配，是生产环境成本管理的关键机制。",
+  "实际_meaning": "在实际开发中用于控制API成本、防止滥用、确保资源公平分配，是生产环境成本管理的关键机制。",
+  "when_used": "生产环境成本控制、用户配额管理、防止API滥用时使用。",
+  "example": "import tiktoken\n\nclass TokenBudget:\n    def __init__(self, max_tokens_per_request=4000, max_tokens_per_session=50000):\n        self.max_per_request = max_tokens_per_request\n        self.max_per_session = max_tokens_per_session\n        self.session_used = 0\n    \n    def check_budget(self, messages):\n        enc = tiktoken.encoding_for_model('gpt-4')\n        tokens = sum(len(enc.encode(m.content)) for m in messages)\n        if tokens > self.max_per_request:\n            raise BudgetExceeded('单次请求超出token预算')\n        if self.session_used + tokens > self.max_per_session:\n            raise BudgetExceeded('会话token预算已用完')\n        self.session_used += tokens\n        return tokens",
+  "best_practices": ["设置单次请求和会话级别的token预算", "使用tiktoken精确计算token数", "在预算接近上限时提醒用户"],
+  "common_mistakes": ["未精确计算token数导致预算不准", "预算设置过严影响正常使用", "未区分输入和输出token分别计算"],
+  "error_cases": [{"error": "token预算计算不准确", "solution": "使用tiktoken库精确计算，区分不同模型的token编码方式"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["langgraph_context-window", "langgraph_cost-tracking"], "next_skills": ["langgraph_cost-tracking", "langgraph_optimization"], "related_skills": ["langgraph_cost-tracking", "langgraph_context-window"], "scenarios": ["成本控制", "用户配额", "资源管理"]},
+  "related_terms": ["tiktoken", "token-budget", "cost-control", "quota"],
+  "tags": ["Token预算", "成本控制", "配额", "管理"],
+  "source": "LangGraph官方文档"
+}

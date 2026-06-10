@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-planning-deliberative",
+  "term": "Agent Deliberative Planning",
+  "translation": "Agent审议式规划",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent在执行前进行深思熟虑的规划，分析目标、评估选项、预测后果后选择最优方案",
+  "actual_meaning": "类似人类的深思熟虑过程。Agent先收集信息，构建世界模型，生成多个候选计划，评估每个计划的可行性和风险，选择最优方案执行。适合复杂但环境相对稳定的任务",
+  "when_used": "复杂决策场景、需要多步推理的任务、资源优化问题",
+  "example": "deliberative_plan = {\n  goal: '优化系统性能',\n  options: [\n    { plan: '添加缓存', pros: ['快速', '低成本'], cons: ['数据一致性'], score: 8 },\n    { plan: '数据库优化', pros: ['根本解决'], cons: ['风险高', '耗时'], score: 6 },\n    { plan: '水平扩展', pros: ['高可用'], cons: ['成本高'], score: 7 }\n  ],\n  selected: '添加缓存',\n  reason: '最优的性价比选择'\n};",
+  "best_practices": ["为每个选项制定评估标准", "考虑计划失败的备选方案", "在执行中持续评估计划有效性"],
+  "common_mistakes": ["过度分析导致决策瘫痪", "评估标准不客观", "环境变化后未重新评估计划"],
+  "error_cases": [{"error": "计划基于过时信息导致执行失败", "solution": "在关键步骤前重新验证假设，设置计划失效触发条件"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-planning", "agent-reasoning"], "next_skills": ["agent-planning-hybrid"], "related_skills": ["agent-planning-reactive", "agent-reasoning-chain"], "scenarios": ["复杂决策", "资源优化"]},
+  "related_terms": ["agent-planning-reactive", "agent-planning-hybrid", "agent-reasoning-chain"],
+  "tags": ["planning", "deliberative", "decision-making", "evaluation"],
+  "source": "Agent架构设计"
+}

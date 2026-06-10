@@ -1,0 +1,19 @@
+{
+  "id": "frontend_notification_api",
+  "term": "Notification API",
+  "translation": "通知 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "beginner",
+  "definition": "Notification API 允许网页向用户发送系统级通知，即使页面不在前台也能显示。",
+  "actual_meaning": "需要先请求权限 Notification.requestPermission()，然后通过 new Notification() 或 ServiceWorkerRegistration.showNotification() 创建通知。",
+  "when_used": "消息提醒、任务完成通知、实时更新提醒、后台任务状态通知时。",
+  "example": "// 请求权限\nconst permission = await Notification.requestPermission();\nif (permission === 'granted') {\n  new Notification('新消息', {\n    body: '您有一条新消息',\n    icon: '/icon.png',\n    badge: '/badge.png'\n  });\n}\n\n// 在 Service Worker 中\nself.registration.showNotification('后台通知', {\n  body: '任务已完成',\n  actions: [{ action: 'open', title: '打开' }]\n});",
+  "best_practices": ["先请求权限再发送通知", "使用 Service Worker 发送持久化通知", "提供通知点击后的跳转行为"],
+  "common_mistakes": ["未检查权限状态直接发送", "发送过多通知导致用户关闭权限", "不处理通知点击事件"],
+  "error_cases": [{"error": "通知被浏览器阻止", "solution": "检查 Notification.permission 状态，引导用户在设置中开启权限"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["geolocation-api"], "related_skills": ["service-worker", "vibration-api"], "scenarios": ["消息提醒", "任务通知", "实时更新"]},
+  "related_terms": ["vibration-api", "service-worker"],
+  "tags": ["api", "notification", "browser"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API"
+}

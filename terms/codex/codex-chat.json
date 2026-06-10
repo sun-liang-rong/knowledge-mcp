@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-chat",
+  "term": "Codex Chat API",
+  "translation": "Codex 对话 API",
+  "layer": "框架层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "基于对话格式的 Codex API，支持多轮对话交互，维护上下文连续性进行代码讨论和生成。",
+  "actual_meaning": "Chat API 相比 Completions API 更适合编程辅助场景，通过多轮对话逐步澄清需求、迭代代码和完善功能。",
+  "when_used": "构建编程聊天助手、需要多轮交互的代码生成场景、或代码审查和讨论。",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\ncode_chat_history = [\n    {\"role\": \"system\", \"content\": \"You are a senior software engineer. Help with coding tasks.\"},\n]\n\ndef chat_with_codex(user_message: str) -> str:\n    code_chat_history.append({\"role\": \"user\", \"content\": user_message})\n    \n    response = client.chat.completions.create(\n        model=\"gpt-4\",\n        messages=code_chat_history,\n        temperature=0.3\n    )\n    \n    assistant_message = response.choices[0].message.content\n    code_chat_history.append({\"role\": \"assistant\", \"content\": assistant_message})\n    \n    return assistant_message\n\n# 多轮对话\nchat_with_codex(\"我需要一个 Express 中间件来处理 CORS\")\nchat_with_codex(\"请添加对 credentials 的支持\")\nchat_with_codex(\"现在添加速率限制\")\n```",
+  "best_practices": ["使用 system message 设置编程助手角色", "控制对话历史长度避免超出 token 限制", "在对话中使用代码块格式化"],
+  "common_mistakes": ["对话历史过长导致成本飙升", "不管理对话上下文导致模型忘记之前的讨论"],
+  "error_cases": [{"error": "Context length exceeded", "solution": "压缩或截断早期对话历史"}, {"error": "Model lost context", "solution": "在新消息中重新提供关键上下文"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": ["codex-agents", "codex-workflows"], "related_skills": ["codex-completions", "codex-streaming"], "scenarios": ["编程助手", "代码讨论", "迭代开发"]},
+  "related_terms": ["codex-completions", "codex-streaming"],
+  "tags": ["chat", "conversation", "multi-turn"],
+  "source": "https://platform.openai.com/docs/guides/chat-completions"
+}

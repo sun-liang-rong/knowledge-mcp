@@ -1,0 +1,19 @@
+{
+  "id": "typescript_opaque_types",
+  "term": "Opaque Types",
+  "translation": "不透明类型",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "对外部模块不透明的类型，内部结构对外不可见，只能通过模块导出的构造函数和操作函数创建和使用。",
+  "actual_meaning": "不透明类型隐藏内部实现细节，模块外部无法直接构造或解构。与品牌类型不同，不透明类型通常通过模块边界实现封装。模块只导出类型和操作函数，不暴露内部结构。Flow 语言原生支持 opaque type 关键字，TypeScript 需要手动模拟。",
+  "when_used": "1. 封装内部数据结构\n2. 限制类型的构造方式\n3. 库的公共 API 设计\n4. 防止外部直接操作内部类型",
+  "example": "```typescript\n// 模块内部（types.ts）\ndeclare const OpaqueSymbol: unique symbol;\n\nexport type Opaque<T, Tag> = T & { readonly [OpaqueSymbol]: Tag };\n\n// money.ts\nexport type Money = Opaque<number, 'Money'>;\n\nexport function createMoney(amount: number): Money {\n  if (amount < 0) throw new Error('Amount must be non-negative');\n  return amount as Money;\n}\n\nexport function addMoney(a: Money, b: Money): Money {\n  return (a + b) as Money;\n}\n\nexport function formatMoney(m: Money): string {\n  return `$${m.toFixed(2)}`;\n}\n\n// 使用\nimport { createMoney, addMoney, formatMoney, Money } from './money';\n\nconst price = createMoney(99.99);\nconst tax = createMoney(8.00);\nconst total = addMoney(price, tax);\nconsole.log(formatMoney(total));\n\n// 无法直接构造\n// const bad: Money = 100; // Error: number 不能赋值给 Money\n\n// email.ts\nexport type Email = Opaque<string, 'Email'>;\n\nexport function createEmail(value: string): Email {\n  if (!value.includes('@')) throw new Error('Invalid email');\n  return value as Email;\n}\n```",
+  "best_practices": ["通过模块边界实现真正的封装", "只导出类型和操作函数，不暴露内部结构", "在构造函数中进行运行时验证", "使用 unique symbol 避免品牌冲突"],
+  "common_mistakes": ["导出内部类型暴露了实现细节", "构造函数缺少运行时验证", "品牌符号与其他模块冲突", "过度封装导致使用不便"],
+  "error_cases": [{"error": "Cannot create opaque type directly", "solution": "使用模块导出的构造函数创建实例"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["nominal-types", "branded-types"], "next_skills": [], "related_skills": ["module-augmentation", "ambient-declarations"], "scenarios": ["API 设计", "数据封装", "类型安全"]},
+  "related_terms": ["nominal-types", "branded-types", "module"],
+  "tags": ["typescript", "类型系统", "封装", "模块"],
+  "source": "开发者知识图谱"
+}

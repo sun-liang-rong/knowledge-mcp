@@ -1,0 +1,19 @@
+{
+  "id": "frontend_web_share",
+  "term": "Web Share API",
+  "translation": "Web 分享 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "beginner",
+  "definition": "Web Share API 提供了调用系统原生分享功能的能力，将内容分享到其他应用。",
+  "actual_meaning": "navigator.share() 触发系统分享面板，支持分享文本、URL 和文件。主要在移动设备上可用，需要用户手势触发。",
+  "when_used": "社交分享、内容分发、文件分享、邀请链接分享时。",
+  "example": "async function shareContent() {\n  try {\n    await navigator.share({\n      title: '分享标题',\n      text: '分享内容描述',\n      url: window.location.href\n    });\n  } catch (err) {\n    if (err.name !== 'AbortError') {\n      // 降级为复制链接\n      await navigator.clipboard.writeText(window.location.href);\n    }\n  }\n}\n\n// 分享文件\nasync function shareFile(file) {\n  if (navigator.canShare && navigator.canShare({ files: [file] })) {\n    await navigator.share({ files: [file], title: '分享文件' });\n  }\n}",
+  "best_practices": ["使用 canShare 检查支持性", "提供降级方案（如复制链接）", "处理用户取消分享的 AbortError"],
+  "common_mistakes": ["在桌面浏览器上不检查支持性", "不处理 AbortError", "分享文件前不检查 canShare"],
+  "error_cases": [{"error": "navigator.share is not a function", "solution": "检查 API 支持性，提供复制链接等降级方案"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["clipboard-api"], "related_skills": ["notification-api"], "scenarios": ["社交分享", "内容分发", "文件分享"]},
+  "related_terms": ["clipboard-api"],
+  "tags": ["api", "share", "mobile"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Share_API"
+}

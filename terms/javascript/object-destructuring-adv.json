@@ -1,0 +1,19 @@
+{
+  "id": "javascript_object_destructuring_adv",
+  "term": "Advanced Object Destructuring",
+  "translation": "高级对象解构",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "对象解构的高级用法，包括嵌套解构、默认值、别名、剩余属性收集、函数参数解构、动态属性名解构等技巧。",
+  "actual_meaning": "解构赋值是 ES6 最实用的特性之一，高级用法可以大幅简化代码，减少临时变量，提高可读性，在 React 组件和 API 处理中无处不在。",
+  "when_used": "处理嵌套数据结构、设置默认值、重命名变量、收集剩余属性、函数参数处理等场景。",
+  "example": "// 嵌套解构\nconst { user: { name, address: { city } } } = data;\n\n// 默认值和别名\nconst { name: userName = 'Anonymous', age = 0 } = user;\n\n// 剩余属性收集\nconst { id, ...rest } = { id: 1, name: 'A', age: 25 };\n// rest = { name: 'A', age: 25 }\n\n// 函数参数解构\nfunction createUser({ name, role = 'user', ...options }) {\n  return { name, role, ...options };\n}\n\n// 动态属性名解构\nconst key = 'name';\nconst { [key]: value } = { name: 'Alice' }; // value = 'Alice'\n\n// 数组和对象混合解构\nconst { 0: first, length } = [10, 20, 30];",
+  "best_practices": ["函数参数使用解构替代 options.name 访问", "为可选参数设置默认值", "使用剩余收集 ...rest 获取未解构的属性", "嵌套解构不宜过深（超过3层影响可读性）"],
+  "common_mistakes": ["嵌套解构时中间层为 undefined 导致报错", "解构不存在的属性得到 undefined 而非默认值（null 不触发默认值）", "赋值语句需要用括号包裹解构声明"],
+  "error_cases": [{"error": "Cannot destructure property 'x' of undefined", "solution": "提供默认空对象: const { x } = obj ?? {}"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_destructuring", "javascript_objects"], "next_skills": ["javascript_spread_rest", "javascript_template_literals"], "related_skills": ["javascript_functional_programming", "javascript_array_search"], "scenarios": ["API 响应处理", "组件 props 处理", "配置对象解析"]},
+  "related_terms": ["destructuring", "spread-operator", "default-parameters"],
+  "tags": ["destructuring", "es6", "advanced", "pattern"],
+  "source": "ECMAScript Specification"
+}

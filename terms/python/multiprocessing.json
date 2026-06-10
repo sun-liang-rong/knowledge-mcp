@@ -1,0 +1,32 @@
+{
+  "id": "python_multiprocessing",
+  "term": "Multiprocessing",
+  "translation": "多进程",
+  "layer": "框架层",
+  "category": "python",
+  "sub_category": "Python",
+  "difficulty": "intermediate",
+  "definition": "multiprocessing是Python标准库模块，提供基于进程的并行执行能力。每个进程拥有独立的解释器和内存空间，可以绕过GIL限制实现真正的并行计算。",
+  "actual_meaning": "multiprocessing模块是Python处理CPU密集型任务的首选方案。它通过创建多个独立进程来利用多核CPU。与threading不同，进程间不共享内存，需要通过Queue、Pipe或共享内存等方式通信。主要组件包括Process（进程）、Pool（进程池）、Queue（队列）、Manager（共享管理器）。需要注意进程启动方式（spawn/fork）和序列化开销。",
+  "when_used": "1. CPU密集型任务的并行化（如数值计算、图像处理、数据分析）\n2. 需要绕过GIL限制的场景\n3. 批量处理大量数据（使用Pool.map分发任务）\n4. 需要进程隔离的安全计算环境",
+  "example": "```python\nfrom multiprocessing import Pool, Process, Queue\nimport os\n\ndef worker(x):\n    return x * x, os.getpid()\n\n# 使用进程池\nif __name__ == '__main__':\n    with Pool(processes=4) as pool:\n        results = pool.map(worker, range(10))\n        for result, pid in results:\n            print(f'结果: {result}, 进程ID: {pid}')\n\n    # 使用Queue通信\n    q = Queue()\n    p = Process(target=lambda q: q.put('hello'), args=(q,))\n    p.start()\n    print(q.get())  # hello\n    p.join()\n```",
+  "common_misunderstanding": "1. 忘记在if __name__ == '__main__'中启动多进程，在Windows上会导致无限递归创建进程\n2. 认为多进程可以共享变量，实际上进程间内存完全隔离\n3. 忽视进程创建和数据序列化的开销，小任务用多进程反而更慢",
+  "error_cases": [
+    {
+      "error": "RuntimeError: An attempt has been made to start a new process before the current process has finished its bootstrapping phase",
+      "description": "Windows上没有使用if __name__ == '__main__'保护",
+      "solution": "将多进程启动代码放在if __name__ == '__main__':块中"
+    },
+    {
+      "error": "PicklingError: Can't pickle",
+      "description": "传递给子进程的对象无法序列化（如lambda函数、数据库连接）",
+      "solution": "改用可序列化的函数或使用Manager共享对象"
+    }
+  ],
+  "related_terms": ["python_threading", "python_gil", "python_async", "python_concurrent"],
+  "tags": ["python", "Python", "intermediate", "多进程", "并发", "并行"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "typescript_decorators_metadata",
+  "term": "Decorators Metadata",
+  "translation": "装饰器元数据",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "TC39 Decorators Metadata 提案，允许装饰器在类和成员上存储和读取元数据，配合 Stage 3 装饰器使用。",
+  "actual_meaning": "Decorators Metadata 通过 Symbol.metadata 和 context.metadata 提供标准化的元数据存储。与旧的 reflect-metadata 不同，新提案使用 Symbol.metadata 作为元数据键，每个类有自己的元数据对象。TypeScript 5.2+ 支持。",
+  "when_used": "1. 依赖注入框架存储注入信息\n2. 验证框架存储验证规则\n3. 序列化框架存储字段映射\n4. 路由框架存储路由元信息",
+  "example": "```typescript\n// 使用 Symbol.metadata 存取元数据\nfunction meta(key: string, value: unknown) {\n  return function (_target: unknown, context: ClassMemberDecoratorContext) {\n    const existing = (context.metadata[key] ??= []);\n    existing.push({ name: String(context.name), value });\n  };\n}\n\nclass UserController {\n  @meta('routes', { path: '/users', method: 'GET' })\n  getUsers() { /* ... */ }\n\n  @meta('routes', { path: '/users', method: 'POST' })\n  createUser() { /* ... */ }\n}\n\n// 读取元数据\nconst routes = UserController[Symbol.metadata]?.routes;\nconsole.log(routes);\n// [{ name: 'getUsers', value: { path: '/users', method: 'GET' } }, ...]\n\n// 依赖注入示例\nconst injectable = Symbol('injectable');\n\nfunction Injectable() {\n  return function (target: Function, context: ClassDecoratorContext) {\n    context.metadata[injectable] = true;\n  };\n}\n\nfunction Inject(token: string) {\n  return function (_target: undefined, context: ClassFieldDecoratorContext) {\n    context.metadata['inject_' + String(context.name)] = token;\n  };\n}\n\n@Injectable()\nclass MyService {\n  @Inject('Logger')\n  logger: any;\n}\n```",
+  "best_practices": ["使用 Symbol.metadata 作为元数据键", "TypeScript 5.2+ 使用 --experimentalDecorators 不再需要", "元数据对象是每个类独立的", "配合 context.access 提供运行时访问能力"],
+  "common_mistakes": ["混淆 Decorators Metadata 和 reflect-metadata", "TypeScript 版本低于 5.2 不支持", "元数据是浅拷贝，复杂对象需注意引用", "context.metadata 是类级别的共享对象"],
+  "error_cases": [{"error": "Symbol.metadata is not defined", "solution": "需要 polyfill Symbol.metadata 或确保环境支持"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["decorators-stage3"], "next_skills": [], "related_skills": ["decorators", "generics"], "scenarios": ["依赖注入", "验证框架", "元编程"]},
+  "related_terms": ["decorators-stage3", "decorators", "reflect-metadata"],
+  "tags": ["typescript", "装饰器", "元数据", "Stage 3"],
+  "source": "开发者知识图谱"
+}

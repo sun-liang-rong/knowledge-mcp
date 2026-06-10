@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_signal_handling",
+  "term": "Signal Handling",
+  "translation": "信号处理",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 通过 process.on() 监听操作系统信号（如 SIGTERM、SIGINT）并执行相应处理逻辑的机制。",
+  "actual_meaning": "操作系统通过信号通知进程事件。Node.js 常处理的信号：SIGINT（Ctrl+C）、SIGTERM（kill 命令默认信号）、SIGHUP（终端关闭）。信号处理是优雅关闭、热重载、配置刷新等场景的基础。注意：SIGKILL 无法被捕获。",
+  "when_used": "1. 优雅关闭进程\n2. Ctrl+C 处理\n3. 容器编排信号响应\n4. 热重载配置",
+  "example": "```javascript\n// 监听 SIGINT（Ctrl+C）\nprocess.on('SIGINT', () => {\n  console.log('收到 SIGINT，正在关闭...');\n  cleanup();\n  process.exit(0);\n});\n\n// 监听 SIGTERM（kill 命令）\nprocess.on('SIGTERM', () => {\n  console.log('收到 SIGTERM，正在关闭...');\n  gracefulShutdown();\n});\n\n// 监听 SIGHUP（终端关闭/配置重载）\nprocess.on('SIGHUP', () => {\n  console.log('收到 SIGHUP，重新加载配置...');\n  reloadConfig();\n});\n\n// Windows 兼容\nif (process.platform === 'win32') {\n  const readline = require('readline');\n  const rl = readline.createInterface({ input: process.stdin });\n  rl.on('SIGINT', () => process.emit('SIGINT'));\n}\n\n// 信号处理注意事项\n// SIGKILL (9) 无法捕获\n// SIGSTOP 无法捕获\n// process.kill(pid, 'SIGTERM') 发送信号给其他进程\n```",
+  "best_practices": ["始终处理 SIGTERM 和 SIGINT", "信号处理中执行清理后调用 process.exit()", "设置超时防止信号处理挂起", "Windows 环境注意 SIGINT 的兼容性"],
+  "common_mistakes": ["未处理 SIGTERM 导致容器无法优雅停止", "信号处理中执行异步操作未等待完成", "忽略 SIGKILL 无法捕获的特性", "在信号处理中抛出异常导致无限循环"],
+  "error_cases": [{"error": "进程未响应 kill 信号", "solution": "检查是否有正确的信号监听器，确保 process.exit() 被调用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["process"], "next_skills": ["graceful-shutdown-node", "uncaught-exception"], "related_skills": ["cluster-mode", "pm2"], "scenarios": ["进程管理", "优雅关闭", "容器部署"]},
+  "related_terms": ["graceful-shutdown-node", "uncaught-exception", "process"],
+  "tags": ["nodejs", "信号", "进程", "运维"],
+  "source": "开发者知识图谱"
+}

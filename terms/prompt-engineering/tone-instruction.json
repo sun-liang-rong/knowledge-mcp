@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_tone_instruction",
+  "term": "Tone Instruction",
+  "translation": "语气指令",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "difficulty": "beginner",
+  "definition": "在prompt中指定LLM回复的语气、风格和表达方式的指令。",
+  "actual_meaning": "控制输出风格的直接手段。可指定正式/非正式、严肃/幽默、简洁/详细等维度。与persona配合使用效果更好。",
+  "when_used": "控制客服回复的语气；调整内容的正式程度；适配不同受众；品牌声音一致性。",
+  "example": "# 语气控制示例\n# 正式商务\ntone_prompt = \"\"\"以正式、专业的商务语气回复以下邮件。避免口语化表达，使用敬语。\"\"\"\n\n# 轻松友好\ntone_prompt = \"\"\"以轻松友好的语气回复，像朋友聊天一样。可以适当使用emoji。\"\"\"\n\n# 技术文档\ntone_prompt = \"\"\"以技术文档的风格撰写，要求：\n- 用词精确，避免模糊表达\n- 使用被动语态\n- 结构清晰，使用编号列表\"\"\"\n\n# 多维度语气控制\ntone_prompt = \"\"\"语气要求：\n- 正式程度: 7/10\n- 热情程度: 5/10\n- 技术深度: 针对中级开发者\n- 篇幅: 简洁(100字以内)\"\"\"",
+  "best_practices": ["语气指令要具体(避免'友好'这种模糊词)", "用示例展示期望的语气", "语气与受众匹配", "可量化语气维度(正式程度1-10)"],
+  "common_mistakes": ["语气指令过于模糊", "语气与场景不匹配(如严肃场景用幽默语气)", "忽略语气对信息准确性的影响"],
+  "error_cases": [{"error": "语气控制不生效", "solution": "提供具体的语气示例而非抽象描述"}, {"error": "语气和内容质量冲突", "solution": "先确保内容质量，再调整语气"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["persona"], "next_skills": ["constraint-prompting", "prompt-specificity"], "related_skills": ["persona", "role-prompting"], "scenarios": ["内容生成", "客服系统", "品牌一致性"]},
+  "related_terms": ["persona", "role-prompting", "constraint-prompting"],
+  "tags": ["风格控制", "基础", "输出质量"],
+  "source": "Prompt Engineering实践"
+}

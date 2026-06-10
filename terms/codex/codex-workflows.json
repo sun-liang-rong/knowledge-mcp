@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-workflows",
+  "term": "Codex Workflows",
+  "translation": "Codex 工作流",
+  "layer": "架构层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "使用 Codex API 构建的自动化编程工作流，将多个 AI 辅助步骤串联成完整的开发流程。",
+  "actual_meaning": "工作流将代码生成、测试、审查、部署等步骤自动化，每个步骤可以调用 Codex 模型并根据结果决定下一步操作。",
+  "when_used": "需要自动化代码迁移、持续集成中的 AI 辅助检查、或构建端到端的开发自动化管道时。",
+  "example": "```python\nimport asyncio\nfrom codex import CodexClient\n\nclass CodeMigrationWorkflow:\n    def __init__(self):\n        self.client = CodexClient()\n    \n    async def migrate(self, source_files: list[str]):\n        results = []\n        for file in source_files:\n            # Step 1: 分析代码\n            analysis = await self.client.analyze(file)\n            \n            # Step 2: 生成迁移代码\n            migrated = await self.client.generate(\n                prompt=f\"Migrate to new API: {analysis}\"\n            )\n            \n            # Step 3: 生成测试\n            tests = await self.client.generate_tests(migrated)\n            \n            # Step 4: 验证\n            is_valid = await self.client.run_tests(tests)\n            \n            if is_valid:\n                results.append({'file': file, 'status': 'success'})\n            else:\n                results.append({'file': file, 'status': 'needs_review'})\n        \n        return results\n```",
+  "best_practices": ["每个步骤都有明确的输入输出", "实现步骤间的错误传播和恢复", "记录工作流执行日志"],
+  "common_mistakes": ["工作流步骤间缺少数据验证", "不处理单个步骤失败的情况", "工作流过于复杂难以维护"],
+  "error_cases": [{"error": "Workflow step failed", "solution": "实现重试机制和备用路径"}, {"error": "Inconsistent state between steps", "solution": "添加步骤间的数据验证"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-api", "codex-agents"], "next_skills": [], "related_skills": ["codex-agents", "codex-safety"], "scenarios": ["代码迁移", "自动化测试", "CI/CD 增强"]},
+  "related_terms": ["codex-agents", "codex-function-calling"],
+  "tags": ["workflow", "automation", "pipeline"],
+  "source": "https://platform.openai.com/docs/guides/workflows"
+}

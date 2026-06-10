@@ -1,0 +1,19 @@
+{
+  "id": "database_index-only-scan",
+  "term": "Index-Only Scan",
+  "translation": "仅索引扫描",
+  "layer": "术语层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "查询所需的所有列都包含在索引中，数据库只需扫描索引而无需回表读取数据页的高效访问方式。",
+  "actual_meaning": "仅索引扫描是性能最优的访问方式之一，完全避免了随机I/O回表操作，通过设计覆盖索引可实现。",
+  "when_used": "当查询的SELECT和WHERE列都包含在某个索引中时自动触发，是覆盖索引的执行表现。",
+  "example": "-- 创建覆盖索引\nCREATE INDEX idx_covering ON orders(customer_id, status, total)\nINCLUDE (created_at);  -- INCLUDE列仅存储在叶节点\n\n-- 查询触发 Index-Only Scan\nEXPLAIN SELECT customer_id, status, total\nFROM orders\nWHERE customer_id = 123 AND status = 'completed';\n\n-- PostgreSQL需要确保可见性映射(VM)是最新的\n-- 如果heap fetches过多，需要VACUUM表\n-- Index Only Scan using idx_covering on orders\n--   Heap Fetches: 0  (理想情况)",
+  "best_practices": ["设计覆盖索引包含查询所需列", "使用INCLUDE存储不参与过滤的列", "定期VACUUM保持可见性映射最新", "监控Heap Fetches评估效果"],
+  "common_mistakes": ["索引未包含所有需要的列导致回表", "PostgreSQL中Heap Fetches过多", "覆盖索引过于宽大影响写入性能"],
+  "error_cases": [{"error": "Heap Fetches过多导致性能下降", "solution": "VACUUM表更新可见性映射"}, {"error": "覆盖索引过大", "solution": "使用INCLUDE列仅在叶节点存储非过滤列"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_index", "database_covering-index"], "next_skills": ["database_parallel-query"], "related_skills": ["database_index-range-scan"], "scenarios": ["高频查询优化", "报表查询", "只读查询加速"]},
+  "related_terms": ["covering-index", "index", "execution-plan"],
+  "tags": ["index", "performance", "covering"],
+  "source": "PostgreSQL/MySQL文档"
+}

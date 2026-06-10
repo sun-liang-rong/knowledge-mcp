@@ -1,0 +1,37 @@
+{
+  "id": "testing_code_coverage",
+  "term": "Code Coverage",
+  "translation": "代码覆盖率",
+  "layer": "概念层",
+  "category": "testing",
+  "sub_category": "软件测试",
+  "difficulty": "beginner",
+  "definition": "衡量测试代码覆盖了多少源代码的指标，通常以行覆盖率、分支覆盖率、函数覆盖率和语句覆盖率来衡量。",
+  "actual_meaning": "代码覆盖率是衡量测试质量的重要指标，它告诉你测试执行时有多少代码被运行过。行覆盖率（Line）是最直观的指标；分支覆盖率（Branch）检查if/else等分支是否都被覆盖；函数覆盖率（Function）检查每个函数是否被调用；语句覆盖率（Statement）检查每条语句是否被执行。覆盖率高不等于测试质量高，但覆盖率低通常意味着测试不足。",
+  "when_used": "1. 评估测试是否充分时\n2. CI/CD流水线中设置质量门槛时\n3. Code Review中检查测试覆盖时\n4. 发现未被测试覆盖的代码路径时\n5. 团队制定测试标准时",
+  "example": "```javascript\n// 源代码\nfunction calculateDiscount(price, isVIP) {\n  if (price > 100) {           // 分支1\n    if (isVIP) {                // 分支2\n      return price * 0.8;       // 行1\n    } else {\n      return price * 0.9;       // 行2\n    }\n  }\n  return price;                  // 行3\n}\n\n// 覆盖率分析：\n// - 行覆盖率：测试覆盖行1和行3 = 66% (2/3)\n// - 分支覆盖率：测试覆盖分支1的true和false，但未覆盖分支2 = 50%\n// - 要达到100%分支覆盖率需要：\n\n// 测试1：price > 100 且 isVIP = true\n// 测试2：price > 100 且 isVIP = false\n// 测试3：price <= 100\ntest('VIP大额订单打8折', () => {\n  expect(calculateDiscount(200, true)).toBe(160);\n});\n\ntest('普通大额订单打9折', () => {\n  expect(calculateDiscount(200, false)).toBe(180);\n});\n\ntest('小额订单不打折', () => {\n  expect(calculateDiscount(50, false)).toBe(50);\n});\n```\n\n```bash\n# Jest覆盖率报告\nnpx jest --coverage\n\n# 输出示例：\n# ----------|---------|----------|---------|---------|\n# File      | % Stmts | % Branch | % Funcs | % Lines |\n# ----------|---------|----------|---------|---------|\n# discount  |   100   |   100    |   100   |   100   |\n# ----------|---------|----------|---------|---------|\n```",
+  "common_misunderstanding": "1. 100%覆盖率等于完美测试：覆盖率只衡量代码执行，不衡量断言质量和边界情况\n2. 覆盖率越低代码质量越差：覆盖率是参考指标，不是唯一标准\n3. 所有代码都需要100%覆盖：配置文件、类型定义等通常不需要覆盖",
+  "error_cases": [
+    {
+      "error": "覆盖率报告显示0%",
+      "description": "覆盖率工具未正确配置或未正确收集",
+      "solution": "检查jest.config中collectCoverage和collectCoverageFrom配置"
+    },
+    {
+      "error": "某些文件未被统计",
+      "description": "覆盖率收集范围未包含该文件",
+      "solution": "在coveragePathIgnorePatterns中排除该文件，或在collectCoverageFrom中添加"
+    },
+    {
+      "error": "分支覆盖率始终不满",
+      "description": "TypeScript编译后生成了额外的分支代码",
+      "solution": "使用istanbul的ignore hints或调整TypeScript编译选项"
+    }
+  ],
+  "related_terms": ["istanbul", "c8", "jest", "vitest", "test-coverage"],
+  "tags": ["testing", "软件测试", "代码覆盖率", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

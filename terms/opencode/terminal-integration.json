@@ -1,0 +1,19 @@
+{
+  "id": "opencode_terminal-integration",
+  "term": "Terminal Integration",
+  "translation": "终端集成",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "编辑器内置终端功能，允许在编辑器中直接运行命令行工具。",
+  "实际_meaning": "终端集成让开发者无需切换窗口即可运行构建、测试、Git 等命令，是现代编辑器的标配功能。",
+  "when_used": "运行构建命令、执行测试、使用 Git、或需要快速执行命令时。",
+  "example": "```bash\n# VS Code 终端:\n# Ctrl+` 打开/关闭终端\n# Ctrl+Shift+` 新建终端\n\n# 终端中的 AI 集成:\n# GitHub Copilot CLI\ngh copilot suggest \"list all running docker containers\"\ngh copilot explain \"kubectl get pods -A\"\n\n# Aider 在终端中使用\naider main.py\n\n# Claude Code 在终端中使用\nclaude \"分析这段代码\"\n\n# 集成终端的优势:\n# - 代码和命令在同一窗口\n# - 可以选中代码发送到终端\n# - 多终端标签页支持\n# - 终端命令自动补全\n```",
+  "best_practices": ["使用快捷键快速切换终端", "利用终端集成运行 AI 工具", "配置终端默认 shell"],
+  "common_mistakes": ["不使用内置终端而切换窗口", "不配置终端环境变量"],
+  "error_cases": [{"error": "Terminal not starting", "solution": "检查 shell 路径配置"}, {"error": "Terminal slow", "solution": "检查 shell 初始化脚本"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["debug-adapter"], "related_skills": ["debug-adapter"], "scenarios": ["命令执行", "构建运行", "Git 操作"]},
+  "related_terms": ["debug-adapter"],
+  "tags": ["terminal", "shell", "integration"],
+  "source": "https://code.visualstudio.com/docs/terminal/basics"
+}

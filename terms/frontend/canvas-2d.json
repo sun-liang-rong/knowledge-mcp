@@ -1,0 +1,19 @@
+{
+  "id": "frontend_canvas_2d",
+  "term": "Canvas 2D API",
+  "translation": "Canvas 2D API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "Canvas 2D API 提供了在 HTML Canvas 元素上绘制 2D 图形的接口，支持路径、形状、文本、图像和变换操作。",
+  "actual_meaning": "通过 canvas.getContext('2d') 获取 2D 渲染上下文，使用绘图方法（fillRect、arc、drawImage 等）进行绘制。基于像素操作，不保留绘图对象。",
+  "when_used": "图表绘制、图片编辑、游戏开发、数据可视化、海报生成时。",
+  "example": "const canvas = document.getElementById('canvas');\nconst ctx = canvas.getContext('2d');\n\n// 绘制矩形\nctx.fillStyle = '#ff0000';\nctx.fillRect(10, 10, 100, 50);\n\n// 绘制路径\nctx.beginPath();\nctx.arc(200, 100, 50, 0, Math.PI * 2);\nctx.strokeStyle = '#0000ff';\nctx.stroke();\n\n// 绘制图片\nconst img = new Image();\nimg.onload = () => ctx.drawImage(img, 0, 0, 300, 200);\nimg.src = '/photo.jpg';",
+  "best_practices": ["使用 requestAnimationFrame 进行动画", "离屏 Canvas 缓存复杂绘制", "使用 toBlob 而非 toDataURL 导出图片"],
+  "common_mistakes": ["不考虑 Canvas 分辨率导致模糊", "在动画中不使用 RAF 导致性能问题", "toDataURL 导出大图时内存溢出"],
+  "error_cases": [{"error": "Canvas 内容模糊", "solution": "设置 Canvas 的 width/height 为实际像素，用 CSS 控制显示尺寸，并缩放 context"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["webgl", "web-audio"], "related_skills": ["svg"], "scenarios": ["图表绘制", "图片编辑", "游戏开发"]},
+  "related_terms": ["webgl", "svg"],
+  "tags": ["api", "canvas", "graphics"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D"
+}

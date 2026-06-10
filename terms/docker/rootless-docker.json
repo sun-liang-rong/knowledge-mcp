@@ -1,0 +1,19 @@
+{
+  "id": "docker_rootless_docker",
+  "term": "Rootless Docker",
+  "translation": "无根模式 Docker",
+  "layer": "安全层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "以非 root 用户身份运行 Docker daemon 和容器的安全模式，消除守护进程的 root 权限依赖。",
+  "actual_meaning": "Rootless Docker 通过 user namespace 映射，使 Docker daemon 运行在普通用户权限下，即使容器逃逸也不会获得主机 root 权限。",
+  "when_used": "多租户环境、安全敏感场景、开发人员本地环境、无法授予 root 权限的服务器。",
+  "example": "dockerd-rootless-setuptool.sh install\n# 或使用 nerdctl\nnerdctl run --rm hello-world",
+  "best_practices": ["生产环境优先考虑 rootless 模式", "注意端口映射限制（需 > 1024）", "配合 user namespace 使用", "检查内核版本要求（>= 5.11 最佳）"],
+  "common_mistakes": ["忽略 cgroup v2 的内核要求", "在不支持的存储驱动上使用", "忘记配置 XDG_RUNTIME_DIR 环境变量"],
+  "error_cases": [{"error": "failed to start daemon: unable to set rlimit", "solution": "配置 /etc/security/limits.conf 或使用 sysctl"}, {"error": "port < 1024 not available", "solution": "使用端口 > 1024 或配置 net.ipv4.ip_unprivileged_port_start"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["docker-security", "non-root-user"], "next_skills": ["seccomp-profile"], "related_skills": ["docker-security", "non-root-user"], "scenarios": ["多租户 K8s 集群", "安全合规环境", "开发工作站"]},
+  "related_terms": ["non-root-user", "seccomp-profile", "docker-security", "user-namespace"],
+  "tags": ["docker", "security", "rootless", "production"],
+  "source": "https://docs.docker.com/engine/security/rootless/"
+}

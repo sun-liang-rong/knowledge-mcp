@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-retry-on-error",
+  "term": "Aider Retry on Error",
+  "translation": "Aider错误重试",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider在API调用失败时自动重试的机制，处理速率限制、网络错误、服务器错误等临时性故障。",
+  "actual_meaning": "Retry on Error确保Aider在面对临时性API故障时能自动恢复。它实现了指数退避重试策略，区分可重试错误和不可重试错误。",
+  "when_used": "1. API速率限制\n2. 网络不稳定\n3. 服务器临时错误\n4. 长时间运行的任务\n5. 自动化环境",
+  "example": "```bash\n# 配置重试\naider --retry-on-error\n\n# 设置最大重试次数\naider --max-retries 5\n\n# 在配置文件中\n# .aider.conf.yml\nretry-on-error: true\nmax-retries: 5\n```\n\n```yaml\n# .aider.conf.yml\nretry-on-error: true\nmax-retries: 3\nretry-delay: 1.0  # 初始延迟秒数\n```\n\n```python\n# 重试逻辑伪代码\ndef call_api_with_retry(prompt, max_retries=3):\n    for attempt in range(max_retries):\n        try:\n            return api_call(prompt)\n        except RateLimitError:\n            # 429: 等待后重试\n            wait_time = 2 ** attempt  # 指数退避\n            time.sleep(wait_time)\n        except ServerError:\n            # 500: 重试\n            if attempt < max_retries - 1:\n                time.sleep(1)\n            else:\n                raise\n        except AuthError:\n            # 401: 不重试\n            raise\n    raise MaxRetriesExceeded()\n```",
+  "best_practices": ["生产环境启用重试", "设置合理的最大重试次数", "区分可重试和不可重试错误"],
+  "common_mistakes": ["不启用重试导致任务中断", "重试次数过多浪费时间", "不区分错误类型"],
+  "error_cases": [{"error": "Max retries exceeded", "solution": "检查API状态或增加重试次数"}, {"error": "Auth error not retried", "solution": "检查API密钥"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-models"], "next_skills": [], "related_skills": ["aider-config-file"], "scenarios": ["可靠性", "自动化"]},
+  "related_terms": ["aider-models", "aider-config-file"],
+  "tags": ["aider", "retry", "error", "reliability"],
+  "source": "Aider文档 Error Handling"
+}

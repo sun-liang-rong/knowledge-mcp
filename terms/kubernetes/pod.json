@@ -1,0 +1,51 @@
+{
+  "id": "kubernetes_pod",
+  "term": "Pod",
+  "translation": "Pod",
+  "category": "kubernetes",
+  "sub_category": "核心概念",
+  "difficulty": "beginner",
+  "definition": "Kubernetes中最小的可部署单元，包含一个或多个共享网络和存储的容器。",
+  "实际含义": "Pod是Kubernetes的核心概念，它封装了一个或多个紧密关联的容器。Pod中的容器共享网络命名空间（可以使用localhost通信）和存储卷。通常一个Pod运行一个主容器，但可以包含辅助容器（sidecar）来处理日志、监控、代理等任务。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["docker"],
+    "next_skills": ["deployment", "service"],
+    "related_skills": ["container", "kubernetes", "orchestration"],
+    "scenarios": ["应用部署", "微服务架构", "容器编排"]
+  },
+  "when_used": [
+    "部署应用时",
+    "需要多个容器紧密协作时",
+    "实现sidecar模式时",
+    "需要共享网络或存储时"
+  ],
+  "example": "```yaml\n# 1. 基础Pod定义\napiVersion: v1\nkind: Pod\nmetadata:\n  name: my-app\n  labels:\n    app: my-app\n    version: v1\nspec:\n  containers:\n  - name: app\n    image: my-app:1.0.0\n    ports:\n    - containerPort: 8080\n    env:\n    - name: DATABASE_URL\n      value: \"postgresql://user:pass@db:5432/mydb\"\n    resources:\n      requests:\n        memory: \"64Mi\"\n        cpu: \"250m\"\n      limits:\n        memory: \"128Mi\"\n        cpu: \"500m\"\n    livenessProbe:\n      httpGet:\n        path: /health\n        port: 8080\n      initialDelaySeconds: 30\n      periodSeconds: 10\n    readinessProbe:\n      httpGet:\n        path: /ready\n        port: 8080\n      initialDelaySeconds: 5\n      periodSeconds: 5\n\n# 2. 多容器Pod（sidecar模式）\napiVersion: v1\nkind: Pod\nmetadata:\n  name: app-with-sidecar\nspec:\n  containers:\n  - name: app\n    image: my-app:1.0.0\n    ports:\n    - containerPort: 8080\n    volumeMounts:\n    - name: shared-logs\n      mountPath: /var/log/app\n  \n  - name: log-collector\n    image: fluent/fluent-bit:latest\n    volumeMounts:\n    - name: shared-logs\n      mountPath: /var/log/app\n      readOnly: true\n    - name: fluent-config\n      mountPath: /fluent-bit/etc/\n  \n  - name: envoy-proxy\n    image: envoyproxy/envoy:latest\n    ports:\n    - containerPort: 8081\n    - containerPort: 9901\n    volumeMounts:\n    - name: envoy-config\n      mountPath: /etc/envoy\n  \n  volumes:\n  - name: shared-logs\n    emptyDir: {}\n  - name: fluent-config\n    configMap:\n      name: fluent-config\n  - name: envoy-config\n    configMap:\n      name: envoy-config\n\n# 3. 使用Deployment管理Pod（推荐）\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: my-app\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: my-app\n  template:\n    metadata:\n      labels:\n        app: my-app\n    spec:\n      containers:\n      - name: my-app\n        image: my-app:1.0.0\n        ports:\n        - containerPort: 8080\n        env:\n        - name: NODE_ENV\n          value: \"production\"\n      - name: envoy\n        image: envoyproxy/envoy:latest\n        ports:\n        - containerPort: 9901\n        - containerPort: 10000\n```\n\n```bash\n# 常用命令\n# 创建Pod\nkubectl apply -f pod.yaml\n\n# 查看Pod\nkubectl get pods\nkubectl get pods -o wide\nkubectl describe pod my-app\n\n# 查看日志\nkubectl logs my-app\nkubectl logs -f my-app\nkubectl logs my-app -c app  # 查看特定容器\n\n# 进入容器\nkubectl exec -it my-app -- /bin/sh\nkubectl exec -it my-app -c app -- /bin/sh\n\n# 删除Pod\nkubectl delete pod my-app\n\n# 调试Pod\nkubectl describe pod my-app\nkubectl logs my-app --previous\nkubectl get events --field-selector involvedObject.name=my-app\n```",
+  "common_misunderstanding": [
+    "Pod是容器：Pod是容器的封装，可以包含多个容器",
+    "直接创建Pod：应该使用Deployment等控制器管理Pod",
+    "忽略资源限制：应该设置资源请求和限制"
+  ],
+  "error_cases": [
+    {
+      "error": "Pod启动失败",
+      "description": "Pod状态为CrashLoopBackOff",
+      "solution": "检查日志，查看环境变量和配置"
+    },
+    {
+      "error": "Pod无法访问",
+      "description": "无法通过Service访问Pod",
+      "solution": "检查标签选择器，确保端口配置正确"
+    },
+    {
+      "error": "资源不足",
+      "description": "Pod因资源不足被OOMKilled",
+      "solution": "调整资源请求和限制"
+    }
+  ],
+  "related_terms": ["deployment", "service", "container", "kubernetes"],
+  "tags": ["Kubernetes", "容器编排", "Pod", "云原生"],
+  "source": "Kubernetes官方文档, Kubernetes in Action",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

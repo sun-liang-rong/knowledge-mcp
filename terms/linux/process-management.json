@@ -1,0 +1,38 @@
+{
+  "id": "linux_process_management",
+  "term": "Process Management",
+  "translation": "进程管理",
+  "category": "linux",
+  "sub_category": "系统管理",
+  "difficulty": "intermediate",
+  "definition": "在Linux系统中创建、监控、控制和终止进程的技术。",
+  "实际含义": "进程管理是Linux系统管理的核心技能。包括查看进程状态、控制进程优先级、管理后台任务、监控系统资源等。掌握进程管理对于系统管理员、DevOps工程师和后端开发者都至关重要。",
+  "when_used": "1. 排查系统性能问题时\n2. 管理后台服务时\n3. 监控应用运行状态时\n4. 优化系统资源使用时\n5. 调试应用程序时",
+  "example": "```bash\n# 1. 查看进程\n# 查看所有进程\nps aux\nps -ef\n\n# 查看特定进程\nps aux | grep nginx\nps -ef | grep node\n\n# 树状显示进程\nps auxf\npstree\n\n# 实时监控进程\ntop\nhtop\n\n# 2. 进程状态\n# R - 运行中\n# S - 睡眠\n# D - 不可中断睡眠\n# Z - 僵尸进程\n# T - 停止\n\n# 查看进程状态\nps -o pid,stat,command -p 1234\n\n# 3. 进程优先级\n# nice值范围：-20（最高）到 19（最低）\n# 启动进程时设置优先级\nnice -n 10 ./my_program\n\n# 修改运行中进程的优先级\nrenice -n 5 -p 1234\n\n# 查看进程优先级\nps -o pid,ni,command -p 1234\n\n# 4. 后台任务管理\n# 将任务放到后台\n./long_running_task &\n\n# 查看后台任务\njobs\n\n# 将后台任务调到前台\nfg %1\n\n# 将前台任务放到后台\n# Ctrl + Z\nbg %1\n\n# 5. 信号管理\n# 发送信号\nkill -SIGTERM 1234    # 优雅终止\nkill -SIGKILL 1234    # 强制终止\nkill -SIGHUP 1234     # 重新加载配置\nkill -SIGUSR1 1234    # 用户自定义信号\n\n# 查看信号列表\nkill -l\n\n# 终止所有同名进程\nkillall nginx\npkill -f \"node server.js\"\n\n# 6. 进程监控\n# 监控特定进程\nwatch -n 1 \"ps aux | grep nginx\"\n\n# 监控系统资源\nvmstat 1\niostat 1\nsar -u 1\n\n# 7. 进程文件系统\n# 查看进程信息\nls -la /proc/1234/\ncat /proc/1234/status\ncat /proc/1234/cmdline\ncat /proc/1234/environ\n\n# 查看进程打开的文件\nlsof -p 1234\n\n# 查看文件被哪个进程打开\nlsof /var/log/nginx/access.log\n\n# 8. 系统服务管理（systemd）\n# 查看服务状态\nsystemctl status nginx\n\n# 启动/停止/重启服务\nsystemctl start nginx\nsystemctl stop nginx\nsystemctl restart nginx\n\n# 启用/禁用服务开机启动\nsystemctl enable nginx\nsystemctl disable nginx\n\n# 查看所有服务\nsystemctl list-unit-files --type=service\n\n# 9. 进程资源限制\n# 查看限制\nulimit -a\n\n# 设置限制\nulimit -n 65535  # 最大打开文件数\nulimit -u 1024   # 最大进程数\n\n# 永久设置 /etc/security/limits.conf\n# * soft nofile 65535\n# * hard nofile 65535\n\n# 10. 进程调度\n# 使用cron定时任务\ncrontab -e\n\n# 每天凌晨2点执行\n0 2 * * * /path/to/backup.sh\n\n# 每5分钟执行\n*/5 * * * * /path/to/check.sh\n\n# 使用at一次性任务\necho \"/path/to/task.sh\" | at now + 1 hour\n\n# 11. 进程调试\n# 使用strace跟踪系统调用\nstrace -p 1234\nstrace ./my_program\n\n# 使用gdb调试\ngdb -p 1234\ngdb ./my_program\n\n# 12. 进程性能分析\n# 使用perf\nperf stat ./my_program\nperf record ./my_program\nperf report\n\n# 使用valgrind\nvalgrind --leak-check=full ./my_program\n\n# 13. 进程管理脚本\n#!/bin/bash\n\n# 检查进程是否存在\ncheck_process() {\n    if pgrep -x \"$1\" > /dev/null; then\n        echo \"$1 is running\"\n        return 0\n    else\n        echo \"$1 is not running\"\n        return 1\n    fi\n}\n\n# 启动进程\nstart_process() {\n    if ! check_process \"$1\"; then\n        echo \"Starting $1...\"\n        $1 &\n        sleep 2\n        if check_process \"$1\"; then\n            echo \"$1 started successfully\"\n        else\n            echo \"Failed to start $1\"\n        fi\n    fi\n}\n\n# 停止进程\nstop_process() {\n    if check_process \"$1\"; then\n        echo \"Stopping $1...\"\n        pkill -x \"$1\"\n        sleep 2\n        if ! check_process \"$1\"; then\n            echo \"$1 stopped successfully\"\n        else\n            echo \"Force stopping $1...\"\n            pkill -9 -x \"$1\"\n        fi\n    fi\n}\n\n# 重启进程\nrestart_process() {\n    stop_process \"$1\"\n    start_process \"$1\"\n}\n\n# 使用\ncheck_process \"nginx\"\nstart_process \"nginx\"\nrestart_process \"nginx\"\n```",
+  "common_misunderstanding": "1. kill -9是首选：应该先尝试SIGTERM\n2. 忽略僵尸进程：僵尸进程需要父进程回收\n3. 不监控系统资源：应该定期检查CPU、内存、磁盘\n4. 忽略进程优先级：nice值影响进程调度\n5. 不使用systemd：现代Linux应该使用systemd管理服务",
+  "error_cases": [
+    {
+      "error": "进程无法终止",
+      "description": "进程处于不可中断状态（D状态）",
+      "solution": "检查I/O操作，可能需要重启系统"
+    },
+    {
+      "error": "僵尸进程积累",
+      "description": "大量僵尸进程占用系统资源",
+      "solution": "修复父进程代码，正确处理子进程退出"
+    },
+    {
+      "error": "资源耗尽",
+      "description": "进程占用过多CPU或内存",
+      "solution": "设置资源限制，使用cgroup控制"
+    }
+  ],
+  "related_terms": ["ps", "top", "kill", "systemctl", "cron", "ulimit", "strace", "cgroup"],
+  "upstream_concepts": ["Linux基础", "操作系统原理", "Shell脚本"],
+  "downstream_concepts": ["系统监控", "性能优化", "服务管理", "容器化"],
+  "tags": ["Linux", "进程管理", "系统管理", "性能优化"],
+  "source": "Linux man pages, Linux系统管理指南, 鸟哥的Linux私房菜",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

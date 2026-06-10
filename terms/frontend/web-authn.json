@@ -1,0 +1,19 @@
+{
+  "id": "frontend_web_authn",
+  "term": "WebAuthn",
+  "translation": "Web 认证",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "expert",
+  "definition": "WebAuthn（Web Authentication API）是 W3C 标准，使用公钥加密实现无密码认证，支持生物识别和安全密钥。",
+  "actual_meaning": "通过 navigator.credentials.create() 注册新凭据，navigator.credentials.get() 进行认证。依赖硬件安全密钥或平台验证器（指纹、Face ID）。",
+  "when_used": "无密码登录、双因素认证、企业安全登录、敏感操作确认时。",
+  "example": "// 注册\nconst credential = await navigator.credentials.create({\n  publicKey: {\n    challenge: new Uint8Array(32),\n    rp: { name: 'My App', id: 'example.com' },\n    user: { id: userId, name: username, displayName: username },\n    pubKeyCredParams: [{ type: 'public-key', alg: -7 }],\n    authenticatorSelection: { authenticatorAttachment: 'platform' }\n  }\n});\n\n// 认证\nconst assertion = await navigator.credentials.get({\n  publicKey: {\n    challenge: new Uint8Array(32),\n    rpId: 'example.com'\n  }\n});",
+  "best_practices": ["在服务器端验证认证响应", "提供多种认证方式的降级", "使用 attestation 验证设备可信度"],
+  "common_mistakes": ["仅在前端验证认证结果", "不处理不同认证器的兼容性", "challenge 未在服务器端生成"],
+  "error_cases": [{"error": "NotAllowedError: The operation either timed out or was not allowed", "solution": "确保用户手势触发，检查 rp.id 是否匹配当前域名"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["credential-management"], "next_skills": ["web-otp"], "related_skills": ["credential-management"], "scenarios": ["无密码登录", "2FA", "企业安全"]},
+  "related_terms": ["credential-management", "web-otp"],
+  "tags": ["api", "security", "authentication"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API"
+}

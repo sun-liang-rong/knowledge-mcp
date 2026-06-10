@@ -1,0 +1,19 @@
+{
+  "id": "python_django_orm_aggregation",
+  "term": "Django ORM Aggregation",
+  "translation": "Django ORM 聚合查询",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Django ORM 中使用 aggregate() 和 annotate() 进行数据聚合计算，支持 Sum、Count、Avg、Max、Min 等聚合函数。",
+  "actual_meaning": "aggregate() 返回整个 QuerySet 的聚合结果字典，annotate() 为每个对象添加聚合字段，两者都生成 SQL GROUP BY。",
+  "when_used": "统计报表、数据大屏、排行榜、销售汇总等需要聚合计算的场景。",
+  "example": "from django.db.models import Sum, Count, Avg\nfrom .models import Order\n\n# 全局聚合\nresult = Order.objects.aggregate(total=Sum('amount'))\n# {'total': 15000}\n\n# 分组注解\nstats = Order.objects.values('category').annotate(\n    order_count=Count('id'),\n    avg_amount=Avg('amount'),\n    total_amount=Sum('amount')\n).order_by('-total_amount')",
+  "best_practices": ["使用 values() 配合 annotate() 做分组统计", "聚合字段使用有意义的别名", "大数据量聚合考虑使用数据库索引"],
+  "common_mistakes": ["混淆 aggregate 和 annotate 的返回值", "分组时遗漏 values() 导致结果错误", "聚合字段名与模型字段名冲突"],
+  "error_cases": [{"error": "FieldError: Cannot compute Sum", "solution": "确保聚合的字段是数值类型，非数值字段需先做类型转换"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["django-queryset"], "next_skills": ["django-orm-adv"], "related_skills": ["django-queryset"], "scenarios": ["数据统计", "报表生成", "排行榜"]},
+  "related_terms": ["django", "orm", "aggregate", "annotate"],
+  "tags": ["django", "orm", "aggregation", "database"],
+  "source": "Django 官方文档"
+}

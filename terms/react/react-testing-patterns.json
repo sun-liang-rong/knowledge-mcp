@@ -1,0 +1,20 @@
+{
+  "id": "react_react-testing-patterns",
+  "term": "React Testing Patterns",
+  "translation": "React测试模式",
+  "layer": "最佳实践层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "React应用的测试策略和模式，包括使用React Testing Library进行组件测试、使用MSW模拟API、使用Playwright进行E2E测试。",
+  "实际_meaning": "在实际开发中用于确保组件行为正确、防止回归、文档化组件用法。测试应关注用户行为而非实现细节。",
+  "实际_meaning": "在实际开发中用于确保组件行为正确、防止回归、文档化组件用法。测试应关注用户行为而非实现细节。",
+  "when_used": "编写组件单元测试、集成测试、API mock测试、E2E测试时使用。",
+  "example": "import { render, screen } from '@testing-library/react'\nimport userEvent from '@testing-library/user-event'\ntest('点击按钮增加计数', async () => {\n  render(<Counter />)\n  const button = screen.getByRole('button', { name: /增加/i })\n  await userEvent.click(button)\n  expect(screen.getByText('计数: 1')).toBeInTheDocument()\n})",
+  "best_practices": ["使用getByRole而非getByTestId", "测试用户行为而非实现细节", "使用MSW模拟API而非直接mock fetch"],
+  "common_mistakes": ["测试内部实现（如state值）而非用户可见行为", "过度依赖快照测试", "未使用waitFor处理异步更新"],
+  "error_cases": [{"error": "测试中组件状态更新未生效", "solution": "使用await waitFor()包裹异步断言，或使用findBy查询"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["react_component", "testing_basics"], "next_skills": ["react_e2e-testing", "react_ci-cd"], "related_skills": ["react_testing-library", "react_msw"], "scenarios": ["组件测试", "集成测试", "回归测试"]},
+  "related_terms": ["React Testing Library", "Jest", "MSW", "Playwright"],
+  "tags": ["测试", "TDD", "质量", "最佳实践"],
+  "source": "React Testing Library文档"
+}

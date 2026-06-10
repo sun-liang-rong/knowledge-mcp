@@ -1,0 +1,32 @@
+{
+  "id": "github_dependabot",
+  "term": "Dependabot (依赖更新)",
+  "translation": "Dependabot依赖更新",
+  "layer": "术语层",
+  "category": "github",
+  "sub_category": "安全与维护",
+  "difficulty": "intermediate",
+  "definition": "GitHub提供的自动化依赖更新和安全漏洞警报服务，能够自动检测项目中过时或存在安全漏洞的依赖包，并自动创建PR来更新到安全版本。",
+  "actual_meaning": "Dependabot是GitHub内置的依赖管理工具，由两大功能组成：Dependabot Alerts（安全警报）检测依赖中的已知漏洞并通知；Dependabot Updates自动创建PR更新过时依赖。支持npm、pip、Maven、Docker等多种包管理器。对于团队来说，Dependabot能显著减少手动更新依赖的工作量，及时修复安全漏洞。可以通过dependabot.yml配置文件控制更新频率和策略。",
+  "when_used": "1. 自动检测和修复依赖中的安全漏洞\n2. 定期更新项目依赖到最新版本\n3. 监控Docker基础镜像的更新",
+  "example": "```yaml\n# .github/dependabot.yml 配置文件\nversion: 2\nupdates:\n  # npm依赖更新\n  - package-ecosystem: \"npm\"\n    directory: \"/\"\n    schedule:\n      interval: \"weekly\"\n      day: \"monday\"\n    open-pull-requests-limit: 10\n    reviewers:\n      - \"team-lead\"\n    labels:\n      - \"dependencies\"\n      - \"automated\"\n    commit-message:\n      prefix: \"deps\"\n\n  # GitHub Actions更新\n  - package-ecosystem: \"github-actions\"\n    directory: \"/\"\n    schedule:\n      interval: \"weekly\"\n\n  # Docker镜像更新\n  - package-ecosystem: \"docker\"\n    directory: \"/\"\n    schedule:\n      interval: \"monthly\"\n\n  # pip依赖更新\n  - package-ecosystem: \"pip\"\n    directory: \"/backend\"\n    schedule:\n      interval: \"weekly\"\n    target-branch: \"develop\"\n    ignore:\n      - dependency-name: \"django\"\n        update-types: [\"version-update:semver-major\"]\n\n# Dependabot安全警报\n# 在仓库Settings > Security > Dependabot alerts中查看\n# 启用自动安全更新：Settings > Security > Dependabot security updates\n```",
+  "common_misunderstanding": "1. 认为Dependabot能替代手动依赖审查：自动PR仍需人工审查，确保更新不会引入兼容性问题\n2. 忽略Dependabot Alerts通知：安全漏洞应及时处理，不应长期忽略",
+  "error_cases": [
+    {
+      "error": "Dependabot PR构建失败",
+      "description": "依赖更新后自动测试未通过",
+      "solution": "检查新版本是否有破坏性变更（Breaking Changes），必要时锁定版本号或调整代码"
+    },
+    {
+      "error": "Dependabot创建大量PR",
+      "description": "依赖更新PR过多导致管理困难",
+      "solution": "在dependabot.yml中设置open-pull-requests-limit限制数量，使用ignore排除不重要的更新"
+    }
+  ],
+  "related_terms": ["npm", "security", "vulnerability", "dependency"],
+  "tags": ["github", "安全与维护", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

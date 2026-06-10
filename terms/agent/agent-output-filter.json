@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-output-filter",
+  "term": "Agent Output Filter",
+  "translation": "Agent输出过滤器",
+  "layer": "框架层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "对Agent的输出内容进行过滤和审查，移除或修改有害、敏感或不当内容的机制",
+  "actual_meaning": "在Agent输出返回给用户之前，通过规则引擎或分类模型检测和过滤有害内容（暴力、色情、歧视）、敏感信息（PII、密钥）、错误信息等。是Agent安全的最后一道防线",
+  "when_used": "面向用户的Agent产品、内容安全要求高的场景、防止信息泄露",
+  "example": "output_filter = {\n  rules: [\n    { type: 'pii_removal', action: 'mask', patterns: ['email', 'phone', 'ssn'] },\n    { type: 'toxicity_check', action: 'block', threshold: 0.8 },\n    { type: 'secret_detection', action: 'redact', patterns: ['api_key', 'password'] }\n  ],\n  fallback: 'return_safe_message'\n};",
+  "best_practices": ["过滤规则应可配置和更新", "使用多个过滤器串联", "记录被过滤的内容用于分析", "避免过度过滤影响有用信息"],
+  "common_mistakes": ["过滤规则过于严格导致误杀", "未更新过滤规则应对新威胁", "过滤后未给出友好的替代响应"],
+  "error_cases": [{"error": "有用的技术内容被误判为有害", "solution": "使用上下文感知的过滤器，设置白名单机制"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["agent-safety"], "next_skills": ["agent-jailbreak-defense"], "related_skills": ["agent-input-filter", "agent-content-filter"], "scenarios": ["内容安全", "信息保护"]},
+  "related_terms": ["agent-input-filter", "agent-content-filter", "agent-safety"],
+  "tags": ["filter", "output", "safety", "content-moderation"],
+  "source": "Agent架构设计"
+}

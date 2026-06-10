@@ -1,0 +1,19 @@
+{
+  "id": "database_optimizer-trace",
+  "term": "Optimizer Trace",
+  "translation": "优化器追踪",
+  "layer": "术语层",
+  "category": "database",
+  "difficulty": "expert",
+  "definition": "数据库优化器决策过程的详细日志输出，记录了候选执行计划的生成、代价估算和最终选择的完整推理过程。",
+  "actual_meaning": "优化器追踪在实际开发中用于深入理解优化器为何选择特定计划，是诊断执行计划问题的最详细工具。",
+  "when_used": "当EXPLAIN无法解释优化器的选择、需要理解代价估算细节或诊断优化器Bug时启用优化器追踪。",
+  "example": "-- MySQL优化器追踪\nSET optimizer_trace = 'enabled=on';\n\nSELECT * FROM orders o\nJOIN customers c ON o.customer_id = c.id\nWHERE o.status = 'completed' AND o.total > 1000;\n\nSELECT * FROM information_schema.optimizer_trace\\G\n\n-- 输出包含:\n-- steps: [\n--   {join_preparation: {...}},\n--   {join_optimization: {\n--     rows_estimation: [...],\n--     considered_execution_plans: [...],\n--     chosen_execution_plan: {...}\n--   }}\n-- ]\n\nSET optimizer_trace = 'enabled=off';",
+  "best_practices": ["仅在调试时启用，用后立即关闭", "分析considered_execution_plans理解决策", "对比不同查询的优化器决策", "使用optimizer_trace参数控制输出详细度"],
+  "common_mistakes": ["在生产环境长期启用导致性能下降", "追踪输出过大导致内存问题", "不理解追踪输出的含义"],
+  "error_cases": [{"error": "优化器追踪输出过大", "solution": "使用optimizer_trace_limit限制输出条数"}, {"error": "追踪显示优化器估算严重偏差", "solution": "更新统计信息或调整优化器参数"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["database_query-optimizer", "database_execution-plan"], "next_skills": [], "related_skills": ["database_query-hint", "database_plan-hint"], "scenarios": ["优化器Bug诊断", "执行计划分析", "数据库内核研究"]},
+  "related_terms": ["query-optimizer", "execution-plan", "explain-analyze"],
+  "tags": ["optimizer", "trace", "debugging", "mysql"],
+  "source": "MySQL优化器追踪文档"
+}

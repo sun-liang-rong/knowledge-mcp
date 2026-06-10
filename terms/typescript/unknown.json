@@ -1,0 +1,24 @@
+{
+  "id": "ts_unknown",
+  "term": "unknown",
+  "translation": "未知类型",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "TypeScript",
+  "difficulty": "intermediate",
+  "definition": "unknown 是 TypeScript 3.0 引入的类型安全的顶层类型，表示任意类型的值。与 any 不同，unknown 类型的值在使用前必须进行类型检查或断言。",
+  "actual_meaning": "unknown 是 any 的安全替代品。它允许接收任意类型的值，但在对值进行操作之前必须先收窄类型（通过类型守卫或类型断言）。在处理不确定类型的输入（如 JSON 解析结果、第三方 API 响应、用户输入）时，unknown 是首选类型。它强制开发者在使用前进行类型检查，从而避免运行时错误。",
+  "when_used": "1. 处理不确定类型的数据（JSON.parse 的返回值）\n2. 接收第三方 API 的响应数据\n3. 作为函数参数接收任意类型的值\n4. 替代 any 以保持类型安全",
+  "example": "```typescript\n// unknown 作为安全的顶层类型\nfunction parseJSON(input: string): unknown {\n  return JSON.parse(input);\n}\n\nconst data = parseJSON('{\"name\": \"Alice\"}');\n\n// 使用前必须收窄类型\nif (typeof data === 'object' && data !== null && 'name' in data) {\n  console.log((data as { name: string }).name); // Alice\n}\n\n// 对比 any（不推荐）\nfunction parseUnsafe(input: string): any {\n  return JSON.parse(input);\n}\nconst unsafe = parseUnsafe('{\"name\": \"Alice\"}');\nunsafe.foo.bar.baz; // 不报错但运行时可能出错\n```",
+  "common_misunderstanding": "1. 以为 unknown 和 any 是等价的——unknown 强制类型检查，any 跳过所有类型检查\n2. 以为 unknown 可以直接调用方法——必须先收窄类型或断言\n3. 以为 unknown 只能用于变量声明——可以用于函数参数、泛型约束等任何类型位置",
+  "error_cases": [
+    {"error": "Object is of type 'unknown'", "description": "对 unknown 类型的值直接进行操作", "solution": "使用 typeof、instanceof 等类型守卫收窄类型，或使用类型断言"},
+    {"error": "Argument of type 'unknown' is not assignable to parameter of type 'X'", "description": "将 unknown 类型传递给需要具体类型的函数", "solution": "先进行类型检查或断言后再传递"}
+  ],
+  "related_terms": ["any", "never", "type-guard", "type-assertion"],
+  "tags": ["typescript", "类型系统", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

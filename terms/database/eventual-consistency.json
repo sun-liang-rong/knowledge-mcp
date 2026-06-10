@@ -1,0 +1,32 @@
+{
+  "id": "database_eventual_consistency",
+  "term": "Eventual Consistency",
+  "translation": "最终一致性",
+  "layer": "概念层",
+  "category": "database",
+  "sub_category": "数据库",
+  "difficulty": "advanced",
+  "definition": "分布式系统中，如果没有新的写入操作，经过一段时间后所有副本最终会收敛到相同的状态。",
+  "actual_meaning": "最终一致性是CAP定理中AP系统的典型一致性模型。它允许系统在短时间内存在数据不一致，但保证最终所有节点会达到一致状态。实际应用中常见于：DNS域名解析、CDN缓存、社交网络的点赞计数、电商库存的最终同步等。实现机制包括：读修复（Read Repair）、反熵（Anti-Entropy）、Gossip协议等。相比强一致性，最终一致性提供了更好的可用性和性能。",
+  "when_used": "1. 设计高可用分布式系统时\n2. 对实时一致性要求不高的业务场景\n3. 社交网络的内容分发和计数\n4. DNS和CDN等基础设施\n5. 跨地域数据同步时",
+  "example": "```javascript\n// 最终一致性的典型场景：点赞计数\n// 使用Redis作为缓存层，异步同步到数据库\n\nasync function likePost(userId, postId) {\n  // 1. 先更新Redis（快速响应）\n  await redis.sadd(`post:${postId}:likes`, userId);\n  await redis.incr(`post:${postId}:like_count`);\n  \n  // 2. 异步写入消息队列\n  await messageQueue.publish('like_event', {\n    userId,\n    postId,\n    timestamp: Date.now()\n  });\n  \n  return { success: true };\n}\n\n// 消费者异步处理，同步到数据库\nasync function handleLikeEvent(event) {\n  // 3. 最终同步到数据库\n  await db.query(\n    'INSERT INTO likes (user_id, post_id) VALUES (?, ?)',\n    [event.userId, event.postId]\n  );\n  \n  // 更新数据库中的计数\n  await db.query(\n    'UPDATE posts SET like_count = (SELECT COUNT(*) FROM likes WHERE post_id = ?) WHERE id = ?',\n    [event.postId, event.postId]\n  );\n}\n\n// 4. 读取时可能看到不一致的数据\n// 用户A点赞后，用户B可能暂时看不到最新计数\n// 但经过短暂延迟后，数据会最终一致\n```",
+  "common_misunderstanding": "1. 最终一致性不可靠：最终一致性有明确的收敛保证，不是随机的不一致\n2. 最终一致性延迟很高：现代系统的收敛时间通常是毫秒到秒级\n3. 所有场景都适合最终一致性：涉及资金、库存扣减等场景需要强一致性",
+  "error_cases": [
+    {
+      "error": "数据冲突",
+      "description": "多个客户端同时修改同一数据，副本间产生冲突",
+      "solution": "使用向量时钟、Last-Write-Wins或应用层冲突解决策略"
+    },
+    {
+      "error": "收敛时间过长",
+      "description": "网络抖动或节点故障导致数据长时间不一致",
+      "solution": "设置合理的超时和重试机制，监控收敛延迟"
+    }
+  ],
+  "related_terms": ["cap", "consistency", "replication", "consensus", "vector_clock"],
+  "tags": ["database", "数据库", "分布式", "最终一致性", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

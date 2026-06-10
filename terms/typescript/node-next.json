@@ -1,0 +1,19 @@
+{
+  "id": "typescript_node_next",
+  "term": "NodeNext",
+  "translation": "NodeNext",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "NodeNext 是 TypeScript 的模块和解析策略，完全遵循 Node.js 的 ESM/CJS 模块解析规则。",
+  "实际含义": "module: 'nodenext' + moduleResolution: 'nodenext' 让 TypeScript 按 Node.js 实际行为解析模块，包括 package.json 的 type 字段、exports 映射和强制文件扩展名。",
+  "when_used": "Node.js 库开发、支持 ESM 和 CJS 双格式、遵循 Node.js 模块规范时。",
+  "example": "// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"outDir\": \"./dist\",\n    \"declaration\": true\n  }\n}\n\n// 源码中需要使用完整扩展名\nimport { helper } from './utils.js'; // 注意 .js 后缀\n\n// package.json\n{\n  \"type\": \"module\",\n  \"exports\": {\n    \".\": {\n      \"import\": \"./dist/index.js\",\n      \"require\": \"./dist/index.cjs\"\n    }\n  }\n}",
+  "best_practices": ["使用 .js 扩展名即使源文件是 .ts", "配合 package.json exports 使用", "正确设置 package.json type 字段"],
+  "common_mistakes": ["忘记在 import 中添加 .js 扩展名", "type: 'module' 与 CJS 代码冲突", "不理解 nodenext 对 import 的严格要求"],
+  "error_cases": [{"error": "Relative import paths need explicit file extensions", "solution": "在 import 路径末尾添加 .js 扩展名（不是 .ts）"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["module-resolution-ts"], "next_skills": ["bundler-resolution"], "related_skills": ["package-exports"], "scenarios": ["Node.js 库", "ESM 迁移", "双格式发布"]},
+  "related_terms": ["module-resolution-ts", "bundler-resolution"],
+  "tags": ["tsconfig", "node", "esm"],
+  "source": "https://www.typescriptlang.org/docs/handbook/modules/reference.html#node16-node16-nodenext-nodenext"
+}

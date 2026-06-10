@@ -1,0 +1,38 @@
+{
+  "id": "nestjs_request-lifecycle",
+  "term": "Request Lifecycle",
+  "translation": "请求生命周期",
+  "layer": "概念层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "请求生命周期描述了 NestJS 处理 HTTP 请求的完整流程。请求依次经过中间件、守卫、拦截器（前）、管道、控制器、拦截器（后）、异常过滤器。",
+  "actual_meaning": "理解请求生命周期对于正确放置业务逻辑至关重要。顺序为：中间件 -> Guard -> Interceptor (before) -> Pipe -> Controller -> Service -> Interceptor (after) -> Exception Filter。Guard 决定是否允许访问，Pipe 转换和验证参数，Interceptor 可以在方法前后添加逻辑。",
+  "when_used": "调试请求处理问题、优化性能、正确实现横切关注点、理解错误发生位置。",
+  "example": "```typescript\n// 请求处理顺序示例\n// 1. 中间件 (Middleware)\n@Injectable()\nexport class LogMiddleware implements NestMiddleware {\n  use(req, res, next) { console.log('Middleware'); next(); }\n}\n\n// 2. 守卫 (Guard)\n@Injectable()\nexport class AuthGuard implements CanActivate {\n  canActivate(ctx) { console.log('Guard'); return true; }\n}\n\n// 3. 拦截器前 (Interceptor before)\n@Injectable()\nexport class TransformInterceptor implements NestInterceptor {\n  intercept(ctx, next) {\n    console.log('Interceptor before');\n    return next.handle().pipe(tap(() => console.log('Interceptor after')));\n  }\n}\n\n// 4. 管道 (Pipe)\n@Injectable()\nexport class ParsePipe implements PipeTransform {\n  transform(value) { console.log('Pipe'); return value; }\n}\n\n// 5. 控制器\n@UseGuards(AuthGuard)\n@UseInterceptors(TransformInterceptor)\n@Controller('cats')\nexport class CatsController {\n  @Get()\n  findAll() { console.log('Controller'); return []; }\n}\n```",
+  "best_practices": [
+    "将认证逻辑放在 Guard 中而非中间件中",
+    "参数验证和转换放在 Pipe 中",
+    "日志记录和性能监控放在 Interceptor 中"
+  ],
+  "common_mistakes": [
+    "在中间件中执行认证逻辑导致无法使用 Guard 的元数据功能",
+    "在 Controller 中直接做参数验证而非通过 Pipe",
+    "多个拦截器的执行顺序理解错误"
+  ],
+  "error_cases": [
+    {
+      "error": "Guard 中的代码先于中间件执行",
+      "solution": "检查中间件是否在 configure 方法中正确注册，以及 forRoutes 是否匹配"
+    }
+  ],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["NestJS 中间件", "NestJS Guard", "NestJS 拦截器", "NestJS Pipe"],
+    "next_skills": ["advanced-interceptors", "custom-guards", "exception-filters"],
+    "related_skills": ["middleware", "guard", "interceptor", "pipe"],
+    "scenarios": ["请求处理流程理解", "横切关注点实现", "性能优化"]
+  },
+  "related_terms": ["nestjs_middleware", "nestjs_guard", "nestjs_interceptor", "nestjs_pipe"],
+  "tags": ["lifecycle", "request", "architecture", "core"],
+  "source": "https://docs.nestjs.com/fundamentals/lifecycle"
+}

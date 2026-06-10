@@ -1,0 +1,19 @@
+{
+  "id": "devops_artifact",
+  "term": "Artifact",
+  "translation": "构建产物",
+  "layer": "术语层",
+  "category": "devops",
+  "difficulty": "beginner",
+  "definition": "软件构建过程中产生的可部署或可分发的输出物，如二进制文件、容器镜像、包文件等。",
+  "actual_meaning": "Artifact 是构建 Pipeline 的产出物，需要存储在制品仓库中（如 Nexus、JFrog、Harbor），确保后续部署阶段可追溯、可复现。",
+  "when_used": "构建完成后存储产物、部署时拉取指定版本的产物、回滚时切换到历史产物版本。",
+  "example": "# 构建并推送 Docker 镜像作为 artifact\ndocker build -t myapp:v1.2.3 .\ndocker tag myapp:v1.2.3 registry.example.com/myapp:v1.2.3\ndocker push registry.example.com/myapp:v1.2.3",
+  "best_practices": ["对 artifact 打上语义化版本标签", "使用不可变标签防止覆盖", "定期清理过期 artifact 节省存储", "对 artifact 进行签名和安全扫描"],
+  "common_mistakes": ["使用 latest 标签导致部署不可追溯", "未清理旧 artifact 导致存储溢出", "构建产物包含敏感信息或开发依赖"],
+  "error_cases": [{"error": "Artifact 拉取失败：404 Not Found", "solution": "检查镜像仓库地址和标签是否正确，确认认证信息"}, {"error": "Artifact 体积过大导致部署缓慢", "solution": "使用多阶段构建减小镜像体积，排除不必要的文件"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["ci-cd", "docker"], "next_skills": ["deployment-strategy", "rollback"], "related_skills": ["artifact-repository", "semantic-versioning"], "scenarios": ["构建 Java 项目并发布 JAR 到 Nexus", "构建 Docker 镜像并推送到 Harbor", "前端项目打包并上传到 CDN"]},
+  "related_terms": ["pipeline", "artifact-repository", "semantic-versioning", "rollback"],
+  "tags": ["devops", "ci-cd", "artifact", "build"],
+  "source": "CI/CD 实践"
+}

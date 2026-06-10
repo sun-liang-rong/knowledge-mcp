@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-gradient",
+  "term": "Prompt Gradient",
+  "translation": "提示梯度",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "expert",
+  "definition": "通过分析输入提示的微小变化对输出的影响来估计优化方向的技术，类似神经网络中的梯度下降但在离散空间中进行。",
+  "actual_meaning": "Prompt Gradient在实际开发中用于自动化提示优化，通过系统性地修改提示的不同部分来找到最佳修改方向。",
+  "when_used": "当需要自动优化提示词的特定部分(如指令措辞、示例选择)且有明确的评估指标时使用。",
+  "example": "// Prompt Gradient概念实现\nfunction computePromptGradient(basePrompt, evaluationFn) {\n  const variations = [\n    { part: 'instruction', original: '请分析', modified: '请详细分析' },\n    { part: 'constraint', original: '', modified: '用中文回答' },\n    { part: 'example_count', original: 2, modified: 3 }\n  ];\n  \n  return variations.map(v => {\n    const modifiedPrompt = applyVariation(basePrompt, v);\n    const baseScore = evaluationFn(basePrompt);\n    const modifiedScore = evaluationFn(modifiedPrompt);\n    \n    return {\n      dimension: v.part,\n      gradient: modifiedScore - baseScore,\n      suggestion: modifiedScore > baseScore ? 'increase' : 'decrease'\n    };\n  });\n}\n\n// 使用梯度信息优化提示\nconst gradients = computePromptGradient(currentPrompt, evaluate);\nconst optimizedPrompt = gradients\n  .filter(g => g.gradient > 0)\n  .reduce((prompt, g) => applySuggestion(prompt, g), currentPrompt);",
+  "best_practices": ["定义清晰的评估指标", "使用小扰动避免剧烈变化", "多维度同时优化", "结合人类验证结果"],
+  "common_mistakes": ["评估指标不准确导致优化方向错误", "扰动幅度太大导致结果不稳定", "忽略维度间的相互影响"],
+  "error_cases": [{"error": "梯度估计不准确", "solution": "增加采样次数和扰动多样性"}, {"error": "优化陷入局部最优", "solution": "使用随机重启或模拟退火策略"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["prompt-engineering_automatic-prompt-engineering"], "next_skills": ["prompt-engineering_prompt-pruning"], "related_skills": ["prompt-engineering_prompt-calibration"], "scenarios": ["自动提示优化", "提示搜索空间探索"]},
+  "related_terms": ["automatic-prompt-engineering", "prompt-optimization"],
+  "tags": ["optimization", "gradient", "advanced"],
+  "source": "Prompt Optimization研究论文"
+}

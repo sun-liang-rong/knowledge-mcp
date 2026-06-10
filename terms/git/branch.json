@@ -1,0 +1,32 @@
+{
+  "id": "git_branch",
+  "term": "Branch (分支)",
+  "translation": "分支",
+  "layer": "术语层",
+  "category": "git",
+  "sub_category": "基础操作",
+  "difficulty": "beginner",
+  "definition": "Git中用于从主开发线上分离出来进行独立开发的轻量级指针，允许开发者在不影响主线代码的情况下进行新功能开发、Bug修复或实验性工作。",
+  "actual_meaning": "分支是Git最强大的特性之一。Git的分支本质上只是一个指向某次提交的可移动指针，创建和切换几乎零成本。团队通过分支策略（如Git Flow、GitHub Flow）来管理并行开发。常见的分支类型包括main/master（生产分支）、develop（开发分支）、feature（功能分支）、hotfix（热修复分支）等。",
+  "when_used": "1. 开发新功能时创建feature分支\n2. 修复生产环境Bug时创建hotfix分支\n3. 实验性代码不影响主线开发\n4. 团队多人并行开发不同功能",
+  "example": "```bash\n# 创建新分支\ngit branch feature/login\n\n# 切换到新分支\ngit checkout feature/login\n\n# 创建并切换（简写）\ngit checkout -b feature/login\n\n# Git 2.23+ 推荐用法\ngit switch -c feature/login\n\n# 查看所有分支\ngit branch -a\n\n# 查看分支及其最后提交\ngit branch -v\n\n# 删除已合并的分支\ngit branch -d feature/login\n\n# 强制删除分支\ngit branch -D feature/login\n\n# 重命名分支\ngit branch -m old-name new-name\n```",
+  "common_misunderstanding": "1. 认为分支是代码的完整拷贝：Git分支只是一个轻量级指针，指向某个提交节点\n2. 认为长期维护大量分支是好习惯：长期存在的分支会导致合并困难，应尽早合并或删除",
+  "error_cases": [
+    {
+      "error": "error: branch 'xxx' not found",
+      "description": "尝试切换到不存在的分支",
+      "solution": "使用git branch -a查看所有分支，确认分支名拼写正确，或使用git fetch获取远程分支"
+    },
+    {
+      "error": "error: The branch 'xxx' is not fully merged",
+      "description": "删除一个尚未合并的分支",
+      "solution": "先合并分支，或使用git branch -D强制删除（确保不再需要该分支的更改）"
+    }
+  ],
+  "related_terms": ["merge", "checkout", "rebase", "git-flow"],
+  "tags": ["git", "基础操作", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

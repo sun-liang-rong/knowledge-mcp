@@ -1,0 +1,25 @@
+{
+  "id": "js_numbers",
+  "term": "JavaScript Numbers",
+  "translation": "JavaScript数字",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "数字类型的表示和操作。",
+  "实际含义": "JavaScript只有一种数字类型（64位浮点数）。整数和浮点数都是同一类型。理解数字精度、特殊值（NaN、Infinity）对于避免bug非常重要。",
+  "when_used": "1. 数学计算\n2. 金融计算\n3. 科学计算\n4. 数据处理\n5. 表单验证",
+  "example": "```javascript\n// 1. 数字类型\nconst int = 42;\nconst float = 3.14;\nconst hex = 0xff;\nconst binary = 0b1010;\nconst octal = 0o777;\n\n// 2. 特殊值\nNaN; // Not a Number\nInfinity;\n-Infinity;\n\n// 3. 数字方法\n(42).toFixed(2); // '42.00'\n(42).toPrecision(4); // '42.00'\n(42).toString(2); // '101010'\nparseInt('42');\nparseFloat('3.14');\n\n// 4. 数学方法\nMath.PI;\nMath.abs(-1);\nMath.ceil(1.1);\nMath.floor(1.9);\nMath.round(1.5);\nMath.max(1, 2, 3);\nMath.min(1, 2, 3);\nMath.random();\nMath.sqrt(4);\nMath.pow(2, 3);\n\n// 5. 精度问题\n0.1 + 0.2; // 0.30000000000000004\n\n// 解决方案\nMath.round((0.1 + 0.2) * 100) / 100;\nNumber.EPSILON;\n\n// 6. 安全整数\nNumber.MAX_SAFE_INTEGER; // 2^53 - 1\nNumber.MIN_SAFE_INTEGER; // -(2^53 - 1)\nNumber.isSafeInteger(42);\n\n// 7. BigInt\nconst big = 123456789012345678901234567890n;\n```",
+  "best_practices": ["注意浮点精度", "使用BigInt处理大整数", "使用Number.isNaN检查NaN"],
+  "common_mistakes": ["浮点精度问题", "NaN比较", "整数溢出"],
+  "error_cases": [{"error": "浮点精度问题", "solution": "使用整数计算或toFixed"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": [],
+    "next_skills": ["math_operations", "precision"],
+    "related_skills": ["operators", "math", "bigint"],
+    "scenarios": ["数学计算", "金融计算", "数据处理"]
+  },
+  "related_terms": ["bigint", "nan", "infinity", "math", "precision"],
+  "tags": ["JavaScript", "数字", "数学"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cloud_composer",
+  "term": "Cloud Composer",
+  "translation": "云编排器",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "Cloud Composer 是 Google Cloud 托管的 Apache Airflow 服务，用于编排跨服务的工作流管道。",
+  "actual_meaning": "Composer 将 Airflow 的运维工作交给 Google，开发者只需编写 DAG 文件定义工作流，支持与 GCP 服务的原生集成。",
+  "when_used": "需要编排复杂的数据管道或跨服务工作流时使用。",
+  "example": "# DAG 文件 (dags/my_dag.py)\nfrom airflow import DAG\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom airflow.providers.google.cloud.operators.gcs import GCSDeleteObjectsOperator\nfrom datetime import datetime\n\ndag = DAG('etl_pipeline', start_date=datetime(2024, 1, 1), schedule_interval='@daily')\n\nquery = BigQueryInsertJobOperator(\n  task_id='run_query',\n  configuration={'query': {'query': 'SELECT * FROM dataset.table', 'useLegacySql': False}},\n  dag=dag\n)",
+  "best_practices": ["DAG 文件保持简洁，复杂逻辑放到 Operator 中", "使用 Variables 和 Connections 管理配置", "配置失败告警和重试策略", "使用 SubDAG 或 TaskGroup 组织复杂工作流"],
+  "common_mistakes": ["DAG 文件语法错误导致 Airflow 调度器停止", "未配置失败重试导致临时故障中断管道", "DAG 依赖关系过于复杂导致维护困难"],
+  "error_cases": [{"error": "DAG import error", "solution": "检查 DAG 文件语法和依赖包是否正确安装"}, {"error": "Task timed out after max retries", "solution": "增加重试次数或检查任务执行逻辑"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["airflow", "etl"], "next_skills": ["dataflow"], "related_skills": ["dagster", "prefect"], "scenarios": ["数据管道编排", "ETL 工作流", "跨服务编排", "定时任务管理"]},
+  "related_terms": ["dataflow", "bigquery", "cloud-tasks"],
+  "tags": ["orchestration", "airflow", "workflow", "google-cloud"],
+  "source": "Google Cloud Composer Documentation"
+}

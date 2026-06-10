@@ -1,0 +1,19 @@
+{
+  "id": "rag_adaptive_rag",
+  "term": "Adaptive RAG",
+  "translation": "自适应RAG",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "根据查询的复杂度和类型，动态选择不同的检索和生成策略的RAG架构。简单查询直接用LLM回答，中等复杂度查询使用单次检索，复杂查询则触发多步检索或推理链。",
+  "actual_meaning": "对用户查询进行复杂度分类，然后路由到不同的处理管线：事实性简单问题→直接LLM生成；需要外部知识的问题→单步RAG；复杂推理问题→多步检索+推理。避免所有查询走同一流程造成效率浪费。",
+  "when_used": "查询类型多样化、需要平衡回答质量和系统效率、混合处理简单和复杂查询的场景。",
+  "example": "class AdaptiveRAG:\n    def __init__(self):\n        self.classifier = QueryComplexityClassifier()\n        self.simple_pipeline = SimpleLLMPipeline()\n        self.rag_pipeline = SingleStepRAG()\n        self.multi_step_pipeline = MultiStepRAG()\n    \n    def run(self, query):\n        complexity = self.classifier.classify(query)\n        if complexity == 'simple':\n            return self.simple_pipeline.run(query)\n        elif complexity == 'moderate':\n            return self.rag_pipeline.run(query)\n        else:\n            return self.multi_step_pipeline.run(query)",
+  "best_practices": ["查询分类器需要在业务数据上微调", "设置分类置信度阈值实现平滑路由", "监控各路径的使用比例和效果持续优化"],
+  "common_mistakes": ["查询分类不准确导致路由错误", "多步检索路径延迟过高影响用户体验", "忽略了三种路径之间的效果对比评估"],
+  "error_cases": [{"error": "复杂查询被误分为simple导致回答缺少关键信息", "solution": "对分类边界case偏向更复杂的路径处理，宁可过度检索不可信息不足"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["self-rag", "modular-rag"], "next_skills": ["agentic-rag"], "related_skills": ["corrective-rag", "query-rewriting"], "scenarios": ["大规模混合查询系统", "智能路由问答平台", "效率与质量平衡优化"]},
+  "related_terms": ["self-rag", "corrective-rag", "modular-rag"],
+  "tags": ["rag", "adaptive", "routing", "optimization"],
+  "source": "Jeong et al., 2024 - Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity"
+}

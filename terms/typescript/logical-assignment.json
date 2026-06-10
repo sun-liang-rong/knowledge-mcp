@@ -1,0 +1,19 @@
+{
+  "id": "typescript_logical_assignment",
+  "term": "Logical Assignment Operators",
+  "translation": "逻辑赋值操作符",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "TypeScript/ES2021 提供的三个逻辑赋值操作符：&&=、||=、??=，将逻辑操作和赋值合并为一个操作。",
+  "actual_meaning": "三个逻辑赋值操作符分别在不同条件下赋值：||= 在左侧为 falsy 时赋值（替代 a = a || b）；&&= 在左侧为 truthy 时赋值（替代 a = a && b）；??= 在左侧为 null/undefined 时赋值（替代 a = a ?? b）。它们是短路操作，条件不满足时右侧不求值。",
+  "when_used": "1. 条件性设置默认值\n2. 惰性初始化\n3. 配置合并\n4. 简化条件赋值表达式",
+  "example": "```typescript\n// ||= 赋值给 falsy 值\nlet a: string | undefined;\na ||= 'default'; // a = 'default'（undefined 是 falsy）\nlet b = '';\nb ||= 'default'; // b = 'default'（空字符串是 falsy）\nlet c = 0;\nc ||= 42; // c = 42（0 是 falsy）\n\n// &&= 赋值给 truthy 值\nlet d = 'hello';\nd &&= d.toUpperCase(); // d = 'HELLO'\nlet e = '';\ne &&= e.toUpperCase(); // e = ''（空字符串是 falsy，不赋值）\n\n// ??= 赋值给 null/undefined\nlet f: number | undefined;\nf ??= 42; // f = 42\nlet g = 0;\ng ??= 42; // g = 0（0 不是 null/undefined，不赋值）\n\n// 实际应用\n// 惰性初始化\nlet cache: Map<string, any>;\ncache ??= new Map();\n\n// 配置合并\ninterface Config { timeout?: number; retries?: number; }\nconst defaults: Config = { timeout: 5000, retries: 3 };\nconst userConfig: Config = { timeout: 10000 };\n\ndefaults.timeout ??= userConfig.timeout;\ndefaults.retries ??= userConfig.retries;\n\n// 方法链中的使用\ninterface Builder {\n  name?: string;\n  options?: Record<string, unknown>;\n}\nfunction configure(builder: Builder) {\n  builder.name ??= 'default';\n  builder.options ??= {};\n  builder.options.cache ??= true;\n}\n```",
+  "best_practices": ["使用 ??= 替代 a = a ?? b 模式", "使用 ||= 替代 a = a || b 模式", "注意 ||= 和 ??= 在 0、''、false 上的行为差异", "利用短路特性避免不必要的计算"],
+  "common_mistakes": ["混淆 ||= 和 ??= 对 falsy 值的处理", "在表达式上下文中使用逻辑赋值（它是语句不是表达式）", "过度使用导致代码可读性下降"],
+  "error_cases": [{"error": "Unexpected token", "solution": "确保 TypeScript 版本 >= 4.0（逻辑赋值）或 >= 4.4（??=）"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["nullish-coalescing-adv"], "next_skills": [], "related_skills": ["nullish-coalescing-adv", "optional-chaining-adv"], "scenarios": ["默认值", "配置合并", "惰性初始化"]},
+  "related_terms": ["nullish-coalescing", "optional-chaining", "operators"],
+  "tags": ["typescript", "ES2021", "赋值", "操作符"],
+  "source": "开发者知识图谱"
+}

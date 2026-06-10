@@ -1,0 +1,32 @@
+{
+  "id": "domain_driven_design",
+  "term": "Domain-Driven Design",
+  "translation": "领域驱动设计",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "advanced",
+  "definition": "领域驱动设计(DDD)是一种以业务领域为核心的软件设计方法论，通过建立通用语言和明确的领域边界来应对复杂业务逻辑。",
+  "actual_meaning": "在实际开发中，DDD强调开发人员与业务专家深度协作，用统一的业务语言（通用语言）描述系统。核心概念包括实体(Entity)、值对象(Value Object)、聚合(Aggregate)、领域事件(Domain Event)、限界上下文(Bounded Context)等。适用于业务规则复杂、需要长期演进的企业级系统。",
+  "when_used": "1. 业务逻辑复杂、规则频繁变化的企业级系统\n2. 需要与多个业务团队协作的大型项目\n3. 微服务架构中划分服务边界的场景",
+  "example": "```\n电商系统 DDD 划分:\n\n[订单上下文]\n  - 订单聚合根 (Order Aggregate Root)\n  - 订单项 (OrderItem) - 值对象\n  - 订单状态 (OrderStatus)\n\n[商品上下文]\n  - 商品聚合根 (Product)\n  - 价格策略 (Pricing Policy)\n\n[支付上下文]\n  - 支付记录 (Payment)\n  - 支付方式 (PaymentMethod)\n\n上下文之间通过领域事件通信:\nOrderPlaced -> PaymentContext\nPaymentCompleted -> OrderContext\n```",
+  "common_misunderstanding": "1. 认为DDD就是创建大量实体和值对象——实际上DDD的核心是领域建模和通用语言，技术实现是次要的\n2. 认为所有项目都需要DDD——简单CRUD系统引入DDD反而增加不必要的复杂性",
+  "error_cases": [
+    {
+      "error": "贫血模型：只有getter/setter的实体类",
+      "description": "把领域对象当成纯数据载体，业务逻辑散落在Service层",
+      "solution": "将业务逻辑封装到领域对象中，让实体和聚合根成为行为丰富的对象"
+    },
+    {
+      "error": "聚合设计过大",
+      "description": "一个聚合包含过多实体，导致并发冲突和性能问题",
+      "solution": "遵循聚合设计原则：聚合尽量小，只包含一致性边界内的实体"
+    }
+  ],
+  "related_terms": ["bounded-context", "aggregate", "event-sourcing", "cqrs"],
+  "tags": ["system-design", "架构", "领域建模", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

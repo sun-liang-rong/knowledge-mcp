@@ -1,0 +1,19 @@
+{
+  "id": "system-design_gossip-sd",
+  "term": "Gossip Protocol",
+  "translation": "Gossip协议/流言协议",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "expert",
+  "definition": "节点间通过随机交换信息的方式传播状态，类似流言传播",
+  "actual_meaning": "去中心化的最终一致性协议，具备良好的扩展性和容错性，用于集群成员管理和状态同步",
+  "when_used": "集群成员发现、故障检测、配置同步",
+  "example": "// Gossip消息传播\nfunction gossip() {\n  const peer = selectRandomPeer();\n  const digest = getLocalDigest();\n  sendTo(peer, { digest, data: getUpdatedData(digest) });\n}\nsetInterval(gossip, 1000); // 每秒传播一次",
+  "best_practices": ["设置合理的传播周期", "使用反熵机制修复不一致", "限制消息大小"],
+  "common_mistakes": ["传播周期过长导致收敛慢", "不处理消息冲突"],
+  "error_cases": [{"error": "网络分区后集群状态不一致", "solution": "使用反熵机制，定期全量同步修复"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["分布式一致性", "网络协议"], "next_skills": ["crdt", "consensus-sd"], "related_skills": ["leader-election"], "scenarios": ["分布式数据库", "容器编排"]},
+  "related_terms": ["crdt", "vector-clock-sd", "leader-election"],
+  "tags": ["协议", "分布式", "去中心化"],
+  "source": "分布式系统设计"
+}

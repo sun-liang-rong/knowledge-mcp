@@ -1,0 +1,19 @@
+{
+  "id": "js_intl_listformat",
+  "term": "Intl.ListFormat",
+  "translation": "列表格式化",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "ECMAScript Internationalization API 提供的列表格式化对象，根据语言规则连接列表项（如「A、B 和 C」）。",
+  "actual_meaning": "Intl.ListFormat 根据 locale 格式化列表。支持三种类型：conjunction（和/与）、disjunction（或）、unit（单位列表）。自动处理不同语言的连接词和标点差异。",
+  "when_used": "1. 标签列表显示\n2. 筛选条件描述\n3. 错误信息中的选项列举\n4. 动态生成自然语言",
+  "example": "```javascript\nconst lf = new Intl.ListFormat('zh-CN', {\n  style: 'long', type: 'conjunction'\n});\n\nlf.format(['苹果']); // '苹果'\nlf.format(['苹果', '香蕉']); // '苹果和香蕉'\nlf.format(['苹果', '香蕉', '橙子']); // '苹果、香蕉和橙子'\n\n// 英文\nconst lfEn = new Intl.ListFormat('en', {\n  style: 'long', type: 'conjunction'\n});\nlfEn.format(['Apple', 'Banana', 'Orange']); // 'Apple, Banana, and Orange'\n\n// 或（disjunction）\nconst lfOr = new Intl.ListFormat('zh-CN', {\n  type: 'disjunction'\n});\nlfOr.format(['苹果', '香蕉']); // '苹果或香蕉'\n\n// 单位列表\nconst lfUnit = new Intl.ListFormat('zh-CN', {\n  type: 'unit', style: 'short'\n});\nlfUnit.format(['3米', '2千克']); // '3米 2千克'\n\n// 格式化为各部分\nconst parts = lf.formatToParts(['苹果', '香蕉', '橙子']);\n// [\n//   { type: 'element', value: '苹果' },\n//   { type: 'literal', value: '、' },\n//   { type: 'element', value: '香蕉' },\n//   { type: 'literal', value: '和' },\n//   { type: 'element', value: '橙子' }\n// ]\n```",
+  "best_practices": ["使用 ListFormat 替代手动拼接列表字符串", "根据场景选择 conjunction/disjunction/type", "缓存 ListFormat 实例", "使用 formatToParts 获取结构化数据"],
+  "common_mistakes": ["手动拼接「A、B 和 C」忽略不同语言的差异", "type 选项混淆（conjunction vs disjunction）", "未缓存实例", "空数组传入返回空字符串"],
+  "error_cases": [{"error": "Invalid type", "solution": "使用 'conjunction'、'disjunction' 或 'unit'"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["intl"], "next_skills": [], "related_skills": ["intl-datetimeformat", "intl-displaynames"], "scenarios": ["国际化", "列表显示", "自然语言生成"]},
+  "related_terms": ["intl-datetimeformat", "intl-numberformat", "intl"],
+  "tags": ["javascript", "Intl", "国际化", "列表"],
+  "source": "开发者知识图谱"
+}

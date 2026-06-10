@@ -1,0 +1,19 @@
+{
+  "id": "cloud_document-ai",
+  "term": "Document AI",
+  "translation": "文档 AI",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "Document AI 是 Google Cloud 的智能文档处理平台，使用 OCR 和 ML 从文档中提取结构化数据，支持发票、收据、合同等多种文档类型。",
+  "actual_meaning": "Document AI 将非结构化文档（PDF、图片）转换为结构化数据，支持预训练处理器和自定义训练。",
+  "when_used": "需要从文档中自动提取信息如发票编号、金额、日期时使用。",
+  "example": "from google.cloud import documentai_v1 as documentai\n\nclient = documentai.DocumentProcessorServiceClient()\nname = client.processor_path('my-project', 'us-central1', 'my-processor')\n\nwith open('invoice.pdf', 'rb') as f:\n    raw_document = documentai.RawDocument(content=f.read(), mime_type='application/pdf')\n\nrequest = documentai.ProcessRequest(name=name, raw_document=raw_document)\nresult = client.process_document(request=request)\n\nfor entity in result.document.entities:\n    print(f'{entity.type_}: {entity.mention_text} (confidence: {entity.confidence:.2f})')",
+  "best_practices": ["使用专用处理器提高准确率", "结合 Human Review 处理低置信度结果", "使用批处理 API 处理大量文档", "自定义训练以适配特定文档格式"],
+  "common_mistakes": ["文档扫描质量差导致 OCR 准确率低", "使用通用处理器而非专用处理器", "未配置 Human Review 导致低质量结果未被修正"],
+  "error_cases": [{"error": "Document processing failed: unsupported format", "solution": "检查文档格式是否在支持列表中"}, {"error": "Processor not found", "solution": "确认处理器 ID 和区域配置正确"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["ocr"], "next_skills": ["vertex-ai"], "related_skills": ["vision-ai", "natural-language"], "scenarios": ["发票处理", "合同分析", "表单提取", "文档分类"]},
+  "related_terms": ["vision-ai", "natural-language"],
+  "tags": ["document-processing", "ocr", "ai", "google-cloud"],
+  "source": "Google Cloud Document AI Documentation"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "testing_supertest",
+  "term": "SuperTest",
+  "translation": "HTTP测试",
+  "layer": "框架层",
+  "category": "testing",
+  "sub_category": "软件测试",
+  "difficulty": "intermediate",
+  "definition": "用于测试Node.js HTTP服务器的库，提供链式API发送请求并断言响应，无需启动真实服务器。",
+  "actual_meaning": "SuperTest是对superagent的封装，专门用于测试Express、Koa等Node.js HTTP接口。它可以直接传入app实例进行测试，内部自动启动和关闭服务器。支持所有HTTP方法、请求头设置、文件上传，配合断言库验证状态码、响应体、响应头等。是Node.js API测试的事实标准。",
+  "when_used": "1. 测试RESTful API接口时\n2. 测试Express/Koa中间件时\n3. 集成测试HTTP服务端时\n4. 测试文件上传接口时\n5. 测试认证和授权逻辑时",
+  "example": "```javascript\nconst request = require('supertest');\nconst app = require('./app');\n\n// 测试GET接口\ndescribe('GET /api/users', () => {\n  test('返回用户列表', async () => {\n    const res = await request(app)\n      .get('/api/users')\n      .expect(200);\n\n    expect(res.body).toBeInstanceOf(Array);\n    expect(res.body.length).toBeGreaterThan(0);\n  });\n});\n\n// 测试POST接口\ndescribe('POST /api/users', () => {\n  test('创建新用户', async () => {\n    const res = await request(app)\n      .post('/api/users')\n      .send({ name: '张三', email: 'zhangsan@example.com' })\n      .set('Content-Type', 'application/json')\n      .expect(201);\n\n    expect(res.body.name).toBe('张三');\n    expect(res.body.id).toBeDefined();\n  });\n\n  test('参数校验失败返回400', async () => {\n    await request(app)\n      .post('/api/users')\n      .send({ name: '' })\n      .expect(400);\n  });\n});\n\n// 测试认证\ndescribe('Protected routes', () => {\n  test('无token返回401', async () => {\n    await request(app)\n      .get('/api/profile')\n      .expect(401);\n  });\n\n  test('有token返回用户信息', async () => {\n    const token = await getTestToken();\n    const res = await request(app)\n      .get('/api/profile')\n      .set('Authorization', `Bearer ${token}`)\n      .expect(200);\n\n    expect(res.body.username).toBeDefined();\n  });\n});\n```",
+  "common_misunderstanding": "1. SuperTest启动真实服务器：它内部自动管理服务器生命周期，测试结束后自动关闭\n2. 只能测试Express：支持任何符合Node.js HTTP接口规范的框架\n3. 每次测试都创建新连接：SuperTest复用连接，性能开销很小",
+  "error_cases": [
+    {
+      "error": "ECONNREFUSED",
+      "description": "app实例未正确导出或服务器启动失败",
+      "solution": "确保app.js导出app而非listen()的结果"
+    },
+    {
+      "error": "Timeout of 5000ms exceeded",
+      "description": "请求处理超时或服务器未正确响应",
+      "solution": "检查是否有未处理的异步操作，或增加测试超时时间"
+    },
+    {
+      "error": "Cannot read property of undefined (res.body)",
+      "description": "响应体为空或Content-Type不正确",
+      "solution": "检查接口是否正确返回JSON，确认设置了正确的Content-Type"
+    }
+  ],
+  "related_terms": ["integration-testing", "nock", "express", "msw"],
+  "tags": ["testing", "软件测试", "HTTP", "Node.js", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

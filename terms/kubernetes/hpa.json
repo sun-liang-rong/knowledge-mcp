@@ -1,0 +1,37 @@
+{
+  "id": "kubernetes_hpa",
+  "term": "HPA",
+  "translation": "HPA（水平自动扩缩）",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "sub_category": "自动扩缩",
+  "difficulty": "intermediate",
+  "definition": "Horizontal Pod Autoscaler，Kubernetes中根据CPU、内存或自定义指标自动调整Pod副本数的控制器。",
+  "actual_meaning": "HPA通过监控Pod的资源使用率，在负载增加时自动增加Pod副本数（scale out），在负载降低时自动减少副本数（scale in），从而实现应用的弹性伸缩。HPA默认基于CPU使用率进行扩缩，也支持内存和自定义指标（如请求队列长度、RPS等）。HPA需要metrics-server提供指标数据。它与Cluster Autoscaler配合使用，可以在Pod扩容时自动增加节点。",
+  "when_used": "1. 应用流量有明显波峰波谷时，自动调整实例数节省成本\n2. 需要保证服务在高负载下的可用性时\n3. 电商大促、活动等突发流量场景\n4. 微服务架构中不同服务需要独立扩缩时",
+  "example": "```yaml\n# 1. 基于CPU的HPA\napiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: my-app-hpa\nspec:\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: my-app\n  minReplicas: 2\n  maxReplicas: 10\n  metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 70\n\n---\n# 2. 基于CPU和内存的HPA\napiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: my-app-hpa\nspec:\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: my-app\n  minReplicas: 3\n  maxReplicas: 20\n  metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 70\n  - type: Resource\n    resource:\n      name: memory\n      target:\n        type: Utilization\n        averageUtilization: 80\n  behavior:\n    scaleDown:\n      stabilizationWindowSeconds: 300  # 缩容稳定窗口\n      policies:\n      - type: Percent\n        value: 10\n        periodSeconds: 60\n    scaleUp:\n      stabilizationWindowSeconds: 0   # 扩容立即执行\n      policies:\n      - type: Percent\n        value: 100\n        periodSeconds: 15\n\n---\n# 3. 基于自定义指标的HPA\napiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: my-app-hpa\nspec:\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: my-app\n  minReplicas: 2\n  maxReplicas: 50\n  metrics:\n  - type: Pods\n    pods:\n      metric:\n        name: http_requests_per_second\n      target:\n        type: AverageValue\n        averageValue: 1000\n```\n\n```bash\n# 常用命令\n# 创建HPA（命令行方式）\nkubectl autoscale deployment my-app --min=2 --max=10 --cpu-percent=70\n\n# 查看HPA\nkubectl get hpa\nkubectl describe hpa my-app-hpa\n\n# 查看HPA指标\nkubectl get hpa my-app-hpa -o yaml\n\n# 手动扩缩（会与HPA冲突，不推荐）\nkubectl scale deployment my-app --replicas=5\n\n# 删除HPA\nkubectl delete hpa my-app-hpa\n```\n\n```bash\n# 前提条件：安装metrics-server\nkubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml\n\n# 验证metrics-server\nkubectl top pods\nkubectl top nodes\n```",
+  "common_misunderstanding": "1. 不设置Pod的resources.requests，HPA依赖requests计算使用率，没有requests则无法工作\n2. minReplicas设为1，导致缩容时服务中断\n3. 只关注扩容不关注缩容，应配置合理的缩容稳定窗口避免频繁抖动",
+  "error_cases": [
+    {
+      "error": "HPA显示<unknown>指标",
+      "description": "HPA的TARGETS列显示<unknown>/70%",
+      "solution": "确认metrics-server已安装并正常运行，检查Pod是否设置了resources.requests"
+    },
+    {
+      "error": "HPA不扩容",
+      "description": "CPU使用率已超过阈值但Pod数未增加",
+      "solution": "检查HPA事件（kubectl describe hpa），确认是否达到maxReplicas限制或存在其他错误"
+    },
+    {
+      "error": "频繁扩缩容抖动",
+      "description": "Pod数量在短时间内反复增减",
+      "solution": "配置behavior.scaleDown.stabilizationWindowSeconds增加缩容稳定窗口"
+    }
+  ],
+  "related_terms": ["kubernetes_deployment", "kubernetes_service", "kubernetes_configmap"],
+  "tags": ["kubernetes", "自动扩缩", "HPA", "弹性伸缩", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

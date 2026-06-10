@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_nestjs-throttler-config",
+  "term": "NestJS Throttler Configuration",
+  "translation": "NestJS 限流配置",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS 限流模块的配置方法，用于防止 API 滥用和保护服务稳定性。",
+  "actual_meaning": "限流配置决定了 API 的请求频率限制，可以全局配置或针对特定路由自定义。",
+  "when_used": "需要保护 API 免受滥用、实现速率限制、或确保服务稳定性时。",
+  "example": "```typescript\nimport { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';\n\n// 全局限流配置\n@Module({\n  imports: [\n    ThrottlerModule.forRoot([\n      {\n        name: 'short',\n        ttl: 1000, // 1 秒\n        limit: 3,  // 最多 3 次请求\n      },\n      {\n        name: 'medium',\n        ttl: 10000, // 10 秒\n        limit: 20,  // 最多 20 次请求\n      },\n      {\n        name: 'long',\n        ttl: 60000, // 1 分钟\n        limit: 100, // 最多 100 次请求\n      },\n    ]),\n  ],\n  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],\n})\nexport class AppModule {}\n\n// 自定义限流\n@Controller('auth')\nexport class AuthController {\n  // 登录接口更严格的限流\n  @Throttle({ default: { limit: 5, ttl: 60000 } })\n  @Post('login')\n  async login(@Body() dto: LoginDto) {\n    return this.authService.login(dto);\n  }\n\n  // 跳过限流\n  @Throttle({ default: { limit: 0, ttl: 0 } })\n  @Get('health')\n  health() {\n    return { status: 'ok' };\n  }\n}\n```",
+  "best_practices": ["根据接口敏感度设置不同限流", "登录等敏感接口设置更严格限制", "健康检查接口跳过限流"],
+  "common_mistakes": ["限流设置过于宽松", "不考虑分布式环境的限流同步"],
+  "error_cases": [{"error": "429 Too Many Requests", "solution": "调整限流配置或实现客户端重试"}, {"error": "Rate limit not working", "solution": "确认 ThrottlerGuard 已正确注册"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rate-limiting", "guard"], "next_skills": [], "related_skills": ["rate-limiting", "guard"], "scenarios": ["API 保护", "速率限制", "防滥用"]},
+  "related_terms": ["rate-limiting", "guard"],
+  "tags": ["throttler", "rate-limit", "security"],
+  "source": "https://docs.nestjs.com/security/rate-limiting"
+}

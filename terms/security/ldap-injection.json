@@ -1,0 +1,19 @@
+{
+  "id": "security_ldap_injection",
+  "term": "LDAP Injection",
+  "translation": "LDAP注入",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "LDAP注入是通过在LDAP查询语句中注入恶意代码，绕过身份验证或提取目录服务中敏感信息的攻击技术。",
+  "actual_meaning": "LDAP注入常出现在使用LDAP进行用户认证的企业应用中。攻击者可通过注入通配符或修改过滤器绕过认证或查询所有用户信息。",
+  "when_used": "企业应用LDAP认证、AD域集成、目录服务查询。",
+  "example": "# 漏洞代码\nfilter = f\"(&(uid={username})(password={password}))\"\n# 攻击: username=*)(uid=*))(|(uid=*\n\n# 防御代码（Python）\nimport ldap\n\ndef safe_search(base_dn, username, password):\n    # 使用参数化过滤器\n    search_filter = ldap.filter.filter_format(\n        '(&(uid=%s)(password=%s))', [username, password]\n    )\n    # 使用ldap3的安全搜索\n    conn.search(\n        search_base=base_dn,\n        search_filter=search_filter,\n        attributes=['cn', 'mail']\n    )\n    return conn.entries",
+  "best_practices": ["使用LDAP库的参数化过滤函数", "输入验证和字符转义", "最小权限绑定LDAP", "使用安全的LDAP连接（LDAPS）"],
+  "common_mistakes": ["字符串拼接LDAP过滤器", "未转义LDAP特殊字符（*, (, ), \\）", "使用管理员权限绑定LDAP", "未限制搜索结果数量"],
+  "error_cases": [{"error": "通过*)(绕过认证", "solution": "使用ldap.filter.filter_format参数化过滤"}, {"error": "LDAP注入泄露所有用户信息", "solution": "限制搜索范围和返回属性"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["parameterized-queries"], "next_skills": ["security-misconfiguration"], "related_skills": ["input-sanitization", "broken-authentication"], "scenarios": ["企业应用安全", "AD域安全", "安全审计"]},
+  "related_terms": ["sql-injection", "injection", "active-directory"],
+  "tags": ["安全", "漏洞", "LDAP", "注入"],
+  "source": "OWASP"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "react_react-chromatic",
+  "term": "Chromatic",
+  "translation": "Chromatic视觉测试",
+  "layer": "最佳实践层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "与Storybook集成的视觉回归测试和UI审查工具，通过截图对比自动检测UI变化，支持团队协作审查。",
+  "实际_meaning": "在实际开发中用于防止UI回归、自动化视觉审查、PR中的UI变更审查，是Storybook生态的重要工具。",
+  "实际_meaning": "在实际开发中用于防止UI回归、自动化视觉审查、PR中的UI变更审查，是Storybook生态的重要工具。",
+  "when_used": "组件库发布前的视觉检查、PR中UI变更的自动化审查、防止意外的UI回归时使用。",
+  "example": "// 在CI中运行Chromatic\n// .github/workflows/chromatic.yml\n// npx chromatic --project-token=<token>\n// Chromatic会自动截图所有stories并与基线对比",
+  "best_practices": ["在CI中集成Chromatic自动运行", "为每个PR审查UI变更", "使用基线分支管理截图"],
+  "common_mistakes": ["未在CI中集成导致遗漏UI变化", "动态数据导致截图不稳定", "未正确处理字体和图片加载"],
+  "error_cases": [{"error": "Chromatic截图与本地不一致", "solution": "确保CI环境与本地环境配置一致，使用固定字体和mock数据"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["react_storybook", "ci-cd"], "next_skills": ["react_design-system", "react_visual-testing"], "related_skills": ["react_storybook", "react_testing-patterns"], "scenarios": ["视觉回归测试", "UI审查", "组件库发布"]},
+  "related_terms": ["Storybook", "visual-testing", "snapshot", "CI/CD"],
+  "tags": ["视觉测试", "Chromatic", "Storybook", "CI"],
+  "source": "Chromatic文档"
+}

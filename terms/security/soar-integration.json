@@ -1,0 +1,19 @@
+{
+  "id": "security_soar_integration",
+  "term": "SOAR Integration",
+  "translation": "SOAR 集成",
+  "layer": "架构层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "SOAR（Security Orchestration, Automation and Response）是集成安全编排、自动化和响应能力的平台，通过 Playbook 自动化安全运营流程。",
+  "actual_meaning": "SOAR 在 SIEM 的基础上增加了自动化响应和编排能力，将安全事件的分类、富化、响应和报告自动化，显著提升 SOC 效率。",
+  "when_used": "SOC 效率提升、事件响应自动化、安全运营流程标准化。",
+  "example": "# SOAR Playbook 示例\n触发: SIEM 高危告警\n1. 自动富化: 查询威胁情报、资产信息\n2. 自动分类: 根据 IoC 确定事件类型\n3. 自动响应:\n   - 低危: 自动关闭工单\n   - 中危: 创建工单通知分析师\n   - 高危: 自动隔离终端 + 阻断 IP\n4. 自动报告: 生成事件摘要",
+  "best_practices": ["从简单 Playbook 开始逐步完善", "保留人工审核环节", "定期演练验证 Playbook 有效性"],
+  "common_mistakes": ["Playbook 过于复杂难以维护", "自动化程度过高缺乏人工监督", "未定期更新 Playbook"],
+  "error_cases": [{"error": "SOAR Playbook 执行失败", "solution": "检查 API 集成连通性，验证 Playbook 逻辑和条件分支"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["siem-integration", "security-orchestration"], "next_skills": [], "related_skills": ["siem-integration", "security-orchestration"], "scenarios": ["SOC 自动化", "事件响应", "安全运营"]},
+  "related_terms": ["siem-integration", "security-orchestration", "incident-response"],
+  "tags": ["security", "soar", "automation", "soc"],
+  "source": "https://www.paloaltonetworks.com/cortex/xsoar"
+}

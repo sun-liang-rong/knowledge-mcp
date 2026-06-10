@@ -1,0 +1,19 @@
+{
+  "id": "database_vector-clock-db",
+  "term": "Vector Clock in Database",
+  "translation": "数据库中的向量时钟",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "expert",
+  "definition": "在数据库中使用向量时钟追踪数据版本和检测并发写入冲突",
+  "actual_meaning": "Amazon DynamoDB、Riak等使用向量时钟进行冲突检测，判断两个版本是否并发或有因果关系",
+  "when_used": "分布式数据库版本管理、冲突检测、因果一致性",
+  "example": "// DynamoDB向量时钟\n// 每个数据项携带向量时钟标记版本\n{\n  \"key\": \"user:123\",\n  \"value\": {\"name\": \"张三\"},\n  \"vclock\": {\"nodeA\": 3, \"nodeB\": 2}\n}\n// 读取时返回多个冲突版本\n// 客户端解决冲突后写回",
+  "best_practices": ["及时修剪不活跃节点的时钟条目", "结合应用层冲突解决"],
+  "common_mistakes": ["向量时钟维度无限增长", "不处理向量时钟的垃圾回收"],
+  "error_cases": [{"error": "向量时钟条目过多影响存储和性能", "solution": "定期修剪向量时钟，移除不活跃节点的条目"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["向量时钟", "分布式数据库"], "next_skills": [], "related_skills": ["crdt-db", "conflict-resolution", "gossip-replication"], "scenarios": ["DynamoDB", "Riak"]},
+  "related_terms": ["crdt-db", "conflict-resolution", "gossip-replication"],
+  "tags": ["向量时钟", "分布式", "冲突检测"],
+  "source": "数据库架构"
+}

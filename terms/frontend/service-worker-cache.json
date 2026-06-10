@@ -1,0 +1,19 @@
+{
+  "id": "frontend_service_worker_cache",
+  "term": "Service Worker Cache",
+  "translation": "Service Worker 缓存",
+  "layer": "架构层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "Service Worker 使用的 Cache Storage API，提供比 HTTP 缓存更精细的缓存控制能力，支持离线访问和自定义缓存策略。",
+  "actual_meaning": "Cache Storage API 提供以 URL 为键的缓存存储，Service Worker 的 fetch 事件拦截可以完全控制缓存逻辑。常见策略：Cache First（静态资源）、Network First（API 数据）、Stale While Revalidate（可容忍短暂过期的内容）。与 HTTP 缓存不同，SW 缓存在 SW 控制下，可编程操作。",
+  "when_used": "1. PWA 离线访问支持\n2. 自定义缓存策略（Stale While Revalidate 等）\n3. 预缓存关键资源\n4. 后台同步和推送通知",
+  "example": "```javascript\n// Service Worker 安装时预缓存\nself.addEventListener('install', (event) => {\n  event.waitUntil(\n    caches.open('v1').then(cache =>\n      cache.addAll(['/index.html', '/styles.css', '/app.js'])\n    )\n  );\n});\n\n// Cache First 策略\nself.addEventListener('fetch', (event) => {\n  event.respondWith(\n    caches.match(event.request).then(cached => {\n      return cached || fetch(event.request).then(response => {\n        const clone = response.clone();\n        caches.open('v1').then(cache => cache.put(event.request, clone));\n        return response;\n      });\n    })\n  );\n});\n\n// Stale While Revalidate 策略\nself.addEventListener('fetch', (event) => {\n  event.respondWith(\n    caches.match(event.request).then(cached => {\n      const fetched = fetch(event.request).then(response => {\n        const clone = response.clone();\n        caches.open('v1').then(cache => cache.put(event.request, clone));\n        return response;\n      });\n      return cached || fetched;\n    })\n  );\n});\n\n// 缓存版本管理\nself.addEventListener('activate', (event) => {\n  event.waitUntil(\n    caches.keys().then(keys =>\n      Promise.all(keys.filter(k => k !== 'v2').map(k => caches.delete(k)))\n    )\n  );\n});\n```",
+  "best_practices": ["静态资源用 Cache First，API 用 Network First", "使用版本号管理缓存，activate 事件中清理旧缓存", "预缓存关键资源实现离线访问", "使用 Workbox 简化缓存策略实现"],
+  "common_mistakes": ["缓存过多资源导致存储超限", "未处理缓存版本更新导致用户看到旧内容", "Cache.put 需要 clone 响应（原始响应只能消费一次）", "忽略 Service Worker 的作用域限制"],
+  "error_cases": [{"error": "Cache.put failed", "solution": "响应已被消费（bodyUsed=true），需要 clone() 再存入缓存"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["http-caching", "service-worker"], "next_skills": [], "related_skills": ["progressive-web-app", "broadcast-channel"], "scenarios": ["PWA 离线", "缓存策略", "后台同步"]},
+  "related_terms": ["http-caching", "service-worker", "progressive-web-app"],
+  "tags": ["frontend", "PWA", "缓存", "Service Worker"],
+  "source": "开发者知识图谱"
+}

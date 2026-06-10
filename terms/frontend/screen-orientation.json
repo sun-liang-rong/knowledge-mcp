@@ -1,0 +1,19 @@
+{
+  "id": "frontend_screen_orientation",
+  "term": "Screen Orientation API",
+  "translation": "屏幕方向 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "beginner",
+  "definition": "Screen Orientation API 提供了获取和控制屏幕方向的能力，支持锁定和监听屏幕旋转。",
+  "actual_meaning": "screen.orientation.type 获取当前方向（portrait/landscape），lock() 锁定方向，change 事件监听旋转。常用于游戏和视频场景。",
+  "when_used": "视频横屏播放、游戏锁定方向、响应式布局调整时。",
+  "example": "// 获取当前方向\nconsole.log(screen.orientation.type); // 'portrait-primary'\n\n// 锁定横屏\nasync function lockLandscape() {\n  try {\n    await screen.orientation.lock('landscape');\n  } catch (err) {\n    console.log('不支持方向锁定');\n  }\n}\n\n// 监听方向变化\nscreen.orientation.addEventListener('change', () => {\n  console.log('方向变为:', screen.orientation.type);\n});",
+  "best_practices": ["在全屏模式下锁定方向", "使用 orientationchange 事件响应变化", "提供解锁方向的选项"],
+  "common_mistakes": ["在非全屏模式下尝试 lock 方向", "不处理 lock 方法的 Promise 拒绝", "忽略不同设备的方向类型差异"],
+  "error_cases": [{"error": "screen.orientation.lock 失败", "solution": "lock() 通常需要在全屏模式下调用，确保先调用 requestFullscreen()"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["fullscreen-api"], "next_skills": ["vibration-api"], "related_skills": ["notification-api"], "scenarios": ["视频播放", "游戏开发", "移动应用"]},
+  "related_terms": ["fullscreen-api"],
+  "tags": ["api", "screen", "mobile"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Screen_Orientation_API"
+}

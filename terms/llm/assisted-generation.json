@@ -1,0 +1,19 @@
+{
+  "id": "llm_assisted_generation",
+  "term": "Assisted Generation",
+  "translation": "辅助生成",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "Hugging Face实现的投机解码变体，使用同一模型的前几层作为草稿模型，无需额外的草稿模型。",
+  "actual_meaning": "在实际开发中，Assisted Generation通过重用模型的早期层生成候选token，避免了训练单独草稿模型的需求。Hugging Face Transformers内置支持，使用assisted_generation参数即可启用。",
+  "when_used": "Hugging Face推理加速、没有合适草稿模型时、简单启用投机解码时使用。",
+  "example": "from transformers import AutoModelForCausalLM, AutoTokenizer\nmodel = AutoModelForCausalLM.from_pretrained('model')\ntokenizer = AutoTokenizer.from_pretrained('model')\n# 启用辅助生成\noutputs = model.generate(\n    input_ids,\n    assistant_model=model,  # 使用同一模型作为助手\n    max_new_tokens=100\n)\n# 或使用更小的助手模型\nassistant = AutoModelForCausalLM.from_pretrained('smaller-model')\noutputs = model.generate(input_ids, assistant_model=assistant)",
+  "best_practices": ["使用相同架构的小模型作为助手", "调整候选token数量", "监控接受率"],
+  "common_mistakes": ["助手模型与目标模型token词表不匹配", "不理解辅助生成的工作原理", "忽略额外的内存开销"],
+  "error_cases": [{"error": "辅助生成速度提升不明显", "solution": "选择更小的助手模型或调整候选数量"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["speculative-decoding", "decoding"], "next_skills": ["structured-decoding"], "related_skills": ["speculative-decoding"], "scenarios": ["HF推理加速", "简单投机解码"]},
+  "related_terms": ["speculative-decoding", "structured-decoding"],
+  "tags": ["decoding", "acceleration", "huggingface"],
+  "source": "Hugging Face 2023"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "llm_streaming",
+  "term": "Streaming",
+  "translation": "流式输出",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "LLM逐token返回生成结果的模式，无需等待完整响应。",
+  "actual_meaning": "大幅改善用户体验的关键技术。第一个token延迟(TTFT)通常几百毫秒，完整响应可能需要数秒。流式输出让用户立即看到内容，类似ChatGPT的打字效果。",
+  "when_used": "聊天界面实时显示回复；需要低延迟感知的场景；长文本生成；SSE(Server-Sent Events)推送。",
+  "example": "import openai\n# 流式调用\nstream = openai.chat.completions.create(\n    model='gpt-4',\n    messages=[{'role': 'user', 'content': '解释量子力学'}],\n    stream=True\n)\nfor chunk in stream:\n    if chunk.choices[0].delta.content:\n        print(chunk.choices[0].delta.content, end='', flush=True)\n# Anthropic Claude\nimport anthropic\nclient = anthropic.Anthropic()\nwith client.messages.stream(\n    model='claude-sonnet-4-20250514',\n    messages=[{'role': 'user', 'content': '解释量子力学'}],\n    max_tokens=1024\n) as stream:\n    for text in stream.text_stream:\n        print(text, end='', flush=True)",
+  "best_practices": ["聊天界面必须使用流式输出", "处理流式中断和错误", "在后端使用SSE转发流式响应", "流式模式下正确计算token使用量"],
+  "common_mistakes": ["忘记处理流式中断的情况", "流式模式下直接使用response.choices[0].message", "未正确处理stream中的空chunk"],
+  "error_cases": [{"error": "流式输出中途断开", "solution": "添加重试机制和断点续传"}, {"error": "前端显示乱码", "solution": "确保UTF-8编码，正确拼接chunk"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["user-prompt"], "next_skills": ["sse-integration", "websocket-streaming"], "related_skills": ["assistant-message", "system-prompt"], "scenarios": ["聊天界面", "实时应用"]},
+  "related_terms": ["user-prompt", "assistant-message", "system-prompt"],
+  "tags": ["API", "用户体验", "实时"],
+  "source": "LLM API"
+}

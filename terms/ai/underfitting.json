@@ -1,0 +1,19 @@
+{
+  "id": "ai_underfitting",
+  "term": "Underfitting",
+  "translation": "欠拟合",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "模型在训练数据和验证数据上都表现不佳，无法捕捉数据中的基本模式。",
+  "actual_meaning": "模型复杂度不足或训练不充分的表现。与过拟合相对，欠拟合的模型既不能拟合训练数据，也无法泛化到新数据。",
+  "when_used": "诊断模型性能问题时；模型在训练集上损失就很高的时候；选择模型架构和复杂度时。",
+  "example": "# 欠拟合诊断\ntrain_accuracy = evaluate(model, train_set)  # 低\nval_accuracy = evaluate(model, val_set)      # 也低\n# 解决方案：增加模型复杂度\nmodel = nn.Sequential(\n    nn.Linear(input_dim, 256),  # 增加隐藏层大小\n    nn.ReLU(),\n    nn.Linear(256, 128),\n    nn.ReLU(),\n    nn.Linear(128, num_classes)\n)",
+  "best_practices": ["先确保模型足够复杂(增加层数或宽度)", "检查数据质量和特征工程是否到位", "减小正则化强度", "增加训练时间或调整学习率"],
+  "common_mistakes": ["一开始就使用过于简单的模型", "正则化过强导致模型容量受限", "数据预处理错误导致有效信息丢失"],
+  "error_cases": [{"error": "训练和验证准确率都很低", "solution": "增大模型容量或改进特征工程"}, {"error": "增加更多数据后准确率没有提升", "solution": "说明模型本身表达能力不足，需要更复杂的架构"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["machine-learning"], "next_skills": ["overfitting", "regularization", "feature-engineering"], "related_skills": ["bias-variance", "cross-validation"], "scenarios": ["模型诊断", "架构选择"]},
+  "related_terms": ["overfitting", "regularization", "bias-variance"],
+  "tags": ["问题诊断", "基础概念"],
+  "source": "机器学习基础"
+}

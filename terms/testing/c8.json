@@ -1,0 +1,37 @@
+{
+  "id": "testing_c8",
+  "term": "c8",
+  "translation": "覆盖率工具",
+  "layer": "框架层",
+  "category": "testing",
+  "sub_category": "软件测试",
+  "difficulty": "intermediate",
+  "definition": "基于V8引擎内置覆盖率功能的Node.js覆盖率工具，无需代码插桩即可收集覆盖率数据。",
+  "actual_meaning": "c8利用V8引擎原生的代码覆盖率功能（--coverage标志），直接在运行时收集覆盖率数据，无需像Istanbul那样进行代码插桩。这使得c8性能更好、配置更简单，且原生支持ESM模块。c8生成的报告格式与Istanbul兼容（同样使用istanbul-lib），可以输出HTML、LCOV、text等格式。对于ESM项目和Node.js原生项目，c8是比nyc更好的选择。",
+  "when_used": "1. 使用ESM模块的Node.js项目时\n2. 需要无插桩的高性能覆盖率收集时\n3. 替代nyc进行Node.js代码覆盖率检测时\n4. 配合Vitest使用原生覆盖率时\n5. 需要覆盖async/await等现代语法时",
+  "example": "```bash\n# 安装\nnpm install -D c8\n\n# 基本使用\nc8 node test.js\nc8 mocha test/**/*.test.js\nc8 vitest run\n\n# 指定报告格式\nc8 --reporter=text --reporter=lcov node test.js\n\n# 设置覆盖率阈值\nc8 --check-coverage --branches 80 --lines 80 node test.js\n\n# 排除文件\nc8 --exclude 'test/**' node test.js\n```\n\n```json\n// package.json中配置\n{\n  \"scripts\": {\n    \"test\": \"c8 --reporter=text --reporter=lcov node --test test/**/*.test.js\",\n    \"test:coverage\": \"c8 --check-coverage --branches 80 --lines 80 --functions 80 npm test\"\n  },\n  \"c8\": {\n    \"include\": [\"src/**/*.js\"],\n    \"exclude\": [\"test/**\", \"src/config/**\"],\n    \"reporter\": [\"text\", \"html\", \"lcov\"],\n    \"check-coverage\": true,\n    \"branches\": 80,\n    \"lines\": 80,\n    \"functions\": 80,\n    \"statements\": 80\n  }\n}\n```\n\n```javascript\n// Vitest中使用c8覆盖率\n// vitest.config.js\nimport { defineConfig } from 'vitest/config';\n\nexport default defineConfig({\n  test: {\n    coverage: {\n      provider: 'v8',  // 使用c8/V8原生覆盖率\n      reporter: ['text', 'html', 'lcov'],\n      include: ['src/**/*.js'],\n      exclude: ['src/**/*.test.js']\n    }\n  }\n});\n```",
+  "common_misunderstanding": "1. c8和nyc功能完全一样：c8使用V8原生覆盖率，nyc使用Istanbul插桩，原理不同\n2. c8不能生成HTML报告：c8底层使用istanbul-lib，支持所有标准报告格式\n3. c8不支持TypeScript：c8通过V8覆盖率工作，配合tsx或ts-node可以正确收集",
+  "error_cases": [
+    {
+      "error": "V8 coverage not available",
+      "description": "Node.js版本过低不支持V8覆盖率",
+      "solution": "升级Node.js到12+版本，推荐使用Node.js 16+"
+    },
+    {
+      "error": "Coverage report shows incorrect lines",
+      "description": "编译后的代码与源码的映射关系不正确",
+      "solution": "确保source map正确生成，或使用c8的--src选项指定源码目录"
+    },
+    {
+      "error": "ESM模块覆盖率不完整",
+      "description": "某些ESM特性在V8覆盖率中有已知问题",
+      "solution": "升级c8到最新版本，或在Node.js 20+中使用"
+    }
+  ],
+  "related_terms": ["istanbul", "code-coverage", "vitest", "nyc"],
+  "tags": ["testing", "软件测试", "覆盖率", "V8", "ESM", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

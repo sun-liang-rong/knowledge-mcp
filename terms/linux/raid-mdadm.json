@@ -1,0 +1,19 @@
+{
+  "id": "linux_raid-mdadm",
+  "term": "mdadm RAID",
+  "translation": "mdadm RAID",
+  "layer": "框架层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "mdadm 是 Linux 的软件 RAID 管理工具，支持 RAID 0、1、5、6、10 等级别，提供磁盘冗余和性能提升。",
+  "实际_mean性": "软件 RAID 是服务器存储冗余的基础方案，成本低于硬件 RAID，但性能略低。",
+  "when_used": "需要为服务器配置磁盘冗余时使用。",
+  "example": "# 创建 RAID 1 镜像\nsudo mdadm --create /dev/md0 --level=1 --raid-devices=2 /dev/sdb /dev/sdc\n\n# 创建 RAID 5\nsudo mdadm --create /dev/md0 --level=5 --raid-devices=3 /dev/sdb /dev/sdc /dev/sdd\n\n# 查看 RAID 状态\ncat /proc/mdstat\nsudo mdadm --detail /dev/md0\n\n# 保存配置\nsudo mdadm --detail --scan >> /etc/mdadm/mdadm.conf\n\n# 替换故障磁盘\nsudo mdadm /dev/md0 --fail /dev/sdb\nsudo mdadm /dev/md0 --remove /dev/sdb\nsudo mdadm /dev/md0 --add /dev/sde",
+  "best_practices": ["使用 RAID 1 或 RAID 10 用于关键数据", "保存 RAID 配置到 mdadm.conf", "监控 RAID 状态设置告警", "定期测试磁盘替换流程"],
+  "common_mistakes": ["未保存 RAID 配置导致重启后丢失", "未监控 RAID 状态导致磁盘故障未发现", "RAID 级别选择不当导致性能或冗余不足"],
+  "error_cases": [{"error": "RAID array degraded", "solution": "检查 /proc/mdstat 并替换故障磁盘"}, {"error": "mdadm: cannot open /dev/sdb", "solution": "确认磁盘存在且未被使用"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["linux-storage"], "next_skills": ["lvm-pv"], "related_skills": ["lvm-pv", "mount-fstab"], "scenarios": ["磁盘冗余", "数据保护", "性能提升"]},
+  "related_terms": ["lvm-pv", "mount-fstab"],
+  "tags": ["raid", "mdadm", "storage", "redundancy"],
+  "source": "mdadm Documentation"
+}

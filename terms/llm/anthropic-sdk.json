@@ -1,0 +1,19 @@
+{
+  "id": "llm_anthropic_sdk",
+  "term": "Anthropic SDK",
+  "translation": "Anthropic SDK",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "Anthropic官方提供的Python/TypeScript SDK，用于调用Claude系列模型。",
+  "actual_meaning": "调用Claude API的推荐方式。支持同步/异步调用、流式输出、工具使用、prompt caching等。API格式与OpenAI不同(system是独立参数而非message角色)。",
+  "when_used": "开发基于Claude的应用；需要Claude特有功能(如长上下文、prompt caching)；需要类型安全的API调用。",
+  "example": "import anthropic\n# 同步调用\nclient = anthropic.Anthropic()\nmessage = client.messages.create(\n    model='claude-sonnet-4-20250514',\n    max_tokens=1024,\n    system='你是一个Python专家',\n    messages=[{'role': 'user', 'content': '写一个快排'}]\n)\n# 异步调用\nasync_client = anthropic.AsyncAnthropic()\nmessage = await async_client.messages.create(...)\n# 流式输出\nwith client.messages.stream(\n    model='claude-sonnet-4-20250514',\n    max_tokens=1024,\n    messages=[{'role': 'user', 'content': '解释RAG'}]\n) as stream:\n    for text in stream.text_stream:\n        print(text, end='', flush=True)",
+  "best_practices": ["使用pip install anthropic安装", "通过环境变量ANTHROPIC_API_KEY设置密钥", "使用AsyncAnthropic处理并发请求", "利用prompt caching降低重复system prompt的成本"],
+  "common_mistakes": ["用OpenAI SDK的格式调用Claude", "system放在messages中而非system参数", "未设置max_tokens导致输出被截断"],
+  "error_cases": [{"error": "AuthenticationError", "solution": "检查ANTHROPIC_API_KEY是否正确设置"}, {"error": "输出被截断", "solution": "增大max_tokens值"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["claude-api"], "next_skills": ["function-calling-llm", "prompt-caching"], "related_skills": ["claude-api", "openai-api"], "scenarios": ["Claude应用开发", "API集成"]},
+  "related_terms": ["claude-api", "openai-api", "litellm"],
+  "tags": ["SDK", "Anthropic", "开发工具"],
+  "source": "Anthropic Documentation"
+}

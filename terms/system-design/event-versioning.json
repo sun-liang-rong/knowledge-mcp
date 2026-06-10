@@ -1,0 +1,19 @@
+{
+  "id": "system-design_event-versioning",
+  "term": "Event Versioning",
+  "translation": "事件版本管理",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "管理事件模式随时间演化的策略，确保新旧版本事件的兼容性",
+  "actual_meaning": "通过向上/向下兼容、事件升级器或多版本事件处理实现平滑过渡",
+  "when_used": "事件驱动系统演进、长期运行的事件存储",
+  "example": "// 事件版本升级器\nclass EventUpgrader {\n  upgrade(event) {\n    switch (event.version) {\n      case 1: return this.v1ToV2(event);\n      case 2: return this.v2ToV3(event);\n      default: return event;\n    }\n  }\n  v1ToV2(event) {\n    return { ...event, version: 2, newField: 'default' };\n  }\n}",
+  "best_practices": ["设计时考虑向前兼容", "使用事件升级器", "保留旧版处理逻辑"],
+  "common_mistakes": ["删除旧版本事件的处理代码", "不做兼容性测试"],
+  "error_cases": [{"error": "旧事件无法被新版消费者处理", "solution": "实现事件升级链，将旧事件逐步升级到最新版本"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["事件Schema", "事件存储"], "next_skills": ["saga-sd", "process-manager"], "related_skills": ["event-schema", "event-store"], "scenarios": ["系统演进", "长期运行系统"]},
+  "related_terms": ["event-schema", "event-store"],
+  "tags": ["事件", "版本", "演进"],
+  "source": "系统设计"
+}

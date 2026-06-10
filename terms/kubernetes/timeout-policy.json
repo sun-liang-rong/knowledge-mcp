@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_timeout-policy",
+  "term": "Timeout Policy",
+  "translation": "超时策略",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "在 Kubernetes 网关或路由中配置请求处理的超时时间",
+  "actual_meaning": "超时策略防止慢请求占用过多资源，包括连接超时、空闲超时和请求超时等不同维度",
+  "when_used": "需要防止慢请求阻塞资源，或为不同 API 设置不同超时时",
+  "example": "# HTTPRoute 超时配置\napiVersion: gateway.networking.k8s.io/v1\nkind: HTTPRoute\nmetadata:\n  name: my-route\nspec:\n  rules:\n    - timeouts:\n        request: 30s\n        backendRequest: 10s\n      backendRefs:\n        - name: my-service\n          port: 80",
+  "best_practices": ["根据后端服务响应时间设置合理超时", "区分 request 和 backendRequest 超时", "配合重试策略使用"],
+  "common_mistakes": ["超时设置过短导致正常请求超时", "超时设置过长导致资源浪费", "未区分不同层级的超时"],
+  "error_cases": [{"error": "大量 504 Gateway Timeout", "solution": "检查后端服务响应时间，适当增加超时值或优化后端性能"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["kubernetes_httproute"], "next_skills": ["kubernetes_backend-traffic-policy"], "related_skills": ["kubernetes_retry-policy-k8s", "kubernetes_circuit-breaker-k8s"], "scenarios": ["请求超时控制", "资源保护"]},
+  "related_terms": ["httproute", "backend-traffic-policy", "retry-policy-k8s"],
+  "tags": ["timeout", "traffic-management", "reliability"],
+  "source": "Kubernetes Gateway API 文档"
+}

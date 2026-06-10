@@ -1,0 +1,19 @@
+{
+  "id": "llm_multi_turn_format",
+  "term": "Multi-turn Format",
+  "translation": "多轮对话格式",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "LLM多轮对话的消息格式规范，定义system、user、assistant等角色的消息结构和交互顺序。",
+  "actual_meaning": "在实际开发中，多轮对话格式是LLM API的基础。消息列表按角色交替排列，包含完整的对话历史。不同提供商的消息格式略有差异，需要使用对应的chat template。",
+  "when_used": "构建聊天应用、多轮对话、上下文管理时使用。",
+  "example": "# OpenAI多轮对话格式\nmessages = [\n    {'role': 'system', 'content': 'You are a helpful assistant.'},\n    {'role': 'user', 'content': 'What is Python?'},\n    {'role': 'assistant', 'content': 'Python is a programming language...'},\n    {'role': 'user', 'content': 'How do I install it?'}\n]\nresponse = client.chat.completions.create(model='gpt-4o', messages=messages)\n# Anthropic格式（system单独传递）\nresponse = client.messages.create(\n    model='claude-sonnet-4-20250514',\n    system='You are a helpful assistant.',\n    messages=[\n        {'role': 'user', 'content': 'What is Python?'},\n        {'role': 'assistant', 'content': 'Python is a programming language...'},\n        {'role': 'user', 'content': 'How do I install it?'}\n    ]\n)",
+  "best_practices": ["管理对话历史长度", "使用system prompt定义行为", "处理上下文窗口限制"],
+  "common_mistakes": ["对话历史过长超出上下文窗口", "角色顺序不正确", "不使用system prompt"],
+  "error_cases": [{"error": "对话历史超出上下文限制", "solution": "截断或摘要早期对话"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["chat-model"], "next_skills": ["chat-template", "system-message-format"], "related_skills": ["chat-template", "system-message-format"], "scenarios": ["聊天应用", "对话管理"]},
+  "related_terms": ["chat-template", "system-message-format", "chat-model"],
+  "tags": ["conversation", "format", "multi-turn"],
+  "source": "OpenAI / Anthropic API"
+}

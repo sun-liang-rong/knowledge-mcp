@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-memory-semantic",
+  "term": "Agent Semantic Memory",
+  "translation": "Agent语义记忆",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent存储的抽象知识和事实，不依赖特定场景，以概念和关系的形式组织",
+  "actual_meaning": "存储事实性知识（如'TypeScript是JavaScript的超集'）和概念关系（如'依赖注入与控制反转相关'）。通常通过向量嵌入实现语义搜索，是RAG系统的核心知识源",
+  "when_used": "知识库问答、领域知识检索、RAG上下文增强、概念关联推理",
+  "example": "semantic_memory.add_documents([\n  { text: 'NestJS使用装饰器实现依赖注入', embedding: [...], metadata: { topic: 'nestjs' } },\n  { text: 'React hooks替代了类组件的生命周期方法', embedding: [...], metadata: { topic: 'react' } }\n]);\nconst results = await semantic_memory.search('如何管理组件状态', topK: 3);",
+  "best_practices": ["使用高质量的嵌入模型", "对文档进行合理的分块(chunking)", "添加元数据标签便于过滤", "定期更新知识库"],
+  "common_mistakes": ["文档分块过大导致检索不精确", "嵌入模型与查询语言不匹配", "知识库未及时更新"],
+  "error_cases": [{"error": "语义搜索召回不相关内容", "solution": "优化分块策略，使用重排序(reranking)模型提高召回质量"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-memory-long"], "next_skills": ["agent-reasoning-graph"], "related_skills": ["agent-memory-episodic", "agent-planning-deliberative"], "scenarios": ["RAG问答", "知识检索"]},
+  "related_terms": ["agent-memory-long", "agent-memory-episodic", "reasoning-chain"],
+  "tags": ["memory", "semantic", "knowledge", "rag", "embedding"],
+  "source": "Agent架构设计"
+}

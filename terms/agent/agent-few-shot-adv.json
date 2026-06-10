@@ -1,0 +1,19 @@
+{
+  "id": "agent_few_shot_adv",
+  "term": "Advanced Few-Shot Agent",
+  "translation": "高级少样本Agent",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent利用少量示例快速学习和执行新任务的高级方法，超越简单示例拼接",
+  "actual_meaning": "在实际开发中，通过动态示例选择、示例排序优化、示例增强等技术，最大化少量示例的学习效果",
+  "when_used": "当需要Agent快速适应新任务但缺乏大量训练数据时",
+  "example": "```python\ndef advanced_few_shot(task, example_pool):\n    # 动态选择最相关示例\n    task_embedding = encode(task)\n    similarities = [cosine_sim(task_embedding, encode(ex)) for ex in example_pool]\n    top_k_indices = np.argsort(similarities)[-5:]\n    selected_examples = [example_pool[i] for i in top_k_indices]\n    \n    # 优化示例排序\n    ordered_examples = optimize_example_order(selected_examples, task)\n    \n    # 构建增强提示\n    prompt = build_few_shot_prompt(task, ordered_examples)\n    \n    return llm.generate(prompt)\n```",
+  "best_practices": ["动态选择与任务最相关的示例", "优化示例排列顺序", "控制示例多样性", "评估示例质量的影响"],
+  "common_mistakes": ["随机选择示例导致效果不稳定", "示例过多占用上下文窗口", "示例格式不一致"],
+  "error_cases": [{"error": "选择的示例与目标任务偏差大", "solution": "使用语义相似度而非随机选择，并验证示例相关性"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["few-shot"], "next_skills": ["agent-zero-shot-adv"], "related_skills": ["agent-meta-learning", "in-context-learning"], "scenarios": ["快速任务适应", "少样本分类", "新领域应用"]},
+  "related_terms": ["few-shot", "few-shot-order", "agent-meta-learning"],
+  "tags": ["few-shot", "advanced", "example-selection", "adaptation"],
+  "source": "Advanced Few-Shot Learning Research"
+}

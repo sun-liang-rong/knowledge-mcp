@@ -1,0 +1,19 @@
+{
+  "id": "cloud_aws_athena",
+  "term": "Amazon Athena",
+  "translation": "Amazon Athena交互查询",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS的无服务器交互式查询服务，使用标准SQL直接查询S3中的数据，无需加载或ETL，按扫描数据量付费。",
+  "actual_meaning": "Athena基于Presto/Trino引擎，可直接查询S3中的CSV、JSON、Parquet、ORC等格式数据。通过Glue Data Catalog获取表元数据。按扫描的数据量（$5/TB）付费。支持分区表和列式存储格式优化查询性能和成本。适合临时查询、日志分析和BI报告。",
+  "when_used": "1. 对S3数据湖进行临时SQL查询\n2. 分析CloudFront/ALB访问日志\n3. 生成业务报告和仪表板\n4. 数据探索和验证",
+  "example": "```sql\n-- 创建表（指向S3数据）\nCREATE EXTERNAL TABLE IF NOT EXISTS logs (\n  request_time TIMESTAMP,\n  url STRING,\n  status INT,\n  bytes BIGINT\n)\nPARTITIONED BY (dt STRING)\nSTORED AS PARQUET\nLOCATION 's3://my-bucket/logs/'\n\n-- 查询\nSELECT\n  url,\n  COUNT(*) as hits,\n  AVG(bytes) as avg_bytes\nFROM logs\nWHERE dt = '2024-01-01'\n  AND status = 200\nGROUP BY url\nORDER BY hits DESC\nLIMIT 10;\n\n-- 使用CTAS优化查询成本\nCREATE TABLE logs_optimized\nWITH (format = 'PARQUET', partitioned_by = ARRAY['dt']) AS\nSELECT * FROM logs WHERE dt = '2024-01-01';\n```",
+  "best_practices": ["使用Parquet/ORC列式格式减少扫描量", "对常用查询字段进行分区", "使用CTAS创建优化格式的表"],
+  "common_mistakes": ["查询未分区表导致扫描大量数据", "使用CSV格式导致查询慢且成本高", "未设置查询结果生命周期导致S3存储增长"],
+  "error_cases": [{"error": "HIVE_PARTITION_SCHEMA_MISMATCH", "solution": "检查分区的schema是否与表定义一致"}, {"error": "Query timeout", "solution": "优化查询条件减少扫描量，或使用CTAS预处理"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["s3"], "next_skills": ["aws-glue"], "related_skills": ["gcp-bigquery-ml"], "scenarios": ["S3数据查询", "日志分析"]},
+  "related_terms": ["cloud_s3", "cloud_glue"],
+  "tags": ["cloud", "AWS", "Athena", "SQL", "数据查询"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "backend_saga-orchestrator",
+  "term": "Saga Orchestrator",
+  "translation": "Saga 编排器",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "expert",
+  "definition": "Saga Orchestrator 是分布式事务模式，一个中央协调器按顺序调用各参与服务，处理成功和补偿逻辑。",
+  "actual_meaning": "Orchestrator 模式通过中央协调器管理分布式事务的执行顺序和补偿流程，比 Choreography 更易理解和调试。",
+  "when_used": "需要在微服务间实现分布式事务且流程复杂时使用。",
+  "example": "# 编排器实现\nclass OrderSagaOrchestrator {\n  async execute(order) {\n    const sagaId = generateId();\n    const steps = [\n      { execute: () => this.reserveInventory(order), compensate: () => this.releaseInventory(order) },\n      { execute: () => this.processPayment(order), compensate: () => this.refundPayment(order) },\n      { execute: () => this.createShipment(order), compensate: () => this.cancelShipment(order) },\n    ];\n\n    const completed = [];\n    try {\n      for (const step of steps) {\n        await step.execute();\n        completed.push(step);\n      }\n      return { status: 'completed', sagaId };\n    } catch (error) {\n      for (const step of completed.reverse()) {\n        await step.compensate();\n      }\n      return { status: 'failed', sagaId, error };\n    }\n  }\n}",
+  "best_practices": ["每个步骤都有对应的补偿操作", "补偿操作必须是幂等的", "使用状态机管理 Saga 状态", "记录每个步骤的执行状态"],
+  "common_mistakes": ["补偿操作未幂等导致重复补偿", "编排器单点故障导致事务卡住", "未处理补偿失败的情况"],
+  "error_cases": [{"error": "Compensation failed", "solution": "实现补偿重试和人工干预机制"}, {"error": "Saga stuck in intermediate state", "solution": "实现超时检测和自动恢复机制"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["event-bus", "distributed-transactions"], "next_skills": ["saga-choreography"], "related_skills": ["saga-choreography", "cqrs"], "scenarios": ["订单流程", "跨服务事务", "业务流程编排"]},
+  "related_terms": ["saga-choreography", "event-bus"],
+  "tags": ["saga", "distributed-transactions", "orchestration", "microservices"],
+  "source": "Microservices Patterns - Chris Richardson"
+}

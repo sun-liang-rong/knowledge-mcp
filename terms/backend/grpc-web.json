@@ -1,0 +1,19 @@
+{
+  "id": "backend_grpc_web",
+  "term": "gRPC-Web",
+  "translation": "gRPC-Web",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "gRPC-Web 是 gRPC 的浏览器兼容实现，允许 Web 应用直接调用 gRPC 服务，通过代理层将 HTTP/1.1 转换为 HTTP/2。",
+  "actual_meaning": "浏览器不支持原生 gRPC，gRPC-Web 通过 Envoy 代理或 grpc-web 中间件实现浏览器到 gRPC 服务的通信。",
+  "when_used": "前端直接调用 gRPC 服务、微服务架构中的 BFF 层、需要与 gRPC 后端集成的 Web 应用。",
+  "example": "// 客户端使用 gRPC-Web\nimport { UserServiceClient } from './generated/user_grpc_web_pb';\nimport { GetUserRequest } from './generated/user_pb';\n\nconst client = new UserServiceClient('http://localhost:8080');\nconst request = new GetUserRequest();\nrequest.setId('123');\n\nclient.getUser(request, {}, (err, response) => {\n  if (err) { console.error(err); return; }\n  console.log(response.getName());\n});",
+  "best_practices": ["使用 Envoy 作为代理", "生成 TypeScript 客户端代码", "处理浏览器兼容性"],
+  "common_mistakes": ["未配置 CORS", "未处理流式响应", "未优化生成代码大小"],
+  "error_cases": [{"error": "CORS error", "solution": "配置 Envoy 代理的 CORS 头"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["grpc", "grpc-reflection"], "next_skills": ["grpc-streaming"], "related_skills": ["grpc"], "scenarios": ["浏览器调用 gRPC", "微服务前端集成", "BFF 层"]},
+  "related_terms": ["grpc", "grpc-web", "envoy", "proxy"],
+  "tags": ["grpc", "web", "browser", "proxy"],
+  "source": "gRPC-Web Documentation"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "llm_probability_distribution",
+  "term": "Probability Distribution",
+  "translation": "概率分布",
+  "layer": "概念层",
+  "category": "llm",
+  "sub_category": "大语言模型",
+  "difficulty": "intermediate",
+  "definition": "概率分布是模型在生成下一个Token时，对词表中所有候选Token分配的概率值的集合，总和为1。",
+  "actual_meaning": "模型在每一步生成时，会为词表中每个Token计算一个概率值。这个概率分布决定了最终选择哪个Token。Temperature、Top-K、Top-P等参数都是对这个概率分布进行变换或截断，从而影响生成的随机性和多样性。",
+  "when_used": "1. 理解采样策略的工作原理\n2. 调整生成参数控制输出质量\n3. 分析模型的决策过程\n4. 实现自定义采样逻辑",
+  "example": "```python\nimport numpy as np\n\n# 模拟Token概率分布\ntokens = [\"是\", \"为\", \"等\", \"在\", \"有\"]\nprobs = [0.45, 0.25, 0.15, 0.10, 0.05]\n\n# Temperature调整\nimport math\ndef apply_temperature(probs, temp):\n    log_probs = [math.log(p) for p in probs]\n    scaled = [lp / temp for lp in log_probs]\n    exp_probs = [math.exp(lp) for lp in scaled]\n    total = sum(exp_probs)\n    return [p / total for p in exp_probs]\n\nadjusted = apply_temperature(probs, 0.7)\nprint(f\"调整后概率: {dict(zip(tokens, adjusted))}\")\n```",
+  "common_misunderstanding": "1. 概率分布不是均匀的，高概率Token会占主导\n2. temperature不是直接改变概率值，而是改变分布的形状",
+  "error_cases": [
+    {
+      "error": "概率分布过于集中",
+      "description": "模型总是选择同一个Token，输出缺乏多样性",
+      "solution": "适当提高temperature值使分布更平坦"
+    }
+  ],
+  "related_terms": ["temperature", "sampling", "logprobs", "softmax"],
+  "tags": ["llm", "大语言模型", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

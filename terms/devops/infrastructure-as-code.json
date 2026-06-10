@@ -1,0 +1,19 @@
+{
+  "id": "devops_infrastructure_as_code",
+  "term": "Infrastructure as Code",
+  "translation": "基础设施即代码",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "通过代码文件定义和管理基础设施配置的方法，使基础设施可以像软件一样进行版本控制、测试和自动化部署。",
+  "actual_meaning": "IaC用声明式或命令式代码描述基础设施的期望状态。声明式工具（Terraform、CloudFormation）只关心目标状态；命令式工具（Ansible、Pulumi）关心执行步骤。IaC解决了手动配置的不可重复性、不可审计性和配置漂移问题。",
+  "when_used": "1. 云基础设施需要版本控制时\n2. 多环境需要一致的基础设施配置时\n3. 需要自动化创建和销毁环境时",
+  "example": "```hcl\nresource \"aws_instance\" \"web\" {\n  count         = 2\n  ami           = \"ami-0c55b159cbfafe1f0\"\n  instance_type = \"t3.micro\"\n  tags = { Name = \"web-${count.index}\" }\n}\n```",
+  "best_practices": ["将IaC代码纳入Git", "使用远程状态存储和状态锁", "模块化提高复用性", "CI/CD中自动化执行plan和apply"],
+  "common_mistakes": ["将敏感信息硬编码在IaC代码中", "手动修改已由IaC管理的基础设施", "状态文件没有备份"],
+  "error_cases": [{"error": "状态文件损坏或丢失", "solution": "使用远程状态存储（S3+DynamoDB），启用版本控制和定期备份"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["cloud-basics", "version-control"], "next_skills": ["terraform-advanced", "gitops"], "related_skills": ["terraform", "ansible"], "scenarios": ["云环境搭建", "多环境管理", "灾难恢复"]},
+  "related_terms": ["devops_terraform", "cloud_cloudformation"],
+  "tags": ["devops", "iac", "automation"],
+  "source": "开发者知识图谱"
+}

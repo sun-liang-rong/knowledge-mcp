@@ -1,0 +1,19 @@
+{
+  "id": "github_apps",
+  "term": "GitHub Apps",
+  "translation": "GitHub 应用",
+  "layer": "架构层",
+  "category": "github",
+  "difficulty": "advanced",
+  "definition": "GitHub 的第一方集成平台，提供比 OAuth App 更精细的权限控制和更丰富的 API 访问能力，支持 Webhook 事件订阅。",
+  "actual_meaning": "GitHub Apps 是 GitHub 生态系统的核心扩展机制。通过 Installation Token 认证，支持仓库级安装，比 Personal Access Token 更安全可控。",
+  "when_used": "GitHub 集成开发、自动化工具、CI/CD 平台、代码分析工具、Slack 集成。",
+  "example": "# GitHub App 认证流程\n# 1. 使用 JWT 获取 Installation Token\nPOST /app/installations/{id}/access_tokens\n# 2. 使用 Token 调用 API\ngh api -H \"Authorization: token INSTALLATION_TOKEN\" repos/{owner}/{repo}\n# 或使用 gh CLI\ngh auth login --with-token",
+  "best_practices": ["优先使用 GitHub App 而非 OAuth App", "最小权限原则配置 App 权限", "使用 Webhook 接收事件而非轮询", "定期轮换私钥"],
+  "common_mistakes": ["App 权限配置过大", "未处理 Webhook 事件的幂等性", "JWT Token 过期未刷新"],
+  "error_cases": [{"error": "app installation not found", "solution": "确认 App 已安装到目标仓库/组织"}, {"error": "token expired", "solution": "重新生成 Installation Token"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["github-api"], "next_skills": ["github-marketplace"], "related_skills": ["github-api", "github-marketplace"], "scenarios": ["GitHub 集成", "自动化工具", "平台开发"]},
+  "related_terms": ["github-api", "github-marketplace", "webhooks"],
+  "tags": ["github", "apps", "integration", "api"],
+  "source": "https://docs.github.com/en/apps"
+}

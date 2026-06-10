@@ -1,0 +1,19 @@
+{
+  "id": "system-design_api-gateway-sd",
+  "term": "API Gateway",
+  "translation": "API网关",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "作为系统单一入口点的服务器，负责请求路由、协议转换、认证授权、限流熔断等横切关注点的集中处理。",
+  "actual_meaning": "微服务架构的核心组件。常见实现：Kong、AWS API Gateway、Spring Cloud Gateway、Nginx+Lua。承担路由转发、负载均衡、安全认证、监控计量等职责。",
+  "when_used": "微服务架构统一入口；需要集中处理认证和限流；需要协议转换（HTTP到gRPC）；需要API版本管理。",
+  "example": "// Spring Cloud Gateway路由配置\nspring:\n  cloud:\n    gateway:\n      routes:\n        - id: user-service\n          uri: lb://user-service\n          predicates:\n            - Path=/api/users/**\n          filters:\n            - StripPrefix=1\n            - name: CircuitBreaker\n              args:\n                name: userCB\n            - name: RequestRateLimiter\n              args:\n                redis-rate-limiter.replenishRate: 10",
+  "best_practices": ["网关层保持轻量，业务逻辑下沉到服务层", "实现统一的错误处理和响应格式", "配置合理的超时和重试策略", "做好网关的高可用和水平扩展"],
+  "common_mistakes": ["在网关中编写过多业务逻辑", "网关成为单点故障和性能瓶颈", "不配置限流导致后端服务被压垮", "忽略网关自身的监控和告警"],
+  "error_cases": [{"error": "网关响应缓慢，所有服务受影响", "solution": "检查网关的连接池和超时配置，增加网关实例实现水平扩展，优化路由规则减少匹配开销"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_microservices", "system-design_load-balancing"], "next_skills": ["system-design_service-mesh-sd", "system-design_observability"], "related_skills": ["system-design_service-mesh-sd", "system-design_sidecar-pattern"], "scenarios": ["微服务统一入口", "API安全管控", "流量治理"]},
+  "related_terms": ["microservices", "load-balancing", "service-mesh-sd", "circuit-breaker"],
+  "tags": ["api-gateway", "microservices", "routing", "security"],
+  "source": "微服务架构设计"
+}

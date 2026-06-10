@@ -1,0 +1,32 @@
+{
+  "id": "solid",
+  "term": "SOLID Principles",
+  "translation": "SOLID原则",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "intermediate",
+  "definition": "SOLID是面向对象设计的五大原则缩写：单一职责(SRP)、开闭原则(OCP)、里氏替换(LSP)、接口隔离(ISP)、依赖反转(DIP)，用于构建可维护、可扩展的软件系统。",
+  "actual_meaning": "在实际开发中，SOLID原则帮助开发者写出低耦合、高内聚的代码。S要求一个类只做一件事；O要求扩展开放、修改关闭；L要求子类能无缝替换父类；I要求接口小而专；D要求依赖抽象而非具体实现。这些原则不是教条，需要根据实际场景灵活运用。",
+  "when_used": "1. 设计类和模块的职责划分时\n2. 需要系统具备良好可扩展性的场景\n3. 代码评审中评估设计质量的标准",
+  "example": "```\n// S - 单一职责\nclass OrderService { createOrder() }     // 只负责订单创建\nclass OrderNotifier { notify() }         // 只负责通知\n\n// O - 开闭原则\ninterface PaymentMethod { pay() }\nclass CreditCard implements PaymentMethod { pay() }\nclass Alipay implements PaymentMethod { pay() }\n// 新增支付方式不需要修改已有代码\n\n// D - 依赖反转\nclass OrderService {\n  constructor(private repo: OrderRepository) {} // 依赖接口而非实现\n}\n```",
+  "common_misunderstanding": "1. 认为必须严格遵守所有SOLID原则——过度设计会导致系统碎片化，简单场景不需要复杂抽象\n2. 认为SOLID只是写代码时的规则——它实际上是指导系统架构设计的思维框架",
+  "error_cases": [
+    {
+      "error": "违反单一职责：一个类承担过多职责",
+      "description": "一个UserService既处理用户注册，又发送邮件，还记录日志",
+      "solution": "拆分为独立的职责类：UserService、EmailService、AuditLogger"
+    },
+    {
+      "error": "违反开闭原则：频繁修改已有代码来添加新功能",
+      "description": "每新增一种支付方式都要修改PaymentService的switch-case",
+      "solution": "使用策略模式，将每种支付方式封装为独立实现类"
+    }
+  ],
+  "related_terms": ["design-patterns", "dependency-injection", "solid", "clean-architecture"],
+  "tags": ["system-design", "架构", "面向对象", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "system-design_network-partition",
+  "term": "Network Partition",
+  "translation": "网络分区",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "网络故障导致集群中的节点被分割为多个无法互相通信的组",
+  "actual_meaning": "CAP定理中的P，是分布式系统必须面对的现实，需要在一致性C和可用性A之间做出取舍",
+  "when_used": "分布式系统容错、CAP权衡、集群设计",
+  "example": "// 网络分区检测\nasync function detectPartition(node) {\n  const peers = getPeerNodes();\n  const reachable = await Promise.allSettled(\n    peers.map(p => ping(p, { timeout: 3000 }))\n  );\n  const aliveCount = reachable.filter(r => r.status === 'fulfilled').length;\n  if (aliveCount < peers.length / 2) {\n    enterMinorityMode(); // 少数派模式\n  }\n}",
+  "best_practices": ["假设网络分区必然发生", "设计分区恢复后的冲突解决策略"],
+  "common_mistakes": ["假设网络永远可靠", "不考虑分区恢复后的数据合并"],
+  "error_cases": [{"error": "分区期间少数派节点继续接受写入", "solution": "使用多数派投票，少数派拒绝写入"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["网络基础", "CAP定理"], "next_skills": ["consensus-sd", "split-brain"], "related_skills": ["cap-theorem-adv"], "scenarios": ["分布式系统设计"]},
+  "related_terms": ["split-brain", "cap-theorem-adv", "consensus-sd"],
+  "tags": ["网络", "容错", "CAP"],
+  "source": "分布式系统设计"
+}

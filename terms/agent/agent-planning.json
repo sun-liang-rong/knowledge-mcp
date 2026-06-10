@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_planning",
+  "term": "Agent Planning",
+  "translation": "智能体规划",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "Agent在执行任务前或执行过程中，将复杂任务分解为有序的子任务步骤，制定执行计划的技术。包括一次性规划（plan-then-execute）和渐进式规划（step-by-step planning）。",
+  "actual_meaning": "Agent收到复杂任务后，不是立即执行，而是先分析任务结构，分解为可执行的步骤序列。例如\"帮我写一篇技术博客\"可以分解为：确定主题→收集资料→拟大纲→写初稿→审校修改。规划能力是Agent处理复杂任务的关键。",
+  "when_used": "复杂多步骤任务、需要统筹协调的工作流、任务执行顺序影响结果的场景。",
+  "example": "planning_prompt = '''你是一个任务规划专家。请将以下任务分解为具体的执行步骤。\n\n任务：{task}\n\n可用工具：{tools_description}\n\n请输出JSON格式的执行计划：\n[{{\"step\": 1, \"action\": \"描述\", \"tool\": \"工具名\", \"depends_on\": []}}]'''\n\n# Plan-and-Execute Agent\nclass PlanAndExecuteAgent:\n    def run(self, task):\n        plan = self.planner.create_plan(task)\n        results = {}\n        for step in plan:\n            if all(dep in results for dep in step.depends_on):\n                results[step.step] = self.executor.execute(step, results)\n        return self.synthesize(results)",
+  "best_practices": ["计划应包含步骤间的依赖关系", "支持计划的动态调整和重新规划", "将计划可视化便于用户确认和修改"],
+  "common_mistakes": ["计划粒度太粗导致执行模糊", "忽略步骤间的依赖关系导致执行顺序错误", "计划过于刚性无法适应执行中的变化"],
+  "error_cases": [{"error": "计划中的某个步骤执行失败导致后续步骤无法继续", "solution": "实现动态重规划机制，失败后根据已有结果重新生成后续计划"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-loop"], "next_skills": ["plan-and-execute", "agent-reasoning"], "related_skills": ["agent-reflection", "task-decomposition"], "scenarios": ["复杂任务自动化", "项目管理助手", "研究分析工作流"]},
+  "related_terms": ["plan-and-execute", "task-decomposition", "agent-reasoning"],
+  "tags": ["agent", "planning", "task-decomposition", "strategy"],
+  "source": "Plan-and-Solve Prompting (Wang et al., 2023)"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "system-design_observability",
+  "term": "Observability",
+  "translation": "可观测性",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "通过系统的外部输出（日志、指标、链路追踪）推断系统内部状态的能力，是分布式系统运维和调试的基础。",
+  "actual_meaning": "三大支柱：日志(Logs)、指标(Metrics)、链路追踪(Traces)。工具生态：Prometheus+Grafana(指标)、ELK/Loki(日志)、Jaeger/Zipkin(追踪)、OpenTelemetry(统一采集)。",
+  "when_used": "分布式系统的监控和调试；生产环境问题排查；性能瓶颈分析；SLA/SLO监控。",
+  "example": "# OpenTelemetry Java Agent集成\njava -javaagent:opentelemetry-javaagent.jar \\\n  -Dotel.service.name=my-service \\\n  -Dotel.exporter.otlp.endpoint=http://otel-collector:4317 \\\n  -jar my-app.jar\n\n# Prometheus指标采集配置\nscrape_configs:\n  - job_name: 'my-app'\n    metrics_path: '/actuator/prometheus'\n    static_configs:\n      - targets: ['app:8080']",
+  "best_practices": ["使用OpenTelemetry实现统一的遥测数据采集", "建立统一的日志格式和trace context传播", "定义SLO并基于SLO设置告警", "可观测性数据保留策略要满足排查需求"],
+  "common_mistakes": ["日志、指标、追踪各自独立无法关联", "采集的数据量过大导致存储成本飙升", "告警疲劳导致真正的问题被忽略", "只关注技术指标忽略业务指标"],
+  "error_cases": [{"error": "生产故障发生后无法定位根因，缺少关键日志和追踪信息", "solution": "补充关键路径的日志和指标埋点，确保trace context在服务间正确传播"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_microservices", "system-design_distributed-systems"], "next_skills": ["system-design_distributed-tracing", "system-design_log-aggregation", "system-design_metrics-collection"], "related_skills": ["system-design_distributed-tracing", "system-design_alerting"], "scenarios": ["分布式系统监控", "生产故障排查", "性能优化"]},
+  "related_terms": ["distributed-tracing", "log-aggregation", "metrics-collection", "alerting"],
+  "tags": ["observability", "monitoring", "sre", "opentelemetry"],
+  "source": "SRE实践"
+}

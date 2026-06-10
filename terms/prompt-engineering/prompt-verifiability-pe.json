@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_verifiability",
+  "term": "Prompt Verifiability",
+  "translation": "提示可验证性",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "设计提示使输出内容可以被独立验证，包括事实核查、逻辑检验和来源追溯",
+  "actual_meaning": "在实际开发中，要求模型输出附带验证路径，使人类或自动化系统能够独立验证每个声明的正确性",
+  "when_used": "当输出的准确性至关重要，需要支持独立验证时",
+  "example": "```python\ndef verifiable_prompt(task):\n    return f\"\"\"{task}\n\n输出要求:\n1. 每个事实声明附带验证方法\n2. 提供可检查的参考链接或文档编号\n3. 数字计算附带计算步骤\n4. 逻辑推理附带推理链\n5. 标注不确定的声明[待验证]\n\n输出格式:\n声明: [内容]\n验证方法: [如何验证]\n参考: [来源]\n确定性: [确定/可能/待验证]\n\"\"\"\n```",
+  "best_practices": ["要求附带验证路径", "标注确定性程度", "提供可检查的来源", "支持自动化验证"],
+  "common_mistakes": ["未要求验证方法", "验证路径不够具体", "未区分确定和不确定声明"],
+  "error_cases": [{"error": "模型提供的验证方法不可行", "solution": "后处理检查验证方法的可操作性"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-attribution-pe"], "next_skills": [], "related_skills": ["prompt-explainability-pe", "confidence-scoring"], "scenarios": ["高可靠系统", "事实核查", "审计追踪"]},
+  "related_terms": ["prompt-verifiability", "prompt-attribution-pe", "confidence-scoring"],
+  "tags": ["verifiability", "audit", "trust", "verification"],
+  "source": "Verifiable AI Research"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "cloud_s3",
+  "term": "S3",
+  "translation": "S3（简单存储服务）",
+  "layer": "术语层",
+  "category": "cloud",
+  "sub_category": "对象存储",
+  "difficulty": "beginner",
+  "definition": "Amazon Simple Storage Service，AWS提供的对象存储服务，提供高可用、高持久性的云端存储，可存储任意数量和大小的对象。",
+  "actual_meaning": "S3是AWS最核心的存储服务，采用扁平化的对象存储模型（非文件系统层级）。数据以对象（Object）形式存储在存储桶（Bucket）中，每个对象由键（Key/文件路径）、数据体和元数据组成。S3提供11个9（99.999999999%）的数据持久性，支持版本控制、生命周期管理、跨区域复制等功能。S3在实际开发中广泛用于静态资源托管、文件上传下载、数据备份、日志存储、大数据分析等场景。",
+  "when_used": "1. 托管前端静态资源（HTML/CSS/JS/图片）时\n2. 存储用户上传的文件（头像、文档、视频）时\n3. 应用日志和数据备份时\n4. 作为大数据分析的数据湖存储时\n5. 配合CloudFront实现全球内容分发时",
+  "example": "```typescript\n// AWS SDK v3 - S3操作\nimport {\n  S3Client,\n  PutObjectCommand,\n  GetObjectCommand,\n  DeleteObjectCommand,\n  ListObjectsV2Command,\n  HeadObjectCommand\n} from '@aws-sdk/client-s3';\nimport { getSignedUrl } from '@aws-sdk/s3-request-presigner';\nimport { readFileSync } from 'fs';\nimport { join } from 'path';\n\nconst s3Client = new S3Client({ region: 'ap-northeast-1' });\nconst BUCKET_NAME = 'my-app-bucket';\n\n// 1. 上传文件\nasync function uploadFile(key: string, filePath: string) {\n  const fileContent = readFileSync(filePath);\n  const command = new PutObjectCommand({\n    Bucket: BUCKET_NAME,\n    Key: key,\n    Body: fileContent,\n    ContentType: 'image/jpeg',\n    // 设置公开可读\n    // ACL: 'public-read',\n  });\n  return await s3Client.send(command);\n}\n\n// 2. 下载文件\nasync function downloadFile(key: string) {\n  const command = new GetObjectCommand({\n    Bucket: BUCKET_NAME,\n    Key: key\n  });\n  const response = await s3Client.send(command);\n  return await response.Body?.transformToByteArray();\n}\n\n// 3. 生成预签名URL（临时访问链接）\nasync function getPresignedUrl(key: string, expiresIn = 3600) {\n  const command = new GetObjectCommand({\n    Bucket: BUCKET_NAME,\n    Key: key\n  });\n  return await getSignedUrl(s3Client, command, { expiresIn });\n}\n\n// 4. 生成上传预签名URL\nasync function getPresignedUploadUrl(key: string, contentType: string) {\n  const command = new PutObjectCommand({\n    Bucket: BUCKET_NAME,\n    Key: key,\n    ContentType: contentType\n  });\n  return await getSignedUrl(s3Client, command, { expiresIn: 300 });\n}\n\n// 5. 列出文件\nasync function listFiles(prefix: string) {\n  const command = new ListObjectsV2Command({\n    Bucket: BUCKET_NAME,\n    Prefix: prefix,\n    MaxKeys: 100\n  });\n  const response = await s3Client.send(command);\n  return response.Contents || [];\n}\n\n// 6. 删除文件\nasync function deleteFile(key: string) {\n  const command = new DeleteObjectCommand({\n    Bucket: BUCKET_NAME,\n    Key: key\n  });\n  return await s3Client.send(command);\n}\n```\n\n```bash\n# AWS CLI操作\n# 创建存储桶\naws s3 mb s3://my-bucket-name\n\n# 上传文件\naws s3 cp ./file.txt s3://my-bucket/file.txt\naws s3 cp ./dist/ s3://my-bucket/static/ --recursive\n\n# 下载文件\naws s3 cp s3://my-bucket/file.txt ./file.txt\n\n# 列出文件\naws s3 ls s3://my-bucket/\naws s3 ls s3://my-bucket/prefix/ --recursive\n\n# 同步目录\naws s3 sync ./dist s3://my-bucket/static/\n\n# 删除文件\naws s3 rm s3://my-bucket/file.txt\naws s3 rm s3://my-bucket/prefix/ --recursive\n\n# 设置为静态网站托管\naws s3 website s3://my-bucket \\\n  --index-document index.html \\\n  --error-document error.html\n```\n\n```json\n// S3存储桶策略（允许公开读取）\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"PublicReadGetObject\",\n      \"Effect\": \"Allow\",\n      \"Principal\": \"*\",\n      \"Action\": \"s3:GetObject\",\n      \"Resource\": \"arn:aws:s3:::my-bucket/*\"\n    }\n  ]\n}\n```",
+  "common_misunderstanding": "1. 将S3当作文件系统使用，S3是对象存储不支持追加写入和文件锁定\n2. 忘记设置访问控制导致数据泄露，新Bucket默认是私有的，公开访问需显式配置\n3. 不利用S3的存储类别（Standard/IA/Glacier），不同访问频率的数据应选择不同类别以节省成本",
+  "error_cases": [
+    {
+      "error": "Access Denied",
+      "description": "访问S3对象时返回403错误",
+      "solution": "检查IAM策略和Bucket Policy，确认用户有对应操作权限"
+    },
+    {
+      "error": "BucketAlreadyExists",
+      "description": "创建存储桶时报名称已存在",
+      "solution": "S3存储桶名全局唯一，更换一个不重复的名称"
+    },
+    {
+      "error": "EntityTooLarge",
+      "description": "上传文件超过5GB限制",
+      "solution": "使用分片上传（Multipart Upload），AWS SDK自动处理5GB以上的文件"
+    }
+  ],
+  "related_terms": ["cloud_lambda", "cloud_cloudfront", "cloud_vpc"],
+  "tags": ["cloud", "AWS", "S3", "对象存储", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "linux_pipes",
+  "term": "Pipes",
+  "translation": "管道",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "Linux 中将一个命令的输出作为另一个命令输入的机制，使用 | 符号连接命令。",
+  "actual_meaning": "管道是 Linux 哲学\"做一件事并做好\"的实现方式。通过管道组合简单命令实现复杂功能，是 Shell 编程的核心。管道是单向数据流，左侧命令的标准输出连接到右侧命令的标准输入。",
+  "when_used": "过滤命令输出、组合多个命令处理数据、日志分析、系统管理。",
+  "example": "# 基本管道\nps aux | grep nginx          # 查找 nginx 进程\n\n# 多级管道\ncat access.log | grep 500 | awk '{print $1}' | sort | uniq -c | sort -rn\n# 统计返回 500 的 IP 地址频率\n\n# 管道组合\ndu -sh /var/log/* | sort -rh | head -10\n# 找出 /var/log 下最大的 10 个文件/目录\n\n# 统计进程数\nps aux | wc -l\n\n# 实时监控日志\ntail -f /var/log/syslog | grep ERROR",
+  "best_practices": ["管道从左到右阅读理解数据流向", "使用 tee 命令同时输出到屏幕和文件", "注意管道中某个命令失败不会停止后续命令", "使用 set -o pipefail 捕获管道中的错误"],
+  "common_mistakes": ["管道命令顺序错误导致结果不符预期", "未考虑管道中命令的退出码", "管道过长难以调试", "混淆管道（|）和重定向（>）"],
+  "error_cases": [{"error": "管道命令无输出", "solution": "分段测试每个命令的输出，确认数据流向正确"}, {"error": "管道中某个命令失败但未察觉", "solution": "使用 set -o pipefail 确保捕获管道中的错误"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["linux-basics"], "next_skills": ["grep-linux", "awk", "xargs"], "related_skills": ["redirection", "grep-linux", "awk"], "scenarios": ["日志分析和过滤", "系统信息查询", "数据处理和统计"]},
+  "related_terms": ["redirection", "grep-linux", "awk", "xargs"],
+  "tags": ["linux", "shell", "pipes", "fundamentals"],
+  "source": "Linux Shell 编程"
+}

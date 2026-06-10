@@ -1,0 +1,32 @@
+{
+  "id": "github_dependency_graph",
+  "term": "Dependency Graph",
+  "translation": "依赖图",
+  "layer": "框架层",
+  "category": "github",
+  "sub_category": "版本控制",
+  "difficulty": "intermediate",
+  "definition": "GitHub的依赖图功能，自动解析并可视化项目的所有依赖关系（包括直接依赖和传递依赖），并与安全告警和Dependabot集成。",
+  "actual_meaning": "Dependency Graph是GitHub仓库安全功能的基础设施，它自动解析项目中的package.json、requirements.txt、go.mod等依赖声明文件，构建完整的依赖关系图。这个图谱不仅用于可视化展示，还驱动Dependabot安全警报、许可证检查和依赖审查等功能。对于公共仓库自动启用，私有仓库需要手动开启。",
+  "when_used": "1. 查看项目的完整依赖树\n2. 检查依赖中的已知安全漏洞\n3. 审计依赖的开源许可证\n4. 理解供应链中的依赖关系",
+  "example": "```bash\n# 1. 查看依赖图\n# 仓库页面 -> Insights -> Dependency graph\n\n# 2. 启用依赖图（私有仓库）\n# Settings -> Code security -> Dependency graph\n\n# 3. 查看依赖项列表\n# Dependency graph -> Dependencies标签\n# 显示所有直接依赖和传递依赖\n\n# 4. 查看安全警报\n# Dependency graph -> Dependabot标签\n# 显示有已知漏洞的依赖\n\n# 5. 支持的依赖文件格式\n# JavaScript: package.json, yarn.lock\n# Python: requirements.txt, Pipfile.lock, poetry.lock\n# Java: pom.xml, build.gradle\n# Ruby: Gemfile.lock\n# Go: go.sum\n# Rust: Cargo.lock\n# .NET: *.csproj, packages.config\n\n# 6. 依赖审查（Dependency Review）\n# 在PR中自动检查新增依赖的安全性\n# 需要安装Dependency Review Action\n\n# 7. 配置依赖审查Action\n```yaml\n# .github/workflows/dependency-review.yml\nname: 'Dependency Review'\non:\n  pull_request:\n    branches: [main]\njobs:\n  dependency-review:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/dependency-review-action@v4\n        with:\n          fail-on-severity: high\n          deny-licenses: GPL-3.0\n```\n\n```bash\n# 8. 使用gh查看依赖信息\ngh api repos/owner/repo/dependency-graph/sbom\n```",
+  "common_misunderstanding": "1. 依赖图只是可视化工具：它是安全扫描和Dependabot的基础\n2. 只显示直接依赖：依赖图包含所有传递依赖\n3. 私有仓库默认启用：需要手动开启\n4. 依赖图完全准确：某些包管理器的lock文件可能不完整",
+  "error_cases": [
+    {
+      "error": "依赖未被检测",
+      "description": "某些依赖没有出现在依赖图中",
+      "solution": "确保依赖文件（如package.json）在仓库根目录，且lock文件已提交"
+    },
+    {
+      "error": "安全警报不准确",
+      "description": "显示的漏洞版本与实际使用的版本不符",
+      "solution": "更新依赖到修复版本，或在警报中标记为已评估"
+    }
+  ],
+  "related_terms": ["dependabot", "secret_scanning", "codescan", "security"],
+  "tags": ["github", "安全", "依赖", "供应链", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

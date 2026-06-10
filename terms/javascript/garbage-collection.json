@@ -1,0 +1,25 @@
+{
+  "id": "js_garbage_collection",
+  "term": "Garbage Collection",
+  "translation": "垃圾回收",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "JavaScript自动回收不再使用的内存的机制。",
+  "实际含义": "JavaScript使用垃圾回收机制自动管理内存。主要算法是标记清除和引用计数。V8引擎使用分代收集和增量标记等优化技术。理解垃圾回收有助于避免内存泄漏。",
+  "when_used": "1. 内存管理\n2. 性能优化\n3. 内存泄漏\n4. 长时间运行应用\n5. Node.js服务",
+  "example": "```javascript\n// 1. 标记清除\n// 从根对象开始标记可达对象\n// 清除未标记的对象\n\n// 2. 引用计数\n// 计数对象被引用的次数\n// 计数为0时回收\n// 问题：循环引用\n\n// 3. V8分代收集\n// 新生代：存活时间短的对象\n// 老生代：存活时间长的对象\n\n// 4. 触发垃圾回收\n// 新生代：空间不足\n// 老生代：增量标记\n\n// 5. 避免内存泄漏\n// 及时解除引用\nlet obj = { data: 'large' };\nobj = null; // 允许回收\n\n// 使用WeakMap/WeakSet\nconst weakMap = new WeakMap();\nlet key = {};\nweakMap.set(key, 'value');\nkey = null; // 自动回收\n\n// 6. 内存分析\n// Chrome DevTools Memory面板\n// 堆快照\n// 分配时间线\n\n// 7. Node.js垃圾回收\n--trace-gc\n--max-old-space-size=4096\nprocess.memoryUsage();\n```",
+  "best_practices": ["理解垃圾回收机制", "使用WeakMap", "及时解除引用"],
+  "common_mistakes": ["循环引用", "不理解分代收集", "不监控内存"],
+  "error_cases": [{"error": "内存泄漏", "solution": "分析内存快照"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "memory_management"],
+    "next_skills": ["performance_optimization", "profiling"],
+    "related_skills": ["memory_management", "weakmap", "performance"],
+    "scenarios": ["内存管理", "性能优化", "内存泄漏"]
+  },
+  "related_terms": ["memory_management", "mark_and_sweep", "reference_counting", "heap"],
+  "tags": ["JavaScript", "垃圾回收", "内存管理"],
+  "source": "V8博客, MDN JavaScript文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "devops_pulumi-provider",
+  "term": "Pulumi Provider",
+  "translation": "Pulumi 提供者",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "Pulumi Provider 是 Pulumi 与云服务或基础设施 API 交互的插件，每种云服务（AWS、Azure、GCP、Kubernetes 等）都有对应的 Provider。",
+  "actual_meaning": "Provider 定义了 Pulumi 可以创建和管理的资源类型及其 CRUD 操作，是 Pulumi 支持多云的扩展机制。",
+  "when_used": "使用 Pulumi 管理特定云服务的资源时需要安装和配置对应 Provider。",
+  "example": "import * as aws from \"@pulumi/aws\";\nimport * as k8s from \"@pulumi/kubernetes\";\n\n// AWS Provider 自动使用默认凭证\nconst bucket = new aws.s3.Bucket(\"my-bucket\");\n\n// 指定 Provider 配置\nconst provider = new k8s.Provider(\"eks\", {\n  kubeconfig: eksCluster.kubeconfig,\n});\nconst deployment = new k8s.apps.v1.Deployment(\"app\", {...}, { provider });",
+  "best_practices": ["锁定 Provider 版本避免意外升级", "使用不同的 Provider 实例管理不同的集群或账户", "使用 pulumi plugin 命令管理插件", "检查 Provider 文档了解支持的资源类型"],
+  "common_mistakes": ["Provider 版本不兼容导致资源更新失败", "未配置 Provider 的认证信息", "混合使用不同版本的 Provider 导致依赖冲突"],
+  "error_cases": [{"error": "provider plugin not found", "solution": "运行 pulumi plugin install 安装缺失的 Provider"}, {"error": "unable to authenticate provider", "solution": "配置正确的云服务凭证（环境变量、配置文件或 IAM 角色）"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["pulumi-stack"], "next_skills": ["pulumi-component"], "related_skills": ["terraform-provider", "aws-cdk"], "scenarios": ["多云管理", "自定义 Provider", "资源扩展"]},
+  "related_terms": ["pulumi-stack", "pulumi-state", "pulumi-component"],
+  "tags": ["pulumi", "provider", "multi-cloud", "infrastructure-as-code"],
+  "source": "Pulumi Documentation"
+}

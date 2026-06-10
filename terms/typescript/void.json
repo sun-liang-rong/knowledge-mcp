@@ -1,0 +1,24 @@
+{
+  "id": "ts_void",
+  "term": "void",
+  "translation": "空类型",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "TypeScript",
+  "difficulty": "beginner",
+  "definition": "void 是 TypeScript 中表示函数不返回任何有意义值的类型。当函数没有 return 语句或 return 后没有值时，其返回类型为 void。",
+  "actual_meaning": "void 在 TypeScript 中主要用于函数返回类型标注，表示该函数不返回有意义的值。虽然 JavaScript 中没有 return 的函数实际返回 undefined，但 void 更准确地表达了\"不关心返回值\"的语义。void 与 undefined 的区别在于：void 表示不返回值，undefined 是一个具体的值。void 类型的变量只能赋值 undefined 和 null（在 strictNullChecks 关闭时）。",
+  "when_used": "1. 标记不返回值的函数\n2. 回调函数的返回类型（表示不需要处理返回值）\n3. 与 Promise<void> 结合表示异步操作无返回值\n4. 事件处理器的返回类型",
+  "example": "```typescript\n// 基本用法\nfunction logMessage(msg: string): void {\n  console.log(msg);\n  // 没有 return 语句\n}\n\n// 回调函数类型\ntype Callback = (result: string) => void;\n\nconst cb: Callback = (result) => {\n  console.log(result);\n  // 返回值被忽略\n};\n\n// Promise<void>\nasync function fetchData(): Promise<void> {\n  await fetch('https://api.example.com');\n  // 不需要返回值\n}\n\n// void 与 undefined 的区别\nlet v: void;\n// v = 1; // 错误\nv = undefined; // 正确\n```",
+  "common_misunderstanding": "1. 混淆 void 和 never——void 函数正常结束但不返回值，never 函数永远不结束\n2. 以为 void 等同于 undefined——void 是\"不关心返回值\"的语义，undefined 是一个具体值\n3. 以为 void 函数不能有 return——可以有 return; 但不能 return 有意义的值",
+  "error_cases": [
+    {"error": "Type 'number' is not assignable to type 'void'", "description": "void 函数返回了一个值", "solution": "移除返回值或更改函数返回类型"},
+    {"error": "A function whose declared type is neither 'undefined' nor 'void' must return a value", "description": "非 void 函数缺少 return 语句", "solution": "添加 return 语句或将返回类型改为 void"}
+  ],
+  "related_terms": ["never", "undefined", "unknown", "any"],
+  "tags": ["typescript", "类型系统", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

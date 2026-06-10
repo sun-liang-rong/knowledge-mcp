@@ -1,0 +1,19 @@
+{
+  "id": "python_django_orm_adv",
+  "term": "Django ORM Advanced",
+  "translation": "Django ORM 高级用法",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "Django ORM 的高级特性，包括 F 表达式、Q 对象、Subquery、Window 函数、Raw SQL、数据库函数和自定义 Manager 等。",
+  "actual_meaning": "超越基础 CRUD 的 ORM 技巧，用于处理复杂查询、性能优化和数据库特定功能。",
+  "when_used": "需要复杂条件查询、聚合统计、子查询、窗口函数或自定义查询逻辑时。",
+  "example": "from django.db.models import F, Q, Count, Window\nfrom django.db.models.functions import RowNumber\n\n# F 表达式：原子更新\nPost.objects.update(views=F('views') + 1)\n\n# Q 对象：复杂条件\nposts = Post.objects.filter(Q(status='published') | Q(is_pinned=True))",
+  "best_practices": ["使用 F() 避免竞态条件", "使用 select_related/prefetch_related 优化 N+1", "复杂查询使用 Subquery 而非 Python 循环"],
+  "common_mistakes": ["循环中逐条查询造成 N+1 问题", "忘记 F() 表达式导致非原子更新", "滥用 raw() 绕过 ORM 安全机制"],
+  "error_cases": [{"error": "N+1 Query Problem: 查询次数过多", "solution": "使用 select_related（FK/O2O）或 prefetch_related（M2M/反向）预加载关联数据"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["django-queryset", "django-model"], "next_skills": ["django-migrations", "django-cache"], "related_skills": ["django-queryset"], "scenarios": ["复杂报表查询", "性能优化", "数据分析"]},
+  "related_terms": ["django", "orm", "queryset", "f-expression"],
+  "tags": ["django", "orm", "advanced", "database"],
+  "source": "Django 官方文档"
+}

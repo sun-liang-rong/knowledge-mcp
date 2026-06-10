@@ -1,0 +1,32 @@
+{
+  "id": "fallback_pattern",
+  "term": "Fallback Pattern",
+  "translation": "降级模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "intermediate",
+  "definition": "降级模式是在主操作失败或系统过载时，提供一个备选的降级响应或替代方案，确保系统在异常情况下仍能提供有限但可用的服务。",
+  "actual_meaning": "在实际开发中，降级模式是保障用户体验的最后一道防线。常见的降级策略包括：返回缓存数据（即使不是最新）、返回默认值、启用简化功能、切换到备用服务。降级分为自动降级（系统触发）和手动降级（运维开关）。大促期间关闭非核心功能（如推荐、评论）是典型的手动降级。",
+  "when_used": "1. 依赖的外部服务不可用时提供缓存数据或默认值\n2. 系统过载时主动关闭非核心功能保障核心链路\n3. 大促等流量高峰期有计划地降级非核心服务",
+  "example": "```\n商品详情页降级策略:\n\n正常模式:\n  商品信息(主库) + 库存(实时) + 推荐(算法) + 评论(ES)\n\n降级模式1 (部分服务异常):\n  商品信息(缓存) + 库存(缓存) + 推荐(热门排行) + 评论(关闭)\n\n降级模式2 (系统过载):\n  商品信息(缓存) + 库存(简化) + 推荐(关闭) + 评论(关闭)\n\n代码示例:\ntry {\n    return recommendationService.getRecommendations();\n} catch (Exception e) {\n    return cacheService.get(\"hot_products\"); // 降级为热门商品\n}\n```",
+  "common_misunderstanding": "1. 把降级等同于报错——降级是提供替代方案，不是简单返回错误\n2. 忽略降级的用户体验设计——降级方案也需要考虑用户感受，不能展示空白或异常页面",
+  "error_cases": [
+    {
+      "error": "降级逻辑本身也失败",
+      "description": "缓存服务也不可用时，降级逻辑抛出异常",
+      "solution": "降级逻辑要有多层保障，缓存不行就用本地缓存，本地缓存不行就返回默认值"
+    },
+    {
+      "error": "降级后无法自动恢复",
+      "description": "服务恢复后仍然处于降级状态，需要人工干预",
+      "solution": "设置降级开关的自动过期机制，配合健康检查实现自动恢复"
+    }
+  ],
+  "related_terms": ["circuit-breaker", "timeout-pattern", "bulkhead", "rate-limiting"],
+  "tags": ["system-design", "架构", "弹性", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

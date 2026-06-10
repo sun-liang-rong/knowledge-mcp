@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-grounding",
+  "term": "Prompt Grounding",
+  "translation": "提示锚定",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "将模型输出与可验证的事实来源关联的技术，确保输出基于真实数据而非模型幻觉。",
+  "actual_meaning": "Prompt Grounding在实际开发中用于减少幻觉，通过要求模型引用来源或基于提供的上下文回答来提高输出可信度。",
+  "when_used": "当需要确保输出基于事实、减少幻觉或需要可验证的回答时使用提示锚定。",
+  "example": "// Prompt Grounding技术\n// 1. 基于上下文的锚定\nconst groundedPrompt = `基于以下参考资料回答问题。\n如果参考资料中没有相关信息，请明确说明。\n\n参考资料:\n${context}\n\n问题: ${question}\n\n要求:\n- 引用参考资料中的具体内容\n- 标注信息来源`\n\n// 2. 检索增强的锚定\nasync function groundedQA(question) {\n  const relevantDocs = await retrieve(question);\n  const context = relevantDocs.map(d => d.content).join('\\n');\n  \n  return llm.generate(`\n    参考资料:\n    ${context}\n    \n    问题: ${question}\n    \n    请基于参考资料回答，并标注来源。\n  `);\n}\n\n// 3. 带引用的输出\nconst citationPrompt = `${query}\n\n格式要求:\n{\n  \"answer\": \"...\",\n  \"citations\": [{\"text\": \"引用原文\", \"source\": \"文档名\"}]\n}`",
+  "best_practices": ["提供相关的参考资料", "明确要求模型引用来源", "验证引用的准确性", "处理参考资料不足的情况"],
+  "common_mistakes": ["参考资料不相关", "不验证引用准确性", "模型仍然可能编造引用"],
+  "error_cases": [{"error": "模型编造不存在的引用", "solution": "后处理验证引用是否存在于参考资料中"}, {"error": "参考资料不足导致无法回答", "solution": "允许模型声明信息不足"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-engineering_retrieval"], "next_skills": ["prompt-engineering_prompt-citation"], "related_skills": ["prompt-engineering_prompt-verifiability"], "scenarios": ["RAG系统", "知识问答", "事实核查"]},
+  "related_terms": ["retrieval", "citation", "hallucination-detection"],
+  "tags": ["grounding", "factual", "rag"],
+  "source": "RAG Grounding最佳实践"
+}

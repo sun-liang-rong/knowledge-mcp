@@ -1,0 +1,19 @@
+{
+  "id": "github_environments",
+  "term": "GitHub Environments",
+  "translation": "GitHub 部署环境",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub 仓库中的部署环境配置，为不同环境（开发/测试/生产）定义独立的 secrets、保护规则和部署审批流程。",
+  "actual_meaning": "Environments 实现环境级别的权限隔离和部署控制。支持审批人、等待时间、分支限制等保护规则，是安全部署的关键机制。",
+  "when_used": "多环境部署、生产环境审批、环境变量隔离、部署权限控制。",
+  "example": "# 在 workflow 中使用环境\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment:\n      name: production\n      url: https://myapp.com\n    steps:\n      - run: deploy.sh\n        env:\n          API_KEY: ${{ secrets.API_KEY }}",
+  "best_practices": ["为每个部署目标创建环境", "生产环境设置审批人", "使用环境变量而非仓库级 secrets", "设置分支限制保护环境"],
+  "common_mistakes": ["所有环境使用相同的 secrets", "未设置生产环境审批流程", "环境变量名冲突"],
+  "error_cases": [{"error": "environment protection rules not met", "solution": "检查审批人配置和分支限制"}, {"error": "secret not available", "solution": "确认 secret 在正确的环境中配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["actions"], "next_skills": ["github-secrets"], "related_skills": ["github-secrets", "github-variables"], "scenarios": ["多环境部署", "生产审批", "权限隔离"]},
+  "related_terms": ["github-secrets", "github-variables", "actions"],
+  "tags": ["github", "deployment", "environment", "security"],
+  "source": "https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment"
+}

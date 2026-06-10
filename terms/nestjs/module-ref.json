@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_module-ref",
+  "term": "Module Ref",
+  "translation": "模块引用",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "注入模块引用对象，用于在运行时动态获取提供者实例、解析依赖和管理模块",
+  "actual_meaning": "当需要在运行时而非构造时获取依赖时使用。可通过get()获取实例、resolve()获取瞬态实例、create()动态创建模块实例",
+  "when_used": "循环依赖解决、动态服务发现、条件性加载服务、插件系统开发",
+  "example": "@Injectable()\nexport class DynamicService {\n  constructor(private moduleRef: ModuleRef) {}\n  getService(token: string) {\n    return this.moduleRef.get(token, { strict: false });\n  }\n}",
+  "best_practices": ["优先使用构造函数注入", "使用{strict: false}跨模块查找", "resolve()获取TRANSIENT作用域新实例"],
+  "common_mistakes": ["过度使用ModuleRef绕过DI导致代码难以测试", "忘记设置strict: false导致跨模块查找失败"],
+  "error_cases": [{"error": "InstanceNotRegisteredException: 实例未注册", "solution": "使用strict: false或确认提供者在正确的模块中注册"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["custom-provider", "inject-scope"], "next_skills": ["discover-service", "application-context"], "related_skills": ["execution-context"], "scenarios": ["插件系统", "动态服务发现"]},
+  "related_terms": ["custom-provider", "inject-scope", "discover-service", "module"],
+  "tags": ["di", "runtime", "dynamic", "module"],
+  "source": "NestJS官方文档"
+}

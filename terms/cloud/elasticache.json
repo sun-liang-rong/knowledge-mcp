@@ -1,0 +1,19 @@
+{
+  "id": "cloud_elasticache",
+  "term": "ElastiCache",
+  "translation": "ElastiCache 缓存服务",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS 托管的内存缓存服务，支持 Redis 和 Memcached 引擎，用于加速数据访问和减轻数据库压力。",
+  "actual_meaning": "ElastiCache 是应用性能优化的关键组件。用于缓存热点数据、会话管理、排行榜、消息队列等。Redis 引擎功能更丰富（持久化、发布订阅、Lua 脚本），Memcached 更简单轻量。",
+  "when_used": "数据库查询结果缓存、用户会话管理、热点数据缓存、实时排行榜、分布式锁。",
+  "example": "# 创建 Redis ElastiCache 集群\naws elasticache create-cache-cluster \\\n  --cache-cluster-id my-redis \\\n  --engine redis \\\n  --cache-node-type cache.r6g.large \\\n  --num-cache-nodes 1\n\n# Python 连接示例\nimport redis\nr = redis.Redis(host='my-redis.abc123.ng.0001.use1.cache.amazonaws.com',\n                port=6379, decode_responses=True)\nr.set('user:123:name', '张三', ex=3600)  # 缓存 1 小时\nname = r.get('user:123:name')",
+  "best_practices": ["使用 Redis Cluster 模式实现水平扩展", "设置合理的 TTL 避免缓存数据过期", "使用连接池管理 Redis 连接", "配置多可用区实现高可用"],
+  "common_mistakes": ["缓存雪崩：大量 Key 同时过期", "缓存穿透：查询不存在的数据直接打到数据库", "缓存与数据库数据不一致", "未设置最大内存淘汰策略"],
+  "error_cases": [{"error": "Redis 连接超时", "solution": "检查安全组是否允许 6379 端口，确认 VPC 配置正确"}, {"error": "缓存命中率低", "solution": "分析缓存 Key 的访问模式，调整 TTL 和缓存策略"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ec2", "vpc"], "next_skills": ["dynamodb", "aurora"], "related_skills": ["rds", "dynamodb", "ec2"], "scenarios": ["Web 应用查询结果缓存", "用户会话分布式存储", "实时排行榜和计数器"]},
+  "related_terms": ["rds", "dynamodb", "ec2", "vpc"],
+  "tags": ["cloud", "cache", "redis", "aws"],
+  "source": "AWS ElastiCache 文档"
+}

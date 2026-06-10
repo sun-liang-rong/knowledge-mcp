@@ -1,0 +1,27 @@
+{
+  "id": "typescript_mapped-types",
+  "term": "Mapped Types",
+  "translation": "映射类型",
+  "layer": "框架层",
+  "category": "typescript",
+  "sub_category": "类型系统",
+  "difficulty": "advanced",
+  "definition": "映射类型是一种基于已有类型创建新类型的机制，通过遍历一个类型的所有属性，对每个属性应用统一的类型变换，从而批量修改类型属性的修饰符或类型。",
+  "actual_meaning": "映射类型是TypeScript内置工具类型（如Partial、Required、Readonly）的实现基础。它通过[K in keyof T]的语法遍历类型T的所有键，配合readonly和?修饰符以及工具类型可以灵活地批量修改类型。在实际开发中，映射类型常用于将现有类型的所有属性变为可选、只读，或对属性值类型进行统一转换。",
+  "when_used": "1. 将接口的所有属性变为可选或必填，如编辑表单的初始值\n2. 将接口的所有属性变为只读，防止意外修改\n3. 批量转换属性类型，如将所有属性值包装为Promise",
+  "example": "```typescript\ninterface User {\n  name: string;\n  age: number;\n  email: string;\n}\n\n// 所有属性变为可选\ntype MyPartial<T> = {\n  [K in keyof T]?: T[K];\n};\ntype PartialUser = MyPartial<User>;\n\n// 所有属性变为只读\ntype MyReadonly<T> = {\n  readonly [K in keyof T]: T[K];\n};\ntype ReadonlyUser = MyReadonly<User>;\n\n// 属性值类型转换\ntype PromiseAll<T> = {\n  [K in keyof T]: Promise<T[K]>;\n};\ntype AsyncUser = PromiseAll<User>;\n// { name: Promise<string>; age: Promise<number>; ... }\n\n// 使用as重新映射键名\ntype Getters<T> = {\n  [K in keyof T as `get${Capitalize<string & K>}`]: () => T[K];\n};\ntype UserGetters = Getters<User>;\n// { getName: () => string; getAge: () => number; ... }\n```",
+  "common_misunderstanding": "1. 认为映射类型只能用于接口，实际上它适用于任何对象类型\n2. 混淆映射类型和交叉类型，映射类型是遍历变换，交叉类型是合并多个类型",
+  "error_cases": [
+    {
+      "error": "Type 'K' cannot be used to index type 'T'",
+      "description": "映射过程中泛型约束不正确导致无法索引",
+      "solution": "确保映射时使用[keyof T]约束，并在值位置使用T[K]"
+    }
+  ],
+  "related_terms": ["typescript_conditional-types", "typescript_utility-types", "typescript_generics"],
+  "tags": ["typescript", "类型系统", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "typescript_union_types",
+  "term": "Union Types",
+  "translation": "联合类型",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "使用|符号表示一个值可以是多种类型之一",
+  "actual_meaning": "联合类型是TypeScript最常用的类型组合方式。变量可以是联合类型中的任意一种，使用时需要通过类型守卫缩窄到具体类型才能安全访问特定属性",
+  "when_used": "1. 函数参数接受多种类型\n2. 可选值（T | null）\n3. 状态值\n4. API响应类型",
+  "example": "```typescript\n// 基础联合\ntype Status = 'loading' | 'success' | 'error';\ntype ID = string | number;\n\nfunction printId(id: ID) {\n  if (typeof id === 'string') {\n    console.log(id.toUpperCase());\n  } else {\n    console.log(id.toFixed(2));\n  }\n}\n\n// 可选值\nfunction greet(name: string | null) {\n  if (name === null) {\n    console.log('Hello, stranger!');\n  } else {\n    console.log(`Hello, ${name}!`);\n  }\n}\n\n// 联合对象类型\ntype Circle = { kind: 'circle'; radius: number };\ntype Rectangle = { kind: 'rectangle'; width: number; height: number };\ntype Shape = Circle | Rectangle;\n\nfunction area(shape: Shape): number {\n  switch (shape.kind) {\n    case 'circle': return Math.PI * shape.radius ** 2;\n    case 'rectangle': return shape.width * shape.height;\n  }\n}\n```",
+  "best_practices": ["使用可辨识联合模式", "配合类型守卫使用", "使用never检查穷尽性"],
+  "common_mistakes": ["不缩窄类型直接访问属性", "联合类型过长难以维护", "混淆联合和交叉类型"],
+  "error_cases": [{"error": "Property 'x' does not exist on type 'A | B'", "solution": "使用类型守卫缩窄到具体类型后再访问"}],
+  "skill_tree": {
+    "level": "beginner",
+    "prerequisites": ["typescript-basics"],
+    "next_skills": ["type-narrowing", "discriminated-union"],
+    "related_skills": ["intersection-types", "type-guard"],
+    "scenarios": ["状态管理", "API处理"]
+  },
+  "related_terms": ["intersection-types", "type-guard", "discriminated-union"],
+  "tags": ["TypeScript", "联合类型", "基础类型"],
+  "source": "TypeScript Handbook"
+}

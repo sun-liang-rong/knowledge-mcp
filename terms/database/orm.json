@@ -1,0 +1,51 @@
+{
+  "id": "database_orm",
+  "term": "ORM",
+  "translation": "对象关系映射",
+  "category": "database",
+  "sub_category": "数据访问",
+  "difficulty": "intermediate",
+  "definition": "将数据库表映射为编程语言对象的技术。",
+  "实际含义": "ORM（Object-Relational Mapping）简化了数据库操作，让开发者可以用面向对象的方式操作数据库。常见的ORM包括TypeORM、Prisma、Sequelize、Mongoose等。ORM提高了开发效率，但也可能带来性能问题。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["database", "sql"],
+    "next_skills": ["database_optimization", "migrations"],
+    "related_skills": ["sql", "database_design", "typescript"],
+    "scenarios": ["数据库操作", "快速开发", "团队协作"]
+  },
+  "when_used": [
+    "使用面向对象方式操作数据库时",
+    "需要快速开发时",
+    "团队协作开发时",
+    "需要数据库迁移时"
+  ],
+  "example": "```typescript\n// 1. TypeORM示例\nimport { Entity, PrimaryGeneratedColumn, Column, OneToMany, CreateDateColumn } from 'typeorm';\n\n@Entity()\nexport class User {\n  @PrimaryGeneratedColumn()\n  id: number;\n  \n  @Column()\n  name: string;\n  \n  @Column({ unique: true })\n  email: string;\n  \n  @OneToMany(() => Post, post => post.author)\n  posts: Post[];\n  \n  @CreateDateColumn()\n  createdAt: Date;\n}\n\n@Entity()\nexport class Post {\n  @PrimaryGeneratedColumn()\n  id: number;\n  \n  @Column()\n  title: string;\n  \n  @Column('text')\n  content: string;\n  \n  @ManyToOne(() => User, user => user.posts)\n  author: User;\n}\n\n// 使用Repository\nimport { getRepository } from 'typeorm';\n\nasync function createUser(name: string, email: string) {\n  const userRepository = getRepository(User);\n  \n  const user = userRepository.create({ name, email });\n  await userRepository.save(user);\n  \n  return user;\n}\n\nasync function getUsersWithPosts() {\n  const userRepository = getRepository(User);\n  \n  return userRepository.find({\n    relations: ['posts'],\n    where: { isActive: true },\n    order: { createdAt: 'DESC' },\n    take: 10\n  });\n}\n\n// 2. Prisma示例\n// schema.prisma\n// model User {\n//   id        Int      @id @default(autoincrement())\n//   name      String\n//   email     String   @unique\n//   posts     Post[]\n//   createdAt DateTime @default(now())\n// }\n// \n// model Post {\n//   id        Int      @id @default(autoincrement())\n//   title     String\n//   content   String\n//   author    User     @relation(fields: [authorId], references: [id])\n//   authorId  Int\n//   createdAt DateTime @default(now())\n// }\n\nimport { PrismaClient } from '@prisma/client';\n\nconst prisma = new PrismaClient();\n\nasync function createUser(name: string, email: string) {\n  return prisma.user.create({\n    data: { name, email }\n  });\n}\n\nasync function getUsersWithPosts() {\n  return prisma.user.findMany({\n    include: { posts: true },\n    where: { isActive: true },\n    orderBy: { createdAt: 'desc' },\n    take: 10\n  });\n}\n\n// 3. 复杂查询\nasync function searchUsers(query: string) {\n  return prisma.user.findMany({\n    where: {\n      OR: [\n        { name: { contains: query, mode: 'insensitive' } },\n        { email: { contains: query, mode: 'insensitive' } }\n      ]\n    },\n    include: {\n      _count: {\n        select: { posts: true }\n      }\n    }\n  });\n}\n\n// 4. 事务\nasync function transferFunds(fromId: number, toId: number, amount: number) {\n  return prisma.$transaction(async (tx) => {\n    // 扣减发送方余额\n    const from = await tx.account.update({\n      where: { id: fromId },\n      data: { balance: { decrement: amount } }\n    });\n    \n    // 检查余额\n    if (from.balance < 0) {\n      throw new Error('Insufficient balance');\n    }\n    \n    // 增加接收方余额\n    const to = await tx.account.update({\n      where: { id: toId },\n      data: { balance: { increment: amount } }\n    });\n    \n    // 记录交易\n    await tx.transaction.create({\n      data: {\n        fromId,\n        toId,\n        amount\n      }\n    });\n    \n    return { from, to };\n  });\n}\n\n// 5. 原生SQL查询\nasync function getActiveUsersWithPostCount() {\n  return prisma.$queryRaw`\n    SELECT u.id, u.name, COUNT(p.id) as post_count\n    FROM users u\n    LEFT JOIN posts p ON u.id = p.author_id\n    WHERE u.is_active = true\n    GROUP BY u.id, u.name\n    ORDER BY post_count DESC\n    LIMIT 10\n  `;\n}\n```",
+  "common_misunderstanding": [
+    "ORM总是比原生SQL慢：现代ORM性能已经很好",
+    "ORM不需要了解SQL：理解SQL有助于优化ORM查询",
+    "ORM适合所有场景：复杂查询可能需要原生SQL"
+  ],
+  "error_cases": [
+    {
+      "error": "N+1查询问题",
+      "description": "查询关联数据时产生大量SQL查询",
+      "solution": "使用include或join预加载关联数据"
+    },
+    {
+      "error": "性能问题",
+      "description": "ORM查询性能不佳",
+      "solution": "使用原生SQL，添加索引，优化查询"
+    },
+    {
+      "error": "类型错误",
+      "description": "TypeScript类型与数据库不匹配",
+      "solution": "使用代码生成工具，确保类型正确"
+    }
+  ],
+  "related_terms": ["sql", "database", "typeorm", "prisma", "sequelize"],
+  "tags": ["数据库", "ORM", "TypeORM", "Prisma"],
+  "source": "TypeORM文档, Prisma文档, Sequelize文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

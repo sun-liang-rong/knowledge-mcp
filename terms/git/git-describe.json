@@ -1,0 +1,19 @@
+{
+  "id": "git_describe",
+  "term": "git describe",
+  "translation": "Git 描述",
+  "layer": "工具层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "Git 命令，根据最近的标签和提交距离生成人类可读的版本字符串，常用于自动化版本号生成。",
+  "actual_meaning": "git describe 输出格式为 tag-N-gHASH，如 v1.0-5-gabc1234，表示距离 v1.0 标签有 5 个提交。是 CI/CD 自动生成版本号的常用方式。",
+  "when_used": "自动化版本号生成、构建标识、发布管理、CI/CD 版本标记。",
+  "example": "# 获取描述\ngit describe\n# 输出: v1.2.0-15-g24f5761\n# 只使用标签\ngit describe --tags --abbrev=0\n# 包含脏标记\ngit describe --dirty\n# 用于版本号\nVERSION=$(git describe --tags --always)",
+  "best_practices": ["语义化标签配合 describe 使用", "CI 中自动生成版本号", "使用 --dirty 标记未提交更改", "配合 --always 确保始终有输出"],
+  "common_mistakes": ["没有标签时 describe 失败", "忽略 --dirty 标记", "未使用 --tags 匹配轻量标签"],
+  "error_cases": [{"error": "no names found", "solution": "创建标签或使用 --always 参数"}, {"error": "ambiguous argument", "solution": "确认标签存在且无歧义"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["semantic-versioning"], "next_skills": [], "related_skills": ["semantic-versioning", "conventional-commits"], "scenarios": ["版本管理", "CI/CD 构建", "发布自动化"]},
+  "related_terms": ["semantic-versioning", "conventional-commits"],
+  "tags": ["git", "describe", "versioning", "ci-cd"],
+  "source": "https://git-scm.com/docs/git-describe"
+}

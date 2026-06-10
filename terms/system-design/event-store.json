@@ -1,0 +1,19 @@
+{
+  "id": "system-design_event-store",
+  "term": "Event Store",
+  "translation": "事件存储",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "专门用于持久化事件流的存储系统，支持事件的追加写入和按条件查询",
+  "actual_meaning": "EventStoreDB、Kafka等可作为事件存储，是事件溯源架构的核心组件",
+  "when_used": "事件溯源、审计日志、状态重建",
+  "example": "// 事件存储操作\nclass EventStore {\n  async append(aggregateId, events, expectedVersion) {\n    // 乐观并发控制\n    const current = await this.getCurrentVersion(aggregateId);\n    if (current !== expectedVersion) throw new ConcurrencyError();\n    await this.storage.append(aggregateId, events, expectedVersion);\n  }\n  async getEvents(aggregateId) {\n    return this.storage.readStream(aggregateId);\n  }\n}",
+  "best_practices": ["使用乐观并发控制", "事件不可变", "支持快照优化查询"],
+  "common_mistakes": ["事件存储不支持并发控制", "不使用快照导致重放慢"],
+  "error_cases": [{"error": "事件流过长导致重建状态太慢", "solution": "定期创建快照，从最近快照开始重放"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["事件驱动", "DDD"], "next_skills": ["event-sourcing", "event-versioning"], "related_skills": ["event-stream", "event-schema"], "scenarios": ["事件溯源", "审计"]},
+  "related_terms": ["event-stream", "event-sourcing", "event-schema"],
+  "tags": ["存储", "事件", "溯源"],
+  "source": "系统设计"
+}

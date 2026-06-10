@@ -1,0 +1,20 @@
+{
+  "id": "react_react-storybook",
+  "term": "React Storybook",
+  "translation": "React Storybook",
+  "layer": "最佳实践层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "用于独立开发和展示React组件的工具，提供隔离的组件开发环境，支持交互测试、文档生成和视觉回归测试。",
+  "实际_meaning": "在实际开发中用于组件库开发、设计系统文档、组件的独立开发和测试、UI回归测试。",
+  "实际_meaning": "在实际开发中用于组件库开发、设计系统文档、组件的独立开发和测试、UI回归测试。",
+  "when_used": "组件库开发、设计系统建设、团队UI组件文档、视觉回归测试时使用。",
+  "example": "// Button.stories.jsx\nexport default { title: 'Components/Button', component: Button }\nexport const Primary = { args: { variant: 'primary', children: '点击我' } }\nexport const Disabled = { args: { disabled: true, children: '禁用' } }\nexport const Loading = { args: { loading: true, children: '加载中' } }",
+  "best_practices": ["为每个组件编写多个story覆盖不同状态", "使用args和argTypes实现交互控制", "使用CSF3格式编写stories"],
+  "common_mistakes": ["story未覆盖组件的所有变体", "未配置正确的样式隔离", "未使用controls插件实现交互"],
+  "error_cases": [{"error": "Storybook样式与实际应用不一致", "solution": "配置正确的CSS预处理器和全局样式，确保与项目配置一致"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["react_component", "component-library"], "next_skills": ["react_chromatic", "react_design-system"], "related_skills": ["react_chromatic", "react_testing-patterns"], "scenarios": ["组件库开发", "设计系统", "文档", "回归测试"]},
+  "related_terms": ["stories", "args", "controls", "Chromatic"],
+  "tags": ["Storybook", "组件开发", "文档", "测试"],
+  "source": "Storybook文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_explainability",
+  "term": "Prompt Explainability",
+  "translation": "提示可解释性",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "设计提示使模型输出包含推理过程的解释，使人类能够理解模型的决策逻辑",
+  "actual_meaning": "在实际开发中，通过提示工程要求模型展示推理步骤、决策依据和考虑的因素，增强输出的透明度",
+  "when_used": "当需要理解模型决策原因，或输出需要人类审核和信任时",
+  "example": "```python\ndef explainable_prompt(task):\n    return f\"\"\"{task}\n\n请按以下结构回答:\n1. 理解: 说明你对问题的理解\n2. 分析: 列出你考虑的关键因素\n3. 推理: 展示你的推理过程\n4. 结论: 给出最终答案\n5. 置信度: 评估你对答案的信心(高/中/低)\n6. 局限性: 说明可能的局限或不确定性\n\"\"\"\n```",
+  "best_practices": ["要求结构化的解释", "展示推理链路", "标注置信度和局限性", "使用人类可理解的语言"],
+  "common_mistakes": ["解释过于简略", "解释与实际推理不一致", "解释过于技术化"],
+  "error_cases": [{"error": "模型的解释与实际决策逻辑不一致", "solution": "使用链式思考等技术确保解释与推理一致"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["prompt-interpretability-pe"], "related_skills": ["prompt-verifiability-pe", "reasoning"], "scenarios": ["决策支持", "风险评估", "合规系统"]},
+  "related_terms": ["prompt-explainability", "reasoning", "prompt-verifiability-pe"],
+  "tags": ["explainability", "transparency", "interpretability", "trust"],
+  "source": "Explainable AI + Prompt Engineering"
+}

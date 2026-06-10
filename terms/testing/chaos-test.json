@@ -1,0 +1,19 @@
+{
+  "id": "testing_chaos-test",
+  "term": "Chaos Testing",
+  "translation": "混沌测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "advanced",
+  "definition": "通过主动注入故障（如服务宕机、网络延迟、磁盘故障）来验证系统在异常条件下的韧性和恢复能力。",
+  "actual_meaning": "混沌测试源于Netflix的Chaos Monkey，核心理念是\"在生产环境中主动制造故障以发现弱点\"。通过可控地注入故障，验证系统的容错、降级和恢复机制。常用工具包括Chaos Monkey、Litmus、Chaos Mesh。",
+  "when_used": "1. 验证系统韧性\n2. 微服务容错测试\n3. 灾难恢复演练\n4. SLA合规验证",
+  "example": "```javascript\n// Chaos Testing实验定义\nconst chaosExperiments = [\n  {\n    name: 'Service Failure',\n    description: '随机关闭一个服务实例',\n    target: 'user-service',\n    action: 'pod-kill',\n    duration: '5m',\n    steadyState: {\n      http_200: { min: 95 },  // 95%的请求应该成功\n      latency_p99: { max: 1000 }  // P99延迟不超过1秒\n    }\n  },\n  {\n    name: 'Network Latency',\n    description: '在服务间注入网络延迟',\n    target: 'payment-service',\n    action: 'network-delay',\n    params: { latency: '500ms', jitter: '100ms' },\n    duration: '10m',\n    steadyState: {\n      http_200: { min: 90 },\n      timeout_rate: { max: 5 }\n    }\n  },\n  {\n    name: 'Database Failure',\n    description: '模拟主数据库故障',\n    target: 'primary-database',\n    action: 'pod-kill',\n    duration: '5m',\n    steadyState: {\n      read_available: true,\n      write_failover: { max: '30s' }\n    }\n  }\n];\n\n// 自动化混沌测试脚本\nasync function runChaosExperiment(experiment) {\n  console.log(`Starting experiment: ${experiment.name}`);\n  \n  // 1. 验证稳态\n  const baseline = await measureSteadyState(experiment.steadyState);\n  console.log('Baseline:', baseline);\n  \n  // 2. 注入故障\n  await injectFault(experiment.target, experiment.action, experiment.params);\n  console.log('Fault injected');\n  \n  // 3. 等待并监控\n  await sleep(experiment.duration);\n  \n  // 4. 恢复\n  await recoverFault(experiment.target, experiment.action);\n  console.log('Fault recovered');\n  \n  // 5. 验证恢复\n  const afterRecovery = await measureSteadyState(experiment.steadyState);\n  console.log('After recovery:', afterRecovery);\n  \n  // 6. 评估结果\n  return evaluateExperiment(baseline, afterRecovery, experiment.steadyState);\n}\n\n// Kubernetes Chaos Mesh示例\n// apiVersion: chaos-mesh.org/v1alpha1\n// kind: PodChaos\n// metadata:\n//   name: pod-kill-example\n// spec:\n//   action: pod-kill\n//   mode: one\n//   selector:\n//     namespaces:\n//       - default\n//     labelSelectors:\n//       app: user-service\n//   scheduler:\n//     cron: '@every 1h'\n```",
+  "best_practices": ["从小范围实验开始", "在生产环境之前先在staging验证", "定义清晰的稳态假设", "建立自动化的故障注入和恢复"],
+  "common_mistakes": ["没有定义稳态假设", "故障注入范围过大", "不监控实验过程", "不从实验中学习改进"],
+  "error_cases": [{"error": "实验导致真实故障", "solution": "设置爆炸半径限制，准备手动回滚"}, {"error": "稳态假设不正确", "solution": "使用历史数据建立基线"}, {"error": "恢复失败", "solution": "测试恢复机制，设置超时自动恢复"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["load-test", "kubernetes", "monitoring"], "next_skills": ["resilience-engineering", "sre"], "related_skills": ["stress-test", "monitoring", "incident-response"], "scenarios": ["韧性验证", "灾备演练", "SRE实践"]},
+  "related_terms": ["stress-test", "chaos-monkey", "resilience", "sre"],
+  "tags": ["测试", "混沌测试", "韧性", "SRE"],
+  "source": "Netflix Chaos Monkey, Chaos Mesh, Litmus"
+}

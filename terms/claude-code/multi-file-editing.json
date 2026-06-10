@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_multi-file-editing",
+  "term": "Multi-file Editing",
+  "translation": "多文件编辑",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code 同时修改多个文件的能力。",
+  "actual_meaning": "Claude 可以理解跨文件的代码关系，同时对多个相关文件进行一致的修改。",
+  "when_used": "重构涉及多文件、添加跨模块功能、修复跨文件 bug 时。",
+  "example": "```bash\n# Claude 会自动识别并修改相关文件\nclaude \"将 UserService 从 class 重构为函数式，并更新所有引用\"\n\n# Claude 可能同时修改:\n# - services/user.ts (重构实现)\n# - controllers/user.ts (更新导入)\n# - tests/user.test.ts (更新测试)\n# - types/user.ts (更新类型)\n```",
+  "best_practices": ["让 Claude 先列出要修改的文件", "审查所有变更文件的一致性", "分批处理大规模文件变更"],
+  "common_mistakes": ["修改不完整导致编译错误", "忽略间接依赖的文件"],
+  "error_cases": [{"error": "部分文件未同步修改", "solution": "让 Claude 检查所有引用点并确保一致性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-code_project-context"], "next_skills": ["claude-code_subagent"], "related_skills": ["claude-code_codebase-search"], "scenarios": ["代码重构", "API 变更", "依赖升级"]},
+  "related_terms": ["claude-code_codebase-search", "claude-code_subagent"],
+  "tags": ["editing", "multi-file", "重构"],
+  "source": "Claude Code 官方文档"
+}

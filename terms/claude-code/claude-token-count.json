@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-token-count",
+  "term": "Claude Code Token Count",
+  "translation": "Claude Code Token计数",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code中对输入和输出token数量的追踪和显示机制",
+  "actual_meaning": "每次交互都会消耗token。输入token包括系统提示、对话历史、工具结果；输出token是Claude生成的内容。Token数量直接决定API成本。Claude Code会在状态栏显示当前会话的token使用情况",
+  "when_used": "监控成本消耗、评估对话效率、优化使用模式",
+  "example": "// 典型的token消耗\n// 输入: 15,000 tokens (包含缓存命中)\n// 输出: 500 tokens\n// 成本: $0.045 (Opus) / $0.004 (Haiku)",
+  "best_practices": ["定期检查token使用量", "使用成本较低的模型处理简单任务", "压缩对话减少累积的输入token"],
+  "common_mistakes": ["不关注token消耗导致意外高额费用", "在简单任务上使用昂贵模型"],
+  "error_cases": [{"error": "token消耗远超预期", "solution": "检查是否有不必要的大文件读取，使用/compact压缩历史"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["claude-context-window"], "next_skills": ["claude-cost-estimate"], "related_skills": ["token-usage", "cost-optimization"], "scenarios": ["成本监控", "效率优化"]},
+  "related_terms": ["claude-cost-estimate", "claude-context-window", "token-usage"],
+  "tags": ["token", "count", "cost", "monitoring"],
+  "source": "Claude Code文档"
+}

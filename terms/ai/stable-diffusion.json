@@ -1,0 +1,19 @@
+{
+  "id": "ai_stable-diffusion",
+  "term": "Stable Diffusion",
+  "translation": "稳定扩散模型",
+  "layer": "框架层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "由Stability AI开发的开源潜空间扩散模型，通过在压缩的潜空间中进行扩散来高效生成高质量图像。",
+  "actual_meaning": "Stable Diffusion的核心创新是在潜空间（latent space）而非像素空间执行扩散过程。它由三个主要组件构成：VAE编码器/解码器（压缩和还原图像）、U-Net噪声预测器（在潜空间中去噪）和CLIP文本编码器（理解文本提示）。SD 1.5、SD 2.0、SDXL和SD3逐步提升了生成质量和分辨率。",
+  "when_used": "1. 文本到图像生成\n2. 图像到图像风格转换\n3. Inpainting和Outpainting\n4. ControlNet条件控制生成\n5. 定制化LoRA微调",
+  "example": "```python\nfrom diffusers import StableDiffusionPipeline, StableDiffusionImg2ImgPipeline\nimport torch\n\n# 文本到图像生成\npipe = StableDiffusionPipeline.from_pretrained(\n    \"stabilityai/stable-diffusion-xl-base-1.0\",\n    torch_dtype=torch.float16\n)\npipe = pipe.to(\"cuda\")\n\n# 生成图像\nimage = pipe(\n    prompt=\"a beautiful sunset over mountains, oil painting style\",\n    negative_prompt=\"blurry, low quality, distorted\",\n    num_inference_steps=30,\n    guidance_scale=7.5,\n    width=1024,\n    height=1024\n).images[0]\n\nimage.save(\"sunset.png\")\n\n# 图像到图像\npipe_img2img = StableDiffusionImg2ImgPipeline.from_pretrained(\n    \"stabilityai/stable-diffusion-xl-base-1.0\",\n    torch_dtype=torch.float16\n).to(\"cuda\")\n\nfrom PIL import Image\ninit_image = Image.open(\"sketch.png\").resize((1024, 1024))\n\nimage = pipe_img2img(\n    prompt=\"a detailed landscape painting\",\n    image=init_image,\n    strength=0.75,\n    guidance_scale=7.5\n).images[0]\n\n# 使用ControlNet进行条件控制\nfrom diffusers import StableDiffusionControlNetPipeline, ControlNetModel\n\ncontrolnet = ControlNetModel.from_pretrained(\n    \"lllyasviel/control_v11p_sd15_canny\",\n    torch_dtype=torch.float16\n)\npipe_controlnet = StableDiffusionControlNetPipeline.from_pretrained(\n    \"runwayml/stable-diffusion-v1-5\",\n    controlnet=controlnet,\n    torch_dtype=torch.float16\n).to(\"cuda\")\n```",
+  "best_practices": ["使用negative prompt排除不需要的元素", "合理设置guidance scale（通常7-12）", "选择合适的采样器（Euler a、DPM++ 2M等）", "使用LoRA进行轻量化定制训练"],
+  "common_mistakes": ["guidance scale过高导致图像过饱和", "采样步数过多浪费算力且无明显提升", "忽略negative prompt导致生成质量下降", "直接使用默认参数不做调优"],
+  "error_cases": [{"error": "生成图像变形", "solution": "调整分辨率，使用修复VAE，检查模型版本"}, {"error": "文本理解不准确", "solution": "优化提示词结构，使用权重强调关键词"}, {"error": "显存不足", "solution": "使用半精度推理，启用xformers，降低分辨率"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["diffusion-model", "vae", "u-net", "clip"], "next_skills": ["controlnet", "lora-training", "comfyui"], "related_skills": ["image-generation", "prompt-engineering", "model-fine-tuning"], "scenarios": ["AI绘画", "设计素材生成", "游戏美术"]},
+  "related_terms": ["diffusion-model", "dall-e", "midjourney", "controlnet", "lora"],
+  "tags": ["AI", "生成模型", "Stable Diffusion", "图像生成"],
+  "source": "Stability AI, Latent Diffusion Models论文, diffusers库文档"
+}

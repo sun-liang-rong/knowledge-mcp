@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_middleware-nestjs",
+  "term": "NestJS Middleware",
+  "translation": "NestJS 中间件",
+  "layer": "概念层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS 中间件是在路由处理之前执行的函数，可以访问请求和响应对象。",
+  "actual_meaning": "中间件是 NestJS 请求生命周期的第一步，适合执行日志记录、认证检查、CORS 处理等通用逻辑。",
+  "when_used": "需要在请求处理前执行通用逻辑、记录请求日志、或处理跨域请求时。",
+  "example": "```typescript\nimport { Injectable, NestMiddleware } from '@nestjs/common';\nimport { Request, Response, NextFunction } from 'express';\n\n// 日志中间件\n@Injectable()\nexport class LoggerMiddleware implements NestMiddleware {\n  use(req: Request, res: Response, next: NextFunction) {\n    console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);\n    \n    const start = Date.now();\n    res.on('finish', () => {\n      const duration = Date.now() - start;\n      console.log(`[${req.method} ${req.url}] ${res.statusCode} ${duration}ms`);\n    });\n    \n    next();\n  }\n}\n\n// 模块中注册中间件\nexport class AppModule implements NestModule {\n  configure(consumer: MiddlewareConsumer) {\n    consumer\n      .apply(LoggerMiddleware)\n      .forRoutes('*'); // 应用到所有路由\n\n    // 或指定路由\n    consumer\n      .apply(AuthMiddleware)\n      .forRoutes('api/*');\n\n    // 排除路由\n    consumer\n      .apply(LoggerMiddleware)\n      .exclude({ path: 'health', method: RequestMethod.GET })\n      .forRoutes('*');\n  }\n}\n\n// 函数式中间件\nexport function logger(req: Request, res: Response, next: NextFunction) {\n  console.log(`Request...`);\n  next();\n}\n```",
+  "best_practices": ["中间件保持轻量级", "使用 forRoutes 精确控制应用范围", "排除不需要中间件的路由"],
+  "common_mistakes": ["中间件中不调用 next()", "中间件执行顺序错误"],
+  "error_cases": [{"error": "Middleware not executing", "solution": "检查中间件注册和路由配置"}, {"error": "Request hanging", "solution": "确保中间件中调用了 next()"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["module", "request-lifecycle"], "next_skills": ["nestjs-interceptors-advanced"], "related_skills": ["interceptor", "guard"], "scenarios": ["日志记录", "认证检查", "CORS"]},
+  "related_terms": ["interceptor", "guard", "request-lifecycle"],
+  "tags": ["middleware", "request-lifecycle", "express"],
+  "source": "https://docs.nestjs.com/middleware"
+}

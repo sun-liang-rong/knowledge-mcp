@@ -1,0 +1,19 @@
+{
+  "id": "devops_artifact_repository",
+  "term": "Artifact Repository",
+  "translation": "制品仓库",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "用于存储、管理和分发构建产物（制品）的中央仓库，支持Docker镜像、Maven包、npm包等多种格式。",
+  "actual_meaning": "制品仓库是CI/CD流水线的重要组成部分。主流工具包括Nexus Repository、JFrog Artifactory、Harbor、GitHub Packages。提供版本管理、访问控制、漏洞扫描、缓存代理等功能。",
+  "when_used": "1. CI/CD流水线需要存储构建产物时\n2. 团队需要共享二进制依赖时\n3. 需要对Docker镜像统一管理时",
+  "example": "```bash\n# 推送到GitHub Container Registry\ndocker build -t ghcr.io/owner/app:1.0.0 .\necho $GITHUB_TOKEN | docker login ghcr.io -u owner --password-stdin\ndocker push ghcr.io/owner/app:1.0.0\n\n# 从Nexus拉取Maven包\nmvn dependency:resolve -DremoteRepositories=http://nexus.example.com/repository/maven-public\n```",
+  "best_practices": ["使用不可变标签（Git SHA或语义化版本）", "配置漏洞扫描", "设置保留策略清理过期制品", "配置访问控制"],
+  "common_mistakes": ["使用latest标签导致版本不可追溯", "没有清理策略导致存储空间耗尽"],
+  "error_cases": [{"error": "制品仓库存储空间不足", "solution": "配置自动清理策略，删除超过N天的未使用制品"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker", "ci-cd-basics"], "next_skills": ["container-security", "supply-chain-security"], "related_skills": ["docker", "nexus", "harbor"], "scenarios": ["CI/CD流水线", "依赖管理"]},
+  "related_terms": ["devops_trivy", "devops_secrets_management"],
+  "tags": ["devops", "artifact", "registry"],
+  "source": "开发者知识图谱"
+}

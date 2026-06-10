@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_istio-destination-rule",
+  "term": "Istio DestinationRule",
+  "translation": "Istio 目标规则",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Istio 中定义服务子集和流量策略的资源，配置负载均衡、连接池和熔断",
+  "actual_meaning": "DestinationRule 定义服务的版本子集（subset）和流量策略，是 VirtualService 路由目标的底层配置",
+  "when_used": "需要定义服务版本子集、配置负载均衡策略或熔断规则时",
+  "example": "apiVersion: networking.istio.io/v1beta1\nkind: DestinationRule\nmetadata:\n  name: my-dest\nspec:\n  host: my-service\n  trafficPolicy:\n    loadBalancer:\n      simple: LEAST_REQUEST\n    connectionPool:\n      tcp:\n        maxConnections: 100\n      http:\n        http2MaxRequests: 1000\n    outlierDetection:\n      consecutive5xxErrors: 5\n      interval: 10s\n      baseEjectionTime: 30s\n  subsets:\n    - name: v1\n      labels:\n        version: v1\n    - name: v2\n      labels:\n        version: v2",
+  "best_practices": ["为每个服务版本定义 subset", "配置 outlierDetection 实现自动熔断", "根据应用特性选择负载均衡算法"],
+  "common_mistakes": ["subset labels 与 Pod 标签不匹配", "未配置 outlierDetection 导致故障扩散", "连接池参数设置不合理"],
+  "error_cases": [{"error": "VirtualService 引用的 subset 不存在", "solution": "在 DestinationRule 中定义对应的 subset，确保 labels 正确匹配 Pod"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kubernetes_istio-virtual-service"], "next_skills": [], "related_skills": ["kubernetes_istio-virtual-service", "kubernetes_circuit-breaker-k8s"], "scenarios": ["流量策略配置", "服务版本管理"]},
+  "related_terms": ["istio-virtual-service", "istio-gateway", "circuit-breaker-k8s"],
+  "tags": ["istio", "traffic-policy", "load-balancing"],
+  "source": "Istio 官方文档"
+}

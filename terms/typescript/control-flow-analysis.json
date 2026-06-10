@@ -1,0 +1,19 @@
+{
+  "id": "typescript_control_flow_analysis",
+  "term": "Control Flow Analysis",
+  "translation": "控制流分析",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "TypeScript 编译器通过分析代码的控制流（条件分支、类型守卫、赋值等）自动收窄变量类型的能力。",
+  "actual_meaning": "TypeScript 编译器在每个代码位置根据已执行的类型守卫和条件检查推断变量的精确类型。if/switch/三元运算符的条件分支、typeof/instanceof 检查、真值检查、in 操作符都会触发类型收窄。控制流分析是 TypeScript 类型安全的核心机制。",
+  "when_used": "1. 理解 TypeScript 自动类型收窄\n2. 优化条件分支的类型精度\n3. 排查类型收窄不生效的问题\n4. 设计易于收窄的类型结构",
+  "example": "```typescript\n// 控制流分析基础\nfunction example(value: string | number | boolean) {\n  // 这里 value: string | number | boolean\n\n  if (typeof value === 'string') {\n    // 这里 value: string\n    console.log(value.toUpperCase());\n  } else {\n    // 这里 value: number | boolean\n    if (typeof value === 'number') {\n      // 这里 value: number\n      console.log(value.toFixed(2));\n    } else {\n      // 这里 value: boolean\n      console.log(value);\n    }\n  }\n}\n\n// 真值检查收窄\nfunction process(value: string | null | undefined) {\n  if (value) {\n    // value: string（排除了 null, undefined, ''）\n    console.log(value.length);\n  }\n}\n\n// in 操作符收窄\ntype Fish = { swim: () => void };\ntype Bird = { fly: () => void };\n\nfunction move(animal: Fish | Bird) {\n  if ('swim' in animal) {\n    animal.swim(); // Fish\n  } else {\n    animal.fly(); // Bird\n  }\n}\n\n// 赋值收窄\nlet x: string | number = 'hello';\nx = 42;\n// x: number（最后一次赋值的类型）\n```",
+  "best_practices": ["使用 typeof/instanceof 触发类型收窄", "使用可辨识联合配合 switch 实现精确收窄", "真值检查时注意 '' 和 0 的影响", "利用赋值收窄简化类型"],
+  "common_mistakes": ["回调函数中类型收窄丢失", "真值检查排除了 0 和 '' 等有效值", "复杂嵌套条件中收窄失败", "在异步回调中收窄类型不生效"],
+  "error_cases": [{"error": "Type is 'string | number' but expected 'string'", "solution": "添加类型守卫触发控制流分析收窄"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["type-narrowing", "type-guard"], "next_skills": ["type-narrowing-adv", "discriminated-union"], "related_skills": ["type-predicate", "assertion-functions"], "scenarios": ["类型收窄", "条件分支", "类型安全"]},
+  "related_terms": ["type-narrowing", "type-guard", "discriminated-union"],
+  "tags": ["typescript", "类型系统", "控制流", "收窄"],
+  "source": "开发者知识图谱"
+}

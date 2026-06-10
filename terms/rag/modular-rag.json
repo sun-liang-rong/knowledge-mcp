@@ -1,0 +1,19 @@
+{
+  "id": "rag_modular_rag",
+  "term": "Modular RAG",
+  "translation": "模块化RAG",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "将RAG系统解构为可独立开发、测试和替换的功能模块（索引、检索、生成、评估等），通过标准化接口组合各模块构建灵活的RAG流水线。",
+  "actual_meaning": "在工程实践中将RAG系统拆分为文档处理模块、索引模块、查询理解模块、检索模块、后处理模块、生成模块等，每个模块可独立升级替换，支持不同场景的灵活组合。",
+  "when_used": "构建企业级RAG平台、需要支持多种检索和生成策略、团队协作开发RAG系统、需要A/B测试不同模块。",
+  "example": "class ModularRAGPipeline:\n    def __init__(self):\n        self.query_processor = QueryProcessor()\n        self.retriever = RetrieverFactory.create(config.retriever)\n        self.reranker = RerankerFactory.create(config.reranker)\n        self.generator = GeneratorFactory.create(config.generator)\n    \n    def run(self, query):\n        processed = self.query_processor.process(query)\n        docs = self.retriever.retrieve(processed)\n        ranked = self.reranker.rank(processed.query, docs)\n        return self.generator.generate(processed.query, ranked)",
+  "best_practices": ["定义清晰的模块接口和数据契约", "每个模块独立监控和评估", "支持运行时模块热替换"],
+  "common_mistakes": ["模块间耦合过紧导致无法独立替换", "忽略模块间数据格式的标准化", "过度抽象导致系统复杂度过高"],
+  "error_cases": [{"error": "模块接口不一致导致流水线串联失败", "solution": "定义统一的Document和Query数据模型，所有模块基于此进行输入输出"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["advanced-rag", "rag-evaluation"], "next_skills": ["agentic-rag", "adaptive-rag"], "related_skills": ["self-rag", "corrective-rag"], "scenarios": ["RAG平台建设", "多策略RAG系统", "RAG系统微服务化"]},
+  "related_terms": ["advanced-rag", "adaptive-rag", "agentic-rag"],
+  "tags": ["rag", "architecture", "modular", "platform"],
+  "source": "Gao et al., 2024 - Retrieval-Augmented Generation for Large Language Models: A Survey"
+}

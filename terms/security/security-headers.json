@@ -1,0 +1,19 @@
+{
+  "id": "security_security-headers",
+  "term": "Security Headers",
+  "translation": "安全响应头",
+  "layer": "术语层",
+  "category": "security",
+  "difficulty": "beginner",
+  "definition": "HTTP响应头中用于指示浏览器执行特定安全策略的头部字段，是Web应用安全的基础配置。",
+  "actual_meaning": "安全响应头通过HTTP头部向浏览器传递安全指令，无需修改应用代码即可增强安全性。关键头部包括：Content-Security-Policy（CSP）、X-Frame-Options、X-Content-Type-Options、Strict-Transport-Security（HSTS）、X-XSS-Protection、Referrer-Policy、Permissions-Policy等。",
+  "when_used": "1. Web应用安全加固\n2. 安全审计整改\n3. WAF配置\n4. 反向代理配置\n5. 安全基线设置",
+  "example": "```javascript\n// Express.js安全头配置\nconst helmet = require('helmet');\n\napp.use(helmet());\n\n// 或手动配置\napp.use((req, res, next) => {\n  // CSP - 内容安全策略\n  res.setHeader('Content-Security-Policy', \n    \"default-src 'self'; script-src 'self' 'unsafe-inline' https://trusted.cdn.com; style-src 'self' 'unsafe-inline'\"\n  );\n  \n  // X-Frame-Options - 防止点击劫持\n  res.setHeader('X-Frame-Options', 'DENY');\n  \n  // X-Content-Type-Options - 防止MIME类型嗅探\n  res.setHeader('X-Content-Type-Options', 'nosniff');\n  \n  // HSTS - 强制HTTPS\n  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');\n  \n  // X-XSS-Protection\n  res.setHeader('X-XSS-Protection', '1; mode=block');\n  \n  // Referrer-Policy\n  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');\n  \n  // Permissions-Policy\n  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');\n  \n  next();\n});\n\n// Nginx配置\n// add_header Content-Security-Policy \"default-src 'self'\" always;\n// add_header X-Frame-Options \"DENY\" always;\n// add_header X-Content-Type-Options \"nosniff\" always;\n// add_header Strict-Transport-Security \"max-age=31536000\" always;\n\n// 检查安全头\n// curl -I https://example.com\n// https://securityheaders.com/\n```",
+  "best_practices": ["使用helmet中间件统一配置", "根据应用需求定制CSP策略", "启用HSTS预加载", "定期检查安全头配置"],
+  "common_mistakes": ["不配置CSP或配置过于宽松", "X-Frame-Options设置为SAMEORIGIN但仍被嵌入", "HSTS max-age太短", "忽略Permissions-Policy配置"],
+  "error_cases": [{"error": "CSP阻断合法资源", "solution": "分析CSP报告，调整白名单"}, {"error": "HSTS导致无法访问", "solution": "先用短max-age测试，确认无问题再延长"}, {"error": "安全头不生效", "solution": "检查是否有其他头覆盖，确认配置正确"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["http", "web-security"], "next_skills": ["csp", "waf", "security-audit"], "related_skills": ["csp", "hsts", "cors"], "scenarios": ["安全加固", "安全审计", "WAF配置"]},
+  "related_terms": ["csp", "hsts", "cors", "x-frame-options"],
+  "tags": ["安全", "HTTP头", "Web安全", "安全配置"],
+  "source": "OWASP安全头指南, MDN Web安全"
+}

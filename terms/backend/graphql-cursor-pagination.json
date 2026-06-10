@@ -1,0 +1,19 @@
+{
+  "id": "backend_graphql_cursor_pagination",
+  "term": "GraphQL Cursor Pagination",
+  "translation": "GraphQL 游标分页",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "GraphQL 中使用游标实现分页的模式，遵循 Relay Connection 规范，提供稳定的分页体验。",
+  "actual_meaning": "游标分页是 GraphQL 推荐的分页方式，避免了偏移量分页的性能问题和数据不一致性。",
+  "when_used": "大数据量列表、实时数据流、无限滚动、需要稳定分页的场景。",
+  "example": "type Query {\n  users(first: Int, after: String, last: Int, before: String): UserConnection!\n}\n\ntype UserConnection {\n  edges: [UserEdge!]!\n  pageInfo: PageInfo!\n  totalCount: Int!\n}\n\ntype UserEdge {\n  node: User!\n  cursor: String!\n}\n\ntype PageInfo {\n  hasNextPage: Boolean!\n  hasPreviousPage: Boolean!\n  startCursor: String\n  endCursor: String\n}",
+  "best_practices": ["遵循 Relay Connection 规范", "游标应该是不透明的", "提供 totalCount"],
+  "common_mistakes": ["游标暴露内部实现", "未提供 pageInfo", "分页不稳定（数据变更）"],
+  "error_cases": [{"error": "Invalid cursor", "solution": "检查游标格式是否正确，游标是否过期"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["graphql"], "next_skills": ["graphql-relay", "graphql-federation"], "related_skills": ["graphql-relay"], "scenarios": ["列表分页", "无限滚动", "大数据量查询"]},
+  "related_terms": ["graphql", "cursor", "pagination", "relay"],
+  "tags": ["graphql", "pagination", "cursor", "relay"],
+  "source": "Relay Connection Specification"
+}

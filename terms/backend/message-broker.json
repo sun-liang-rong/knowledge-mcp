@@ -1,0 +1,19 @@
+{
+  "id": "backend_message-broker",
+  "term": "Message Broker",
+  "translation": "消息代理",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "Message Broker 是中间件软件，负责在应用程序之间路由、转换和存储消息，实现生产者和消费者的解耦。",
+  "actual_meaning": "消息代理是分布式系统的核心组件，提供异步通信、削峰填谷和可靠消息传递能力。",
+  "when_used": "需要实现服务间异步通信或解耦生产者消费者时使用。",
+  "example": "# RabbitMQ 示例\n# 生产者\nconst amqp = require('amqplib');\nconst conn = await amqp.connect('amqp://localhost');\nconst ch = await conn.createChannel();\nawait ch.assertQueue('tasks', { durable: true });\nch.sendToQueue('tasks', Buffer.from(JSON.stringify({ type: 'email', to: 'user@example.com' })), { persistent: true });\n\n# 消费者\nch.consume('tasks', async (msg) => {\n  const task = JSON.parse(msg.content.toString());\n  await processTask(task);\n  ch.ack(msg);\n});\n\n# Kafka 示例\nconst producer = kafka.producer();\nawait producer.send({ topic: 'events', messages: [{ value: JSON.stringify(event) }] });",
+  "best_practices": ["消息设置持久化防止丢失", "消费者确认机制保证处理成功", "死信队列处理失败消息", "监控队列深度和消费者延迟"],
+  "common_mistakes": ["消息未持久化导致 broker 重启后丢失", "消费者未确认导致消息重复处理", "未设置死信队列导致毒消息循环"],
+  "error_cases": [{"error": "Message acknowledgment timeout", "solution": "增加消费者处理超时或优化处理逻辑"}, {"error": "Queue depth growing", "solution": "增加消费者数量或优化消费速度"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["distributed-systems"], "next_skills": ["event-bus"], "related_skills": ["pubsub", "kafka"], "scenarios": ["服务解耦", "削峰填谷", "异步处理", "事件驱动"]},
+  "related_terms": ["event-bus", "pubsub"],
+  "tags": ["messaging", "middleware", "async", "decoupling"],
+  "source": "Enterprise Integration Patterns"
+}

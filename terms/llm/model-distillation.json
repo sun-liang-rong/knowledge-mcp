@@ -1,0 +1,19 @@
+{
+  "id": "llm_model-distillation",
+  "term": "Model Distillation",
+  "translation": "模型蒸馏",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "将大模型（教师模型）的知识迁移到小模型（学生模型）的技术，在保持大部分能力的同时大幅减小模型体积。",
+  "actual_meaning": "模型蒸馏让学生模型学习教师模型的输出分布（软标签）而非硬标签。对于LLM，蒸馏方式包括：黑盒蒸馏（只使用教师的输出文本）、白盒蒸馏（对齐中间层表示和logits）。DistilBERT保留了BERT 97%的性能但只有60%的大小和2倍速度。",
+  "when_used": "1. 部署到资源受限环境\n2. 降低推理成本\n3. 移动端模型部署\n4. 实时推理场景\n5. 替代直接微调小模型",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nclass DistillationTrainer:\n    def __init__(self, teacher_model, student_model, temperature=2.0, alpha=0.5):\n        self.teacher = teacher_model\n        self.student = student_model\n        self.temperature = temperature\n        self.alpha = alpha\n        \n        # 冻结教师模型\n        self.teacher.eval()\n        for param in self.teacher.parameters():\n            param.requires_grad = False\n    \n    def distillation_loss(self, student_logits, teacher_logits, labels):\n        \"\"\"蒸馏损失 = KL散度 + 交叉熵\"\"\"\n        # 软标签损失（KL散度）\n        soft_student = F.log_softmax(student_logits / self.temperature, dim=-1)\n        soft_teacher = F.softmax(teacher_logits / self.temperature, dim=-1)\n        \n        kl_loss = F.kl_div(soft_student, soft_teacher, reduction=\"batchmean\")\n        kl_loss *= self.temperature ** 2\n        \n        # 硬标签损失（标准交叉熵）\n        ce_loss = F.cross_entropy(student_logits.view(-1, student_logits.size(-1)), labels.view(-1))\n        \n        # 加权组合\n        return self.alpha * kl_loss + (1 - self.alpha) * ce_loss\n    \n    def train_step(self, input_ids, attention_mask, labels):\n        self.student.train()\n        \n        # 教师推理\n        with torch.no_grad():\n            teacher_outputs = self.teacher(\n                input_ids=input_ids,\n                attention_mask=attention_mask\n            )\n        \n        # 学生推理\n        student_outputs = self.student(\n            input_ids=input_ids,\n            attention_mask=attention_mask\n        )\n        \n        # 计算蒸馏损失\n        loss = self.distillation_loss(\n            student_outputs.logits,\n            teacher_outputs.logits,\n            labels\n        )\n        \n        return loss\n\n# 黑盒蒸馏：使用教师生成的数据训练学生\nasync def black_box_distillation(teacher_client, student_model, dataset):\n    \"\"\"使用教师API生成训练数据\"\"\"\n    training_data = []\n    \n    for item in dataset:\n        # 教师生成回答\n        teacher_response = await teacher_client.messages.create(\n            model=\"claude-sonnet-4-20250514\",\n            messages=[{\"role\": \"user\", \"content\": item[\"question\"]}]\n        )\n        \n        training_data.append({\n            \"question\": item[\"question\"],\n            \"answer\": teacher_response.content[0].text\n        })\n    \n    # 用教师的输出训练学生模型\n    # ... 标准SFT训练流程\n```",
+  "best_practices": ["温度参数T=2-5控制软标签平滑度", "alpha参数平衡软硬标签比例", "教师和学生使用相同tokenizer", "分层蒸馏对齐中间表示"],
+  "common_mistakes": ["温度过低导致软标签信息不足", "教师模型过大导致蒸馏效率低", "不冻结教师模型浪费显存", "只用硬标签损失等于没蒸馏"],
+  "error_cases": [{"error": "学生能力差距大", "solution": "使用渐进式蒸馏或中间层对齐"}, {"error": "蒸馏效果不明显", "solution": "调整温度和alpha，增加训练数据"}, {"error": "训练不稳定", "solution": "降低学习率，使用梯度裁剪"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["llm", "fine-tuning", "loss-function"], "next_skills": ["pruned-model", "quantized-model"], "related_skills": ["knowledge-distillation", "fine-tuning", "quantization"], "scenarios": ["模型压缩", "部署优化", "成本控制"]},
+  "related_terms": ["knowledge-distillation", "pruned-model", "quantized-model", "fine-tuning"],
+  "tags": ["LLM", "模型压缩", "蒸馏", "部署优化"],
+  "source": "DistilBERT(Sanh et al. 2019), Knowledge Distillation(Hinton et al. 2015)"
+}

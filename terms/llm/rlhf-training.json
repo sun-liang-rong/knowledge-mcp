@@ -1,0 +1,19 @@
+{
+  "id": "llm_rlhf_training",
+  "term": "RLHF Training",
+  "translation": "基于人类反馈的强化学习训练",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "expert",
+  "definition": "使用人类偏好反馈训练奖励模型，再用强化学习（如PPO）优化语言模型的对齐训练方法。",
+  "actual_meaning": "在实际开发中，RLHF是ChatGPT等模型的核心训练方法。流程包括：1）SFT微调，2）训练奖励模型，3）PPO优化。训练不稳定，需要精心调整超参数。DPO是更简单的替代方案。",
+  "when_used": "对齐语言模型、训练对话模型、减少有害输出时使用。",
+  "example": "# RLHF训练流程\n# 步骤1：SFT微训\nsft_model = supervised_finetune(base_model, demonstrations)\n# 步骤2：训练奖励模型\nreward_model = train_reward_model(sft_model, human_preferences)\n# 步骤3：PPO优化\nfrom trl import PPOTrainer, PPOConfig\nconfig = PPOConfig(learning_rate=1e-5, batch_size=64)\nppo_trainer = PPOTrainer(config, sft_model, reward_model, tokenizer)\nfor batch in dataloader:\n    responses = sft_model.generate(batch['queries'])\n    rewards = reward_model(batch['queries'], responses)\n    ppo_trainer.step(batch['queries'], responses, rewards)",
+  "best_practices": ["高质量的人类偏好数据", "奖励模型需要足够大", "PPO训练需要精心调参"],
+  "common_mistakes": ["偏好数据质量差", "奖励模型过小无法准确评分", "PPO超参数不当导致训练崩溃"],
+  "error_cases": [{"error": "RLHF训练不稳定", "solution": "降低学习率，使用KL散度约束，增加批大小"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["fine-tuning-adv", "reinforcement-learning"], "next_skills": ["dpo-training", "constitutional-ai-llm"], "related_skills": ["dpo-training", "safety-alignment"], "scenarios": ["模型对齐", "对话训练"]},
+  "related_terms": ["dpo-training", "safety-alignment", "constitutional-ai-llm"],
+  "tags": ["rlhf", "alignment", "training"],
+  "source": "Ouyang et al. 2022 (InstructGPT)"
+}

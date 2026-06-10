@@ -1,0 +1,19 @@
+{
+  "id": "github_gh_cli",
+  "term": "gh CLI",
+  "translation": "GitHub CLI",
+  "layer": "工具层",
+  "category": "github",
+  "difficulty": "beginner",
+  "definition": "GitHub 官方命令行工具，提供从终端访问 GitHub 功能的能力，包括 PR 管理、Issue 操作、API 调用等。",
+  "actual_meaning": "gh CLI 是 GitHub 的终端伴侣，支持几乎所有 GitHub 操作。通过 gh auth login 认证后，可替代浏览器完成大部分 GitHub 操作。",
+  "when_used": "PR 创建和管理、Issue 操作、API 调用、Release 管理、GitHub Actions 管理。",
+  "example": "# 认证\ngh auth login\n# 创建 PR\ngh pr create --title \"feat: new feature\" --body \"description\"\n# 查看 Issue\ngh issue list\n# 调用 API\ngh api repos/{owner}/{repo}\n# 克隆仓库\ngh repo clone owner/repo",
+  "best_practices": ["使用 gh 简化日常 GitHub 操作", "利用 gh 的交互式提示", "在 CI 中使用 gh auth login --with-token", "使用 gh 扩展扩展功能"],
+  "common_mistakes": ["未登录就使用 gh 命令", "gh 和 git 命令混淆", "CI 中 Token 配置错误"],
+  "error_cases": [{"error": "not logged in", "solution": "gh auth login 或 gh auth login --with-token"}, {"error": "HTTP 401", "solution": "gh auth refresh 刷新 Token"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["github-api", "github-apps"], "related_skills": ["github-api", "github-graphql"], "scenarios": ["日常 GitHub 操作", "CI/CD 自动化", "PR 管理"]},
+  "related_terms": ["github-api", "github-graphql"],
+  "tags": ["github", "cli", "tool", "terminal"],
+  "source": "https://cli.github.com/"
+}

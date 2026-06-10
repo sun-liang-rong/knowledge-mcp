@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_citation",
+  "term": "Prompt Citation",
+  "translation": "提示引用",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "在提示中要求模型为每个声明提供引用来源，增强输出的可验证性",
+  "actual_meaning": "在实际开发中，设计提示模板要求模型使用[citation:N]格式标注信息来源，使输出可追溯和验证",
+  "when_used": "当输出需要可验证性，如学术、法律或合规场景",
+  "example": "```python\ndef citation_prompt(question, sources):\n    sources_text = \"\\n\".join([f\"[{i+1}] {s}\" for i, s in enumerate(sources)])\n    return f\"\"\"基于以下来源回答问题，并为每个声明标注引用[citation:N]。\n\n来源:\n{sources_text}\n\n问题: {question}\n\n要求:\n1. 为每个事实声明标注来源编号\n2. 只使用提供的来源\n3. 使用[citation:N]格式引用\n\n回答:\"\"\"\n```",
+  "best_practices": ["明确引用格式要求", "要求每个声明都有引用", "验证引用的准确性", "处理无法引用的推断"],
+  "common_mistakes": ["引用格式不一致", "引用与内容不匹配", "过度引用影响可读性"],
+  "error_cases": [{"error": "引用编号与实际来源不对应", "solution": "在后处理中验证每个引用指向正确的来源"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-grounding-pe"], "next_skills": ["prompt-attribution-pe"], "related_skills": ["citation-retrieval", "citation-generation"], "scenarios": ["学术写作", "合规系统", "可信AI"]},
+  "related_terms": ["citation", "prompt-citation", "prompt-grounding-pe"],
+  "tags": ["citation", "traceability", "verification", "trust"],
+  "source": "Citation-aware Generation"
+}

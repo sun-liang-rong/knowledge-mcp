@@ -1,0 +1,19 @@
+{
+  "id": "linux_bashrc",
+  "term": ".bashrc",
+  "translation": "Bash 运行配置文件",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "Bash Shell 的交互式非登录 Shell 配置文件，每次打开新终端时自动执行。",
+  "actual_meaning": ".bashrc 是个性化 Linux 环境的核心文件。存放别名定义、环境变量、自定义函数和 Shell 选项。修改后需要 source ~/.bashrc 或重新打开终端才能生效。",
+  "when_used": "设置命令别名、配置环境变量、自定义 Shell 提示符、加载自定义函数。",
+  "example": "# ~/.bashrc 常见配置\n\n# 别名\nalias ll='ls -la'\nalias gs='git status'\nalias gp='git push'\nalias dc='docker-compose'\n\n# 环境变量\nexport EDITOR=vim\nexport PATH=$HOME/bin:$PATH\n\n# 自定义函数\nmkcd() { mkdir -p \"$1\" && cd \"$1\"; }\n\n# Shell 选项\nset -o vi              # 使用 vi 模式\nshopt -s histappend    # 历史记录追加\n\n# Git 分支显示\nparse_git_branch() {\n  git branch 2>/dev/null | sed -n 's/* //p'\n}\nPS1='\\u@\\h:\\w$(parse_git_branch)\\$ '",
+  "best_practices": ["使用别名简化常用命令", "环境变量使用 export 导出", "将自定义函数写在 .bashrc 中", "修改后 source ~/.bashrc 立即生效"],
+  "common_mistakes": ["在 .bashrc 中放置大量初始化脚本导致启动慢", "将只适用于登录 Shell 的配置放在 .bashrc 中", "修改后忘记 source 导致配置不生效", "未备份 .bashrc 导致误操作后无法恢复"],
+  "error_cases": [{"error": ".bashrc 修改后不生效", "solution": "执行 source ~/.bashrc 或重新打开终端"}, {"error": "新终端打开时报错", "solution": "检查 .bashrc 中的语法错误：bash -n ~/.bashrc"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["linux-basics"], "next_skills": ["profile", "environment-variables-linux"], "related_skills": ["profile", "environment-variables-linux", "shell-scripting"], "scenarios": ["开发环境个性化配置", "常用命令别名设置", "Shell 提示符定制"]},
+  "related_terms": ["profile", "environment-variables-linux", "shell-expansion"],
+  "tags": ["linux", "shell", "configuration", "bash"],
+  "source": "Bash 参考手册"
+}

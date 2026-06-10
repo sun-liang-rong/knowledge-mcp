@@ -1,0 +1,19 @@
+{
+  "id": "vue_jsx-in-vue",
+  "term": "JSX in Vue",
+  "translation": "Vue中的JSX",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "advanced",
+  "definition": "在Vue中使用JSX/TSX语法编写组件模板，提供类似React的编程式模板体验，需要@vitejs/plugin-vue-jsx插件支持。",
+  "actual_meaning": "在实际开发中用于需要复杂逻辑渲染的场景，如组件库底层、动态表单生成器、图表组件等。JSX可以更自然地表达条件和循环逻辑。",
+  "when_used": "编写组件库底层、需要复杂的条件渲染逻辑、从React迁移的团队习惯JSX时使用。",
+  "example": "import { defineComponent } from 'vue'\nexport default defineComponent({\n  props: ['items'],\n  setup(props) {\n    return () => (\n      <ul>\n        {props.items.map(item => <li key={item.id}>{item.name}</li>)}\n      </ul>\n    )\n  }\n})",
+  "best_practices": ["在setup中返回渲染函数使用JSX", "使用TypeScript获得类型提示", "配合Fragment返回多节点"],
+  "common_mistakes": ["混淆Vue JSX和React JSX的事件绑定语法", "忘记在setup中return渲染函数", "在JSX中错误使用v-model"],
+  "error_cases": [{"error": "JSX中v-model不生效", "solution": "使用vModel={[value, (v) => value = v]}语法或onUpdate:modelValue事件"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["vue_render-function", "vue_composition-api"], "next_skills": ["vue_library-dev", "vue_component-patterns"], "related_skills": ["vue_render-function", "vue_functional-component"], "scenarios": ["组件库开发", "动态表单", "复杂渲染逻辑"]},
+  "related_terms": ["render-function", "h()", "TSX", "@vitejs/plugin-vue-jsx"],
+  "tags": ["JSX", "TSX", "渲染", "高级"],
+  "source": "Vue.js官方文档"
+}

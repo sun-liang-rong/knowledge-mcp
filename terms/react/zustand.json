@@ -1,0 +1,27 @@
+{
+  "id": "react_zustand",
+  "term": "Zustand",
+  "translation": "Zustand 状态管理",
+  "layer": "框架层",
+  "category": "react",
+  "sub_category": "状态管理",
+  "difficulty": "intermediate",
+  "definition": "Zustand是一个轻量级的React状态管理库，基于Flux架构但大幅简化了API，通过create函数和Hook直接访问状态，无需Provider和样板代码。",
+  "actual_meaning": "Zustand通过create函数创建store，返回一个Hook供组件订阅状态。它支持中间件（如persist、devtools）、选择器优化渲染、异步操作、不可变更新（配合Immer）。相比Redux，Zustand没有action、reducer的概念，代码量极少；相比Context，Zustand性能更好，避免了不必要的重渲染。v5版本移除了部分旧API，默认使用TypeScript。",
+  "when_used": "1. 中小型应用需要简洁的全局状态管理，不想引入Redux的复杂概念\n2. 需要在多个组件间共享状态，但Context的性能不够理想\n3. 需要持久化状态（如localStorage）、开发工具调试等开箱即用的功能",
+  "example": "```jsx\nimport { create } from 'zustand';\nimport { persist } from 'zustand/middleware';\n\n// 创建Store\nconst useCounterStore = create(\n  persist(\n    (set, get) => ({\n      count: 0,\n      increment: () => set((state) => ({ count: state.count + 1 })),\n      decrement: () => set((state) => ({ count: state.count - 1 })),\n      reset: () => set({ count: 0 }),\n      getCount: () => get().count,\n    }),\n    { name: 'counter-storage' }\n  )\n);\n\n// 组件中使用\nfunction Counter() {\n  const count = useCounterStore((state) => state.count);\n  const increment = useCounterStore((state) => state.increment);\n  const decrement = useCounterStore((state) => state.decrement);\n\n  return (\n    <div>\n      <button onClick={decrement}>-</button>\n      <span>{count}</span>\n      <button onClick={increment}>+</button>\n    </div>\n  );\n}\n\n// 异步操作\nconst useUserStore = create((set) => ({\n  user: null,\n  loading: false,\n  fetchUser: async (id) => {\n    set({ loading: true });\n    const res = await fetch(`/api/users/${id}`);\n    const user = await res.json();\n    set({ user, loading: false });\n  },\n}));\n```",
+  "common_misunderstanding": "1. 认为Zustand不适合大型项目，实际上Zustand支持中间件、slice模式和模块化store，可以胜任大型应用\n2. 在每个组件中订阅整个store而未使用选择器，导致不必要的重渲染",
+  "error_cases": [
+    {
+      "error": "State updates not triggering re-render",
+      "description": "使用useShallow选择器时引用类型数据未正确比较",
+      "solution": "使用zustand/shallow中的useShallow或自定义比较函数，确保选择器返回稳定引用"
+    }
+  ],
+  "related_terms": ["react_jotai", "react_recoil", "react_redux"],
+  "tags": ["react", "状态管理", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

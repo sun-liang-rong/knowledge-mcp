@@ -1,0 +1,19 @@
+{
+  "id": "opencode_code-completion",
+  "term": "Code Completion",
+  "translation": "代码补全",
+  "layer": "概念层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "编辑器在开发者输入代码时自动提供补全建议的功能，从传统的关键字补全到 AI 驱动的智能补全。",
+  "actual_meaning": "现代代码补全已经从简单的关键字匹配演进到基于 AI 的上下文感知补全，能够理解代码意图并生成完整的代码块。",
+  "when_used": "编写代码时自动触发，是所有现代编辑器的基础功能。",
+  "example": "```typescript\n// 传统补全 (基于 AST 和类型)\nconst user = getUser();\nuser.  // 显示 User 类型的所有属性和方法\n\n// AI 补全 (基于 LLM)\n// 输入注释: // 计算两个日期之间的工作日数量\n// AI 生成完整函数:\nfunction getWorkingDays(startDate: Date, endDate: Date): number {\n  let count = 0;\n  const current = new Date(startDate);\n  while (current <= endDate) {\n    const dayOfWeek = current.getDay();\n    if (dayOfWeek !== 0 && dayOfWeek !== 6) {\n      count++;\n    }\n    current.setDate(current.getDate() + 1);\n  }\n  return count;\n}\n```",
+  "best_practices": ["使用类型注释提高补全准确性", "编写描述性注释引导 AI", "审查补全建议再使用"],
+  "common_mistakes": ["不检查补全代码的正确性", "过度依赖补全忽略学习"],
+  "error_cases": [{"error": "No completions showing", "solution": "检查语言服务器和扩展状态"}, {"error": "Slow completions", "solution": "调整补全延迟设置或检查性能"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["code-navigation", "code-actions"], "related_skills": ["language-server", "inline-chat"], "scenarios": ["日常编码", "快速开发"]},
+  "related_terms": ["language-server", "github-copilot-oc"],
+  "tags": ["completion", "autocomplete", "productivity"],
+  "source": "https://code.visualstudio.com/docs/editor/intellisense"
+}

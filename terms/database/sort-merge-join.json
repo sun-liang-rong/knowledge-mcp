@@ -1,0 +1,19 @@
+{
+  "id": "database_sort-merge-join",
+  "term": "Sort-Merge Join",
+  "translation": "排序归并连接",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "先对两个输入排序，然后执行归并连接的算法，是Merge Join的完整形态",
+  "actual_meaning": "当输入未排序时，优化器可能选择先排序再归并，总代价为排序代价加归并代价",
+  "when_used": "无序大表连接、等值和非等值连接",
+  "example": "-- Sort-Merge Join执行步骤\n-- Step 1: Sort orders by customer_id\n-- Step 2: Sort customers by id\n-- Step 3: Merge join the two sorted results\nEXPLAIN SELECT * FROM orders o\nJOIN customers c ON o.customer_id = c.id;",
+  "best_practices": ["有索引时可跳过排序步骤", "适合排序操作可以复用的场景"],
+  "common_mistakes": ["忽略排序阶段的资源消耗"],
+  "error_cases": [{"error": "排序阶段内存不足导致磁盘溢写", "solution": "增大sort_mem或优化查询减少排序数据量"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["归并连接", "排序"], "next_skills": ["adaptive-query"], "related_skills": ["merge-join", "hash-join"], "scenarios": ["大表连接", "OLAP"]},
+  "related_terms": ["merge-join", "hash-join", "nested-loop-join"],
+  "tags": ["连接", "算法", "排序"],
+  "source": "数据库内部原理"
+}

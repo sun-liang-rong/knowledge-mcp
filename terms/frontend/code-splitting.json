@@ -1,0 +1,21 @@
+{
+  "id": "frontend_code_splitting",
+  "term": "Code Splitting",
+  "translation": "代码分割",
+  "layer": "概念层",
+  "category": "frontend",
+  "sub_category": "性能优化",
+  "difficulty": "intermediate",
+  "definition": "将JavaScript代码拆分为多个按需加载的bundle的技术，减少首屏加载时间。",
+  "actual_meaning": "Code Splitting是前端性能优化的核心技术。通过动态import()和路由级分割，用户只加载当前页面需要的代码。Webpack和Vite等构建工具自动支持代码分割。React.lazy和Suspense是React的代码分割方案。",
+  "when_used": "1. 大型SPA应用优化\n2. 路由级按需加载\n3. 组件懒加载\n4. 第三方库分割",
+  "example": "```javascript\n// React懒加载\nconst HeavyComponent = React.lazy(() => import('./HeavyComponent'));\n\nfunction App() {\n  return (\n    <Suspense fallback={<Loading />}>\n      <HeavyComponent />\n    </Suspense>\n  );\n}\n\n// Webpack魔法注释\nimport(/* webpackChunkName: \"chart\" */ './Chart');\n```",
+  "common_misunderstanding": "1. 过度分割会增加HTTP请求\n2. 需要合理的分割点\n3. 预加载关键chunk提升体验",
+  "error_cases": [{"error": "加载闪烁", "description": "懒加载组件加载时页面闪烁", "solution": "使用Suspense和loading状态"}],
+  "related_terms": ["tree_shaking", "lazy_loading", "webpack", "vite"],
+  "tags": ["frontend", "性能优化", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

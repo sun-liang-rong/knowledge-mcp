@@ -1,0 +1,52 @@
+{
+  "id": "python_decorator",
+  "term": "Decorator",
+  "translation": "装饰器",
+  "category": "python",
+  "sub_category": "函数式编程",
+  "difficulty": "intermediate",
+  "definition": "一种设计模式，允许向现有函数或类添加新功能而不修改其源代码。",
+  "实际含义": "装饰器是Python的强大特性，本质上是一个高阶函数，接受函数作为参数并返回一个新函数。装饰器在Web框架（如Flask、FastAPI）、日志记录、权限验证、缓存、性能测试等场景中广泛使用。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["python_basics", "functions"],
+    "next_skills": ["metaclasses", "advanced_oop"],
+    "related_skills": ["closures", "higher_order_functions", "context_managers"],
+    "scenarios": ["Web开发", "日志记录", "权限验证", "缓存"]
+  },
+  "when_used": [
+    "添加日志记录功能时",
+    "实现权限验证时",
+    "添加缓存机制时",
+    "测量函数执行时间时",
+    "注册函数到框架时"
+  ],
+  "example": "```python\n# 1. 基础装饰器\nimport time\nimport functools\nfrom typing import Callable, Any\n\ndef timer(func: Callable) -> Callable:\n    \"\"\"测量函数执行时间的装饰器\"\"\"\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        start_time = time.perf_counter()\n        result = func(*args, **kwargs)\n        end_time = time.perf_counter()\n        print(f\"{func.__name__} 执行时间: {end_time - start_time:.4f}秒\")\n        return result\n    return wrapper\n\n@timer\ndef expensive_function(n: int) -> int:\n    \"\"\"一个耗时的函数\"\"\"\n    total = sum(i ** 2 for i in range(n))\n    return total\n\n# 2. 带参数的装饰器\ndef retry(max_attempts: int = 3, delay: float = 1.0):\n    \"\"\"重试装饰器\"\"\"\n    def decorator(func: Callable) -> Callable:\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            for attempt in range(max_attempts):\n                try:\n                    return func(*args, **kwargs)\n                except Exception as e:\n                    if attempt == max_attempts - 1:\n                        raise\n                    print(f\"第{attempt + 1}次尝试失败: {e}\")\n                    time.sleep(delay)\n        return wrapper\n    return decorator\n\n@retry(max_attempts=3, delay=0.5)\ndef fetch_data(url: str) -> dict:\n    \"\"\"可能失败的网络请求\"\"\"\n    import requests\n    response = requests.get(url, timeout=5)\n    response.raise_for_status()\n    return response.json()\n\n# 3. 类装饰器\ndef singleton(cls):\n    \"\"\"单例模式装饰器\"\"\"\n    instances = {}\n    \n    @functools.wraps(cls)\n    def get_instance(*args, **kwargs):\n        if cls not in instances:\n            instances[cls] = cls(*args, **kwargs)\n        return instances[cls]\n    return get_instance\n\n@singleton\nclass DatabaseConnection:\n    \"\"\"数据库连接单例\"\"\"\n    def __init__(self, connection_string: str):\n        self.connection_string = connection_string\n        self.connected = True\n        print(f\"连接到数据库: {connection_string}\")\n\n# 4. 缓存装饰器\ndef cache(maxsize: int = 128):\n    \"\"\"简单的缓存装饰器\"\"\"\n    def decorator(func: Callable) -> Callable:\n        cache_dict = {}\n        \n        @functools.wraps(func)\n        def wrapper(*args):\n            if args in cache_dict:\n                return cache_dict[args]\n            \n            result = func(*args)\n            \n            if len(cache_dict) >= maxsize:\n                # 简单的LRU：删除第一个元素\n                first_key = next(iter(cache_dict))\n                del cache_dict[first_key]\n            \n            cache_dict[args] = result\n            return result\n        return wrapper\n    return decorator\n\n@cache(maxsize=100)\ndef fibonacci(n: int) -> int:\n    \"\"\"斐波那契数列（带缓存）\"\"\"\n    if n < 2:\n        return n\n    return fibonacci(n - 1) + fibonacci(n - 2)\n\n# 5. 认证装饰器\nfrom functools import wraps\nfrom flask import request, jsonify, g\n\ndef login_required(f):\n    \"\"\"登录验证装饰器\"\"\"\n    @wraps(f)\n    def decorated_function(*args, **kwargs):\n        token = request.headers.get('Authorization')\n        \n        if not token:\n            return jsonify({'error': 'No token provided'}), 401\n        \n        try:\n            user = verify_token(token)\n            g.current_user = user\n        except Exception as e:\n            return jsonify({'error': 'Invalid token'}), 401\n        \n        return f(*args, **kwargs)\n    return decorated_function\n\n# 使用\n@app.route('/api/profile')\n@login_required\ndef get_profile():\n    return jsonify({'user': g.current_user})\n\n# 6. 权限装饰器\ndef require_role(role: str):\n    \"\"\"角色验证装饰器\"\"\"\n    def decorator(f):\n        @wraps(f)\n        def decorated_function(*args, **kwargs):\n            if not hasattr(g, 'current_user'):\n                return jsonify({'error': 'Authentication required'}), 401\n            \n            if g.current_user.role != role:\n                return jsonify({'error': 'Insufficient permissions'}), 403\n            \n            return f(*args, **kwargs)\n        return decorated_function\n    return decorator\n\n# 使用\n@app.route('/api/admin/users')\n@login_required\n@require_role('admin')\ndef get_users():\n    return jsonify({'users': get_all_users()})\n\n# 7. FastAPI中的装饰器\nfrom fastapi import FastAPI, Depends, HTTPException\nfrom fastapi.security import HTTPBearer\n\napp = FastAPI()\nsecurity = HTTPBearer()\n\n@app.get(\"/users/{user_id}\")\nasync def get_user(user_id: int):\n    \"\"\"获取用户\"\"\"\n    user = await get_user_from_db(user_id)\n    if not user:\n        raise HTTPException(status_code=404, detail=\"User not found\")\n    return user\n\n# 8. 类方法装饰器\nclass MyClass:\n    @staticmethod\n    def static_method():\n        return \"I'm a static method\"\n    \n    @classmethod\n    def class_method(cls):\n        return f\"I'm a class method of {cls.__name__}\"\n    \n    @property\n    def name(self):\n        return self._name\n    \n    @name.setter\n    def name(self, value):\n        if not isinstance(value, str):\n            raise ValueError(\"Name must be a string\")\n        self._name = value\n```",
+  "common_misunderstanding": [
+    "装饰器很复杂：装饰器只是高阶函数的应用",
+    "装饰器会修改原函数：使用functools.wraps可以保留原函数信息",
+    "装饰器总是有性能开销：开销通常可以忽略不计"
+  ],
+  "error_cases": [
+    {
+      "error": "元信息丢失",
+      "description": "被装饰函数的__name__、__doc__等属性丢失",
+      "solution": "使用@functools.wraps(func)保留原函数信息"
+    },
+    {
+      "error": "装饰器顺序错误",
+      "description": "多个装饰器应用顺序不符合预期",
+      "solution": "理解装饰器执行顺序：从下往上应用"
+    },
+    {
+      "error": "参数传递错误",
+      "description": "装饰器函数签名与原函数不匹配",
+      "solution": "使用*args和**kwargs接受任意参数"
+    }
+  ],
+  "related_terms": ["closure", "higher_order_function", "functools", "flask", "fastapi"],
+  "tags": ["Python", "装饰器", "设计模式", "函数式编程"],
+  "source": "Python官方文档, Real Python教程, Flask文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

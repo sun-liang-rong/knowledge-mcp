@@ -1,0 +1,19 @@
+{
+  "id": "rag_multi_index_retrieval",
+  "term": "Multi-Index Retrieval",
+  "translation": "多索引检索",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "使用多个不同的索引结构来存储和检索不同类型或粒度的文档数据",
+  "actual_meaning": "在实际开发中，为同一文档集合建立多个索引（如段落级、文档级、实体级），根据查询类型选择合适的索引进行检索",
+  "when_used": "当文档数据多样，不同查询需要不同粒度或类型的检索时",
+  "example": "```python\nclass MultiIndexRetriever:\n    def __init__(self):\n        self.indices = {\n            'paragraph': ParagraphIndex(),\n            'document': DocumentIndex(),\n            'entity': EntityIndex(),\n            'summary': SummaryIndex()\n        }\n    \n    def retrieve(self, query, index_type=None):\n        if index_type is None:\n            index_type = self.route_query(query)\n        return self.indices[index_type].search(query)\n    \n    def route_query(self, query):\n        analysis = analyze_query(query)\n        if analysis.is_factual:\n            return 'entity'\n        elif analysis.is_summary:\n            return 'summary'\n        elif analysis.is_specific:\n            return 'paragraph'\n        return 'document'\n```",
+  "best_practices": ["根据查询类型智能路由到合适索引", "维护索引间的一致性", "支持跨索引联合检索", "监控各索引的使用频率和效果"],
+  "common_mistakes": ["索引间数据不一致", "查询路由不准确", "索引维护成本被低估"],
+  "error_cases": [{"error": "查询被路由到不合适的索引", "solution": "实现多索引并行检索和结果融合"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["hybrid-search-rag"], "next_skills": ["contextual-retrieval"], "related_skills": ["query-routing-rag", "chunk-hierarchical"], "scenarios": ["企业知识库", "多类型文档系统", "混合数据源"]},
+  "related_terms": ["query-routing-rag", "chunk-hierarchical"],
+  "tags": ["retrieval", "multi-index", "routing", "architecture"],
+  "source": "Multi-Index IR Architecture"
+}

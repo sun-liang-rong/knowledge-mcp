@@ -1,0 +1,25 @@
+{
+  "id": "typescript_generic_constraints",
+  "term": "Generic Constraints",
+  "translation": "泛型约束",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "使用extends关键字限制泛型参数的类型范围",
+  "actual_meaning": "泛型约束让泛型参数不再是任意类型，而是必须满足特定接口或类型。这样在泛型函数体内就可以安全地访问约束中定义的属性和方法",
+  "when_used": "1. 需要访问泛型参数的属性\n2. 限制函数接受的类型范围\n3. 确保类型安全的同时保持灵活性",
+  "example": "```typescript\n// 基础约束\ninterface HasLength {\n  length: number;\n}\n\nfunction logLength<T extends HasLength>(arg: T): T {\n  console.log(arg.length);\n  return arg;\n}\n\nlogLength('hello');      // OK\nlogLength([1, 2, 3]);    // OK\n// logLength(123);        // Error: number没有length\n\n// keyof约束\nfunction getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\n\nconst person = { name: 'Alice', age: 30 };\ngetProperty(person, 'name'); // OK\n// getProperty(person, 'email'); // Error\n\n// 多重约束\ninterface Printable { print(): void; }\ninterface Loggable { log(): void; }\n\nfunction process<T extends Printable & Loggable>(item: T) {\n  item.print();\n  item.log();\n}\n```",
+  "best_practices": ["约束应尽可能宽松", "使用keyof约束对象属性访问", "组合多个约束使用交叉类型"],
+  "common_mistakes": ["约束过严导致泛型失去灵活性", "忘记约束导致无法访问属性", "混淆extends和implements"],
+  "error_cases": [{"error": "Property 'x' does not exist on type 'T'", "solution": "添加泛型约束 T extends { x: Type }"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["typescript-generics", "typescript-interface"],
+    "next_skills": ["conditional-types", "mapped-types"],
+    "related_skills": ["generics", "keyof"],
+    "scenarios": ["类型安全的工具函数", "泛型组件"]
+  },
+  "related_terms": ["generics", "keyof", "type-guard"],
+  "tags": ["TypeScript", "泛型", "类型约束"],
+  "source": "TypeScript Handbook"
+}

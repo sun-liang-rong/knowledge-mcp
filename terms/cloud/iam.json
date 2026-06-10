@@ -1,0 +1,32 @@
+{
+  "id": "cloud_iam",
+  "term": "IAM",
+  "translation": "身份访问管理",
+  "layer": "概念层",
+  "category": "cloud",
+  "sub_category": "云计算",
+  "difficulty": "intermediate",
+  "definition": "Identity and Access Management，是AWS提供的身份和访问管理服务，用于控制谁（身份）可以访问哪些AWS资源（权限）以及在什么条件下访问。",
+  "actual_meaning": "IAM是AWS安全体系的基石，通过用户、用户组、角色和策略来实现细粒度的权限控制。策略（Policy）以JSON格式定义允许或拒绝的操作和资源。在实际开发中，IAM贯穿所有AWS服务——任何API调用都需要通过IAM进行身份验证和授权。最小权限原则是使用IAM的核心准则，即只授予完成任务所需的最低权限。",
+  "when_used": "1. 管理团队成员对AWS资源的访问权限时\n2. 为EC2实例、Lambda函数等服务配置运行角色时\n3. 需要实现跨账户资源访问时\n4. 需要为第三方应用提供临时安全凭证时",
+  "example": "```\n// IAM策略示例：允许只读访问S3特定存储桶\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"s3:GetObject\",\n        \"s3:ListBucket\"\n      ],\n      \"Resource\": [\n        \"arn:aws:s3:::my-bucket\",\n        \"arn:aws:s3:::my-bucket/*\"\n      ]\n    }\n  ]\n}\n\n# 创建IAM用户\naws iam create-user --user-name developer\naws iam attach-user-policy \\\n  --user-name developer \\\n  --policy-arn arn:aws:iam::aws:policy/ReadOnlyAccess\n```",
+  "common_misunderstanding": "1. 认为给AdministratorAccess策略最方便：这违反最小权限原则，一旦凭证泄露将造成灾难性后果\n2. 认为IAM角色和IAM用户是同一概念：用户代表具体的人或应用，角色是可被临时扮演的身份，通过STS获取临时凭证",
+  "error_cases": [
+    {
+      "error": "AccessDenied",
+      "description": "当前身份没有执行该操作的权限",
+      "solution": "检查附加的IAM策略是否包含所需操作权限，使用IAM Policy Simulator调试"
+    },
+    {
+      "error": "InvalidClientTokenId",
+      "description": "提供的Access Key无效或已过期",
+      "solution": "检查AWS凭证配置，确认Access Key和Secret Key正确且未被禁用"
+    }
+  ],
+  "related_terms": ["cloud_ec2", "cloud_s3", "cloud_cloudformation", "cloud_vpc"],
+  "tags": ["cloud", "云计算", "intermediate", "安全", "权限管理"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

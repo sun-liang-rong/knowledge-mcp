@@ -1,0 +1,19 @@
+{
+  "id": "system-design_ambassador-pattern",
+  "term": "Ambassador Pattern",
+  "translation": "大使模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "一种Sidecar模式的特化形式，专门用于代理应用的网络通信，处理重试、超时、断路、监控等网络相关横切逻辑。",
+  "actual_meaning": "大使容器作为应用的网络代理，负责出站和入站流量的管理。典型实现：Envoy、Linkerd-proxy。与Sidecar的区别在于大使专注于网络代理职责。",
+  "when_used": "需要为遗留应用添加弹性通信能力；需要统一的服务间通信策略；需要透明的流量监控和管理。",
+  "example": "# Ambassador容器作为网络代理\napiVersion: v1\nkind: Pod\nspec:\n  containers:\n    - name: app\n      image: legacy-app:latest\n      # 应用通过localhost访问大使代理\n      env:\n        - name: HTTP_PROXY\n          value: http://localhost:8001\n    - name: ambassador\n      image: envoyproxy/envoy:latest\n      ports:\n        - containerPort: 8001\n      # 代理配置包含重试、超时、断路器",
+  "best_practices": ["大使代理配置合理的重试和超时策略", "应用通过环境变量或配置文件指定代理地址", "监控大使代理的延迟和错误率", "大使代理应支持热更新配置"],
+  "common_mistakes": ["不处理代理不可用时的降级策略", "代理的重试风暴导致后端过载", "代理配置与应用需求不匹配", "忽略代理自身的高可用"],
+  "error_cases": [{"error": "大使代理重试导致请求放大，后端服务过载", "solution": "配置重试预算（retry budget），限制重试比例，实现指数退避策略"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_sidecar-pattern", "system-design_circuit-breaker"], "next_skills": ["system-design_service-mesh-sd", "system-design_observability"], "related_skills": ["system-design_sidecar-pattern", "system-design_circuit-breaker"], "scenarios": ["遗留应用网络增强", "服务间通信治理", "网络弹性保障"]},
+  "related_terms": ["sidecar-pattern", "circuit-breaker", "service-mesh-sd"],
+  "tags": ["ambassador", "proxy", "networking", "resilience"],
+  "source": "云原生设计模式"
+}

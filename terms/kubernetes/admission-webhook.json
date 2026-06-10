@@ -1,0 +1,37 @@
+{
+  "id": "kubernetes_admission_webhook",
+  "term": "Admission Webhook",
+  "translation": "准入钩子",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "sub_category": "扩展",
+  "difficulty": "expert",
+  "definition": "Admission Webhook是Kubernetes API Server的准入控制插件，在资源对象持久化之前拦截API请求，执行验证（Validating）或变更（Mutating）操作。",
+  "actual_meaning": "Admission Webhook在API Server处理请求的准入阶段触发，有两种类型：Mutating Admission Webhook可以在对象创建前修改它（如注入sidecar容器、添加默认标签）；Validating Admission Webhook可以拒绝不符合策略的请求（如禁止使用latest标签、强制资源限制）。Webhook以HTTPS服务部署在集群中，API Server通过调用Webhook的endpoint来执行检查。著名的Webhook实现包括：OPA/Gatekeeper、Kyverno、Istio sidecar注入。",
+  "when_used": "1. 强制执行安全策略（如禁止特权容器、强制设置资源限制）\n2. 自动注入sidecar容器（如日志收集、服务代理）\n3. 自动添加标签、注解等元数据\n4. 验证自定义资源的配置是否符合业务规则",
+  "example": "```yaml\n# MutatingWebhookConfiguration - 自动注入资源限制\napiVersion: admissionregistration.k8s.io/v1\nkind: MutatingWebhookConfiguration\nmetadata:\n  name: resource-mutator\nwebhooks:\n  - name: resource-mutator.example.com\n    clientConfig:\n      service:\n        name: resource-mutator\n        namespace: kube-system\n        path: /mutate\n      caBundle: <CA_BUNDLE>\n    rules:\n      - operations: [\"CREATE\", \"UPDATE\"]\n        apiGroups: [\"\"]\n        apiVersions: [\"v1\"]\n        resources: [\"pods\"]\n    sideEffects: None\n    admissionReviewVersions: [\"v1\"]\n---\n# ValidatingWebhookConfiguration - 禁止使用latest标签\napiVersion: admissionregistration.k8s.io/v1\nkind: ValidatingWebhookConfiguration\nmetadata:\n  name: image-policy\nwebhooks:\n  - name: image-policy.example.com\n    clientConfig:\n      service:\n        name: image-policy-validator\n        namespace: kube-system\n        path: /validate\n      caBundle: <CA_BUNDLE>\n    rules:\n      - operations: [\"CREATE\", \"UPDATE\"]\n        apiGroups: [\"\"]\n        apiVersions: [\"v1\"]\n        resources: [\"pods\"]\n    sideEffects: None\n    admissionReviewVersions: [\"v1\"]\n    failurePolicy: Fail\n```\n\n```yaml\n# 使用Kyverno简化策略定义\napiVersion: kyverno.io/v1\nkind: ClusterPolicy\nmetadata:\n  name: require-labels\nspec:\n  validationFailureAction: Enforce\n  rules:\n    - name: check-labels\n      match:\n        any:\n          - resources:\n              kinds:\n                - Pod\n      validate:\n        message: \"必须包含app标签\"\n        pattern:\n          metadata:\n            labels:\n              app: \"?*\"\n```\n\n```bash\n# 查看Webhook配置\nkubectl get mutatingwebhookconfigurations\nkubectl get validatingwebhookconfigurations\n\n# 查看Webhook日志排查问题\nkubectl logs -l app=resource-mutator -n kube-system\n```",
+  "common_misunderstanding": "1. Webhook服务不可用时设置failurePolicy: Fail会导致所有相关API请求失败，生产环境应谨慎\n2. 不设置超时（timeoutSeconds），Webhook响应慢时导致API请求超时\n3. Webhook调用链顺序不当，Mutating Webhook先于Validating Webhook执行",
+  "error_cases": [
+    {
+      "error": "Internal error: failed calling webhook",
+      "description": "API Server无法连接到Webhook服务",
+      "solution": "检查Webhook Pod是否正常运行，确认Service和端点配置正确，验证caBundle证书"
+    },
+    {
+      "error": "Webhook导致API Server响应缓慢",
+      "description": "Webhook处理请求耗时过长",
+      "solution": "设置合理的timeoutSeconds，优化Webhook处理逻辑，考虑failurePolicy设为Ignore"
+    },
+    {
+      "error": "创建资源被意外拒绝",
+      "description": "Validating Webhook的规则过于严格",
+      "solution": "检查Webhook的rules配置，使用dry-run测试策略影响，调整match条件"
+    }
+  ],
+  "related_terms": ["kubernetes_operator", "kubernetes_custom_resource", "kubernetes_rbac"],
+  "tags": ["kubernetes", "扩展", "准入控制", "expert"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

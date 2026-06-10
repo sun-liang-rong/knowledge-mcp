@@ -1,0 +1,28 @@
+{
+  "id": "python_functools_partial",
+  "term": "functools.partial()",
+  "translation": "偏函数",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "partial()创建一个新函数，预填充原函数的部分参数，调用时只需传入剩余参数。",
+  "actual_meaning": "函数式编程中固定部分参数创建专用函数的工具，常用于回调、适配器和减少重复代码。",
+  "when_used": "创建回调函数、适配函数签名、简化重复参数传递。",
+  "example": "from functools import partial\ndef power(base, exponent):\n    return base ** exponent\n\nsquare = partial(power, exponent=2)\ncube = partial(power, exponent=3)\nprint(square(5))  # 25",
+  "best_practices": [
+    "用于简化回调函数的创建",
+    "与map、filter等高阶函数配合使用",
+    "使用关键字参数避免位置参数混淆"
+  ],
+  "common_mistakes": [
+    "位置参数顺序与预期不符",
+    "partial对象缺少原函数的属性（如__name__）"
+  ],
+  "error_cases": [
+    {"error": "TypeError: got multiple values for argument", "solution": "检查partial预填充参数与调用时传入参数是否有冲突"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["functools", "decorator"], "next_skills": ["functional-programming", "operator-module"], "related_skills": ["currying", "lambda"], "scenarios": ["回调函数", "函数适配"]},
+  "related_terms": ["functools", "operator-module", "decorator"],
+  "tags": ["函数式编程", "偏函数", "高阶函数"],
+  "source": "Python标准库functools模块"
+}

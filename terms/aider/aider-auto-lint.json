@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-auto-lint",
+  "term": "Aider Auto Lint",
+  "translation": "Aider自动代码检查",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider在每次代码修改后自动运行lint检查并尝试修复的功能，通过--auto-lint参数启用。",
+  "actual_meaning": "Auto Lint是Aider的质量保证功能之一。启用后，每次AI修改代码都会自动运行lint命令，如果发现错误则自动尝试修复。确保提交的代码始终符合规范。",
+  "when_used": "1. 保持代码风格一致\n2. 自动化代码规范\n3. 减少手动lint操作\n4. CI/CD前的质量把关\n5. 团队协作的代码标准",
+  "example": "```bash\n# 启用auto-lint\naider --auto-lint --lint-cmd 'ruff check .'\n\n# Python项目配置\naider --auto-lint --lint-cmd 'ruff check . --fix'\n\n# JavaScript项目\naider --auto-lint --lint-cmd 'eslint --fix .'\n\n# 在.aider.conf.yml中配置\necho 'auto-lint: true' >> .aider.conf.yml\necho 'lint-cmd: \"ruff check .\"' >> .aider.conf.yml\n\n# 临时禁用\n# 在会话中:\n/auto-lint off\n\n# 重新启用\n/auto-lint on\n```\n\n```yaml\n# .aider.conf.yml 完整配置\nauto-lint: true\nlint-cmd: \"ruff check . --fix\"\n\n# 不同项目类型\n# Python: ruff, flake8, pylint\n# JavaScript: eslint, biome\n# Go: golangci-lint\n# Rust: clippy\n```\n\n```\n# Auto-lint工作流\n用户: 添加数据验证函数\nAI: 生成代码修改\nAider: 运行 ruff check .\n# 如果有错误:\nAI: 自动修复lint错误\nAider: 再次运行 ruff check .\n# 全部通过后:\nAider: 自动提交\n```",
+  "best_practices": ["始终启用auto-lint", "lint命令应支持--fix", "在项目配置文件中统一设置"],
+  "common_mistakes": ["忘记配置lint-cmd", "lint工具未安装", "auto-lint太慢影响体验"],
+  "error_cases": [{"error": "Lint not running", "solution": "确认--auto-lint和--lint-cmd都已配置"}, {"error": "Lint fix fails", "solution": "手动修复或调整lint规则"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider-lint-cmd"], "next_skills": [], "related_skills": ["aider-auto-test"], "scenarios": ["代码规范", "自动化"]},
+  "related_terms": ["aider-lint-cmd", "aider-auto-test", "aider-auto-commit"],
+  "tags": ["aider", "auto-lint", "automation", "quality"],
+  "source": "Aider文档 Linting"
+}

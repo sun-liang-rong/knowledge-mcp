@@ -1,0 +1,19 @@
+{
+  "id": "networking_websocket_net",
+  "term": "WebSocket",
+  "translation": "网络套接字",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "WebSocket是基于TCP的全双工通信协议，通过HTTP升级握手建立持久连接，允许服务端和客户端双向实时传输数据，无需反复建立连接。",
+  "actual_meaning": "WebSocket适用于需要实时双向通信的场景，如聊天室、实时推送、在线游戏、协同编辑。相比轮询，WebSocket减少了HTTP头部开销和连接延迟。",
+  "when_used": "实时聊天、在线游戏、股票行情推送、协同编辑、实时监控仪表板。",
+  "example": "// 服务端（Node.js + ws库）\nconst WebSocket = require('ws');\nconst wss = new WebSocket.Server({ port: 8080 });\nwss.on('connection', (ws) => {\n  ws.on('message', (message) => {\n    ws.send(`收到: ${message}`);\n  });\n});\n\n// 客户端\nconst ws = new WebSocket('ws://localhost:8080');\nws.onopen = () => ws.send('Hello');\nws.onmessage = (e) => console.log(e.data);",
+  "best_practices": ["实现心跳机制检测连接存活", "处理断线重连逻辑", "使用wss://加密传输", "限制连接数防止资源耗尽"],
+  "common_mistakes": ["未实现心跳导致僵尸连接", "忽略二进制和文本消息类型区别", "未处理代理和负载均衡器的超时", "直接暴露WebSocket无认证"],
+  "error_cases": [{"error": "WebSocket连接被代理中断", "solution": "配置代理支持WebSocket升级，实现心跳保活"}, {"error": "多实例部署消息无法广播", "solution": "使用Redis Pub/Sub等消息中间件进行跨实例广播"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["tcp-handshake", "http"], "next_skills": ["sse-net", "grpc-net"], "related_skills": ["load-balancer-net", "proxy-net"], "scenarios": ["实时通信", "在线游戏", "实时数据推送"]},
+  "related_terms": ["sse-net", "socket.io", "ws", "tcp"],
+  "tags": ["协议", "实时通信", "双向", "全双工"],
+  "source": "RFC 6455"
+}

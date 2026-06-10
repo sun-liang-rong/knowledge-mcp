@@ -1,0 +1,51 @@
+{
+  "id": "system_design_load_balancing",
+  "term": "Load Balancing",
+  "translation": "负载均衡",
+  "category": "system-design",
+  "sub_category": "分布式系统",
+  "difficulty": "advanced",
+  "definition": "将网络流量分配到多个服务器的技术，以提高可用性和性能。",
+  "实际含义": "负载均衡是构建高可用系统的关键技术。它通过将请求分发到多个服务器，避免单点故障，提高系统吞吐量。常见的负载均衡算法包括轮询、加权轮询、最少连接、IP哈希等。",
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["networking", "distributed_systems"],
+    "next_skills": ["microservices", "high_availability"],
+    "related_skills": ["reverse_proxy", "cdn", "caching"],
+    "scenarios": ["高并发系统", "微服务架构", "高可用设计"]
+  },
+  "when_used": [
+    "构建高并发系统时",
+    "需要高可用性时",
+    "微服务架构中",
+    "处理大量用户请求时"
+  ],
+  "example": "```typescript\n// 1. Nginx负载均衡配置\n// nginx.conf\n// upstream backend {\n//     least_conn;  // 最少连接算法\n//     server backend1.example.com weight=3;\n//     server backend2.example.com weight=2;\n//     server backend3.example.com weight=1;\n//     server backend4.example.com backup;  // 备份服务器\n// }\n// \n// server {\n//     listen 80;\n//     server_name example.com;\n//     \n//     location / {\n//         proxy_pass http://backend;\n//         proxy_set_header Host $host;\n//         proxy_set_header X-Real-IP $remote_addr;\n//     }\n// }\n\n// 2. Node.js负载均衡器\nimport http from 'http';\nimport httpProxy from 'http-proxy';\n\nconst servers = [\n  { url: 'http://localhost:3001', weight: 3 },\n  { url: 'http://localhost:3002', weight: 2 },\n  { url: 'http://localhost:3003', weight: 1 }\n];\n\nlet current = 0;\nconst connections = new Map<string, number>();\n\n// 轮询算法\nfunction getNextServer() {\n  const server = servers[current];\n  current = (current + 1) % servers.length;\n  return server;\n}\n\n// 最少连接算法\nfunction getLeastConnServer() {\n  let minConn = Infinity;\n  let selected = servers[0];\n  \n  for (const server of servers) {\n    const conn = connections.get(server.url) || 0;\n    if (conn < minConn) {\n      minConn = conn;\n      selected = server;\n    }\n  }\n  \n  return selected;\n}\n\n// IP哈希算法\nfunction getIpHashServer(ip: string) {\n  const hash = ip.split('.').reduce((acc, octet) => acc + parseInt(octet), 0);\n  return servers[hash % servers.length];\n}\n\nconst proxy = httpProxy.createProxyServer();\n\nconst server = http.createServer((req, res) => {\n  const target = getLeastConnServer();\n  \n  // 更新连接计数\n  connections.set(target.url, (connections.get(target.url) || 0) + 1);\n  \n  // 健康检查\n  if (!isHealthy(target.url)) {\n    res.writeHead(503);\n    res.end('Service Unavailable');\n    return;\n  }\n  \n  proxy.web(req, res, { target: target.url }, (error) => {\n    console.error(`Proxy error: ${error.message}`);\n    res.writeHead(502);\n    res.end('Bad Gateway');\n  });\n  \n  // 请求完成后减少连接计数\n  res.on('finish', () => {\n    connections.set(target.url, (connections.get(target.url) || 0) - 1);\n  });\n});\n\n// 健康检查\nasync function isHealthy(url: string): Promise<boolean> {\n  try {\n    const response = await fetch(`${url}/health`);\n    return response.ok;\n  } catch {\n    return false;\n  }\n}\n\nserver.listen(80, () => {\n  console.log('Load balancer running on port 80');\n});\n\n// 3. 健康检查服务\nimport express from 'express';\nimport os from 'os';\n\nconst app = express();\n\napp.get('/health', (req, res) => {\n  const health = {\n    status: 'healthy',\n    uptime: process.uptime(),\n    memory: process.memoryUsage(),\n    cpu: os.loadavg(),\n    timestamp: new Date().toISOString()\n  };\n  \n  res.json(health);\n});\n\n// 4. 服务发现\nimport { Etcd3 } from 'etcd3';\n\nclass ServiceRegistry {\n  private etcd: Etcd3;\n  private services: Map<string, string[]> = new Map();\n  \n  constructor() {\n    this.etcd = new Etcd3();\n  }\n  \n  async register(serviceName: string, address: string) {\n    const key = `/services/${serviceName}/${address}`;\n    await this.etcd.put(key).value(address);\n    \n    // 设置租约，自动过期\n    const lease = this.etcd.lease(30);\n    await lease.put(key).value(address);\n  }\n  \n  async discover(serviceName: string): Promise<string[]> {\n    const services = await this.etcd.get(`/services/${serviceName}`).all();\n    return Object.values(services);\n  }\n}\n```",
+  "common_misunderstanding": [
+    "负载均衡总是提高性能：如果后端服务器性能差，负载均衡也无济于事",
+    "负载均衡可以解决所有问题：需要配合健康检查、会话保持等",
+    "负载均衡很复杂：现代云服务提供了简单的负载均衡解决方案"
+  ],
+  "error_cases": [
+    {
+      "error": "单点故障",
+      "description": "负载均衡器本身成为单点故障",
+      "solution": "部署多个负载均衡器，使用DNS轮询或VRRP"
+    },
+    {
+      "error": "会话丢失",
+      "description": "用户请求被分发到不同服务器导致会话丢失",
+      "solution": "使用会话保持（Sticky Sessions）或外部会话存储"
+    },
+    {
+      "error": "健康检查失败",
+      "description": "健康检查误判导致服务不可用",
+      "solution": "优化健康检查逻辑，设置合理的超时和重试"
+    }
+  ],
+  "related_terms": ["reverse_proxy", "nginx", "high_availability", "microservices"],
+  "tags": ["系统设计", "负载均衡", "高可用", "分布式"],
+  "source": "Nginx文档, AWS ELB文档, 系统设计面试",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

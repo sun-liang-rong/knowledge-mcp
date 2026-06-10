@@ -1,0 +1,18 @@
+{
+  "id": "docker_docker_scout_compare",
+  "term": "Docker Scout Compare",
+  "translation": "Docker Scout 对比分析",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "docker scout compare 命令对比两个镜像的安全状况，显示新增和修复的漏洞、包变化等差异。",
+  "actual_meaning": "用于版本升级前的安全影响评估，帮助理解新版本引入或修复了哪些安全问题。",
+  "when_used": "版本升级前的安全评估、PR 审查中的安全影响分析、发布前的安全对比。",
+  "example": "docker scout compare myapp:v1.0 myapp:v1.1\ndocker scout compare --only-severity critical,high base:v1 base:v2",
+  "best_practices": ["在版本升级前运行 compare", "关注高危漏洞的变化趋势", "在 CI 中对比 PR 分支与主分支的安全差异"],
+  "common_mistakes": ["忽略已修复漏洞的验证", "仅关注新增漏洞而忽略回归"], "error_cases": [{"error": "对比结果显示大量新增漏洞", "solution": "检查基础镜像是否更新，分析新增依赖引入的漏洞"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-scout-quickview"], "next_skills": ["docker-scout-recommendations"], "related_skills": ["docker-scout-cves", "docker-scout-sbom"], "scenarios": ["版本升级评估", "安全回归检查", "CI 安全对比"]},
+  "related_terms": ["docker-scout-quickview", "docker-scout-cves", "docker-scout-recommendations"],
+  "tags": ["docker", "scout", "security", "comparison"],
+  "source": "https://docs.docker.com/scout/compare/"
+}

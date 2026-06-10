@@ -1,0 +1,19 @@
+{
+  "id": "testing_load-test",
+  "term": "Load Test",
+  "translation": "负载测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "通过模拟预期的用户负载来验证系统在正常和峰值负载下的性能表现。",
+  "actual_meaning": "负载测试验证系统在预期负载下是否满足性能要求。与压力测试不同，负载测试关注正常和峰值负载，而压力测试关注超出极限的情况。负载测试帮助识别性能瓶颈、验证SLA合规、为容量规划提供数据。",
+  "when_used": "1. 验证系统在预期负载下的性能\n2. 大促活动前的容量验证\n3. SLA合规性测试\n4. 性能瓶颈识别",
+  "example": "```javascript\n// k6负载测试 - 模拟真实业务场景\nimport http from 'k6/http';\nimport { check, sleep, group } from 'k6';\nimport { Rate } from 'k6/metrics';\n\nconst errorRate = new Rate('errors');\n\nexport const options = {\n  scenarios: {\n    // 场景1: 普通用户浏览\n    browsers: {\n      executor: 'ramping-vus',\n      startVUs: 0,\n      stages: [\n        { duration: '5m', target: 50 },\n        { duration: '10m', target: 50 },\n        { duration: '5m', target: 0 }\n      ],\n      exec: 'browse'\n    },\n    // 场景2: 高峰期购买\n    purchasers: {\n      executor: 'ramping-vus',\n      startVUs: 0,\n      stages: [\n        { duration: '5m', target: 20 },\n        { duration: '10m', target: 20 },\n        { duration: '5m', target: 0 }\n      ],\n      exec: 'purchase'\n    }\n  },\n  thresholds: {\n    http_req_duration: ['p(95)<300', 'p(99)<500'],\n    errors: ['rate<0.05']\n  }\n};\n\nexport function browse() {\n  group('Browse Products', () => {\n    const products = http.get('http://api.example.com/products');\n    check(products, { 'products loaded': (r) => r.status === 200 });\n    sleep(2);\n    \n    const product = http.get('http://api.example.com/products/1');\n    check(product, { 'product loaded': (r) => r.status === 200 });\n    sleep(1);\n  });\n}\n\nexport function purchase() {\n  group('Purchase Flow', () => {\n    http.post('http://api.example.com/cart', JSON.stringify({ productId: 1, quantity: 1 }), {\n      headers: { 'Content-Type': 'application/json' }\n    });\n    sleep(1);\n    \n    const order = http.post('http://api.example.com/orders', JSON.stringify({}), {\n      headers: { 'Content-Type': 'application/json' }\n    });\n    check(order, { 'order created': (r) => r.status === 201 });\n    errorRate.add(order.status !== 201);\n    sleep(2);\n  });\n}\n\n// 运行: k6 run --out json=results.json load-test.js\n```",
+  "best_practices": ["基于真实流量模式设计负载", "渐进式增加负载", "监控后端资源使用", "在专用环境进行负载测试"],
+  "common_mistakes": ["负载模式不符合实际情况", "不监控后端资源", "在生产环境进行负载测试", "不分析测试结果"],
+  "error_cases": [{"error": "响应时间超标", "solution": "分析瓶颈，优化慢查询和缓存"}, {"error": "错误率升高", "solution": "检查连接池、超时设置"}, {"error": "资源耗尽", "solution": "水平扩展或优化资源使用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["performance-test", "k6"], "next_skills": ["stress-test", "chaos-test"], "related_skills": ["stress-test", "performance-test", "monitoring"], "scenarios": ["容量验证", "大促准备", "SLA验证"]},
+  "related_terms": ["stress-test", "performance-test", "k6", "jmeter"],
+  "tags": ["测试", "负载测试", "性能测试", "容量验证"],
+  "source": "k6负载测试指南, Artillery文档"
+}

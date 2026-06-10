@@ -1,0 +1,25 @@
+{
+  "id": "js_objects",
+  "term": "JavaScript Objects",
+  "translation": "JavaScript对象",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "键值对的集合。",
+  "实际含义": "对象是JavaScript中最基本的数据结构。几乎所有JavaScript值都是对象（除了原始类型）。理解对象对于掌握JavaScript至关重要。",
+  "when_used": "1. 数据存储\n2. 配置管理\n3. API响应\n4. 状态管理\n5. 面向对象",
+  "example": "```javascript\n// 1. 创建对象\nconst obj = { name: 'John', age: 25 };\nconst obj2 = new Object();\nconst obj3 = Object.create(null);\n\n// 2. 访问属性\nobj.name; // 点表示法\nobj['name']; // 括号表示法\n\n// 3. 添加删除\nobj.email = 'john@example.com';\ndelete obj.email;\n\n// 4. 检查属性\n'name' in obj;\nobj.hasOwnProperty('name');\n\n// 5. 遍历\nfor (const key in obj) {} // 包括原型\nObject.keys(obj); // 自身属性\nObject.values(obj);\nObject.entries(obj);\n\n// 6. 合并\nconst merged = { ...obj1, ...obj2 };\nObject.assign({}, obj1, obj2);\n\n// 7. 解构\nconst { name, age } = obj;\n\n// 8. 计算属性\nconst key = 'name';\nconst obj = { [key]: 'John' };\n\n// 9. getter/setter\nconst obj = {\n  get name() { return this._name; },\n  set name(value) { this._name = value; }\n};\n\n// 10. Object方法\nObject.freeze(obj);\nObject.seal(obj);\nObject.keys(obj);\nObject.values(obj);\nObject.entries(obj);\nObject.fromEntries(entries);\n```",
+  "best_practices": ["使用展开运算符", "使用解构赋值", "冻结不需要修改的对象"],
+  "common_mistakes": ["遍历原型属性", "浅拷贝问题", "修改冻结对象"],
+  "error_cases": [{"error": "Cannot assign to read only property", "solution": "检查对象是否冻结"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": [],
+    "next_skills": ["prototype", "classes"],
+    "related_skills": ["arrays", "destructuring", "spread"],
+    "scenarios": ["数据存储", "配置管理", "API响应"]
+  },
+  "related_terms": ["prototype", "class", "destructuring", "spread_operator"],
+  "tags": ["JavaScript", "对象", "数据结构"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

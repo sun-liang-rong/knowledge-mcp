@@ -1,0 +1,24 @@
+{
+  "id": "claude_code_batch_api",
+  "term": "Batch API",
+  "translation": "批量API",
+  "layer": "框架层",
+  "category": "claude-code",
+  "sub_category": "API接口",
+  "difficulty": "intermediate",
+  "definition": "Batch API是Claude API提供的批量处理接口，允许将大量请求打包提交，在24小时内异步处理完成，成本比实时API降低50%。",
+  "actual_meaning": "Batch API适用于对延迟不敏感但需要处理大量请求的场景，如文档批量翻译、数据标注、内容审核等。使用流程为：创建包含多个请求的JSONL文件、提交批量任务、轮询或等待任务完成、下载结果。Batch API的主要优势是成本减半，同时不会影响实时API的速率限制。每个批量任务最多包含10000个请求，总输入token上限为一定额度。",
+  "when_used": "1. 需要批量处理大量文本（翻译、摘要、分类等）\n2. 成本敏感场景，愿意以延迟换取50%的成本降低\n3. 数据标注和内容审核等离线处理任务",
+  "example": "```python\nimport anthropic\n\nclient = anthropic.Anthropic()\n\n# 1. 创建批量请求\nrequests = [\n    {\n        \"custom_id\": \"doc-1\",\n        \"params\": {\n            \"model\": \"claude-sonnet-4-20250514\",\n            \"max_tokens\": 1024,\n            \"messages\": [{\"role\": \"user\", \"content\": \"总结这篇文档...\"}]\n        }\n    },\n    # ... 更多请求\n]\n\n# 2. 提交批量任务\nbatch = client.batches.create(\n    requests=requests\n)\nprint(f\"Batch ID: {batch.id}\")\n\n# 3. 查询状态\nstatus = client.batches.retrieve(batch.id)\nprint(f\"状态: {status.processing_status}\")\n\n# 4. 获取结果\nresults = client.batches.results(batch.id)\nfor result in results:\n    print(f\"{result.custom_id}: {result.result.message.content}\")\n```",
+  "common_misunderstanding": "1. 以为Batch API是实时处理的，实际上它有最长24小时的处理延迟\n2. 认为Batch API的输出token成本也降低50%，实际上只有输入token成本减半",
+  "error_cases": [
+    {"error": "批量请求格式错误", "description": "JSONL文件中请求格式不符合规范导致整个批次失败", "solution": "严格按照文档要求的JSONL格式构建请求，每个请求必须包含custom_id和params"},
+    {"error": "批次处理超时", "description": "批量任务在24小时内未处理完成", "solution": "减小批次大小，或联系Anthropic支持了解处理延迟原因"}
+  ],
+  "related_terms": ["claude_api", "claude_model", "prompt_caching", "rate_limit"],
+  "tags": ["claude-code", "API接口", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

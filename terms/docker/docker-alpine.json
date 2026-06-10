@@ -1,0 +1,19 @@
+{
+  "id": "docker_alpine",
+  "term": "Alpine Linux Image",
+  "translation": "Alpine Linux 镜像",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "基于 Alpine Linux 的超轻量 Docker 基础镜像，大小仅约 5MB，使用 musl libc 和 busybox 工具集。",
+  "actual_meaning": "Alpine 镜像是追求极致小体积的首选基础镜像，但使用 musl libc 而非 glibc 可能导致某些二进制兼容性问题。",
+  "when_used": "需要最小化镜像体积、微服务部署、边缘计算设备、安全攻击面最小化。",
+  "example": "FROM node:20-alpine\nRUN apk add --no-cache tini\nENTRYPOINT [\"/sbin/tini\", \"--\"]\nCMD [\"node\", \"app.js\"]",
+  "best_practices": ["使用特定版本标签而非 latest", "注意 musl libc 与 glibc 的兼容性", "使用 apk add --no-cache 减少层大小", "考虑使用 tini 作为 init 进程"],
+  "common_mistakes": ["忽略 glibc 依赖导致二进制文件无法运行", "使用 apk 不清理缓存增大镜像", "误以为 Alpine 一定比 Debian 快（某些场景 musl 性能较差）"],
+  "error_cases": [{"error": "standard_init_linux.go: exec format error", "solution": "检查二进制文件是否基于 glibc 编译，改用 Debian 基础镜像"}, {"error": "apk: unable to select packages", "solution": "更新仓库索引 apk update 或检查包名"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["docker-image", "dockerfile"], "next_skills": ["docker-distroless", "scratch-image"], "related_skills": ["docker-distroless", "docker-cache"], "scenarios": ["微服务镜像构建", "CI 工具镜像", "边缘计算"]},
+  "related_terms": ["docker-distroless", "scratch-image", "docker-image", "multi-stage-build"],
+  "tags": ["docker", "image", "alpine", "lightweight"],
+  "source": "https://hub.docker.com/_/alpine"
+}

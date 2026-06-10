@@ -1,0 +1,19 @@
+{
+  "id": "llm_json_mode",
+  "term": "JSON Mode",
+  "translation": "JSON模式",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "让LLM始终以有效JSON格式输出的API模式。",
+  "actual_meaning": "OpenAI API的response_format={'type': 'json_object'}参数。保证输出是有效JSON，但不保证结构。比纯prompt约束更可靠，但不如structured output严格。",
+  "when_used": "需要JSON格式输出但不需要严格schema时；简单的数据提取任务；快速原型开发。",
+  "example": "import openai\nresponse = openai.chat.completions.create(\n    model='gpt-4o',\n    messages=[\n        {'role': 'system', 'content': '输出JSON格式的结果'},\n        {'role': 'user', 'content': '列出3种编程语言及其特点'}\n    ],\n    response_format={'type': 'json_object'}\n)\nimport json\nresult = json.loads(response.choices[0].message.content)\n# 结果: {'languages': [{'name': 'Python', ...}, ...]}",
+  "best_practices": ["在system prompt中说明期望的JSON结构", "简单场景用JSON Mode，严格场景用Structured Output", "解析前先验证是否为有效JSON", "考虑使用Pydantic做后处理验证"],
+  "common_mistakes": ["期望JSON Mode保证特定字段结构(它只保证是有效JSON)", "未在prompt中说明期望的JSON格式", "直接使用输出而未做JSON解析验证"],
+  "error_cases": [{"error": "JSON字段与预期不同", "solution": "改用structured output指定schema"}, {"error": "解析JSON时出错", "solution": "添加try-except处理并重试"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["tokenization"], "next_skills": ["structured-output", "function-calling-llm"], "related_skills": ["structured-output", "system-prompt"], "scenarios": ["数据提取", "API开发"]},
+  "related_terms": ["structured-output", "system-prompt", "function-calling-llm"],
+  "tags": ["输出格式", "API", "基础"],
+  "source": "OpenAI API"
+}

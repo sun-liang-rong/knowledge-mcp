@@ -1,0 +1,37 @@
+{
+  "id": "database_typeorm",
+  "term": "TypeORM",
+  "translation": "TypeORM框架",
+  "layer": "框架层",
+  "category": "database",
+  "sub_category": "ORM",
+  "difficulty": "intermediate",
+  "definition": "基于TypeScript的ORM框架，支持Active Record和Data Mapper两种模式，兼容多种数据库。",
+  "actual_meaning": "TypeORM是Node.js生态中最成熟的ORM之一，灵感来源于Hibernate和Entity Framework。它通过装饰器定义实体模型，支持关系映射、事务管理、迁移、连接池等功能。TypeORM与NestJS深度集成，是企业级Node.js项目的常用选择。",
+  "when_used": "1. 使用TypeScript和Node.js开发时\n2. 使用NestJS框架时\n3. 需要Active Record或Data Mapper模式时\n4. 需要支持多种数据库时\n5. 团队有Java/C#背景时",
+  "example": "```typescript\nimport {\n  Entity, PrimaryGeneratedColumn, Column,\n  ManyToOne, OneToMany, CreateDateColumn,\n  UpdateDateColumn, JoinColumn, Index\n} from 'typeorm';\n\n@Entity('users')\nexport class User {\n  @PrimaryGeneratedColumn()\n  id: number;\n\n  @Column({ length: 100 })\n  name: string;\n\n  @Column({ unique: true })\n  @Index()\n  email: string;\n\n  @Column({ default: true })\n  isActive: boolean;\n\n  @OneToMany(() => Post, (post) => post.author)\n  posts: Post[];\n\n  @OneToOne(() => Profile, (profile) => profile.user)\n  @JoinColumn()\n  profile: Profile;\n\n  @CreateDateColumn()\n  createdAt: Date;\n\n  @UpdateDateColumn()\n  updatedAt: Date;\n}\n\n@Entity('posts')\nexport class Post {\n  @PrimaryGeneratedColumn()\n  id: number;\n\n  @Column()\n  title: string;\n\n  @Column('text', { nullable: true })\n  content: string;\n\n  @Column({ default: false })\n  published: boolean;\n\n  @ManyToOne(() => User, (user) => user.posts, { onDelete: 'CASCADE' })\n  @JoinColumn({ name: 'author_id' })\n  author: User;\n\n  @Column({ name: 'author_id' })\n  authorId: number;\n}\n\n@Entity('profiles')\nexport class Profile {\n  @PrimaryGeneratedColumn()\n  id: number;\n\n  @Column('text')\n  bio: string;\n\n  @OneToOne(() => User, (user) => user.profile)\n  user: User;\n}\n\n// 使用Repository模式\nimport { AppDataSource } from './data-source';\n\nconst userRepository = AppDataSource.getRepository(User);\n\n// 创建\nconst user = userRepository.create({\n  name: 'John',\n  email: 'john@example.com'\n});\nawait userRepository.save(user);\n\n// 查询\nconst users = await userRepository.find({\n  where: { isActive: true },\n  relations: ['posts', 'profile'],\n  order: { createdAt: 'DESC' },\n  take: 10\n});\n\n// QueryBuilder复杂查询\nconst posts = await AppDataSource.getRepository(Post)\n  .createQueryBuilder('post')\n  .leftJoinAndSelect('post.author', 'author')\n  .where('post.published = :published', { published: true })\n  .andWhere('author.name LIKE :name', { name: '%John%' })\n  .orderBy('post.id', 'DESC')\n  .skip(0)\n  .take(10)\n  .getMany();\n\n// 事务\nawait AppDataSource.transaction(async (manager) => {\n  const user = await manager.save(User, { name: 'Jane', email: 'jane@example.com' });\n  await manager.save(Profile, { bio: 'Hello', user });\n});\n```",
+  "common_misunderstanding": "1. TypeORM只有Active Record模式：TypeORM同时支持Repository模式，更适合大型项目\n2. TypeORM与Prisma一样：TypeORM使用装饰器，Prisma使用Schema文件，设计哲学不同\n3. TypeORM不维护了：TypeORM仍在积极维护和更新",
+  "error_cases": [
+    {
+      "error": "循环依赖",
+      "description": "实体之间双向引用导致循环依赖",
+      "solution": "使用字符串引用或延迟加载（lazy relations）"
+    },
+    {
+      "error": "N+1查询",
+      "description": "未预加载关联数据导致大量查询",
+      "solution": "使用relations选项或leftJoinAndSelect预加载"
+    },
+    {
+      "error": "迁移冲突",
+      "description": "自动生成的迁移与实际数据库不一致",
+      "solution": "手动检查并修改迁移文件，使用synchronize: false"
+    }
+  ],
+  "related_terms": ["orm", "prisma", "sequelize", "nestjs", "active-record", "data-mapper"],
+  "tags": ["数据库", "TypeORM", "ORM", "TypeScript", "NestJS"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

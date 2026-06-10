@@ -1,0 +1,19 @@
+{
+  "id": "linux_selinux-context",
+  "term": "SELinux Context",
+  "translation": "SELinux 安全上下文",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "expert",
+  "definition": "SELinux Context 是附加到每个文件、进程和端口的安全标签，格式为 user:role:type:level，SELinux 通过这些标签实施强制访问控制。",
+  "actual_meaning": "SELinux Context 实现了基于标签的访问控制，即使 root 用户也受 SELinux 策略约束。",
+  "when_used": "需要配置或排查 SELinux 相关的访问控制问题时使用。",
+  "example": "# 查看文件的 SELinux 上下文\nls -Z /var/www/html/\n# system_u:object_r:httpd_sys_content_t:s0 index.html\n\n# 查看进程的 SELinux 上下文\nps auxZ | grep httpd\n# system_u:system_r:httpd_t:s0 root 1234 /usr/sbin/httpd\n\n# 修改文件上下文\nsudo semanage fcontext -a -t httpd_sys_content_t '/web(/.*)?'\nsudo restorecon -Rv /web/\n\n# 查看 SELinux 拒绝日志\nsudo ausearch -m avc -ts recent\n\n# 临时设置为宽容模式排查问题\nsudo setenforce 0",
+  "best_practices": ["使用 getsebool 查看和设置布尔值", "使用 audit2why 分析 SELinux 拒绝原因", "使用 audit2allow 生成自定义策略模块", "先在宽容模式测试再切换到强制模式"],
+  "common_mistakes": ["直接禁用 SELinux 而非修复策略", "文件上下文不正确导致服务无法访问文件", "忘记 restorecon 导致新文件上下文错误"],
+  "error_cases": [{"error": "Permission denied (SELinux)", "solution": "使用 ausearch -m avc 查看拒绝日志，使用 audit2allow 生成策略"}, {"error": "httpd can't read content", "solution": "检查文件上下文是否为 httpd_sys_content_t"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["linux-security"], "next_skills": ["apparmor-profile"], "related_skills": ["apparmor-profile"], "scenarios": ["强制访问控制", "服务安全加固", "合规性要求"]},
+  "related_terms": ["apparmor-profile", "capabilities-linux"],
+  "tags": ["selinux", "security", "mac", "access-control"],
+  "source": "SELinux Documentation"
+}

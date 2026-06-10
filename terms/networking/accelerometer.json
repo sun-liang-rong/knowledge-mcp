@@ -1,0 +1,19 @@
+{
+  "id": "networking_accelerometer",
+  "term": "Accelerometer Sensor",
+  "translation": "加速度计传感器",
+  "layer": "术语层",
+  "category": "networking",
+  "difficulty": "beginner",
+  "definition": "Accelerometer API 读取设备加速度计数据，返回设备在三个轴（X/Y/Z）上的加速度值（m/s2），包括重力分量。",
+  "actual_meaning": "加速度计是移动设备最基础的运动传感器，用于检测设备方向、运动和振动，是摇一摇等功能的基础。",
+  "when_used": "摇一摇功能、运动检测、步数计数、设备方向检测、游戏交互。",
+  "example": "const sensor = new Accelerometer({ frequency: 60 });\nsensor.addEventListener('reading', () => {\n  const magnitude = Math.sqrt(sensor.x**2 + sensor.y**2 + sensor.z**2);\n  if (magnitude > 15) {\n    console.log('Shake detected!');\n  }\n});\nsensor.start();",
+  "best_practices": ["使用线性加速度计去除重力分量", "设置合理的阈值检测特定运动", "与陀螺仪数据融合提高精度"],
+  "common_mistakes": ["未去除重力分量导致误判", "阈值设置不当", "采样频率与应用场景不匹配"],
+  "error_cases": [{"error": "Accelerometer not supported", "solution": "使用 DeviceMotionEvent 作为回退方案"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["sensor-api"], "next_skills": ["gyroscope"], "related_skills": ["gyroscope", "magnetometer"], "scenarios": ["运动检测", "摇一摇", "设备方向"]},
+  "related_terms": ["gyroscope", "magnetometer", "sensor-api"],
+  "tags": ["networking", "sensor", "accelerometer", "web-api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Accelerometer"
+}

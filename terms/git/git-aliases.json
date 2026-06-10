@@ -1,0 +1,19 @@
+{
+  "id": "git_aliases",
+  "term": "Git Aliases",
+  "translation": "Git 别名",
+  "layer": "工具层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "Git 配置中的命令快捷方式，将常用命令映射为简短别名，提高命令行效率。",
+  "actual_meaning": "Git aliases 通过 git config 定义，存储在 .gitconfig 中。合理配置别名可以大幅提升 Git 操作效率。",
+  "when_used": "日常 Git 操作加速、团队共享常用命令、简化复杂命令。",
+  "example": "git config --global alias.co checkout\ngit config --global alias.br branch\ngit config --global alias.st status\ngit config --global alias.lg \"log --oneline --graph --decorate\"\ngit config --global alias.last \"log -1 HEAD\"",
+  "best_practices": ["配置常用命令别名", "使用 shell 别名扩展功能", "团队共享 .gitconfig 别名", "避免覆盖 Git 原生命令"],
+  "common_mistakes": ["别名与 Git 命令冲突", "别名过长失去简化意义", "忘记 --global 导致只在当前仓库生效"],
+  "error_cases": [{"error": "is not a git command", "solution": "检查别名配置是否正确"}, {"error": "alias not found", "solution": "确认别名在正确的配置文件中"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["git-credential"], "related_skills": ["git-credential"], "scenarios": ["效率提升", "团队配置", "命令简化"]},
+  "related_terms": ["git-credential"],
+  "tags": ["git", "alias", "productivity", "configuration"],
+  "source": "https://git-scm.com/book/en/v2/Git-Basics-Git-Aliases"
+}

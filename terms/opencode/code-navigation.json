@@ -1,0 +1,19 @@
+{
+  "id": "opencode_code-navigation",
+  "term": "Code Navigation",
+  "translation": "代码导航",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "在代码库中快速跳转和浏览的功能，包括定义跳转、引用查找、符号搜索等。",
+  "actual_meaning": "代码导航是高效理解代码库的基础，通过 LSP 和编辑器索引实现跨文件的快速跳转和搜索。",
+  "when_used": "阅读和理解代码、查找函数定义和引用、在大型代码库中定位代码时。",
+  "example": "```typescript\n// VS Code 代码导航快捷键:\n// F12: 跳转到定义\n// Alt+F12: 预览定义\n// Shift+F12: 查找所有引用\n// F2: 重命名符号\n// Ctrl+Shift+O: 转到符号\n// Ctrl+T: 转到文件中的符号\n// Ctrl+G: 转到行号\n// Ctrl+P: 快速打开文件\n\n// Neovim 代码导航:\n// gd: 跳转到定义\n// gr: 查找引用\n// gi: 跳转到实现\n// K: 悬停文档\n// [d: 上一个诊断\n// ]d: 下一个诊断\n```",
+  "best_practices": ["熟练使用快捷键提高效率", "利用符号搜索快速定位", "使用引用查找理解代码影响"],
+  "common_mistakes": ["不使用代码导航而手动搜索", "不了解快捷键导致效率低下"],
+  "error_cases": [{"error": "Go to definition not working", "solution": "检查语言服务器是否正常运行"}, {"error": "References not found", "solution": "确认项目已被正确索引"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["code-actions", "code-refactoring-oc"], "related_skills": ["code-completion", "symbol-search"], "scenarios": ["代码阅读", "代码理解", "大型项目"]},
+  "related_terms": ["code-completion", "symbol-search", "code-outline"],
+  "tags": ["navigation", "productivity", "lsp"],
+  "source": "https://code.visualstudio.com/docs/editor/editingevolved"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "backend_rest_field_selection",
+  "term": "REST Field Selection",
+  "translation": "REST 字段选择",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "REST API 的字段选择机制，允许客户端指定返回哪些字段，减少数据传输量。",
+  "actual_meaning": "通过 fields 参数或类似机制，客户端可以精确控制返回的数据结构，类似 GraphQL 的字段选择。",
+  "when_used": "移动应用节省带宽、大型对象选择性返回、API 性能优化。",
+  "example": "# Google API 风格\nGET /api/users?fields=id,name,email\n\n# JSON:API 风格\nGET /api/users?fields[users]=name,email\n\n# 响应\n{\n  \"data\": [{\"id\": 1, \"name\": \"Alice\", \"email\": \"alice@example.com\"}]\n}",
+  "best_practices": ["限制可选择的字段白名单", "支持嵌套字段选择", "提供默认字段集"],
+  "common_mistakes": ["允许选择敏感字段", "未限制字段数量", "字段选择性能差"],
+  "error_cases": [{"error": "400 Bad Request: invalid field", "solution": "检查字段名是否在白名单中"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api-design", "rest-sorting-adv"], "next_skills": ["rest-expand", "rest-partial-response"], "related_skills": ["rest-partial-response"], "scenarios": ["移动端优化", "API 性能优化", "带宽节省"]},
+  "related_terms": ["rest", "field-selection", "sparse-fieldset", "partial-response"],
+  "tags": ["rest", "fields", "optimization", "performance"],
+  "source": "Google API Design Guide"
+}

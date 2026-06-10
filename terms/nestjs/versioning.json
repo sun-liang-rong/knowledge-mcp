@@ -1,0 +1,38 @@
+{
+  "id": "nestjs_versioning",
+  "term": "API Versioning",
+  "translation": "API 版本控制",
+  "layer": "最佳实践层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "API 版本控制允许同时维护多个 API 版本。NestJS 内置支持 URI 路径版本（/v1/users）、Header 版本、Media Type 版本和自定义版本策略。",
+  "actual_meaning": "通过 app.enableVersioning() 启用版本控制，使用 @Version() 装饰器标记控制器或方法的版本号。URI 版本类型最直观，Header 版本更符合 REST 规范。支持默认版本和版本中立的路由。",
+  "when_used": "API 向后兼容、渐进式 API 升级、多客户端版本支持。",
+  "example": "```typescript\nimport { VersioningType } from '@nestjs/common';\n\n// 启用版本控制\napp.enableVersioning({\n  type: VersioningType.URI, // /v1/users\n  defaultVersion: '1',\n});\n\n// Controller\n@Controller({ version: '1', path: 'users' })\nexport class UsersControllerV1 {\n  @Get()\n  findAllV1() { return ['v1 users']; }\n}\n\n@Controller({ version: '2', path: 'users' })\nexport class UsersControllerV2 {\n  @Get()\n  findAllV2() { return ['v2 users with new fields']; }\n}\n\n// 单个方法版本控制\n@Controller('cats')\nexport class CatsController {\n  @Version('1')\n  @Get()\n  findAllV1() { return ['v1']; }\n\n  @Version('2')\n  @Get()\n  findAllV2() { return ['v2']; }\n}\n```",
+  "best_practices": [
+    "选择合适的版本控制策略并保持一致",
+    "为旧版本 API 设置废弃计划",
+    "文档中清晰标注各版本差异"
+  ],
+  "common_mistakes": [
+    "版本控制器未正确设置 path 导致路由冲突",
+    "未设置 defaultVersion 导致无版本号请求返回 404",
+    "版本升级时未保持向后兼容"
+  ],
+  "error_cases": [
+    {
+      "error": "GET /users 返回 404",
+      "solution": "检查是否启用了版本控制且请求中包含了正确的版本号，或设置 defaultVersion"
+    }
+  ],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["NestJS 控制器", "REST API 设计"],
+    "next_skills": ["api-deprecation", "api-migration", "api-gateway"],
+    "related_skills": ["controller", "swagger", "routing"],
+    "scenarios": ["API 渐进升级", "多客户端支持", "API 废弃管理"]
+  },
+  "related_terms": ["nestjs_controller", "nestjs_swagger", "nestjs_routing"],
+  "tags": ["versioning", "api", "rest", "best-practice"],
+  "source": "https://docs.nestjs.com/techniques/versioning"
+}

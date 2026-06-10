@@ -1,0 +1,19 @@
+{
+  "id": "opencode_neovim-telescope",
+  "term": "Neovim Telescope",
+  "translation": "Neovim Telescope模糊搜索",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "Neovim的通用模糊搜索框架，支持文件搜索、内容搜索、Git操作、LSP引用查找等多种搜索功能。",
+  "actual_meaning": "Telescope是Neovim的瑞士军刀搜索工具。基于plenary.nvim构建，提供统一的模糊搜索界面。支持文件查找、全局搜索、Git操作、LSP集成等。高度可扩展。",
+  "when_used": "1. 快速文件查找\n2. 全局内容搜索\n3. Git操作\n4. LSP引用查找\n5. 命令历史搜索",
+  "example": "```lua\n-- init.lua Telescope配置\nlocal telescope = require('telescope')\nlocal builtin = require('telescope.builtin')\n\ntelescope.setup {\n  defaults = {\n    file_ignore_patterns = {\"node_modules\", \".git\", \"dist\"},\n    layout_config = {\n      prompt_position = \"top\"\n    },\n    sorting_strategy = \"ascending\"\n  },\n  pickers = {\n    find_files = {\n      hidden = true  -- 显示隐藏文件\n    },\n    live_grep = {\n      additional_args = function()\n        return {\"--hidden\"}\n      end\n    }\n  }\n}\n\n-- 快捷键配置\nvim.keymap.set('n', '<leader>ff', builtin.find_files, {desc = 'Find files'})\nvim.keymap.set('n', '<leader>fg', builtin.live_grep, {desc = 'Live grep'})\nvim.keymap.set('n', '<leader>fb', builtin.buffers, {desc = 'Buffers'})\nvim.keymap.set('n', '<leader>fh', builtin.help_tags, {desc = 'Help'})\nvim.keymap.set('n', '<leader>fd', builtin.diagnostics, {desc = 'Diagnostics'})\nvim.keymap.set('n', '<leader>fs', builtin.lsp_document_symbols, {desc = 'Symbols'})\nvim.keymap.set('n', '<leader>gc', builtin.git_commits, {desc = 'Git commits'})\nvim.keymap.set('n', '<leader>gs', builtin.git_status, {desc = 'Git status'})\n```\n\n```bash\n# Telescope快捷键\n<leader>ff  # 查找文件\n<leader>fg  # 全局搜索\n<leader>fb  # 缓冲区列表\n<leader>fh  # 帮助标签\n<leader>fd  # 诊断信息\n<leader>fs  # 文档符号\n<leader>gc  # Git提交\n<leader>gs  # Git状态\n```",
+  "best_practices": ["配置常用搜索的快捷键", "排除node_modules等目录", "使用live_grep全局搜索"],
+  "common_mistakes": ["不配置文件忽略模式", "快捷键冲突", "不安装依赖"],
+  "error_cases": [{"error": "Telescope not working", "solution": "检查plenary.nvim是否安装"}, {"error": "No results", "solution": "检查搜索路径和忽略规则"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["neovim-lazy"], "next_skills": [], "related_skills": ["neovim-lspconfig"], "scenarios": ["文件搜索", "代码导航"]},
+  "related_terms": ["neovim-lazy", "neovim-lspconfig"],
+  "tags": ["neovim", "telescope", "search", "fuzzy"],
+  "source": "Telescope文档"
+}

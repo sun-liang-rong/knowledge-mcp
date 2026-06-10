@@ -1,0 +1,25 @@
+{
+  "id": "js_functional_programming",
+  "term": "Functional Programming",
+  "translation": "函数式编程",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "使用纯函数和不可变数据的编程范式。",
+  "实际含义": "函数式编程强调纯函数、不可变性、函数组合。JavaScript支持高阶函数、闭包、箭头函数等函数式特性。React、Redux等框架大量使用函数式编程概念。",
+  "when_used": "1. 状态管理\n2. 数据转换\n3. 异步操作\n4. 测试\n5. 并发编程",
+  "example": "```javascript\n// 1. 纯函数\nconst add = (a, b) => a + b;\nconst double = (x) => x * 2;\n\n// 2. 高阶函数\nconst map = (fn) => (arr) => arr.map(fn);\nconst filter = (fn) => (arr) => arr.filter(fn);\nconst pipe = (...fns) => (x) => fns.reduce((v, f) => f(v), x);\n\n// 3. 函数组合\nconst process = pipe(\n  filter(x => x > 0),\n  map(double),\n  arr => arr.reduce((a, b) => a + b, 0)\n);\n\nprocess([-1, 2, 3, -4, 5]); // 20\n\n// 4. 柯里化\nconst curry = (fn) => {\n  const arity = fn.length;\n  return function curried(...args) {\n    if (args.length >= arity) {\n      return fn(...args);\n    }\n    return (...moreArgs) => curried(...args, ...moreArgs);\n  };\n};\n\nconst add3 = curry((a, b, c) => a + b + c);\nadd3(1)(2)(3); // 6\n\n// 5. 不可变性\nconst update = (obj, key, value) => ({\n  ...obj,\n  [key]: value\n});\n\n// 6. 函子\nclass Maybe {\n  constructor(value) {\n    this.value = value;\n  }\n  \n  map(fn) {\n    return this.value ? new Maybe(fn(this.value)) : new Maybe(null);\n  }\n  \n  getOrElse(defaultValue) {\n    return this.value !== null ? this.value : defaultValue;\n  }\n}\n\nnew Maybe(5).map(x => x * 2).getOrElse(0); // 10\n```",
+  "best_practices": ["使用纯函数", "保持不可变性", "函数组合"],
+  "common_mistakes": ["副作用", "可变状态", "过度抽象"],
+  "error_cases": [{"error": "副作用导致bug", "solution": "使用纯函数"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "closure"],
+    "next_skills": ["react", "redux", "rxjs"],
+    "related_skills": ["closure", "higher_order_function", "immutability"],
+    "scenarios": ["状态管理", "数据转换", "测试"]
+  },
+  "related_terms": ["pure_function", "immutability", "currying", "composition"],
+  "tags": ["JavaScript", "函数式编程", "编程范式"],
+  "source": "Mostly Adequate Guide, Functional Light JS"
+}

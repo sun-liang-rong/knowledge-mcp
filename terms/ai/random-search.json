@@ -1,0 +1,19 @@
+{
+  "id": "ai_random_search",
+  "term": "Random Search",
+  "translation": "随机搜索",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "在超参数空间中随机采样进行搜索的方法，通过随机组合参数来寻找最优配置。",
+  "actual_meaning": "在实际开发中，随机搜索通常比网格搜索更高效，因为某些参数对性能影响更大，随机搜索能更充分地探索重要参数的取值范围。",
+  "when_used": "参数空间较大、需要快速找到较好参数组合、作为调优的初始探索。",
+  "example": "from sklearn.model_selection import RandomizedSearchCV\nfrom scipy.stats import uniform\nparam_dist = {'C': uniform(0, 100), 'gamma': uniform(0, 0.001)}\nrandom_search = RandomizedSearchCV(svm, param_dist, n_iter=100, cv=5)\nrandom_search.fit(X_train, y_train)",
+  "best_practices": ["设置足够的迭代次数", "使用合适的概率分布", "结合早停策略"],
+  "common_mistakes": ["迭代次数过少", "参数分布设置不合理", "没有设置随机种子导致不可复现"],
+  "error_cases": [{"error": "搜索结果不稳定", "solution": "增加迭代次数或固定随机种子"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["machine-learning"], "next_skills": ["bayesian-optimization"], "related_skills": ["grid-search", "hyperparameter-tuning"], "scenarios": ["大规模参数空间搜索", "快速基线调优"]},
+  "related_terms": ["grid-search", "bayesian-optimization", "hyperparameter-tuning"],
+  "tags": ["search", "tuning", "random"],
+  "source": "Bergstra & Bengio 2012"
+}

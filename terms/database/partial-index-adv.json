@@ -1,0 +1,19 @@
+{
+  "id": "database_partial-index-adv",
+  "term": "Partial Index Advanced",
+  "translation": "高级部分索引",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "在满足特定WHERE条件的行子集上创建的索引，通过限制索引范围减小索引体积并提升查询性能，是部分索引的进阶用法。",
+  "actual_meaning": "高级部分索引在实际开发中用于优化特定业务场景，如只索引活跃用户、未完成订单、待审核状态等，大幅减少索引维护成本。",
+  "when_used": "当查询总是包含某个固定条件且大部分数据不需要被索引时使用高级部分索引。",
+  "example": "-- 只索引未完成的订单\nCREATE INDEX idx_pending_orders ON orders(customer_id, created_at)\nWHERE status IN ('pending', 'processing', 'shipped');\n\n-- 只索引活跃用户\nCREATE INDEX idx_active_users ON users(email)\nWHERE is_active = true AND deleted_at IS NULL;\n\n-- 部分唯一索引\nCREATE UNIQUE INDEX idx_unique_active_email ON users(email)\nWHERE deleted_at IS NULL;\n\n-- 查询自动利用部分索引\nSELECT * FROM orders\nWHERE customer_id = 123 AND status = 'pending';",
+  "best_practices": ["确保查询条件与索引WHERE条件匹配", "在高选择性条件上创建部分索引", "利用部分索引实现条件唯一约束", "监控部分索引的命中率"],
+  "common_mistakes": ["查询条件与部分索引条件不匹配导致未使用", "WHERE条件过于复杂导致维护困难", "不理解部分索引对INSERT/UPDATE的影响"],
+  "error_cases": [{"error": "部分索引未被使用", "solution": "检查查询WHERE条件是否与索引条件逻辑一致"}, {"error": "部分索引导致INSERT变慢", "solution": "评估索引维护成本，简化WHERE条件"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_index", "database_partial-index"], "next_skills": ["database_expression-index"], "related_skills": ["database_covering-index"], "scenarios": ["状态过滤优化", "软删除表索引", "多租户数据隔离"]},
+  "related_terms": ["partial-index", "covering-index", "expression-index"],
+  "tags": ["index", "partial", "advanced", "postgresql"],
+  "source": "PostgreSQL部分索引文档"
+}

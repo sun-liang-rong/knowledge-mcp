@@ -1,0 +1,24 @@
+{
+  "id": "rag_weaviate",
+  "term": "Weaviate",
+  "translation": "Weaviate向量数据库",
+  "layer": "框架层",
+  "category": "rag",
+  "sub_category": "向量数据库",
+  "difficulty": "intermediate",
+  "definition": "Weaviate是一个开源的AI原生向量数据库，支持向量搜索、混合搜索以及内置的嵌入模型集成，提供GraphQL和RESTful API接口。",
+  "actual_meaning": "Weaviate的独特之处在于其AI原生设计——它可以直接集成嵌入模型，在写入数据时自动生成向量，无需外部调用嵌入API。它支持纯向量搜索、关键词搜索以及两者的混合搜索。Weaviate的GraphQL接口使得查询表达力很强，支持复杂的嵌套过滤和聚合操作。同时提供云服务（Weaviate Cloud）和自托管（Docker/Kubernetes）两种部署方式。",
+  "when_used": "1. 需要一站式解决方案（自动生成嵌入+存储+检索）\n2. 需要混合搜索（向量+关键词）能力\n3. 团队熟悉GraphQL，希望使用表达力更强的查询接口",
+  "example": "```python\nimport weaviate\n\n# 连接Weaviate\nclient = weaviate.connect_to_local()\n\n# 创建集合并配置嵌入模型\ncollection = client.collections.create(\n    name=\"Document\",\n    vectorizer_config=weaviate.classes.config.Configure.Vectorizer.text2vec_openai(),\n    properties=[\n        weaviate.classes.config.Property(name=\"content\", data_type=weaviate.classes.config.DataType.TEXT),\n        weaviate.classes.config.Property(name=\"category\", data_type=weaviate.classes.config.DataType.TEXT)\n    ]\n)\n\n# 混合搜索\nresponse = collection.query.hybrid(\n    query=\"什么是RAG\",\n    alpha=0.7,  # 0=纯关键词, 1=纯向量\n    limit=5\n)\n```",
+  "common_misunderstanding": "1. 以为Weaviate必须使用内置的嵌入模型，实际上也支持使用外部生成的向量直接写入\n2. 认为Weaviate只能通过GraphQL查询，实际上它同时提供了RESTful API和Python客户端SDK",
+  "error_cases": [
+    {"error": "向量化服务调用失败", "description": "内置嵌入模型的外部API（如OpenAI）调用超时或失败", "solution": "配置重试机制，或切换到本地嵌入模型减少外部依赖"},
+    {"error": "schema变更后数据不兼容", "description": "修改集合schema后已有数据无法正确索引", "solution": "schema变更前备份数据，必要时重建集合并重新导入数据"}
+  ],
+  "related_terms": ["chroma", "pinecone", "qdrant", "hybrid_search", "vectorizer"],
+  "tags": ["rag", "向量数据库", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

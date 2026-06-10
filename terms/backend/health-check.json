@@ -1,0 +1,28 @@
+{
+  "id": "backend_health_check",
+  "term": "Health Check",
+  "translation": "健康检查",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "beginner",
+  "definition": "健康检查是服务暴露的端点，用于让负载均衡器、编排系统或监控工具检测服务是否正常运行。",
+  "actual_meaning": "服务存活和就绪的信号，是容器化和微服务架构中不可或缺的基础设施。",
+  "when_used": "Kubernetes部署、负载均衡器配置、服务监控、自动扩缩容。",
+  "example": "GET /health\n{\"status\": \"healthy\", \"uptime\": 3600, \"version\": \"1.2.0\"}\n\nGET /health/ready\n{\"status\": \"ready\", \"checks\": {\"db\": \"ok\", \"cache\": \"ok\"}}",
+  "best_practices": [
+    "区分存活探针（liveness）和就绪探针（readiness）",
+    "健康检查应轻量快速",
+    "检查关键依赖（数据库、缓存）的连通性"
+  ],
+  "common_mistakes": [
+    "健康检查中执行重查询导致延迟",
+    "只检查服务进程不检查依赖服务"
+  ],
+  "error_cases": [
+    {"error": "Kubernetes反复重启Pod", "solution": "调整liveness探针的超时时间和检查间隔"}
+  ],
+  "skill_tree": {"level": "junior", "prerequisites": ["rest-api"], "next_skills": ["monitoring", "graceful-shutdown"], "related_skills": ["load-balancing", "kubernetes"], "scenarios": ["容器部署", "服务监控"]},
+  "related_terms": ["monitoring", "graceful-shutdown", "load-balancing"],
+  "tags": ["运维", "监控", "容器化"],
+  "source": "12-Factor App"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "system-design_change-data-capture",
+  "term": "Change Data Capture",
+  "translation": "变更数据捕获",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "捕获数据库中数据变更并将其流式传输到其他系统的技术",
+  "actual_meaning": "通过读取数据库的WAL/Binlog实现低侵入的数据同步，Debezium是最流行的CDC工具",
+  "when_used": "数据同步、微服务事件发布、数据仓库ETL",
+  "example": "// Debezium CDC配置\n{\n  \"name\": \"order-connector\",\n  \"config\": {\n    \"connector.class\": \"io.debezium.connector.mysql.MySqlConnector\",\n    \"database.hostname\": \"mysql\",\n    \"database.server.id\": \"1\",\n    \"table.include.list\": \"shop.orders\",\n    \"topic.prefix\": \"dbserver1\"\n  }\n}",
+  "best_practices": ["使用Debezium等成熟工具", "监控CDC延迟", "处理schema变更"],
+  "common_mistakes": ["直接轮询数据库而非读取binlog", "不处理schema变更导致CDC中断"],
+  "error_cases": [{"error": "binlog过期导致CDC消费失败", "solution": "监控CDC延迟，确保消费速度跟上binlog产生速度"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["数据库日志", "消息队列"], "next_skills": ["event-carried-state"], "related_skills": ["outbox-pattern", "event-stream"], "scenarios": ["数据同步", "微服务"]},
+  "related_terms": ["outbox-pattern", "event-carried-state", "event-stream"],
+  "tags": ["数据同步", "CDC", "ETL"],
+  "source": "系统设计"
+}

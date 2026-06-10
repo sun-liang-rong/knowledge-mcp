@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_model-selection",
+  "term": "Model Selection",
+  "translation": "模型选择",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "根据任务需求选择合适的 Claude 模型（Opus/Sonnet/Haiku）。",
+  "actual_meaning": "不同模型在能力、速度、成本上各有取舍，合理选择可以优化效率和成本。",
+  "when_used": "启动 Claude Code 或切换任务类型时。",
+  "example": "```bash\n# 使用不同模型\nclaude --model claude-opus-4-20250514 \"设计系统架构\"\nclaude --model claude-sonnet-4-20250514 \"实现业务功能\"\nclaude --model claude-haiku \"格式化代码\"\n```",
+  "best_practices": ["复杂推理用 Opus", "日常开发用 Sonnet", "简单任务用 Haiku"],
+  "common_mistakes": ["所有任务都用最贵模型", "复杂任务用最便宜模型导致质量差"],
+  "error_cases": [{"error": "模型选择不当导致输出质量差", "solution": "根据任务复杂度选择合适的模型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-code_token-usage"], "next_skills": ["claude-code_cost-optimization"], "related_skills": ["claude-code_cost-optimization"], "scenarios": ["成本优化", "效率提升"]},
+  "related_terms": ["claude-code_cost-optimization", "claude-code_token-usage"],
+  "tags": ["model", "selection", "优化"],
+  "source": "Claude Code 官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "agent_perception_text",
+  "term": "Agent Text Perception",
+  "translation": "Agent文本感知",
+  "layer": "术语层",
+  "category": "agent",
+  "difficulty": "beginner",
+  "definition": "Agent理解和处理自然语言文本输入的能力，包括语义理解、意图识别和信息提取",
+  "actual_meaning": "在实际开发中，Agent通过NLP技术解析用户输入，提取关键信息、识别意图和情感，为后续推理和行动提供结构化信息",
+  "when_used": "几乎所有Agent交互场景的基础，特别是文本对话、文档分析和信息抽取",
+  "example": "```python\ndef perceive_text(text):\n    intent = classify_intent(text)\n    entities = extract_entities(text)\n    sentiment = analyze_sentiment(text)\n    keywords = extract_keywords(text)\n    return {\n        'intent': intent,\n        'entities': entities,\n        'sentiment': sentiment,\n        'keywords': keywords,\n        'language': detect_language(text)\n    }\n```",
+  "best_practices": ["实现多层级文本理解", "处理多语言输入", "结合上下文理解歧义", "提取结构化信息"],
+  "common_mistakes": ["忽略上下文导致意图误解", "未处理输入中的噪声和错别字", "过度依赖关键词匹配"],
+  "error_cases": [{"error": "用户表达模糊导致意图分类错误", "solution": "实现澄清机制，当置信度低时主动询问确认"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["agent-perception-multimodal", "agent-reasoning-chain"], "related_skills": ["agent-perception-vision", "agent-perception-audio"], "scenarios": ["对话系统", "信息抽取", "文本分析"]},
+  "related_terms": ["agent-perception-multimodal"],
+  "tags": ["perception", "text", "nlp", "fundamental"],
+  "source": "NLP Fundamentals"
+}

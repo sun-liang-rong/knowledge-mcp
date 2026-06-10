@@ -1,0 +1,24 @@
+{
+  "id": "nodejs_vitest",
+  "term": "Vitest",
+  "translation": "Vitest测试框架",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Node.js",
+  "difficulty": "beginner",
+  "definition": "一个由Vite提供支持的极速单元测试框架，兼容Jest API，支持TypeScript开箱即用，利用Vite的按需转换实现极速测试。",
+  "actual_meaning": "Vitest利用Vite的ESM原生转换能力，实现了比Jest快数倍的测试执行速度。它与Jest API高度兼容，迁移成本极低，同时支持浏览器模式测试、快照测试、代码覆盖率等完整功能，已成为Vue生态和越来越多项目的首选测试框架。",
+  "when_used": "1. 使用Vite构建的前端项目配套测试\n2. 需要快速的测试反馈循环\n3. 从Jest迁移寻求更好的性能\n4. 需要TypeScript原生支持的测试场景",
+  "example": "```javascript\nimport { describe, it, expect, vi } from 'vitest';\n\nfunction add(a: number, b: number): number {\n  return a + b;\n}\n\ndescribe('add', () => {\n  it('should add two numbers', () => {\n    expect(add(1, 2)).toBe(3);\n  });\n\n  it('should mock function', () => {\n    const fn = vi.fn();\n    fn('hello');\n    expect(fn).toHaveBeenCalledWith('hello');\n  });\n});\n```",
+  "common_misunderstanding": "1. 误以为Vitest只是Jest的包装器，实际上它有独立的执行引擎和模块处理机制\n2. 误以为Vitest只能用于Vite项目，实际上它可以独立使用于任何Node.js项目",
+  "error_cases": [
+    {"error": "SyntaxError: Cannot use import statement outside a module", "description": "ESM模块未正确配置", "solution": "在vitest.config.ts中配置deps.inline或在package.json中设置type: module"},
+    {"error": "vitest is not recognized", "description": "Vitest未安装或未在PATH中", "solution": "运行npm install -D vitest安装，或使用npx vitest运行"}
+  ],
+  "related_terms": ["jest", "mocha", "testing-library"],
+  "tags": ["nodejs", "Node.js", "testing", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

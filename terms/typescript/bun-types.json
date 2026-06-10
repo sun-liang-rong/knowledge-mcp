@@ -1,0 +1,19 @@
+{
+  "id": "typescript_bun_types",
+  "term": "bun-types",
+  "translation": "bun-types",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "bun-types 是 Bun 运行时的 TypeScript 类型定义包，提供 Bun 特有 API 的类型支持。",
+  "实际含义": "安装 bun-types 后可以在 TypeScript 项目中使用 Bun 的 API（如 Bun.serve、Bun.file、Bun.spawn 等）并获得类型提示。",
+  "when_used": "使用 Bun 运行时开发、为 Bun 项目配置 TypeScript 时。",
+  "example": "// 安装\nnpm install --save-dev bun-types\n\n// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"types\": [\"bun-types\"]\n  }\n}\n\n// 使用 Bun API\nconst server = Bun.serve({\n  port: 3000,\n  fetch(req) {\n    return new Response('Hello Bun!');\n  }\n});\n\nconst file = Bun.file('./data.json');\nconst data = await file.json();",
+  "best_practices": ["在 tsconfig types 中明确指定 bun-types", "使用 Bun 原生 API 替代 Node.js polyfill", "了解 Bun 内置的 TypeScript 支持"],
+  "common_mistakes": ["忘记安装 bun-types 导致类型报错", "在 Node.js 项目中误用 bun-types", "混淆 Bun 内置类型和 bun-types 包"],
+  "error_cases": [{"error": "Cannot find name 'Bun'", "solution": "安装 bun-types 并在 tsconfig types 中添加 \"bun-types\""}],
+  "skill_tree": {"level": "mid", "prerequisites": ["@types"], "next_skills": [], "related_skills": ["node-next"], "scenarios": ["Bun 开发", "运行时迁移", "API 类型"]},
+  "related_terms": ["@types"],
+  "tags": ["types", "bun", "runtime"],
+  "source": "https://bun.sh/docs/typescript"
+}

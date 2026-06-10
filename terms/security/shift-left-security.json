@@ -1,0 +1,19 @@
+{
+  "id": "security_shift_left_security",
+  "term": "Shift Left Security",
+  "translation": "安全左移",
+  "layer": "最佳实践层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "安全左移是将安全实践和测试活动尽早融入软件开发流程的理念，从需求和设计阶段就开始关注安全，而非仅在发布前测试。",
+  "actual_meaning": "安全左移的核心是早期发现和修复安全问题，降低修复成本。越早发现漏洞，修复成本越低（需求阶段修复成本是生产环境的 1/100）。",
+  "when_used": "推动安全文化变革、优化安全投入产出比、建立安全开发生命周期。",
+  "example": "# 安全左移实践\n1. 需求阶段: 安全需求和威胁建模\n2. 设计阶段: 架构安全审查\n3. 编码阶段: IDE 安全插件 + SAST\n4. 提交阶段: 预提交安全检查\n5. 构建阶段: SCA + 容器扫描",
+  "best_practices": ["在 IDE 中集成安全检查工具", "将安全培训融入开发者入职流程", "建立安全冠军网络"],
+  "common_mistakes": ["仅购买工具而忽略流程变革", "安全检查阻断开发流程", "未为开发者提供足够的安全培训"],
+  "error_cases": [{"error": "开发者抵触安全工具", "solution": "优化工具减少误报，提供安全培训和上下文帮助"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["security-champion"], "next_skills": ["devsecops-pipeline", "security-testing-sdl"], "related_skills": ["devsecops-pipeline", "security-champion"], "scenarios": ["安全文化", "流程优化", "成本降低"]},
+  "related_terms": ["devsecops-pipeline", "security-champion", "security-testing-sdl"],
+  "tags": ["security", "shift-left", "devsecops", "culture"],
+  "source": "https://owasp.org/www-project-devsecops-guideline/"
+}

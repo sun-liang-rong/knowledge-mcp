@@ -1,0 +1,19 @@
+{
+  "id": "git_git-cat-file",
+  "term": "git cat-file",
+  "translation": "Git对象内容查看",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "advanced",
+  "definition": "查看Git底层对象（blob、tree、commit、tag）的内容、类型和大小，是理解Git对象模型的核心工具。",
+  "actual_meaning": "cat-file是Git的底层（plumbing）命令，直接操作.git/objects中的对象。通过它可以理解Git如何存储文件内容（blob）、目录结构（tree）、提交记录（commit）和标签（tag）。",
+  "when_used": "1. 深入理解Git内部存储机制\n2. 调试Git对象损坏问题\n3. 脚本中获取提交的元数据\n4. 查看tree对象的目录结构\n5. 检查blob对象的实际内容",
+  "example": "```bash\n# 查看对象类型\ngit cat-file -t HEAD\n# 输出: commit\n\n# 查看对象大小\ngit cat-file -s HEAD\n# 输出: 234\n\n# 查看commit对象内容\ngit cat-file -p HEAD\n# tree abc1234...\n# parent def5678...\n# author Name <email> timestamp +0800\n# committer Name <email> timestamp +0800\n# \n# Commit message\n\n# 查看tree对象（目录结构）\ngit cat-file -p HEAD^{tree}\n# 100644 blob abc1234  file.txt\n# 040000 tree def5678  src\n\n# 查看blob对象（文件内容）\ngit cat-file -p abc1234\n# 输出文件的实际内容\n\n# 查看tag对象\ngit cat-file -p v1.0\n\n# 批量查看对象信息\ngit rev-list --objects HEAD | head -5 | while read hash path; do\n  echo \"$hash $(git cat-file -t $hash) $path\"\ndone\n```",
+  "best_practices": ["用-p（pretty-print）查看格式化内容", "结合git rev-list批量分析对象", "理解四种对象类型的关系"],
+  "common_mistakes": ["混淆-t（类型）和-s（大小）参数", "直接对简短哈希操作导致歧义", "不理解^{tree}等修饰符语法"],
+  "error_cases": [{"error": "Not a valid object name", "solution": "确认对象哈希完整且对象存在于.git/objects中"}, {"error": "git cat-file: could not get object info", "solution": "运行git fsck检查对象完整性"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["git-rev-parse", "git-hash-object"], "next_skills": ["git-write-tree", "git-commit-tree"], "related_skills": ["git-fsck", "git-gc"], "scenarios": ["Git内部原理学习", "对象损坏修复"]},
+  "related_terms": ["git-hash-object", "git-write-tree", "git-commit-tree", "git-fsck"],
+  "tags": ["git", "plumbing", "objects", "internals"],
+  "source": "Git官方文档 git-cat-file(1)"
+}

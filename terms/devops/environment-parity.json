@@ -1,0 +1,19 @@
+{
+  "id": "devops_environment-parity",
+  "term": "Environment Parity",
+  "translation": "环境一致性",
+  "layer": "最佳实践层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "保持开发、测试、预发布和生产环境尽可能一致的原则，减少因环境差异导致的问题。",
+  "actual_meaning": "环境一致性是 Twelve-Factor App 的重要原则。\"在我机器上能跑\"是最经典的环境不一致问题。通过容器化、IaC 和统一配置管理来确保各环境在操作系统、依赖版本、中间件配置等方面保持一致。",
+  "when_used": "搭建 CI/CD 流水线时、排查只在特定环境出现的问题时、新项目初始化环境配置时。",
+  "example": "# Docker 确保环境一致性\n# 所有环境使用相同的 Dockerfile\nFROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --production\nCOPY . .\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]\n\n# docker-compose 本地开发\ndocker-compose up  # 与生产环境使用相同基础镜像\n\n# Kubernetes 不同环境使用相同 manifests\n# 仅通过 ConfigMap/Secret 区分环境变量",
+  "best_practices": ["使用容器化消除操作系统和依赖差异", "用 IaC 管理所有环境的基础设施", "环境差异仅限于配置（如数据库地址、密钥）", "使用 Docker Compose 或 Tilt 进行本地开发"],
+  "common_mistakes": ["开发环境用 macOS 生产用 Linux", "各环境的依赖版本不一致", "手动配置生产环境导致漂移", "测试数据与生产数据差异过大"],
+  "error_cases": [{"error": "本地开发正常但生产报错", "solution": "检查操作系统、依赖版本、环境变量差异，使用容器统一运行环境"}, {"error": "测试环境通过但生产环境失败", "solution": "确保测试环境的配置和数据尽量模拟生产环境"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker", "infrastructure-as-code"], "next_skills": ["immutable-infrastructure", "gitops"], "related_skills": ["docker", "terraform", "configuration-management-devops"], "scenarios": ["新项目的开发环境标准化", "多环境 CI/CD 流水线搭建", "环境差异导致的 Bug 排查"]},
+  "related_terms": ["immutable-infrastructure", "infrastructure-as-code", "docker", "cattle-vs-pets"],
+  "tags": ["devops", "environment", "consistency", "best-practice"],
+  "source": "Twelve-Factor App"
+}

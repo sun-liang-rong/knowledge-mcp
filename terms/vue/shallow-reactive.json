@@ -1,0 +1,19 @@
+{
+  "id": "vue_shallow-reactive",
+  "term": "shallowReactive",
+  "translation": "浅层响应式",
+  "layer": "概念层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "创建一个只追踪对象根层级属性变化的响应式代理，不深度追踪嵌套对象。",
+  "actual_meaning": "在实际开发中用于只需要顶层属性响应式的大型对象，减少Proxy递归代理的性能开销，常用于与外部状态管理库集成。",
+  "when_used": "大型配置对象、外部状态库的state、只需要顶层属性变化追踪的场景。",
+  "example": "import { shallowReactive } from 'vue'\nconst state = shallowReactive({\n  nested: { deep: { value: 1 } },\n  count: 0\n})\nstate.count = 1 // 触发更新\nstate.nested.deep.value = 2 // 不触发更新",
+  "best_practices": ["明确区分需要深度代理和浅层代理的数据", "配合readonly创建只读浅层代理", "文档化哪些属性是响应式的"],
+  "common_mistakes": ["期望修改嵌套属性也能触发更新", "在模板中直接使用嵌套属性未意识到不响应", "误用shallowReactive导致部分数据不更新"],
+  "error_cases": [{"error": "嵌套属性修改后视图未更新", "solution": "使用reactive创建深度代理，或替换整个顶层属性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_reactive", "vue_reactivity"], "next_skills": ["vue_shallow-ref", "vue_performance"], "related_skills": ["vue_shallow-ref", "vue_mark-raw"], "scenarios": ["性能优化", "大型对象", "外部集成"]},
+  "related_terms": ["reactive", "shallowRef", "readonly", "Proxy"],
+  "tags": ["响应式", "性能优化", "浅层代理"],
+  "source": "Vue.js官方文档"
+}

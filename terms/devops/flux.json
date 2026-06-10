@@ -1,0 +1,21 @@
+{
+  "id": "devops_flux",
+  "term": "Flux",
+  "translation": "Flux（GitOps工具）",
+  "layer": "框架层",
+  "category": "devops",
+  "sub_category": "DevOps",
+  "difficulty": "advanced",
+  "definition": "Flux是一套用于Kubernetes的GitOps工具集，由CNCF孵化，采用Kubernetes原生方式（CRD和控制器）实现声明式集群管理和持续交付。",
+  "actual_meaning": "Flux v2（FluxCD）采用微服务架构，由Source Controller、Kustomize Controller、Helm Controller、Notification Controller等组件组成。它完全基于Kubernetes CRD，与Kubernetes API深度集成，支持多租户场景。Flux强调渐进式交付，支持与Flagger集成实现金丝雀发布和蓝绿部署。",
+  "when_used": "1. 需要Kubernetes原生的GitOps解决方案\n2. 团队偏好使用Kubernetes CRD而非额外的Web UI\n3. 需要与Flagger集成实现渐进式交付（金丝雀发布）\n4. CNCF技术栈环境下的GitOps选型",
+  "example": "```yaml\n# Flux GitRepository 和 Kustomization 示例\napiVersion: source.toolkit.fluxcd.io/v1\nkind: GitRepository\nmetadata:\n  name: my-app\n  namespace: flux-system\nspec:\n  interval: 1m\n  url: https://github.com/org/k8s-config\n  ref:\n    branch: main\n---\napiVersion: kustomize.toolkit.fluxcd.io/v1\nkind: Kustomization\nmetadata:\n  name: my-app\n  namespace: flux-system\nspec:\n  interval: 5m\n  path: ./apps/my-app/production\n  prune: true\n  sourceRef:\n    kind: GitRepository\n    name: my-app\n  healthChecks:\n    - apiVersion: apps/v1\n      kind: Deployment\n      name: my-app\n      namespace: production\n```",
+  "common_misunderstanding": "1. 认为Flux和Argo CD功能完全一样——Flux更偏向Kubernetes原生和自动化，Argo CD提供更直观的UI\n2. 认为Flux已停止维护——Flux v2是活跃的CNCF孵化项目，持续更新中",
+  "error_cases": [{"error": "Kustomization状态报错", "description": "路径不存在或YAML文件语法错误导致无法应用配置", "solution": "检查Git仓库路径是否正确，验证Kustomization的path字段指向有效的kustomization.yaml"}, {"error": "HelmRelease部署超时", "description": "Helm Chart中的资源未能在健康检查超时内就绪", "solution": "增加timeout配置，检查Helm Chart中的资源定义是否有问题，确认集群资源充足"}],
+  "related_terms": ["argo_cd", "gitops", "kubernetes", "flagger", "helm"],
+  "tags": ["devops", "DevOps", "GitOps", "Kubernetes", "CNCF", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

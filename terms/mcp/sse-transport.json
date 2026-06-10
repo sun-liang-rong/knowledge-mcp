@@ -1,0 +1,24 @@
+{
+  "id": "mcp_sse_transport",
+  "term": "SSE Transport",
+  "translation": "SSE传输",
+  "layer": "框架层",
+  "category": "mcp",
+  "sub_category": "传输机制",
+  "difficulty": "intermediate",
+  "definition": "SSE传输是MCP协议中基于Server-Sent Events（服务器推送事件）的传输机制，允许MCP客户端通过HTTP长连接接收服务器的实时消息推送，同时通过HTTP POST发送请求。",
+  "actual_meaning": "SSE传输是MCP中用于远程通信的主要方式，解决了stdio传输只能用于本地进程的限制。客户端通过GET请求建立SSE连接接收服务器消息，通过POST请求发送JSON-RPC消息给服务器。这种设计使得MCP服务器可以部署在远程服务器上，支持多客户端并发连接。在实际应用中，SSE传输使得MCP服务可以通过Web服务器暴露，便于在云端和分布式环境中部署。",
+  "when_used": "1. MCP服务器需要部署在远程服务器而非本地\n2. 需要支持多个客户端同时连接同一个MCP服务器\n3. 在Web应用或云端环境中集成MCP服务",
+  "example": "```python\nfrom mcp.client.sse import sse_client\nfrom mcp import ClientSession\nimport asyncio\n\nasync def main():\n    # 通过SSE连接远程MCP服务器\n    async with sse_client(\"http://localhost:8080/sse\") as (read, write):\n        async with ClientSession(read, write) as session:\n            await session.initialize()\n            # 列出服务器提供的工具\n            tools = await session.list_tools()\n            print(tools)\n            # 调用远程工具\n            result = await session.call_tool(\"search\", {\"query\": \"RAG\"})\n            print(result)\n\nasyncio.run(main())\n```",
+  "common_misunderstanding": "1. 以为SSE传输只支持单向通信（服务器到客户端），实际上客户端通过HTTP POST发送请求，实现双向通信\n2. 认为SSE传输适合高并发场景，实际上SSE的长连接在大量并发时会消耗较多服务器资源",
+  "error_cases": [
+    {"error": "SSE连接频繁断开", "description": "网络不稳定或代理服务器超时导致连接中断", "solution": "实现自动重连机制，调整超时配置，确保代理服务器支持SSE长连接"},
+    {"error": "消息顺序错乱", "description": "并发请求导致响应顺序与请求顺序不一致", "solution": "使用请求ID进行消息匹配，客户端按ID关联请求和响应"}
+  ],
+  "related_terms": ["mcp_server", "mcp_client", "stdio_transport", "json_rpc"],
+  "tags": ["mcp", "传输机制", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

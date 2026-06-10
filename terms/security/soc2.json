@@ -1,0 +1,19 @@
+{
+  "id": "security_soc2",
+  "term": "SOC 2",
+  "translation": "SOC 2审计",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "由AICPA制定的服务组织控制审计标准，评估云服务和SaaS提供商的安全性、可用性、处理完整性、机密性和隐私性。",
+  "actual_meaning": "SOC 2（Service Organization Control 2）是面向云服务和SaaS公司的安全审计框架。基于五个信任服务标准（TSC）：安全性（必选）、可用性、处理完整性、机密性、隐私。SOC 2 Type I评估控制设计，Type II评估控制执行有效性（通常6-12个月）。是B2B SaaS销售的准入门槛。",
+  "when_used": "1. SaaS公司安全认证\n2. B2B销售安全评估\n3. 云服务提供商审计\n4. 合规性要求\n5. 客户安全问卷",
+  "example": "```javascript\n// SOC 2合规实施要点\n\n// 1. 访问控制\nconst accessControlPolicy = {\n  // 最小权限原则\n  defaultAccess: 'none',\n  requireApproval: true,\n  reviewCycle: 'quarterly',\n  offboarding: 'immediate-revoke'\n};\n\n// 访问审查\nasync function reviewAccess() {\n  const users = await User.find({ active: true });\n  for (const user of users) {\n    const lastAccess = await AuditLog.findOne({ userId: user.id })\n      .sort({ timestamp: -1 });\n    \n    if (lastAccess && daysSince(lastAccess.timestamp) > 90) {\n      // 90天未使用的账户需要审查\n      await flagForReview(user, 'inactive-account');\n    }\n  }\n}\n\n// 2. 变更管理\nconst changeManagement = {\n  requirePRReview: true,\n  minimumReviewers: 2,\n  requireTests: true,\n  requireApproval: true,\n  auditTrail: true\n};\n\n// 3. 安全监控\nconst securityMonitoring = {\n  // 日志收集\n  logEvents: ['login', 'logout', 'data_access', 'config_change', 'permission_change'],\n  // 告警规则\n  alerts: [\n    { condition: 'failed_logins > 5 in 5min', severity: 'high' },\n    { condition: 'admin_access from new_ip', severity: 'medium' },\n    { condition: 'data_export > 1000 records', severity: 'high' }\n  ],\n  // 日志保留\n  retention: '1 year'\n};\n\n// 4. 事件响应\nconst incidentResponsePlan = {\n  phases: [\n    'detection',    // 检测\n    'containment',  // 遏制\n    'eradication',  // 根除\n    'recovery',     // 恢复\n    'lessons'       // 总结\n  ],\n  sla: {\n    acknowledgment: '1 hour',\n    containment: '4 hours',\n    resolution: '24 hours',\n    postmortem: '5 business days'\n  }\n};\n\n// 5. 加密标准\nconst encryptionPolicy = {\n  atRest: 'AES-256',\n  inTransit: 'TLS 1.2+',\n  keyRotation: 'annually',\n  keyManagement: 'AWS KMS / HashiCorp Vault'\n};\n\n// 6. 备份和恢复\nconst backupPolicy = {\n  frequency: 'daily',\n  retention: '30 days',\n  testing: 'quarterly',\n  rto: '4 hours',  // 恢复时间目标\n  rpo: '1 hour'    // 恢复点目标\n};\n```",
+  "best_practices": ["从安全性（必选）开始，逐步扩展其他标准", "自动化合规检查和证据收集", "定期进行内部审计", "保持审计证据完整"],
+  "common_mistakes": ["只关注技术控制忽略管理控制", "不保留足够的审计证据", "合规变成一次性项目", "不培训员工安全意识"],
+  "error_cases": [{"error": "审计不通过", "solution": "识别差距，制定整改计划，重新审计"}, {"error": "控制失效", "solution": "加强监控，实施自动化检查"}, {"error": "证据不足", "solution": "建立自动化证据收集流程"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["compliance", "security-basics"], "next_skills": ["iso27001", "security-audit"], "related_skills": ["compliance", "security-audit", "gdpr"], "scenarios": ["SaaS认证", "B2B销售", "安全审计"]},
+  "related_terms": ["compliance", "iso27001", "security-audit", "gdpr"],
+  "tags": ["安全", "合规", "SOC2", "审计"],
+  "source": "AICPA SOC 2标准, Trust Services Criteria"
+}

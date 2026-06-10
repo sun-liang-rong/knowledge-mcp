@@ -1,0 +1,19 @@
+{
+  "id": "database_slow-query-log",
+  "term": "Slow Query Log",
+  "translation": "慢查询日志",
+  "layer": "术语层",
+  "category": "database",
+  "difficulty": "beginner",
+  "definition": "数据库记录执行时间超过阈值的SQL语句的日志功能，用于发现和分析性能瓶颈。",
+  "actual_meaning": "慢查询日志是数据库性能调优的第一步，通过分析慢查询日志可以找出需要优化的SQL语句和缺失的索引。",
+  "when_used": "当数据库响应变慢、需要进行性能调优或监控数据库健康状态时启用慢查询日志。",
+  "example": "-- MySQL开启慢查询日志\nSET GLOBAL slow_query_log = 'ON';\nSET GLOBAL long_query_time = 1;  -- 超过1秒记录\nSET GLOBAL log_queries_not_using_indexes = 'ON';\n\n-- 使用mysqldumpslow分析\n-- mysqldumpslow -s t -t 10 /var/log/mysql/slow.log\n\n-- PostgreSQL配置\n-- log_min_duration_statement = 1000  -- 毫秒",
+  "best_practices": ["设置合理的阈值(通常100ms-1s)", "定期分析慢查询日志", "结合EXPLAIN分析执行计划", "使用pt-query-digest等工具聚合分析"],
+  "common_mistakes": ["阈值设置过低导致日志过多影响性能", "只看日志不分析执行计划", "忽略不使用索引的查询"],
+  "error_cases": [{"error": "慢查询日志文件过大撑满磁盘", "solution": "配置日志轮转和定期归档"}, {"error": "记录慢查询本身影响性能", "solution": "使用异步日志写入或降低记录频率"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["database_query-optimization"], "next_skills": ["database_query-optimizer", "database_execution-plan"], "related_skills": ["database_explain-analyze"], "scenarios": ["性能调优", "SQL审计", "监控告警"]},
+  "related_terms": ["query-optimization", "explain-analyze", "execution-plan"],
+  "tags": ["performance", "logging", "optimization"],
+  "source": "MySQL/PostgreSQL文档"
+}

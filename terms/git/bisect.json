@@ -1,0 +1,32 @@
+{
+  "id": "git_bisect",
+  "term": "Bisect (二分查找)",
+  "translation": "二分查找定位",
+  "layer": "术语层",
+  "category": "git",
+  "sub_category": "高级操作",
+  "difficulty": "advanced",
+  "definition": "Git提供的使用二分搜索算法自动定位引入Bug的提交的工具，通过不断缩小范围快速找到问题提交，大幅提高调试效率。",
+  "actual_meaning": "Bisect是Git内置的高级调试工具。当发现代码中存在Bug但不确定是哪个提交引入时，bisect通过二分法在提交历史中快速定位。开发者只需标记好提交（good/bad），Git会自动检出中间的提交供测试。对于1000个提交的范围，理论上只需要约10次测试就能定位到问题提交。还可以配合自动化脚本让bisect完全自动运行。",
+  "when_used": "1. 发现Bug但不确定是哪个提交引入的\n2. 回归测试发现某个功能在某次提交后出现问题\n3. 需要在大量提交历史中快速定位问题",
+  "example": "```bash\n# 开始二分查找\ngit bisect start\n\n# 标记当前提交为有问题的\ngit bisect bad\n\n# 标记某个已知正常的提交\ngit bisect good v1.0.0\n# Git会自动检出中间的提交\n\n# 测试当前提交，标记结果\ngit bisect good  # 这个提交没问题\n# 或\ngit bisect bad   # 这个提交有问题\n\n# 重复标记过程直到找到问题提交\n# Git会输出：abc1234 is the first bad commit\n\n# 结束二分查找，回到原始分支\ngit bisect reset\n\n# 使用自动化脚本进行二分查找\ngit bisect start\ngit bisect bad HEAD\ngit bisect good v1.0.0\n\n# 使用脚本自动标记（返回0为good，非0为bad）\ngit bisect run npm test\n# 或自定义脚本\ngit bisect run ./test-script.sh\n\n# 跳过无法测试的提交\ngit bisect skip\n```",
+  "common_misunderstanding": "1. 认为bisect只适用于手动测试：bisect run可以完全自动化，配合测试脚本效率极高\n2. 认为bisect只能用于找Bug：任何可以通过测试判断的行为变化都可以用bisect定位",
+  "error_cases": [
+    {
+      "error": "error: Bad merge. You need to manually resolve",
+      "description": "二分过程中遇到合并冲突",
+      "solution": "使用git bisect skip跳过该提交，或手动解决冲突后继续"
+    },
+    {
+      "error": "bisect found a bad merge base",
+      "description": "二分起点选择不当导致结果不准确",
+      "solution": "确保选择的good提交确实是正常的，bad提交确实有问题，重新开始bisect"
+    }
+  ],
+  "related_terms": ["log", "blame", "reflog", "debug"],
+  "tags": ["git", "高级操作", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

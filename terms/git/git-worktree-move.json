@@ -1,0 +1,19 @@
+{
+  "id": "git_git-worktree-move",
+  "term": "git worktree move",
+  "translation": "Git工作树移动",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "将一个工作树从当前位置移动到新的路径，更新所有内部引用以保持一致性。",
+  "actual_meaning": "worktree move允许在不丢失分支状态的情况下重新组织工作树的目录结构。移动后Git会自动更新.worktrees目录中的引用，确保工作树仍然有效。",
+  "when_used": "1. 重新组织工作目录结构\n2. 将工作树移到更快的磁盘\n3. 团队规范要求的目录结构调整\n4. 磁盘空间管理\n5. 项目重组",
+  "example": "bash\n# 移动工作树到新路径\ngit worktree move ../old-feature ../new-feature\n\n# 移动到子目录\ngit worktree move ../hotfix ./worktrees/hotfix\n\n# 移动后验证\ngit worktree list\n\n# 移动并重命名\ngit worktree move /path/to/worktree /new/path/new-name\n\n# 跨磁盘移动\ngit worktree move /home/user/project-feat /ssd/project-feat\n\n# 移动后继续开发\ncd /new/path/new-name\ngit status\n",
+  "best_practices": ["移动前确保工作树中没有未提交的更改", "移动后用list验证状态", "避免移动时目标路径已存在"],
+  "common_mistakes": ["目标路径已存在导致移动失败", "移动正在使用的终端目录", "不更新路径导致脚本失效"],
+  "error_cases": [{"error": "destination already exists", "solution": "删除目标路径或选择不同路径"}, {"error": "worktree is locked", "solution": "先用git worktree unlock解锁"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["git-worktree-list"], "next_skills": ["git-worktree-remove"], "related_skills": ["git-branch"], "scenarios": ["目录管理", "磁盘优化"]},
+  "related_terms": ["git-worktree-list", "git-worktree-remove"],
+  "tags": ["git", "worktree", "move", "management"],
+  "source": "Git官方文档 git-worktree(1)"
+}

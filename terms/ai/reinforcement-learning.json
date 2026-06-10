@@ -1,0 +1,21 @@
+{
+  "id": "reinforcement_learning",
+  "term": "Reinforcement Learning",
+  "translation": "强化学习",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "advanced",
+  "definition": "强化学习是机器学习的一个分支，智能体通过与环境交互、试错探索来学习最优策略，以最大化累积奖励。",
+  "actual_meaning": "在实际开发中，强化学习通过智能体(Agent)在环境(Environment)中执行动作(Action)，获得奖励(Reward)和新状态(State)，不断优化策略(Policy)。核心算法包括Q-Learning、DQN、PPO等。强化学习训练不稳定、样本效率低，通常用于游戏AI、机器人控制、推荐系统优化等场景。",
+  "when_used": "1. 游戏AI，如AlphaGo、Atari游戏\n2. 机器人控制与路径规划\n3. 推荐系统的在线学习与探索\n4. 自动化交易策略优化\n5. 自动驾驶决策",
+  "example": "```python\nimport numpy as np\n\n# 简单的Q-Learning示例\nq_table = np.zeros((state_size, action_size))\nlearning_rate = 0.1\ndiscount_factor = 0.99\nepsilon = 0.1\n\nfor episode in range(1000):\n    state = env.reset()\n    done = False\n    while not done:\n        # epsilon-贪心策略选择动作\n        if np.random.random() < epsilon:\n            action = env.action_space.sample()\n        else:\n            action = np.argmax(q_table[state])\n\n        next_state, reward, done, _ = env.step(action)\n\n        # 更新Q值\n        q_table[state, action] += learning_rate * (\n            reward + discount_factor * np.max(q_table[next_state])\n            - q_table[state, action]\n        )\n        state = next_state\n```",
+  "common_misunderstanding": "1. 认为强化学习适合所有问题，实际上它需要定义明确的状态、动作和奖励，且训练成本很高\n2. 混淆强化学习与监督学习，强化学习没有明确的标签，而是通过奖励信号学习",
+  "error_cases": [{"error": "奖励稀疏", "description": "环境中奖励信号很少，智能体难以学到有效策略", "solution": "设计密集奖励函数、使用好奇心驱动探索、课程学习"}, {"error": "训练不稳定", "description": "强化学习训练过程波动大，难以收敛", "solution": "调整学习率、使用经验回放、目标网络、梯度裁剪等技巧"}],
+  "related_terms": ["machine_learning", "deep_learning", "q_learning", "policy_gradient"],
+  "tags": ["ai", "人工智能", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

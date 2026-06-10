@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-canary",
+  "term": "Prompt Canary Release",
+  "translation": "提示金丝雀发布",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "将新版本提示先在小比例用户中发布，通过监控关键指标确认无问题后再逐步扩大范围的发布策略。",
+  "actual_meaning": "Prompt Canary在实际开发中降低了提示变更的风险，通过渐进式发布及时发现和回滚有问题的版本。",
+  "when_used": "当需要安全地发布提示新版本、降低变更风险时使用金丝雀发布策略。",
+  "example": "// Prompt Canary发布\nconst canaryConfig = {\n  stages: [\n    { percentage: 1,  duration: '1h',  metrics: ['error_rate'] },\n    { percentage: 5,  duration: '4h',  metrics: ['error_rate', 'latency'] },\n    { percentage: 25, duration: '24h', metrics: ['error_rate', 'latency', 'quality'] },\n    { percentage: 100, duration: '0' }\n  ],\n  rollbackTriggers: [\n    { metric: 'error_rate', threshold: 0.05 },\n    { metric: 'p99_latency', threshold: 5000 }\n  ]\n};\n\nfunction routeRequest(userId, config) {\n  const hash = hashCode(userId);\n  const percentage = currentCanaryPercentage();\n  \n  if (hash % 100 < percentage) {\n    return { version: 'canary', prompt: canaryPrompt };\n  }\n  return { version: 'stable', prompt: stablePrompt };\n}\n\n// 监控和自动回滚\nfunction checkCanaryHealth() {\n  const canaryMetrics = getMetrics('canary');\n  const stableMetrics = getMetrics('stable');\n  \n  for (const trigger of canaryConfig.rollbackTriggers) {\n    if (canaryMetrics[trigger.metric] > trigger.threshold) {\n      rollback();\n      alert(`Canary rollback: ${trigger.metric} exceeded threshold`);\n      return;\n    }\n  }\n  \n  advanceStage();  // 进入下一阶段\n}",
+  "best_practices": ["设置明确的回滚触发条件", "逐步扩大发布比例", "监控关键指标", "保留快速回滚能力"],
+  "common_mistakes": ["发布比例增长过快", "不监控canary指标", "回滚条件不够敏感"],
+  "error_cases": [{"error": "canary阶段检测到问题", "solution": "自动回滚到stable版本"}, {"error": "canary指标波动正常但用户反馈差", "solution": "结合用户反馈调整回滚阈值"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-engineering_prompt-ab-test"], "next_skills": ["prompt-engineering_prompt-rollback"], "related_skills": ["prompt-engineering_prompt-version-control"], "scenarios": ["安全发布", "风险控制", "渐进式部署"]},
+  "related_terms": ["prompt-rollback", "prompt-ab-test", "prompt-version-control"],
+  "tags": ["deployment", "canary", "risk-management"],
+  "source": "Canary Release最佳实践"
+}

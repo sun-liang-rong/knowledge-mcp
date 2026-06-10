@@ -1,0 +1,19 @@
+{
+  "id": "agent_task_decomposition",
+  "term": "Agent Task Decomposition",
+  "translation": "Agent任务分解",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "将复杂任务拆分为可管理的子任务的过程，是Agent规划能力的核心组成部分",
+  "actual_meaning": "在实际开发中，Agent通过分析任务结构，将其递归分解为原子操作，建立子任务间的依赖关系图",
+  "when_used": "当面对复杂任务无法一步完成，需要分步骤执行时",
+  "example": "```python\ndef decompose_task(task):\n    # 判断是否可原子执行\n    if is_atomic(task):\n        return [task]\n    \n    # 使用LLM分解任务\n    subtasks = llm.decompose(task)\n    \n    # 建立依赖关系\n    dependency_graph = build_dependencies(subtasks)\n    \n    # 拓扑排序确定执行顺序\n    ordered = topological_sort(dependency_graph)\n    \n    # 递归分解复杂子任务\n    result = []\n    for subtask in ordered:\n        result.extend(decompose_task(subtask))\n    return result\n```",
+  "best_practices": ["设置合理的分解粒度", "建立清晰的子任务依赖关系", "支持递归分解", "验证分解结果的完整性"],
+  "common_mistakes": ["分解粒度过细导致管理开销大", "遗漏子任务间的依赖关系", "未验证分解结果是否覆盖原始目标"],
+  "error_cases": [{"error": "分解后的子任务集合不完整，遗漏关键步骤", "solution": "验证子任务完成后的结果是否满足原始任务要求"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-planning"], "next_skills": ["agent-planning-hierarchical"], "related_skills": ["agent-goal-management", "agent-task-scheduling"], "scenarios": ["项目规划", "复杂查询处理", "工作流编排"]},
+  "related_terms": ["task-decomposition", "agent-planning", "agent-goal-management"],
+  "tags": ["task", "decomposition", "planning", "hierarchical"],
+  "source": "HTN Planning + LLM Agents"
+}

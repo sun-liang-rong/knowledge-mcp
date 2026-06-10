@@ -1,0 +1,19 @@
+{
+  "id": "rag_recursive-character-splitter",
+  "term": "Recursive Character Splitter",
+  "translation": "递归字符分割器",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "按优先级依次尝试多种分隔符递归分割文本的策略，先尝试段落分割，不满足再尝试句子、词等更细粒度的分割。",
+  "actual_meaning": "Recursive Character Splitter是LangChain默认推荐的分割器，在保持语义连贯性和控制块大小之间取得最佳平衡。",
+  "when_used": "当需要通用的高质量文本分割、不确定最佳分割策略时，递归字符分割器是最安全的默认选择。",
+  "example": "// RecursiveCharacterTextSplitter\nimport { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';\n\nconst splitter = new RecursiveCharacterTextSplitter({\n  chunkSize: 1000,\n  chunkOverlap: 200,\n  separators: ['\\n\\n', '\\n', '。', '！', '？', '，', ' ', ''],\n  lengthFunction: (text) => text.length\n});\n\n// 分割过程:\n// 1. 尝试用 '\\n\\n' 分割\n// 2. 如果某块仍大于chunkSize，用 '\\n' 分割\n// 3. 如果仍大于，用 '。' 分割\n// 4. 如果仍大于，用 ' ' 分割\n// 5. 最后按字符分割\n\nconst chunks = await splitter.splitText(document);",
+  "best_practices": ["根据语言调整separators顺序", "中文使用'。' '！' '？'作为分隔符", "chunkOverlap设为chunkSize的10-20%", "测试不同chunkSize的效果"],
+  "common_mistakes": ["separators不适合目标语言", "chunkOverlap过大导致重复过多", "不测试实际分割效果"],
+  "error_cases": [{"error": "中文文本块过大", "solution": "在separators中添加中文标点符号"}, {"error": "分割后语义不连贯", "solution": "增加chunkOverlap或调整chunkSize"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag_character-splitter", "rag_token-splitter"], "next_skills": ["rag_semantic-splitter"], "related_skills": ["rag_markdown-splitter"], "scenarios": ["通用文本分割", "多语言文档", "默认选择"]},
+  "related_terms": ["text-splitter", "character-splitter", "chunk-overlap"],
+  "tags": ["splitting", "recursive", "recommended"],
+  "source": "LangChain RecursiveCharacterTextSplitter"
+}

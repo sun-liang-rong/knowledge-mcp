@@ -1,0 +1,19 @@
+{
+  "id": "devops_gitlab_ci_services",
+  "term": "GitLab CI Services",
+  "translation": "GitLab CI 服务容器",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "在GitLab CI Job中通过services关键字启动辅助容器（如数据库、缓存），与主Job容器共享网络环境。",
+  "actual_meaning": "Services是GitLab Docker executor的核心功能，允许在Job运行时启动额外的容器作为依赖服务。服务容器与主容器共享localhost网络，主容器可通过服务名访问。常用于集成测试需要数据库、Redis、消息队列等外部依赖的场景。",
+  "when_used": "1. 集成测试需要PostgreSQL/MySQL数据库\n2. 需要Redis/Memcached缓存服务\n3. 需要Selenium进行浏览器测试\n4. 需要Docker-in-Docker构建镜像",
+  "example": "```yaml\nintegration-test:\n  image: node:18\n  services:\n    - name: postgres:15\n      alias: db\n      variables:\n        POSTGRES_DB: testdb\n        POSTGRES_USER: test\n        POSTGRES_PASSWORD: test\n    - name: redis:7-alpine\n      alias: cache\n  variables:\n    DATABASE_URL: \"postgresql://test:test@db:5432/testdb\"\n    REDIS_URL: \"redis://cache:6379\"\n  script:\n    - npm ci\n    - npm run test:integration\n```",
+  "best_practices": ["使用alias为服务设置固定主机名", "为服务设置健康检查确保就绪", "使用variables配置服务而非硬编码"],
+  "common_mistakes": ["使用localhost访问服务（应用服务名alias）", "未等待服务就绪就运行测试", "服务容器版本不兼容导致连接失败"],
+  "error_cases": [{"error": "Connection refused to service", "solution": "使用alias定义固定主机名并检查端口配置"}, {"error": "Service health check failed", "solution": "添加healthcheck或使用retry/wait脚本等待服务就绪"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["gitlab-ci"], "next_skills": ["gitlab-ci-artifacts"], "related_skills": ["jenkins-agent"], "scenarios": ["集成测试环境搭建", "数据库依赖测试"]},
+  "related_terms": ["devops_gitlab_ci"],
+  "tags": ["devops", "CI/CD", "GitLab", "Docker", "服务容器"],
+  "source": "开发者知识图谱"
+}

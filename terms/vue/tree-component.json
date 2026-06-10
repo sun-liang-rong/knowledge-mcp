@@ -1,0 +1,20 @@
+{
+  "id": "vue_tree-component",
+  "term": "Tree Component",
+  "translation": "树形组件",
+  "layer": "最佳实践层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "用于展示层级数据的Vue UI组件，支持展开/折叠、勾选、拖拽排序、懒加载子节点等功能。",
+  "实际_meaning": "在实际开发中用于组织架构、文件目录、权限树、分类管理、菜单管理等需要层级展示和操作的场景。",
+  "实际_meaning": "在实际开发中用于组织架构、文件目录、权限树、分类管理、菜单管理等需要层级展示和操作的场景。",
+  "when_used": "组织架构展示、文件管理器、权限配置、商品分类管理、菜单管理等场景。",
+  "example": "<el-tree\n  :data=\"treeData\"\n  show-checkbox\n  node-key=\"id\"\n  default-expand-all\n  :props=\"{ label: 'name', children: 'children' }\"\n  @check=\"onCheck\"\n/>",
+  "best_practices": ["使用node-key标识每个节点", "大数据树使用懒加载", "提供搜索过滤功能"],
+  "common_mistakes": ["树节点数据结构不规范导致渲染异常", "未处理大量节点时的性能问题", "勾选状态与数据不同步"],
+  "error_cases": [{"error": "树节点展开后数据加载重复", "solution": "使用lazy模式，通过load函数按需加载子节点，避免一次性加载全部"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_component", "vue_recursion"], "next_skills": ["vue_tree-select", "vue_file-manager"], "related_skills": ["vue_component", "vue_drag-and-drop"], "scenarios": ["组织架构", "文件管理", "权限配置", "分类管理"]},
+  "related_terms": ["el-tree", "recursive-component", "tree-data", "lazy-load"],
+  "tags": ["UI组件", "树形", "层级数据", "中后台"],
+  "source": "Element Plus文档"
+}

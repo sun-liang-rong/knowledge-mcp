@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_context",
+  "term": "MCP Context",
+  "translation": "MCP上下文",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP工具执行时Server提供的上下文对象(Context)，包含会话信息、取消标志、进度报告方法、日志方法和引导输入方法等，是工具与MCP框架交互的桥梁。",
+  "actual_meaning": "每个工具函数执行时都会收到一个Context参数，通过它可以：检查是否被取消(ctx.is_cancelled)、报告进度(ctx.report_progress)、发送日志(ctx.info/error)、发起用户交互(ctx.elicit)。它是工具与MCP运行时交互的唯一通道。",
+  "when_used": "开发MCP工具时获取运行时上下文、实现进度报告和取消支持、发送日志和用户交互。",
+  "example": "from mcp.server import Server\nfrom mcp.server.fastmcp import Context\n\nserver = Server('example')\n\n@server.tool()\ndef analyze_data(data: str, ctx: Context) -> str:\n    # 使用上下文报告进度\n    await ctx.info('开始分析数据...')\n    \n    for i, chunk in enumerate(process(data)):\n        # 检查取消\n        if ctx.is_cancelled:\n            return '已取消'\n        # 报告进度\n        await ctx.report_progress(i, total=100)\n    \n    await ctx.info('分析完成')\n    return result",
+  "best_practices": ["所有长时间运行的工具都应使用Context报告进度", "定期检查is_cancelled实现可取消操作", "使用Context的日志方法而非print输出"],
+  "common_mistakes": ["忽略Context参数导致工具无法被取消", "使用print替代Context的日志方法", "不报告进度导致用户看到无响应状态"],
+  "error_cases": [{"error": "工具未检查取消标志导致Client取消后Server继续运行", "solution": "在关键处理循环中检查ctx.is_cancelled，取消时清理资源并返回"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-tools", "mcp-lifecycle"], "next_skills": ["mcp-progress", "mcp-cancellation"], "related_skills": ["mcp-logging", "mcp-elicitation"], "scenarios": ["MCP工具开发", "进度反馈实现", "取消支持"]},
+  "related_terms": ["mcp-tools", "mcp-progress", "mcp-cancellation"],
+  "tags": ["mcp", "context", "tool-development"],
+  "source": "MCP Python SDK - Context"
+}

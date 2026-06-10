@@ -1,0 +1,25 @@
+{
+  "id": "frontend_resize_observer",
+  "term": "Resize Observer",
+  "translation": "尺寸观察器",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "监听元素内容区域或边框盒的尺寸变化",
+  "actual_meaning": "Resize Observer比window.resize事件更强大，可以监听任意元素的尺寸变化。常用于响应式组件、图表自适应、动态布局等场景",
+  "when_used": "1. 响应式组件\n2. 图表自适应\n3. 动态布局调整\n4. 容器查询替代方案",
+  "example": "```javascript\nconst observer = new ResizeObserver((entries) => {\n  for (const entry of entries) {\n    const { width, height } = entry.contentRect;\n    console.log(`尺寸变化: ${width}x${height}`);\n    chart.resize(width, height);\n  }\n});\n\nobserver.observe(document.querySelector('#chart-container'));\n\nconst ro = new ResizeObserver((entries) => {\n  const entry = entries[0];\n  const isCompact = entry.contentRect.width < 400;\n  entry.target.classList.toggle('compact', isCompact);\n});\n```",
+  "best_practices": ["配合防抖使用", "及时断开观察", "注意border-box和content-box的区别"],
+  "common_mistakes": ["不处理border-box的情况", "频繁触发不加防抖", "忘记断开观察器"],
+  "error_cases": [{"error": "ResizeObserver无限循环", "solution": "在回调中避免修改被观察元素的尺寸"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["dom-api", "responsive-design"],
+    "next_skills": ["container-queries", "responsive-components"],
+    "related_skills": ["intersection-observer", "mutation-observer"],
+    "scenarios": ["响应式设计", "图表库"]
+  },
+  "related_terms": ["responsive-design", "performance", "dom-api"],
+  "tags": ["Resize Observer", "响应式", "观察器"],
+  "source": "MDN Web Docs"
+}

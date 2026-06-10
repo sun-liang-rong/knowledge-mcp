@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_istio-authorization-policy",
+  "term": "Istio AuthorizationPolicy",
+  "translation": "Istio 授权策略",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Istio 中控制服务间访问授权的资源，定义谁可以访问什么服务",
+  "actual_meaning": "AuthorizationPolicy 实现服务级别的细粒度访问控制，支持基于源、目标、操作的授权规则",
+  "when_used": "需要控制微服务间的访问权限，实现零信任网络时",
+  "example": "apiVersion: security.istio.io/v1beta1\nkind: AuthorizationPolicy\nmetadata:\n  name: api-authz\n  namespace: my-namespace\nspec:\n  selector:\n    matchLabels:\n      app: api-server\n  action: ALLOW\n  rules:\n    - from:\n        - source:\n            principals: [\"cluster.local/ns/my-namespace/sa/web-app\"]\n      to:\n        - operation:\n            methods: [\"GET\"]\n            paths: [\"/api/v1/*\"]",
+  "best_practices": ["先创建 ALLOW 规则再删除默认允许", "使用 ServiceAccount 作为身份标识", "最小权限原则配置授权规则"],
+  "common_mistakes": ["规则过于宽泛失去安全意义", "未考虑 sidecar 注入状态", "DENY 规则优先级高于 ALLOW 但配置顺序错误"],
+  "error_cases": [{"error": "服务间调用返回 RBAC: access denied", "solution": "检查 AuthorizationPolicy 的 selector、rules 和 source principals 配置"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kubernetes_istio-peer-authentication"], "next_skills": [], "related_skills": ["kubernetes_istio-peer-authentication", "kubernetes_rbac"], "scenarios": ["零信任网络", "微服务访问控制"]},
+  "related_terms": ["istio-peer-authentication", "rbac", "service-mesh"],
+  "tags": ["istio", "security", "authorization", "zero-trust"],
+  "source": "Istio 官方文档"
+}

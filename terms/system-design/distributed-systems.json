@@ -1,0 +1,51 @@
+{
+  "id": "system_design_distributed_systems",
+  "term": "Distributed Systems",
+  "translation": "分布式系统",
+  "category": "system-design",
+  "sub_category": "架构设计",
+  "difficulty": "expert",
+  "definition": "由多个独立计算机组成的系统，通过网络协作完成任务。",
+  "实际含义": "分布式系统是现代大规模应用的基础架构。它通过将计算和数据分散到多个节点，实现了高可用性、可扩展性和容错性。分布式系统面临的主要挑战包括一致性、分区容错、网络延迟等。CAP定理是分布式系统设计的基础理论。",
+  "skill_tree": {
+    "level": "architect",
+    "prerequisites": ["networking", "system_design"],
+    "next_skills": ["microservices", "cloud_architecture"],
+    "related_skills": ["kafka", "redis", "database"],
+    "scenarios": ["大规模系统", "高可用架构", "全球部署"]
+  },
+  "when_used": [
+    "构建大规模系统时",
+    "需要高可用性时",
+    "需要全球部署时",
+    "处理海量数据时"
+  ],
+  "example": "```typescript\n// 1. 分布式锁\nclass DistributedLock {\n  private redis: Redis;\n  \n  constructor(redis: Redis) {\n    this.redis = redis;\n  }\n  \n  async acquire(key: string, ttl: number = 10): Promise<boolean> {\n    const lockKey = `lock:${key}`;\n    const lockValue = Date.now().toString();\n    \n    const acquired = await this.redis.set(\n      lockKey,\n      lockValue,\n      'EX',\n      ttl,\n      'NX'\n    );\n    \n    return acquired === 'OK';\n  }\n  \n  async release(key: string): Promise<void> {\n    const lockKey = `lock:${key}`;\n    await this.redis.del(lockKey);\n  }\n}\n\n// 2. 分布式ID生成器\nclass SnowflakeIdGenerator {\n  private epoch = 1609459200000; // 2021-01-01\n  private machineId: number;\n  private sequence = 0;\n  private lastTimestamp = -1;\n  \n  constructor(machineId: number) {\n    this.machineId = machineId;\n  }\n  \n  generate(): string {\n    let timestamp = Date.now() - this.epoch;\n    \n    if (timestamp === this.lastTimestamp) {\n      this.sequence = (this.sequence + 1) & 0xfff; // 12位序列号\n      if (this.sequence === 0) {\n        timestamp = this.waitNextMillis(timestamp);\n      }\n    } else {\n      this.sequence = 0;\n    }\n    \n    this.lastTimestamp = timestamp;\n    \n    const id = (\n      (BigInt(timestamp) << 22n) |\n      (BigInt(this.machineId) << 12n) |\n      BigInt(this.sequence)\n    );\n    \n    return id.toString();\n  }\n  \n  private waitNextMillis(timestamp: number): number {\n    while (timestamp === this.lastTimestamp) {\n      timestamp = Date.now() - this.epoch;\n    }\n    return timestamp;\n  }\n}\n\n// 3. 分布式缓存\nclass DistributedCache {\n  private redis: Redis;\n  private localCache: Map<string, { value: any; expiry: number }> = new Map();\n  \n  constructor(redis: Redis) {\n    this.redis = redis;\n  }\n  \n  async get(key: string): Promise<any> {\n    // L1: 本地缓存\n    const local = this.localCache.get(key);\n    if (local && local.expiry > Date.now()) {\n      return local.value;\n    }\n    \n    // L2: Redis缓存\n    const cached = await this.redis.get(key);\n    if (cached) {\n      const value = JSON.parse(cached);\n      this.localCache.set(key, { value, expiry: Date.now() + 60000 });\n      return value;\n    }\n    \n    return null;\n  }\n  \n  async set(key: string, value: any, ttl: number = 3600): Promise<void> {\n    // 写入Redis\n    await this.redis.setex(key, ttl, JSON.stringify(value));\n    \n    // 写入本地缓存\n    this.localCache.set(key, { value, expiry: Date.now() + 60000 });\n  }\n}\n\n// 4. 分布式事务 (Saga模式)\nclass SagaOrchestrator {\n  private steps: SagaStep[] = [];\n  \n  addStep(step: SagaStep) {\n    this.steps.push(step);\n  }\n  \n  async execute(): Promise<void> {\n    const completedSteps: SagaStep[] = [];\n    \n    for (const step of this.steps) {\n      try {\n        await step.execute();\n        completedSteps.push(step);\n      } catch (error) {\n        // 补偿操作\n        for (const completed of completedSteps.reverse()) {\n          await completed.compensate();\n        }\n        throw error;\n      }\n    }\n  }\n}\n\ninterface SagaStep {\n  execute(): Promise<void>;\n  compensate(): Promise<void>;\n}\n\n// 5. 一致性哈希\nclass ConsistentHash {\n  private ring: Map<number, string> = new Map();\n  private virtualNodes = 150;\n  \n  addNode(node: string) {\n    for (let i = 0; i < this.virtualNodes; i++) {\n      const hash = this.hash(`${node}:${i}`);\n      this.ring.set(hash, node);\n    }\n  }\n  \n  removeNode(node: string) {\n    for (let i = 0; i < this.virtualNodes; i++) {\n      const hash = this.hash(`${node}:${i}`);\n      this.ring.delete(hash);\n    }\n  }\n  \n  getNode(key: string): string {\n    const hash = this.hash(key);\n    const sortedHashes = Array.from(this.ring.keys()).sort((a, b) => a - b);\n    \n    for (const h of sortedHashes) {\n      if (h >= hash) {\n        return this.ring.get(h)!;\n      }\n    }\n    \n    return this.ring.get(sortedHashes[0])!;\n  }\n  \n  private hash(key: string): number {\n    let hash = 0;\n    for (let i = 0; i < key.length; i++) {\n      hash = ((hash << 5) - hash) + key.charCodeAt(i);\n      hash = hash & hash;\n    }\n    return Math.abs(hash);\n  }\n}\n\n// 6. 消息队列封装\nimport { Kafka } from 'kafkajs';\n\nclass DistributedMessageQueue {\n  private kafka: Kafka;\n  \n  constructor(brokers: string[]) {\n    this.kafka = new Kafka({\n      clientId: 'distributed-system',\n      brokers\n    });\n  }\n  \n  async produce(topic: string, message: any) {\n    const producer = this.kafka.producer();\n    await producer.connect();\n    \n    await producer.send({\n      topic,\n      messages: [{ value: JSON.stringify(message) }]\n    });\n    \n    await producer.disconnect();\n  }\n  \n  async consume(topic: string, handler: (message: any) => Promise<void>) {\n    const consumer = this.kafka.consumer({ groupId: 'distributed-group' });\n    await consumer.connect();\n    \n    await consumer.subscribe({ topic });\n    \n    await consumer.run({\n      eachMessage: async ({ message }) => {\n        const data = JSON.parse(message.value.toString());\n        await handler(data);\n      }\n    });\n  }\n}\n```",
+  "common_misunderstanding": [
+    "分布式系统总是更好：分布式系统增加了复杂性",
+    "分布式系统可以解决所有问题：有些问题单机系统更适合",
+    "分布式系统不需要考虑一致性：一致性是分布式系统的核心挑战"
+  ],
+  "error_cases": [
+    {
+      "error": "网络分区",
+      "description": "网络分区导致服务不可用",
+      "solution": "实现分区容错机制"
+    },
+    {
+      "error": "数据不一致",
+      "description": "分布式系统中数据不一致",
+      "solution": "使用一致性协议，如Raft、Paxos"
+    },
+    {
+      "error": "性能瓶颈",
+      "description": "分布式系统性能不升反降",
+      "solution": "优化网络通信，减少序列化开销"
+    }
+  ],
+  "related_terms": ["cap_theorem", "consistency", "partition_tolerance", "consensus"],
+  "tags": ["系统设计", "分布式系统", "架构", "高可用"],
+  "source": "Distributed Systems Principles, Designing Data-Intensive Applications",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

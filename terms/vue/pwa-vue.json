@@ -1,0 +1,20 @@
+{
+  "id": "vue_pwa-vue",
+  "term": "PWA in Vue",
+  "translation": "Vue渐进式Web应用",
+  "layer": "架构层",
+  "category": "vue",
+  "difficulty": "advanced",
+  "definition": "将Vue应用构建为渐进式Web应用（PWA），支持离线访问、安装到主屏幕、推送通知等原生应用特性。",
+  "实际_meaning": "在实际开发中用于需要离线能力、移动端安装、推送通知的Web应用，如新闻应用、工具类应用、企业内部系统。",
+  "实际_meaning": "在实际开发中用于需要离线能力、移动端安装、推送通知的Web应用，如新闻应用、工具类应用、企业内部系统。",
+  "when_used": "需要离线访问、移动端安装体验、推送通知、后台同步等功能时使用。",
+  "example": "// vite.config.js\nimport { VitePWA } from 'vite-plugin-pwa'\nexport default {\n  plugins: [\n    VitePWA({\n      registerType: 'autoUpdate',\n      workbox: { globPatterns: ['**/*.{js,css,html,ico,png,svg}'] },\n      manifest: { name: 'My App', short_name: 'App', theme_color: '#ffffff' }\n    })\n  ]\n}",
+  "best_practices": ["使用vite-plugin-pwa简化配置", "合理配置缓存策略（Cache First/Network First）", "提供Service Worker更新提示"],
+  "common_mistakes": ["缓存策略过于激进导致用户看到旧内容", "未处理Service Worker更新生命周期", "manifest配置不完整导致安装失败"],
+  "error_cases": [{"error": "PWA更新后用户仍看到旧版本", "solution": "配置registerType为autoUpdate，或提示用户手动刷新"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["vue_ssr", "vite_basics"], "next_skills": ["vue_offline-first", "vue_push-notification"], "related_skills": ["vue_ssr", "vue_ssg"], "scenarios": ["离线应用", "移动端安装", "推送通知"]},
+  "related_terms": ["Service Worker", "manifest", "workbox", "vite-plugin-pwa"],
+  "tags": ["PWA", "离线", "Service Worker", "移动端"],
+  "source": "vite-plugin-pwa文档"
+}

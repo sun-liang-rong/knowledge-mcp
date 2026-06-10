@@ -1,0 +1,25 @@
+{
+  "id": "js_es_modules",
+  "term": "ES Modules",
+  "translation": "ES模块",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "JavaScript的官方模块系统。",
+  "actual含义": "ES Modules是JavaScript的标准化模块系统，使用import/export语法。它支持静态分析、tree shaking、异步加载。现代前端开发（React、Vue、Angular）都基于ES Modules。",
+  "when_used": "1. 模块化开发\n2. 代码组织\n3. 第三方库\n4. 打包优化\n5. 浏览器开发",
+  "example": "```javascript\n// 1. 命名导出\nexport const name = 'John';\nexport function greet() {\n  return 'Hello';\n}\n\n// 2. 默认导出\nexport default class User {\n  constructor(name) {\n    this.name = name;\n  }\n}\n\n// 3. 导入\nimport { name, greet } from './module';\nimport User from './user';\nimport * as utils from './utils';\n\n// 4. 重命名\nimport { name as userName } from './module';\n\n// 5. 重新导出\nexport { name, greet } from './module';\nexport { default as User } from './user';\n\n// 6. 动态导入\nconst module = await import('./module');\n\n// 7. 浏览器使用\n<script type=\"module\">\n  import { greet } from './module.js';\n  console.log(greet());\n</script>\n\n// 8. CommonJS互操作\nimport { createRequire } from 'module';\nconst require = createRequire(import.meta.url);\nconst cjsModule = require('./cjs-module');\n```",
+  "best_practices": ["使用命名导出", "避免循环依赖", "使用tree shaking"],
+  "common_mistakes": ["混合使用CJS和ESM", "忘记文件扩展名", "循环依赖"],
+  "error_cases": [{"error": "模块找不到", "solution": "检查路径和扩展名"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript"],
+    "next_skills": ["bundling", "tree_shaking"],
+    "related_skills": ["commonjs", "amd", "bundler"],
+    "scenarios": ["模块化开发", "代码组织", "打包优化"]
+  },
+  "related_terms": ["commonjs", "amd", "import", "export", "tree_shaking"],
+  "tags": ["JavaScript", "ES6", "模块"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

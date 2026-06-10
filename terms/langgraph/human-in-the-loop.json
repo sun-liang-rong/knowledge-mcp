@@ -1,0 +1,21 @@
+{
+  "id": "langgraph_human_in_the_loop",
+  "term": "Human-in-the-Loop",
+  "translation": "人机协作",
+  "layer": "框架层",
+  "category": "langgraph",
+  "sub_category": "图工作流",
+  "difficulty": "intermediate",
+  "definition": "在Agent工作流中引入人工干预点，让人类在关键步骤进行审批、决策或纠正。",
+  "actual_meaning": "Human-in-the-Loop是LangGraph的重要特性。通过在图的特定节点设置中断点，可以在Agent执行关键操作前暂停，等待人工确认。这在高风险操作（如删除数据、发送邮件）中尤为重要。",
+  "when_used": "1. 高风险操作前的人工确认\n2. 质量审查和反馈\n3. 训练数据标注\n4. 合规要求的审批流程",
+  "example": "```python\nfrom langgraph.graph import StateGraph\n\ngraph = StateGraph(State)\ngraph.add_node(\"generate_code\", generate_code)\ngraph.add_node(\"execute_code\", execute_code)\n\n# 在执行代码前中断，等待人工审批\ngraph.add_edge(\"generate_code\", \"execute_code\")\napp = graph.compile(\n    interrupt_before=[\"execute_code\"]\n)\n\n# 运行到中断点\nresult = app.invoke(input_state)\n\n# 人工审查后继续\nhuman_approval = input(\"是否执行代码？(y/n)\")\nif human_approval == 'y':\n    result = app.invoke(None, config)\n```",
+  "common_misunderstanding": "1. 中断不等于失败\n2. 需要设计良好的人工交互界面\n3. 过多中断会降低自动化效率",
+  "error_cases": [{"error": "中断超时", "description": "长时间未收到人工响应", "solution": "设置超时自动继续或取消机制"}],
+  "related_terms": ["checkpoint", "state_graph", "breakpoint", "approval_workflow"],
+  "tags": ["langgraph", "图工作流", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "frontend_html_slots",
+  "term": "HTML Slots",
+  "translation": "HTML 插槽",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "<slot> 元素是 Web Components 的插槽机制，允许组件使用者向组件内部插入自定义内容。",
+  "actual_meaning": "slot 实现了内容分发，让组件定义占位符，外部传入的内容会填充到对应 slot 位置，支持默认内容和具名插槽。",
+  "when_used": "开发需要内容定制的 Web Components、构建灵活的组件 API 时。",
+  "example": "<template id=\"card-tpl\">\n  <div class=\"card\">\n    <slot name=\"header\">默认标题</slot>\n    <slot>默认内容</slot>\n    <slot name=\"footer\"></slot>\n  </div>\n</template>\n\n<my-card>\n  <span slot=\"header\">自定义标题</span>\n  <p>主要内容</p>\n</my-card>",
+  "best_practices": ["为 slot 提供合理的默认内容", "使用具名 slot 提高灵活性", "监听 slotchange 事件"],
+  "common_mistakes": ["混淆 slot 和 Shadow DOM 的关系", "忘记提供默认内容", "不理解 slot 的 CSS 样式穿透"],
+  "error_cases": [{"error": "slot 内容未显示", "solution": "检查 slot name 属性是否匹配，确保内容在自定义元素标签内"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["html-templates"], "next_skills": ["custom-elements", "shadow-dom"], "related_skills": ["web-components"], "scenarios": ["组件内容分发", "布局组件开发"]},
+  "related_terms": ["custom-elements", "shadow-dom", "html-templates"],
+  "tags": ["html", "web-components", "dom"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/slot"
+}

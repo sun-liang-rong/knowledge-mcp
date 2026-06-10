@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_prisma-nestjs",
+  "term": "Prisma Integration",
+  "translation": "Prisma 集成",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS 与 Prisma ORM 的集成，提供类型安全的数据库访问和自动迁移。",
+  "actual_meaning": "Prisma 是新一代 ORM，通过 Schema 文件定义数据模型，自动生成类型安全的客户端，与 NestJS 的 DI 系统集成。",
+  "when_used": "需要类型安全的数据库访问、优先考虑开发体验、或需要自动迁移功能时。",
+  "example": "```typescript\n// schema.prisma\n// datasource db {\n//   provider = \"postgresql\"\n//   url      = env(\"DATABASE_URL\")\n// }\n// \n// model User {\n//   id    String @id @default(uuid())\n//   name  String\n//   email String @unique\n//   posts Post[]\n// }\n\n// prisma.service.ts\n@Injectable()\nexport class PrismaService extends PrismaClient implements OnModuleInit {\n  async onModuleInit() {\n    await this.$connect();\n  }\n}\n\n// users.service.ts\n@Injectable()\nexport class UsersService {\n  constructor(private prisma: PrismaService) {}\n\n  async findAll() {\n    return this.prisma.user.findMany({\n      include: { posts: true },\n    });\n  }\n\n  async create(data: Prisma.UserCreateInput) {\n    return this.prisma.user.create({ data });\n  }\n}\n```",
+  "best_practices": ["使用 Prisma Schema 定义数据模型", "利用自动生成的类型", "使用 Prisma Migrate 管理迁移"],
+  "common_mistakes": ["不使用生成的类型导致类型不安全", "直接在 Controller 中使用 PrismaClient"],
+  "error_cases": [{"error": "Prisma client not generated", "solution": "运行 npx prisma generate"}, {"error": "Migration failed", "solution": "检查 Schema 定义和数据库连接"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["module", "dependency-injection"], "next_skills": [], "related_skills": ["typeorm-nestjs", "mongoose-nestjs"], "scenarios": ["数据库访问", "类型安全 ORM", "自动迁移"]},
+  "related_terms": ["typeorm-nestjs", "mongoose-nestjs"],
+  "tags": ["prisma", "orm", "database"],
+  "source": "https://docs.nestjs.com/recipes/prisma"
+}

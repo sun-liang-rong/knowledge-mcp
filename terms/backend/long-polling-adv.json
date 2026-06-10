@@ -1,0 +1,19 @@
+{
+  "id": "backend_long_polling_adv",
+  "term": "Advanced Long Polling",
+  "translation": "高级长轮询",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "长轮询的高级实现，包括超时控制、心跳保活、并发连接管理、消息缓存和客户端重连策略。",
+  "actual_meaning": "长轮询是 WebSocket 和 SSE 的降级方案，客户端发送请求后服务端保持连接直到有新数据或超时，客户端收到响应后立即重新发起请求。",
+  "when_used": "无法使用 WebSocket/SSE 的环境、需要兼容旧浏览器、企业内网限制等场景。",
+  "example": "// 服务端\napp.get('/poll', async (req, res) => {\n  const lastId = req.query.lastId || 0;\n  const messages = await getMessagesAfter(lastId);\n  if (messages.length > 0) {\n    return res.json(messages);\n  }\n  // 等待新消息或超时\n  const result = await waitForMessages(lastId, 30000);\n  res.json(result);\n});\n\n// 客户端\nasync function poll() {\n  const res = await fetch(`/poll?lastId=${lastId}`);\n  const data = await res.json();\n  lastId = data[data.length - 1].id;\n  poll(); // 立即重新轮询\n}",
+  "best_practices": ["设置合理的超时时间（30-60 秒）", "实现消息缓存避免丢失", "客户端使用指数退避重连"],
+  "common_mistakes": ["超时时间过长导致连接堆积", "未处理服务端超时返回", "频繁轮询导致服务器压力过大"],
+  "error_cases": [{"error": "连接超时后客户端未重连", "solution": "确保客户端在收到响应（包括超时）后立即发起新的轮询"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["long-polling", "server-sent-events"], "next_skills": ["websocket-fallback"], "related_skills": ["long-polling", "sse-retry"], "scenarios": ["兼容性降级", "企业内网", "旧浏览器支持"]},
+  "related_terms": ["long-polling", "polling", "comet", "realtime"],
+  "tags": ["long-polling", "realtime", "fallback", "compatibility"],
+  "source": "长轮询最佳实践"
+}

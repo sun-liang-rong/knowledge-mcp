@@ -1,0 +1,25 @@
+{
+  "id": "js_observable",
+  "term": "Observable",
+  "translation": "Observable",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "响应式编程的数据流抽象（提案中）。",
+  "实际含义": "Observable是JavaScript的提案，提供了响应式编程的数据流抽象。它可以处理异步数据流、事件流、WebSocket等。Observable类似于Promise，但可以发出多个值。",
+  "when_used": "1. 响应式编程\n2. 事件处理\n3. WebSocket\n4. 流式数据\n5. 异步操作",
+  "example": "```javascript\n// 1. 创建Observable\nconst observable = new Observable(subscriber => {\n  subscriber.next(1);\n  subscriber.next(2);\n  subscriber.next(3);\n  subscriber.complete();\n});\n\n// 2. 订阅\nconst subscription = observable.subscribe({\n  next(value) { console.log(value); },\n  error(err) { console.error(err); },\n  complete() { console.log('done'); }\n});\n\n// 3. 取消订阅\nsubscription.unsubscribe();\n\n// 4. 操作符\nobservable\n  .filter(x => x > 1)\n  .map(x => x * 2)\n  .subscribe(console.log);\n\n// 5. 事件流\nconst clicks = new Observable(subscriber => {\n  document.addEventListener('click', e => {\n    subscriber.next(e);\n  });\n});\n\nclicks.subscribe(e => {\n  console.log('Clicked:', e.clientX, e.clientY);\n});\n\n// 6. WebSocket\nconst messages = new Observable(subscriber => {\n  const ws = new WebSocket('ws://example.com');\n  ws.onmessage = e => subscriber.next(e.data);\n  ws.onerror = e => subscriber.error(e);\n  ws.onclose = () => subscriber.complete();\n  \n  return () => ws.close();\n});\n\n// 7. 与Promise对比\n// Promise: 单值\n// Observable: 多值\n\n// 8. RxJS\nimport { fromEvent } from 'rxjs';\nimport { map, filter } from 'rxjs/operators';\n\nfromEvent(document, 'click')\n  .pipe(\n    map(e => e.clientX),\n    filter(x => x > 100)\n  )\n  .subscribe(console.log);\n```",
+  "best_practices": ["使用RxJS", "理解取消订阅", "使用操作符"],
+  "common_mistakes": ["不取消订阅", "内存泄漏", "不理解冷热Observable"],
+  "error_cases": [{"error": "Observable不支持", "solution": "使用RxJS polyfill"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "async"],
+    "next_skills": ["rxjs", "reactive_programming"],
+    "related_skills": ["rxjs", "async", "stream"],
+    "scenarios": ["响应式编程", "事件处理", "WebSocket"]
+  },
+  "related_terms": ["rxjs", "reactive_programming", "stream", "async_iterator"],
+  "tags": ["JavaScript", "Observable", "响应式编程"],
+  "source": "TC39提案, RxJS文档"
+}

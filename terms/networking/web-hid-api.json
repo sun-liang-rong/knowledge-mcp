@@ -1,0 +1,19 @@
+{
+  "id": "networking_web_hid_api",
+  "term": "WebHID API",
+  "translation": "Web HID API",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "WebHID API 允许 Web 应用与 HID（Human Interface Device）设备通信，如游戏手柄、键盘、特殊输入设备等。",
+  "actual_meaning": "WebHID 解决了传统 Gamepad API 无法访问非标准 HID 设备的问题，支持自定义 HID 报文的发送和接收。",
+  "when_used": "游戏外设控制、自定义输入设备开发、工业 HID 设备通信、特殊硬件控制。",
+  "example": "const devices = await navigator.hid.requestDevice({\n  filters: [{ vendorId: 0x1234 }]\n});\nconst device = devices[0];\nawait device.open();\nawait device.sendReport(0x01, data);\ndevice.addEventListener('inputreport', event => {\n  const data = event.data;\n});",
+  "best_practices": ["了解 HID 报文格式", "正确处理设备断开", "提供设备列表让用户选择"],
+  "common_mistakes": ["HID 报文格式解析错误", "未处理设备独占访问", "忽略设备的 HID descriptor"],
+  "error_cases": [{"error": "No HID device selected", "solution": "确认 filters 配置正确，检查设备是否支持 HID 协议"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["web-usb-api"], "next_skills": [], "related_skills": ["gamepad-api", "web-serial-api"], "scenarios": ["游戏外设", "自定义硬件", "工业控制"]},
+  "related_terms": ["web-usb-api", "gamepad-api", "web-serial-api"],
+  "tags": ["networking", "hid", "hardware", "web-api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/WebHID_API"
+}

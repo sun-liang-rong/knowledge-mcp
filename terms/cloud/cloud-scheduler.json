@@ -1,0 +1,19 @@
+{
+  "id": "cloud_cloud-scheduler",
+  "term": "Cloud Scheduler",
+  "translation": "云调度器",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "beginner",
+  "definition": "Cloud Scheduler 是 Google Cloud 的完全托管 cron 作业服务，支持 HTTP、Pub/Sub 和 App Engine 调用，提供可靠的定时任务执行。",
+  "actual_meaning": "Cloud Scheduler 是 Google Cloud 的 cron 即服务，替代传统的 crontab 管理，提供重试和监控。",
+  "when_used": "需要定期执行任务如数据同步、报表生成、API 调用时使用。",
+  "example": "# 创建 HTTP 调度任务\ngcloud scheduler jobs create http my-job \\\n  --schedule=\"0 */6 * * *\" \\\n  --uri=\"https://my-service.run.app/sync\" \\\n  --http-method=POST \\\n  --oidc-service-account-email=sa@project.iam.gserviceaccount.com\n\n# 创建 Pub/Sub 调度任务\ngcloud scheduler jobs create pubsub my-pubsub-job \\\n  --schedule=\"0 8 * * 1\" \\\n  --topic=my-topic \\\n  --message-body='{\"action\":\"weekly-report\"}'",
+  "best_practices": ["使用 OIDC 或 OAuth 进行身份验证", "配置重试策略处理临时失败", "使用时区配置确保任务在正确时间执行", "监控任务执行状态"],
+  "common_mistakes": ["cron 表达式时区不正确导致任务执行时间错误", "未配置重试导致临时失败任务丢失", "目标 URL 不可达导致任务持续失败"],
+  "error_cases": [{"error": "PERMISSION_DENIED: The caller does not have permission", "solution": "检查 Cloud Scheduler 服务账号是否有调用目标的权限"}, {"error": "DEADLINE_EXCEEDED: job execution timed out", "solution": "增加 attempt_deadline 配置或优化任务执行时间"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["cron"], "next_skills": ["cloud-tasks"], "related_skills": ["cloud-functions", "pubsub"], "scenarios": ["定时数据同步", "定期报表", "维护任务", "API 定时调用"]},
+  "related_terms": ["cloud-tasks", "cloud-functions", "pubsub"],
+  "tags": ["cron", "scheduler", "serverless", "google-cloud"],
+  "source": "Google Cloud Scheduler Documentation"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_rate-limit-k8s",
+  "term": "Rate Limiting",
+  "translation": "速率限制",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "在 Kubernetes 网关中限制每个客户端或路由的请求速率",
+  "actual_meaning": "速率限制防止 API 被滥用或过载，支持全局速率限制和本地速率限制两种模式",
+  "when_used": "需要保护后端服务不被过多请求压垮，或为不同客户端设置不同的请求配额时",
+  "example": "apiVersion: gateway.envoyproxy.io/v1alpha1\nkind: ClientTrafficPolicy\nmetadata:\n  name: rate-limit\nspec:\n  targetRef:\n    group: gateway.networking.k8s.io\n    kind: Gateway\n    name: my-gateway\n  rateLimit:\n    global:\n      rules:\n        - clientSelectors:\n            - headers:\n                - name: x-api-key\n                  type: Distinct\n          limit:\n            requests: 100\n            unit: Second",
+  "best_practices": ["使用 API Key 或客户端 IP 作为限流维度", "设置合理的限流阈值", "配合响应头告知客户端剩余配额"],
+  "common_mistakes": ["限流粒度太粗导致误伤正常用户", "未区分不同 API 的限流需求", "限流阈值设置不当"],
+  "error_cases": [{"error": "正常请求被限流拒绝返回 429", "solution": "调整限流阈值，或使用更精细的客户端标识区分不同用户"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kubernetes_backend-traffic-policy"], "next_skills": [], "related_skills": ["kubernetes_circuit-breaker-k8s", "kubernetes_backend-traffic-policy"], "scenarios": ["API 保护", "多租户限流"]},
+  "related_terms": ["backend-traffic-policy", "circuit-breaker-k8s"],
+  "tags": ["rate-limit", "traffic-management", "security"],
+  "source": "Gateway API 扩展文档"
+}

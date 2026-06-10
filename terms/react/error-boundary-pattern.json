@@ -1,0 +1,20 @@
+{
+  "id": "react_error-boundary-pattern",
+  "term": "Error Boundary Pattern",
+  "translation": "错误边界模式",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "React中使用错误边界组件捕获子组件树中JavaScript错误并显示降级UI的模式，防止整个应用崩溃。",
+  "实际_meaning": "在实际开发中用于包裹可能出错的组件区域，如数据展示区、第三方组件区，提供友好的错误提示而非白屏。",
+  "实际_meaning": "在实际开发中用于包裹可能出错的组件区域，如数据展示区、第三方组件区，提供友好的错误提示而非白屏。",
+  "when_used": "包裹数据展示区、第三方组件、异步组件、路由页面等可能出错的区域。",
+  "example": "class ErrorBoundary extends React.Component {\n  state = { hasError: false }\n  static getDerivedStateFromError(error) { return { hasError: true } }\n  componentDidCatch(error, info) { logError(error, info) }\n  render() {\n    if (this.state.hasError) return <h1>出错了</h1>\n    return this.props.children\n  }\n}\n// 使用\n<ErrorBoundary fallback={<ErrorPage />}>\n  <App />\n</ErrorBoundary>",
+  "best_practices": ["在路由级别设置错误边界", "记录错误日志用于监控", "提供重试机制让用户恢复"],
+  "common_mistakes": ["错误边界无法捕获事件处理器中的错误", "错误边界无法捕获异步代码错误", "过度使用错误边界导致错误被隐藏"],
+  "error_cases": [{"error": "错误边界未捕获异步错误", "solution": "使用try-catch处理异步错误，配合useState显示错误UI"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["react_component", "react_lifecycle"], "next_skills": ["react_error-handling", "react_monitoring"], "related_skills": ["react_suspense-pattern", "react_error-handling"], "scenarios": ["错误处理", "降级UI", "路由级别错误捕获"]},
+  "related_terms": ["componentDidCatch", "getDerivedStateFromError", "Suspense", "fallback"],
+  "tags": ["错误处理", "边界", "降级", "模式"],
+  "source": "React官方文档"
+}

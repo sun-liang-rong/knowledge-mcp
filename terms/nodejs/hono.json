@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_hono",
+  "term": "Hono",
+  "translation": "Hono",
+  "layer": "框架层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "Hono 是一个超快的 Web 框架，支持多种运行时（Node.js、Deno、Bun、Cloudflare Workers），基于 Web Standard API。",
+  "实际含义": "Hono 使用类似 Express 的 API 设计，但基于 Web Standard（Request/Response），内置中间件少但性能极佳。TypeScript 优先设计。",
+  "when_used": "边缘计算、Cloudflare Workers、多运行时项目、轻量 API 服务时。",
+  "example": "import { Hono } from 'hono';\nimport { cors } from 'hono/cors';\nimport { logger } from 'hono/logger';\n\nconst app = new Hono();\napp.use('*', logger());\napp.use('*', cors());\n\napp.get('/api/users', (c) => {\n  return c.json({ users: [] });\n});\n\napp.post('/api/users', async (c) => {\n  const body = await c.req.json();\n  return c.json({ created: true }, 201);\n});\n\nexport default app;",
+  "best_practices": ["利用 Hono 的 RPC 模式获得类型安全", "使用内置中间件减少依赖", "针对不同运行时适配"],
+  "common_mistakes": ["混淆 Hono 和 Express 的 API 差异", "不使用 TypeScript 的 RPC 类型功能", "在 Node.js 上不安装 @hono/node-server"],
+  "error_cases": [{"error": "Hono 在 Node.js 上无法运行", "solution": "安装 @hono/node-server 适配器"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["express"], "next_skills": ["fastify"], "related_skills": ["koa"], "scenarios": ["边缘计算", "API 服务", "多运行时"]},
+  "related_terms": ["fastify", "koa"],
+  "tags": ["framework", "edge", "web-standard"],
+  "source": "https://hono.dev/"
+}

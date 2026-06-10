@@ -1,0 +1,19 @@
+{
+  "id": "llm_json_constrained",
+  "term": "JSON Constrained Decoding",
+  "translation": "JSON约束解码",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "约束LLM输出必须符合JSON格式和指定Schema的技术，确保输出可被可靠解析。",
+  "actual_meaning": "在实际开发中，JSON约束解码是最常用的结构化解码方式。通过JSON Schema定义期望的输出结构，在解码时屏蔽不符合结构的token。比提示约束更可靠，避免了解析错误。",
+  "when_used": "API集成、函数调用参数、数据提取、结构化信息获取时使用。",
+  "example": "from openai import OpenAI\nclient = OpenAI()\n# 使用JSON模式\nresponse = client.chat.completions.create(\n    model='gpt-4o',\n    messages=[{'role': 'user', 'content': 'Extract: John, 30, NYC'}],\n    response_format={'type': 'json_object'}\n)\n# 使用JSON Schema\nresponse = client.chat.completions.create(\n    model='gpt-4o',\n    messages=[{'role': 'user', 'content': 'Extract person info'}],\n    response_format={\n        'type': 'json_schema',\n        'json_schema': {\n            'name': 'person',\n            'schema': {'type': 'object', 'properties': {'name': {'type': 'string'}, 'age': {'type': 'integer'}}}\n        }\n    }\n)",
+  "best_practices": ["定义严格的JSON Schema", "处理必填和可选字段", "验证输出的JSON格式"],
+  "common_mistakes": ["Schema定义过于宽松", "不处理JSON解析错误", "忽略嵌套结构的约束"],
+  "error_cases": [{"error": "输出的JSON不符合Schema", "solution": "使用更严格的Schema或后处理验证"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["structured-output", "json-mode"], "next_skills": ["grammar-constrained"], "related_skills": ["structured-decoding", "function-calling-format"], "scenarios": ["API集成", "数据提取"]},
+  "related_terms": ["structured-decoding", "json-mode", "function-calling-format"],
+  "tags": ["json", "constraint", "structured-output"],
+  "source": "OpenAI JSON Mode"
+}

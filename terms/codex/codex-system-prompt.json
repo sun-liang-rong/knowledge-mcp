@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-system-prompt",
+  "term": "Codex System Prompt",
+  "translation": "Codex系统提示词",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "Codex API中系统级别的提示消息，定义AI助手的角色、行为规范和输出格式约束，对模型行为有全局影响。",
+  "actual_meaning": "System prompt是Codex模型的\"人格设定\"，它不会被用户看到但会影响所有后续对话。好的system prompt能显著提高输出质量和一致性。支持多种语言、角色定义和格式约束。",
+  "when_used": "1. 定义AI助手的专业领域\n2. 约束输出格式和风格\n3. 设定安全和合规边界\n4. 提供背景知识和上下文\n5. 多轮对话的角色一致性",
+  "example": "```python\nimport openai\n\nclient = openai.OpenAI()\n\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[\n        {\n            \"role\": \"system\",\n            \"content\": \"\"\"你是一个专业的Python代码审查助手。\n规则：\n1. 只审查Python代码\n2. 关注安全性、性能和可读性\n3. 使用中文回答\n4. 输出格式：问题描述 + 严重程度 + 修复建议\"\"\"\n        },\n        {\n            \"role\": \"user\",\n            \"content\": \"请审查这段代码：\\n\" + code_snippet\n        }\n    ]\n)\n```\n\n```javascript\n// Node.js 示例\nconst response = await openai.chat.completions.create({\n  model: 'gpt-4',\n  messages: [\n    {\n      role: 'system',\n      content: 'You are a helpful coding assistant. Always provide code examples. Format output as markdown.'\n    },\n    { role: 'user', content: 'How do I sort an array?' }\n  ]\n});\n```",
+  "best_practices": ["system prompt应简洁明确", "包含输出格式要求", "设定安全边界防止有害输出"],
+  "common_mistakes": ["system prompt过长浪费token", "约束过于严格导致模型无法发挥", "忽略system prompt的优先级高于user prompt"],
+  "error_cases": [{"error": "模型忽略system prompt指令", "solution": "将关键指令放在prompt开头，用更明确的措辞"}, {"error": "输出格式不稳定", "solution": "在system prompt中给出具体输出示例"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": ["codex-user-prompt", "codex-assistant-prompt"], "related_skills": ["codex-context-window"], "scenarios": ["API开发", "对话系统"]},
+  "related_terms": ["codex-user-prompt", "codex-assistant-prompt", "codex-context-window"],
+  "tags": ["codex", "system-prompt", "ai", "prompt-engineering"],
+  "source": "OpenAI API文档 Chat Completions"
+}

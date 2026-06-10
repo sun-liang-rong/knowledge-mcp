@@ -1,0 +1,19 @@
+{
+  "id": "typescript_optional-chaining",
+  "term": "Optional Chaining",
+  "translation": "可选链",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "使用 ?. 运算符安全地访问可能为 null 或 undefined 的嵌套属性。",
+  "actual_meaning": "编译为短路求值的条件判断，遇到 null/undefined 立即返回 undefined，不再继续访问后续属性。",
+  "when_used": "访问 API 响应中的深层嵌套数据、DOM 元素属性、可能不存在的对象属性。",
+  "example": "const city = user?.address?.city;\nconst result = arr?.[0]?.name;\nconst value = obj?.method?.();",
+  "best_practices": ["替代冗长的 && 链式判断", "配合空值合并 ?? 提供默认值", "不要过度使用，避免掩盖数据结构问题"],
+  "common_mistakes": ["在赋值左侧使用 ?.（不允许）", "与逻辑或 || 混淆语义", "过度依赖 ?. 而不处理数据可能缺失的根本原因"],
+  "error_cases": [{"error": "The left-hand side of an optional chain cannot be assigned to", "solution": "先用条件判断确认存在性再赋值"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["nullish-coalescing"], "next_skills": ["strict-null-checks", "type-narrowing"], "related_skills": ["nullish-coalescing", "type-guard"], "scenarios": ["API 数据处理", "链式属性访问", "防御性编程"]},
+  "related_terms": ["nullish-coalescing", "null", "undefined", "type-guard"],
+  "tags": ["operator", "null-safety", "es2020"],
+  "source": "TypeScript 3.7+"
+}

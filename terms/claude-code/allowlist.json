@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_allowlist",
+  "term": "Allowlist",
+  "translation": "允许列表",
+  "layer": "术语层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "预定义的被允许执行的操作列表，Claude 执行这些操作时无需用户确认。",
+  "actual_meaning": "减少权限确认弹窗，提高开发效率的安全机制。",
+  "when_used": "频繁执行相同安全操作时，避免反复确认。",
+  "example": "```json\n{\n  \"permissions\": {\n    \"allow\": [\n      \"Read\",\n      \"Write\",\n      \"Bash(npm test)\",\n      \"Bash(npm run lint)\",\n      \"Bash(git status)\"\n    ]\n  }\n}\n```",
+  "best_practices": ["只允许明确安全的操作", "定期审查允许列表", "项目级别配置而非全局"],
+  "common_mistakes": ["允许过于宽泛的命令模式", "忘记从允许列表移除不再需要的项"],
+  "error_cases": [{"error": "意外允许了危险操作", "solution": "审查并收紧允许列表规则"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["claude-code_permission-system"], "next_skills": ["claude-code_denylist"], "related_skills": ["claude-code_settings-json"], "scenarios": ["团队开发规范", "CI/CD 安全配置"]},
+  "related_terms": ["claude-code_permission-system", "claude-code_denylist"],
+  "tags": ["security", "allowlist", "权限"],
+  "source": "Claude Code 官方文档"
+}

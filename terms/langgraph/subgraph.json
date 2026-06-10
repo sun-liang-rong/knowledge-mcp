@@ -1,0 +1,24 @@
+{
+  "id": "langgraph_subgraph",
+  "term": "Subgraph",
+  "translation": "子图",
+  "layer": "框架层",
+  "category": "langgraph",
+  "sub_category": "图结构",
+  "difficulty": "advanced",
+  "definition": "子图是LangGraph中可复用的、封装了独立工作流逻辑的图组件，可以作为节点嵌入到更大的父图中，实现模块化的智能体架构设计。",
+  "actual_meaning": "子图允许将复杂的智能体工作流拆分为多个独立的、可复用的子工作流。每个子图有自己的节点、边和状态管理，通过输入/输出模式与父图进行交互。这种设计带来了几个关键好处：关注点分离（每个子图负责一个具体任务）、可复用性（同一子图可在多处使用）、独立测试（子图可以单独测试）、团队协作（不同成员可以并行开发不同子图）。在多智能体系统中，每个智能体通常就是一个子图。",
+  "when_used": "1. 智能体工作流过于复杂，需要模块化拆分\n2. 多个智能体共享相同的子工作流逻辑\n3. 需要独立开发和测试智能体的各个组件",
+  "example": "```python\nfrom langgraph.graph import StateGraph, START, END\n\n# 定义子图：研究智能体\nresearch_graph = StateGraph(ResearchState)\nresearch_graph.add_node(\"search\", search_node)\nresearch_graph.add_node(\"analyze\", analyze_node)\nresearch_graph.add_edge(START, \"search\")\nresearch_graph.add_edge(\"search\", \"analyze\")\nresearch_graph.add_edge(\"analyze\", END)\n\nresearch_subgraph = research_graph.compile()\n\n# 定义子图：写作智能体\nwriting_graph = StateGraph(WritingState)\nwriting_graph.add_node(\"draft\", draft_node)\nwriting_graph.add_node(\"review\", review_node)\nwriting_graph.add_edge(START, \"draft\")\nwriting_graph.add_edge(\"draft\", \"review\")\nwriting_graph.add_edge(\"review\", END)\n\nwriting_subgraph = writing_graph.compile()\n\n# 父图组合子图\nmain_graph = StateGraph(MainState)\nmain_graph.add_node(\"researcher\", research_subgraph)  # 子图作为节点\nmain_graph.add_node(\"writer\", writing_subgraph)\nmain_graph.add_edge(START, \"researcher\")\nmain_graph.add_edge(\"researcher\", \"writer\")\nmain_graph.add_edge(\"writer\", END)\n```",
+  "common_misunderstanding": "1. 以为子图只是普通节点的别名，实际上子图是完整的独立图结构，有自己的状态管理和执行逻辑\n2. 认为子图之间可以直接通信，实际上子图之间只能通过父图的状态传递进行间接通信",
+  "error_cases": [
+    {"error": "子图状态模式不兼容", "description": "子图的输入/输出状态与父图的状态模式不匹配", "solution": "确保子图的状态模式是父图状态模式的子集，或添加状态转换逻辑"},
+    {"error": "子图内部错误向上传播", "description": "子图中某个节点抛出异常导致整个父图执行中断", "solution": "在子图内部实现错误处理，使用条件边处理失败情况"}
+  ],
+  "related_terms": ["graph_compilation", "state_graph", "multi_agent", "task_decomposition"],
+  "tags": ["langgraph", "图结构", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

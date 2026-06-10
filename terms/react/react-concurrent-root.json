@@ -1,0 +1,19 @@
+{
+  "id": "react_concurrent_root",
+  "term": "Concurrent Root",
+  "translation": "并发根节点",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "React 18 引入的并发渲染模式，通过 createRoot 创建的根节点支持并发特性，允许 React 中断和恢复渲染。",
+  "actual_meaning": "使用 createRoot 替代 ReactDOM.render 启用并发模式，使 React 能够同时处理多个渲染任务，提升用户交互响应性。",
+  "when_used": "React 18+ 项目、需要并发特性（useTransition、useDeferredValue）、需要更好的交互响应性时。",
+  "example": "import { createRoot } from 'react-dom/client';\n\n// React 18 并发根节点\nconst root = createRoot(document.getElementById('root'));\nroot.render(<App />);\n\n// 旧方式（已废弃）\n// ReactDOM.render(<App />, document.getElementById('root'));",
+  "best_practices": ["使用 createRoot 替代 ReactDOM.render", "利用并发特性优化交互体验", "避免在渲染期间产生副作用"],
+  "common_mistakes": ["继续使用已废弃的 ReactDOM.render", "不理解并发渲染的可中断性", "在渲染期间执行状态更新导致无限循环"],
+  "error_cases": [{"error": "ReactDOM.render is no longer supported in React 18", "solution": "使用 createRoot 替代 ReactDOM.render"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["concurrent-mode", "use-transition"], "next_skills": ["react-suspense-with-transitions", "react-suspense-list"], "related_skills": ["concurrent-features"], "scenarios": ["React 18 迁移", "交互性能优化", "并发渲染"]},
+  "related_terms": ["react", "concurrent-mode", "createRoot", "react-18"],
+  "tags": ["react", "concurrent", "rendering", "performance"],
+  "source": "React 18 官方文档"
+}

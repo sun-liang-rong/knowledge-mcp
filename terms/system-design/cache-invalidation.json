@@ -1,0 +1,19 @@
+{
+  "id": "system-design_cache-invalidation",
+  "term": "Cache Invalidation",
+  "translation": "缓存失效",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "当底层数据变更时，主动或被动地清除或更新缓存中的过期数据",
+  "actual_meaning": "被Phil Karlton称为计算机科学两大难题之一，需要在一致性和性能间权衡，策略包括TTL、主动失效、事件驱动等",
+  "when_used": "CDN、应用缓存、数据库查询缓存",
+  "example": "// 延迟双删策略\nasync function update(key, value) {\n  await cache.del(key);\n  await db.update(key, value);\n  setTimeout(() => cache.del(key), 500);\n}",
+  "best_practices": ["使用TTL兜底", "写操作时主动失效", "延迟双删处理主从延迟"],
+  "common_mistakes": ["只更新数据库不更新缓存", "缓存和数据库操作非原子导致不一致"],
+  "error_cases": [{"error": "并发读写导致缓存与数据库不一致", "solution": "使用延迟双删或订阅binlog异步更新"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["缓存基础", "并发控制"], "next_skills": ["cache-stampede", "write-behind-sd"], "related_skills": ["cache-aside-sd"], "scenarios": ["高并发系统", "数据一致性"]},
+  "related_terms": ["cache-stampede", "cache-aside-sd", "write-behind-sd"],
+  "tags": ["缓存", "一致性"],
+  "source": "系统设计"
+}

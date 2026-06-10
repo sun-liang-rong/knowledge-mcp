@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-chat-language",
+  "term": "Aider Chat Language",
+  "translation": "Aider对话语言",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "配置Aider与AI对话使用的语言，支持中文、英文、日文等多种语言，影响AI的回复语言。",
+  "actual_meaning": "Chat Language让开发者可以用母语与Aider交流。设置后AI会用指定语言回复，提交信息也使用该语言。适合非英语母语的开发者。",
+  "when_used": "1. 使用中文与AI交流\n2. 生成中文提交信息\n3. 中文注释和文档\n4. 团队中文协作\n5. 学习和理解",
+  "example": "```bash\n# 设置中文\naider --chat-language zh\n\n# 设置英文\naider --chat-language en\n\n# 设置日文\naider --chat-language ja\n\n# 在配置文件中\necho 'chat-language: zh' >> .aider.conf.yml\n```\n\n```yaml\n# .aider.conf.yml\nchat-language: zh\n\n# AI会用中文回复\n# 提交信息也会用中文\n```\n\n```\n# 中文对话示例\n用户: 添加用户注册功能\nAI: 我来为您添加用户注册功能。我会:\n1. 创建用户注册API端点\n2. 添加输入验证\n3. 实现密码加密\n4. 编写测试用例\n\n# 中文提交信息\nfeat: 添加用户注册功能\n\n- 创建 POST /api/users/register 端点\n- 添加邮箱格式验证\n- 实现bcrypt密码加密\n- 添加注册功能测试\n```",
+  "best_practices": ["非英语母语者设置本地语言", "团队统一语言设置", "代码注释可以保持英文"],
+  "common_mistakes": ["不设置导致AI用英文回复", "代码变量名也用中文", "混合语言导致混乱"],
+  "error_cases": [{"error": "Language not supported", "solution": "使用支持的语言代码"}, {"error": "AI still uses English", "solution": "在prompt中明确要求使用中文"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider"], "next_skills": [], "related_skills": ["aider-config-file"], "scenarios": ["本地化", "团队协作"]},
+  "related_terms": ["aider-config-file"],
+  "tags": ["aider", "language", "localization", "chinese"],
+  "source": "Aider文档 Chat Language"
+}

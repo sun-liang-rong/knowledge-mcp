@@ -1,0 +1,19 @@
+{
+  "id": "python_django_migrations",
+  "term": "Django Migrations",
+  "translation": "Django 数据库迁移",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Django 的数据库版本控制系统，通过 Python 文件记录模型变更，支持自动生成、手动编辑、正向迁移和回滚。",
+  "actual_meaning": "makemigrations 生成迁移文件，migrate 执行迁移。迁移文件是数据库 Schema 变更的唯一真相来源。",
+  "when_used": "模型字段变更、索引调整、数据迁移（Data Migration）、新应用初始化等数据库结构变更场景。",
+  "example": "# 生成迁移\n# python manage.py makemigrations\n\n# 执行迁移\n# python manage.py migrate\n\n# 数据迁移示例\nfrom django.db import migrations\n\ndef forwards(apps, schema_editor):\n    User = apps.get_model('auth', 'User')\n    User.objects.filter(is_active=True).update(status='active')\n\nclass Migration(migrations.Migration):\n    dependencies = [('auth', '0012_alter_user')]\n    operations = [migrations.RunPython(forwards)]",
+  "best_practices": ["每次模型变更后立即生成迁移", "数据迁移中使用 apps.get_model 获取历史模型", "生产环境执行前先在测试环境验证"],
+  "common_mistakes": ["手动修改数据库而不更新迁移文件", "迁移文件冲突未正确解决", "数据迁移中引用当前模型而非历史模型"],
+  "error_cases": [{"error": "MigrationConflict: 相互依赖的迁移冲突", "solution": "使用 python manage.py makemigrations --merge 合并冲突"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["django-model"], "next_skills": ["django-signals-adv", "django-orm-adv"], "related_skills": ["django-model"], "scenarios": ["数据库版本管理", "团队协作", "生产环境部署"]},
+  "related_terms": ["django", "migration", "schema", "database"],
+  "tags": ["django", "migration", "database", "devops"],
+  "source": "Django 官方文档"
+}

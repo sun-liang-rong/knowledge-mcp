@@ -1,0 +1,28 @@
+{
+  "id": "python_operator_module",
+  "term": "operator module",
+  "translation": "运算符模块",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "operator模块将Python运算符实现为函数，可用于map、filter、sorted等高阶函数中替代lambda。",
+  "actual_meaning": "提供运算符的函数版本，比lambda更高效、更可读，是函数式编程的重要工具。",
+  "when_used": "配合sorted的key参数、map/filter函数、函数式编程。",
+  "example": "from operator import itemgetter, attrgetter\nstudents = [{'name': 'Bob', 'age': 25}, {'name': 'Alice', 'age': 22}]\nsorted_students = sorted(students, key=itemgetter('age'))",
+  "best_practices": [
+    "用itemgetter替代lambda x: x['key']",
+    "用attrgetter替代lambda x: x.attr",
+    "用operator.add替代lambda x, y: x + y"
+  ],
+  "common_mistakes": [
+    "用lambda替代operator函数导致性能损失",
+    "attrgetter不支持嵌套属性访问（需用字符串如'a.b'）"
+  ],
+  "error_cases": [
+    {"error": "KeyError in itemgetter", "solution": "确认字典中存在对应的键"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["functools", "python_basics"], "next_skills": ["functional-programming", "itertools"], "related_skills": ["functools-partial", "lambda"], "scenarios": ["数据排序", "函数式编程"]},
+  "related_terms": ["functools-partial", "functools", "itertools"],
+  "tags": ["函数式编程", "运算符", "工具库"],
+  "source": "Python标准库operator模块"
+}

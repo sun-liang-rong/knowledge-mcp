@@ -1,0 +1,19 @@
+{
+  "id": "javascript_decorator_pattern",
+  "term": "Decorator Pattern",
+  "translation": "装饰器模式",
+  "layer": "架构层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "装饰器模式动态地给对象添加新功能，不修改原有对象的结构。通过包装原始对象来扩展其行为，比继承更灵活。",
+  "actual_meaning": "装饰器模式在 JavaScript 中可以通过高阶函数、Proxy、或 ES 装饰器提案实现。广泛用于日志、缓存、权限、性能监控等横切关注点。",
+  "when_used": "需要动态添加功能、实现横切关注点（日志/缓存/权限）、不修改原始代码时使用。",
+  "example": "// 高阶函数装饰器\nfunction withLogging(fn) {\n  return function(...args) {\n    console.log(`Calling ${fn.name} with`, args);\n    const result = fn.apply(this, args);\n    console.log(`${fn.name} returned`, result);\n    return result;\n  };\n}\n\nfunction withCache(fn) {\n  const cache = new Map();\n  return function(...args) {\n    const key = JSON.stringify(args);\n    if (cache.has(key)) return cache.get(key);\n    const result = fn.apply(this, args);\n    cache.set(key, result);\n    return result;\n  };\n}\n\n// 组合装饰器\nfunction add(a, b) { return a + b; }\nconst loggedAdd = withLogging(add);\nconst cachedAdd = withCache(loggedAdd);\n\n// ES 装饰器提案\nclass MyService {\n  @log\n  @cache(1000)\n  async fetchData(id) {\n    return await fetch(`/api/data/${id}`);\n  }\n}",
+  "best_practices": ["使用高阶函数实现简单装饰器", "装饰器应该是可组合的", "保持装饰器的透明性（不改变原函数签名）", "考虑使用 ES 装饰器提案的语法"],
+  "common_mistakes": ["装饰器丢失原函数的 this 上下文", "装饰器顺序影响结果", "忘记保存原函数引用"],
+  "error_cases": [{"error": "装饰器中 this 指向错误", "solution": "使用 apply/call 正确传递 this 上下文"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["javascript_closure", "javascript_class"], "next_skills": ["javascript_proxy_pattern"], "related_skills": ["javascript_mixin_pattern", "javascript_composition"], "scenarios": ["日志记录", "缓存", "权限控制", "性能监控"]},
+  "related_terms": ["decorators-proposal", "proxy-pattern", "higher-order-function"],
+  "tags": ["pattern", "decorator", "behavioral", "extension"],
+  "source": "Design Patterns"
+}

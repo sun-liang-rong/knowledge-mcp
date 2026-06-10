@@ -1,0 +1,38 @@
+{
+  "id": "devops_vault",
+  "term": "HashiCorp Vault",
+  "translation": "Vault密钥管理工具",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "HashiCorp开发的企业级密钥管理工具，提供密钥存储、动态密钥生成、数据加密、身份认证等功能。",
+  "actual_meaning": "Vault是密钥管理的行业标准工具。核心功能包括：KV存储（静态密钥）、动态密钥（按需生成临时凭据）、Transit（加密即服务）、PKI（证书管理）。Vault支持多种认证方式（Token、LDAP、Kubernetes、AWS IAM等），提供细粒度的ACL策略控制访问权限。",
+  "when_used": "1. 需要安全管理大量敏感信息时\n2. 需要动态生成数据库凭据时\n3. 需要加密即服务（Encryption as a Service）时\n4. 需要管理PKI证书时",
+  "example": "```bash\n# Vault安装和配置\n# 使用Docker运行\ndocker run -d --name vault \\\n  -p 8200:8200 \\\n  --cap-add=IPC_LOCK \\\n  -e VAULT_ADDR='http://127.0.0.1:8200' \\\n  hashicorp/vault:latest server\n\n# 初始化Vault\nvault operator init\n# 保存好Unseal Key和Root Token\n\n# 解封Vault\nvault operator unseal <key1>\nvault operator unseal <key2>\nvault operator unseal <key3>\n\n# 登录\nvault login <root-token>\n\n# 启用KV引擎\nvault secrets enable -path=secret kv-v2\n\n# 写入密钥\nvault kv put secret/myapp/config \\\n  db_host=localhost \\\n  db_port=5432 \\\n  db_user=admin \\\n  db_pass=s3cr3t\n\n# 读取密钥\nvault kv get secret/myapp/config\nvault kv get -field=db_pass secret/myapp/config\n\n# 配置Kubernetes认证\nvault auth enable kubernetes\nvault write auth/kubernetes/config \\\n  kubernetes_host=https://kubernetes.default.svc\n\n# 创建策略\nvault policy write myapp - <<EOF\npath \"secret/data/myapp/*\" {\n  capabilities = [\"read\", \"list\"]\n}\nEOF\n\n# 创建Kubernetes认证角色\nvault write auth/kubernetes/role/myapp \\\n  bound_service_account_names=myapp \\\n  bound_service_account_namespaces=production \\\n  policies=myapp \\\n  ttl=1h\n```",
+  "best_practices": [
+    "启用审计日志记录所有操作",
+    "使用自动解封（Auto Unseal）配合云KMS",
+    "实施最小权限策略",
+    "定期轮换Root Token",
+    "使用动态密钥而非静态密钥"
+  ],
+  "common_mistakes": [
+    "Unseal Key和Root Token没有安全保管",
+    "没有启用审计日志",
+    "策略过于宽松，给予过多权限"
+  ],
+  "error_cases": [
+    {"error": "Vault被锁定（Sealed）", "solution": "使用Unseal Key解封，配置Auto Unseal避免此问题"},
+    {"error": "应用无法读取密钥", "solution": "检查认证配置、策略权限、密钥路径是否正确"}
+  ],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["security-basics", "kubernetes"],
+    "next_skills": ["zero-trust-architecture", "pki-management"],
+    "related_skills": ["secrets-management", "devsecops", "kubernetes"],
+    "scenarios": ["密钥管理", "动态数据库凭据", "证书管理"]
+  },
+  "related_terms": ["devops_secrets_management", "devops_devsecops"],
+  "tags": ["devops", "vault", "security", "secrets"],
+  "source": "开发者知识图谱"
+}

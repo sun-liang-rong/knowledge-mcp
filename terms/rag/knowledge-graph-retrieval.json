@@ -1,0 +1,19 @@
+{
+  "id": "rag_knowledge_graph_retrieval",
+  "term": "Knowledge Graph Retrieval",
+  "translation": "知识图谱检索",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "expert",
+  "definition": "利用知识图谱中结构化的实体和关系进行精确的事实检索和推理",
+  "actual_meaning": "在实际开发中，将查询转化为图谱查询语言(如Cypher)，在知识图谱中检索实体属性、关系路径和子图结构",
+  "when_used": "当需要精确的事实查询、关系推理或多实体关联分析时",
+  "example": "```python\ndef kg_retrieval(query):\n    # 查询理解\n    parsed = query_parser.parse(query)\n    \n    # 转换为图查询\n    if parsed.query_type == 'entity_attribute':\n        cypher = f\"MATCH (n:Entity {{name: '{parsed.entity}'}}) RETURN n.{parsed.attribute}\"\n    elif parsed.query_type == 'relationship':\n        cypher = f\"MATCH (a)-[r]-(b) WHERE a.name = '{parsed.entity}' RETURN type(r), b.name\"\n    elif parsed.query_type == 'path':\n        cypher = f\"MATCH path = (a)-[*1..3]-(b) WHERE a.name = '{parsed.start}' AND b.name = '{parsed.end}' RETURN path\"\n    \n    results = graph_db.execute(cypher)\n    return format_results(results)\n```",
+  "best_practices": ["维护高质量的知识图谱", "实现自然语言到图查询的转换", "支持模糊匹配和近似查询", "图谱与向量检索互补"],
+  "common_mistakes": ["图谱数据不完整或过时", "查询转换不准确", "未处理图谱中的歧义"],
+  "error_cases": [{"error": "自然语言查询无法正确转换为图查询", "solution": "实现多策略转换和回退到向量检索"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["graph-retrieval"], "next_skills": [], "related_skills": ["entity-retrieval", "graph-rag"], "scenarios": ["事实问答", "关系推理", "企业知识管理"]},
+  "related_terms": ["graph-retrieval", "knowledge-graph-rag", "entity-retrieval"],
+  "tags": ["retrieval", "knowledge-graph", "structured", "reasoning"],
+  "source": "Knowledge Graph + RAG Research"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "github_codescan",
+  "term": "CodeScan",
+  "translation": "代码扫描",
+  "layer": "框架层",
+  "category": "github",
+  "sub_category": "版本控制",
+  "difficulty": "intermediate",
+  "definition": "GitHub的代码扫描功能，基于CodeQL引擎自动分析代码中的安全漏洞和代码质量问题，在PR和推送时提供实时反馈。",
+  "actual_meaning": "GitHub Code Scan使用CodeQL语义分析引擎对代码进行深度扫描，能够发现SQL注入、XSS、路径遍历等安全漏洞以及代码质量问题。它集成在GitHub Actions中，可以在每次PR或推送时自动运行，也可以配置为定时扫描。Code Scan支持多种语言（JavaScript、Python、Java、C/C++等），扫描结果直接显示在PR的Security标签页中。",
+  "when_used": "1. PR提交时自动进行安全检查\n2. 定期扫描仓库中的安全漏洞\n3. 企业合规要求代码安全扫描\n4. 开源项目的安全审计",
+  "example": "```yaml\n# .github/workflows/codeql.yml\n# CodeQL代码扫描工作流\nname: \"CodeQL\"\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n  schedule:\n    - cron: '0 6 * * 1'  # 每周一UTC 6:00\n\njobs:\n  analyze:\n    runs-on: ubuntu-latest\n    permissions:\n      security-events: write\n    strategy:\n      matrix:\n        language: ['javascript', 'python']\n    steps:\n      - uses: actions/checkout@v4\n      - uses: github/codeql-action/init@v3\n        with:\n          languages: ${{ matrix.language }}\n          queries: security-and-quality\n      - uses: github/codeql-action/autobuild@v3\n      - uses: github/codeql-action/analyze@v3\n        with:\n          category: \"/language:${{ matrix.language }}\"\n```\n\n```bash\n# 查看扫描结果\ngit clone owner/repo\ncd repo\n# 在GitHub仓库页面 -> Security -> Code scanning alerts\n\n# 本地运行CodeQL\n# 安装CodeQL CLI\ngh extension install github/gh-codeql\n\n# 创建数据库\ngit clone owner/repo repo\ncd repo\ncodeql database create my-db --language=javascript\n\n# 运行查询\ncodeql database analyze my-db javascript-code-scanning.qls --format=sarif-latest --output=results.sarif\n```",
+  "common_misunderstanding": "1. Code Scan只检查安全漏洞：也可以配置检查代码质量问题\n2. 扫描是即时的：大型仓库的首次扫描可能需要较长时间\n3. 所有语言都支持：CodeQL支持的语言有限，非支持语言需要其他工具\n4. 扫描结果100%准确：可能存在误报，需要人工确认",
+  "error_cases": [
+    {
+      "error": "扫描工作流失败",
+      "description": "CodeQL Action运行失败",
+      "solution": "检查语言配置是否正确，确保autobuild步骤能成功构建项目"
+    },
+    {
+      "error": "误报过多",
+      "description": "扫描结果中有大量误报",
+      "solution": "在仓库设置中调整扫描规则的严重级别，或添加自定义查询过滤器"
+    }
+  ],
+  "related_terms": ["secret_scanning", "dependabot", "actions", "security"],
+  "tags": ["github", "安全", "代码扫描", "CodeQL", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

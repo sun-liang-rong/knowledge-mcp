@@ -1,0 +1,32 @@
+{
+  "id": "git_reflog",
+  "term": "Reflog",
+  "translation": "引用日志",
+  "layer": "框架层",
+  "category": "git",
+  "sub_category": "版本控制",
+  "difficulty": "advanced",
+  "definition": "Git的引用日志，记录HEAD和分支引用的所有变更历史，包括被删除的提交和重置操作，是Git的\"后悔药\"机制。",
+  "actual_meaning": "Reflog是Git本地维护的一个日志文件，记录了HEAD和每个分支引用的所有变更操作（提交、合并、变基、重置等）。即使执行了git reset --hard删除了提交，只要reflog中还有记录，就可以通过git reflog找到对应的commit hash并恢复。reflog是纯本地的，默认保留90天，不会被推送到远程仓库。",
+  "when_used": "1. 误执行git reset --hard后恢复提交\n2. 变基失败后找回原始提交\n3. 误删分支后恢复分支\n4. 找回被覆盖的提交历史",
+  "example": "```bash\n# 1. 查看reflog\ngit reflog\n# 输出示例:\n# abc1234 HEAD@{0}: reset: moving to HEAD~3\n# def5678 HEAD@{1}: commit: feat: 添加用户导出\n# ghi9012 HEAD@{2}: commit: fix: 修复登录bug\n# jkl3456 HEAD@{3}: commit: feat: 新增搜索功能\n\n# 2. 查看特定分支的reflog\ngit reflog show main\n\n# 3. 恢复误删的提交\ngit reflog\n# 找到误删前的commit hash\ngit reset --hard def5678\n# 或使用reflog引用\ngit reset --hard HEAD@{1}\n\n# 4. 恢复误删的分支\ngit branch -D feature/important\ngit reflog\n# 找到分支最后的commit hash\ngit checkout -b feature/important def5678\n\n# 5. 恢复误执行的reset\ngit reset --hard HEAD~5\ngit reflog\n# 找到reset前的位置\ngit reset --hard HEAD@{1}\n\n# 6. 查看reflog的过期时间\ngit config gc.reflogExpire\n# 默认: 90天\n\n# 7. 设置reflog过期时间\ngit config gc.reflogExpire 180.days\n\n# 8. 清理过期的reflog记录\ngit reflog expire --expire=now --all\ngit gc --prune=now\n# 警告: 这会永久删除不可达的提交\n\n# 9. 使用reflog进行diff\ngit diff HEAD@{0} HEAD@{3}\n```",
+  "common_misunderstanding": "1. reflog记录永久保存：默认保留90天，可通过配置修改\n2. reflog会推送到远程：reflog是纯本地的，不会被推送\n3. reflog可以恢复任何内容：gc清理后的提交无法通过reflog恢复\n4. reflog只记录提交：还记录合并、变基、重置等所有引用变更",
+  "error_cases": [
+    {
+      "error": "reflog中找不到记录",
+      "description": "执行gc后reflog记录被清理",
+      "solution": "尽快恢复，gc清理后可能无法找回。设置更长的gc.reflogExpire"
+    },
+    {
+      "error": "reflog混乱",
+      "description": "多次操作后难以从reflog中定位目标提交",
+      "solution": "使用git reflog --date=relative查看相对时间，结合git show查看提交详情"
+    }
+  ],
+  "related_terms": ["reset", "revert", "rebase", "branch", "commit"],
+  "tags": ["git", "版本控制", "数据恢复", "reflog", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

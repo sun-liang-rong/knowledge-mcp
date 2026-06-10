@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_helm-repo",
+  "term": "Helm Repository",
+  "translation": "Helm 仓库",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "beginner",
+  "definition": "存储和分发 Helm Chart 的 HTTP 服务器，提供 Chart 的索引和下载",
+  "actual_meaning": "Helm 仓库是一个包含 index.yaml 索引文件和打包 Chart 的 HTTP 服务，用户通过添加仓库来搜索和安装 Chart",
+  "when_used": "需要从公共或私有仓库安装 Chart，或搭建私有 Chart 仓库时",
+  "example": "# 添加仓库\nhelm repo add bitnami https://charts.bitnami.com/bitnami\nhelm repo update\n# 搜索 Chart\nhelm search repo bitnami/nginx\n# 安装\nhelm install my-nginx bitnami/nginx\n# 搭建私有仓库\nhelm repo index . --url https://charts.example.com\n# 使用 chartmuseum\ndocker run -d -p 8080:8080 chartmuseum/chartmuseum",
+  "best_practices": ["定期 helm repo update 更新索引", "搭建私有仓库存储内部 Chart", "使用 OCI registry 存储 Chart"],
+  "common_mistakes": ["未更新仓库索引导致找不到新版本", "仓库 URL 变更后未重新添加", "私有仓库未配置认证"],
+  "error_cases": [{"error": "helm search 找不到 Chart", "solution": "执行 helm repo update 更新本地索引，确认仓库 URL 正确"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["kubernetes_helm"], "next_skills": ["kubernetes_helm-chart"], "related_skills": ["kubernetes_helm-chart"], "scenarios": ["Chart 分发", "私有仓库搭建"]},
+  "related_terms": ["helm", "helm-chart"],
+  "tags": ["helm", "repository", "distribution"],
+  "source": "Helm 官方文档"
+}

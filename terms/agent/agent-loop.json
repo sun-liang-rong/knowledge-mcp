@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_loop",
+  "term": "Agent Loop",
+  "translation": "智能体循环",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "beginner",
+  "definition": "Agent运行的核心控制循环：观察环境→思考推理→选择行动→执行操作→获取反馈→再次观察，不断迭代直到任务完成或达到终止条件。",
+  "actual_mean义": "Agent Loop是所有Agent系统的运行时基础。每一轮循环中，Agent接收用户输入和环境反馈，经过LLM推理决定下一步行动（调用工具/回复用户/继续思考），执行后获取结果进入下一轮，直到判断任务完成。",
+  "when_used": "构建任何AI Agent系统的基础架构、理解Agent的运行机制、设计Agent的控制流程。",
+  "example": "class AgentLoop:\n    def __init__(self, llm, tools, max_iterations=10):\n        self.llm = llm\n        self.tools = {t.name: t for t in tools}\n        self.max_iterations = max_iterations\n    \n    def run(self, user_input):\n        messages = [HumanMessage(content=user_input)]\n        for i in range(self.max_iterations):\n            response = self.llm.invoke(messages)\n            if response.tool_calls:\n                for call in response.tool_calls:\n                    result = self.tools[call.name].invoke(call.args)\n                    messages.append(ToolMessage(content=result))\n            else:\n                return response.content  # 任务完成\n        return '达到最大迭代次数'",
+  "best_practices": ["设置最大迭代次数防止无限循环", "在循环中维护清晰的消息历史", "实现优雅的超时和错误处理"],
+  "common_mistakes": ["没有最大迭代限制导致Agent陷入死循环", "循环中丢失上下文导致Agent反复执行相同操作", "不处理工具执行异常导致循环中断"],
+  "error_cases": [{"error": "Agent反复调用同一工具但结果不满足要求", "solution": "在系统提示词中明确终止条件，或检测重复行为后强制终止"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["agent-planning", "agent-reasoning", "react-agent"], "related_skills": ["agent-state", "agent-context"], "scenarios": ["Agent系统开发", "对话系统构建", "自动化工作流"]},
+  "related_terms": ["react-agent", "agent-state", "agent-planning"],
+  "tags": ["agent", "loop", "core", "architecture"],
+  "source": "Agent Systems Design Patterns"
+}

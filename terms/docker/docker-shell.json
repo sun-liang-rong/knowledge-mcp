@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-shell",
+  "term": "Docker SHELL",
+  "translation": "Docker Shell 指令",
+  "layer": "术语层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "Dockerfile 中的 SHELL 指令，覆盖默认 shell 用于后续的 RUN 指令",
+  "actual_meaning": "默认 Linux 使用 [\"/bin/sh\", \"-c\"]，Windows 使用 [\"cmd\", \"/S\", \"/C\"]。SHELL 指令可更改默认 shell，影响 RUN 指令的执行方式",
+  "when_used": "需要使用特定 shell（如 bash）执行 RUN 命令，或在 Windows 容器中切换 shell 时",
+  "example": "SHELL [\"/bin/bash\", \"-o\", \"pipefail\", \"-c\"]\nRUN echo \"hello\" | grep \"hell\"\n# Windows 容器\nSHELL [\"powershell\", \"-Command\"]",
+  "best_practices": ["使用 SHELL 设置 bash 并启用 pipefail", "在 Windows 容器中明确指定 shell", "了解 shell 切换对 RUN 指令的影响"],
+  "common_mistakes": ["不了解默认 shell 导致脚本行为异常", "忘记设置 pipefail 导致管道错误被忽略", "在不同 shell 间切换导致语法不兼容"],
+  "error_cases": [{"error": "管道命令中前面的失败未被捕获", "solution": "使用 SHELL [\"/bin/bash\", \"-o\", \"pipefail\", \"-c\"] 确保管道中任何命令失败都会中断"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dockerfile", "docker-cmd"], "next_skills": ["docker-tini", "docker-init-process"], "related_skills": ["docker-cmd"], "scenarios": ["脚本执行环境配置", "Windows 容器构建"]},
+  "related_terms": ["dockerfile", "docker-cmd"],
+  "tags": ["build", "shell", "command"],
+  "source": "Docker 官方文档"
+}

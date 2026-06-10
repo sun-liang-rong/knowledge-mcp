@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-md-frontmatter",
+  "term": "CLAUDE.md Frontmatter",
+  "translation": "CLAUDE.md 前置元数据",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "CLAUDE.md 文件中的 YAML 前置元数据区域，用于声明项目级配置和指令。",
+  "actual_meaning": "CLAUDE.md 不仅是纯文本指令文件，还可以通过 frontmatter 包含结构化的配置信息，如允许的工具、模型偏好等，影响 Claude Code 的行为方式。",
+  "when_used": "需要为项目配置 Claude Code 的默认行为、工具权限或模型选择时。",
+  "example": "```markdown\n---\nallowedTools:\n  - Read\n  - Write\n  - Bash\ndisallowedTools:\n  - WebFetch\nmodel: claude-sonnet-4-20250514\n---\n\n# 项目规范\n\n本项目使用 TypeScript strict 模式。\n所有函数必须有 JSDoc 注释。\n```",
+  "best_practices": ["将项目级规范写入 CLAUDE.md", "在 monorepo 的子目录放置局部 CLAUDE.md", "定期更新以反映项目架构变化"],
+  "common_mistakes": ["在 CLAUDE.md 中放入过多无关信息导致上下文浪费", "忘记在 monorepo 子目录中创建局部配置"],
+  "error_cases": [{"error": "frontmatter 格式错误导致配置不生效", "solution": "确保 YAML 格式正确，使用 --- 分隔符"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-cli", "yaml-basics"], "next_skills": ["claude-memory", "claude-projects-workspace"], "related_skills": ["claude-config-precedence", "project-context"], "scenarios": ["项目初始化", "团队规范配置"]},
+  "related_terms": ["claude-md", "project-context", "settings-json"],
+  "tags": ["configuration", "frontmatter", "project-setup"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/memory"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-permissions-scope",
+  "term": "Claude Code Permissions Scope",
+  "translation": "Claude Code 权限作用域",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code 权限系统的分层作用域设计，包括全局、项目和会话三个层级的权限控制。",
+  "actual_meaning": "权限配置可以在多个层级定义，从全局用户设置到项目级配置再到会话级临时权限，形成一个优先级层次结构，高层级配置覆盖低层级。",
+  "when_used": "需要精细控制 Claude Code 可以执行的操作范围，如允许某些 Bash 命令而禁止其他危险操作。",
+  "example": "```json\n// 全局 ~/.claude/settings.json\n{\n  \"permissions\": {\n    \"allow\": [\"Read\", \"Glob\", \"Grep\"],\n    \"deny\": [\"WebFetch\"]\n  }\n}\n\n// 项目 .claude/settings.json\n{\n  \"permissions\": {\n    \"allow\": [\"Bash(npm test)\", \"Bash(npm run build)\", \"Write\"]\n  }\n}\n```",
+  "best_practices": ["全局设置限制危险操作，项目设置开放必要权限", "使用 Bash(命令前缀) 精确控制允许的命令", "团队项目将权限配置提交到版本控制"],
+  "common_mistakes": ["全局允许所有 Bash 命令导致安全风险", "忘记项目级配置会覆盖全局 allowlist"],
+  "error_cases": [{"error": "Permission denied for tool Write", "solution": "在项目的 .claude/settings.json 中添加允许规则"}, {"error": "Bash command blocked", "solution": "使用 Bash(command) 格式精确添加允许的命令"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-cli", "permission-system"], "next_skills": ["claude-hooks-patterns", "claude-teams"], "related_skills": ["allowlist", "denylist", "claude-config-precedence"], "scenarios": ["安全配置", "团队协作", "CI/CD 集成"]},
+  "related_terms": ["permission-system", "allowlist", "denylist", "settings-json"],
+  "tags": ["permissions", "security", "configuration"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/permissions"
+}

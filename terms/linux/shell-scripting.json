@@ -1,0 +1,38 @@
+{
+  "id": "linux_shell_scripting",
+  "term": "Shell Scripting",
+  "translation": "Shell脚本",
+  "category": "linux",
+  "sub_category": "系统管理",
+  "difficulty": "intermediate",
+  "definition": "在Linux/Unix系统中使用Shell命令编写的脚本程序，用于自动化任务。",
+  "actual_meaning": "Shell脚本是Linux系统管理和自动化的基础。常见的Shell包括Bash、Zsh、Fish等。Shell脚本可以组合系统命令、控制流程、处理文本、管理文件等。掌握Shell脚本对于DevOps、系统管理员和后端开发者都至关重要。",
+  "when_used": "1. 自动化重复性任务时\n2. 系统管理和维护时\n3. 部署和配置管理时\n4. 日志处理和分析时\n5. 批量文件操作时",
+  "example": "```bash\n#!/bin/bash\n\n# 1. 基础语法\n# 变量\nNAME=\"World\"\necho \"Hello, $NAME!\"\n\n# 字符串操作\nSTR=\"Hello World\"\necho \"长度: ${#STR}\"           # 11\necho \"子串: ${STR:0:5}\"        # Hello\necho \"替换: ${STR/World/Bash}\" # Hello Bash\n\n# 数组\nARR=(\"apple\" \"banana\" \"cherry\")\necho \"第一个: ${ARR[0]}\"        # apple\necho \"所有: ${ARR[@]}\"          # apple banana cherry\necho \"长度: ${#ARR[@]}\"         # 3\n\n# 2. 条件判断\nif [ -f \"/etc/passwd\" ]; then\n    echo \"文件存在\"\nfi\n\nif [ $1 -gt 100 ]; then\n    echo \"大于100\"\nelif [ $1 -gt 50 ]; then\n    echo \"大于50\"\nelse\n    echo \"小于等于50\"\nfi\n\n# 字符串比较\nif [ \"$NAME\" = \"World\" ]; then\n    echo \"名字匹配\"\nfi\n\n# 3. 循环\n# for循环\nfor i in {1..5}; do\n    echo \"Number: $i\"\ndone\n\n# 遍历文件\nfor file in /tmp/*.log; do\n    if [ -f \"$file\" ]; then\n        echo \"Processing: $file\"\n        wc -l \"$file\"\n    fi\ndone\n\n# while循环\ncount=0\nwhile [ $count -lt 5 ]; do\n    echo \"Count: $count\"\n    ((count++))\ndone\n\n# 4. 函数\nbackup_file() {\n    local source=$1\n    local dest=$2\n    local timestamp=$(date +%Y%m%d_%H%M%S)\n    \n    if [ ! -f \"$source\" ]; then\n        echo \"Error: Source file not found\"\n        return 1\n    fi\n    \n    cp \"$source\" \"${dest}_${timestamp}\"\n    echo \"Backup created: ${dest}_${timestamp}\"\n    return 0\n}\n\n# 调用函数\nbackup_file \"/etc/nginx/nginx.conf\" \"/backup/nginx.conf\"\n\n# 5. 文本处理\n# 使用awk处理日志\nawk '{print $1, $4, $7}' access.log | head -10\n\n# 使用sed替换文本\nsed -i 's/old/new/g' config.txt\n\n# 使用grep搜索\ngrep -r \"error\" /var/log/ --include=\"*.log\"\n\n# 6. 错误处理\nset -e  # 遇到错误立即退出\nset -u  # 使用未定义变量报错\nset -o pipefail  # 管道命令失败时报错\n\n# 错误处理函数\nerror_exit() {\n    echo \"ERROR: $1\" >&2\n    exit 1\n}\n\n# 使用示例\ncommand || error_exit \"Command failed\"\n\n# 7. 信号处理\ntrap 'echo \"Script interrupted\"; exit 1' INT TERM\ntrap 'cleanup' EXIT\n\ncleanup() {\n    echo \"Cleaning up...\"\n    rm -f /tmp/temp_file\n}\n\n# 8. 参数处理\nwhile getopts \"h:v:f:\" opt; do\n    case $opt in\n        h)\n            echo \"Usage: $0 [-h] [-v value] [-f file]\"\n            exit 0\n            ;;\n        v)\n            VALUE=$OPTARG\n            ;;\n        f)\n            FILE=$OPTARG\n            ;;\n        ?)\n            echo \"Invalid option: -$OPTARG\"\n            exit 1\n            ;;\n    esac\ndone\n\n# 9. 实用脚本示例\n# 监控磁盘空间\ndisk_monitor() {\n    local threshold=90\n    \n    df -H | grep -vE '^Filesystem|tmpfs|cdrom' | awk '{ print $5 \" \" $1 }' | while read output; do\n        usage=$(echo $output | awk '{ print $1}' | cut -d'%' -f1)\n        partition=$(echo $output | awk '{ print $2 }')\n        \n        if [ $usage -ge $threshold ]; then\n            echo \"WARNING: $partition is ${usage}% full\"\n        fi\n    done\n}\n\n# 10. 日志分析\nanalyze_logs() {\n    local logfile=$1\n    \n    echo \"=== Log Analysis: $logfile ===\"\n    echo \"Total requests: $(wc -l < $logfile)\"\n    echo \"Unique IPs: $(awk '{print $1}' $logfile | sort -u | wc -l)\"\n    echo \"Top 10 IPs:\"\n    awk '{print $1}' $logfile | sort | uniq -c | sort -rn | head -10\n    echo \"HTTP Status Codes:\"\n    awk '{print $9}' $logfile | sort | uniq -c | sort -rn\n}\n```\n\n```bash\n# 11. 部署脚本示例\n#!/bin/bash\nset -euo pipefail\n\nAPP_NAME=\"myapp\"\nDEPLOY_DIR=\"/opt/$APP_NAME\"\nBACKUP_DIR=\"/opt/backups\"\n\n# 颜色输出\nRED='\\033[0;31m'\nGREEN='\\033[0;32m'\nNC='\\033[0m'\n\nlog_info() {\n    echo -e \"${GREEN}[INFO]${NC} $1\"\n}\n\nlog_error() {\n    echo -e \"${RED}[ERROR]${NC} $1\" >&2\n}\n\n# 部署前检查\npre_deploy_check() {\n    log_info \"Running pre-deploy checks...\"\n    \n    # 检查必要命令\n    for cmd in node npm git; do\n        if ! command -v $cmd &> /dev/null; then\n            log_error \"$cmd is not installed\"\n            exit 1\n        fi\n    done\n    \n    # 检查磁盘空间\n    local available=$(df -BG $DEPLOY_DIR | awk 'NR==2 {print $4}' | sed 's/G//')\n    if [ $available -lt 5 ]; then\n        log_error \"Insufficient disk space: ${available}GB available\"\n        exit 1\n    fi\n    \n    log_info \"Pre-deploy checks passed\"\n}\n\n# 备份当前版本\nbackup_current() {\n    log_info \"Backing up current version...\"\n    local timestamp=$(date +%Y%m%d_%H%M%S)\n    mkdir -p $BACKUP_DIR\n    tar -czf \"$BACKUP_DIR/${APP_NAME}_${timestamp}.tar.gz\" -C $DEPLOY_DIR .\n    log_info \"Backup created: ${APP_NAME}_${timestamp}.tar.gz\"\n}\n\n# 部署新版本\ndeploy() {\n    log_info \"Deploying new version...\"\n    \n    # 拉取最新代码\n    cd $DEPLOY_DIR\n    git pull origin main\n    \n    # 安装依赖\n    npm ci --production\n    \n    # 构建应用\n    npm run build\n    \n    # 重启服务\n    pm2 restart $APP_NAME\n    \n    log_info \"Deployment completed\"\n}\n\n# 主流程\nmain() {\n    pre_deploy_check\n    backup_current\n    deploy\n}\n\nmain \"$@\"\n```",
+  "common_misunderstanding": "1. 不加引号：变量应该用双引号包围\n2. 忽略错误处理：应该使用set -e\n3. 使用bash特定语法：脚本第一行应该指定解释器\n4. 不检查命令是否存在：应该先验证依赖\n5. 硬编码路径：应该使用变量和配置文件",
+  "error_cases": [
+    {
+      "error": "权限被拒绝",
+      "description": "脚本没有执行权限",
+      "solution": "chmod +x script.sh，或使用bash script.sh执行"
+    },
+    {
+      "error": "变量未定义",
+      "description": "使用未定义的变量导致意外行为",
+      "solution": "使用set -u，或给变量默认值${VAR:-default}"
+    },
+    {
+      "error": "路径问题",
+      "description": "相对路径在不同目录下执行时出错",
+      "solution": "使用绝对路径或cd到脚本目录"
+    }
+  ],
+  "related_terms": ["bash", "zsh", "awk", "sed", "grep", "cron", "systemd", "process_management"],
+  "upstream_concepts": ["Linux基础", "命令行", "文件系统"],
+  "downstream_concepts": ["自动化运维", "DevOps", "系统管理", "部署脚本"],
+  "tags": ["Linux", "Shell", "脚本", "自动化", "系统管理"],
+  "source": "Bash手册, Advanced Bash-Scripting Guide, ShellCheck",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

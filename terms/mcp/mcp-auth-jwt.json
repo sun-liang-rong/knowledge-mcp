@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-auth-jwt",
+  "term": "MCP JWT Authentication",
+  "translation": "MCP JWT认证",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中使用JSON Web Token进行身份认证的机制，支持无状态验证和包含丰富的用户声明(claims)。",
+  "actual_meaning": "MCP JWT在实际开发中用于需要无状态认证、携带用户信息或跨服务传递身份的场景。",
+  "when_used": "当需要无状态认证、在token中携带用户声明或跨服务身份传递时使用JWT认证。",
+  "example": "// MCP JWT认证\n// 服务端验证\nimport jwt from 'jsonwebtoken';\n\nfunction validateJwt(request) {\n  const authHeader = request.headers['authorization'];\n  const token = authHeader?.replace('Bearer ', '');\n  \n  if (!token) {\n    throw new McpError(ErrorCode.Unauthorized, 'JWT required');\n  }\n  \n  try {\n    const payload = jwt.verify(token, process.env.JWT_SECRET);\n    return {\n      userId: payload.sub,\n      roles: payload.roles,\n      scope: payload.scope\n    };\n  } catch (err) {\n    throw new McpError(ErrorCode.Unauthorized, 'Invalid JWT');\n  }\n}\n\n// 客户端获取和使用JWT\nconst token = jwt.sign(\n  {\n    sub: 'user-123',\n    roles: ['admin'],\n    scope: 'mcp:read mcp:write'\n  },\n  process.env.JWT_SECRET,\n  { expiresIn: '1h' }\n);\n\nconst transport = new HttpClientTransport({\n  url: 'https://mcp.example.com',\n  headers: { 'Authorization': `Bearer ${token}` }\n});",
+  "best_practices": ["设置合理的过期时间", "使用RS256等非对称算法", "在claims中包含必要信息", "实现token刷新机制"],
+  "common_mistakes": ["过期时间过长", "使用对称算法在分布式环境", "在JWT中存储敏感信息"],
+  "error_cases": [{"error": "JWT过期", "solution": "实现token刷新机制"}, {"error": "JWT被篡改", "solution": "验证签名，使用HTTPS传输"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-auth-api-key"], "next_skills": ["mcp_mcp-auth-oauth"], "related_skills": ["mcp_mcp-security"], "scenarios": ["无状态认证", "微服务认证", "用户身份传递"]},
+  "related_terms": ["mcp-auth", "mcp-auth-api-key", "jwt"],
+  "tags": ["auth", "jwt", "stateless"],
+  "source": "MCP规范 - JWT Authentication"
+}

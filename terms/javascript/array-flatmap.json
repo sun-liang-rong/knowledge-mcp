@@ -1,0 +1,19 @@
+{
+  "id": "js_array_flatmap",
+  "term": "Array.prototype.flatMap",
+  "translation": "数组映射扁平化",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "ES2019 引入的数组方法，先对每个元素执行 map 然后将结果展平一层，等价于 map().flat(1)。",
+  "actual_meaning": "flatMap() 结合了 map() 和 flat(1)，比 map().flat() 更高效（避免中间数组）。常用于映射后需要展平的场景，如一个元素映射为多个元素、过滤并映射。",
+  "when_used": "1. 一个元素映射为多个元素\n2. 条件过滤并映射\n3. 树形结构转列表\n4. 文本分词处理",
+  "example": "```javascript\n// 基础用法\nconst arr = [1, 2, 3];\nconst result = arr.flatMap(x => [x, x * 2]);\nconsole.log(result); // [1, 2, 2, 4, 3, 6]\n\n// 等价于\nconst result2 = arr.map(x => [x, x * 2]).flat();\nconsole.log(result2); // [1, 2, 2, 4, 3, 6]\n\n// 条件过滤并映射\nconst sentences = ['Hello World', 'Hi there', ''];\nconst words = sentences.flatMap(s => s ? s.split(' ') : []);\nconsole.log(words); // ['Hello', 'World', 'Hi', 'there']\n\n// 一对多映射\nconst users = [\n  { name: 'Alice', tags: ['admin', 'user'] },\n  { name: 'Bob', tags: ['user'] }\n];\nconst allTags = users.flatMap(u => u.tags);\nconsole.log(allTags); // ['admin', 'user', 'user']\n\n// 树形结构展平\nconst tree = [\n  { id: 1, children: [{ id: 2 }, { id: 3 }] },\n  { id: 4, children: [] }\n];\nconst flat = tree.flatMap(node => [node, ...node.children]);\n\n// 移除空值\nconst data = [1, null, 2, undefined, 3];\nconst clean = data.flatMap(x => x != null ? [x] : []);\nconsole.log(clean); // [1, 2, 3]\n```",
+  "best_practices": ["使用 flatMap 替代 map().flat(1)", "返回空数组 [] 实现过滤效果", "flatMap 只展平一层", "比 map+flat 更高效"],
+  "common_mistakes": ["flatMap 只展平一层，深层嵌套需要额外 flat", "返回 null/undefined 会被包含在结果中", "混淆 flatMap 和 map 的行为", "回调函数必须返回数组"],
+  "error_cases": [{"error": "arr.flatMap is not a function", "solution": "需要 polyfill 或使用 arr.map(fn).flat()"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["array-flat"], "next_skills": [], "related_skills": ["array-at", "array-flat"], "scenarios": ["一对多映射", "数据转换", "过滤映射"]},
+  "related_terms": ["array-flat", "arrays", "functional-programming"],
+  "tags": ["javascript", "ES2019", "数组", "映射"],
+  "source": "开发者知识图谱"
+}

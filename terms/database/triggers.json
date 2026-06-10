@@ -1,0 +1,19 @@
+{
+  "id": "database_triggers",
+  "term": "Triggers",
+  "translation": "触发器",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "在表上定义的自动执行的数据库对象，当指定的DML事件（INSERT、UPDATE、DELETE）发生时自动触发执行关联的逻辑。",
+  "actual_meaning": "可用于数据审计、级联更新、数据验证等。过度使用会导致逻辑分散、调试困难。现代开发中倾向于在应用层处理。",
+  "when_used": "需要自动记录数据变更历史；实现跨表的级联操作；数据校验和规范化；维护冗余数据的一致性。",
+  "example": "-- PostgreSQL触发器：自动记录修改时间\nCREATE OR REPLACE FUNCTION update_modified_column()\nRETURNS TRIGGER AS $$\nBEGIN\n  NEW.updated_at = NOW();\n  RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;\n\nCREATE TRIGGER set_updated_at\n  BEFORE UPDATE ON users\n  FOR EACH ROW\n  EXECUTE FUNCTION update_modified_column();",
+  "best_practices": ["保持触发器逻辑简单", "记录触发器的文档和依赖关系", "避免在触发器中执行耗时操作", "使用触发器做审计时考虑性能影响"],
+  "common_mistakes": ["触发器中执行复杂业务逻辑导致调试困难", "多个触发器之间的执行顺序不确定", "触发器中的异常处理不当影响主操作", "忘记触发器对批量操作的性能影响"],
+  "error_cases": [{"error": "触发器报错导致整个INSERT/UPDATE失败", "solution": "在触发器函数中添加异常处理，或使用条件触发器避免不必要的执行"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_stored-procedures", "database_views"], "next_skills": ["database_materialized-views"], "related_skills": ["database_stored-procedures", "database_views"], "scenarios": ["数据变更审计", "自动字段更新", "数据一致性维护"]},
+  "related_terms": ["stored-procedures", "views", "materialized-views"],
+  "tags": ["trigger", "automation", "audit", "database-logic"],
+  "source": "数据库编程"
+}

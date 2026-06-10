@@ -1,0 +1,24 @@
+{
+  "id": "nodejs_turborepo",
+  "term": "Turborepo",
+  "translation": "Turborepo (Monorepo工具)",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Node.js",
+  "difficulty": "intermediate",
+  "definition": "Vercel推出的高性能JavaScript/TypeScript Monorepo构建系统，通过任务编排、增量构建和远程缓存大幅加速多包项目的构建速度。",
+  "actual_meaning": "Turborepo通过分析包之间的依赖关系图，智能编排构建任务的执行顺序，支持并行构建。其核心能力是缓存系统，能缓存任务输出避免重复构建，远程缓存可以让团队共享构建产物，CI时间可缩短80%以上。",
+  "when_used": "1. 多个前端/后端包共享代码的Monorepo项目\n2. 需要加速大型项目的CI/CD流水线\n3. 团队协作需要共享构建缓存\n4. 管理多个相互依赖的npm包",
+  "example": "```javascript\n// turbo.json\n{\n  \"$schema\": \"https://turbo.build/schema.json\",\n  \"pipeline\": {\n    \"build\": {\n      \"dependsOn\": [\"^build\"],\n      \"outputs\": [\"dist/**\"]\n    },\n    \"test\": {\n      \"dependsOn\": [\"build\"],\n      \"outputs\": []\n    },\n    \"lint\": {\n      \"outputs\": []\n    }\n  }\n}\n// 运行: turbo run build\n// 远程缓存: turbo run build --remote-only\n```",
+  "common_misunderstanding": "1. 误以为Turborepo是包管理器，实际上它只负责任务编排和缓存，包管理仍由npm/pnpm/yarn处理\n2. 误以为配置了turbo.json就自动有缓存，实际上需要正确声明outputs才能启用缓存",
+  "error_cases": [
+    {"error": "ERROR run failed: command not found", "description": "turbo.json中引用的脚本在package.json中不存在", "solution": "确保所有包的package.json中有pipeline中定义的对应脚本"},
+    {"error": "Cache miss despite unchanged code", "description": "缓存未命中导致重复构建", "solution": "检查turbo.json中的inputs配置，确保没有引入不必要的文件变化"}
+  ],
+  "related_terms": ["nx", "lerna", "changesets", "monorepo"],
+  "tags": ["nodejs", "Node.js", "monorepo", "build-tool", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

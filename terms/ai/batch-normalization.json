@@ -1,0 +1,32 @@
+{
+  "id": "ai_batch-normalization",
+  "term": "Batch Normalization",
+  "translation": "批归一化",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "网络技术",
+  "difficulty": "advanced",
+  "definition": "对每一层的输入进行归一化处理，使其均值为0、方差为1，并通过可学习参数恢复表达能力的技术。",
+  "actual_meaning": "批归一化(BatchNorm)是加速深度网络训练的重要技术。它通过归一化中间层的激活值，缓解内部协变量偏移(Internal Covariate Shift)问题，使训练更稳定、收敛更快。在 CNN 中广泛使用，但在 Transformer 中通常使用 LayerNorm 替代。",
+  "when_used": "1. 训练深度 CNN 网络时加速收敛\n2. 缓解梯度消失/爆炸问题\n3. 允许使用更大的学习率",
+  "example": "```python\nimport torch.nn as nn\n\n# CNN 中使用 BatchNorm\nclass CNNBlock(nn.Module):\n    def __init__(self, in_channels, out_channels):\n        super().__init__()\n        self.block = nn.Sequential(\n            nn.Conv2d(in_channels, out_channels, 3, padding=1),\n            nn.BatchNorm2d(out_channels),  # 批归一化\n            nn.ReLU(),\n            nn.MaxPool2d(2)\n        )\n\n    def forward(self, x):\n        return self.block(x)\n\n# BatchNorm 计算过程：\n# 1. 计算 mini-batch 的均值 μ = (1/m) * Σx_i\n# 2. 计算方差 σ² = (1/m) * Σ(x_i - μ)²\n# 3. 归一化 x̂ = (x - μ) / √(σ² + ε)\n# 4. 缩放平移 y = γ * x̂ + β (γ, β 可学习)\n```",
+  "common_misunderstanding": "1. 认为 BatchNorm 在所有架构中都有用——Transformer 通常用 LayerNorm\n2. 认为推理时也需要计算 batch 统计量——推理时使用训练时的移动平均",
+  "error_cases": [
+    {
+      "error": "batch size 太小时效果差",
+      "description": "小 batch 的统计量不稳定，归一化效果差",
+      "solution": "使用 GroupNorm 或 LayerNorm 替代"
+    },
+    {
+      "error": "训练和推理行为不一致",
+      "description": "忘记切换 model.train() 和 model.eval() 模式",
+      "solution": "训练时用 train()，推理时用 eval()，确保 BatchNorm 行为正确"
+    }
+  ],
+  "related_terms": ["regularization", "dropout", "gradient-descent"],
+  "tags": ["ai", "网络技术", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rag_scalar-quantization",
+  "term": "Scalar Quantization",
+  "translation": "标量量化",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "将向量的每个维度从float32独立量化为更低位宽(如int8)的技术，是最简单的向量压缩方法。",
+  "actual_meaning": "标量量化在实际开发中以4倍压缩比和极低的精度损失著称，是大多数场景下的首选压缩方案。",
+  "when_used": "当需要简单的向量压缩、4倍压缩比已足够或对精度要求较高时使用标量量化。",
+  "example": "// 标量量化原理\n// float32: [0.123456789, 0.987654321, ...]\n// int8:    [31, 252, ...]\n// 压缩比: 4x\n\n// FAISS标量量化\nconst index = faiss.IndexScalarQuantizer(\n  1536,\n  faiss.ScalarQuantizer.QT_8bit,  // 8bit\n  faiss.ScalarQuantizer.QT_fp16   // 或16bit\n);\n\n// 量化过程:\n// 1. 计算每个维度的min/max\n// 2. 线性映射到[0, 255]\n// 3. 存储为uint8\n\n// 距离计算:\n// 使用int8乘法代替float乘法\n// SIMD指令加速\n\n// 内存对比:\n// float32: 1536 * 4 = 6144 bytes\n// int8:    1536 * 1 = 1536 bytes (4x压缩)\n// float16: 1536 * 2 = 3072 bytes (2x压缩)",
+  "best_practices": ["8bit量化通常足够", "使用训练数据计算min/max", "监控量化误差", "结合SIMD加速计算"],
+  "common_mistakes": ["异常值导致量化范围过大", "不监控精度损失", "忽略SIMD优化"],
+  "error_cases": [{"error": "量化后精度下降", "solution": "使用16bit或处理异常值"}, {"error": "计算速度未提升", "solution": "启用SIMD优化"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag_vector-quantization"], "next_skills": ["rag_product-quantization"], "related_skills": ["rag_faiss-index"], "scenarios": ["简单压缩", "4倍压缩", "通用场景"]},
+  "related_terms": ["vector-quantization", "product-quantization", "faiss-index"],
+  "tags": ["quantization", "scalar", "simple"],
+  "source": "FAISS标量量化文档"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "react_use_memo",
+  "term": "useMemo",
+  "translation": "记忆化钩子",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "React Hook，缓存计算结果避免不必要的重新计算",
+  "actual_meaning": "useMemo在依赖不变时返回缓存的值，适用于昂贵的计算。避免在每次渲染时重复执行高开销操作，但不要过度使用，简单的计算缓存反而增加开销",
+  "when_used": "1. 昂贵的数据转换\n2. 列表过滤和排序\n3. 复杂对象创建",
+  "example": "```jsx\nimport { useMemo } from 'react';\n\nfunction ProductList({ products, filter }) {\n  const filtered = useMemo(() => {\n    return products.filter(p => p.category === filter)\n      .sort((a, b) => a.price - b.price);\n  }, [products, filter]);\n  \n  const stats = useMemo(() => ({\n    total: filtered.length,\n    avgPrice: filtered.reduce((s, p) => s + p.price, 0) / filtered.length\n  }), [filtered]);\n  \n  return <div>{filtered.map(p => <Product key={p.id} {...p} />)}</div>;\n}\n```",
+  "best_practices": ["仅对昂贵计算使用", "依赖数组要完整", "配合React.memo使用"],
+  "common_mistakes": ["对简单值使用useMemo", "依赖数组不完整", "在渲染期间产生副作用"],
+  "error_cases": [{"error": "useMemo值未更新", "solution": "检查依赖数组是否遗漏了变化的变量"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["react-hooks", "performance"],
+    "next_skills": ["use-callback", "react-memo"],
+    "related_skills": ["use-callback", "react-memo"],
+    "scenarios": ["性能优化", "列表渲染"]
+  },
+  "related_terms": ["performance", "hooks"],
+  "tags": ["useMemo", "性能优化", "缓存"],
+  "source": "React官方文档"
+}

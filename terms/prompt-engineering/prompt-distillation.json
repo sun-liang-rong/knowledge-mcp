@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-distillation",
+  "term": "Prompt Distillation",
+  "translation": "提示蒸馏",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "将复杂冗长的提示压缩为更简洁高效版本的技术，保留核心指令和关键信息的同时减少token消耗。",
+  "actual_meaning": "Prompt Distillation在实际开发中用于降低API调用成本和延迟，通过精简提示达到与复杂提示相近的效果。",
+  "when_used": "当提示过长导致成本过高或需要在有限上下文窗口中传递更多信息时使用提示蒸馏。",
+  "example": "// 提示蒸馏流程\n// 原始提示 (200 tokens)\nconst verbosePrompt = `你是一位资深的数据分析师，拥有10年经验。\n请仔细分析以下数据集，考虑各种因素，\n包括但不限于趋势、异常值、季节性等。\n请用专业的语言描述你的发现，\n并提供可视化的建议...`;\n\n// 蒸馏后的提示 (50 tokens)\nconst distilledPrompt = `分析数据集: 趋势、异常、季节性。\n输出: JSON格式的分析结果和可视化建议。`;\n\n// 自动蒸馏\nasync function distillPrompt(verbose, testCases) {\n  const summary = await llm.generate(`\n    将以下提示压缩为原来1/4长度，保留核心指令:\n    ${verbose}\n  `);\n  \n  // 验证蒸馏后效果\n  const originalScore = await evaluate(verbose, testCases);\n  const distilledScore = await evaluate(summary, testCases);\n  \n  if (distilledScore >= originalScore * 0.9) {\n    return summary;\n  }\n  return iterativeRefine(summary, testCases);\n}",
+  "best_practices": ["保留核心指令和关键约束", "使用结构化格式减少冗余", "通过评估验证蒸馏效果", "逐步压缩而非一步到位"],
+  "common_mistakes": ["过度压缩丢失关键信息", "不验证蒸馏后效果就上线", "忽略不同任务的蒸馏程度差异"],
+  "error_cases": [{"error": "蒸馏后效果显著下降", "solution": "保留更多关键指令，减少压缩比例"}, {"error": "蒸馏结果不稳定", "solution": "多次蒸馏取最优结果"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-engineering_prompt-compression"], "next_skills": [], "related_skills": ["prompt-engineering_prompt-pruning"], "scenarios": ["成本优化", "上下文窗口优化", "批量处理"]},
+  "related_terms": ["prompt-compression", "prompt-pruning", "token"],
+  "tags": ["optimization", "compression", "cost"],
+  "source": "Prompt Compression研究"
+}

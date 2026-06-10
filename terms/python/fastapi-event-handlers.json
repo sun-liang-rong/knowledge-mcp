@@ -1,0 +1,19 @@
+{
+  "id": "python_fastapi_event_handlers",
+  "term": "FastAPI Event Handlers",
+  "translation": "FastAPI 事件处理器",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "FastAPI 中通过 @app.on_event('startup') 和 @app.on_event('shutdown') 或 lifespan 上下文管理器注册应用启动和关闭时执行的逻辑。",
+  "actual_meaning": "v0.93+ 推荐使用 lifespan 替代 on_event，lifespan 是异步上下文管理器，支持启动时初始化资源和关闭时清理资源。",
+  "when_used": "数据库连接池初始化、缓存预热、定时任务启动、应用关闭时资源释放等场景。",
+  "example": "from contextlib import asynccontextmanager\nfrom fastapi import FastAPI\n\n@asynccontextmanager\nasync def lifespan(app: FastAPI):\n    # startup\n    print('Initializing resources...')\n    yield\n    # shutdown\n    print('Cleaning up resources...')\n\napp = FastAPI(lifespan=lifespan)",
+  "best_practices": ["使用 lifespan 替代已废弃的 on_event", "在 lifespan 中管理数据库连接池等全局资源", "确保关闭逻辑中正确释放所有资源"],
+  "common_mistakes": ["继续使用已废弃的 @app.on_event()", "lifespan 中忘记 yield 导致关闭逻辑不执行", "启动逻辑抛出异常未被捕获"],
+  "error_cases": [{"error": "DeprecationWarning: on_event is deprecated", "solution": "迁移到 lifespan 上下文管理器方式"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["fastapi-dependency-injection"], "next_skills": ["fastapi-testing"], "related_skills": ["fastapi-middleware-adv"], "scenarios": ["资源初始化", "应用生命周期管理", "缓存预热"]},
+  "related_terms": ["fastapi", "lifespan", "startup", "shutdown"],
+  "tags": ["fastapi", "lifecycle", "events", "api"],
+  "source": "FastAPI 官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_compose_build",
+  "term": "Docker Compose Build",
+  "translation": "Docker Compose 构建配置",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "docker compose build 命令用于构建或重新构建 Compose 文件中定义的服务镜像，支持指定构建参数、目标阶段和缓存策略。",
+  "actual_meaning": "在开发工作流中管理镜像构建过程，支持多阶段构建、构建参数传递和并行构建等高级特性。",
+  "when_used": "需要构建自定义镜像的开发场景，特别是使用多阶段构建或需要传递构建参数时。",
+  "example": "docker compose build --no-cache\ndocker compose build --build-arg NODE_ENV=production web",
+  "best_practices": ["利用 BuildKit 加速构建", "使用 .dockerignore 减少构建上下文", "合理设置构建缓存策略"],
+  "common_mistakes": ["忘记 --no-cache 导致使用旧缓存层", "未在 compose 文件中正确配置 build context", "忽略并行构建的优势"],
+  "error_cases": [{"error": "failed to solve: error from sender", "solution": "检查 build context 路径和 .dockerignore 文件"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-compose-v2", "dockerfile"], "next_skills": ["docker-multi-platform", "docker-bake"], "related_skills": ["docker-cache", "dockerignore"], "scenarios": ["本地开发构建", "CI/CD 构建", "多阶段构建优化"]},
+  "related_terms": ["dockerfile", "docker-cache", "docker-multi-platform"],
+  "tags": ["docker", "compose", "build"],
+  "source": "https://docs.docker.com/compose/reference/build/"
+}

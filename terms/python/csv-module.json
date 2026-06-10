@@ -1,0 +1,28 @@
+{
+  "id": "python_csv_module",
+  "term": "csv module",
+  "translation": "CSV模块",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "csv模块提供读写CSV（逗号分隔值）文件的功能，支持自定义分隔符、引号和换行处理。",
+  "actual_meaning": "处理表格数据导入导出的标准工具，支持各种CSV变体格式。",
+  "when_used": "数据导入导出、报表生成、与Excel等工具交换数据。",
+  "example": "import csv\nwith open('data.csv', 'w', newline='') as f:\n    writer = csv.writer(f)\n    writer.writerow(['Name', 'Age'])\n    writer.writerow(['Alice', 30])",
+  "best_practices": [
+    "使用newline=''参数避免空行问题",
+    "使用DictReader/DictWriter以列名访问数据",
+    "处理大文件时使用迭代器而非一次性读取"
+  ],
+  "common_mistakes": [
+    "Windows下不指定newline=''导致多出空行",
+    "CSV中包含逗号时忘记处理引号"
+  ],
+  "error_cases": [
+    {"error": "CSV文件打开后每行之间有空行", "solution": "使用open时指定newline=''参数"}
+  ],
+  "skill_tree": {"level": "junior", "prerequisites": ["python_basics"], "next_skills": ["json-module", "sqlite3"], "related_skills": ["pandas", "openpyxl"], "scenarios": ["数据处理", "报表导出"]},
+  "related_terms": ["json-module"],
+  "tags": ["文件处理", "CSV", "数据导入导出"],
+  "source": "Python标准库"
+}

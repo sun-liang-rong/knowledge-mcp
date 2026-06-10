@@ -1,0 +1,19 @@
+{
+  "id": "system-design_alerting",
+  "term": "Alerting",
+  "translation": "告警",
+  "layer": "最佳实践层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "基于监控指标或日志条件自动触发通知的机制，在系统出现异常或达到预设阈值时通知相关人员。",
+  "actual_meaning": "告警是可观测性的行动层。Prometheus Alertmanager、Grafana Alerting、PagerDuty是常用工具。基于SLO的告警比静态阈值更有效。",
+  "when_used": "系统异常检测和通知；SLA/SLO违约预警；安全事件响应；值班轮转管理。",
+  "example": "# Prometheus告警规则\napiVersion: monitoring.coreos.com/v1\nkind: PrometheusRule\nmetadata:\n  name: app-alerts\nspec:\n  groups:\n    - name: app.rules\n      rules:\n        - alert: HighErrorRate\n          expr: |\n            rate(http_requests_total{status=~\"5..\"}[5m])\n            / rate(http_requests_total[5m]) > 0.05\n          for: 5m\n          labels:\n            severity: critical\n          annotations:\n            summary: \"错误率超过5%\"\n            description: \"服务 {{ $labels.service }} 错误率 {{ $value | humanizePercentage }}\"",
+  "best_practices": ["基于SLO设置告警而非静态阈值", "告警分级：critical/page、warning/slack、info/email", "避免告警疲劳，定期审查和调整告警规则", "告警必须有明确的处理手册(runbook)"],
+  "common_mistakes": ["告警阈值设置不合理导致频繁误报", "告警太多导致团队疲劳忽略真正的问题", "告警没有附带处理手册", "不分级导致所有告警都被当成紧急处理"],
+  "error_cases": [{"error": "告警风暴，短时间内收到数百条告警通知", "solution": "配置告警抑制和分组规则，Review告警阈值合理性，合并相关告警"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_metrics-collection", "system-design_observability"], "next_skills": ["system-design_chaos-engineering", "system-design_capacity-planning"], "related_skills": ["system-design_observability", "system-design_metrics-collection"], "scenarios": ["生产环境监控告警", "SLO违约通知", "值班响应"]},
+  "related_terms": ["observability", "metrics-collection", "chaos-engineering"],
+  "tags": ["alerting", "monitoring", "sre", "oncall"],
+  "source": "SRE实践"
+}

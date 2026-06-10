@@ -1,0 +1,19 @@
+{
+  "id": "js_regexp_dotall",
+  "term": "RegExp dotAll Flag (s)",
+  "translation": "正则 dotAll 标志",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "ES2018 引入的正则表达式 s 标志，使点号（.）匹配包括换行符在内的所有字符。",
+  "actual_meaning": "默认情况下，正则的 . 不匹配换行符（\\n、\\r、\\u2028、\\u2029）。添加 s 标志后，. 匹配任意字符。这在匹配多行文本（如 HTML、JSON 片段）时非常有用。matchAll 和 .dotAll 属性也是 ES2018 引入的。",
+  "when_used": "1. 匹配跨行文本\n2. HTML/XML 内容提取\n3. 多行 JSON 解析\n4. 日志文件解析",
+  "example": "```javascript\n// 默认行为（. 不匹配换行符）\nconst text = 'line1\\nline2\\nline3';\nconsole.log(/.+/.test(text)); // false（跨行失败）\n\n// 使用 s 标志\nconsole.log(/.+/s.test(text)); // true\nconsole.log(text.match(/.+/s)); // ['line1\\nline2\\nline3']\n\n// 匹配 HTML 标签内容（跨行）\nconst html = '<div>\\n  <p>Hello</p>\\n  <p>World</p>\\n</div>';\nconst inner = html.match(/<div>(.+?)<\\/div>/s);\nconsole.log(inner[1].trim()); // '<p>Hello</p>\\n  <p>World</p>'\n\n// 匹配多行注释\nconst code = '/* comment\\n * continues */';\nconst comment = code.match(/\\/\\*(.+?)\\*\\//s);\nconsole.log(comment[1].trim()); // 'comment\\n * continues'\n\n// 检查 dotAll 属性\nconst re = /./s;\nconsole.log(re.dotAll); // true\n\n// 与 Unicode 标志组合\nconst re2 = /./su; // dotAll + Unicode\n```",
+  "best_practices": ["需要匹配换行符时使用 s 标志", "结合 .*? 非贪婪匹配避免过度匹配", "使用 re.dotAll 检查是否启用", "明确需要时才使用 s 标志"],
+  "common_mistakes": ["忘记 . 不匹配换行符导致匹配失败", "在不需要跨行匹配时使用 s 标志", "混淆 s 标志和 m 标志（m 是多行模式，影响 ^ 和 $）", "不支持的环境导致错误"],
+  "error_cases": [{"error": "匹配跨行文本失败", "solution": "添加 s 标志使 . 匹配换行符"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["regex"], "next_skills": ["regexp-lookbehind"], "related_skills": ["regexp-named-groups", "regexp-unicode-flag"], "scenarios": ["多行文本", "HTML 解析", "日志处理"]},
+  "related_terms": ["regexp-lookbehind", "regexp-unicode-flag", "regex"],
+  "tags": ["javascript", "ES2018", "正则", "dotAll"],
+  "source": "开发者知识图谱"
+}

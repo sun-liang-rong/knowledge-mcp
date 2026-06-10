@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_nestjs-guards-advanced",
+  "term": "NestJS Advanced Guards",
+  "translation": "NestJS 高级守卫",
+  "layer": "最佳实践层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "NestJS 守卫的高级用法，包括基于角色的访问控制、组合守卫和动态守卫。",
+  "实际_meaning": "高级守卫模式实现了细粒度的访问控制，支持 RBAC、ABAC 等权限模型，以及守卫组合和条件守卫等高级模式。",
+  "when_used": "需要实现复杂权限控制、角色基础访问控制、或需要组合多个守卫条件时。",
+  "example": "```typescript\nimport { SetMetadata, CanActivate, ExecutionContext, Injectable } from '@nestjs/common';\nimport { Reflector } from '@nestjs/core';\n\n// 角色守卫\n@Injectable()\nexport class RolesGuard implements CanActivate {\n  constructor(private reflector: Reflector) {}\n\n  canActivate(context: ExecutionContext): boolean {\n    const requiredRoles = this.reflector.getAllAndOverride<string[]>('roles', [\n      context.getHandler(),\n      context.getClass(),\n    ]);\n    \n    if (!requiredRoles) return true;\n    \n    const { user } = context.switchToHttp().getRequest();\n    return requiredRoles.some(role => user.roles?.includes(role));\n  }\n}\n\n// 角色装饰器\nexport const Roles = (...roles: string[]) => SetMetadata('roles', roles);\n\n// 组合守卫\n@Injectable()\nexport class CompositeGuard implements CanActivate {\n  constructor(private guards: CanActivate[]) {}\n\n  async canActivate(context: ExecutionContext): Promise<boolean> {\n    for (const guard of this.guards) {\n      const result = await guard.canActivate(context);\n      if (!result) return false;\n    }\n    return true;\n  }\n}\n\n// 使用\n@UseGuards(AuthGuard, RolesGuard)\n@Roles('admin')\n@Get('admin/users')\nasync getAdminUsers() {\n  return this.usersService.findAll();\n}\n```",
+  "best_practices": ["使用 Reflector 读取元数据", "组合守卫实现复杂逻辑", "在守卫中处理认证和授权"],
+  "common_mistakes": ["守卫顺序错误", "不处理守卫中的异常"],
+  "error_cases": [{"error": "Access denied", "solution": "检查角色配置和用户权限"}, {"error": "Guard not executing", "solution": "确认守卫已正确注册"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["guard", "authentication-nestjs"], "next_skills": ["authorization-nestjs"], "related_skills": ["guard", "authentication-nestjs"], "scenarios": ["权限控制", "RBAC", "API 安全"]},
+  "related_terms": ["guard", "authentication-nestjs", "authorization-nestjs"],
+  "tags": ["guards", "authorization", "rbac"],
+  "source": "https://docs.nestjs.com/guards"
+}

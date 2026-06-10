@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_protocol",
+  "term": "MCP Protocol",
+  "translation": "MCP协议",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "beginner",
+  "definition": "Model Context Protocol（模型上下文协议），由Anthropic提出的开放标准协议，定义了AI模型/应用与外部数据源、工具之间的标准化通信接口，使LLM能够安全地连接和使用各种外部能力。",
+  "actual_meaning": "MCP是一个类似LSP（语言服务器协议）的标准化协议，让AI应用可以通过统一接口调用不同供应商提供的工具、访问数据资源和使用提示模板，而不需要为每个数据源编写定制集成代码。",
+  "when_used": "为AI应用接入外部工具和数据源、构建可复用的AI工具生态系统、实现LLM与各种后端服务的标准化集成。",
+  "example": "# MCP协议的核心概念\n# 1. Server - 提供工具、资源和提示词的服务端\n# 2. Client - 连接Server的AI应用端\n# 3. 通信基于JSON-RPC 2.0\n# 4. 传输层支持stdio和HTTP/SSE\n\n# Server端定义工具\n@server.tool()\ndef get_weather(city: str) -> str:\n    return f'{city}今天晴，25度'}",
+  "best_practices": ["遵循MCP规范设计工具和资源", "使用官方SDK（Python/TypeScript）开发", "保持工具粒度适中，既不过大也不过于细碎"],
+  "common_mistakes": ["将MCP理解为一个框架而非协议标准", "忽略传输层安全配置", "工具设计不符合MCP规范导致兼容性问题"],
+  "error_cases": [{"error": "MCP Server启动失败无法被Client连接", "solution": "检查传输层配置（stdio/HTTP端口）和依赖版本兼容性"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["mcp-server", "mcp-client", "mcp-tools"], "related_skills": ["json-rpc", "mcp-lifecycle"], "scenarios": ["AI工具集成", "LLM能力扩展", "企业AI平台建设"]},
+  "related_terms": ["mcp-server", "mcp-client", "mcp-tools"],
+  "tags": ["mcp", "protocol", "standard", "anthropic"],
+  "source": "Anthropic Model Context Protocol Specification"
+}

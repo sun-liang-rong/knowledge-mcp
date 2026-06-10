@@ -1,0 +1,19 @@
+{
+  "id": "ai_image-segmentation",
+  "term": "Image Segmentation",
+  "translation": "图像分割",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "将图像中的每个像素分配到特定类别的计算机视觉任务，实现像素级的精细理解。",
+  "actual_meaning": "图像分割包括语义分割（每个像素分类但不区分实例）、实例分割（区分同类的不同实例）和全景分割（两者结合）。经典方法使用FCN、U-Net，现代方法采用Mask R-CNN、Segment Anything Model(SAM)。广泛应用于医学影像、自动驾驶、遥感等领域。",
+  "when_used": "1. 医学影像中器官和病灶分割\n2. 自动驾驶中的道路和行人分割\n3. 卫星图像的土地利用分析\n4. 图像编辑和背景替换\n5. 工业缺陷检测",
+  "example": "```python\nimport torch\nimport torchvision\nfrom torchvision.models.detection import maskrcnn_resnet50_fpn\nfrom PIL import Image\nimport numpy as np\n\n# 实例分割 - Mask R-CNN\nmodel = maskrcnn_resnet50_fpn(pretrained=True)\nmodel.eval()\n\nimage = Image.open(\"street.jpg\")\ntransform = torchvision.transforms.ToTensor()\nimg_tensor = transform(image)\n\nwith torch.no_grad():\n    prediction = model([img_tensor])[0]\n\n# 获取分割掩码\nmasks = prediction['masks'] > 0.5  # 阈值化\nlabels = prediction['labels']\nscores = prediction['scores']\n\n# 使用SAM进行零样本分割\nfrom segment_anything import SamPredictor, sam_model_registry\n\nsam = sam_model_registry[\"vit_h\"](checkpoint=\"sam_vit_h.pth\")\npredictor = SamPredictor(sam)\n\nimage_np = np.array(image)\npredictor.set_image(image_np)\n\n# 点提示分割\ninput_point = np.array([[500, 375]])  # 点击位置\ninput_label = np.array([1])  # 1=前景\n\nmasks, scores, logits = predictor.predict(\n    point_coords=input_point,\n    point_labels=input_label,\n    multimask_output=True\n)\n\n# 语义分割 - DeepLabV3\nfrom torchvision.models.segmentation import deeplabv3_resnet101\n\nmodel_seg = deeplabv3_resnet101(pretrained=True)\nmodel_seg.eval()\n\noutput = model_seg(img_tensor.unsqueeze(0))\npredictions = output['out'].argmax(dim=1)\n```",
+  "best_practices": ["根据任务选择合适的分割类型", "使用数据增强提升模型泛化能力", "评估使用IoU（交并比）指标", "利用预训练模型进行迁移学习"],
+  "common_mistakes": ["混淆语义分割和实例分割", "阈值选择不当导致分割结果粗糙", "忽略小目标的分割质量", "训练数据标注不一致"],
+  "error_cases": [{"error": "边界粗糙", "solution": "使用CRF后处理或边界感知损失函数"}, {"error": "类别不平衡", "solution": "使用Focal Loss或过采样少数类"}, {"error": "遮挡处理差", "solution": "使用实例分割方法或深度信息辅助"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["卷积神经网络", "u-net", "object-detection"], "next_skills": ["sam", "video-segmentation", "3d-segmentation"], "related_skills": ["object-detection", "image-classification", "medical-imaging"], "scenarios": ["医学影像", "自动驾驶", "遥感分析"]},
+  "related_terms": ["object-detection", "sam", "u-net", "mask-r-cnn", "deeplab"],
+  "tags": ["AI", "计算机视觉", "图像分割", "像素级分类"],
+  "source": "SAM论文(Kirillov et al. 2023), Mask R-CNN, DeepLab"
+}

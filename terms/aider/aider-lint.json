@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-lint",
+  "term": "Aider Lint Command",
+  "translation": "Aider Lint 命令",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "在 Aider 中运行代码质量检查命令，将 lint 错误反馈给 AI 进行自动修复。",
+  "actual_meaning": "/lint 命令运行代码检查工具，输出会自动添加到上下文，AI 可以根据 lint 结果自动修复代码风格和质量问题。",
+  "when_used": "代码修改后运行 lint 检查、自动修复代码风格问题、或确保代码符合项目规范时。",
+  "example": "```bash\n# 运行 lint\n/lint eslint src/\n/lint flake8 src/\n/lint pylint src/\n\n# AI 自动修复 lint 错误\n> 修复所有 lint 错误\n\n# 配置默认 lint 命令\naider --lint-cmd \"eslint --fix\"\n\n# 同时运行 lint 和 test\n/lint eslint src/\n/test npm test\n```",
+  "best_practices": ["修改后运行 lint 确保代码质量", "使用 --fix 参数让工具自动修复简单问题", "将 lint 结果作为 AI 的反馈"],
+  "common_mistakes": ["忽略 lint 警告", "lint 命令配置不正确"],
+  "error_cases": [{"error": "Lint tool not installed", "solution": "安装对应的 lint 工具"}, {"error": "Lint rules too strict", "solution": "调整 lint 配置或使用 --fix 自动修复"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-install", "aider-test"], "next_skills": ["aider-benchmark"], "related_skills": ["aider-test"], "scenarios": ["代码质量", "风格检查", "自动修复"]},
+  "related_terms": ["aider-test", "aider-chat"],
+  "tags": ["lint", "code-quality", "formatting"],
+  "source": "https://aider.chat/docs/usage.html"
+}

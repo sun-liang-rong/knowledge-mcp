@@ -1,0 +1,19 @@
+{
+  "id": "typescript_assertion_functions_adv",
+  "term": "Assertion Functions (Advanced)",
+  "translation": "断言函数（进阶）",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "断言函数的进阶用法，包括泛型断言、条件断言、断言组合和与控制流分析的深度集成。",
+  "actual_meaning": "断言函数使用 asserts 关键字声明，调用后收窄后续代码的类型。进阶用法包括：1) 泛型断言函数复用断言逻辑；2) 断言组合链实现多层验证；3) 条件断言（asserts ... is ...）同时收窄类型；4) 异步断言函数。",
+  "when_used": "1. 复杂输入验证\n2. 不变量检查\n3. API 响应校验\n4. 测试中的断言",
+  "example": "```typescript\n// 泛型断言函数\nfunction assertDefined<T>(value: T | null | undefined, name?: string): asserts value is T {\n  if (value == null) {\n    throw new Error(`${name ?? 'Value'} is ${value}`);\n  }\n}\n\nfunction assertType<T>(value: unknown, check: (v: unknown) => boolean, typeName: string): asserts value is T {\n  if (!check(value)) {\n    throw new TypeError(`Expected ${typeName}, got ${typeof value}`);\n  }\n}\n\n// 使用\nconst el = document.getElementById('app');\nassertDefined(el, 'app element');\nel.innerHTML = 'Hello'; // HTMLElement\n\nassertType<string[]>(data, Array.isArray, 'array');\ndata.map(item => item.toUpperCase()); // string[]\n\n// 断言链\nfunction validateUser(data: unknown) {\n  assertDefined(data, 'user data');\n  assertType<Record<string, unknown>>(data, isObject, 'object');\n  assertDefined(data.name, 'name');\n  assertType<string>(data.name, isString, 'string');\n  assertDefined(data.email, 'email');\n  assertType<string>(data.email, isString, 'string');\n  return data as { name: string; email: string };\n}\n\n// 断言 + 类型收窄\ntype Result<T> = { success: true; data: T } | { success: false; error: string };\n\nfunction assertSuccess<T>(result: Result<T>): asserts result is { success: true; data: T } {\n  if (!result.success) {\n    throw new Error(result.error);\n  }\n}\n\nconst result = await fetchData();\nassertSuccess(result);\nresult.data; // T（已收窄）\n```",
+  "best_practices": ["为断言函数提供有意义的错误信息", "使用泛型断言函数提高复用性", "断言链实现分层验证", "在测试框架中使用断言函数"],
+  "common_mistakes": ["断言函数的 asserts is 类型与实际收窄不一致", "断言函数中忘记 throw 导致后续代码类型不安全", "过度断言导致大量类型断言代码", "断言函数不能返回值（void 返回类型）"],
+  "error_cases": [{"error": "Function lacks ending return statement", "solution": "断言函数的返回类型应为 void，确保每个路径要么 throw 要么正常返回"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["assertion-functions", "type-predicate"], "next_skills": ["control-flow-analysis"], "related_skills": ["type-guards-adv", "discriminated-union"], "scenarios": ["输入验证", "不变量检查", "API 校验"]},
+  "related_terms": ["assertion-functions", "type-predicate", "type-guard"],
+  "tags": ["typescript", "断言", "高级", "验证"],
+  "source": "开发者知识图谱"
+}

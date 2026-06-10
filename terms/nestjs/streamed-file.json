@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_streamed-file",
+  "term": "Streamed File",
+  "translation": "流式文件",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "通过流（Stream）方式处理文件上传和下载，避免将整个文件加载到内存中",
+  "actual_meaning": "使用StreamableFile类包装Readable Stream，实现大文件的流式下载。上传时通过multer的stream存储引擎直接处理文件流，减少内存占用",
+  "when_used": "大文件下载、实时文件处理、视频流服务、避免内存溢出的文件操作",
+  "example": "@Get('download')\ndownloadFile(@Res() res: Response) {\n  const fileStream = createReadStream(join(process.cwd(), 'package.json'));\n  return new StreamableFile(fileStream, {\n    type: 'application/json',\n    disposition: 'attachment; filename=\"package.json\"'\n  });\n}",
+  "best_practices": ["大文件必须使用流式处理", "设置正确的Content-Type和Content-Disposition", "使用pipeline处理流错误"],
+  "common_mistakes": ["将大文件一次性读入内存", "未处理流错误导致内存泄漏", "忘记设置响应头"],
+  "error_cases": [{"error": "内存溢出: 文件过大", "solution": "使用createReadStream替代readFileSync，配合StreamableFile"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["file-interceptor"], "next_skills": [], "related_skills": ["file-upload"], "scenarios": ["大文件下载", "文件导出", "视频流"]},
+  "related_terms": ["file-interceptor", "file-upload"],
+  "tags": ["stream", "file", "download", "memory"],
+  "source": "NestJS官方文档"
+}

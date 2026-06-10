@@ -1,0 +1,25 @@
+{
+  "id": "js_null_undefined",
+  "term": "null/undefined",
+  "translation": "null/undefined",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "表示空值的两种方式。",
+  "实际含义": "null表示有意的空值，undefined表示未定义的值。理解它们的区别对于避免bug非常重要。typeof null返回'object'是JavaScript的一个历史bug。",
+  "when_used": "1. 变量初始化\n2. 函数返回值\n3. 对象属性\n4. 条件判断\n5. 默认值",
+  "example": "```javascript\n// 1. undefined\nlet a;\nconsole.log(a); // undefined\n\nfunction foo() {}\nconsole.log(foo()); // undefined\n\nconst obj = {};\nconsole.log(obj.name); // undefined\n\n// 2. null\nlet b = null;\n\nfunction bar() {\n  return null;\n}\n\n// 3. 区别\ntypeof undefined; // 'undefined'\ntypeof null; // 'object' (bug)\n\nnull === undefined; // false\nnull == undefined; // true\n\n// 4. 检查\nvalue === null;\nvalue === undefined;\nvalue == null; // 检查null或undefined\n\n// 5. 默认值\nconst name = value || 'default';\nconst name = value ?? 'default';\nconst name = value !== null && value !== undefined ? value : 'default';\n\n// 6. 可选链\nconst name = obj?.name;\n\n// 7. 空值合并\nconst name = value ?? 'default';\n```",
+  "best_practices": ["使用===检查null", "使用??提供默认值", "理解undefined和null区别"],
+  "common_mistakes": ["typeof null返回object", "混淆null和undefined", "不检查null"],
+  "error_cases": [{"error": "Cannot read property of null", "solution": "使用可选链或检查null"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": [],
+    "next_skills": ["optional_chaining", "nullish_coalescing"],
+    "related_skills": ["types", "comparison", "default_values"],
+    "scenarios": ["空值处理", "默认值", "条件判断"]
+  },
+  "related_terms": ["undefined", "optional_chaining", "nullish_coalescing", "typeof"],
+  "tags": ["JavaScript", "空值", "基础"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

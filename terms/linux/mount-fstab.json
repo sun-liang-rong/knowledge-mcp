@@ -1,0 +1,19 @@
+{
+  "id": "linux_mount-fstab",
+  "term": "fstab Mount",
+  "translation": "fstab 挂载",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "/etc/fstab 是 Linux 系统启动时自动挂载文件系统的配置文件，定义了设备、挂载点、文件系统类型和挂载选项。",
+  "实际_meaning": "fstab 是系统存储配置的核心文件，错误的配置可能导致系统无法启动。",
+  "when_used": "需要配置系统启动时自动挂载磁盘或网络存储时使用。",
+  "example": "# /etc/fstab 格式\n# 设备                              挂载点    类型    选项                    dump fsck\n/dev/sda1                           /         ext4    defaults                0      1\n/dev/sdb1                           /data     ext4    defaults,noatime        0      2\nUUID=xxx-xxx                        /boot     ext4    defaults                0      2\n//nas/share                         /mnt/nas  cifs    credentials=/etc/samba/.creds 0 0\nnas:/export                         /mnt/nfs  nfs     defaults,soft,timeo=15  0      0\ntmpfs                               /tmp      tmpfs   defaults,size=2G        0      0\n\n# 常用命令\nsudo mount -a          # 挂载 fstab 中所有未挂载项\nfindmnt                # 查看当前挂载\nblkid                  # 查看设备 UUID",
+  "best_practices": ["使用 UUID 而非设备名标识分区", "使用 noatime 选项提升性能", "修改后用 mount -a 测试", "网络挂载使用 _netdev 选项"],
+  "common_mistakes": ["fstab 语法错误导致系统无法启动", "设备名变更导致挂载失败（应用 UUID）", "忘记 fsck 检查顺序", "网络挂载未使用 _netdev 导致启动超时"],
+  "error_cases": [{"error": "Mount failed: wrong fs type", "solution": "检查文件系统类型和是否安装了对应工具"}, {"error": "System drops to emergency shell", "solution": "在 fstab 有问题的行末添加 nofail 选项"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["linux-basics"], "next_skills": ["lvm-pv"], "related_skills": ["raid-mdadm", "swap-space"], "scenarios": ["磁盘挂载", "网络存储", "系统配置"]},
+  "related_terms": ["lvm-pv", "raid-mdadm"],
+  "tags": ["fstab", "mount", "filesystem", "storage"],
+  "source": "Linux man pages - fstab"
+}

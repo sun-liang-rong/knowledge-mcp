@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-drop-file",
+  "term": "Aider Drop File",
+  "translation": "Aider移除文件",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "通过/drop命令将文件从Aider的编辑会话中移除，AI将不再看到或修改这些文件。",
+  "actual_meaning": "Drop File用于管理Aider的编辑范围。移除不需要的文件可以减少token消耗、聚焦AI注意力、避免意外修改。是会话管理的重要工具。",
+  "when_used": "1. 移除不需要的文件\n2. 减少token消耗\n3. 聚焦编辑范围\n4. 切换任务时清理\n5. 避免意外修改",
+  "example": "```bash\n# 移除单个文件\n/drop src/old_module.py\n\n# 移除多个文件\n/drop src/file1.py src/file2.py\n\n# 查看当前文件\n/files\n\n# 移除后继续工作\n/drop src/old_api.ts\n/add src/new_api.ts\n> 实现新的API\n```\n\n```bash\n# 文件管理流程\n/add src/api/v1/users.ts src/api/v1/products.ts\n> 修改v1 API\n\n# 完成后清理\n/drop src/api/v1/users.ts src/api/v1/products.ts\n\n# 切换到新任务\n/add src/api/v2/users.ts\n> 开始v2 API开发\n```\n\n```\n# 文件管理最佳实践\n# 1. 定期检查文件列表\n/files\n\n# 2. 移除不相关的文件\n/drop tests/old_test.py\n\n# 3. 添加新任务的文件\n/add src/new_feature.py\n\n# 4. 保持会话聚焦\n```",
+  "best_practices": ["任务切换时/drop旧文件", "定期/files检查当前范围", "只保留必要的文件"],
+  "common_mistakes": ["忘记/drop导致意外修改", "移除正在编辑的文件", "不检查/files就继续工作"],
+  "error_cases": [{"error": "File not in session", "solution": "用/files查看当前文件列表"}, {"error": "Accidentally dropped needed file", "solution": "用/add重新添加"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider-add-file"], "next_skills": [], "related_skills": ["aider-list-files"], "scenarios": ["会话管理", "范围控制"]},
+  "related_terms": ["aider-add-file", "aider-list-files"],
+  "tags": ["aider", "files", "drop", "management"],
+  "source": "Aider文档 File Management"
+}

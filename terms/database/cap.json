@@ -1,0 +1,32 @@
+{
+  "id": "database_cap",
+  "term": "CAP Theorem",
+  "translation": "CAP定理",
+  "layer": "概念层",
+  "category": "database",
+  "sub_category": "数据库",
+  "difficulty": "advanced",
+  "definition": "分布式系统中，一致性（Consistency）、可用性（Availability）、分区容错性（Partition Tolerance）三者最多只能同时满足两个。",
+  "actual_meaning": "CAP定理是分布式系统设计的理论基础。在网络分区不可避免的前提下，系统必须在一致性和可用性之间做出权衡。CP系统（如ZooKeeper、HBase）在网络分区时优先保证一致性，可能拒绝部分请求；AP系统（如Cassandra、DynamoDB）优先保证可用性，允许暂时的数据不一致。实际系统往往不是绝对的CP或AP，而是在两者间寻找平衡点。",
+  "when_used": "1. 设计分布式数据库架构时\n2. 选择数据库类型（SQL vs NoSQL）时\n3. 设计高可用系统时\n4. 处理分布式数据一致性问题时\n5. 微服务架构中选择数据存储方案时",
+  "example": "```\n-- CAP定理示意\n-- C (Consistency) 一致性：所有节点看到相同数据\n-- A (Availability) 可用性：每个请求都能得到响应\n-- P (Partition Tolerance) 分区容错：网络分区时系统继续工作\n\n-- CP系统示例：ZooKeeper\n-- 保证一致性，网络分区时少数派节点不可用\n-- 适用场景：分布式锁、配置管理\n\n-- AP系统示例：Cassandra\n-- 保证可用性，允许暂时的数据不一致（最终一致性）\n-- 适用场景：社交网络、日志系统\n\n-- CA系统示例：传统单机数据库\n-- 不存在网络分区问题，同时保证一致性和可用性\n-- 但无法扩展到分布式环境\n\n-- 实际应用中的权衡\n-- 银行转账系统 -> 选择CP，宁可暂时不可用也不能数据不一致\n-- 社交媒体Feed -> 选择AP，允许短暂不一致但保证服务可用\n```",
+  "common_misunderstanding": "1. CAP三选二：实际上在网络分区（P）不可避免的分布式系统中，是在C和A之间做选择\n2. CAP是绝对的：现实系统往往在一致性和可用性之间取折中，如PACELC理论\n3. NoSQL只追求AP：很多NoSQL数据库也提供可调的一致性级别",
+  "error_cases": [
+    {
+      "error": "脑裂问题",
+      "description": "网络分区导致多个节点都认为自己是主节点，数据写入冲突",
+      "solution": "使用共识算法（如Raft、Paxos）或设置仲裁机制"
+    },
+    {
+      "error": "数据不一致",
+      "description": "AP系统中副本间数据暂时不一致",
+      "solution": "使用向量时钟、冲突解决策略或最终一致性模型"
+    }
+  ],
+  "related_terms": ["eventual_consistency", "distributed_system", "consensus", "replication", "partition"],
+  "tags": ["database", "数据库", "分布式", "CAP", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

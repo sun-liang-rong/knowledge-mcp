@@ -1,0 +1,19 @@
+{
+  "id": "ai_foundation_model",
+  "term": "Foundation Model",
+  "translation": "基础模型",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "在大规模数据上预训练的通用模型，可以通过微调或提示适应各种下游任务，如GPT、BERT、CLIP等。",
+  "actual_meaning": "在实际开发中，基础模型通过大规模预训练获得通用能力，用户可以通过微调、提示工程或RAG等方式将其应用于特定任务。改变了AI开发范式：从训练模型转向使用和适配模型。",
+  "when_used": "构建AI应用、需要通用能力、快速原型开发、迁移学习时使用。",
+  "example": "# 使用基础模型进行微调\nfrom transformers import AutoModelForSequenceClassification, AutoTokenizer\nmodel = AutoModelForSequenceClassification.from_pretrained('bert-base-uncased', num_labels=2)\ntokenizer = AutoTokenizer.from_pretrained('bert-base-uncased')\n# 或者使用提示工程\nfrom openai import OpenAI\nclient = OpenAI()\nresponse = client.chat.completions.create(model='gpt-4', messages=[{'role': 'user', 'content': prompt}])",
+  "best_practices": ["理解模型的能力边界", "选择合适的适配方法（微调/提示/RAG）", "评估模型在目标任务上的表现"],
+  "common_mistakes": ["盲目使用基础模型不做评估", "忽略模型的偏见和安全问题", "不考虑计算成本和延迟"],
+  "error_cases": [{"error": "基础模型在特定领域表现差", "solution": "使用领域数据微调或RAG增强"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["transfer-learning", "pre-training"], "next_skills": ["fine-tuning-adv", "prompt-tuning"], "related_skills": ["pre-training", "fine-tuning-adv"], "scenarios": ["AI应用开发", "迁移学习"]},
+  "related_terms": ["pre-training", "fine-tuning-adv", "transfer-learning"],
+  "tags": ["foundation", "pretrained", "general-purpose"],
+  "source": "Bommasani et al. 2021"
+}

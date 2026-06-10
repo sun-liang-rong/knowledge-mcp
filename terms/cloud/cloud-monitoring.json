@@ -1,0 +1,19 @@
+{
+  "id": "cloud_cloud-monitoring",
+  "term": "Cloud Monitoring",
+  "translation": "云监控",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Cloud Monitoring (原 Stackdriver Monitoring) 是 Google Cloud 的监控平台，收集指标、事件和元数据，提供仪表板、告警和 SLA 管理。",
+  "actual_meaning": "Cloud Monitoring 是 Google Cloud 的可观测性支柱之一，自动收集 GCP 服务指标，支持自定义指标和告警策略。",
+  "when_used": "需要监控 Google Cloud 资源和应用性能时使用。",
+  "example": "# 创建告警策略\ngcloud alpha monitoring policies create \\\n  --notification-channels=projects/my-project/notificationChannels/123 \\\n  --condition-filter='metric.type=\"compute.googleapis.com/instance/cpu/utilization\" AND resource.type=\"gce_instance\"' \\\n  --condition-threshold-value=0.8 \\\n  --condition-threshold-duration=300s",
+  "best_practices": ["为关键指标配置告警策略", "使用 Uptime Checks 监控外部端点", "创建自定义仪表板关注关键指标", "使用 SLO 目标跟踪服务质量"],
+  "common_mistakes": ["告警阈值设置不合理导致告警风暴", "未配置通知渠道导致告警无人知晓", "过度监控导致噪音过多"],
+  "error_cases": [{"error": "Alert policy creation failed: invalid filter", "solution": "检查 MQL 查询语法和指标名称是否正确"}, {"error": "Notification channel not found", "solution": "确认通知渠道 ID 正确且未被删除"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["monitoring"], "next_skills": ["cloud-logging", "cloud-trace"], "related_skills": ["prometheus", "grafana", "cloudwatch"], "scenarios": ["资源监控", "告警配置", "SLA 管理", "自定义指标"]},
+  "related_terms": ["cloud-logging", "cloud-trace", "cloud-profiler"],
+  "tags": ["monitoring", "alerting", "observability", "google-cloud"],
+  "source": "Google Cloud Monitoring Documentation"
+}

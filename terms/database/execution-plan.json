@@ -1,0 +1,19 @@
+{
+  "id": "database_execution-plan",
+  "term": "Execution Plan",
+  "translation": "执行计划",
+  "layer": "术语层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "数据库优化器为SQL查询生成的具体执行步骤，描述了数据的访问方式、连接顺序、排序和聚合等操作的执行路径。",
+  "actual_meaning": "执行计划是理解SQL性能的关键，通过分析执行计划可以发现全表扫描、缺失索引、错误的连接顺序等性能问题。",
+  "when_used": "当SQL查询变慢、需要验证索引效果或优化复杂查询时分析执行计划。",
+  "example": "-- 获取执行计划\nEXPLAIN ANALYZE\nSELECT u.name, COUNT(o.id) AS order_count\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id\nWHERE u.created_at > '2024-01-01'\nGROUP BY u.id, u.name\nORDER BY order_count DESC\nLIMIT 20;\n\n-- 关键指标:\n-- actual time=0.015..0.025 (首行时间..总时间)\n-- rows=100 (估计行数)\n-- loops=1 (执行次数)",
+  "best_practices": ["始终使用EXPLAIN ANALYZE而非EXPLAIN", "关注actual time而非cost", "检查rows估计与实际的偏差", "从内层向外层分析嵌套查询"],
+  "common_mistakes": ["只看EXPLAIN不看ANALYZE", "忽略rows的巨大偏差", "不理解Nested Loop vs Hash Join的区别"],
+  "error_cases": [{"error": "估计行数与实际行数偏差10倍以上", "solution": "更新统计信息或检查数据分布"}, {"error": "Sort操作占用过多内存", "solution": "增加work_mem或优化ORDER BY列的索引"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_index", "database_slow-query-log"], "next_skills": ["database_query-optimizer", "database_query-hint"], "related_skills": ["database_explain-analyze"], "scenarios": ["SQL性能分析", "索引优化", "查询调优"]},
+  "related_terms": ["query-optimization", "explain-analyze", "query-optimizer"],
+  "tags": ["performance", "execution-plan", "optimization"],
+  "source": "PostgreSQL/MySQL文档"
+}

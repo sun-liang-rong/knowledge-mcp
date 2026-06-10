@@ -1,0 +1,20 @@
+{
+  "id": "vue_use-route-params",
+  "term": "useRouteParams",
+  "translation": "路由参数钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "VueUse提供的组合式函数，以响应式方式获取和设置路由参数，自动同步URL和组件状态。",
+  "实际_meaning": "在实际开发中用于将URL参数双向绑定到组件状态，如列表筛选、分页、详情页ID等，省去手动watch路由变化的样板代码。",
+  "actual_meaning": "在实际开发中用于将URL参数双向绑定到组件状态，如列表筛选、分页、详情页ID等，省去手动watch路由变化的样板代码。",
+  "when_used": "需要从URL读取参数并保持同步、将筛选条件映射到URL参数、实现URL驱动的UI状态时使用。",
+  "example": "import { useRouteParams } from '@vueuse/router'\nconst page = useRouteParams('page', 1, { transform: Number })\nconst id = useRouteParams('id', '')\n// 修改page会自动更新URL中的参数",
+  "best_practices": ["设置默认值处理参数缺失的情况", "使用transform进行类型转换", "配合useRouteQueries管理查询参数"],
+  "common_mistakes": ["未设置默认值导致undefined", "直接解构丢失响应性", "参数类型未转换导致比较错误"],
+  "error_cases": [{"error": "useRouteParams修改后URL未更新", "solution": "确保安装了@vueuse/router，且在Vue Router实例可用的上下文中使用"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vue_router", "vue_composition-api"], "next_skills": ["vue_route-guards", "vue_router-patterns"], "related_skills": ["vue_use-route-queries", "vue_router"], "scenarios": ["URL参数同步", "分页", "筛选"]},
+  "related_terms": ["useRouteParams", "useRouteQueries", "vue-router", "route.params"],
+  "tags": ["VueUse", "路由", "URL同步", "组合式函数"],
+  "source": "VueUse文档"
+}

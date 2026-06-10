@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-task-runner",
+  "term": "VS Code Task Runner",
+  "translation": "VS Code任务运行器",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "VS Code的任务运行系统，通过tasks.json配置和执行构建、测试、部署等自动化任务。",
+  "actual_meaning": "Task Runner让开发者可以直接在VS Code中运行shell命令、npm脚本、构建工具等。支持后台运行、问题匹配、多任务编排。是VS Code自动化工作流的核心。",
+  "when_used": "1. 运行构建命令\n2. 执行测试\n3. 代码格式化\n4. 部署脚本\n5. 自定义工作流",
+  "example": "```json\n// .vscode/tasks.json\n{\n  \"version\": \"2.0.0\",\n  \"tasks\": [\n    {\n      \"label\": \"build\",\n      \"type\": \"shell\",\n      \"command\": \"npm run build\",\n      \"group\": {\n        \"kind\": \"build\",\n        \"isDefault\": true\n      },\n      \"problemMatcher\": [\"$tsc\"]\n    },\n    {\n      \"label\": \"test\",\n      \"type\": \"shell\",\n      \"command\": \"npm test\",\n      \"group\": \"test\",\n      \"isBackground\": true,\n      \"problemMatcher\": []\n    },\n    {\n      \"label\": \"lint\",\n      \"type\": \"shell\",\n      \"command\": \"eslint . --fix\",\n      \"problemMatcher\": [\"$eslint-stylish\"]\n    },\n    {\n      \"label\": \"deploy\",\n      \"type\": \"shell\",\n      \"command\": \"./scripts/deploy.sh\",\n      \"dependsOn\": [\"build\", \"test\"],\n      \"group\": \"none\"\n    }\n  ]\n}\n```\n\n```json\n// 复合任务\n{\n  \"label\": \"dev\",\n  \"dependsOn\": [\"build\", \"watch\"],\n  \"problemMatcher\": []\n}\n```\n\n```json\n// 变量使用\n{\n  \"label\": \"run current file\",\n  \"type\": \"shell\",\n  \"command\": \"python ${file}\",\n  \"group\": \"test\"\n}\n```",
+  "best_practices": ["配置常用任务为默认组", "使用problemMatcher解析错误", "用dependsOn编排任务顺序"],
+  "common_mistakes": ["problemMatcher配置错误", "不使用变量导致路径硬编码", "任务依赖循环"],
+  "error_cases": [{"error": "Task not found", "solution": "检查tasks.json中的label"}, {"error": "Problem matcher not working", "solution": "确认problemMatcher配置正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vscode"], "next_skills": [], "related_skills": ["vscode-terminal-profile"], "scenarios": ["自动化", "构建流程"]},
+  "related_terms": ["vscode-terminal-profile"],
+  "tags": ["vscode", "tasks", "automation", "build"],
+  "source": "VS Code文档 Tasks"
+}

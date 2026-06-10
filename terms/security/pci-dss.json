@@ -1,0 +1,19 @@
+{
+  "id": "security_pci-dss",
+  "term": "PCI DSS",
+  "translation": "支付卡行业数据安全标准",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "由PCI SSC制定的支付卡行业数据安全标准，规定了处理、存储或传输信用卡数据的组织必须满足的安全要求。",
+  "actual_meaning": "PCI DSS（Payment Card Industry Data Security Standard）包含12个核心要求，涵盖6大领域：建立和维护安全网络、保护持卡人数据、维护漏洞管理计划、实施强访问控制、定期监控和测试网络、维护信息安全策略。不合规可能导致高额罚款或失去处理信用卡的资格。",
+  "when_used": "1. 电商支付系统\n2. 支付网关集成\n3. 信用卡数据处理\n4. 订阅计费系统\n5. 移动支付应用",
+  "example": "```javascript\n// PCI DSS合规实施\n\n// 1. 不存储敏感认证数据（CVC/CVV）\n// 绝对不能存储:\n// - 完整磁条数据\n// - CAV2/CVC2/CVV2/CID\n// - PIN/PIN Block\n\n// 2. 信用卡号脱敏\nfunction maskCardNumber(cardNumber) {\n  // 只显示前6后4\n  return cardNumber.replace(/(\\d{6})(\\d+)(\\d{4})/, '$1****$3');\n}\n\n// 3. 使用支付令牌化\nconst stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);\n\n// 前端收集卡号，后端只接收token\napp.post('/api/payment', async (req, res) => {\n  const { token, amount } = req.body;\n  \n  // 使用token而不是卡号\n  const charge = await stripe.charges.create({\n    amount: amount * 100,\n    currency: 'usd',\n    source: token,  // Stripe token，不包含真实卡号\n    description: 'Order payment'\n  });\n  \n  res.json({ success: true, chargeId: charge.id });\n});\n\n// 4. 传输加密 - TLS 1.2+\nconst https = require('https');\nconst fs = require('fs');\n\nconst server = https.createServer({\n  cert: fs.readFileSync('server.crt'),\n  key: fs.readFileSync('server.key'),\n  minVersion: 'TLSv1.2',\n  ciphers: 'HIGH:!aNULL:!MD5:!RC4'\n}, app);\n\n// 5. 访问控制\nconst pciAccessControl = {\n  // 按需知晓原则\n  needToKnow: true,\n  // 唯一ID\n  uniqueUserId: true,\n  // 密码策略\n  passwordPolicy: {\n    minLength: 12,\n    complexity: true,\n    maxAge: 90,\n    history: 4\n  },\n  // 会话超时\n  sessionTimeout: 15 * 60 * 1000  // 15分钟\n};\n\n// 6. 定期测试\nconst pciTesting = {\n  // 漏洞扫描 - 每季度\n  vulnerabilityScan: 'quarterly',\n  // 渗透测试 - 每年\n  penetrationTest: 'annually',\n  // 内部扫描 - 每周\n  internalScan: 'weekly'\n};\n\n// 7. 日志记录\nconst pciLogging = {\n  events: ['access_to_cardholder_data', 'admin_actions', 'failed_access'],\n  retention: '1 year',\n  reviewFrequency: 'daily'\n};\n```",
+  "best_practices": ["使用支付服务商（Stripe、PayPal）避免直接处理卡号", "实施令牌化减少PCI范围", "定期进行安全扫描和渗透测试", "保持合规文档更新"],
+  "common_mistakes": ["存储CVC/CVV等敏感认证数据", "不使用TLS加密传输", "密码策略不达标", "日志保留时间不足"],
+  "error_cases": [{"error": "卡号泄露", "solution": "使用令牌化，不直接存储卡号"}, {"error": "合规审计失败", "solution": "进行差距分析，整改后重新审计"}, {"error": "罚款风险", "solution": "及时整改，与卡组织沟通"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["compliance", "encryption"], "next_skills": ["security-audit", "payment-security"], "related_skills": ["compliance", "encryption", "security-headers"], "scenarios": ["支付系统", "电商安全", "支付集成"]},
+  "related_terms": ["compliance", "encryption", "tokenization", "stripe"],
+  "tags": ["安全", "合规", "PCI DSS", "支付安全"],
+  "source": "PCI SSC标准文档, PCI DSS v4.0"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "opencode_code-outline",
+  "term": "Code Outline",
+  "translation": "代码大纲",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "编辑器中显示当前文件结构的面板，列出类、函数、变量等符号的层次结构。",
+  "实际_meaning": "代码大纲帮助快速了解文件结构和跳转到特定符号，是阅读和理解代码的重要辅助工具。",
+  "when_used": "阅读长文件、快速跳转到特定函数、或了解文件结构时。",
+  "example": "```typescript\n// VS Code 大纲视图:\n// Ctrl+Shift+O 打开符号面板\n// Ctrl+Shift+P -> \"Outline\" 打开大纲视图\n\n// 大纲显示的结构:\n// UserService (class)\n//   ├── constructor()\n//   ├── findAll()\n//   ├── findById()\n//   ├── create()\n//   ├── update()\n//   └── delete()\n\n// 大纲过滤:\n// @ 显示所有符号\n// @: 按类型过滤\n// @m 只显示方法\n// # 按符号名搜索\n\n// Neovim 大纲:\n// :Telescope lsp_document_symbols\n// :SymbolsOutline\n```",
+  "best_practices": ["使用大纲快速导航长文件", "利用过滤功能精确查找", "结合面包屑导航了解位置"],
+  "common_mistakes": ["不使用大纲而手动滚动查找", "不了解过滤功能"],
+  "error_cases": [{"error": "Outline not showing", "solution": "检查语言服务器是否正常运行"}, {"error": "Outline empty", "solution": "确认文件类型被支持"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["code-navigation"], "related_skills": ["code-navigation", "symbol-search"], "scenarios": ["代码阅读", "文件导航"]},
+  "related_terms": ["code-navigation", "symbol-search"],
+  "tags": ["outline", "navigation", "symbols"],
+  "source": "https://code.visualstudio.com/docs/editor/editingevolved"
+}

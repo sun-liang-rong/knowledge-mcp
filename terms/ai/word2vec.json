@@ -1,0 +1,19 @@
+{
+  "id": "ai_word2vec",
+  "term": "Word2Vec",
+  "translation": "Word2Vec",
+  "layer": "框架层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "Google提出的词嵌入模型，通过浅层神经网络学习单词的分布式向量表示，包含CBOW和Skip-gram两种架构。",
+  "actual_meaning": "Word2Vec是词嵌入领域的开创性工作。CBOW用上下文预测中心词，训练速度快适合高频词；Skip-gram用中心词预测上下文，对低频词效果更好。训练完成后，每个词对应一个固定维度的向量，能捕获词之间的语义和语法关系。",
+  "when_used": "1. 作为NLP任务的预训练特征\n2. 计算词之间的语义相似度\n3. 文本分类的输入特征\n4. 推荐系统中的文本表示\n5. 知识发现和词关系分析",
+  "example": "```python\nfrom gensim.models import Word2Vec\nfrom gensim.models.word2vec import LineSentence\nimport logging\n\nlogging.basicConfig(format=\"%(asctime)s : %(levelname)s : %(message)s\", level=logging.INFO)\n\n# 训练Word2Vec\nsentences = LineSentence(\"corpus.txt\")  # 每行一个分词后的句子\n\nmodel = Word2Vec(\n    sentences,\n    vector_size=200,      # 向量维度\n    window=5,             # 上下文窗口大小\n    min_count=5,          # 最低词频\n    workers=8,            # 并行线程数\n    sg=1,                 # 1=Skip-gram, 0=CBOW\n    negative=5,           # 负采样数量\n    ns_exponent=0.75,     # 负采样分布指数\n    epochs=5              # 训练轮数\n)\n\n# 保存和加载\nmodel.save(\"word2vec.model\")\nmodel = Word2Vec.load(\"word2vec.model\")\n\n# 词向量操作\nvector = model.wv[\"python\"]  # 获取词向量\nsimilarity = model.wv.similarity(\"python\", \"java\")  # 计算相似度\nsimilar = model.wv.most_similar(\"python\", topn=10)  # 最相似的词\n\n# 词向量运算\nanalogy = model.wv.most_similar(\n    positive=[\"king\", \"woman\"],\n    negative=[\"man\"],\n    topn=1\n)\nprint(f\"king - man + woman = {analogy[0][0]}\")\n\n# 可视化词向量\nfrom sklearn.manifold import TSNE\nimport matplotlib.pyplot as plt\n\nwords = list(model.wv.index_to_key[:200])\nvectors = [model.wv[w] for w in words]\ntsne = TSNE(n_components=2, random_state=42)\nresult = tsne.fit_transform(vectors)\n\nplt.figure(figsize=(12, 8))\nplt.scatter(result[:, 0], result[:, 1])\nfor i, word in enumerate(words):\n    plt.annotate(word, (result[i, 0], result[i, 1]))\nplt.title(\"Word2Vec词向量可视化\")\nplt.show()\n```",
+  "best_practices": ["对语料进行分词和清洗后再训练", "根据任务选择CBOW或Skip-gram", "调整窗口大小和向量维度", "使用负采样加速训练"],
+  "common_mistakes": ["语料太小导致词向量质量差", "不做分词直接训练", "忽略min_count导致包含噪声词", "不评估词向量质量直接使用"],
+  "error_cases": [{"error": "词向量质量差", "solution": "增加训练语料量，优化预处理流程"}, {"error": "训练速度慢", "solution": "使用负采样替代层次softmax，增加并行度"}, {"error": "OOV问题", "solution": "使用FastText或扩大训练语料覆盖"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["nlp基础", "神经网络基础"], "next_skills": ["glove", "fasttext", "bert"], "related_skills": ["word-embedding", "nlp", "text-classification"], "scenarios": ["文本表示", "语义分析", "相似度计算"]},
+  "related_terms": ["word-embedding", "glove", "fasttext", "cbow", "skip-gram"],
+  "tags": ["AI", "NLP", "词嵌入", "Word2Vec"],
+  "source": "Mikolov et al. 2013, Gensim文档"
+}

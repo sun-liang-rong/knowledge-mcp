@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-streaming-token",
+  "term": "LangGraph Streaming Token",
+  "translation": "LangGraph流式令牌",
+  "layer": "概念层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中的流式输出机制，逐token返回LLM的生成结果，而非等待完整响应，提升用户体验的即时感。",
+  "实际_meaning": "在实际开发中用于聊天界面实时显示AI回复、长文本生成的渐进显示、降低用户感知的等待时间。",
+  "实际_meaning": "在实际开发中用于聊天界面实时显示AI回复、长文本生成的渐进显示、降低用户感知的等待时间。",
+  "when_used": "聊天应用、长文本生成、需要即时反馈的交互场景。",
+  "example": "# 流式调用\nasync for event in graph.astream_events(input_data, config=config):\n    if event['event'] == 'on_chat_model_stream':\n        token = event['data']['chunk'].content\n        print(token, end='', flush=True)\n\n# 或使用stream方法\nfor chunk in graph.stream(input_data, config=config):\n    print(chunk)",
+  "best_practices": ["使用astream_events获取详细的流式事件", "在前端使用SSE或WebSocket接收流式数据", "处理流式中断的情况"],
+  "common_mistakes": ["未正确处理流式连接断开", "流式数据格式解析错误", "未考虑流式输出的编码问题"],
+  "error_cases": [{"error": "流式输出中断", "solution": "实现重连机制，处理网络断开，使用检查点恢复"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_streaming", "langgraph_api"], "next_skills": ["langgraph_frontend", "langgraph_realtime"], "related_skills": ["langgraph_streaming", "langgraph_api"], "scenarios": ["聊天应用", "实时输出", "用户体验"]},
+  "related_terms": ["streaming", "SSE", "WebSocket", "token"],
+  "tags": ["流式", "实时", "Token", "用户体验"],
+  "source": "LangGraph官方文档"
+}

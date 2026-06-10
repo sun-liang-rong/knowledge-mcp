@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-snippets",
+  "term": "VS Code Snippets",
+  "translation": "VS Code代码片段",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "VS Code的代码片段功能，通过预定义的模板快速插入常用代码结构，支持变量、Tab Stops和占位符。",
+  "actual_meaning": "Snippets是VS Code的代码模板系统。通过触发词+Tab快速插入复杂代码结构。支持动态变量（时间、文件名等）、Tab Stops（光标跳转点）和选择器。可以项目级或全局定义。",
+  "when_used": "1. 快速插入代码模板\n2. 标准化代码结构\n3. 减少重复输入\n4. 团队代码规范\n5. 学习新框架",
+  "example": "```json\n// .vscode/snippets/javascript.json\n{\n  \"Function Component\": {\n    \"prefix\": \"rfc\",\n    \"body\": [\n      \"import React from 'react';\",\n      \"\",\n      \"interface ${1:Component}Props {\",\n      \"  $2\",\n      \"}\n\",\n      \"const ${1:Component}: React.FC<${1:Component}Props> = ({ $3 }) => {\",\n      \"  return (\",\n      \"    <div>\",\n      \"      $0\",\n      \"    </div>\",\n      \"  );\",\n      \"};\n\",\n      \"export default ${1:Component};\"\n    ],\n    \"description\": \"React Functional Component\"\n  },\n  \"Console Log\": {\n    \"prefix\": \"cl\",\n    \"body\": [\"console.log($1);\"],\n    \"description\": \"Console log\"\n  }\n}\n```\n\n```json\n// Python snippets\n{\n  \"FastAPI Route\": {\n    \"prefix\": \"fapi\",\n    \"body\": [\n      \"@${1:app}.get(\\\"/${2:path}\\\")\",\n      \"async def ${3:function_name}():\",\n      \"    $0\",\n      \"    return {\\\"message\\\": \\\"ok\\\"}\"\n    ]\n  }\n}\n```\n\n```bash\n# 使用片段\n# 输入触发词后按Tab\nrfc → 生成React组件\ncl → 生成console.log\nfapi → 生成FastAPI路由\n```",
+  "best_practices": ["为常用代码结构创建片段", "团队共享片段文件", "使用Tab Stops提高编辑效率"],
+  "common_mistakes": ["片段触发词与关键字冲突", "Tab Stops顺序错误", "不测试片段就使用"],
+  "error_cases": [{"error": "Snippet not appearing", "solution": "检查prefix和语言关联"}, {"error": "Variables not working", "solution": "确认变量名拼写正确"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vscode"], "next_skills": [], "related_skills": ["vscode-keybindings"], "scenarios": ["效率提升", "代码模板"]},
+  "related_terms": ["vscode-keybindings"],
+  "tags": ["vscode", "snippets", "templates", "productivity"],
+  "source": "VS Code文档 Snippets"
+}

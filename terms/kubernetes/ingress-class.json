@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_ingress-class",
+  "term": "IngressClass",
+  "translation": "Ingress 类",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "定义 Ingress 控制器的类型，允许集群中存在多个 Ingress 控制器实现",
+  "actual_meaning": "IngressClass 将 Ingress 资源与特定的控制器实现关联，解决多控制器共存时的路由分配问题",
+  "when_used": "集群中部署了多个 Ingress 控制器（如 Nginx 和 Traefik），需要为不同服务指定使用哪个控制器时",
+  "example": "apiVersion: networking.k8s.io/v1\nkind: IngressClass\nmetadata:\n  name: nginx\n  annotations:\n    ingressclass.kubernetes.io/is-default-class: \"true\"\nspec:\n  controller: k8s.io/ingress-nginx\n---\napiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: my-ingress\nspec:\n  ingressClassName: nginx\n  rules:\n    - host: example.com\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: my-service\n                port:\n                  number: 80",
+  "best_practices": ["设置默认 IngressClass 简化配置", "为不同环境使用不同控制器", "明确指定 ingressClassName"],
+  "common_mistakes": ["未设置默认 IngressClass 导致 Ingress 创建失败", "ingressClassName 拼写错误", "多个默认 IngressClass 导致冲突"],
+  "error_cases": [{"error": "Ingress 创建后无外部 IP", "solution": "检查 IngressClass 是否存在且控制器是否正常运行"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["kubernetes_ingress"], "next_skills": ["kubernetes_gateway-class"], "related_skills": ["kubernetes_ingress", "kubernetes_gateway-class"], "scenarios": ["多控制器管理", "流量入口配置"]},
+  "related_terms": ["ingress", "gateway-class"],
+  "tags": ["networking", "ingress", "controller"],
+  "source": "Kubernetes 官方文档"
+}

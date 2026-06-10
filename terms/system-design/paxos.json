@@ -1,0 +1,19 @@
+{
+  "id": "system-design_paxos",
+  "term": "Paxos Consensus",
+  "translation": "Paxos共识算法",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "expert",
+  "definition": "Leslie Lamport提出的分布式共识算法，通过Proposer、Acceptor和Learner三种角色在异步网络中达成一致，是分布式系统的理论基石。",
+  "actual_meaning": "Paxos在实际开发中通过Multi-Paxos变体用于分布式存储系统(如Google Chubby、Spanner)，保证多个节点对某个值达成一致。",
+  "when_used": "当需要在分布式系统中实现强一致性状态机复制或选主时使用Paxos或其变体。",
+  "example": "// Paxos基本流程 (简化)\n// Phase 1a: Prepare - Proposer发送Prepare(n)\n// Phase 1b: Promise - Acceptor承诺不接受编号<n的提案\n// Phase 2a: Accept - Proposer发送Accept(n, value)\n// Phase 2b: Accepted - Acceptor接受提案\n\nclass Proposer {\n  int proposalNumber;\n  \n  Value propose(Value value, List<Acceptor> acceptors) {\n    // Phase 1: Prepare\n    int promises = 0;\n    for (Acceptor a : acceptors) {\n      if (a.prepare(proposalNumber)) promises++;\n    }\n    if (promises < majority(acceptors)) return null;\n    \n    // Phase 2: Accept\n    int accepted = 0;\n    for (Acceptor a : acceptors) {\n      if (a.accept(proposalNumber, value)) accepted++;\n    }\n    return accepted >= majority(acceptors) ? value : null;\n  }\n}",
+  "best_practices": ["理解Multi-Paxos优化", "正确处理活锁问题(通过Leader选举)", "记录持久化状态用于故障恢复", "使用现成的Paxos库而非自行实现"],
+  "common_mistakes": ["简化实现忽略了边界条件", "不理解Paxos的活性(Liveness)保证", "混淆Basic Paxos和Multi-Paxos"],
+  "error_cases": [{"error": "活锁导致无法达成共识", "solution": "引入Leader选举，由Leader统一发起提案"}, {"error": "脑裂导致不一致", "solution": "确保多数派原则的严格执行"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["system-design_distributed-systems"], "next_skills": ["system-design_raft-consensus"], "related_skills": ["system-design_zab-protocol"], "scenarios": ["分布式存储一致性", "选主协议", "状态机复制"]},
+  "related_terms": ["raft-consensus", "zab-protocol", "consensus"],
+  "tags": ["distributed", "consensus", "paxos"],
+  "source": "The Part-Time Parliament - Lamport"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rag_citation_generation",
+  "term": "Citation Generation",
+  "translation": "引用生成",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "在RAG生成回答时，自动标注每个声明或关键信息的来源出处（文档名称、段落编号、URL等），使回答可溯源验证的技术。",
+  "actual_meaning": "让RAG系统的回答像学术论文一样带有引用标注。用户可以点击引用追溯原始来源，验证回答的准确性。实现方式包括：在提示词中要求模型引用、后处理匹配声明与来源、使用专用的引用生成模型。",
+  "when_used": "需要增强回答可信度的场景、用户需要验证信息来源、法律和学术领域的知识问答。",
+  "example": "citation_prompt = '''基于以下参考文档回答问题，并在每个关键声明后标注来源编号。\n\n参考文档：\n[1] {doc1}\n[2] {doc2}\n[3] {doc3}\n\n问题：{question}\n\n回答格式要求：在每个事实声明后用[1][2][3]标注来源。'''\n\n# 输出示例：\n# RAG技术结合了检索和生成两种能力[1]。\n# 典型的RAG流程包括索引、检索和生成三个阶段[2][3]。",
+  "best_practices": ["要求模型标注每处引用的具体段落而非整个文档", "后处理验证引用的准确性", "展示引用来源的上下文便于用户验证"],
+  "common_mistakes": ["引用标注不准确张冠李戴", "过度引用影响回答的可读性", "引用了检索结果中不相关的内容"],
+  "error_cases": [{"error": "模型虚构了不存在的引用编号", "solution": "后处理验证引用编号的合法性，确保引用的文档确实包含支撑内容"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["faithfulness", "rag-evaluation"], "next_skills": ["hallucination-detection", "self-rag"], "related_skills": ["faithfulness", "answer-correctness"], "scenarios": ["学术问答系统", "法律文档查询", "企业知识库"]},
+  "related_terms": ["faithfulness", "hallucination-detection", "answer-correctness"],
+  "tags": ["rag", "citation", "trust", "traceability"],
+  "source": "Gao et al., 2023 - Enabling Large Language Models to Generate Text with Citations"
+}

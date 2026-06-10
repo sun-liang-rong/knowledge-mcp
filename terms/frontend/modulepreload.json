@@ -1,0 +1,19 @@
+{
+  "id": "frontend_modulepreload",
+  "term": "Modulepreload",
+  "translation": "模块预加载",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "通过 <link rel='modulepreload'> 预加载 ES Module 及其依赖图，浏览器会递归获取模块的 import 依赖并编译缓存。",
+  "actual_meaning": "modulepreload 专门用于 ES Module，与普通 preload 不同的是它会解析模块依赖图并预加载所有子模块。浏览器下载后会解析和编译模块（不仅是下载），后续 import() 时可直接使用已编译的模块。目前主要 Chromium 浏览器支持。",
+  "when_used": "1. 预加载动态 import 的关键模块\n2. 减少模块加载的瀑布延迟\n3. 预加载模块依赖链\n4. SPA 路由级模块预加载",
+  "example": "```html\n<!-- 预加载单个模块 -->\n<link rel='modulepreload' href='/js/dashboard.js'>\n\n<!-- 预加载模块及其依赖 -->\n<link rel='modulepreload' href='/js/app.js'>\n<link rel='modulepreload' href='/js/vendor.js'>\n```\n```javascript\n// 动态构建 modulepreload\nfunction preloadModule(url) {\n  const link = document.createElement('link');\n  link.rel = 'modulepreload';\n  link.href = url;\n  document.head.appendChild(link);\n}\n\n// Vite 构建时自动生成 modulepreload\n// <link rel='modulepreload' href='/assets/chunk-abc.js'>\n\n// 使用 modulepreload polyfill（兼容性）\n// npm install modulepreload-polyfill\nimport 'modulepreload-polyfill';\n\n// 路由级预加载\nasync function navigateTo(route) {\n  preloadModule(`/js/pages/${route}.js`);\n  const module = await import(`/js/pages/${route}.js`);\n  module.render();\n}\n```",
+  "best_practices": ["让构建工具（Vite）自动生成 modulepreload", "对动态 import 的关键模块手动添加 modulepreload", "modulepreload 会递归预加载依赖，避免重复 preload", "使用 polyfill 兼容非 Chromium 浏览器"],
+  "common_mistakes": ["对非模块脚本使用 modulepreload（无效）", "modulepreload 和 preload 混用", "未考虑 polyfill 的额外体积", "预加载过多模块导致编译开销"],
+  "error_cases": [{"error": "modulepreload 不生效", "solution": "确认浏览器支持（主要 Chromium），非 Chromium 需要 polyfill"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["preload-hint", "code-splitting"], "next_skills": ["service-worker-cache"], "related_skills": ["parser-blocking", "esm-import"], "scenarios": ["ES Module 优化", "动态导入", "SPA 路由"]},
+  "related_terms": ["preload-hint", "code-splitting", "parser-blocking"],
+  "tags": ["frontend", "性能", "ES Module", "资源提示"],
+  "source": "开发者知识图谱"
+}

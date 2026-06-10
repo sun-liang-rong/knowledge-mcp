@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-fusion",
+  "term": "Prompt Fusion",
+  "translation": "提示融合",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "将多个针对不同方面的提示或指令合并为一个统一提示的技术，综合多种能力在一个提示中实现。",
+  "actual_meaning": "Prompt Fusion在实际开发中用于将分散的指令、约束和示例整合为一个连贯的提示，减少多次调用的开销。",
+  "when_used": "当需要将多个独立的提示或指令合并为一个高效的统一提示时使用。",
+  "example": "// Prompt Fusion示例\n// 独立的提示:\nconst classifier = '将文本分类为正面/负面/中性';\nconst extractor = '提取关键实体(人名、地点、时间)';\nconst summarizer = '生成一句话摘要';\n\n// 融合后的提示:\nconst fused = `对输入文本执行以下分析:\n1. 情感分类: 正面/负面/中性\n2. 实体提取: 人名、地点、时间\n3. 一句话摘要\n\n以JSON格式输出:\n{\n  \"sentiment\": \"...\",\n  \"entities\": {\"persons\": [], \"locations\": [], \"times\": []},\n  \"summary\": \"...\"\n}`;\n\n// 自动融合\nfunction fusePrompts(prompts) {\n  return llm.generate(`将以下提示融合为一个统一提示:\n    ${prompts.map((p, i) => `${i+1}. ${p}`).join('\\n')}\n    \n    要求: 保持所有功能，使用结构化输出`);\n}",
+  "best_practices": ["确保融合后各功能不冲突", "使用结构化输出分离不同结果", "验证融合后各功能的效果", "避免过度融合导致提示过长"],
+  "common_mistakes": ["融合后功能间相互干扰", "输出格式不清晰导致解析困难", "融合过多功能导致提示过载"],
+  "error_cases": [{"error": "融合后某个功能效果下降", "solution": "调整功能顺序或添加分隔符"}, {"error": "输出格式混乱", "solution": "使用明确的JSON Schema定义输出格式"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-engineering_prompt-decomposition"], "next_skills": [], "related_skills": ["prompt-engineering_prompt-routing"], "scenarios": ["多功能任务", "批量处理", "API调用优化"]},
+  "related_terms": ["prompt-decomposition", "prompt-routing", "prompt-ensemble"],
+  "tags": ["fusion", "optimization", "multi-task"],
+  "source": "Prompt Engineering最佳实践"
+}

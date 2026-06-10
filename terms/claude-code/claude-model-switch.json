@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-model-switch",
+  "term": "Claude Code Model Switch",
+  "translation": "Claude Code模型切换",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "在Claude Code运行过程中切换底层AI模型的能力",
+  "actual_meaning": "通过/model命令或配置切换Claude模型（如从Sonnet切换到Opus或Haiku）。不同模型在能力、速度和成本上有显著差异。可根据任务复杂度动态选择最合适的模型",
+  "when_used": "需要更高质量输出时切到Opus、日常使用切到Sonnet省钱、简单任务用Haiku提速",
+  "example": "/model opus    # 切换到Opus模型\n/model sonnet  # 切换到Sonnet模型\n/model haiku   # 切换到Haiku模型",
+  "best_practices": ["根据任务复杂度选择模型", "复杂推理用Opus，日常开发用Sonnet", "批量简单任务用Haiku"],
+  "common_mistakes": ["所有任务都用Opus导致成本过高", "不了解模型差异盲目切换"],
+  "error_cases": [{"error": "切换模型后之前的能力差异导致输出质量变化", "solution": "了解各模型的能力边界，根据任务类型选择"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["claude-model"], "next_skills": ["claude-fast-mode"], "related_skills": ["claude-cost-estimate", "model-selection"], "scenarios": ["成本优化", "能力匹配"]},
+  "related_terms": ["claude-fast-mode", "claude-slow-mode", "model-selection"],
+  "tags": ["model", "switch", "selection", "optimization"],
+  "source": "Claude Code文档"
+}

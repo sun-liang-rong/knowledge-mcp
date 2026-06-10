@@ -1,0 +1,25 @@
+{
+  "id": "js_server_components",
+  "term": "Server Components",
+  "translation": "服务端组件",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "在服务端执行的React组件。",
+  "实际含义": "React Server Components允许组件在服务端执行，减少了客户端JavaScript大小。它可以访问数据库、文件系统等服务端资源，提高了性能和安全性。",
+  "when_used": "1. 数据获取\n2. 性能优化\n3. SEO\n4. 安全性\n5. 减少客户端JS",
+  "example": "```javascript\n// 1. 服务端组件\n// app/page.tsx (Next.js App Router)\nasync function Page() {\n  const data = await fetch('https://api.example.com/data');\n  const posts = await data.json();\n  \n  return (\n    <div>\n      {posts.map(post => (\n        <PostCard key={post.id} post={post} />\n      ))}\n    </div>\n  );\n}\n\n// 2. 客户端组件\n'use client';\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  \n  return (\n    <button onClick={() => setCount(count + 1)}>\n      {count}\n    </button>\n  );\n}\n\n// 3. 混合使用\nasync function Page() {\n  const posts = await getPosts();\n  \n  return (\n    <div>\n      <PostList posts={posts} />\n      <Counter /> {/* 客户端组件 */}\n    </div>\n  );\n}\n\n// 4. 好处\n// 减少客户端JavaScript\n// 直接访问服务端资源\n// 更好的SEO\n// 更安全\n\n// 5. 限制\n// 不能使用useState/useEffect\n// 不能使用浏览器API\n// 不能使用事件处理\n\n// 6. 数据获取\nasync function Post({ id }) {\n  const post = await db.post.findUnique({ where: { id } });\n  \n  return (\n    <article>\n      <h1>{post.title}</h1>\n      <p>{post.content}</p>\n    </article>\n  );\n}\n```",
+  "best_practices": ["使用服务端组件获取数据", "混合使用服务端和客户端组件", "理解限制"],
+  "common_mistakes": ["不理解服务端组件", "过度使用客户端组件", "不理解限制"],
+  "error_cases": [{"error": "服务端组件错误", "solution": "检查是否使用了客户端特性"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "react", "nextjs"],
+    "next_skills": ["nextjs_app_router", "rsc"],
+    "related_skills": ["react", "nextjs", "ssr"],
+    "scenarios": ["数据获取", "性能优化", "SEO"]
+  },
+  "related_terms": ["react", "nextjs", "ssr", "client_components"],
+  "tags": ["JavaScript", "服务端组件", "React"],
+  "source": "React文档, Next.js文档"
+}

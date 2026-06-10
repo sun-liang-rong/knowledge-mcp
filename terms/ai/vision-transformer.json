@@ -1,0 +1,19 @@
+{
+  "id": "ai_vision-transformer",
+  "term": "Vision Transformer",
+  "translation": "视觉Transformer",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "将Transformer架构应用于计算机视觉任务的模型，将图像分割为patch序列后用标准Transformer处理。",
+  "actual_meaning": "ViT（Vision Transformer）将图像切分为固定大小的patch（如16x16），将每个patch线性映射为token，加上位置编码后送入标准Transformer编码器。在大规模数据集上预训练时，ViT性能超过CNN。后续发展出DeiT（数据高效ViT）、Swin Transformer（层次化ViT）等变体。",
+  "when_used": "1. 图像分类\n2. 目标检测（结合DETR）\n3. 图像分割\n4. 多模态学习（结合CLIP）\n5. 视频理解",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nfrom einops import rearrange\n\nclass PatchEmbedding(nn.Module):\n    def __init__(self, img_size=224, patch_size=16, in_channels=3, embed_dim=768):\n        super().__init__()\n        self.num_patches = (img_size // patch_size) ** 2\n        self.proj = nn.Conv2d(in_channels, embed_dim, kernel_size=patch_size, stride=patch_size)\n    \n    def forward(self, x):\n        # x: [B, C, H, W] -> [B, num_patches, embed_dim]\n        x = self.proj(x)  # [B, embed_dim, H/P, W/P]\n        x = rearrange(x, \"b c h w -> b (h w) c\")\n        return x\n\nclass VisionTransformer(nn.Module):\n    def __init__(self, img_size=224, patch_size=16, num_classes=1000,\n                 embed_dim=768, depth=12, num_heads=12, mlp_ratio=4.0):\n        super().__init__()\n        self.patch_embed = PatchEmbedding(img_size, patch_size, 3, embed_dim)\n        num_patches = self.patch_embed.num_patches\n        \n        self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))\n        self.pos_embed = nn.Parameter(torch.zeros(1, num_patches + 1, embed_dim))\n        self.pos_drop = nn.Dropout(p=0.1)\n        \n        # Transformer编码器\n        encoder_layer = nn.TransformerEncoderLayer(\n            d_model=embed_dim,\n            nhead=num_heads,\n            dim_feedforward=int(embed_dim * mlp_ratio),\n            dropout=0.1,\n            activation=\"gelu\",\n            batch_first=True\n        )\n        self.transformer = nn.TransformerEncoder(encoder_layer, num_layers=depth)\n        \n        self.norm = nn.LayerNorm(embed_dim)\n        self.head = nn.Linear(embed_dim, num_classes)\n    \n    def forward(self, x):\n        B = x.shape[0]\n        x = self.patch_embed(x)  # [B, num_patches, embed_dim]\n        \n        cls_tokens = self.cls_token.expand(B, -1, -1)\n        x = torch.cat([cls_tokens, x], dim=1)  # [B, num_patches+1, embed_dim]\n        x = x + self.pos_embed\n        x = self.pos_drop(x)\n        \n        x = self.transformer(x)\n        x = self.norm(x)\n        \n        cls_output = x[:, 0]  # CLS token\n        return self.head(cls_output)\n\n# 使用预训练ViT\nfrom transformers import ViTForImageClassification, ViTFeatureExtractor\n\nmodel = ViTForImageClassification.from_pretrained(\"google/vit-base-patch16-224\")\nfeature_extractor = ViTFeatureExtractor.from_pretrained(\"google/vit-base-patch16-224\")\n```",
+  "best_practices": ["大规模预训练后在下游任务微调", "使用DeiT的数据增强和蒸馏策略", "结合层次化设计（Swin Transformer）处理多尺度", "对小数据集使用预训练权重迁移"],
+  "common_mistakes": ["小数据集上直接训练ViT导致过拟合", "patch大小选择不当影响性能", "忽略位置编码对性能的影响", "不使用足够大的预训练数据"],
+  "error_cases": [{"error": "小数据集过拟合", "solution": "使用预训练权重，增加数据增强"}, {"error": "计算量大", "solution": "使用Swin Transformer或DeiT高效版本"}, {"error": "多尺度特征提取差", "solution": "使用层次化ViT或结合FPN"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["transformer", "卷积神经网络", "attention"], "next_skills": ["swin-transformer", "clip", "dino"], "related_skills": ["transformer", "image-classification", "object-detection"], "scenarios": ["图像分类", "目标检测", "多模态学习"]},
+  "related_terms": ["transformer", "clip", "swin-transformer", "detr", "attention"],
+  "tags": ["AI", "计算机视觉", "ViT", "Transformer"],
+  "source": "ViT(Dosovitskiy et al. 2020), DeiT(Touvron et al. 2021)"
+}

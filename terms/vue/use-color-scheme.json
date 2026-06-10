@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_color_scheme",
+  "term": "useColorScheme",
+  "translation": "useColorScheme 颜色方案钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "VueUse 提供的组合式函数，响应式地检测系统的颜色方案偏好（light/dark/no-preference）。",
+  "actual_meaning": "useColorScheme 封装了 prefers-color-scheme 媒体查询，返回系统级的颜色方案偏好。",
+  "when_used": "跟随系统主题、主题初始化、用户偏好检测。",
+  "example": "import { useColorScheme } from '@vueuse/core';\n\nconst colorScheme = useColorScheme();\n// 'light' | 'dark' | 'no-preference'\n\n// 配合 useDark\nimport { useDark } from '@vueuse/core';\nconst isDark = useDark({\n  initialValue: colorScheme.value === 'dark'\n});",
+  "best_practices": ["尊重系统偏好", "提供手动覆盖选项", "监听系统偏好变化"],
+  "common_mistakes": ["忽略 no-preference 状态", "未监听系统偏好变化", "与手动设置冲突"],
+  "error_cases": [{"error": "颜色方案检测不准确", "solution": "使用 usePreferredDark 获取布尔值更简单"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["use-preferred-languages"], "next_skills": ["use-scroll"], "related_skills": ["use-dark-mode"], "scenarios": ["系统主题跟随", "主题初始化", "用户偏好"]},
+  "related_terms": ["vue", "vueuse", "color-scheme", "theme"],
+  "tags": ["vue", "vueuse", "color-scheme", "theme"],
+  "source": "VueUse 官方文档"
+}

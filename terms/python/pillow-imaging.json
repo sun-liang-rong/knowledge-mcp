@@ -1,0 +1,19 @@
+{
+  "id": "python_pillow_imaging",
+  "term": "Pillow Imaging",
+  "translation": "Pillow 图像处理库",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "Python 最流行的图像处理库（PIL 的分支），支持图像打开、保存、裁剪、缩放、滤镜、绘图和格式转换等操作。",
+  "actual_meaning": "Pillow 提供 Image、ImageDraw、ImageFilter、ImageFont 等模块，是 Python 图像处理的基础库，很多高级库依赖它。",
+  "when_used": "图片缩放裁剪、水印添加、验证码生成、图片格式转换、缩略图生成等场景。",
+  "example": "from PIL import Image, ImageDraw, ImageFilter\n\n# 打开并缩放图片\nimg = Image.open('photo.jpg')\nimg_resized = img.resize((800, 600))\nimg_resized.save('photo_thumb.jpg', quality=85)\n\n# 添加水印\ndraw = ImageDraw.Draw(img)\ndraw.text((10, 10), 'Watermark', fill='white')\n\n# 应用模糊滤镜\nimg_blurred = img.filter(ImageFilter.GaussianBlur(radius=2))",
+  "best_practices": ["使用 with 语句管理图像资源", "保存 JPEG 时控制 quality 参数", "处理用户上传图片时验证格式和大小"],
+  "common_mistakes": ["大图片未缩放直接处理导致内存不足", "RGBA 图片保存为 JPEG 时出错（需转为 RGB）", "未处理图片 EXIF 旋转信息"],
+  "error_cases": [{"error": "OSError: cannot write mode RGBA as JPEG", "solution": "先转换色彩模式：img.convert('RGB').save('output.jpg')"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["opencv-python"], "related_skills": ["opencv-python"], "scenarios": ["图片处理", "缩略图生成", "水印添加"]},
+  "related_terms": ["pillow", "pil", "image-processing", "imaging"],
+  "tags": ["pillow", "image", "imaging", "processing"],
+  "source": "Pillow 官方文档"
+}

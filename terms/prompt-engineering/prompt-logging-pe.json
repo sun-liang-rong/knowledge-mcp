@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_logging",
+  "term": "Prompt Logging",
+  "translation": "提示日志",
+  "layer": "架构层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "记录提示的输入、输出、参数和性能数据用于审计、调试和分析",
+  "actual_meaning": "在实际开发中，建立完整的日志系统记录每次提示调用的详细信息，支持问题排查和效果分析",
+  "when_used": "需要审计追踪、问题排查或效果分析时",
+  "example": "```python\nclass PromptLogger:\n    def __init__(self, storage):\n        self.storage = storage\n    \n    def log(self, request):\n        entry = {\n            'id': generate_id(),\n            'timestamp': datetime.now().isoformat(),\n            'prompt_id': request.prompt_id,\n            'prompt_version': request.prompt_version,\n            'input': self.sanitize(request.input),\n            'output': request.output,\n            'parameters': request.parameters,\n            'latency_ms': request.latency,\n            'tokens': {\n                'input': request.input_tokens,\n                'output': request.output_tokens\n            },\n            'cost_usd': request.cost,\n            'model': request.model,\n            'user_id': request.user_id\n        }\n        self.storage.write(entry)\n```",
+  "best_practices": ["记录完整的调用信息", "对敏感数据脱敏", "支持结构化查询", "设置合理的日志保留策略"],
+  "common_mistakes": ["日志信息不完整", "未对敏感数据脱敏", "日志量过大未做采样"],
+  "error_cases": [{"error": "日志中包含用户敏感信息", "solution": "实现自动PII检测和脱敏"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-monitoring-pe"], "next_skills": ["prompt-analytics-pe"], "related_skills": ["prompt-debugging-pe", "agent-logger"], "scenarios": ["审计追踪", "合规要求", "问题排查"]},
+  "related_terms": ["prompt-logging", "agent-logger", "prompt-monitoring-pe"],
+  "tags": ["logging", "audit", "traceability", "compliance"],
+  "source": "LLMOps Logging Best Practices"
+}

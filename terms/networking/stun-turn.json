@@ -1,0 +1,19 @@
+{
+  "id": "networking_stun-turn",
+  "term": "STUN/TURN",
+  "translation": "STUN/TURN 服务器",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "STUN 用于发现公网地址，TURN 用于中继无法直连的流量",
+  "actual_meaning": "STUN 帮助客户端发现自己的公网 IP 和端口，TURN 在 P2P 连接失败时作为中继服务器转发流量",
+  "when_used": "WebRTC 应用需要穿越 NAT 建立 P2P 连接时",
+  "example": "# coturn 服务器配置\n# /etc/turnserver.conf\nlistening-port=3478\ntls-listening-port=5349\nfingerprint\nlt-cred-mech\nuser=myuser:mypassword\nrealm=turn.example.com\ncert=/etc/ssl/certs/turn.pem\npkey=/etc/ssl/private/turn.key\n# ICE 配置\nconst config = {\n  iceServers: [\n    { urls: 'stun:stun.example.com:3478' },\n    { urls: 'turn:turn.example.com:3478', username: 'user', credential: 'pass' }\n  ]\n};",
+  "best_practices": ["部署自己的 STUN/TURN 服务器", "使用 TURNS (TLS) 加密中继流量", "配置长期凭证管理"],
+  "common_mistakes": ["仅使用公共 STUN 服务器不可靠", "未部署 TURN 导致对称 NAT 失败", "TURN 服务器带宽不足"],
+  "error_cases": [{"error": "ICE 连接超时", "solution": "检查 STUN/TURN 服务器是否可达，确认凭证正确，考虑增加 TURN 服务器"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["webrtc"], "next_skills": ["ice-candidate"], "related_skills": ["webrtc", "ice-candidate"], "scenarios": ["NAT 穿越", "WebRTC 基础设施"]},
+  "related_terms": ["webrtc", "ice-candidate", "nat-type"],
+  "tags": ["nat", "stun", "turn", "webrtc"],
+  "source": "RFC 8489 / RFC 8656"
+}

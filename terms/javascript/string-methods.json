@@ -1,0 +1,19 @@
+{
+  "id": "javascript_string_methods",
+  "term": "String Methods",
+  "translation": "字符串方法",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "JavaScript 内置的 String 原型对象上的一系列用于操作和处理字符串的方法。",
+  "actual_meaning": "开发中常用的字符串处理工具集，包括查找、截取、替换、转换大小写、分割、模板处理等功能，是最常用的 API 之一。",
+  "when_used": "需要对文本进行查找、替换、截取、格式化、分割、大小写转换等操作时使用。",
+  "example": "const str = 'Hello, World!';\nconsole.log(str.slice(0, 5)); // 'Hello'\nconsole.log(str.includes('World')); // true\nconsole.log(str.replace('World', 'JS')); // 'Hello, JS!'\nconsole.log(str.split(', ')); // ['Hello', 'World!']\nconsole.log(str.toUpperCase()); // 'HELLO, WORLD!'\nconsole.log(str.trim());\nconsole.log(str.padStart(20, '*'));",
+  "best_practices": ["优先使用 includes() 而非 indexOf() !== -1", "使用模板字符串替代字符串拼接", "注意 slice 与 substring 的参数差异", "处理用户输入时先用 trim() 去除首尾空格"],
+  "common_mistakes": ["混淆 slice() 和 substring() 对负数参数的处理", "忘记字符串是不可变的，方法返回新字符串而非修改原字符串", "对 undefined/null 调用字符串方法导致 TypeError"],
+  "error_cases": [{"error": "Cannot read properties of undefined (reading 'slice')", "solution": "在调用前检查字符串是否为 undefined 或 null，可使用可选链 str?.slice()"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["javascript_strings"], "next_skills": ["javascript_regexp", "javascript_template_literals"], "related_skills": ["javascript_arrays", "javascript_type_coercion"], "scenarios": ["表单验证", "数据格式化", "文本解析"]},
+  "related_terms": ["String.prototype", "template-literals", "regexp"],
+  "tags": ["string", "built-in", "es6", "api"],
+  "source": "ECMAScript Specification"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "security_least-privilege",
+  "term": "Least Privilege",
+  "translation": "最小权限原则",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "beginner",
+  "definition": "只授予用户、程序或系统完成其工作所必需的最低限度权限，不多给也不少给。",
+  "actual_meaning": "最小权限原则是安全设计的基石。它限制了攻击者利用被入侵账户或系统造成损害的范围。实施方式包括：RBAC（基于角色的访问控制）、ABAC（基于属性的访问控制）、Just-In-Time权限、权限定期审查等。",
+  "when_used": "1. 用户权限管理\n2. 服务账户配置\n3. API访问控制\n4. 数据库权限设置\n5. 云资源配置",
+  "example": "```javascript\n// 最小权限原则实施\n\n// 1. RBAC实现\nconst roles = {\n  admin: ['users:read', 'users:write', 'users:delete', 'posts:read', 'posts:write', 'posts:delete'],\n  editor: ['posts:read', 'posts:write'],\n  viewer: ['posts:read']\n};\n\nfunction checkPermission(requiredPermission) {\n  return (req, res, next) => {\n    const userRole = req.user.role;\n    const userPermissions = roles[userRole] || [];\n    \n    if (!userPermissions.includes(requiredPermission)) {\n      return res.status(403).json({ error: 'Permission denied' });\n    }\n    next();\n  };\n}\n\napp.get('/api/posts', checkPermission('posts:read'), getPosts);\napp.post('/api/posts', checkPermission('posts:write'), createPost);\napp.delete('/api/posts/:id', checkPermission('posts:delete'), deletePost);\n\n// 2. 数据库最小权限\n// 只授予必要的数据库权限\n// GRANT SELECT ON database.posts TO 'app_user'@'%';\n// GRANT INSERT ON database.posts TO 'app_user'@'%';\n// 不要: GRANT ALL PRIVILEGES ON *.* TO 'app_user'@'%';\n\n// 3. API Token最小权限\nconst tokenPermissions = {\n  'read-only': ['GET'],\n  'read-write': ['GET', 'POST', 'PUT'],\n  'full': ['GET', 'POST', 'PUT', 'DELETE']\n};\n\nfunction validateTokenPermission(req, res, next) {\n  const token = req.headers.authorization?.split(' ')[1];\n  const decoded = jwt.verify(token, process.env.JWT_SECRET);\n  \n  const allowedMethods = tokenPermissions[decoded.scope] || [];\n  if (!allowedMethods.includes(req.method)) {\n    return res.status(403).json({ error: 'Method not allowed for this token' });\n  }\n  \n  next();\n}\n\n// 4. 服务账户最小权限\n// Docker容器非root运行\n// USER node\n// node:18-alpine默认使用node用户\n\n// 5. 文件系统权限\n// 只读挂载配置文件\n// docker run -v /config:/app/config:ro myapp\n```",
+  "best_practices": ["默认拒绝，显式授权", "定期审查和清理权限", "使用RBAC/ABAC统一管理", "实施权限分离（双人控制）"],
+  "common_mistakes": ["使用root/admin权限运行服务", "权限只增不减", "不审查服务账户权限", "忽略第三方组件的权限"],
+  "error_cases": [{"error": "权限过大", "solution": "审查并缩减权限，实施RBAC"}, {"error": "权限泄露", "solution": "定期轮换凭证，监控异常访问"}, {"error": "权限冲突", "solution": "使用白名单策略，明确权限边界"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["security-basics"], "next_skills": ["rbac", "zero-trust"], "related_skills": ["rbac", "acl", "zero-trust"], "scenarios": ["权限管理", "访问控制", "安全设计"]},
+  "related_terms": ["rbac", "acl", "zero-trust", "defense-in-depth"],
+  "tags": ["安全", "最小权限", "访问控制", "安全原则"],
+  "source": "NIST最小权限指南, OWASP访问控制指南"
+}

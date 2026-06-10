@@ -1,0 +1,27 @@
+{
+  "id": "typescript_template-literal-types",
+  "term": "Template Literal Types",
+  "translation": "模板字面量类型",
+  "layer": "框架层",
+  "category": "typescript",
+  "sub_category": "类型系统",
+  "difficulty": "advanced",
+  "definition": "模板字面量类型允许基于字符串字面量类型通过模板字符串语法构建新的字符串字面量类型，支持联合类型的自动分配，可配合内置字符串操作类型实现复杂的字符串类型推导。",
+  "actual_meaning": "模板字面量类型让TypeScript可以在类型层面进行字符串操作，是构建类型安全的字符串API的关键特性。在实际开发中，它常用于定义事件名称模式、CSS属性、路由路径等具有固定前缀或后缀的字符串类型，确保字符串拼接的类型安全。",
+  "when_used": "1. 定义事件监听器的on/off方法类型，如on('click', handler)\n2. 构建路由路径类型，确保路由参数与path一致\n3. 定义CSS-in-JS中的样式属性类型",
+  "example": "```typescript\n// 基础模板字面量类型\ntype Greeting = `Hello, ${string}`;\nconst g1: Greeting = 'Hello, World'; // OK\nconst g2: Greeting = 'Hi, World'; // Error\n\n// 联合类型自动分配\ntype Color = 'red' | 'blue';\ntype Size = 'sm' | 'lg';\ntype ColorSize = `${Color}-${Size}`;\n// 'red-sm' | 'red-lg' | 'blue-sm' | 'blue-lg'\n\n// 事件名模式\ntype EventName<T extends string> = `on${Capitalize<T>}`;\ntype ClickEvent = EventName<'click'>; // 'onClick'\n\n// 实际应用：类型安全的事件系统\ntype PropEventSource<T> = {\n  on<K extends string & keyof T>(\n    eventName: `${K}Changed`,\n    callback: (newValue: T[K]) => void\n  ): void;\n};\n\n// 配合infer提取字符串部分\ntype ExtractRoute<T extends string> =\n  T extends `/${infer Rest}/${infer _}` ? Rest : T;\ntype R = ExtractRoute<'/api/users/list'>; // 'api'\n```",
+  "common_misunderstanding": "1. 认为模板字面量类型只支持静态字符串，实际上可以与泛型结合进行动态类型计算\n2. 忽略联合类型的分配特性，导致生成的字符串类型组合数量超出预期",
+  "error_cases": [
+    {
+      "error": "Type 'X' is not assignable to type '${A}-${B}'",
+      "description": "字符串值不匹配模板字面量类型的模式",
+      "solution": "检查字符串值是否符合模板字面量类型定义的模式"
+    }
+  ],
+  "related_terms": ["typescript_conditional-types", "typescript_utility-types", "typescript_mapped-types"],
+  "tags": ["typescript", "类型系统", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_nest_fastify",
+  "term": "NestJS + Fastify",
+  "translation": "NestJS + Fastify",
+  "layer": "框架层",
+  "category": "nodejs",
+  "difficulty": "advanced",
+  "definition": "NestJS 可以使用 Fastify 替代 Express 作为底层 HTTP 适配器，提供更高的性能。",
+  "实际含义": "通过 @nestjs/platform-fastify 替换默认的 Express 适配器。Fastify 的吞吐量比 Express 高约 2 倍，但部分 Express 中间件不兼容。",
+  "when_used": "需要更高 API 性能、高并发场景、从 Express 迁移时。",
+  "example": "import { NestFactory } from '@nestjs/core';\nimport {\n  FastifyAdapter,\n  NestFastifyApplication\n} from '@nestjs/platform-fastify';\nimport { AppModule } from './app.module';\n\nasync function bootstrap() {\n  const app = await NestFactory.create<NestFastifyApplication>(\n    AppModule,\n    new FastifyAdapter()\n  );\n  \n  await app.listen(3000, '0.0.0.0');\n}\nbootstrap();",
+  "best_practices": ["性能敏感项目优先选择 Fastify", "使用 Fastify 原生插件替代 Express 中间件", "测试时注意 Fastify 的生命周期差异"],
+  "common_mistakes": ["直接使用 Express 中间件导致不兼容", "不理解 Fastify 的 request/response 对象差异", "迁移时未测试所有中间件"],
+  "error_cases": [{"error": "Express middleware not compatible with Fastify", "solution": "使用 Fastify 插件替代，或使用 @fastify/express 兼容层"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["nest-express"], "next_skills": [], "related_skills": ["fastify"], "scenarios": ["高性能 API", "高并发服务", "性能优化"]},
+  "related_terms": ["nest-express", "fastify"],
+  "tags": ["framework", "nestjs", "fastify", "performance"],
+  "source": "https://docs.nestjs.com/techniques/performance"
+}

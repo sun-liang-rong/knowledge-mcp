@@ -1,0 +1,19 @@
+{
+  "id": "llm_model_card",
+  "term": "Model Card",
+  "translation": "模型卡片",
+  "layer": "术语层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "记录模型关键信息的标准化文档，包括用途、限制、训练数据、评估指标等。",
+  "actual_meaning": "选择和评估模型的重要参考。HuggingFace上的模型卡片包含模型描述、使用方法、偏见评估、局限性等。企业内部部署模型也需要维护model card。",
+  "when_used": "评估是否使用某个模型时；模型上线前的合规审查；团队内部模型资产管理；论文发表时的模型文档。",
+  "example": "# Model Card 关键信息\n## 模型概述\n- 模型名称: claude-sonnet-4-20250514\n- 开发者: Anthropic\n- 参数量: 未公开\n- 训练数据截止: 2025年初\n\n## 预期用途\n- 通用对话、代码生成、文本分析\n\n## 限制\n- 不适合医疗诊断、法律建议\n- 可能产生幻觉\n- 中文能力弱于英文\n\n## 评估指标\n- MMLU: 88.7%\n- HumanEval: 92.0%",
+  "best_practices": ["选择模型前仔细阅读model card", "关注模型的限制和偏见声明", "记录自己微调模型的model card", "定期更新model card反映最新评估结果"],
+  "common_mistakes": ["只看基准分数不看限制说明", "忽略训练数据偏见对应用的影响", "内部模型不做文档维护"],
+  "error_cases": [{"error": "模型在特定场景下表现差", "solution": "检查model card中的限制说明"}, {"error": "模型输出存在偏见", "solution": "查看model card中的偏见评估部分"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["benchmark-eval", "model-evaluation"], "related_skills": ["benchmark-eval", "arena"], "scenarios": ["模型选型", "合规审查"]},
+  "related_terms": ["benchmark-eval", "arena", "model-registry"],
+  "tags": ["文档", "评估", "治理"],
+  "source": "Model Cards for Model Reporting (2019)"
+}

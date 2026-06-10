@@ -1,0 +1,32 @@
+{
+  "id": "frontend_turbopack",
+  "term": "Turbopack",
+  "translation": "Turbopack 构建工具",
+  "layer": "框架层",
+  "category": "frontend",
+  "sub_category": "前端开发",
+  "difficulty": "intermediate",
+  "definition": "Vercel 推出的基于 Rust 的增量打包工具，号称比 Webpack 快 700 倍、比 Vite 快 10 倍，内置于 Next.js 13+。",
+  "actual_meaning": "Turbopack 使用 Rust 编写，采用增量计算架构，只重新计算发生变化的部分而非整个依赖图，因此在大型项目中增量构建速度极快。目前 Turbopack 主要集成在 Next.js 中作为开发服务器使用，生产构建支持仍在完善中。它是 Webpack 创始人 Tobias Koppers 在 Vercel 的新作品，代表了构建工具的下一代演进方向。",
+  "when_used": "1. 使用 Next.js 13+ 开发大型项目时提升开发体验\n2. 项目规模大导致其他构建工具热更新缓慢时\n3. 需要利用增量编译加速开发迭代时",
+  "example": "```javascript\n// next.config.js - 在 Next.js 中启用 Turbopack\n/** @type {import('next').NextConfig} */\nconst nextConfig = {\n  // Next.js 13.4+ 使用 --turbo 标志启动\n  // npx next dev --turbo\n};\n\nmodule.exports = nextConfig;\n\n// package.json 中配置\n// \"dev\": \"next dev --turbo\"\n```",
+  "common_misunderstanding": "1. 认为 Turbopack 已经完全成熟可替代所有打包工具，实际上它目前主要用于 Next.js 开发模式，生态仍在建设中\n2. 认为性能对比数据绝对可靠，实际性能取决于项目规模和场景",
+  "error_cases": [
+    {
+      "error": "某些 Webpack Loader 不兼容",
+      "description": "Turbopack 并非完全兼容 Webpack 的所有 Loader 和 Plugin",
+      "solution": "检查 Turbopack 兼容性文档，寻找替代方案或等待官方支持"
+    },
+    {
+      "error": "Turbopack 开发模式与生产构建行为不一致",
+      "description": "开发模式使用 Turbopack，但生产构建仍可能使用 Webpack",
+      "solution": "确保在两种模式下都进行充分测试，关注官方对生产构建支持的更新"
+    }
+  ],
+  "related_terms": ["bundler", "webpack", "vite", "esbuild", "nextjs"],
+  "tags": ["frontend", "前端", "工程化", "构建工具", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "linux_ionice",
+  "term": "ionice",
+  "translation": "IO 调度优先级",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "ionice 是调整进程 I/O 调度优先级的工具，支持三个调度类别：Idle（空闲）、Best Effort（尽力而为）和 Real Time（实时）。",
+  "实际_mean性": "ionice 控制进程的磁盘 I/O 优先级，防止低优先级任务的 I/O 操作影响关键服务。",
+  "when_used": "需要控制进程的磁盘 I/O 优先级时使用。",
+  "example": "# 以空闲级别运行（只在磁盘空闲时 I/O）\nionice -c 3 ./backup-task\n\n# 以最佳努力级别运行，优先级 7（最低）\nionice -c 2 -n 7 ./batch-job\n\n# 以实时级别运行（需要 root）\nsudo ionice -c 1 -n 0 ./critical-task\n\n# 修改运行中进程的 I/O 优先级\nionice -c 3 -p $PID\n\n# 查看进程 I/O 优先级\nionice -p $PID\n\n# 组合 nice 和 ionice\nnice -n 19 ionice -c 3 ./low-priority-task",
+  "best_practices": ["备份任务使用 Idle 类别", "数据库使用 Real Time 类别", "批处理使用 Best Effort 低优先级", "结合 nice 调整 CPU 和 I/O 优先级"],
+  "common_mistakes": ["Real Time 类别可能导致其他进程 I/O 饥饿", "仅调整 I/O 优先级不够，需配合 CPU 优先级", "cgroup v2 使用 io.weight 替代 ionice"],
+  "error_cases": [{"error": "ionice: failed to set io scheduling class", "solution": "确认内核支持 ionice 且有足够权限"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["nice-renice"], "next_skills": ["cgroup-io"], "related_skills": ["nice-renice"], "scenarios": ["I/O 优先级控制", "备份任务优化", "数据库优化"]},
+  "related_terms": ["nice-renice", "cgroup-io"],
+  "tags": ["ionice", "io", "priority", "scheduling"],
+  "source": "Linux man pages - ionice"
+}

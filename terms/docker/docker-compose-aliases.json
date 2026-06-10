@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_compose_aliases",
+  "term": "Docker Compose Network Aliases",
+  "translation": "Docker Compose 网络别名",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "network aliases 允许在自定义网络中为服务设置额外的主机名，使容器可通过多个名称被发现和访问。",
+  "actual_meaning": "网络别名在同一 Docker 网络内提供 DNS 解析，替代了 links 的别名功能，是实现服务发现的推荐方式。",
+  "when_used": "需要服务使用自定义域名访问、实现简单的服务发现、测试环境模拟域名配置。",
+  "example": "services:\n  web:\n    image: nginx\n    networks:\n      backend:\n        aliases:\n          - www.example.com\n          - frontend",
+  "best_practices": ["使用有意义的别名命名", "确保别名在同一网络中唯一", "配合自定义网络使用"],
+  "common_mistakes": ["在不同网络中使用相同别名导致冲突", "忘记将服务连接到相应网络", "混淆 aliases 和容器主机名"],
+  "error_cases": [{"error": "alias 在多网络中解析到错误容器", "solution": "确保别名在每个网络中唯一，使用不同的别名区分环境"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-compose-networks", "docker-compose-links"], "next_skills": ["docker-compose-external"], "related_skills": ["dns-resolution", "docker-network"], "scenarios": ["服务发现", "域名模拟", "多服务访问"]},
+  "related_terms": ["docker-compose-links", "docker-compose-networks"],
+  "tags": ["docker", "compose", "networking", "dns"],
+  "source": "https://docs.docker.com/compose/compose-file/05-services/#aliases"
+}

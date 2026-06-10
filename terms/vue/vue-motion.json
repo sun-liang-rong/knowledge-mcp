@@ -1,0 +1,20 @@
+{
+  "id": "vue_vue-motion",
+  "term": "Vue Motion",
+  "translation": "Vue动画库",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "基于弹簧物理的Vue动画库（如@vueuse/motion），提供声明式的动画指令和响应式的动画控制。",
+  "实际_meaning": "在实际开发中用于实现物理感的过渡动画，如元素入场、拖拽回弹、滚动触发动画等，比CSS transition更灵活自然。",
+  "实际_meaning": "在实际开发中用于实现物理感的过渡动画，如元素入场、拖拽回弹、滚动触发动画等，比CSS transition更灵活自然。",
+  "when_used": "需要物理弹簧动画、滚动触发动画、拖拽动画、复杂交错动画时使用。",
+  "example": "<div v-motion\n  :initial=\"{ opacity: 0, y: 100 }\"\n  :enter=\"{ opacity: 1, y: 0, transition: { type: 'spring', damping: 12 } }\"\n  :visible=\"{ opacity: 1, scale: 1 }\"\n>\n  动画内容\n</div>",
+  "best_practices": ["使用spring物理参数获得自然的动画感", "配合IntersectionObserver实现滚动动画", "使用variants统一管理动画状态"],
+  "common_mistakes": ["动画参数不协调导致运动轨迹突兀", "未考虑动画在SSR中的兼容性", "大量元素同时动画导致性能问题"],
+  "error_cases": [{"error": "v-motion指令不生效", "solution": "确保已安装@vueuse/motion并注册插件或指令"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_transition", "vue_directive"], "next_skills": ["vue_animation-library", "vue_interaction"], "related_skills": ["vue_transition", "vue_transition-group"], "scenarios": ["入场动画", "滚动动画", "拖拽反馈", "微交互"]},
+  "related_terms": ["TransitionGroup", "FLIP", "spring animation", "@vueuse/motion"],
+  "tags": ["动画", "物理引擎", "VueUse", "交互"],
+  "source": "@vueuse/motion文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_node_lg",
+  "term": "LangGraph Node",
+  "translation": "LangGraph节点",
+  "layer": "术语层",
+  "category": "langgraph",
+  "difficulty": "beginner",
+  "definition": "LangGraph中的基本执行单元，每个节点是一个Python函数，接收当前状态(State)作为输入，执行特定操作后返回状态更新。节点是图中处理逻辑的载体。",
+  "actual_meaning": "Node是LangGraph图中的\"工作站点\"：每个节点函数负责一个具体任务（如调用LLM、执行工具、处理数据）。节点接收完整的State，返回需要更新的部分。LangGraph会自动将返回值合并到State中。",
+  "when_used": "定义LangGraph图中的处理逻辑、将Agent流程分解为独立的执行步骤。",
+  "example": "from langgraph.graph import StateGraph\nfrom typing import TypedDict, Annotated\nfrom langgraph.graph import add_messages\n\nclass AgentState(TypedDict):\n    messages: Annotated[list, add_messages]\n\n# 定义节点函数\ndef agent_node(state: AgentState):\n    \"\"\"LLM推理节点\"\"\"\n    response = llm.invoke(state['messages'])\n    return {'messages': [response]}\n\ndef tool_node(state: AgentState):\n    \"\"\"工具执行节点\"\"\"\n    last_message = state['messages'][-1]\n    results = []\n    for tool_call in last_message.tool_calls:\n        result = tools[tool_call['name']].invoke(tool_call['args'])\n        results.append(ToolMessage(content=result, tool_call_id=tool_call['id']))\n    return {'messages': results}\n\n# 添加节点到图\ngraph = StateGraph(AgentState)\ngraph.add_node('agent', agent_node)\ngraph.add_node('tools', tool_node)",
+  "best_practices": ["每个节点职责单一明确", "节点只返回需要更新的状态字段", "节点函数应是无副作用的纯函数（尽量）"],
+  "common_mistakes": ["节点函数修改了传入的state对象（应该是返回新值）", "节点职责不单一导致难以复用和测试", "忽略节点返回值的格式要求"],
+  "error_cases": [{"error": "节点返回了与State定义不匹配的字段", "solution": "确保节点返回的字典key与State TypedDict定义一致"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["edge-lg", "conditional-edge", "graph-builder"], "related_skills": ["state-graph", "agent-state"], "scenarios": ["LangGraph图构建", "Agent流程定义", "工作流节点设计"]},
+  "related_terms": ["edge-lg", "state-graph", "graph-builder"],
+  "tags": ["langgraph", "node", "core", "building-block"],
+  "source": "LangGraph Documentation - Nodes"
+}

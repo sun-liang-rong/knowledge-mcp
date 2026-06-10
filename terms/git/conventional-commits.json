@@ -1,0 +1,32 @@
+{
+  "id": "git_conventional_commits",
+  "term": "Conventional Commits",
+  "translation": "约定式提交",
+  "layer": "概念层",
+  "category": "git",
+  "sub_category": "版本控制",
+  "difficulty": "intermediate",
+  "definition": "一种提交信息规范，使用固定格式（type: description）描述代码变更的类型和内容，便于自动化工具解析和生成变更日志。",
+  "actual_meaning": "约定式提交规范要求提交信息遵循 `<type>(<scope>): <description>` 格式。常用类型包括feat（新功能）、fix（修复）、docs（文档）、style（格式）、refactor（重构）、test（测试）、chore（构建/工具）等。它是语义化版本和自动生成CHANGELOG的基础，配合commitlint工具可以在提交时自动校验格式。",
+  "when_used": "1. 团队需要统一提交信息风格\n2. 需要自动生成变更日志\n3. 配合语义化版本自动确定版本号\n4. 开源项目需要规范化贡献流程",
+  "example": "```bash\n# 基本格式: <type>(<scope>): <description>\n\n# 新功能\ngit commit -m \"feat(auth): 新增OAuth2登录支持\"\n\n# 修复bug\ngit commit -m \"fix(api): 修复分页参数越界问题\"\n\n# 文档更新\ngit commit -m \"docs: 更新README安装说明\"\n\n# 代码重构\ngit commit -m \"refactor(user): 重构用户查询逻辑\"\n\n# 不兼容变更（触发MAJOR版本）\ngit commit -m \"feat!: 移除旧版API接口\"\n# 或\ngit commit -m \"feat(api)!: 重构认证模块\n\nBREAKING CHANGE: 认证接口全部重写，旧接口不再支持\"\n\n# 多行提交信息\ngit commit -m \"fix(auth): 修复token刷新失败问题\n\n修复了在token过期后刷新失败导致用户被迫登出的问题。\n\nCloses #123\"\n\n# 安装commitlint校验提交格式\n# npm install --save-dev @commitlint/cli @commitlint/config-conventional\n# echo \"module.exports = {extends: ['@commitlint/config-conventional']}\" > commitlint.config.js\n```",
+  "common_misunderstanding": "1. 约定式提交只是一种建议：配合commitlint工具可以强制执行\n2. type可以随意写：应使用标准类型（feat/fix/docs/style/refactor/test/chore）\n3. scope是必须的：scope是可选的，用于标识变更影响范围",
+  "error_cases": [
+    {
+      "error": "commitlint校验失败",
+      "description": "提交信息不符合约定格式被拒绝",
+      "solution": "检查type是否正确，description是否为空，格式是否符合规范"
+    },
+    {
+      "error": "CHANGELOG生成不正确",
+      "description": "自动生成的变更日志缺少某些提交",
+      "solution": "确保所有提交都遵循约定式提交格式"
+    }
+  ],
+  "related_terms": ["semantic_versioning", "changelog", "commitlint", "git_hooks"],
+  "tags": ["git", "版本控制", "提交规范", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

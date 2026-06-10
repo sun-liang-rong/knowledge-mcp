@@ -1,0 +1,20 @@
+{
+  "id": "react_react-keys",
+  "term": "React Keys",
+  "translation": "React键",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "在列表渲染中为每个元素提供唯一标识的特殊属性，帮助React识别哪些元素被添加、删除或重新排序，实现高效的DOM更新。",
+  "实际_meaning": "在实际开发中用于所有列表渲染（map），key必须在兄弟元素间唯一且稳定，直接影响列表更新的正确性和性能。",
+  "实际_meaning": "在实际开发中用于所有列表渲染（map），key必须在兄弟元素间唯一且稳定，直接影响列表更新的正确性和性能。",
+  "when_used": "渲染列表、动态表单字段、条件渲染多个同级元素时使用。",
+  "example": "function TodoList({ todos }) {\n  return (\n    <ul>\n      {todos.map(todo => (\n        <li key={todo.id}>{todo.text}</li>\n      ))}\n    </ul>\n  )\n}",
+  "best_practices": ["使用数据中的唯一ID作为key", "避免使用数组index作为key（除非列表完全静态）", "key不需要全局唯一，只需在兄弟元素间唯一"],
+  "common_mistakes": ["使用index作为key导致列表更新异常", "key不唯一导致渲染错误", "在非列表场景滥用key"],
+  "error_cases": [{"error": "列表排序后输入框内容错乱", "solution": "使用稳定的唯一ID作为key，而非index"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["react_jsx", "react_list-rendering"], "next_skills": ["react_performance", "react_reconciliation"], "related_skills": ["react_performance", "react_list-rendering"], "scenarios": ["列表渲染", "动态表单", "条件渲染"]},
+  "related_terms": ["reconciliation", "virtual DOM", "diffing", "index"],
+  "tags": ["列表", "键", "性能", "基础"],
+  "source": "React官方文档"
+}

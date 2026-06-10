@@ -1,0 +1,19 @@
+{
+  "id": "github_github-workflow-dispatch",
+  "term": "workflow_dispatch",
+  "translation": "GitHub工作流手动触发",
+  "layer": "术语层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Actions工作流的手动触发机制，允许用户通过GitHub UI、API或CLI手动启动工作流，支持自定义输入参数。",
+  "actual_meaning": "workflow_dispatch让工作流可以从GitHub UI的Actions标签页手动触发，支持定义输入参数（字符串、布尔值、选择列表等）。适用于部署、数据迁移、一次性任务等需要手动控制的场景。",
+  "when_used": "1. 手动触发生产部署\n2. 执行数据库迁移\n3. 运行一次性脚本\n4. 触发特定环境的构建\n5. 紧急修复流程",
+  "example": "```yaml\nname: Deploy\non:\n  workflow_dispatch:\n    inputs:\n      environment:\n        description: 'Target environment'\n        required: true\n        default: 'staging'\n        type: choice\n        options:\n          - staging\n          - production\n      version:\n        description: 'Version tag'\n        required: true\n        type: string\n      dry_run:\n        description: 'Dry run mode'\n        required: false\n        type: boolean\n        default: false\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: ${{ inputs.environment }}\n    steps:\n      - uses: actions/checkout@v4\n      - name: Deploy\n        if: ${{ inputs.dry_run == false }}\n        run: |\n          echo \"Deploying ${{ inputs.version }} to ${{ inputs.environment }}\"\n      - name: Dry Run\n        if: ${{ inputs.dry_run }}\n        run: echo \"Dry run - would deploy ${{ inputs.version }}\"\n```\n\n```bash\n# 通过CLI触发\ngh workflow run deploy.yml \\\n  -f environment=production \\\n  -f version=v1.2.3 \\\n  -f dry_run=false\n```",
+  "best_practices": ["为输入参数添加description", "使用environment保护敏感部署", "添加dry-run选项进行安全验证"],
+  "common_mistakes": ["输入参数未设required导致运行时错误", "忘记environment保护导致未授权部署", "参数类型选择不当"],
+  "error_cases": [{"error": "workflow not found in branch", "solution": "确认workflow文件在目标分支中存在"}, {"error": "input validation failed", "solution": "检查输入参数类型和值是否匹配定义"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["actions-workflow"], "next_skills": ["github-workflow-call"], "related_skills": ["github-environment-urls"], "scenarios": ["部署管理", "手动任务"]},
+  "related_terms": ["github-workflow-call", "github-workflow-inputs", "actions-workflow"],
+  "tags": ["github", "actions", "workflow", "dispatch", "manual"],
+  "source": "GitHub Actions文档 workflow_dispatch"
+}

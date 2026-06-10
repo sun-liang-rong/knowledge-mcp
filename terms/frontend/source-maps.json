@@ -1,0 +1,19 @@
+{
+  "id": "frontend_source_maps",
+  "term": "Source Maps",
+  "translation": "源代码映射",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "将压缩/转译后的代码映射回原始源代码的调试技术。",
+  "actual_meaning": "Source Maps通过.map文件记录压缩代码与源代码的行号对应关系，让开发者在浏览器中直接调试TypeScript、Sass等源代码，而非编译后的产物。",
+  "when_used": "1. 生产环境调试\n2. TypeScript/Sass开发\n3. 错误追踪定位",
+  "example": "```javascript\n// webpack.config.js\nmodule.exports = {\n  devtool: 'source-map', // 生成独立.map文件\n  // devtool: 'eval-source-map', // 开发模式快速映射\n};\n\n// .map文件示例\n{\n  \"version\": 3,\n  \"sources\": [\"src/app.ts\"],\n  \"mappings\": \"AAAA,OAAO,...\",\n  \"sourcesContent\": [\"原始代码\"]\n}\n```",
+  "best_practices": ["生产环境使用hidden-source-map", "不要将.map文件部署到公网"],
+  "common_mistakes": ["生产环境暴露source map导致源码泄露", "source map体积过大影响加载"],
+  "error_cases": [{"error": "断点位置不准确", "solution": "检查source map配置和浏览器缓存"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_basics"], "next_skills": ["debugging_advanced"], "related_skills": ["webpack", "devtools"], "scenarios": ["调试", "错误追踪"]},
+  "related_terms": ["webpack", "babel", "typescript", "debugging"],
+  "tags": ["debugging", "build", "devtools"],
+  "source": "开发者知识图谱"
+}

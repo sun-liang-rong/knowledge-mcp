@@ -1,0 +1,32 @@
+{
+  "id": "bulkhead_pattern",
+  "term": "Bulkhead Pattern",
+  "translation": "隔舱模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "advanced",
+  "definition": "隔舱模式借鉴轮船水密隔舱的设计理念，将系统资源（线程池、连接池、服务实例）隔离为多个独立区域，防止一个区域的故障蔓延到整个系统。",
+  "actual_meaning": "在实际开发中，隔舱模式最常见的实现是为不同的下游服务或功能分配独立的资源池。例如使用Hystrix或Resilience4j为每个远程调用配置独立的线程池，当一个服务响应缓慢时只影响其对应的线程池，不会耗尽整个应用的线程资源。另一种实现是将服务实例按功能分组部署，即使一组实例故障也不影响其他组。",
+  "when_used": "1. 微服务架构中调用多个下游服务，需要防止级联故障\n2. 关键业务路径与非关键业务路径需要隔离资源\n3. 多租户系统中隔离不同租户的资源使用",
+  "example": "```\n无隔离 - 一个服务慢拖垮全部:\n线程池 [共享: 200线程]\n  ├── 服务A (正常, 50线程)\n  ├── 服务B (故障, 200线程被耗尽!) ← 所有服务受影响\n  └── 服务C (正常, 0可用线程)\n\n有隔离 - 独立资源池:\n线程池A [50线程] → 服务A (正常)\n线程池B [50线程] → 服务B (故障,仅影响B)\n线程池C [50线程] → 服务C (正常,不受影响)\n```",
+  "common_misunderstanding": "1. 认为隔舱模式就是限流——限流是控制请求速率，隔舱是隔离资源，两者互补但不同\n2. 认为隔舱划分越细越好——过多的隔离会增加资源浪费和管理复杂度",
+  "error_cases": [
+    {
+      "error": "资源池大小设置不合理",
+      "description": "某个隔离区的资源池太小导致正常请求被拒绝",
+      "solution": "根据实际流量模式和SLA要求调整各隔离区的资源配额"
+    },
+    {
+      "error": "隔离粒度不当导致资源浪费",
+      "description": "为每个API端点都创建独立线程池，大部分线程处于空闲状态",
+      "solution": "按服务或功能模块级别隔离，而非细粒度的API级别"
+    }
+  ],
+  "related_terms": ["circuit-breaker", "rate-limiting", "throttling", "resilience4j"],
+  "tags": ["system-design", "架构", "容错", "微服务", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

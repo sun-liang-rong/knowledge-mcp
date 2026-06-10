@@ -1,0 +1,19 @@
+{
+  "id": "git_commit_amend",
+  "term": "git commit --amend",
+  "translation": "Git 修改提交",
+  "layer": "概念层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "Git 命令，修改最近一次提交的内容或提交信息，创建新的提交对象替代原提交。",
+  "actual_meaning": "--amend 实际上创建新提交替代旧提交，旧提交仍存在于 reflog 中。常用于修复最近提交的错误或遗漏。",
+  "when_used": "修复最近提交信息、补充遗漏文件、修改最近提交内容。",
+  "example": "# 修改最近提交信息\ngit commit --amend -m \"new message\"\n# 添加遗漏文件到最近提交\ngit add forgotten-file.txt\ngit commit --amend --no-edit",
+  "best_practices": ["仅修改未推送的提交", "使用 --no-edit 保持原提交信息", "amend 后旧提交仍在 reflog 中", "已推送的提交不要 amend"],
+  "common_mistakes": ["amend 已推送到远程的提交", "忘记 amend 会改变提交哈希", "多人协作时 amend 导致冲突"],
+  "error_cases": [{"error": "nothing to amend", "solution": "确认有 staged 的更改或使用 --allow-empty"}, {"error": "failed to push refs", "solution": "amend 已推送的提交需要 force push（谨慎使用）"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["git-squash", "git-interactive-rebase"], "related_skills": ["git-squash", "git-interactive-rebase"], "scenarios": ["提交修复", "代码整理"]},
+  "related_terms": ["git-squash", "git-interactive-rebase"],
+  "tags": ["git", "commit", "amend", "fix"],
+  "source": "https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History"
+}

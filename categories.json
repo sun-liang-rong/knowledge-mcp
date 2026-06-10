@@ -1,0 +1,191 @@
+{
+  "categories": [
+    {
+      "id": "frontend",
+      "name": "前端",
+      "description": "用户界面开发相关技术",
+      "subcategories": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Vue", "Angular", "Svelte", "Next.js", "Nuxt.js", "Webpack", "Vite", "Babel", "ESLint", "Prettier", "CSS-in-JS", "响应式设计", "性能优化", "浏览器API", "Web Components"]
+    },
+    {
+      "id": "backend",
+      "name": "后端",
+      "description": "服务器端开发相关技术",
+      "subcategories": ["Node.js", "Python", "Java", "Go", "Rust", "PHP", "Ruby", "C#", "Express", "Fastify", "NestJS", "Django", "Flask", "Spring Boot", "Gin", "Actix", "Laravel", "Rails", ".NET", "REST API", "GraphQL", "gRPC"]
+    },
+    {
+      "id": "database",
+      "name": "数据库",
+      "description": "数据存储与管理技术",
+      "subcategories": ["关系型数据库", "NoSQL", "NewSQL", "时序数据库", "图数据库", "向量数据库", "MySQL", "PostgreSQL", "MongoDB", "Redis", "Elasticsearch", "ClickHouse", "Neo4j", "Pinecone", "Weaviate", "Qdrant", "SQL优化", "索引设计", "分库分表", "读写分离"]
+    },
+    {
+      "id": "devops",
+      "name": "DevOps",
+      "description": "开发运维一体化实践",
+      "subcategories": ["CI/CD", "自动化测试", "监控告警", "日志管理", "配置管理", "基础设施即代码", "Jenkins", "GitHub Actions", "GitLab CI", "CircleCI", "Travis CI", "Prometheus", "Grafana", "ELK Stack", "Datadog", "New Relic", "Terraform", "Ansible", "Puppet", "Chef"]
+    },
+    {
+      "id": "cloud",
+      "name": "云计算",
+      "description": "云服务与云原生技术",
+      "subcategories": ["IaaS", "PaaS", "SaaS", "FaaS", "AWS", "Azure", "GCP", "阿里云", "腾讯云", "华为云", "Serverless", "云原生", "微服务", "服务网格", "Service Mesh", "Istio", "Envoy", "容器化", "虚拟化"]
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "description": "Linux操作系统相关技术",
+      "subcategories": ["系统管理", "Shell脚本", "文件系统", "进程管理", "网络配置", "安全加固", "性能调优", "Ubuntu", "CentOS", "Debian", "Alpine", "Arch Linux", "systemd", "cron", "iptables", "SELinux", "Docker", "Kubernetes", "LXC"]
+    },
+    {
+      "id": "networking",
+      "name": "网络",
+      "description": "计算机网络相关技术",
+      "subcategories": ["TCP/IP", "HTTP/HTTPS", "WebSocket", "DNS", "CDN", "负载均衡", "反向代理", "Nginx", "Apache", "Caddy", "HAProxy", "SSL/TLS", "VPN", "防火墙", "网络调试", "Wireshark", "tcpdump", "curl", "网络协议"]
+    },
+    {
+      "id": "security",
+      "name": "安全",
+      "description": "网络安全与应用安全",
+      "subcategories": ["Web安全", "网络安全", "应用安全", "数据安全", "身份认证", "授权授权", "OAuth", "JWT", "SAML", "OpenID Connect", "加密算法", "哈希函数", "数字签名", "XSS", "CSRF", "SQL注入", "DDoS", "WAF", "渗透测试", "安全审计"]
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "description": "版本控制系统",
+      "subcategories": ["基础操作", "分支策略", "合并策略", "变基操作", "冲突解决", "子模块", "子树", "Git Flow", "GitHub Flow", "GitLab Flow", "Trunk Based Development", "钩子", "工作树", "bisect", "blame", "cherry-pick", "stash", "revert", "reset"]
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "description": "代码托管与协作平台",
+      "subcategories": ["仓库管理", "Pull Request", "Code Review", "Issues", "Projects", "Actions", "Packages", "Pages", "Security", "API", "Webhooks", "GitHub Copilot", "GitHub CLI", "GitHub Codespaces", "Dependabot", "CodeQL", "GitHub Models", "开源协议", "贡献指南"]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "description": "容器化技术",
+      "subcategories": ["镜像", "容器", "仓库", "Dockerfile", "Compose", "Swarm", "网络", "存储", "安全", "多阶段构建", "Alpine", "镜像优化", "容器编排", "容器日志", "容器监控", "容器安全", "Podman", "Buildah", "Skopeo", "容器运行时"]
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "description": "容器编排平台",
+      "subcategories": ["Pod", "Service", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob", "ConfigMap", "Secret", "PV", "PVC", "Ingress", "NetworkPolicy", "RBAC", "HPA", "VPA", "Operator", "Helm", "Kustomize", "Istio"]
+    },
+    {
+      "id": "ai",
+      "name": "人工智能",
+      "description": "人工智能与机器学习技术",
+      "subcategories": ["机器学习", "深度学习", "自然语言处理", "计算机视觉", "强化学习", "联邦学习", "迁移学习", "模型训练", "模型推理", "模型部署", "特征工程", "数据预处理", "模型评估", "超参数调优", "神经网络", "卷积神经网络", "循环神经网络", "Transformer", "注意力机制", "生成对抗网络"]
+    },
+    {
+      "id": "llm",
+      "name": "大语言模型",
+      "description": "大语言模型相关技术",
+      "subcategories": ["GPT", "Claude", "Llama", "Mistral", "Qwen", "DeepSeek", "Gemini", "模型微调", "LoRA", "QLoRA", "PEFT", "模型量化", "GGUF", "GGML", "AWQ", "GPTQ", "模型推理", "vLLM", "TGI", "Ollama", "LM Studio", "模型评估", "幻觉", "对齐", "RLHF", "DPO"]
+    },
+    {
+      "id": "prompt-engineering",
+      "name": "提示工程",
+      "description": "大语言模型提示词设计",
+      "subcategories": ["提示词设计", "提示词模板", "链式思考", "思维链", "思维树", "自洽性", "检索增强生成", "提示词注入", "提示词防护", "系统提示词", "用户提示词", "助手提示词", "提示词优化", "提示词评估", "多模态提示", "提示词工程", "提示词安全", "提示词攻击", "提示词防御"]
+    },
+    {
+      "id": "rag",
+      "name": "检索增强生成",
+      "description": "检索增强生成技术",
+      "subcategories": ["向量检索", "语义搜索", "文档分块", "嵌入模型", "向量数据库", "检索策略", "重排序", "上下文窗口", "知识库", "文档处理", "PDF解析", "网页抓取", "多模态RAG", "RAG评估", "RAG优化", "混合检索", "稠密检索", "稀疏检索", "知识图谱RAG", "GraphRAG"]
+    },
+    {
+      "id": "mcp",
+      "name": "模型上下文协议",
+      "description": "模型上下文协议相关技术",
+      "subcategories": ["MCP协议", "MCP服务器", "MCP客户端", "工具调用", "资源管理", "提示词模板", "采样", "传输层", "stdio", "SSE", "HTTP", "MCP安全", "MCP认证", "MCP授权", "MCP工具", "MCP资源", "MCP提示", "MCP采样", "MCP扩展"]
+    },
+    {
+      "id": "agent",
+      "name": "智能体",
+      "description": "AI智能体相关技术",
+      "subcategories": ["智能体架构", "工具调用", "记忆系统", "规划能力", "多智能体", "智能体协作", "智能体评估", "智能体安全", "智能体监控", "LangChain", "LangGraph", "AutoGen", "CrewAI", "MetaGPT", "BabyAGI", "AutoGPT", "AgentGPT", "智能体框架", "智能体开发", "智能体部署"]
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "description": "Anthropic的AI编程助手",
+      "subcategories": ["Claude CLI", "Claude API", "Claude模型", "Claude安全", "Claude使用", "Claude限制", "Claude最佳实践", "Claude代码生成", "Claude代码审查", "Claude调试", "Claude重构", "Claude测试", "Claude文档", "Claude集成", "Claude扩展"]
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "description": "OpenAI的代码生成模型",
+      "subcategories": ["Codex模型", "Codex API", "Codex使用", "Codex限制", "Codex最佳实践", "代码生成", "代码补全", "代码解释", "代码转换", "Codex CLI", "Copilot", "GitHub Copilot", "Copilot Chat", "Copilot CLI", "Copilot Workspace"]
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "description": "开源代码工具与平台",
+      "subcategories": ["开源工具", "代码编辑器", "IDE", "VS Code", "Vim", "Neovim", "Emacs", "Sublime Text", "Atom", "JetBrains", "代码分析", "代码搜索", "代码导航", "代码重构", "代码格式化", "代码检查", "代码补全", "代码生成"]
+    },
+    {
+      "id": "aider",
+      "name": "Aider",
+      "description": "AI编程助手工具",
+      "subcategories": ["Aider使用", "Aider配置", "Aider模型", "Aider最佳实践", "代码编辑", "代码重构", "代码测试", "代码调试", "Git集成", "多文件编辑", "上下文管理", "Aider限制", "Aider扩展", "Aider替代方案"]
+    },
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "description": "LLM工作流框架",
+      "subcategories": ["图结构", "节点", "边", "状态管理", "条件路由", "循环", "并行", "持久化", "检查点", "人机协作", "多智能体", "工具集成", "LangGraph部署", "LangGraph监控", "LangGraph评估", "LangGraph最佳实践"]
+    },
+    {
+      "id": "nestjs",
+      "name": "NestJS",
+      "description": "Node.js企业级框架",
+      "subcategories": ["模块", "控制器", "服务", "提供者", "中间件", "守卫", "拦截器", "管道", "装饰器", "依赖注入", "异常过滤器", "自定义装饰器", "微服务", "GraphQL", "WebSockets", "Swagger", "TypeORM", "Prisma", "Mongoose", "测试"]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "description": "前端UI库",
+      "subcategories": ["组件", "JSX", "Hooks", "状态管理", "Context", "Redux", "Zustand", "Jotai", "Recoil", "路由", "React Router", "Next.js", "Remix", "Gatsby", "性能优化", "虚拟DOM", "Fiber", "并发模式", "服务器组件", "React Server Components"]
+    },
+    {
+      "id": "vue",
+      "name": "Vue",
+      "description": "渐进式前端框架",
+      "subcategories": ["组合式API", "选项式API", "响应式", "ref", "reactive", "computed", "watch", "生命周期", "模板", "指令", "组件", "Pinia", "Vuex", "Vue Router", "Nuxt.js", "Vite", "VueUse", "Vue Macros", "SSR", "性能优化"]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "description": "JavaScript的超集",
+      "subcategories": ["类型系统", "接口", "类型别名", "泛型", "装饰器", "枚举", "模块", "命名空间", "声明文件", "类型守卫", "条件类型", "映射类型", "模板字面量类型", "Utility Types", "类型推断", "类型断言", "可选链", "空值合并", "TypeScript配置", "TypeScript编译"]
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "description": "JavaScript运行时",
+      "subcategories": ["事件循环", "非阻塞I/O", "流", "缓冲区", "文件系统", "网络模块", "子进程", "集群", "工作线程", "NPM", "Yarn", "pnpm", "包管理", "模块系统", "CommonJS", "ESM", "性能分析", "调试", "内存管理", "垃圾回收"]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "description": "通用编程语言",
+      "subcategories": ["基础语法", "数据结构", "面向对象", "函数式编程", "装饰器", "生成器", "上下文管理器", "异步编程", "asyncio", "类型提示", "Pydantic", "FastAPI", "Django", "Flask", "NumPy", "Pandas", "Matplotlib", "Scikit-learn", "PyTorch", "TensorFlow"]
+    },
+    {
+      "id": "system-design",
+      "name": "系统设计",
+      "description": "大规模系统设计",
+      "subcategories": ["架构模式", "微服务", "单体应用", "无服务器", "事件驱动", "CQRS", "领域驱动设计", "分布式系统", "一致性", "可用性", "分区容错", "CAP定理", "BASE理论", "负载均衡", "缓存策略", "消息队列", "数据库设计", "API设计", "安全性设计", "可扩展性"]
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2026-06-08",
+    "last_updated": "2026-06-08",
+    "total_categories": 30,
+    "total_subcategories": 450
+  }
+}

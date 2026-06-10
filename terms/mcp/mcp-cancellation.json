@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_cancellation",
+  "term": "MCP Cancellation",
+  "translation": "MCP取消",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中的请求取消机制，允许Client或Server在操作执行过程中取消正在进行的请求，释放资源并终止处理。",
+  "实际_mean性": "当用户取消操作、应用关闭、或超时时，可以通过发送cancelled通知来终止正在执行的MCP请求。Server收到取消通知后应尽快停止处理并清理资源。这是一个协作机制，Server应尽量但不保证立即停止。",
+  "when_used": "用户主动取消长时间操作、应用退出时清理资源、超时取消慢查询。",
+  "example": "# Client发送取消通知\n{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"notifications/cancelled\",\n  \"params\": {\n    \"requestId\": 42,\n    \"reason\": \"用户取消操作\"\n  }\n}\n\n# Server端处理取消\n@server.tool()\ndef long_running_task(query: str, ctx: Context) -> str:\n    for batch in get_batches(query):\n        if ctx.is_cancelled:  # 检查取消标志\n            return '操作已取消'\n        process(batch)\n    return '处理完成'",
+  "best_practices": ["Server应定期检查取消标志", "取消后清理已分配的资源", "提供取消原因便于日志追踪"],
+  "common_mistakes": ["Server不检查取消标志导致资源浪费", "取消后不清理临时资源", "将取消当作错误处理"],
+  "error_cases": [{"error": "取消通知发送后Server仍在继续处理", "solution": "在Server的关键处理循环中检查取消标志，配合asyncio的cancel机制实现中断"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-tools", "mcp-progress"], "next_skills": ["mcp-error-handling"], "related_skills": ["mcp-lifecycle", "mcp-logging"], "scenarios": ["用户取消操作", "应用退出清理", "超时处理"]},
+  "related_terms": ["mcp-progress", "mcp-error-handling", "mcp-lifecycle"],
+  "tags": ["mcp", "cancellation", "resource-management"],
+  "source": "MCP Specification - Cancellation"
+}

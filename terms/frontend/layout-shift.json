@@ -1,0 +1,19 @@
+{
+  "id": "frontend_layout_shift",
+  "term": "Layout Shift",
+  "translation": "布局偏移",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "页面上可见元素位置发生意外变化的现象，是 CLS（累积布局偏移）指标的组成部分，影响用户阅读和点击体验。",
+  "actual_meaning": "布局偏移由浏览器在渲染过程中改变已有元素位置引起，常见原因包括：未设尺寸的图片/视频加载、动态插入内容、Web 字体加载导致的文字重排、动态调整广告尺寸。用户意外的布局偏移会导致误点击和阅读中断。hadRecentInput 属性可区分用户触发和非用户触发的偏移。",
+  "when_used": "1. 排查页面元素跳动问题\n2. 优化 CLS 指标得分\n3. 图片和字体加载体验优化\n4. 动态内容插入的位置预留",
+  "example": "```javascript\n// 监控布局偏移\nlet clsValue = 0;\nconst observer = new PerformanceObserver((list) => {\n  for (const entry of list.getEntries()) {\n    if (!entry.hadRecentInput) {\n      clsValue += entry.value;\n      console.log(`CLS: ${clsValue.toFixed(4)}`, entry.sources);\n    }\n  }\n});\nobserver.observe({ type: 'layout-shift', buffered: true });\n\n// CSS 预防布局偏移\n// 为图片预设尺寸\nimg { width: 100%; aspect-ratio: 16/9; }\n\n// 使用 CSS contain 限制影响范围\n.card { contain: layout style; }\n\n// 字体加载使用 font-display: swap + 尺寸调整\n@font-face {\n  font-family: 'MyFont';\n  src: url('/fonts/myfont.woff2') format('woff2');\n  font-display: swap;\n  size-adjust: 105%;\n}\n\n// 动态内容预留空间\n.placeholder { min-height: 200px; }\n```",
+  "best_practices": ["为图片和视频设置 width/height 或 aspect-ratio", "动态内容使用骨架屏预留空间", "使用 CSS contain 和 content-visibility 隔离布局影响", "使用 font-display: optional 避免字体交换偏移"],
+  "common_mistakes": ["仅关注 CLS 数值忽略了用户体验主观感受", "用户触发的布局偏移被错误计入 CLS", "使用 transform 动画误认为会产生布局偏移（不会）", "忽略第三方嵌入（广告、社交插件）引起的布局偏移"],
+  "error_cases": [{"error": "CLS 分数持续偏高", "solution": "检查是否有未设尺寸的媒体元素、动态插入的内容、Web 字体加载导致的重排"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["cumulative-layout-shift"], "next_skills": ["content-visibility"], "related_skills": ["largest-contentful-paint", "render-blocking"], "scenarios": ["CLS 优化", "图片加载", "字体加载"]},
+  "related_terms": ["cumulative-layout-shift", "largest-contentful-paint", "render-blocking"],
+  "tags": ["frontend", "性能", "CLS", "布局"],
+  "source": "开发者知识图谱"
+}

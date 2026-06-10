@@ -1,0 +1,19 @@
+{
+  "id": "ai_log_loss",
+  "term": "Log Loss",
+  "translation": "对数损失",
+  "layer": "术语层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "分类模型的损失函数，衡量预测概率与真实标签之间的差异，L = -[y*log(p) + (1-y)*log(1-p)]。",
+  "actual_meaning": "在实际开发中，对数损失惩罚自信但错误的预测比不自信的预测更严重。它是逻辑回归和神经网络分类任务的常用损失函数，也是Kaggle竞赛的常用评估指标。",
+  "when_used": "训练分类模型、需要概率输出、Kaggle竞赛评估时使用。",
+  "example": "from sklearn.metrics import log_loss\ny_proba = model.predict_proba(X_test)\nloss = log_loss(y_test, y_proba)\n# PyTorch中的交叉熵损失\ncriterion = nn.CrossEntropyLoss()\nloss = criterion(logits, labels)",
+  "best_practices": ["确保预测概率经过校准", "使用标签平滑减少过自信", "监控训练和验证的对数损失"],
+  "common_mistakes": ["将对数损失与准确率混淆", "输出未归一化的概率", "忽略概率校准的重要性"],
+  "error_cases": [{"error": "对数损失为NaN", "solution": "添加epsilon防止log(0)，检查预测概率范围"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["cross-entropy", "classification"], "next_skills": ["cross-entropy"], "related_skills": ["cross-entropy", "softmax"], "scenarios": ["模型训练", "概率评估"]},
+  "related_terms": ["cross-entropy", "softmax", "classification"],
+  "tags": ["loss", "metrics", "probability"],
+  "source": "信息论"
+}

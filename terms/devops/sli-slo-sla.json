@@ -1,0 +1,19 @@
+{
+  "id": "devops_sli-slo-sla",
+  "term": "SLI / SLO / SLA",
+  "translation": "服务水平指标 / 目标 / 协议",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "SLI 是衡量服务可靠性的具体指标，SLO 是团队内部的可靠性目标，SLA 是对外承诺的服务水平协议。三者层层递进构成服务质量管理体系。",
+  "actual_meaning": "SLI（如请求成功率 99.95%）是可量化的度量，SLO（如目标 99.9%）是团队内控目标，SLA（如承诺 99.5%，违背后赔偿）是商业合同。实践中 SLO 应比 SLA 更严格，留出缓冲空间。",
+  "when_used": "定义服务可靠性目标时、与业务方对齐期望时、制定错误预算策略时、签订服务合同时。",
+  "example": "# SLI/SLO/SLA 示例\n## SLI（服务水平指标）\n- 可用性 SLI：成功请求数 / 总请求数\n- 延迟 SLI：P99 响应时间\n\n## SLO（服务水平目标）\n- 可用性 SLO：99.9%（每月最多 43.2 分钟不可用）\n- 延迟 SLO：P99 < 500ms\n\n## SLA（服务水平协议）\n- 承诺可用性 99.5%，违约赔偿当月费用的 10%",
+  "best_practices": ["SLI 选择对用户感知最直接的指标", "SLO 从宽松开始逐步收紧", "SLO 比 SLA 严格至少 0.5%", "每个 SLO 配套明确的错误预算策略"],
+  "common_mistakes": ["SLI 选择过多导致关注点分散", "SLO 设置过高导致无法达成", "SLA 和 SLO 混为一谈", "SLI 数据采集不准确导致决策偏差"],
+  "error_cases": [{"error": "SLI 指标与用户体验不一致", "solution": "从用户旅程出发定义 SLI，而非从系统指标出发"}, {"error": "SLO 持续未达成导致团队士气低落", "solution": "重新评估 SLO 合理性，可能需要投资基础设施改进"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["monitoring-stack", "sre"], "next_skills": ["error-budget", "change-management"], "related_skills": ["sre", "error-budget", "monitoring"], "scenarios": ["为新服务定义 SLI/SLO", "与客户协商 SLA 条款", "基于 SLI 数据驱动架构改进"]},
+  "related_terms": ["sre", "error-budget", "monitoring-stack", "incident-management"],
+  "tags": ["devops", "sre", "reliability", "sla"],
+  "source": "Google SRE Book"
+}

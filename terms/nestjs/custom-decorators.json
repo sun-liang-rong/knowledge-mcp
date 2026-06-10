@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_custom-decorators",
+  "term": "Custom Decorators",
+  "translation": "自定义装饰器",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS 中创建自定义装饰器的能力，包括参数装饰器、方法装饰器和类装饰器。",
+  "actual_meaning": "自定义装饰器是 NestJS 的核心特性之一，通过元数据和反射实现声明式的代码组织方式。",
+  "when_used": "需要简化重复的参数提取逻辑、添加自定义元数据、或实现声明式的功能配置时。",
+  "example": "```typescript\nimport { createParamDecorator, ExecutionContext, SetMetadata } from '@nestjs/common';\n\n// 参数装饰器：提取当前用户\nexport const CurrentUser = createParamDecorator(\n  (data: string, ctx: ExecutionContext) => {\n    const request = ctx.switchToHttp().getRequest();\n    const user = request.user;\n    return data ? user?.[data] : user;\n  }\n);\n\n// 使用\n@Get('profile')\ngetProfile(@CurrentUser() user: User) {\n  return user;\n}\n\n@Get('profile/email')\ngetEmail(@CurrentUser('email') email: string) {\n  return email;\n}\n\n// 元数据装饰器\nexport const Roles = (...roles: string[]) => SetMetadata('roles', roles);\n\n// 组合装饰器\nexport function Auth(...roles: string[]) {\n  return applyDecorators(\n    SetMetadata('roles', roles),\n    UseGuards(AuthGuard, RolesGuard)\n  );\n}\n```",
+  "best_practices": ["使用 createParamDecorator 创建参数装饰器", "使用 applyDecorators 组合多个装饰器", "装饰器应保持简洁和可复用"],
+  "common_mistakes": ["装饰器逻辑过于复杂", "不使用正确的执行上下文"],
+  "error_cases": [{"error": "Decorator not working", "solution": "检查装饰器是否正确导入和注册"}, {"error": "Metadata not accessible", "solution": "使用 Reflector 正确读取元数据"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["parameter-decorator", "dependency-injection"], "next_skills": ["nestjs-guards-advanced"], "related_skills": ["parameter-decorator"], "scenarios": ["参数提取", "元数据配置", "代码简化"]},
+  "related_terms": ["parameter-decorator", "guard"],
+  "tags": ["decorators", "metadata", "typescript"],
+  "source": "https://docs.nestjs.com/custom-decorators"
+}

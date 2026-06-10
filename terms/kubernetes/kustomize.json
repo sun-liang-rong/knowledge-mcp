@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_kustomize",
+  "term": "Kustomize",
+  "translation": "Kustomize 配置管理",
+  "layer": "工具层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Kubernetes 原生的配置管理工具，通过 overlay 和 patch 机制实现无模板的 YAML 配置定制，内置于 kubectl。",
+  "actual_meaning": "Kustomize 通过 base + overlay 模式管理多环境配置，避免了 Helm 模板的复杂性。kubectl apply -k 直接支持，是纯 YAML 党的首选方案。",
+  "when_used": "多环境部署（dev/staging/prod）、配置差异化管理、团队协作、避免模板引擎复杂性。",
+  "example": "# kustomization.yaml\nbases:\n  - ../base\npatchesStrategicMerge:\n  - deployment-patch.yaml\nresources:\n  - ingress.yaml\n# kubectl apply -k ./overlays/production",
+  "best_practices": ["使用 base + overlay 组织配置", "用 configMapGenerator 管理 ConfigMap", "利用 commonLabels 统一标签", "配合 gitops 工具使用"],
+  "common_mistakes": ["overlay 目录结构不规范", "patch 冲突导致合并失败", "忘记 kustomization.yaml 文件名"],
+  "error_cases": [{"error": "merging patch failed", "solution": "检查 patch 文件的 YAML 格式和字段路径"}, {"error": "unable to find one of", "solution": "确认 bases 路径正确且 kustomization.yaml 存在"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["kubectl"], "next_skills": ["helm"], "related_skills": ["helm", "configmap", "secret"], "scenarios": ["多环境配置管理", "GitOps 工作流", "配置差异化"]},
+  "related_terms": ["kubectl", "helm", "configmap", "secret"],
+  "tags": ["kubernetes", "configuration", "kustomize", "gitops"],
+  "source": "https://kustomize.io/"
+}

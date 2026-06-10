@@ -1,0 +1,19 @@
+{
+  "id": "security_hipaa",
+  "term": "HIPAA",
+  "translation": "健康保险可携性和责任法案",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "美国制定的保护个人健康信息（PHI）的联邦法规，适用于医疗保健提供者、健康计划和医疗信息处理商。",
+  "actual_meaning": "HIPAA（Health Insurance Portability and Accountability Act）要求保护患者的受保护健康信息（PHI）。核心规则包括：隐私规则（限制PHI使用和披露）、安全规则（技术保障措施）、违规通知规则（泄露通知要求）。技术要求包括访问控制、审计控制、传输加密、PHI加密存储。",
+  "when_used": "1. 医疗健康应用开发\n2. 健康数据处理\n3. 医疗SaaS服务\n4. 健康信息交换\n5. 医疗AI应用",
+  "example": "```javascript\n// HIPAA合规实施\n\n// 1. PHI数据标识和分类\nconst phiFields = [\n  'patientName', 'dateOfBirth', 'ssn', 'medicalRecordNumber',\n  'diagnosis', 'treatment', 'medications', 'labResults'\n];\n\n// 2. 访问控制\nconst hipaaAccessControl = {\n  // 基于角色的访问\n  roles: {\n    doctor: ['read', 'write'],\n    nurse: ['read', 'write-limited'],\n    admin: ['read', 'manage-users'],\n    billing: ['read-billing-only']\n  },\n  // 最小必要访问\n  minimumNecessary: true,\n  // 紧急访问\n  breakTheGlass: {\n    enabled: true,\n    requireJustification: true,\n    alertSecurity: true\n  }\n};\n\n// 3. PHI加密\nconst crypto = require('crypto');\n\nfunction encryptPHI(data, key) {\n  const iv = crypto.randomBytes(16);\n  const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);\n  let encrypted = cipher.update(JSON.stringify(data), 'utf8', 'hex');\n  encrypted += cipher.final('hex');\n  const tag = cipher.getAuthTag();\n  return { iv: iv.toString('hex'), data: encrypted, tag: tag.toString('hex') };\n}\n\nfunction decryptPHI(encryptedData, key) {\n  const decipher = crypto.createDecipheriv(\n    'aes-256-gcm', key, Buffer.from(encryptedData.iv, 'hex')\n  );\n  decipher.setAuthTag(Buffer.from(encryptedData.tag, 'hex'));\n  let decrypted = decipher.update(encryptedData.data, 'hex', 'utf8');\n  decrypted += decipher.final('utf8');\n  return JSON.parse(decrypted);\n}\n\n// 4. 审计日志\nconst hipaaAuditLog = {\n  events: [\n    'phi_access', 'phi_modify', 'phi_create', 'phi_delete',\n    'phi_export', 'user_login', 'user_logout', 'access_denied'\n  ],\n  requiredFields: ['timestamp', 'userId', 'action', 'resource', 'ip', 'outcome'],\n  retention: '6 years'  // HIPAA要求\n};\n\n// 5. 业务关联协议（BAA）\n// 与所有处理PHI的第三方签订BAA\n// 云服务商（AWS、Azure）需要BAA\n// 审计工具需要BAA\n```",
+  "best_practices": ["识别所有PHI数据位置", "实施PHI加密存储和传输", "维护详细的访问审计日志", "与第三方签订BAA协议"],
+  "common_mistakes": ["不识别所有PHI数据", "日志保留时间不足", "第三方未签BAA", "员工培训不足"],
+  "error_cases": [{"error": "PHI泄露", "solution": "启动违规通知流程，评估风险等级"}, {"error": "审计日志不足", "solution": "增强日志覆盖，确保6年保留"}, {"error": "第三方违规", "solution": "审查BAA合规性，必要时更换服务商"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["compliance", "healthcare-it"], "next_skills": ["security-audit", "privacy-engineering"], "related_skills": ["compliance", "encryption", "access-control"], "scenarios": ["医疗健康应用", "健康数据处理", "医疗AI"]},
+  "related_terms": ["compliance", "phi", "encryption", "audit-log"],
+  "tags": ["安全", "合规", "HIPAA", "医疗"],
+  "source": "HHS HIPAA规则, OCR合规指南"
+}

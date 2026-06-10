@@ -1,0 +1,19 @@
+{
+  "id": "backend_rest_pagination_adv",
+  "term": "REST Advanced Pagination",
+  "translation": "REST 高级分页",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "REST API 的高级分页策略，包括偏移量分页、游标分页、键集分页和时间戳分页的实现和最佳实践。",
+  "actual_meaning": "不同分页策略适用于不同场景，偏移量分页简单但性能差，游标分页性能好但不支持跳页。",
+  "when_used": "大数据量列表、实时数据流、无限滚动、传统分页等场景。",
+  "example": "# 偏移量分页\nGET /api/items?page=2&per_page=20\n\n# 游标分页\nGET /api/items?cursor=eyJpZCI6MTAwfQ&limit=20\n\n# 响应格式\n{\n  \"data\": [...],\n  \"pagination\": {\n    \"total\": 1000,\n    \"next_cursor\": \"eyJpZCI6MTIwfQ\",\n    \"has_more\": true\n  }\n}",
+  "best_practices": ["大数据量使用游标分页", "返回总数和是否有下一页", "提供一致的分页响应格式"],
+  "common_mistakes": ["大数据量使用偏移量分页", "未返回分页元数据", "游标暴露内部实现"],
+  "error_cases": [{"error": "分页结果重复或遗漏", "solution": "检查游标实现是否正确，确保排序稳定"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["rest-api-design", "pagination"], "next_skills": ["rest-filtering-adv", "rest-sorting-adv"], "related_skills": ["pagination"], "scenarios": ["大数据量列表", "无限滚动", "数据导出"]},
+  "related_terms": ["rest", "pagination", "cursor", "offset"],
+  "tags": ["rest", "pagination", "performance", "api"],
+  "source": "REST API Pagination Patterns"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_helm-chart",
+  "term": "Helm Chart",
+  "translation": "Helm Chart 包",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Helm 的打包格式，包含一组预配置的 Kubernetes 资源模板和默认值",
+  "actual_meaning": "Chart 是 Kubernetes 应用的包管理单元，包含模板文件、默认值和元数据，通过 Helm 安装后渲染为具体的 K8s 资源",
+  "when_used": "需要打包、分发和部署 Kubernetes 应用时",
+  "example": "# 目录结构\nmychart/\n  Chart.yaml          # 元数据\n  values.yaml         # 默认值\n  templates/          # 模板文件\n    deployment.yaml\n    service.yaml\n  charts/             # 依赖 Chart\n# 安装\nhelm install myrelease ./mychart -f custom-values.yaml",
+  "best_practices": ["Chart 版本遵循语义化版本", "提供合理的默认值", "使用 NOTES.txt 输出安装后说明"],
+  "common_mistakes": ["Chart.yaml 版本未更新", "模板中硬编码命名空间", "values.yaml 结构设计不合理"],
+  "error_cases": [{"error": "helm install 失败: template rendering error", "solution": "检查模板语法，使用 helm template --debug 预览渲染结果"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["kubernetes_helm"], "next_skills": ["kubernetes_helm-template", "kubernetes_helm-values"], "related_skills": ["kubernetes_helm-template", "kubernetes_helm-values"], "scenarios": ["应用打包分发", "K8s 应用管理"]},
+  "related_terms": ["helm", "helm-template", "helm-values"],
+  "tags": ["helm", "package", "deployment"],
+  "source": "Helm 官方文档"
+}

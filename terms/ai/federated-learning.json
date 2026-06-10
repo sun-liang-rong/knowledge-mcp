@@ -1,0 +1,25 @@
+{
+  "id": "ai_federated_learning",
+  "term": "Federated Learning",
+  "translation": "联邦学习",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "expert",
+  "definition": "在不共享原始数据的情况下，多个参与方协作训练机器学习模型的技术",
+  "actual_meaning": "数据不出本地，只传输模型参数更新，保护数据隐私的同时实现协作学习",
+  "when_used": "隐私保护、多方协作、边缘计算、医疗数据",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport copy\n\nclass FederatedServer:\n    def __init__(self, global_model):\n        self.global_model = global_model\n    \n    def aggregate(self, client_models, client_weights):\n        \"\"\"联邦平均算法（FedAvg）\"\"\"\n        global_dict = self.global_model.state_dict()\n        \n        for key in global_dict:\n            global_dict[key] = torch.zeros_like(global_dict[key], dtype=torch.float32)\n            \n            for client_model, weight in zip(client_models, client_weights):\n                global_dict[key] += client_model.state_dict()[key].float() * weight\n        \n        self.global_model.load_state_dict(global_dict)\n        return self.global_model\n\nclass FederatedClient:\n    def __init__(self, model, data_loader, learning_rate=0.01):\n        self.model = model\n        self.data_loader = data_loader\n        self.optimizer = torch.optim.SGD(model.parameters(), lr=learning_rate)\n        self.criterion = nn.CrossEntropyLoss()\n    \n    def train_local(self, epochs=5):\n        \"\"\"本地训练\"\"\"\n        self.model.train()\n        for epoch in range(epochs):\n            for data, target in self.data_loader:\n                self.optimizer.zero_grad()\n                output = self.model(data)\n                loss = self.criterion(output, target)\n                loss.backward()\n                self.optimizer.step()\n        return self.model\n    \n    def get_model_size(self):\n        \"\"\"获取模型大小\"\"\"\n        return sum(p.numel() for p in self.model.parameters())\n\n# 联邦学习流程\ndef federated_learning_round(server, clients, client_weights):\n    # 1. 分发全局模型\n    global_model = server.global_model\n    \n    # 2. 客户端本地训练\n    client_models = []\n    for client in clients:\n        client.model.load_state_dict(global_model.state_dict())\n        trained_model = client.train_local(epochs=5)\n        client_models.append(trained_model)\n    \n    # 3. 聚合模型更新\n    aggregated_model = server.aggregate(client_models, client_weights)\n    \n    return aggregated_model\n\n# 差分隐私增强\nclass DPFederatedClient(FederatedClient):\n    def add_noise(self, model, noise_scale=0.01):\n        \"\"\"添加差分隐私噪声\"\"\"\n        for param in model.parameters():\n            noise = torch.randn_like(param) * noise_scale\n            param.data += noise\n        return model\n```",
+  "best_practices": ["使用安全聚合协议", "添加差分隐私保护", "处理非独立同分布数据"],
+  "common_mistakes": ["忽略通信开销", "没有处理数据异构性", "安全性考虑不足"],
+  "error_cases": [{"error": "联邦学习收敛慢", "solution": "调整本地训练轮数，使用更复杂的聚合算法"}],
+  "skill_tree": {
+    "level": "expert",
+    "prerequisites": ["分布式系统", "隐私保护", "机器学习"],
+    "next_skills": ["安全多方计算", "同态加密", "隐私计算"],
+    "related_skills": ["分布式训练", "边缘计算", "数据隐私"],
+    "scenarios": ["医疗数据", "金融数据", "跨机构协作"]
+  },
+  "related_terms": ["ai_differential_privacy", "ai_distributed_learning", "ai_edge_computing"],
+  "tags": ["联邦学习", "隐私保护", "分布式", "协作学习"],
+  "source": "McMahan et al., 2017"
+}

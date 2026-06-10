@@ -1,0 +1,24 @@
+{
+  "id": "rag_parent_document",
+  "term": "Parent Document Retriever",
+  "translation": "父文档检索",
+  "layer": "概念层",
+  "category": "rag",
+  "sub_category": "检索策略",
+  "difficulty": "advanced",
+  "definition": "父文档检索是一种在检索时使用小块文档进行精确匹配，但在返回结果时提供包含该小块的更大父文档块的策略，以平衡检索精度和上下文完整性。",
+  "actual_meaning": "小分块有利于精确检索但缺少上下文，大分块上下文完整但检索精度低。父文档检索通过维护两层文档结构解决了这个矛盾：用小块（子块）建立索引进行检索，检索到后返回其所属的大块（父块）给大模型。这样既保证了检索的精确性，又为模型提供了充足的上下文信息。",
+  "when_used": "1. 分块过小导致检索结果缺少上下文，大模型无法理解片段含义\n2. 分块过大导致检索精度下降，返回过多无关内容\n3. 需要同时兼顾检索精度和上下文完整性的RAG场景",
+  "example": "```python\nfrom langchain.retrievers import ParentDocumentRetriever\nfrom langchain.storage import InMemoryStore\nfrom langchain_text_splitters import RecursiveCharacterTextSplitter\n\n# 子分块器：用于检索（小块）\nchild_splitter = RecursiveCharacterTextSplitter(chunk_size=200)\n# 父分块器：用于返回上下文（大块）\nparent_splitter = RecursiveCharacterTextSplitter(chunk_size=1000)\n\nstore = InMemoryStore()\nretriever = ParentDocumentRetriever(\n    vectorstore=vectorstore,\n    docstore=store,\n    child_splitter=child_splitter,\n    parent_splitter=parent_splitter,\n)\nretriever.add_documents(docs)\n```",
+  "common_misunderstanding": "1. 以为父文档检索只是简单地增大chunk_size，实际上它维护了两层独立的文档结构\n2. 认为父块越大越好，过大的父块会浪费大模型的上下文窗口并增加成本",
+  "error_cases": [
+    {"error": "父块过大超出模型上下文限制", "description": "返回的父文档块超出了大模型的token限制", "solution": "合理设置父分块大小，确保在模型上下文窗口范围内"},
+    {"error": "子块与父块映射关系丢失", "description": "索引更新后子块和父块的对应关系错误", "solution": "确保文档更新时同步更新两层索引，使用稳定的文档ID进行关联"}
+  ],
+  "related_terms": ["semantic_chunking", "recursive_splitting", "context_window", "vector_search"],
+  "tags": ["rag", "检索策略", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

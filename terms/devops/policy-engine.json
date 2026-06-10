@@ -1,0 +1,19 @@
+{
+  "id": "devops_policy_engine",
+  "term": "Policy Engine",
+  "translation": "策略引擎",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "在Kubernetes集群中定义和执行策略规则的系统，用于控制资源创建、修改和删除的行为，确保集群符合安全和合规要求。",
+  "actual_meaning": "策略引擎通过声明式策略控制Kubernetes资源的行为。主流方案包括OPA/Gatekeeper（通用策略引擎）、Kyverno（Kubernetes原生策略引擎）和Kubewarden。策略可涵盖：镜像来源限制、资源配额、标签要求、网络策略等。通过Admission Webhook在资源创建时执行。",
+  "when_used": "1. 限制只能使用特定Registry的镜像\n2. 强制标签和注解规范\n3. 配置资源限制和配额\n4. 实施网络和安全策略",
+  "example": "```yaml\n# Kyverno策略：限制镜像来源\napiVersion: kyverno.io/v1\nkind: ClusterPolicy\nmetadata:\n  name: restrict-image-registries\nspec:\n  validationFailureAction: enforce\n  rules:\n    - name: validate-registries\n      match:\n        any:\n        - resources:\n            kinds: [\"Pod\"]\n      validate:\n        message: \"Images must come from approved registries\"\n        pattern:\n          spec:\n            containers:\n              - image: \"registry.example.com/* | gcr.io/my-project/*\"\n```",
+  "best_practices": ["从宽松策略开始逐步收紧", "使用dry-run模式测试策略影响", "将策略作为代码版本管理"],
+  "common_mistakes": ["策略过于严格导致正常工作负载被拒绝", "未在非生产环境测试策略就部署到生产", "策略规则冲突导致不可预期的行为"],
+  "error_cases": [{"error": "Policy violation", "solution": "检查资源是否符合策略要求，或调整策略规则"}, {"error": "Policy not enforced", "solution": "检查validationFailureAction设置（enforce/audit）"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["admission-webhook"], "next_skills": ["opa-devops", "kyverno"], "related_skills": ["compliance-scan"], "scenarios": ["集群安全策略", "合规强制执行"]},
+  "related_terms": ["devops_opa_devops", "devops_kyverno"],
+  "tags": ["devops", "Kubernetes", "安全", "策略", "合规"],
+  "source": "开发者知识图谱"
+}

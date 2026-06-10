@@ -1,0 +1,19 @@
+{
+  "id": "typescript_tsconfig_strict",
+  "term": "tsconfig strict",
+  "translation": "tsconfig 严格模式",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "tsconfig.json 中的 strict 选项是一组严格类型检查编译选项的总开关，启用后开启最严格的类型检查。",
+  "实际含义": "strict: true 等同于同时启用 strictNullChecks、strictFunctionTypes、strictBindCallApply、strictPropertyInitialization、noImplicitAny、noImplicitThis、alwaysStrict 等选项。",
+  "when_used": "新项目初始化、提升代码类型安全性、大型团队协作时。",
+  "example": "// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"strict\": true,\n    // 以下选项全部被开启:\n    // strictNullChecks: true\n    // strictFunctionTypes: true\n    // noImplicitAny: true\n    // noImplicitThis: true\n    // strictBindCallApply: true\n    // strictPropertyInitialization: true\n    // alwaysStrict: true\n  }\n}",
+  "best_practices": ["新项目始终开启 strict", "渐进式迁移到 strict 模式", "使用 // @ts-expect-error 替代 // @ts-ignore"],
+  "common_mistakes": ["老项目直接开启 strict 导致大量错误", "使用 strict: false 绕过类型检查", "不理解 strict 包含哪些子选项"],
+  "error_cases": [{"error": "Type 'undefined' is not assignable to type 'string'", "solution": "开启 strictNullChecks 后需要显式处理 undefined 和 null"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["tsconfig"], "next_skills": ["strict-null-checks", "no-implicit-any"], "related_skills": ["strict-mode"], "scenarios": ["项目配置", "类型安全", "代码质量"]},
+  "related_terms": ["strict-null-checks", "no-implicit-any", "tsconfig"],
+  "tags": ["tsconfig", "strict", "type-safety"],
+  "source": "https://www.typescriptlang.org/tsconfig#strict"
+}

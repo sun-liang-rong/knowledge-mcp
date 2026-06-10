@@ -1,0 +1,19 @@
+{
+  "id": "ai_object_detection_adv",
+  "term": "Object Detection (Advanced)",
+  "translation": "目标检测（进阶）",
+  "layer": "应用层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "在图像中定位并分类多个目标的进阶技术，包括两阶段检测器（Faster R-CNN）、单阶段检测器（YOLO、SSD）和基于Transformer的检测器（DETR）。",
+  "actual_meaning": "在实际开发中，进阶目标检测需要理解锚框机制、NMS后处理、特征金字塔网络等。YOLO系列适合实时检测，DETR简化了检测流程但训练成本高。",
+  "when_used": "实时目标检测、自动驾驶、安防监控、工业质检时使用。",
+  "example": "# YOLOv8推理\nfrom ultralytics import YOLO\nmodel = YOLO('yolov8n.pt')\nresults = model('image.jpg')\nfor r in results:\n    boxes = r.boxes\n    for box in boxes:\n        cls = int(box.cls[0])\n        conf = float(box.conf[0])\n        xyxy = box.xyxy[0].tolist()",
+  "best_practices": ["根据速度和精度需求选择模型", "使用特征金字塔处理多尺度目标", "调整NMS阈值平衡精度和召回"],
+  "common_mistakes": ["锚框设置不合理", "NMS阈值过低导致漏检", "忽略小目标检测的特殊处理"],
+  "error_cases": [{"error": "小目标检测效果差", "solution": "使用特征金字塔、增加输入分辨率、专门的小目标增强"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["image-classification", "convolution", "anchor-box"], "next_skills": ["instance-segmentation", "pose-estimation"], "related_skills": ["semantic-segmentation", "instance-segmentation"], "scenarios": ["实时检测", "自动驾驶"]},
+  "related_terms": ["semantic-segmentation", "instance-segmentation", "image-classification"],
+  "tags": ["computer-vision", "detection", "localization"],
+  "source": "目标检测综述"
+}

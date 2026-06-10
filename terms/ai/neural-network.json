@@ -1,0 +1,32 @@
+{
+  "id": "ai_neural-network",
+  "term": "Neural Network",
+  "translation": "神经网络",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "基础模型",
+  "difficulty": "intermediate",
+  "definition": "受生物神经系统启发，由大量相互连接的人工神经元组成的计算模型。",
+  "actual_meaning": "神经网络是深度学习的基础架构。每个神经元接收输入、加权求和后通过激活函数产生输出。通过多层堆叠，网络可以学习复杂的非线性映射关系。现代 LLM(如 Transformer)本质上都是大规模神经网络，参数量从数十亿到数万亿不等。",
+  "when_used": "1. 理解深度学习模型的基本工作原理\n2. 选择合适的网络架构解决特定问题\n3. 调试和优化模型训练过程",
+  "example": "```python\nimport torch\nimport torch.nn as nn\n\n# 简单的前馈神经网络\nclass SimpleNN(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.layers = nn.Sequential(\n            nn.Linear(784, 256),   # 输入层 -> 隐藏层\n            nn.ReLU(),              # 激活函数\n            nn.Linear(256, 128),    # 隐藏层 -> 隐藏层\n            nn.ReLU(),\n            nn.Linear(128, 10)      # 隐藏层 -> 输出层\n        )\n\n    def forward(self, x):\n        return self.layers(x)\n\nmodel = SimpleNN()\nprint(f\"参数量: {sum(p.numel() for p in model.parameters()):,}\")\n```",
+  "common_misunderstanding": "1. 认为神经网络模拟了人脑的工作方式——只是灵感来源，实际机制完全不同\n2. 认为层数越多效果越好——过深的网络可能出现梯度消失等问题",
+  "error_cases": [
+    {
+      "error": "梯度消失",
+      "description": "深层网络中梯度逐层衰减，导致浅层参数无法更新",
+      "solution": "使用 ReLU 激活函数、残差连接、批归一化等技术"
+    },
+    {
+      "error": "参数量过大导致过拟合",
+      "description": "模型参数远多于训练样本，容易记忆而非学习",
+      "solution": "使用正则化、Dropout、数据增强等技术"
+    }
+  ],
+  "related_terms": ["backpropagation", "gradient-descent", "attention"],
+  "tags": ["ai", "基础模型", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

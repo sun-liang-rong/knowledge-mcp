@@ -1,0 +1,19 @@
+{
+  "id": "linux_overlay-fs",
+  "term": "OverlayFS",
+  "translation": "OverlayFS 联合文件系统",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "OverlayFS 是 Linux 的联合文件系统，将多个目录层叠合并为一个统一视图，支持 copy-on-write 机制。",
+  "实际_mean性": "OverlayFS 是 Docker 的默认存储驱动，实现镜像层的高效复用和容器的可写层管理。",
+  "when_used": "理解容器存储原理或需要实现文件系统层叠时使用。",
+  "example": "# 手动挂载 OverlayFS\nsudo mount -t overlay overlay \\\n  -o lowerdir=/lower,upperdir=/upper,workdir=/work \\\n  /merged\n\n# Docker 中查看 overlay 存储\ndocker inspect my-container | grep -i graph\nls /var/lib/docker/overlay2/\n\n# 创建只读 overlay\nsudo mount -t overlay overlay \\\n  -o lowerdir=/base:/custom \\\n  /merged\n\n# 查看层信息\ndocker history my-image",
+  "best_practices": ["理解 lower、upper、merged 层的关系", "使用 overlay2 而非 overlay（更好的性能）", "监控存储使用情况", "定期清理未使用的镜像层"],
+  "common_mistakes": ["workdir 和 upperdir 在同一文件系统", "lower 层文件被意外修改", "未清理 Docker overlay 导致磁盘满"],
+  "error_cases": [{"error": "overlayfs: workdir and upperdir must be under the same mount", "solution": "确保 workdir 和 upperdir 在同一文件系统"}, {"error": "No space left on device", "solution": "清理未使用的 Docker 镜像和容器"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["linux-filesystem"], "next_skills": ["tmpfs-devshm"], "related_skills": ["namespace"], "scenarios": ["容器存储原理", "Docker 存储驱动", "镜像层管理"]},
+  "related_terms": ["tmpfs-devshm"],
+  "tags": ["overlayfs", "filesystem", "containers", "docker"],
+  "source": "Linux Kernel Documentation - OverlayFS"
+}

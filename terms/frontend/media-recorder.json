@@ -1,0 +1,19 @@
+{
+  "id": "frontend_media_recorder",
+  "term": "MediaRecorder API",
+  "translation": "媒体录制 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "MediaRecorder API 提供了录制音频和视频流的能力，将 MediaStream 数据编码为文件。",
+  "actual_meaning": "通过 MediaRecorder 对象录制 MediaStream，支持多种编码格式（WebM、MP4），通过 dataavailable 事件获取录制数据。",
+  "when_used": "屏幕录制、音频录制、视频会议录制、用户生成内容时。",
+  "example": "async function startRecording() {\n  const stream = await navigator.mediaDevices.getUserMedia({\n    video: true,\n    audio: true\n  });\n  \n  const recorder = new MediaRecorder(stream, {\n    mimeType: 'video/webm;codecs=vp9'\n  });\n  \n  const chunks = [];\n  recorder.ondataavailable = (e) => chunks.push(e.data);\n  recorder.onstop = () => {\n    const blob = new Blob(chunks, { type: 'video/webm' });\n    const url = URL.createObjectURL(blob);\n    downloadFile(url, 'recording.webm');\n  };\n  \n  recorder.start(1000); // 每秒触发一次 dataavailable\n  setTimeout(() => recorder.stop(), 30000);\n}",
+  "best_practices": ["检查 MediaRecorder.isTypeSupported 支持的格式", "定期触发 dataavailable 防止数据丢失", "录制结束后停止所有轨道释放资源"],
+  "common_mistakes": ["不检查编码格式支持性", "录制结束未停止 MediaStream 轨道", "不处理权限被拒绝的情况"],
+  "error_cases": [{"error": "MediaRecorder is not supported", "solution": "检查浏览器支持性和 mimeType 兼容性，提供格式降级"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["media-stream"], "next_skills": ["media-source"], "related_skills": ["webrtc-api"], "scenarios": ["屏幕录制", "音频录制", "会议录制"]},
+  "related_terms": ["media-stream", "webrtc-api", "media-source"],
+  "tags": ["api", "media", "recording"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder"
+}

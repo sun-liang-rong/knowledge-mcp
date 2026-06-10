@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_codebase-search",
+  "term": "Codebase Search",
+  "translation": "代码库搜索",
+  "layer": "术语层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "Claude Code 在项目代码库中搜索相关代码和文件的功能。",
+  "actual_meaning": "Claude 使用 grep、glob 等工具理解项目结构和查找相关代码。",
+  "when_used": "需要定位特定代码、理解项目结构、查找相关实现时。",
+  "example": "```bash\n# Claude 会自动搜索代码库\nclaude \"找到所有使用 useState 的地方\"\n\n# Claude 会使用 grep/glob 搜索\n# 并返回匹配的文件和代码片段\n```",
+  "best_practices": ["利用搜索结果理解代码关系", "结合项目结构进行定向搜索"],
+  "common_mistakes": ["搜索关键词不够精确", "忽略隐藏文件中的代码"],
+  "error_cases": [{"error": "搜索结果过多无法有效筛选", "solution": "使用更具体的搜索条件或文件类型过滤"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["claude-code_cli-interface"], "next_skills": ["claude-code_multi-file-editing"], "related_skills": ["claude-code_project-context"], "scenarios": ["代码导航", "bug 定位"]},
+  "related_terms": ["claude-code_multi-file-editing", "claude-code_project-context"],
+  "tags": ["search", "navigation", "代码库"],
+  "source": "Claude Code 官方文档"
+}

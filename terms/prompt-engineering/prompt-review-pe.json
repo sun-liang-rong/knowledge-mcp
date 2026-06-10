@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_review",
+  "term": "Prompt Review",
+  "translation": "提示审查",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "对提示变更进行同行评审，确保质量、安全性和一致性",
+  "actual_meaning": "在实际开发中，像代码审查一样对提示修改进行评审，检查逻辑正确性、安全性、性能影响和风格一致性",
+  "when_used": "当提示发生变更需要审核，或团队需要标准化质量流程时",
+  "example": "```python\nclass PromptReviewer:\n    def review(self, prompt_change):\n        findings = []\n        \n        # 安全性检查\n        findings += self.check_security(prompt_change)\n        # 性能影响评估\n        findings += self.assess_performance_impact(prompt_change)\n        # 风格一致性\n        findings += self.check_style_consistency(prompt_change)\n        # 逻辑正确性\n        findings += self.verify_logic(prompt_change)\n        # 测试覆盖\n        findings += self.check_test_coverage(prompt_change)\n        \n        return ReviewResult(findings)\n    \n    def check_security(self, change):\n        findings = []\n        if contains_pii_risk(change.new_content):\n            findings.append(Finding('security', 'high', '可能存在PII泄露风险'))\n        if is_injection_vulnerable(change.new_content):\n            findings.append(Finding('security', 'critical', '存在提示注入风险'))\n        return findings\n```",
+  "best_practices": ["建立审查清单", "自动化安全检查", "人工审查逻辑和效果", "记录审查意见和结论"],
+  "common_mistakes": ["审查不够全面", "只关注格式不关注效果", "自动化检查不足"],
+  "error_cases": [{"error": "安全问题在审查中被遗漏", "solution": "集成自动化安全扫描工具辅助人工审查"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-diff-pe"], "next_skills": [], "related_skills": ["prompt-security-scan", "prompt-ci-cd-pe"], "scenarios": ["质量保证", "安全审查", "团队协作"]},
+  "related_terms": ["prompt-review", "prompt-security-scan", "prompt-ci-cd-pe"],
+  "tags": ["review", "quality", "security", "collaboration"],
+  "source": "Code Review + PromptOps"
+}

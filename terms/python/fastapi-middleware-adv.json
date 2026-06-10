@@ -1,0 +1,19 @@
+{
+  "id": "python_fastapi_middleware_adv",
+  "term": "FastAPI Advanced Middleware",
+  "translation": "FastAPI 高级中间件",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "FastAPI 中基于 Starlette 的中间件机制，支持请求/响应拦截、自定义中间件链、第三方中间件集成和中间件顺序控制。",
+  "actual_meaning": "中间件按注册顺序的逆序执行（洋葱模型），可以修改请求、响应或短路请求链，适用于日志、CORS、压缩等横切关注点。",
+  "when_used": "请求日志记录、响应时间统计、全局异常处理、CORS 配置、请求限流等场景。",
+  "example": "from fastapi import FastAPI, Request\nfrom starlette.middleware.base import BaseHTTPMiddleware\nimport time\n\nclass TimingMiddleware(BaseHTTPMiddleware):\n    async def dispatch(self, request: Request, call_next):\n        start = time.time()\n        response = await call_next(request)\n        response.headers['X-Process-Time'] = str(time.time() - start)\n        return response\n\napp = FastAPI()\napp.add_middleware(TimingMiddleware)",
+  "best_practices": ["使用 BaseHTTPMiddleware 创建自定义中间件", "注意中间件的执行顺序", "异步中间件中避免阻塞操作"],
+  "common_mistakes": ["中间件顺序错误导致行为异常", "在中间件中执行同步阻塞操作", "忘记调用 call_next 导致请求被截断"],
+  "error_cases": [{"error": "中间件未生效", "solution": "检查 add_middleware 的调用顺序，后添加的先执行"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["fastapi-dependency-injection", "fastapi-middleware"], "next_skills": ["fastapi-event-handlers", "fastapi-testing"], "related_skills": ["fastapi-security"], "scenarios": ["请求日志", "性能监控", "全局异常处理"]},
+  "related_terms": ["fastapi", "middleware", "starlette"],
+  "tags": ["fastapi", "middleware", "middleware-chain", "api"],
+  "source": "FastAPI 官方文档"
+}

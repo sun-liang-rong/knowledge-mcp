@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_graph_state_management",
+  "term": "Graph State Management",
+  "translation": "图状态管理",
+  "layer": "概念层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中State的设计、传递、更新和持久化的完整管理策略，包括State类型定义、reducer函数、状态更新的合并语义、以及状态的序列化和存储。",
+  "实际_mean义": "State是LangGraph图中节点间通信的载体。设计State需要：定义TypedDict明确字段类型、为需要合并的字段添加reducer注解、处理节点返回的状态更新的自动合并、配合Checkpoint实现持久化。State设计直接影响图的正确性和性能。",
+  "when_used": "设计LangGraph图的State结构、处理节点间数据传递、实现状态持久化和恢复。",
+  "example": "from typing import TypedDict, Annotated\nfrom langgraph.graph import add_messages\nimport operator\n\nclass AgentState(TypedDict):\n    # 消息列表 - 使用add_messages reducer自动追加\n    messages: Annotated[list, add_messages]\n    # 中间结果 - 使用operator.add合并列表\n    search_results: Annotated[list, operator.add]\n    # 当前步骤 - 后值覆盖前值（默认行为）\n    current_step: str\n    # 自定义合并逻辑\n    metadata: Annotated[dict, merge_metadata]\n\ndef merge_metadata(old: dict, new: dict) -> dict:\n    \"\"\"自定义reducer：合并字典\"\"\"\n    return {**old, **new}\n\n# 节点返回部分State更新\ndef search_node(state: AgentState):\n    results = search(state['messages'][-1].content)\n    return {\n        'search_results': [results],  # 会被reducer合并\n        'current_step': 'search_done'  # 直接覆盖\n    }",
+  "best_practices": ["State字段使用Annotated+reducer定义合并语义", "只在State中存储节点间共享的数据", "State设计要考虑Checkpoint的序列化兼容性"],
+  "common_mistakes": ["多节点写同一字段但没有reducer导致覆盖", "State字段过多导致Checkpoint数据膨胀", "不考虑State的序列化导致持久化失败"],
+  "error_cases": [{"error": "并行节点写入相同State字段导致数据丢失", "solution": "使用reducer注解（如Annotated[list, operator.add]）让LangGraph自动合并并行结果"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["graph-builder", "node-lg"], "next_skills": ["checkpoint-lg", "persistence-lg"], "related_skills": ["agent-state", "parallel-branch"], "scenarios": ["State设计", "节点数据传递", "状态持久化"]},
+  "related_terms": ["checkpoint-lg", "state-graph", "parallel-branch"],
+  "tags": ["langgraph", "state", "management", "design"],
+  "source": "LangGraph Documentation - State Management"
+}

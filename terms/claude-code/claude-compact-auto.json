@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-compact-auto",
+  "term": "Auto Compact",
+  "translation": "自动压缩",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code 在上下文窗口接近上限时自动压缩对话历史的功能，保留关键信息的同时释放 token 空间。",
+  "actual_meaning": "当对话变长时，自动压缩会总结之前的内容，保留代码修改摘要和关键决策，确保 Claude 在长会话中不会丢失重要上下文。",
+  "when_used": "长时间编码会话中，当上下文 token 接近模型限制时自动触发，也可手动通过 /compact 命令触发。",
+  "example": "```bash\n# 手动触发压缩\n/compact\n\n# 带自定义指令的压缩\n/compact 保留所有关于数据库 schema 的讨论\n\n# 在 CLAUDE.md 中配置压缩行为\n# auto-compact: true\n# compact-threshold: 80%\n```",
+  "best_practices": ["在长会话中定期使用 /compact 主动管理上下文", "在压缩指令中指定需要保留的重点内容", "结合 /clear 在不需要历史时完全重置"],
+  "common_mistakes": ["过度依赖自动压缩导致重要上下文丢失", "不在压缩指令中指定保留重点"],
+  "error_cases": [{"error": "Context window exceeded", "solution": "手动执行 /compact 或 /clear 释放上下文空间"}, {"error": "Important context lost after compact", "solution": "使用带指令的 /compact 指定保留内容"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-cli", "context-management"], "next_skills": ["claude-memory-types", "claude-projects-workspace"], "related_skills": ["compact-command", "context-management", "token-usage"], "scenarios": ["长会话管理", "上下文优化"]},
+  "related_terms": ["compact-command", "context-management", "token-usage"],
+  "tags": ["compact", "context", "optimization"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/memory"
+}

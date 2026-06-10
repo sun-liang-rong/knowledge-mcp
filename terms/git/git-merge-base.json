@@ -1,0 +1,19 @@
+{
+  "id": "git_git-merge-base",
+  "term": "git merge-base",
+  "translation": "Git合并基点查找",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "查找两个或多个提交的最佳公共祖先（Best Common Ancestor），即它们的最近公共提交。",
+  "actual_meaning": "merge-base是Git内部用于确定合并策略的关键命令。它找到两个分支的分叉点，帮助理解分支关系、计算差异范围，在rebase和merge操作中自动使用。",
+  "when_used": "1. 判断两个分支的分叉点\n2. 脚本中判断分支是否已合并\n3. 计算分支独有的提交范围\n4. 自动化CI/CD中判断变更范围\n5. 编写Git hook时分析提交关系",
+  "example": "```bash\n# 查找当前分支和main的公共祖先\ngit merge-base HEAD main\n# 输出: abc1234def5678...\n\n# 查找两个指定提交的公共祖先\ngit merge-base feature-branch develop\n\n# --fork-point模式（考虑reflog）\ngit merge-base --fork-point main feature\n\n# 查找多个提交的公共祖先\ngit merge-base HEAD main develop\n\n# 仅判断是否已合并（退出码）\ngit merge-base --is-ancestor commit1 commit2\necho $? # 0表示commit1是commit2的祖先\n\n# 实际应用：获取分支独有的提交\ngit log $(git merge-base HEAD main)..HEAD --oneline\n# 列出当前分支相对于main的所有独有提交\n```",
+  "best_practices": ["在脚本中使用--is-ancestor判断合并状态", "结合git log使用范围语法查看分支差异", "用--fork-point处理被force-push过的分支"],
+  "common_mistakes": ["误以为merge-base会修改任何内容", "忽略多个公共祖先的情况（octopus merge）", "不理解--fork-point与默认模式的区别"],
+  "error_cases": [{"error": "fatal: Not a valid object name", "solution": "确保引用的分支或提交存在，先执行git fetch"}, {"error": "返回多个基点", "solution": "使用--is-ancestor做精确判断，或指定单一基点"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["git-branch", "git-commit"], "next_skills": ["git-rebase", "git-cherry-pick"], "related_skills": ["git-log", "git-rev-parse"], "scenarios": ["自动化脚本", "CI/CD流水线"]},
+  "related_terms": ["git-rev-parse", "git-log", "git-cherry-pick", "git-rebase"],
+  "tags": ["git", "plumbing", "merge", "ancestor"],
+  "source": "Git官方文档 git-merge-base(1)"
+}

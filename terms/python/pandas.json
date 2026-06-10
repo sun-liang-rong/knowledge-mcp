@@ -1,0 +1,32 @@
+{
+  "id": "python_pandas",
+  "term": "Pandas",
+  "translation": "Pandas数据分析库",
+  "layer": "框架层",
+  "category": "python",
+  "sub_category": "数据科学",
+  "difficulty": "intermediate",
+  "definition": "Pandas是Python中最核心的数据分析库，提供DataFrame和Series两种数据结构，用于结构化数据的清洗、转换、分析和可视化。底层基于NumPy构建。",
+  "actual_meaning": "Pandas是数据分析师和数据科学家的日常工具，处理CSV、Excel、SQL、JSON等格式的结构化数据。DataFrame类似电子表格或SQL表，提供强大的数据筛选、分组聚合、合并连接、时间序列分析等功能。在实际项目中，数据预处理往往占据80%的工作量，Pandas正是解决这一问题的核心工具。",
+  "when_used": "1. 数据清洗：处理缺失值、重复值、异常值\n2. 数据转换：格式化、编码、标准化\n3. 数据分析：分组统计、透视表、时间序列分析\n4. ETL流程：从多种数据源提取、转换、加载数据",
+  "example": "```python\nimport pandas as pd\nimport numpy as np\n\n# 创建DataFrame\ndf = pd.DataFrame({\n    'name': ['张三', '李四', '王五', '赵六'],\n    'age': [25, 30, 35, 28],\n    'city': ['北京', '上海', '北京', '深圳'],\n    'salary': [15000, 20000, 18000, np.nan]\n})\n\n# 数据查看\nprint(df.head())         # 前5行\nprint(df.describe())     # 统计摘要\nprint(df.info())         # 数据类型和缺失值\n\n# 数据筛选\nbeijing = df[df['city'] == '北京']          # 条件筛选\nsenior = df[df['age'] > 28][['name', 'age']] # 多条件+选列\n\n# 处理缺失值\ndf['salary'].fillna(df['salary'].mean(), inplace=True)  # 均值填充\ndf.dropna(subset=['name'], inplace=True)                 # 删除有缺失的行\n\n# 分组聚合\nresult = df.groupby('city').agg(\n    avg_salary=('salary', 'mean'),\n    count=('name', 'count')\n).reset_index()\n\n# 读写文件\ndf = pd.read_csv('data.csv', encoding='utf-8')\ndf = pd.read_excel('data.xlsx', sheet_name='Sheet1')\ndf.to_csv('output.csv', index=False)\n\n# 数据合并\ndf1 = pd.DataFrame({'id': [1, 2], 'name': ['A', 'B']})\ndf2 = pd.DataFrame({'id': [1, 2], 'score': [90, 85]})\nmerged = pd.merge(df1, df2, on='id', how='left')\n```",
+  "common_misunderstanding": "1. 链式赋值导致SettingWithCopyWarning——应使用.loc[]进行赋值操作\n2. 忽视数据类型——object类型列效率低，应转换为category或数值类型\n3. 滥用apply函数——Pandas内置向量化方法（如str.contains）比apply快得多",
+  "error_cases": [
+    {
+      "error": "SettingWithCopyWarning",
+      "description": "在切片上直接赋值触发警告",
+      "solution": "使用df.loc[mask, col] = value替代df[mask][col] = value"
+    },
+    {
+      "error": "KeyError: column not found",
+      "description": "列名拼写错误或有隐藏空格",
+      "solution": "使用df.columns查看所有列名，使用df.columns.str.strip()去除空格"
+    }
+  ],
+  "related_terms": ["python_numpy", "python_matplotlib", "python_scikit_learn", "python_data_analysis"],
+  "tags": ["python", "数据科学", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

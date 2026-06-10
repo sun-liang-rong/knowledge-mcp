@@ -1,0 +1,19 @@
+{
+  "id": "system-design_write-through",
+  "term": "Write-Through Pattern",
+  "translation": "写穿透模式",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "写操作同步更新缓存和数据库的模式，保证缓存与数据源的数据一致性，但写入延迟较高。",
+  "actual_meaning": "Write-Through在实际开发中通过同步写入缓存和数据库来保证强一致性，适合对数据一致性要求高且写入不频繁的场景。",
+  "when_used": "当数据一致性要求高、写入频率不高且能接受写入延迟时使用Write-Through。",
+  "example": "// Write-Through实现\npublic class WriteThroughCache {\n  private Cache<String, Object> cache;\n  private DataSource dataSource;\n  \n  public void put(String key, Object value) {\n    // 同步写入缓存和数据库\n    dataSource.save(key, value);  // 先写数据库\n    cache.put(key, value);        // 再写缓存\n  }\n  \n  public Object get(String key) {\n    Object value = cache.get(key);\n    if (value == null) {\n      value = dataSource.load(key);\n      if (value != null) {\n        cache.put(key, value);\n      }\n    }\n    return value;\n  }\n}\n\n// Spring Cache写穿透\n@CachePut(value = \"users\", key = \"#user.id\")\npublic User updateUser(User user) {\n  return userRepository.save(user);\n}",
+  "best_practices": ["先写数据库再写缓存", "使用事务保证两个写操作的原子性", "设置写入超时避免阻塞", "考虑写入失败的补偿机制"],
+  "common_mistakes": ["先写缓存再写数据库导致不一致", "不处理写入失败的回滚", "写入延迟影响用户体验"],
+  "error_cases": [{"error": "缓存写入成功但数据库写入失败", "solution": "先写数据库，成功后再写缓存"}, {"error": "写入延迟过高", "solution": "考虑异步写入或Write-Behind模式"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_read-through", "system-design_cache-aside"], "next_skills": ["system-design_write-behind"], "related_skills": ["system-design_refresh-ahead"], "scenarios": ["强一致性缓存", "配置数据缓存", "元数据管理"]},
+  "related_terms": ["cache-aside", "read-through", "write-behind"],
+  "tags": ["cache", "pattern", "write"],
+  "source": "缓存模式文档"
+}

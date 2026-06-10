@@ -1,0 +1,19 @@
+{
+  "id": "devops_jenkins_shared_library",
+  "term": "Jenkins Shared Library",
+  "translation": "Jenkins 共享库",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "将可复用的Pipeline代码（变量、函数、自定义步骤）封装为独立的Git仓库，在多个Jenkinsfile中引用。",
+  "actual_meaning": "Shared Library是Jenkins Pipeline复用的核心机制。库按标准目录结构组织：vars/存放全局变量和函数，src/存放Groovy类，resources/存放非Groovy文件。通过@Library注解或library步骤加载。支持版本标签和分支管理。",
+  "when_used": "1. 多个Jenkinsfile有重复的Pipeline步骤\n2. 团队需要统一的部署和通知逻辑\n3. 封装通用的构建、测试、部署函数\n4. 组织级别的Pipeline标准化",
+  "example": "```groovy\n// vars/deployApp.groovy - 共享库函数\ndef call(Map config) {\n    pipeline {\n        agent any\n        stages {\n            stage('Build') {\n                steps {\n                    sh \"docker build -t ${config.image}:${env.BUILD_NUMBER} .\"\n                }\n            }\n            stage('Deploy') {\n                steps {\n                    sh \"kubectl set image deployment/${config.app} ${config.app}=${config.image}:${env.BUILD_NUMBER}\"\n                }\n            }\n        }\n    }\n}\n\n// Jenkinsfile中使用\n@Library('my-shared-lib@main') _\ndeployApp(app: 'my-api', image: 'registry.example.com/my-api')\n```",
+  "best_practices": ["为库版本使用标签管理", "在vars/中提供简洁的DSL接口", "编写单元测试验证库函数"],
+  "common_mistakes": ["库版本未锁定导致构建不可重现", "src/目录的包结构不符合Groovy规范", "在库中硬编码配置而非参数化"],
+  "error_cases": [{"error": "Library not found", "solution": "检查Global Pipeline Libraries配置中的名称和Git URL"}, {"error": "Method not found", "solution": "确认vars/目录下的文件名和函数名一致"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["jenkins", "jenkins-pipeline"], "next_skills": ["jenkins-multibranch"], "related_skills": ["gitlab-ci-templates"], "scenarios": ["组织级Pipeline标准化", "跨团队代码复用"]},
+  "related_terms": ["devops_jenkins", "devops_jenkins_pipeline"],
+  "tags": ["devops", "CI/CD", "Jenkins", "共享库", "复用"],
+  "source": "开发者知识图谱"
+}

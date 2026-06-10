@@ -1,0 +1,19 @@
+{
+  "id": "javascript_ternary",
+  "term": "Ternary Operator",
+  "translation": "三元运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "条件运算符（三元运算符）condition ? exprIfTrue : exprIfFalse，是 JavaScript 中唯一的三元运算符，根据条件返回两个表达式之一。",
+  "actual_meaning": "简洁的条件表达式，替代简单的 if-else 语句，适合简单的二选一赋值。可嵌套但不推荐过度嵌套。",
+  "when_used": "简单的条件赋值、条件渲染（React JSX）、条件样式、默认值设置等场景。",
+  "example": "// 基本用法\nconst age = 20;\nconst status = age >= 18 ? 'adult' : 'minor';\n\n// React 条件渲染\nreturn (\n  <div>\n    {isLoggedIn ? <Dashboard /> : <Login />}\n  </div>\n);\n\n// 条件样式\nconst className = isActive ? 'active' : 'inactive';\n\n// 嵌套（不推荐过多嵌套）\nconst level = score >= 90 ? 'A' : score >= 80 ? 'B' : 'C';\n\n// 默认值\nconst name = user.name || 'Anonymous';\nconst safeName = user.name ?? 'Anonymous';",
+  "best_practices": ["简单的二选一使用三元运算符", "超过两层嵌套改用 if-else 或 switch", "React JSX 中用于条件渲染", "复杂逻辑不要使用三元运算符"],
+  "common_mistakes": ["过度嵌套导致可读性差", "三元运算符是表达式不是语句，不能包含 return", "运算符优先级问题需要加括号"],
+  "error_cases": [{"error": "Unexpected token", "solution": "检查三元运算符语法是否完整，三个部分都不能省略"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_logical_operators"], "next_skills": ["javascript_short_circuit", "javascript_switch_case"], "related_skills": ["javascript_nullish_coalescing_js", "javascript_optional_chaining_js"], "scenarios": ["条件赋值", "条件渲染", "默认值"]},
+  "related_terms": ["if-else", "switch-case", "short-circuit"],
+  "tags": ["operator", "conditional", "expression"],
+  "source": "ECMAScript Specification"
+}

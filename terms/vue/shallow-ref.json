@@ -1,0 +1,19 @@
+{
+  "id": "vue_shallow-ref",
+  "term": "shallowRef",
+  "translation": "浅层引用",
+  "layer": "概念层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "创建一个只追踪.value本身变化的ref，不深度追踪内部对象的响应式变化。",
+  "actual_meaning": "在实际开发中用于存储大型数据对象、第三方库实例、DOM引用等不需要深度代理的数据，避免深层响应式转换带来的性能开销。",
+  "when_used": "存储大型数据集、第三方库实例（如ECharts）、组件引用、性能敏感的数据结构时使用。",
+  "example": "import { shallowRef, triggerRef } from 'vue'\nconst heavyData = shallowRef({ list: [] })\n// 修改内部属性不会触发更新\nheavyData.value.list.push(item)\n// 必须替换整个对象或调用triggerRef\nheavyData.value = { list: [...heavyData.value.list, item] }\n// 或\ntriggerRef(heavyData)",
+  "best_practices": ["大数据对象使用shallowRef而非ref", "使用triggerRef()手动触发更新", "配合markRaw标记不需要代理的对象"],
+  "common_mistakes": ["修改shallowRef内部属性后代用自动更新", "混淆shallowRef和ref的使用场景", "忘记使用triggerRef导致视图不更新"],
+  "error_cases": [{"error": "修改shallowRef内部属性页面不更新", "solution": "使用triggerRef(ref)手动触发更新，或替换整个.value引用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_ref", "vue_reactivity"], "next_skills": ["vue_shallow-reactive", "vue_performance"], "related_skills": ["vue_shallow-reactive", "vue_mark-raw"], "scenarios": ["性能优化", "大型数据", "第三方库集成"]},
+  "related_terms": ["ref", "shallowReactive", "triggerRef", "markRaw"],
+  "tags": ["响应式", "性能优化", "浅层代理"],
+  "source": "Vue.js官方文档"
+}

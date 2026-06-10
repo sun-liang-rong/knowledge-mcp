@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_serialization-nestjs",
+  "term": "NestJS Serialization",
+  "translation": "NestJS 序列化",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS 中控制响应数据格式和内容的机制，使用 class-transformer 进行数据转换和字段过滤。",
+  "actual_meaning": "序列化决定了 API 响应中包含哪些字段、字段的格式以及如何转换敏感数据。",
+  "when_used": "需要隐藏敏感字段、格式化响应数据、或实现不同的响应格式时。",
+  "example": "```typescript\nimport { Exclude, Expose, Transform } from 'class-transformer';\n\n// 序列化 DTO\nexport class UserResponseDto {\n  @Expose()\n  id: string;\n\n  @Expose()\n  name: string;\n\n  @Expose()\n  email: string;\n\n  @Exclude()\n  password: string;\n\n  @Expose()\n  @Transform(({ obj }) => obj.createdAt?.toISOString())\n  createdAt: string;\n}\n\n// 使用序列化拦截器\n@Injectable()\nexport class TransformInterceptor implements NestInterceptor {\n  intercept(context: ExecutionContext, next: CallHandler) {\n    return next.handle().pipe(\n      map(data => plainToInstance(UserResponseDto, data, {\n        excludeExtraneousValues: true\n      }))\n    );\n  }\n}\n\n// 或使用 @UseInterceptors\n@UseInterceptors(ClassSerializerInterceptor)\n@Get(':id')\nasync findOne(@Param('id') id: string) {\n  const user = await this.usersService.findById(id);\n  return plainToInstance(UserResponseDto, user, { excludeExtraneousValues: true });\n}\n```",
+  "best_practices": ["使用 @Exclude 隐藏敏感字段", "使用 @Expose 暴露需要的字段", "使用 @Transform 格式化数据"],
+  "common_mistakes": ["忘记排除密码等敏感字段", "不使用 excludeExtraneousValues"],
+  "error_cases": [{"error": "Unexpected fields in response", "solution": "使用 @Exclude 排除不需要的字段"}, {"error": "Date format incorrect", "solution": "使用 @Transform 自定义格式化"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["interceptor", "nestjs-interceptors-advanced"], "next_skills": [], "related_skills": ["interceptor", "swagger-nestjs"], "scenarios": ["响应格式化", "数据隐藏", "API 规范"]},
+  "related_terms": ["interceptor", "nestjs-interceptors-advanced"],
+  "tags": ["serialization", "class-transformer", "response"],
+  "source": "https://docs.nestjs.com/techniques/serialization"
+}

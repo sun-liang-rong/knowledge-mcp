@@ -1,0 +1,19 @@
+{
+  "id": "database_query-hint",
+  "term": "Query Hint",
+  "translation": "查询提示",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "嵌入在SQL语句中指导优化器选择特定执行计划的指令，可以强制使用特定索引、连接方式或并行度。",
+  "actual_meaning": "查询提示是优化器决策的覆盖机制，用于解决优化器选择次优计划的问题，但应谨慎使用，因为它们会绕过优化器的自适应能力。",
+  "when_used": "当优化器选择了明显错误的执行计划且无法通过更新统计信息解决时，临时使用查询提示。",
+  "example": "-- MySQL查询提示\nSELECT /*+ INDEX(orders idx_customer) */ *\nFROM orders WHERE customer_id = 123;\n\n-- 强制使用特定连接顺序\nSELECT /*+ JOIN_PREFIX(o c p) */ *\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id;\n\n-- Oracle查询提示\nSELECT /*+ USE_HASH(o c) INDEX(o idx_status) */ *\nFROM orders o, customers c\nWHERE o.customer_id = c.id AND o.status = 'completed';\n\n-- SQL Server查询提示\nSELECT * FROM orders WITH (INDEX(idx_customer))\nWHERE customer_id = 123 OPTION (MAXDOP 4);",
+  "best_practices": ["仅在确认优化器选择错误时使用", "添加注释说明使用提示的原因", "定期审查提示是否仍然必要", "优先考虑更新统计信息而非使用提示"],
+  "common_mistakes": ["无条件使用查询提示", "提示在数据分布变化后不再合适", "使用过于具体的提示导致计划僵化"],
+  "error_cases": [{"error": "提示导致更差的执行计划", "solution": "移除提示让优化器自适应选择"}, {"error": "提示在升级后不再支持", "solution": "升级前审查所有查询提示的兼容性"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_query-optimizer", "database_execution-plan"], "next_skills": ["database_plan-hint"], "related_skills": ["database_optimizer-trace"], "scenarios": ["紧急性能修复", "优化器Bug绕过", "特定执行计划固定"]},
+  "related_terms": ["query-optimizer", "execution-plan", "plan-hint"],
+  "tags": ["hint", "optimizer", "performance"],
+  "source": "MySQL/Oracle/SQL Server文档"
+}

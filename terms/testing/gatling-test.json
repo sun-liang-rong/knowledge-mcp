@@ -1,0 +1,19 @@
+{
+  "id": "testing_gatling_test",
+  "term": "Gatling",
+  "translation": "Gatling性能测试框架",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "advanced",
+  "definition": "基于Scala和Akka的高性能负载测试工具，使用Scala/Java/Kotlin DSL定义测试场景，支持异步非阻塞IO。",
+  "actual_meaning": "Gatling使用Akka Actor模型实现高并发，单机可模拟数百万虚拟用户。使用Scala DSL定义测试场景（可读性强）。内置HTML报告美观详细。支持Maven/Gradle/SBT集成。Gatling Enterprise提供分布式测试和高级报告。适合需要高性能的负载测试场景。",
+  "when_used": "1. 高并发性能测试\n2. 需要详细报告的测试\n3. CI/CD集成\n4. 微服务性能测试",
+  "example": "```scala\nimport io.gatling.core.Predef._\nimport io.gatling.http.Predef._\nimport scala.concurrent.duration._\n\nclass UserSimulation extends Simulation {\n  val httpProtocol = http\n    .baseUrl(\"https://api.example.com\")\n    .acceptHeader(\"application/json\")\n\n  val scn = scenario(\"User Flow\")\n    .exec(\n      http(\"Get Users\")\n        .get(\"/users\")\n        .check(status.is(200))\n        .check(jsonPath(\"$.data[0].id\").saveAs(\"userId\"))\n    )\n    .pause(1.second)\n    .exec(\n      http(\"Get User Detail\")\n        .get(\"/users/${userId}\")\n        .check(status.is(200))\n    )\n\n  setUp(\n    scn.inject(\n      rampUsers(100).during(30.seconds),\n      constantUsersPerSec(20).during(1.minute)\n    )\n  ).protocols(httpProtocol)\n    .assertions(\n      global.responseTime.percentile(95).lt(500),\n      global.failedRequests.count.lt(10)\n    )\n}\n```",
+  "best_practices": ["使用check验证响应", "使用feed进行数据驱动测试", "配置assertions定义性能基线"],
+  "common_mistakes": ["Scala语法错误导致编译失败", "未配置足够的JVM内存", "注入策略不合理导致压力分布不均"],
+  "error_cases": [{"error": "Compilation error", "solution": "检查Scala DSL语法"}, {"error": "Kafka/Gatling timeout", "solution": "增加JVM内存和超时配置"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["performance-testing", "jmeter-test"], "next_skills": [], "related_skills": ["k6-test"], "scenarios": ["高并发测试", "微服务性能测试"]},
+  "related_terms": ["devops_load_testing"],
+  "tags": ["testing", "Gatling", "Scala", "高性能", "负载测试"],
+  "source": "开发者知识图谱"
+}

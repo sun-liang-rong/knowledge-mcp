@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-context",
+  "term": "Aider Context Management",
+  "translation": "Aider 上下文管理",
+  "layer": "概念层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider 管理聊天上下文和代码库信息的方式，包括文件添加、repo-map 和 token 优化。",
+  "actual_meaning": "上下文管理直接影响 Aider 的代码理解能力。repo-map 自动提供项目结构，/add 命令添加具体文件，两者结合让 AI 理解代码库全貌。",
+  "when_used": "开始新的编辑会话、需要优化上下文质量、或处理大型代码库时。",
+  "example": "```bash\n# 上下文管理命令\n/add main.py          # 添加文件到聊天\n/drop main.py         # 从聊天移除文件\n/ls                   # 列出聊天中的文件\n\n# 使用 repo-map 自动提供上下文\naider --map-refresh auto\n\n# 添加只读文件（提供参考但不修改）\n/read docs/api-spec.md\n\n# 查看当前 token 使用\ntokens\n\n# 清空上下文重新开始\nclear\n```",
+  "best_practices": ["使用 /read 添加参考文件不修改源文件", "定期用 /tokens 检查上下文使用", "大型项目使用 repo-map 而非手动添加所有文件"],
+  "common_mistakes": ["上下文过大导致成本高且质量下降", "不使用 repo-map 导致 AI 缺少项目全局视角"],
+  "error_cases": [{"error": "Context overflow", "solution": "使用 /drop 移除不必要的文件或 /clear 重置"}, {"error": "AI lacks project understanding", "solution": "启用 repo-map 或手动添加关键文件"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-install", "aider-multi-file"], "next_skills": ["aider-repo-map", "aider-architect"], "related_skills": ["aider-repo-map", "aider-tokens"], "scenarios": ["上下文优化", "大型项目", "成本控制"]},
+  "related_terms": ["aider-repo-map", "aider-tokens", "aider-multi-file"],
+  "tags": ["context", "management", "optimization"],
+  "source": "https://aider.chat/docs/usage.html"
+}

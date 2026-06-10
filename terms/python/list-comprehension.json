@@ -1,0 +1,32 @@
+{
+  "id": "python_list_comprehension",
+  "term": "List Comprehension",
+  "translation": "列表推导式",
+  "layer": "术语层",
+  "category": "python",
+  "sub_category": "数据结构",
+  "difficulty": "beginner",
+  "definition": "列表推导式是Python中创建列表的简洁语法，通过一行表达式替代传统的for循环和append操作，使代码更加Pythonic。",
+  "actual_meaning": "列表推导式是Python最具特色的语法之一，在日常开发中无处不在。它比等价的for循环快约10-30%（因为底层用C实现），但更重要的是提升了代码可读性。常用于数据转换、过滤和简单的映射操作。",
+  "when_used": "1. 将一个列表转换为另一个列表（如转换单位、格式化）\n2. 从可迭代对象中筛选满足条件的元素\n3. 扁平化嵌套列表\n4. 创建简单的映射字典（字典推导式）",
+  "example": "```python\n# 基础用法：生成平方数列表\nsquares = [x**2 for x in range(10)]\n# [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\n\n# 带条件过滤：筛选偶数\nevens = [x for x in range(20) if x % 2 == 0]\n# [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]\n\n# 带if-else条件表达式\nlabels = [\"偶数\" if x % 2 == 0 else \"奇数\" for x in range(5)]\n# ['偶数', '奇数', '偶数', '奇数', '偶数']\n\n# 嵌套：扁平化二维列表\nmatrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nflat = [num for row in matrix for num in row]\n# [1, 2, 3, 4, 5, 6, 7, 8, 9]\n\n# 字典推导式\nword_lengths = {word: len(word) for word in [\"hello\", \"world\"]}\n# {'hello': 5, 'world': 5}\n```",
+  "common_misunderstanding": "1. if-else条件表达式和if过滤的位置不同——条件表达式在for前，过滤条件在for后\n2. 过度使用嵌套列表推导式导致可读性极差，应该拆分为普通循环\n3. 混淆列表推导式[]和生成器表达式()，前者立即求值创建列表，后者惰性求值",
+  "error_cases": [
+    {
+      "error": "推导式过长难以阅读和调试",
+      "description": "复杂的列表推导式（多层嵌套、长条件）可读性差，难以调试",
+      "solution": "拆分为普通for循环，或使用map/filter函数组合"
+    },
+    {
+      "error": "变量名冲突",
+      "description": "推导式中的循环变量会泄漏到外部作用域（Python 2），Python 3中不会",
+      "solution": "使用Python 3，或在推导式前注意变量名冲突"
+    }
+  ],
+  "related_terms": ["python_generator_expression", "python_dict_comprehension", "python_set_comprehension"],
+  "tags": ["python", "数据结构", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

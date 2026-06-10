@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-benchmark",
+  "term": "LangGraph Benchmark",
+  "translation": "LangGraph基准测试",
+  "layer": "最佳实践层",
+  "category": "langgraph",
+  "difficulty": "advanced",
+  "definition": "对LangGraph应用进行性能基准测试的方法，包括响应时间、吞吐量、资源使用、准确率等指标的测量和分析。",
+  "实际_meaning": "在实际开发中用于评估Agent的性能表现、对比不同方案的优劣、设定性能基线、监控性能退化。",
+  "实际_meaning": "在实际开发中用于评估Agent的性能表现、对比不同方案的优劣、设定性能基线、监控性能退化。",
+  "when_used": "评估Agent性能、对比不同实现方案、上线前的性能验证、持续性能监控时使用。",
+  "example": "import time\nimport statistics\ndef benchmark_graph(graph, inputs, num_runs=10):\n    times = []\n    for _ in range(num_runs):\n        start = time.time()\n        result = graph.invoke(inputs)\n        times.append(time.time() - start)\n    return {\n        'mean': statistics.mean(times),\n        'median': statistics.median(times),\n        'p95': sorted(times)[int(0.95 * len(times))]\n    }",
+  "best_practices": ["建立性能基线并持续监控", "测量端到端延迟和每步延迟", "使用LangSmith的统计数据进行分析"],
+  "common_mistakes": ["测试数据不代表真实场景", "未考虑LLM API的延迟波动", "未测量准确率只看速度"],
+  "error_cases": [{"error": "基准测试结果波动大", "solution": "增加测试轮次，排除首次冷启动，使用中位数而非平均值"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["langgraph_trace", "langgraph_evaluation"], "next_skills": ["langgraph_optimization", "langgraph_scale"], "related_skills": ["langgraph_evaluation", "langgraph_trace"], "scenarios": ["性能评估", "方案对比", "基线建立"]},
+  "related_terms": ["performance", "latency", "throughput", "LangSmith"],
+  "tags": ["基准测试", "性能", "监控", "优化"],
+  "source": "LangGraph官方文档"
+}

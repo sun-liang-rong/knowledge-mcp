@@ -1,0 +1,19 @@
+{
+  "id": "networking_srtp",
+  "term": "SRTP (Secure Real-time Transport Protocol)",
+  "translation": "安全实时传输协议",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "RTP 协议的安全扩展，为实时音视频传输提供加密和认证",
+  "actual_meaning": "SRTP 对 RTP 媒体流进行 AES 加密和 HMAC 认证，WebRTC 强制使用 SRTP 保护音视频数据",
+  "when_used": "WebRTC 音视频传输中的安全加密",
+  "example": "# WebRTC 自动使用 SRTP\n# DTLS-SRTP 密钥交换\nconst pc = new RTCPeerConnection();\n# SRTP 使用 AES-128-CM 加密\n# 密钥通过 DTLS 握手协商\n# SRTP 包格式: RTP Header + Encrypted Payload + Auth Tag",
+  "best_practices": ["WebRTC 强制使用 SRTP", "使用 DTLS-SRTP 进行密钥交换", "定期轮换 SRTP 密钥"],
+  "common_mistakes": ["尝试禁用 SRTP 导致 WebRTC 连接失败", "不了解 DTLS-SRTP 密钥交换机制", "混淆 SRTP 和 SRTCP"],
+  "error_cases": [{"error": "SRTP 解密失败", "solution": "检查 DTLS 握手是否成功，确认密钥交换正确完成"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["webrtc", "dtls"], "next_skills": [], "related_skills": ["dtls", "webrtc"], "scenarios": ["WebRTC 安全传输", "音视频加密"]},
+  "related_terms": ["webrtc", "dtls", "sdp"],
+  "tags": ["srtp", "security", "encryption", "webrtc"],
+  "source": "RFC 3711"
+}

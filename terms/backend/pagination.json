@@ -1,0 +1,28 @@
+{
+  "id": "backend_pagination",
+  "term": "Pagination",
+  "translation": "分页",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "分页是将大量数据分割为多个小批次返回的技术，常见方式有偏移分页、游标分页和键集分页。",
+  "actual_meaning": "避免一次性返回大量数据导致性能问题和内存溢出，提升API响应速度和用户体验。",
+  "when_used": "列表查询接口、数据导出、管理后台表格展示。",
+  "example": "GET /api/users?page=2&per_page=20\nGET /api/users?cursor=eyJpZCI6MTAwfQ&limit=20",
+  "best_practices": [
+    "大数据集使用游标分页（cursor-based）",
+    "返回总数和分页元信息",
+    "设置每页最大数量限制"
+  ],
+  "common_mistakes": [
+    "偏移分页在深页码时性能极差",
+    "分页参数未做范围校验"
+  ],
+  "error_cases": [
+    {"error": "深页码查询超时", "solution": "改用游标分页或键集分页"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api", "orm"], "next_skills": ["filtering", "sorting"], "related_skills": ["caching", "database-connection"], "scenarios": ["列表API", "数据导出"]},
+  "related_terms": ["filtering", "sorting"],
+  "tags": ["API设计", "分页", "性能优化"],
+  "source": "REST API设计最佳实践"
+}

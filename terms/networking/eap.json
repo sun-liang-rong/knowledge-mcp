@@ -1,0 +1,19 @@
+{
+  "id": "networking_eap",
+  "term": "EAP (Extensible Authentication Protocol)",
+  "translation": "可扩展认证协议",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "支持多种认证方法的通用认证框架",
+  "actual_meaning": "EAP 定义了认证消息的封装格式，支持多种认证方法（EAP-TLS、EAP-PEAP、EAP-TTLS 等），广泛用于 Wi-Fi 和有线网络认证",
+  "when_used": "企业 Wi-Fi 认证（802.1X）、有线网络准入、VPN 认证",
+  "example": "# FreeRADIUS EAP 配置\n# /etc/freeradius/3.0/mods-available/eap\neap {\n  default_eap_type = peap\n  timer {\n    initialize = 3\n    request = 3\n  }\n  peap {\n    default_eap_type = mschapv2\n    copy_request_to_tunnel = yes\n  }\n  tls {\n    certdir = /etc/freeradius/3.0/certs\n    private_key_password = whatever\n    private_key_file = /etc/freeradius/3.0/certs/server.key\n    certificate_file = /etc/freeradius/3.0/certs/server.pem\n  }\n}\n# 802.1X 交换机配置（Cisco）\ndot1x system-auth-control\ninterface GigabitEthernet0/1\n  switchport mode access\n  authentication port-control auto\n  dot1x pae authenticator",
+  "best_practices": ["使用 EAP-TLS 实现证书认证", "部署 RADIUS 服务器集中管理", "配置证书吊销检查"],
+  "common_mistakes": ["证书配置错误导致认证失败", "RADIUS 服务器不可达", "客户端 EAP 类型与服务器不匹配"],
+  "error_cases": [{"error": "802.1X 认证失败", "solution": "检查 RADIUS 服务器日志，确认证书配置和 EAP 类型匹配"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["tls-1-3"], "next_skills": [], "related_skills": ["tls-1-3", "wireguard"], "scenarios": ["企业 Wi-Fi 认证", "网络准入控制"]},
+  "related_terms": ["tls-1-3", "wireguard"],
+  "tags": ["eap", "authentication", "802.1x", "wifi"],
+  "source": "RFC 3748"
+}

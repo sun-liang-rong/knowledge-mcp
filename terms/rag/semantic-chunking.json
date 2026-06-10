@@ -1,0 +1,24 @@
+{
+  "id": "rag_semantic_chunking",
+  "term": "Semantic Chunking",
+  "translation": "语义分块",
+  "layer": "概念层",
+  "category": "rag",
+  "sub_category": "文档处理",
+  "difficulty": "advanced",
+  "definition": "语义分块是根据文本内容的语义相似度来决定分块边界的文档切分方法，它会将语义相近的句子保持在同一个块中，而非简单地按字符数或句子数切分。",
+  "actual_meaning": "传统的固定大小分块可能在句子中间截断，导致语义不完整。语义分块通过计算相邻句子之间的嵌入向量相似度，在语义发生明显转换的地方进行切分，确保每个块在语义上是连贯的。虽然处理速度较慢（需要多次调用嵌入模型），但通常能显著提升检索质量。",
+  "when_used": "1. 文档结构不规则，固定大小分块经常截断完整语义单元\n2. 需要最高质量的检索结果，愿意牺牲处理速度换取精度\n3. 处理长文档（如技术手册、论文）时需要保持段落级别的语义完整性",
+  "example": "```python\nfrom langchain_experimental.text_splitter import SemanticChunker\nfrom langchain_openai import OpenAIEmbeddings\n\nembeddings = OpenAIEmbeddings()\n\n# 基于语义相似度自动分块\nsemantic_splitter = SemanticChunker(\n    embeddings,\n    breakpoint_threshold_type=\"percentile\",\n    breakpoint_threshold_amount=75\n)\n\nchunks = semantic_splitter.split_text(document_text)\n# 相似语义的句子会被保持在同一块中\n```",
+  "common_misunderstanding": "1. 以为语义分块完全不需要设置参数，实际上仍需配置相似度阈值等参数来控制分块粒度\n2. 认为语义分块在所有场景下都优于固定分块，对于格式规范的文档（如FAQ），固定分块可能更合适",
+  "error_cases": [
+    {"error": "分块过大或过小", "description": "阈值设置不当导致生成的块大小极不均匀", "solution": "调整breakpoint_threshold参数，并结合最大最小分块限制"},
+    {"error": "嵌入模型调用成本过高", "description": "对大量文档进行语义分块时产生高额API费用", "solution": "对文档预处理后再分块，或使用本地嵌入模型降低成本"}
+  ],
+  "related_terms": ["text_splitting", "embedding", "parent_document", "chunk_size"],
+  "tags": ["rag", "文档处理", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

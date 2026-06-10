@@ -1,0 +1,20 @@
+{
+  "id": "react_react-suspense-pattern",
+  "term": "Suspense Pattern",
+  "translation": "悬念模式",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "使用React Suspense组件声明式地处理异步加载状态的模式，在子组件加载完成前显示fallback内容。",
+  "实际_meaning": "在实际开发中用于代码分割的加载状态、数据获取的加载态、图片懒加载等场景，提供统一的异步状态处理方案。",
+  "实际_meaning": "在实际开发中用于代码分割的加载状态、数据获取的加载态、图片懒加载等场景，提供统一的异步状态处理方案。",
+  "when_used": "React.lazy懒加载组件、数据获取库（SWR/React Query）的加载态、图片/组件懒加载时使用。",
+  "example": "function ProfilePage() {\n  return (\n    <Suspense fallback={<Skeleton />}>\n      <ProfileHeader />\n      <Suspense fallback={<PostsSkeleton />}>\n        <ProfilePosts />\n      </Suspense>\n    </Suspense>\n  )\n}",
+  "best_practices": ["在路由级别设置Suspense边界", "嵌套Suspense处理不同加载速度的内容", "配合Error Boundary处理加载错误"],
+  "common_mistakes": ["Suspense放在错误的层级导致UI闪烁", "未配合Error Boundary处理reject", "过度使用Suspense导致边界过多"],
+  "error_cases": [{"error": "Suspense一直显示fallback", "solution": "检查子组件是否正确throw了Promise，确保数据获取库支持Suspense"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["react_async", "react_error-boundary"], "next_skills": ["react_concurrent-features", "react_server-components"], "related_skills": ["react_error-boundary-pattern", "react_lazy-pattern"], "scenarios": ["数据加载", "代码分割", "图片懒加载"]},
+  "related_terms": ["React.lazy", "ErrorBoundary", "fallback", "concurrent"],
+  "tags": ["异步", "加载状态", "模式", "Suspense"],
+  "source": "React官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "backend_rest-conditional-request",
+  "term": "Conditional Request",
+  "translation": "条件请求",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "Conditional Request 使用 If-Match、If-None-Match、If-Modified-Since 等条件头部，实现乐观并发控制和缓存验证。",
+  "actual_meaning": "条件请求解决了并发更新冲突和缓存新鲜度问题，是 REST API 的重要最佳实践。",
+  "when_used": "需要实现乐观锁或缓存验证时使用。",
+  "example": "# ETag 和条件更新\nGET /api/users/1\n# 响应\nHTTP/1.1 200 OK\nETag: \"abc123\"\nLast-Modified: Wed, 21 Oct 2024 07:28:00 GMT\n\n# 条件更新（乐观锁）\nPUT /api/users/1\nIf-Match: \"abc123\"\nContent-Type: application/json\n\n# 条件获取（缓存验证）\nGET /api/users/1\nIf-None-Match: \"abc123\"\n# 如果未修改\nHTTP/1.1 304 Not Modified",
+  "best_practices": ["使用 ETag 作为资源版本标识", "PUT/PATCH 时使用 If-Match 防止覆盖", "GET 时使用 If-None-Match 节省带宽", "使用 Last-Modified 作为备选方案"],
+  "common_mistakes": ["ETag 格式不一致（强/弱 ETag 混淆）", "条件请求失败未返回 412 状态码", "未正确处理 304 响应"],
+  "error_cases": [{"error": "412 Precondition Failed", "solution": "重新获取最新 ETag 并重试更新"}, {"error": "428 Precondition Required", "solution": "添加 If-Match 头部到更新请求"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api"], "next_skills": ["rest-range-request"], "related_skills": ["rest-content-negotiation"], "scenarios": ["乐观并发控制", "缓存验证", "数据一致性"]},
+  "related_terms": ["rest-hateoas", "rest-content-negotiation"],
+  "tags": ["rest", "http", "etag", "concurrency"],
+  "source": "RFC 7232 - HTTP/1.1 Conditional Requests"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "backend_api_versioning",
+  "term": "API Versioning",
+  "translation": "API版本管理",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "API版本管理是在不破坏现有客户端的前提下演进API的策略，常见方式包括URL路径版本、请求头版本和查询参数版本。",
+  "actual_meaning": "当API需要进行不兼容变更时，通过版本号让新旧客户端同时正常工作。",
+  "when_used": "API接口发生破坏性变更、需要支持多版本客户端并行。",
+  "example": "GET /api/v1/users\nGET /api/v2/users\nAccept: application/vnd.api.v2+json",
+  "best_practices": [
+    "URL路径版本最直观（/v1/, /v2/）",
+    "旧版本API设定明确的废弃时间表",
+    "新版本只在有破坏性变更时才创建"
+  ],
+  "common_mistakes": [
+    "频繁创建新版本导致维护负担过重",
+    "版本间差异过小造成困惑"
+  ],
+  "error_cases": [
+    {"error": "客户端调用了已废弃的API版本", "solution": "返回410 Gone并在响应头中说明迁移路径"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api"], "next_skills": ["api-gateway", "backward-compatibility"], "related_skills": ["rest-api", "middleware"], "scenarios": ["API演进", "多版本维护"]},
+  "related_terms": ["rest-api", "api-gateway"],
+  "tags": ["API设计", "版本管理", "兼容性"],
+  "source": "REST API设计最佳实践"
+}

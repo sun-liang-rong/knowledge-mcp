@@ -1,0 +1,19 @@
+{
+  "id": "ai_self-supervised-learning",
+  "term": "Self-Supervised Learning",
+  "translation": "自监督学习",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "利用数据本身结构作为监督信号进行预训练的机器学习方法，无需人工标注。",
+  "actual_meaning": "自监督学习通过设计前置任务（pretext task）从无标注数据中学习通用特征表示。NLP中的Masked Language Model（BERT）和图像领域的对比学习（SimCLR、MoCo）都是典型应用。自监督学习已成为大模型预训练的标准范式，极大降低了对标注数据的依赖。",
+  "when_used": "1. 预训练大语言模型\n2. 学习通用视觉特征\n3. 标注数据稀缺的场景\n4. 利用大量无标注数据\n5. 跨模态特征对齐",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport torchvision.transforms as T\n\n# SimCLR对比学习框架\nclass SimCLR(nn.Module):\n    def __init__(self, backbone, projection_dim=128):\n        super().__init__()\n        self.backbone = backbone\n        feature_dim = backbone.fc.in_features\n        backbone.fc = nn.Identity()\n        \n        # 投影头\n        self.projector = nn.Sequential(\n            nn.Linear(feature_dim, feature_dim),\n            nn.ReLU(),\n            nn.Linear(feature_dim, projection_dim)\n        )\n    \n    def forward(self, x1, x2):\n        # x1, x2是同一图像的两个不同增强视图\n        h1 = self.backbone(x1)\n        h2 = self.backbone(x2)\n        z1 = self.projector(h1)\n        z2 = self.projector(h2)\n        return z1, z2\n\ndef nt_xent_loss(z1, z2, temperature=0.5):\n    \"\"\"NT-Xent对比损失\"\"\"\n    batch_size = z1.shape[0]\n    z = torch.cat([z1, z2], dim=0)\n    z = nn.functional.normalize(z, dim=1)\n    \n    # 计算相似度矩阵\n    sim = torch.mm(z, z.t()) / temperature\n    \n    # 构造正样本对的掩码\n    mask = torch.zeros_like(sim, dtype=torch.bool)\n    for i in range(batch_size):\n        mask[i, i + batch_size] = True\n        mask[i + batch_size, i] = True\n    \n    # 计算损失\n    exp_sim = torch.exp(sim)\n    log_prob = sim - torch.log(exp_sim.sum(dim=1, keepdim=True) - torch.diag(exp_sim))\n    loss = -log_prob[mask].mean()\n    return loss\n\n# BERT中的自监督：Masked Language Model\n# 随机遮盖15%的token，让模型预测被遮盖的内容\n# [MASK] token -> 预测原始token\n```",
+  "best_practices": ["设计有效的前置任务和数据增强策略", "使用大批量训练提升对比学习效果", "预训练后在下游任务上微调", "结合多种自监督信号提升表示质量"],
+  "common_mistakes": ["前置任务过于简单无法学到有用特征", "数据增强策略不当导致正样本对太相似或太不同", "预训练与下游任务差距大导致迁移效果差", "忽略负样本采样策略对性能的影响"],
+  "error_cases": [{"error": "表示坍塌", "solution": "使用负样本对比、停止梯度或动量编码器"}, {"error": "预训练不收敛", "solution": "调整学习率、温度参数和批量大小"}, {"error": "下游任务表现差", "solution": "微调时解冻更多层或使用更好的线性探测策略"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["深度学习", "对比学习", "transformer"], "next_skills": ["foundation-models", "multimodal-learning"], "related_skills": ["contrastive-learning", "bert", "transfer-learning"], "scenarios": ["模型预训练", "特征提取", "少样本学习"]},
+  "related_terms": ["contrastive-learning", "bert", "simclr", "moco", "transfer-learning"],
+  "tags": ["AI", "自监督", "预训练", "对比学习"],
+  "source": "SimCLR(Chen et al. 2020), BERT(Devlin et al. 2019)"
+}

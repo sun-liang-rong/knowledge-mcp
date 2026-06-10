@@ -1,0 +1,24 @@
+{
+  "id": "ts_satisfies",
+  "term": "Satisfies",
+  "translation": "满足操作符",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "TypeScript",
+  "difficulty": "advanced",
+  "definition": "satisfies 是 TypeScript 4.9 引入的操作符，用于验证表达式是否匹配某个类型，同时保留表达式的具体推断类型，不会像类型断言那样丢失类型信息。",
+  "actual_meaning": "satisfies 解决了类型断言的一个关键痛点：既要验证值符合某个类型约束，又要保留值的精确类型。与 as 不同，satisfies 不会拓宽类型，编译器仍会推断出最具体的类型。典型场景包括：定义配置对象时既要确保符合接口，又要保留字面量类型以获得精确的类型检查和自动补全。",
+  "when_used": "1. 定义配置对象时既校验类型又保留字面量类型\n2. 配合 as const 使用，保留精确类型的同时校验约束\n3. 构建路由映射、颜色映射等需要精确类型的对象\n4. 替代部分场景下的类型断言，提供更安全的类型检查",
+  "example": "```typescript\ntype Colors = 'red' | 'green' | 'blue';\ntype RGB = Record<Colors, [number, number, number]>;\n\n// 使用 satisfies 保留具体类型\nconst palette = {\n  red: [255, 0, 0],\n  green: '#00ff00', // 错误！不满足 RGB 类型\n  blue: [0, 0, 255]\n} satisfies RGB;\n\n// palette.red 的类型是 [number, number, number] 而非 RGB 的宽泛类型\n// 仍然可以调用元组方法\npalette.red.map(n => n * 2);\n\n// 对比：使用 as 会丢失精确类型\nconst palette2 = {\n  red: [255, 0, 0],\n  green: [0, 255, 0],\n  blue: [0, 0, 255]\n} as RGB;\n// palette2.red 的类型是 [number, number, number]，丢失了具体信息\n```",
+  "common_misunderstanding": "1. 以为 satisfies 和 as 是等价的——satisfies 保留精确类型，as 会拓宽类型\n2. 以为 satisfies 会在运行时生效——它只在编译时进行类型校验\n3. 以为 satisfies 可以替代类型标注——satisfies 是校验而非标注，不改变变量的类型声明",
+  "error_cases": [
+    {"error": "Type 'X' does not satisfy the expected type 'Y'", "description": "表达式不满足指定的类型约束", "solution": "检查值是否符合类型要求，修正不匹配的属性或值"},
+    {"error": "Object literal may only specify known properties", "description": "satisfies 仍然会检查多余属性", "solution": "移除类型中不存在的属性，或扩展类型定义"}
+  ],
+  "related_terms": ["as-const", "type-assertion", "type-inference", "utility-types"],
+  "tags": ["typescript", "类型系统", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

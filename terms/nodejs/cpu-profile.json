@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_cpu_profile",
+  "term": "CPU Profile",
+  "translation": "CPU 性能分析",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "advanced",
+  "definition": "记录 Node.js 进程在一段时间内所有函数调用的 CPU 时间消耗，用于定位性能瓶颈和优化热点代码。",
+  "actual_meaning": "CPU Profile 记录函数调用栈和每个函数的执行时间。生成方式：1) --prof 标志生成 V8 日志；2) Chrome DevTools 的 Profiler 面板；3) v8.cpuProfiler API（Node.js 19+）。分析工具包括 Chrome DevTools、speedscope、0x 火焰图。",
+  "when_used": "1. 定位 CPU 密集型函数\n2. 分析请求处理耗时\n3. 优化计算密集逻辑\n4. 生成火焰图分析调用栈",
+  "example": "```javascript\n// 方式 1：命令行 --prof\n// node --prof app.js\n// node --prof-process isolate-*.log > processed.txt\n\n// 方式 2：Chrome DevTools\n// node --inspect app.js\n// 打开 chrome://inspect -> Profiler -> Start -> Stop\n\n// 方式 3：使用 0x 生成火焰图\n// npx 0x app.js\n// 打开生成的 flamegraph.html\n\n// 方式 4：代码控制 Profiling\nconst { Session } = require('inspector');\nconst session = new Session();\nsession.connect();\n\nfunction startProfiling() {\n  session.post('Profiler.enable', () => {\n    session.post('Profiler.start');\n  });\n}\n\nfunction stopProfiling(callback) {\n  session.post('Profiler.stop', (err, { profile }) => {\n    require('fs').writeFileSync(\n      'cpuprofile.json',\n      JSON.stringify(profile)\n    );\n    callback();\n  });\n}\n\n// 使用 clinic.js（推荐）\n// npx clinic doctor -- node app.js\n// npx clinic flame -- node app.js\n// npx clinic bubbleprof -- node app.js\n```",
+  "best_practices": ["使用 0x 或 clinic.js 生成直观的火焰图", "生产环境使用 Node.js 19+ 的 CpuProfiler API", "分析时关注 Self Time 最大的函数", "多次采样确认热点的一致性"],
+  "common_mistakes": ["Profiling 期间负载不代表真实场景", "--prof 生成的日志需要专用工具解析", "混淆 Wall Time 和 CPU Time", "在开发环境分析但生产环境瓶颈不同"],
+  "error_cases": [{"error": "请求处理延迟高", "solution": "生成 CPU Profile 分析耗时函数，使用 clinic flame 定位热点"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["process-cpu-usage"], "next_skills": [], "related_skills": ["heap-snapshot", "inspector-protocol", "perf-hooks"], "scenarios": ["性能优化", "瓶颈定位", "火焰图分析"]},
+  "related_terms": ["heap-snapshot", "inspector-protocol", "perf-hooks"],
+  "tags": ["nodejs", "性能", "CPU", "分析"],
+  "source": "开发者知识图谱"
+}

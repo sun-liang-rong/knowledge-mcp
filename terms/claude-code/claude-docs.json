@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-docs",
+  "term": "Claude Code Documentation",
+  "translation": "Claude 代码文档生成",
+  "layer": "最佳实践层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "使用 Claude Code 自动生成和维护代码文档，包括 JSDoc、API 文档和 README。",
+  "actual_meaning": "Claude 可以阅读代码后生成准确的文档注释、API 说明文档和项目 README，大幅减少文档编写的工作量。",
+  "when_used": "需要为代码添加注释、生成 API 文档、编写项目 README 或更新过时文档时。",
+  "example": "```bash\n# 生成函数文档\nclaude \"为 src/utils/ 下所有函数添加 JSDoc 注释\"\n\n# 生成 API 文档\nclaude \"读取所有 Controller 文件，生成 REST API 文档\"\n\n# 生成 README\nclaude \"分析项目结构并生成 README.md，包括安装、使用和贡献指南\"\n```",
+  "best_practices": ["让 Claude 在代码变更后同步更新文档", "要求文档包含类型信息和示例", "使用标准化的文档格式"],
+  "common_mistakes": ["文档描述与实际代码行为不一致", "生成过于冗长的文档", "不维护文档的时效性"],
+  "error_cases": [{"error": "Generated docs are inaccurate", "solution": "让 Claude 同时阅读代码和测试来理解真实行为"}, {"error": "Docs missing important parameters", "solution": "要求 Claude 包含所有参数、返回值和异常说明"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["claude-cli"], "next_skills": ["claude-code-review", "claude-test-strategy"], "related_skills": ["custom-commands"], "scenarios": ["API 文档", "代码注释", "README 编写"]},
+  "related_terms": ["custom-commands", "project-context"],
+  "tags": ["documentation", "jsdoc", "readme"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/overview"
+}

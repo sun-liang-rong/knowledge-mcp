@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-playbook",
+  "term": "Aider Playbook",
+  "translation": "Aider操作手册",
+  "layer": "最佳实践层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider的预定义操作流程集合，将常见的开发任务（如添加API、重构、测试）封装为可复用的步骤模板。",
+  "actual_meaning": "Playbook是Aider的高级用法，将复杂任务分解为标准化的步骤。每个Playbook定义了文件添加顺序、修改策略、验证步骤等。适合团队共享最佳实践。",
+  "when_used": "1. 标准化开发流程\n2. 团队协作规范\n3. 复杂任务的模板化\n4. 新成员培训\n5. 质量保证流程",
+  "example": "```yaml\n# playbook.yml 示例\nplaybooks:\n  add-api:\n    description: \"添加新的API端点\"\n    steps:\n      - add: \"src/routes/\"\n      - add: \"src/models/\"\n      - add: \"src/schemas/\"\n      - prompt: \"在routes中添加新的CRUD端点\"\n      - add: \"tests/\"\n      - prompt: \"为新端点编写测试\"\n      - test: \"pytest tests/\"\n\n  refactor:\n    description: \"重构代码\"\n    steps:\n      - add: \"src/target.py\"\n      - ask: \"分析当前代码结构\"\n      - prompt: \"重构代码提高可读性\"\n      - lint: \"ruff check .\"\n      - test: \"pytest\"\n\n  fix-bug:\n    description: \"修复Bug\"\n    steps:\n      - add: \"src/related_files.py\"\n      - add: \"tests/test_bug.py\"\n      - prompt: \"修复测试中描述的bug\"\n      - test: \"pytest tests/test_bug.py\"\n```\n\n```bash\n# 使用Playbook\naider --playbook add-api\n\n# 或在会话中\n/playbook add-api\n\n# 自定义Playbook\naider --playbook-file ./my-playbooks.yml\n```",
+  "best_practices": ["为常见任务创建Playbook", "在团队中共享Playbook", "定期更新Playbook"],
+  "common_mistakes": ["Playbook过于僵化", "不根据项目调整", "不维护更新"],
+  "error_cases": [{"error": "Playbook not found", "solution": "检查playbook文件路径"}, {"error": "Steps fail", "solution": "调整playbook步骤或手动执行"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-code-mode"], "next_skills": [], "related_skills": ["aider-config-file"], "scenarios": ["团队协作", "流程标准化"]},
+  "related_terms": ["aider-config-file", "aider-code-mode"],
+  "tags": ["aider", "playbook", "workflow", "template"],
+  "source": "Aider文档 Playbooks"
+}

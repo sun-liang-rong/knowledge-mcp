@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_worker",
+  "term": "Agent Worker",
+  "translation": "智能体工作节点",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "多Agent系统中专注于执行特定类型任务的Agent，接受Supervisor的委派，完成具体的子任务后返回结果。Worker通常具有特定领域的工具和专业知识。",
+  "actual_meaning": "Worker Agent是多Agent系统中的\"执行者\"：接收Supervisor分配的具体任务，利用自身工具集完成任务，返回结构化结果。例如编码Worker只负责写代码，搜索Worker只负责信息检索。",
+  "when_used": "多Agent系统中需要专业化的执行单元、任务可以按领域拆分并行处理、需要不同工具集的任务。",
+  "example": "class CoderWorker:\n    def __init__(self):\n        self.tools = [write_file, read_file, run_code, search_docs]\n        self.system_prompt = '你是一个专业的程序员，专注于编写高质量代码。'\n    \n    def execute(self, task, context):\n        messages = [\n            SystemMessage(content=self.system_prompt),\n            HumanMessage(content=f'任务：{task}\\\n上下文：{context}')\n        ]\n        # 使用工具完成任务\n        result = self.agent.invoke(messages)\n        return {\n            'status': 'completed',\n            'output': result.content,\n            'artifacts': self.get_created_files()\n        }",
+  "best_practices": ["Worker的职责边界要清晰，避免能力重叠", "Worker返回结构化结果便于Supervisor处理", "Worker应有独立的错误处理能力"],
+  "common_mistakes": ["Worker职责不单一导致能力分散", "Worker返回结果格式不统一", "Worker缺乏错误处理导致异常传播"],
+  "error_cases": [{"error": "Worker执行失败但未返回有意义的错误信息", "solution": "Worker应捕获异常并返回结构化的错误报告，包含错误类型和建议的恢复方案"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["tool-use-agent", "agent-delegation"], "next_skills": ["agent-supervisor", "multi-agent-graph"], "related_skills": ["agent-state", "agent-context"], "scenarios": ["专业化执行单元", "并行任务处理", "模块化Agent系统"]},
+  "related_terms": ["agent-supervisor", "agent-delegation", "tool-use-agent"],
+  "tags": ["agent", "worker", "multi-agent", "execution"],
+  "source": "Multi-Agent Worker Pattern"
+}

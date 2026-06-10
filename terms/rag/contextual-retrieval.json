@@ -1,0 +1,19 @@
+{
+  "id": "rag_contextual_retrieval",
+  "term": "Contextual Retrieval",
+  "translation": "上下文检索",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "在检索过程中考虑查询上下文和文档上下文，提供比纯语义匹配更准确的检索结果",
+  "actual_meaning": "在实际开发中，为每个chunk添加上下文信息（如所属文档摘要、章节标题），在检索时利用这些上下文提高匹配准确性",
+  "when_used": "当文档片段独立检索时缺乏足够语义信息，需要上下文辅助理解时",
+  "example": "```python\ndef contextual_retrieval(query, chunks):\n    # 为每个chunk添加上下文前缀\n    enriched_chunks = []\n    for chunk in chunks:\n        context_prefix = f\"Document: {chunk.doc_title}. Section: {chunk.section}. \"\n        enriched_text = context_prefix + chunk.text\n        enriched_chunks.append(enriched_text)\n    \n    # 使用带上下文的文本进行检索\n    embeddings = batch_encode(enriched_chunks)\n    query_embedding = encode(query)\n    results = cosine_search(query_embedding, embeddings)\n    return results\n```",
+  "best_practices": ["添加文档级别的上下文信息", "使用LLM生成chunk上下文摘要", "平衡上下文长度和信息密度", "索引时预计算上下文"],
+  "common_mistakes": ["上下文信息过于冗长稀释核心内容", "上下文生成质量不稳定", "未在索引时预计算导致检索延迟"],
+  "error_cases": [{"error": "上下文信息与chunk内容不匹配", "solution": "验证上下文生成的准确性，使用模板化方法确保一致性"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["multi-index-retrieval"], "next_skills": [], "related_skills": ["sentence-window", "metadata-enrichment"], "scenarios": ["长文档检索", "多主题文档", "精确问答"]},
+  "related_terms": ["sentence-window", "metadata-enrichment", "chunk-metadata"],
+  "tags": ["retrieval", "contextual", "enrichment", "precision"],
+  "source": "Anthropic Contextual Retrieval"
+}

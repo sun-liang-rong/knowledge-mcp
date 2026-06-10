@@ -1,0 +1,19 @@
+{
+  "id": "typescript_declaration-merging",
+  "term": "Declaration Merging",
+  "translation": "声明合并",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "TypeScript 编译器自动合并同名声明的过程，包括接口合并、命名空间合并等。",
+  "actual_meaning": "同名的 interface 声明会自动合并其成员，命名空间与类/函数/枚举可以合并形成更复杂的类型。",
+  "when_used": "扩展第三方库类型定义、设计可扩展的 API 类型、实现混入模式。",
+  "example": "interface Box {\n  height: number;\n}\ninterface Box {\n  width: number;\n}\n// Box 现在包含 height 和 width\nconst box: Box = { height: 5, width: 10 };\n\nnamespace Logger {\n  export const log = console.log;\n}\nclass Logger {\n  constructor(public name: string) {}\n}",
+  "best_practices": ["利用声明合并扩展接口而非修改源码", "了解 interface 可合并但 type 不可合并的差异", "在库开发中利用声明合并设计可扩展类型"],
+  "common_mistakes": ["以为 type 也支持声明合并（不支持）", "合并时成员类型冲突导致错误", "不理解命名空间合并的规则"],
+  "error_cases": [{"error": "TS2300: Duplicate identifier", "solution": "interface 可以合并但 type 不行，改用 interface 或使用交叉类型"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["interface", "namespace", "module-augmentation"], "next_skills": ["global-types", "ambient-declarations"], "related_skills": ["module-augmentation", "interface", "namespace"], "scenarios": ["库类型扩展", "混入模式设计", "全局类型扩展"]},
+  "related_terms": ["interface", "namespace", "module-augmentation", "mixin"],
+  "tags": ["type-system", "declaration", "merging"],
+  "source": "TypeScript Handbook"
+}

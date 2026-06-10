@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_graphql-nestjs",
+  "term": "NestJS GraphQL",
+  "translation": "NestJS GraphQL",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "NestJS 的 GraphQL 集成，支持代码优先和 schema 优先两种方式构建 GraphQL API。",
+  "actual_meaning": "NestJS 通过 @nestjs/graphql 模块提供完整的 GraphQL 支持，包括查询、变更、订阅、守卫、拦截器等功能。",
+  "when_used": "需要构建 GraphQL API、实现灵活的数据查询、或替代 REST API 时。",
+  "example": "```typescript\nimport { ObjectType, Field, ID, Resolver, Query, Args } from '@nestjs/graphql';\nimport { GraphQLModule } from '@nestjs/graphql';\n\n// 代码优先：对象类型\n@ObjectType()\nexport class User {\n  @Field(() => ID)\n  id: string;\n\n  @Field()\n  name: string;\n\n  @Field()\n  email: string;\n}\n\n// Resolver\n@Resolver(() => User)\nexport class UsersResolver {\n  constructor(private usersService: UsersService) {}\n\n  @Query(() => [User], { name: 'users' })\n  async findAll() {\n    return this.usersService.findAll();\n  }\n\n  @Query(() => User, { name: 'user' })\n  async findOne(@Args('id') id: string) {\n    return this.usersService.findById(id);\n  }\n}\n\n// 模块配置\n@Module({\n  imports: [\n    GraphQLModule.forRoot({\n      autoSchemaFile: 'schema.gql',\n      playground: true,\n    }),\n  ],\n})\nexport class AppModule {}\n```",
+  "best_practices": ["使用代码优先减少重复定义", "使用 DataLoader 解决 N+1 问题", "配置适当的缓存策略"],
+  "common_mistakes": ["N+1 查询问题", "不配置查询复杂度限制"],
+  "error_cases": [{"error": "Schema generation failed", "solution": "检查类型定义是否正确"}, {"error": "Query too complex", "solution": "配置查询深度和复杂度限制"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["module", "dependency-injection"], "next_skills": [], "related_skills": ["swagger-nestjs"], "scenarios": ["GraphQL API", "灵活查询", "实时订阅"]},
+  "related_terms": ["swagger-nestjs"],
+  "tags": ["graphql", "api", "query-language"],
+  "source": "https://docs.nestjs.com/graphql/quick-start"
+}

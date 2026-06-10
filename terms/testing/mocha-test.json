@@ -1,0 +1,19 @@
+{
+  "id": "testing_mocha_test",
+  "term": "Mocha",
+  "translation": "Mocha测试框架",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "灵活的JavaScript测试框架，提供测试结构（describe/it/before/after），需配合断言库（如Chai）和Mock库（如Sinon）使用。",
+  "actual_meaning": "Mocha是Node.js生态中最早流行的测试框架之一。只提供测试运行器和结构，断言和Mock需要第三方库。支持异步测试（Promise、async/await、回调）。报告器可插拔（spec、dot、nyan等）。适合需要高度定制化的测试场景。",
+  "when_used": "1. Node.js后端测试\n2. 需要高度定制化的测试\n3. API测试\n4. 与Chai和Sinon配合使用",
+  "example": "```javascript\nconst { expect } = require('chai');\nconst sinon = require('sinon');\nconst { fetchData } = require('./api');\n\ndescribe('API', function() {\n  this.timeout(5000);\n\n  beforeEach(function() {\n    // Setup\n  });\n\n  afterEach(function() {\n    sinon.restore();\n  });\n\n  describe('fetchData', function() {\n    it('should return data on success', async function() {\n      const stub = sinon.stub(global, 'fetch').resolves({\n        json: () => Promise.resolve({ data: 'test' })\n      });\n\n      const result = await fetchData('/api/data');\n      expect(result).to.deep.equal({ data: 'test' });\n      expect(stub.calledOnce).to.be.true;\n    });\n\n    it('should handle errors', async function() {\n      sinon.stub(global, 'fetch').rejects(new Error('Network error'));\n\n      try {\n        await fetchData('/api/data');\n        expect.fail('Should have thrown');\n      } catch (error) {\n        expect(error.message).to.equal('Network error');\n      }\n    });\n  });\n});\n```",
+  "best_practices": ["使用describe组织测试结构", "在afterEach中清理Mock", "配置合理的超时时间"],
+  "common_mistakes": ["未清理Mock导致测试间污染", "异步测试未正确处理导致假通过", "未配置超时导致长时间挂起"],
+  "error_cases": [{"error": "Timeout of 2000ms exceeded", "solution": "增加超时配置或优化异步逻辑"}, {"error": "AssertionError", "solution": "检查断言库配置和断言语法"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["chai-test", "sinon-test"], "related_skills": ["jest-test"], "scenarios": ["Node.js后端测试", "API测试"]},
+  "related_terms": ["testing_chai_test", "testing_sinon_test"],
+  "tags": ["testing", "Mocha", "Node.js", "单元测试", "灵活"],
+  "source": "开发者知识图谱"
+}

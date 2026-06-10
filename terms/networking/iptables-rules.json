@@ -1,0 +1,19 @@
+{
+  "id": "networking_iptables-rules",
+  "term": "iptables",
+  "translation": "iptables 防火墙工具",
+  "layer": "术语层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "Linux 内核的包过滤防火墙工具，基于 netfilter 框架实现",
+  "actual_meaning": "iptables 是 Linux 系统中最常用的防火墙工具，通过规则链（INPUT、OUTPUT、FORWARD）控制网络流量",
+  "when_used": "Linux 服务器防火墙配置、NAT 配置、流量整形",
+  "example": "# 查看规则\niptables -L -n -v\n# 允许 SSH\niptables -A INPUT -p tcp --dport 22 -j ACCEPT\n# 允许 HTTP/HTTPS\niptables -A INPUT -p tcp --dport 80 -j ACCEPT\niptables -A INPUT -p tcp --dport 443 -j ACCEPT\n# 拒绝其他入站\niptables -A INPUT -j DROP\n# NAT 转发\niptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE\n# 保存规则\niptables-save > /etc/iptables/rules.v4",
+  "best_practices": ["先允许再拒绝", "使用 -I 插入规则到链首", "保存规则防止重启丢失"],
+  "common_mistakes": ["规则顺序错误", "忘记保存规则", "锁死自己（拒绝 SSH）"],
+  "error_cases": [{"error": "iptables 规则重启后丢失", "solution": "使用 iptables-save 保存规则，或安装 iptables-persistent 持久化"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["firewall-rules"], "next_skills": ["nftables"], "related_skills": ["nftables", "firewall-rules"], "scenarios": ["Linux 防火墙", "NAT 配置"]},
+  "related_terms": ["nftables", "firewall-rules"],
+  "tags": ["iptables", "firewall", "linux", "netfilter"],
+  "source": "Linux 内核文档"
+}

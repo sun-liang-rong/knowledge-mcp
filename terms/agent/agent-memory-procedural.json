@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-memory-procedural",
+  "term": "Agent Procedural Memory",
+  "translation": "Agent程序性记忆",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "Agent存储的关于如何执行特定任务的操作流程和技能知识，类似人类的肌肉记忆",
+  "actual_meaning": "存储经过验证的工具调用序列、操作模板和执行策略。当遇到类似任务时，Agent可以直接复用这些程序性知识而不需要重新规划。是Agent效率提升的关键",
+  "when_used": "重复性任务的快速执行、工具调用链优化、操作模板复用",
+  "example": "procedures = {\n  'code_review': [\n    { step: 1, action: 'read_file', params: { path: 'target' } },\n    { step: 2, action: 'analyze_patterns', params: { type: 'security' } },\n    { step: 3, action: 'generate_report', params: { format: 'markdown' } }\n  ]\n};",
+  "best_practices": ["将验证过的操作流程固化为程序", "为程序添加适用条件和前提", "定期优化和精简程序库"],
+  "common_mistakes": ["程序过于僵化不适应新场景", "未标注程序的适用条件", "程序库膨胀导致选择困难"],
+  "error_cases": [{"error": "复用的程序不适用于当前场景", "solution": "为程序添加前置条件检查，不匹配时回退到重新规划"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["agent-memory-episodic", "agent-planning-hierarchical"], "next_skills": [], "related_skills": ["agent-tool-composition-adv"], "scenarios": ["任务自动化", "操作优化"]},
+  "related_terms": ["agent-memory-episodic", "agent-planning-hierarchical"],
+  "tags": ["memory", "procedural", "skill", "automation"],
+  "source": "Agent架构设计"
+}

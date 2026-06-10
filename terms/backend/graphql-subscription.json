@@ -1,0 +1,19 @@
+{
+  "id": "backend_graphql-subscription",
+  "term": "GraphQL Subscription",
+  "translation": "GraphQL 订阅",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "GraphQL Subscription 是 GraphQL 的实时数据推送机制，基于 WebSocket 协议，客户端订阅特定事件后持续接收数据更新。",
+  "actual_meaning": "Subscription 是 GraphQL 实现服务器推送的方式，底层通常使用 WebSocket 传输，适合实时数据场景。",
+  "when_used": "需要在数据变更时实时通知客户端时使用。",
+  "example": "# Schema 定义\ntype Subscription {\n  messageAdded(channelId: ID!): Message!\n  orderStatusChanged(orderId: ID!): Order!\n}\n\n# Resolver\nconst resolvers = {\n  Subscription: {\n    messageAdded: {\n      subscribe: withFilter(\n        () => pubsub.asyncIterator('MESSAGE_ADDED'),\n        (payload, variables) => payload.channelId === variables.channelId\n      )\n    }\n  }\n};\n\n# 客户端\nconst { data } = useSubscription(MESSAGE_ADDED, { variables: { channelId: '1' } });",
+  "best_practices": ["使用 withFilter 过滤不需要的事件", "设置超时自动断开长时间无活动的订阅", "使用 Redis Pub/Sub 支持水平扩展", "限制单客户端订阅数防止滥用"],
+  "common_mistakes": ["未使用过滤器导致客户端收到不相关事件", "订阅 resolver 中执行数据库查询影响性能", "水平扩展时未使用外部 Pub/Sub 导致消息丢失"],
+  "error_cases": [{"error": "WebSocket connection closed", "solution": "实现客户端自动重连逻辑"}, {"error": "Subscription limit exceeded", "solution": "限制单客户端最大订阅数"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["graphql", "websocket"], "next_skills": ["graphql-fragments"], "related_skills": ["websocket", "server-sent-events"], "scenarios": ["实时聊天", "实时数据看板", "订单状态更新"]},
+  "related_terms": ["graphql-fragments", "graphql-directive"],
+  "tags": ["graphql", "subscription", "realtime", "websocket"],
+  "source": "GraphQL Specification"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_kustomize-base",
+  "term": "Kustomize Base",
+  "translation": "Kustomize 基础层",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Kustomize 中包含原始 Kubernetes 资源清单的基础目录",
+  "actual_meaning": "Base 是 Kustomize 的基础层，包含未经修改的 K8s 资源定义，Overlay 层在此基础上进行定制化修改",
+  "when_used": "使用 Kustomize 管理多环境部署，定义可复用的基础资源时",
+  "example": "# base/kustomization.yaml\napiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\nresources:\n  - deployment.yaml\n  - service.yaml\n  - configmap.yaml\ncommonLabels:\n  app: myapp\n# 目录结构\nbase/\n  kustomization.yaml\n  deployment.yaml\n  service.yaml\noverlay/\n  production/\n    kustomization.yaml\n  staging/\n    kustomization.yaml",
+  "best_practices": ["Base 中保持通用配置", "使用 commonLabels 统一标签", "将环境特定配置放在 Overlay 中"],
+  "common_mistakes": ["Base 中包含环境特定配置", "resources 路径错误", "未使用 kustomization.yaml 声明资源"],
+  "error_cases": [{"error": "kustomize build 失败: resource not found", "solution": "检查 resources 列表中的文件路径是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["kubernetes_kustomize"], "next_skills": ["kubernetes_kustomize-overlay"], "related_skills": ["kubernetes_kustomize-overlay", "kubernetes_kustomize-patch"], "scenarios": ["多环境部署管理", "资源配置复用"]},
+  "related_terms": ["kustomize", "kustomize-overlay", "kustomize-patch"],
+  "tags": ["kustomize", "base", "configuration-management"],
+  "source": "Kustomize 官方文档"
+}

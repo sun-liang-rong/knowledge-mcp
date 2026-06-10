@@ -1,0 +1,24 @@
+{
+  "id": "nodejs_trpc",
+  "term": "tRPC",
+  "translation": "tRPC远程调用",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Node.js",
+  "difficulty": "advanced",
+  "definition": "一个端到端类型安全的TypeScript RPC框架，无需代码生成或Schema定义，客户端直接导入服务端类型实现完全类型安全的API调用。",
+  "actual_meaning": "tRPC通过TypeScript的类型推导实现了从服务端到客户端的完整类型安全，消除了REST/GraphQL中的类型断层。它不需要生成代码，服务端定义的过程(Procedure)类型自动传导到客户端。特别适合全栈TypeScript项目，与Next.js集成紧密。",
+  "when_used": "1. 全栈TypeScript项目（如Next.js全栈应用）\n2. 追求端到端类型安全的API开发\n3. 前后端同仓库的Monorepo项目\n4. 不想维护API文档和类型定义的团队",
+  "example": "```typescript\n// 服务端 - server/router.ts\nimport { initTRPC } from '@trpc/server';\nimport { z } from 'zod';\n\nconst t = initTRPC.create();\nconst appRouter = t.router({\n  getUser: t.procedure\n    .input(z.object({ id: z.string() }))\n    .query(({ input }) => {\n      return { id: input.id, name: 'Alice' };\n    }),\n  createUser: t.procedure\n    .input(z.object({ name: z.string(), email: z.string().email() }))\n    .mutation(({ input }) => {\n      return { id: '1', ...input };\n    }),\n});\n\nexport type AppRouter = typeof appRouter;\n\n// 客户端 - 直接使用类型\nimport type { AppRouter } from './server/router';\nimport { createTRPCClient } from '@trpc/client';\n\nconst client = createTRPCClient<AppRouter>(/* config */);\nconst user = await client.getUser.query({ id: '1' });\n// user自动推断为 { id: string, name: string }\n```",
+  "common_misunderstanding": "1. 误以为tRPC是REST或GraphQL的替代品，实际上它是RPC风格，更适合同仓库全栈项目\n2. 误以为tRPC只能用于Next.js，实际上它支持任何HTTP框架和客户端环境",
+  "error_cases": [
+    {"error": "Type 'AppRouter' is not exported", "description": "客户端无法访问服务端Router类型", "solution": "确保从服务端正确导出AppRouter类型，Monorepo中使用正确的引用路径"},
+    {"error": "No query procedure found", "description": "客户端调用了不存在的procedure", "solution": "检查Router定义中的procedure名称是否与客户端调用一致"}
+  ],
+  "related_terms": ["zod", "nextjs", "graphql", "grpc"],
+  "tags": ["nodejs", "Node.js", "rpc", "typescript", "fullstack", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

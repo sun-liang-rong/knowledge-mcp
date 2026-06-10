@@ -1,0 +1,19 @@
+{
+  "id": "system-design_write-behind",
+  "term": "Write-Behind (Write-Back) Pattern",
+  "translation": "写回模式",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "写操作先更新缓存，然后异步批量写入数据库的模式，提供最低的写入延迟但存在数据丢失风险。",
+  "actual_meaning": "Write-Behind在实际开发中用于高写入吞吐量场景，通过异步批量写入数据库降低数据库压力，但需要处理数据持久性问题。",
+  "when_used": "当写入吞吐量极高、可以接受短暂的数据不一致和少量数据丢失风险时使用Write-Behind。",
+  "example": "// Write-Behind实现\npublic class WriteBehindCache {\n  private Cache<String, Object> cache;\n  private BlockingQueue<WriteOp> writeQueue;\n  private DataSource dataSource;\n  \n  // 写入只更新缓存和队列\n  public void put(String key, Object value) {\n    cache.put(key, value);\n    writeQueue.offer(new WriteOp(key, value));\n  }\n  \n  // 后台线程批量写入数据库\n  @Scheduled(fixedDelay = 1000)\n  public void flushToDatabase() {\n    List<WriteOp> batch = new ArrayList<>();\n    writeQueue.drainTo(batch, 1000);\n    \n    if (!batch.isEmpty()) {\n      // 按key去重，只保留最新值\n      Map<String, Object> deduped = deduplicate(batch);\n      dataSource.batchUpsert(deduped);\n    }\n  }\n}\n\n// Hazelcast Write-Behind配置\nMapConfig mapConfig = new MapConfig(\"orders\");\nMapStoreConfig storeConfig = new MapStoreConfig();\nstoreConfig.setEnabled(true);\nstoreConfig.setWriteDelaySeconds(5);  // 5秒延迟写入\nstoreConfig.setWriteBatchSize(1000);  // 批量1000条\nmapConfig.setMapStoreConfig(storeConfig);",
+  "best_practices": ["实现WAL保证数据持久性", "设置合理的批量大小和延迟时间", "处理写入失败的重试机制", "监控队列积压情况"],
+  "common_mistakes": ["不考虑缓存崩溃导致数据丢失", "批量过大导致数据库写入超时", "不处理写入冲突"],
+  "error_cases": [{"error": "缓存崩溃导致未写入数据库的数据丢失", "solution": "实现WAL或持久化队列"}, {"error": "批量写入超时", "solution": "减小批量大小或使用分区写入"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_write-through"], "next_skills": [], "related_skills": ["system-design_cache-aside"], "scenarios": ["高写入吞吐量", "IoT数据采集", "日志写入"]},
+  "related_terms": ["write-through", "cache-aside", "write-amplification"],
+  "tags": ["cache", "pattern", "async-write"],
+  "source": "Hazelcast/Ehcache文档"
+}

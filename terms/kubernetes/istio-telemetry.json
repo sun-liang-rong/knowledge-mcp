@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_istio_telemetry",
+  "term": "Istio Telemetry",
+  "translation": "Istio 遥测",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Istio Telemetry API 提供对网格内指标收集、分布式追踪和访问日志的精细控制，替代了旧的 Mixer 配置。",
+  "actual_meaning": "通过 Telemetry API 可以按服务、命名空间或网格级别配置指标、追踪和日志行为，实现可观测性的精细化管理。",
+  "when_used": "自定义监控指标配置、分布式追踪集成、访问日志策略管理。",
+  "example": "apiVersion: telemetry.istio.io/v1alpha1\nkind: Telemetry\nmetadata:\n  name: custom-metrics\n  namespace: istio-system\nspec:\n  metrics:\n    - providers:\n        - name: prometheus\n      overrides:\n        - match:\n            metric: REQUEST_COUNT\n            mode: CLIENT_AND_SERVER\n          tagOverrides:\n            request_host:\n              operation: UPSERT\n              value: \"request.host\"",
+  "best_practices": ["从网格级别配置基础遥测", "按需为特定服务添加自定义指标", "合理设置采样率平衡性能和可观测性"],
+  "common_mistakes": ["指标基数过高导致 Prometheus 内存爆炸", "追踪采样率设置过低丢失关键信息", "忽略遥测配置对 sidecar 性能的影响"],
+  "error_cases": [{"error": "指标缺失或不准确", "solution": "检查 Telemetry API 配置是否被正确应用，确认指标提供者连接正常"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["service-mesh", "istio-virtual-service"], "next_skills": ["istio-wasm"], "related_skills": ["telemetry"], "scenarios": ["可观测性配置", "监控告警", "分布式追踪"]},
+  "related_terms": ["telemetry", "istio-virtual-service", "envoy-proxy"],
+  "tags": ["kubernetes", "istio", "telemetry", "observability"],
+  "source": "https://istio.io/latest/docs/tasks/observability/telemetry/"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "git_squash",
+  "term": "git squash",
+  "translation": "Git 压缩提交",
+  "layer": "概念层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "将多个 Git 提交合并为一个提交的操作，通常通过 rebase -i 实现，用于清理提交历史。",
+  "actual_meaning": "Squash 将多个零散提交合并为有意义的原子提交，使提交历史更清晰。常在 PR 合并前将功能分支的多个提交压缩。",
+  "when_used": "PR 合并前清理提交历史、功能开发完成后的整理、合并琐碎的修复提交、保持主线历史清晰。",
+  "example": "# 交互式 rebase 压缩最近 3 个提交\ngit rebase -i HEAD~3\n# 在编辑器中将 pick 改为 squash\n# pick abc123 feat: add login\n# squash def456 fix: login typo\n# squash ghi789 fix: login style",
+  "best_practices": ["合并前在功能分支压缩提交", "保留有意义的提交信息", "不要压缩已推送到共享分支的提交", "使用 fixup 简化压缩流程"],
+  "common_mistakes": ["压缩已推送到主分支的提交", "压缩后丢失重要的提交信息", "在协作分支上 rebase 导致冲突"],
+  "error_cases": [{"error": "CONFLICT (content): Merge conflict", "solution": "解决冲突后 git rebase --continue"}, {"error": "cannot rebase: you have unstaged changes", "solution": "git stash 保存修改，rebase 后 git stash pop"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rebase", "branch"], "next_skills": ["git-flow", "github-flow"], "related_skills": ["git-cherry-pick", "git-rerere"], "scenarios": ["PR 准备", "提交历史整理", "代码审查"]},
+  "related_terms": ["git-cherry-pick", "git-rerere", "conventional-commits"],
+  "tags": ["git", "squash", "rebase", "workflow"],
+  "source": "https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History"
+}

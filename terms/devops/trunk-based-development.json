@@ -1,0 +1,38 @@
+{
+  "id": "devops_trunk_based_development",
+  "term": "Trunk-Based Development",
+  "translation": "主干开发",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "一种分支策略，所有开发者在主干（main/master）分支上工作，通过短生命周期的特性分支和特性开关管理未完成功能。",
+  "实际_meaning": "主干开发强调频繁集成（每天至少一次），避免长期分支的合并地狱。开发者创建短生命周期的特性分支（通常不超过1-2天），频繁合并回主干。未完成的功能使用特性开关隐藏。主干开发需要强大的CI/CD和测试基础设施支撑。Google、Facebook等大公司都采用这种模式。",
+  "when_used": "1. 团队规模较大需要频繁集成时\n2. 有强大的CI/CD基础设施时\n3. 需要避免长期分支的合并冲突时\n4. 采用持续部署策略时",
+  "example": "```bash\n# 主干开发工作流\n# 1. 从主干创建特性分支\ngit checkout -b feature/user-login main\n\n# 2. 开发并提交（保持分支短小）\ngit add .\ngit commit -m \"feat: implement user login\"\n\n# 3. 频繁同步主干\ngit fetch origin\ngit rebase origin/main\n\n# 4. 推送并创建PR\ngit push origin feature/user-login\n# PR通过CI检查后合并\n\n# 5. 合并后删除分支\ngit checkout main\ngit pull\ngit branch -d feature/user-login\n\n# 使用特性开关管理未完成功能\n# JavaScript示例\nif (featureFlags.isEnabled('new-login')) {\n  // 新的登录逻辑\n} else {\n  // 旧的登录逻辑\n}\n```\n\n```yaml\n# 分支保护规则\n# GitHub Branch Protection\nbranches:\n  main:\n    protection:\n      required_status_checks:\n        strict: true\n        contexts:\n          - ci/build\n          - ci/test\n          - security/scan\n      required_pull_request_reviews:\n        required_approving_review_count: 1\n      enforce_admins: true\n      restrictions:\n        users: []\n        teams: [engineering]\n```",
+  "best_practices": [
+    "特性分支生命周期不超过1-2天",
+    "使用特性开关管理未完成功能",
+    "主干分支必须始终可部署",
+    "PR合并前必须通过所有CI检查",
+    "使用rebase保持线性历史"
+  ],
+  "common_mistakes": [
+    "特性分支存活时间太长导致合并困难",
+    "主干分支不稳定，频繁被破坏",
+    "没有足够的测试覆盖就采用主干开发"
+  ],
+  "error_cases": [
+    {"error": "主干分支被破坏", "solution": "立即回滚导致问题的提交，修复后重新合并"},
+    {"error": "大量合并冲突", "solution": "更频繁地同步主干，将大功能拆分为小的增量提交"}
+  ],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["git", "ci-cd", "feature-flag"],
+    "next_skills": ["continuous-deployment", "gitops"],
+    "related_skills": ["feature-flag", "ci-cd", "code-review"],
+    "scenarios": ["大型团队协作", "持续部署", "快速迭代"]
+  },
+  "related_terms": ["devops_feature_flag", "devops_ci_cd", "devops_continuous_deployment"],
+  "tags": ["devops", "branching", "workflow", "agile"],
+  "source": "开发者知识图谱"
+}

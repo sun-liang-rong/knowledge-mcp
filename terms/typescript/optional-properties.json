@@ -1,0 +1,19 @@
+{
+  "id": "typescript_optional-properties",
+  "term": "Optional Properties",
+  "translation": "可选属性",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "使用 ? 修饰符标记接口或类型中可以省略的属性。",
+  "actual_meaning": "属性类型自动变为 T | undefined，对象字面量中可以不包含该属性。",
+  "when_used": "API 响应中可能缺失的字段、配置选项的非必填项、函数的可选参数。",
+  "example": "interface User {\n  id: number;\n  name: string;\n  email?: string;  // 可选\n  avatar?: string;  // 可选\n}\n\nconst user1: User = { id: 1, name: 'Alice' };\nconst user2: User = { id: 2, name: 'Bob', email: 'bob@example.com' };",
+  "best_practices": ["明确区分 undefined 和不传入的区别", "配合 strictNullChecks 使用", "考虑使用 Required<T> 工具类型约束全部必填"],
+  "common_mistakes": ["不开启 strictNullChecks 导致可选属性未做检查", "混淆可选参数与默认值参数", "嵌套可选属性导致深层 undefined 传播"],
+  "error_cases": [{"error": "TS2532: Object is possibly undefined", "solution": "使用可选链 ?. 或非空断言 ! 访问可选属性"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["interface"], "next_skills": ["optional-chaining", "strict-null-checks"], "related_skills": ["interface", "type-alias", "optional-chaining"], "scenarios": ["API 数据建模", "配置对象设计", "表单字段定义"]},
+  "related_terms": ["optional-chaining", "undefined", "Required", "Partial"],
+  "tags": ["type-system", "modifier", "null-safety"],
+  "source": "TypeScript Handbook"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "networking_rest",
+  "term": "REST",
+  "translation": "表述性状态转移",
+  "layer": "概念层",
+  "category": "networking",
+  "sub_category": "网络",
+  "difficulty": "beginner",
+  "definition": "Representational State Transfer（表述性状态转移），是一种基于HTTP协议的软件架构风格，定义了一组设计约束和原则，用于构建可扩展、可维护的Web服务（RESTful API）。",
+  "actual_meaning": "REST的核心原则包括：资源导向（每个URL代表一个资源）、无状态（每个请求包含完整信息）、统一接口（使用标准HTTP方法GET/POST/PUT/DELETE操作资源）、分层系统。RESTful API通过HTTP方法+URL路径+状态码构成完整的接口规范。在实际开发中，REST是当前最流行的API设计风格，几乎所有前后端分离项目都采用RESTful API进行数据交互。虽然GraphQL和gRPC等新方案兴起，但REST仍是API设计的主流选择。",
+  "when_used": "1. 构建前后端分离的Web应用时设计后端API\n2. 开发移动端APP的后端接口时\n3. 微服务之间通过HTTP进行通信时\n4. 开放平台对外提供API接口时",
+  "example": "```\n# RESTful API设计示例：用户资源管理\n\n# 获取用户列表\nGET /api/users?page=1&size=20\nResponse: 200 OK\n[ {\"id\": 1, \"name\": \"张三\"}, {\"id\": 2, \"name\": \"李四\"} ]\n\n# 获取单个用户\nGET /api/users/1\nResponse: 200 OK\n{\"id\": 1, \"name\": \"张三\", \"email\": \"zhangsan@example.com\"}\n\n# 创建用户\nPOST /api/users\nBody: {\"name\": \"王五\", \"email\": \"wangwu@example.com\"}\nResponse: 201 Created\n{\"id\": 3, \"name\": \"王五\", \"email\": \"wangwu@example.com\"}\n\n# 更新用户\nPUT /api/users/1\nBody: {\"name\": \"张三丰\", \"email\": \"zsf@example.com\"}\nResponse: 200 OK\n\n# 删除用户\nDELETE /api/users/1\nResponse: 204 No Content\n\n# 使用Express.js实现RESTful API\n# app.get('/api/users', (req, res) => { ... })\n# app.post('/api/users', (req, res) => { ... })\n# app.put('/api/users/:id', (req, res) => { ... })\n# app.delete('/api/users/:id', (req, res) => { ... })\n```",
+  "common_misunderstanding": "1. 认为使用了HTTP+JSON就是REST：REST是一种架构风格，需要遵循资源导向、统一接口等约束，仅使用HTTP和JSON不等于RESTful\n2. 认为URL中不能有动词：严格REST要求URL只表示资源（名词），但实际开发中对复杂操作（如登录、搜索）可以适度使用动词端点",
+  "error_cases": [
+    {
+      "error": "405 Method Not Allowed",
+      "description": "使用了资源不支持的HTTP方法",
+      "solution": "检查API文档确认正确的HTTP方法，如GET用于查询、POST用于创建、PUT/PATCH用于更新、DELETE用于删除"
+    },
+    {
+      "error": "415 Unsupported Media Type",
+      "description": "请求的Content-Type不被服务器支持",
+      "solution": "设置正确的Content-Type请求头（通常为application/json），确认服务器端是否配置了对应的body解析中间件"
+    }
+  ],
+  "related_terms": ["networking_http", "networking_grpc_protocol", "networking_websocket_protocol"],
+  "tags": ["networking", "网络", "beginner", "REST", "API", "Web服务"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

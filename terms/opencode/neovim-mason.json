@@ -1,0 +1,19 @@
+{
+  "id": "opencode_neovim-mason",
+  "term": "Neovim Mason",
+  "translation": "Neovim Mason工具管理",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "Neovim的LSP/DAP/Linter/Formatter安装管理器，自动下载和管理语言服务器等开发工具。",
+  "actual_meaning": "Mason解决了\"如何安装语言服务器\"的问题。它提供统一的界面安装pyright、tsserver、gopls等LSP服务器，以及调试适配器、lint工具等。配合mason-lspconfig自动配置。",
+  "when_used": "1. 安装LSP服务器\n2. 安装调试适配器\n3. 安装lint工具\n4. 管理开发工具版本\n5. 跨平台工具管理",
+  "example": "```lua\n-- init.lua Mason配置\nrequire('mason').setup {\n  ui = {\n    icons = {\n      package_installed = \"✓\",\n      package_pending = \"➜\",\n      package_uninstalled = \"✗\"\n    }\n  }\n}\n\n-- mason-lspconfig 自动配置\nrequire('mason-lspconfig').setup {\n  ensure_installed = {\n    \"pyright\",\n    \"tsserver\",\n    \"gopls\",\n    \"rust_analyzer\",\n    \"lua_ls\"\n  },\n  automatic_installation = true,\n  handlers = {\n    function(server_name)\n      require('lspconfig')[server_name].setup {}\n    end,\n    [\"pyright\"] = function()\n      require('lspconfig').pyright.setup {\n        settings = {\n          python = { analysis = { typeCheckingMode = \"basic\" } }\n        }\n      }\n    end\n  }\n}\n\n-- mason-nvim-dap 调试工具\nrequire('mason-nvim-dap').setup {\n  ensure_installed = { \"python\", \"node2\" },\n  automatic_installation = true\n}\n```\n\n```bash\n# Mason命令\n:Mason              # 打开Mason界面\n:MasonInstall pyright  # 安装LSP\n:MasonUpdate        # 更新所有工具\n:MasonUninstall pyright  # 卸载工具\n```",
+  "best_practices": ["在ensure_installed中声明必需工具", "启用automatic_installation", "配合mason-lspconfig自动配置"],
+  "common_mistakes": ["不安装mason-lspconfig", "工具名拼写错误", "不更新工具版本"],
+  "error_cases": [{"error": "Tool not found", "solution": "检查Mason中工具名是否正确"}, {"error": "Install failed", "solution": "检查网络连接和系统依赖"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["neovim-lazy"], "next_skills": ["neovim-lspconfig"], "related_skills": ["neovim-null-ls"], "scenarios": ["工具管理", "LSP配置"]},
+  "related_terms": ["neovim-lspconfig", "neovim-null-ls", "neovim-lazy"],
+  "tags": ["neovim", "mason", "lsp", "installer"],
+  "source": "mason.nvim文档"
+}

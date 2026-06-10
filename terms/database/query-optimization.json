@@ -1,0 +1,38 @@
+{
+  "id": "database_query_optimization",
+  "term": "Query Optimization",
+  "translation": "查询优化",
+  "category": "database",
+  "sub_category": "性能优化",
+  "difficulty": "advanced",
+  "definition": "通过分析和改进SQL查询来提高数据库性能的技术。",
+  "实际含义": "查询优化是数据库性能调优的核心。包括分析查询执行计划、创建合适的索引、重写查询、优化表结构等。慢查询是Web应用最常见的性能问题之一，掌握查询优化对于后端开发者至关重要。",
+  "when_used": "1. 应用响应慢时\n2. 数据库CPU使用率高时\n3. 慢查询日志中有大量记录时\n4. 需要支撑更高并发时\n5. 数据库性能调优时",
+  "example": "```sql\n-- 1. 使用EXPLAIN分析查询\nEXPLAIN ANALYZE SELECT * FROM orders WHERE user_id = 123;\n\n-- 查看执行计划\nEXPLAIN (FORMAT JSON) SELECT * FROM orders WHERE user_id = 123;\n\n-- 2. 索引优化\n-- 创建合适的索引\nCREATE INDEX idx_orders_user_id ON orders(user_id);\nCREATE INDEX idx_orders_user_date ON orders(user_id, created_at);\n\n-- 复合索引顺序很重要\n-- 好的查询（使用索引）\nSELECT * FROM orders WHERE user_id = 123 AND created_at > '2023-01-01';\n\n-- 差的查询（无法使用索引）\nSELECT * FROM orders WHERE created_at > '2023-01-01'; -- 缺少最左列\n\n-- 3. 避免索引失效\n-- 不要在索引列上使用函数\n-- 差：索引失效\nSELECT * FROM users WHERE YEAR(created_at) = 2023;\n\n-- 好：使用范围查询\nSELECT * FROM users WHERE created_at >= '2023-01-01' \n  AND created_at < '2024-01-01';\n\n-- 差：隐式类型转换\nSELECT * FROM users WHERE phone = 13800138000; -- phone是varchar\n\n-- 好：类型匹配\nSELECT * FROM users WHERE phone = '13800138000';\n\n-- 4. 查询重写\n-- 差：使用子查询\nSELECT * FROM users WHERE id IN (\n  SELECT user_id FROM orders WHERE amount > 1000\n);\n\n-- 好：使用JOIN\nSELECT DISTINCT u.* FROM users u\nJOIN orders o ON u.id = o.user_id\nWHERE o.amount > 1000;\n\n-- 差：SELECT *\nSELECT * FROM users WHERE status = 'active';\n\n-- 好：只选择需要的列\nSELECT id, name, email FROM users WHERE status = 'active';\n\n-- 5. 分页优化\n-- 差：OFFSET分页（大数据量慢）\nSELECT * FROM products ORDER BY id LIMIT 10 OFFSET 10000;\n\n-- 好：基于游标的分页\nSELECT * FROM products WHERE id > 10000 ORDER BY id LIMIT 10;\n\n-- 6. JOIN优化\n-- 确保JOIN字段有索引\nCREATE INDEX idx_orders_user_id ON orders(user_id);\nCREATE INDEX idx_users_id ON users(id);\n\n-- 使用EXPLAIN检查JOIN顺序\nEXPLAIN SELECT u.name, o.total \nFROM users u\nJOIN orders o ON u.id = o.user_id\nWHERE u.status = 'active';\n\n-- 7. 子查询优化\n-- 差：相关子查询\nSELECT u.name, (\n  SELECT COUNT(*) FROM orders o WHERE o.user_id = u.id\n) as order_count\nFROM users u;\n\n-- 好：使用JOIN和GROUP BY\nSELECT u.name, COUNT(o.id) as order_count\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id\nGROUP BY u.id, u.name;\n\n-- 8. 使用覆盖索引\n-- 创建覆盖索引\nCREATE INDEX idx_users_email_name ON users(email, name);\n\n-- 查询只需要索引中的列\nSELECT email, name FROM users WHERE email = 'user@example.com';\n-- 不需要回表，性能更好\n\n-- 9. 批量操作优化\n-- 差：逐行插入\nINSERT INTO logs (message) VALUES ('log1');\nINSERT INTO logs (message) VALUES ('log2');\nINSERT INTO logs (message) VALUES ('log3');\n\n-- 好：批量插入\nINSERT INTO logs (message) VALUES ('log1'), ('log2'), ('log3');\n\n-- 10. 使用CTE优化复杂查询\nWITH active_users AS (\n  SELECT id, name FROM users WHERE status = 'active'\n),\nuser_orders AS (\n  SELECT user_id, SUM(amount) as total\n  FROM orders\n  WHERE created_at > '2023-01-01'\n  GROUP BY user_id\n)\nSELECT au.name, uo.total\nFROM active_users au\nJOIN user_orders uo ON au.id = uo.user_id\nWHERE uo.total > 1000;\n\n-- 11. 窗口函数优化\n-- 计算每个用户的订单排名\nSELECT \n  user_id,\n  amount,\n  RANK() OVER (PARTITION BY user_id ORDER BY amount DESC) as rank\nFROM orders;\n\n-- 12. 使用临时表优化\n-- 将复杂查询结果存入临时表\nCREATE TEMP TABLE temp_active_users AS\nSELECT id, name FROM users WHERE status = 'active';\n\n-- 在临时表上执行查询\nSELECT u.name, COUNT(o.id)\nFROM temp_active_users u\nJOIN orders o ON u.id = o.user_id\nGROUP BY u.id, u.name;\n\nDROP TABLE temp_active_users;\n```\n\n```typescript\n// 13. TypeORM查询优化\nimport { getRepository } from 'typeorm';\n\n// 使用QueryBuilder优化\nconst users = await getRepository(User)\n  .createQueryBuilder('user')\n  .select(['user.id', 'user.name', 'user.email'])\n  .leftJoinAndSelect('user.orders', 'order')\n  .where('user.status = :status', { status: 'active' })\n  .andWhere('order.amount > :amount', { amount: 1000 })\n  .orderBy('user.name', 'ASC')\n  .take(10)\n  .skip(0)\n  .getMany();\n\n// 使用原生SQL\nconst results = await getRepository(User)\n  .query(`\n    SELECT u.id, u.name, COUNT(o.id) as order_count\n    FROM users u\n    LEFT JOIN orders o ON u.id = o.user_id\n    WHERE u.status = $1\n    GROUP BY u.id, u.name\n    ORDER BY order_count DESC\n    LIMIT 10\n  `, ['active']);\n\n// 14. Prisma查询优化\nimport { PrismaClient } from '@prisma/client';\n\nconst prisma = new PrismaClient();\n\n// 使用select优化\nconst users = await prisma.user.findMany({\n  where: { status: 'active' },\n  select: {\n    id: true,\n    name: true,\n    email: true,\n    _count: {\n      select: { orders: true }\n    }\n  },\n  orderBy: { name: 'asc' },\n  take: 10\n});\n\n// 使用include优化关联查询\nconst usersWithOrders = await prisma.user.findMany({\n  where: { status: 'active' },\n  include: {\n    orders: {\n      where: { amount: { gt: 1000 } },\n      select: { id: true, amount: true }\n    }\n  }\n});\n```",
+  "common_misunderstanding": "1. 索引越多越好：过多索引会降低写入性能\n2. EXPLAIN总是准确：实际执行可能有差异\n3. 忽略数据分布：查询优化器依赖统计信息\n4. 只关注单个查询：应该考虑整体系统性能\n5. 不监控慢查询：应该定期分析慢查询日志",
+  "error_cases": [
+    {
+      "error": "全表扫描",
+      "description": "查询没有使用索引",
+      "solution": "检查WHERE条件，创建合适的索引"
+    },
+    {
+      "error": "索引失效",
+      "description": "索引存在但没有被使用",
+      "solution": "检查数据类型、函数使用、LIKE模式"
+    },
+    {
+      "error": "查询超时",
+      "description": "查询执行时间过长",
+      "solution": "优化查询，添加索引，分页处理"
+    }
+  ],
+  "related_terms": ["explain", "index", "slow_query", "execution_plan", "covering_index", "query_plan"],
+  "upstream_concepts": ["SQL语法", "数据库原理", "索引结构"],
+  "downstream_concepts": ["数据库调优", "高并发系统", "性能监控"],
+  "tags": ["数据库", "查询优化", "SQL", "性能调优"],
+  "source": "MySQL优化指南, PostgreSQL性能优化, 高性能MySQL",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

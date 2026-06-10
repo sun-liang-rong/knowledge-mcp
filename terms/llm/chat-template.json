@@ -1,0 +1,19 @@
+{
+  "id": "llm_chat_template",
+  "term": "Chat Template",
+  "translation": "聊天模板",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "将对话消息列表格式化为模型输入字符串的模板规则，不同模型使用不同的特殊token和格式。",
+  "actual_meaning": "在实际开发中，chat template定义了如何将system、user、assistant消息转换为模型可理解的输入格式。Hugging Face的Jinja2模板和各提供商API的内置处理是主要实现方式。模板不匹配会导致模型行为异常。",
+  "when_used": "使用对话模型、部署模型服务、模型迁移时使用。",
+  "example": "# Hugging Face chat template\nfrom transformers import AutoTokenizer\ntokenizer = AutoTokenizer.from_pretrained('meta-llama/Llama-3.1-8B-Instruct')\nmessages = [\n    {'role': 'system', 'content': 'You are helpful.'},\n    {'role': 'user', 'content': 'Hello'}\n]\n# 应用chat template\ntext = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)\n# 输出: '<|begin_of_text|><|start_header_id|>system<|end_header_id|>\\n\\nYou are helpful.<|eot_id|>...'\n# 编码为token\ninputs = tokenizer.apply_chat_template(messages, return_tensors='pt', add_generation_prompt=True)",
+  "best_practices": ["始终使用模型对应的chat template", "使用apply_chat_template而非手动拼接", "验证模板输出是否正确"],
+  "common_mistakes": ["使用错误的chat template", "手动拼接导致特殊token错误", "不添加generation prompt"],
+  "error_cases": [{"error": "模型输出混乱或重复", "solution": "检查chat template是否匹配当前模型"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["multi-turn-format", "tokenization"], "next_skills": ["system-message-format", "few-shot-format"], "related_skills": ["system-message-format", "multi-turn-format"], "scenarios": ["模型部署", "API集成"]},
+  "related_terms": ["multi-turn-format", "system-message-format", "few-shot-format"],
+  "tags": ["template", "chat", "format"],
+  "source": "Hugging Face Transformers"
+}

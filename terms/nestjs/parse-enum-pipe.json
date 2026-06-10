@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_parse-enum-pipe",
+  "term": "Parse Enum Pipe",
+  "translation": "枚举解析管道",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "beginner",
+  "definition": "验证参数值是否属于指定枚举类型的内置管道",
+  "actual_meaning": "将路由或查询参数限制为枚举类型的合法值。不在枚举中的值会触发400错误。支持原生enum和nativeEnum",
+  "when_used": "状态筛选、排序字段、类型过滤等需要限定可选值的参数",
+  "example": "enum UserRole { ADMIN = 'admin', USER = 'user' }\n\n@Get()\nfindAll(@Query('role', new ParseEnumPipe(UserRole)) role: UserRole) {\n  return this.userService.findAll({ role });\n}",
+  "best_practices": ["用于所有有限选项的参数", "配合EnumType定义清晰的枚举", "使用自定义错误消息提高可读性"],
+  "common_mistakes": ["使用数字枚举时大小写敏感问题", "未处理可选枚举参数"],
+  "error_cases": [{"error": "Validation failed (enum value is expected)", "solution": "检查参数值是否为枚举中定义的合法值"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["pipe"], "next_skills": [], "related_skills": ["parse-uuid-pipe", "parse-array-pipe", "validation-pipe"], "scenarios": ["状态过滤", "类型限定"]},
+  "related_terms": ["pipe", "parse-uuid-pipe", "parse-array-pipe"],
+  "tags": ["pipe", "parse", "enum", "validation"],
+  "source": "NestJS官方文档"
+}

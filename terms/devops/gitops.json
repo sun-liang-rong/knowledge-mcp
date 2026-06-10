@@ -1,0 +1,20 @@
+{
+  "id": "devops_gitops",
+  "term": "GitOps",
+  "翻译": "GitOps",
+  "translation": "Git 运维",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "以 Git 仓库作为基础设施和应用配置的唯一真实来源，通过 Pull 模式自动同步声明式配置到目标环境的运维模式。",
+  "actual_meaning": "GitOps 的核心理念是\"Git 即真相\"：所有环境状态都以声明式配置存储在 Git 中，由控制器（如 ArgoCD/Flux）自动检测变更并同步到集群。操作者只需修改 Git 仓库，无需直接操作集群。",
+  "when_used": "Kubernetes 环境的应用部署、多集群管理、基础设施配置管理、需要审计追踪的合规场景。",
+  "example": "# GitOps 工作流\n1. 开发者提交代码 → CI 构建镜像\n2. CI 更新 Git 仓库中的部署清单（镜像版本）\n3. ArgoCD 检测到 Git 变更\n4. ArgoCD 自动同步到 Kubernetes 集群\n5. Git 仓库成为环境状态的唯一真实来源\n\n# ArgoCD Application 配置\napiVersion: argoproj.io/v1alpha1\nkind: Application\nspec:\n  source:\n    repoURL: https://github.com/org/k8s-configs\n    targetRevision: main\n    path: production/app\n  syncPolicy:\n    automated:\n      prune: true\n      selfHeal: true",
+  "best_practices": ["一个环境对应一个 Git 分支或目录", "使用 Pull 模式而非 Push 模式部署", "启用自动同步和自愈功能", "对 Git 仓库的变更走 PR Review 流程"],
+  "common_mistakes": ["直接 kubectl apply 绕过 GitOps 流程", "Git 仓库配置与实际集群状态不一致", "敏感信息明文存储在 Git 中", "多环境管理结构混乱"],
+  "error_cases": [{"error": "ArgoCD 同步失败：资源冲突", "solution": "检查是否有手动修改集群资源，使用 --force 或先删除手动创建的资源"}, {"error": "GitOps 同步延迟导致新版本未及时部署", "solution": "配置 Webhook 触发即时同步，缩短轮询间隔"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["ci-cd", "kubernetes", "infrastructure-as-code"], "next_skills": ["progressive-delivery", "policy-as-code"], "related_skills": ["argo-cd", "flux", "infrastructure-as-code"], "scenarios": ["多环境 Kubernetes 应用部署", "基础设施配置的版本化管理", "合规审计要求的环境变更追溯"]},
+  "related_terms": ["argo-cd", "flux", "infrastructure-as-code", "deployment-strategy"],
+  "tags": ["devops", "gitops", "kubernetes", "deployment"],
+  "source": "GitOps 实践"
+}

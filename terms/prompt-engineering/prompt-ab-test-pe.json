@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_ab_test",
+  "term": "Prompt A/B Testing",
+  "translation": "提示A/B测试",
+  "layer": "架构层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "通过对照实验比较不同提示版本的效果，数据驱动地选择最优方案",
+  "actual_meaning": "在实际开发中，将用户随机分配到不同提示版本，通过统计分析比较各版本的质量、成本和用户满意度",
+  "when_used": "当有多个候选提示版本需要客观比较，或需要验证优化效果时",
+  "example": "```python\nclass PromptABTest:\n    def __init__(self, variants, traffic_split):\n        self.variants = variants  # {'control': prompt_a, 'treatment': prompt_b}\n        self.traffic_split = traffic_split  # {'control': 0.5, 'treatment': 0.5}\n        self.results = {v: [] for v in variants}\n    \n    def route_request(self, user_id):\n        variant = self.assign_variant(user_id)\n        prompt = self.variants[variant]\n        return variant, prompt\n    \n    def record_result(self, variant, metrics):\n        self.results[variant].append(metrics)\n    \n    def analyze(self):\n        report = {}\n        for variant, metrics in self.results.items():\n            report[variant] = {\n                'avg_quality': mean([m['quality'] for m in metrics]),\n                'avg_latency': mean([m['latency'] for m in metrics]),\n                'avg_cost': mean([m['cost'] for m in metrics]),\n                'sample_size': len(metrics)\n            }\n        # 统计显著性检验\n        report['significant'] = statistical_test(\n            self.results['control'], self.results['treatment']\n        )\n        return report\n```",
+  "best_practices": ["确保随机分配用户", "定义明确的成功指标", "收集足够样本量", "进行统计显著性检验"],
+  "common_mistakes": ["样本量不足导致结论不可靠", "未控制混杂变量", "过早结束实验"],
+  "error_cases": [{"error": "A/B测试结果显示无显著差异", "solution": "增加样本量或测试更大的变体差异"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-analytics-pe"], "next_skills": ["prompt-canary-pe"], "related_skills": ["prompt-optimization", "prompt-evaluation"], "scenarios": ["版本对比", "优化验证", "数据驱动决策"]},
+  "related_terms": ["ab-testing-prompts", "prompt-analytics-pe", "prompt-optimization"],
+  "tags": ["ab-testing", "experimentation", "statistics", "optimization"],
+  "source": "A/B Testing in LLM Systems"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "networking_network_latency",
+  "term": "Network Latency",
+  "translation": "网络延迟",
+  "layer": "术语层",
+  "category": "networking",
+  "difficulty": "beginner",
+  "definition": "网络延迟是数据从源端到目的端传输所需的时间，通常以毫秒（ms）计量，包括传播延迟、传输延迟、处理延迟和排队延迟。",
+  "actual_meaning": "网络延迟直接影响用户体验和应用性能。RTT（往返时间）是衡量延迟的关键指标。优化延迟需要从DNS解析、TCP连接、TLS握手、数据传输等各环节入手。",
+  "when_used": "性能优化、用户体验改善、实时应用开发、全球部署规划。",
+  "example": "# 测量网络延迟\n# ping命令\nping -c 10 example.com\n# RTT min/avg/max/mdev = 10.5/12.3/15.1/1.2 ms\n\n# traceroute查看每跳延迟\ntraceroute example.com\n\n# HTTP延迟分析\ncurl -w \"\\nDNS: %{time_namelookup}s\\nConnect: %{time_connect}s\\nTLS: %{time_appconnect}s\\nTTFB: %{time_starttransfer}s\\nTotal: %{time_total}s\\n\" -o /dev/null -s https://example.com",
+  "best_practices": ["使用CDN减少地理延迟", "启用HTTP/2多路复用减少连接延迟", "使用DNS预解析和TCP预连接", "压缩传输数据减少传输延迟"],
+  "common_mistakes": ["忽略DNS解析延迟", "未使用连接池导致重复握手", "忽略跨区域部署的延迟影响", "过度优化忽略其他性能瓶颈"],
+  "error_cases": [{"error": "API响应时间过长", "solution": "分析延迟分布，确认是网络延迟还是服务端处理延迟"}, {"error": "跨区域访问延迟高", "solution": "部署多区域服务或使用CDN就近访问"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["bandwidth", "throughput", "traceroute"], "related_skills": ["ping", "tcp-handshake"], "scenarios": ["性能优化", "用户体验", "全球部署"]},
+  "related_terms": ["bandwidth", "throughrt", "rtt", "ttfb"],
+  "tags": ["性能", "延迟", "基础", "优化"],
+  "source": "网络基础概念"
+}

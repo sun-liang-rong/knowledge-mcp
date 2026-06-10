@@ -1,0 +1,51 @@
+{
+  "id": "cloud_aws",
+  "term": "AWS",
+  "translation": "亚马逊云服务",
+  "category": "cloud",
+  "sub_category": "云平台",
+  "difficulty": "intermediate",
+  "definition": "Amazon Web Services，全球最大的云计算平台。",
+  "实际含义": "AWS是全球领先的云计算服务提供商，提供200+云服务，包括计算、存储、数据库、AI/ML、网络、安全等。AWS是企业上云的首选平台，掌握AWS是云工程师的核心技能。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["cloud_basics"],
+    "next_skills": ["aws_advanced", "kubernetes"],
+    "related_skills": ["cloud", "devops", "serverless"],
+    "scenarios": ["云基础设施", "应用部署", "数据存储"]
+  },
+  "when_used": [
+    "部署应用到云时",
+    "需要云基础设施时",
+    "构建高可用系统时",
+    "需要全球部署时"
+  ],
+  "example": "```javascript\n// 1. AWS SDK for JavaScript\nimport { S3Client, PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';\nimport { DynamoDBClient, PutCommand, GetCommand } from '@aws-sdk/client-dynamodb';\nimport { LambdaClient, InvokeCommand } from '@aws-sdk/client-lambda';\n\n// S3操作\nconst s3Client = new S3Client({ region: 'us-east-1' });\n\nasync function uploadFile(bucket, key, body) {\n  const command = new PutObjectCommand({\n    Bucket: bucket,\n    Key: key,\n    Body: body\n  });\n  \n  return s3Client.send(command);\n}\n\nasync function getFile(bucket, key) {\n  const command = new GetObjectCommand({\n    Bucket: bucket,\n    Key: key\n  });\n  \n  const response = await s3Client.send(command);\n  return response.Body.transformToString();\n}\n\n// DynamoDB操作\nconst dynamoClient = new DynamoDBClient({ region: 'us-east-1' });\n\nasync function putItem(tableName, item) {\n  const command = new PutCommand({\n    TableName: tableName,\n    Item: item\n  });\n  \n  return dynamoClient.send(command);\n}\n\nasync function getItem(tableName, key) {\n  const command = new GetCommand({\n    TableName: tableName,\n    Key: key\n  });\n  \n  const response = await dynamoClient.send(command);\n  return response.Item;\n}\n\n// Lambda调用\nconst lambdaClient = new LambdaClient({ region: 'us-east-1' });\n\nasync function invokeLambda(functionName, payload) {\n  const command = new InvokeCommand({\n    FunctionName: functionName,\n    Payload: JSON.stringify(payload)\n  });\n  \n  const response = await lambdaClient.send(command);\n  return JSON.parse(new TextDecoder().decode(response.Payload));\n}\n```\n\n```yaml\n# 2. CloudFormation模板\nAWSTemplateFormatVersion: '2010-09-09'\nDescription: 'AWS Infrastructure'\n\nParameters:\n  Environment:\n    Type: String\n    Default: production\n    AllowedValues:\n      - development\n      - staging\n      - production\n\nResources:\n  # VPC\n  VPC:\n    Type: AWS::EC2::VPC\n    Properties:\n      CidrBlock: 10.0.0.0/16\n      EnableDnsHostnames: true\n      EnableDnsSupport: true\n      Tags:\n        - Key: Name\n          Value: !Sub '${Environment}-vpc'\n  \n  # S3 Bucket\n  S3Bucket:\n    Type: AWS::S3::Bucket\n    Properties:\n      BucketName: !Sub '${Environment}-assets'\n      VersioningConfiguration:\n        Status: Enabled\n      LifecycleConfiguration:\n        Rules:\n          - Id: DeleteOldVersions\n            Status: Enabled\n            NoncurrentVersionExpiration:\n              NoncurrentDays: 30\n  \n  # DynamoDB Table\n  UsersTable:\n    Type: AWS::DynamoDB::Table\n    Properties:\n      TableName: !Sub '${Environment}-users'\n      BillingMode: PAY_PER_REQUEST\n      AttributeDefinitions:\n        - AttributeName: id\n          AttributeType: S\n        - AttributeName: email\n          AttributeType: S\n      KeySchema:\n        - AttributeName: id\n          KeyType: HASH\n      GlobalSecondaryIndexes:\n        - IndexName: email-index\n          KeySchema:\n            - AttributeName: email\n              KeyType: HASH\n          Projection:\n            ProjectionType: ALL\n  \n  # Lambda Function\n  ApiFunction:\n    Type: AWS::Lambda::Function\n    Properties:\n      FunctionName: !Sub '${Environment}-api'\n      Runtime: nodejs18.x\n      Handler: index.handler\n      Code:\n        ZipFile: |\n          exports.handler = async (event) => {\n            return {\n              statusCode: 200,\n              body: JSON.stringify({ message: 'Hello' })\n            };\n          };\n      Environment:\n        Variables:\n          TABLE_NAME: !Ref UsersTable\n      Policies:\n        - DynamoDBCrudPolicy:\n            TableName: !Ref UsersTable\n\nOutputs:\n  ApiUrl:\n    Description: 'API Gateway URL'\n    Value: !Sub 'https://xxx.execute-api.${AWS::Region}.amazonaws.com'\n```\n\n```typescript\n// 3. CDK (Cloud Development Kit)\nimport * as cdk from 'aws-cdk-lib';\nimport * as lambda from 'aws-cdk-lib/aws-lambda';\nimport * as dynamodb from 'aws-cdk-lib/aws-dynamodb';\nimport * as apigateway from 'aws-cdk-lib/aws-apigateway';\n\nexport class MyStack extends cdk.Stack {\n  constructor(scope: cdk.App, id: string, props?: cdk.StackProps) {\n    super(scope, id, props);\n    \n    // DynamoDB表\n    const table = new dynamodb.Table(this, 'UsersTable', {\n      tableName: 'users',\n      partitionKey: { name: 'id', type: dynamodb.AttributeType.STRING },\n      billingMode: dynamodb.BillingMode.PAY_PER_REQUEST\n    });\n    \n    // Lambda函数\n    const handler = new lambda.Function(this, 'ApiHandler', {\n      runtime: lambda.Runtime.NODEJS_18_X,\n      code: lambda.Code.fromAsset('lambda'),\n      handler: 'index.handler',\n      environment: {\n        TABLE_NAME: table.tableName\n      }\n    });\n    \n    // 授权Lambda访问DynamoDB\n    table.grantReadWriteData(handler);\n    \n    // API Gateway\n    const api = new apigateway.RestApi(this, 'Api', {\n      restApiName: 'My API'\n    });\n    \n    api.root.addProxy({\n      defaultIntegration: new apigateway.LambdaIntegration(handler)\n    });\n  }\n}\n```\n\n```bash\n# 4. AWS CLI\n# 配置\naws configure\n\n# S3操作\naws s3 ls\naws s3 cp file.txt s3://bucket/file.txt\naws s3 sync . s3://bucket/\n\n# EC2操作\naws ec2 describe-instances\naws ec2 start-instances --instance-ids i-1234567890abcdef0\n\n# Lambda操作\naws lambda list-functions\naws lambda invoke --function-name my-function response.json\n\n# CloudFormation\naws cloudformation deploy --template-file template.yaml --stack-name my-stack\n\n# EKS操作\naws eks update-kubeconfig --name my-cluster\nkubectl get pods\n```",
+  "common_misunderstanding": [
+    "AWS很贵：AWS有免费套餐，按需付费",
+    "AWS很复杂：可以从简单服务开始",
+    "AWS不适合小项目：AWS有适合各种规模的服务"
+  ],
+  "error_cases": [
+    {
+      "error": "权限问题",
+      "description": "IAM权限配置错误",
+      "solution": "检查IAM策略，使用最小权限原则"
+    },
+    {
+      "error": "配额超限",
+      "description": "超出服务配额",
+      "solution": "申请配额增加，或优化资源使用"
+    },
+    {
+      "error": "网络问题",
+      "description": "VPC配置错误导致网络不通",
+      "solution": "检查安全组、路由表、NAT网关配置"
+    }
+  ],
+  "related_terms": ["cloud", "aws_lambda", "s3", "dynamodb", "ec2"],
+  "tags": ["云计算", "AWS", "云服务", "基础设施"],
+  "source": "AWS官方文档, AWS SDK文档, AWS CDK文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

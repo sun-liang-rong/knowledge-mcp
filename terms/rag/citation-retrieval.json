@@ -1,0 +1,19 @@
+{
+  "id": "rag_citation_retrieval",
+  "term": "Citation Retrieval",
+  "translation": "引文检索",
+  "layer": "最佳实践层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "在检索结果中追踪和标注信息来源，使生成的答案可溯源和验证",
+  "actual_meaning": "在实际开发中，为每个检索到的chunk记录来源信息，在生成答案时附加引用标注，支持用户验证答案的可靠性",
+  "when_used": "当需要确保答案可追溯、可信，或需要展示信息来源时",
+  "example": "```python\ndef citation_retrieval(query):\n    results = retriever.retrieve(query, top_k=10)\n    \n    # 为每个结果附加引用信息\n    for r in results:\n        r.citation = {\n            'source': r.metadata['source'],\n            'page': r.metadata.get('page'),\n            'url': r.metadata.get('url'),\n            'quote': r.text[:200]\n        }\n    \n    # 生成带引用的答案\n    answer = llm.generate(\n        f\"问题: {query}\\n信息: {results}\\n\"\n        f\"请在答案中标注信息来源[citation:N]\"\n    )\n    return answer, [r.citation for r in results]\n```",
+  "best_practices": ["在chunk元数据中记录完整来源信息", "生成答案时标注引用", "支持引用跳转到原文", "验证引用的准确性"],
+  "common_mistakes": ["来源信息不完整", "引用标注与实际来源不匹配", "过度引用影响答案可读性"],
+  "error_cases": [{"error": "引用指向错误的来源位置", "solution": "在生成后验证每个引用的准确性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["metadata-enrichment"], "next_skills": ["source-attribution"], "related_skills": ["citation-generation", "source-attribution"], "scenarios": ["学术问答", "合规系统", "可信AI"]},
+  "related_terms": ["citation-generation", "source-attribution", "faithfulness"],
+  "tags": ["citation", "retrieval", "traceability", "trust"],
+  "source": "Citation-aware RAG Research"
+}

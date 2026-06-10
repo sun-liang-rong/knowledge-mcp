@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_diagnostics_channel",
+  "term": "Diagnostics Channel",
+  "translation": "诊断通道",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "advanced",
+  "definition": "Node.js 提供的进程内诊断数据发布-订阅 API，用于安全高效地暴露运行时诊断数据，替代 monkey-patching。",
+  "actual_meaning": "diagnostics_channel 模块提供 channel() 创建命名通道，subscribe() 订阅通道消息。Node.js 内部模块（如 HTTP、DNS、net）通过诊断通道暴露诊断数据，外部工具可以订阅这些通道获取数据。相比 async_hooks，诊断通道更轻量、性能开销更小。",
+  "when_used": "1. 监控 HTTP 请求和响应\n2. 追踪 DNS 查询\n3. 数据库查询监控\n4. APM 工具集成",
+  "example": "```javascript\nconst dc = require('diagnostics_channel');\n\n// 订阅 HTTP 请求通道\nconst httpRequestChannel = dc.channel('http.client.request.start');\nhttpRequestChannel.subscribe(({ request }) => {\n  console.log('HTTP 请求:', request.method, request.path);\n});\n\n// 自定义诊断通道\nconst dbQueryChannel = dc.channel('app.db.query');\n\nasync function query(sql, params) {\n  const start = performance.now();\n  try {\n    const result = await db.execute(sql, params);\n    dbQueryChannel.publish({\n      sql,\n      params,\n      duration: performance.now() - start,\n      success: true\n    });\n    return result;\n  } catch (error) {\n    dbQueryChannel.publish({\n      sql,\n      params,\n      duration: performance.now() - start,\n      success: false,\n      error\n    });\n    throw error;\n  }\n}\n\n// 订阅自定义通道\nif (dc.channel('app.db.query').hasSubscribers) {\n  dc.channel('app.db.query').subscribe(({ sql, duration }) => {\n    if (duration > 1000) {\n      console.warn(`慢查询: ${sql} (${duration.toFixed(0)}ms)`);\n    }\n  });\n}\n\n// 检查是否有订阅者（避免无谓的性能开销）\nif (dbQueryChannel.hasSubscribers) {\n  dbQueryChannel.publish({ /* ... */ });\n}\n```",
+  "best_practices": ["使用 hasSubscribers 检查避免无谓的 publish 开销", "通道名称使用命名空间格式（如 'app.module.action'）", "publish 的数据应是轻量对象", "替代 monkey-patching 实现监控"],
+  "common_mistakes": ["在没有订阅者时仍然 publish 导致性能浪费", "通道名称与 Node.js 内置通道冲突", "在 publish 中执行耗时操作阻塞主流程", "未处理订阅者抛出异常的情况"],
+  "error_cases": [{"error": "诊断数据不准确", "solution": "检查 publish 时机和数据内容，确保在正确的生命周期节点发布"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["async-hooks", "event-emitter"], "next_skills": [], "related_skills": ["async-local-storage", "perf-hooks"], "scenarios": ["APM 集成", "请求监控", "数据库追踪"]},
+  "related_terms": ["async-hooks", "async-local-storage", "perf-hooks"],
+  "tags": ["nodejs", "诊断", "监控", "发布订阅"],
+  "source": "开发者知识图谱"
+}

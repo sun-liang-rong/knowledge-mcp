@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_os",
+  "term": "os",
+  "translation": "操作系统信息模块",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "Node.js 内置模块，提供操作系统相关信息的查询，如 CPU、内存、网络接口、系统平台等。",
+  "实际含义": "跨平台获取系统硬件和软件信息的 API 集合，常用于性能监控、环境检测和系统管理工具。",
+  "when_used": "获取系统信息、检测运行环境、监控服务器资源、构建系统管理工具。",
+  "example": "const os = require('os');\n\nconsole.log(os.platform());      // 'linux', 'darwin', 'win32'\nconsole.log(os.cpus().length);    // CPU 核心数\nconsole.log(os.totalmem());       // 总内存（字节）\nconsole.log(os.freemem());        // 可用内存\nconsole.log(os.homedir());        // 用户主目录\nconsole.log(os.tmpdir());         // 临时目录\nconsole.log(os.hostname());       // 主机名\nconsole.log(os.userInfo());       // 当前用户信息",
+  "best_practices": ["使用 os.cpus().length 确定 worker 进程数", "使用 os.totalmem() 和 os.freemem() 监控内存", "使用 os.platform() 做跨平台逻辑判断"],
+  "common_mistakes": ["用 os.cpus().length 作为并发数的唯一依据", "在容器环境中 os.cpus() 可能返回宿主机信息", "混淆 os.homedir() 和 process.cwd()"],
+  "error_cases": [{"error": "os.cpus() returns empty array", "solution": "某些受限环境中可能返回空数组，做好 fallback 处理"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["process", "child-process"], "related_skills": ["process", "path"], "scenarios": ["系统信息面板", "环境检测", "资源监控"]},
+  "related_terms": ["process", "platform", "cpus", "memory"],
+  "tags": ["core-module", "system", "info"],
+  "source": "Node.js Documentation"
+}

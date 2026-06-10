@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_token-usage",
+  "term": "Token Usage",
+  "translation": "Token 用量",
+  "layer": "术语层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "Claude Code 使用过程中消耗的 token 数量。",
+  "actual_meaning": "token 用量直接影响 API 成本，需要合理管理以控制开支。",
+  "when_used": "监控成本、优化使用效率、选择合适的模型时。",
+  "example": "```bash\n# 查看 token 使用情况\nclaude --usage\n\n# 使用提示词缓存减少 token 消耗\n# 相同前缀的请求会自动缓存\n```",
+  "best_practices": ["使用提示词缓存减少重复消耗", "合理控制上下文大小", "选择合适大小的模型"],
+  "common_mistakes": ["不监控 token 导致成本失控", "不必要的上下文增加消耗"],
+  "error_cases": [{"error": "token 消耗超出预算", "solution": "使用 --max-tokens 限制或优化提示词"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["claude-code_cli-interface"], "next_skills": ["claude-code_cost-optimization"], "related_skills": ["claude-code_prompt-caching"], "scenarios": ["成本控制", "使用优化"]},
+  "related_terms": ["claude-code_prompt-caching", "claude-code_cost-optimization"],
+  "tags": ["token", "cost", "usage"],
+  "source": "Claude Code 官方文档"
+}

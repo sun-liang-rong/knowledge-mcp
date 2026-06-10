@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_pg_node",
+  "term": "node-postgres (pg)",
+  "translation": "node-postgres (pg)",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "node-postgres (pg) 是 Node.js 最流行的 PostgreSQL 客户端库，支持连接池、参数化查询和流式结果。",
+  "实际含义": "pg 库提供 Client（单连接）和 Pool（连接池）两种模式。支持参数化查询防 SQL 注入，是 PostgreSQL 的标准 Node.js 驱动。",
+  "when_used": "PostgreSQL 数据库操作、API 后端开发、数据密集型应用时。",
+  "example": "const { Pool } = require('pg');\n\nconst pool = new Pool({\n  connectionString: process.env.DATABASE_URL,\n  max: 20,\n  idleTimeoutMillis: 30000\n});\n\n// 参数化查询\nconst { rows } = await pool.query(\n  'SELECT * FROM users WHERE age > $1 AND city = $2',\n  [25, 'Beijing']\n);\n\n// 事务\nconst client = await pool.connect();\ntry {\n  await client.query('BEGIN');\n  await client.query('UPDATE accounts SET balance = balance - $1 WHERE id = $2', [100, 1]);\n  await client.query('UPDATE accounts SET balance = balance + $1 WHERE id = $2', [100, 2]);\n  await client.query('COMMIT');\n} catch (e) {\n  await client.query('ROLLBACK');\n  throw e;\n} finally {\n  client.release();\n}",
+  "best_practices": ["使用连接池（Pool）管理连接", "使用参数化查询防止 SQL 注入", "事务中使用 client.release()"],
+  "common_mistakes": ["字符串拼接 SQL 导致注入", "不释放连接导致连接池耗尽", "不处理连接错误"],
+  "error_cases": [{"error": "Connection pool exhausted", "solution": "检查是否有未释放的连接，增加 max 配置或优化查询"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["knex"], "related_skills": ["mysql2"], "scenarios": ["PostgreSQL", "API 后端", "数据操作"]},
+  "related_terms": ["mysql2", "knex", "prisma-client"],
+  "tags": ["database", "postgresql", "sql"],
+  "source": "https://node-postgres.com/"
+}

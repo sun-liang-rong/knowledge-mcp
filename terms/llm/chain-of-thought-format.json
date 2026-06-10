@@ -1,0 +1,19 @@
+{
+  "id": "llm_chain_of_thought_format",
+  "term": "Chain-of-Thought Format",
+  "translation": "思维链格式",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "引导LLM逐步推理的提示格式，通过要求模型展示推理过程来提升复杂任务的准确性。",
+  "actual_meaning": "在实际开发中，CoT通过添加'Let's think step by step'等触发语或在few-shot示例中展示推理步骤，显著提升数学、逻辑、推理任务的效果。Zero-shot CoT和Few-shot CoT是两种主要方式。",
+  "when_used": "数学推理、逻辑分析、复杂问题求解、需要解释性输出时使用。",
+  "example": "# Zero-shot CoT\nmessages = [\n    {'role': 'user', 'content': 'If a train travels at 60km/h for 2.5 hours, then at 80km/h for 1.5 hours, what is the total distance? Let\\'s think step by step.'}\n]\n# Few-shot CoT\nmessages = [\n    {'role': 'user', 'content': 'Q: Roger has 5 balls. He buys 2 more cans of 3 balls. How many does he have?\\nA: Roger started with 5 balls. 2 cans of 3 balls is 6 balls. 5 + 6 = 11. The answer is 11.'},\n    {'role': 'user', 'content': 'Q: A cafeteria had 23 apples. They used 20 for lunch and bought 6 more. How many do they have?\\nA:'}\n]",
+  "best_practices": ["使用'Let's think step by step'触发CoT", "在few-shot中展示详细推理步骤", "对数学问题要求展示计算过程"],
+  "common_mistakes": ["简单问题也使用CoT浪费token", "推理步骤不够详细", "不验证中间推理步骤的正确性"],
+  "error_cases": [{"error": "CoT推理过程中出现错误", "solution": "要求模型自我检查或使用self-consistency"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["few-shot-format", "zero-shot-format"], "next_skills": ["reasoning-format"], "related_skills": ["reasoning-format", "few-shot-format"], "scenarios": ["数学推理", "逻辑分析"]},
+  "related_terms": ["reasoning-format", "few-shot-format"],
+  "tags": ["chain-of-thought", "reasoning", "prompt"],
+  "source": "Wei et al. 2022"
+}

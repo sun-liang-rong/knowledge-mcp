@@ -1,0 +1,19 @@
+{
+  "id": "networking_edge_computing_net",
+  "term": "Edge Computing",
+  "translation": "边缘计算",
+  "layer": "架构层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "边缘计算是将计算和数据存储从集中式数据中心转移到靠近数据源的网络边缘的技术，通过在CDN边缘节点运行代码来减少延迟和带宽消耗。",
+  "actual_meaning": "边缘计算让开发者在离用户最近的节点运行服务端逻辑（如Cloudflare Workers、Vercel Edge Functions），适用于需要超低延迟的场景，如API网关、A/B测试、个性化内容。",
+  "when_used": "API请求预处理、地理位置路由、A/B测试、个性化内容、IoT数据预处理、实时计算。",
+  "example": "// Cloudflare Worker示例\nexport default {\n  async fetch(request) {\n    const country = request.headers.get('CF-IPCountry');\n    const url = new URL(request.url);\n\n    // 地理位置路由\n    if (country === 'CN') {\n      url.hostname = 'cn.example.com';\n    }\n\n    // 边缘缓存\n    const cache = caches.default;\n    let response = await cache.match(request);\n    if (!response) {\n      response = await fetch(url);\n      const headers = new Headers(response.headers);\n      headers.set('Cache-Control', 'max-age=3600');\n      response = new Response(response.body, { ...response, headers });\n      await cache.put(request, response.clone());\n    }\n    return response;\n  }\n};",
+  "best_practices": ["轻量化边缘逻辑，复杂计算回源", "利用边缘缓存减少回源请求", "实现优雅降级策略", "监控边缘节点执行时间和错误率"],
+  "common_mistakes": ["在边缘节点执行耗时操作", "忽略边缘环境的运行时限制", "未处理边缘节点间的数据一致性", "过度依赖边缘计算忽视源站能力"],
+  "error_cases": [{"error": "边缘函数执行超时", "solution": "简化边缘逻辑，将复杂操作移至源站"}, {"error": "边缘缓存数据不一致", "solution": "实现缓存失效机制，使用ETag或版本号"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["cdn-net", "proxy-net"], "next_skills": [], "related_skills": ["load-balancer-net", "dns-resolution"], "scenarios": ["全球化应用", "实时计算", "API优化"]},
+  "related_terms": ["cdn-net", "serverless", "cloudflare-workers", "edge-function"],
+  "tags": ["架构", "边缘", "CDN", "低延迟"],
+  "source": "Cloudflare Workers / Vercel Edge Functions"
+}

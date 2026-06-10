@@ -1,0 +1,19 @@
+{
+  "id": "typescript_ambient_modules",
+  "term": "Ambient Modules",
+  "translation": "环境模块",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "Ambient Modules 是通过 declare module 语句为没有类型定义的 JavaScript 模块提供类型声明。",
+  "实际含义": "当导入的模块没有 @types 包时，可以创建 .d.ts 文件使用 declare module 为它定义类型。常用语句 declare module 'module-name' {} 提供基本声明。",
+  "when_used": "导入无类型 JS 库、自定义模块类型、为 CSS/图片等非 JS 资源声明类型时。",
+  "example": "// types/images.d.ts\ndeclare module '*.png' {\n  const src: string;\n  export default src;\n}\n\ndeclare module '*.svg' {\n  import { FC, SVGProps } from 'react';\n  const ReactComponent: FC<SVGProps<SVGSVGElement>>;\n  export { ReactComponent };\n  export default string;\n}\n\ndeclare module 'some-untyped-lib' {\n  export function doSomething(x: string): number;\n  export const version: string;\n}",
+  "best_practices": ["使用通配符声明模块模式（*.css, *.png）", "在 types 目录中组织声明文件", "优先寻找 @types 包"],
+  "common_mistakes": ["声明文件未被 tsconfig include", "声明与实际模块导出不匹配", "重复声明导致冲突"],
+  "error_cases": [{"error": "Could not find a declaration file for module 'xxx'", "solution": "创建 .d.ts 文件使用 declare module 'xxx' 声明类型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["declaration"], "next_skills": ["module-augmentation"], "related_skills": ["@types"], "scenarios": ["无类型库集成", "资源文件类型", "自定义声明"]},
+  "related_terms": ["declaration", "@types", "module-augmentation"],
+  "tags": ["types", "declaration", "module"],
+  "source": "https://www.typescriptlang.org/docs/handbook/modules/ambient-modules.html"
+}

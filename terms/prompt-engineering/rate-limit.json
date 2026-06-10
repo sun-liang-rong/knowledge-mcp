@@ -1,0 +1,32 @@
+{
+  "id": "prompt-engineering_rate-limit",
+  "term": "Rate Limit",
+  "translation": "速率限制",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "sub_category": "API使用",
+  "difficulty": "beginner",
+  "definition": "API 提供商对单位时间内请求数量或 Token 使用量设置的上限限制。",
+  "actual_meaning": "速率限制是所有 LLM API 的标配，通常分为每分钟请求数(RPM)和每分钟 Token 数(TPM)两个维度。超出限制会收到 429 错误。不同账户等级的限制不同，付费用户通常有更高额度。开发生产系统时必须考虑限流和重试策略。",
+  "when_used": "1. 开发调用 LLM API 的应用程序时需要考虑限流\n2. 设计高并发系统的请求队列和重试机制\n3. 选择合适的 API 套餐和扩容策略",
+  "example": "```python\nimport time\nimport anthropic\n\ndef call_with_retry(client, **kwargs):\n    max_retries = 3\n    for attempt in range(max_retries):\n        try:\n            return client.messages.create(**kwargs)\n        except anthropic.RateLimitError:\n            wait_time = 2 ** attempt\n            print(f\"Rate limited, waiting {wait_time}s...\")\n            time.sleep(wait_time)\n    raise Exception(\"Max retries exceeded\")\n```",
+  "common_misunderstanding": "1. 认为速率限制只看请求数——实际上 Token 数是更常见的瓶颈\n2. 认为付费就能无限调用——所有账户都有速率限制，只是额度不同",
+  "error_cases": [
+    {
+      "error": "429 Too Many Requests",
+      "description": "短时间内发送了过多请求触发限流",
+      "solution": "实现指数退避重试机制，控制并发请求数量"
+    },
+    {
+      "error": "Token 限制被触发",
+      "description": "单次请求或累计 Token 数超过限制",
+      "solution": "优化提示词长度，控制 max_tokens 参数，使用 Token 计数工具预估"
+    }
+  ],
+  "related_terms": ["batch-api", "cost-optimization", "streaming"],
+  "tags": ["prompt-engineering", "API使用", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

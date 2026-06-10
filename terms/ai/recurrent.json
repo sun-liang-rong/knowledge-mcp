@@ -1,0 +1,32 @@
+{
+  "id": "ai_recurrent",
+  "term": "Recurrent Neural Network",
+  "translation": "循环神经网络",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "网络架构",
+  "difficulty": "intermediate",
+  "definition": "具有循环连接的神经网络，能够处理序列数据并维持对历史信息的记忆。",
+  "actual_meaning": "RNN 通过隐藏状态在时间步之间传递信息，理论上可以处理任意长度的序列。但标准 RNN 存在长期依赖问题，LSTM 和 GRU 通过门控机制缓解了这一问题。在 Transformer 出现之前，RNN 是 NLP 的主流架构。现在 RNN 在时序预测等特定场景仍有应用。",
+  "when_used": "1. 时序数据预测(股票、天气等)\n2. 理解 NLP 架构演进历史\n3. 处理变长序列输入的任务",
+  "example": "```python\nimport torch\nimport torch.nn as nn\n\n# LSTM (RNN 的改进版本)\nclass LSTMModel(nn.Module):\n    def __init__(self, vocab_size, embed_dim, hidden_dim, output_dim):\n        super().__init__()\n        self.embedding = nn.Embedding(vocab_size, embed_dim)\n        self.lstm = nn.LSTM(\n            embed_dim, hidden_dim,\n            num_layers=2,\n            batch_first=True,\n            dropout=0.1,\n            bidirectional=True  # 双向 LSTM\n        )\n        self.fc = nn.Linear(hidden_dim * 2, output_dim)\n\n    def forward(self, x):\n        embedded = self.embedding(x)        # [batch, seq_len, embed_dim]\n        output, (hidden, cell) = self.lstm(embedded)\n        # 取最后时刻的输出\n        hidden = torch.cat((hidden[-2], hidden[-1]), dim=1)\n        return self.fc(hidden)\n\n# RNN 的问题：长期依赖\n# 标准 RNN: h_t = tanh(W_h * h_{t-1} + W_x * x_t)\n# LSTM 通过门控机制选择性遗忘和记忆\n```",
+  "common_misunderstanding": "1. 认为 RNN 已经完全被淘汰——在时序预测等场景仍有应用\n2. 认为 LSTM 和 RNN 是不同的东西——LSTM 是 RNN 的一种改进变体",
+  "error_cases": [
+    {
+      "error": "梯度消失导致长期依赖丢失",
+      "description": "标准 RNN 难以学习长距离依赖关系",
+      "solution": "使用 LSTM 或 GRU，或直接使用 Transformer"
+    },
+    {
+      "error": "序列过长导致内存溢出",
+      "description": "长序列的 BPTT(时间反向传播)消耗大量内存",
+      "solution": "使用截断 BPTT，或改用 Transformer 的并行处理"
+    }
+  ],
+  "related_terms": ["neural-network", "attention", "convolution"],
+  "tags": ["ai", "网络架构", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

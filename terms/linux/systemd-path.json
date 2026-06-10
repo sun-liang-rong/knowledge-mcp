@@ -1,0 +1,19 @@
+{
+  "id": "linux_systemd-path",
+  "term": "systemd Path Unit",
+  "translation": "systemd 路径单元",
+  "layer": "框架层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "systemd Path Unit 监控文件系统路径的变化，当指定路径被创建、修改或删除时触发关联的服务单元。",
+  "actual_meaning": "Path Unit 是 systemd 的文件监控机制，类似 inotify，但集成在 systemd 服务管理中。",
+  "when_used": "需要在文件变化时自动触发操作（如热重载配置、处理上传文件）时使用。",
+  "example": "# /etc/systemd/system/config-watcher.path\n[Unit]\nDescription=Watch config file changes\n\n[Path]\nPathModified=/etc/my-app/config.yaml\nMakeDirectory=yes\n\n[Install]\nWantedBy=multi-user.target\n\n# /etc/systemd/system/config-watcher.service\n[Unit]\nDescription=Reload config on change\n\n[Service]\nType=oneshot\nExecStart=/usr/local/bin/reload-config.sh\n\n# 启用\nsudo systemctl enable --now config-watcher.path\n\n# 监控目录创建\n[Path]\nPathExists=/tmp/trigger\nPathChanged=/var/lib/my-app/data/",
+  "best_practices": ["使用 PathModified 监控文件修改", "使用 PathExists 监控文件创建", "使用 PathChanged 监控目录变化", "配合 oneshot service 执行操作"],
+  "common_mistakes": ["路径不存在导致监控失败", "使用 PathModified 监控目录变化（应用 PathChanged）", "service 未正确关联导致不触发"],
+  "error_cases": [{"error": "Path unit not triggering", "solution": "检查路径是否存在和 path 单元是否 enabled"}, {"error": "Inotify watch limit reached", "solution": "增加 fs.inotify.max_user_watches 配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["systemctl"], "next_skills": ["systemd-slice"], "related_skills": ["systemd-timer", "inotify"], "scenarios": ["配置热重载", "文件监控", "自动处理"]},
+  "related_terms": ["systemd-timer", "systemd-socket"],
+  "tags": ["systemd", "path", "file-watch", "automation"],
+  "source": "systemd Documentation"
+}

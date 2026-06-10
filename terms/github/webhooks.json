@@ -1,0 +1,32 @@
+{
+  "id": "github_webhooks",
+  "term": "Webhooks (Web钩子)",
+  "translation": "Web钩子",
+  "layer": "术语层",
+  "category": "github",
+  "sub_category": "自动化集成",
+  "difficulty": "intermediate",
+  "definition": "GitHub提供的事件通知机制，当仓库发生特定事件（如push、PR、Issue等）时，自动向预配置的URL发送HTTP POST请求，实现与外部系统的实时集成。",
+  "actual_meaning": "Webhooks是GitHub与外部服务集成的基础机制。与轮询相比，Webhooks是实时的、事件驱动的。当代码推送、PR创建或Issue更新时，GitHub会立即向配置的URL发送包含事件详情的JSON payload。接收端可以根据事件类型执行自动化操作，如部署通知、CI触发、Slack消息推送等。需要验证Webhook签名（HMAC）确保请求来源可信。",
+  "when_used": "1. 代码推送时自动触发外部CI/CD系统\n2. PR或Issue事件推送到Slack/钉钉通知\n3. 与自建系统集成实现自定义自动化\n4. 监控仓库的安全事件和异常活动",
+  "example": "```javascript\n// Node.js 接收和处理GitHub Webhook\nconst express = require('express');\nconst crypto = require('crypto');\n\nconst app = express();\nconst WEBHOOK_SECRET = process.env.GITHUB_WEBHOOK_SECRET;\n\n// 验证Webhook签名\nfunction verifySignature(req) {\n  const signature = req.headers['x-hub-signature-256'];\n  const hmac = crypto.createHmac('sha256', WEBHOOK_SECRET);\n  const digest = 'sha256=' + hmac.update(JSON.stringify(req.body)).digest('hex');\n  return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(digest));\n}\n\napp.post('/webhook', express.json(), (req, res) => {\n  // 验证签名\n  if (!verifySignature(req)) {\n    return res.status(401).send('Invalid signature');\n  }\n\n  const event = req.headers['x-github-event'];\n  const payload = req.body;\n\n  switch (event) {\n    case 'push':\n      console.log(`Push to ${payload.ref} by ${payload.pusher.name}`);\n      // 触发部署、发送通知等\n      break;\n    case 'pull_request':\n      console.log(`PR ${payload.action}: ${payload.pull_request.title}`);\n      break;\n    case 'issues':\n      console.log(`Issue ${payload.action}: ${payload.issue.title}`);\n      break;\n  }\n\n  res.status(200).send('OK');\n});\n\n// GitHub仓库中配置Webhook\n// Settings > Webhooks > Add webhook\n// Payload URL: https://your-server.com/webhook\n// Content type: application/json\n// Secret: your-secret-key\n// Events:选择触发事件（push、PR、Issues等）\n```",
+  "common_misunderstanding": "1. 不验证Webhook签名：任何知道URL的人都可以伪造请求，必须验证HMAC签名\n2. 同步处理Webhook请求：GitHub要求在10秒内返回响应，耗时操作应异步处理",
+  "error_cases": [
+    {
+      "error": "Webhook delivery failed with 500",
+      "description": "接收端处理Webhook时发生错误",
+      "solution": "检查服务器日志，确保正确解析payload，捕获异常返回200避免GitHub重试"
+    },
+    {
+      "error": "Webhook signature mismatch",
+      "description": "签名验证失败",
+      "solution": "确认Webhook Secret配置一致，注意不要对body做额外解析后再验证签名"
+    }
+  ],
+  "related_terms": ["github-actions", "ci-cd", "api", "events"],
+  "tags": ["github", "自动化集成", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

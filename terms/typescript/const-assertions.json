@@ -1,0 +1,19 @@
+{
+  "id": "typescript_const-assertions",
+  "term": "Const Assertions",
+  "translation": "const 断言",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "使用 as const 断言将表达式推导为最具体的不可变类型，包括字面量类型和 readonly。",
+  "actual_meaning": "将 let 变为 const 的类型等价物：数组变为 readonly 元组，对象变为 readonly 且属性为字面量类型，原始值变为字面量类型。",
+  "when_used": "定义常量配置、创建字面量类型联合、实现不可变数据结构。",
+  "example": "const ROUTES = ['home', 'about', 'contact'] as const;\ntype Route = typeof ROUTES[number]; // 'home' | 'about' | 'contact'\n\nconst config = {\n  host: 'localhost',\n  port: 3000\n} as const;\n// config.port 的类型是 3000 而非 number",
+  "best_practices": ["用 as const 替代枚举定义常量联合", "配合 typeof 提取类型", "在不需要修改的配置对象上使用"],
+  "common_mistakes": ["对需要修改的变量使用 as const", "不理解 as const 是深层递归的", "与 Object.freeze 混淆（freeze 不改变类型推导）"],
+  "error_cases": [{"error": "Cannot assign to 'x' because it is a read-only property", "solution": "as const 使对象只读，需要修改时不要使用 as const"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["type-inference", "type-assertion"], "next_skills": ["satisfies-operator", "branded-types"], "related_skills": ["readonly", "template-literal-types", "mapped-types"], "scenarios": ["替代枚举", "路由常量定义", "配置对象类型推导"]},
+  "related_terms": ["as-const", "readonly", "literal-types", "typeof"],
+  "tags": ["type-system", "assertion", "immutability"],
+  "source": "TypeScript 3.4+"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_pnpm",
+  "term": "pnpm",
+  "translation": "快速包管理器",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "高性能的 Node.js 包管理器，通过内容寻址存储和硬链接机制实现快速安装和磁盘空间高效利用。",
+  "actual_meaning": "所有包存储在全局 store 中，项目通过硬链接引用，避免重复下载和存储。严格的依赖隔离解决了幽灵依赖问题（Phantom Dependencies）。",
+  "when_used": "替代 npm/yarn 管理项目依赖，特别是在 monorepo 场景中。",
+  "example": "# 初始化\npnpm init\n\n# 安装依赖\npnpm add express\npnpm add -D typescript\n\n# 安装所有依赖\npnpm install\n\n# 运行脚本\npnpm dev\npnpm run build\n\n# Monorepo workspace\n# pnpm-workspace.yaml\npackages:\n  - 'packages/*'\n  - 'apps/*'",
+  "best_practices": ["Monorepo 项目优先使用 pnpm", "使用 pnpm-lock.yaml 锁定版本", "利用 pnpm 的 strict 模式避免幽灵依赖"],
+  "common_mistakes": ["不理解幽灵依赖问题及其危害", "从 npm 迁移时不删除 node_modules 和 package-lock.json", "pnpm 的 node_modules 结构与 npm 不同导致某些工具不兼容"],
+  "error_cases": [{"error": "ERR_PNPM_PEER_DEPS", "solution": "使用 pnpm add 或在 .npmrc 中设置 auto-install-peers=true"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["package-json", "npm-scripts"], "next_skills": ["turborepo"], "related_skills": ["npm-scripts", "package-json", "npx"], "scenarios": ["Monorepo 管理", "依赖优化", "团队协作"]},
+  "related_terms": ["npm", "yarn", "monorepo", "workspace", "hardlink"],
+  "tags": ["package-manager", "monorepo", "performance"],
+  "source": "pnpm Documentation"
+}

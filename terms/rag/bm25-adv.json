@@ -1,0 +1,19 @@
+{
+  "id": "rag_bm25_adv",
+  "term": "Advanced BM25",
+  "translation": "高级BM25优化",
+  "layer": "最佳实践层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "BM25算法的高级优化技术，包括参数调优、领域适配和与现代检索方法的融合",
+  "actual_meaning": "在实际开发中，通过调整k1/b参数、使用领域自适应的IDF、优化分词策略等方法提升BM25在特定场景的检索效果",
+  "when_used": "当标准BM25效果不佳需要优化，或需要与向量检索深度结合时",
+  "example": "```python\nclass AdvancedBM25:\n    def __init__(self, k1=1.5, b=0.75, delta=1.0):\n        self.k1 = k1\n        self.b = b\n        self.delta = delta  # BM25+改进\n    \n    def score(self, query, doc):\n        score = 0\n        for term in query:\n            tf = doc.term_freq(term)\n            idf = self.compute_idf(term)\n            doc_len_norm = (1 - self.b + self.b * doc.length / self.avg_dl)\n            \n            # BM25+ 公式\n            tf_component = (tf * (self.k1 + 1)) / (tf + self.k1 * doc_len_norm) + self.delta\n            score += idf * tf_component\n        return score\n    \n    def compute_idf(self, term):\n        # 使用概率IDF\n        n_t = self.doc_freq(term)\n        return log((self.N - n_t + 0.5) / (n_t + 0.5) + 1)\n```",
+  "best_practices": ["根据数据调优k1和b参数", "使用BM25+改进公式", "优化中文分词策略", "与向量检索互补使用"],
+  "common_mistakes": ["使用默认参数不调优", "分词策略不适合目标语言", "忽略BM25+等改进变体"],
+  "error_cases": [{"error": "BM25在短查询上召回率低", "solution": "结合查询扩展和混合检索策略"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["bm25"], "next_skills": ["splade"], "related_skills": ["hybrid-search-rag", "ensemble-retrieval"], "scenarios": ["搜索优化", "混合检索", "中文检索"]},
+  "related_terms": ["bm25", "splade", "hybrid-search-rag"],
+  "tags": ["bm25", "advanced", "optimization", "lexical"],
+  "source": "BM25+ Research + Practical Optimization"
+}

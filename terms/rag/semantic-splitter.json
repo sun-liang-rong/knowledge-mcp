@@ -1,0 +1,19 @@
+{
+  "id": "rag_semantic-splitter",
+  "term": "Semantic Splitter",
+  "translation": "语义分割器",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "基于文本语义相似度进行分割的策略，当相邻句子的语义发生显著变化时进行切分，确保每个块语义连贯。",
+  "actual_meaning": "Semantic Splitter在实际开发中通过计算句子向量的余弦相似度来检测语义边界，比固定规则分割更智能。",
+  "when_used": "当文档主题跨度大、需要语义连贯的块或固定规则分割效果不佳时使用语义分割。",
+  "example": "// Semantic Splitter\nimport { SemanticChunker } from 'langchain/text_splitter';\n\nconst chunker = new SemanticChunker(\n  new OpenAIEmbeddings(),\n  {\n    breakpointThresholdType: 'percentile',\n    breakpointThresholdAmount: 90\n  }\n);\n\nconst chunks = await chunker.splitText(document);\n\n// 工作原理:\n// 1. 将文本分割为句子\n// 2. 计算相邻句子的嵌入向量\n// 3. 计算相邻句子的余弦相似度\n// 4. 当相似度低于阈值时切分\n// 5. 合并过短的块\n\n// 自定义实现\nasync function semanticSplit(text, embeddings, threshold = 0.75) {\n  const sentences = splitSentences(text);\n  const vectors = await embeddings.embedDocuments(sentences);\n  \n  const chunks = [];\n  let currentChunk = [sentences[0]];\n  \n  for (let i = 1; i < sentences.length; i++) {\n    const similarity = cosineSimilarity(vectors[i-1], vectors[i]);\n    if (similarity < threshold) {\n      chunks.push(currentChunk.join(' '));\n      currentChunk = [];\n    }\n    currentChunk.push(sentences[i]);\n  }\n  if (currentChunk.length) chunks.push(currentChunk.join(' '));\n  return chunks;\n}",
+  "best_practices": ["调整相似度阈值适应不同文档", "使用百分位数而非固定阈值", "嵌入模型选择影响分割质量", "验证分割后的检索效果"],
+  "common_mistakes": ["阈值设置不当导致过细或过粗分割", "嵌入模型质量影响分割准确性", "计算成本高但收益不明显"],
+  "error_cases": [{"error": "分割过细导致块数过多", "solution": "提高相似度阈值或设置最小块大小"}, {"error": "分割过粗导致主题混合", "solution": "降低相似度阈值"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["rag_recursive-character-splitter", "rag_embedding"], "next_skills": ["rag_agentic-splitter"], "related_skills": ["rag_chunk-metadata"], "scenarios": ["主题跨度大的文档", "高质量RAG", "学术论文处理"]},
+  "related_terms": ["text-splitter", "embedding", "cosine-similarity"],
+  "tags": ["splitting", "semantic", "intelligent"],
+  "source": "LangChain SemanticChunker"
+}

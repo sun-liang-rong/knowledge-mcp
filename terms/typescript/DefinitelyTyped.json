@@ -1,0 +1,19 @@
+{
+  "id": "typescript_DefinitelyTyped",
+  "term": "DefinitelyTyped",
+  "translation": "DefinitelyTyped",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "DefinitelyTyped 是最大的 TypeScript 类型定义仓库，托管在 GitHub，为数千个 JavaScript 库提供类型定义。",
+  "实际含义": "DefinitelyTyped 的类型定义通过 @types 作用域发布到 npm。社区贡献者维护，是 TypeScript 生态的重要基础设施。",
+  "when_used": "为 JS 库贡献类型定义、查找库的类型包、了解类型生态时。",
+  "example": "# 为库贡献类型定义\n# 1. Fork DefinitelyTyped 仓库\n# 2. 在 types/ 目录创建类型文件\n# 3. 创建测试文件\n# 4. 提交 PR\n\n# 查找类型包\nnpm search @types/lodash\n\n# 使用 dts-gen 生成类型模板\nnpx dts-gen --dt --name my-module --template module",
+  "best_practices": ["检查库是否已内置类型", "为自己的库贡献类型到 DefinitelyTyped", "使用 dtslint 检查类型质量"],
+  "common_mistakes": ["不检查库是否自带类型就安装 @types", "类型定义版本与库版本不匹配", "贡献类型时忽略测试"],
+  "error_cases": [{"error": "@types 包版本与库版本不兼容", "solution": "检查 @types 包的版本说明，安装匹配的版本"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["@types", "ambient-declarations"], "related_skills": ["type-acquisition"], "scenarios": ["类型查找", "类型贡献", "生态了解"]},
+  "related_terms": ["@types", "ambient-modules"],
+  "tags": ["types", "community", "ecosystem"],
+  "source": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+}

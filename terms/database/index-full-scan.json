@@ -1,0 +1,19 @@
+{
+  "id": "database_index-full-scan",
+  "term": "Index Full Scan",
+  "translation": "索引全扫描",
+  "layer": "术语层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "对索引的所有叶节点进行顺序扫描的访问方式，通常在需要按索引顺序返回全部数据或无法使用范围条件时发生。",
+  "actual_meaning": "索引全扫描虽然比全表扫描快(因为索引更紧凑)，但仍然是大规模数据操作，应尽量避免在大表上触发。",
+  "when_used": "当查询需要返回大部分表数据、使用ORDER BY索引列或优化器认为全索引扫描比全表扫描更优时使用。",
+  "example": "-- 触发索引全扫描的查询\nEXPLAIN SELECT COUNT(*) FROM orders;\n-- 优化器可能选择 Index Full Scan on PRIMARY\n-- 因为索引比表数据更紧凑\n\nEXPLAIN SELECT * FROM orders ORDER BY created_at;\n-- 如果created_at有索引，可能使用 Index Full Scan\n\nEXPLAIN SELECT DISTINCT status FROM orders;\n-- 可能使用 status列上的索引全扫描",
+  "best_practices": ["检查是否真的需要全扫描", "考虑添加WHERE条件缩小范围", "利用覆盖索引减少I/O", "对比全表扫描的成本"],
+  "common_mistakes": ["以为索引全扫描就是高效的", "不加WHERE条件的COUNT(*)", "忽略了全扫描对缓冲池的影响"],
+  "error_cases": [{"error": "索引全扫描比全表扫描更慢", "solution": "索引聚簇度低导致大量随机I/O，考虑优化表结构"}, {"error": "大表索引全扫描导致超时", "solution": "添加合适的WHERE条件或使用分页"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_index"], "next_skills": ["database_index-only-scan"], "related_skills": ["database_index-range-scan"], "scenarios": ["数据统计", "全量排序", "去重查询"]},
+  "related_terms": ["index", "execution-plan", "index-only-scan"],
+  "tags": ["index", "full-scan", "performance"],
+  "source": "数据库执行计划文档"
+}

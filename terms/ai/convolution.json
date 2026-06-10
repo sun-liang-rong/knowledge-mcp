@@ -1,0 +1,32 @@
+{
+  "id": "ai_convolution",
+  "term": "Convolution",
+  "translation": "卷积",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "网络架构",
+  "difficulty": "intermediate",
+  "definition": "使用可学习的滤波器(卷积核)在输入数据上滑动，提取局部特征的运算操作。",
+  "actual_meaning": "卷积是 CNN(卷积神经网络)的核心操作。通过小尺寸的卷积核在图像上滑动，可以高效提取边缘、纹理、形状等层次化特征。卷积的参数共享和局部连接特性大大减少了参数量。虽然 Transformer 在 NLP 领域取代了 RNN，但 CNN 在计算机视觉领域仍有广泛应用。",
+  "when_used": "1. 图像分类、目标检测等计算机视觉任务\n2. 处理具有空间结构的数据(图像、音频频谱图)\n3. 特征提取和模式识别",
+  "example": "```python\nimport torch.nn as nn\n\n# 卷积操作示例\nclass ConvNet(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.features = nn.Sequential(\n            # Conv2d(输入通道, 输出通道, 卷积核大小, 填充)\n            nn.Conv2d(3, 32, kernel_size=3, padding=1),\n            nn.ReLU(),\n            nn.MaxPool2d(2),      # 28x28 -> 14x14\n\n            nn.Conv2d(32, 64, kernel_size=3, padding=1),\n            nn.ReLU(),\n            nn.MaxPool2d(2),      # 14x14 -> 7x7\n\n            nn.Conv2d(64, 128, kernel_size=3, padding=1),\n            nn.ReLU(),\n            nn.AdaptiveAvgPool2d(1)  # 7x7 -> 1x1\n        )\n        self.classifier = nn.Linear(128, 10)\n\n    def forward(self, x):\n        x = self.features(x)\n        x = x.view(x.size(0), -1)\n        return self.classifier(x)\n```",
+  "common_misunderstanding": "1. 认为卷积只能处理图像——任何有局部结构的数据都可以用卷积\n2. 认为卷积核越大越好——小卷积核堆叠通常比大卷积核效果更好且参数更少",
+  "error_cases": [
+    {
+      "error": "特征图尺寸计算错误",
+      "description": "卷积后输出尺寸不符合预期，导致后续层报错",
+      "solution": "使用公式 output_size = (input_size - kernel_size + 2*padding) / stride + 1"
+    },
+    {
+      "error": "感受野不足",
+      "description": "网络层数不够导致感受野太小，无法捕捉大范围特征",
+      "solution": "增加层数或使用空洞卷积(Dilated Convolution)扩大感受野"
+    }
+  ],
+  "related_terms": ["neural-network", "attention", "recurrent"],
+  "tags": ["ai", "网络架构", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

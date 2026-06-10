@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_kubectl",
+  "term": "kubectl",
+  "translation": "Kubernetes 命令行工具",
+  "layer": "术语层",
+  "category": "kubernetes",
+  "difficulty": "beginner",
+  "definition": "Kubernetes 官方命令行工具，用于与集群 API Server 交互，执行资源的创建、查看、更新和删除等操作。",
+  "actual_meaning": "kubectl 是 K8s 日常运维的核心工具，通过 kubeconfig 配置集群连接，支持声明式和命令式操作。掌握 kubectl 是 K8s 入门的必备技能。",
+  "when_used": "集群管理、资源部署调试、日志查看、故障排查、CI/CD 流水线。",
+  "example": "kubectl get pods -A\nkubectl apply -f deployment.yaml\nkubectl logs -f pod-name\nkubectl exec -it pod-name -- /bin/sh",
+  "best_practices": ["使用 kubectl apply 而非 create/update", "配置 kubectl 别名提高效率", "使用 -o yaml/json 查看详细信息", "生产环境限制 kubectl 权限"],
+  "common_mistakes": ["在错误的 context 下操作", "使用 kubectl delete --force 导致数据丢失", "不使用 --dry-run 预览变更"],
+  "error_cases": [{"error": "the server doesn't have a resource type", "solution": "检查 API 版本和资源类型拼写"}, {"error": "connection refused", "solution": "检查 kubeconfig 配置和集群可达性"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["kustomize", "helm"], "related_skills": ["kustomize", "helm", "label", "annotation"], "scenarios": ["集群日常管理", "应用部署", "故障排查"]},
+  "related_terms": ["kustomize", "helm", "label", "annotation", "selector"],
+  "tags": ["kubernetes", "cli", "tool", "management"],
+  "source": "https://kubernetes.io/docs/reference/kubectl/"
+}

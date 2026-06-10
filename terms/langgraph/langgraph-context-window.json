@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-context-window",
+  "term": "LangGraph Context Window",
+  "translation": "LangGraph上下文窗口",
+  "layer": "概念层",
+  "category": "langgraph",
+  "difficulty": "advanced",
+  "definition": "LangGraph中管理LLM上下文窗口（context window）的技术，处理长对话历史的截断、压缩和优化，确保不超出模型的token限制。",
+  "实际_meaning": "在实际开发中用于处理长对话场景，需要智能截断或压缩历史消息，保留关键信息同时控制token使用。",
+  "实际_meaning": "在实际开发中用于处理长对话场景，需要智能截断或压缩历史消息，保留关键信息同时控制token使用。",
+  "when_used": "长对话Agent、历史消息过多、需要控制token成本时使用。",
+  "example": "from langchain_core.messages import trim_messages\n\n# 配置消息裁剪\ntrimmer = trim_messages(\n  max_tokens=4000,\n  strategy='last',\n  token_counter=len,  # 或使用tiktoken\n  include_system=True,\n  allow_partial=False\n)\n\n# 在节点中使用\ndef agent_node(state):\n    messages = trimmer.invoke(state['messages'])\n    response = llm.invoke(messages)\n    return {'messages': [response]}",
+  "best_practices": ["使用trim_messages自动裁剪", "保留系统消息和最近的对话", "使用摘要压缩旧的对话历史"],
+  "common_mistakes": ["简单截断导致重要上下文丢失", "未考虑工具调用消息的token开销", "上下文窗口管理不当导致回答质量下降"],
+  "error_cases": [{"error": "LLM报错超出上下文限制", "solution": "使用trim_messages裁剪历史消息，设置合理的max_tokens"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["langgraph_state", "langgraph_memory"], "next_skills": ["langgraph_token-budget", "langgraph_cost-tracking"], "related_skills": ["langgraph_token-budget", "langgraph_memory"], "scenarios": ["长对话", "token管理", "成本控制"]},
+  "related_terms": ["trim_messages", "context-window", "token-limit", "message-history"],
+  "tags": ["上下文窗口", "Token管理", "长对话", "优化"],
+  "source": "LangGraph官方文档"
+}

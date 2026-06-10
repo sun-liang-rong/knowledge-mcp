@@ -1,0 +1,19 @@
+{
+  "id": "vue_use-template-ref",
+  "term": "useTemplateRef",
+  "translation": "模板引用钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "Vue 3.5+提供的组合式API，通过ref属性获取模板中DOM元素或子组件实例的引用。",
+  "actual_meaning": "在实际开发中用于直接操作DOM元素（如聚焦、滚动）、调用子组件方法、测量元素尺寸等需要访问底层DOM或组件实例的场景。",
+  "when_used": "需要操作DOM元素、调用子组件暴露的方法、集成第三方DOM库时使用。",
+  "example": "<script setup>\nimport { useTemplateRef, onMounted } from 'vue'\nconst inputRef = useTemplateRef('myInput')\nonMounted(() => {\n  inputRef.value?.focus()\n})\n</script>\n<template>\n  <input ref=\"myInput\" />\n</template>",
+  "best_practices": ["在onMounted后访问ref确保DOM已挂载", "使用可选链操作符处理null情况", "使用defineExpose暴露子组件方法"],
+  "common_mistakes": ["在setup顶层直接访问ref.value", "未处理ref为null的边界情况", "子组件未使用defineExpose导致ref访问不到方法"],
+  "error_cases": [{"error": "ref.value为null", "solution": "确保在onMounted生命周期后访问，或使用v-if条件渲染时处理null"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vue_composition-api", "vue_lifecycle"], "next_skills": ["vue_component-communication", "vue_dom-manipulation"], "related_skills": ["vue_defineExpose", "vue_lifecycle"], "scenarios": ["DOM操作", "表单聚焦", "第三方库集成"]},
+  "related_terms": ["ref attribute", "defineExpose", "onMounted", "DOM"],
+  "tags": ["模板引用", "DOM", "组合式API"],
+  "source": "Vue.js官方文档"
+}

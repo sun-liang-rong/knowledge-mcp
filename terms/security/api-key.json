@@ -1,0 +1,32 @@
+{
+  "id": "api_key",
+  "term": "API Key",
+  "translation": "接口密钥",
+  "layer": "概念层",
+  "category": "security",
+  "sub_category": "安全",
+  "difficulty": "beginner",
+  "definition": "API Key是服务提供商颁发给调用方的一串唯一标识字符，用于识别调用者身份、控制访问权限和进行使用量计费。",
+  "actual_meaning": "API Key在实际开发中是最简单的API认证方式。它本质上是一个长字符串，调用方在请求时通过请求头、查询参数或请求体传递。服务端通过API Key识别调用方身份并应用相应的权限和配额限制。API Key适合服务端到服务端的通信，不适合暴露在前端代码中，因为它不像OAuth Token有过期时间和细粒度权限控制。",
+  "when_used": "1. 调用第三方API服务（如天气API、支付API、短信API）\n2. 内部微服务之间的认证\n3. 控制API的访问频率和配额限制\n4. 开放平台中为开发者分配访问凭证",
+  "example": "```javascript\n// 通过请求头传递 API Key\nconst response = await fetch('https://api.example.com/data', {\n  headers: {\n    'X-API-Key': 'sk-xxxxxxxxxxxxxxxxxxxx',\n    'Content-Type': 'application/json'\n  }\n});\n\n// 服务端验证 API Key (Express中间件)\nfunction apiKeyAuth(req, res, next) {\n  const apiKey = req.headers['x-api-key'];\n  if (!apiKey) {\n    return res.status(401).json({ error: 'API Key 缺失' });\n  }\n  const validKey = apiKeyStore.get(apiKey);\n  if (!validKey) {\n    return res.status(403).json({ error: 'API Key 无效' });\n  }\n  req.apiClient = validKey;  // 携带客户端信息\n  next();\n}\n\napp.use('/api', apiKeyAuth);\n```",
+  "common_misunderstanding": "1. 认为API Key是安全的认证方式 — API Key没有过期时间，泄露后需要手动轮换；重要场景应使用OAuth Token\n2. 将API Key硬编码在前端代码或公开仓库中 — API Key应通过环境变量管理，前端应用应使用后端代理转发请求",
+  "error_cases": [
+    {
+      "error": "401 Unauthorized - Invalid API Key",
+      "description": "API Key无效、已过期或已被撤销",
+      "solution": "检查API Key是否正确复制（无多余空格）；确认Key是否已过期或被平台撤销；重新生成新的API Key"
+    },
+    {
+      "error": "API Key泄露",
+      "description": "API Key被提交到公开代码仓库或暴露在前端代码中",
+      "solution": "立即在平台撤销泄露的Key并生成新的；使用环境变量或密钥管理服务存储Key；配置.gitignore排除.env文件"
+    }
+  ],
+  "related_terms": ["oauth2", "jwt", "token", "authentication"],
+  "tags": ["security", "安全", "beginner", "认证", "API"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "javascript_singleton_pattern",
+  "term": "Singleton Pattern",
+  "translation": "单例模式",
+  "layer": "架构层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "单例模式确保一个类只有一个实例，并提供全局访问点。在 JavaScript 中，模块本身就是单例的，所以单例模式的实现更简单。",
+  "actual_meaning": "JavaScript 模块系统天然支持单例（模块只会执行一次），所以很多场景不需要显式实现单例模式。但类单例、全局状态管理等场景仍需要。",
+  "when_used": "需要全局唯一实例、配置管理器、数据库连接池、日志服务、缓存管理等场景。",
+  "example": "// 模块单例（最常用）\n// config.js\nconst config = {\n  apiUrl: 'https://api.example.com',\n  timeout: 5000\n};\nexport default config;\n\n// 类单例\nclass Database {\n  static #instance = null;\n\n  constructor() {\n    if (Database.#instance) {\n      return Database.#instance;\n    }\n    this.connected = false;\n    Database.#instance = this;\n  }\n\n  static getInstance() {\n    if (!Database.#instance) {\n      Database.#instance = new Database();\n    }\n    return Database.#instance;\n  }\n\n  connect() {\n    if (!this.connected) {\n      this.connected = true;\n      console.log('Connected');\n    }\n  }\n}\n\nconst db1 = Database.getInstance();\nconst db2 = Database.getInstance();\nconsole.log(db1 === db2); // true",
+  "best_practices": ["优先使用 ES Module 的单例特性", "使用私有静态字段存储实例", "提供 getInstance() 静态方法", "考虑测试时的单例重置问题"],
+  "common_mistakes": ["在测试中无法重置单例状态", "单例导致紧耦合（全局状态）", "过度使用单例变成全局变量的变体"],
+  "error_cases": [{"error": "单例状态在测试间泄漏", "solution": "提供 resetInstance() 方法或使用依赖注入替代"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_class", "javascript_class_static"], "next_skills": ["javascript_observer_pattern"], "related_skills": ["javascript_module_pattern", "javascript_factory_pattern"], "scenarios": ["全局配置", "数据库连接", "日志服务", "缓存管理"]},
+  "related_terms": ["module-pattern", "factory-pattern", "class-static"],
+  "tags": ["pattern", "singleton", "creation", "global"],
+  "source": "Design Patterns"
+}

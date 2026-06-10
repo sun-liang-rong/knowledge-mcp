@@ -1,0 +1,19 @@
+{
+  "id": "llm_arena",
+  "term": "Arena (LLM Arena)",
+  "translation": "LLM竞技场",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "通过匿名对比投票评估LLM能力的平台，用户对两个模型的回复进行盲评。",
+  "actual_meaning": "Chatbot Arena(LMSYS)是最知名的LLM评估平台。基于Elo评分系统排名，比基准测试更能反映真实用户体验。分数来自真实用户的盲评，避免了基准测试的过拟合问题。",
+  "when_used": "了解不同模型的真实能力对比；选择部署哪个模型；跟踪LLM领域的最新进展；验证自家模型的竞争力。",
+  "example": "# Chatbot Arena 使用方式\n# 访问: https://chat.lmsys.org/\n# 1. 输入问题\n# 2. 两个匿名模型同时回复\n# 3. 用户投票选择更好的回复\n# 4. 揭示模型身份，更新Elo排名\n\n# Arena排名示例(2024)\narena_rankings = {\n    'GPT-4o': 1287,\n    'Claude-3.5-Sonnet': 1271,\n    'Gemini-1.5-Pro': 1260,\n    'Llama-3-70B': 1200\n}",
+  "best_practices": ["Arena排名是模型选型的重要参考", "关注特定领域的Arena排名(如代码、中文)", "结合基准测试和Arena排名综合评估", "注意投票样本量影响排名可信度"],
+  "common_mistakes": ["只看Arena排名不看具体场景", "忽略投票样本量的统计显著性", "将Arena排名等同于模型质量排名"],
+  "error_cases": [{"error": "Arena排名与实际使用体验不符", "solution": "Arena反映平均偏好，具体场景可能不同"}, {"error": "新模型排名波动大", "solution": "等待更多投票数据，排名会趋于稳定"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["model-card"], "next_skills": ["benchmark-eval", "custom-eval"], "related_skills": ["benchmark-eval", "model-card"], "scenarios": ["模型选型", "竞争分析"]},
+  "related_terms": ["benchmark-eval", "model-card", "arena"],
+  "tags": ["评估", "排名", "社区"],
+  "source": "LMSYS Chatbot Arena"
+}

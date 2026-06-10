@@ -1,0 +1,19 @@
+{
+  "id": "typescript_recursive_template_literal",
+  "term": "Recursive Template Literal Types",
+  "translation": "递归模板字面量类型",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "expert",
+  "definition": "递归地处理模板字面量类型，逐字符或逐段操作字符串类型，实现复杂的字符串类型变换。",
+  "actual_meaning": "递归模板字面量类型结合模板字面量和递归条件类型，实现字符串类型的安全变换。典型操作：字符串反转、分割、驼峰转换、路径解析等。TypeScript 4.5+ 的尾递归优化使递归模板字面量类型更高效。",
+  "when_used": "1. 类型安全的字符串分割\n2. CSS 类名组合验证\n3. 路由路径类型解析\n4. 字符串格式转换",
+  "example": "```typescript\n// 字符串分割\ntype Split<S extends string, D extends string> =\n  S extends `${infer F}${D}${infer R}`\n    ? [F, ...Split<R, D>]\n    : [S];\n\ntype S1 = Split<'foo.bar.baz', '.'>; // ['foo', 'bar', 'baz']\n\n// 驼峰转换\ntype CamelCase<S extends string> =\n  S extends `${infer F}_${infer R}`\n    ? `${F}${Capitalize<CamelCase<R>>}`\n    : S;\n\ntype CC = CamelCase<'foo_bar_baz'>; // 'fooBarBaz'\n\n// 字符串反转\ntype Reverse<S extends string> =\n  S extends `${infer F}${infer R}`\n    ? `${Reverse<R>}${F}`\n    : '';\n\ntype Rev = Reverse<'hello'>; // 'olleh'\n\n// 路径参数提取\ntype PathParams<S extends string> =\n  S extends `${string}[${infer Param}]${infer Rest}`\n    ? Param | PathParams<Rest>\n    : never;\n\ntype Params = PathParams<'/users/[id]/posts/[postId]'>;\n// 'id' | 'postId'\n\n// 字符串重复\ntype Repeat<S extends string, N extends number, A extends string = '', I extends unknown[] = []>\n  = I['length'] extends N ? A : Repeat<S, N, `${A}${S}`, [...I, unknown]>;\n\ntype R1 = Repeat<'ab', 3>; // 'ababab'\n```",
+  "best_practices": ["使用尾递归优化减少类型实例化深度", "设置合理的递归深度上限", "将复杂字符串操作拆分为多个辅助类型", "在 TypeScript 4.5+ 中利用尾递归优化"],
+  "common_mistakes": ["递归深度超过 TypeScript 限制", "未处理空字符串的终止情况", "在模板中使用联合类型导致类型膨胀", "忽略尾递归优化导致编译性能问题"],
+  "error_cases": [{"error": "Type instantiation is excessively deep", "solution": "添加递归深度计数器或限制输入字符串长度"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["recursive-conditional", "template-literal-types-adv"], "next_skills": [], "related_skills": ["type-safe-api-client", "type-safe-event-emitter"], "scenarios": ["字符串类型操作", "路由类型", "CSS 类型"]},
+  "related_terms": ["template-literal-types-adv", "recursive-conditional", "infer"],
+  "tags": ["typescript", "类型体操", "高级", "字符串"],
+  "source": "开发者知识图谱"
+}

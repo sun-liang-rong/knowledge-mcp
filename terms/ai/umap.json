@@ -1,0 +1,19 @@
+{
+  "id": "ai_umap",
+  "term": "Uniform Manifold Approximation and Projection",
+  "translation": "均匀流形近似与投影",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "基于黎曼几何和代数拓扑的非线性降维方法，比t-SNE更快且更好地保持全局结构。",
+  "actual_meaning": "在实际开发中，UMAP比t-SNE速度更快、可扩展到更大数据集，且能更好地保持数据的全局结构。支持监督和半监督降维，也可用于聚类和异常检测。",
+  "when_used": "大规模数据可视化、需要保持全局结构、替代t-SNE进行降维时使用。",
+  "example": "import umap\nreducer = umap.UMAP(n_components=2, n_neighbors=15, min_dist=0.1, random_state=42)\nX_2d = reducer.fit_transform(X_scaled)\nplt.scatter(X_2d[:, 0], X_2d[:, 1], c=labels)\n# 监督UMAP\nreducer_supervised = umap.UMAP(n_components=2)\nX_2d = reducer_supervised.fit_transform(X, y=labels)",
+  "best_practices": ["先标准化数据", "调整n_neighbors控制局部vs全局结构", "使用监督UMAP提升分类可视化效果"],
+  "common_mistakes": ["不标准化数据导致结果差", "n_neighbors设置过小丢失全局结构", "将UMAP降维结果直接用于下游任务"],
+  "error_cases": [{"error": "UMAP运行内存不足", "solution": "先用PCA降到50-100维再运行UMAP"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dimensionality-reduction", "t-sne"], "next_skills": ["autoencoder"], "related_skills": ["pca", "t-sne"], "scenarios": ["大规模可视化", "聚类"]},
+  "related_terms": ["t-sne", "pca", "dimensionality-reduction"],
+  "tags": ["visualization", "nonlinear", "manifold"],
+  "source": "McInnes et al. 2018"
+}

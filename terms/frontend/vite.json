@@ -1,0 +1,32 @@
+{
+  "id": "frontend_vite",
+  "term": "Vite",
+  "translation": "Vite 构建工具",
+  "layer": "框架层",
+  "category": "frontend",
+  "sub_category": "前端开发",
+  "difficulty": "beginner",
+  "definition": "基于原生 ES Modules 的新一代前端构建工具，开发阶段无需打包即可启动，生产构建使用 Rollup，启动速度极快。",
+  "actual_meaning": "Vite 在开发时利用浏览器原生 ESM 支持，按需编译请求的模块而非预先打包整个项目，因此冷启动速度极快。生产构建时使用 Rollup 进行打包优化。Vite 对 Vue、React、Svelte 等主流框架提供开箱即用的支持，配置简洁，已成为新项目的首选构建工具。",
+  "when_used": "1. 新建前端项目需要快速启动开发服务器时\n2. 大型项目开发时 Webpack 冷启动过慢需要提升开发体验时\n3. 需要开箱即用的 TypeScript、JSX、CSS Modules 等支持时\n4. 开发 Vue 3 或 React 项目时",
+  "example": "```javascript\n// vite.config.js\nimport { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\n\nexport default defineConfig({\n  plugins: [react()],\n  server: {\n    port: 3000,\n    proxy: {\n      '/api': 'http://localhost:8080',\n    },\n  },\n  build: {\n    outDir: 'dist',\n    sourcemap: true,\n  },\n});\n```",
+  "common_misunderstanding": "1. 认为 Vite 只能用于 Vue 项目，实际上 Vite 框架无关，支持 React、Svelte 等所有主流框架\n2. 认为 Vite 完全不需要打包，生产环境仍然使用 Rollup 进行打包优化",
+  "error_cases": [
+    {
+      "error": "CommonJS 模块在 Vite 中报错",
+      "description": "Vite 开发模式基于原生 ESM，部分 CommonJS 模块无法直接使用",
+      "solution": "在 vite.config.js 的 optimizeDeps.include 中预构建该依赖，或寻找 ESM 版本"
+    },
+    {
+      "error": "环境变量未生效",
+      "description": "Vite 只暴露以 VITE_ 为前缀的环境变量",
+      "solution": "将自定义环境变量重命名为 VITE_ 开头，或通过 envPrefix 配置修改前缀"
+    }
+  ],
+  "related_terms": ["bundler", "webpack", "esbuild", "rollup", "turbopack"],
+  "tags": ["frontend", "前端", "工程化", "构建工具", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

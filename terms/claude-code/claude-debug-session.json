@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-debug-session",
+  "term": "Claude Debug Session",
+  "translation": "Claude 调试会话",
+  "layer": "最佳实践层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "使用 Claude Code 进行系统化调试的工作流程，包括问题复现、根因分析和修复验证。",
+  "actual_meaning": "Claude 可以读取错误日志、分析堆栈跟踪、搜索相关代码并提出修复方案，形成一个完整的调试辅助流程。",
+  "when_used": "遇到难以定位的 bug、需要分析复杂错误日志或需要系统性排查问题时。",
+  "example": "```bash\n# 将错误日志发送给 Claude\ncat error.log | claude \"分析这个错误并定位问题根源\"\n\n# 交互式调试\nclaude\n> 我在运行 npm test 时遇到了这个错误：TypeError: Cannot read property 'id' of undefined\n> 请帮我定位问题\n\n# 分析堆栈跟踪\nclaude \"运行 npm start 后报错，请分析错误原因\" \n```",
+  "best_practices": ["提供完整的错误信息和堆栈跟踪", "描述问题的复现步骤", "让 Claude 先分析再修复，不要直接让它改代码"],
+  "common_mistakes": ["只提供部分错误信息", "不说明复现条件", "直接让 Claude 修改代码而不先分析"],
+  "error_cases": [{"error": "Claude cannot reproduce the issue", "solution": "提供更详细的环境信息和复现步骤"}, {"error": "Fix introduces new bugs", "solution": "让 Claude 在修复后运行测试验证"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-cli", "claude-tool-use"], "next_skills": ["claude-test-strategy", "ci-integration"], "related_skills": ["debug-workflow", "test-generation"], "scenarios": ["Bug 修复", "错误分析", "问题排查"]},
+  "related_terms": ["debug-workflow", "test-generation", "refactoring-pattern"],
+  "tags": ["debugging", "troubleshooting", "workflow"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/overview"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "security_cors_security",
+  "term": "CORS Security",
+  "translation": "跨域资源共享安全",
+  "layer": "最佳实践层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "CORS安全涉及正确配置跨域资源共享策略，通过Access-Control-Allow-Origin等头部控制哪些外部域名可以访问API资源，防止未授权的跨域数据访问。",
+  "actual_meaning": "CORS配置错误是常见的安全问题。使用通配符*或动态反射Origin头部会导致任意网站可读取API数据，配合CSRF可造成严重安全问题。",
+  "when_used": "API服务跨域配置、前后端分离部署、第三方API集成、微服务通信。",
+  "example": "# 安全CORS配置\n\n# Express.js - 精确配置\nconst cors = require('cors');\nconst ALLOWED_ORIGINS = ['https://app.example.com', 'https://admin.example.com'];\n\napp.use(cors({\n    origin: function(origin, callback) {\n        if (!origin || ALLOWED_ORIGINS.includes(origin)) {\n            callback(null, true);\n        } else {\n            callback(new Error('Not allowed by CORS'));\n        }\n    },\n    methods: ['GET', 'POST', 'PUT', 'DELETE'],\n    allowedHeaders: ['Content-Type', 'Authorization'],\n    credentials: true,\n    maxAge: 86400\n}));\n\n# Nginx配置\n# 精确设置允许的源\nadd_header Access-Control-Allow-Origin \"https://app.example.com\";\nadd_header Access-Control-Allow-Methods \"GET, POST, PUT, DELETE\";\nadd_header Access-Control-Allow-Headers \"Content-Type, Authorization\";\nadd_header Access-Control-Allow-Credentials \"true\";",
+  "best_practices": ["精确指定允许的Origin而非通配符", "限制允许的HTTP方法", "限制允许的请求头", "不使用反射Origin的方式"],
+  "common_mistakes": ["Access-Control-Allow-Origin: * 配合凭证", "动态反射Origin头部", "允许所有HTTP方法", "Pre-flight缓存时间过长"],
+  "error_cases": [{"error": "CORS配置导致合法跨域请求被拒绝", "solution": "检查Origin白名单是否包含前端域名"}, {"error": "任意网站可读取API数据", "solution": "不要动态反射Origin，使用固定白名单"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["http"], "next_skills": ["content-security-policy"], "related_skills": ["csrf", "clickjacking"], "scenarios": ["API安全", "跨域配置", "前后端分离"]},
+  "related_terms": ["cors", "csrf", "origin", "preflight"],
+  "tags": ["安全", "跨域", "CORS", "API"],
+  "source": "W3C CORS / OWASP"
+}

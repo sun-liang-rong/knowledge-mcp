@@ -1,0 +1,37 @@
+{
+  "id": "github_github_cli",
+  "term": "GitHub CLI",
+  "translation": "GitHub命令行",
+  "layer": "框架层",
+  "category": "github",
+  "sub_category": "版本控制",
+  "difficulty": "beginner",
+  "definition": "GitHub官方提供的命令行工具（gh），允许开发者在终端中完成GitHub上的大部分操作，包括管理PR、Issue、仓库、Actions等。",
+  "actual_meaning": "GitHub CLI（gh）是GitHub官方推出的命令行客户端，将GitHub的核心功能带入终端。开发者可以在不离开命令行的情况下创建PR、查看Issue、管理仓库设置、触发Actions工作流等。它还支持GitHub API的直接调用，适合脚本自动化和CI/CD场景。对于习惯终端操作的开发者，gh显著提升了工作效率。",
+  "when_used": "1. 在终端中管理Pull Request和Issue\n2. 自动化GitHub操作的脚本编写\n3. CI/CD流水线中调用GitHub API\n4. 快速克隆和创建仓库",
+  "example": "```bash\n# 1. 安装GitHub CLI\n# macOS\nbrew install gh\n# Windows\nwinget install --id GitHub.cli\n# Linux (Ubuntu/Debian)\nsudo apt install gh\n\n# 2. 登录GitHub\ngh auth login\n# 选择GitHub.com -> HTTPS -> 浏览器登录\n\n# 3. 克隆仓库\nggh repo clone owner/repo\n\n# 4. 创建仓库\ngh repo create my-project --public\n\n# 5. 查看和管理PR\ngh pr list\ngh pr view 123\ngh pr create --title \"新功能\" --body \"描述\"\ngh pr checkout 123\ngh pr merge 123\n\n# 6. 查看和管理Issue\ngh issue list\ngh issue view 456\ngh issue create --title \"Bug报告\" --body \"描述\"\ngh issue close 456\n\n# 7. 查看Actions状态\ngh run list\ngh run view 12345\ngh run watch 12345\n\n# 8. 直接调用GitHub API\ngh api repos/owner/repo/releases\ngh api graphql -f query='{ viewer { login } }'\n\n# 9. 创建Release\ngh release create v1.0.0 --title \"v1.0.0\" --notes \"首次发布\"\n\n# 10. 配置别名\ngh alias set pv 'pr view'\ngh pv 123\n```",
+  "common_misunderstanding": "1. gh可以替代git：gh只处理GitHub相关操作，Git操作仍需git命令\n2. gh只能用于GitHub：gh目前只支持GitHub.com和GitHub Enterprise\n3. gh需要浏览器：gh支持设备代码流，可以在无浏览器环境中登录",
+  "error_cases": [
+    {
+      "error": "认证失败",
+      "description": "gh命令提示未登录或token过期",
+      "solution": "执行gh auth login重新登录，或gh auth refresh刷新token"
+    },
+    {
+      "error": "API速率限制",
+      "description": "频繁调用API触发GitHub速率限制",
+      "solution": "使用gh auth status查看剩余配额，减少不必要的API调用"
+    },
+    {
+      "error": "命令不存在",
+      "description": "gh命令提示未知子命令",
+      "solution": "更新gh到最新版本：gh extension install或brew upgrade gh"
+    }
+  ],
+  "related_terms": ["github", "pull_request", "issue", "actions", "api"],
+  "tags": ["github", "命令行", "CLI", "工具", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

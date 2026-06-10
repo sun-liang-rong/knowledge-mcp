@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-git-integration",
+  "term": "VS Code Git Integration",
+  "translation": "VS Code Git集成",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "VS Code内置的Git集成，支持源代码管理面板、内联差异显示、分支管理、提交、推送等Git操作。",
+  "actual_meaning": "VS Code的Git集成让大部分Git操作无需离开编辑器。Source Control面板显示变更文件，内联差异高亮显示修改，支持暂存、提交、推送、拉取等操作。",
+  "when_used": "1. 查看代码变更\n2. 暂存和提交\n3. 分支切换\n4. 解决冲突\n5. 查看提交历史",
+  "example": "```json\n// .vscode/settings.json\n{\n  \"git.autofetch\": true,\n  \"git.confirmSync\": false,\n  \"git.enableSmartCommit\": true,\n  \"git.postCommitCommand\": \"push\",\n  \"git.suggestSmartCommit\": true,\n  \"diffEditor.ignoreTrimWhitespace\": false\n}\n```\n\n```bash\n# VS Code Git快捷键\n# Ctrl+Shift+G: 打开Source Control\n# Ctrl+Enter: 提交\n# Ctrl+Shift+P > Git: 查看命令面板\n\n# GitLens扩展增强\ncode --install-extension eamodio.gitlens\n\n# Git功能\n# 1. 内联差异显示\n# 2. 侧边栏差异对比\n# 3. 暂存单行更改\n# 4. 分支管理\n# 5. 提交历史查看\n```\n\n```json\n// Git配置\n// .gitconfig\n[core]\n  autocrlf = input\n[color]\n  ui = auto\n[pull]\n  rebase = true\n[push]\n  autoSetupRemote = true\n```",
+  "best_practices": ["启用autofetch", "配置智能提交", "安装GitLens增强功能"],
+  "common_mistakes": ["不使用暂存区", "提交信息不规范", "忽略冲突解决"],
+  "error_cases": [{"error": "Git not found", "solution": "安装Git并配置PATH"}, {"error": "Merge conflicts", "solution": "使用VS Code的冲突解决工具"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vscode"], "next_skills": [], "related_skills": ["vscode-workspace"], "scenarios": ["版本控制", "代码管理"]},
+  "related_terms": ["vscode-workspace"],
+  "tags": ["vscode", "git", "version-control", "scm"],
+  "source": "VS Code文档 Git"
+}

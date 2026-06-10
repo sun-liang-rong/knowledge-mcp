@@ -1,0 +1,25 @@
+{
+  "id": "js_strings",
+  "term": "JavaScript Strings",
+  "translation": "JavaScript字符串",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "文本数据的表示。",
+  "实际含义": "字符串是JavaScript中处理文本的基本方式。ES6引入了模板字符串、新的字符串方法等。掌握字符串操作对于文本处理非常重要。",
+  "when_used": "1. 文本处理\n2. 数据格式化\n3. 用户输入\n4. API响应\n5. 日志记录",
+  "example": "```javascript\n// 1. 创建字符串\nconst str = 'Hello';\nconst str2 = \"Hello\";\nconst str3 = `Hello ${name}`;\n\n// 2. 访问字符\nstr[0]; // 'H'\nstr.charAt(0); // 'H'\nstr.charCodeAt(0); // 72\n\n// 3. 查找\nstr.indexOf('l'); // 2\nstr.lastIndexOf('l'); // 3\nstr.includes('llo'); // true\nstr.startsWith('He'); // true\nstr.endsWith('lo'); // true\nstr.search(/l/); // 2\n\n// 4. 截取\nstr.slice(1, 3); // 'el'\nstr.substring(1, 3); // 'el'\nstr.substr(1, 3); // 'ell'\n\n// 5. 转换\nstr.toUpperCase();\nstr.toLowerCase();\nstr.trim();\nstr.trimStart();\nstr.trimEnd();\n\n// 6. 替换\nstr.replace('l', 'L');\nstr.replaceAll('l', 'L');\n\n// 7. 分割连接\nstr.split('');\n['a', 'b'].join('');\n\n// 8. 模板字符串\nconst name = 'John';\nconst greeting = `Hello, ${name}!`;\nconst multiLine = `\n  Line 1\n  Line 2\n`;\n\n// 9. 标签模板\nfunction tag(strings, ...values) {\n  return strings[0] + values[0].toUpperCase();\n}\ntag`Hello ${name}`;\n```",
+  "best_practices": ["使用模板字符串", "使用includes代替indexOf", "使用startsWith/endsWith"],
+  "common_mistakes": ["字符串不可变", "Unicode问题", "正则表达式转义"],
+  "error_cases": [{"error": "字符串编码问题", "solution": "使用正确的编码"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": [],
+    "next_skills": ["regex", "text_processing"],
+    "related_skills": ["template_literal", "regex", "unicode"],
+    "scenarios": ["文本处理", "数据格式化", "用户输入"]
+  },
+  "related_terms": ["template_literal", "regex", "unicode", "encoding"],
+  "tags": ["JavaScript", "字符串", "文本处理"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

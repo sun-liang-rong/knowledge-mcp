@@ -1,0 +1,19 @@
+{
+  "id": "security_security_misconfiguration",
+  "term": "Security Misconfiguration",
+  "translation": "安全配置错误",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "安全配置错误是指应用、框架、服务器、数据库等组件的安全设置不正确或使用默认配置，导致信息泄露、未授权访问或其他安全风险。",
+  "actual_meaning": "安全配置错误是OWASP Top 10中最常见的漏洞类别，包括默认密码未改、调试模式未关闭、不必要端口开放、目录列表启用、详细错误信息暴露等。",
+  "when_used": "服务器部署、应用上线、环境配置、CI/CD流水线、云服务配置。",
+  "example": "# 常见安全配置错误\n\n# 1. Nginx目录列表\n# 错误：autoindex on;\n# 正确：autoindex off;\n\n# 2. Express生产环境\n# 错误\napp.set('debug', true);\n# 正确\napp.set('debug', false);\nNODE_ENV=production\n\n# 3. 安全头部配置\nadd_header X-Content-Type-Options \"nosniff\";\nadd_header X-XSS-Protection \"1; mode=block\";\nadd_header Referrer-Policy \"strict-origin-when-cross-origin\";\nadd_header Permissions-Policy \"geolocation=()\";\n\n# 4. 错误处理\n@app.errorhandler(500)\ndef handle_error(e):\n    return {'error': 'Internal Server Error'}, 500  # 不暴露栈信息",
+  "best_practices": ["使用安全配置基线检查", "最小化安装组件和功能", "自动化安全配置审计", "分离开发和生产环境配置", "定期更新组件和补丁"],
+  "common_mistakes": ["生产环境开启调试模式", "使用默认管理员密码", "不必要端口和服务未关闭", "错误信息暴露堆栈跟踪", "目录列表未禁用"],
+  "error_cases": [{"error": "错误页面暴露服务器版本和技术栈", "solution": "自定义错误页面，隐藏服务器版本信息"}, {"error": "AWS S3存储桶配置为公开访问", "solution": "审查S3策略，使用AWS Config规则自动检查"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["http"], "next_skills": ["sensitive-data-exposure", "insufficient-logging"], "related_skills": ["cors-security", "content-security-policy"], "scenarios": ["安全加固", "上线检查", "安全审计"]},
+  "related_terms": ["hsts", "csp", "waf", "hardening"],
+  "tags": ["安全", "配置", "OWASP", "加固"],
+  "source": "OWASP Top 10"
+}

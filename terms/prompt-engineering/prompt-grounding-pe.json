@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_grounding",
+  "term": "Prompt Grounding",
+  "translation": "提示接地",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "将提示的输出锚定到具体事实来源，减少模型幻觉的技术",
+  "actual_meaning": "在实际开发中，要求模型基于提供的上下文或可验证的事实生成答案，明确区分已知信息和推测",
+  "when_used": "当需要确保输出的事实准确性，减少幻觉风险时",
+  "example": "```python\ndef grounded_prompt(question, context):\n    return f\"\"\"基于以下参考资料回答问题。如果参考资料中没有足够信息，请明确说明。\n\n参考资料:\n{context}\n\n问题: {question}\n\n要求:\n1. 只使用参考资料中的信息\n2. 引用具体的参考资料段落\n3. 如果信息不足，说明缺少什么信息\n4. 不要推测或编造信息\n\n回答:\"\"\"\n```",
+  "best_practices": ["提供充分的参考资料", "明确要求基于证据回答", "要求模型标注信息来源", "处理信息不足的情况"],
+  "common_mistakes": ["参考资料不充分", "未明确禁止推测", "未处理信息矛盾"],
+  "error_cases": [{"error": "模型忽略参考资料自行编造", "solution": "加强提示中的接地约束，使用few-shot示例"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-augmentation-pe"], "next_skills": [], "related_skills": ["prompt-citation-pe", "grounding"], "scenarios": ["事实问答", "RAG系统", "可信AI"]},
+  "related_terms": ["grounding", "prompt-citation-pe", "faithfulness"],
+  "tags": ["grounding", "factuality", "anti-hallucination", "evidence"],
+  "source": "Grounding Research"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "javascript_optional_chaining_js",
+  "term": "Optional Chaining Operator",
+  "translation": "可选链运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "?. 运算符，在访问对象属性或调用方法时，如果左侧为 null 或 undefined，短路返回 undefined 而非抛出 TypeError。",
+  "actual_meaning": "安全访问嵌套属性的语法糖，替代 obj && obj.a && obj.a.b 的冗长检查，大幅简化空值保护代码。",
+  "when_used": "需要安全访问可能为 null/undefined 的嵌套属性、可选的方法调用、动态属性访问时使用。",
+  "example": "const user = { address: { city: 'Beijing' } };\n\n// 属性访问\nconst city = user?.address?.city; // 'Beijing'\nconst zip = user?.address?.zip; // undefined（不报错）\nconst name = user?.profile?.name; // undefined\n\n// 方法调用\nconst result = user?.getName?.(); // undefined\n\n// 动态属性\nconst key = 'name';\nconst val = user?.[key]; // undefined\n\n// 数组元素\nconst first = arr?.[0]; // undefined if arr is null\n\n// 赋值不支持\n// user?.name = 'test'; // SyntaxError",
+  "best_practices": ["使用 ?. 替代冗长的 && 链式检查", "与 ?? 配合设置默认值: user?.name ?? 'default'", "不要过度使用，确定属性存在时直接访问", "赋值左侧不能使用可选链"],
+  "common_mistakes": ["在赋值左侧使用 ?. 导致语法错误", "过度使用 ?. 掩盖了数据结构问题", "?. 短路返回 undefined 不是 null"],
+  "error_cases": [{"error": "SyntaxError: Invalid left-hand side in assignment", "solution": "可选链不能用在赋值左侧，先检查再赋值"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_null_undefined"], "next_skills": ["javascript_nullish_coalescing_js"], "related_skills": ["javascript_short_circuit", "javascript_truthy_falsy"], "scenarios": ["API 响应处理", "DOM 元素访问", "可选配置处理"]},
+  "related_terms": ["nullish-coalescing-js", "optional-chaining", "short-circuit"],
+  "tags": ["operator", "es2020", "optional", "chaining"],
+  "source": "ECMAScript 2020"
+}

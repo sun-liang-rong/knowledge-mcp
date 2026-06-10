@@ -1,0 +1,19 @@
+{
+  "id": "frontend_parser_blocking",
+  "term": "Parser-Blocking Scripts",
+  "translation": "解析器阻塞脚本",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "没有 async 或 defer 属性的 <script> 标签，浏览器遇到时会暂停 HTML 解析，下载并执行脚本后才继续解析，是最强的阻塞类型。",
+  "actual_meaning": "解析器阻塞脚本会完全暂停 DOM 构建，直到脚本下载和执行完成。在网速慢或脚本大的情况下，这会导致页面长时间白屏。与 defer（下载异步、执行延迟到 DOM 解析后）和 async（下载异步、加载完立即执行）不同，解析器阻塞脚本的下载和执行都是同步阻塞的。",
+  "when_used": "1. 理解默认 script 标签行为\n2. 诊断页面白屏或加载慢问题\n3. 优化脚本加载策略",
+  "example": "```html\n<!-- 解析器阻塞（默认，不推荐） -->\n<script src='heavy.js'></script>\n<!-- 浏览器暂停解析 -> 下载 heavy.js -> 执行 -> 继续解析 -->\n\n<!-- defer：下载异步，DOM 解析后执行，保持顺序 -->\n<script src='lib.js' defer></script>\n<script src='app.js' defer></script>\n<!-- 先解析 DOM，再按顺序执行 lib.js -> app.js -->\n\n<!-- async：下载异步，加载完立即执行 -->\n<script src='analytics.js' async></script>\n<!-- 加载完就执行，不管 DOM 是否解析完 -->\n\n<!-- 最佳实践 -->\n<head>\n  <link rel='preload' href='critical.js' as='script'>\n</head>\n<body>\n  <!-- 页面内容 -->\n  <script src='critical.js' defer></script>\n  <script src='app.js' defer></script>\n</body>\n```\n```javascript\n// 检测解析器阻塞脚本\n// Chrome DevTools -> Performance -> 查看 Main 线程\n// 黄色长条表示脚本解析阻塞\n```",
+  "best_practices": ["始终使用 defer 或 async 属性", "将 script 标签放在 body 底部", "使用 preload 提前加载关键脚本", "拆分大脚本为多个小脚本"],
+  "common_mistakes": ["在 head 中放置大量解析器阻塞脚本", "混淆 defer 和 async 的行为差异", "使用 defer 但脚本间有依赖关系却未保证顺序", "将关键脚本标记为 async 导致执行顺序不确定"],
+  "error_cases": [{"error": "页面白屏时间过长", "solution": "检查 head 中的解析器阻塞脚本，改用 defer 或 async，将脚本移到 body 底部"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["render-blocking"], "next_skills": ["preload-hint", "code-splitting"], "related_skills": ["modulepreload", "asset-compression"], "scenarios": ["脚本加载优化", "白屏问题", "加载策略"]},
+  "related_terms": ["render-blocking", "preload-hint", "code-splitting"],
+  "tags": ["frontend", "性能", "脚本", "阻塞"],
+  "source": "开发者知识图谱"
+}

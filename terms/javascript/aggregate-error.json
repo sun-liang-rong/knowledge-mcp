@@ -1,0 +1,19 @@
+{
+  "id": "javascript_aggregate_error",
+  "term": "AggregateError",
+  "translation": "AggregateError 聚合错误",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "AggregateError 表示多个错误的聚合，通常在 Promise.all() 或 Promise.any() 等操作中当多个 Promise 失败时抛出。包含 errors 数组属性。",
+  "actual_meaning": "当需要同时报告多个错误时使用，最常见于 Promise.any() 所有 Promise 都失败时。也可以手动创建来收集多个验证错误。",
+  "when_used": "Promise.any 所有失败、批量操作中收集多个错误、表单多字段验证时使用。",
+  "example": "// Promise.any 所有失败时\ntry {\n  await Promise.any([\n    Promise.reject(new Error('Error 1')),\n    Promise.reject(new Error('Error 2')),\n    Promise.reject(new Error('Error 3'))\n  ]);\n} catch (error) {\n  if (error instanceof AggregateError) {\n    console.log('All failed:', error.errors);\n    error.errors.forEach(e => console.log(e.message));\n  }\n}\n\n// 手动创建\nfunction validateAll(data, validators) {\n  const errors = validators\n    .map(v => v(data))\n    .filter(result => result !== null);\n\n  if (errors.length > 0) {\n    throw new AggregateError(errors, 'Validation failed');\n  }\n}\n\n// 使用\ntry {\n  validateAll(formData, [\n    validateEmail,\n    validatePassword,\n    validateName\n  ]);\n} catch (error) {\n  if (error instanceof AggregateError) {\n    error.errors.forEach(e => showError(e.message));\n  }\n}",
+  "best_practices": ["使用 AggregateError 收集多个错误", "提供有意义的错误消息", "配合 Promise.any 使用", "表单验证中收集所有字段错误"],
+  "common_mistakes": ["不检查 error.errors 数组", "AggregateError 本身也是一个 Error", "混淆 AggregateError 和普通的 Error 数组"],
+  "error_cases": [{"error": "Uncaught (in promise) AggregateError", "solution": "catch 中检查 error instanceof AggregateError 并遍历 error.errors"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_error_handling", "javascript_promise_any"], "next_skills": ["javascript_error_cause"], "related_skills": ["javascript_promise_all_settled", "javascript_error_handling"], "scenarios": ["批量错误处理", "表单验证", "Promise.all/any 错误"]},
+  "related_terms": ["error-cause", "Promise.any", "Promise.allSettled", "error-handling"],
+  "tags": ["error", "aggregate", "es2021", "promise"],
+  "source": "ECMAScript 2021"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ai_cross_entropy",
+  "term": "Cross Entropy Loss",
+  "translation": "交叉熵损失",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "衡量模型预测概率分布与真实标签分布之间差异的损失函数。",
+  "actual_meaning": "分类任务的标准损失函数。LLM的预训练和微调也基于交叉熵。数值上等于负对数似然，越小说明预测越准确。",
+  "when_used": "多分类任务的输出层损失；语言模型的下一个token预测；任何需要概率输出的分类场景。",
+  "example": "import torch.nn as nn\n# PyTorch内置CrossEntropyLoss包含Softmax\nloss_fn = nn.CrossEntropyLoss()\nlogits = model(input)  # 未经softmax的原始输出\nloss = loss_fn(logits, target_labels)\n# 二分类用BCELoss\nbce_loss = nn.BCEWithLogitsLoss()\nloss = bce_loss(logits, binary_labels)",
+  "best_practices": ["分类任务首选CrossEntropyLoss", "配合标签平滑(label smoothing)提高泛化", "数值不稳定时使用LogSoftmax + NLLLoss", "类别不平衡时使用加权交叉熵"],
+  "common_mistakes": ["CrossEntropyLoss输入前额外加Softmax导致重复计算", "二分类时误用CrossEntropy而非BCE", "忽略类别不平衡导致模型偏向多数类"],
+  "error_cases": [{"error": "loss突然变为NaN", "solution": "检查标签是否超出类别范围，或使用label smoothing"}, {"error": "训练准确率高但loss不下降", "solution": "检查是否有标签错误或数据泄露"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["softmax", "gradient-descent"], "next_skills": ["label-smoothing", "focal-loss"], "related_skills": ["softmax", "relu"], "scenarios": ["分类任务训练", "语言模型预训练"]},
+  "related_terms": ["softmax", "loss-function", "gradient-descent"],
+  "tags": ["损失函数", "分类", "核心概念"],
+  "source": "信息论与深度学习"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-analytics",
+  "term": "Prompt Analytics",
+  "translation": "提示分析",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "对提示的使用数据进行统计分析和洞察提取的技术，包括使用模式、效果趋势、用户行为和成本分析。",
+  "actual_meaning": "Prompt Analytics在实际开发中用于基于数据驱动的提示优化决策，识别改进机会和优化方向。",
+  "when_used": "当需要基于数据优化提示、分析使用模式或生成效果报告时使用提示分析。",
+  "example": "// Prompt Analytics分析\nconst analytics = {\n  // 使用分析\n  usage: {\n    totalRequests: 10000,\n    uniqueUsers: 500,\n    avgTokensPerRequest: 850,\n    totalCost: 150.50\n  },\n  \n  // 效果分析\n  quality: {\n    successRate: 0.95,\n    avgConfidence: 0.82,\n    hallucinationRate: 0.03,\n    formatErrorRate: 0.02\n  },\n  \n  // 趋势分析\n  trends: {\n    dailySuccessRate: [...],\n    weeklyCost: [...],\n    topFailureReasons: [\n      { reason: 'format_error', count: 150 },\n      { reason: 'off_topic', count: 80 }\n    ]\n  },\n  \n  // A/B测试结果\n  abTests: [\n    {\n      variant: 'v2_with_examples',\n      successRate: 0.97,\n      avgLatency: 1200,\n      recommendation: 'deploy'\n    }\n  ]\n};\n\n// 自动生成优化建议\nfunction generateInsights(analytics) {\n  const insights = [];\n  if (analytics.quality.hallucinationRate > 0.05) {\n    insights.push('建议增强grounding约束');\n  }\n  if (analytics.usage.avgTokensPerRequest > 1000) {\n    insights.push('建议优化提示减少token消耗');\n  }\n  return insights;\n}",
+  "best_practices": ["定期生成分析报告", "基于数据驱动优化决策", "设置关键指标的基线", "识别改进机会和异常"],
+  "common_mistakes": ["不分析数据只看数字", "忽略长期趋势只看短期", "分析结果不用于优化"],
+  "error_cases": [{"error": "分析数据不准确", "solution": "检查数据收集和计算逻辑"}, {"error": "优化建议不可操作", "solution": "将建议转化为具体的可执行步骤"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-engineering_prompt-monitoring"], "next_skills": ["prompt-engineering_prompt-ab-test"], "related_skills": ["prompt-engineering_prompt-logging"], "scenarios": ["效果优化", "成本分析", "使用报告"]},
+  "related_terms": ["prompt-monitoring", "prompt-ab-test", "prompt-evaluation"],
+  "tags": ["analytics", "data-driven", "optimization"],
+  "source": "Prompt Analytics最佳实践"
+}

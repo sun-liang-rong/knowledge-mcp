@@ -1,0 +1,51 @@
+{
+  "id": "agent_memory",
+  "term": "Agent Memory",
+  "translation": "Agent记忆系统",
+  "category": "agent",
+  "sub_category": "Agent核心",
+  "difficulty": "advanced",
+  "definition": "AI Agent存储和检索信息的系统，包括短期记忆和长期记忆。",
+  "实际含义": "记忆系统是Agent的核心组件之一。短期记忆存储当前对话上下文，长期记忆存储历史交互和学习到的知识。记忆系统让Agent能够维持对话连贯性、学习用户偏好、从历史经验中学习。",
+  "skill_tree": {
+    "level": "agent_engineer",
+    "prerequisites": ["agent_architecture"],
+    "next_skills": ["multi_agent", "evaluation"],
+    "related_skills": ["vector_database", "rag", "context_management"],
+    "scenarios": ["对话系统", "个性化助手", "学习系统"]
+  },
+  "when_used": [
+    "构建对话Agent时",
+    "需要记住用户偏好时",
+    "需要从历史学习时",
+    "长对话管理时"
+  ],
+  "example": "```typescript\n// 1. 短期记忆（对话历史）\ninterface Message {\n  role: 'user' | 'assistant' | 'system';\n  content: string;\n  timestamp: Date;\n}\n\nclass ConversationMemory {\n  private messages: Message[] = [];\n  private maxTokens: number;\n  \n  constructor(maxTokens: number = 4000) {\n    this.maxTokens = maxTokens;\n  }\n  \n  addMessage(message: Message) {\n    this.messages.push(message);\n    this.trimToTokenLimit();\n  }\n  \n  getMessages(): Message[] {\n    return [...this.messages];\n  }\n  \n  private trimToTokenLimit() {\n    let totalTokens = 0;\n    const trimmed: Message[] = [];\n    \n    // 从最新的消息开始\n    for (let i = this.messages.length - 1; i >= 0; i--) {\n      const tokens = this.countTokens(this.messages[i].content);\n      if (totalTokens + tokens > this.maxTokens) break;\n      totalTokens += tokens;\n      trimmed.unshift(this.messages[i]);\n    }\n    \n    this.messages = trimmed;\n  }\n  \n  private countTokens(text: string): number {\n    // 简化的token计算\n    return Math.ceil(text.length / 4);\n  }\n  \n  clear() {\n    this.messages = [];\n  }\n}\n\n// 2. 长期记忆（向量存储）\nimport { OpenAIEmbeddings } from '@langchain/openai';\nimport { Chroma } from '@langchain/community/vectorstores/chroma';\nimport { Document } from '@langchain/core/documents';\n\nclass LongTermMemory {\n  private vectorStore: Chroma;\n  private embeddings: OpenAIEmbeddings;\n  \n  constructor() {\n    this.embeddings = new OpenAIEmbeddings();\n  }\n  \n  async initialize() {\n    this.vectorStore = await Chroma.fromDocuments(\n      [],\n      this.embeddings,\n      { collectionName: 'agent-memory' }\n    );\n  }\n  \n  async remember(content: string, metadata: Record<string, any> = {}) {\n    const doc = new Document({\n      pageContent: content,\n      metadata: {\n        ...metadata,\n        timestamp: new Date().toISOString()\n      }\n    });\n    \n    await this.vectorStore.addDocuments([doc]);\n  }\n  \n  async recall(query: string, k: number = 5) {\n    const results = await this.vectorStore.similaritySearchWithScore(query, k);\n    return results.map(([doc, score]) => ({\n      content: doc.pageContent,\n      metadata: doc.metadata,\n      similarity: score\n    }));\n  }\n}\n\n// 3. 组合记忆系统\nclass AgentMemory {\n  private shortTerm: ConversationMemory;\n  private longTerm: LongTermMemory;\n  \n  constructor() {\n    this.shortTerm = new ConversationMemory(4000);\n    this.longTerm = new LongTermMemory();\n  }\n  \n  async initialize() {\n    await this.longTerm.initialize();\n  }\n  \n  async addInteraction(userMessage: string, assistantResponse: string) {\n    // 添加到短期记忆\n    this.shortTerm.addMessage({\n      role: 'user',\n      content: userMessage,\n      timestamp: new Date()\n    });\n    \n    this.shortTerm.addMessage({\n      role: 'assistant',\n      content: assistantResponse,\n      timestamp: new Date()\n    });\n    \n    // 存储到长期记忆\n    await this.longTerm.remember(\n      `User: ${userMessage}\\nAssistant: ${assistantResponse}`,\n      { type: 'conversation' }\n    );\n  }\n  \n  async getContext(currentMessage: string) {\n    // 获取相关的历史记忆\n    const relevantMemories = await this.longTerm.recall(currentMessage);\n    \n    // 组合短期和长期记忆\n    return {\n      recentMessages: this.shortTerm.getMessages(),\n      relevantMemories: relevantMemories.slice(0, 3)\n    };\n  }\n}\n\n// 4. 结构化记忆\nclass StructuredMemory {\n  private facts: Map<string, any> = new Map();\n  private preferences: Map<string, any> = new Map();\n  \n  rememberFact(key: string, value: any) {\n    this.facts.set(key, {\n      value,\n      timestamp: new Date(),\n      confidence: 1.0\n    });\n  }\n  \n  getFact(key: string) {\n    return this.facts.get(key);\n  }\n  \n  rememberPreference(userId: string, preference: string, value: any) {\n    const key = `${userId}:${preference}`;\n    this.preferences.set(key, {\n      value,\n      timestamp: new Date()\n    });\n  }\n  \n  getPreference(userId: string, preference: string) {\n    const key = `${userId}:${preference}`;\n    return this.preferences.get(key);\n  }\n  \n  exportMemory() {\n    return {\n      facts: Object.fromEntries(this.facts),\n      preferences: Object.fromEntries(this.preferences)\n    };\n  }\n  \n  importMemory(data: any) {\n    this.facts = new Map(Object.entries(data.facts));\n    this.preferences = new Map(Object.entries(data.preferences));\n  }\n}\n\n// 5. 使用示例\nasync function createAgent() {\n  const memory = new AgentMemory();\n  await memory.initialize();\n  \n  // 用户交互\n  await memory.addInteraction(\n    '我喜欢Python编程',\n    '了解，您喜欢Python编程。我会在后续推荐中考虑这一点。'\n  );\n  \n  // 获取上下文\n  const context = await memory.getContext('推荐一些编程语言');\n  console.log('Recent messages:', context.recentMessages);\n  console.log('Relevant memories:', context.relevantMemories);\n}\n```",
+  "common_misunderstanding": [
+    "记忆越多越好：过多记忆会增加成本和延迟",
+    "记忆总是准确的：记忆可能包含错误信息",
+    "不需要清理记忆：应该定期清理过时记忆"
+  ],
+  "error_cases": [
+    {
+      "error": "记忆溢出",
+      "description": "记忆超出上下文窗口限制",
+      "solution": "实现记忆压缩或摘要"
+    },
+    {
+      "error": "记忆不相关",
+      "description": "检索到的记忆与当前上下文不相关",
+      "solution": "优化检索策略，使用重排序"
+    },
+    {
+      "error": "隐私问题",
+      "description": "记忆包含敏感信息",
+      "solution": "实现记忆过滤和脱敏"
+    }
+  ],
+  "related_terms": ["agent", "vector_database", "rag", "context_window", "conversation"],
+  "tags": ["AI", "Agent", "记忆系统", "RAG"],
+  "source": "LangChain文档, 记忆系统研究论文",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

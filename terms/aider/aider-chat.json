@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-chat",
+  "term": "Aider Chat Commands",
+  "translation": "Aider 聊天命令",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider 交互式聊天界面中的斜杠命令集，用于控制会话行为和管理上下文。",
+  "actual_meaning": "斜杠命令是 Aider 的核心交互方式，涵盖文件管理、上下文控制、Git 操作和会话管理等功能。",
+  "when_used": "在 Aider 交互式会话中需要执行特定操作时。",
+  "example": "```bash\n# 常用聊天命令\n/add <file>       # 添加文件到聊天\n/drop <file>      # 从聊天移除文件\n/ls               # 列出聊天中的文件\n/clear            # 清空聊天历史\n/undo             # 撤销最后一次 AI 修改\n/diff             # 显示最近的修改差异\n/tokens           # 显示 token 使用情况\n/run <cmd>        # 运行 shell 命令\n/test <cmd>       # 运行测试命令\n/lint <cmd>       # 运行 lint 命令\n/ask              # 切换到询问模式\n/code             # 切换到代码模式\n/web <url>        # 获取网页内容\n/voice            # 语音输入模式\n/help             # 显示帮助\n```",
+  "best_practices": ["熟悉常用命令提高效率", "使用 /run 和 /test 验证修改", "使用 /tokens 监控成本"],
+  "common_mistakes": ["不知道 /undo 可以撤销 AI 修改", "不使用 /test 验证代码正确性"],
+  "error_cases": [{"error": "Unknown command", "solution": "使用 /help 查看所有可用命令"}, {"error": "Command not working", "solution": "检查命令语法和参数"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["aider-install"], "next_skills": ["aider-config", "aider-multi-file"], "related_skills": ["aider-help"], "scenarios": ["日常操作", "会话管理"]},
+  "related_terms": ["aider-help", "aider-undo", "aider-diff"],
+  "tags": ["commands", "slash-commands", "interaction"],
+  "source": "https://aider.chat/docs/usage.html"
+}

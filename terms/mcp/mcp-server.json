@@ -1,0 +1,21 @@
+{
+  "id": "mcp_mcp_server",
+  "term": "MCP Server",
+  "translation": "MCP服务器",
+  "layer": "框架层",
+  "category": "mcp",
+  "sub_category": "MCP协议",
+  "difficulty": "intermediate",
+  "definition": "实现MCP协议的服务端程序，向AI客户端暴露工具、资源和提示词模板。",
+  "actual_meaning": "MCP Server是MCP架构中的服务提供方。它注册并管理可用的工具(Tools)、资源(Resources)和提示词(Prompts)，通过JSON-RPC响应客户端的请求。常见的MCP Server包括文件系统服务器、数据库服务器、GitHub服务器等。",
+  "when_used": "1. 为AI助手提供工具能力\n2. 封装API为标准化接口\n3. 构建可复用的工具服务\n4. 实现工具的安全访问控制",
+  "example": "```python\nfrom mcp import Server\n\nserver = Server(\"my-tools\")\n\n@server.tool()\ndef read_file(path: str) -> str:\n    with open(path) as f:\n        return f.read()\n\n@server.resource(\"file://{path}\")\ndef get_file(path: str) -> str:\n    return read_file(path)\n\nserver.run()\n```",
+  "common_misunderstanding": "1. MCP Server不是HTTP服务器\n2. 安全验证需要在Server层实现\n3. 不是所有工具都适合暴露为MCP",
+  "error_cases": [{"error": "权限泄露", "description": "Server暴露了过多系统权限", "solution": "实施最小权限原则和输入验证"}],
+  "related_terms": ["model_context_protocol", "mcp_client", "mcp_tool", "mcp_resource"],
+  "tags": ["mcp", "MCP协议", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

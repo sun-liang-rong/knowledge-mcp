@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-test-strategy",
+  "term": "Claude Test Strategy",
+  "translation": "Claude 测试策略",
+  "layer": "最佳实践层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "使用 Claude Code 制定和执行测试策略的方法，包括单元测试、集成测试和测试覆盖分析。",
+  "actual_meaning": "Claude 可以分析代码库生成测试用例、识别测试盲区、运行测试并修复失败的测试，是 TDD 工作流的有力辅助。",
+  "when_used": "需要为现有代码补充测试、进行测试驱动开发或分析测试覆盖率时。",
+  "example": "```bash\n# 为特定模块生成测试\nclaude \"为 src/services/user.service.ts 生成完整的单元测试\"\n\n# TDD 工作流\nclaude \"先写一个测试描述 UserService 应该验证邮箱格式，然后实现功能\"\n\n# 分析测试覆盖\nclaude \"运行测试并分析哪些代码路径没有被覆盖\"\n```",
+  "best_practices": ["让 Claude 先理解代码再生成测试", "要求测试覆盖边界条件和错误场景", "使用 TDD 方式让 Claude 先写测试再实现"],
+  "common_mistakes": ["生成的测试只覆盖正常路径", "不验证测试是否真正有效", "测试与实现耦合过紧"],
+  "error_cases": [{"error": "Generated tests are trivial", "solution": "在提示中指定需要覆盖的场景类型"}, {"error": "Tests pass but don't catch bugs", "solution": "要求 Claude 生成边界条件和异常场景的测试"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-cli", "tdd-workflow"], "next_skills": ["ci-integration", "claude-refactoring-techniques"], "related_skills": ["test-generation", "tdd-workflow", "debug-workflow"], "scenarios": ["单元测试", "TDD", "测试覆盖"]},
+  "related_terms": ["test-generation", "tdd-workflow", "ci-integration"],
+  "tags": ["testing", "tdd", "quality"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/overview"
+}

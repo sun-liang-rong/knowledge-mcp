@@ -1,0 +1,19 @@
+{
+  "id": "cloud_gcp_bigquery_ml",
+  "term": "BigQuery ML",
+  "translation": "BigQuery机器学习",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "Google Cloud在BigQuery中内置的机器学习功能，允许使用标准SQL语句创建和执行ML模型，无需数据移动。",
+  "actual_meaning": "BigQuery ML让数据分析师可以直接在BigQuery中使用SQL训练ML模型。支持线性回归、逻辑回归、K-Means聚类、时间序列、矩阵分解和深度神经网络。模型直接在BigQuery数据上训练，避免数据导出。支持模型评估、预测和特征工程。",
+  "when_used": "1. 数据分析师进行预测分析\n2. 客户分群和聚类\n3. 时间序列预测\n4. 推荐系统",
+  "example": "```sql\n-- 创建线性回归模型\nCREATE MODEL `my_dataset.sales_model`\nOPTIONS(\n  model_type='LINEAR_REG',\n  input_label_cols=['revenue']\n) AS\nSELECT\n  product_category,\n  marketing_spend,\n  season,\n  revenue\nFROM `my_dataset.sales_data`;\n\n-- 评估模型\nSELECT * FROM ML.EVALUATE(MODEL `my_dataset.sales_model`);\n\n-- 预测\nSELECT\n  predicted_revenue\nFROM ML.PREDICT(\n  MODEL `my_dataset.sales_model`,\n  (SELECT 'electronics' AS product_category, 10000 AS marketing_spend, 'Q4' AS season)\n);\n\n-- 时间序列预测\nCREATE MODEL `my_dataset.forecast_model`\nOPTIONS(\n  model_type='ARIMA_PLUS',\n  time_series_timestamp_col='date',\n  time_series_data_col='sales'\n) AS\nSELECT date, sales FROM my_dataset.daily_sales;\n\nSELECT * FROM ML.FORECAST(MODEL `my_dataset.forecast_model`, STRUCT(30 AS horizon));\n```",
+  "best_practices": ["使用SQL进行特征工程", "利用ML.EVALUATE评估模型质量", "使用ML.EXPLAIN_PREDICTION解释预测结果"],
+  "common_mistakes": ["数据量不足导致模型质量差", "未处理缺失值和异常值", "模型类型选择不当导致预测不准"],
+  "error_cases": [{"error": "Model training failed", "solution": "检查数据质量和特征类型是否正确"}, {"error": "Insufficient data", "solution": "确保训练数据量足够，至少100行以上"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["bigquery"], "next_skills": ["gcp-vertex-ai"], "related_skills": ["aws-sagemaker"], "scenarios": ["SQL机器学习", "数据分析师ML"]},
+  "related_terms": ["cloud_bigquery"],
+  "tags": ["cloud", "GCP", "BigQuery", "机器学习", "SQL"],
+  "source": "开发者知识图谱"
+}

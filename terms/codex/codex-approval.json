@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-approval",
+  "term": "Codex Approval Mode",
+  "translation": "Codex 审批模式",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "在执行 Codex 生成的操作前需要人工确认的安全机制，防止未经验证的自动执行。",
+  "actual_meaning": "审批模式是 AI 辅助开发的安全阀，在执行文件修改、命令运行等操作前暂停并请求用户确认，平衡自动化效率和安全控制。",
+  "when_used": "处理敏感操作、生产环境变更、或需要人工验证 AI 建议的场景。",
+  "example": "```yaml\n# approval_mode 配置\napproval_mode:\n  auto_approve:\n    - file_read\n    - code_analysis\n  require_approval:\n    - file_write\n    - command_execute\n    - network_request\n  \n# 示例工作流\n# 1. Codex 分析代码 (自动)\n# 2. Codex 建议修改 (自动)\n# 3. 显示 diff 预览 (自动)\n# 4. 用户确认执行 (需审批)\n```",
+  "best_practices": ["对文件写入和命令执行启用审批", "审批时显示完整的变更预览", "记录审批决策用于审计"],
+  "common_mistakes": ["关闭所有审批导致安全风险", "审批流程过于繁琐降低效率"],
+  "error_cases": [{"error": "Auto-approval of dangerous operation", "solution": "确保高风险操作始终需要手动审批"}, {"error": "Approval timeout", "solution": "设置合理的审批超时时间"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-cli"], "next_skills": ["codex-safety", "codex-agents"], "related_skills": ["codex-safety", "codex-sandbox"], "scenarios": ["安全控制", "生产变更", "合规审计"]},
+  "related_terms": ["codex-safety", "codex-sandbox"],
+  "tags": ["approval", "safety", "workflow"],
+  "source": "https://platform.openai.com/docs/safety"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "rag_pinecone",
+  "term": "Pinecone",
+  "translation": "Pinecone向量数据库",
+  "layer": "框架层",
+  "category": "rag",
+  "sub_category": "向量数据库",
+  "difficulty": "intermediate",
+  "definition": "Pinecone是一个全托管的云端向量数据库服务，专为大规模机器学习应用设计，提供高性能的向量相似性搜索和自动扩展能力。",
+  "actual_meaning": "Pinecone是向量数据库领域的主流商业方案，其核心优势在于完全托管的云服务——无需自行运维，自动处理索引构建、分片、复制和扩展。它支持实时更新、元数据过滤和命名空间隔离等高级功能。对于需要在生产环境中处理海量向量数据的企业级应用，Pinecone提供了可靠的基础设施保障。免费层支持一定额度的使用，但大规模使用需要付费。",
+  "when_used": "1. 企业级生产环境需要高可用、可扩展的向量存储\n2. 团队没有专门的基础设施运维能力，需要全托管方案\n3. 需要实时更新向量索引、支持元数据过滤等高级功能",
+  "example": "```python\nfrom pinecone import Pinecone, ServerlessSpec\n\n# 初始化Pinecone客户端\npc = Pinecone(api_key=\"your-api-key\")\n\n# 创建索引\nindex = pc.create_index(\n    name=\"my-index\",\n    dimension=1536,\n    metric=\"cosine\",\n    spec=ServerlessSpec(cloud=\"aws\", region=\"us-east-1\")\n)\n\n# 向量查询\nresults = index.query(\n    vector=query_embedding,\n    top_k=5,\n    include_metadata=True,\n    filter={\"category\": \"technology\"}\n)\n```",
+  "common_misunderstanding": "1. 以为Pinecone是免费的，实际上免费层有严格限制，生产使用需要付费\n2. 认为Pinecone只能存储向量，实际上它支持丰富的元数据存储和过滤功能",
+  "error_cases": [
+    {"error": "索引创建失败", "description": "免费层的索引数量或维度限制导致创建失败", "solution": "升级到付费层，或清理不需要的索引释放配额"},
+    {"error": "查询延迟波动", "description": "冷启动或跨区域访问导致延迟不稳定", "solution": "选择与应用相同区域的Pinecone服务，或使用预热机制"}
+  ],
+  "related_terms": ["chroma", "qdrant", "weaviate", "vector_search", "embedding"],
+  "tags": ["rag", "向量数据库", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

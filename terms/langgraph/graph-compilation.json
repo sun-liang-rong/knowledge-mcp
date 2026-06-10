@@ -1,0 +1,24 @@
+{
+  "id": "langgraph_graph_compilation",
+  "term": "Graph Compilation",
+  "translation": "图编译",
+  "layer": "框架层",
+  "category": "langgraph",
+  "sub_category": "图构建",
+  "difficulty": "intermediate",
+  "definition": "图编译是LangGraph中将定义好的StateGraph（包含节点和边）转换为可执行的CompiledGraph对象的过程，编译后的图可以被调用、流式执行或持久化。",
+  "actual_meaning": "图编译是LangGraph工作流从'设计蓝图'变为'可执行程序'的关键步骤。在编译过程中，LangGraph会验证图的结构完整性（检查是否有断开的节点、缺少的边等）、注入检查点存储（checkpointer）、应用中断点配置等。编译后的图支持同步调用（invoke）、异步调用（ainvoke）和流式输出（stream）。编译还支持配置中断点（interrupt_before/after），用于实现人工审批等人类参与功能。",
+  "when_used": "1. StateGraph定义完成后，需要将其编译为可执行的图\n2. 需要为图配置检查点存储以支持状态持久化\n3. 需要在特定节点前后设置中断点以实现人工审批",
+  "example": "```python\nfrom langgraph.graph import StateGraph, START, END\nfrom langgraph.checkpoint.memory import MemorySaver\n\n# 定义图\nbuilder = StateGraph(AgentState)\nbuilder.add_node(\"agent\", agent_node)\nbuilder.add_node(\"tools\", tools_node)\nbuilder.add_edge(START, \"agent\")\nbuilder.add_conditional_edges(\"agent\", should_use_tools, {\n    \"use_tools\": \"tools\",\n    \"finish\": END\n})\nbuilder.add_edge(\"tools\", \"agent\")\n\n# 编译图 - 配置检查点和中断点\nmemory = MemorySaver()\ngraph = builder.compile(\n    checkpointer=memory,           # 启用状态持久化\n    interrupt_before=[\"tools\"],    # 在工具执行前中断（人工审批）\n)\n\n# 执行编译后的图\nresult = graph.invoke(\n    {\"messages\": [user_message]},\n    config={\"configurable\": {\"thread_id\": \"session-1\"}}\n)\n```",
+  "common_misunderstanding": "1. 以为图定义后就可以直接执行，实际上必须先调用compile()才能使用\n2. 认为编译是一次性的不可逆操作，实际上编译返回的是新对象，原始builder仍可修改后重新编译",
+  "error_cases": [
+    {"error": "编译时检测到孤立节点", "description": "图中存在没有入边或出边的节点", "solution": "检查所有节点是否都通过边连接到图的执行路径中"},
+    {"error": "编译后状态类型不匹配", "description": "节点函数的返回值与状态模式定义不一致", "solution": "确保所有节点函数返回的状态更新符合State模式定义"}
+  ],
+  "related_terms": ["subgraph", "state_graph", "checkpointer", "interrupt"],
+  "tags": ["langgraph", "图构建", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

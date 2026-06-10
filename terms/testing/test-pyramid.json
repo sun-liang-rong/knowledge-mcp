@@ -1,0 +1,19 @@
+{
+  "id": "testing_test-pyramid",
+  "term": "Test Pyramid",
+  "translation": "测试金字塔",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "由Mike Cohn提出的测试策略模型，建议底部大量单元测试、中间适量集成测试、顶部少量E2E测试的分层结构。",
+  "actual_meaning": "测试金字塔指导测试投资的分配：底层单元测试数量最多、执行最快、成本最低；中层集成测试适中；顶层E2E测试数量最少、执行最慢、成本最高。理想比例大约是70%单元、20%集成、10%E2E。",
+  "when_used": "1. 测试策略规划\n2. 测试资源分配\n3. CI/CD管道设计\n4. 测试覆盖率目标设定",
+  "example": "```\n测试金字塔结构:\n\n        /\\\n       /  \\        E2E测试 (10%)\n      / E2E\\       - 少量关键业务流程\n     /------\\      - 执行慢，维护成本高\n    /        \\     \n   /Integration\\   集成测试 (20%)\n  /    Test    \\   - API测试，数据库测试\n /--------------\\  - 中等速度和成本\n/                \n/   Unit Tests   \\  单元测试 (70%)\n/                  \\ - 大量函数级测试\n/__________________\\ - 执行快，成本低\n\n// 测试分层实践\ncode\n// CI/CD管道中的测试分层\n// .github/workflows/test.yml\n// jobs:\n//   unit-test:        # 每次PR运行\n//     - npm run test:unit\n//   integration-test: # 合并前运行\n//     - npm run test:integration\n//   e2e-test:         # 部署前运行\n//     - npm run test:e2e\n//   smoke-test:       # 部署后运行\n//     - npm run test:smoke\n\n// 测试覆盖目标\nconst coverageTargets = {\n  unit: {\n    lines: 80,\n    branches: 75,\n    functions: 80\n  },\n  integration: {\n    criticalPaths: 100,  // 关键路径100%覆盖\n    apiEndpoints: 90     // API端点90%覆盖\n  },\n  e2e: {\n    criticalBusinessFlows: 100  // 核心业务流程100%覆盖\n  }\n};\n```\n\n```javascript\n// 测试成本和收益分析\nconst testAnalysis = {\n  unit: {\n    cost: 'low',       // 编写和维护成本低\n    speed: 'fast',     // 毫秒级执行\n    reliability: 'high', // 不容易flaky\n    coverage: 'detailed' // 覆盖细粒度逻辑\n  },\n  integration: {\n    cost: 'medium',\n    speed: 'seconds',\n    reliability: 'medium',\n    coverage: 'component-interaction'\n  },\n  e2e: {\n    cost: 'high',\n    speed: 'minutes',\n    reliability: 'lower',  // 容易flaky\n    coverage: 'user-journey'\n  }\n};\n```",
+  "best_practices": ["单元测试是基础，投入最多", "E2E测试只覆盖关键路径", "根据项目阶段调整比例", "定期审查测试投资回报"],
+  "common_mistakes": ["E2E测试过多导致CI慢", "单元测试不足导致bug多", "忽略集成测试", "不根据项目调整金字塔"],
+  "error_cases": [{"error": "CI执行时间长", "solution": "减少E2E测试，增加单元测试"}, {"error": "bug逃逸到生产", "solution": "增加集成测试覆盖"}, {"error": "测试维护成本高", "solution": "重构测试，减少重复"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["testing-basics"], "next_skills": ["test-diamond", "tdd"], "related_skills": ["unit-test", "integration-test", "e2e-test"], "scenarios": ["测试策略", "资源分配", "CI/CD设计"]},
+  "related_terms": ["test-diamond", "unit-test", "integration-test", "e2e-test"],
+  "tags": ["测试", "测试策略", "测试金字塔", "测试分层"],
+  "source": "Mike Cohn, Succeeding with Agile"
+}

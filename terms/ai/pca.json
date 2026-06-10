@@ -1,0 +1,19 @@
+{
+  "id": "ai_pca",
+  "term": "Principal Component Analysis",
+  "translation": "主成分分析",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "通过正交变换将相关变量转换为线性无关的主成分，按解释方差从大到小排列的线性降维方法。",
+  "actual_meaning": "在实际开发中，PCA是最常用的线性降维方法，通过保留解释大部分方差的主成分来减少维度。常用于数据预处理、去噪和可视化前的初步降维。",
+  "when_used": "高维数据预处理、去除特征相关性、数据压缩、可视化前降维时使用。",
+  "example": "from sklearn.decomposition import PCA\npca = PCA(n_components=0.95)  # 保留95%方差\nX_reduced = pca.fit_transform(X_scaled)\nprint(f'保留{pca.n_components_}个主成分')\nprint(f'解释方差比: {pca.explained_variance_ratio_}')",
+  "best_practices": ["先标准化数据", "通过解释方差比例选择主成分数量", "检查载荷矩阵理解主成分含义"],
+  "common_mistakes": ["不标准化数据导致方差大的特征主导", "对非线性数据使用PCA", "忽略主成分的可解释性"],
+  "error_cases": [{"error": "PCA后数据可解释性差", "solution": "使用因子分析或检查载荷矩阵"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dimensionality-reduction", "linear-algebra"], "next_skills": ["t-sne", "umap"], "related_skills": ["t-sne", "umap", "feature-selection"], "scenarios": ["线性降维", "数据预处理"]},
+  "related_terms": ["dimensionality-reduction", "t-sne", "umap"],
+  "tags": ["dimensionality", "linear", "pca"],
+  "source": "多元统计分析"
+}

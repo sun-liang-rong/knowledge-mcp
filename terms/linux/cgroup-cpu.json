@@ -1,0 +1,19 @@
+{
+  "id": "linux_cgroup-cpu",
+  "term": "cgroup CPU Controller",
+  "translation": "cgroup CPU 控制器",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "cgroup CPU 控制器用于限制和分配进程组的 CPU 资源，支持 CPU 配额、权重和 CPU 亲和性设置。",
+  "actual_mean性": "cgroup CPU 控制器是容器 CPU 资源限制的基础，Docker/Kubernetes 通过它实现 CPU limit 和 request。",
+  "when_used": "需要限制进程的 CPU 使用率时使用。",
+  "example": "# cgroup v2 CPU 限制\n# 创建 cgroup\nsudo mkdir /sys/fs/cgroup/my-app\n\n# 设置 CPU 配额（每 100ms 周期使用 50ms，即 0.5 核）\necho '50000 100000' | sudo tee /sys/fs/cgroup/my-app/cpu.max\n\n# 设置 CPU 权重（1-10000，默认 100）\necho '50' | sudo tee /sys/fs/cgroup/my-app/cpu.weight\n\n# 绑定到特定 CPU 核心\necho '0-1' | sudo tee /sys/fs/cgroup/my-app/cpuset.cpus\n\n# 将进程加入 cgroup\necho $PID | sudo tee /sys/fs/cgroup/my-app/cgroup.procs\n\n# Docker 中限制 CPU\ndocker run --cpus=1.5 --cpuset-cpus='0,1' my-image",
+  "best_practices": ["使用 cpu.max 设置硬限制", "使用 cpu.weight 设置相对权重", "使用 cpuset.cpus 绑定 CPU 核心", "监控 CPU 使用率调整限制"],
+  "common_mistakes": ["CPU 限制设置过低导致应用卡顿", "cpuset 绑定的核心不可用", "cgroup v1 和 v2 混用"],
+  "error_cases": [{"error": "CPU throttled", "solution": "增加 cpu.max 限制或优化应用 CPU 使用"}, {"error": "cpuset: invalid argument", "solution": "检查 CPU 核心编号是否有效"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["cgroup"], "next_skills": ["cgroup-memory"], "related_skills": ["nice-renice"], "scenarios": ["容器 CPU 限制", "CPU 亲和性", "资源分配"]},
+  "related_terms": ["cgroup-memory", "cgroup-io"],
+  "tags": ["cgroup", "cpu", "resource-management", "containers"],
+  "source": "Linux Kernel Documentation - cgroup v2"
+}

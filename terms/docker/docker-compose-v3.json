@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-compose-v3",
+  "term": "Docker Compose V3",
+  "translation": "Docker Compose 第三版",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "Docker Compose 文件格式的第三个主要版本，专为 Docker Swarm 和生产环境设计",
+  "actual_meaning": "V3 格式引入了 deploy 配置、资源限制、滚动更新等生产级功能，是 Swarm 模式下编排服务的标准配置格式",
+  "when_used": "需要部署到 Docker Swarm 集群，或使用 docker stack deploy 进行多服务编排时",
+  "example": "version: '3.8'\nservices:\n  web:\n    image: nginx:latest\n    deploy:\n      replicas: 3\n      resources:\n        limits:\n          cpus: '0.5'\n          memory: 512M",
+  "best_practices": ["使用 3.8 或更高版本获得最新功能", "为每个服务配置 deploy 资源限制", "使用命名卷而非绑定挂载"],
+  "common_mistakes": ["在 Swarm 模式下使用 build 指令", "混淆 V2 和 V3 的配置语法差异", "忽略 deploy 配置导致资源无限制"],
+  "error_cases": [{"error": "deploy 配置在 docker-compose up 时被忽略", "solution": "deploy 仅在 docker stack deploy 时生效，开发环境用 docker-compose up 需额外配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-compose"], "next_skills": ["docker-swarm-service", "docker-stack"], "related_skills": ["docker-compose-profiles", "docker-compose-networks"], "scenarios": ["多服务生产部署", "Swarm 集群编排"]},
+  "related_terms": ["docker-compose", "docker-swarm", "docker-stack"],
+  "tags": ["compose", "orchestration", "swarm"],
+  "source": "Docker 官方文档"
+}

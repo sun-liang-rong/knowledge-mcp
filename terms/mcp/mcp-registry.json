@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-registry",
+  "term": "MCP Registry",
+  "translation": "MCP注册中心",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "advanced",
+  "definition": "MCP服务器的中央注册和发现服务，允许客户端动态查找和连接可用的MCP服务器。",
+  "actual_meaning": "MCP Registry在实际开发中用于管理多个MCP服务器的注册、发现和健康状态，类似微服务的服务注册中心。",
+  "when_used": "当有多个MCP服务器需要统一管理、客户端需要动态发现服务或需要服务治理时使用注册中心。",
+  "example": "// MCP Registry实现\nconst registry = {\n  servers: new Map(),\n  \n  // 服务器注册\n  register(serverInfo) {\n    this.servers.set(serverInfo.name, {\n      ...serverInfo,\n      registeredAt: new Date(),\n      lastHeartbeat: new Date(),\n      status: 'healthy'\n    });\n  },\n  \n  // 服务发现\n  discover(query) {\n    return Array.from(this.servers.values())\n      .filter(s => s.status === 'healthy')\n      .filter(s => !query.capability || s.capabilities.includes(query.capability));\n  },\n  \n  // 健康检查\n  async healthCheck() {\n    for (const [name, server] of this.servers) {\n      try {\n        await ping(server.url);\n        server.status = 'healthy';\n        server.lastHeartbeat = new Date();\n      } catch {\n        server.status = 'unhealthy';\n      }\n    }\n  }\n};\n\n// 客户端发现\nconst servers = registry.discover({ capability: 'file-system' });\nconst client = new McpClient();\nawait client.connect(servers[0].transport);",
+  "best_practices": ["实现健康检查和心跳", "支持多维度服务发现", "记录服务元数据", "实现服务降级"],
+  "common_mistakes": ["不实现健康检查", "服务下线不及时更新", "注册信息不完整"],
+  "error_cases": [{"error": "注册中心单点故障", "solution": "注册中心集群化部署"}, {"error": "服务发现返回过期信息", "solution": "实现TTL和定期清理"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["mcp_mcp-discovery"], "next_skills": [], "related_skills": ["mcp_mcp-health-check"], "scenarios": ["服务管理", "动态发现", "服务治理"]},
+  "related_terms": ["mcp-discovery", "mcp-health-check", "mcp-gateway"],
+  "tags": ["registry", "discovery", "governance"],
+  "source": "MCP注册中心设计"
+}

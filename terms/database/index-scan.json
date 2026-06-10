@@ -1,0 +1,19 @@
+{
+  "id": "database_index-scan",
+  "term": "Index Scan",
+  "translation": "索引扫描",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "通过索引树查找满足条件的行，然后回表读取完整行数据的扫描方式",
+  "actual_meaning": "OLTP查询的常见访问方式，需要回表操作，随机IO较多但比全表扫描高效得多",
+  "when_used": "选择性高的查询、范围查询、排序查询",
+  "example": "-- 索引扫描\nSELECT * FROM orders WHERE customer_id = 123;\n-- 使用customer_id索引快速定位，然后回表获取完整行\n-- EXPLAIN: Index Scan using idx_customer on orders",
+  "best_practices": ["对高选择性列创建索引", "覆盖索引可避免回表"],
+  "common_mistakes": ["低选择性列的索引扫描不如全表扫描", "索引列顺序不当导致无法使用"],
+  "error_cases": [{"error": "索引扫描产生大量随机IO", "solution": "使用覆盖索引或调整查询以减少回表"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["索引基础", "全表扫描"], "next_skills": ["index-only-scan-db", "bitmap-scan"], "related_skills": ["index-nested-loop", "table-scan"], "scenarios": ["OLTP查询", "索引优化"]},
+  "related_terms": ["index-only-scan-db", "index-nested-loop", "table-scan"],
+  "tags": ["索引", "扫描", "查询优化"],
+  "source": "数据库调优"
+}

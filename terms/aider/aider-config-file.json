@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-config-file",
+  "term": "Aider Config File",
+  "translation": "Aider配置文件",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider的配置文件（.aider.conf.yml），用于设置默认参数、模型选择、自动化选项等，避免每次启动时输入大量参数。",
+  "actual_meaning": "Config File将常用配置持久化，支持项目级（.aider.conf.yml）和全局级（~/.aider.conf.yml）配置。项目配置优先于全局配置，命令行参数优先于配置文件。",
+  "when_used": "1. 设置默认模型\n2. 配置自动化选项\n3. 定义lint/test命令\n4. 团队共享配置\n5. 个人偏好设置",
+  "example": "```yaml\n# .aider.conf.yml 完整示例\n\n# 模型配置\nmodel: gpt-4o\nweak-model: gpt-4o-mini\neditor-model: gpt-4o-mini\n\n# 编辑配置\nedit-format: diff\ndiff-context: 5\n\n# 自动化\nauto-commits: true\nauto-lint: true\nlint-cmd: \"ruff check .\"\nauto-test: true\ntest-cmd: \"pytest tests/ -v\"\n\n# 显示\npretty: true\ndark-mode: true\nshow-repo-map: true\n\n# 其他\nmap-tokens: 2048\ntemperature: 0.2\n```\n\n```bash\n# 项目级配置\n# 在项目根目录创建 .aider.conf.yml\n\n# 全局配置\n# 在home目录创建 ~/.aider.conf.yml\n\n# 查看当前配置\naider --show-config\n\n# 忽略配置文件\naider --no-config\n```\n\n```yaml\n# 团队共享配置示例\nteam-config:\n  model: gpt-4o\n  lint-cmd: \"npm run lint\"\n  test-cmd: \"npm test\"\n  auto-commits: true\n  commit-prefix: \"feat: \"\n```",
+  "best_practices": ["项目配置提交到git", "全局配置放个人偏好", "团队统一关键配置"],
+  "common_mistakes": ["配置文件语法错误", "项目和全局配置冲突", "不更新配置文件"],
+  "error_cases": [{"error": "Config file not loaded", "solution": "检查文件路径和YAML语法"}, {"error": "Config conflict", "solution": "明确配置优先级"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider"], "next_skills": ["aider-env-vars"], "related_skills": ["aider-playbook"], "scenarios": ["配置管理", "团队协作"]},
+  "related_terms": ["aider-env-vars", "aider-playbook"],
+  "tags": ["aider", "config", "yaml", "settings"],
+  "source": "Aider文档 Configuration"
+}

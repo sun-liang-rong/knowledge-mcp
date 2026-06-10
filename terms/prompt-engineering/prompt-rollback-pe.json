@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_rollback",
+  "term": "Prompt Rollback",
+  "translation": "提示回滚",
+  "layer": "架构层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "当新提示版本出现问题时，快速恢复到之前稳定版本的机制",
+  "actual_meaning": "在实际开发中，通过版本管理和快速切换机制，在检测到质量下降时立即将流量切回旧版本",
+  "when_used": "当新提示版本导致质量问题，需要紧急恢复服务时",
+  "example": "```python\nclass PromptRollbackManager:\n    def __init__(self):\n        self.versions = {}  # version_id -> prompt\n        self.active_version = None\n        self.rollback_history = []\n    \n    def deploy(self, version_id, prompt):\n        self.versions[version_id] = prompt\n        self.active_version = version_id\n    \n    def rollback(self, target_version=None):\n        if target_version is None:\n            # 回滚到上一个版本\n            target_version = self.get_previous_version()\n        \n        if target_version in self.versions:\n            old_version = self.active_version\n            self.active_version = target_version\n            self.rollback_history.append({\n                'from': old_version,\n                'to': target_version,\n                'reason': 'manual',\n                'timestamp': datetime.now()\n            })\n            return True\n        return False\n    \n    def auto_rollback(self, quality_threshold):\n        current_quality = self.get_current_quality()\n        if current_quality < quality_threshold:\n            self.rollback()\n            return True\n        return False\n```",
+  "best_practices": ["维护完整的版本历史", "支持一键回滚", "自动触发回滚机制", "记录回滚原因"],
+  "common_mistakes": ["版本历史不完整", "回滚后数据不一致", "未记录回滚原因"],
+  "error_cases": [{"error": "回滚到的版本也有问题", "solution": "维护多个可回滚版本，支持选择性回滚"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-canary-pe"], "next_skills": [], "related_skills": ["prompt-version-control-pe", "prompt-ci-cd-pe"], "scenarios": ["紧急恢复", "版本管理", "风险控制"]},
+  "related_terms": ["prompt-rollback", "prompt-version-control-pe", "prompt-canary-pe"],
+  "tags": ["rollback", "recovery", "version-control", "safety"],
+  "source": "Deployment Rollback Patterns"
+}

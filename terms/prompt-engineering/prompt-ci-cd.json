@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-ci-cd",
+  "term": "Prompt CI/CD",
+  "translation": "提示持续集成/持续部署",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "将软件工程的CI/CD实践应用于提示管理，实现提示的自动化测试、构建、部署和监控。",
+  "actual_meaning": "Prompt CI/CD在实际开发中将提示变更纳入工程化管理流程，确保每次变更都经过自动化测试和验证后才能部署。",
+  "when_used": "当需要建立提示的工程化管理流程、实现自动化部署或确保变更质量时使用Prompt CI/CD。",
+  "example": "// Prompt CI/CD Pipeline\n// .prompt-pipeline.yml\nstages:\n  - lint\n  - test\n  - evaluate\n  - deploy\n\nlint:\n  script:\n    - prompt-lint check ./prompts/\n    - prompt-security-scan ./prompts/\n\ntest:\n  script:\n    - prompt-test run ./prompts/customer-support.yaml\n    - prompt-test run ./prompts/code-review.yaml\n  artifacts:\n    reports:\n      junit: test-results.xml\n\nevaluate:\n  script:\n    - prompt-eval --dataset ./test-data/ \\\n        --prompt ./prompts/customer-support.yaml \\\n        --threshold 0.95\n  only:\n    - main\n\ndeploy:\n  script:\n    - prompt-deploy --env production \\\n        --version $CI_COMMIT_SHA \\\n        --strategy canary \\\n        --canary-percentage 5\n  when: manual\n  only:\n    - main",
+  "best_practices": ["每个阶段都有自动化检查", "设置质量门禁", "支持快速回滚", "监控部署后的指标"],
+  "common_mistakes": ["跳过测试直接部署", "质量门禁设置过低", "不监控部署后效果"],
+  "error_cases": [{"error": "CI测试通过但生产效果差", "solution": "增加更多真实场景的测试用例"}, {"error": "部署后发现问题", "solution": "使用金丝雀发布和自动回滚机制"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-engineering_prompt-review"], "next_skills": [], "related_skills": ["prompt-engineering_prompt-canary", "prompt-engineering_prompt-rollback"], "scenarios": ["工程化管理", "自动化部署", "持续优化"]},
+  "related_terms": ["prompt-review", "prompt-canary", "prompt-rollback"],
+  "tags": ["ci-cd", "automation", "devops"],
+  "source": "PromptOps工程化实践"
+}

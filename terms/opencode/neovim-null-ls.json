@@ -1,0 +1,19 @@
+{
+  "id": "opencode_neovim-null-ls",
+  "term": "Neovim null-ls",
+  "translation": "Neovim null-ls桥接",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "advanced",
+  "definition": "Neovim的LSP桥接插件，将非LSP工具（如linters、formatters）通过LSP协议集成到Neovim中。",
+  "actual_meaning": "null-ls（现更名为none-ls）让开发者可以通过LSP接口使用ESLint、Prettier、Black等非LSP工具。统一了诊断、代码操作和格式化的接口。是Neovim代码质量工具集成的关键。",
+  "when_used": "1. 集成非LSP的lint工具\n2. 集成格式化工具\n3. 统一代码操作接口\n4. 自定义代码操作\n5. 代码质量自动化",
+  "example": "```lua\n-- init.lua null-ls配置\nlocal null_ls = require('null-ls')\n\nnull_ls.setup {\n  sources = {\n    -- 格式化工具\n    null_ls.builtins.formatting.prettier,\n    null_ls.builtins.formatting.black,\n    null_ls.builtins.formatting.ruff,\n    null_ls.builtins.formatting.stylua,\n\n    -- Lint工具\n    null_ls.builtins.diagnostics.eslint,\n    null_ls.builtins.diagnostics.ruff,\n    null_ls.builtins.diagnostics.mypy,\n\n    -- 代码操作\n    null_ls.builtins.code_actions.eslint,\n    null_ls.builtins.code_actions.gitsigns,\n\n    -- Hover\n    null_ls.builtins.hover.dictionary\n  },\n  on_attach = function(client, bufnr)\n    if client.supports_method(\"textDocument/formatting\") then\n      vim.api.nvim_create_autocmd(\"BufWritePre\", {\n        buffer = bufnr,\n        callback = function()\n          vim.lsp.buf.format({ bufnr = bufnr })\n        end\n      })\n    end\n  end\n}\n```\n\n```bash\n# 依赖安装\n# null-ls需要对应的工具已安装\nnpm install -g prettier eslint\npip install black ruff mypy\n```",
+  "best_practices": ["只配置需要的工具", "在on_attach中配置保存时格式化", "确保工具已安装"],
+  "common_mistakes": ["工具未安装", "与LSP格式化冲突", "配置过多工具"],
+  "error_cases": [{"error": "No formatting", "solution": "检查工具是否安装"}, {"error": "Conflict with LSP", "solution": "配置LSP禁用格式化能力"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["neovim-lspconfig", "neovim-mason"], "next_skills": [], "related_skills": ["neovim-lspconfig"], "scenarios": ["代码质量", "工具集成"]},
+  "related_terms": ["neovim-lspconfig", "neovim-mason"],
+  "tags": ["neovim", "null-ls", "lint", "format"],
+  "source": "none-ls.nvim文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rag_hnsw-index",
+  "term": "HNSW Index (Hierarchical Navigable Small World)",
+  "translation": "分层可导航小世界索引",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "基于分层图结构的近似最近邻搜索算法，通过多层跳表式的图结构实现高效的向量检索，是目前最流行的ANN索引。",
+  "actual_meaning": "HNSW在实际开发中提供了最佳的精度-速度平衡，被Pinecone、Weaviate、Qdrant等主流向量数据库采用。",
+  "when_used": "当需要高精度的向量近似搜索、内存充足且对查询延迟敏感时使用HNSW索引。",
+  "example": "// HNSW索引参数\n// M: 每个节点的最大连接数 (通常16-64)\n// efConstruction: 构建时的搜索宽度 (通常100-200)\n// efSearch: 查询时的搜索宽度 (通常50-200)\n\n// FAISS HNSW\nconst index = new faiss.IndexHNSWFlat(1532, 32);  // 维度, M\nindex.hnsw.efConstruction = 200;\nindex.hnsw.efSearch = 128;\nindex.add(vectors);\n\n// Qdrant HNSW配置\nawait client.createCollection('my_collection', {\n  vectors: { size: 1536, distance: 'Cosine' },\n  hnsw_config: {\n    m: 32,\n    ef_construct: 200,\n    full_scan_threshold: 10000\n  }\n});\n\n// Weaviate HNSW配置\nconst classObj = {\n  class: 'Document',\n  vectorIndexConfig: {\n    distance: 'cosine',\n    maxConnections: 32,\n    efConstruction: 200,\n    ef: 128\n  }\n};",
+  "best_practices": ["M值通常设为16-64", "efConstruction > efSearch", "根据内存预算调整M值", "监控查询延迟和召回率"],
+  "common_mistakes": ["M值过大导致内存溢出", "efSearch过低导致召回率差", "不理解参数对性能的影响"],
+  "error_cases": [{"error": "内存使用过高", "solution": "减小M值或使用PQ压缩"}, {"error": "召回率不达标", "solution": "增大efSearch值"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["rag_vector-index"], "next_skills": ["rag_vector-quantization"], "related_skills": ["rag_ivf-index"], "scenarios": ["高精度向量检索", "实时搜索", "推荐系统"]},
+  "related_terms": ["vector-index", "ann", "faiss-index"],
+  "tags": ["index", "hnsw", "ann", "graph"],
+  "source": "Efficient and robust approximate nearest neighbor search using HNSW graphs"
+}

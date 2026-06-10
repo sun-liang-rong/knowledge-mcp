@@ -1,0 +1,19 @@
+{
+  "id": "rag_html-splitter",
+  "term": "HTML Splitter",
+  "translation": "HTML分割器",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "按照HTML文档的DOM结构进行智能分割的策略，基于HTML标签(如div、section、article)划分内容块。",
+  "actual_meaning": "HTML Splitter在实际开发中用于处理网页内容、电子文档等HTML格式数据，保持HTML结构的语义完整性。",
+  "when_used": "当处理HTML格式的网页内容、爬取数据或电子文档时使用HTML分割器。",
+  "example": "// HTML Splitter\nimport { HTMLHeaderTextSplitter } from 'langchain/text_splitter';\n\nconst splitter = new HTMLHeaderTextSplitter([\n  { selector: 'h1', metadata: 'title' },\n  { selector: 'h2', metadata: 'section' },\n  { selector: 'h3', metadata: 'subsection' }\n]);\n\nconst docs = await splitter.splitText(htmlContent);\n\n// 输出示例:\n// [\n//   {\n//     pageContent: '正文内容...',\n//     metadata: { title: 'API文档', section: '认证', subsection: 'JWT' }\n//   }\n// ]\n\n// BeautifulSoup方式\nfunction htmlSplit(html, maxSize = 1000) {\n  const $ = cheerio.load(html);\n  const sections = [];\n  \n  $('h1, h2, h3').each((i, heading) => {\n    const content = $(heading).nextUntil('h1, h2, h3').text();\n    sections.push({\n      heading: $(heading).text(),\n      content: content,\n      level: parseInt(heading.tagName[1])\n    });\n  });\n  return sections;\n}",
+  "best_practices": ["基于语义标签分割(h1/h2/article)", "保留标题层级元数据", "去除导航和页脚等非正文内容", "处理嵌套结构"],
+  "common_mistakes": ["忽略HTML标签的语义", "保留过多非正文内容", "不处理嵌套的section"],
+  "error_cases": [{"error": "分割后丢失上下文", "solution": "将父级标题作为每个块的前缀"}, {"error": "包含大量无关内容", "solution": "预处理去除nav、footer、sidebar等"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag_markdown-splitter"], "next_skills": ["rag_json-splitter"], "related_skills": ["rag_markdown-splitter"], "scenarios": ["网页内容处理", "爬虫数据", "电子文档"]},
+  "related_terms": ["markdown-splitter", "document-loader", "text-splitter"],
+  "tags": ["splitting", "html", "web"],
+  "source": "LangChain HTMLHeaderTextSplitter"
+}

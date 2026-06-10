@@ -1,0 +1,19 @@
+{
+  "id": "networking_web_serial_api",
+  "term": "Web Serial API",
+  "translation": "Web 串口 API",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "Web Serial API 允许 Web 应用通过串口与连接的硬件设备通信，支持读写串口数据流。",
+  "actual_meaning": "Web Serial API 使浏览器能够与 Arduino、树莓派、工业控制器等串口设备直接通信，是 Web 物联网和嵌入式开发的重要 API。",
+  "when_used": "串口设备调试工具、嵌入式设备编程、工业设备监控、GPS 模块数据读取。",
+  "example": "const port = await navigator.serial.requestPort();\nawait port.open({ baudRate: 9600 });\nconst reader = port.readable.getReader();\nconst { value, done } = await reader.read();\nconst writer = port.writable.getWriter();\nawait writer.write(new Uint8Array([0x01, 0x02]));",
+  "best_practices": ["正确配置波特率和数据格式", "处理串口连接断开事件", "使用流式 API 处理大数据传输"],
+  "common_mistakes": ["波特率配置不匹配", "未正确关闭串口连接", "忽略串口数据的编码处理"],
+  "error_cases": [{"error": "Failed to open serial port", "solution": "确认串口未被其他应用占用，检查设备权限和驱动"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["web-usb-api"], "next_skills": ["web-hid-api"], "related_skills": ["web-usb-api", "web-bluetooth-api"], "scenarios": ["嵌入式开发", "设备调试", "工业监控"]},
+  "related_terms": ["web-usb-api", "web-hid-api", "web-bluetooth-api"],
+  "tags": ["networking", "serial", "iot", "web-api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API"
+}

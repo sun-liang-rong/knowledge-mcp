@@ -1,0 +1,25 @@
+{
+  "id": "js_immutability",
+  "term": "Immutability",
+  "translation": "不可变性",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "数据创建后不能被修改的特性。",
+  "实际含义": "不可变性是函数式编程的核心概念。在JavaScript中，原始类型是不可变的，但对象和数组是可变的。使用不可变数据可以避免副作用，简化状态管理，提高性能。",
+  "when_used": "1. 状态管理\n2. React开发\n3. Redux\n4. 并发编程\n5. 调试",
+  "example": "```javascript\n// 1. 原始类型不可变\nlet str = 'hello';\nstr.toUpperCase(); // 'HELLO'\nconsole.log(str); // 'hello'\n\n// 2. 对象可变\nconst obj = { name: 'John' };\nobj.name = 'Jane'; // 可变\n\n// 3. 不可变更新\nconst newObj = { ...obj, name: 'Jane' };\nconst newArr = [...arr, newItem];\n\n// 4. Object.freeze\nconst frozen = Object.freeze({ name: 'John' });\n// frozen.name = 'Jane'; // 严格模式报错\n\n// 5. 深度冻结\nfunction deepFreeze(obj) {\n  Object.freeze(obj);\n  Object.values(obj).forEach(value => {\n    if (typeof value === 'object' && value !== null) {\n      deepFreeze(value);\n    }\n  });\n  return obj;\n}\n\n// 6. 不可变数组操作\nconst arr = [1, 2, 3];\n[...arr, 4]; // 添加\narr.filter(x => x !== 2); // 删除\narr.map(x => x * 2); // 更新\n\n// 7. Immer\nimport produce from 'immer';\n\nconst nextState = produce(currentState, draft => {\n  draft.name = 'Jane';\n  draft.items.push(newItem);\n});\n\n// 8. 好处\n// 避免副作用\n// 简化调试\n// 时间旅行\n// 并发安全\n```",
+  "best_practices": ["使用展开运算符", "使用Object.freeze", "使用Immer"],
+  "common_mistakes": ["浅冻结", "性能问题", "过度使用"],
+  "error_cases": [{"error": "修改冻结对象", "solution": "创建新对象"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "functional_programming"],
+    "next_skills": ["react_state", "redux"],
+    "related_skills": ["functional_programming", "spread_operator", "immer"],
+    "scenarios": ["状态管理", "React开发", "Redux"]
+  },
+  "related_terms": ["object_freeze", "spread_operator", "immer", "pure_function"],
+  "tags": ["JavaScript", "不可变性", "函数式编程"],
+  "source": "Immer文档, Redux文档, 函数式编程指南"
+}

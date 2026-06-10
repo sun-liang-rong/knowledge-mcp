@@ -1,0 +1,19 @@
+{
+  "id": "opencode_jetbrains-ai",
+  "term": "JetBrains AI Assistant",
+  "translation": "JetBrains AI 助手",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "JetBrains IDE 系列内置的 AI 编程助手，提供代码补全、聊天、重构建议等功能。",
+  "actual_meaning": "JetBrains AI 深度集成到 IntelliJ IDEA、WebStorm 等 IDE 中，利用项目上下文提供精准的代码建议和自动化操作。",
+  "when_used": "使用 JetBrains IDE 进行开发、需要 AI 辅助编码、或利用 IDE 深度集成的 AI 功能时。",
+  "example": "```java\n// JetBrains AI 功能示例:\n\n// 1. 内联代码补全 (灰色提示)\npublic void processUser(User user) {\n    // AI 自动建议: if (user == null) return;\n}\n\n// 2. AI 聊天 (右侧面板)\n// 输入: \"解释这个方法的作用\"\n// 输入: \"为这个类生成单元测试\"\n\n// 3. AI 重构建议\n// Alt+Enter -> AI Actions -> \"Suggest refactoring\"\n\n// 4. Commit Message 生成\n// 在 Git 提交窗口点击 AI 图标\n```",
+  "best_practices": ["利用 IDE 的项目索引增强 AI 上下文", "使用 AI 生成 commit message", "结合 IDE 重构工具和 AI 建议"],
+  "common_mistakes": ["不配置 AI 服务导致功能不可用", "盲目接受 AI 建议不检查"],
+  "error_cases": [{"error": "AI not available", "solution": "检查 JetBrains AI 订阅状态"}, {"error": "Poor suggestions", "solution": "提供更多上下文或调整设置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["jetbrains-basics"], "next_skills": [], "related_skills": ["code-completion", "code-refactoring-oc"], "scenarios": ["Java/Kotlin 开发", "Web 开发", "IDE 集成"]},
+  "related_terms": ["code-completion", "code-refactoring-oc"],
+  "tags": ["jetbrains", "ide", "ai-assistant"],
+  "source": "https://www.jetbrains.com/ai/"
+}

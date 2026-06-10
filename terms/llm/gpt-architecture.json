@@ -1,0 +1,19 @@
+{
+  "id": "llm_gpt_architecture",
+  "term": "GPT Architecture",
+  "translation": "GPT架构",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "OpenAI开发的自回归大语言模型架构，使用Decoder-only Transformer，通过预测下一个token进行训练。",
+  "actual_meaning": "在实际开发中，GPT系列（GPT-3/3.5/4/4o）定义了现代LLM的范式。GPT-4是多模态模型，GPT-4o支持原生多模态。通过OpenAI API使用，支持函数调用、JSON模式等特性。",
+  "when_used": "构建AI应用、需要商业级LLM能力、使用OpenAI API时使用。",
+  "example": "from openai import OpenAI\nclient = OpenAI()\n# Chat Completions\nresponse = client.chat.completions.create(\n    model='gpt-4o',\n    messages=[{'role': 'system', 'content': 'You are helpful.'}, {'role': 'user', 'content': 'Hello'}],\n    temperature=0.7\n)\n# Function Calling\nresponse = client.chat.completions.create(\n    model='gpt-4o',\n    messages=messages,\n    tools=[{'type': 'function', 'function': {'name': 'get_weather', 'parameters': {...}}}]\n)",
+  "best_practices": ["合理设置temperature控制随机性", "使用system prompt定义行为", "利用function calling扩展能力"],
+  "common_mistakes": ["不设置system prompt", "temperature设置不当", "忽略token限制和成本"],
+  "error_cases": [{"error": "API返回内容被过滤", "solution": "调整提示词，避免敏感内容"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["transformer", "attention"], "next_skills": ["phi-architecture"], "related_skills": ["claude-architecture", "gemini-architecture"], "scenarios": ["AI应用开发", "API集成"]},
+  "related_terms": ["claude-architecture", "gemini-architecture"],
+  "tags": ["architecture", "gpt", "openai"],
+  "source": "OpenAI 2020-2024"
+}

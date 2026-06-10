@@ -1,0 +1,19 @@
+{
+  "id": "system-design_distributed-tracing",
+  "term": "Distributed Tracing",
+  "translation": "分布式链路追踪",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "跟踪请求在分布式系统中多个服务间的完整调用路径，记录每个环节的耗时、状态和上下文信息。",
+  "actual_meaning": "通过Trace ID贯穿整个请求链路，Span表示单个操作。W3C Trace Context标准定义了传播格式。工具：Jaeger、Zipkin、SkyWalking、Datadog APM。",
+  "when_used": "跨服务调用的性能分析；分布式系统的故障定位；服务依赖关系可视化；慢请求瓶颈排查。",
+  "example": "// Spring Boot集成OpenTelemetry\n@RestController\npublic class OrderController {\n  @Autowired\n  private Tracer tracer;\n\n  @GetMapping(\"/orders/{id}\")\n  public Order getOrder(@PathVariable String id) {\n    Span span = tracer.spanBuilder(\"getOrder\")\n      .setAttribute(\"order.id\", id)\n      .startSpan();\n    try (Scope scope = span.makeCurrent()) {\n      Order order = orderService.findById(id);\n      // 自动传播trace context到下游服务\n      return order;\n    } finally {\n      span.end();\n    }\n  }\n}",
+  "best_practices": ["使用OpenTelemetry SDK实现标准化采集", "确保trace context在所有服务间正确传播", "采样策略平衡开销和可观测性", "将追踪数据与日志、指标关联"],
+  "common_mistakes": ["trace context传播断链导致链路不完整", "全量采集导致性能和存储压力过大", "Span粒度太细产生过多噪音", "不与日志和指标关联无法形成完整视图"],
+  "error_cases": [{"error": "链路追踪显示某个服务调用耗时异常但无法定位具体原因", "solution": "在该服务的关键路径添加更细粒度的Span，结合日志和指标交叉分析"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_observability", "system-design_microservices"], "next_skills": ["system-design_log-aggregation", "system-design_alerting"], "related_skills": ["system-design_observability", "system-design_log-aggregation"], "scenarios": ["跨服务性能分析", "分布式故障定位", "服务依赖分析"]},
+  "related_terms": ["observability", "log-aggregation", "microservices"],
+  "tags": ["tracing", "observability", "distributed", "opentelemetry"],
+  "source": "分布式系统可观测性"
+}

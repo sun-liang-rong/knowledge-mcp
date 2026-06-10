@@ -1,0 +1,25 @@
+{
+  "id": "react_rsc",
+  "term": "RSC",
+  "translation": "React服务器组件",
+  "layer": "架构层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "在服务器上渲染的React组件，不发送JavaScript到客户端",
+  "actual_meaning": "RSC在服务器执行，可以直接访问数据库、文件系统等服务端资源。它们的JavaScript不会发送到客户端，减少包体积。客户端组件标记'use client'，其余默认为服务端组件",
+  "when_used": "1. 数据密集型页面\n2. 减少客户端JS\n3. SEO优化\n4. 直接数据库访问",
+  "example": "```jsx\n// 服务端组件 (默认)\nasync function PostList() {\n  const posts = await db.posts.findMany();\n  return (\n    <ul>\n      {posts.map(post => <li key={post.id}><PostCard post={post} /></li>)}\n    </ul>\n  );\n}\n\n// 客户端组件\n'use client';\nimport { useState } from 'react';\n\nfunction LikeButton({ postId }) {\n  const [liked, setLiked] = useState(false);\n  return <button onClick={() => setLiked(!liked)}>{liked ? 'Liked' : 'Like'}</button>;\n}\n```",
+  "best_practices": ["服务端组件不能使用useState/useEffect", "客户端组件标记'use client'", "合理拆分服务端和客户端组件"],
+  "common_mistakes": ["在服务端组件中使用浏览器API", "过度拆分客户端组件", "不理解组件边界"],
+  "error_cases": [{"error": "useState can only be used in Client Components", "solution": "在文件顶部添加'use client'指令"}],
+  "skill_tree": {
+    "level": "advanced",
+    "prerequisites": ["react-components", "ssr"],
+    "next_skills": ["streaming-ssr", "server-actions"],
+    "related_skills": ["nextjs", "ssr"],
+    "scenarios": ["全栈应用", "性能优化"]
+  },
+  "related_terms": ["ssr", "performance", "nextjs"],
+  "tags": ["RSC", "服务器组件", "React"],
+  "source": "React官方文档"
+}

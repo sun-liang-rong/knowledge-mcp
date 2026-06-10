@@ -1,0 +1,19 @@
+{
+  "id": "ai_top_k_sampling",
+  "term": "Top-K Sampling",
+  "translation": "Top-K采样",
+  "layer": "算法层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "在每一步只从概率最高的K个token中进行采样，将其余token的概率设为0。",
+  "actual_meaning": "LLM文本生成的常用采样策略，比beam search更有创造力，比纯随机采样更可靠。K值越大生成越多样，越小越确定。常与temperature配合使用。",
+  "when_used": "LLM文本生成；聊天机器人回复；创意写作；需要平衡多样性和质量的场景。",
+  "example": "from transformers import AutoModelForCausalLM, AutoTokenizer\nmodel = AutoModelForCausalLM.from_pretrained('gpt2')\ntokenizer = AutoTokenizer.from_pretrained('gpt2')\ninputs = tokenizer('Once upon a time', return_tensors='pt')\n# Top-K采样\noutputs = model.generate(\n    **inputs,\n    do_sample=True,\n    top_k=50,          # 只从top-50 token中采样\n    temperature=0.7,   # 控制随机性\n    max_length=100\n)",
+  "best_practices": ["K通常设为40-100", "配合temperature使用效果更好", "需要高质量输出时K设小(如10-20)", "可与Top-P(nucleus sampling)组合使用"],
+  "common_mistakes": ["K设太小导致输出重复", "K设太大退化为随机采样", "未配合temperature导致随机性不可控"],
+  "error_cases": [{"error": "生成内容质量波动大", "solution": "减小K值或降低temperature"}, {"error": "生成内容过于重复", "solution": "增大K值或提高temperature"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["softmax", "beam-search"], "next_skills": ["temperature-sampling", "nucleus-sampling"], "related_skills": ["beam-search", "greedy-decoding"], "scenarios": ["文本生成", "对话系统", "创意写作"]},
+  "related_terms": ["temperature-sampling", "beam-search", "softmax"],
+  "tags": ["采样", "生成策略", "LLM"],
+  "source": "Hierarchical Neural Story Generation (2018)"
+}

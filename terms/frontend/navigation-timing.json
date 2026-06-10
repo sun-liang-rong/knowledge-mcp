@@ -1,0 +1,19 @@
+{
+  "id": "frontend_navigation_timing",
+  "term": "Navigation Timing",
+  "translation": "导航计时",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "浏览器提供的用于获取页面导航过程中各阶段详细时间数据的 API，包括重定向、DNS、TCP、请求响应和 DOM 解析等。",
+  "actual_meaning": "Navigation Timing 通过 performance.getEntriesByType('navigation')[0] 获取页面加载完整时间线。Level 2 接口继承自 PerformanceResourceTiming，提供精确到毫秒的各阶段时间戳。是计算 TTFB、FCP、页面加载时间等指标的数据基础。",
+  "when_used": "1. 计算 TTFB（Time to First Byte）\n2. 分析页面加载各阶段耗时\n3. 监控服务端响应时间\n4. 诊断加载慢的具体原因",
+  "example": "```javascript\n// 获取导航时间数据\nconst nav = performance.getEntriesByType('navigation')[0];\n\n// 各阶段耗时分析\nconst timings = {\n  redirect: nav.redirectEnd - nav.redirectStart,\n  dns: nav.domainLookupEnd - nav.domainLookupStart,\n  tcp: nav.connectEnd - nav.connectStart,\n  ssl: nav.secureConnectionStart > 0\n    ? nav.connectEnd - nav.secureConnectionStart : 0,\n  ttfb: nav.responseStart - nav.requestStart,\n  contentDownload: nav.responseEnd - nav.responseStart,\n  domParsing: nav.domInteractive - nav.responseEnd,\n  domContentLoaded: nav.domContentLoadedEventEnd - nav.domContentLoadedEventStart,\n  load: nav.loadEventEnd - nav.loadEventStart\n};\nconsole.table(timings);\n\n// 计算关键指标\nconst ttfb = nav.responseStart - nav.startTime;\nconst pageLoadTime = nav.loadEventEnd - nav.startTime;\nconsole.log(`TTFB: ${ttfb.toFixed(1)}ms`);\nconsole.log(`页面加载: ${pageLoadTime.toFixed(1)}ms`);\n\n// 上报到监控系统\nsendMetric('ttfb', ttfb);\nsendMetric('page_load', pageLoadTime);\n```",
+  "best_practices": ["使用 Level 2 API (getEntriesByType) 替代旧版 performance.timing", "在页面 load 事件后读取完整数据", "将关键指标上报到性能监控系统", "区分服务端 TTFB 和浏览器端 TTFB"],
+  "common_mistakes": ["在 load 事件前读取 loadEventEnd 为 0", "忽略重定向时间对总加载时间的影响", "未考虑 HTTP/2 或 HTTP/3 对连接阶段的影响", "把导航计时和资源计时混为一谈"],
+  "error_cases": [{"error": "navigation 条目中 loadEventEnd 为 0", "solution": "在 window.onload 之后再读取，或使用 PerformanceObserver 监听"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["performance-timeline"], "next_skills": ["time-to-first-byte", "performance-observer"], "related_skills": ["resource-timing", "user-timing"], "scenarios": ["加载性能分析", "TTFB 监控", "加载瓶颈定位"]},
+  "related_terms": ["time-to-first-byte", "resource-timing", "performance-timeline"],
+  "tags": ["frontend", "性能", "导航", "加载"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "python_django-signals",
+  "term": "Django Signals",
+  "translation": "Django 信号",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Django Signals 是 Django 的事件系统，允许在模型保存、删除、用户登录等操作前后发送和接收信号，实现解耦的事件处理。",
+  "actual_meaning": "Signals 让不同的应用组件在不直接引用的情况下响应特定事件，实现松耦合。",
+  "when_used": "需要在模型操作前后执行额外逻辑但不想修改模型代码时使用。",
+  "example": "from django.db.models.signals import post_save, pre_delete\nfrom django.dispatch import receiver\nfrom django.contrib.auth.models import User\n\n@receiver(post_save, sender=User)\ndef create_user_profile(sender, instance, created, **kwargs):\n    if created:\n        UserProfile.objects.create(user=instance)\n\n@receiver(post_save, sender=User)\ndef save_user_profile(sender, instance, **kwargs):\n    instance.profile.save()\n\n@receiver(pre_delete, sender=Article)\ndef cleanup_article_files(sender, instance, **kwargs):\n    if instance.file:\n        instance.file.delete()",
+  "best_practices": ["使用 @receiver 装饰器注册信号处理器", "在 AppConfig.ready() 中导入信号模块", "信号处理器保持轻量，耗时操作使用后台任务", "使用 weak=False 避免处理器被垃圾回收"],
+  "common_mistakes": ["信号处理器未正确导入导致不生效", "在信号处理器中触发循环保存", "信号处理器中的异常影响主操作"],
+  "error_cases": [{"error": "Signal handler not called", "solution": "确认信号在 AppConfig.ready() 中正确导入"}, {"error": "Maximum recursion depth exceeded", "solution": "检查信号处理器中是否有循环调用 save()"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["django-model"], "next_skills": ["django-management"], "related_skills": ["django-middleware", "event-bus"], "scenarios": ["自动创建关联数据", "文件清理", "通知发送", "审计日志"]},
+  "related_terms": ["django-model", "django-middleware"],
+  "tags": ["django", "signals", "events", "decoupling"],
+  "source": "Django Documentation"
+}

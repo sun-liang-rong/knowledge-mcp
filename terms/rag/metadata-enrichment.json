@@ -1,0 +1,19 @@
+{
+  "id": "rag_metadata_enrichment",
+  "term": "Metadata Enrichment",
+  "translation": "元数据增强",
+  "layer": "最佳实践层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "为文档chunk添加丰富的元数据标签，以支持更精确的过滤、排序和检索",
+  "actual_meaning": "在实际开发中，为每个chunk添加来源、时间、主题、实体、类型等结构化元数据，在检索时结合元数据过滤提高精确度",
+  "when_used": "当需要基于结构化属性进行精确过滤，或提高检索结果的相关性时",
+  "example": "```python\ndef enrich_metadata(chunk):\n    metadata = {\n        'source': chunk.source,\n        'created_at': chunk.timestamp,\n        'doc_type': classify_document_type(chunk.text),\n        'topics': extract_topics(chunk.text),\n        'entities': extract_entities(chunk.text),\n        'language': detect_language(chunk.text),\n        'word_count': len(chunk.text.split()),\n        'has_code': contains_code(chunk.text)\n    }\n    chunk.metadata = metadata\n    return chunk\n```",
+  "best_practices": ["标准化元数据字段", "自动提取和人工标注结合", "建立元数据索引支持快速过滤", "定期更新和维护元数据"],
+  "common_mistakes": ["元数据字段不标准化", "自动提取质量不稳定", "元数据过多导致索引膨胀"],
+  "error_cases": [{"error": "元数据提取错误导致过滤遗漏", "solution": "增加元数据验证步骤，关键字段人工审核"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["metadata-filtering"], "next_skills": ["contextual-retrieval"], "related_skills": ["chunk-metadata", "query-classification"], "scenarios": ["企业知识库", "多源数据管理", "精确过滤检索"]},
+  "related_terms": ["metadata-filtering", "chunk-metadata"],
+  "tags": ["metadata", "enrichment", "filtering", "structure"],
+  "source": "Metadata Management Best Practices"
+}

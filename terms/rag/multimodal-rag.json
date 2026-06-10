@@ -1,0 +1,19 @@
+{
+  "id": "rag_multimodal_rag",
+  "term": "Multimodal RAG",
+  "translation": "多模态RAG",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "expert",
+  "definition": "支持文本、图片、表格、音频、视频等多种模态数据的检索增强生成系统，能够理解和检索多种格式的知识内容。",
+  "actual_meaning": "不仅能检索文本文档，还能处理图片（图表、截图、照片）、PDF中的表格、音频转录、视频帧等多模态内容。需要多模态embedding模型和多模态LLM配合实现跨模态检索和理解。",
+  "when_used": "知识库包含图文混排文档（技术手册、研究报告）、需要理解图表数据、涉及图像或视频内容的问答场景。",
+  "example": "from langchain_experimental.open_clip import OpenCLIPEmbbeddings\n\n# 多模态embedding\nembeddings = OpenCLIPEmbbeddings(model='ViT-B-32')\ntext_vectorstore = FAISS.from_texts(texts, embeddings)\nimage_vectorstore = FAISS.from_images(image_paths, embeddings)\n\n# 多模态检索\ntext_results = text_vectorstore.similarity_search(query)\nimage_results = image_vectorstore.similarity_search(query)\n\n# 使用多模态LLM生成回答\nresponse = multimodal_llm.invoke(query, text_results, image_results)",
+  "best_practices": ["选择适合领域数据的多模态embedding模型", "对图片做预处理（OCR、描述生成）提升检索质量", "建立统一的多模态索引结构"],
+  "common_mistakes": ["图片embedding质量低导致跨模态检索不准", "表格数据直接转文本丢失结构信息", "多模态内容过多导致上下文窗口溢出"],
+  "error_cases": [{"error": "图表类图片检索到了但LLM无法正确理解图表内容", "solution": "对图表先做描述性文本生成，将视觉信息转化为文本描述后再检索和生成"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["advanced-rag", "embedding"], "next_skills": ["agentic-rag"], "related_skills": ["knowledge-graph-rag", "multi-vector-retrieval"], "scenarios": ["技术文档图文问答", "研究报告分析", "产品手册搜索"]},
+  "related_terms": ["embedding", "multi-vector-retrieval", "agentic-rag"],
+  "tags": ["rag", "multimodal", "vision", "architecture"],
+  "source": "Multimodal RAG Research - 2024"
+}

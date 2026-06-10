@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-structured-output",
+  "term": "Codex Structured Output",
+  "translation": "Codex结构化输出",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "Codex API的结构化输出功能，通过JSON Schema约束确保模型100%返回符合定义的JSON格式，无需后处理解析。",
+  "actual_meaning": "Structured Output解决了LLM输出格式不稳定的老问题。通过response_format指定JSON Schema，模型保证返回有效的JSON且符合schema定义。适合数据提取、分类、实体识别等需要确定性输出的场景。",
+  "when_used": "1. 数据提取和实体识别\n2. 分类任务的确定性输出\n3. API集成中的数据格式保证\n4. 批量处理的输出标准化\n5. 下游系统的数据输入",
+  "example": "```python\nfrom pydantic import BaseModel\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 使用Pydantic定义输出结构（推荐）\nclass MovieReview(BaseModel):\n    title: str\n    year: int\n    rating: float\n    summary: str\n    genres: list[str]\n    recommended: bool\n\n# 直接使用Pydantic模型\nresponse = client.beta.chat.completions.parse(\n    model=\"gpt-4-turbo\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"Extract movie review info\"},\n        {\"role\": \"user\", \"content\": \"The Matrix (1999) is a mind-bending sci-fi masterpiece...\"}\n    ],\n    response_format=MovieReview\n)\n\nreview = response.choices[0].message.parsed\nprint(review.title)      # The Matrix\nprint(review.year)       # 1999\nprint(review.rating)     # 9.5\nprint(review.genres)     # [\"sci-fi\", \"action\"]\n\n# 手动定义JSON Schema\nresponse = client.chat.completions.create(\n    model=\"gpt-4-turbo\",\n    messages=[{\"role\": \"user\", \"content\": \"Extract data...\"}],\n    response_format={\n        \"type\": \"json_schema\",\n        \"json_schema\": {\n            \"name\": \"extraction\",\n            \"strict\": True,\n            \"schema\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"entities\": {\n                        \"type\": \"array\",\n                        \"items\": {\n                            \"type\": \"object\",\n                            \"properties\": {\n                                \"name\": {\"type\": \"string\"},\n                                \"type\": {\"type\": \"string\", \"enum\": [\"person\", \"org\", \"location\"]}\n                            },\n                            \"required\": [\"name\", \"type\"]\n                        }\n                    }\n                },\n                \"required\": [\"entities\"]\n            }\n        }\n    }\n)\n```",
+  "best_practices": ["使用Pydantic模型简化schema定义", "strict:true确保100%格式正确", "验证parsed结果的有效性"],
+  "common_mistakes": ["schema过于复杂导致生成质量下降", "不处理parsed为None的情况", "嵌套层级过深影响性能"],
+  "error_cases": [{"error": "Schema too complex", "solution": "简化schema结构，减少嵌套层级"}, {"error": "parsed is None", "solution": "检查prompt是否引导模型正确填充字段"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-json-schema"], "next_skills": [], "related_skills": ["codex-function-schema"], "scenarios": ["数据提取", "NLP应用"]},
+  "related_terms": ["codex-json-schema", "codex-function-schema", "codex-json-mode"],
+  "tags": ["codex", "structured-output", "json", "pydantic"],
+  "source": "OpenAI文档 Structured Outputs"
+}

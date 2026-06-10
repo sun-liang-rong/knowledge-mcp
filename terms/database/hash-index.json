@@ -1,0 +1,19 @@
+{
+  "id": "database_hash-index",
+  "term": "Hash Index",
+  "translation": "哈希索引",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "基于哈希表实现的索引结构，通过哈希函数将键值映射到固定大小的桶中，支持O(1)时间复杂度的等值查询。",
+  "actual_meaning": "仅支持等值比较查询，不支持范围查询。在Memory引擎和PostgreSQL的哈希索引中可用。Redis的字典结构本质上也是哈希索引。",
+  "when_used": "只需要等值查询的场景；缓存系统中的键值查找；对查询性能要求极高的等值匹配场景。",
+  "example": "-- PostgreSQL哈希索引\nCREATE INDEX idx_hash_email ON users USING hash (email);\n\n-- MySQL Memory引擎默认支持哈希索引\nCREATE TABLE cache_table (\n  id INT PRIMARY KEY,\n  data VARCHAR(255)\n) ENGINE=MEMORY;",
+  "best_practices": ["仅在纯等值查询场景中使用", "注意哈希冲突对性能的影响", "PostgreSQL 10+的哈希索引支持WAL日志，可用于生产环境", "评估数据分布是否均匀以避免热点桶"],
+  "common_mistakes": ["在需要范围查询的列上使用哈希索引", "忽略哈希冲突导致的性能退化", "在不支持WAL的旧版PostgreSQL中使用哈希索引", "混淆哈希索引和B树索引的适用场景"],
+  "error_cases": [{"error": "使用哈希索引的范围查询返回全表扫描", "solution": "哈希索引不支持范围操作，需要改用B树索引或为范围查询单独创建B树索引"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_index", "database_b-tree-index"], "next_skills": ["database_redis", "database_caching"], "related_skills": ["database_b-tree-index", "database_composite-index"], "scenarios": ["缓存系统键值查找", "高频等值查询优化", "内存数据库索引设计"]},
+  "related_terms": ["index", "b-tree-index", "redis", "caching"],
+  "tags": ["index", "hash", "database-performance", "cache"],
+  "source": "数据库系统实现"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_logging",
+  "term": "MCP Logging",
+  "translation": "MCP日志",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中的日志通知机制，允许Server将日志消息发送给Client进行展示或记录，支持多种日志级别（debug/info/warning/error/critical）。",
+  "actual_mean性": "Server在执行过程中可以通过logging/sendMessage通知将日志发送给Client。Client可以配置最低日志级别(setLevel)来过滤消息。这使得Server的运行状态和错误信息可以被Client端用户看到，便于调试和监控。",
+  "when_used": "MCP Server调试、运行状态监控、错误排查、用户操作反馈。",
+  "example": "# Server发送日志\n@server.tool()\ndef complex_operation(data: str, ctx: Context) -> str:\n    await ctx.info('开始处理数据...')\n    try:\n        result = process(data)\n        await ctx.info(f'处理完成，结果: {result}')\n        return result\n    except Exception as e:\n        await ctx.error(f'处理失败: {str(e)}')\n        raise\n\n# Client配置日志级别\nawait client.set_logging_level('info')  # 只接收info及以上级别",
+  "best_practices": ["使用合适的日志级别区分信息重要性", "日志消息包含上下文便于定位问题", "避免通过日志传输大量数据"],
+  "common_mistakes": ["所有日志使用同一级别导致无法过滤", "日志消息过于技术化用户无法理解", "通过日志通道传输非日志数据"],
+  "error_cases": [{"error": "日志通知过多导致Client消息队列积压", "solution": "设置合理的日志级别过滤，Server端做日志采样避免过度输出"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-lifecycle", "mcp-tools"], "next_skills": ["mcp-error-handling", "mcp-observability"], "related_skills": ["mcp-progress", "mcp-annotations"], "scenarios": ["Server调试", "运行监控", "错误排查"]},
+  "related_terms": ["mcp-error-handling", "mcp-progress", "mcp-cancellation"],
+  "tags": ["mcp", "logging", "debugging", "monitoring"],
+  "source": "MCP Specification - Logging"
+}

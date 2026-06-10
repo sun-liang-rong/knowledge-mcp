@@ -1,0 +1,19 @@
+{
+  "id": "vue_mark-raw",
+  "term": "markRaw",
+  "translation": "标记原始",
+  "layer": "概念层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "标记一个对象使其永远不会被转换为响应式代理，即使被reactive或ref包装也不会被代理。",
+  "actual_meaning": "在实际开发中用于标记不应被代理的对象，如第三方库实例（ECharts、Map）、DOM节点、不可变数据结构等，避免Proxy包装导致的问题。",
+  "when_used": "存储第三方库实例、DOM引用、大型不可变数据、包含循环引用的对象时使用。",
+  "example": "import { markRaw, reactive } from 'vue'\nclass MyClass { run() {} }\nconst raw = markRaw(new MyClass())\nconst state = reactive({ instance: raw })\n// state.instance不会被代理，是原始的MyClass实例",
+  "best_practices": ["对不可变或外部管理的对象使用markRaw", "在组件初始化时标记而非运行时", "配合TypeScript类型声明明确标记意图"],
+  "common_mistakes": ["在markRaw后仍期望对象内部变化触发更新", "误以为markRaw是浅层标记（实际是永久标记）", "在响应式系统外使用markRaw无意义"],
+  "error_cases": [{"error": "markRaw的对象被意外代理", "solution": "确保markRaw在对象创建时调用，或在ref/reactive包装前调用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_reactive", "vue_to-raw"], "next_skills": ["vue_shallow-ref", "vue_performance"], "related_skills": ["vue_to-raw", "vue_shallow-ref"], "scenarios": ["第三方库集成", "性能优化", "不可变数据"]},
+  "related_terms": ["toRaw", "reactive", "shallowRef", "readonly"],
+  "tags": ["响应式", "标记", "性能优化", "原始对象"],
+  "source": "Vue.js官方文档"
+}

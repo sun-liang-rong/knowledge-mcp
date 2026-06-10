@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-input-filter",
+  "term": "Agent Input Filter",
+  "translation": "Agent输入过滤器",
+  "layer": "框架层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "对用户输入到Agent的内容进行预处理、验证和安全检查的机制",
+  "actual_meaning": "在用户输入进入Agent处理流程之前，进行注入攻击检测、恶意模式识别、输入长度限制、格式验证等。是防御提示注入攻击的第一道防线",
+  "when_used": "用户输入预处理、提示注入防御、输入格式标准化",
+  "example": "input_filter = {\n  checks: [\n    { type: 'injection_detection', action: 'block', patterns: ['ignore previous', 'system prompt'] },\n    { type: 'length_limit', action: 'truncate', max_tokens: 4000 },\n    { type: 'encoding_sanitize', action: 'normalize', encoding: 'utf-8' },\n    { type: 'rate_check', action: 'throttle', max_per_minute: 30 }\n  ]\n};",
+  "best_practices": ["在处理前进行输入验证", "使用多层检测提高准确率", "记录被过滤的输入用于分析", "平衡安全性和用户体验"],
+  "common_mistakes": ["过滤规则过于严格阻止正常输入", "未处理编码问题导致乱码", "忽略输入长度导致资源耗尽"],
+  "error_cases": [{"error": "正常的技术问题被误判为注入攻击", "solution": "使用上下文感知的检测模型，减少基于简单关键词匹配的规则"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["agent-safety"], "next_skills": ["agent-jailbreak-defense"], "related_skills": ["agent-output-filter", "agent-content-filter"], "scenarios": ["输入安全", "注入防御"]},
+  "related_terms": ["agent-output-filter", "agent-content-filter", "agent-safety"],
+  "tags": ["filter", "input", "security", "injection-defense"],
+  "source": "Agent架构设计"
+}

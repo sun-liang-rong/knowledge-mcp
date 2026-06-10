@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_mcp-tool-development",
+  "term": "MCP Tool Development",
+  "translation": "MCP 工具开发",
+  "layer": "架构层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "开发自定义 MCP 服务器和工具以扩展 Claude Code 能力。",
+  "actual_meaning": "通过开发 MCP 工具，让 Claude 能够访问特定的内部系统和数据。",
+  "when_used": "需要将内部工具、私有 API 集成到 Claude Code 时。",
+  "example": "```typescript\nimport { Server } from \"@modelcontextprotocol/sdk/server/index.js\";\n\nconst server = new Server({name: \"my-tool\", version: \"1.0.0\"});\n\nserver.setRequestHandler(ListToolsRequestSchema, async () => ({\n  tools: [{\n    name: \"query_database\",\n    description: \"查询内部数据库\",\n    inputSchema: {\n      type: \"object\",\n      properties: {\n        query: { type: \"string\" }\n      }\n    }\n  }]\n}));\n```",
+  "best_practices": ["工具描述清晰准确", "输入 schema 严格定义", "错误处理完善"],
+  "common_mistakes": ["工具描述模糊导致 Claude 使用错误", "缺乏错误处理"],
+  "error_cases": [{"error": "MCP 工具返回格式不正确", "solution": "遵循 MCP 协议规范定义返回格式"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["claude-code_mcp-configuration"], "next_skills": [], "related_skills": ["claude-code_mcp-integration"], "scenarios": ["内部工具集成", "私有 API 接入"]},
+  "related_terms": ["claude-code_mcp-configuration", "claude-code_mcp-integration"],
+  "tags": ["mcp", "development", "工具开发"],
+  "source": "MCP 官方文档"
+}

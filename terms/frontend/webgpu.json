@@ -1,0 +1,21 @@
+{
+  "id": "frontend_webgpu",
+  "term": "WebGPU",
+  "translation": "Web图形处理器接口",
+  "layer": "术语层",
+  "category": "frontend",
+  "sub_category": "图形渲染",
+  "difficulty": "expert",
+  "definition": "WebGPU是下一代Web图形和计算API，由W3C制定标准，旨在替代WebGL，提供更现代的GPU访问能力、更好的性能和对GPU计算（GPGPU）的原生支持。",
+  "actual_meaning": "WebGPU的设计理念更接近Vulkan/Metal/Direct3D 12等现代图形API，比WebGL更底层但也更高效。它提供了更好的多线程支持、更精细的资源管理、计算着色器（Compute Shader）等WebGL不具备的能力。特别适合机器学习推理、大规模数据计算和高性能3D渲染场景。",
+  "when_used": "1. 在浏览器中运行机器学习模型推理\n2. 高性能3D渲染和游戏开发\n3. GPU加速的大规模数据并行计算",
+  "example": "```javascript\nasync function initWebGPU() {\n  const adapter = await navigator.gpu.requestAdapter();\n  const device = await adapter.requestDevice();\n  const canvas = document.getElementById('canvas');\n  const context = canvas.getContext('webgpu');\n\n  const format = navigator.gpu.getPreferredCanvasFormat();\n  context.configure({ device, format });\n\n  // 创建计算着色器管线\n  const shaderModule = device.createShaderModule({\n    code: `\n      @compute @workgroup_size(64)\n      fn main(@builtin(global_invocation_id) id: vec3u) {\n        // GPU并行计算\n      }\n    `\n  });\n}\n```",
+  "common_misunderstanding": "1. WebGPU是WebGL的简单升级——WebGPU是完全不同的API设计，不兼容WebGL代码\n2. WebGPU已经可以广泛使用——截至2026年浏览器支持仍在推进中，Safari和Firefox的支持还在完善",
+  "error_cases": [{"error": "浏览器不支持WebGPU", "description": "旧版本浏览器或部分设备不支持WebGPU", "solution": "检测navigator.gpu是否存在，不支持时回退到WebGL"}, {"error": "设备权限被拒绝", "description": "requestAdapter或requestDevice返回null", "solution": "处理adapter/device获取失败的情况，选择低功耗模式或回退方案"}],
+  "related_terms": ["webgl", "wgsl", "compute-shader", "wasm"],
+  "tags": ["frontend", "图形渲染", "expert"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

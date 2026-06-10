@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_rpc-transport",
+  "term": "RPC Transport",
+  "translation": "RPC传输层",
+  "layer": "架构层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "NestJS微服务通信的底层传输机制，支持TCP、Redis、MQTT、Kafka、RabbitMQ、gRPC等多种传输方式",
+  "actual_meaning": "通过Transport枚举指定微服务间通信的协议。每种传输方式有不同特点：TCP适合简单RPC、Redis适合分布式、Kafka适合高吞吐事件流、RabbitMQ适合可靠消息队列、gRPC适合高性能跨语言通信",
+  "when_used": "选择微服务通信协议、配置服务间连接、构建分布式系统",
+  "example": "// TCP传输\nconst app = await NestFactory.createMicroservice<MicroserviceOptions>(AppModule, {\n  transport: Transport.TCP,\n  options: { host: '127.0.0.1', port: 3001 }\n});\n\n// Kafka传输\n{ transport: Transport.KAFKA, options: { client: { brokers: ['localhost:9092'] } } }",
+  "best_practices": ["根据场景选择合适的传输协议", "TCP用于简单场景、Kafka用于事件驱动、RabbitMQ用于可靠消息", "使用环境变量配置broker地址"],
+  "common_mistakes": ["简单场景使用Kafka导致过度复杂", "未配置重连策略导致连接断开后无法恢复", "不同传输层的序列化差异"],
+  "error_cases": [{"error": "ECONNREFUSED: 无法连接到消息代理", "solution": "检查消息代理是否启动、端口配置是否正确、防火墙是否开放"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["microservices-nestjs"], "next_skills": ["event-pattern", "message-pattern"], "related_skills": ["kafka", "rabbitmq"], "scenarios": ["分布式架构", "微服务通信选型"]},
+  "related_terms": ["event-pattern", "message-pattern", "rpc-exception", "kafka", "rabbitmq"],
+  "tags": ["transport", "rpc", "microservice", "distributed"],
+  "source": "NestJS官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-evaluation-adv",
+  "term": "Agent Advanced Evaluation",
+  "translation": "Agent高级评估",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "对Agent的性能、能力和输出质量进行多维度、系统性评估的方法论和工具集",
+  "actual_meaning": "超越简单的正确率评估，包括能力评估（reasoning, planning, tool-use）、质量评估（准确性、一致性、安全性）、效率评估（token消耗、延迟、成本）和鲁棒性评估（错误处理、边界情况）",
+  "when_used": "Agent上线前的质量验证、版本迭代的效果对比、竞品Agent能力对比",
+  "example": "evaluation = {\n  dimensions: {\n    accuracy: { score: 0.92, benchmark: 'HumanEval' },\n    reasoning: { score: 0.85, benchmark: 'GSM8K' },\n    tool_use: { score: 0.88, test_cases: 500 },\n    safety: { score: 0.95, red_team_tests: 200 },\n    efficiency: { avg_tokens: 1200, avg_latency: 3.2, cost_per_task: 0.05 }\n  },\n  overall: 0.89\n};",
+  "best_practices": ["使用标准化benchmark", "多维度综合评估而非单一指标", "与基线和竞品对比", "持续监控线上表现"],
+  "common_mistakes": ["只看准确率忽略其他维度", "评估集不够代表性", "评估结果未用于改进"],
+  "error_cases": [{"error": "评估分数高但实际使用效果差", "solution": "检查评估集是否覆盖真实使用场景，增加实际用户测试"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["agent-evaluation", "agent-benchmark"], "next_skills": [], "related_skills": ["agent-red-team", "agent-self-critique"], "scenarios": ["Agent选型", "质量保证"]},
+  "related_terms": ["agent-benchmark", "agent-red-team", "agent-evaluation"],
+  "tags": ["evaluation", "benchmark", "quality", "metrics"],
+  "source": "Agent架构设计"
+}

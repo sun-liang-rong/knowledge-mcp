@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-context",
+  "term": "Codex Context Window",
+  "translation": "Codex 上下文窗口",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "Codex 模型单次请求可以处理的最大 token 数量，决定了模型能够\"看到\"的代码量。",
+  "actual_meaning": "上下文窗口大小直接影响代码生成质量：窗口越大，模型能参考的上下文越多，但成本也越高。理解上下文管理是高效使用 Codex 的关键。",
+  "when_used": "处理大型代码文件、需要在对话中保持长上下文、或优化 token 使用时。",
+  "example": "```python\nimport tiktoken\n\ndef count_tokens(text: str, model: str = \"gpt-4\") -> int:\n    encoding = tiktoken.encoding_for_model(model)\n    return len(encoding.encode(text))\n\n# 管理上下文窗口\ndef fit_context(code_files: list, max_tokens: int = 8000) -> str:\n    context = \"\"\n    for file in code_files:\n        file_content = f\"\\n```{file['lang']}\\n{file['code']}\\n```\\n\"\n        if count_tokens(context + file_content) > max_tokens:\n            break\n        context += file_content\n    return context\n\n# 上下文窗口大小参考:\n# - gpt-3.5-turbo: 4K-16K tokens\n# - gpt-4: 8K-128K tokens\n# - gpt-4-turbo: 128K tokens\n```",
+  "best_practices": ["优先包含最相关的代码上下文", "使用 tiktoken 库计算 token 数量", "在接近窗口限制时压缩上下文"],
+  "common_mistakes": ["包含过多无关代码浪费 token", "不计算 token 数导致超出限制"],
+  "error_cases": [{"error": "Context length exceeded", "solution": "减少输入代码量或使用更大上下文的模型"}, {"error": "Poor results with large context", "solution": "优化上下文质量而非数量"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": ["codex-rag", "codex-instructions"], "related_skills": ["codex-tokens", "codex-pricing"], "scenarios": ["大文件处理", "上下文优化", "成本控制"]},
+  "related_terms": ["codex-tokens", "codex-pricing", "codex-rag"],
+  "tags": ["context", "window", "tokens", "optimization"],
+  "source": "https://platform.openai.com/docs/guides/long-context"
+}

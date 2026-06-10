@@ -1,0 +1,19 @@
+{
+  "id": "testing_performance-test",
+  "term": "Performance Test",
+  "translation": "性能测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "评估系统在特定负载下的响应时间、吞吐量、资源利用率等性能指标的测试方法。",
+  "实际_meaning": "性能测试包括负载测试（Load Testing）、压力测试（Stress Testing）、容量测试（Capacity Testing）和基准测试（Benchmark Testing）。常用工具包括JMeter、k6、Locust、Artillery。性能指标包括响应时间（P50/P95/P99）、吞吐量（RPS）、错误率、CPU/内存使用率。",
+  "when_used": "1. 系统上线前性能验证\n2. 性能优化基准测试\n3. 容量规划\n4. SLA合规验证",
+  "example": "```javascript\n// k6性能测试\nimport http from 'k6/http';\nimport { check, sleep } from 'k6';\nimport { Rate, Trend } from 'k6/metrics';\n\nconst errorRate = new Rate('errors');\nconst responseTime = new Trend('response_time');\n\nexport const options = {\n  stages: [\n    { duration: '2m', target: 100 },  // 升压到100用户\n    { duration: '5m', target: 100 },  // 保持100用户\n    { duration: '2m', target: 200 },  // 升压到200用户\n    { duration: '5m', target: 200 },  // 保持200用户\n    { duration: '2m', target: 0 },    // 降到0\n  ],\n  thresholds: {\n    http_req_duration: ['p(95)<500'],  // 95%请求在500ms内\n    errors: ['rate<0.1'],               // 错误率低于10%\n  },\n};\n\nexport default function () {\n  const response = http.get('http://api.example.com/products');\n  \n  check(response, {\n    'status is 200': (r) => r.status === 200,\n    'response time < 500ms': (r) => r.timings.duration < 500,\n  });\n  \n  errorRate.add(response.status !== 200);\n  responseTime.add(response.timings.duration);\n  \n  sleep(1);\n}\n\n// Locust Python性能测试\n// from locust import HttpUser, task, between\n// \n// class WebsiteUser(HttpUser):\n//     wait_time = between(1, 3)\n//     \n//     @task(3)\n//     def view_products(self):\n//         self.client.get(\"/api/products\")\n//     \n//     @task(1)\n//     def view_product(self):\n//         self.client.get(\"/api/products/1\")\n// \n// # 运行: locust -f locustfile.py --host=http://localhost:3000\n\n// Artillery性能测试\n// config:\n//   target: \"http://api.example.com\"\n//   phases:\n//     - duration: 60\n//       arrivalRate: 10\n//     - duration: 120\n//       arrivalRate: 50\n// scenarios:\n//   - flow:\n//       - get:\n//           url: \"/api/products\"\n//       - think: 1\n//       - get:\n//           url: \"/api/products/{{ $randomNumber() }}\"\n```",
+  "best_practices": ["定义明确的性能指标和SLA", "模拟真实用户行为模式", "监控系统资源使用", "建立性能基线并持续对比"],
+  "common_mistakes": ["测试环境与生产环境差异大", "不模拟真实用户行为", "只关注平均响应时间忽略P95/P99", "不建立性能基线"],
+  "error_cases": [{"error": "性能不达标", "solution": "分析瓶颈（CPU/IO/网络），针对性优化"}, {"error": "测试结果不稳定", "solution": "使用专用测试环境，预热系统"}, {"error": "资源耗尽", "solution": "渐进式增加负载，监控资源使用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["testing-basics", "monitoring"], "next_skills": ["load-test", "stress-test"], "related_skills": ["load-test", "stress-test", "monitoring"], "scenarios": ["上线前验证", "性能优化", "容量规划"]},
+  "related_terms": ["load-test", "stress-test", "k6", "jmeter"],
+  "tags": ["测试", "性能测试", "负载测试", "压力测试"],
+  "source": "k6文档, Artillery文档, Locust文档"
+}

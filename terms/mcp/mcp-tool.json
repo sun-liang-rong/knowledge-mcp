@@ -1,0 +1,21 @@
+{
+  "id": "mcp_mcp_tool",
+  "term": "MCP Tool",
+  "translation": "MCP工具",
+  "layer": "术语层",
+  "category": "mcp",
+  "sub_category": "MCP协议",
+  "difficulty": "beginner",
+  "definition": "MCP协议中定义的可调用功能单元，包含名称、描述和输入参数Schema。",
+  "actual_meaning": "MCP Tool是AI模型与外部世界交互的基本单元。每个Tool有明确的名称、描述和参数定义，模型根据用户需求选择合适的Tool并生成调用参数。Tool的设计质量直接影响AI助手的能力。",
+  "when_used": "1. 为AI助手添加执行能力\n2. 封装API为可调用工具\n3. 构建可扩展的工具生态系统\n4. 实现安全的外部操作",
+  "example": "```json\n{\n  \"name\": \"search_files\",\n  \"description\": \"在项目中搜索文件\",\n  \"inputSchema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"pattern\": {\"type\": \"string\", \"description\": \"搜索模式\"},\n      \"path\": {\"type\": \"string\", \"description\": \"搜索路径\"}\n    },\n    \"required\": [\"pattern\"]\n  }\n}\n```",
+  "common_misunderstanding": "1. 工具描述越清晰越好\n2. 参数类型必须严格定义\n3. 需要考虑错误处理和超时",
+  "error_cases": [{"error": "参数验证失败", "description": "模型生成了不符合Schema的参数", "solution": "使用严格的JSON Schema验证"}],
+  "related_terms": ["mcp_server", "function_calling", "tool_use", "json_schema"],
+  "tags": ["mcp", "MCP协议", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

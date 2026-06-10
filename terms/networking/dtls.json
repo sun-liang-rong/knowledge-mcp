@@ -1,0 +1,19 @@
+{
+  "id": "networking_dtls",
+  "term": "DTLS (Datagram Transport Layer Security)",
+  "translation": "数据报传输层安全协议",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "基于 UDP 的 TLS 协议变体，为数据报传输提供安全保护",
+  "actual_meaning": "DTLS 在 UDP 上实现类似 TLS 的加密和认证，WebRTC 使用 DTLS-SRTP 进行密钥交换和媒体流加密",
+  "when_used": "需要在 UDP 传输上实现加密通信时，如 WebRTC、VPN、IoT 通信",
+  "example": "# DTLS 握手过程（类似 TLS 但基于 UDP）\n# 1. ClientHello\n# 2. HelloVerifyRequest (含 cookie)\n# 3. ClientHello (含 cookie)\n# 4. ServerHello, Certificate, ...\n# 5. ClientKeyExchange, ...\n# WebRTC 中自动使用 DTLS\nconst pc = new RTCPeerConnection();\n# DTLS 握手在 SCTP/data-channel 上进行",
+  "best_practices": ["了解 DTLS 与 TLS 的区别", "处理 UDP 不可靠传输导致的握手重传", "使用 DTLS 1.2 或更高版本"],
+  "common_mistakes": ["混淆 DTLS 和 TLS 的适用场景", "不了解 DTLS cookie 验证机制", "忽略 UDP 丢包对握手的影响"],
+  "error_cases": [{"error": "DTLS 握手超时", "solution": "检查网络 UDP 连通性，确认防火墙未阻止 DTLS 端口"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["ssl-tls-handshake", "udp"], "next_skills": ["srtp"], "related_skills": ["srtp", "webrtc"], "scenarios": ["WebRTC 安全", "UDP 加密通信"]},
+  "related_terms": ["srtp", "webrtc", "ssl-tls-handshake"],
+  "tags": ["dtls", "security", "udp", "encryption"],
+  "source": "RFC 9147"
+}

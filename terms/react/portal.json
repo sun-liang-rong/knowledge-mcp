@@ -1,0 +1,27 @@
+{
+  "id": "react_portal",
+  "term": "Portal",
+  "translation": "传送门",
+  "layer": "概念层",
+  "category": "react",
+  "sub_category": "核心概念",
+  "difficulty": "intermediate",
+  "definition": "Portal是React提供的一种将子节点渲染到父组件DOM层级之外的DOM节点中的机制，使得组件可以在视觉上脱离父组件的CSS overflow或z-index限制。",
+  "actual_meaning": "Portal通过ReactDOM.createPortal(child, container)创建，子组件在逻辑上仍属于React组件树（事件冒泡、Context传递按React树），但在物理DOM上渲染到指定的DOM节点中。它常用于Modal、Tooltip、Dropdown等需要覆盖在其他内容之上的UI组件，避免被父元素的overflow:hidden裁剪或z-index层级限制。",
+  "when_used": "1. 实现模态框（Modal），需要覆盖在应用所有内容之上\n2. 实现全局提示（Toast/Notification），在页面固定位置显示\n3. 实现Tooltip或Dropdown，避免被父容器的overflow裁剪",
+  "example": "```jsx\nimport { createPortal } from 'react-dom';\nimport { useState, useEffect } from 'react';\n\n// Modal组件使用Portal\nfunction Modal({ children, onClose }) {\n  useEffect(() => {\n    document.body.style.overflow = 'hidden';\n    return () => { document.body.style.overflow = ''; };\n  }, []);\n\n  return createPortal(\n    <div className=\"modal-overlay\" onClick={onClose}>\n      <div className=\"modal-content\" onClick={e => e.stopPropagation()}>\n        {children}\n      </div>\n    </div>,\n    document.getElementById('modal-root') // HTML中需要有这个节点\n  );\n}\n\n// 使用\nfunction App() {\n  const [showModal, setShowModal] = useState(false);\n  return (\n    <div style={{ overflow: 'hidden', position: 'relative' }}>\n      <h1>页面内容</h1>\n      <button onClick={() => setShowModal(true)}>打开弹窗</button>\n      {showModal && (\n        <Modal onClose={() => setShowModal(false)}>\n          <h2>弹窗内容</h2>\n          <p>即使父元素有overflow:hidden，弹窗也不会被裁剪</p>\n        </Modal>\n      )}\n    </div>\n  );\n}\n```",
+  "common_misunderstanding": "1. 认为Portal组件的事件冒泡会到Portal所在DOM的父节点，实际上事件冒泡遵循React组件树而非DOM树\n2. 忘记在HTML中创建Portal的目标容器节点（如<div id='modal-root'>）",
+  "error_cases": [
+    {
+      "error": "Target container is not a DOM element",
+      "description": "createPortal的第二个参数不是有效的DOM元素",
+      "solution": "确保目标DOM节点已存在于HTML中，或使用useEffect动态创建并在组件卸载时清理"
+    }
+  ],
+  "related_terms": ["react_context", "react_error-boundary"],
+  "tags": ["react", "核心概念", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

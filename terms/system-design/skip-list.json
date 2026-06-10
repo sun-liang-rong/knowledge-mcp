@@ -1,0 +1,19 @@
+{
+  "id": "system-design_skip-list",
+  "term": "Skip List",
+  "translation": "跳表",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "一种概率性数据结构，通过多层有序链表实现O(log n)的查找、插入和删除，是平衡树的替代方案，实现更简单。",
+  "actual_meaning": "跳表在实际开发中被Redis的有序集合(ZSet)、LevelDB/RocksDB的MemTable采用，提供与红黑树相当的性能但实现更简单。",
+  "when_used": "当需要有序数据的快速查找且希望实现简单、并发友好时使用跳表。",
+  "example": "// 跳表节点定义\npublic class SkipListNode {\n  int value;\n  SkipListNode[] forward;  // 各层的前进指针\n  int level;\n}\n\n// 跳表查找 O(log n)\npublic SkipListNode search(int target) {\n  SkipListNode current = head;\n  for (int i = maxLevel; i >= 0; i--) {\n    while (current.forward[i] != null && current.forward[i].value < target) {\n      current = current.forward[i];\n    }\n  }\n  current = current.forward[0];\n  return (current != null && current.value == target) ? current : null;\n}\n\n// Redis ZSet内部结构\nclass ZSet {\n  SkipList skiplist;  // O(log n)的范围查询\n  Dict dict;         // O(1)的成员查找\n}",
+  "best_practices": ["使用随机层数生成器控制平衡", "层数上限通常设为32", "并发场景下使用锁分段优化", "对比红黑树评估适用场景"],
+  "common_mistakes": ["层数生成不随机导致性能退化", "不处理相同值的多个节点", "忽略了跳表的空间开销"],
+  "error_cases": [{"error": "跳表退化为单层链表", "solution": "检查随机层数生成算法的正确性"}, {"error": "并发插入导致数据不一致", "solution": "使用锁分段或无锁CAS操作"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_index"], "next_skills": ["system-design_lsm-tree"], "related_skills": ["system-design_b-tree-variant"], "scenarios": ["有序数据结构", "内存数据库", "LSM-Tree组件"]},
+  "related_terms": ["redis", "lsm-tree", "memtable"],
+  "tags": ["data-structure", "skip-list", "performance"],
+  "source": "Skip Lists: A Probabilistic Alternative to Balanced Trees"
+}

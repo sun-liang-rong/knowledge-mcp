@@ -1,0 +1,25 @@
+{
+  "id": "frontend_popover_api",
+  "term": "Popover API",
+  "translation": "弹出层API",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "浏览器原生的弹出层实现，无需JavaScript即可创建弹出内容",
+  "actual_meaning": "Popover API提供声明式的弹出层功能，自动处理定位、焦点管理、层级堆叠和轻触关闭。比手写弹出层更可靠、更易访问",
+  "when_used": "1. 工具提示\n2. 下拉菜单\n3. 模态对话框\n4. 通知弹窗",
+  "example": "```html\n<!-- 声明式弹出 -->\n<button popovertarget=\"my-popover\">打开</button>\n<div popover id=\"my-popover\">\n  弹出内容\n</div>\n\n<!-- CSS控制 */ -->\n[popover] {\n  inset: 0;\n  margin: auto;\n}\n\n[popover]:popover-open {\n  opacity: 1;\n  transform: scale(1);\n}\n\n<!-- 手动控制 -->\nconst el = document.querySelector('[popover]');\nel.showPopover();\nel.hidePopover();\n```",
+  "best_practices": ["优先使用声明式语法", "配合CSS自定义样式", "处理焦点管理"],
+  "common_mistakes": ["忽略可访问性", "不处理关闭事件", "与自定义弹出层混用"],
+  "error_cases": [{"error": "弹出层在Safari不生效", "solution": "检查浏览器支持并提供polyfill"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["html-attributes", "css-positioning"],
+    "next_skills": ["dialog-element", "accessibility"],
+    "related_skills": ["dialog", "details-summary"],
+    "scenarios": ["UI组件", "表单交互"]
+  },
+  "related_terms": ["accessibility", "html", "css"],
+  "tags": ["Popover API", "弹出层", "UI组件"],
+  "source": "MDN Web Docs"
+}

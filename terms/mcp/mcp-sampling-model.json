@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-sampling-model",
+  "term": "MCP Sampling Model",
+  "translation": "MCP采样模型",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "advanced",
+  "definition": "MCP协议中服务端通过客户端请求LLM采样(推理)的能力，允许服务端利用客户端的LLM能力而不直接访问API密钥。",
+  "actual_meaning": "MCP Sampling Model在实际开发中使服务端可以请求LLM处理任务，同时客户端保持对模型选择和权限的控制。",
+  "when_used": "当MCP服务端需要利用LLM能力但不应直接访问API密钥时使用采样机制。",
+  "example": "// 服务端请求采样\nasync function requestSampling(prompt) {\n  const result = await server.request(\n    { method: 'sampling/createMessage' },\n    {\n      messages: [\n        { role: 'user', content: { type: 'text', text: prompt } }\n      ],\n      modelPreferences: {\n        hints: [{ name: 'gpt-4' }],\n        costPriority: 0.3,\n        speedPriority: 0.7\n      },\n      maxTokens: 1000\n    }\n  );\n  return result;\n}\n\n// 客户端处理采样请求\nclient.setRequestHandler(CreateMessageRequestSchema, async (request) => {\n  const { messages, modelPreferences, maxTokens } = request.params;\n  \n  // 客户端选择模型\n  const model = selectModel(modelPreferences);\n  \n  // 调用LLM\n  const response = await llm.chat({\n    model,\n    messages,\n    maxTokens\n  });\n  \n  return {\n    model: model,\n    role: 'assistant',\n    content: { type: 'text', text: response.text }\n  };\n});",
+  "best_practices": ["客户端控制模型选择和权限", "设置合理的maxTokens", "使用modelPreferences表达需求", "处理采样失败的情况"],
+  "common_mistakes": ["服务端不处理采样失败", "客户端不控制采样权限", "maxTokens设置过大"],
+  "error_cases": [{"error": "采样请求被拒绝", "solution": "实现降级策略或等待重试"}, {"error": "采样结果不符合预期", "solution": "优化提示或调整模型参数"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["mcp_mcp-sampling"], "next_skills": ["mcp_mcp-sampling-params"], "related_skills": ["mcp_mcp-security"], "scenarios": ["服务端LLM调用", "代理采样", "权限控制"]},
+  "related_terms": ["mcp-sampling", "mcp-sampling-params", "mcp-security"],
+  "tags": ["sampling", "model", "proxy"],
+  "source": "MCP规范 - Sampling"
+}

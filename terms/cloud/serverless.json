@@ -1,0 +1,51 @@
+{
+  "id": "cloud_serverless",
+  "term": "Serverless",
+  "translation": "无服务器",
+  "category": "cloud",
+  "sub_category": "计算模型",
+  "difficulty": "intermediate",
+  "definition": "一种云计算执行模型，云提供商动态管理服务器资源分配，开发者只需关注代码。",
+  "实际含义": "Serverless并不意味着没有服务器，而是开发者无需管理服务器。主要形式包括FaaS（函数即服务，如AWS Lambda）和BaaS（后端即服务，如Firebase）。Serverless具有自动扩缩容、按需付费、无需运维等优势。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["cloud_basics", "api_design"],
+    "next_skills": ["edge_computing", "microservices"],
+    "related_skills": ["aws_lambda", "vercel", "cloudflare_workers"],
+    "scenarios": ["API后端", "事件处理", "定时任务", "微服务"]
+  },
+  "when_used": [
+    "构建API后端时",
+    "处理事件驱动任务时",
+    "需要自动扩缩容时",
+    "降低运维成本时"
+  ],
+  "example": "```typescript\n// 1. AWS Lambda\nimport { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';\nimport { DynamoDB } from 'aws-sdk';\n\nconst dynamodb = new DynamoDB.DocumentClient();\n\nexport const handler = async (\n  event: APIGatewayProxyEvent\n): Promise<APIGatewayProxyResult> => {\n  try {\n    const { httpMethod, path, body } = event;\n    \n    switch (httpMethod) {\n      case 'GET':\n        if (path === '/users') {\n          const result = await dynamodb.scan({\n            TableName: 'Users'\n          }).promise();\n          \n          return {\n            statusCode: 200,\n            body: JSON.stringify(result.Items)\n          };\n        }\n        break;\n        \n      case 'POST':\n        if (path === '/users') {\n          const userData = JSON.parse(body || '{}');\n          \n          await dynamodb.put({\n            TableName: 'Users',\n            Item: {\n              id: Date.now().toString(),\n              ...userData,\n              createdAt: new Date().toISOString()\n            }\n          }).promise();\n          \n          return {\n            statusCode: 201,\n            body: JSON.stringify({ message: 'User created' })\n          };\n        }\n        break;\n    }\n    \n    return {\n      statusCode: 404,\n      body: JSON.stringify({ error: 'Not found' })\n    };\n  } catch (error) {\n    return {\n      statusCode: 500,\n      body: JSON.stringify({ error: 'Internal server error' })\n    };\n  }\n};\n\n// 2. Vercel Serverless Functions\n// api/users.ts\nimport { VercelRequest, VercelResponse } from '@vercel/node';\nimport { PrismaClient } from '@prisma/client';\n\nconst prisma = new PrismaClient();\n\nexport default async function handler(\n  req: VercelRequest,\n  res: VercelResponse\n) {\n  const { method } = req;\n  \n  switch (method) {\n    case 'GET':\n      const users = await prisma.user.findMany();\n      res.status(200).json(users);\n      break;\n      \n    case 'POST':\n      const user = await prisma.user.create({\n        data: req.body\n      });\n      res.status(201).json(user);\n      break;\n      \n    default:\n      res.setHeader('Allow', ['GET', 'POST']);\n      res.status(405).end(`Method ${method} Not Allowed`);\n  }\n}\n\n// 3. Cloudflare Workers\nexport default {\n  async fetch(request: Request): Promise<Response> {\n    const url = new URL(request.url);\n    \n    if (url.pathname === '/api/users') {\n      const users = await getUsers();\n      return new Response(JSON.stringify(users), {\n        headers: { 'Content-Type': 'application/json' }\n      });\n    }\n    \n    return new Response('Not Found', { status: 404 });\n  }\n};\n\n// 4. 事件触发\n// S3触发器\nexport const processUpload = async (event: S3Event) => {\n  for (const record of event.Records) {\n    const bucket = record.s3.bucket.name;\n    const key = record.s3.object.key;\n    \n    // 处理上传的文件\n    await processFile(bucket, key);\n  }\n};\n\n// 5. 定时任务\nexport const scheduledTask = async (event: ScheduledEvent) => {\n  console.log('Running scheduled task...');\n  \n  // 执行定时任务\n  await cleanupOldRecords();\n  await sendDailyReport();\n};\n\n// 6. 本地开发\n// serverless.yml\nservice: my-api\n\nprovider:\n  name: aws\n  runtime: nodejs18.x\n  stage: ${opt:stage, 'dev'}\n  region: us-east-1\n\nfunctions:\n  api:\n    handler: src/handler.handler\n    events:\n      - httpApi:\n          path: /users\n          method: GET\n      - httpApi:\n          path: /users\n          method: POST\n      - httpApi:\n          path: /users/{id}\n          method: GET\n    memorySize: 256\n    timeout: 30\n  \n  processUpload:\n    handler: src/processor.handler\n    events:\n      - s3:\n          bucket: uploads\n          event: s3:ObjectCreated:*\n  \n  scheduledTask:\n    handler: src/scheduler.handler\n    events:\n      - schedule: rate(1 day)\n```\n\n```python\n# 7. Python Lambda\nimport json\nimport boto3\n\ndef handler(event, context):\n    # 处理请求\n    http_method = event['httpMethod']\n    path = event['path']\n    \n    if http_method == 'GET' and path == '/users':\n        dynamodb = boto3.resource('dynamodb')\n        table = dynamodb.Table('Users')\n        \n        response = table.scan()\n        \n        return {\n            'statusCode': 200,\n            'body': json.dumps(response['Items'])\n        }\n    \n    return {\n        'statusCode': 404,\n        'body': json.dumps({'error': 'Not found'})\n    }\n```",
+  "common_misunderstanding": [
+    "Serverless总是更便宜：高流量场景可能比服务器更贵",
+    "忽略冷启动：函数首次调用有延迟",
+    "不考虑供应商锁定：不同云厂商的FaaS实现不同"
+  ],
+  "error_cases": [
+    {
+      "error": "冷启动延迟",
+      "description": "函数首次调用响应慢",
+      "solution": "使用预置并发，保持函数温暖"
+    },
+    {
+      "error": "超时错误",
+      "description": "函数执行超过时间限制",
+      "solution": "优化代码，使用异步处理"
+    },
+    {
+      "error": "供应商锁定",
+      "description": "迁移到其他云平台困难",
+      "solution": "使用Serverless Framework等抽象层"
+    }
+  ],
+  "related_terms": ["aws_lambda", "vercel", "cloudflare_workers", "faas"],
+  "tags": ["云计算", "Serverless", "AWS Lambda", "无服务器"],
+  "source": "AWS Lambda文档, Vercel文档, Cloudflare Workers文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

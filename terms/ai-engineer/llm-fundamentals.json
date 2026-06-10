@@ -1,0 +1,45 @@
+{
+  "id": "ai_llm_basics",
+  "term": "LLM Fundamentals",
+  "translation": "LLM基础",
+  "category": "ai_engineer",
+  "sub_category": "大语言模型",
+  "difficulty": "intermediate",
+  "definition": "大语言模型的核心概念和基础知识。",
+  "实际含义": "LLM是AI应用的核心。掌握LLM基础包括模型原理、Token、上下文窗口、幻觉等概念。这些知识是提示工程、RAG、Agent等高级应用的基础。",
+  "skill_tree": {
+    "level": "ai_engineer",
+    "prerequisites": [],
+    "next_skills": ["prompt_engineering", "rag", "model_fine_tuning"],
+    "related_skills": ["machine_learning"],
+    "scenarios": ["理解LLM原理", "选择合适的模型", "评估模型能力"]
+  },
+  "when_used": "1. 构建AI应用时\n2. 选择LLM模型时\n3. 评估模型能力时\n4. 优化模型输出时\n5. 理解AI限制时",
+  "example": "```python\n# 1. 使用OpenAI API\nimport openai\n\nclient = openai.OpenAI()\n\n# 基础对话\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"You are a helpful assistant.\"},\n        {\"role\": \"user\", \"content\": \"What is machine learning?\"}\n    ],\n    temperature=0.7,\n    max_tokens=500\n)\n\nprint(response.choices[0].message.content)\n\n# 2. Token计算\nimport tiktoken\n\nencoder = tiktoken.encoding_for_model('gpt-4')\ntokens = encoder.encode('Hello, world!')\nprint(f'Token count: {len(tokens)}')\n\n# 3. 流式输出\nstream = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"Tell me a story\"}],\n    stream=True\n)\n\nfor chunk in stream:\n    if chunk.choices[0].delta.content:\n        print(chunk.choices[0].delta.content, end=\"\")\n\n# 4. 温度参数\n# temperature=0: 确定性输出\n# temperature=1: 随机性输出\n\n# 5. 上下文窗口\n# GPT-4: 128k tokens\n# Claude-3: 200k tokens\n# 需要注意token限制\n\n# 6. 幻觉问题\n# LLM可能生成不准确的信息\n# 需要事实检查和验证\n```\n\n```markdown\n# 7. LLM核心概念\n\n## Token\n- 文本被分割成token\n- 英文约4字符/token\n- 中文约1-2字符/token\n- 影响成本和上下文长度\n\n## 上下文窗口\n- 模型一次能处理的最大token数\n- 包括输入和输出\n- 不同模型有不同的限制\n\n## 幻觉\n- 模型生成不准确的信息\n- 需要事实检查\n- RAG可以减少幻觉\n\n## 温度\n- 控制输出的随机性\n- 0: 确定性\n- 1: 随机性\n\n## 模型选择\n- GPT-4: 最强能力\n- Claude-3: 长上下文\n- Llama: 开源\n- Mistral: 高效\n```\n\n```typescript\n// 8. LLM应用架构\n// ┌─────────┐     ┌─────────┐     ┌─────────┐\n// │  用户    │────▶│  应用    │────▶│  LLM    │\n// └─────────┘     └─────────┘     └─────────┘\n//                       │\n//                       ▼\n//                 ┌─────────┐\n//                 │  向量库  │\n//                 └─────────┘\n```\n\n```python\n# 9. 成本优化\n# - 减少token使用\n# - 使用缓存\n# - 选择合适的模型\n# - 批量处理\n\n# 10. 安全考虑\n# - 输入验证\n# - 输出过滤\n# - 防止注入\n# - 内容审核\n```",
+  "common_misunderstanding": "1. LLM理解语言：LLM是统计模型\n2. LLM总是正确：LLM有幻觉问题\n3. 更大的模型更好：需要根据场景选择\n4. LLM可以替代程序员：LLM是工具\n5. 不需要理解原理：理解原理有助于应用",
+  "error_cases": [
+    {
+      "error": "Token超限",
+      "description": "输入超过上下文窗口",
+      "solution": "减少输入或使用长上下文模型"
+    },
+    {
+      "error": "幻觉",
+      "description": "模型生成不准确信息",
+      "solution": "使用RAG或事实检查"
+    },
+    {
+      "error": "成本过高",
+      "description": "API调用成本超出预算",
+      "solution": "优化提示词，减少token"
+    }
+  ],
+  "related_terms": ["prompt_engineering", "rag", "token", "context_window", "hallucination"],
+  "upstream_concepts": [],
+  "downstream_concepts": ["prompt_engineering", "rag", "model_fine_tuning"],
+  "tags": ["AI工程师", "LLM", "大语言模型"],
+  "source": "OpenAI文档, Anthropic文档, LLM研究论文",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

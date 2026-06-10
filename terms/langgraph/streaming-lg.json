@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_streaming_lg",
+  "term": "LangGraph Streaming",
+  "translation": "LangGraph流式输出",
+  "layer": "概念层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph提供的流式执行输出能力，支持节点级流式（每个节点执行完输出）、Token级流式（LLM逐token输出）和自定义流式事件，实现Agent执行过程的实时可见。",
+  "实际_mean义": "LangGraph通过stream/pstream_events提供多种粒度的流式输出：astream_events可以监听LLM的逐token输出、工具的开始/结束事件、节点的执行状态等。用户可以实时看到Agent的思考和行动过程。",
+  "when_used": "构建实时交互的Agent界面、调试Agent执行过程、改善长任务的用户体验。",
+  "example": "# 节点级流式\nasync for event in app.astream(input, stream_mode='updates'):\n    # 每个节点执行完后输出状态更新\n    for node, update in event.items():\n        print(f'节点 {node} 更新: {update}')\n\n# Token级流式\nasync for event in app.astream_events(input, version='v2'):\n    if event['event'] == 'on_chat_model_stream':\n        token = event['data']['chunk'].content\n        print(token, end='', flush=True)  # 逐token输出\n    elif event['event'] == 'on_tool_start':\n        print(f'\\n[调用工具: {event[\"name\"]}]')\n\n# 自定义流式模式\napp = graph.compile()\nasync for chunk in app.stream(input, stream_mode=['updates', 'values']):\n    print(chunk)",
+  "best_practices": ["根据UI需求选择合适的流式粒度", "流式事件要区分文本和状态更新", "处理流式中断和重连"],
+  "common_mistakes": ["只用invoke不用stream错过实时体验", "流式事件处理不当导致乱序显示", "不处理流式连接中断"],
+  "error_cases": [{"error": "流式输出中LLM生成被工具调用打断", "solution": "正确处理stream事件的顺序，区分LLM生成事件和工具调用事件"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["graph-invoke", "checkpoint-lg"], "next_skills": ["graph-visualize", "graph-deployment"], "related_skills": ["agent-streaming", "agent-latency"], "scenarios": ["实时Agent界面", "执行过程调试", "用户体验优化"]},
+  "related_terms": ["graph-invoke", "agent-streaming", "graph-visualize"],
+  "tags": ["langgraph", "streaming", "real-time", "ux"],
+  "source": "LangGraph Documentation - Streaming"
+}

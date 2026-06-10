@@ -1,0 +1,19 @@
+{
+  "id": "frontend_content_security_policy",
+  "term": "Content Security Policy",
+  "translation": "内容安全策略",
+  "layer": "最佳实践层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "通过HTTP头部定义页面可加载资源来源的安全机制，防止XSS等攻击。",
+  "actual_meaning": "CSP通过白名单机制限制页面可以加载的脚本、样式、图片等资源来源，是防御XSS攻击最有效的前端安全手段。",
+  "when_used": "1. 防止XSS攻击\n2. 限制资源加载来源\n3. 检测和报告安全违规",
+  "example": "```http\nContent-Security-Policy: default-src 'self'; script-src 'self' https://trusted.cdn.com; style-src 'self' 'unsafe-inline'; img-src * data:; report-uri /csp-report\n```",
+  "best_practices": ["使用nonce而非unsafe-inline", "启用report-uri监控违规"],
+  "common_mistakes": ["使用unsafe-inline降低安全性", "CSP配置过严导致页面功能异常"],
+  "error_cases": [{"error": "页面样式丢失", "solution": "检查style-src是否包含所需的来源"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["web_security"], "next_skills": ["security_auditing"], "related_skills": ["xss_prevention"], "scenarios": ["安全防护", "合规要求"]},
+  "related_terms": ["xss", "cors", "security_headers"],
+  "tags": ["security", "http", "frontend"],
+  "source": "开发者知识图谱"
+}

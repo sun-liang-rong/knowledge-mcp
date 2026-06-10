@@ -1,0 +1,19 @@
+{
+  "id": "typescript_template-literal-types-examples",
+  "term": "Template Literal Types Examples",
+  "translation": "模板字面量类型实例",
+  "layer": "框架层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "利用模板字面量类型结合联合类型生成字符串模式组合的实际应用案例。",
+  "actual_meaning": "模板字面量类型不仅限于理论，实际中常用于 CSS 属性、事件名称、路由路径等字符串模式的类型推导。",
+  "when_used": "需要精确匹配字符串模式的场景，如 CSS 值、事件监听器名称、API 路径等。",
+  "example": "type CSSUnit = 'px' | 'rem' | 'em' | '%';\ntype CSSValue = `${number}${CSSUnit}`;\nconst width: CSSValue = '100px'; // OK\n// const bad: CSSValue = '100'; // Error\n\ntype EventName = `on${Capitalize<'click' | 'change' | 'focus'>}`;\n// 'onClick' | 'onChange' | 'onFocus'",
+  "best_practices": ["结合内置字符串工具类型 Uppercase/Lowercase/Capitalize", "用于库的 API 设计提升类型提示", "与映射类型结合实现字符串键的转换"],
+  "common_mistakes": ["模板字面量类型组合爆炸导致编译慢", "忘记处理联合类型的排列组合", "在简单场景过度使用增加复杂度"],
+  "error_cases": [{"error": "Type instantiation is excessively deep and possibly infinite", "solution": "限制联合类型的成员数量，避免嵌套模板字面量类型过深"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["template-literal-types", "mapped-types"], "next_skills": ["type-gymnastics"], "related_skills": ["mapped-types", "conditional-types", "utility-types"], "scenarios": ["CSS-in-JS 类型", "路由系统类型", "国际化 key 类型"]},
+  "related_terms": ["template-literal-types", "Uppercase", "Lowercase", "Capitalize", "Uncapitalize"],
+  "tags": ["type-system", "string-manipulation", "type-level-programming"],
+  "source": "TypeScript 4.1+"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_keyboard",
+  "term": "useKeyboard",
+  "translation": "useKeyboard 键盘事件钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "VueUse 提供的组合式函数，响应式地监听键盘事件，支持快捷键组合和按键检测。",
+  "actual_meaning": "useKeyboard 封装了 keydown/keyup 事件，支持组合键（Ctrl+S、Shift+A）和按键序列检测。",
+  "when_used": "快捷键功能、键盘导航、游戏控制、表单快捷操作。",
+  "example": "import { useKeyboard } from '@vueuse/core';\nimport { ref } from 'vue';\n\nconst isPressed = ref(false);\n\nuseKeyboard('s', (e) => {\n  if (e.ctrlKey) {\n    e.preventDefault();\n    saveDocument();\n  }\n}, { eventName: 'keydown' });\n\n// VueUse 也提供 onKeyDown / onKeyUp\nimport { onKeyDown, onKeyUp } from '@vueuse/core';\n\nonKeyDown('Enter', () => submitForm());\nonKeyUp('Escape', () => closeModal());",
+  "best_practices": ["使用 preventDefault 阻止默认行为", "组合键使用事件对象的修饰符属性", "在组件卸载时自动清理"],
+  "common_mistakes": ["未阻止默认快捷键行为", "快捷键冲突", "未考虑输入框中的快捷键"],
+  "error_cases": [{"error": "快捷键在输入框中也触发", "solution": "检查 e.target.tagName 排除输入元素"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["use-mouse-vue"], "next_skills": ["use-clipboard-vue"], "related_skills": ["use-mouse-vue"], "scenarios": ["快捷键", "键盘导航", "游戏控制"]},
+  "related_terms": ["vue", "vueuse", "keyboard", "shortcut"],
+  "tags": ["vue", "vueuse", "keyboard", "interaction"],
+  "source": "VueUse 官方文档"
+}

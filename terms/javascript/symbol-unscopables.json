@@ -1,0 +1,19 @@
+{
+  "id": "js_symbol_unscopables",
+  "term": "Symbol.unscopables",
+  "translation": "with 作用域排除",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "expert",
+  "definition": "定义对象在 with 语句中哪些属性应被排除在作用域外的内置 Symbol，用于向后兼容。",
+  "actual_meaning": "Symbol.unscopables 返回一个对象，键名为属性名，值为 true 表示该属性在 with 语句中不暴露到作用域。Array.prototype[Symbol.unscopables] 默认排除了 entries、keys、values 等 ES6 新增方法，防止在旧代码的 with 块中与用户变量冲突。",
+  "when_used": "1. 向后兼容 with 语句\n2. 防止新方法名与用户变量冲突\n3. 理解 Array 的 with 行为\n4. 几乎不需要手动使用",
+  "example": "```javascript\n// Array 的 Symbol.unscopables\nconsole.log(Array.prototype[Symbol.unscopables]);\n// {\n//   copyWithin: true, entries: true, fill: true,\n//   find: true, findIndex: true, flat: true,\n//   flatMap: true, includes: true, keys: true,\n//   values: true\n// }\n\n// with 语句中的行为（不推荐使用 with）\nconst arr = [1, 2, 3];\nwith (arr) {\n  // entries 被 unscopables 排除，不会引用 arr.entries\n  // entries = 'test'; // 创建局部变量\n  console.log(map(x => x * 2)); // map 没有被排除，引用 arr.map\n}\n\n// 自定义 unscopables\nclass MyCollection {\n  static get [Symbol.unscopables]() {\n    return {\n      values: true,\n      entries: true\n    };\n  }\n\n  values() { return []; }\n  entries() { return []; }\n}\n\n// 注意：with 语句已废弃，Symbol.unscopables 主要用于向后兼容\n// 现代代码不应使用 with 语句\n```",
+  "best_practices": ["了解 Symbol.unscopables 的存在但不要手动使用", "不使用 with 语句", "理解 Array 的 unscopables 默认值", "库设计时避免与 unscopables 方法名冲突"],
+  "common_mistakes": ["在现代代码中使用 with 语句", "不理解 Symbol.unscopables 导致调试困惑", "手动修改 Array.prototype[Symbol.unscopables]", "混淆 unscopables 与其他 Symbol 协议"],
+  "error_cases": [{"error": "with 块中属性引用不符合预期", "solution": "检查 Symbol.unscopables 的定义，或避免使用 with 语句"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["scope"], "next_skills": [], "related_skills": ["symbol-species", "symbol-iterator"], "scenarios": ["向后兼容", "库设计"]},
+  "related_terms": ["scope", "symbol-species", "class"],
+  "tags": ["javascript", "ES6", "Symbol", "with"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "system-design_service-discovery",
+  "term": "Service Discovery",
+  "translation": "服务发现",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "在分布式系统中自动检测和定位服务实例的机制，使服务能够动态找到彼此的网络位置而无需硬编码地址。",
+  "actual_meaning": "分为客户端发现（Eureka、Consul）和服务端发现（Kubernetes Service、AWS ELB）。服务注册中心维护服务实例列表，客户端通过查询获取可用实例。",
+  "when_used": "微服务架构中服务间相互调用；云原生环境中实例IP动态变化；需要负载均衡和故障转移。",
+  "example": "# Kubernetes Service自动服务发现\napiVersion: v1\nkind: Service\nmetadata:\n  name: user-service\nspec:\n  selector:\n    app: user-service\n  ports:\n    - port: 80\n      targetPort: 8080\n  type: ClusterIP\n\n# 其他服务通过DNS访问\n# http://user-service.default.svc.cluster.local\n\n# Consul服务注册\n# 应用启动时自动注册，关闭时自动注销\nservices:\n  - name: user-service\n    port: 8080\n    check:\n      http: http://localhost:8080/health\n      interval: 10s",
+  "best_practices": ["实现健康检查自动剔除不健康实例", "服务注册信息包含版本和元数据", "客户端实现缓存减少对注册中心的依赖", "注册中心自身需要高可用部署"],
+  "common_mistakes": ["注册中心成为单点故障", "服务下线后注册信息未及时注销", "不实现健康检查导致流量打到不健康实例", "客户端缓存过期策略不当"],
+  "error_cases": [{"error": "服务调用失败，目标实例已下线但仍被路由", "solution": "配置健康检查和TTL机制，确保不健康实例被自动注销，客户端缓存设置合理的过期时间"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_microservices", "system-design_load-balancing"], "next_skills": ["system-design_service-mesh-sd", "system-design_api-gateway-sd"], "related_skills": ["system-design_load-balancing", "system-design_microservices"], "scenarios": ["微服务架构", "云原生部署", "动态扩缩容环境"]},
+  "related_terms": ["microservices", "load-balancing", "service-mesh-sd"],
+  "tags": ["service-discovery", "microservices", "kubernetes", "consul"],
+  "source": "微服务基础设施"
+}

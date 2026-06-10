@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-compose-env-file",
+  "term": "Docker Compose env_file",
+  "translation": "Docker Compose 环境变量文件",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "通过 env_file 指令从外部文件加载环境变量到 Compose 服务中",
+  "actual_meaning": "将环境变量从 .env 文件中加载，实现配置与代码分离，方便不同环境切换配置",
+  "when_used": "需要为不同环境（开发、测试、生产）使用不同配置，或避免在 compose 文件中硬编码敏感信息时",
+  "example": "services:\n  app:\n    image: myapp\n    env_file:\n      - .env\n      - .env.local\n# .env\n# DB_HOST=localhost\n# DB_PORT=5432",
+  "best_practices": ["使用 .env.example 作为模板并纳入版本控制", "将 .env 加入 .gitignore", "使用多个 env_file 实现配置分层"],
+  "common_mistakes": ["将含敏感信息的 .env 提交到 Git", "env_file 路径错误导致变量未加载", "compose 文件中的 environment 会覆盖 env_file 同名变量"],
+  "error_cases": [{"error": "环境变量未生效", "solution": "检查文件路径是否正确，确认变量名无多余空格，注意 environment 优先级高于 env_file"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["docker-compose"], "next_skills": ["docker-compose-profiles", "docker-secret"], "related_skills": ["docker-compose-profiles"], "scenarios": ["多环境配置管理", "敏感信息管理"]},
+  "related_terms": ["docker-compose", "docker-secret"],
+  "tags": ["compose", "environment", "configuration"],
+  "source": "Docker 官方文档"
+}

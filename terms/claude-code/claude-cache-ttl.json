@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-cache-ttl",
+  "term": "Claude Code Cache TTL",
+  "translation": "Claude Code缓存存活时间",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "提示缓存条目的有效期（Time To Live），超过此时间后缓存自动失效需要重新计算",
+  "actual_meaning": "Anthropic的提示缓存默认TTL约为5分钟。在TTL内相同前缀的请求可以复用缓存。超过TTL后需要重新缓存，首次请求会有正常的延迟和成本。影响长间隔交互的成本效率",
+  "when_used": "评估缓存策略的成本效益、理解间歇性使用场景的成本差异",
+  "example": "// 连续对话（缓存有效）\n// 请求1: 5000 tokens, 新缓存\n// 请求2: 5000+200 tokens, 缓存命中\n// 请求3: 5000+400 tokens, 缓存命中\n\n// 间隔6分钟后（缓存过期）\n// 请求4: 5200+200 tokens, 需要重新缓存",
+  "best_practices": ["在连续工作中保持缓存效率", "了解TTL对成本的影响", "批量处理任务减少缓存过期"],
+  "common_mistakes": ["不了解TTL导致断续使用时成本偏高", "将TTL与会话时长混淆"],
+  "error_cases": [{"error": "长时间暂停后继续使用成本突然增加", "solution": "了解这是缓存过期的正常现象，集中工作可以提高缓存命中率"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["claude-prompt-cache"], "next_skills": [], "related_skills": ["cost-optimization"], "scenarios": ["成本管理", "使用模式优化"]},
+  "related_terms": ["claude-prompt-cache", "prompt-caching"],
+  "tags": ["cache", "ttl", "cost", "performance"],
+  "source": "Claude Code文档"
+}

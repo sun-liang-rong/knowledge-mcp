@@ -1,0 +1,19 @@
+{
+  "id": "devops_tekton_task",
+  "term": "Tekton Task",
+  "translation": "Tekton 任务",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "Tekton中定义单个构建步骤的Kubernetes CRD，包含一组有序的Steps，每个Step运行一个容器。",
+  "actual_meaning": "Tekton Task是最小的执行单元，包含一个或多个Step。每个Step是一个容器镜像，按顺序执行。Task通过params接收输入，通过Results输出结果，通过Workspaces共享文件。Tekton Hub提供了大量社区维护的Task供直接使用。",
+  "when_used": "1. 定义单个构建/测试/部署步骤\n2. 封装可复用的CI/CD操作\n3. 从Tekton Hub使用社区Task\n4. 自定义特定工具链的Task",
+  "example": "```yaml\napiVersion: tekton.dev/v1\nkind: Task\nmetadata:\n  name: npm-test\nspec:\n  params:\n    - name: script\n      type: string\n      default: 'test'\n  workspaces:\n    - name: source\n  results:\n    - name: test-result\n  steps:\n    - name: npm-install\n      image: node:18\n      workingDir: $(workspaces.source.path)\n      script: |\n        npm ci\n    - name: run-test\n      image: node:18\n      workingDir: $(workspaces.source.path)\n      script: |\n        npm run $(params.script) | tee $(results.test-result.path)\n```",
+  "best_practices": ["每个Task专注于单一职责", "使用Tekton Hub的社区Task减少重复", "为Task定义清晰的params和results接口"],
+  "common_mistakes": ["Step中未指定workingDir导致路径错误", "Results文件路径不正确导致输出为空", "容器镜像不存在导致Task失败"],
+  "error_cases": [{"error": "Step failed", "solution": "使用tkn taskrun logs查看具体Step的输出"}, {"error": "Image pull failed", "solution": "检查镜像名称和Registry认证配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["tekton"], "next_skills": ["tekton-pipeline", "tekton-trigger"], "related_skills": ["jenkins-agent"], "scenarios": ["定义构建步骤", "封装CI/CD操作"]},
+  "related_terms": ["devops_tekton", "devops_tekton_pipeline"],
+  "tags": ["devops", "CI/CD", "Tekton", "Kubernetes", "Task"],
+  "source": "开发者知识图谱"
+}

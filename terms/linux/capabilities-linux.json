@@ -1,0 +1,19 @@
+{
+  "id": "linux_capabilities-linux",
+  "term": "Linux Capabilities",
+  "translation": "Linux 能力",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "Linux Capabilities 将传统的 root 超级权限细分为多个独立的能力单元（如 CAP_NET_BIND_SERVICE、CAP_SYS_ADMIN），实现最小权限原则。",
+  "actual_meaning": "Capabilities 让进程可以只获取所需的特定权限而非完整的 root 权限，是容器安全的重要机制。",
+  "when_used": "需要为进程分配最小必要权限或理解容器权限模型时使用。",
+  "example": "# 查看进程能力\ngetpcaps $$\n\n# 查看文件能力\ngetcap /usr/bin/ping\n# /usr/bin/ping = cap_net_raw+ep\n\n# 设置文件能力\nsudo setcap cap_net_bind_service=+ep /usr/local/bin/my-server\n\n# Docker 中限制能力\ndocker run --cap-drop=ALL --cap-add=NET_BIND_SERVICE my-image\n\n# 在代码中放弃能力\nfrom ctypes import *\nimport ctypes.util\n\n# 常用能力说明\n# CAP_NET_BIND_SERVICE: 绑定 1024 以下端口\n# CAP_NET_RAW: 使用原始套接字\n# CAP_SYS_ADMIN: 系统管理操作\n# CAP_DAC_OVERRIDE: 绕过文件权限检查",
+  "best_practices": ["容器中使用 --cap-drop=ALL 然后按需添加", "应用启动后主动放弃不需要的能力", "使用 capabilities 替代 setuid", "审计应用需要的最小能力集"],
+  "common_mistakes": ["使用 --privileged 获得所有能力", "未限制 CAP_SYS_ADMIN 导致容器逃逸", "文件能力设置不正确导致应用无法启动"],
+  "error_cases": [{"error": "Permission denied (missing capability)", "solution": "使用 getpcaps 检查进程能力并添加缺失的能力"}, {"error": "Operation not permitted", "solution": "确认进程是否有对应的能力或需要 root 权限"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["linux-security"], "next_skills": ["seccomp"], "related_skills": ["selinux-context", "apparmor-profile"], "scenarios": ["最小权限", "容器安全", "服务端口绑定"]},
+  "related_terms": ["seccomp", "selinux-context"],
+  "tags": ["capabilities", "security", "permissions", "kernel"],
+  "source": "Linux Kernel Documentation - Capabilities"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "nodejs_express",
+  "term": "Express",
+  "translation": "Express框架",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Web框架",
+  "difficulty": "beginner",
+  "definition": "Express是Node.js中最流行的Web应用框架，提供简洁的路由系统、中间件机制和HTTP工具方法。它是极简主义的设计哲学，核心功能精简，通过中间件按需扩展。",
+  "actual_meaning": "Express是Node.js Web开发的基石，几乎所有Node.js后端教程和项目都基于它。它通过中间件模式将HTTP请求处理拆分为可组合的步骤，如日志记录、认证、CORS、body解析等。NestJS、Loopback等更高级的框架也构建在Express之上。",
+  "when_used": "1. 构建RESTful API后端服务\n2. 开发Web应用和SSR（服务端渲染）页面\n3. 构建微服务架构中的单个服务\n4. 开发API代理和BFF（Backend For Frontend）",
+  "example": "```javascript\nconst express = require('express');\nconst app = express();\n\n// 中间件\napp.use(express.json());               // 解析JSON请求体\napp.use(express.urlencoded({ extended: true }));\n\n// 自定义中间件 - 请求日志\napp.use((req, res, next) => {\n    console.log(`${new Date().toISOString()} ${req.method} ${req.url}`);\n    next();\n});\n\n// 路由\napp.get('/api/users', (req, res) => {\n    const { page = 1, limit = 10 } = req.query;\n    res.json({ users: [], page: Number(page), limit: Number(limit) });\n});\n\napp.get('/api/users/:id', (req, res) => {\n    const { id } = req.params;\n    res.json({ id, name: '张三' });\n});\n\napp.post('/api/users', (req, res) => {\n    const { name, email } = req.body;\n    res.status(201).json({ message: '用户创建成功', name, email });\n});\n\n// 错误处理中间件（4个参数）\napp.use((err, req, res, next) => {\n    console.error(err.stack);\n    res.status(500).json({ error: '服务器内部错误' });\n});\n\napp.listen(3000, () => console.log('服务运行在 http://localhost:3000'));\n```",
+  "common_misunderstanding": "1. 忘记调用next()——中间件中不调用next()也不发送响应会导致请求挂起\n2. 错误处理中间件参数不完整——必须有4个参数(err, req, res, next)才能捕获错误\n3. 路由顺序错误——Express按注册顺序匹配路由，通配路由应放在最后",
+  "error_cases": [
+    {
+      "error": "请求挂起无响应",
+      "description": "中间件中既没有调用next()也没有发送响应",
+      "solution": "确保每个中间件分支都调用next()或发送响应（res.json/res.send）"
+    },
+    {
+      "error": "CORS跨域错误",
+      "description": "浏览器报CORS policy错误，前端无法请求后端API",
+      "solution": "使用cors中间件：npm install cors，然后app.use(require('cors')())"
+    }
+  ],
+  "related_terms": ["nodejs_koa", "nodejs_nestjs", "nodejs_middleware", "nodejs_routing"],
+  "tags": ["nodejs", "Web框架", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

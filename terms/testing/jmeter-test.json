@@ -1,0 +1,19 @@
+{
+  "id": "testing_jmeter_test",
+  "term": "Apache JMeter",
+  "translation": "Apache JMeter性能测试",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "Apache基金会的开源性能测试工具，支持HTTP、JDBC、LDAP、SOAP等多种协议，提供GUI和CLI两种模式。",
+  "actual_meaning": "JMeter是Java生态中最老牌的性能测试工具。通过GUI设计测试计划（Test Plan），支持线程组、采样器、监听器、断言等组件。可测试Web应用、数据库、消息队列等。支持分布式测试和参数化。JMeter 5.x改进了UI和报告。",
+  "when_used": "1. 企业级性能测试\n2. 多协议混合测试\n3. 数据库性能测试\n4. 遗留系统测试",
+  "example": "```xml\n<!-- JMeter测试计划（简化）-->\n<jmeterTestPlan>\n  <TestPlan>\n    <elementProp name=\"ThreadGroup\" elementType=\"ThreadGroup\">\n      <stringProp name=\"ThreadGroup.num_threads\">100</stringProp>\n      <stringProp name=\"ThreadGroup.ramp_time\">30</stringProp>\n      <stringProp name=\"ThreadGroup.duration\">60</stringProp>\n    </elementProp>\n    <HTTPSamplerProxy>\n      <stringProp name=\"HTTPSampler.domain\">api.example.com</stringProp>\n      <stringProp name=\"HTTPSampler.path\">/users</stringProp>\n      <stringProp name=\"HTTPSampler.method\">GET</stringProp>\n    </HTTPSamplerProxy>\n  </TestPlan>\n</jmeterTestPlan>\n```\n\n```bash\n# CLI运行\njmeter -n -t test-plan.jmx -l results.jtl -e -o report/\n\n# 分布式测试\njmeter -n -t test-plan.jmx -R server1,server2,server3\n```",
+  "best_practices": ["使用CLI模式进行自动化测试", "使用CSV Data Set Config参数化测试", "生成HTML报告分析结果"],
+  "common_mistakes": ["GUI模式运行大规模测试导致内存溢出", "未配置Ramp-up导致瞬间压力过大", "监听器过多影响测试性能"],
+  "error_cases": [{"error": "OutOfMemoryError", "solution": "增加JVM内存配置或使用CLI模式"}, {"error": "Connection refused", "solution": "检查目标服务是否可用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["performance-testing"], "next_skills": ["gatling-test"], "related_skills": ["k6-test"], "scenarios": ["企业性能测试", "多协议测试"]},
+  "related_terms": ["devops_jmeter"],
+  "tags": ["testing", "JMeter", "性能测试", "Apache", "Java"],
+  "source": "开发者知识图谱"
+}

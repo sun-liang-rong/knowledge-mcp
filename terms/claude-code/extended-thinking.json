@@ -1,0 +1,21 @@
+{
+  "id": "claude-code_extended_thinking",
+  "term": "Extended Thinking",
+  "translation": "扩展思维",
+  "layer": "框架层",
+  "category": "claude-code",
+  "sub_category": "Claude API",
+  "difficulty": "advanced",
+  "definition": "Claude模型的深度推理模式，允许模型在回答前进行更长时间的内部思考和推理。",
+  "actual_meaning": "Extended Thinking是Claude处理复杂推理任务的能力。启用后，模型会在返回最终答案前进行详细的内部推理过程。这在数学证明、复杂代码架构设计、多步骤问题解决等场景中能显著提升输出质量。",
+  "when_used": "1. 复杂算法设计\n2. 数学和逻辑推理\n3. 系统架构设计\n4. 需要深度分析的代码审查",
+  "example": "```python\nresponse = client.messages.create(\n    model=\"claude-opus-4-7\",\n    max_tokens=16000,\n    thinking={\"type\": \"enabled\", \"budget_tokens\": 10000},\n    messages=[{\"role\": \"user\", \"content\": \"设计一个分布式锁的实现方案\"}]\n)\n```",
+  "common_misunderstanding": "1. Extended Thinking会增加延迟和成本\n2. 不是所有任务都需要深度思考\n3. budget_tokens需要合理设置",
+  "error_cases": [{"error": "超时", "description": "深度思考耗时过长导致超时", "solution": "合理设置budget_tokens和超时时间"}],
+  "related_terms": ["claude_model", "reasoning", "chain_of_thought", "claude_api"],
+  "tags": ["claude-code", "Claude API", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

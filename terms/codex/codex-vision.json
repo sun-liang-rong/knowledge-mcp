@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-vision",
+  "term": "Codex Vision",
+  "translation": "Codex视觉能力",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "Codex模型处理图像输入的能力，支持图片理解、OCR、图表分析、UI截图分析等多模态任务。",
+  "actual_meaning": "Vision能力让Codex模型可以\"看\"图片。通过在messages中传入图片URL或base64编码，模型能理解图片内容、提取文字、分析图表、描述场景。支持PNG、JPEG、GIF、WebP格式。",
+  "when_used": "1. UI截图转代码\n2. 文档图片OCR\n3. 图表数据分析\n4. 产品图片描述\n5. 视觉问答（VQA）",
+  "example": "```python\nimport base64\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 方法1: 使用URL\nresponse = client.chat.completions.create(\n    model=\"gpt-4-turbo\",\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                {\"type\": \"text\", \"text\": \"What's in this image?\"},\n                {\n                    \"type\": \"image_url\",\n                    \"image_url\": {\"url\": \"https://example.com/image.jpg\"}\n                }\n            ]\n        }\n    ]\n)\n\n# 方法2: 使用base64\nwith open(\"screenshot.png\", \"rb\") as f:\n    image_data = base64.b64encode(f.read()).decode()\n\nresponse = client.chat.completions.create(\n    model=\"gpt-4-turbo\",\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                {\"type\": \"text\", \"text\": \"Convert this UI to HTML/CSS\"},\n                {\n                    \"type\": \"image_url\",\n                    \"image_url\": {\n                        \"url\": f\"data:image/png;base64,{image_data}\"\n                    }\n                }\n            ]\n        }\n    ]\n)\n\n# 多图片分析\nresponse = client.chat.completions.create(\n    model=\"gpt-4-turbo\",\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                {\"type\": \"text\", \"text\": \"Compare these two designs\"},\n                {\"type\": \"image_url\", \"image_url\": {\"url\": \"design1.png\"}},\n                {\"type\": \"image_url\", \"image_url\": {\"url\": \"design2.png\"}}\n            ]\n        }\n    ]\n)\n```",
+  "best_practices": ["图片分辨率适中（过大浪费token）", "提供明确的分析指令", "base64编码时注意文件大小限制"],
+  "common_mistakes": ["图片过大超出API限制", "不提供文字指令只传图片", "忽略图片中的隐私信息"],
+  "error_cases": [{"error": "Image too large", "solution": "压缩图片或降低分辨率"}, {"error": "Unsupported format", "solution": "转换为PNG/JPEG格式"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": ["codex-audio"], "related_skills": ["codex-multimodal"], "scenarios": ["UI开发", "文档处理"]},
+  "related_terms": ["codex-audio", "codex-multimodal"],
+  "tags": ["codex", "vision", "multimodal", "image"],
+  "source": "OpenAI API文档 Vision"
+}

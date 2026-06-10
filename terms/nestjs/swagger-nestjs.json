@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_swagger-nestjs",
+  "term": "NestJS Swagger",
+  "translation": "NestJS Swagger 文档",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS 集成 Swagger/OpenAPI 的模块，自动生成 API 文档和交互式测试界面。",
+  "actual_meaning": "Swagger 集成通过装饰器自动从代码生成 API 文档，减少文档维护成本并确保文档与代码同步。",
+  "when_used": "需要生成 API 文档、提供 API 测试界面、或与前端团队共享 API 规范时。",
+  "example": "```typescript\nimport { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';\n\n// main.ts 中配置 Swagger\nconst config = new DocumentBuilder()\n  .setTitle('API 文档')\n  .setDescription('项目 API 描述')\n  .setVersion('1.0')\n  .addBearerAuth()\n  .addTag('users', '用户管理')\n  .build();\n\nconst document = SwaggerModule.createDocument(app, config);\nSwaggerModule.setup('api', app, document);\n\n// DTO 中使用装饰器\nimport { ApiProperty, ApiOperation, ApiResponse } from '@nestjs/swagger';\n\nclass CreateUserDto {\n  @ApiProperty({ description: '用户名', example: 'john' })\n  username: string;\n\n  @ApiProperty({ description: '邮箱', example: 'john@example.com' })\n  email: string;\n}\n\n// Controller 中使用装饰器\n@ApiOperation({ summary: '创建用户' })\n@ApiResponse({ status: 201, description: '创建成功' })\n@Post()\nasync create(@Body() dto: CreateUserDto) {\n  return this.usersService.create(dto);\n}\n```",
+  "best_practices": ["为所有 DTO 添加 @ApiProperty 装饰器", "使用 @ApiOperation 描述接口用途", "配置认证方式"],
+  "common_mistakes": ["不更新 Swagger 文档导致与实际 API 不同步", "不配置认证导致测试受限"],
+  "error_cases": [{"error": "Swagger not loading", "solution": "检查 SwaggerModule 是否正确配置"}, {"error": "Missing properties in docs", "solution": "为 DTO 属性添加 @ApiProperty 装饰器"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["module", "controller"], "next_skills": [], "related_skills": ["validation-nestjs"], "scenarios": ["API 文档", "接口测试", "团队协作"]},
+  "related_terms": ["validation-nestjs"],
+  "tags": ["swagger", "openapi", "documentation"],
+  "source": "https://docs.nestjs.com/openapi/introduction"
+}

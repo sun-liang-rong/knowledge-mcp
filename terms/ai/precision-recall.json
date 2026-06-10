@@ -1,0 +1,19 @@
+{
+  "id": "ai_precision_recall",
+  "term": "Precision and Recall",
+  "translation": "精确率与召回率",
+  "layer": "术语层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "精确率是预测为正例中真正为正例的比例（TP/(TP+FP)），召回率是所有正例中被正确预测的比例（TP/(TP+FN)）。",
+  "actual_meaning": "在实际开发中，精确率和召回率往往呈反比关系。高精确率意味着少误报（如垃圾邮件过滤），高召回率意味着少漏报（如疾病检测）。需根据业务场景权衡。",
+  "when_used": "评估分类模型、不平衡数据集评估、需要权衡误报和漏报时使用。",
+  "example": "from sklearn.metrics import precision_score, recall_score, precision_recall_curve\nprecision = precision_score(y_test, y_pred)\nrecall = recall_score(y_test, y_pred)\nprecisions, recalls, thresholds = precision_recall_curve(y_test, y_scores)",
+  "best_practices": ["不平衡数据集优先看精确率和召回率而非准确率", "使用PR曲线选择阈值", "根据业务损失函数权衡两者"],
+  "common_mistakes": ["混淆精确率和召回率", "在不平衡数据集上只看准确率", "不考虑阈值对指标的影响"],
+  "error_cases": [{"error": "精确率高但召回率极低", "solution": "降低分类阈值或使用类别权重"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["confusion-matrix", "classification"], "next_skills": ["f1-score", "roc-auc", "pr-curve"], "related_skills": ["f1-score", "roc-auc"], "scenarios": ["模型评估", "阈值选择"]},
+  "related_terms": ["confusion-matrix", "f1-score", "roc-auc", "pr-curve"],
+  "tags": ["metrics", "evaluation", "classification"],
+  "source": "信息检索理论"
+}

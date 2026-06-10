@@ -1,0 +1,19 @@
+{
+  "id": "python_fastapi_file_upload",
+  "term": "FastAPI File Upload",
+  "translation": "FastAPI 文件上传",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "FastAPI 中处理文件上传的方式，使用 File() 和 UploadFile 声明参数，支持单文件、多文件和带额外表单数据的上传。",
+  "actual_meaning": "UploadFile 提供异步文件读取接口，适合大文件处理；File() 适合小文件直接读入内存。两者都需要 python-multipart。",
+  "when_used": "用户头像上传、文档导入、图片处理、批量数据导入等需要接收文件的 API 场景。",
+  "example": "from fastapi import FastAPI, File, UploadFile\n\napp = FastAPI()\n\n@app.post('/upload/')\ndef upload_file(file: UploadFile = File()):\n    content = file.file.read()\n    return {'filename': file.filename, 'size': len(content)}",
+  "best_practices": ["大文件使用 UploadFile 避免内存溢出", "验证文件类型和大小限制", "使用异步方式读取大文件"],
+  "common_mistakes": ["未安装 python-multipart", "大文件使用 File() 导致内存问题", "未验证文件类型导致安全风险"],
+  "error_cases": [{"error": "422 Validation Error: field required", "solution": "确保请求使用 multipart/form-data 格式发送文件"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["fastapi-form-data"], "next_skills": ["fastapi-background", "fastapi-testing"], "related_skills": ["fastapi-form-data"], "scenarios": ["图片上传", "文档导入", "批量数据处理"]},
+  "related_terms": ["fastapi", "upload-file", "multipart"],
+  "tags": ["fastapi", "file-upload", "multipart", "api"],
+  "source": "FastAPI 官方文档"
+}

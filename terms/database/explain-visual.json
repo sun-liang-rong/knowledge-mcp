@@ -1,0 +1,19 @@
+{
+  "id": "database_explain-visual",
+  "term": "Explain Visual",
+  "translation": "可视化执行计划",
+  "layer": "术语层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "将数据库EXPLAIN输出转换为图形化展示的工具和方法，通过树形图、火焰图等可视化方式帮助开发者直观理解执行计划。",
+  "actual_meaning": "可视化执行计划工具(如pgAdmin、DBeaver、explain.dalibo.com)将复杂的文本执行计划转化为易于理解的图形，大幅提升SQL调优效率。",
+  "when_used": "当需要快速理解复杂SQL的执行计划、向团队展示优化效果或对比不同执行计划时使用可视化工具。",
+  "example": "-- PostgreSQL生成JSON格式的执行计划\nEXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)\nSELECT * FROM orders o\nJOIN customers c ON o.customer_id = c.id\nWHERE o.created_at > '2024-01-01';\n\n-- 将JSON输出粘贴到可视化工具:\n-- 1. explain.dalibo.com (在线)\n-- 2. pgAdmin内置可视化\n-- 3. DBeaver执行计划视图\n-- 4. PEV2 (PostgreSQL Explain Viewer)\n\n-- 输出示例结构:\n-- {\n--   \"Plan\": {\n--     \"Node Type\": \"Hash Join\",\n--     \"Total Cost\": 2500.00,\n--     \"Actual Total Time\": 15.23,\n--     \"Plans\": [...]\n--   }\n-- }",
+  "best_practices": ["使用FORMAT JSON获取结构化输出", "结合ANALYZE获取实际执行数据", "使用在线工具(如dalibo)快速分析", "保存历史执行计划用于对比"],
+  "common_mistakes": ["只看文本输出不使用可视化工具", "忽略actual time和rows的偏差", "不对比优化前后的执行计划"],
+  "error_cases": [{"error": "JSON输出过大无法上传", "solution": "使用FORMAT TEXT并手动分析，或简化查询"}, {"error": "可视化工具不支持特定语法", "solution": "确认工具版本与数据库版本兼容"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_execution-plan", "database_explain-analyze"], "next_skills": ["database_query-optimizer"], "related_skills": ["database_slow-query-log"], "scenarios": ["SQL调优", "团队协作", "性能报告"]},
+  "related_terms": ["explain-analyze", "execution-plan", "query-optimization"],
+  "tags": ["explain", "visualization", "performance"],
+  "source": "explain.dalibo.com / pgAdmin文档"
+}

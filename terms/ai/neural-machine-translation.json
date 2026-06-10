@@ -1,0 +1,19 @@
+{
+  "id": "ai_neural-machine-translation",
+  "term": "Neural Machine Translation",
+  "translation": "神经机器翻译",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "使用神经网络实现端到端的自动翻译，将一种语言的文本直接翻译为另一种语言。",
+  "actual_meaning": "NMT从Seq2Seq+Attention发展到Transformer架构，翻译质量大幅提升。现代NMT系统如Google翻译、DeepL基于大规模Transformer模型训练。大语言模型（GPT-4、Claude）的出现使得少样本甚至零样本翻译成为可能，质量接近专业翻译。",
+  "when_used": "1. 跨语言内容翻译\n2. 实时对话翻译\n3. 文档批量翻译\n4. 网页和应用本地化\n5. 多语言客服系统",
+  "example": "```python\nfrom transformers import MarianMTModel, MarianTokenizer\nfrom transformers import M2M100ForConditionalGeneration, M2M100Tokenizer\n\n# 使用Helsinki-NLP的翻译模型\nmodel_name = \"Helsinki-NLP/opus-mt-en-zh\"\ntokenizer = MarianTokenizer.from_pretrained(model_name)\nmodel = MarianMTModel.from_pretrained(model_name)\n\ndef translate(text, model, tokenizer):\n    inputs = tokenizer(text, return_tensors=\"pt\", padding=True, truncation=True)\n    translated = model.generate(**inputs)\n    return tokenizer.decode(translated[0], skip_special_tokens=True)\n\nresult = translate(\"Hello, how are you today?\", model, tokenizer)\nprint(result)  # 你好，你今天怎么样？\n\n# 使用M2M100进行多语言翻译\nmodel = M2M100ForConditionalGeneration.from_pretrained(\"facebook/m2m100_418M\")\ntokenizer = M2M100Tokenizer.from_pretrained(\"facebook/m2m100_418M\")\n\n# 设置源语言和目标语言\ntokenizer.src_lang = \"zh\"\nencoded = tokenizer(\"今天天气真好\", return_tensors=\"pt\")\n\ngenerated = model.generate(**encoded, forced_bos_token_id=tokenizer.get_lang_id(\"en\"))\nresult = tokenizer.decode(generated[0], skip_special_tokens=True)\nprint(result)  # The weather is nice today.\n\n# 使用大语言模型进行翻译\ndef llm_translate(text, source_lang, target_lang, client):\n    prompt = f\"\"\"将以下{source_lang}文本翻译为{target_lang}，保持原意和语气：\n\n{text}\"\"\"\n    response = client.chat.completions.create(\n        model=\"gpt-4\",\n        messages=[{\"role\": \"user\", \"content\": prompt}],\n        temperature=0.1\n    )\n    return response.choices[0].message.content\n```",
+  "best_practices": ["针对语言对选择专用翻译模型", "使用术语表保证专业术语一致性", "后编辑校对确保翻译质量", "评估使用BLEU、COMET等指标"],
+  "common_mistakes": ["忽略领域术语导致翻译不专业", "直接翻译不考虑语序差异", "忽略上下文导致代词翻译错误", "过度依赖机器翻译不做人工校对"],
+  "error_cases": [{"error": "术语翻译错误", "solution": "使用术语表或领域特定微调模型"}, {"error": "语序不通顺", "solution": "使用更大的模型或进行后编辑"}, {"error": "歧义翻译", "solution": "提供上下文信息，使用上下文感知模型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["深度学习", "transformer", "nlp"], "next_skills": ["multilingual-nlp", "localization"], "related_skills": ["nlp", "bert", "text-classification"], "scenarios": ["文档翻译", "实时翻译", "本地化"]},
+  "related_terms": ["transformer", "attention", "bert", "t5", "multilingual"],
+  "tags": ["AI", "NLP", "机器翻译", "NMT"],
+  "source": "Transformer论文(Vaswani et al. 2017), M2M100, Helsinki-NLP"
+}

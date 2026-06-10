@@ -1,0 +1,19 @@
+{
+  "id": "system-design_split-brain",
+  "term": "Split-Brain",
+  "translation": "脑裂",
+  "layer": "错误案例层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "分布式系统因网络分区导致集群分裂为多个独立运行的子集群，各自认为自己是主节点",
+  "actual_meaning": "最严重的分布式故障之一，可能导致数据不一致甚至数据损坏，需要仲裁机制解决",
+  "when_used": "主从架构、集群选主、分布式存储",
+  "example": "// 脑裂防护 - 使用仲裁节点\nfunction electLeader(nodes) {\n  const majority = Math.floor(nodes.length / 2) + 1;\n  const votes = nodes.filter(n => n.alive);\n  if (votes.length >= majority) {\n    return votes[0]; // 简化的选主逻辑\n  }\n  throw new Error('No quorum, cannot elect leader');\n}",
+  "best_practices": ["使用奇数节点", "设置仲裁机制", "使用fencing token"],
+  "common_mistakes": ["双节点集群无法形成多数派", "不使用fencing导致旧主继续写入"],
+  "error_cases": [{"error": "网络分区后两个主节点同时写入导致数据冲突", "solution": "使用fencing token，旧主的写入会被存储层拒绝"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["分布式一致性", "网络分区"], "next_skills": ["consensus-sd", "leader-election"], "related_skills": ["network-partition", "cap-theorem-adv"], "scenarios": ["集群管理", "分布式存储"]},
+  "related_terms": ["network-partition", "leader-election", "cap-theorem-adv"],
+  "tags": ["故障", "一致性", "集群"],
+  "source": "分布式系统设计"
+}

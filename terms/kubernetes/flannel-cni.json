@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_flannel_cni",
+  "term": "Flannel CNI",
+  "translation": "Flannel 容器网络接口",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "beginner",
+  "definition": "Flannel 是轻量级 CNI 插件，通过 VXLAN 或 host-gw 后端为 Pod 提供跨节点的扁平网络，配置简单适合入门使用。",
+  "actual_meaning": "Flannel 专注于网络连接，不支持 NetworkPolicy，常与 Calico 结合使用（Calico 数据平面 + Flannel 网络）。",
+  "when_used": "开发测试环境的快速网络搭建、小规模集群、与其他工具组合使用。",
+  "example": "kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml",
+  "best_practices": ["了解不同后端（VXLAN/host-gw）的性能差异", "生产环境考虑使用 Calico 或 Cilium 替代", "配置合适的 MTU 值"],
+  "common_mistakes": ["在云环境中使用 host-gw 后端导致路由问题", "MTU 配置不当导致大数据包丢失", "忽略 Flannel 不支持 NetworkPolicy 的限制"],
+  "error_cases": [{"error": "跨节点 Pod 无法通信", "solution": "检查 VXLAN 端口 8472/UDP 是否被防火墙阻止，确认 flannel DaemonSet 正常运行"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["calico-cni", "cilium-cni"], "related_skills": ["calico-cni"], "scenarios": ["开发测试环境", "简单集群网络", "CNI 入门"]},
+  "related_terms": ["calico-cni", "cilium-cni", "bridge-cni"],
+  "tags": ["kubernetes", "cni", "flannel", "networking"],
+  "source": "https://github.com/flannel-io/flannel"
+}

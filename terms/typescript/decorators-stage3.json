@@ -1,0 +1,19 @@
+{
+  "id": "typescript_decorators_stage3",
+  "term": "Decorators Stage 3",
+  "translation": "装饰器（Stage 3）",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "TC39 Stage 3 提案中的 JavaScript 装饰器标准，TypeScript 5.0+ 支持，与旧 experimentalDecorators 有本质区别。",
+  "actual_meaning": "Stage 3 装饰器是新的标准化装饰器，取代了 TypeScript 旧的 experimentalDecorators。新装饰器使用函数定义，接收目标和上下文参数，支持类、方法、属性、访问器装饰。不依赖 emitDecoratorMetadata，而是通过 context.access 提供访问能力。",
+  "when_used": "1. 类和方法的横切关注点（日志、验证、缓存）\n2. 依赖注入框架\n3. 路由定义\n4. 属性验证和转换",
+  "example": "```typescript\n// Stage 3 装饰器语法\nfunction logged<T extends (...args: any[]) => any>(\n  target: T,\n  context: ClassMethodDecoratorContext\n) {\n  return function (this: ThisParameterType<T>, ...args: Parameters<T>): ReturnType<T> {\n    console.log(`Calling ${String(context.name)} with`, args);\n    const result = target.apply(this, args);\n    console.log(`${String(context.name)} returned`, result);\n    return result;\n  };\n}\n\nclass Calculator {\n  @logged\n  add(a: number, b: number) {\n    return a + b;\n  }\n}\n\n// 类装饰器\nfunction sealed(target: Function, context: ClassDecoratorContext) {\n  Object.seal(target);\n  Object.seal(target.prototype);\n}\n\n@sealed\nclass Greeter {\n  greeting: string;\n  constructor(message: string) {\n    this.greeting = message;\n  }\n}\n\n// 属性装饰器\nfunction validate(target: undefined, context: ClassFieldDecoratorContext) {\n  return function (initialValue: string) {\n    if (!initialValue) throw new Error('Value cannot be empty');\n    return initialValue;\n  };\n}\n\nclass User {\n  @validate\n  name: string = '';\n}\n```",
+  "best_practices": ["使用 TypeScript 5.0+ 的 Stage 3 装饰器替代 experimentalDecorators", "装饰器函数应是纯函数，避免副作用", "使用 context.metadata 存储装饰器元数据", "为装饰器添加泛型约束保持类型安全"],
+  "common_mistakes": ["混淆 Stage 3 和 experimentalDecorators 的语法", "Stage 3 装饰器不支持参数装饰器", "忘记 TypeScript 5.0+ 才支持", "在 tsconfig 中同时开启 experimentalDecorators 和新装饰器"],
+  "error_cases": [{"error": "Decorators are not valid here", "solution": "确保 TypeScript >= 5.0 且 tsconfig 中未开启 experimentalDecorators"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["decorators"], "next_skills": ["decorators-metadata"], "related_skills": ["decorators", "generics"], "scenarios": ["AOP", "依赖注入", "路由框架"]},
+  "related_terms": ["decorators", "decorators-metadata", "class"],
+  "tags": ["typescript", "装饰器", "ES2023", "Stage 3"],
+  "source": "开发者知识图谱"
+}

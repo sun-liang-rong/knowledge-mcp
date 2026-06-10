@@ -1,0 +1,19 @@
+{
+  "id": "system-design_exactly-once-delivery",
+  "term": "Exactly-Once Delivery",
+  "translation": "精确一次交付",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "消息保证恰好被处理一次，既不丢失也不重复",
+  "actual_meaning": "在分布式系统中实现端到端的精确一次语义，通常需要幂等消费者加事务性生产的组合",
+  "when_used": "金融交易、库存扣减、积分系统",
+  "example": "// Kafka精确一次语义\nproducer.initTransactions();\nproducer.beginTransaction();\nproducer.send(record);\nproducer.commitTransaction();",
+  "best_practices": ["结合幂等生产者和事务性消费", "消费端做幂等处理"],
+  "common_mistakes": ["误认为消息队列本身能保证精确一次", "忽略消费端幂等"],
+  "error_cases": [{"error": "消费者处理成功但提交offset失败导致重复消费", "solution": "将业务处理和offset提交放在同一事务中"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["消息队列", "事务"], "next_skills": ["event-sourcing", "saga-sd"], "related_skills": ["idempotency-sd", "at-least-once"], "scenarios": ["金融系统", "电商库存"]},
+  "related_terms": ["at-least-once", "at-most-once", "idempotency-sd"],
+  "tags": ["消息", "可靠性", "事务"],
+  "source": "分布式系统设计"
+}

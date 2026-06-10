@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-cost",
+  "term": "Aider Cost Management",
+  "translation": "Aider 成本管理",
+  "layer": "最佳实践层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "管理和优化 Aider 使用过程中的 API 调用成本的策略和工具。",
+  "actual_meaning": "Aider 的成本主要来自 LLM API 调用。通过合理选择模型、优化上下文和使用缓存可以显著降低成本。",
+  "when_used": "需要控制 AI 编程助手成本、评估使用 ROI、或优化团队预算时。",
+  "example": "```bash\n# 成本优化策略\n\n# 1. 使用便宜的模型处理简单任务\naider --model gpt-3.5-turbo\n\n# 2. 架构师模式用强模型规划，便宜模型执行\naider --model gpt-4 --editor-model gpt-3.5-turbo\n\n# 3. 限制 repo-map 大小\naider --map-tokens 2048\n\n# 4. 只添加需要的文件\n/add specific-file.py\n\n# 5. 使用 /clear 重置上下文\nclear\n\n# 监控成本\ntokens\n# 每次会话后检查成本\n```",
+  "best_practices": ["简单任务使用便宜模型", "定期 /clear 减少上下文累积", "使用 /tokens 监控实时成本"],
+  "common_mistakes": ["所有任务都使用最贵的模型", "不监控成本导致预算超支", "上下文过大浪费 token"],
+  "error_cases": [{"error": "Budget exceeded", "solution": "切换到更便宜的模型或减少使用"}, {"error": "Cost higher than expected", "solution": "分析 token 使用并优化上下文"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-tokens", "aider-models"], "next_skills": ["aider-benchmark"], "related_skills": ["aider-tokens", "aider-models"], "scenarios": ["预算管理", "成本优化"]},
+  "related_terms": ["aider-tokens", "aider-models", "aider-benchmark"],
+  "tags": ["cost", "optimization", "budget"],
+  "source": "https://aider.chat/docs/llms.html"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "github_github-copilot-chat-agent",
+  "term": "GitHub Copilot Chat Agent",
+  "translation": "GitHub Copilot对话Agent",
+  "layer": "Agent层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Copilot Chat中的Agent模式，能够理解整个代码仓库上下文，执行多步操作，自主完成复杂的编程任务。",
+  "actual_meaning": "Chat Agent是Copilot的高级交互模式，不仅回答问题还能主动操作文件、运行命令、调试代码。它可以读取工作区文件、分析项目结构、执行终端命令，像一个AI编程助手一样工作。",
+  "when_used": "1. 复杂功能的端到端实现\n2. 跨文件重构\n3. 调试复杂问题\n4. 项目架构讨论\n5. 学习新技术栈",
+  "example": "```\n# 在VS Code Copilot Chat中的对话\n\n用户: @workspace 帮我添加用户认证功能，使用JWT\n\nAgent:\n1. 分析项目结构\n2. 创建 src/auth/middleware.ts\n3. 创建 src/auth/jwt.ts\n4. 修改 src/routes/user.ts 添加认证\n5. 创建 tests/auth.test.ts\n6. 运行测试验证\n\n# Agent可以执行的命令\n/terminal - 运行shell命令\n/edit - 编辑文件\n/explain - 解释代码\n/fix - 修复问题\n/test - 生成测试\n\n# 使用workspace上下文\n@workspace 解释这个项目的架构\n@workspace 找出所有TODO注释\n@workspace 这个bug在哪里？\n\n# 使用selection上下文\n@selection 这段代码有什么安全问题？\n@selection 优化这段代码的性能\n```",
+  "best_practices": ["明确描述需求和约束", "审查Agent的所有文件修改", "分步验证Agent的操作结果"],
+  "common_mistakes": ["不审查就接受Agent的所有修改", "需求描述不够具体导致结果偏差", "忽略Agent可能破坏现有代码"],
+  "error_cases": [{"error": "Agent无法访问某些文件", "solution": "检查文件权限和工作区设置"}, {"error": "Agent生成的代码有错误", "solution": "提供更具体的错误信息让Agent修正"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["github-copilot-inline", "github-copilot-cli-agent"], "next_skills": ["github-copilot-edits"], "related_skills": ["github-copilot-pr"], "scenarios": ["复杂开发", "项目管理"]},
+  "related_terms": ["github-copilot-cli-agent", "github-copilot-inline", "github-copilot-edits"],
+  "tags": ["github", "copilot", "chat", "agent", "ai"],
+  "source": "GitHub Copilot Chat文档"
+}

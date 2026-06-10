@@ -1,0 +1,19 @@
+{
+  "id": "opencode_debug-adapter",
+  "term": "Debug Adapter Protocol",
+  "translation": "调试适配器协议",
+  "layer": "框架层",
+  "category": "opencode",
+  "difficulty": "advanced",
+  "definition": "VS Code 定义的标准化调试协议，允许不同调试器以统一方式与编辑器交互。",
+  "实际_meaning": "DAP 使编辑器能够支持任何编程语言的调试，只需实现对应的调试适配器即可获得断点、变量查看、调用栈等调试功能。",
+  "when_used": "配置调试环境、开发自定义调试器、或理解编辑器调试功能的底层机制时。",
+  "example": "```json\n// .vscode/launch.json\n{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"type\": \"node\",\n      \"request\": \"launch\",\n      \"name\": \"Debug TypeScript\",\n      \"program\": \"${workspaceFolder}/src/main.ts\",\n      \"preLaunchTask\": \"tsc: build\",\n      \"outFiles\": [\"${workspaceFolder}/dist/**/*.js\"],\n      \"console\": \"integratedTerminal\"\n    },\n    {\n      \"type\": \"python\",\n      \"request\": \"launch\",\n      \"name\": \"Debug Python\",\n      \"program\": \"${workspaceFolder}/main.py\",\n      \"console\": \"integratedTerminal\"\n    }\n  ]\n}\n\n// 调试操作:\n// F5: 启动调试\n// F9: 切换断点\n// F10: 单步跳过\n// F11: 单步进入\n// Shift+F11: 单步跳出\n```",
+  "best_practices": ["为项目配置 launch.json", "使用条件断点精确中断", "利用调试控制台执行表达式"],
+  "common_mistakes": ["不配置 launch.json 导致调试困难", "断点设置在未编译的源码上"],
+  "error_cases": [{"error": "Breakpoint not hit", "solution": "检查源码映射和编译输出"}, {"error": "Debugger not connecting", "solution": "检查端口和进程配置"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["terminal-integration"], "next_skills": [], "related_skills": ["terminal-integration"], "scenarios": ["调试配置", "问题排查", "开发工具"]},
+  "related_terms": ["terminal-integration"],
+  "tags": ["debugging", "dap", "protocol"],
+  "source": "https://microsoft.github.io/debug-adapter-protocol/"
+}

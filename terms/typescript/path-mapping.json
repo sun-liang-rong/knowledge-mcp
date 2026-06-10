@@ -1,0 +1,19 @@
+{
+  "id": "typescript_path_mapping",
+  "term": "Path Mapping",
+  "translation": "路径映射",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "Path Mapping 是 TypeScript 的路径别名机制，通过 tsconfig.json 的 paths 和 baseUrl 配置模块路径别名。",
+  "实际含义": "paths 仅在 TypeScript 编译时生效。运行时需要打包工具（webpack resolve.alias、vite resolve.alias）或 tsconfig-paths 包配合。",
+  "when_used": "简化深层 import 路径、monorepo 路径别名、统一引用方式时。",
+  "example": "// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"baseUrl\": \".\",\n    \"paths\": {\n      \"@app/*\": [\"src/*\"],\n      \"@components/*\": [\"src/components/*\"],\n      \"@utils/*\": [\"src/utils/*\"]\n    }\n  }\n}\n\n// vite.config.ts 配合使用\nimport { defineConfig } from 'vite';\nimport path from 'path';\n\nexport default defineConfig({\n  resolve: {\n    alias: {\n      '@app': path.resolve(__dirname, 'src'),\n      '@components': path.resolve(__dirname, 'src/components'),\n      '@utils': path.resolve(__dirname, 'src/utils')\n    }\n  }\n});",
+  "best_practices": ["使用 @ 前缀区分别名和包名", "保持 paths 和打包工具 alias 一致", "使用 * 通配符匹配子路径"],
+  "common_mistakes": ["paths 仅配置 tsconfig 未配置打包工具", "使用 $ 以外的特殊字符", "baseUrl 设置错误导致解析失败"],
+  "error_cases": [{"error": "模块解析失败", "solution": "确保打包工具的 alias 配置与 tsconfig paths 一致"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["tsconfig-paths"], "next_skills": ["module-resolution-ts"], "related_skills": ["barrel-files"], "scenarios": ["路径简化", "monorepo", "模块组织"]},
+  "related_terms": ["tsconfig-paths", "module-resolution-ts", "barrel-files"],
+  "tags": ["tsconfig", "paths", "module"],
+  "source": "https://www.typescriptlang.org/docs/handbook/module-resolution.html#path-mapping"
+}

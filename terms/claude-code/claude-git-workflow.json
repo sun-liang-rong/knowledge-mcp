@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-git-workflow",
+  "term": "Claude Git Workflow",
+  "translation": "Claude Git 工作流",
+  "layer": "最佳实践层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "使用 Claude Code 辅助 Git 操作的工作流程，包括提交、分支管理和 PR 创建。",
+  "actual_meaning": "Claude 可以分析变更生成有意义的 commit message、创建分支、解决合并冲突和生成 PR 描述，简化 Git 工作流。",
+  "when_used": "需要生成 commit message、解决合并冲突、创建 PR 或分析 git 历史时。",
+  "example": "```bash\n# 生成 commit message\ngit diff --staged | claude \"生成一个符合 conventional commits 规范的 commit message\"\n\n# 解决合并冲突\nclaude \"查看当前的合并冲突并帮助我解决\"\n\n# 创建 PR 描述\ngit log main..HEAD --oneline | claude \"基于这些提交生成 PR 描述\"\n```",
+  "best_practices": ["使用 Claude 生成符合团队规范的 commit message", "在解决合并冲突前让 Claude 分析两边的变更", "使用 Claude 生成详细的 PR 描述"],
+  "common_mistakes": ["不审查 Claude 生成的 commit message 就直接提交", "在复杂冲突中盲目信任 Claude 的解决方案"],
+  "error_cases": [{"error": "Generated commit message is too vague", "solution": "在提示中指定 commit message 格式和要求"}, {"error": "Merge conflict resolution is wrong", "solution": "让 Claude 解释解决方案的理由并人工确认"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-cli", "git-integration"], "next_skills": ["ci-integration", "claude-worktree"], "related_skills": ["git-integration", "claude-code-review"], "scenarios": ["代码提交", "PR 管理", "冲突解决"]},
+  "related_terms": ["git-integration", "claude-worktree", "ci-integration"],
+  "tags": ["git", "workflow", "version-control"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/git"
+}

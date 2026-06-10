@@ -1,0 +1,19 @@
+{
+  "id": "cloud_cloud-tasks",
+  "term": "Cloud Tasks",
+  "translation": "云任务",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Cloud Tasks 是 Google Cloud 的托管任务队列服务，用于异步执行独立的 HTTP 请求，支持调度、重试和速率控制。",
+  "actual_meaning": "Cloud Tasks 将耗时操作从请求处理中剥离，放入队列异步执行，保证任务的可靠投递。",
+  "when_used": "需要异步执行后台任务或控制 API 调用速率时使用。",
+  "example": "# 创建队列\ngcloud tasks queues create my-queue \\\n  --max-attempts=5 \\\n  --max-retry-duration=3600s\n\n# 创建任务\nfrom google.cloud import tasks_v2\nclient = tasks_v2.CloudTasksClient()\ntask = {\n  'http_request': {\n    'http_method': 'POST',\n    'url': 'https://my-service.run.app/process',\n    'body': b'payload',\n  },\n  'schedule_time': {'seconds': int(time.time()) + 300}\n}\nclient.create_task(parent=queue_path, task=task)",
+  "best_practices": ["设置合理的重试策略和退避时间", "使用 dispatch_deadline 控制任务执行超时", "配置速率限制防止下游服务过载", "使用幂等处理器避免重复执行"],
+  "common_mistakes": ["任务处理器不是幂等的导致重复执行问题", "重试次数过多导致毒任务占用资源", "未设置 dispatch_deadline 导致任务长时间阻塞"],
+  "error_cases": [{"error": "RESOURCE_EXHAUSTED: rate limit exceeded", "solution": "调整队列的速率限制配置或增加队列数量"}, {"error": "Task handler returned non-2xx status", "solution": "检查任务处理器的错误日志和重试策略"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["message-queue", "serverless"], "next_skills": ["cloud-scheduler"], "related_skills": ["sqs", "pubsub"], "scenarios": ["异步任务处理", "邮件发送", "报表生成", "速率限制"]},
+  "related_terms": ["pubsub", "cloud-scheduler", "cloud-functions"],
+  "tags": ["task-queue", "async", "serverless", "google-cloud"],
+  "source": "Google Cloud Tasks Documentation"
+}

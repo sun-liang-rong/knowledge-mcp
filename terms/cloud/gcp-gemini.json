@@ -1,0 +1,19 @@
+{
+  "id": "cloud_gcp_gemini",
+  "term": "Google Gemini",
+  "translation": "Google Gemini多模态AI模型",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "Google最新一代多模态AI模型，支持文本、图像、音频、视频和代码的理解与生成，通过Vertex AI和Google AI Studio提供访问。",
+  "actual_meaning": "Gemini是Google最强大的AI模型系列。Gemini Ultra用于复杂任务。Gemini Pro用于通用场景。Gemini Flash用于低成本低延迟场景。原生支持多模态输入（文本+图像+视频+音频）。通过Vertex AI和Google AI Studio（免费层）提供访问。支持长上下文（最高100万Token）。",
+  "when_used": "1. 多模态AI应用\n2. 长文档理解和分析\n3. 视频和图像理解\n4. 代码生成和分析",
+  "example": "```python\nimport vertexai\nfrom vertexai.generative_models import GenerativeModel, Image\n\nvertexai.init(project=\"my-project\", location=\"us-central1\")\n\n# 文本生成\nmodel = GenerativeModel(\"gemini-pro\")\nresponse = model.generate_content(\"Explain machine learning\")\nprint(response.text)\n\n# 多模态（图像+文本）\nvision_model = GenerativeModel(\"gemini-pro-vision\")\nimage = Image.load_from_file(\"image.jpg\")\nresponse = vision_model.generate_content([\n    \"Describe this image in detail\",\n    image\n])\nprint(response.text)\n\n# 聊天模式\nchat = model.start_chat()\nresponse = chat.send_message(\"What is the capital of France?\")\nprint(response.text)\nresponse = chat.send_message(\"What is its population?\")\nprint(response.text)\n```",
+  "best_practices": ["使用Gemini Pro Vision处理多模态输入", "利用长上下文处理大文档", "使用Google AI Studio快速原型验证"],
+  "common_mistakes": ["图像格式不支持导致多模态调用失败", "上下文过长导致响应质量下降", "未使用流式输出导致长响应等待时间长"],
+  "error_cases": [{"error": "Invalid image format", "solution": "检查图像格式是否支持（JPEG、PNG、GIF、WebP）"}, {"error": "Context length exceeded", "solution": "减少输入长度或使用更大上下文窗口的模型版本"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["gcp-vertex-ai", "gcp-palm"], "next_skills": [], "related_skills": ["aws-bedrock", "azure-openai"], "scenarios": ["多模态AI应用", "长文档分析"]},
+  "related_terms": ["cloud_gcp_vertex_ai", "cloud_gcp_palm"],
+  "tags": ["cloud", "GCP", "Gemini", "AI", "多模态"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "git_git_lfs",
+  "term": "Git LFS",
+  "translation": "大文件存储",
+  "layer": "框架层",
+  "category": "git",
+  "sub_category": "版本控制",
+  "difficulty": "intermediate",
+  "definition": "Git Large File Storage，一种Git扩展，用于将大型文件（如图片、视频、二进制文件）存储在远程服务器上，而在Git仓库中只保存轻量级的指针文件。",
+  "actual_meaning": "Git LFS通过指针替换机制解决Git不适合存储大文件的问题。当仓库中包含大型二进制文件时，每次修改都会在.git目录中保存完整副本，导致仓库体积膨胀。LFS将大文件存储在独立的存储服务器上，Git仓库只保存指向这些文件的文本指针，显著减小仓库体积并提升克隆速度。",
+  "when_used": "1. 项目包含大型二进制文件（图片、音频、视频）\n2. 游戏开发中的资源文件管理\n3. 设计团队需要版本控制设计文件\n4. 机器学习项目中的模型文件管理",
+  "example": "```bash\n# 1. 安装Git LFS\ngit lfs install\n\n# 2. 跟踪特定文件类型\ngit lfs track \"*.psd\"\ngit lfs track \"*.zip\"\ngit lfs track \"*.mp4\"\ngit lfs track \"assets/**\"\n\n# 3. 查看当前跟踪规则\ngit lfs track\n\n# 4. 提交.gitattributes\ngit add .gitattributes\ngit commit -m \"chore: 配置Git LFS跟踪规则\"\n\n# 5. 正常添加和提交大文件\ngit add large-file.psd\ngit commit -m \"feat: 添加设计源文件\"\ngit push origin main\n\n# 6. 查看LFS文件列表\ngit lfs ls-files\n\n# 7. 查看LFS状态\ngit lfs status\n\n# 8. 拉取LFS文件\ngit lfs pull\n\n# 9. 仅拉取特定文件\ngit lfs pull --include=\"*.psd\"\n\n# 10. 迁移现有仓库中的大文件到LFS\ngit lfs migrate import --include=\"*.psd,*.zip\" --everything\n\n# 11. 查看迁移信息\ngit lfs migrate info\n```",
+  "common_misunderstanding": "1. LFS是Git内置功能：LFS是独立的Git扩展，需要单独安装\n2. LFS完全免费：GitHub LFS有存储和带宽限制（免费1GB存储/月1GB带宽）\n3. 克隆时自动下载所有LFS文件：默认只下载当前版本的LFS文件\n4. LFS不影响.git目录：迁移后需要清理.git中的历史大文件",
+  "error_cases": [
+    {
+      "error": "LFS存储配额超限",
+      "description": "超出GitHub LFS的免费存储限制",
+      "solution": "购买额外存储或使用自建LFS服务器"
+    },
+    {
+      "error": "克隆时LFS文件缺失",
+      "description": "克隆仓库后LFS文件显示为指针文本",
+      "solution": "执行git lfs pull下载实际文件"
+    },
+    {
+      "error": "迁移后仓库仍很大",
+      "description": "使用migrate后.git目录体积未减小",
+      "solution": "执行git reflog expire和git gc --prune清理历史引用"
+    }
+  ],
+  "related_terms": ["git", "repository", "clone", "push"],
+  "tags": ["git", "版本控制", "大文件", "LFS", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

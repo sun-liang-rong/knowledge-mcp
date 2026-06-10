@@ -1,0 +1,19 @@
+{
+  "id": "networking_web_usb_api",
+  "term": "WebUSB API",
+  "translation": "Web USB API",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "WebUSB API 允许 Web 应用直接与 USB 设备通信，访问连接到用户设备的 USB 外设，无需安装驱动程序或原生应用。",
+  "actual_meaning": "WebUSB 为 Web 应用打开了直接硬件访问的大门，支持与 Arduino、微控制器、USB 传感器等设备通信，是 Web 物联网的核心 API。",
+  "when_used": "USB 设备配置工具、微控制器编程、USB 传感器数据采集、硬件调试工具。",
+  "example": "const device = await navigator.usb.requestDevice({ filters: [] });\nawait device.open();\nawait device.selectConfiguration(1);\nawait device.claimInterface(0);\nawait device.transferOut(1, data);",
+  "best_practices": ["正确处理设备断开连接", "使用合适的 USB 传输类型", "限制设备过滤条件保护用户隐私"],
+  "common_mistakes": ["未释放接口导致设备独占", "忽略 USB 权限模型", "不同操作系统的 USB 驱动差异"],
+  "error_cases": [{"error": "Access denied to USB device", "solution": "确认设备未被其他应用占用，检查操作系统 USB 权限"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["web-serial-api", "web-hid-api"], "related_skills": ["web-bluetooth-api"], "scenarios": ["USB 设备控制", "硬件编程", "IoT 开发"]},
+  "related_terms": ["web-bluetooth-api", "web-serial-api", "web-hid-api"],
+  "tags": ["networking", "usb", "iot", "web-api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/USB"
+}

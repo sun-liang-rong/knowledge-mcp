@@ -1,0 +1,32 @@
+{
+  "id": "salt",
+  "term": "Salt",
+  "translation": "盐值",
+  "layer": "概念层",
+  "category": "security",
+  "sub_category": "安全",
+  "difficulty": "intermediate",
+  "definition": "盐值（Salt）是在密码哈希前附加的一段随机数据，确保相同密码产生不同的哈希值，从而有效防御彩虹表攻击和批量破解。",
+  "actual_meaning": "盐值在实际开发中是密码安全存储的关键要素。当用户注册时，系统为每个用户生成唯一的随机盐值，将盐值与密码拼接后再进行哈希计算。盐值随哈希值一起存储在数据库中。这样即使两个用户使用相同密码，由于盐值不同，存储的哈希值也完全不同。现代密码哈希函数（bcrypt、Argon2）会自动处理盐值生成和嵌入。",
+  "when_used": "1. 用户密码存储时（与哈希函数配合使用）\n2. 防止彩虹表攻击和预计算字典攻击\n3. 确保相同密码的哈希值不相同\n4. 任何需要增加哈希碰撞难度的安全场景",
+  "example": "```javascript\n// 手动实现盐值加盐哈希（了解原理）\nconst crypto = require('crypto');\n\nfunction hashWithSalt(password) {\n  // 生成16字节的随机盐值\n  const salt = crypto.randomBytes(16).toString('hex');\n  // 将盐值与密码拼接后哈希\n  const hash = crypto.scryptSync(password + salt, salt, 64).toString('hex');\n  return { salt, hash };\n}\n\nfunction verifyPassword(password, salt, hash) {\n  const hashToVerify = crypto.scryptSync(password + salt, salt, 64).toString('hex');\n  return hash === hashToVerify;\n}\n\n// 使用示例\nconst { salt, hash } = hashWithSalt('MyPassword123');\nconsole.log('盐值:', salt);          // 随机生成的32位hex字符串\nconsole.log('哈希:', hash);          // 密码+盐值的哈希结果\nconsole.log(verifyPassword('MyPassword123', salt, hash));  // true\nconsole.log(verifyPassword('WrongPass', salt, hash));      // false\n\n// 注意：实际开发中推荐使用bcrypt，它自动处理盐值\n```",
+  "common_misunderstanding": "1. 认为盐值需要保密 — 盐值不需要保密，它随哈希值一起存储；盐值的作用是确保每个用户的哈希唯一，不是作为密钥\n2. 认为全局盐值足够安全 — 使用同一盐值对所有密码哈希，如果盐值泄露则回到无盐状态；应该为每个密码生成独立的盐值",
+  "error_cases": [
+    {
+      "error": "相同密码产生相同哈希",
+      "description": "未使用盐值或使用了固定盐值，导致相同密码哈希相同",
+      "solution": "为每个密码生成唯一的随机盐值；使用bcrypt等内置盐值管理的哈希函数"
+    },
+    {
+      "error": "盐值存储不当",
+      "description": "盐值与哈希值分开存储导致关联丢失，无法验证密码",
+      "solution": "将盐值和哈希值存储在同一记录中；或使用bcrypt格式字符串（自动包含盐值）"
+    }
+  ],
+  "related_terms": ["bcrypt", "hash", "password", "rainbow_table", "argon2"],
+  "tags": ["security", "安全", "intermediate", "密码", "哈希"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

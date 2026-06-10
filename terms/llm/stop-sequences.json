@@ -1,0 +1,27 @@
+{
+  "id": "llm_stop_sequences",
+  "term": "Stop Sequences",
+  "translation": "停止序列",
+  "layer": "概念层",
+  "category": "llm",
+  "sub_category": "大语言模型",
+  "difficulty": "beginner",
+  "definition": "停止序列是一组指定的字符串，当模型生成的文本中出现这些字符串时，生成过程立即停止。",
+  "actual_meaning": "停止序列用于控制模型输出的终止条件，防止模型生成过长或不必要的内容。常见的停止序列包括换行符、特定标记（如\"END\"）、代码块结束标记等。停止序列本身不会包含在最终输出中。",
+  "when_used": "1. 限制模型输出格式（如只生成一行）\n2. 在特定标记处截断输出\n3. 防止模型生成多余内容\n4. 结构化输出场景",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"列出3种编程语言\"}],\n    stop=[\"\\n\\n\"],  # 遇到双换行停止\n    max_tokens=200\n)\n\nprint(response.choices[0].message.content)\n```",
+  "common_misunderstanding": "1. 停止序列最多支持4个，不是无限的\n2. 停止序列区分大小写",
+  "error_cases": [
+    {
+      "error": "输出被意外截断",
+      "description": "停止序列设置过于宽泛，导致有用内容被截断",
+      "solution": "使用更具体的停止序列字符串，避免与正常内容冲突"
+    }
+  ],
+  "related_terms": ["max_tokens", "chat_model", "prompt_engineering"],
+  "tags": ["llm", "大语言模型", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

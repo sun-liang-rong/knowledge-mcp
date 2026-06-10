@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-agents",
+  "term": "Codex Agents",
+  "translation": "Codex 智能代理",
+  "layer": "Agent层",
+  "category": "codex",
+  "difficulty": "expert",
+  "definition": "基于 Codex 模型构建的自主编程代理，能够规划、执行和验证复杂的编程任务。",
+  "actual_meaning": "Codex 代理能够自主分解任务、选择工具、执行操作并验证结果，代表了 AI 辅助编程从单次交互向自主执行的演进。",
+  "when_used": "需要 AI 自主完成复杂编程任务、多步骤工作流自动化、或构建智能编程助手时。",
+  "example": "```python\nfrom openai import OpenAI\nfrom tools import read_file, write_file, run_tests, search_code\n\nclass CodexAgent:\n    def __init__(self):\n        self.client = OpenAI()\n        self.tools = [read_file, write_file, run_tests, search_code]\n        self.messages = []\n    \n    def execute_task(self, task: str) -> str:\n        self.messages.append({\"role\": \"user\", \"content\": task})\n        \n        while True:\n            response = self.client.chat.completions.create(\n                model=\"gpt-4\",\n                messages=self.messages,\n                functions=self.tools,\n                function_call=\"auto\"\n            )\n            \n            message = response.choices[0].message\n            self.messages.append(message)\n            \n            if message.function_call:\n                result = self.execute_tool(message.function_call)\n                self.messages.append({\"role\": \"function\", \"content\": result})\n            else:\n                return message.content\n```",
+  "best_practices": ["为代理设置明确的任务边界", "实现执行步骤的可视化和日志", "在关键操作前添加人工确认"],
+  "common_mistakes": ["代理权限过大导致安全风险", "不监控代理的执行过程", "缺少错误恢复机制"],
+  "error_cases": [{"error": "Agent stuck in loop", "solution": "设置最大迭代次数和超时机制"}, {"error": "Agent made incorrect changes", "solution": "实现回滚机制和变更审计"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["codex-function-calling", "codex-sandbox"], "next_skills": [], "related_skills": ["codex-workflows", "codex-approval"], "scenarios": ["自动化编程", "代码迁移", "大规模重构"]},
+  "related_terms": ["codex-workflows", "codex-function-calling", "codex-sandbox"],
+  "tags": ["agents", "autonomous", "planning"],
+  "source": "https://platform.openai.com/docs/guides/agents"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "agent_memory_system",
+  "term": "Memory System",
+  "translation": "记忆系统",
+  "layer": "框架层",
+  "category": "agent",
+  "sub_category": "智能体架构",
+  "difficulty": "advanced",
+  "definition": "Agent存储、检索和管理历史信息的系统，包括短期记忆、长期记忆和工作记忆。",
+  "actual_meaning": "记忆系统让Agent具备持续学习和上下文保持能力。短期记忆存储当前对话，长期记忆保存跨会话知识，工作记忆维护当前任务状态。好的记忆系统能显著提升Agent的连贯性和个性化能力。",
+  "when_used": "1. 多轮对话保持上下文\n2. 个性化服务和学习\n3. 任务状态管理\n4. 知识积累和检索",
+  "example": "```python\nclass AgentMemory:\n    def __init__(self):\n        self.short_term = deque(maxlen=50)  # 对话历史\n        self.long_term = VectorStore()       # 长期知识\n        self.working = {}                    # 当前任务状态\n    \n    def remember(self, key, value, memory_type=\"short\"):\n        if memory_type == \"short\":\n            self.short_term.append((key, value))\n        elif memory_type == \"long\":\n            self.long_term.add(key, value)\n```",
+  "common_misunderstanding": "1. 记忆不是越多越好\n2. 忽略记忆的衰减和清理\n3. 不考虑记忆检索的效率",
+  "error_cases": [{"error": "记忆污染", "description": "错误信息被存入长期记忆", "solution": "添加记忆验证和可信度评分"}],
+  "related_terms": ["agent", "conversation_memory", "vector_store", "retrieval"],
+  "tags": ["agent", "智能体架构", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

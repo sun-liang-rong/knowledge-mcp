@@ -1,0 +1,19 @@
+{
+  "id": "ai_learning_rate",
+  "term": "Learning Rate",
+  "translation": "学习率",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "控制每次参数更新步长大小的超参数，决定模型在梯度方向上移动的距离。",
+  "actual_meaning": "训练中最关键的超参数之一。过大会导致损失震荡甚至发散，过小会导致收敛极慢或陷入局部最优。实践中通常配合学习率调度器使用。",
+  "when_used": "训练任何神经网络模型时必须设定；在微调预训练模型时尤其重要，通常采用比从头训练更小的学习率。",
+  "example": "optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)\n# 使用学习率调度器\nscheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=100)\nfor epoch in range(100):\n    train(model)\n    scheduler.step()",
+  "best_practices": ["从1e-3或3e-4开始尝试", "使用学习率预热(warmup)避免训练初期不稳定", "配合余弦退火或ReduceLROnPlateau调度器", "微调时使用比预训练小10-100倍的学习率"],
+  "common_mistakes": ["学习率设置过大导致loss为NaN", "整个训练过程使用固定学习率", "未对不同参数组设置不同学习率"],
+  "error_cases": [{"error": "训练loss不下降", "solution": "学习率可能过小，尝试增大10倍"}, {"error": "loss震荡剧烈或出现NaN", "solution": "学习率过大，减小学习率或增加warmup步骤"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["gradient-descent"], "next_skills": ["adam-optimizer", "learning-rate-scheduler"], "related_skills": ["batch-normalization", "regularization"], "scenarios": ["模型训练调参", "微调预训练模型"]},
+  "related_terms": ["gradient-descent", "adam-optimizer", "batch-size"],
+  "tags": ["训练", "超参数", "优化"],
+  "source": "深度学习基础"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_sortable",
+  "term": "useSortable",
+  "translation": "useSortable 拖拽排序钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "VueUse 提供的组合式函数，结合 SortableJS 实现列表拖拽排序功能。",
+  "actual_meaning": "useSortable 封装了 SortableJS 的初始化和销毁，提供响应式的排序操作和事件回调。",
+  "when_used": "列表排序、看板拖拽、菜单排序、任务管理、Kanban 板。",
+  "example": "import { useSortable } from '@vueuse/integrations/useSortable';\nimport { ref } from 'vue';\n\nconst list = ref([\n  { id: 1, name: 'Item 1' },\n  { id: 2, name: 'Item 2' },\n  { id: 3, name: 'Item 3' }\n]);\n\nconst { option } = useSortable('#list', list, {\n  animation: 150,\n  ghostClass: 'sortable-ghost',\n  onEnd(evt) {\n    console.log('Moved from', evt.oldIndex, 'to', evt.newIndex);\n  }\n});\n\n// 模板\n// <ul id=\"list\">\n//   <li v-for=\"item in list\" :key=\"item.id\">{{ item.name }}</li>\n// </ul>",
+  "best_practices": ["设置 animation 使动画流畅", "使用 ghostClass 显示拖拽占位", "处理排序后的数据同步"],
+  "common_mistakes": ["未安装 sortablejs 依赖", "列表项无唯一 key", "排序后未同步到后端"],
+  "error_cases": [{"error": "Sortable is not defined", "solution": "安装 sortablejs: npm install sortablejs"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["use-drop-zone", "use-draggable"], "next_skills": [], "related_skills": ["use-draggable", "use-drop-zone"], "scenarios": ["列表排序", "看板拖拽", "任务管理"]},
+  "related_terms": ["vue", "vueuse", "sortable", "drag-drop"],
+  "tags": ["vue", "vueuse", "sortable", "drag-drop"],
+  "source": "VueUse Integrations 文档"
+}

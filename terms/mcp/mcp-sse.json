@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_sse",
+  "term": "MCP SSE Transport",
+  "translation": "MCP服务器发送事件传输",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP支持的一种传输层方式，使用HTTP Server-Sent Events（SSE）协议进行通信。Server通过SSE向Client推送消息，Client通过HTTP POST发送请求。",
+  "actual_meaning": "采用SSE实现长连接通信：Client连接Server的SSE端点建立持久连接，Server通过该连接推送JSON-RPC通知和响应；Client通过POST请求发送JSON-RPC请求。支持远程连接和Web集成。注意：MCP 2025-03-26版本后已被Streamable HTTP取代。",
+  "when_used": "远程MCP Server连接、Web应用集成、需要HTTP兼容性的场景（旧版本推荐方式）。",
+  "example": "# SSE模式的MCP Server\nfrom mcp.server.sse import SseServerTransport\nfrom starlette.applications import Starlette\nfrom starlette.routing import Route\n\nsse = SseServerTransport('/messages')\n\nasync def handle_sse(request):\n    async with sse.connect_sse(request.scope, request.receive, request._send) as streams:\n        await server.run(streams[0], streams[1])\n\napp = Starlette(routes=[\n    Route('/sse', endpoint=handle_sse),\n    Route('/messages', endpoint=sse.handle_post_message, methods=['POST'])\n])",
+  "best_practices": ["考虑连接断开后的重连机制", "限制并发SSE连接数避免资源耗尽", "使用CORS配置控制Web客户端访问"],
+  "common_mistakes": ["不处理SSE连接超时和断开", "忽略反向代理对SSE的影响", "将SSE暴露到公网而无认证"],
+  "error_cases": [{"error": "SSE连接被中间代理超时断开", "solution": "配置代理的超时时间，实现心跳机制保持连接活跃"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-stdio", "mcp-protocol"], "next_skills": ["mcp-http", "mcp-auth"], "related_skills": ["mcp-server", "mcp-security"], "scenarios": ["远程MCP服务", "Web应用集成", "云端MCP Server"]},
+  "related_terms": ["mcp-http", "mcp-stdio", "mcp-auth"],
+  "tags": ["mcp", "transport", "sse", "http"],
+  "source": "MCP Specification - SSE Transport"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "testing_applitools",
+  "term": "Applitools",
+  "translation": "Applitools视觉AI测试",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "基于AI的视觉测试平台，使用视觉AI（Visual AI）智能识别UI变更，减少误报，支持跨浏览器和跨设备测试。",
+  "actual_meaning": "Applitools使用视觉AI技术智能分析UI变更，区分有意义的视觉变化和无意义的像素差异。Eyes SDK可集成Selenium、Playwright、Cypress等。支持Ultrafast Grid在云端进行跨浏览器测试。提供Root Cause Analysis定位问题代码。是企业级视觉测试的首选。",
+  "when_used": "1. 企业级视觉回归测试\n2. 跨浏览器/跨设备UI验证\n3. 减少视觉测试误报\n4. 设计系统质量保证",
+  "example": "```javascript\n// Playwright集成\nimport { test } from '@playwright/test';\nimport Eyes from '@applitools/eyes-playwright';\n\ntest('visual test', async ({ page }) => {\n  const eyes = new Eyes();\n\n  try {\n    await eyes.open(page, 'My App', 'Homepage Test');\n    await page.goto('/');\n    await eyes.check('Homepage', Target.window().fully());\n    await eyes.close();\n  } finally {\n    await eyes.abort();\n  }\n});\n\n// Selenium集成\n// const { Eyes, Target } = require('@applitools/eyes-selenium');\n// const eyes = new Eyes();\n// await eyes.open(driver, 'My App', 'Test');\n// await eyes.check('Page', Target.window());\n// await eyes.close();\n```",
+  "best_practices": ["使用Target.window().fully()捕获完整页面", "配置matchLevel调整匹配精度", "使用Ultrafast Grid进行跨浏览器测试"],
+  "common_mistakes": ["未正确初始化Eyes导致连接失败", "matchLevel配置不当导致误报或漏报", "未调用eyes.close()导致测试未完成"],
+  "error_cases": [{"error": "Visual differences found", "solution": "在Applitools Dashboard中审查差异"}, {"error": "Eyes not initialized", "solution": "检查APPLITOOLS_API_KEY环境变量"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": [], "related_skills": ["chromatic-test", "percy-test"], "scenarios": ["企业视觉测试", "跨浏览器UI验证"]},
+  "related_terms": ["testing_chromatic_test", "testing_percy_test"],
+  "tags": ["testing", "Applitools", "视觉AI", "跨浏览器", "企业级"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "security_encryption",
+  "term": "Encryption (加密)",
+  "translation": "加密",
+  "layer": "术语层",
+  "category": "security",
+  "sub_category": "数据安全",
+  "difficulty": "intermediate",
+  "definition": "通过数学算法将明文数据转换为密文的过程，只有持有正确密钥的授权方才能将密文还原为明文，是信息安全的核心技术。",
+  "actual_meaning": "加密在开发中分为对称加密（如AES，加解密使用同一密钥，速度快）和非对称加密（如RSA，公钥加密私钥解密，安全性高）。实际场景中两者常配合使用：用非对称加密交换对称密钥，再用对称加密传输大量数据。HTTPS的TLS握手就是典型的混合加密应用。",
+  "when_used": "1. 敏感数据存储时加密（如用户密码、银行卡号）\n2. API通信中对请求和响应数据加密\n3. 文件和磁盘加密保护静态数据安全",
+  "example": "```javascript\n// Node.js 使用 AES-256-GCM 对称加密\nconst crypto = require('crypto');\n\nconst algorithm = 'aes-256-gcm';\nconst key = crypto.randomBytes(32);\nconst iv = crypto.randomBytes(16);\n\n// 加密\nfunction encrypt(text) {\n  const cipher = crypto.createCipheriv(algorithm, key, iv);\n  let encrypted = cipher.update(text, 'utf8', 'hex');\n  encrypted += cipher.final('hex');\n  const tag = cipher.getAuthTag();\n  return { encrypted, iv: iv.toString('hex'), tag: tag.toString('hex') };\n}\n\n// 解密\nfunction decrypt(encryptedData) {\n  const decipher = crypto.createDecipheriv(algorithm, key,\n    Buffer.from(encryptedData.iv, 'hex'));\n  decipher.setAuthTag(Buffer.from(encryptedData.tag, 'hex'));\n  let decrypted = decipher.update(encryptedData.encrypted, 'hex', 'utf8');\n  decrypted += decipher.final('utf8');\n  return decrypted;\n}\n```",
+  "common_misunderstanding": "1. 混淆加密和编码：Base64是编码不是加密，任何人都可以解码，不提供任何安全性\n2. 认为自行实现加密算法更安全：应始终使用经过验证的标准加密库，自行实现极易引入漏洞",
+  "error_cases": [
+    {
+      "error": "Unsupported algorithm",
+      "description": "使用了Node.js版本不支持的加密算法",
+      "solution": "检查Node.js版本支持的算法列表，使用通用的AES-256-GCM等标准算法"
+    },
+    {
+      "error": "Invalid key length",
+      "description": "密钥长度不符合算法要求",
+      "solution": "AES-256需要32字节密钥，AES-128需要16字节密钥，确保密钥长度正确"
+    }
+  ],
+  "related_terms": ["hashing", "https", "tls", "certificate"],
+  "tags": ["security", "数据安全", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

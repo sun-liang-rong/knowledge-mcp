@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-tool-retry",
+  "term": "Agent Tool Retry",
+  "translation": "Agent工具重试",
+  "layer": "框架层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "工具执行失败后自动重试的机制，支持指数退避、最大重试次数和可重试错误类型配置",
+  "actual_meaning": "区分可重试错误（网络超时、限流）和不可重试错误（参数错误、权限不足）。使用指数退避避免对服务造成压力。是Agent工具可靠性的基础保障",
+  "when_used": "网络请求不稳定、API限流、临时性服务不可用",
+  "example": "retry_config = {\n  max_retries: 3,\n  backoff: 'exponential',\n  base_delay: 1000,\n  retryable_errors: ['TIMEOUT', 'RATE_LIMIT', '5XX'],\n  on_retry: (error, attempt) => log(`Retry ${attempt}: ${error}`)\n};",
+  "best_practices": ["只重试可恢复的错误", "使用指数退避减少服务压力", "设置最大重试次数", "记录重试日志"],
+  "common_mistakes": ["对所有错误都重试（如400参数错误不应重试）", "重试间隔过短导致限流加剧", "未设置上限导致无限重试"],
+  "error_cases": [{"error": "重试导致API限流更加严重", "solution": "使用指数退避策略，从1秒开始，每次翻倍，加入随机抖动"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["agent-tool-fallback"], "next_skills": [], "related_skills": ["agent-error-handling"], "scenarios": ["网络容错", "API限流处理"]},
+  "related_terms": ["agent-tool-fallback", "agent-error-handling"],
+  "tags": ["tool", "retry", "resilience", "error-handling"],
+  "source": "Agent架构设计"
+}

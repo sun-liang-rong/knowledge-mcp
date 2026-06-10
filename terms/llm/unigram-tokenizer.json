@@ -1,0 +1,19 @@
+{
+  "id": "llm_unigram_tokenizer",
+  "term": "Unigram Tokenizer",
+  "translation": "Unigram分词器",
+  "layer": "术语层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "基于概率的子词分词算法，从大词表开始逐步删除不重要的子词，使用Viterbi算法选择最优分词。",
+  "actual_meaning": "在实际开发中，Unigram分词器为每个子词分配概率，分词时选择概率最高的组合。与BPE方向相反（BPE从小到大构建词表，Unigram从大到小精简）。T5和mBART使用Unigram分词。",
+  "when_used": "训练T5风格模型、需要概率分词、多语言分词时使用。",
+  "example": "import sentencepiece as spm\n# 训练Unigram分词器\nspm.SentencePieceTrainer.train(\n    input='data.txt', model_prefix='unigram',\n    vocab_size=32000, model_type='unigram'\n)\nsp = spm.SentencePieceProcessor(model_file='unigram.model')\n# 可以获取分词概率\ntokens = sp.encode('Hello world', out_type=str)\n# Unigram使用Viterbi算法选择最优分词序列",
+  "best_practices": ["词表大小根据数据规模调整", "评估分词的似然概率", "结合BPE和Unigram的优势"],
+  "common_mistakes": ["不理解Unigram与BPE的区别", "词表过大导致稀疏", "忽略Viterbi解码的影响"],
+  "error_cases": [{"error": "分词结果不稳定", "solution": "固定随机种子，增大训练数据量"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["tokenization", "sentencepiece"], "next_skills": ["chat-template"], "related_skills": ["byte-pair-encoding", "sentencepiece"], "scenarios": ["T5模型训练", "概率分词"]},
+  "related_terms": ["byte-pair-encoding", "sentencepiece", "wordpiece"],
+  "tags": ["tokenization", "unigram", "probabilistic"],
+  "source": "Kudo 2018"
+}

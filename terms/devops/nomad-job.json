@@ -1,0 +1,19 @@
+{
+  "id": "devops_nomad-job",
+  "term": "Nomad Job",
+  "translation": "Nomad 作业",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "Nomad Job 是 HashiCorp Nomad 中的工作负载定义，描述需要运行的任务、资源需求、约束条件和调度策略，支持 Docker、Java、exec 等多种驱动。",
+  "actual_meaning": "Nomad Job 用 HCL 格式声明式地定义应用的运行方式，Nomad 负责调度、健康检查和故障恢复。",
+  "when_used": "需要一个轻量级的工作负载编排器替代或补充 Kubernetes 时使用。",
+  "example": "job \"web\" {\n  datacenters = [\"dc1\"]\n  type = \"service\"\n  group \"app\" {\n    count = 3\n    network {\n      port \"http\" {\n        to = 8080\n      }\n    }\n    task \"server\" {\n      driver = \"docker\"\n      config {\n        image = \"nginx:latest\"\n        ports = [\"http\"]\n      }\n      resources {\n        cpu    = 500\n        memory = 256\n      }\n    }\n  }\n}",
+  "best_practices": ["始终设置 resources 限制防止资源争抢", "使用 healthcheck 配置服务健康检查", "使用 update 策略控制滚动更新", "配置 constraint 限制调度到合适的节点"],
+  "common_mistakes": ["未设置 resources 导致节点资源耗尽", "type 设置错误（service/batch/system 混淆）", "端口映射配置不正确导致服务不可达"],
+  "error_cases": [{"error": "job validation failed: missing task driver", "solution": "确认 Nomad 客户端已安装并启用对应的 task driver"}, {"error": "no nodes matched constraints", "solution": "检查 constraint 条件是否与集群中的节点匹配"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["container-orchestration"], "next_skills": ["nomad-autoscaler"], "related_skills": ["kubernetes", "consul"], "scenarios": ["工作负载编排", "混合工作负载调度", "边缘计算部署"]},
+  "related_terms": ["consul-template"],
+  "tags": ["nomad", "orchestration", "scheduling", "hashicorp"],
+  "source": "HashiCorp Nomad Documentation"
+}

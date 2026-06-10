@@ -1,0 +1,19 @@
+{
+  "id": "javascript_tagged_templates",
+  "term": "Tagged Templates",
+  "translation": "标签模板字符串",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "标签模板是模板字符串的高级形式，通过在模板字符串前添加一个函数名（标签），该函数接收模板字符串的静态部分和动态表达式的值，返回处理后的结果。",
+  "actual_meaning": "标签模板允许自定义模板字符串的处理逻辑，常用于 HTML 转义（防 XSS）、SQL 注入防护、国际化（i18n）、CSS-in-JS、日志格式化等场景。",
+  "when_used": "需要安全处理用户输入构建 HTML/SQL、实现国际化翻译、自定义字符串格式化、CSS-in-JS 库中使用。",
+  "example": "// 基本标签函数\nfunction highlight(strings, ...values) {\n  return strings.reduce((result, str, i) => {\n    return result + str + (values[i] ? `<b>${values[i]}</b>` : '');\n  }, '');\n}\nconst name = 'Alice';\nconst result = highlight`Hello, ${name}!`; // 'Hello, <b>Alice</b>!'\n\n// HTML 转义标签（防 XSS）\nfunction safeHtml(strings, ...values) {\n  return strings.reduce((result, str, i) => {\n    const val = String(values[i] ?? '').replace(/[&<>\"']/g, c =>\n      ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c])\n    );\n    return result + str + val;\n  }, '');\n}",
+  "best_practices": ["使用标签模板处理用户输入防止注入攻击", "标签函数应保持纯函数特性", "利用 String.raw 获取未处理的原始字符串", "标签模板可用于构建 DSL（领域特定语言）"],
+  "common_mistakes": ["忘记标签函数的第一个参数包含原始字符串数组", "不处理 undefined/null 值导致 'undefined' 字符串", "标签函数必须返回字符串"],
+  "error_cases": [{"error": "Tagged template returned undefined", "solution": "确保标签函数有返回值"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["javascript_template_literals"], "next_skills": ["javascript_security"], "related_skills": ["javascript_string_methods", "javascript_intl"], "scenarios": ["XSS 防护", "SQL 注入防护", "i18n 国际化", "CSS-in-JS"]},
+  "related_terms": ["template-literals", "String.raw", "es6-features"],
+  "tags": ["template", "tagged", "security", "es6"],
+  "source": "ECMAScript Specification"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-message-history",
+  "term": "Codex Message History",
+  "translation": "Codex消息历史管理",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "在Codex多轮对话中管理messages数组的历史记录，包括截断、摘要、窗口化等策略以控制上下文长度和成本。",
+  "actual_meaning": "每次API调用都需要传入完整的对话历史。随着对话进行，messages数组不断增长，需要管理策略来控制token消耗。常见策略包括滑动窗口、摘要压缩、重要性排序等。",
+  "when_used": "1. 多轮聊天应用\n2. 长对话的上下文管理\n3. 控制API调用成本\n4. Agent系统的状态管理\n5. 客服系统的对话记录",
+  "example": "```python\nfrom collections import deque\nfrom openai import OpenAI\n\nclient = OpenAI()\n\nclass MessageHistory:\n    def __init__(self, system_prompt: str, max_tokens: int = 4000):\n        self.system = {\"role\": \"system\", \"content\": system_prompt}\n        self.messages = deque()\n        self.max_tokens = max_tokens\n\n    def add(self, role: str, content: str):\n        self.messages.append({\"role\": role, \"content\": content})\n        self._trim()\n\n    def _trim(self):\n        \"\"\"滑动窗口截断\"\"\"\n        while self._estimate_tokens() > self.max_tokens and len(self.messages) > 1:\n            self.messages.popleft()\n\n    def _estimate_tokens(self) -> int:\n        return sum(len(m[\"content\"]) // 4 for m in self.messages)\n\n    def get_messages(self) -> list:\n        return [self.system] + list(self.messages)\n\n    async def summarize_and_compact(self):\n        \"\"\"摘要化旧消息\"\"\"\n        if len(self.messages) < 10:\n            return\n\n        old_messages = list(self.messages)[:5]\n        summary = client.chat.completions.create(\n            model=\"gpt-3.5-turbo\",\n            messages=[\n                {\"role\": \"system\", \"content\": \"Summarize this conversation concisely:\"},\n                *old_messages\n            ],\n            max_tokens=200\n        ).choices[0].message.content\n\n        # 替换旧消息为摘要\n        for _ in range(5):\n            self.messages.popleft()\n        self.messages.appendleft({\"role\": \"system\", \"content\": f\"Previous context: {summary}\"})\n\n# 使用示例\nhistory = MessageHistory(\"You are a helpful assistant.\")\nhistory.add(\"user\", \"What is Python?\")\nhistory.add(\"assistant\", \"Python is a programming language...\")\nhistory.add(\"user\", \"Tell me more about decorators.\")\n\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=history.get_messages()\n)\n```",
+  "best_practices": ["始终保留system prompt", "重要上下文不要被截断", "定期摘要化长历史"],
+  "common_mistakes": ["不截断导致超出上下文限制", "截断丢失关键上下文", "摘要丢失重要细节"],
+  "error_cases": [{"error": "Context window exceeded", "solution": "实现滑动窗口截断策略"}, {"error": "Lost context after trimming", "solution": "用摘要替代直接删除"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-context-window", "codex-memory-management"], "next_skills": [], "related_skills": ["codex-token-counting"], "scenarios": ["聊天应用", "Agent系统"]},
+  "related_terms": ["codex-context-window", "codex-memory-management", "codex-token-counting"],
+  "tags": ["codex", "messages", "history", "conversation"],
+  "source": "OpenAI API最佳实践"
+}

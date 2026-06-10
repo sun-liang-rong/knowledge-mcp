@@ -1,0 +1,19 @@
+{
+  "id": "devops_tekton_dashboard",
+  "term": "Tekton Dashboard",
+  "translation": "Tekton 仪表板",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "beginner",
+  "definition": "Tekton的Web UI界面，用于查看和管理PipelineRun、TaskRun等Tekton资源的执行状态和日志。",
+  "actual_meaning": "Tekton Dashboard提供了一个可视化的Web界面，用于监控Tekton Pipeline的执行。支持查看PipelineRun/TaskRun的状态、日志输出、参数和结果。可以手动创建PipelineRun、查看资源列表和详情。是Tekton生态中最常用的可视化工具。",
+  "when_used": "1. 查看Pipeline执行状态和日志\n2. 手动触发PipelineRun\n3. 调试失败的Task\n4. 非技术人员查看CI/CD状态",
+  "example": "```bash\n# 安装Tekton Dashboard\nkubectl apply -f https://github.com/tekton/dashboard/releases/latest/download/tekton-dashboard-release.yaml\n\n# 访问Dashboard\nkubectl port-forward -n tekton-pipelines svc/tekton-dashboard 9097:9097\n# 打开 http://localhost:9097\n\n# 通过tkn CLI查看\npipelinerun list          # 列出所有PipelineRun\npipelinerun logs <name>   # 查看日志\npipelinerun describe <name> # 查看详情\n```",
+  "best_practices": ["使用Dashboard进行日常监控和调试", "配合tkn CLI进行自动化操作", "为Dashboard配置Ingress暴露到内网"],
+  "common_mistakes": ["Dashboard版本与Tekton Pipelines版本不兼容", "未配置RBAC导致Dashboard无法读取资源", "在生产环境暴露Dashboard而未配置认证"],
+  "error_cases": [{"error": "Dashboard pods not running", "solution": "检查tekton-pipelines命名空间中Dashboard Pod状态"}, {"error": "Cannot read resources", "solution": "检查Dashboard的ServiceAccount权限配置"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["tekton"], "next_skills": ["tekton-pipeline", "tekton-trigger"], "related_skills": ["grafana"], "scenarios": ["CI/CD可视化监控", "Pipeline调试"]},
+  "related_terms": ["devops_tekton"],
+  "tags": ["devops", "CI/CD", "Tekton", "Dashboard", "可视化"],
+  "source": "开发者知识图谱"
+}

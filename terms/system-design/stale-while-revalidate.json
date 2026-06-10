@@ -1,0 +1,19 @@
+{
+  "id": "system-design_stale-while-revalidate",
+  "term": "Stale-While-Revalidate",
+  "translation": "过期重验证模式",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "HTTP缓存策略和应用缓存模式，允许在缓存过期后的一段时间内继续返回旧数据，同时异步重新验证和更新缓存。",
+  "actual_meaning": "Stale-While-Revalidate在实际开发中平衡了数据新鲜度和响应速度，CDN和浏览器缓存广泛使用此策略。",
+  "when_used": "当希望在缓存过期后仍能快速响应、同时后台更新数据时使用此模式。",
+  "example": "// HTTP Cache-Control头\nCache-Control: max-age=60, stale-while-revalidate=300\n// 含义: 60秒内使用缓存，60-360秒内返回旧缓存并异步刷新\n\n// Next.js ISR (Incremental Static Regeneration)\nexport async function getStaticProps() {\n  const data = await fetchData();\n  return {\n    props: { data },\n    revalidate: 60  // 60秒后重新生成\n  };\n}\n\n// 应用层实现\npublic class StaleWhileRevalidateCache {\n  public Data get(String key) {\n    CacheEntry entry = cache.get(key);\n    \n    if (entry == null) {\n      return loadAndCache(key);  // 完全未命中\n    }\n    \n    if (entry.isStaleButRevalidateable()) {\n      // 返回旧数据 + 异步刷新\n      asyncRefresh(key);\n      return entry.getData();  // 立即返回旧数据\n    }\n    \n    return entry.getData();  // 新鲜数据\n  }\n}",
+  "best_practices": ["合理设置max-age和stale-while-revalidate时间", "确保异步刷新不影响响应", "处理异步刷新失败的情况", "监控缓存新鲜度"],
+  "common_mistakes": ["stale时间过长导致数据过时", "异步刷新失败不重试", "不理解SWR与Refresh-Ahead的区别"],
+  "error_cases": [{"error": "长时间返回过期数据", "solution": "缩短stale-while-revalidate时间窗口"}, {"error": "异步刷新导致后端压力", "solution": "合并相同key的刷新请求"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_cache-aside"], "next_skills": ["system-design_refresh-ahead"], "related_skills": ["system-design_stale-if-error"], "scenarios": ["CDN缓存策略", "ISR页面", "API响应缓存"]},
+  "related_terms": ["stale-if-error", "cache-aside", "refresh-ahead"],
+  "tags": ["cache", "http", "cdn"],
+  "source": "RFC 5861 - HTTP Cache-Control Extensions"
+}

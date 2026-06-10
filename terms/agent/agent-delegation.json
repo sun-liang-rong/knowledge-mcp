@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_delegation",
+  "term": "Agent Delegation",
+  "translation": "智能体委派",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "在多Agent系统中，上级Agent将子任务委派给下级Agent执行的机制。委派时需要传递任务描述、必要上下文和期望输出格式。",
+  "actual_meaning": "Agent Delegation是多Agent协作的核心模式：Supervisor Agent分析任务后，将不同子任务分配给专门的Worker Agent。例如总调度Agent将\"代码编写\"委派给编码Agent，将\"代码审查\"委派给审查Agent。",
+  "when_used": "复杂任务需要不同专业能力的Agent协作、需要任务并行处理、构建层级化的Agent组织结构。",
+  "example": "class SupervisorAgent:\n    def __init__(self):\n        self.workers = {\n            'coder': CoderAgent(),\n            'reviewer': ReviewAgent(),\n            'tester': TesterAgent()\n        }\n    \n    def delegate(self, task):\n        # 分析任务并分配\n        plan = self.create_plan(task)\n        results = {}\n        for step in plan:\n            worker = self.workers[step.agent_type]\n            # 委派任务并传递上下文\n            result = worker.execute(\n                task=step.description,\n                context=results,  # 传递之前步骤的结果\n                output_format=step.expected_format\n            )\n            results[step.name] = result\n        return self.synthesize(results)",
+  "best_practices": ["明确委派任务的输入输出格式", "传递足够的上下文让被委派者理解任务", "实现委派结果的验证和质量控制"],
+  "common_mistakes": ["委派描述不清晰导致被委派者理解偏差", "不传递必要上下文导致重复工作", "缺乏结果验证导致低质量输出被接受"],
+  "error_cases": [{"error": "被委派Agent理解任务偏差导致结果不符合预期", "solution": "提供结构化的任务模板，包含明确的目标、约束和验收标准"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["multi-agent", "agent-planning"], "next_skills": ["agent-supervisor", "agent-worker"], "related_skills": ["agent-communication", "agent-state"], "scenarios": ["多Agent协作系统", "层级化任务分配", "并行任务处理"]},
+  "related_terms": ["agent-supervisor", "agent-worker", "multi-agent"],
+  "tags": ["agent", "delegation", "multi-agent", "orchestration"],
+  "source": "Multi-Agent Delegation Patterns"
+}

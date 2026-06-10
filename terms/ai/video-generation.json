@@ -1,0 +1,19 @@
+{
+  "id": "ai_video_generation",
+  "term": "Video Generation",
+  "translation": "视频生成",
+  "layer": "应用层",
+  "category": "ai",
+  "difficulty": "expert",
+  "definition": "使用AI模型生成视频序列的技术，包括文本到视频、图像到视频、视频编辑等任务。",
+  "actual_meaning": "在实际开发中，视频生成比图像生成更具挑战性，需要保证时间一致性。Sora、Runway、Pika等模型代表了最新进展。计算成本极高，通常需要大量GPU资源。",
+  "when_used": "短视频创作、广告制作、动画生成、视频编辑增强时使用。",
+  "example": "from diffusers import DiffusionPipeline\npipe = DiffusionPipeline.from_pretrained('model-name')\nvideo = pipe(\n    prompt='A cat walking in a garden',\n    num_frames=16,\n    num_inference_steps=50\n).videos\n# 输出 [B, T, C, H, W] 格式的视频",
+  "best_practices": ["从短视频开始逐步增加长度", "使用帧插值提升流畅度", "关注时间一致性评估"],
+  "common_mistakes": ["视频时间不一致出现闪烁", "计算资源不足导致OOM", "忽略视频质量评估指标"],
+  "error_cases": [{"error": "生成视频出现时间不一致", "solution": "使用时序注意力机制或后处理平滑"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["image-generation", "diffusion-model", "attention"], "next_skills": ["multimodal-model"], "related_skills": ["image-generation", "text-to-image"], "scenarios": ["视频创作", "内容生成"]},
+  "related_terms": ["image-generation", "text-to-image", "diffusion-model"],
+  "tags": ["generative", "video", "creation"],
+  "source": "视频生成综述"
+}

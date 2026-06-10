@@ -1,0 +1,19 @@
+{
+  "id": "ai_midjourney",
+  "term": "Midjourney",
+  "translation": "Midjourney",
+  "layer": "框架层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "一款基于Discord的AI图像生成工具，以生成高艺术质量的图像而闻名。",
+  "actual_meaning": "Midjourney通过Discord机器人提供服务，用户通过文本提示词（prompt）生成图像。它以出色的美学风格和艺术性著称，广泛应用于概念设计、插画、建筑可视化等领域。V5、V6版本在写实性和细节方面有显著提升。Midjourney也推出了Web端独立编辑器。",
+  "when_used": "1. 概念艺术和插画创作\n2. 建筑和室内设计可视化\n3. 游戏和影视概念设计\n4. 品牌视觉设计探索\n5. 社交媒体内容创作",
+  "example": "```\n# Midjourney使用方式（通过Discord）\n\n# 基础生成\n/imagine prompt: a futuristic city at night, neon lights, cyberpunk style\n\n# 常用参数\n/imagine prompt: mountain landscape --ar 16:9 --v 6 --style raw\n# --ar: 宽高比（如16:9, 1:1, 9:16）\n# --v: 模型版本\n# --style: 风格模式（raw更写实）\n# --stylize (s): 风格化程度（0-1000，默认100）\n# --chaos: 变化程度（0-100）\n# --weird: 怪异程度（0-3000）\n\n# 图像混合\n/imagine prompt: [图片1链接] [图片2链接] --v 6\n\n# 局部重绘\n使用Vary (Region)按钮选择区域重新生成\n\n# 提示词技巧\n# 1. 主体描述 + 风格 + 光照 + 构图\n/imagine prompt: portrait of an elderly craftsman, warm studio lighting, \n  shallow depth of field, photorealistic, 8k\n\n# 2. 使用权重\n/imagine prompt: cat::2 dog::1  # 猫的权重是狗的两倍\n\n# 3. 负面提示词\n/imagine prompt: beautiful garden --no people, text, watermark\n```",
+  "best_practices": ["使用具体的风格描述词提升生成质量", "合理使用参数组合（ar, v, s等）", "利用图像混合功能创造独特风格", "迭代优化提示词而非一次到位"],
+  "common_mistakes": ["提示词过长堆砌关键词", "忽略版本差异导致风格不符预期", "不使用--no参数排除不想要的元素", "过度依赖默认参数不尝试变化"],
+  "error_cases": [{"error": "生成效果不佳", "solution": "简化提示词，使用更精确的描述词"}, {"error": "风格不一致", "solution": "使用seed参数固定随机性，或用图像参考"}, {"error": "文字渲染错误", "solution": "避免在提示词中要求特定文字"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["stable-diffusion", "comfyui", "controlnet"], "related_skills": ["prompt-engineering", "image-generation", "creative-ai"], "scenarios": ["AI绘画", "创意设计", "视觉探索"]},
+  "related_terms": ["dall-e", "stable-diffusion", "prompt-engineering", "image-generation"],
+  "tags": ["AI", "图像生成", "Midjourney", "创意工具"],
+  "source": "Midjourney官方文档, Midjourney社区"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_limit_range",
+  "term": "LimitRange",
+  "translation": "限制范围",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Kubernetes 命名空间级别的资源限制策略，为 Pod 和容器设置默认的、最小的和最大的资源请求和限制。",
+  "actual_meaning": "LimitRange 确保命名空间内每个 Pod/容器都有合理的资源限制，避免无限制的资源消耗。通常与 ResourceQuota 配合使用。",
+  "when_used": "为未设置资源限制的 Pod 提供默认值、限制单个容器资源用量、配合 ResourceQuota 使用。",
+  "example": "apiVersion: v1\nkind: LimitRange\nmetadata:\n  name: default-limits\n  namespace: team-a\nspec:\n  limits:\n    - default:\n        cpu: \"500m\"\n        memory: 512Mi\n      defaultRequest:\n        cpu: \"100m\"\n        memory: 128Mi\n      max:\n        cpu: \"2\"\n        memory: 4Gi\n      type: Container",
+  "best_practices": ["为每个命名空间设置 LimitRange", "default 值要合理不要过大", "配合 ResourceQuota 形成完整资源管理", "定期审查和调整限制值"],
+  "common_mistakes": ["只设 ResourceQuota 不设 LimitRange 导致 Pod 创建失败", "default 值设置不合理", "忘记考虑 init-container 的资源限制"],
+  "error_cases": [{"error": "must specify limits.cpu", "solution": "设置 LimitRange 的 default 值或在 Pod 中显式指定"}, {"error": "forbidden: exceeded quota", "solution": "检查 ResourceQuota 和 LimitRange 配置是否冲突"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["resource-quota"], "next_skills": [], "related_skills": ["resource-quota", "pod"], "scenarios": ["资源管理", "多租户", "默认配置"]},
+  "related_terms": ["resource-quota", "pod", "service-account"],
+  "tags": ["kubernetes", "resource", "limit", "policy"],
+  "source": "https://kubernetes.io/docs/concepts/policy/limit-range/"
+}

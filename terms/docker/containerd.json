@@ -1,0 +1,19 @@
+{
+  "id": "docker_containerd",
+  "term": "containerd",
+  "translation": "容器守护进程",
+  "layer": "架构层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "CNCF 毕业的行业标准容器运行时，负责容器生命周期管理、镜像存储、网络和存储等核心功能，是 Docker 的底层引擎。",
+  "actual_meaning": "containerd 是 Docker 架构的核心组件，也可独立使用。Kubernetes 通过 CRI 接口直接使用 containerd 作为容器运行时，不再需要 dockershim。",
+  "when_used": "理解 Docker 内部架构、Kubernetes 容器运行时、轻量级容器管理、嵌入式容器方案。",
+  "example": "# 使用 ctr 直接操作 containerd\nctr images pull docker.io/library/nginx:latest\nctr run docker.io/library/nginx:latest nginx\n# crictl 操作（K8s 环境）\ncrictl ps",
+  "best_practices": ["K8s 1.24+ 推荐 containerd 作为运行时", "了解 ctr 和 crictl 命令行工具", "监控 containerd 日志排查问题", "定期更新 containerd 版本修复安全漏洞"],
+  "common_mistakes": ["混淆 docker CLI 和 containerd 的功能边界", "K8s 迁移时未正确配置 CRI", "忽视 containerd 的独立更新和安全补丁"],
+  "error_cases": [{"error": "containerd: connection error", "solution": "systemctl restart containerd"}, {"error": "failed to pull image", "solution": "检查 containerd 镜像仓库配置 /etc/containerd/config.toml"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["docker-image", "oci-image"], "next_skills": ["runc"], "related_skills": ["runc", "oci-image"], "scenarios": ["K8s 运行时管理", "容器底层架构", "故障排查"]},
+  "related_terms": ["runc", "oci-image", "docker-image", "docker-swarm"],
+  "tags": ["docker", "containerd", "runtime", "cncf", "kubernetes"],
+  "source": "https://containerd.io/"
+}

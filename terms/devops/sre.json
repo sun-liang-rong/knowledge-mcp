@@ -1,0 +1,19 @@
+{
+  "id": "devops_sre",
+  "term": "Site Reliability Engineering (SRE)",
+  "translation": "站点可靠性工程",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "Google 提出的用软件工程方法解决运维问题的学科，通过 SLO、错误预算等机制平衡系统可靠性和迭代速度。",
+  "actual_meaning": "SRE 不是传统运维的升级版，而是一种工程文化。核心理念是：用 SLO 定义可靠性目标，用错误预算决定是投入新功能开发还是加固系统，将运维工作量化为工程问题。",
+  "when_used": "建立工程化运维体系、平衡产品迭代速度与系统稳定性、量化服务质量并持续改进。",
+  "example": "# SRE 核心实践\n1. 定义 SLO：99.9% 的请求在 200ms 内响应\n2. 计算错误预算：每月允许 43.2 分钟不可用\n3. 错误预算充足 → 推进新功能发布\n4. 错误预算不足 → 冻结发布，专注可靠性改进\n5. 监控 SLI 验证 SLO 达成情况",
+  "best_practices": ["用 SLO 驱动可靠性决策而非主观判断", "将 Toil（重复性手工操作）自动化消除", "保持 50% 时间用于工程改进而非灭火", "建立无责复盘文化持续从故障中学习"],
+  "common_mistakes": ["将 SRE 简单理解为'高级运'", "SLO 设置过高导致团队疲于奔命", "忽略 Toil 消除导致效率持续下降", "错误预算管理流于形式未真正影响决策"],
+  "error_cases": [{"error": "SLO 设置 99.999% 但团队无法达到", "solution": "根据历史数据和业务实际需求设置合理的 SLO，逐步提升"}, {"error": "SRE 团队陷入无尽的灭火循环", "solution": "量化 Toil 工作占比，设定自动化改进目标，推动根因修复"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["incident-management", "monitoring-stack", "postmortem"], "next_skills": ["error-budget", "chaos-engineering", "policy-as-code"], "related_skills": ["sli-slo-sla", "error-budget", "on-call"], "scenarios": ["建立团队的 SRE 实践体系", "制定服务的 SLO 和错误预算策略", "推动 Toil 自动化改进"]},
+  "related_terms": ["sli-slo-sla", "error-budget", "postmortem", "on-call", "incident-management"],
+  "tags": ["devops", "sre", "reliability", "engineering"],
+  "source": "Google SRE Book"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_observability",
+  "term": "Agent Observability",
+  "translation": "智能体可观测性",
+  "layer": "最佳实践层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "对Agent系统运行状态进行全面监控和追踪的能力，包括日志记录、链路追踪(Trace)、指标监控(Metrics)、成本追踪等，使Agent的行为可观察、可分析、可优化。",
+  "实际_mean义": "Agent Observability = Logging + Tracing + Metrics。记录每步推理和工具调用的详细日志，追踪完整的请求处理链路，监控延迟/成本/成功率等指标。常用工具有LangSmith、Langfuse、Arize Phoenix等。",
+  "when_used": "Agent系统上线后的运行监控、性能优化和问题排查、成本分析和控制。",
+  "example": "from langfuse import Langfuse\nfrom langfuse.decorators import observe, langfuse_context\n\nlangfuse = Langfuse()\n\n@observe(as_type='generation')\ndef agent_step(messages, tools):\n    response = llm.invoke(messages, tools=tools)\n    # 自动记录：输入、输出、延迟、token用量、成本\n    langfuse_context.update_current_observation(\n        model=response.model,\n        usage=response.usage\n    )\n    return response\n\n# 追踪完整Agent执行链路\n@observe()\ndef run_agent(user_input):\n    plan = agent_step([SystemMessage(content=plan_prompt), ...])\n    result = agent_step([SystemMessage(content=exec_prompt), ...])\n    return result",
+  "best_practices": ["从开发阶段就接入可观测性工具", "追踪粒度到每个工具调用和LLM请求", "建立告警机制对异常指标实时通知"],
+  "common_mistakes": ["只监控最终结果忽略中间过程", "日志过多导致存储和查询成本高", "缺乏告警机制导致问题发现滞后"],
+  "error_cases": [{"error": "Agent响应变慢但无法定位瓶颈环节", "solution": "通过链路追踪查看每个步骤的延迟分布，定位耗时最长的环节"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-loop", "agent-safety"], "next_skills": ["agent-cost", "agent-latency"], "related_skills": ["agent-evaluation", "agent-guardrails"], "scenarios": ["生产环境监控", "性能优化", "成本分析"]},
+  "related_terms": ["agent-cost", "agent-latency", "agent-evaluation"],
+  "tags": ["agent", "observability", "monitoring", "tracing"],
+  "source": "LangSmith / Langfuse Agent Observability"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "junior_nodejs",
+  "term": "Node.js Fundamentals",
+  "translation": "Node.js基础",
+  "category": "junior",
+  "sub_category": "后端运行时",
+  "difficulty": "beginner",
+  "definition": "Node.js运行时的核心概念和基础知识。",
+  "actual_meaning": "Node.js是JavaScript的服务端运行时，使得JavaScript可以用于后端开发。掌握Node.js基础包括模块系统、文件操作、HTTP服务器、npm包管理等。这些知识是学习Express、NestJS等框架的前提。",
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["javascript"],
+    "next_skills": ["express", "nestjs", "api_basics"],
+    "related_skills": ["python_basics"],
+    "scenarios": ["构建REST API", "文件处理", "命令行工具"]
+  },
+  "when_used": "1. 构建后端API时\n2. 开发命令行工具时\n3. 处理文件操作时\n4. 构建Web服务器时\n5. 开发实时应用时",
+  "example": "```javascript\n// 1. 模块系统\n// math.js\nconst add = (a, b) => a + b;\nconst subtract = (a, b) => a - b;\n\nmodule.exports = { add, subtract };\n\n// main.js\nconst { add, subtract } = require('./math');\nconsole.log(add(1, 2)); // 3\n\n// 2. 文件操作\nconst fs = require('fs').promises;\n\nasync function readFile(path) {\n  const content = await fs.readFile(path, 'utf-8');\n  return content;\n}\n\nasync function writeFile(path, content) {\n  await fs.writeFile(path, content);\n}\n\n// 3. HTTP服务器\nconst http = require('http');\n\nconst server = http.createServer((req, res) => {\n  if (req.url === '/' && req.method === 'GET') {\n    res.writeHead(200, { 'Content-Type': 'application/json' });\n    res.end(JSON.stringify({ message: 'Hello World' }));\n  }\n});\n\nserver.listen(3000, () => {\n  console.log('Server running on port 3000');\n});\n\n// 4. 路径处理\nconst path = require('path');\n\nconst filePath = path.join(__dirname, 'data', 'users.json');\nconst ext = path.extname('file.txt'); // '.txt'\n\n// 5. 环境变量\nconst port = process.env.PORT || 3000;\nconst nodeEnv = process.env.NODE_ENV || 'development';\n\n// 6. 事件循环\nconst EventEmitter = require('events');\n\nclass MyEmitter extends EventEmitter {}\nconst myEmitter = new MyEmitter();\n\nmyEmitter.on('event', () => {\n  console.log('Event occurred!');\n});\n\nmyEmitter.emit('event');\n\n// 7. 流\nconst fs = require('fs');\n\nconst readStream = fs.createReadStream('input.txt');\nconst writeStream = fs.createOutputStream('output.txt');\n\nreadStream.pipe(writeStream);\n\n// 8. 错误处理\nprocess.on('uncaughtException', (error) => {\n  console.error('Uncaught Exception:', error);\n  process.exit(1);\n});\n\nprocess.on('unhandledRejection', (reason, promise) => {\n  console.error('Unhandled Rejection:', reason);\n});\n```",
+  "common_misunderstanding": "1. Node.js是框架：Node.js是运行时\n2. Node.js是单线程无法并发：通过事件循环实现并发\n3. 只能用于后端：也可以用于前端工具\n4. 不适合CPU密集型：可以通过Worker Threads处理\n5. npm就是Node.js：npm是包管理器",
+  "error_cases": [
+    {
+      "error": "回调地狱",
+      "description": "多层嵌套回调",
+      "solution": "使用async/await或Promise"
+    },
+    {
+      "error": "未处理的Promise拒绝",
+      "description": "Promise错误未被捕获",
+      "solution": "使用try/catch或.catch()"
+    },
+    {
+      "error": "端口占用",
+      "description": "端口已被其他进程占用",
+      "solution": "更改端口或杀死占用进程"
+    }
+  ],
+  "related_terms": ["javascript", "express", "npm", "modules", "event_loop"],
+  "upstream_concepts": ["javascript"],
+  "downstream_concepts": ["express", "nestjs", "api_basics"],
+  "tags": ["初级", "Node.js", "后端"],
+  "source": "Node.js官方文档, Node.js入门教程",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

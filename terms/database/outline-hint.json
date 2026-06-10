@@ -1,0 +1,19 @@
+{
+  "id": "database_outline-hint",
+  "term": "Outline / Stored Outline",
+  "translation": "存储大纲/执行计划锁定",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "Oracle早期的执行计划固定技术，通过存储的提示集合来锁定SQL的执行计划",
+  "actual_meaning": "已被SQL Plan Baseline取代，但仍存在于旧版Oracle中，类似MySQL的optimizer hints",
+  "when_used": "旧版Oracle执行计划固定、紧急计划修复",
+  "example": "-- Oracle Outline\nCREATE OUTLINE orders_outline\nFOR CATEGORY prod\nON SELECT * FROM orders WHERE customer_id = :1;",
+  "best_practices": ["迁移到SQL Plan Baseline", "作为临时修复手段"],
+  "common_mistakes": ["在新版本中仍使用Outline而非Baseline"],
+  "error_cases": [{"error": "Outline失效导致计划变化", "solution": "迁移到SQL Plan Baseline"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["Oracle", "查询优化"], "next_skills": [], "related_skills": ["sql-plan-baseline", "query-hints-db"], "scenarios": ["Oracle旧版本"]},
+  "related_terms": ["sql-plan-baseline", "query-hints-db", "sql-profile"],
+  "tags": ["Oracle", "执行计划"],
+  "source": "数据库调优"
+}

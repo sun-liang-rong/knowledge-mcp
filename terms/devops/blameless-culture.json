@@ -1,0 +1,19 @@
+{
+  "id": "devops_blameless-culture",
+  "term": "Blameless Culture",
+  "translation": "无责文化",
+  "layer": "最佳实践层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "在事后复盘和日常协作中不追究个人过错，而是聚焦于系统和流程改进的组织文化。",
+  "actual_meaning": "无责文化不意味着没有责任，而是相信\"人都会犯错，系统应该容错\"。当问题发生时，关注\"是什么让这个错误成为可能\"而非\"谁犯了这个错误\"。这是 SRE 和高可靠性组织的基石。",
+  "when_used": "进行事件复盘时、建立团队信任时、鼓励透明报告问题时、构建学习型组织时。",
+  "example": "# 有责 vs 无责复盘对比\n\n## 有责复盘（错误示范）\n\"张三在周五下午误删了生产数据库，是他的失误导致了事故。\"\n→ 结果：以后没人敢主动报告问题\n\n## 无责复盘（正确示范）\n\"一个误操作导致了数据库删除。分析发现：\n1. 删除操作没有二次确认\n2. 生产数据库没有删除保护\n3. 缺少操作审计和回滚机制\"\n→ 结果：系统防护能力提升",
+  "best_practices": ["复盘文档中不出现个人姓名", "领导层以身作则分享自己的失误", "建立匿名报告问题的渠道", "将复盘产出的改进措施落实到位"],
+  "common_mistakes": ["口头说无责但实际仍在追责", "无责变成了无人负责", "只在复盘时无责但日常管理中仍追责", "无责文化没有配套的系统改进机制"],
+  "error_cases": [{"error": "团队成员不愿意参与复盘", "solution": "营造心理安全感，领导先分享自己的失误，强调复盘目的是改进而非追责"}, {"error": "同类问题反复发生", "solution": "无责不等于不改进，每次复盘必须有明确的 Action Items 并跟踪落实"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["incident-management", "postmortem"], "next_skills": ["sre"], "related_skills": ["postmortem", "incident-management", "sre"], "scenarios": ["建立团队的无责复盘机制", "处理严重事故时保持无责原则", "推动管理层支持无责文化"]},
+  "related_terms": ["postmortem", "incident-management", "sre", "runbook"],
+  "tags": ["devops", "culture", "reliability", "team"],
+  "source": "SRE 文化实践"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "system-design_at-most-once",
+  "term": "At-Most-Once Delivery",
+  "translation": "至多一次交付",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "消息最多被投递一次，可能丢失但不会重复",
+  "actual_meaning": "追求低延迟的场景下使用，允许消息丢失，典型如UDP协议和实时监控数据",
+  "when_used": "实时监控、日志采集、游戏状态同步",
+  "example": "// UDP发送 - 不保证送达\ndgramSocket.send(packet); // 发出即忘",
+  "best_practices": ["用于可容忍丢失的场景", "配合心跳检测"],
+  "common_mistakes": ["在需要可靠性的场景使用至多一次语义"],
+  "error_cases": [{"error": "关键业务消息丢失", "solution": "改用at-least-once语义并配合幂等消费"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["网络基础"], "next_skills": ["at-least-once", "exactly-once-delivery"], "related_skills": ["backpressure"], "scenarios": ["实时系统", "监控"]},
+  "related_terms": ["at-least-once", "exactly-once-delivery"],
+  "tags": ["消息", "性能"],
+  "source": "分布式系统设计"
+}

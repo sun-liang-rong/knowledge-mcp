@@ -1,0 +1,19 @@
+{
+  "id": "rag_recursive_splitting",
+  "term": "Recursive Character Splitting",
+  "translation": "递归字符分割",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "beginner",
+  "definition": "一种文本分块方法，按照预定义的分隔符层级（如段落→换行→句号→逗号→空格→字符）递归地将长文本分割为指定大小的块，尽量保持语义完整性。",
+  "actual_meaning": "LangChain中最常用的默认分块策略。先尝试按段落分割，如果段落仍然太大则按句子分割，以此类推。相比简单的固定大小分割，能更好地保留语义边界。",
+  "when_used": "通用文档分块场景、不确定文档结构时的默认选择、快速搭建RAG原型。",
+  "example": "from langchain.text_splitter import RecursiveCharacterTextSplitter\n\nsplitter = RecursiveCharacterTextSplitter(\n    chunk_size=500,\n    chunk_overlap=50,\n    separators=['\\n\\n', '\\n', '。', '！', '？', '，', ' ', '']\n)\nchunks = splitter.split_documents(documents)",
+  "best_practices": ["根据文档类型调整分隔符优先级", "设置合理的chunk_overlap(10%-20%的chunk_size)", "针对中文文档添加中文标点作为分隔符"],
+  "common_mistakes": ["使用默认英文分隔符处理中文文档", "chunk_size设置过大导致检索精度下降", "chunk_overlap设置过大导致存储和计算浪费"],
+  "error_cases": [{"error": "中文文档在英文标点处断句导致语义不完整", "solution": "自定义separators参数，将中文标点（。！？等）加入分隔符列表"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["semantic-chunking", "parent-child-chunking"], "related_skills": ["chunking", "document-loader"], "scenarios": ["通用文档分块", "RAG原型搭建", "多语言文档处理"]},
+  "related_terms": ["chunking", "semantic-chunking", "document-loader"],
+  "tags": ["rag", "chunking", "text-processing"],
+  "source": "LangChain RecursiveCharacterTextSplitter"
+}

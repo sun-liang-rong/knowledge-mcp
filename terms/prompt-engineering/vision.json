@@ -1,0 +1,32 @@
+{
+  "id": "prompt-engineering_vision",
+  "term": "Vision",
+  "translation": "视觉理解",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "sub_category": "模型能力",
+  "difficulty": "intermediate",
+  "definition": "大语言模型理解和分析图像内容的能力，包括识别物体、读取文字、理解图表等。",
+  "actual_meaning": "视觉理解是多模态 LLM 的核心能力之一。Claude 等模型可以分析图片中的内容、结构、文字，支持 OCR、图表解读、界面分析等场景。在 API 调用时，图片作为独立的内容块传入，模型会结合图片和文本提示生成回答。",
+  "when_used": "1. 自动化 UI 测试，截图后分析界面元素\n2. 文档数字化，从图片中提取文字内容\n3. 数据可视化分析，解读图表中的趋势和数据",
+  "example": "```\n请分析这张UI截图，指出：\n1. 页面的主要功能\n2. 存在的用户体验问题\n3. 建议的改进方案\n\n[附带截图]\n```",
+  "common_misunderstanding": "1. 认为视觉理解和计算机视觉是同一回事——LLM 的视觉理解基于语言模型，与传统 CV 模型架构不同\n2. 认为模型能精确识别图片中的所有细节——小字、复杂图表可能识别不准确",
+  "error_cases": [
+    {
+      "error": "幻觉描述",
+      "description": "模型描述了图片中实际不存在的内容",
+      "solution": "要求模型只描述它确实看到的内容，不确定时说明"
+    },
+    {
+      "error": "OCR 准确率不足",
+      "description": "手写文字或特殊字体识别错误",
+      "solution": "提高图片质量，或结合专业 OCR 工具预处理"
+    }
+  ],
+  "related_terms": ["multimodal", "code-interpreter"],
+  "tags": ["prompt-engineering", "模型能力", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

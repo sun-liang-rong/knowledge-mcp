@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-add",
+  "term": "Docker ADD",
+  "translation": "Docker 添加指令",
+  "layer": "术语层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "Dockerfile 中的 ADD 指令，将文件复制到镜像中，支持 URL 下载和自动解压 tar 文件",
+  "actual_meaning": "ADD 功能比 COPY 更强大但行为更隐晦，会自动解压本地 tar 文件并支持远程 URL 下载，官方推荐优先使用 COPY",
+  "when_used": "需要自动解压 tar 归档文件或从远程 URL 下载文件到镜像中时",
+  "example": "ADD app.tar.gz /opt/\nADD https://example.com/config.yml /etc/app/\n# 建议用 RUN curl 替代远程下载",
+  "best_practices": ["仅在需要自动解压 tar 时使用 ADD", "其他场景优先使用 COPY", "远程下载建议用 RUN + curl/wget 替代"],
+  "common_mistakes": ["用 ADD 复制 tar 文件导致意外解压", "用 ADD 下载远程文件无法利用缓存", "不了解 ADD 的隐式行为导致构建结果不符预期"],
+  "error_cases": [{"error": "tar 文件被自动解压导致目录结构错误", "solution": "如果不需要解压，使用 COPY 指令替代 ADD"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["dockerfile", "docker-copy"], "next_skills": ["docker-cache"], "related_skills": ["docker-copy"], "scenarios": ["tar 归档自动解压", "构建时文件获取"]},
+  "related_terms": ["dockerfile", "docker-copy"],
+  "tags": ["build", "add", "filesystem"],
+  "source": "Docker 官方文档"
+}

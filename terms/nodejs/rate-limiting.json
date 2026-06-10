@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_rate_limiting",
+  "term": "Rate Limiting",
+  "translation": "速率限制",
+  "layer": "架构层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "在 Node.js API 服务中限制客户端在一定时间内的请求次数，防止滥用和 DDoS 攻击的中间件机制。",
+  "actual_meaning": "速率限制通过跟踪客户端（通常按 IP）的请求频率，超过阈值后返回 429 Too Many Requests。常见算法：固定窗口、滑动窗口、令牌桶、漏桶。内存存储适合单实例，Redis 存储适合集群。需要在反向代理层和应用层都考虑限制。",
+  "when_used": "1. API 公开接口保护\n2. 登录接口防暴力破解\n3. 防止 API 滥用\n4. 保护后端服务稳定性",
+  "example": "```javascript\n// express-rate-limit 中间件\nconst rateLimit = require('express-rate-limit');\n\n// 全局限制：每 IP 每 15 分钟 100 次\nconst limiter = rateLimit({\n  windowMs: 15 * 60 * 1000,\n  max: 100,\n  message: { error: '请求过于频繁，请稍后再试' },\n  standardHeaders: true, // RateLimit-* 头\n  legacyHeaders: false\n});\napp.use(limiter);\n\n// 登录接口更严格限制\nconst loginLimiter = rateLimit({\n  windowMs: 15 * 60 * 1000,\n  max: 5,\n  message: { error: '登录尝试过多，请 15 分钟后重试' }\n});\napp.post('/login', loginLimiter, loginHandler);\n\n// Redis 存储（集群环境）\nconst RedisStore = require('rate-limit-redis');\nconst limiter = rateLimit({\n  store: new RedisStore({\n    sendCommand: (...args) => redisClient.sendCommand(args)\n  }),\n  windowMs: 60 * 1000,\n  max: 60\n});\n\n// 滑动窗口算法\nconst { rateLimit } = require('express-rate-limit');\nconst limiter = rateLimit({\n  windowMs: 60 * 1000,\n  max: 60,\n  // 使用滑动窗口而非固定窗口\n});\n```",
+  "best_practices": ["集群环境使用 Redis 存储", "登录等敏感接口使用更严格的限制", "返回标准 RateLimit 头告知客户端", "在反向代理层（Nginx/Cloudflare）也配置限制"],
+  "common_mistakes": ["内存存储在多实例间不共享", "固定窗口算法存在突发流量问题", "未返回 429 状态码", "限制过于严格误伤正常用户"],
+  "error_cases": [{"error": "429 Too Many Requests", "solution": "检查是否触发了速率限制，调整 windowMs 和 max 参数"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["express", "http"], "next_skills": [], "related_skills": ["cors-node", "zod"], "scenarios": ["API 保护", "安全防护", "流量控制"]},
+  "related_terms": ["express", "cors", "http"],
+  "tags": ["nodejs", "安全", "API", "限流"],
+  "source": "开发者知识图谱"
+}

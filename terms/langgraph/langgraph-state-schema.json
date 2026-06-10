@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-state-schema",
+  "term": "LangGraph State Schema",
+  "translation": "LangGraph状态模式",
+  "layer": "概念层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中定义图状态数据结构的模式，使用TypedDict或Pydantic模型声明状态的字段和类型，确保类型安全。",
+  "实际_meaning": "在实际开发中用于定义Agent的共享状态结构，确保所有节点读写一致的数据格式，支持IDE类型提示和运行时验证。",
+  "实际_meaning": "在实际开发中用于定义Agent的共享状态结构，确保所有节点读写一致的数据格式，支持IDE类型提示和运行时验证。",
+  "when_used": "定义图的状态结构、需要类型安全、团队协作开发Agent时使用。",
+  "example": "from typing import TypedDict, Annotated\nfrom langgraph.graph import add_messages\n\nclass AgentState(TypedDict):\n    messages: Annotated[list, add_messages]\n    current_step: str\n    context: dict\n    error: str | None\n\n# 使用Pydantic增强验证\nfrom pydantic import BaseModel\n\nclass AgentState(BaseModel):\n    messages: list = []\n    current_step: str = 'start'\n    context: dict = {}\n    error: str | None = None",
+  "best_practices": ["使用TypedDict或Pydantic定义状态", "使用Annotated和reducer函数处理状态合并", "保持状态结构简洁"],
+  "common_mistakes": ["状态字段类型不一致导致运行时错误", "状态结构过于复杂难以维护", "未使用reducer函数导致状态覆盖"],
+  "error_cases": [{"error": "状态更新时类型不匹配", "solution": "使用TypedDict或Pydantic定义严格的类型，添加类型检查"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_state", "langgraph_graph-builder"], "next_skills": ["langgraph_state-management", "langgraph_type-safety"], "related_skills": ["langgraph_state", "langgraph_graph-builder"], "scenarios": ["状态定义", "类型安全", "团队协作"]},
+  "related_terms": ["TypedDict", "Pydantic", "Annotated", "reducer"],
+  "tags": ["状态模式", "类型安全", "Pydantic", "TypedDict"],
+  "source": "LangGraph官方文档"
+}

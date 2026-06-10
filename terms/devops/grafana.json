@@ -1,0 +1,37 @@
+{
+  "id": "devops_grafana",
+  "term": "Grafana",
+  "translation": "Grafana（数据可视化平台）",
+  "layer": "框架层",
+  "category": "devops",
+  "sub_category": "监控可视化",
+  "difficulty": "intermediate",
+  "definition": "开源的数据可视化和监控平台，支持多种数据源（Prometheus、Elasticsearch、InfluxDB、MySQL等），提供丰富的图表和仪表板功能。",
+  "actual_meaning": "Grafana是监控体系的可视化层。它本身不存储数据，而是对接多种数据源，将数据以图表、表格、地图等形式展示在可交互的仪表板上。Grafana与Prometheus是经典的监控组合：Prometheus负责数据采集和存储，Grafana负责数据展示。Grafana还支持告警规则配置，当指标超过阈值时通过邮件、Slack、钉钉等渠道通知。在Kubernetes生态中，Grafana是可观测性（Observability）栈的核心组件。",
+  "when_used": "1. 搭建系统监控仪表板展示CPU、内存、网络等指标时\n2. 需要将Prometheus等多数据源的数据统一展示时\n3. 配置可视化告警规则和通知渠道时\n4. 运维团队需要实时了解系统运行状态时\n5. 业务数据需要图表化展示和分析时",
+  "example": "```yaml\n# docker-compose.yml - Prometheus + Grafana监控栈\nversion: '3.8'\nservices:\n  prometheus:\n    image: prom/prometheus:latest\n    volumes:\n      - ./prometheus.yml:/etc/prometheus/prometheus.yml\n      - prometheus_data:/prometheus\n    ports:\n      - \"9090:9090\"\n    command:\n      - '--config.file=/etc/prometheus/prometheus.yml'\n      - '--storage.tsdb.retention.time=30d'\n\n  grafana:\n    image: grafana/grafana:latest\n    volumes:\n      - grafana_data:/var/lib/grafana\n      - ./grafana/provisioning:/etc/grafana/provisioning\n    ports:\n      - \"3000:3000\"\n    environment:\n      - GF_SECURITY_ADMIN_USER=admin\n      - GF_SECURITY_ADMIN_PASSWORD=admin\n      - GF_USERS_ALLOW_SIGN_UP=false\n    depends_on:\n      - prometheus\n\n  node-exporter:\n    image: prom/node-exporter:latest\n    ports:\n      - \"9100:9100\"\n    volumes:\n      - /proc:/host/proc:ro\n      - /sys:/host/sys:ro\n\nvolumes:\n  prometheus_data:\n  grafana_data:\n```\n\n```yaml\n# grafana/provisioning/datasources/prometheus.yml\napiVersion: 1\ndatasources:\n  - name: Prometheus\n    type: prometheus\n    access: proxy\n    url: http://prometheus:9090\n    isDefault: true\n    editable: false\n```\n\n```yaml\n# grafana/provisioning/dashboards/dashboards.yml\napiVersion: 1\nproviders:\n  - name: 'default'\n    orgId: 1\n    folder: ''\n    type: file\n    disableDeletion: false\n    updateIntervalSeconds: 30\n    options:\n      path: /etc/grafana/provisioning/dashboards\n      foldersFromFilesStructure: true\n```\n\n```json\n// Grafana Dashboard面板配置示例\n// Node CPU使用率面板\n{\n  \"title\": \"CPU Usage\",\n  \"type\": \"timeseries\",\n  \"datasource\": \"Prometheus\",\n  \"targets\": [\n    {\n      \"expr\": \"100 - (avg(rate(node_cpu_seconds_total{mode=\\\"idle\\\"}[5m])) * 100)\",\n      \"legendFormat\": \"CPU Usage\"\n    }\n  ],\n  \"fieldConfig\": {\n    \"defaults\": {\n      \"unit\": \"percent\",\n      \"thresholds\": {\n        \"steps\": [\n          {\"color\": \"green\", \"value\": null},\n          {\"color\": \"yellow\", \"value\": 70},\n          {\"color\": \"red\", \"value\": 90}\n        ]\n      }\n    }\n  }\n}\n```\n\n```bash\n# 常用操作\n# 默认访问地址\n# http://localhost:3000\n# 默认账号: admin / admin\n\n# 常用PromQL查询（在Grafana中使用）\n# CPU使用率\n100 - (avg(rate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)\n\n# 内存使用率\n(1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100\n\n# HTTP请求速率\nrate(http_requests_total[5m])\n\n# HTTP错误率\nrate(http_requests_total{status=~\"5..\"}[5m]) / rate(http_requests_total[5m]) * 100\n\n# 95分位延迟\nhistogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))\n\n# 导入社区仪表板\n# https://grafana.com/grafana/dashboards/\n# 常用ID：1860 (Node Exporter), 315 (MySQL), 763 (Redis)\n```",
+  "common_misunderstanding": "1. 以为Grafana能存储数据，它只是可视化层，需要配合Prometheus等数据源\n2. 创建过于复杂的仪表板，应按职责拆分为多个专注的仪表板\n3. 忽略告警配置，Grafana不仅能展示还能配置告警规则自动通知",
+  "error_cases": [
+    {
+      "error": "数据源连接失败",
+      "description": "Grafana面板显示No data",
+      "solution": "检查数据源配置中的URL是否正确，确认数据源服务可访问"
+    },
+    {
+      "error": "仪表板导入失败",
+      "description": "从社区导入的Dashboard显示错误",
+      "solution": "确认数据源类型和版本匹配，检查Dashboard所需的变量是否已配置"
+    },
+    {
+      "error": "告警通知不生效",
+      "description": "配置了告警规则但未收到通知",
+      "solution": "检查告警联系点（Contact Points）配置，测试通知渠道是否正常"
+    }
+  ],
+  "related_terms": ["devops_prometheus", "devops_ci_cd"],
+  "tags": ["devops", "监控", "Grafana", "可视化", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

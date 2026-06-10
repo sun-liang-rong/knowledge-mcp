@@ -1,0 +1,25 @@
+{
+  "id": "vue_i18n",
+  "term": "Vue I18n",
+  "translation": "Vue国际化",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "Vue.js的国际化插件",
+  "actual_meaning": "Vue I18n提供多语言支持，包括文本翻译、日期/数字格式化、复数处理等。支持Composition API和Options API",
+  "when_used": "1. 多语言网站\n2. 本地化应用\n3. RTL布局支持",
+  "example": "```javascript\nimport { createI18n } from 'vue-i18n';\n\nconst i18n = createI18n({\n  locale: 'zh',\n  fallbackLocale: 'en',\n  messages: {\n    zh: { hello: '你好', items: '没有物品 | 一个物品 | {count}个物品' },\n    en: { hello: 'Hello', items: 'No items | One item | {count} items' }\n  }\n});\n\n// 组件中使用\n<script setup>\nimport { useI18n } from 'vue-i18n';\nconst { t, locale } = useI18n();\n</script>\n\n<template>\n  <p>{{ t('hello') }}</p>\n  <p>{{ t('items', { count: 5 }) }}</p>\n</template>\n```",
+  "best_practices": ["使用Composition API风格", "配置fallbackLocale", "使用懒加载语言包"],
+  "common_mistakes": ["硬编码翻译文本", "不处理缺失翻译", "语言包过大"],
+  "error_cases": [{"error": "翻译文本显示key而非翻译", "solution": "检查语言包路径和key是否正确"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["vue-basics", "internationalization"],
+    "next_skills": ["date-formatting", "number-formatting"],
+    "related_skills": ["vue-router", "pinia"],
+    "scenarios": ["多语言应用", "本地化"]
+  },
+  "related_terms": ["vue", "i18n", "localization"],
+  "tags": ["Vue I18n", "国际化", "多语言"],
+  "source": "Vue I18n文档"
+}

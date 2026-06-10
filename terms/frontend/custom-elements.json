@@ -1,0 +1,19 @@
+{
+  "id": "frontend_custom_elements",
+  "term": "Custom Elements",
+  "translation": "自定义元素",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "Custom Elements 是 Web Components 规范的一部分，允许开发者定义新的 HTML 元素及其行为。",
+  "actual_meaning": "通过 customElements.define() 注册自定义标签名和对应的类，实现可复用的组件化开发。",
+  "when_used": "需要创建可复用的 UI 组件、构建组件库或封装独立功能模块时。",
+  "example": "class MyCard extends HTMLElement {\n  connectedCallback() {\n    this.innerHTML = `<div class=\"card\"><slot></slot></div>`;\n  }\n}\ncustomElements.define('my-card', MyCard);",
+  "best_practices": ["使用连字符命名自定义元素", "在 connectedCallback 中初始化", "实现 disconnectedCallback 清理资源", "使用属性观察器 observedAttributes"],
+  "common_mistakes": ["忘记使用连字符命名", "在 constructor 中操作 DOM", "未处理属性变化回调"],
+  "error_cases": [{"error": "Failed to execute 'define' on 'CustomElementRegistry'", "solution": "确保元素名包含连字符且未被重复注册"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["html-templates", "html-slots"], "next_skills": ["shadow-dom"], "related_skills": ["web-components"], "scenarios": ["组件库开发", "微前端集成"]},
+  "related_terms": ["shadow-dom", "html-templates", "web-components"],
+  "tags": ["web-components", "html", "dom"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"
+}

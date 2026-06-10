@@ -1,0 +1,37 @@
+{
+  "id": "docker_docker_compose",
+  "term": "Docker Compose",
+  "translation": "Docker Compose（容器编排工具）",
+  "layer": "术语层",
+  "category": "docker",
+  "sub_category": "容器编排",
+  "difficulty": "beginner",
+  "definition": "用于定义和运行多容器Docker应用的工具，通过YAML文件配置应用的服务、网络和卷。",
+  "actual_meaning": "Docker Compose允许开发者用一个docker-compose.yml文件描述整个应用的服务架构，包括各容器之间的依赖关系、网络连接和数据卷挂载。一条命令即可启动或停止整个应用栈，非常适合本地开发、测试环境和简单的生产部署。",
+  "when_used": "1. 本地开发需要同时运行数据库、缓存、消息队列等多个服务时\n2. 自动化测试环境需要快速搭建和销毁服务栈时\n3. 简单的单机生产部署，不需要Kubernetes等重量级编排工具时",
+  "example": "```yaml\n# docker-compose.yml\nversion: '3.8'\n\nservices:\n  web:\n    build: .\n    ports:\n      - \"3000:3000\"\n    environment:\n      - NODE_ENV=development\n      - DB_HOST=db\n      - REDIS_HOST=redis\n    depends_on:\n      - db\n      - redis\n    volumes:\n      - .:/app\n      - /app/node_modules\n\n  db:\n    image: postgres:15-alpine\n    environment:\n      POSTGRES_USER: myuser\n      POSTGRES_PASSWORD: mypassword\n      POSTGRES_DB: mydb\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n    ports:\n      - \"5432:5432\"\n\n  redis:\n    image: redis:7-alpine\n    ports:\n      - \"6379:6379\"\n    volumes:\n      - redisdata:/data\n\nvolumes:\n  pgdata:\n  redisdata:\n```\n\n```bash\n# 常用命令\n# 启动所有服务\ndocker-compose up -d\n\n# 查看运行中的服务\ndocker-compose ps\n\n# 查看日志\ndocker-compose logs -f web\n\n# 停止并清理\ndocker-compose down\n\n# 停止并删除卷\ndocker-compose down -v\n\n# 重新构建镜像\ndocker-compose up --build\n```",
+  "common_misunderstanding": "1. 以为Docker Compose适合大规模集群编排，实际上它主要用于单机多容器场景\n2. 忽略depends_on只保证启动顺序，不保证服务就绪，应用代码仍需处理服务未就绪的情况\n3. 在docker-compose.yml中硬编码敏感信息，应使用.env文件或Docker secrets",
+  "error_cases": [
+    {
+      "error": "端口冲突",
+      "description": "容器启动失败，提示端口已被占用",
+      "solution": "检查宿主机端口占用情况，修改映射端口或停止占用端口的进程"
+    },
+    {
+      "error": "服务启动顺序问题",
+      "description": "应用启动时数据库还未就绪导致连接失败",
+      "solution": "使用wait-for-it.sh脚本或在应用中实现重试逻辑，而不是仅依赖depends_on"
+    },
+    {
+      "error": "数据丢失",
+      "description": "执行docker-compose down后数据库数据丢失",
+      "solution": "定义命名卷（named volumes）持久化数据，避免使用匿名卷"
+    }
+  ],
+  "related_terms": ["docker_dockerfile", "docker_container", "docker_network", "docker_volume"],
+  "tags": ["docker", "容器编排", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

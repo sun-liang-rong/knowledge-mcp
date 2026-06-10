@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-api",
+  "term": "Codex API",
+  "translation": "Codex API 接口",
+  "layer": "框架层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "OpenAI 提供的编程接口，允许开发者通过 HTTP 请求调用 Codex 模型进行代码生成和理解。",
+  "actual_meaning": "Codex API 是将代码智能集成到应用程序中的核心方式，支持 completions、chat、embeddings 等多种端点。",
+  "when_used": "构建 AI 辅助编程工具、IDE 插件、自动化脚本或需要代码生成能力的应用时。",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# Completions API\nresponse = client.completions.create(\n    model=\"code-davinci-002\",\n    prompt=\"# Python function to calculate fibonacci\\ndef fibonacci(n):\",\n    max_tokens=200,\n    temperature=0.2\n)\n\nprint(response.choices[0].text)\n\n# Chat API for code\ndef code_chat(prompt):\n    response = client.chat.completions.create(\n        model=\"gpt-4\",\n        messages=[\n            {\"role\": \"system\", \"content\": \"You are a helpful coding assistant.\"},\n            {\"role\": \"user\", \"content\": prompt}\n        ]\n    )\n    return response.choices[0].message.content\n```",
+  "best_practices": ["使用低 temperature 获得更确定性的代码输出", "实现重试机制处理临时错误", "监控 API 使用量和成本"],
+  "common_mistakes": ["不处理 API 限流错误", "temperature 设置过高导致代码不稳定", "不缓存重复请求"],
+  "error_cases": [{"error": "401 Unauthorized", "solution": "检查 API key 是否正确配置"}, {"error": "429 Rate Limit", "solution": "实现指数退避重试或升级 API 计划"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-cli", "codex-model-selection"], "next_skills": ["codex-streaming", "codex-function-calling"], "related_skills": ["codex-completions", "codex-chat"], "scenarios": ["工具开发", "API 集成", "自动化"]},
+  "related_terms": ["codex-completions", "codex-chat", "codex-streaming"],
+  "tags": ["api", "integration", "backend"],
+  "source": "https://platform.openai.com/docs/api-reference"
+}

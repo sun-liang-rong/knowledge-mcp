@@ -1,0 +1,19 @@
+{
+  "id": "cloud_aws_dynamodb_streams",
+  "term": "Amazon DynamoDB Streams",
+  "translation": "Amazon DynamoDB 流",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "捕获DynamoDB表中数据修改事件（插入、更新、删除）的有序日志流，支持事件驱动的数据处理。",
+  "actual_meaning": "DynamoDB Streams记录表中每个项目的修改事件，包含修改前和修改后的镜像。事件按时间顺序排列，保留24小时。通过Lambda触发器可实现实时数据处理，如跨区域复制、搜索索引更新、聚合计算等。与Kinesis Data Streams不同，Streams与DynamoDB表绑定且免费。",
+  "when_used": "1. 实时数据同步和复制\n2. 触发Lambda进行事件处理\n3. 维护搜索索引（如Elasticsearch）\n4. 数据变更审计和日志",
+  "example": "```json\n// Lambda触发器处理DynamoDB Stream事件\nexports.handler = async (event) => {\n  for (const record of event.Records) {\n    console.log('Event:', record.eventName);\n    console.log('DynamoDB Record:', JSON.stringify(record.dynamodb, null, 2));\n\n    if (record.eventName === 'INSERT') {\n      // 新记录插入\n      const newItem = record.dynamodb.NewImage;\n      await indexToElasticsearch(newItem);\n    } else if (record.eventName === 'MODIFY') {\n      // 记录更新\n      const oldImage = record.dynamodb.OldImage;\n      const newImage = record.dynamodb.NewImage;\n      await updateSearchIndex(oldImage, newImage);\n    } else if (record.eventName === 'REMOVE') {\n      // 记录删除\n      const oldItem = record.dynamodb.OldImage;\n      await removeFromIndex(oldItem);\n    }\n  }\n};\n```",
+  "best_practices": ["使用NEW_AND_OLD_IMAGES获取修改前后的数据", "配置BatchSize和MaximumBatchingWindowInSeconds优化处理", "使用异步调用Lambda处理Stream事件"],
+  "common_mistakes": ["未启用Stream导致无法捕获事件", "Stream事件24小时过期未及时处理", "Lambda并发处理导致数据不一致"],
+  "error_cases": [{"error": "Stream not enabled", "solution": "在DynamoDB表配置中启用Stream并选择镜像类型"}, {"error": "Lambda throttling", "solution": "配置Lambda预留并发或使用SQS缓冲"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dynamodb", "lambda"], "next_skills": ["aws-kinesis"], "related_skills": ["aws-eventbridge"], "scenarios": ["实时数据同步", "事件驱动处理"]},
+  "related_terms": ["cloud_dynamodb"],
+  "tags": ["cloud", "AWS", "DynamoDB", "Streams", "事件驱动"],
+  "source": "开发者知识图谱"
+}

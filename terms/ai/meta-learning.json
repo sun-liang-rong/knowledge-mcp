@@ -1,0 +1,19 @@
+{
+  "id": "ai_meta-learning",
+  "term": "Meta-Learning",
+  "translation": "元学习",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "让模型学会如何学习的机器学习范式，通过在多个任务上训练，使模型具备快速适应新任务的能力。",
+  "actual_meaning": "元学习不是训练一个模型解决特定问题，而是训练一个能快速学习新问题的模型。典型方法包括MAML（模型无关元学习）、Prototypical Networks和Reptile。核心思想是从大量相关任务中提取通用的学习策略，使得面对新任务时只需少量样本即可达到较好性能。",
+  "when_used": "1. 训练数据稀缺的场景\n2. 需要快速适应新类别时\n3. 个性化推荐和冷启动问题\n4. 机器人控制和游戏AI\n5. 医疗影像等标注成本高的领域",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport torch.optim as optim\nimport numpy as np\nfrom copy import deepcopy\n\nclass MAML:\n    \"\"\"Model-Agnostic Meta-Learning\"\"\"\n    def __init__(self, model, inner_lr=0.01, outer_lr=0.001, inner_steps=5):\n        self.model = model\n        self.inner_lr = inner_lr\n        self.outer_lr = outer_lr\n        self.inner_steps = inner_steps\n        self.meta_optimizer = optim.Adam(model.parameters(), lr=outer_lr)\n    \n    def inner_update(self, support_x, support_y):\n        \"\"\"内循环：在支持集上快速适应\"\"\"\n        fast_weights = {name: param.clone() for name, param in self.model.named_parameters()}\n        \n        for _ in range(self.inner_steps):\n            loss = nn.CrossEntropyLoss()(self.model.functional_forward(support_x, fast_weights), support_y)\n            grads = torch.autograd.grad(loss, fast_weights.values())\n            fast_weights = {name: param - self.inner_lr * grad \n                           for (name, param), grad in zip(fast_weights.items(), grads)}\n        \n        return fast_weights\n    \n    def outer_update(self, tasks_batch):\n        \"\"\"外循环：在任务批次上更新元参数\"\"\"\n        meta_loss = 0\n        \n        for support_x, support_y, query_x, query_y in tasks_batch:\n            # 内循环适应\n            fast_weights = self.inner_update(support_x, support_y)\n            \n            # 在查询集上计算损失\n            query_pred = self.model.functional_forward(query_x, fast_weights)\n            meta_loss += nn.CrossEntropyLoss()(query_pred, query_y)\n        \n        # 外循环更新\n        meta_loss /= len(tasks_batch)\n        self.meta_optimizer.zero_grad()\n        meta_loss.backward()\n        self.meta_optimizer.step()\n        \n        return meta_loss.item()\n\n# 任务生成器\ndef generate_task(data, n_way=5, k_shot=1, k_query=15):\n    \"\"\"生成N-way K-shot任务\"\"\"\n    classes = np.random.choice(list(data.keys()), n_way, replace=False)\n    support_x, support_y = [], []\n    query_x, query_y = [], []\n    \n    for i, cls in enumerate(classes):\n        samples = np.random.permutation(data[cls])\n        support_x.extend(samples[:k_shot])\n        support_y.extend([i] * k_shot)\n        query_x.extend(samples[k_shot:k_shot + k_query])\n        query_y.extend([i] * k_query)\n    \n    return (torch.stack(support_x), torch.tensor(support_y),\n            torch.stack(query_x), torch.tensor(query_y))\n```",
+  "best_practices": ["根据任务复杂度选择合适的内循环步数", "使用足够多的多样化任务进行元训练", "合理设置内外循环学习率", "对支持集和查询集进行合理划分"],
+  "common_mistakes": ["混淆元学习与迁移学习", "内循环步数过多导致过拟合", "任务多样性不足导致泛化能力差", "忽略元过拟合问题"],
+  "error_cases": [{"error": "元过拟合", "solution": "增加训练任务多样性，使用正则化"}, {"error": "内循环梯度消失", "solution": "减少内循环步数或使用一阶近似方法"}, {"error": "新任务性能差", "solution": "检查任务分布是否一致，调整适应步数"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["深度学习", "优化算法", "few-shot-learning"], "next_skills": ["automl", "neural-architecture-search"], "related_skills": ["transfer-learning", "few-shot-learning"], "scenarios": ["小样本学习", "快速适应", "个性化模型"]},
+  "related_terms": ["few-shot-learning", "transfer-learning", "maml", "prototypical-networks"],
+  "tags": ["AI", "元学习", "小样本", "快速适应"],
+  "source": "MAML论文(Finn et al. 2017), Meta-Learning Survey"
+}

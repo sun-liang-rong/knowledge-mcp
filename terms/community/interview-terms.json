@@ -1,0 +1,38 @@
+{
+  "id": "community_interview_terms",
+  "term": "Interview Terms",
+  "translation": "面试术语",
+  "category": "community",
+  "sub_category": "职业发展",
+  "difficulty": "intermediate",
+  "definition": "技术面试中常用的术语、概念和流程。",
+  "实际含义": "技术面试是开发者求职的重要环节。了解面试术语有助于准备面试、理解面试流程、提高面试表现。这些术语涵盖了面试类型、评估标准、常见问题等。",
+  "when_used": "1. 准备技术面试时\n2. 参与面试时\n3. 面试他人时\n4. 了解招聘流程时\n5. 职业规划时",
+  "example": "```markdown\n# 技术面试术语\n\n## 1. 面试类型\n\n### 1.1 技术筛选（Technical Screen）\n- **目的**: 初步评估技术能力\n- **形式**: 电话/视频面试\n- **内容**: 基础概念、简单编程题\n- **时长**: 30-60分钟\n- **示例**: \"请解释什么是闭包\"\n\n### 1.2 编程面试（Coding Interview）\n- **目的**: 评估编程能力\n- **形式**: 在线编码或白板编程\n- **内容**: 算法、数据结构、问题解决\n- **时长**: 45-90分钟\n- **示例**: \"实现一个LRU缓存\"\n\n### 1.3 系统设计面试（System Design Interview）\n- **目的**: 评估架构设计能力\n- **形式**: 讨论和画图\n- **内容**: 大规模系统设计\n- **时长**: 45-60分钟\n- **示例**: \"设计一个短链接服务\"\n\n### 1.4 行为面试（Behavioral Interview）\n- **目的**: 评估软技能和文化匹配\n- **形式**: 结构化面试\n- **内容**: 过往经历、团队协作\n- **时长**: 30-60分钟\n- **示例**: \"描述一次你解决冲突的经历\"\n\n### 1.5 结对编程（Pair Programming）\n- **目的**: 评估实际编码能力\n- **形式**: 与面试官一起编程\n- **内容**: 实际问题解决\n- **时长**: 60-120分钟\n- **示例**: \"我们一起实现这个功能\"\n\n### 1.6 带回家作业（Take-home）\n- **目的**: 评估实际开发能力\n- **形式**: 独立完成项目\n- **内容**: 完整功能实现\n- **时长**: 几小时到几天\n- **示例**: \"实现一个简单的TODO应用\"\n\n## 2. 评估维度\n\n### 2.1 技术能力\n- **算法与数据结构**: 解决问题的能力\n- **编程语言**: 语言掌握程度\n- **系统设计**: 架构设计能力\n- **调试能力**: 问题定位能力\n- **代码质量**: 代码可读性和可维护性\n\n### 2.2 软技能\n- **沟通能力**: 表达和理解能力\n- **团队协作**: 与他人合作的能力\n- **问题解决**: 分析和解决问题的能力\n- **学习能力**: 快速学习新技术的能力\n- **领导力**: 带领团队的能力\n\n### 2.3 文化匹配\n- **价值观**: 与公司价值观的匹配\n- **工作风格**: 与团队风格的匹配\n- **职业目标**: 与公司发展的匹配\n\n## 3. 常见问题类型\n\n### 3.1 算法题\n- **数组与字符串**: 排序、搜索、滑动窗口\n- **链表**: 反转、合并、环检测\n- **树与图**: 遍历、搜索、路径问题\n- **动态规划**: 背包、最长子序列\n- **回溯**: 排列组合、N皇后\n\n### 3.2 系统设计题\n- **设计短链接服务**: URL缩短和重定向\n- **设计社交媒体**: 时间线、关注系统\n- **设计消息系统**: 实时通信、消息存储\n- **设计搜索引擎**: 索引、排序、查询\n- **设计电商系统**: 商品、订单、支付\n\n### 3.3 行为问题\n- **STAR方法**: Situation, Task, Action, Result\n- **冲突解决**: 如何处理团队冲突\n- **失败经历**: 从失败中学到什么\n- **成功经历**: 最自豪的项目\n- **领导力**: 带领团队的经历\n\n## 4. 面试流程术语\n\n### 4.1 招聘流程\n- **Application**: 提交申请\n- **Screening**: 初步筛选\n- **Phone Interview**: 电话面试\n- **On-site Interview**: 现场面试\n- **Offer**: 录用通知\n- **Background Check**: 背景调查\n- **Reference Check**: 推荐人核实\n\n### 4.2 面试官角色\n- **Interviewer**: 面试官\n- **Hiring Manager**: 招聘经理\n- **Technical Lead**: 技术负责人\n- **HR**: 人力资源\n- **Recruiter**: 招聘人员\n\n### 4.3 评估术语\n- **Strong Hire**: 强烈推荐录用\n- **Hire**: 推荐录用\n- **Lean Hire**: 倾向录用\n- **Lean No Hire**: 倾向不录用\n- **No Hire**: 不推荐录用\n- **Strong No Hire**: 强烈不推荐录用\n\n## 5. 准备策略\n\n### 5.1 技术准备\n- **刷题**: 练习算法题\n- **项目准备**: 准备项目介绍\n- **系统设计**: 学习系统设计\n- **行为问题**: 准备STAR故事\n\n### 5.2 面试技巧\n- **提问**: 准备问题问面试官\n- **沟通**: 清晰表达思路\n- **时间管理**: 合理分配时间\n- **反馈**: 接受和回应反馈\n\n### 5.3 后续跟进\n- **Thank you email**: 感谢邮件\n- **Follow up**: 跟进邮件\n- **Negotiation**: 薪资谈判\n- **Acceptance**: 接受offer\n\n## 6. 常见术语解释\n\n### 6.1 Big O\n- **定义**: 时间复杂度和空间复杂度\n- **常见**: O(1), O(n), O(n²), O(log n), O(n log n)\n- **示例**: \"这个算法的时间复杂度是O(n)\"\n\n### 6.2 Whiteboard\n- **定义**: 白板编程\n- **要求**: 在白板上手写代码\n- **挑战**: 没有IDE支持\n- **建议**: 练习手写代码\n\n### 6.3 Pair Programming\n- **定义**: 结对编程\n- **形式**: 与面试官一起编程\n- **要求**: 实时沟通和协作\n- **建议**: 大声思考\n\n### 6.4 Code Review\n- **定义**: 代码审查\n- **形式**: 审查现有代码\n- **要求**: 找出问题和改进\n- **建议**: 关注代码质量\n\n### 6.5 System Design\n- **定义**: 系统设计\n- **形式**: 设计大规模系统\n- **要求**: 架构设计能力\n- **建议**: 从高层开始\n\n## 7. 薪资相关\n\n### 7.1 薪资构成\n- **Base Salary**: 基本工资\n- **Bonus**: 奖金\n- **Stock/RSU**: 股票/限制性股票\n- **Signing Bonus**: 签约奖金\n- **Relocation**: 搬迁补贴\n\n### 7.2 薪资谈判\n- **TC (Total Compensation)**: 总薪酬\n- **Negotiation**: 谈判\n- **Counter offer**: 还价\n- **Competing offer**: 竞争offer\n- **Acceptance**: 接受\n\n## 8. 公司类型\n\n### 8.1 大型科技公司\n- **FAANG**: Facebook, Apple, Amazon, Netflix, Google\n- **Big Tech**: 大型科技公司\n- **Unicorn**: 独角兽公司\n- **Startup**: 创业公司\n\n### 8.2 工作模式\n- **Remote**: 远程工作\n- **Hybrid**: 混合工作\n- **On-site**: 现场工作\n- **Contract**: 合同工\n- **Full-time**: 全职\n- **Part-time**: 兼职\n```\n\n```javascript\n// 面试准备代码示例\n\n// 1. 算法题准备\n// 两数之和\nfunction twoSum(nums, target) {\n  const map = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const complement = target - nums[i];\n    if (map.has(complement)) {\n      return [map.get(complement), i];\n    }\n    map.set(nums[i], i);\n  }\n  return [];\n}\n\n// 2. 系统设计要点\n// 设计短链接服务\n// - URL缩短算法\n// - 数据库设计\n// - 缓存策略\n// - 负载均衡\n// - 监控告警\n\n// 3. 行为问题STAR示例\n// Situation: 项目进度严重滞后\n// Task: 需要在2周内完成核心功能\n// Action: 重新评估需求，优先级排序，加班开发\n// Result: 按时交付核心功能，获得客户认可\n```",
+  "common_misunderstanding": "1. 只刷算法题：系统设计和行为问题同样重要\n2. 不准备问题：应该准备问题问面试官\n3. 不沟通思考过程：应该大声思考\n4. 不了解公司：应该研究目标公司\n5. 不跟进：应该发送感谢邮件",
+  "error_cases": [
+    {
+      "error": "紧张导致表现差",
+      "description": "面试时过度紧张影响发挥",
+      "solution": "多练习，模拟面试，调整心态"
+    },
+    {
+      "error": "时间管理不当",
+      "description": "在某题上花费过多时间",
+      "solution": "合理分配时间，先易后难"
+    },
+    {
+      "error": "沟通不清晰",
+      "description": "思路表达不清楚",
+      "solution": "练习大声思考，结构化表达"
+    }
+  ],
+  "related_terms": ["coding_interview", "system_design", "behavioral_interview", "salary_negotiation"],
+  "upstream_concepts": ["职业发展", "技术能力", "软技能"],
+  "downstream_concepts": ["求职准备", "薪资谈判", "职业规划"],
+  "tags": ["面试", "求职", "职业发展", "准备"],
+  "source": "Cracking the Coding Interview, System Design Interview, LeetCode",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

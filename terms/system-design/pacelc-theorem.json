@@ -1,0 +1,19 @@
+{
+  "id": "system-design_pacelc-theorem",
+  "term": "PACELC Theorem",
+  "translation": "PACELC定理",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "expert",
+  "definition": "CAP定理的扩展：如果有分区(P)，选择A或C；否则(E)，在延迟(L)和一致性(C)之间权衡",
+  "actual_meaning": "更精确地描述分布式系统的权衡空间，即使没有分区，延迟和一致性也是矛盾的",
+  "when_used": "分布式数据库分类、架构选型",
+  "example": "// PACELC分类\n// PA/EL: Cassandra (分区时选可用性, 正常时选低延迟)\n// PC/EC: ZooKeeper (分区时选一致性, 正常时也选一致性)\n// PA/EC: MongoDB (分区时选可用性, 正常时选一致性)",
+  "best_practices": ["使用PACELC框架评估数据库", "理解不同组合的实际含义"],
+  "common_mistakes": ["只用CAP评估系统忽略了延迟维度"],
+  "error_cases": [{"error": "选择PC/EC系统但业务对延迟敏感", "solution": "重新评估，对延迟敏感的场景选择PA/EL系统"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["CAP定理"], "next_skills": ["flp-impossibility"], "related_skills": ["cap-theorem-adv"], "scenarios": ["数据库选型"]},
+  "related_terms": ["cap-theorem-adv", "flp-impossibility"],
+  "tags": ["理论", "数据库"],
+  "source": "分布式系统理论"
+}

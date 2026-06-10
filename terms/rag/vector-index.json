@@ -1,0 +1,19 @@
+{
+  "id": "rag_vector-index",
+  "term": "Vector Index",
+  "translation": "向量索引",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "用于高效检索高维向量近邻的数据结构，是向量数据库的核心组件，支持快速相似度搜索。",
+  "actual_meaning": "Vector Index在实际开发中决定了向量检索的速度和精度，不同索引类型在内存使用、查询速度和召回率之间有不同的权衡。",
+  "when_used": "当需要在大规模向量集合中进行快速近似最近邻(ANN)搜索时使用向量索引。",
+  "example": "// 向量索引类型对比\n// HNSW: 高精度，内存占用大\n// IVF: 中等精度，可调参数多\n// PQ: 低内存，精度有损\n// FLAT: 暴力搜索，精度最高\n\n// Pinecone向量索引\nconst index = pinecone.index('my-index');\n\nawait index.upsert([{\n  id: 'doc1',\n  values: [0.1, 0.2, ...],\n  metadata: { source: 'guide.pdf', page: 1 }\n}]);\n\nconst results = await index.query({\n  vector: queryEmbedding,\n  topK: 10,\n  includeMetadata: true,\n  filter: { source: 'guide.pdf' }\n});\n\n// FAISS本地索引\nconst index = new faiss.IndexFlatIP(1536);  // 内积索引\nindex.add(embeddings);\nconst { distances, indices } = index.search(queryVector, 10);",
+  "best_practices": ["根据数据规模选择索引类型", "平衡精度和速度", "定期重建索引", "监控召回率"],
+  "common_mistakes": ["索引类型与数据规模不匹配", "不监控召回率", "忽略索引的内存开销"],
+  "error_cases": [{"error": "检索结果不准确", "solution": "调整索引参数或换用更高精度的索引类型"}, {"error": "检索速度慢", "solution": "使用近似索引(HNSW/IVF)替代精确搜索"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag_embedding"], "next_skills": ["rag_hnsw-index", "rag_ivf-index"], "related_skills": ["rag_vector-quantization"], "scenarios": ["向量检索", "相似度搜索", "大规模数据"]},
+  "related_terms": ["hnsw-index", "ivf-index", "faiss-index"],
+  "tags": ["index", "vector", "ann"],
+  "source": "向量数据库文档"
+}

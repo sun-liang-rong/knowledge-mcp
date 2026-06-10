@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-pricing",
+  "term": "Codex Pricing",
+  "translation": "Codex 定价",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "beginner",
+  "definition": "OpenAI Codex API 的计费模型，基于 token 使用量按不同模型和类型分别计价。",
+  "actual_meaning": "Codex 定价包括输入 token 和输出 token 两个维度，不同模型价格差异显著。理解定价结构有助于在功能和成本之间做出最优选择。",
+  "when_used": "评估项目 AI 辅助编程成本、选择合适的模型、或制定预算时。",
+  "example": "```python\n# Codex 定价结构 (示例)\nPRICING = {\n    \"gpt-4-turbo\": {\n        \"input\": 0.01,   # per 1K tokens\n        \"output\": 0.03   # per 1K tokens\n    },\n    \"gpt-3.5-turbo\": {\n        \"input\": 0.0005,\n        \"output\": 0.0015\n    },\n    \"code-davinci-002\": {\n        \"input\": 0.02,\n        \"output\": 0.02\n    }\n}\n\ndef estimate_cost(model: str, input_tokens: int, output_tokens: int) -> float:\n    pricing = PRICING[model]\n    input_cost = (input_tokens / 1000) * pricing[\"input\"]\n    output_cost = (output_tokens / 1000) * pricing[\"output\"]\n    return input_cost + output_cost\n\n# 成本优化技巧:\n# 1. 简单任务使用 gpt-3.5-turbo\n# 2. 使用 prompt caching 减少重复输入成本\n# 3. 控制 max_tokens 减少输出成本\n```",
+  "best_practices": ["根据任务复杂度选择性价比最优的模型", "使用 prompt caching 减少重复成本", "设置预算警报和使用限制"],
+  "common_mistakes": ["不监控使用量导致意外高费用", "所有任务都使用最贵的模型"],
+  "error_cases": [{"error": "Budget exceeded", "solution": "设置使用限制和预算警报"}, {"error": "Unexpected charges", "solution": "审查 API 使用日志，检查异常调用"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["codex-tokens"], "next_skills": ["codex-rate-limits", "codex-model-selection"], "related_skills": ["codex-tokens", "codex-rate-limits"], "scenarios": ["预算管理", "成本优化", "模型选择"]},
+  "related_terms": ["codex-tokens", "codex-rate-limits", "codex-model-selection"],
+  "tags": ["pricing", "cost", "budget"],
+  "source": "https://openai.com/pricing"
+}

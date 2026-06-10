@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-extensions",
+  "term": "VS Code Extensions",
+  "translation": "VS Code 扩展",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "Visual Studio Code 的扩展系统，通过插件扩展编辑器功能，包括语言支持、主题、调试器等。",
+  "actual_meaning": "VS Code 扩展生态系统是其成功的关键，通过 Marketplace 提供数万个扩展覆盖几乎所有开发需求。",
+  "when_used": "需要增强 VS Code 功能、添加语言支持、配置开发工具链时。",
+  "example": "```json\n// .vscode/extensions.json (推荐扩展)\n{\n  \"recommendations\": [\n    \"dbaeumer.vscode-eslint\",\n    \"esbenp.prettier-vscode\",\n    \"ms-python.python\",\n    \"bradlc.vscode-tailwindcss\"\n  ]\n}\n\n// 命令行安装扩展\ncode --install-extension dbaeumer.vscode-eslint\ncode --install-extension ms-python.python\n\n// 常用 AI 扩展:\n// - GitHub Copilot\n// - Continue\n// - Cline\n// - Tabnine\n```",
+  "best_practices": ["使用 workspace 推荐扩展统一团队环境", "定期清理不使用的扩展", "关注扩展的性能影响"],
+  "common_mistakes": ["安装过多扩展影响性能", "不检查扩展兼容性"],
+  "error_cases": [{"error": "Extension not loading", "solution": "检查 VS Code 版本兼容性"}, {"error": "Extension conflicts", "solution": "禁用冲突扩展或调整加载顺序"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["code-completion", "code-navigation"], "related_skills": ["language-server", "code-actions"], "scenarios": ["环境配置", "开发效率"]},
+  "related_terms": ["code-completion", "language-server"],
+  "tags": ["vscode", "extensions", "plugins"],
+  "source": "https://code.visualstudio.com/docs/editor/extension-marketplace"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "javascript_decorators_proposal",
+  "term": "Decorators Proposal",
+  "translation": "装饰器提案",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "TC39 Stage 3 的装饰器提案，使用 @ 语法为类和类成员添加注解和元编程能力。与 TypeScript 的实验性装饰器不同，这是 JavaScript 的原生装饰器标准。",
+  "actual_meaning": "装饰器可以在不修改原始代码的情况下为类、方法、属性、访问器添加功能，如日志、缓存、验证、依赖注入等。Angular、NestJS 等框架广泛使用。",
+  "when_used": "需要为类/方法添加横切关注点（日志、缓存、验证）、实现依赖注入、ORM 模型定义时使用。",
+  "example": "// 方法装饰器\nfunction logged(value, context) {\n  if (context.kind === 'method') {\n    return function(...args) {\n      console.log(`Calling ${context.name} with`, args);\n      const result = value.call(this, ...args);\n      console.log(`${context.name} returned`, result);\n      return result;\n    };\n  }\n}\n\nclass Calculator {\n  @logged\n  add(a, b) {\n    return a + b;\n  }\n}\n\n// 类装饰器\nfunction sealed(value, context) {\n  if (context.kind === 'class') {\n    Object.seal(value);\n    Object.seal(value.prototype);\n  }\n}\n\n@sealed\nclass MyClass {}\n\n// 属性装饰器\nfunction validate(validator) {\n  return function(value, context) {\n    context.addInitializer(function() {\n      if (!validator(this[context.name])) {\n        throw new Error(`Invalid ${context.name}`);\n      }\n    });\n  };\n}",
+  "best_practices": ["装饰器应保持透明性（不改变函数签名）", "使用 context.metadata 存储元数据", "装饰器应该是可组合的", "理解装饰器的执行顺序"],
+  "common_mistakes": ["混淆 TC39 装饰器和 TypeScript 实验性装饰器", "装饰器执行顺序与预期不同", "装饰器中丢失 this 上下文"],
+  "error_cases": [{"error": "SyntaxError: Unexpected character '@'", "solution": "检查环境是否支持 TC39 装饰器提案，或使用 TypeScript/Babel 转译"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["javascript_class", "javascript_class_fields"], "next_skills": [], "related_skills": ["javascript_decorator_pattern", "javascript_proxy_pattern"], "scenarios": ["日志记录", "依赖注入", "ORM 模型", "验证"]},
+  "related_terms": ["decorator-pattern", "class", "metadata"],
+  "tags": ["decorator", "proposal", "tc39", "metaprogramming"],
+  "source": "TC39 Stage 3 Proposal"
+}

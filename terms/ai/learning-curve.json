@@ -1,0 +1,19 @@
+{
+  "id": "ai_learning_curve",
+  "term": "Learning Curve",
+  "translation": "学习曲线",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "描述模型性能随训练数据量或训练迭代次数变化的图表，用于诊断模型的偏差和方差问题。",
+  "actual_meaning": "在实际开发中，学习曲线是诊断模型状态的重要工具，通过分析训练集和验证集的性能差距，判断模型是过拟合、欠拟合还是训练充分。",
+  "when_used": "模型调优、诊断训练问题、决定是否需要更多数据时使用。",
+  "example": "from sklearn.model_selection import learning_curve\ntrain_sizes, train_scores, val_scores = learning_curve(\n    estimator, X, y, train_sizes=np.linspace(0.1, 1.0, 10), cv=5\n)\nplt.plot(train_sizes, train_scores.mean(axis=1), label='Training')\nplt.plot(train_sizes, val_scores.mean(axis=1), label='Validation')",
+  "best_practices": ["同时绘制训练和验证曲线", "使用交叉验证获得平滑曲线", "结合偏差-方差分析"],
+  "common_mistakes": ["只看训练曲线忽略验证曲线", "数据量不足导致曲线不准确", "混淆不同指标的曲线含义"],
+  "error_cases": [{"error": "曲线波动剧烈", "solution": "增加交叉验证折数或数据量"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["machine-learning"], "next_skills": ["bias-variance-tradeoff"], "related_skills": ["cross-validation", "overfitting", "underfitting"], "scenarios": ["模型诊断", "数据需求评估"]},
+  "related_terms": ["bias-variance-tradeoff", "overfitting", "underfitting", "cross-validation"],
+  "tags": ["diagnostic", "visualization", "training"],
+  "source": "机器学习实践"
+}

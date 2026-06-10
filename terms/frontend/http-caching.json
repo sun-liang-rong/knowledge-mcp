@@ -1,0 +1,19 @@
+{
+  "id": "frontend_http_caching",
+  "term": "HTTP Caching",
+  "translation": "HTTP 缓存",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "浏览器和中间代理根据 HTTP 缓存头复用已获取的资源副本，避免重复网络请求的机制，是 Web 性能优化的基石。",
+  "actual_meaning": "HTTP 缓存分为强缓存（Cache-Control / Expires）和协商缓存（ETag / Last-Modified）。强缓存直接使用本地副本不发请求；协商缓存向服务器验证资源是否变化。Cache-Control: max-age 设置缓存时长，immutable 表示内容永不变化。配合内容哈希文件名可实现长期缓存 + 即时更新。",
+  "when_used": "1. 配置静态资源长期缓存\n2. 优化 API 响应缓存策略\n3. 减少重复请求和带宽消耗\n4. 加速页面加载",
+  "example": "```javascript\n// Nginx 静态资源缓存配置\n// 带哈希的资源：长期缓存\n// location /assets/ {\n//   add_header Cache-Control 'public, max-age=31536000, immutable';\n// }\n// HTML 文件：不缓存或短期缓存\n// location / {\n//   add_header Cache-Control 'no-cache';\n// }\n\n// Express 缓存中间件\napp.use('/assets', express.static('public', {\n  maxAge: '1y',\n  immutable: true\n}));\n\napp.use((req, res, next) => {\n  if (req.path.endsWith('.html')) {\n    res.set('Cache-Control', 'no-cache');\n  }\n  next();\n});\n\n// Service Worker 缓存策略\n// Cache First（静态资源）\nevent.respondWith(\n  caches.match(request).then(cached => cached || fetch(request))\n);\n\n// Network First（API 数据）\nevent.respondWith(\n  fetch(request).catch(() => caches.match(request))\n);\n```",
+  "best_practices": ["带哈希的静态资源设置 max-age=1y + immutable", "HTML 入口文件使用 no-cache 确保获取最新版本", "API 响应使用 ETag 进行协商缓存", "使用 Cache-Control 替代已废弃的 Expires"],
+  "common_mistakes": ["HTML 和静态资源使用相同缓存策略", "更新后用户看到旧版本（缓存未失效）", "不设置 Vary 头导致缓存冲突", "API 响应未设置正确的 Cache-Control"],
+  "error_cases": [{"error": "用户看到旧版本页面", "solution": "HTML 使用 no-cache，静态资源使用内容哈希文件名 + 长期缓存"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["service-worker-cache"], "next_skills": ["service-worker-cache"], "related_skills": ["asset-compression", "time-to-first-byte"], "scenarios": ["缓存策略", "加载优化", "版本更新"]},
+  "related_terms": ["service-worker-cache", "asset-compression", "time-to-first-byte"],
+  "tags": ["frontend", "性能", "缓存", "HTTP"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_instruction_tuning",
+  "term": "Instruction Tuning",
+  "translation": "指令微调",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "使用(指令, 输出)配对数据对预训练模型进行微调，使其更好地遵循人类指令。",
+  "actual_meaning": "让LLM从\"续写文本\"变为\"遵循指令\"的关键技术。InstructGPT、Alpaca等都基于指令微调。质量高的指令数据比数量更重要，几百条精选数据就能显著提升效果。",
+  "when_used": "构建指令遵循能力更强的模型；定制模型的特定行为；小样本场景下的模型适配；LLaMA等开源模型的社区微调。",
+  "example": "# 指令微调数据格式\ninstruction_data = {\n    'instruction': '将以下英文翻译成中文',\n    'input': 'Hello, how are you?',\n    'output': '你好，你好吗？'\n}\n# 使用HuggingFace TRL微调\nfrom trl import SFTTrainer\nfrom transformers import TrainingArguments\ntrainer = SFTTrainer(\n    model=model,\n    train_dataset=dataset,\n    args=TrainingArguments(\n        per_device_train_batch_size=4,\n        num_train_epochs=3,\n        learning_rate=2e-5\n    ),\n    formatting_func=format_instruction\n)\ntrainer.train()",
+  "best_practices": ["数据质量优先于数量(几百条高质量数据即可)", "指令格式保持一致", "包含多样化的任务类型", "使用Alpaca或ShareGPT格式"],
+  "common_mistakes": ["数据质量低导致模型学到错误模式", "指令格式不一致影响泛化", "过度微调导致灾难性遗忘"],
+  "error_cases": [{"error": "微调后模型不遵循指令", "solution": "检查指令数据格式和质量"}, {"error": "微调后在通用任务上退化", "solution": "减少训练轮数或使用LoRA降低影响"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["fine-tuning", "prompt-engineering"], "next_skills": ["rlhf", "dpo"], "related_skills": ["rlhf-pe", "constitutional-ai"], "scenarios": ["模型定制", "开源模型优化"]},
+  "related_terms": ["rlhf-pe", "constitutional-ai", "fine-tuning"],
+  "tags": ["训练", "微调", "指令"],
+  "source": "InstructGPT / Alpaca"
+}

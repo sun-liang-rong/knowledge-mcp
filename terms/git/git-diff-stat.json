@@ -1,0 +1,19 @@
+{
+  "id": "git_diff_stat",
+  "term": "git diff --stat",
+  "translation": "Git 差异统计",
+  "layer": "工具层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "Git diff 命令的统计模式，以摘要形式显示文件变更统计（修改行数、文件列表），而非详细差异。",
+  "actual_meaning": "git diff --stat 快速查看变更范围和规模，是代码审查和 PR 评估的常用工具。配合 --name-only 或 --name-status 使用。",
+  "when_used": "代码审查、变更范围评估、PR 描述生成、发布前变更统计。",
+  "example": "# 查看工作区变更统计\ngit diff --stat\n# 查看两个提交间差异统计\ngit diff --stat HEAD~5..HEAD\n# 仅显示文件名\ngit diff --name-only main..feature\n# 显示文件状态\ngit diff --name-status main..feature",
+  "best_practices": ["PR 审查前先看 --stat 了解范围", "配合 --name-only 列出文件", "使用 --name-status 了解变更类型", "大型 PR 使用 --stat 快速评估"],
+  "common_mistakes": ["只看 --stat 不看实际差异", "不理解 +/– 统计的含义", "忽略二进制文件的差异"],
+  "error_cases": [{"error": "no diff output", "solution": "确认有变更或指定正确的提交范围"}, {"error": "binary files differ", "solution": "使用 --stat 不显示二进制差异详情"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["branch"], "next_skills": ["git-grep"], "related_skills": ["git-grep", "git-shortlog"], "scenarios": ["代码审查", "变更评估", "发布管理"]},
+  "related_terms": ["git-grep", "git-shortlog"],
+  "tags": ["git", "diff", "stat", "review"],
+  "source": "https://git-scm.com/docs/git-diff"
+}

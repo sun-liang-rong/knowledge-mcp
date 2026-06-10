@@ -1,0 +1,19 @@
+{
+  "id": "js_intl_segmenter",
+  "term": "Intl.Segmenter",
+  "translation": "文本分段器",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "ECMAScript Internationalization API 提供的文本分段对象，根据语言规则将文本分割为字、词、句等有意义的段。",
+  "actual_meaning": "Intl.Segmenter 根据 locale 和 granularity（grapheme/word/sentence）将文本分割为有意义的段。比简单的字符串分割更准确，能正确处理 emoji 组合、CJK 字符、连字符等。ES2022 引入。",
+  "when_used": "1. 文本截断（按字而非字符）\n2. 词数统计\n3. 文本选择高亮\n4. 搜索分词",
+  "example": "```javascript\n// 字素（字符）分段\nconst segmenter = new Intl.Segmenter('zh', { granularity: 'grapheme' });\nconst segments = segmenter.segment('你好世界👋🏽');\n\nfor (const seg of segments) {\n  console.log(seg.segment); // '你' '好' '世' '界' '👋🏽'\n}\n// emoji 组合（👋 + 肤色修饰符）被视为一个字素\n\n// 词语分段\nconst wordSegmenter = new Intl.Segmenter('zh', { granularity: 'word' });\nconst words = wordSegmenter.segment('我喜欢编程');\nfor (const seg of words) {\n  if (seg.isWordLike) {\n    console.log(seg.segment); // '我' '喜欢' '编程'\n  }\n}\n\n// 英文词语分段\nconst enSegmenter = new Intl.Segmenter('en', { granularity: 'word' });\nconst enWords = [...enSegmenter.segment('Hello, world!')]\n  .filter(s => s.isWordLike)\n  .map(s => s.segment);\n// ['Hello', 'world']\n\n// 文本截断（不截断单词）\nfunction truncate(text, maxLength) {\n  const segmenter = new Intl.Segmenter('zh', { granularity: 'word' });\n  const words = [...segmenter.segment(text)].filter(s => s.isWordLike);\n  let result = '';\n  for (const seg of words) {\n    if ((result + seg.segment).length > maxLength) break;\n    result += seg.segment;\n  }\n  return result;\n}\n```",
+  "best_practices": ["使用 Segmenter 替代正则分割文本", "中文使用 word granularity 分词", "注意 isWordLike 属性过滤标点", "缓存 Segmenter 实例"],
+  "common_mistakes": ["使用简单的 split('') 分割 emoji 组合字符", "未考虑 isWordLike 包含标点和空格", "中文分词粒度与英文不同", "未缓存实例影响性能"],
+  "error_cases": [{"error": "Intl.Segmenter is not a constructor", "solution": "需要 Node.js 16+ 或现代浏览器支持"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["intl"], "next_skills": [], "related_skills": ["intl-displaynames", "string-replaceall"], "scenarios": ["文本处理", "搜索", "国际化"]},
+  "related_terms": ["intl-displaynames", "string-replaceall", "intl"],
+  "tags": ["javascript", "Intl", "国际化", "文本处理"],
+  "source": "开发者知识图谱"
+}

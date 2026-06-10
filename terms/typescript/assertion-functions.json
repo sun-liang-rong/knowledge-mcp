@@ -1,0 +1,19 @@
+{
+  "id": "typescript_assertion-functions",
+  "term": "Assertion Functions",
+  "translation": "断言函数",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "使用 asserts 关键字声明的函数，断言参数满足特定类型条件，否则抛出异常。",
+  "actual_meaning": "调用后 TypeScript 编译器会在后续代码中收窄类型，类似于类型守卫但无返回值。",
+  "when_used": "验证输入参数、运行时类型检查、防御性编程中确保类型安全。",
+  "example": "function assertIsString(val: unknown): asserts val is string {\n  if (typeof val !== 'string') throw new Error('Not a string');\n}\nconst data: unknown = getData();\nassertIsString(data);\ndata.toUpperCase(); // data is string here",
+  "best_practices": ["断言函数应无返回值", "命名以 assert 开头表明意图", "在函数入口处使用进行参数校验"],
+  "common_mistakes": ["与类型谓词 (val is Type) 混淆", "断言函数中忘记抛出异常", "在断言后不信任编译器的类型收窄"],
+  "error_cases": [{"error": "Assertions require every name in the call target to be declared with an explicit type annotation", "solution": "确保函数声明有明确的 asserts 返回类型注解"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["type-guard", "type-narrowing"], "next_skills": ["branded-types", "type-predicate"], "related_skills": ["type-guard", "type-narrowing", "type-predicate"], "scenarios": ["运行时数据验证", "API 输入校验", "类型安全的防御性编程"]},
+  "related_terms": ["type-guard", "type-predicate", "asserts", "type-narrowing"],
+  "tags": ["type-system", "runtime-check", "narrowing"],
+  "source": "TypeScript 3.7+"
+}

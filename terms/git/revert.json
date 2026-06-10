@@ -1,0 +1,32 @@
+{
+  "id": "git_revert",
+  "term": "Revert (回退)",
+  "translation": "回退/撤销",
+  "layer": "术语层",
+  "category": "git",
+  "sub_category": "高级操作",
+  "difficulty": "intermediate",
+  "definition": "Git中通过创建一个新的提交来撤销之前某次提交的更改，是安全撤销已发布提交的标准方式，不会修改历史记录。",
+  "actual_meaning": "Revert与reset的根本区别在于：revert创建新的提交来反转更改，历史记录不被修改；reset直接移动指针，会改变历史。Revert是唯一安全地撤销已推送到远程的提交的方式。Revert的实质是创建一个与目标提交相反的新提交，因此是向前推进历史而非后退。多人协作场景中应优先使用revert而非reset。",
+  "when_used": "1. 撤销已推送到远程分支的错误提交\n2. 回滚某个已上线的功能或修复\n3. 需要保留历史记录的撤销场景",
+  "example": "```bash\n# 撤销最近一次提交\ngit revert HEAD\n\n# 撤销指定提交\ngit revert abc1234\n\n# 撤销但不自动提交（可编辑后再提交）\ngit revert --no-commit abc1234\n\n# 撤销一个合并提交（指定保留哪个父提交的更改）\ngit revert -m 1 abc1234\n# -m 1 表示保留主分支的更改\n\n# 撤销多个提交\ngit revert abc1234..def5678\n\n# 遇到冲突时中止\ngit revert --abort\n\n# 解决冲突后继续\ngit add .\ngit revert --continue\n```",
+  "common_misunderstanding": "1. 混淆revert和reset：revert创建新提交安全撤销，reset移动指针修改历史\n2. 认为revert会删除原提交：revert只是创建一个反向提交，原提交仍在历史中",
+  "error_cases": [
+    {
+      "error": "CONFLICT ... Reverting is not possible",
+      "description": "Revert时遇到冲突，无法自动创建反向提交",
+      "solution": "手动解决冲突，git add后git revert --continue；或git revert --abort中止"
+    },
+    {
+      "error": "error: could not revert abc1234",
+      "description": "尝试revert的提交无法应用",
+      "solution": "可能是后续提交依赖该提交的更改，需要手动处理或使用git revert --no-commit分步操作"
+    }
+  ],
+  "related_terms": ["reset", "cherry-pick", "reflog"],
+  "tags": ["git", "高级操作", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

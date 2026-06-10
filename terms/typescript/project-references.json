@@ -1,0 +1,19 @@
+{
+  "id": "typescript_project_references",
+  "term": "Project References",
+  "translation": "项目引用",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "Project References 是 TypeScript 的项目组织机制，允许将代码库拆分为多个独立编译的项目，通过引用关系建立依赖。",
+  "实际含义": "每个子项目是一个独立的编译单元，有自己的 tsconfig.json。通过 references 声明依赖，TypeScript 按拓扑顺序构建，支持增量编译。",
+  "when_used": "monorepo 架构、大型代码库、需要独立构建和测试的模块时。",
+  "example": "// 使用 tsc 管理项目引用\n// tsc --build          构建所有项目\n// tsc --build --watch  增量监控构建\n// tsc --build --clean  清理构建产物\n\n// 子项目引用配置\n// packages/app/tsconfig.json\n{\n  \"extends\": \"../../tsconfig.base.json\",\n  \"compilerOptions\": {\n    \"composite\": true,\n    \"outDir\": \"./dist\"\n  },\n  \"references\": [\n    { \"path\": \"../shared\" },\n    { \"path\": \"../api-client\" }\n  ]\n}",
+  "best_practices": ["使用 tsconfig.base.json 共享基础配置", "保持依赖关系单向避免循环", "配合 tsc --build 使用"],
+  "common_mistakes": ["未使用 --build 模式导致引用不生效", "循环依赖导致构建错误", "共享配置未使用 extends"],
+  "error_cases": [{"error": "Projects may reference each other in a circular manner", "solution": "检查并打破循环依赖，提取公共模块"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["tsconfig-references"], "next_skills": ["composite-project"], "related_skills": ["incremental-compilation"], "scenarios": ["monorepo", "大型项目", "模块化架构"]},
+  "related_terms": ["tsconfig-references", "composite-project"],
+  "tags": ["tsconfig", "monorepo", "architecture"],
+  "source": "https://www.typescriptlang.org/docs/handbook/project-references.html"
+}

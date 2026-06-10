@@ -1,0 +1,25 @@
+{
+  "id": "js_class",
+  "term": "Class",
+  "translation": "类",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "ES6引入的面向对象编程语法。",
+  "实际含义": "Class是基于原型的面向对象语法糖。它提供了更清晰的语法来定义构造函数、方法、继承。Class在React组件、Node.js开发中广泛使用。",
+  "when_used": "1. 面向对象编程\n2. React类组件\n3. Node.js开发\n4. 设计模式\n5. 框架开发",
+  "example": "```javascript\n// 1. 基础类\nclass Person {\n  constructor(name, age) {\n    this.name = name;\n    this.age = age;\n  }\n  \n  greet() {\n    return `Hello, I'm ${this.name}`;\n  }\n  \n  static create(name, age) {\n    return new Person(name, age);\n  }\n}\n\n// 2. 继承\nclass Student extends Person {\n  constructor(name, age, grade) {\n    super(name, age);\n    this.grade = grade;\n  }\n  \n  study() {\n    return `${this.name} is studying`;\n  }\n}\n\n// 3. 私有属性 (ES2022)\nclass Counter {\n  #count = 0;\n  \n  increment() {\n    this.#count++;\n  }\n  \n  get value() {\n    return this.#count;\n  }\n}\n\n// 4. 静态方法\nMathUtils.PI = 3.14159;\nMathUtils.circleArea = (r) => MathUtils.PI * r * r;\n\n// 5. Getters/Setters\nclass User {\n  constructor(firstName, lastName) {\n    this.firstName = firstName;\n    this.lastName = lastName;\n  }\n  \n  get fullName() {\n    return `${this.firstName} ${this.lastName}`;\n  }\n  \n  set fullName(value) {\n    const [first, last] = value.split(' ');\n    this.firstName = first;\n    this.lastName = last;\n  }\n}\n```",
+  "best_practices": ["使用class语法", "避免深层继承", "使用组合优于继承"],
+  "common_mistakes": ["忘记super()", "this指向问题", "过度使用继承"],
+  "error_cases": [{"error": "Must call super constructor", "solution": "在constructor中调用super()"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "prototype"],
+    "next_skills": ["design_patterns", "react_class_components"],
+    "related_skills": ["prototype", "inheritance", "object"],
+    "scenarios": ["面向对象编程", "React开发", "框架开发"]
+  },
+  "related_terms": ["prototype", "inheritance", "super", "static"],
+  "tags": ["JavaScript", "ES6", "类"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

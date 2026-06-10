@@ -1,0 +1,19 @@
+{
+  "id": "llm_command_r_architecture",
+  "term": "Command R Architecture",
+  "translation": "Command R架构",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "Cohere开发的语言模型架构，针对RAG和工具使用场景优化，支持128K上下文和多语言能力。",
+  "actual_meaning": "在实际开发中，Command R/R+在检索增强生成和工具调用方面表现突出。内置引用功能，可以标注生成内容的来源。适合企业级RAG应用和Agent开发。",
+  "when_used": "RAG应用开发、工具调用、企业级AI应用、多语言场景时使用。",
+  "example": "import cohere\nco = cohere.Client('your-api-key')\n# RAG增强对话\nresponse = co.chat(\n    model='command-r-plus',\n    message='What is the revenue of Apple?',\n    documents=[{'title': 'Apple Report', 'text': 'Revenue was $394.3B...'}],\n    connectors=[]\n)\n# 工具调用\ntools = [{'name': 'search', 'description': 'Search the web', 'parameter_definitions': {...}}]\nresponse = co.chat(message='Search for latest AI news', tools=tools)",
+  "best_practices": ["利用内置RAG能力", "使用引用功能验证生成内容", "结合Cohere Embed模型构建完整RAG管道"],
+  "common_mistakes": ["不使用documents参数传递检索结果", "忽略引用功能", "不理解Command R与通用模型的区别"],
+  "error_cases": [{"error": "RAG回答不引用来源", "solution": "确保documents格式正确，使用citation_quality参数"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["transformer", "rag"], "next_skills": ["grok-architecture"], "related_skills": ["llama-architecture", "gpt-architecture"], "scenarios": ["RAG应用", "企业AI"]},
+  "related_terms": ["rag", "gpt-architecture"],
+  "tags": ["architecture", "cohere", "rag"],
+  "source": "Cohere 2024"
+}

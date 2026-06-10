@@ -1,0 +1,19 @@
+{
+  "id": "typescript_type_narrowing_adv",
+  "term": "Type Narrowing (Advanced)",
+  "translation": "类型收窄（进阶）",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "TypeScript 类型收窄的高级用法，包括控制流分析、自定义类型守卫、断言函数、可辨识联合的深层收窄。",
+  "actual_meaning": "进阶类型收窄包括：1) 控制流分析在复杂分支中的行为；2) 用户定义类型守卫（is 关键字）精确收窄；3) 断言函数（asserts 关键字）收窄后续代码；4) 可辨识联合的嵌套收窄；5) 类型谓词组合。TypeScript 4.4+ 支持控制流分析中的类型谓词。",
+  "when_used": "1. 复杂条件分支的类型收窄\n2. 自定义类型守卫封装收窄逻辑\n3. 断言函数提前终止流程\n4. 深层嵌套类型的精确收窄",
+  "example": "```typescript\n// 自定义类型守卫\nfunction isString(value: unknown): value is string {\n  return typeof value === 'string';\n}\n\nfunction process(value: string | number) {\n  if (isString(value)) {\n    console.log(value.toUpperCase()); // string\n  } else {\n    console.log(value.toFixed(2)); // number\n  }\n}\n\n// 断言函数\nfunction assertDefined<T>(value: T | null | undefined, name: string): asserts value is T {\n  if (value == null) throw new Error(`${name} is undefined`);\n}\n\nconst el = document.getElementById('root');\nassertDefined(el, 'root');\nel.innerHTML = 'Hello'; // HTMLElement（非 null）\n\n// 可辨识联合深层收窄\ntype Shape =\n  | { kind: 'circle'; radius: number }\n  | { kind: 'rectangle'; width: number; height: number }\n  | { kind: 'triangle'; base: number; height: number };\n\nfunction area(shape: Shape): number {\n  switch (shape.kind) {\n    case 'circle': return Math.PI * shape.radius ** 2;\n    case 'rectangle': return shape.width * shape.height;\n    case 'triangle': return 0.5 * shape.base * shape.height;\n  }\n}\n\n// never 在穷尽检查中的使用\nfunction assertNever(value: never): never {\n  throw new Error(`Unexpected value: ${value}`);\n}\n```",
+  "best_practices": ["使用类型守卫封装可复用的收窄逻辑", "断言函数用于提前终止不可能的状态", "使用 never 实现穷尽性检查", "可辨识联合优先使用 switch/case 收窄"],
+  "common_mistakes": ["自定义类型守卫返回值不准确导致运行时错误", "断言函数的 asserts is 类型写错", "收窄在回调函数中丢失", "未考虑 null 和 undefined 的收窄"],
+  "error_cases": [{"error": "Type is not narrowed after custom guard", "solution": "检查类型守卫的返回类型是否正确使用了 'value is T' 语法"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["type-narrowing", "type-predicate", "assertion-functions"], "next_skills": ["control-flow-analysis"], "related_skills": ["discriminated-union", "never"], "scenarios": ["类型安全", "条件分支", "错误处理"]},
+  "related_terms": ["type-narrowing", "type-predicate", "assertion-functions"],
+  "tags": ["typescript", "类型系统", "收窄", "守卫"],
+  "source": "开发者知识图谱"
+}

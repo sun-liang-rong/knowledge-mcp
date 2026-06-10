@@ -1,0 +1,19 @@
+{
+  "id": "typescript_overload-signatures",
+  "term": "Overload Signatures",
+  "translation": "函数重载签名",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "为同一个函数声明多个类型签名，根据不同的参数类型和数量返回不同的类型。",
+  "actual_meaning": "TypeScript 不支持真正的运行时重载，重载签名只在编译时用于类型检查和推导，最终只有一个实现函数。",
+  "when_used": "当函数根据参数类型返回不同类型时；模拟 API 的多种调用方式时。",
+  "example": "function createElement(tag: 'a'): HTMLAnchorElement;\nfunction createElement(tag: 'div'): HTMLDivElement;\nfunction createElement(tag: string): HTMLElement;\nfunction createElement(tag: string): HTMLElement {\n  return document.createElement(tag);\n}\n\nconst a = createElement('a'); // HTMLAnchorElement\nconst div = createElement('div'); // HTMLDivElement",
+  "best_practices": ["重载签名从最具体到最宽泛排列", "实现签名应兼容所有重载签名", "考虑用联合类型或泛型替代简单的重载"],
+  "common_mistakes": ["实现签名对外可见（应放在重载之后）", "重载签名顺序不当导致宽泛签名先匹配", "在不需要重载时过度使用（联合类型更简洁）"],
+  "error_cases": [{"error": "TS2394: Overload signature is not compatible with function implementation", "solution": "确保实现签名的参数类型兼容所有重载签名"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["generics", "union-types"], "next_skills": ["conditional-types", "assertion-functions"], "related_skills": ["generics", "conditional-types", "type-predicate"], "scenarios": ["DOM API 类型", "事件处理函数", "多态工厂函数"]},
+  "related_terms": ["function-overloading", "generics", "conditional-types", "signature"],
+  "tags": ["type-system", "function", "overloading"],
+  "source": "TypeScript Handbook"
+}

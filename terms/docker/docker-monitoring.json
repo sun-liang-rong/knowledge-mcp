@@ -1,0 +1,32 @@
+{
+  "id": "docker_docker_monitoring",
+  "term": "Docker Monitoring",
+  "translation": "容器监控",
+  "layer": "框架层",
+  "category": "docker",
+  "sub_category": "容器化",
+  "difficulty": "intermediate",
+  "definition": "Docker Monitoring是对容器运行状态、资源使用和性能指标进行实时采集、展示和告警的技术方案。",
+  "actual_meaning": "容器监控与传统监控的核心区别在于容器的动态性——容器随时可能被创建和销毁。常用方案是cAdvisor采集容器指标，Prometheus存储和查询，Grafana展示。需要关注的核心指标包括：CPU/内存使用率、网络IO、磁盘IO、容器重启次数等。Docker自带docker stats命令可查看实时资源使用，但生产环境需要完整的监控栈。",
+  "when_used": "1. 搭建容器化应用的监控告警系统\n2. 分析容器资源使用情况以优化资源配置\n3. 排查容器性能瓶颈和资源泄漏\n4. 设置自动扩缩容策略时提供数据支撑",
+  "example": "```yaml\n# docker-compose.yml - Prometheus + Grafana监控栈\nversion: '3.8'\nservices:\n  cadvisor:\n    image: gcr.io/cadvisor/cadvisor:v0.47.0\n    volumes:\n      - /:/rootfs:ro\n      - /var/run:/var/run:ro\n      - /sys:/sys:ro\n      - /var/lib/docker/:/var/lib/docker:ro\n    ports:\n      - \"8080:8080\"\n\n  prometheus:\n    image: prom/prometheus:v2.45.0\n    volumes:\n      - ./prometheus.yml:/etc/prometheus/prometheus.yml\n    ports:\n      - \"9090:9090\"\n\n  grafana:\n    image: grafana/grafana:10.0.0\n    ports:\n      - \"3000:3000\"\n    environment:\n      GF_SECURITY_ADMIN_PASSWORD: admin123\n```\n\n```bash\n# 实时查看容器资源使用\ndocker stats\ndocker stats --no-stream\n\n# 查看容器详细信息\ndocker inspect <container_id>\n\n# 查看容器内进程\ndocker top <container_id>\n```",
+  "common_misunderstanding": "1. 只监控主机指标而忽略容器级别指标，无法定位容器级别的问题\n2. 监控数据不设置保留策略，长期存储占用大量磁盘\n3. 告警阈值设置不合理，频繁误报或漏报",
+  "error_cases": [
+    {
+      "error": "cAdvisor无法采集指标",
+      "description": "cAdvisor容器挂载路径不正确导致无法读取容器信息",
+      "solution": "确保正确挂载/var/run、/sys、/var/lib/docker等宿主机目录"
+    },
+    {
+      "error": "Prometheus targets显示DOWN",
+      "description": "Prometheus无法连接到被监控的Exporter",
+      "solution": "检查网络连通性，确认Exporter端口正确暴露，验证prometheus.yml配置"
+    }
+  ],
+  "related_terms": ["docker_docker_logging", "kubernetes_hpa"],
+  "tags": ["docker", "监控", "运维", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

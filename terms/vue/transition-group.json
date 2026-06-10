@@ -1,0 +1,19 @@
+{
+  "id": "vue_transition-group",
+  "term": "TransitionGroup",
+  "translation": "过渡组",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "Vue内置组件，用于对列表中的多个元素或组件应用进入/离开过渡动画。",
+  "actual_meaning": "在实际开发中用于列表项的添加、删除、排序时实现平滑动画效果，支持FLIP动画技术实现位置变化动画。",
+  "when_used": "需要对v-for列表的增删改进行动画过渡，或实现排序动画时使用。",
+  "example": "<TransitionGroup name=\"list\" tag=\"ul\">\n  <li v-for=\"item in items\" :key=\"item.id\">{{ item.text }}</li>\n</TransitionGroup>",
+  "best_practices": ["为每个列表项提供唯一的key", "使用tag属性指定渲染的容器元素", "配合CSS类或JS钩子函数定义过渡效果"],
+  "common_mistakes": ["忘记给列表项设置key导致动画异常", "使用index作为key导致动画错乱", "未定义过渡CSS类名导致无动画效果"],
+  "error_cases": [{"error": "列表项动画闪烁或重叠", "solution": "确保key唯一且稳定，避免使用index作为key"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_transition", "vue_v-for"], "next_skills": ["vue_animation-library", "vue_motion"], "related_skills": ["vue_transition", "vue_animation"], "scenarios": ["列表动画", "排序动画", "拖拽动画"]},
+  "related_terms": ["transition", "v-for", "key", "FLIP"],
+  "tags": ["动画", "过渡", "列表", "内置组件"],
+  "source": "Vue.js官方文档"
+}

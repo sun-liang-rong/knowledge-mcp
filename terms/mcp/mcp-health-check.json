@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-health-check",
+  "term": "MCP Health Check",
+  "translation": "MCP健康检查",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP服务器提供健康状态检查端点的机制，用于监控服务可用性、负载均衡和故障检测。",
+  "actual_meaning": "MCP Health Check在实际开发中是服务可观测性的基础，支持负载均衡器、注册中心和监控系统判断服务状态。",
+  "when_used": "当需要监控MCP服务器状态、实现负载均衡或故障自动检测时使用健康检查。",
+  "example": "// MCP健康检查实现\nconst server = new McpServer({ name: 'my-server', version: '1.0.0' });\n\n// 健康检查端点\napp.get('/health', async (req, res) => {\n  const health = {\n    status: 'healthy',\n    timestamp: new Date().toISOString(),\n    version: '1.0.0',\n    checks: {\n      database: await checkDatabase(),\n      memory: checkMemory(),\n      disk: checkDisk()\n    }\n  };\n  \n  const isHealthy = Object.values(health.checks)\n    .every(check => check.status === 'ok');\n  \n  res.status(isHealthy ? 200 : 503).json(health);\n});\n\n// 就绪检查\napp.get('/ready', async (req, res) => {\n  const isReady = server.isReady() && await checkDependencies();\n  res.status(isReady ? 200 : 503).json({ ready: isReady });\n});\n\n// Kubernetes配置\n// livenessProbe:\n//   httpGet:\n//     path: /health\n//     port: 3000\n// readinessProbe:\n//   httpGet:\n//     path: /ready\n//     port: 3000",
+  "best_practices": ["区分liveness和readiness检查", "检查关键依赖的健康状态", "返回详细的检查结果", "设置合理的超时"],
+  "common_mistakes": ["健康检查过于简单", "不检查依赖服务", "健康检查本身消耗过多资源"],
+  "error_cases": [{"error": "健康检查误报", "solution": "增加检查项的多样性和准确性"}, {"error": "健康检查影响性能", "solution": "轻量化检查逻辑，缓存结果"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-server"], "next_skills": ["mcp_mcp-metrics"], "related_skills": ["mcp_mcp-registry"], "scenarios": ["服务监控", "负载均衡", "Kubernetes部署"]},
+  "related_terms": ["mcp-server", "mcp-metrics", "mcp-registry"],
+  "tags": ["health", "monitoring", "kubernetes"],
+  "source": "MCP健康检查最佳实践"
+}

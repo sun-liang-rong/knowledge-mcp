@@ -1,0 +1,32 @@
+{
+  "id": "certificate",
+  "term": "Certificate",
+  "translation": "数字证书",
+  "layer": "概念层",
+  "category": "security",
+  "sub_category": "安全",
+  "difficulty": "intermediate",
+  "definition": "数字证书是由受信任的证书颁发机构（CA）签发的电子文档，用于验证网站身份并建立加密连接，是HTTPS/TLS通信的基础。",
+  "actual_meaning": "在实际开发中，数字证书用于证明服务器的身份并启用HTTPS加密通信。证书包含公钥、域名、颁发机构信息和有效期。开发者需要向CA申请证书（如Let's Encrypt免费证书），配置到Web服务器上。浏览器通过验证证书链来确认网站的真实性，证书过期或不匹配会导致浏览器安全警告。",
+  "when_used": "1. 网站启用HTTPS加密通信时\n2. API服务需要mTLS双向认证时\n3. 代码签名保证软件来源可信时\n4. 企业内网服务需要自签名证书时",
+  "example": "```javascript\n// Node.js 创建 HTTPS 服务器\nconst https = require('https');\nconst fs = require('fs');\n\nconst options = {\n  key: fs.readFileSync('private-key.pem'),\n  cert: fs.readFileSync('certificate.pem'),\n  ca: fs.readFileSync('ca-chain.pem')  // 证书链\n};\n\nhttps.createServer(options, (req, res) => {\n  res.writeHead(200);\n  res.end('安全连接已建立');\n}).listen(443);\n```\n```bash\n# 使用 Let's Encrypt 免费申请证书\ncertbot certonly --webroot -w /var/www/html -d example.com\n```",
+  "common_misunderstanding": "1. 认为证书就是加密本身 — 证书只是身份验证的载体，实际加密由TLS协议的密钥协商完成\n2. 认为自签名证书不安全 — 自签名证书本身是安全的，只是缺少第三方CA的信任背书，适合内部使用",
+  "error_cases": [
+    {
+      "error": "NET::ERR_CERT_DATE_INVALID",
+      "description": "证书过期或系统时间不正确导致浏览器拒绝连接",
+      "solution": "续期证书（Let's Encrypt支持自动续期）；检查服务器系统时间是否准确"
+    },
+    {
+      "error": "NET::ERR_CERT_COMMON_NAME_INVALID",
+      "description": "证书的域名与实际访问的域名不匹配",
+      "solution": "重新申请包含正确域名的证书；使用SAN（Subject Alternative Name）支持多域名"
+    }
+  ],
+  "related_terms": ["tls", "hsts", "ca", "pki"],
+  "tags": ["security", "安全", "intermediate", "https", "加密"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

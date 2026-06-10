@@ -1,0 +1,19 @@
+{
+  "id": "ai_whisper",
+  "term": "Whisper",
+  "translation": "Whisper语音模型",
+  "layer": "框架层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "OpenAI开源的通用语音识别模型，支持多语言语音识别、翻译和语言检测。",
+  "actual_meaning": "Whisper使用编码器-解码器Transformer架构，在68万小时的弱监督数据上训练。它不仅能进行语音识别，还支持语音翻译（如中文语音直接翻译为英文文本）和语言检测。Whisper v3在多语言识别上达到了接近人类的水平，且对噪声环境有很好的鲁棒性。",
+  "when_used": "1. 多语言语音转文字\n2. 语音翻译\n3. 视频字幕生成\n4. 会议记录\n5. 语音内容分析",
+  "example": "```python\nimport whisper\nimport torch\n\n# 加载模型\n# tiny: 39M, base: 74M, small: 244M, medium: 769M, large: 1550M\nmodel = whisper.load_model(\"medium\")\n\n# 基础语音识别\nresult = model.transcribe(\"audio.mp3\")\nprint(f\"语言: {result['language']}\")\nprint(f\"文本: {result['text']}\")\n\n# 带时间戳的识别\nfor segment in result[\"segments\"]:\n    start = segment[\"start\"]\n    end = segment[\"end\"]\n    text = segment[\"text\"]\n    print(f\"[{start:.2f}s -> {end:.2f}s] {text}\")\n\n# 指定语言识别\nresult = model.transcribe(\"audio.mp3\", language=\"zh\")\n\n# 语音翻译（非英语->英语）\nresult = model.transcribe(\"chinese_audio.mp3\", task=\"translate\")\nprint(f\"英文翻译: {result['text']}\")\n\n# 检测语言\naudio = whisper.load_audio(\"audio.mp3\")\naudio = whisper.pad_or_trim(audio)\n\nmel = whisper.log_mel_spectrogram(audio).to(model.device)\n_, probs = model.detect_language(mel)\ndetected_lang = max(probs, key=probs.get)\nprint(f\"检测到的语言: {detected_lang} ({probs[detected_lang]:.2%})\")\n\n# 使用Transformers版本\nfrom transformers import pipeline\n\npipe = pipeline(\n    \"automatic-speech-recognition\",\n    model=\"openai/whisper-large-v3\",\n    chunk_length_s=30,\n    return_timestamps=True\n)\n\nresult = pipe(\"audio.mp3\")\nprint(result[\"text\"])\n```",
+  "best_practices": ["根据精度和速度需求选择合适的模型大小", "使用chunk_length_s处理长音频", "指定language参数避免语言检测开销", "使用v3版本获得最佳多语言效果"],
+  "common_mistakes": ["使用过小模型导致识别率不足", "不指定语言导致检测延迟", "长音频不分段导致内存溢出", "忽略Whisper的幻觉问题（重复或虚构内容）"],
+  "error_cases": [{"error": "幻觉问题", "solution": "使用temperature fallback，检查输入音频质量"}, {"error": "长音频截断", "solution": "使用chunk_length_s分段处理"}, {"error": "背景噪声影响", "solution": "进行音频预处理降噪，或使用更大的模型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["speech-recognition", "transformer"], "next_skills": ["speaker-diarization", "voice-cloning"], "related_skills": ["speech-recognition", "text-to-speech", "audio-processing"], "scenarios": ["语音转文字", "字幕生成", "会议记录"]},
+  "related_terms": ["speech-recognition", "text-to-speech", "transformer", "asr"],
+  "tags": ["AI", "语音识别", "Whisper", "多语言"],
+  "source": "Whisper(Radford et al. 2022), OpenAI"
+}

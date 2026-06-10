@@ -1,0 +1,19 @@
+{
+  "id": "system-design_sstable",
+  "term": "SSTable (Sorted String Table)",
+  "translation": "有序字符串表",
+  "layer": "术语层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "LSM-Tree中存储在磁盘上的有序不可变数据文件，键值对按键排序存储，支持高效的范围扫描和二分查找。",
+  "actual_meaning": "SSTable是LSM-Tree持久化存储的基本单位，每个SSTable文件包含数据块、索引块和过滤器块，是RocksDB等存储引擎的核心概念。",
+  "when_used": "当理解LSM-Tree存储引擎的内部结构或优化读写性能时需要了解SSTable。",
+  "example": "// SSTable文件结构\n// ┌─────────────┐\n// │  Data Block  │  // 排序的键值对\n// ├─────────────┤\n// │  Index Block │  // 数据块索引\n// ├─────────────┤\n// │  Filter Block│  // Bloom Filter\n// ├─────────────┤\n// │  Footer      │  // 元数据指针\n// └─────────────┘\n\n// SSTable查找流程\n// 1. 加载Bloom Filter检查key是否存在\n// 2. 二分查找Index Block定位数据块\n// 3. 在数据块内二分查找key\n// 4. 返回value\n\n// RocksDB SSTable配置\nBlockBasedTableOptions table_options;\ntable_options.filter_policy.reset(\n  NewBloomFilterPolicy(10, false));\ntable_options.block_size = 4096;\ntable_options.cache_index_and_filter_blocks = true;",
+  "best_practices": ["配置合适的Block大小(通常4KB-16KB)", "启用Bloom Filter减少无效IO", "缓存索引和过滤器块", "使用压缩减少磁盘占用"],
+  "common_mistakes": ["Block过大导致点查询浪费IO", "不启用Bloom Filter导致读放大", "忽略压缩策略的选择"],
+  "error_cases": [{"error": "SSTable文件过多导致打开文件数超限", "solution": "调整Compaction策略减少文件数，增加文件描述符限制"}, {"error": "SSTable读取慢", "solution": "启用Block缓存，优化Bloom Filter参数"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_lsm-tree"], "next_skills": ["system-design_compaction-strategy"], "related_skills": ["system-design_memtable"], "scenarios": ["存储引擎优化", "读写性能调优", "存储格式设计"]},
+  "related_terms": ["lsm-tree", "memtable", "compaction-strategy"],
+  "tags": ["storage", "sstable", "lsm-tree"],
+  "source": "LevelDB/RocksDB文档"
+}

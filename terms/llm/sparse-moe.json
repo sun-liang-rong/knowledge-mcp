@@ -1,0 +1,19 @@
+{
+  "id": "llm_sparse_moe",
+  "term": "Sparse Mixture of Experts",
+  "translation": "稀疏混合专家",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "expert",
+  "definition": "通过门控网络选择少量专家子网络处理每个token的架构，在增加模型参数的同时保持计算量基本不变。",
+  "actual_meaning": "在实际开发中，Sparse MoE通过Top-K门控为每个token选择2-4个专家，只有被选中的专家参与计算。模型总参数量大但每个token的计算量小。需要负载均衡损失防止专家坍塌。",
+  "when_used": "构建大参数量但高效推理的模型、混合不同能力的专家、扩展模型容量时使用。",
+  "example": "class MoELayer(nn.Module):\n    def __init__(self, d_model, num_experts, top_k=2):\n        super().__init__()\n        self.experts = nn.ModuleList([Expert(d_model) for _ in range(num_experts)])\n        self.gate = nn.Linear(d_model, num_experts)\n        self.top_k = top_k\n    def forward(self, x):\n        gates = torch.softmax(self.gate(x), dim=-1)\n        top_k_gates, top_k_indices = torch.topk(gates, self.top_k, dim=-1)\n        # 只计算被选中的专家\n        output = torch.zeros_like(x)\n        for i, expert in enumerate(self.experts):\n            mask = (top_k_indices == i).any(dim=-1)\n            if mask.any():\n                output[mask] += top_k_gates[mask, (top_k_indices[mask] == i).float().argmax(dim=-1)].unsqueeze(-1) * expert(x[mask])\n        return output",
+  "best_practices": ["使用负载均衡损失防止专家坍塌", "Top-K通常选2-4", "使用容量因子控制专家负载"],
+  "common_mistakes": ["专家坍塌导致大部分token路由到少数专家", "负载不均衡影响训练稳定性", "路由策略不当导致通信开销大"],
+  "error_cases": [{"error": "专家坍塌，大多数专家未被使用", "solution": "添加辅助负载均衡损失，调整容量因子"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["transformer", "attention"], "next_skills": ["switch-transformer", "mixtral-architecture"], "related_skills": ["switch-transformer", "mixtral-architecture"], "scenarios": ["模型扩展", "高效推理"]},
+  "related_terms": ["switch-transformer", "mixtral-architecture", "mixture-of-experts"],
+  "tags": ["moe", "architecture", "scaling"],
+  "source": "Shazeer et al. 2017"
+}

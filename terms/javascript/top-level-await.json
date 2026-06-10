@@ -1,0 +1,19 @@
+{
+  "id": "javascript_top_level_await",
+  "term": "Top-Level Await",
+  "translation": "顶层 await",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "顶层 await 允许在 ES Module 的顶层（不在 async 函数内）使用 await 表达式。模块会等到 await 完成后才执行依赖它的模块。",
+  "actual_meaning": "简化了模块初始化时的异步操作，不再需要包装在 async IIFE 中。常见于动态导入、资源加载、配置初始化等场景。",
+  "when_used": "模块初始化需要异步操作、动态导入模块、加载配置文件、初始化数据库连接等场景。",
+  "example": "// 模块顶层使用 await\nconst response = await fetch('/api/config');\nconst config = await response.json();\nexport { config };\n\n// 动态导入\nconst module = await import('./heavy-module.js');\nexport const heavyFunction = module.default;\n\n// 条件导入\nlet polyfill;\nif (typeof globalThis.queueMicrotask !== 'function') {\n  polyfill = await import('./microtask-polyfill.js');\n}\n\n// 资源初始化\nconst db = await initializeDatabase();\nexport default db;\n\n// 替代方案（ES2020 之前）\n// const config = await (async () => {\n//   const res = await fetch('/api/config');\n//   return res.json();\n// })();",
+  "best_practices": ["在 ES Module 中使用顶层 await 替代 async IIFE", "注意顶层 await 会阻塞依赖模块的执行", "错误处理使用 try-catch", "避免在循环中使用顶层 await（串行执行）"],
+  "common_mistakes": ["在 CommonJS 模块中使用顶层 await", "忘记顶层 await 会阻塞后续模块", "在循环中使用顶层 await 导致串行而非并行"],
+  "error_cases": [{"error": "await is only valid in async functions and the top level bodies of modules", "solution": "确保文件是 ES Module 且环境支持顶层 await"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_es_modules", "javascript_async_await"], "next_skills": ["javascript_import_meta"], "related_skills": ["javascript_promise", "javascript_es_modules"], "scenarios": ["模块初始化", "动态导入", "配置加载"]},
+  "related_terms": ["async-await", "es-modules", "import", "dynamic-import"],
+  "tags": ["await", "top-level", "es2022", "module"],
+  "source": "ECMAScript 2022"
+}

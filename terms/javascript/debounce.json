@@ -1,0 +1,19 @@
+{
+  "id": "javascript_debounce",
+  "term": "Debounce",
+  "translation": "防抖",
+  "layer": "最佳实践层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "防抖是一种优化技术，确保函数在指定延迟时间内只执行最后一次调用。在连续触发的事件（如输入、滚动、resize）中减少函数执行次数。",
+  "actual_meaning": "防抖在用户停止操作一段时间后才执行，适合搜索输入、窗口调整、按钮防重复点击等场景。Lodash 的 debounce 是最常用的实现。",
+  "when_used": "搜索输入框、窗口 resize、滚动事件、按钮防重复点击、表单自动保存等场景。",
+  "example": "function debounce(fn, delay = 300) {\n  let timer = null;\n  return function(...args) {\n    clearTimeout(timer);\n    timer = setTimeout(() => {\n      fn.apply(this, args);\n    }, delay);\n  };\n}\n\n// 搜索输入\nconst searchInput = debounce((query) => {\n  fetch(`/api/search?q=${query}`);\n}, 500);\n\ninput.addEventListener('input', (e) => {\n  searchInput(e.target.value);\n});\n\n// 带取消的防抖\nfunction debounce(fn, delay) {\n  let timer;\n  const debounced = function(...args) {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn.apply(this, args), delay);\n  };\n  debounced.cancel = () => clearTimeout(timer);\n  debounced.flush = () => {\n    clearTimeout(timer);\n    fn.apply(this, args);\n  };\n  return debounced;\n}",
+  "best_practices": ["搜索输入防抖 300-500ms", "提供 cancel 和 flush 方法", "在组件卸载时取消防抖", "使用 leading/trailing 选项控制执行时机"],
+  "common_mistakes": ["忘记清理防抖定时器导致内存泄漏", "防抖延迟太长影响用户体验", "在 React 中每次渲染创建新的防抖函数"],
+  "error_cases": [{"error": "组件卸载后防抖回调仍执行", "solution": "在 useEffect cleanup 中调用 debounced.cancel()"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_closure", "javascript_settimeout"], "next_skills": ["javascript_throttle"], "related_skills": ["javascript_memoize", "javascript_performance"], "scenarios": ["搜索输入", "窗口调整", "按钮防重", "自动保存"]},
+  "related_terms": ["throttle", "setTimeout", "performance"],
+  "tags": ["optimization", "debounce", "performance", "event"],
+  "source": "Performance Optimization"
+}

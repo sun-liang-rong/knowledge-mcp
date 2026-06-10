@@ -1,0 +1,19 @@
+{
+  "id": "typescript_barrel_files",
+  "term": "Barrel Files",
+  "translation": "桶文件",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "Barrel Files（桶文件）是通过 index.ts 文件重新导出模块内所有公共 API，简化导入路径的模式。",
+  "实际含义": "在目录中创建 index.ts，使用 export * from './module' 重新导出，使用者可以通过目录路径导入。可能影响 tree-shaking 和编译性能。",
+  "when_used": "组织模块公共 API、简化导入路径、构建库的入口文件时。",
+  "example": "// src/utils/index.ts (桶文件)\nexport * from './format';\nexport * from './validate';\nexport * from './constants';\nexport { default as Logger } from './logger';\n\n// 使用者导入\nimport { formatDate, validateEmail, Logger } from '@/utils';",
+  "best_practices": ["控制桶文件的导出范围", "使用命名导出而非全部导出", "考虑对 tree-shaking 的影响"],
+  "common_mistakes": ["过度使用桶文件影响 tree-shaking", "桶文件导致循环依赖", "大型桶文件影响编译性能"],
+  "error_cases": [{"error": "打包体积意外增大", "solution": "检查桶文件是否导致了不必要的代码被引入，考虑直接导入具体模块"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["module"], "next_skills": ["circular-imports"], "related_skills": ["path-mapping"], "scenarios": ["模块组织", "库 API 设计", "导入简化"]},
+  "related_terms": ["circular-imports", "module", "path-mapping"],
+  "tags": ["module", "pattern", "organization"],
+  "source": "https://basarat.gitbook.io/typescript/main-1/barrel"
+}

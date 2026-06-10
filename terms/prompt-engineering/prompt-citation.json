@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-citation",
+  "term": "Prompt Citation",
+  "translation": "提示引用",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "要求模型在输出中标注信息来源的提示技术，使输出可追溯、可验证，是提高可信度的关键手段。",
+  "actual_meaning": "Prompt Citation在实际开发中用于RAG系统和知识密集型任务，通过要求模型引用具体来源来验证信息的准确性。",
+  "when_used": "当需要输出可追溯、需要验证信息来源或构建可信AI系统时使用提示引用。",
+  "example": "// Prompt Citation实现\nconst citationPrompt = `基于以下文档回答问题，每条信息必须注明来源。\n\n文档:\n[1] ${doc1}\n[2] ${doc2}\n[3] ${doc3}\n\n问题: ${question}\n\n输出格式:\n{\n  \"answer\": \"回答内容\",\n  \"citations\": [\n    {\"claim\": \"具体声明\", \"source\": \"[1]\", \"quote\": \"原文引用\"},\n    {\"claim\": \"具体声明\", \"source\": \"[2]\", \"quote\": \"原文引用\"}\n  ],\n  \"unsupported\": [\"无法从文档中验证的信息\"]\n}`;\n\n// 后处理验证引用\nfunction verifyCitations(answer, sourceDocs) {\n  return answer.citations.map(citation => {\n    const doc = sourceDocs.find(d => d.id === citation.source);\n    const isValid = doc && doc.content.includes(citation.quote);\n    return { ...citation, verified: isValid };\n  });\n}",
+  "best_practices": ["为文档编号便于引用", "要求引用原文而非概括", "后处理验证引用准确性", "标注无法验证的信息"],
+  "common_mistakes": ["不要求引用导致输出不可追溯", "引用格式不规范难以解析", "不验证引用准确性"],
+  "error_cases": [{"error": "模型引用不存在的来源", "solution": "后处理验证引用是否在源文档中存在"}, {"error": "引用过于模糊无法定位", "solution": "要求引用具体的原文片段"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-engineering_prompt-grounding"], "next_skills": ["prompt-engineering_prompt-attribution"], "related_skills": ["prompt-engineering_prompt-verifiability"], "scenarios": ["RAG系统", "学术写作", "法律文档"]},
+  "related_terms": ["prompt-grounding", "citation-generation", "rag"],
+  "tags": ["citation", "attribution", "trust"],
+  "source": "Attribution in RAG系统"
+}

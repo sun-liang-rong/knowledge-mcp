@@ -1,0 +1,19 @@
+{
+  "id": "ai_dall-e",
+  "term": "DALL-E",
+  "translation": "DALL-E",
+  "layer": "框架层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "OpenAI开发的文本到图像生成模型系列，能根据自然语言描述生成高质量图像。",
+  "actual_meaning": "DALL-E 1使用dVAE+Transformer自回归生成，DALL-E 2引入CLIP引导的扩散模型，DALL-E 3则通过改进的文本理解和与ChatGPT集成大幅提升指令跟随能力。DALL-E系列推动了AI图像生成的商业化应用，被集成到ChatGPT和OpenAI API中。",
+  "when_used": "1. 根据文字描述生成创意图像\n2. 广告和营销素材制作\n3. 概念设计和原型制作\n4. 教育和科普插图\n5. 产品视觉化",
+  "example": "```python\nfrom openai import OpenAI\nfrom PIL import Image\nimport requests\nfrom io import BytesIO\n\nclient = OpenAI()\n\n# DALL-E 3 图像生成\nresponse = client.images.generate(\n    model=\"dall-e-3\",\n    prompt=\"A serene Japanese garden with cherry blossoms, koi pond, and a small wooden bridge, watercolor style\",\n    size=\"1024x1024\",\n    quality=\"hd\",\n    n=1\n)\n\nimage_url = response.data[0].url\nrevised_prompt = response.data[0].revised_prompt  # DALL-E 3会优化提示词\n\n# 下载并保存图像\nimage = Image.open(BytesIO(requests.get(image_url).content))\nimage.save(\"japanese_garden.png\")\n\n# DALL-E 2 图像编辑（Inpainting）\nresponse = client.images.edit(\n    model=\"dall-e-2\",\n    image=open(\"original.png\", \"rb\"),\n    mask=open(\"mask.png\", \"rb\"),  # 白色区域为需要编辑的区域\n    prompt=\"a cute cat sitting on the grass\",\n    n=1\n)\n\n# DALL-E 2 图像变体\nresponse = client.images.create_variation(\n    model=\"dall-e-2\",\n    image=open(\"original.png\", \"rb\"),\n    n=3\n)\n```",
+  "best_practices": ["编写详细具体的提示词描述", "指定风格、光照、构图等细节", "利用DALL-E 3的自动提示优化功能", "结合ChatGPT进行迭代式图像生成"],
+  "common_mistakes": ["提示词过于简短导致生成结果随机", "不理解API限制（如尺寸选项）", "忽略版权和使用条款", "期望像素级精确控制（应使用ControlNet等工具）"],
+  "error_cases": [{"error": "生成内容被拒绝", "solution": "检查内容政策，避免敏感内容描述"}, {"error": "图像质量不佳", "solution": "使用hd质量参数，优化提示词详细程度"}, {"error": "文本渲染错误", "solution": "DALL-E 3对文本渲染有改进但仍需验证"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["diffusion-model", "prompt-engineering"], "next_skills": ["midjourney", "stable-diffusion", "controlnet"], "related_skills": ["prompt-engineering", "image-generation", "creative-ai"], "scenarios": ["AI绘画", "内容创作", "设计辅助"]},
+  "related_terms": ["stable-diffusion", "midjourney", "clip", "diffusion-model", "openai-api"],
+  "tags": ["AI", "图像生成", "DALL-E", "OpenAI"],
+  "source": "OpenAI DALL-E文档, DALL-E 3论文"
+}

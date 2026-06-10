@@ -1,0 +1,19 @@
+{
+  "id": "git_git-request-pull",
+  "term": "git request-pull",
+  "translation": "Git拉取请求生成",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "生成一封包含变更摘要的拉取请求邮件文本，描述从指定基点到目标分支的变更，供发送给维护者。",
+  "actual_meaning": "request-pull生成人类可读的拉取请求描述，包含变更列表和统计信息。它是邮件工作流中替代GitHub Pull Request的命令行方案，常配合send-email使用。",
+  "when_used": "1. 向维护者发送正式的拉取请求\n2. 邮件工作流中汇总变更\n3. 替代GitHub PR的命令行方式\n4. 生成变更日志供审查\n5. 非GitHub平台的代码协作",
+  "example": "```bash\n# 生成拉取请求描述\ngit request-pull main https://github.com/user/repo feature\n\n# 指定基点标签\ngit request-pull v1.0 https://github.com/user/repo feature\n\n# 输出到文件\ngit request-pull main origin feature > pull-request.txt\n\n# 包含GPG签名\ngit request-pull -p main origin feature\n\n# 典型使用流程\ngit push origin feature\n# 生成请求\ngit request-pull v1.0 origin feature > request.txt\n# 发送邮件\ngit send-email --to maintainer@example.com request.txt\n```",
+  "best_practices": ["推送分支后再生成请求", "使用标签作为基点更清晰", "结合send-email发送完整工作流"],
+  "common_mistakes": ["本地分支未推送导致链接无效", "基点选择错误导致变更列表不准确", "不包含完整URL导致维护者无法拉取"],
+  "error_cases": [{"error": "no such branch", "solution": "确认分支已推送到指定远程仓库"}, {"error": "输出内容不完整", "solution": "确认基点和分支范围正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["git-send-email", "git-format-patch"], "next_skills": [], "related_skills": ["git-remote", "git-push"], "scenarios": ["开源贡献", "邮件协作"]},
+  "related_terms": ["git-send-email", "git-format-patch", "git-remote"],
+  "tags": ["git", "pull-request", "email", "collaboration"],
+  "source": "Git官方文档 git-request-pull(1)"
+}

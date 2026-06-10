@@ -1,0 +1,19 @@
+{
+  "id": "rag_query_rewriting",
+  "term": "Query Rewriting",
+  "translation": "查询改写",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "在RAG检索前，利用LLM或规则引擎对用户原始查询进行改写优化，使其更适合向量检索或关键词匹配的技术。",
+  "actual_meaning": "将用户口语化、模糊或复杂的查询改写为更精确的检索查询。例如将\"那个东西怎么用\"改写为具体的产品功能查询，或拆解复合问题为多个子查询。",
+  "when_used": "用户查询质量不稳定、口语化表达多、复合问题需要拆解、跨语言检索场景。",
+  "example": "from langchain.prompts import ChatPromptTemplate\n\nrewrite_prompt = ChatPromptTemplate.from_template(\n    '将以下用户问题改写为更适合搜索的形式，保留核心语义：\\\n原始问题：{question}\\\n改写后：'\n)\nrewritten = llm.invoke(rewrite_prompt.format(question=user_query))",
+  "best_practices": ["结合Few-shot示例提高改写质量", "保留原始查询用于最终回答生成", "监控改写前后的检索效果差异"],
+  "common_mistakes": ["改写过度偏离原始意图", "对所有查询盲目改写增加延迟", "不保留原始查询导致上下文丢失"],
+  "error_cases": [{"error": "改写后的查询与用户意图不一致", "solution": "使用LLM同时生成多个改写版本，通过检索结果一致性验证选择最佳版本"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["naive-rag", "embedding"], "next_skills": ["query-expansion", "hypothetical-document-embedding"], "related_skills": ["multi-query", "retrieval-quality"], "scenarios": ["智能客服查询优化", "跨语言知识检索", "复杂问题拆解"]},
+  "related_terms": ["query-expansion", "multi-query", "hypothetical-document-embedding"],
+  "tags": ["rag", "retrieval", "query-optimization"],
+  "source": "Ma et al., 2023 - Query Rewriting for Retrieval-Augmented Large Language Models"
+}

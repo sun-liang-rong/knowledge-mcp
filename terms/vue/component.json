@@ -1,0 +1,38 @@
+{
+  "id": "vue_component",
+  "term": "Component",
+  "translation": "组件",
+  "category": "vue",
+  "sub_category": "核心概念",
+  "difficulty": "beginner",
+  "definition": "Vue应用的基本构建块，封装了模板、逻辑和样式的可复用单元。",
+  "实际含义": "组件是Vue应用的核心。每个组件包含模板（HTML）、逻辑（JavaScript）和样式（CSS）。组件可以嵌套、通信、复用。Vue 3引入了Composition API，提供了更灵活的组件逻辑组织方式。",
+  "when_used": "1. 构建用户界面时\n2. 实现UI复用时\n3. 组织应用结构时\n4. 管理组件状态时\n5. 实现组件通信时",
+  "example": "```vue\n<!-- 1. 基础组件 -->\n<template>\n  <div class=\"card\">\n    <h2>{{ title }}</h2>\n    <p>{{ content }}</p>\n    <button @click=\"handleClick\">Click me</button>\n  </div>\n</template>\n\n<script>\nexport default {\n  name: 'MyCard',\n  props: {\n    title: {\n      type: String,\n      required: true\n    },\n    content: {\n      type: String,\n      default: ''\n    }\n  },\n  emits: ['click'],\n  methods: {\n    handleClick() {\n      this.$emit('click', this.title)\n    }\n  }\n}\n</script>\n\n<style scoped>\n.card {\n  border: 1px solid #ccc;\n  padding: 16px;\n  border-radius: 8px;\n}\n</style>\n\n<!-- 2. Composition API组件 -->\n<script setup>\nimport { ref, computed, onMounted } from 'vue'\n\n// Props\nconst props = defineProps({\n  title: {\n    type: String,\n    required: true\n  },\n  initialCount: {\n    type: Number,\n    default: 0\n  }\n})\n\n// Emits\nconst emit = defineEmits(['update', 'click'])\n\n// 状态\nconst count = ref(props.initialCount)\n\n// 计算属性\nconst doubleCount = computed(() => count.value * 2)\n\n// 方法\nconst increment = () => {\n  count.value++\n  emit('update', count.value)\n}\n\n// 生命周期\nonMounted(() => {\n  console.log('Component mounted')\n})\n\n// 暴露给父组件\ndefineExpose({\n  count,\n  increment\n})\n</script>\n\n<template>\n  <div>\n    <h2>{{ title }}</h2>\n    <p>Count: {{ count }}</p>\n    <p>Double: {{ doubleCount }}</p>\n    <button @click=\"increment\">Increment</button>\n  </div>\n</template>\n\n<!-- 3. 组件通信 -->\n<!-- 父组件 -->\n<template>\n  <div>\n    <ChildComponent \n      :message=\"parentMessage\"\n      @update=\"handleChildUpdate\"\n    />\n    <p>Child says: {{ childMessage }}</p>\n  </div>\n</template>\n\n<script setup>\nimport { ref } from 'vue'\nimport ChildComponent from './ChildComponent.vue'\n\nconst parentMessage = ref('Hello from parent')\nconst childMessage = ref('')\n\nconst handleChildUpdate = (msg) => {\n  childMessage.value = msg\n}\n</script>\n\n<!-- 子组件 -->\n<template>\n  <div>\n    <p>{{ message }}</p>\n    <input v-model=\"inputText\" @input=\"sendToParent\" />\n  </div>\n</template>\n\n<script setup>\nimport { ref } from 'vue'\n\nconst props = defineProps({\n  message: String\n})\n\nconst emit = defineEmits(['update'])\nconst inputText = ref('')\n\nconst sendToParent = () => {\n  emit('update', inputText.value)\n}\n</script>\n\n<!-- 4. 插槽 -->\n<!-- 布局组件 -->\n<template>\n  <div class=\"layout\">\n    <header>\n      <slot name=\"header\">Default Header</slot>\n    </header>\n    <main>\n      <slot>Default Content</slot>\n    </main>\n    <footer>\n      <slot name=\"footer\">Default Footer</slot>\n    </footer>\n  </div>\n</template>\n\n<!-- 使用插槽 -->\n<template>\n  <Layout>\n    <template #header>\n      <h1>My Page</h1>\n    </template>\n    \n    <p>Main content here</p>\n    \n    <template #footer>\n      <p>Copyright 2024</p>\n    </template>\n  </Layout>\n</template>\n\n<!-- 5. 动态组件 -->\n<template>\n  <div>\n    <button \n      v-for=\"tab in tabs\" \n      :key=\"tab\"\n      @click=\"currentTab = tab\"\n    >\n      {{ tab }}\n    </button>\n    <component :is=\"currentTab\" />\n  </div>\n</template>\n\n<script setup>\nimport { ref } from 'vue'\nimport TabHome from './TabHome.vue'\nimport TabProfile from './TabProfile.vue'\nimport TabSettings from './TabSettings.vue'\n\nconst tabs = ['TabHome', 'TabProfile', 'TabSettings']\nconst currentTab = ref('TabHome')\n</script>\n\n<!-- 6. provide/inject -->\n<!-- 祖先组件 -->\n<script setup>\nimport { provide, ref } from 'vue'\n\nconst theme = ref('dark')\nconst toggleTheme = () => {\n  theme.value = theme.value === 'dark' ? 'light' : 'dark'\n}\n\nprovide('theme', {\n  theme,\n  toggleTheme\n})\n</script>\n\n<!-- 后代组件 -->\n<script setup>\nimport { inject } from 'vue'\n\nconst { theme, toggleTheme } = inject('theme')\n</script>\n\n<template>\n  <div :class=\"theme\">\n    <p>Current theme: {{ theme }}</p>\n    <button @click=\"toggleTheme\">Toggle Theme</button>\n  </div>\n</template>\n```\n\n```typescript\n// 7. 组件类型定义\nimport { DefineComponent } from 'vue'\n\ninterface Props {\n  title: string\n  count?: number\n  items: string[]\n}\n\ninterface Emits {\n  (e: 'update', value: number): void\n  (e: 'click', event: MouseEvent): void\n}\n\n// 使用泛型定义组件\nconst MyComponent = defineComponent({\n  props: {\n    title: {\n      type: String as () => string,\n      required: true\n    },\n    count: {\n      type: Number,\n      default: 0\n    }\n  },\n  emits: ['update', 'click'],\n  setup(props, { emit }) {\n    // 组件逻辑\n  }\n}) as DefineComponent<Props, Emits>\n```",
+  "common_misunderstanding": "1. 组件越大越好：应该保持组件小而专注\n2. 忽略组件通信：应该选择合适的通信方式\n3. 不使用插槽：插槽提供了灵活的内容分发\n4. 过度使用provide/inject：应该优先使用props\n5. 忽略组件命名：应该使用PascalCase命名组件",
+  "error_cases": [
+    {
+      "error": "组件不更新",
+      "description": "props变化但组件没有重新渲染",
+      "solution": "检查props是否正确传递，使用computed缓存"
+    },
+    {
+      "error": "事件不触发",
+      "description": "子组件事件没有被父组件接收",
+      "solution": "检查事件名称是否匹配，使用defineEmits"
+    },
+    {
+      "error": "插槽内容不显示",
+      "description": "插槽内容没有正确渲染",
+      "solution": "检查插槽名称是否匹配，使用v-slot指令"
+    }
+  ],
+  "related_terms": ["props", "emits", "slots", "composition_api", "provide_inject", "dynamic_component"],
+  "upstream_concepts": ["Vue实例", "模板语法", "响应式系统"],
+  "downstream_concepts": ["组件库", "状态管理", "路由", "应用架构"],
+  "tags": ["Vue", "组件", "核心概念", "UI开发"],
+  "source": "Vue.js官方文档, Vue Mastery, Vue.js设计与实现",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

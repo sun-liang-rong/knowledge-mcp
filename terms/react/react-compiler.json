@@ -1,0 +1,25 @@
+{
+  "id": "react_compiler",
+  "term": "React Compiler",
+  "translation": "React编译器",
+  "layer": "架构层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "自动优化React组件的编译工具，无需手动使用memo/useMemo/useCallback",
+  "actual_meaning": "React Compiler（原React Forget）自动分析组件代码，自动添加记忆化优化。它理解React的语义规则，能自动决定哪些值需要缓存，消除手动优化的负担",
+  "when_used": "1. 自动性能优化\n2. 减少手动memoization\n3. 简化组件代码",
+  "example": "```jsx\n// 编译前\nfunction ProductList({ products, onSelect }) {\n  const filtered = products.filter(p => p.inStock);\n  const sorted = filtered.sort((a, b) => a.price - b.price);\n  return (\n    <ul>\n      {sorted.map(p => <Product key={p.id} product={p} onSelect={onSelect} />)}\n    </ul>\n  );\n}\n\n// 编译器自动优化为等价于:\nfunction ProductList({ products, onSelect }) {\n  const filtered = useMemo(() => products.filter(p => p.inStock), [products]);\n  const sorted = useMemo(() => filtered.sort((a, b) => a.price - b.price), [filtered]);\n  const stableOnSelect = useCallback(onSelect, [onSelect]);\n  return (\n    <ul>\n      {sorted.map(p => <Product key={p.id} product={p} onSelect={stableOnSelect} />)}\n    </ul>\n  );\n}\n```",
+  "best_practices": ["遵循React规则确保编译器正确工作", "逐步迁移到编译器", "测试编译后的代码"],
+  "common_mistakes": ["违反React规则导致编译错误", "过度依赖编译器", "不测试编译结果"],
+  "error_cases": [{"error": "编译器报错React rule violation", "solution": "检查组件是否遵循React规则，如不在条件中调用Hook"}],
+  "skill_tree": {
+    "level": "expert",
+    "prerequisites": ["react-hooks", "react-performance"],
+    "next_skills": ["react-internals"],
+    "related_skills": ["react-memo", "use-memo"],
+    "scenarios": ["性能优化", "开发效率"]
+  },
+  "related_terms": ["performance", "compiler"],
+  "tags": ["React Compiler", "自动优化", "React"],
+  "source": "React官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_csi_snapshot",
+  "term": "CSI Snapshot",
+  "translation": "CSI 快照",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "CSI Snapshot 允许通过 CSI 驱动创建持久卷的时间点快照，支持从快照恢复数据或创建新卷。",
+  "actual_meaning": "基于存储后端的快照能力提供应用数据的时间点备份和恢复，是 Kubernetes 备份策略的核心组件。",
+  "when_used": "数据库备份恢复、应用数据版本管理、灾难恢复方案。",
+  "example": "apiVersion: snapshot.storage.k8s.io/v1\nkind: VolumeSnapshot\nmetadata:\n  name: db-snapshot\nspec:\n  volumeSnapshotClassName: csi-aws-vsc\n  source:\n    persistentVolumeClaimName: db-pvc",
+  "best_practices": ["创建 VolumeSnapshotClass 并设置为默认", "定期创建快照实现自动化备份", "设置快照保留策略清理旧快照"],
+  "common_mistakes": ["未安装 Snapshot Controller", "VolumeSnapshotClass 未正确配置删除策略", "快照与源卷不在同一可用区"],
+  "error_cases": [{"error": "snapshot not ready", "solution": "检查 CSI 驱动是否支持快照，确认 Snapshot Controller 和 CRD 已安装"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["csi-driver", "persistent-volume-claim"], "next_skills": ["csi-clone"], "related_skills": ["csi-expansion"], "scenarios": ["数据备份", "灾难恢复", "开发环境数据克隆"]},
+  "related_terms": ["csi-driver", "csi-clone", "csi-expansion"],
+  "tags": ["kubernetes", "storage", "csi", "snapshot"],
+  "source": "https://kubernetes.io/docs/concepts/storage/volume-snapshots/"
+}

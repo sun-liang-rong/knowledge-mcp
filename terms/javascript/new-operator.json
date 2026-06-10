@@ -1,0 +1,19 @@
+{
+  "id": "javascript_new_operator",
+  "term": "new Operator",
+  "translation": "new 运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "new 运算符调用构造函数并创建一个新实例对象。执行步骤：创建空对象、绑定原型、执行构造函数、返回对象（如果构造函数没有显式返回对象）。",
+  "actual_meaning": "new 是面向对象编程的基础，用于创建类或构造函数的实例。理解 new 的内部机制有助于理解原型链和类继承。",
+  "when_used": "创建对象实例、调用构造函数、实现工厂模式时使用。",
+  "example": "// 构造函数\nfunction Person(name, age) {\n  this.name = name;\n  this.age = age;\n}\nPerson.prototype.greet = function() {\n  return `Hi, I'm ${this.name}`;\n};\nconst alice = new Person('Alice', 25);\nalice.greet(); // 'Hi, I'm Alice'\n\n// 类（语法糖）\nclass User {\n  constructor(name) {\n    this.name = name;\n  }\n}\nconst bob = new User('Bob');\n\n// new 的内部实现\nfunction myNew(Constructor, ...args) {\n  const obj = Object.create(Constructor.prototype);\n  const result = Constructor.apply(obj, args);\n  return result instanceof Object ? result : obj;\n}",
+  "best_practices": ["构造函数名首字母大写（约定）", "忘记 new 时严格模式下 this 为 undefined 会报错", "使用 class 语法替代传统构造函数", "构造函数不显式返回对象"],
+  "common_mistakes": ["忘记使用 new 导致 this 指向全局", "构造函数显式返回非对象值会被忽略", "new.target 可以检测是否使用了 new"],
+  "error_cases": [{"error": "Cannot set properties of undefined (this is undefined)", "solution": "忘记使用 new 调用构造函数，或使用 class 语法（强制 new）"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_this_keyword", "javascript_prototype"], "next_skills": ["javascript_class", "javascript_class_inheritance"], "related_skills": ["javascript_call_apply_bind", "javascript_factory_pattern"], "scenarios": ["对象创建", "类实例化", "工厂函数"]},
+  "related_terms": ["this-keyword", "prototype", "class", "constructor"],
+  "tags": ["operator", "new", "constructor", "instance"],
+  "source": "ECMAScript Specification"
+}

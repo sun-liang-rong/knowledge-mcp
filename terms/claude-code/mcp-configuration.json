@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_mcp-configuration",
+  "term": "MCP Configuration",
+  "translation": "MCP 配置",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "配置 Model Context Protocol 服务器以扩展 Claude Code 能力的设置。",
+  "actual_meaning": "通过 MCP 配置连接数据库、API、文件系统等外部工具。",
+  "when_used": "需要 Claude 访问外部工具和数据源时。",
+  "example": "```json\n// .claude/settings.json\n{\n  \"mcpServers\": {\n    \"database\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-postgres\"],\n      \"env\": {\n        \"DATABASE_URL\": \"postgresql://localhost/mydb\"\n      }\n    }\n  }\n}\n```",
+  "best_practices": ["只配置必要的 MCP 服务器", "使用环境变量存储敏感信息", "测试 MCP 连接是否正常"],
+  "common_mistakes": ["配置错误导致 MCP 服务器无法启动", "在配置中硬编码敏感信息"],
+  "error_cases": [{"error": "MCP 服务器连接失败", "solution": "检查命令路径、参数和环境变量配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-code_settings-json"], "next_skills": ["claude-code_mcp-tool-development"], "related_skills": ["claude-code_mcp-integration"], "scenarios": ["工具扩展", "外部数据访问"]},
+  "related_terms": ["claude-code_mcp-integration", "claude-code_settings-json"],
+  "tags": ["mcp", "configuration", "工具"],
+  "source": "Claude Code 官方文档"
+}

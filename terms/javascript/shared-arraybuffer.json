@@ -1,0 +1,19 @@
+{
+  "id": "js_shared_arraybuffer",
+  "term": "SharedArrayBuffer",
+  "translation": "共享数组缓冲区",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "expert",
+  "definition": "可在多个线程（Worker）之间共享内存的 ArrayBuffer，配合 Atomics 实现线程安全的数据共享。",
+  "actual_meaning": "SharedArrayBuffer 与 ArrayBuffer 类似，但其内存可被多个 Worker 同时访问。需要 COOP/COEP 头启用（跨域隔离）。配合 Atomics 实现无锁数据结构。主要用于高性能计算、音频处理、游戏引擎等需要零拷贝数据共享的场景。",
+  "when_used": "1. Web Workers 间共享数据\n2. 零拷贝数据传输\n3. 高性能计算\n4. 音频/视频处理",
+  "example": "```javascript\n// 创建共享内存\nconst sharedBuffer = new SharedArrayBuffer(1024);\nconst sharedArray = new Int32Array(sharedBuffer);\n\n// 写入数据\nsharedArray[0] = 42;\nsharedArray[1] = 100;\n\n// 传递给 Worker（零拷贝）\nconst worker = new Worker('worker.js');\nworker.postMessage({ buffer: sharedBuffer });\n\n// Worker 中接收\n// self.onmessage = (e) => {\n//   const arr = new Int32Array(e.data.buffer);\n//   console.log(arr[0]); // 42\n//   Atomics.add(arr, 0, 1);\n//   Atomics.notify(arr, 0);\n// };\n\n// 需要 HTTP 头支持\n// Cross-Origin-Opener-Policy: same-origin\n// Cross-Origin-Embedder-Policy: require-corp\n\n// 安全限制（Spectre 缓解）\n// 必须在安全上下文（HTTPS）中使用\n// 必须设置跨域隔离头\n\n// 环境检测\nif (typeof SharedArrayBuffer !== 'undefined') {\n  // 支持 SharedArrayBuffer\n} else {\n  // 回退到 postMessage\n}\n```",
+  "best_practices": ["配合 Atomics 使用确保线程安全", "设置正确的 COOP/COEP HTTP 头", "Worker 中使用 Atomics.wait/notify 同步", "仅在需要零拷贝时使用 SharedArrayBuffer"],
+  "common_mistakes": ["未设置 COOP/COEP 头导致 SharedArrayBuffer 不可用", "在多个 Worker 中同时写入未同步导致数据竞争", "混淆 SharedArrayBuffer 和 ArrayBuffer 的 transfer", "Spectre 缓解导致旧浏览器不支持"],
+  "error_cases": [{"error": "SharedArrayBuffer is not defined", "solution": "设置 Cross-Origin-Opener-Policy 和 Cross-Origin-Embedder-Policy 响应头"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["arraybuffer", "web-workers"], "next_skills": ["atomics"], "related_skills": ["dataview", "typed-array"], "scenarios": ["共享内存", "高性能计算", "Worker 通信"]},
+  "related_terms": ["atomics", "arraybuffer", "web-workers"],
+  "tags": ["javascript", "ES2017", "共享内存", "多线程"],
+  "source": "开发者知识图谱"
+}

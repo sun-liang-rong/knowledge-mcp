@@ -1,0 +1,38 @@
+{
+  "id": "typescript_type_gymnastics",
+  "term": "Type Gymnastics",
+  "translation": "类型体操",
+  "category": "typescript",
+  "sub_category": "高级类型",
+  "difficulty": "expert",
+  "definition": "使用TypeScript的高级类型特性（条件类型、映射类型、模板字面量类型等）进行复杂的类型操作。",
+  "实际含义": "类型体操是TypeScript高级用法的代名词。它利用条件类型、映射类型、infer关键字、模板字面量类型等特性，实现复杂的类型推导和转换。虽然日常开发中不一定需要，但理解类型体操有助于更好地使用TypeScript和理解开源库的类型定义。",
+  "when_used": "1. 开发类型工具库时\n2. 为复杂API编写类型定义时\n3. 理解开源库类型时\n4. 实现类型安全的ORM时\n5. 进行代码生成时",
+  "example": "```typescript\n// 1. 条件类型\ntype IsString<T> = T extends string ? 'yes' : 'no';\ntype Test1 = IsString<string>;  // 'yes'\ntype Test2 = IsString<number>;  // 'no'\n\n// 2. infer关键字\ntype ReturnType<T> = T extends (...args: any[]) => infer R ? R : never;\ntype Test3 = ReturnType<() => string>;  // string\ntype Test4 = ReturnType<(x: number) => boolean>;  // boolean\n\n// 3. 递归类型\ntype DeepReadonly<T> = {\n  readonly [P in keyof T]: T[P] extends object ? DeepReadonly<T[P]> : T[P];\n};\n\ninterface Config {\n  database: {\n    host: string;\n    port: number;\n  };\n  cache: {\n    ttl: number;\n  };\n}\n\ntype ReadonlyConfig = DeepReadonly<Config>;\n// {\n//   readonly database: {\n//     readonly host: string;\n//     readonly port: number;\n//   };\n//   readonly cache: {\n//     readonly ttl: number;\n//   };\n// }\n\n// 4. 模板字面量类型\ntype EventName = 'click' | 'scroll' | 'mousemove';\ntype EventHandlerName = `on${Capitalize<EventName>}`;\n// 'onClick' | 'onScroll' | 'onMousemove'\n\n// 5. 映射类型 + 模板字面量\ntype Getters<T> = {\n  [K in keyof T as `get${Capitalize<string & K>}`]: () => T[K];\n};\n\ninterface User {\n  name: string;\n  age: number;\n  email: string;\n}\n\ntype UserGetters = Getters<User>;\n// {\n//   getName: () => string;\n//   getAge: () => number;\n//   getEmail: () => string;\n// }\n\n// 6. 元组操作\ntype Head<T extends any[]> = T extends [infer H, ...any[]] ? H : never;\ntype Tail<T extends any[]> = T extends [any, ...infer R] ? R : never;\ntype Last<T extends any[]> = T extends [...any[], infer L] ? L : never;\n\ntype Test5 = Head<[1, 2, 3]>;  // 1\ntype Test6 = Tail<[1, 2, 3]>;  // [2, 3]\ntype Test7 = Last<[1, 2, 3]>;  // 3\n\n// 7. 路径类型\ntype PathKeys<T, K extends keyof T = keyof T> = K extends string\n  ? T[K] extends object\n    ? `${K}.${PathKeys<T[K]>}`\n    : K\n  : never;\n\ninterface Config {\n  database: {\n    host: string;\n    port: number;\n  };\n  cache: {\n    ttl: number;\n  };\n}\n\ntype ConfigPath = PathKeys<Config>;\n// 'database' | 'database.host' | 'database.port' | 'cache' | 'cache.ttl'\n\n// 8. 类型安全的路由参数\ntype ExtractParams<T extends string> =\n  T extends `${string}:${infer Param}/${infer Rest}`\n    ? Param | ExtractParams<Rest>\n    : T extends `${string}:${infer Param}`\n    ? Param\n    : never;\n\ntype Params = ExtractParams<'/users/:id/posts/:postId'>;\n// 'id' | 'postId'\n\n// 9. 条件类型推断\ntype UnpackPromise<T> = T extends Promise<infer U> ? U : T;\ntype UnpackArray<T> = T extends Array<infer U> ? U : T;\n\ntype Test8 = UnpackPromise<Promise<string>>;  // string\ntype Test9 = UnpackArray<number[]>;  // number\n\n// 10. 类型安全的事件系统\ntype EventMap = {\n  click: { x: number; y: number };\n  scroll: { top: number; left: number };\n  resize: { width: number; height: number };\n};\n\ntype EventHandler<T> = {\n  [K in keyof T as `on${Capitalize<string & K>}`]: (event: T[K]) => void;\n};\n\ntype EventHandlers = EventHandler<EventMap>;\n// {\n//   onClick: (event: { x: number; y: number }) => void;\n//   onScroll: (event: { top: number; left: number }) => void;\n//   onResize: (event: { width: number; height: number }) => void;\n// }\n\n// 11. 类型安全的Builder模式\ntype Builder<T> = {\n  [K in keyof T as `set${Capitalize<string & K>}`]: (value: T[K]) => Builder<T>;\n} & {\n  build: () => T;\n};\n\nfunction createBuilder<T>(): Builder<T> {\n  const obj: any = {};\n  return new Proxy({} as any, {\n    get(target, prop) {\n      if (prop === 'build') {\n        return () => obj;\n      }\n      return (value: any) => {\n        const key = (prop as string).slice(3).toLowerCase() + (prop as string).slice(4);\n        obj[key] = value;\n        return target;\n      };\n    }\n  });\n}\n\n// 使用\ninterface UserBuilder {\n  name: string;\n  age: number;\n  email: string;\n}\n\nconst user = createBuilder<UserBuilder>()\n  .setName('John')\n  .setAge(30)\n  .setEmail('john@example.com')\n  .build();\n\n// 12. 递归深度限制\ntype DeepReadonly<T, D extends number = 10> = D extends 0\n  ? T\n  : {\n      readonly [P in keyof T]: T[P] extends object\n        ? DeepReadonly<T[P], Prev<D>>\n        : T[P];\n    };\n\ntype Prev<N extends number> = N extends 10 ? 9\n  : N extends 9 ? 8\n  : N extends 8 ? 7\n  : N extends 7 ? 6\n  : N extends 6 ? 5\n  : N extends 5 ? 4\n  : N extends 4 ? 3\n  : N extends 3 ? 2\n  : N extends 2 ? 1\n  : N extends 1 ? 0\n  : never;\n\n// 13. 类型安全的FormData\ntype FormDataValue = string | number | boolean | File | Blob;\ntype FormDataShape = Record<string, FormDataValue | FormDataValue[]>;\n\ntype FormDataFromShape<T extends FormDataShape> = {\n  [K in keyof T]: T[K] extends FormDataValue[]\n    ? FormDataValue[]\n    : FormDataValue;\n};\n\n// 14. 类型安全的路由\ntype Route =\n  | { path: '/users'; query: { page?: number } }\n  | { path: '/users/:id'; params: { id: string } }\n  | { path: '/posts'; query: { author?: string; tag?: string } };\n\ntype RoutePath = Route['path'];\n// '/users' | '/users/:id' | '/posts'\n\ntype RouteParams<P extends RoutePath> = Extract<Route, { path: P }> extends { params: infer Params }\n  ? Params\n  : never;\n\ntype Test10 = RouteParams<'/users/:id'>;  // { id: string }\n\n// 15. 类型安全的数据库查询\ntype QueryOperator = '=' | '!=' | '>' | '<' | '>=' | '<=' | 'like' | 'in';\n\ntype QueryCondition<T> = {\n  [K in keyof T]?: {\n    op: QueryOperator;\n    value: T[K] | T[K][];\n  };\n};\n\ntype Query<T> = {\n  select?: (keyof T)[];\n  where?: QueryCondition<T>;\n  orderBy?: {\n    [K in keyof T]?: 'asc' | 'desc';\n  };\n  limit?: number;\n  offset?: number;\n};\n\ninterface User {\n  id: number;\n  name: string;\n  email: string;\n  age: number;\n}\n\nconst query: Query<User> = {\n  select: ['id', 'name'],\n  where: {\n    age: { op: '>=', value: 18 },\n    name: { op: 'like', value: '%John%' }\n  },\n  orderBy: { name: 'asc' },\n  limit: 10\n};\n```",
+  "common_misunderstanding": "1. 类型体操是炫技：实际上是为了类型安全\n2. 所有项目都需要：大多数项目不需要复杂类型\n3. 难以维护：合理使用可以提高代码质量\n4. 性能影响：类型只在编译时存在\n5. 忽略可读性：应该在类型安全和可读性之间平衡",
+  "error_cases": [
+    {
+      "error": "类型递归过深",
+      "description": "递归类型导致TypeScript编译器超时",
+      "solution": "限制递归深度，使用尾递归优化"
+    },
+    {
+      "error": "类型推断失败",
+      "description": "复杂类型推断失败，变为any",
+      "solution": "简化类型结构，添加类型断言"
+    },
+    {
+      "error": "编译时间过长",
+      "description": "复杂类型导致编译缓慢",
+      "solution": "缓存类型，减少类型复杂度"
+    }
+  ],
+  "related_terms": ["conditional_types", "mapped_types", "infer", "template_literal_types", "utility_types"],
+  "upstream_concepts": ["TypeScript类型系统", "泛型", "条件类型"],
+  "downstream_concepts": ["类型工具库", "类型安全API", "代码生成"],
+  "tags": ["TypeScript", "类型体操", "高级类型", "类型安全"],
+  "source": "TypeScript官方文档, type-challenges, Matt Pocock教程",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

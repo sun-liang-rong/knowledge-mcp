@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-web-fetch",
+  "term": "Claude Code Web Fetch",
+  "translation": "Claude Code网页获取",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code获取指定URL的网页内容并转换为可处理格式的工具",
+  "actual_meaning": "WebFetch工具将HTML页面转换为markdown格式供Claude阅读和分析。支持获取文档、博客、API参考等在线资源。有15分钟的自清理缓存机制。不支持需要认证的页面",
+  "when_used": "查阅在线文档、获取API参考、分析网页内容、研究技术方案",
+  "example": "// Claude自动调用WebFetch\nWebFetch(\n  url: 'https://docs.nestjs.com/techniques/queues',\n  prompt: '提取Bull队列的配置方法'\n)",
+  "best_practices": ["用于获取公开的在线文档", "提供明确的prompt指导提取内容", "注意URL必须是HTTPS"],
+  "common_mistakes": ["用于需要登录的页面（会失败）", "URL格式不正确", "未提供明确的提取prompt"],
+  "error_cases": [{"error": "WebFetch失败: 无法访问需要认证的URL", "solution": "对于需要认证的API，改用Bash工具通过curl或专用CLI访问"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["claude-tool-use-cc"], "next_skills": [], "related_skills": ["claude-web-search"], "scenarios": ["文档查阅", "在线研究"]},
+  "related_terms": ["claude-web-search", "claude-tool-use-cc"],
+  "tags": ["web", "fetch", "url", "document"],
+  "source": "Claude Code文档"
+}

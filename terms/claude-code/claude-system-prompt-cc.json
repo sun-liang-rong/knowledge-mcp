@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-system-prompt-cc",
+  "term": "Claude Code System Prompt",
+  "translation": "Claude Code系统提示",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "Claude Code在每次请求中注入的系统级指令，定义Claude的基础行为、能力和限制",
+  "actual_meaning": "系统提示由Claude Code框架自动生成和管理，包含：可用工具列表、权限规则、项目上下文（CLAUDE.md内容）、MCP服务器配置等。用户不能直接修改系统提示，但可以通过CLAUDE.md和settings.json间接影响",
+  "when_used": "理解Claude行为的底层驱动、调试意外行为、优化项目配置",
+  "example": "// 系统提示的组成部分（概念性）\nsystem_prompt = [\n  '你是一个编程助手...',\n  '可用工具: Read, Write, Edit, Bash, ...',\n  '项目规则:', CLAUDE_MD_CONTENT,\n  '权限规则:', SETTINGS_JSON_CONTENT,\n  'MCP工具:', MCP_SERVERS_CONTENT\n];",
+  "best_practices": ["通过CLAUDE.md影响系统提示", "保持CLAUDE.md简洁明确", "了解系统提示的组成便于调试"],
+  "common_mistakes": ["试图直接修改系统提示", "CLAUDE.md内容过长消耗上下文空间"],
+  "error_cases": [{"error": "Claude行为不符合预期", "solution": "检查CLAUDE.md和settings.json中的配置是否正确"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["claude-md"], "next_skills": [], "related_skills": ["claude-user-prompt-cc", "project-context"], "scenarios": ["行为定制", "问题调试"]},
+  "related_terms": ["claude-user-prompt-cc", "claude-assistant-prompt-cc", "claude-md"],
+  "tags": ["system", "prompt", "context", "configuration"],
+  "source": "Claude Code文档"
+}

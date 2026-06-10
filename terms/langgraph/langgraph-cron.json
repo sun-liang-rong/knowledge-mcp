@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-cron",
+  "term": "LangGraph Cron",
+  "translation": "LangGraph定时任务",
+  "layer": "架构层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph支持的定时执行机制，使用cron表达式配置图的定期执行，实现定时报告、数据同步等周期性任务。",
+  "实际_meaning": "在实际开发中用于定时生成报告、定期数据同步、周期性监控检查、定时清理等自动化任务。",
+  "实际_meaning": "在实际开发中用于定时生成报告、定期数据同步、周期性监控检查、定时清理等自动化任务。",
+  "when_used": "定时报告生成、数据同步、定期监控、自动化清理等周期性任务时使用。",
+  "example": "# 配置定时执行\nimport schedule\nimport time\n\ndef run_daily_report():\n    result = graph.invoke({\"task\": \"generate_daily_report\"})\n    send_report(result)\n\nschedule.every().day.at(\"09:00\").do(run_daily_report)\n\nwhile True:\n    schedule.run_pending()\n    time.sleep(60)",
+  "best_practices": ["使用任务调度器管理定时任务", "配置失败重试和报警", "记录每次执行的日志"],
+  "common_mistakes": ["定时任务冲突导致重复执行", "未处理定时任务的错误", "时区配置不正确"],
+  "error_cases": [{"error": "定时任务未按预期执行", "solution": "检查cron表达式是否正确，确认时区配置，检查服务是否正常运行"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_deploy", "langgraph_api"], "next_skills": ["langgraph_schedule", "langgraph_queue"], "related_skills": ["langgraph_schedule", "langgraph_deploy"], "scenarios": ["定时报告", "数据同步", "定期监控"]},
+  "related_terms": ["cron", "schedule", "periodic-task", "automation"],
+  "tags": ["定时任务", "Cron", "自动化", "调度"],
+  "source": "LangGraph官方文档"
+}

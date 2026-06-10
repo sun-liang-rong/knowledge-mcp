@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_dns",
+  "term": "dns",
+  "translation": "DNS 模块",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 内置的 DNS 解析模块，提供域名查询和解析功能。",
+  "actual_meaning": "底层使用 c-ares 库进行异步 DNS 查询，支持正向解析（域名到 IP）和反向解析（IP 到域名），以及各种 DNS 记录类型查询。",
+  "when_used": "当需要进行 DNS 查询、实现服务发现、或自定义 DNS 解析逻辑时使用。",
+  "example": "const dns = require('dns');\n\n// 正向解析\ndns.lookup('example.com', (err, address) => {\n  console.log(address); // IP 地址\n});\n\n// 查询 DNS 记录\ndns.resolve('example.com', 'MX', (err, records) => {\n  console.log(records); // 邮件服务器记录\n});\n\n// Promise 版本\nconst { Resolver } = require('dns');\nconst resolver = new Resolver();\nresolver.setServers(['8.8.8.8']);",
+  "best_practices": ["使用 dns.promises API 获得 Promise 支持", "指定 DNS 服务器避免系统 DNS 污染", "处理 DNS 查询超时和失败"],
+  "common_mistakes": ["不处理 DNS 查询失败的情况", "混淆 dns.lookup 和 dns.resolve 的行为", "未设置合理的超时时间"],
+  "error_cases": [{"error": "ENOTFOUND: getaddrinfo ENOTFOUND example.com", "solution": "检查域名是否正确、网络是否连通、DNS 服务器是否可达"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["net"], "next_skills": ["tls"], "related_skills": ["net", "crypto"], "scenarios": ["服务发现", "自定义 DNS 解析", "网络诊断"]},
+  "related_terms": ["dns.lookup", "dns.resolve", "ENOTFOUND", "resolver"],
+  "tags": ["core-module", "networking", "dns"],
+  "source": "Node.js Documentation"
+}

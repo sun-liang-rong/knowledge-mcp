@@ -1,0 +1,19 @@
+{
+  "id": "networking_vpn_net",
+  "term": "VPN",
+  "translation": "虚拟专用网络",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "VPN是在公共网络上建立加密隧道的技术，通过封装和加密实现安全的远程访问，保护数据传输的机密性和完整性。",
+  "actual_meaning": "开发中使用VPN访问内网资源、连接远程办公、保护公共WiFi下的数据传输。企业常用IPSec和WireGuard构建站点间VPN。",
+  "when_used": "远程办公访问内网、跨地域数据中心互联、保护公共网络安全、绕过网络限制。",
+  "example": "# WireGuard VPN配置\n# /etc/wireguard/wg0.conf\n[Interface]\nPrivateKey = <server-private-key>\nAddress = 10.0.0.1/24\nListenPort = 51820\n\n[Peer]\nPublicKey = <client-public-key>\nAllowedIPs = 10.0.0.2/32\n\n# 启动VPN\nwg-quick up wg0\n\n# OpenVPN客户端\nopenvpn --config client.ovpn",
+  "best_practices": ["使用强加密算法和密钥", "定期轮换密钥", "实现VPN连接的日志审计", "配置Kill Switch防止数据泄露"],
+  "common_mistakes": ["使用过时的VPN协议（如PPTP）", "VPN配置不当导致DNS泄露", "未配置分割隧道导致性能问题", "共享VPN凭证"],
+  "error_cases": [{"error": "VPN连接后无法访问内网资源", "solution": "检查路由配置和AllowedIPs设置"}, {"error": "VPN连接速度极慢", "solution": "调整MTU大小，选择就近VPN节点，启用压缩"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ip-address", "subnet", "ssl-tls-handshake"], "next_skills": ["proxy-net", "load-balancer-net"], "related_skills": ["vlan", "certificate-chain"], "scenarios": ["远程办公", "混合云网络", "安全接入"]},
+  "related_terms": ["tunnel", "encryption", "wireguard", "ipsec"],
+  "tags": ["安全", "隧道", "加密", "远程访问"],
+  "source": "RFC 2637 / WireGuard"
+}

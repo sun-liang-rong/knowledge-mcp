@@ -1,0 +1,19 @@
+{
+  "id": "database_sql-plan-baseline",
+  "term": "SQL Plan Baseline",
+  "translation": "SQL计划基线",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "Oracle中存储已接受执行计划的集合，确保SQL始终使用已验证的高效执行计划",
+  "actual_meaning": "通过捕获和固定最优执行计划，防止统计信息变化或数据库升级导致的计划回退",
+  "when_used": "生产环境稳定性保障、数据库升级、SQL性能回归防护",
+  "example": "-- Oracle SQL Plan Baseline\n-- 启用自动捕获\nALTER SYSTEM SET optimizer_capture_sql_plan_baseline = TRUE;\n-- 手动加载计划基线\nDECLARE\n  l_count NUMBER;\nBEGIN\n  l_count := DBMS_SPM.LOAD_PLANS_FROM_CURSOR_CACHE(\n    sql_id => 'abc123',\n    plan_hash_value => 456789\n  );\nEND;\n/",
+  "best_practices": ["关键SQL上线前建立计划基线", "定期清理过期基线", "升级数据库前保存基线"],
+  "common_mistakes": ["不清理过期基线", "基线过多影响优化器性能"],
+  "error_cases": [{"error": "基线中的计划在新版本中不再是最优", "solution": "定期评估和演进基线"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["执行计划", "Oracle"], "next_skills": ["outline-hint"], "related_skills": ["plan-stability", "plan-regression", "sql-profile"], "scenarios": ["Oracle运维", "SQL稳定性"]},
+  "related_terms": ["plan-stability", "plan-regression", "sql-profile"],
+  "tags": ["Oracle", "执行计划", "稳定性"],
+  "source": "数据库调优"
+}

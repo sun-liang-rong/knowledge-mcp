@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_kustomize-transformer",
+  "term": "Kustomize Transformer",
+  "translation": "Kustomize 转换器",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Kustomize 中批量修改资源字段的内置功能，如 namePrefix、namespace、commonLabels 等",
+  "actual_meaning": "Transformer 自动修改匹配资源的特定字段，比手动 Patch 更高效，支持标签、注解、命名空间、名称前缀等批量转换",
+  "when_used": "需要为所有资源添加统一标签、修改命名空间或添加名称前缀时",
+  "example": "apiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\nnamespace: production\nnamePrefix: prod-\nnameSuffix: -v1\ncommonLabels:\n  app: myapp\n  env: production\ncommonAnnotations:\n  team: backend\nimages:\n  - name: myapp\n    newName: registry.example.com/myapp\n    newTag: v2.0\nreplacements:\n  - source:\n      kind: ConfigMap\n      name: app-config\n      fieldPath: data.DATABASE_HOST\n    targets:\n      - select:\n          kind: Deployment\n        fieldPaths:\n          - spec.template.spec.containers.0.env.0.value",
+  "best_practices": ["使用 commonLabels 统一管理标签", "使用 images 替换器管理镜像版本", "使用 replacements 实现跨资源配置注入"],
+  "common_mistakes": ["namePrefix 导致资源引用断裂", "commonLabels 过多导致标签基数过大", "images 替换器未匹配到目标镜像"],
+  "error_cases": [{"error": "namePrefix 导致 Service 引用 Deployment 名称不匹配", "solution": "使用 replacements 或 patches 确保引用名称一致"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kustomize-overlay", "kustomize-patch"], "next_skills": [], "related_skills": ["kustomize-overlay"], "scenarios": ["批量资源修改", "镜像版本管理"]},
+  "related_terms": ["kustomize", "kustomize-overlay", "kustomize-patch"],
+  "tags": ["kustomize", "transformer", "automation"],
+  "source": "Kustomize 官方文档"
+}

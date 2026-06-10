@@ -1,0 +1,19 @@
+{
+  "id": "github_orgs",
+  "term": "GitHub Organizations",
+  "translation": "GitHub 组织",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "beginner",
+  "definition": "GitHub 中的团队协作容器，用于管理团队成员、仓库权限和组织级配置，支持细粒度的访问控制。",
+  "actual_meaning": "Organizations 是企业使用 GitHub 的基础。支持团队管理、仓库权限、SSO 集成、审计日志、组织级 secrets 和 variables。",
+  "when_used": "企业团队管理、仓库权限管理、组织级配置、团队协作、安全合规。",
+  "example": "# 创建组织\ngithub.com/organizations/new\n# 组织级操作\ngh api orgs/{org}/members\n# 组织级 secrets\ngh secret set ORG_SECRET --org myorg",
+  "best_practices": ["使用团队管理仓库权限", "启用 SSO 增强安全性", "组织级 secrets 存储共享凭证", "定期审计组织成员权限"],
+  "common_mistakes": ["所有成员给予 Admin 权限", "未启用 SSO 导致安全风险", "组织仓库权限管理混乱"],
+  "error_cases": [{"error": "organization not found", "solution": "确认组织名称正确且有访问权限"}, {"error": "insufficient organization permissions", "solution": "联系组织管理员提升权限"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["github-secrets", "github-environments"], "related_skills": ["github-secrets", "github-environments"], "scenarios": ["团队管理", "权限控制", "企业 GitHub"]},
+  "related_terms": ["github-secrets", "github-environments", "github-apps"],
+  "tags": ["github", "organization", "team", "management"],
+  "source": "https://docs.github.com/en/organizations"
+}

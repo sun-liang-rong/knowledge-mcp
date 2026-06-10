@@ -1,0 +1,19 @@
+{
+  "id": "backend_grpc-metadata",
+  "term": "gRPC Metadata",
+  "translation": "gRPC 元数据",
+  "layer": "术语层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "gRPC Metadata 是附加在 gRPC 调用上的键值对数据，类似 HTTP Headers，用于传递认证令牌、追踪 ID、请求上下文等信息。",
+  "actual_meaning": "Metadata 是 gRPC 中传递请求范围数据的标准机制，用于认证、追踪、路由等跨切面功能。",
+  "when_used": "需要在 gRPC 调用中传递认证信息、追踪 ID 或自定义上下文时使用。",
+  "example": "# Python 客户端发送 metadata\nimport grpc\n\nmetadata = [('authorization', 'Bearer my-token'), ('x-request-id', 'req-123')]\nresponse = stub.MyMethod(request, metadata=metadata)\n\n# Python 服务端读取 metadata\ndef MyMethod(self, request, context):\n    auth_token = dict(context.invocation_metadata()).get('authorization')\n    request_id = dict(context.invocation_metadata()).get('x-request-id')\n\n    # 设置响应 metadata\n    context.set_trailing_metadata([('x-response-time', '100ms')])\n    return response",
+  "best_practices": ["使用 x- 前缀命名自定义 metadata", "敏感信息使用 binary metadata", "使用拦截器统一处理认证 metadata", "避免在 metadata 中传递大量数据"],
+  "common_mistakes": ["metadata key 大小写不一致", "在 metadata 中传递大量数据影响性能", "未处理 metadata 中的二进制值"],
+  "error_cases": [{"error": "Invalid metadata key", "solution": "metadata key 只能包含小写字母、数字和特殊字符"}, {"error": "Metadata too large", "solution": "减少 metadata 数据量，大数据使用请求体传递"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["grpc"], "next_skills": ["grpc-interceptor", "grpc-deadline"], "related_skills": ["http-headers"], "scenarios": ["认证传递", "请求追踪", "路由控制"]},
+  "related_terms": ["grpc-interceptor", "grpc-deadline"],
+  "tags": ["grpc", "metadata", "headers", "context"],
+  "source": "gRPC Documentation"
+}

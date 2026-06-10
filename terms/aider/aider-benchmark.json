@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-benchmark",
+  "term": "Aider Benchmark",
+  "translation": "Aider 基准测试",
+  "layer": "概念层",
+  "category": "aider",
+  "difficulty": "advanced",
+  "definition": "Aider 官方提供的代码编辑基准测试，用于评估不同 LLM 在真实编程任务上的表现。",
+  "actual_meaning": "Aider 的 benchmark 使用 133 个 Exercism 编程练习评估模型的代码编辑能力，是选择最佳模型的重要参考。",
+  "when_used": "评估不同模型的代码编辑能力、比较模型效果、或选择最适合项目的模型时。",
+  "example": "```bash\n# 运行 Aider benchmark\naider --model gpt-4 --benchmark\n\n# 查看 benchmark 结果\n# https://aider.chat/docs/leaderboards/\n\n# Benchmark 评估指标:\n# - pass_rate: 测试通过率\n# - percent_cases_well_formed: 有效编辑比例\n# - edits_fail: 编辑失败次数\n\n# 本地运行 benchmark\npython benchmark/benchmark.py --model gpt-4\n```",
+  "best_practices": ["使用 benchmark 结果指导模型选择", "在项目特定任务上进行本地评估", "定期重新评估以跟踪模型改进"],
+  "common_mistakes": ["只看 benchmark 分数不考虑实际使用场景", "不考虑成本因素"],
+  "error_cases": [{"error": "Benchmark results inconsistent", "solution": "运行多次取平均值"}, {"error": "Local benchmark failed", "solution": "检查依赖和网络连接"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["aider-models", "aider-architect"], "next_skills": [], "related_skills": ["aider-models", "aider-cost"], "scenarios": ["模型选择", "性能评估", "团队决策"]},
+  "related_terms": ["aider-models", "aider-cost"],
+  "tags": ["benchmark", "evaluation", "model-selection"],
+  "source": "https://aider.chat/docs/leaderboards/"
+}

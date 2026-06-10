@@ -1,0 +1,19 @@
+{
+  "id": "frontend_webrtc_api",
+  "term": "WebRTC API",
+  "translation": "Web 实时通信 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "expert",
+  "definition": "WebRTC (Web Real-Time Communication) 提供了浏览器间点对点的实时音视频和数据通信能力。",
+  "actual_meaning": "通过 RTCPeerConnection 建立 P2P 连接，使用信令服务器交换 SDP 和 ICE 候选，支持音视频传输和 DataChannel 数据通道。",
+  "when_used": "视频会议、直播连麦、P2P 文件传输、实时游戏通信时。",
+  "example": "// 创建连接\nconst pc = new RTCPeerConnection({\n  iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]\n});\n\n// 添加本地流\nconst stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });\nstream.getTracks().forEach(track => pc.addTrack(track, stream));\n\n// 创建 offer\nconst offer = await pc.createOffer();\nawait pc.setLocalDescription(offer);\n// 通过信令服务器发送 offer\n\n// 接收远程流\npc.ontrack = (event) => {\n  remoteVideo.srcObject = event.streams[0];\n};\n\n// ICE 候选\npc.onicecandidate = (event) => {\n  if (event.candidate) {\n    sendToSignalingServer(event.candidate);\n  }\n};",
+  "best_practices": ["使用 TURN 服务器处理 NAT 穿透", "处理连接状态变化和重连", "使用 simulcast 优化多方通话"],
+  "common_mistakes": ["不部署 TURN 服务器导致 P2P 连接失败", "不处理 ICE 连接失败的情况", "忽略带宽限制和码率控制"],
+  "error_cases": [{"error": "ICE connection failed", "solution": "配置 TURN 服务器，检查网络环境，处理对称 NAT 场景"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["media-stream", "websocket"], "next_skills": [], "related_skills": ["media-recorder", "web-audio"], "scenarios": ["视频会议", "直播连麦", "P2P 通信"]},
+  "related_terms": ["media-stream", "websocket", "web-audio"],
+  "tags": ["api", "webrtc", "real-time"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API"
+}

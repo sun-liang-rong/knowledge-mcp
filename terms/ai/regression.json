@@ -1,0 +1,21 @@
+{
+  "id": "regression",
+  "term": "Regression",
+  "translation": "回归",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "beginner",
+  "definition": "回归是监督学习的一种任务类型，预测连续数值输出，建立自变量与因变量之间的数量关系。",
+  "actual_meaning": "在实际开发中，回归用于预测连续值。常用算法包括线性回归、岭回归、Lasso回归、随机森林回归、梯度提升回归等。评估指标包括MSE（均方误差）、RMSE（均方根误差）、MAE（平均绝对误差）和R²（决定系数）。特征缩放和异常值处理对回归模型影响较大。",
+  "when_used": "1. 房价预测，根据房屋特征预测价格\n2. 销量预测，根据历史数据预测未来销量\n3. 温度预测，根据气象数据预测气温\n4. 股票价格趋势预测",
+  "example": "```python\nfrom sklearn.linear_model import Ridge\nfrom sklearn.metrics import mean_squared_error, r2_score\nfrom sklearn.preprocessing import StandardScaler\nimport numpy as np\n\n# 训练回归模型\nscaler = StandardScaler()\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)\n\nmodel = Ridge(alpha=1.0)\nmodel.fit(X_train_scaled, y_train)\n\n# 预测与评估\ny_pred = model.predict(X_test_scaled)\nrmse = np.sqrt(mean_squared_error(y_test, y_pred))\nr2 = r2_score(y_test, y_pred)\nprint(f\"RMSE: {rmse:.4f}, R²: {r2:.4f}\")\n```",
+  "common_misunderstanding": "1. 认为线性回归只能拟合直线关系，实际上可以通过多项式特征拟合非线性关系\n2. 忽视残差分析，未检查模型假设是否满足（如线性、同方差性、正态性）",
+  "error_cases": [{"error": "多重共线性", "description": "特征之间高度相关导致回归系数不稳定", "solution": "使用岭回归(L2正则化)、Lasso回归或PCA降维"}, {"error": "异常值影响过大", "description": "少数极端值严重影响回归线拟合", "solution": "使用鲁棒回归、去除异常值或对目标变量取对数"}],
+  "related_terms": ["classification", "supervised_learning", "linear_regression", "regularization"],
+  "tags": ["ai", "人工智能", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

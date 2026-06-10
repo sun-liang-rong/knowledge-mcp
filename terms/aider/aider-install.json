@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-install",
+  "term": "Aider Installation",
+  "translation": "Aider 安装",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "安装 Aider AI 编程助手的过程，支持 pip、pipx 和源码安装方式。",
+  "actual_meaning": "Aider 是一个终端中的 AI 结对编程工具，通过 pip 安装后可以在任何 Git 仓库中使用，支持多种 LLM 模型。",
+  "when_used": "首次使用 Aider 或需要更新到最新版本时。",
+  "example": "```bash\n# 通过 pip 安装\npip install aider-chat\n\n# 通过 pipx 安装（推荐，隔离环境）\npipx install aider-chat\n\n# 从源码安装\npip install git+https://github.com/paul-gauthier/aider.git\n\n# 验证安装\naider --version\n\n# 设置 API key\nexport OPENAI_API_KEY=your-key-here\nexport ANTHROPIC_API_KEY=your-key-here\n```",
+  "best_practices": ["使用 pipx 安装避免依赖冲突", "在虚拟环境中使用", "配置 API key 到环境变量而非硬编码"],
+  "common_mistakes": ["系统 Python 直接安装导致权限问题", "不设置 API key 导致无法连接模型"],
+  "error_cases": [{"error": "pip install fails with permission error", "solution": "使用 pipx install 或在虚拟环境中安装"}, {"error": "aider command not found", "solution": "检查 PATH 是否包含安装目录"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["python-basics", "terminal-basics"], "next_skills": ["aider-config", "aider-models"], "related_skills": ["aider-config"], "scenarios": ["首次安装", "环境配置"]},
+  "related_terms": ["aider-config", "aider-models"],
+  "tags": ["installation", "setup", "getting-started"],
+  "source": "https://aider.chat/docs/install.html"
+}

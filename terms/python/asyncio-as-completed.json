@@ -1,0 +1,19 @@
+{
+  "id": "python_asyncio-as-completed",
+  "term": "asyncio.as_completed",
+  "translation": "asyncio 按完成顺序",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "asyncio.as_completed() 返回一个迭代器，按任务完成的顺序逐个产出结果，而不是按任务创建的顺序。",
+  "actual_meaning": "as_completed 适合需要尽快处理每个任务结果的场景，如竞速多个 API 端点。",
+  "when_used": "需要按完成顺序处理异步任务结果时使用。",
+  "example": "import asyncio\n\nasync def fetch(url, delay):\n    await asyncio.sleep(delay)\n    return f'{url}: result'\n\nasync def main():\n    tasks = [\n        fetch('slow-api', 3),\n        fetch('fast-api', 1),\n        fetch('medium-api', 2),\n    ]\n    for coro in asyncio.as_completed(tasks):\n        result = await coro\n        print(f'Got: {result}')  # 按完成顺序输出\n\n# 带超时\nasync def main_with_timeout():\n    tasks = [fetch(f'api-{i}', i) for i in range(5)]\n    for coro in asyncio.as_completed(tasks, timeout=2.5):\n        try:\n            result = await coro\n            print(result)\n        except asyncio.TimeoutError:\n            print('Task timed out')",
+  "best_practices": ["使用 as_completed 处理竞速请求", "设置 timeout 参数", "处理单个任务的异常不影响其他任务", "配合 asyncio.Semaphore 控制并发"],
+  "common_mistakes": ["未设置 timeout 导致某些任务永不返回", "未处理单个任务的异常导致整个迭代中断", "误以为返回的是结果而非协程"],
+  "error_cases": [{"error": "asyncio.TimeoutError", "solution": "捕获超时异常并处理剩余任务"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["asyncio-task"], "next_skills": ["asyncio-queue"], "related_skills": ["asyncio-wait", "concurrent-futures"], "scenarios": ["竞速请求", "实时处理", "超时控制"]},
+  "related_terms": ["asyncio-wait", "asyncio-task"],
+  "tags": ["asyncio", "concurrency", "iteration"],
+  "source": "Python asyncio Documentation"
+}

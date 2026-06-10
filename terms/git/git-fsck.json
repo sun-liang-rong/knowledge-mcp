@@ -1,0 +1,19 @@
+{
+  "id": "git_git-fsck",
+  "term": "git fsck",
+  "translation": "Git对象完整性检查",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "advanced",
+  "definition": "检查Git对象数据库的完整性，验证对象的SHA-1哈希和连接关系，发现损坏、丢失或悬空的对象。",
+  "actual_meaning": "fsck（file system check）是Git的健康检查工具。它验证所有对象的有效性，报告悬空对象（dangling objects，即不被任何引用指向的对象）、损坏对象和断链。是排查仓库问题的首选工具。",
+  "when_used": "1. 仓库出现异常行为时诊断\n2. clone/fetch后验证完整性\n3. 定期健康检查\n4. 恢复丢失的提交\n5. 清理仓库前的检查",
+  "example": "```bash\n# 基本检查\ngit fsck\n\n# 包含悬空对象\ngit fsck --dangling\n\n# 仅显示不可达对象\ngit fsck --unreachable\n\n# 完整检查（含所有引用）\ngit fsck --full\n\n# 检查并连通性测试\ngit fsck --connectivity-only\n\n# 找回丢失的提交\ngit fsck --lost-found\n# 丢失的对象保存在.git/lost-found/\n\n# 静默模式（仅报告错误）\ngit fsck --no-dangling\n\n# 查找悬空blob（已删除但未gc的文件）\ngit fsck --dangling | grep blob\n\n# 查找悬空commit\ngit fsck --dangling | grep commit\n\n# 综合诊断脚本\necho \"=== Repository Health Check ===\"\ngit fsck --full 2>&1\necho \"=== Reflog Status ===\"\ngit reflog --all | wc -l\n```",
+  "best_practices": ["定期运行fsck检查仓库健康", "用--lost-found找回误删的提交", "在重要操作前运行fsck验证"],
+  "common_mistakes": ["忽略fsck的警告信息", "不理解dangling对象是正常的", "误删悬空对象导致无法恢复"],
+  "error_cases": [{"error": "object corrupted", "solution": "从备份或远程仓库重新clone"}, {"error": "dangling objects过多", "solution": "运行git gc清理，但先确认不需要找回"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["git-cat-file"], "next_skills": ["git-gc", "git-prune"], "related_skills": ["git-reflog-expire"], "scenarios": ["仓库诊断", "数据恢复"]},
+  "related_terms": ["git-gc", "git-prune", "git-reflog-expire", "git-cat-file"],
+  "tags": ["git", "fsck", "integrity", "maintenance"],
+  "source": "Git官方文档 git-fsck(1)"
+}

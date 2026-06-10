@@ -1,0 +1,19 @@
+{
+  "id": "cloud_gcp_cloud_run",
+  "term": "Google Cloud Run",
+  "translation": "Google Cloud Run容器服务",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Google Cloud的全托管无服务器容器平台，可运行任何Docker镜像，支持自动扩缩容到零，按实际请求计费。",
+  "actual_meaning": "Cloud Run是Google的无服务器容器平台。开发者只需提供容器镜像，Cloud Run处理基础设施管理。支持自动扩缩容（包括缩到零）、流量分割、自定义域名和HTTP/2。与Cloud Functions相比，Cloud Run支持任意容器镜像，更灵活。Jobs模式支持后台批处理任务。",
+  "when_used": "1. 部署Web应用和API\n2. 后台任务和批处理\n3. 微服务架构\n4. 需要自动扩缩容到零的场景",
+  "example": "```dockerfile\n# Dockerfile\nFROM node:18-slim\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --production\nCOPY . .\nEXPOSE 8080\nCMD [\"node\", \"server.js\"]\n```\n\n```bash\n# 部署到Cloud Run\ngcloud run deploy my-service \\\n  --image gcr.io/my-project/my-service \\\n  --platform managed \\\n  --region us-central1 \\\n  --allow-unauthenticated \\\n  --memory 512Mi \\\n  --cpu 1 \\\n  --max-instances 10\n\n# 流量分割\ngcloud run services update-traffic my-service \\\n  --to-revisions v2=20,v1=80\n```",
+  "best_practices": ["使用--min-instances避免冷启动", "配置并发度优化资源利用", "使用流量分割进行金丝雀发布"],
+  "common_mistakes": ["未设置max-instances导致成本失控", "容器启动时间过长导致请求超时", "未配置健康检查导致不健康实例被路由"],
+  "error_cases": [{"error": "Container failed to start", "solution": "检查容器日志，确保监听PORT环境变量指定的端口"}, {"error": "Memory limit exceeded", "solution": "增加内存配置或优化应用内存使用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker"], "next_skills": ["gcp-cloud-functions"], "related_skills": ["lambda"], "scenarios": ["无服务器容器部署", "API服务"]},
+  "related_terms": ["cloud_cloud_run"],
+  "tags": ["cloud", "GCP", "Cloud Run", "无服务器", "容器"],
+  "source": "开发者知识图谱"
+}

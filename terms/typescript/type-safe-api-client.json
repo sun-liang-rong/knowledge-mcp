@@ -1,0 +1,19 @@
+{
+  "id": "typescript_type_safe_api_client",
+  "term": "Type-Safe API Client",
+  "translation": "类型安全的 API 客户端",
+  "layer": "架构层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "使用 TypeScript 类型推导实现的 API 客户端，从后端 API 定义（如 OpenAPI/Swagger）或函数签名自动推导请求参数和响应类型。",
+  "actual_meaning": "类型安全 API 客户端消除前后端类型不匹配的问题。常见实现方式：1) 从 OpenAPI 规范生成类型；2) 使用 tRPC 从后端函数签名推导前端类型；3) 手动定义 API 映射类型。确保请求参数类型正确、响应类型自动推导、错误类型明确。",
+  "when_used": "1. 全栈 TypeScript 项目前后端类型共享\n2. 从 API 规范自动生成客户端类型\n3. 替代手动定义 API 类型\n4. 减少前后端联调类型错误",
+  "example": "```typescript\n// 手动实现类型安全 API 客户端\ninterface ApiRoutes {\n  'GET /users': {\n    params: { page?: number; limit?: number };\n    response: { users: User[]; total: number };\n  };\n  'GET /users/:id': {\n    params: { id: string };\n    response: User;\n  };\n  'POST /users': {\n    body: { name: string; email: string };\n    response: User;\n  };\n}\n\ntype ExtractMethod<R extends string> = R extends `${infer M} ${string}` ? M : never;\ntype ExtractPath<R extends string> = R extends `${string} ${infer P}` ? P : never;\n\nclass ApiClient<Routes extends Record<string, any>> {\n  constructor(private baseUrl: string) {}\n\n  async request<K extends keyof Routes>(\n    key: K,\n    options?: Omit<Routes[K], 'response'>\n  ): Promise<Routes[K]['response']> {\n    const [method, path] = (key as string).split(' ');\n    const res = await fetch(`${this.baseUrl}${path}`, {\n      method,\n      headers: { 'Content-Type': 'application/json' },\n      body: options?.body ? JSON.stringify(options.body) : undefined\n    });\n    return res.json();\n  }\n}\n\nconst api = new ApiClient<ApiRoutes>('https://api.example.com');\n\n// 类型安全调用\nconst { users } = await api.request('GET /users', { params: { page: 1 } });\nconst user = await api.request('GET /users/:id', { params: { id: '1' } });\n\n// tRPC 方式（推荐全栈项目）\n// const trpc = createTRPCProxyClient<AppRouter>();\n// const user = await trpc.user.getById.query({ id: '1' });\n```",
+  "best_practices": ["使用 tRPC 实现端到端类型安全", "从 OpenAPI 规范自动生成类型定义", "API 路由类型与后端实现保持同步", "使用 Zod 等库做运行时验证与类型推导结合"],
+  "common_mistakes": ["API 类型定义与后端实现不同步", "未处理错误响应的类型", "请求参数序列化后类型不匹配", "忽略 Content-Type 对类型推导的影响"],
+  "error_cases": [{"error": "Type mismatch between API client and server", "solution": "使用类型生成工具保持前后端类型同步，或使用 tRPC"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["template-literal-types-adv", "mapped-types"], "next_skills": ["type-safe-orm"], "related_skills": ["type-safe-builder", "branded-types-adv"], "scenarios": ["全栈类型安全", "API 客户端", "类型同步"]},
+  "related_terms": ["tRPC", "mapped-types", "template-literal-types"],
+  "tags": ["typescript", "API", "全栈", "类型安全"],
+  "source": "开发者知识图谱"
+}

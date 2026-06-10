@@ -1,0 +1,19 @@
+{
+  "id": "llm_rope",
+  "term": "RoPE",
+  "translation": "RoPE编码",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "Rotary Position Embedding的缩写，即旋转位置编码，通过旋转矩阵将绝对位置信息转化为相对位置信息编码到注意力计算中。",
+  "actual_meaning": "RoPE是当前主流LLM（LLaMA、Qwen、Mistral等）的标准位置编码方案。它对query和key向量的每对相邻维度应用位置相关的旋转，使得注意力分数自然地依赖于token之间的相对距离。RoPE支持通过调整base频率（theta）进行上下文长度扩展。",
+  "when_used": "1. LLaMA系列模型的位置编码\n2. 中文大模型（Qwen、ChatGLM）\n3. 需要扩展上下文长度的场景\n4. 长文档和代码理解",
+  "example": "```python\nimport torch\nimport math\n\ndef apply_rope(q, k, position_ids, dim, base=10000):\n    \"\"\"应用RoPE旋转位置编码\"\"\"\n    # 计算频率\n    inv_freq = 1.0 / (base ** (torch.arange(0, dim, 2, device=q.device).float() / dim))\n    \n    # 计算角度\n    t = position_ids.float().unsqueeze(-1)  # [batch, seq_len, 1]\n    freqs = t * inv_freq.unsqueeze(0).unsqueeze(0)  # [batch, seq_len, dim/2]\n    \n    # 旋转矩阵的cos和sin\n    emb = torch.cat([freqs, freqs], dim=-1)  # [batch, seq_len, dim]\n    cos = emb.cos()\n    sin = emb.sin()\n    \n    # 应用旋转\n    def rotate_half(x):\n        x1, x2 = x[..., :x.shape[-1]//2], x[..., x.shape[-1]//2:]\n        return torch.cat([-x2, x1], dim=-1)\n    \n    q_rot = q * cos + rotate_half(q) * sin\n    k_rot = k * cos + rotate_half(k) * sin\n    \n    return q_rot, k_rot\n\n# 上下文扩展方法\n# 1. 线性插值: 直接缩放位置\n# 2. NTK-aware: 调整base频率\n# 3. YaRN: 结合NTK和注意力缩放\n\ndef yarn_rope_base(original_base, dim, original_len, new_len):\n    \"\"\"YaRN方法计算新的base\"\"\"\n    scale = new_len / original_len\n    return original_base * scale ** (dim / (dim - 2))\n\n# LLaMA中的RoPE使用\n# base=10000, dim=model_dim//n_heads\n# 支持通过修改base扩展到更长上下文\n# CodeLlama使用base=1000000支持16k上下文\n```",
+  "best_practices": ["使用YaRN或NTK-aware方法扩展上下文", "预计算cos/sin缓存加速推理", "根据目标长度调整base值", "微调时使用扩展后的RoPE继续训练"],
+  "common_mistakes": ["混淆RoPE的实现细节", "扩展上下文时不调整base值", "不预计算频率导致效率低", "位置ID计算错误"],
+  "error_cases": [{"error": "上下文外推失败", "solution": "使用NTK-aware插值调整base频率"}, {"error": "长文本质量下降", "solution": "使用YaRN方法并进行继续预训练"}, {"error": "推理位置错误", "solution": "检查position_ids的正确生成"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["transformer", "attention", "位置编码"], "next_skills": ["long-context", "context-extension"], "related_skills": ["alibi", "rotary-embedding", "attention"], "scenarios": ["位置编码", "上下文扩展", "模型训练"]},
+  "related_terms": ["rotary-embedding", "alibi", "attention", "transformer", "long-context"],
+  "tags": ["LLM", "位置编码", "RoPE", "上下文扩展"],
+  "source": "RoPE(Su et al. 2021), LLaMA, YaRN"
+}

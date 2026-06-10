@@ -1,0 +1,19 @@
+{
+  "id": "system-design_metrics-collection",
+  "term": "Metrics Collection",
+  "translation": "指标采集",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "从系统各组件收集数值型时间序列数据（如CPU使用率、请求量、错误率），用于监控、告警和趋势分析。",
+  "actual_meaning": "Prometheus是事实标准的指标采集系统，采用Pull模型。StatsD采用Push模型。指标类型：Counter(计数器)、Gauge(仪表盘)、Histogram(直方图)、Summary(摘要)。",
+  "when_used": "系统性能监控；SLA/SLO度量；容量规划数据支撑；告警阈值设定。",
+  "example": "# Prometheus指标暴露（Spring Boot）\n# application.yml\nmanagement:\n  endpoints:\n    web:\n      exposure:\n        include: prometheus,health,info\n  metrics:\n    tags:\n      application: ${spring.application.name}\n\n# 自定义业务指标\n@Component\npublic class OrderMetrics {\n  private final Counter orderCounter;\n  private final Histogram orderAmount;\n\n  public OrderMetrics(MeterRegistry registry) {\n    orderCounter = Counter.builder(\"orders.total\")\n      .tag(\"type\", \"created\").register(registry);\n    orderAmount = Distribution.builder(\"orders.amount\")\n      .publishPercentiles(0.5, 0.95, 0.99).register(registry);\n  }\n}",
+  "best_practices": ["使用Prometheus作为指标采集标准", "指标命名遵循约定（如app_requests_total）", "为指标添加有意义的标签但避免基数爆炸", "定义RED(Rate/Errors/Duration)和USE(Utilization/Saturation/Errors)指标"],
+  "common_mistakes": ["标签值过多导致时间序列爆炸（基数问题）", "采集频率过高导致存储和网络压力", "只采集系统指标忽略业务指标", "指标命名不规范导致难以理解和查询"],
+  "error_cases": [{"error": "Prometheus内存溢出，时间序列过多", "solution": "检查高基数标签，减少不必要的标签维度，调整采集间隔，使用Recording Rules预聚合"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_observability"], "next_skills": ["system-design_alerting", "system-design_capacity-planning"], "related_skills": ["system-design_observability", "system-design_log-aggregation"], "scenarios": ["系统性能监控", "SLO度量", "容量规划"]},
+  "related_terms": ["observability", "alerting", "log-aggregation"],
+  "tags": ["metrics", "prometheus", "monitoring", "observability"],
+  "source": "SRE实践"
+}

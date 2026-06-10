@@ -1,0 +1,21 @@
+{
+  "id": "ai_transformer",
+  "term": "Transformer",
+  "translation": "Transformer模型",
+  "layer": "框架层",
+  "category": "ai",
+  "sub_category": "深度学习",
+  "difficulty": "advanced",
+  "definition": "基于自注意力机制的神经网络架构，是现代NLP和大语言模型的基础。",
+  "actual_meaning": "Transformer由Google在2017年提出，通过Self-Attention机制实现并行化序列处理。它取代了RNN/LSTM成为NLP的主流架构。GPT、BERT、Claude等模型都基于Transformer。其核心创新包括多头注意力、位置编码和层归一化。",
+  "when_used": "1. 自然语言处理任务\n2. 大语言模型训练\n3. 机器翻译\n4. 文本生成和理解",
+  "example": "```python\nimport torch\nimport torch.nn as nn\n\nclass SelfAttention(nn.Module):\n    def __init__(self, embed_size, heads):\n        super().__init__()\n        self.heads = heads\n        self.head_dim = embed_size // heads\n        \n        self.queries = nn.Linear(embed_size, embed_size)\n        self.keys = nn.Linear(embed_size, embed_size)\n        self.values = nn.Linear(embed_size, embed_size)\n        self.fc_out = nn.Linear(embed_size, embed_size)\n    \n    def forward(self, x):\n        Q = self.queries(x)\n        K = self.keys(x)\n        V = self.values(x)\n        \n        attention = torch.softmax(Q @ K.transpose(-2, -1) / self.head_dim**0.5, dim=-1)\n        out = attention @ V\n        return self.fc_out(out)\n```",
+  "common_misunderstanding": "1. Transformer不仅用于NLP，也用于视觉和音频\n2. 注意力机制的计算复杂度是O(n²)\n3. 位置编码对序列顺序理解至关重要",
+  "error_cases": [{"error": "注意力权重退化", "description": "深层Transformer中注意力分布过于集中", "solution": "使用注意力dropout和正则化技术"}],
+  "related_terms": ["attention_mechanism", "bert", "gpt", "self_attention"],
+  "tags": ["ai", "深度学习", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "frontend_web_otp",
+  "term": "Web OTP API",
+  "translation": "Web OTP API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "Web OTP API 允许网页自动读取短信中的验证码，无需用户手动输入。",
+  "actual_meaning": "通过 navigator.credentials.get({otp: {transport: ['sms']}}) 读取符合格式的短信验证码。短信必须包含 @domain 前缀和 #code 后缀。",
+  "when_used": "手机验证码登录、短信验证、二次验证时。",
+  "example": "// 请求 OTP\nasync function requestOTP() {\n  try {\n    const otp = await navigator.credentials.get({\n      otp: { transport: ['sms'] }\n    });\n    document.getElementById('code').value = otp.code;\n  } catch (err) {\n    console.log('自动读取验证码失败，请手动输入');\n  }\n}\n\n// 短信格式要求:\n// Your code is 123456\n// @example.com #123456",
+  "best_practices": ["短信内容必须包含域名验证", "提供手动输入的降级方案", "设置合理的超时时间"],
+  "common_mistakes": ["短信格式不符合规范", "未包含正确的域名", "不处理 API 不支持的情况"],
+  "error_cases": [{"error": "OTP 自动填充不工作", "solution": "确认短信格式正确（包含 @domain #code），且浏览器支持 Web OTP API"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["credential-management"], "next_skills": ["web-authn"], "related_skills": ["credential-management"], "scenarios": ["验证码登录", "短信验证", "二次验证"]},
+  "related_terms": ["credential-management", "web-authn"],
+  "tags": ["api", "otp", "authentication"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Web_OTP_API"
+}

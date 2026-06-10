@@ -1,0 +1,28 @@
+{
+  "id": "python_sqlite3",
+  "term": "sqlite3",
+  "translation": "SQLite数据库模块",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "sqlite3模块提供Python内置的SQLite数据库接口，支持SQL查询、事务和游标操作。",
+  "actual_meaning": "轻量级嵌入式数据库方案，无需独立数据库服务器，适合小型应用、原型开发和本地数据存储。",
+  "when_used": "小型应用数据存储、本地缓存、原型开发、测试数据库。",
+  "example": "import sqlite3\nconn = sqlite3.connect('app.db')\ncursor = conn.cursor()\ncursor.execute('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT)')\nconn.commit()",
+  "best_practices": [
+    "使用参数化查询防止SQL注入",
+    "使用with语句或try/finally确保连接关闭",
+    "批量操作使用executemany"
+  ],
+  "common_mistakes": [
+    "字符串拼接SQL导致SQL注入风险",
+    "忘记commit导致数据丢失"
+  ],
+  "error_cases": [
+    {"error": "sqlite3.OperationalError: database is locked", "solution": "确保没有其他进程占用数据库，使用WAL模式"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["python_basics"], "next_skills": ["orm", "database-connection"], "related_skills": ["sqlalchemy", "peewee"], "scenarios": ["本地存储", "原型开发"]},
+  "related_terms": ["json-module", "csv-module"],
+  "tags": ["数据库", "SQLite", "SQL"],
+  "source": "Python标准库"
+}

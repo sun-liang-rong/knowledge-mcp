@@ -1,0 +1,19 @@
+{
+  "id": "llm_prompt_caching",
+  "term": "Prompt Caching",
+  "translation": "提示缓存",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "缓存重复的prompt前缀以减少计算和降低成本的技术。",
+  "actual_meaning": "Anthropic和OpenAI都支持的优化技术。当多个请求共享相同的system prompt或前缀时，缓存可节省高达90%的输入token成本。对RAG等长system prompt场景尤其重要。",
+  "when_used": "长system prompt的重复调用；RAG系统中共享检索上下文；few-shot示例的重复使用；多轮对话中缓存历史消息。",
+  "example": "import anthropic\nclient = anthropic.Anthropic()\n# Anthropic prompt caching\n# system prompt会被自动缓存\nresponse = client.messages.create(\n    model='claude-sonnet-4-20250514',\n    max_tokens=1024,\n    system=[{\n        'type': 'text',\n        'text': '很长的系统提示...',\n        'cache_control': {'type': 'ephemeral'}  # 标记缓存\n    }],\n    messages=[{'role': 'user', 'content': '问题1'}]\n)\n# 后续请求复用缓存的system prompt\n# 缓存命中时成本降低90%",
+  "best_practices": ["将不变的内容放在prompt开头(缓存前缀匹配)", "system prompt中先放指令后放可变内容", "监控缓存命中率优化策略", "长few-shot示例适合缓存"],
+  "common_mistakes": ["将可变内容放在prompt开头破坏缓存", "未设置cache_control标记", "混淆不同提供商的缓存机制"],
+  "error_cases": [{"error": "缓存命中率低", "solution": "确保prompt前缀在请求间保持一致"}, {"error": "缓存成本反而更高", "solution": "缓存有最小token要求，短prompt不适合缓存"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-prompt", "claude-api"], "next_skills": ["cost-optimization", "batch-api"], "related_skills": ["system-prompt", "tokenization"], "scenarios": ["成本优化", "RAG系统", "高频调用"]},
+  "related_terms": ["system-prompt", "context-window", "tokenization"],
+  "tags": ["优化", "成本", "缓存"],
+  "source": "Anthropic/OpenAI Documentation"
+}

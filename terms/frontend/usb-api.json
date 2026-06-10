@@ -1,0 +1,19 @@
+{
+  "id": "frontend_usb_api",
+  "term": "WebUSB API",
+  "translation": "WebUSB API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "WebUSB API 允许网页直接与 USB 设备进行通信，无需安装驱动程序或原生应用。",
+  "actual_meaning": "通过 navigator.usb.requestDevice() 选择 USB 设备，使用 USBDevice 对象进行数据传输。需要 HTTPS 和用户授权。",
+  "when_used": "硬件调试工具、USB 设备固件更新、工业设备控制、创客项目时。",
+  "example": "async function connectUSB() {\n  const device = await navigator.usb.requestDevice({ filters: [] });\n  await device.open();\n  await device.selectConfiguration(1);\n  await device.claimInterface(0);\n  \n  // 读取数据\n  const result = await device.transferIn(1, 64);\n  console.log('接收数据:', new Uint8Array(result.data.buffer));\n  \n  // 写入数据\n  await device.transferOut(1, new Uint8Array([0x01, 0x02]));\n}",
+  "best_practices": ["明确指定 vendorId 和 productId 过滤", "处理设备断开连接", "关闭设备连接释放资源"],
+  "common_mistakes": ["未调用 claimInterface 就传输数据", "不处理设备断开事件", "在非 HTTPS 环境中使用"],
+  "error_cases": [{"error": "Access denied to USB device", "solution": "确保用户已授权设备访问，检查 filters 配置是否正确"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["bluetooth-api"], "next_skills": [], "related_skills": ["bluetooth-api"], "scenarios": ["硬件调试", "固件更新", "设备控制"]},
+  "related_terms": ["bluetooth-api"],
+  "tags": ["api", "usb", "hardware"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/WebUSB_API"
+}

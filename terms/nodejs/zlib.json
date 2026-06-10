@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_zlib",
+  "term": "zlib",
+  "translation": "压缩模块",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 内置的压缩/解压缩模块，支持 gzip、deflate、brotli 等压缩算法。",
+  "实际含义": "基于 zlib 和 brotli 库实现，提供流式压缩/解压 API。Express/Koa 等框架的压缩中间件底层均使用此模块。",
+  "when_used": "HTTP 响应压缩、文件压缩存储、数据传输优化。",
+  "example": "const zlib = require('zlib');\nconst fs = require('fs');\n\n// gzip 压缩文件\nfs.createReadStream('input.txt')\n  .pipe(zlib.createGzip())\n  .pipe(fs.createWriteStream('input.txt.gz'));\n\n// gzip 解压\ngzipped\n  .pipe(zlib.createGunzip())\n  .pipe(process.stdout);\n\n// Brotli 压缩（Node 10.16+）\nconst compressed = zlib.brotliCompressSync(Buffer.from('hello'));\nconst decompressed = zlib.brotliDecompressSync(compressed);",
+  "best_practices": ["HTTP 传输使用 gzip 或 brotli 压缩", "大文件使用流式压缩避免内存问题", "Brotli 压缩率优于 gzip 但速度较慢，按需选择"],
+  "common_mistakes": ["对已压缩的文件再次压缩（如 jpg、png）", "内存中压缩大 Buffer 不使用流式 API", "不处理压缩/解压错误"],
+  "error_cases": [{"error": "Z_DATA_ERROR: unexpected end of file", "solution": "压缩数据可能被截断或损坏，检查数据完整性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["streams-transform", "buffer"], "next_skills": ["streams-pipeline"], "related_skills": ["streams-transform", "streams-pipeline"], "scenarios": ["HTTP 响应压缩", "静态资源压缩", "日志归档"]},
+  "related_terms": ["gzip", "brotli", "deflate", "compression"],
+  "tags": ["core-module", "compression", "performance"],
+  "source": "Node.js Documentation"
+}

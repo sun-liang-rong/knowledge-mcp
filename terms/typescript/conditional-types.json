@@ -1,0 +1,27 @@
+{
+  "id": "typescript_conditional-types",
+  "term": "Conditional Types",
+  "translation": "条件类型",
+  "layer": "框架层",
+  "category": "typescript",
+  "sub_category": "类型系统",
+  "difficulty": "advanced",
+  "definition": "条件类型是一种基于条件判断来选择类型的高级类型特性，语法类似三元表达式：T extends U ? X : Y，表示如果类型T可赋值给U则为X类型，否则为Y类型。",
+  "actual_meaning": "条件类型是TypeScript类型体操的基础，配合infer关键字可以从复杂类型中提取子类型。在实际开发中，条件类型常用于构建高级工具类型、实现类型推断和类型转换。它是实现Partial、Required、ReturnType等内置工具类型的底层机制。",
+  "when_used": "1. 根据输入类型动态推断返回类型，如函数重载场景\n2. 从复杂类型中提取特定部分，如提取Promise的内部类型\n3. 构建灵活的工具类型，实现类型的条件转换",
+  "example": "```typescript\n// 基础条件类型\ntype IsString<T> = T extends string ? 'yes' : 'no';\ntype A = IsString<string>; // 'yes'\ntype B = IsString<number>; // 'no'\n\n// 配合infer提取类型\ntype ReturnType<T> = T extends (...args: any[]) => infer R ? R : never;\ntype FnReturn = ReturnType<() => string>; // string\n\n// 提取Promise内部类型\ntype UnwrapPromise<T> = T extends Promise<infer U> ? U : T;\ntype C = UnwrapPromise<Promise<number>>; // number\n\n// 分配条件类型\ntype ToArray<T> = T extends any ? T[] : never;\ntype D = ToArray<string | number>; // string[] | number[]\n\n// 禁止分配\ntype ToArrayNonDist<T> = [T] extends [any] ? T[] : never;\ntype E = ToArrayNonDist<string | number>; // (string | number)[]\n```",
+  "common_misunderstanding": "1. 不理解分配条件类型（Distributive Conditional Types），联合类型会自动分配到条件类型的每个分支\n2. 混淆extends在泛型约束和条件类型中的含义，前者是约束，后者是条件判断",
+  "error_cases": [
+    {
+      "error": "Type instantiation is excessively deep and possibly infinite",
+      "description": "条件类型的递归层级过深导致类型实例化无限循环",
+      "solution": "限制递归深度或使用类型断言简化递归条件"
+    }
+  ],
+  "related_terms": ["typescript_generics", "typescript_mapped-types", "typescript_utility-types"],
+  "tags": ["typescript", "类型系统", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

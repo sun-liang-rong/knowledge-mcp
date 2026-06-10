@@ -1,0 +1,27 @@
+{
+  "id": "react_jotai",
+  "term": "Jotai",
+  "translation": "Jotai 原子状态管理",
+  "layer": "框架层",
+  "category": "react",
+  "sub_category": "状态管理",
+  "difficulty": "intermediate",
+  "definition": "Jotai是一个基于原子（Atom）模型的React状态管理库，灵感来自Recoil，采用自底向上的方式管理状态，每个状态单元独立定义，按需组合，避免不必要的重渲染。",
+  "actual_meaning": "Jotai的核心概念是atom，每个atom是一个独立的状态单元，通过useAtom Hook读写。atom之间可以派生（derived atom），形成依赖关系图，自动追踪和更新。与Zustand的集中式store不同，Jotai采用分散式原子模型，状态可以按需拆分和组合。Jotai的bundle体积极小（约1KB），支持TypeScript、异步atom、与URL同步等扩展。",
+  "when_used": "1. 需要细粒度的状态管理，希望最小化组件重渲染\n2. 状态之间存在复杂的派生和依赖关系，需要自动追踪\n3. 项目偏好函数式风格，喜欢自底向上组合状态",
+  "example": "```jsx\nimport { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';\n\n// 定义原子状态\nconst countAtom = atom(0);\nconst doubledAtom = atom((get) => get(countAtom) * 2);\nconst asyncAtom = atom(async (get) => {\n  const count = get(countAtom);\n  const res = await fetch(`/api/data?count=${count}`);\n  return res.json();\n});\n\n// 可写的派生atom\nconst incrementAtom = atom(\n  (get) => get(countAtom),\n  (get, set) => set(countAtom, get(countAtom) + 1)\n);\n\nfunction Counter() {\n  const [count, setCount] = useAtom(countAtom);\n  const doubled = useAtomValue(doubledAtom);\n\n  return (\n    <div>\n      <p>计数: {count}</p>\n      <p>双倍: {doubled}</p>\n      <button onClick={() => setCount(c => c + 1)}>增加</button>\n    </div>\n  );\n}\n\n// 仅设置不订阅\nfunction IncrementButton() {\n  const increment = useSetAtom(incrementAtom);\n  return <button onClick={increment}>+1</button>;\n}\n```",
+  "common_misunderstanding": "1. 将Jotai当作Zustand使用，把所有状态放在一个atom中，应拆分为多个细粒度的atom\n2. 认为Jotai不适合大型项目，实际上通过jotai/utils包和atom family模式可以管理复杂状态",
+  "error_cases": [
+    {
+      "error": "Infinite re-render loop with derived atoms",
+      "description": "派生atom中的get函数导致循环依赖",
+      "solution": "检查atom之间的依赖关系，避免循环引用；使用atom的write函数分离读写逻辑"
+    }
+  ],
+  "related_terms": ["react_recoil", "react_zustand"],
+  "tags": ["react", "状态管理", "原子模型", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

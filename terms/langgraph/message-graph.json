@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_message_graph",
+  "term": "MessageGraph",
+  "translation": "消息图",
+  "layer": "术语层",
+  "category": "langgraph",
+  "difficulty": "beginner",
+  "definition": "LangGraph中一种简化的图类型，State为单一的消息列表(list of messages)，适用于简单的对话Agent场景，不需要自定义复杂的State结构。",
+  "实际_mean义": "MessageGraph是StateGraph的简化版，预定义State为消息列表。对于简单的对话Agent（接收消息→LLM回复→工具调用→再回复），无需自定义TypedDict，直接使用MessageGraph即可快速构建。",
+  "when_used": "简单的对话Agent原型、快速实验和演示、不需要自定义状态字段的场景。",
+  "example": "from langgraph.graph import MessageGraph\n\n# MessageGraph - 最简化的图\ngraph = MessageGraph()\n\ngraph.add_node('agent', lambda msgs: llm.invoke(msgs))\ngraph.add_node('tools', tool_node)\n\ngraph.add_edge(START, 'agent')\ngraph.add_conditional_edges('agent', route_agent)\ngraph.add_edge('tools', 'agent')\n\napp = graph.compile()\nresult = app.invoke(HumanMessage(content='你好'))",
+  "best_practices": ["简单场景优先使用MessageGraph快速搭建", "需要自定义状态时升级为StateGraph", "MessageGraph的节点接收消息列表返回消息"],
+  "common_mistakes": ["在需要自定义状态的场景强行使用MessageGraph", "节点返回值不是消息类型导致错误", "误以为MessageGraph不能做条件路由"],
+  "error_cases": [{"error": "MessageGraph节点返回了非消息类型导致类型错误", "solution": "确保节点函数返回Message对象（HumanMessage/AIMessage/ToolMessage等）"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["graph-builder"], "next_skills": ["state-graph", "react-graph"], "related_skills": ["node-lg", "edge-lg"], "scenarios": ["快速原型", "简单对话Agent", "学习入门"]},
+  "related_terms": ["state-graph", "react-graph", "graph-builder"],
+  "tags": ["langgraph", "message-graph", "simple", "beginner"],
+  "source": "LangGraph Documentation - MessageGraph"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_index-only-scan-db",
+  "term": "Index-Only Scan",
+  "translation": "仅索引扫描",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "查询所需的所有列都包含在索引中，无需回表读取数据页的扫描方式",
+  "actual_meaning": "最快的扫描方式之一，完全避免随机IO，仅在索引页上完成查询",
+  "when_used": "覆盖索引查询、统计查询、只查索引列的查询",
+  "example": "-- 仅索引扫描\n-- 假设有索引: CREATE INDEX idx_cover ON orders(customer_id, total)\nSELECT customer_id, total FROM orders WHERE customer_id = 123;\n-- 所有查询列都在索引中，无需回表\n-- EXPLAIN: Index Only Scan using idx_cover on orders",
+  "best_practices": ["设计覆盖索引包含常用查询列", "注意索引大小的权衡"],
+  "common_mistakes": ["不理解覆盖索引的概念", "索引包含过多列导致维护成本高"],
+  "error_cases": [{"error": "虽然有索引但查询仍需要回表", "solution": "将查询需要的列加入索引使其成为覆盖索引"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["索引扫描", "覆盖索引"], "next_skills": ["bitmap-scan"], "related_skills": ["index-scan", "index-nested-loop"], "scenarios": ["高性能查询", "索引优化"]},
+  "related_terms": ["index-scan", "covering-index"],
+  "tags": ["索引", "扫描", "性能"],
+  "source": "数据库调优"
+}

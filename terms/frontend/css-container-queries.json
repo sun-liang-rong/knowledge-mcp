@@ -1,0 +1,19 @@
+{
+  "id": "frontend_css_container_queries",
+  "term": "CSS Container Queries",
+  "translation": "CSS容器查询",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "允许组件根据其父容器的尺寸而非视口尺寸来应用样式。",
+  "actual_meaning": "Container Queries是响应式设计的重大突破，让组件真正实现自适应。不再依赖媒体查询的全局视口宽度，而是根据组件所在容器的大小来调整布局和样式。",
+  "when_used": "1. 可复用组件库开发\n2. Dashboard中不同尺寸的卡片\n3. 侧边栏和主内容区的自适应",
+  "example": "```css\n.card-container {\n  container-type: inline-size;\n  container-name: card;\n}\n\n@container card (min-width: 400px) {\n  .card { display: flex; gap: 1rem; }\n}\n\n@container card (max-width: 399px) {\n  .card { display: block; }\n}\n```",
+  "best_practices": ["为容器命名以便精确定位", "结合媒体查询使用实现双重响应式"],
+  "common_mistakes": ["忘记设置container-type", "在需要滚动的元素上使用container-type: size"],
+  "error_cases": [{"error": "容器查询不生效", "solution": "确保父元素设置了container-type属性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["css_basics", "media_queries"], "next_skills": ["css_subgrid"], "related_skills": ["responsive_design"], "scenarios": ["组件库开发", "响应式布局"]},
+  "related_terms": ["media_queries", "responsive_design", "css_grid"],
+  "tags": ["css", "responsive", "layout"],
+  "source": "开发者知识图谱"
+}

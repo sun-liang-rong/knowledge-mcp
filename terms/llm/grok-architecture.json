@@ -1,0 +1,19 @@
+{
+  "id": "llm_grok_architecture",
+  "term": "Grok Architecture",
+  "translation": "Grok架构",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "xAI开发的语言模型架构，Grok-1是开源的314B参数MoE模型，使用64个专家每次选择2个。",
+  "actual_meaning": "在实际开发中，Grok系列以幽默和实时信息获取著称。Grok-1是目前最大的开源MoE模型之一。Grok-2在推理能力上有显著提升。与X/Twitter平台深度集成。",
+  "when_used": "需要实时信息、开源大模型研究、MoE架构研究时使用。",
+  "example": "# Grok-1开源推理\nfrom transformers import AutoModelForCausalLM\nmodel = AutoModelForCausalLM.from_pretrained(\n    'xai-org/grok-1',\n    device_map='auto',\n    torch_dtype=torch.bfloat16,\n    trust_remote_code=True\n)\n# 使用xAI API\nfrom xai_sdk import Client\nclient = Client(api_key='your-key')\nresponse = client.chat(model='grok-2', messages=[{'role': 'user', 'content': 'Hello'}])",
+  "best_practices": ["利用MoE架构的参数效率", "使用实时信息增强能力", "评估推理质量"],
+  "common_mistakes": ["不理解MoE的计算特性", "忽略实时信息的局限性", "不处理API的特殊要求"],
+  "error_cases": [{"error": "Grok-1推理需要大量显存", "solution": "使用量化或分布式推理"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["sparse-moe", "transformer"], "next_skills": [], "related_skills": ["mixtral-architecture", "llama-architecture"], "scenarios": ["MoE研究", "实时信息应用"]},
+  "related_terms": ["sparse-moe", "mixtral-architecture"],
+  "tags": ["architecture", "grok", "moe"],
+  "source": "xAI 2024"
+}

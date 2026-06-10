@@ -1,0 +1,19 @@
+{
+  "id": "ai_learning_rate_scheduler",
+  "term": "Learning Rate Scheduler",
+  "translation": "学习率调度器",
+  "layer": "框架层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "在训练过程中按预设策略动态调整学习率的工具。",
+  "actual_meaning": "固定学习率通常不是最优选择。常用策略包括：余弦退火(CosineAnnealing)、阶梯衰减(StepLR)、预热+衰减(WarmupDecay)、ReduceLROnPlateau(根据验证损失自适应调整)。",
+  "when_used": "训练模型时优化收敛过程；Transformer训练标配warmup+余弦退火；微调预训练模型时逐步降低学习率。",
+  "example": "import torch.optim.lr_scheduler as lr_scheduler\n# 余弦退火\nscheduler = lr_scheduler.CosineAnnealingLR(optimizer, T_max=100, eta_min=1e-6)\n# 预热+线性衰减(Transformer常用)\ndef warmup_lr(step, warmup_steps=1000, total_steps=10000):\n    if step < warmup_steps:\n        return step / warmup_steps\n    return max(0.0, (total_steps - step) / (total_steps - warmup_steps))\nscheduler = lr_scheduler.LambdaLR(optimizer, lambda step: warmup_lr(step))\n# 根据验证损失自适应调整\nscheduler = lr_scheduler.ReduceLROnPlateau(optimizer, patience=3, factor=0.5)",
+  "best_practices": ["Transformer训练使用warmup+余弦退火", "warmup步数通常为总步数的5-10%", "监控学习率变化曲线", "恢复训练时正确恢复scheduler状态"],
+  "common_mistakes": ["scheduler.step()调用位置错误(应在optimizer.step()之后)", "恢复训练时忘记恢复scheduler状态", "warmup步数设置不合理"],
+  "error_cases": [{"error": "训练初期损失剧烈波动", "solution": "添加warmup阶段"}, {"error": "训练后期损失不再下降", "solution": "使用余弦退火或ReduceLROnPlateau降低学习率"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["learning-rate", "adam-optimizer"], "next_skills": ["one-cycle-policy", "cosine-annealing"], "related_skills": ["warmup", "gradient-accumulation"], "scenarios": ["训练优化", "Transformer训练"]},
+  "related_terms": ["learning-rate", "adam-optimizer", "epoch"],
+  "tags": ["训练优化", "超参数", "调度器"],
+  "source": "训练最佳实践"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "security_account-lockout",
+  "term": "Account Lockout",
+  "translation": "账户锁定",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "beginner",
+  "definition": "在用户连续多次登录失败后临时锁定账户的安全机制，用于防止暴力破解和凭证填充攻击。",
+  "实际_meaning": "账户锁定是防暴力破解的基本措施。常见策略包括：固定次数锁定（如5次失败后锁定30分钟）、渐进式延迟（每次失败后等待时间递增）、永久锁定（需管理员解锁）。需要平衡安全性和可用性，避免被攻击者利用锁定合法用户。",
+  "when_used": "1. 用户认证系统\n2. API安全防护\n3. 管理后台安全\n4. 合规要求",
+  "example": "```javascript\n// 账户锁定实现\nconst MAX_ATTEMPTS = 5;\nconst LOCKOUT_DURATION = 30 * 60 * 1000; // 30分钟\n\nconst loginAttempts = new Map(); // 生产环境应使用Redis\n\nasync function checkAccountLock(email) {\n  const attempts = loginAttempts.get(email);\n  \n  if (!attempts) return { locked: false };\n  \n  if (attempts.count >= MAX_ATTEMPTS) {\n    const lockUntil = attempts.lastAttempt + LOCKOUT_DURATION;\n    if (Date.now() < lockUntil) {\n      return {\n        locked: true,\n        remainingTime: Math.ceil((lockUntil - Date.now()) / 1000 / 60)\n      };\n    } else {\n      // 锁定时间已过，重置\n      loginAttempts.delete(email);\n      return { locked: false };\n    }\n  }\n  \n  return { locked: false, remainingAttempts: MAX_ATTEMPTS - attempts.count };\n}\n\nfunction recordFailedAttempt(email) {\n  const attempts = loginAttempts.get(email) || { count: 0 };\n  attempts.count++;\n  attempts.lastAttempt = Date.now();\n  loginAttempts.set(email, attempts);\n}\n\nfunction clearAttempts(email) {\n  loginAttempts.delete(email);\n}\n\napp.post('/login', async (req, res) => {\n  const { email, password } = req.body;\n  \n  // 检查账户锁定状态\n  const lockStatus = await checkAccountLock(email);\n  if (lockStatus.locked) {\n    return res.status(423).json({\n      error: 'Account locked',\n      remainingMinutes: lockStatus.remainingTime\n    });\n  }\n  \n  // 验证凭证\n  const user = await authenticate(email, password);\n  \n  if (!user) {\n    recordFailedAttempt(email);\n    \n    // 通知用户（可选）\n    const attempts = loginAttempts.get(email);\n    if (attempts.count >= 3) {\n      await sendSecurityAlert(email, 'Multiple failed login attempts');\n    }\n    \n    return res.status(401).json({ error: 'Invalid credentials' });\n  }\n  \n  // 登录成功，清除失败记录\n  clearAttempts(email);\n  \n  // 重新生成Session ID\n  req.session.regenerate(() => {\n    req.session.userId = user.id;\n    res.json({ message: 'Login successful' });\n  });\n});\n\n// 管理员解锁\napp.post('/admin/unlock-account', requireRole('admin'), async (req, res) => {\n  const { email } = req.body;\n  clearAttempts(email);\n  await AuditLog.create({ action: 'account_unlock', admin: req.user.id, target: email });\n  res.json({ message: 'Account unlocked' });\n});\n```",
+  "best_practices": ["使用渐进式延迟而非立即锁定", "提供自助解锁方式（邮箱验证）", "记录和监控锁定事件", "区分暴力破解和用户忘记密码"],
+  "common_mistakes": ["锁定时间过长影响用户体验", "不区分正常失败和攻击", "不提供解锁途径", "被攻击者利用锁定合法用户"],
+  "error_cases": [{"error": "合法用户被锁定", "solution": "提供邮箱/手机解锁，使用渐进式延迟"}, {"error": "暴力破解继续", "solution": "结合IP限制和CAPTCHA"}, {"error": "分布式暴力破解", "solution": "使用WAF和IP信誉库"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["authentication", "web-security"], "next_skills": ["rate-limiting-security", "brute-force-protection"], "related_skills": ["rate-limiting-security", "brute-force-protection", "authentication"], "scenarios": ["登录安全", "API防护", "用户认证"]},
+  "related_terms": ["brute-force-protection", "rate-limiting-security", "authentication"],
+  "tags": ["安全", "账户锁定", "认证", "暴力破解防护"],
+  "source": "OWASP认证指南, NIST SP 800-63B"
+}

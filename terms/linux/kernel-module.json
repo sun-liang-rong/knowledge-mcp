@@ -1,0 +1,19 @@
+{
+  "id": "linux_kernel-module",
+  "term": "Kernel Module",
+  "translation": "内核模块",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "Kernel Module 是可以在运行时加载到 Linux 内核中的代码块，用于添加设备驱动、文件系统支持或其他内核功能。",
+  "实际_mean性": "内核模块使 Linux 内核可以按需扩展功能而无需重新编译，是设备驱动和内核扩展的标准方式。",
+  "when_used": "需要加载设备驱动或内核功能时使用。",
+  "example": "# 查看已加载模块\nlsmod\nmodinfo e1000\n\n# 加载模块\nsudo modprobe e1000\nsudo modprobe br_netfilter\n\n# 卸载模块\nsudo modprobe -r e1000\n\n# 自动加载模块\necho 'br_netfilter' | sudo tee /etc/modules-load.d/br_netfilter.conf\n\n# 黑名单模块\necho 'blacklist nouveau' | sudo tee /etc/modprobe.d/blacklist-nouveau.conf\n\n# 查看模块信息\nmodinfo -p e1000  # 查看模块参数",
+  "best_practices": ["使用 modprobe 而非 insmod 处理依赖", "将需要的模块加入 modules-load.d", "使用黑名单禁用冲突模块", "记录系统需要的自定义模块"],
+  "common_mistakes": ["使用 insmod 不处理依赖导致加载失败", "模块黑名单配置不正确导致冲突", "未更新 initramfs 导致启动时模块未加载"],
+  "error_cases": [{"error": "Module not found", "solution": "运行 depmod 更新模块依赖数据库"}, {"error": "Module in use", "solution": "停止使用该模块的服务后再卸载"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["linux-kernel"], "next_skills": ["sysctl-tuning"], "related_skills": ["sysctl-tuning"], "scenarios": ["设备驱动", "内核功能扩展", "网络配置"]},
+  "related_terms": ["sysctl-tuning"],
+  "tags": ["kernel", "module", "driver", "kernel-extension"],
+  "source": "Linux Kernel Documentation - Modules"
+}

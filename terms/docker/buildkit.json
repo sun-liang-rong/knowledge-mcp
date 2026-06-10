@@ -1,0 +1,19 @@
+{
+  "id": "docker_buildkit",
+  "term": "BuildKit",
+  "translation": "构建套件",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "Docker 的下一代构建引擎，提供更高效的镜像构建能力，支持并行构建、缓存优化和构建密钥管理。",
+  "actual_meaning": "BuildKit 是 Docker 18.09 引入的默认构建后端，替代传统构建引擎，显著提升构建速度和安全性。",
+  "when_used": "需要高效构建镜像、使用多阶段构建缓存、管理构建时密钥或使用高级 Dockerfile 语法时。",
+  "example": "DOCKER_BUILDKIT=1 docker build -t myapp:latest .\ndocker buildx create --use\n# Dockerfile 中使用 --mount=type=cache",
+  "best_practices": ["启用 BuildKit 作为默认构建器", "使用 buildx 进行多平台构建", "利用缓存挂载加速依赖安装", "使用 secret 挂载安全传递凭据"],
+  "common_mistakes": ["未设置 DOCKER_BUILDKIT=1 导致使用旧引擎", "混淆 BuildKit 与 buildx 的功能边界", "在 CI 中忘记配置 BuildKit 环境变量"],
+  "error_cases": [{"error": "legacy copy failed", "solution": "确认已启用 BuildKit 并使用支持的语法"}, {"error": "failed to solve: rpc error", "solution": "检查 BuildKit daemon 是否正常运行，尝试 docker buildx ls"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dockerfile", "docker-image"], "next_skills": ["multi-stage-build", "docker-scout"], "related_skills": ["docker-cache", "oci-image"], "scenarios": ["CI/CD 流水线优化", "多平台镜像构建"]},
+  "related_terms": ["buildx", "multi-stage-build", "oci-image", "docker-cache"],
+  "tags": ["docker", "build", "performance", "ci-cd"],
+  "source": "https://docs.docker.com/build/buildkit/"
+}

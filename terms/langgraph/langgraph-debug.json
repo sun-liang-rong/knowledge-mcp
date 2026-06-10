@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-debug",
+  "term": "LangGraph Debug",
+  "translation": "LangGraph调试",
+  "layer": "最佳实践层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph应用的调试技术和工具，包括使用Studio可视化调试、LangSmith追踪分析、日志输出和状态检查。",
+  "实际_meaning": "在实际开发中用于定位Agent的错误决策、排查状态管理问题、分析LLM调用失败原因、优化Agent性能。",
+  "实际_meaning": "在实际开发中用于定位Agent的错误决策、排查状态管理问题、分析LLM调用失败原因、优化Agent性能。",
+  "when_used": "Agent行为异常、状态管理问题、LLM调用失败、性能优化时使用。",
+  "example": "# 使用LangGraph Studio调试\nlanggraph dev\n\n# 启用详细日志\nimport logging\nlogging.basicConfig(level=logging.DEBUG)\n\n# 使用print_graph查看图结构\nprint(graph.get_graph().draw_mermaid())\n\n# 检查特定步骤的状态\nresult = graph.invoke(input, config={\"configurable\": {\"thread_id\": \"debug-1\"}})",
+  "best_practices": ["使用Studio进行可视化调试", "启用LangSmith追踪", "使用print_graph查看图结构"],
+  "common_mistakes": ["未启用追踪导致无法回溯", "调试信息中包含敏感数据", "未使用thread_id导致调试状态混乱"],
+  "error_cases": [{"error": "Agent进入无限循环", "solution": "检查条件边的逻辑，设置recursion_limit，使用Studio查看执行轨迹"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_trace", "langgraph_studio"], "next_skills": ["langgraph_evaluation", "langgraph_benchmark"], "related_skills": ["langgraph_trace", "langgraph_evaluation"], "scenarios": ["行为调试", "状态检查", "性能分析"]},
+  "related_terms": ["LangSmith", "Studio", "print_graph", "recursion-limit"],
+  "tags": ["调试", "排错", "Studio", "LangSmith"],
+  "source": "LangGraph官方文档"
+}

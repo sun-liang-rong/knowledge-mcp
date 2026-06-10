@@ -1,0 +1,19 @@
+{
+  "id": "rag_rag_pipeline",
+  "term": "RAG Pipeline",
+  "translation": "RAG流水线",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "beginner",
+  "definition": "RAG系统的完整处理流水线，将文档摄入、索引构建、查询处理、检索、后处理和生成等环节串联为端到端的自动化流程。",
+  "实际_mean义": "RAG Pipeline是RAG系统的工程化实现：离线路线（文档加载→分块→embedding→向量存储）和在线路线（用户查询→查询处理→检索→重排序→上下文组装→LLM生成）。Pipeline的设计和优化直接决定系统效果。",
+  "when_used": "搭建RAG系统、优化RAG全流程、RAG系统的工程化和产品化。",
+  "example": "class RAGPipeline:\n    def __init__(self):\n        # 离线路线\n        self.loader = DocumentLoader()\n        self.splitter = RecursiveTextSplitter(chunk_size=500)\n        self.embedder = OpenAIEmbeddings()\n        self.vectorstore = FAISS(embedding_function=self.embedder)\n        # 在线路线\n        self.retriever = self.vectorstore.as_retriever(k=5)\n        self.reranker = CohereRerank()\n        self.llm = ChatAnthropic()\n    \n    def ingest(self, documents):\n        \"\"\"离线路线：文档摄入\"\"\"\n        chunks = self.splitter.split_documents(documents)\n        self.vectorstore.add_documents(chunks)\n    \n    def query(self, question):\n        \"\"\"在线路线：查询回答\"\"\"\n        docs = self.retriever.invoke(question)\n        ranked = self.reranker.rank(question, docs)\n        context = format_context(ranked)\n        return self.llm.invoke(f'{context}\\n\\n问题：{question}')",
+  "best_practices": ["离线和在线路线分离设计", "每个环节可独立配置和替换", "建立端到端的评估和监控"],
+  "common_mistakes": ["Pipeline各环节耦合过紧难以单独优化", "忽略离线路线的质量影响在线效果", "不监控Pipeline各环节的延迟和质量"],
+  "error_cases": [{"error": "文档摄入后检索效果差", "solution": "检查分块策略、embedding模型选择、索引构建过程是否正确"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["naive-rag", "document-loader", "chunking", "embedding"], "next_skills": ["advanced-rag", "modular-rag"], "related_skills": ["rag-evaluation", "hybrid-search"], "scenarios": ["RAG系统搭建", "知识库构建", "端到端RAG开发"]},
+  "related_terms": ["naive-rag", "advanced-rag", "modular-rag"],
+  "tags": ["rag", "pipeline", "architecture", "engineering"],
+  "source": "RAG System Engineering Best Practices"
+}

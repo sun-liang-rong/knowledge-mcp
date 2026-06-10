@@ -1,0 +1,32 @@
+{
+  "id": "python_comprehension",
+  "term": "Comprehension",
+  "translation": "推导式",
+  "layer": "概念层",
+  "category": "python",
+  "sub_category": "Python",
+  "difficulty": "beginner",
+  "definition": "推导式是Python中从可迭代对象创建新序列的简洁语法，包括列表推导式、字典推导式、集合推导式和生成器表达式，是Python最具特色的语法特性之一。",
+  "actual_meaning": "推导式用一行代码替代传统的for循环加append操作，代码更简洁、可读性更好，且执行速度通常更快（因为底层优化）。列表推导式创建列表，字典推导式创建字典，集合推导式创建集合，圆括号形式创建生成器（惰性求值）。推导式支持条件过滤和嵌套循环，但过于复杂的推导式应改用普通循环以保证可读性。",
+  "when_used": "1. 对现有序列进行变换（映射操作）\n2. 从序列中筛选满足条件的元素（过滤操作）\n3. 将嵌套结构扁平化\n4. 快速构建字典或集合\n5. 替代简单的for循环+append模式",
+  "example": "```python\n# 列表推导式\nsquares = [x**2 for x in range(10)]\nevens = [x for x in range(20) if x % 2 == 0]\n\n# 字典推导式\nword = 'hello'\nchar_count = {c: word.count(c) for c in set(word)}\nprint(char_count)  # {'h': 1, 'e': 1, 'l': 2, 'o': 1}\n\n# 集合推导式\nduplicates = [1, 2, 2, 3, 3, 3]\nunique_squares = {x**2 for x in duplicates}\nprint(unique_squares)  # {1, 4, 9}\n\n# 生成器表达式（惰性求值）\ntotal = sum(x**2 for x in range(1000000))  # 不占用大量内存\n\n# 嵌套推导式：矩阵转置\nmatrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\ntransposed = [[row[i] for row in matrix] for i in range(3)]\nprint(transposed)  # [[1, 4, 7], [2, 5, 8], [3, 6, 9]]\n```",
+  "common_misunderstanding": "1. 在推导式中写过于复杂的逻辑，导致代码难以理解和维护\n2. 混淆列表推导式[]和生成器表达式()的区别，后者是惰性求值\n3. 忘记推导式有副作用：大列表推导式可能消耗大量内存",
+  "error_cases": [
+    {
+      "error": "MemoryError",
+      "description": "推导式创建了过大的列表，内存不足",
+      "solution": "改用生成器表达式（圆括号）进行惰性求值"
+    },
+    {
+      "error": "SyntaxError: invalid syntax",
+      "description": "推导式中的表达式或条件语法错误",
+      "solution": "检查推导式结构：[表达式 for 变量 in 可迭代对象 if 条件]"
+    }
+  ],
+  "related_terms": ["python_generator", "python_iterator", "python_lambda", "python_map_filter"],
+  "tags": ["python", "Python", "beginner", "推导式", "语法糖"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

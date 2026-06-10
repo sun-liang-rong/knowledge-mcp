@@ -1,0 +1,19 @@
+{
+  "id": "agent_zero_shot_adv",
+  "term": "Advanced Zero-Shot Agent",
+  "translation": "高级零样本Agent",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "Agent在没有任何任务特定示例的情况下执行新任务的高级方法",
+  "actual_meaning": "在实际开发中，通过任务分解、技能组合、通用推理等技术，使Agent仅凭任务描述就能完成从未见过的任务",
+  "when_used": "当面对全新任务无法获取示例，或需要Agent具备通用问题解决能力时",
+  "example": "```python\ndef zero_shot_execute(task_description):\n    # 任务理解和分解\n    task_analysis = analyze_task(task_description)\n    \n    # 技能匹配和组合\n    relevant_skills = match_skills(task_analysis.required_capabilities)\n    \n    # 构建执行计划\n    plan = synthesize_plan(task_analysis, relevant_skills)\n    \n    # 通用推理执行\n    result = execute_with_reasoning(plan)\n    \n    return result\n```",
+  "best_practices": ["构建通用任务理解能力", "维护可组合的技能库", "利用链式推理处理复杂任务", "支持执行中的自我修正"],
+  "common_mistakes": ["过度依赖LLM的隐含知识", "未将复杂任务分解", "忽略任务理解的准确性"],
+  "error_cases": [{"error": "零样本任务理解偏差导致错误执行", "solution": "增加任务理解验证步骤，不确定时请求澄清"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["agent-few-shot-adv", "agent-reasoning-chain"], "next_skills": ["agent-in-context-learning"], "related_skills": ["agent-task-decomposition", "agent-tool-discovery"], "scenarios": ["通用问题解决", "开放域任务", "自主探索"]},
+  "related_terms": ["zero-shot", "agent-few-shot-adv", "agent-reasoning-chain"],
+  "tags": ["zero-shot", "advanced", "generalization", "universal"],
+  "source": "Zero-Shot Learning + Agent Research"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pe_top_p",
+  "term": "Top-p (Nucleus Sampling)",
+  "translation": "Top-p采样",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "sub_category": "参数调优",
+  "difficulty": "intermediate",
+  "definition": "一种采样策略，从累积概率达到p的最小token集合中随机选择下一个token。",
+  "actual_meaning": "Top-p是控制输出多样性的重要参数。与temperature不同，Top-p自适应地调整候选token数量。top_p=0.1只从最可能的token中选择，top_p=0.9从更多候选中选择。通常建议不要同时调整temperature和top_p。",
+  "when_used": "1. 精细控制输出多样性\n2. 减少低概率token的干扰\n3. 与temperature配合使用\n4. 生成质量优化",
+  "example": "```\ntop_p = 0.1: 只从最可能的token中选择（确定性高）\ntop_p = 0.5: 从概率前50%的token中选择\ntop_p = 0.9: 从概率前90%的token中选择（多样性高）\ntop_p = 1.0: 从所有token中选择\n```",
+  "common_misunderstanding": "1. 不要同时调整temperature和top_p\n2. top_p不是越高越好\n3. 不同任务需要不同设置",
+  "error_cases": [{"error": "输出退化", "description": "top_p设置不当导致输出质量下降", "solution": "先固定一个参数，只调整另一个"}],
+  "related_terms": ["temperature", "top_k", "sampling", "decoding_strategy"],
+  "tags": ["prompt-engineering", "参数调优", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

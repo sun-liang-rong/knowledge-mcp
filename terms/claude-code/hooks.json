@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_hooks",
+  "term": "Hooks",
+  "translation": "钩子",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "在特定事件触发时自动执行的自定义脚本或命令。",
+  "actual_meaning": "允许在 Claude 执行操作前/后运行自定义逻辑，如格式化代码、运行测试、发送通知等。",
+  "when_used": "需要在 Claude 操作前后自动执行特定任务时。",
+  "example": "```json\n// .claude/settings.json\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Write\",\n        \"command\": \"echo 'File write detected'\"\n      }\n    ],\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Write(*.py)\",\n        \"command\": \"black $CLAUDE_FILE_PATH\"\n      }\n    ]\n  }\n}\n```",
+  "best_practices": ["钩子命令应快速执行", "避免在钩子中执行破坏性操作", "使用 matcher 精确匹配事件"],
+  "common_mistakes": ["钩子执行时间过长影响交互体验", "钩子命令出错导致主流程中断"],
+  "error_cases": [{"error": "钩子命令执行失败", "solution": "检查钩子脚本的执行权限和路径"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-code_settings-json"], "next_skills": ["claude-code_custom-commands"], "related_skills": ["claude-code_ci-integration"], "scenarios": ["自动代码格式化", "提交前检查", "自动测试"]},
+  "related_terms": ["claude-code_settings-json", "claude-code_custom-commands"],
+  "tags": ["hooks", "automation", "events"],
+  "source": "Claude Code 官方文档"
+}

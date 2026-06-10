@@ -1,0 +1,19 @@
+{
+  "id": "js_intl_datetimeformat",
+  "term": "Intl.DateTimeFormat",
+  "translation": "日期时间格式化",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "ECMAScript Internationalization API 提供的日期时间格式化对象，根据语言区域（locale）格式化日期和时间。",
+  "actual_meaning": "Intl.DateTimeFormat 根据 locale 和 options 格式化 Date 对象。支持自定义年月日、时分秒、时区、日历系统等。比手动拼接日期字符串更准确、性能更好、支持缓存。",
+  "when_used": "1. 多语言日期时间显示\n2. 不同时区的日期格式化\n3. 相对时间显示\n4. 本地化的日期选择器",
+  "example": "```javascript\n// 基础用法\nconst date = new Date('2024-03-15T14:30:00Z');\n\n// 中文格式\nnew Intl.DateTimeFormat('zh-CN').format(date); // '2024/3/15'\nnew Intl.DateTimeFormat('zh-CN', {\n  year: 'numeric', month: 'long', day: 'numeric',\n  weekday: 'long', hour: '2-digit', minute: '2-digit'\n}).format(date); // '2024年3月15日星期五 14:30'\n\n// 英文格式\nnew Intl.DateTimeFormat('en-US', {\n  dateStyle: 'full', timeStyle: 'long'\n}).format(date); // 'Friday, March 15, 2024 at 2:30:00 PM UTC'\n\n// 时区转换\nnew Intl.DateTimeFormat('zh-CN', {\n  timeZone: 'America/New_York',\n  year: 'numeric', month: '2-digit', day: '2-digit',\n  hour: '2-digit', minute: '2-digit'\n}).format(date); // '2024/03/15 10:30'\n\n// 格式化为各部分\nconst parts = new Intl.DateTimeFormat('zh-CN', {\n  year: 'numeric', month: 'long', day: 'numeric'\n}).formatToParts(date);\n// [{ type: 'year', value: '2024' }, { type: 'month', value: '3月' }, ...]\n```",
+  "best_practices": ["缓存 DateTimeFormat 实例避免重复创建", "使用 dateStyle/timeStyle 简化配置", "使用 formatToParts 获取结构化数据", "明确指定 timeZone 避免依赖环境"],
+  "common_mistakes": ["每次格式化都创建新实例（应缓存）", "不指定 timeZone 导致不同环境结果不同", "month 选项的 narrow/short/long/numeric 混淆", "时区名称拼写错误"],
+  "error_cases": [{"error": "Invalid time zone", "solution": "使用 IANA 时区名称（如 'America/New_York'）"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["intl"], "next_skills": ["intl-numberformat"], "related_skills": ["intl-relativetimeformat", "intl-listformat"], "scenarios": ["国际化", "日期显示", "时区处理"]},
+  "related_terms": ["intl-numberformat", "intl-relativetimeformat", "intl"],
+  "tags": ["javascript", "Intl", "国际化", "日期"],
+  "source": "开发者知识图谱"
+}

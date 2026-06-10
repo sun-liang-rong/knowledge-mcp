@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-ab-test",
+  "term": "Prompt A/B Test",
+  "translation": "提示A/B测试",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "通过将用户随机分配到不同提示版本并比较效果指标来科学评估提示改进效果的实验方法。",
+  "actual_meaning": "Prompt A/B Test在实际开发中是提示优化的标准方法，通过统计显著性验证改进效果，避免主观判断。",
+  "when_used": "当需要验证提示改进效果、选择最优提示版本或科学评估变更影响时使用A/B测试。",
+  "example": "// Prompt A/B Test实现\nconst experiments = {\n  'prompt_v2_test': {\n    control: 'current_prompt_v1',\n    treatment: 'new_prompt_v2',\n    metrics: ['success_rate', 'latency', 'user_satisfaction'],\n    sampleSize: 1000,\n    confidenceLevel: 0.95\n  }\n};\n\nfunction assignVariant(userId, experimentId) {\n  const hash = hashCode(userId + experimentId);\n  return hash % 2 === 0 ? 'control' : 'treatment';\n}\n\nasync function runABTest(userId, input) {\n  const variant = assignVariant(userId, 'prompt_v2_test');\n  const prompt = experiments['prompt_v2_test'][variant];\n  \n  const result = await llm.generate(prompt + input);\n  \n  // 记录结果\n  logExperimentResult({\n    userId,\n    variant,\n    result,\n    metrics: computeMetrics(result)\n  });\n  \n  return result;\n}\n\n// 统计分析\nfunction analyzeResults(experimentId) {\n  const control = getResults('control');\n  const treatment = getResults('treatment');\n  \n  return {\n    successRate: {\n      control: mean(control.success_rate),\n      treatment: mean(treatment.success_rate),\n      pValue: tTest(control.success_rate, treatment.success_rate),\n      significant: pValue < 0.05\n    }\n  };\n}",
+  "best_practices": ["确定清晰的评估指标", "确保样本量足够大", "使用统计显著性检验", "避免多重比较问题"],
+  "common_mistakes": ["样本量不足导致结论不可靠", "不使用统计检验只看平均值", "过早结束实验"],
+  "error_cases": [{"error": "实验结果不显著", "solution": "增加样本量或延长实验时间"}, {"error": "实验组间存在偏差", "solution": "确保随机分配的公平性"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-engineering_prompt-analytics"], "next_skills": [], "related_skills": ["prompt-engineering_prompt-canary"], "scenarios": ["效果验证", "版本选择", "持续优化"]},
+  "related_terms": ["prompt-analytics", "prompt-canary", "prompt-rollback"],
+  "tags": ["testing", "experimentation", "statistics"],
+  "source": "A/B Testing for LLM应用"
+}

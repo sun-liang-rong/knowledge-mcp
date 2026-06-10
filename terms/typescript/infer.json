@@ -1,0 +1,24 @@
+{
+  "id": "ts_infer",
+  "term": "infer",
+  "translation": "推断关键字",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "TypeScript",
+  "difficulty": "advanced",
+  "definition": "infer 是 TypeScript 条件类型中用于声明待推断类型变量的关键字，允许在 extends 子句中捕获并提取类型的一部分。",
+  "actual_meaning": "infer 是 TypeScript 类型体操的核心工具之一，它让条件类型能够从复杂类型中提取子类型。通过在条件类型的 extends 子句中使用 infer 声明一个类型变量，TypeScript 会在匹配时将该位置的类型绑定到这个变量上。内置工具类型 ReturnType、Parameters、Awaited 等都依赖 infer 实现。",
+  "when_used": "1. 提取函数的返回类型（ReturnType 的实现原理）\n2. 提取函数的参数类型（Parameters 的实现原理）\n3. 从 Promise 中提取内部类型\n4. 从元组中提取特定位置的元素类型\n5. 递归解析嵌套类型",
+  "example": "```typescript\n// 提取函数返回类型\ntype MyReturnType<T> = T extends (...args: any[]) => infer R ? R : never;\ntype R1 = MyReturnType<() => string>; // string\n\n// 提取函数参数类型\ntype MyParameters<T> = T extends (...args: infer P) => any ? P : never;\ntype P1 = MyParameters<(a: string, b: number) => void>; // [a: string, b: number]\n\n// 提取 Promise 内部类型\ntype UnwrapPromise<T> = T extends Promise<infer U> ? U : T;\ntype U1 = UnwrapPromise<Promise<string>>; // string\n\n// 递归提取深层 Promise 类型\ntype DeepAwaited<T> = T extends Promise<infer U> ? DeepAwaited<U> : T;\ntype D1 = DeepAwaited<Promise<Promise<Promise<number>>>>; // number\n```",
+  "common_misunderstanding": "1. 以为 infer 可以在条件类型之外使用——infer 只能在 extends 子句中使用\n2. 以为 infer 只能推断一次——可以在同一条件类型中使用多个 infer\n3. 以为 infer 只能用于函数类型——可以用于任何类型结构（数组、元组、对象等）",
+  "error_cases": [
+    {"error": "'infer' declarations are only permitted in the 'extends' clause of a conditional type", "description": "在条件类型的 extends 子句之外使用了 infer", "solution": "将 infer 移到 extends 子句中"},
+    {"error": "Type 'T' does not satisfy the constraint '(...args: any) => any'", "description": "尝试对非函数类型使用函数相关的 infer 提取", "solution": "添加条件判断或约束泛型参数"}
+  ],
+  "related_terms": ["conditional-types", "generics", "utility-types", "variadic-tuple-types"],
+  "tags": ["typescript", "类型系统", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

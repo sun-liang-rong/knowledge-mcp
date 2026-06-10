@@ -1,0 +1,27 @@
+{
+  "id": "vue_element-plus",
+  "term": "Element Plus",
+  "translation": "Element Plus UI框架",
+  "layer": "框架层",
+  "category": "vue",
+  "sub_category": "UI框架",
+  "difficulty": "intermediate",
+  "definition": "Element Plus是饿了么团队开发的Vue 3 UI组件库，基于Vue 3和TypeScript重写，提供了70+个高质量组件，是国内使用最广泛的Vue UI框架。",
+  "actual_meaning": "Element Plus是Element UI的Vue 3版本，完全使用TypeScript重写，支持Composition API和Vite。它提供了表格、表单、对话框、树形控件、日期选择器等中后台常用组件，内置中文国际化。Element Plus的设计风格偏商务简洁，与Ant Design有相似之处。它支持按需导入（通过unplugin-vue-components自动注册）、主题定制（CSS变量）、暗黑模式等特性。",
+  "when_used": "1. 国内中后台管理系统开发，需要成熟稳定的Vue 3 UI组件库\n2. 团队已有Element UI使用经验，迁移到Vue 3时选择Element Plus\n3. 需要完善的中文文档和活跃的中文社区支持",
+  "example": "```vue\n<template>\n  <div>\n    <el-form :model=\"form\" :rules=\"rules\" ref=\"formRef\" label-width=\"80px\">\n      <el-form-item label=\"姓名\" prop=\"name\">\n        <el-input v-model=\"form.name\" placeholder=\"请输入姓名\" />\n      </el-form-item>\n      <el-form-item label=\"城市\" prop=\"city\">\n        <el-select v-model=\"form.city\" placeholder=\"请选择\">\n          <el-option label=\"北京\" value=\"beijing\" />\n          <el-option label=\"上海\" value=\"shanghai\" />\n        </el-select>\n      </el-form-item>\n      <el-form-item label=\"日期\" prop=\"date\">\n        <el-date-picker v-model=\"form.date\" type=\"date\" placeholder=\"选择日期\" />\n      </el-form-item>\n      <el-form-item>\n        <el-button type=\"primary\" @click=\"onSubmit\">提交</el-button>\n        <el-button @click=\"resetForm\">重置</el-button>\n      </el-form-item>\n    </el-form>\n\n    <el-table :data=\"tableData\" stripe border>\n      <el-table-column prop=\"name\" label=\"姓名\" />\n      <el-table-column prop=\"city\" label=\"城市\" />\n      <el-table-column prop=\"date\" label=\"日期\" />\n    </el-table>\n  </div>\n</template>\n\n<script setup>\nimport { ref, reactive } from 'vue';\n\nconst formRef = ref();\nconst form = reactive({ name: '', city: '', date: '' });\nconst rules = {\n  name: [{ required: true, message: '请输入姓名', trigger: 'blur' }],\n  city: [{ required: true, message: '请选择城市', trigger: 'change' }],\n};\n\nconst onSubmit = () => {\n  formRef.value.validate((valid) => {\n    if (valid) console.log('提交成功', form);\n  });\n};\n\nconst resetForm = () => formRef.value.resetFields();\n</script>\n```",
+  "common_misunderstanding": "1. 认为Element Plus只适合简单表单，实际上它的表格组件支持虚拟滚动、固定列、多级表头等复杂场景\n2. 全量引入Element Plus导致打包体积过大，应使用unplugin-vue-components实现按需导入",
+  "error_cases": [
+    {
+      "error": "ElMessage is not defined",
+      "description": "在模板中直接使用ElMessage等方法组件时未正确导入",
+      "solution": "通过import { ElMessage } from 'element-plus'导入，或在setup函数中调用"
+    }
+  ],
+  "related_terms": ["vue_vuetify", "vue_naive-ui", "vue_component"],
+  "tags": ["vue", "UI框架", "中后台", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

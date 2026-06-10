@@ -1,0 +1,32 @@
+{
+  "id": "rbac",
+  "term": "RBAC",
+  "translation": "基于角色的访问控制",
+  "layer": "框架层",
+  "category": "security",
+  "sub_category": "安全",
+  "difficulty": "intermediate",
+  "definition": "RBAC（Role-Based Access Control）是一种访问控制模型，通过将权限分配给角色，再将角色分配给用户来管理权限，实现用户与权限的解耦。",
+  "actual_meaning": "RBAC在实际开发中是最常用的权限管理模型。核心思路是：用户不直接关联权限，而是通过角色间接获得权限。例如'管理员'角色拥有所有权限，'编辑'角色拥有内容编辑权限，'普通用户'角色只有查看权限。这种模型简化了权限管理，当需要修改某类用户的权限时，只需修改对应角色的权限即可。",
+  "when_used": "1. 企业管理系统中按职位角色分配功能权限\n2. SaaS多租户系统中定义不同租户的权限层级\n3. CMS内容管理系统中区分管理员、编辑、作者等角色\n4. API网关中基于角色控制接口访问权限",
+  "example": "```javascript\n// RBAC 模型实现\nclass RBAC {\n  constructor() {\n    this.roles = new Map();\n    this.userRoles = new Map();\n  }\n\n  // 定义角色及其权限\n  addRole(role, permissions) {\n    this.roles.set(role, new Set(permissions));\n  }\n\n  // 分配角色给用户\n  assignRole(userId, role) {\n    if (!this.userRoles.has(userId)) {\n      this.userRoles.set(userId, new Set());\n    }\n    this.userRoles.get(userId).add(role);\n  }\n\n  // 检查权限\n  hasPermission(userId, permission) {\n    const roles = this.userRoles.get(userId);\n    if (!roles) return false;\n    for (const role of roles) {\n      if (this.roles.get(role)?.has(permission)) return true;\n    }\n    return false;\n  }\n}\n\n// 使用示例\nconst rbac = new RBAC();\nrbac.addRole('admin', ['user:read', 'user:write', 'user:delete']);\nrbac.addRole('editor', ['user:read', 'user:write']);\nrbac.addRole('viewer', ['user:read']);\n\nrbac.assignRole('alice', 'admin');\nrbac.assignRole('bob', 'viewer');\n\nconsole.log(rbac.hasPermission('alice', 'user:delete')); // true\nconsole.log(rbac.hasPermission('bob', 'user:delete'));   // false\n```",
+  "common_misunderstanding": "1. 认为RBAC角色越多越好 — 过多的角色会导致角色爆炸，应该合理规划角色层级和继承关系\n2. 认为RBAC能满足所有权限需求 — 对于需要基于属性（时间、IP、资源状态）的动态权限，需要ABAC模型补充",
+  "error_cases": [
+    {
+      "error": "角色权限冲突",
+      "description": "用户拥有多个角色，不同角色对同一资源的权限存在冲突",
+      "solution": "明确权限合并策略（取并集或取交集）；设计角色层级，避免权限重叠和冲突"
+    },
+    {
+      "error": "权限粒度不足",
+      "description": "RBAC角色权限过粗，无法满足细粒度控制需求",
+      "solution": "引入更细粒度的权限定义；考虑RBAC+ACL混合模型；或使用ABAC属性访问控制"
+    }
+  ],
+  "related_terms": ["acl", "abac", "permission", "authorization", "oauth2"],
+  "tags": ["security", "安全", "intermediate", "权限", "访问控制"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

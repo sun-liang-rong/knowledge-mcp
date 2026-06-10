@@ -1,0 +1,19 @@
+{
+  "id": "database_query-optimizer",
+  "term": "Query Optimizer",
+  "translation": "查询优化器",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "数据库内部负责将SQL查询转换为最优执行计划的核心组件，通过统计信息和代价模型选择最佳的访问路径和连接策略。",
+  "actual_meaning": "查询优化器决定了SQL的实际执行方式，理解其工作原理对于编写高效SQL和诊断性能问题至关重要。",
+  "when_used": "当需要理解SQL为何选择特定执行计划、优化查询性能或诊断执行计划变化时需要了解查询优化器。",
+  "example": "-- 查看PostgreSQL优化器的代价估算\nEXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT)\nSELECT o.*, c.name\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nWHERE o.created_at > '2024-01-01'\nAND o.status = 'completed';\n\n-- 结果示例:\n-- Hash Join (cost=100.00..2500.00 rows=5000)\n--   -> Seq Scan on orders (cost=0.00..1500.00 rows=5000)\n--   -> Hash (cost=50.00..50.00 rows=1000)\n--     -> Seq Scan on customers",
+  "best_practices": ["定期更新统计信息(ANALYZE)", "理解优化器的代价模型", "使用EXPLAIN ANALYZE验证实际执行", "避免过度干预优化器决策"],
+  "common_mistakes": ["统计信息过时导致错误的执行计划", "盲目使用查询提示(Hint)覆盖优化器", "不理解代价模型参数设置"],
+  "error_cases": [{"error": "优化器选择了错误的执行计划", "solution": "更新统计信息、检查参数设置或使用查询提示"}, {"error": "参数嗅探导致执行计划不稳定", "solution": "使用参数化查询或固定执行计划"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_execution-plan", "database_query-optimization"], "next_skills": ["database_query-hint", "database_optimizer-trace"], "related_skills": ["database_slow-query-log"], "scenarios": ["SQL性能调优", "执行计划分析", "数据库内核优化"]},
+  "related_terms": ["execution-plan", "query-optimization", "explain-analyze"],
+  "tags": ["optimizer", "performance", "internals"],
+  "source": "Database Internals - Alex Petrov"
+}

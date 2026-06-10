@@ -1,0 +1,21 @@
+{
+  "id": "aider_aider",
+  "term": "Aider",
+  "translation": "Aider编程助手",
+  "layer": "概念层",
+  "category": "aider",
+  "sub_category": "AI编程助手",
+  "difficulty": "beginner",
+  "definition": "一个开源的命令行AI编程助手，支持在终端中与AI协作编辑代码，直接修改项目文件。",
+  "actual_meaning": "Aider是一个强大的终端AI编程工具，支持GPT-4、Claude等多种模型。它能直接读取和修改项目文件，支持多文件编辑、Git集成、代码审查等功能。Aider的独特之处在于它能理解整个项目结构并进行跨文件的协调修改。",
+  "when_used": "1. 终端环境下的代码编写\n2. 多文件协调修改\n3. 代码重构和优化\n4. 快速原型开发",
+  "example": "```bash\n# 启动Aider\naider --model gpt-4\n\n# 添加文件到上下文\n/add src/app.ts src/utils.ts\n\n# 请求修改\n请添加一个用户认证中间件\n\n# 查看修改\n/diff\n```",
+  "common_misunderstanding": "1. Aider不是简单的聊天工具\n2. 需要明确指定要编辑的文件\n3. 修改会直接影响磁盘文件",
+  "error_cases": [{"error": "意外覆盖", "description": "AI修改了不相关的文件", "solution": "使用/add命令精确控制上下文范围"}],
+  "related_terms": ["claude_code", "cursor", "code_generation", "ai_pair_programming"],
+  "tags": ["aider", "AI编程助手", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "system-design_process-manager",
+  "term": "Process Manager",
+  "translation": "流程管理器",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "集中管理Saga流程的组件，维护流程状态并根据事件驱动下一步操作",
+  "actual_meaning": "比编排式Saga更灵活，流程管理器可以记住当前状态，处理复杂的条件分支和并行流程",
+  "when_used": "复杂业务流程、订单处理、工作流引擎",
+  "example": "// 流程管理器\nclass OrderProcessManager {\n  async handle(event) {\n    switch (this.state) {\n      case 'ORDERED':\n        await this.sendCommand('ReserveInventory');\n        this.state = 'INVENTORY_RESERVED';\n        break;\n      case 'INVENTORY_RESERVED':\n        await this.sendCommand('ProcessPayment');\n        this.state = 'PAYMENT_PROCESSED';\n        break;\n    }\n    await this.save();\n  }\n}",
+  "best_practices": ["流程管理器状态持久化", "状态变更和命令发送原子化", "处理超时和异常状态"],
+  "common_mistakes": ["不持久化流程状态", "不处理流程超时"],
+  "error_cases": [{"error": "流程管理器崩溃丢失当前状态", "solution": "状态变更持久化到数据库，重启后恢复"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["Saga模式", "事件驱动"], "next_skills": ["compensating-transaction"], "related_skills": ["saga-sd", "event-stream"], "scenarios": ["订单处理", "工作流"]},
+  "related_terms": ["saga-sd", "event-stream"],
+  "tags": ["流程", "状态机", "微服务"],
+  "source": "系统设计"
+}

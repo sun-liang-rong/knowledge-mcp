@@ -1,0 +1,19 @@
+{
+  "id": "python_beautifulsoup",
+  "term": "BeautifulSoup",
+  "translation": "BeautifulSoup 解析库",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "Python 的 HTML/XML 解析库，提供简洁的 API 遍历和搜索解析树，支持多种解析器（lxml、html.parser、html5lib）。",
+  "actual_meaning": "BeautifulSoup 将杂乱的 HTML 文档转换为树形结构，通过 CSS 选择器或方法链查找和提取数据，适合小规模爬取。",
+  "when_used": "网页数据提取、HTML 文档清理、邮件模板解析、RSS 解析等场景。",
+  "example": "from bs4 import BeautifulSoup\n\nhtml = '<html><body><h1>Title</h1><p class=\"content\">Hello</p></body></html>'\nsoup = BeautifulSoup(html, 'lxml')\n\ntitle = soup.find('h1').text  # 'Title'\ncontent = soup.select_one('.content').text  # 'Hello'\nlinks = soup.select('a[href]')  # 所有带 href 的 a 标签",
+  "best_practices": ["使用 lxml 解析器获得更好的性能", "使用 CSS 选择器（select）替代 find/find_all", "处理前先检查元素是否存在避免 AttributeError"],
+  "common_mistakes": ["未安装 lxml 导致解析器回退", "对 NoneType 调用 .text 属性", "编码问题导致中文乱码"],
+  "error_cases": [{"error": "AttributeError: 'NoneType' object has no attribute 'text'", "solution": "使用 if 元素 or try-except 处理元素不存在的情况"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["scrapy-framework", "selenium-py"], "related_skills": ["scrapy-framework"], "scenarios": ["简单网页爬取", "HTML 解析", "数据提取"]},
+  "related_terms": ["beautifulsoup", "html-parser", "css-selector", "web-scraping"],
+  "tags": ["beautifulsoup", "html", "parsing", "scraping"],
+  "source": "BeautifulSoup 官方文档"
+}

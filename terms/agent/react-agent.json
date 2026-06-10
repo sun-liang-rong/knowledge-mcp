@@ -1,0 +1,19 @@
+{
+  "id": "agent_react_agent",
+  "term": "ReAct Agent",
+  "translation": "推理行动智能体",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "基于ReAct（Reasoning + Acting）范式的Agent，交替进行推理（Thought）和行动（Action），每步先思考应该做什么，再执行操作，根据观察结果继续推理，形成Thought-Action-Observation循环。",
+  "实际_mean义": "ReAct是最经典的Agent模式：Thought(分析当前情况，决定下一步)→Action(调用工具)→Observation(获取结果)→Thought(分析结果，决定是否继续)。LangChain中的Agent默认就是ReAct模式。",
+  "when_used": "需要结合推理和工具使用的通用Agent场景、LangChain Agent开发、需要透明决策过程的场景。",
+  "example": "from langchain.agents import create_react_agent\nfrom langchain import hub\n\nprompt = hub.pull('hwchase17/react')\nagent = create_react_agent(llm, tools, prompt)\nexecutor = AgentExecutor(agent=agent, tools=tools, verbose=True)\n\n# ReAct执行过程：\n# Thought: 用户问的是天气，我需要查询天气工具\n# Action: get_weather(city='北京')\n# Observation: 北京今天晴，25度\n# Thought: 我已经获取到天气信息，可以回答用户了\n# Final Answer: 北京今天天气晴朗，温度25度。",
+  "best_practices": ["ReAct提示词要包含清晰的格式规范", "设置最大迭代次数避免循环", "verbose模式便于调试推理过程"],
+  "common_mistakes": ["ReAct格式不规范导致LLM输出解析失败", "不设置迭代上限导致无限循环", "Thought质量低导致Action选择不当"],
+  "error_cases": [{"error": "LLM输出的格式不符合ReAct模板导致解析失败", "solution": "使用结构化输出（如Function Calling）替代纯文本格式的ReAct"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-loop", "agent-reasoning"], "next_skills": ["plan-and-execute", "reflexion-agent"], "related_skills": ["function-calling-agent", "agent-planning"], "scenarios": ["通用AI助手", "知识问答Agent", "工具调用Agent"]},
+  "related_terms": ["agent-reasoning", "function-calling-agent", "agent-planning"],
+  "tags": ["agent", "react", "reasoning", "acting", "architecture"],
+  "source": "Yao et al., 2023 - ReAct: Synergizing Reasoning and Acting in Language Models"
+}

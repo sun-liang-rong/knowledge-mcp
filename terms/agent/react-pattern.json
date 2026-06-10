@@ -1,0 +1,24 @@
+{
+  "id": "agent_react_pattern",
+  "term": "ReAct Pattern",
+  "translation": "ReAct模式",
+  "layer": "概念层",
+  "category": "agent",
+  "sub_category": "推理模式",
+  "difficulty": "advanced",
+  "definition": "ReAct（Reasoning + Acting）模式是一种让AI智能体在推理（思考）和行动（执行工具调用）之间交替进行的框架，通过思考-行动-观察的循环来解决复杂任务。",
+  "actual_meaning": "ReAct模式的核心思想是让大模型像人类一样'边想边做'：先推理当前情况和下一步计划，再执行具体行动，然后观察行动结果并继续推理。这个模式解决了纯推理（CoT）无法获取外部信息和纯行动缺乏规划的问题。在实际实现中，LangChain的AgentExecutor和大部分智能体框架都基于ReAct模式。它使智能体能够动态调整策略、处理错误并逐步接近目标。",
+  "when_used": "1. 构建能够使用工具解决复杂问题的AI智能体\n2. 任务需要多步推理和外部信息获取的交替进行\n3. 需要智能体具备动态规划和错误恢复能力",
+  "example": "```python\nfrom langchain.agents import AgentExecutor, create_react_agent\nfrom langchain_openai import ChatOpenAI\nfrom langchain import hub\n\nllm = ChatOpenAI(model=\"gpt-4\")\nprompt = hub.pull(\"hwchase17/react\")\ntools = [search_tool, calculator_tool]\n\n# 创建ReAct智能体\nagent = create_react_agent(llm, tools, prompt)\nexecutor = AgentExecutor(\n    agent=agent,\n    tools=tools,\n    verbose=True,\n    max_iterations=10,\n    handle_parsing_errors=True\n)\n\n# 智能体会交替进行思考和行动\nresult = executor.invoke({\"input\": \"2024年诺贝尔物理学奖得主的研究贡献是什么？\"})\n# 思考->搜索->观察->思考->总结\n```",
+  "common_misunderstanding": "1. 以为ReAct只是简单的提示词模板，实际上它是一种系统性的推理-行动框架，需要配合工具管理和错误处理\n2. 认为ReAct模式总是优于其他模式，对于简单的单步任务，直接工具调用更高效",
+  "error_cases": [
+    {"error": "无限循环", "description": "智能体在推理-行动循环中无法收敛，反复执行相同的操作", "solution": "设置max_iterations限制，添加循环检测逻辑"},
+    {"error": "推理错误导致行动偏差", "description": "模型推理出错，选择了错误的工具或参数", "solution": "优化工具描述使其更清晰，添加行动前的验证步骤"}
+  ],
+  "related_terms": ["tool_selection", "task_decomposition", "agent_memory", "chain_of_thought"],
+  "tags": ["agent", "推理模式", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

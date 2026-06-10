@@ -1,0 +1,19 @@
+{
+  "id": "linux_systemd-slice",
+  "term": "systemd Slice",
+  "translation": "systemd 切片",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "systemd Slice 是 cgroup 的管理单元，用于组织和限制一组服务的资源使用，支持层级化资源分配。",
+  "actual_meaning": "Slice 通过 systemd 接口管理 cgroup，比直接操作 cgroup 文件系统更方便，是 systemd 资源管理的核心抽象。",
+  "when_used": "需要对服务组进行统一的资源限制时使用。",
+  "example": "# /etc/systemd/system/app.slice\n[Unit]\nDescription=Application Slice\n\n[Slice]\nMemoryMax=2G\nCPUQuota=200%\nIOWeight=500\n\n# /etc/systemd/system/my-app.service\n[Service]\nSlice=app.slice\nExecStart=/usr/local/bin/my-app\n\n# 查看切片状态\nsystemd-cgls\nsystemd-cgtop\n\n# 动态调整资源\nsudo systemctl set-property app.slice MemoryMax=4G",
+  "best_practices": ["使用自定义 Slice 隔离不同应用组", "使用 systemd-cgtop 监控资源使用", "在 Slice 中设置默认资源限制", "使用 systemctl set-property 动态调整"],
+  "common_mistakes": ["Slice 名称格式不正确（必须以 .slice 结尾）", "资源限制与实际需求不匹配", "未考虑父 Slice 的资源约束"],
+  "error_cases": [{"error": "Memory limit exceeded", "solution": "增加 MemoryMax 或优化应用内存使用"}, {"error": "CPU throttled", "solution": "增加 CPUQuota 或优化 CPU 使用"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["systemctl", "cgroup"], "next_skills": ["systemd-scope"], "related_skills": ["cgroup", "cgroup-cpu"], "scenarios": ["资源隔离", "多租户管理", "性能控制"]},
+  "related_terms": ["systemd-scope", "cgroup"],
+  "tags": ["systemd", "slice", "cgroup", "resource-management"],
+  "source": "systemd Documentation"
+}

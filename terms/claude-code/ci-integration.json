@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_ci-integration",
+  "term": "CI Integration",
+  "translation": "CI 集成",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "将 Claude Code 集成到持续集成流水线中的能力。",
+  "actual_meaning": "在 CI/CD 流程中使用 Claude 进行自动代码审查、测试生成、文档更新等。",
+  "when_used": "需要自动化代码质量检查、PR 审查、测试生成时。",
+  "example": "```yaml\n# GitHub Actions 示例\nname: Claude Code Review\non: [pull_request]\njobs:\n  review:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Claude Review\n        run: |\n          git diff origin/main | claude \"审查这些变更\" > review.md\n```",
+  "best_practices": ["在 PR 流程中自动触发审查", "将 Claude 输出集成到 GitHub 评论", "设置超时避免阻塞流水线"],
+  "common_mistakes": ["未设置 API 密钥导致 CI 失败", "Claude 输出未格式化导致可读性差"],
+  "error_cases": [{"error": "CI 中 Claude API 调用失败", "solution": "检查 API 密钥配置和网络连接"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["claude-code_pipe-mode", "claude-code_hooks"], "next_skills": ["claude-code_orchestration"], "related_skills": ["claude-code_custom-commands"], "scenarios": ["自动化代码审查", "CI/CD 流水线"]},
+  "related_terms": ["claude-code_pipe-mode", "claude-code_hooks"],
+  "tags": ["ci", "cd", "automation", "集成"],
+  "source": "Claude Code 最佳实践"
+}

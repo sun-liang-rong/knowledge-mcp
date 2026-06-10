@@ -1,0 +1,20 @@
+{
+  "id": "react_react-context-pattern",
+  "term": "Context Pattern",
+  "translation": "上下文模式",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "使用React Context在组件树中传递数据而无需逐层传递props的技术模式，适用于全局共享数据如主题、语言、认证状态。",
+  "实际_meaning": "在实际开发中用于主题切换、语言切换、用户认证状态、全局配置等需要跨多层组件共享的数据。",
+  "实际_meaning": "在实际开发中用于主题切换、语言切换、用户认证状态、全局配置等需要跨多层组件共享的数据。",
+  "when_used": "主题/语言切换、用户认证、全局配置、避免props drilling等场景。",
+  "example": "const ThemeContext = createContext('light')\nfunction ThemeProvider({ children }) {\n  const [theme, setTheme] = useState('light')\n  return (\n    <ThemeContext.Provider value={{ theme, setTheme }}>\n      {children}\n    </ThemeContext.Provider>\n  )\n}\nfunction useTheme() { return useContext(ThemeContext) }",
+  "best_practices": ["将Context和Provider封装为自定义hook", "将状态和dispatch分离到不同Context", "使用memo优化Provider的value"],
+  "common_mistakes": ["Context值变化导致所有消费者重渲染", "一个Context存储过多状态", "在Provider外部使用useContext"],
+  "error_cases": [{"error": "Context值变化导致大面积重渲染", "solution": "拆分多个Context，使用memo优化value对象，或使用useMemo缓存"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["react_hooks", "react_state-management"], "next_skills": ["react_state-management", "react_compound-component"], "related_skills": ["react_state-management", "react_compound-component"], "scenarios": ["主题切换", "认证状态", "语言切换", "全局配置"]},
+  "related_terms": ["createContext", "useContext", "Provider", "props-drilling"],
+  "tags": ["上下文", "状态管理", "全局数据", "模式"],
+  "source": "React官方文档"
+}

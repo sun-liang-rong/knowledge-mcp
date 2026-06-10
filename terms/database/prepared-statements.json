@@ -1,0 +1,19 @@
+{
+  "id": "database_prepared-statements",
+  "term": "Prepared Statements",
+  "translation": "预编译语句",
+  "layer": "术语层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "将SQL语句模板预先发送给数据库编译和优化，后续执行时只需传递参数值，避免重复编译开销并防止SQL注入。",
+  "actual_meaning": "数据库首次收到预编译语句时进行解析、验证和优化生成执行计划，后续执行复用该计划。参数化传值天然防止SQL注入。",
+  "when_used": "需要反复执行相同结构的SQL；防止SQL注入攻击；减少SQL解析开销提升性能。",
+  "example": "// Java PreparedStatement\nString sql = \"SELECT * FROM users WHERE email = ? AND status = ?\";\nPreparedStatement stmt = conn.prepareStatement(sql);\nstmt.setString(1, \"test@example.com\");\nstmt.setString(2, \"active\");\nResultSet rs = stmt.executeQuery();\n\n-- PostgreSQL预编译\nPREPARE user_query (text, text) AS\n  SELECT * FROM users WHERE email = $1 AND status = $2;\nEXECUTE user_query('test@example.com', 'active');",
+  "best_practices": ["始终使用参数化查询而非字符串拼接", "复用PreparedStatement对象减少编译", "合理设置预编译语句缓存大小", "ORM框架默认使用预编译语句"],
+  "common_mistakes": ["使用字符串拼接SQL导致注入风险", "每次请求创建新的PreparedStatement", "不理解预编译缓存失效条件", "混淆客户端和服务端预编译的区别"],
+  "error_cases": [{"error": "预编译语句缓存溢出，频繁重新编译", "solution": "增大数据库的prepared statement缓存大小，或检查是否有大量不同结构的SQL导致缓存污染"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_query-optimization", "database_index"], "next_skills": ["database_stored-procedures", "database_query-plan"], "related_skills": ["database_stored-procedures", "database_orm"], "scenarios": ["高频查询优化", "安全防护（防注入）", "数据库连接池配合使用"]},
+  "related_terms": ["orm", "query-optimization", "stored-procedures"],
+  "tags": ["prepared-statement", "security", "performance", "sql-injection"],
+  "source": "数据库编程接口"
+}

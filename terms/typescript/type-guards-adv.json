@@ -1,0 +1,19 @@
+{
+  "id": "typescript_type_guards_adv",
+  "term": "Type Guards (Advanced)",
+  "translation": "类型守卫（进阶）",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "类型守卫的高级用法，包括自定义类型守卫函数的组合、泛型类型守卫、守卫谓词的逻辑组合和深层嵌套收窄。",
+  "actual_meaning": "进阶类型守卫包括：1) 多个守卫组合形成复合守卫；2) 泛型守卫函数复用收窄逻辑；3) 守卫谓词的逻辑与/或组合；4) 递归守卫处理深层嵌套结构；5) 断言函数与守卫的配合使用。",
+  "when_used": "1. 复杂数据验证和收窄\n2. 运行时类型检查库\n3. API 响应数据校验\n4. 复杂联合类型的精确收窄",
+  "example": "```typescript\n// 泛型类型守卫\nfunction isArrayOf<T>(\n  value: unknown,\n  guard: (item: unknown) => item is T\n): value is T[] {\n  return Array.isArray(value) && value.every(guard);\n}\n\nfunction isString(v: unknown): v is string {\n  return typeof v === 'string';\n}\n\nconst data: unknown = ['a', 'b', 'c'];\nif (isArrayOf(data, isString)) {\n  data; // string[]\n}\n\n// 守卫组合\nfunction isDefined<T>(value: T | null | undefined): value is T {\n  return value != null;\n}\n\nfunction isObject(value: unknown): value is Record<string, unknown> {\n  return typeof value === 'object' && value !== null && !Array.isArray(value);\n}\n\nfunction isUser(value: unknown): value is { name: string; email: string } {\n  return isObject(value)\n    && typeof value.name === 'string'\n    && typeof value.email === 'string';\n}\n\n// 递归守卫\ntype JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };\n\nfunction isJsonValue(value: unknown): value is JsonValue {\n  if (value === null) return true;\n  if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') return true;\n  if (Array.isArray(value)) return value.every(isJsonValue);\n  if (isObject(value)) return Object.values(value).every(isJsonValue);\n  return false;\n}\n\n// 断言函数组合\nfunction assertIsString(value: unknown): asserts value is string {\n  if (typeof value !== 'string') throw new TypeError('Expected string');\n}\n```",
+  "best_practices": ["封装可复用的泛型类型守卫函数", "组合简单守卫构建复杂守卫", "断言函数用于提前终止不可能的状态", "为守卫函数编写单元测试确保准确性"],
+  "common_mistakes": ["守卫函数返回 true 但实际类型不匹配", "守卫谓词类型与实现不一致", "过度复杂的守卫函数难以维护", "忽略守卫函数的运行时开销"],
+  "error_cases": [{"error": "Type guard is not narrowing correctly", "solution": "检查守卫函数的返回类型声明和实现是否一致"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["type-guard", "type-predicate"], "next_skills": ["control-flow-analysis"], "related_skills": ["assertion-functions", "discriminated-union"], "scenarios": ["数据验证", "API 校验", "类型收窄"]},
+  "related_terms": ["type-guard", "type-predicate", "assertion-functions"],
+  "tags": ["typescript", "类型守卫", "高级", "验证"],
+  "source": "开发者知识图谱"
+}

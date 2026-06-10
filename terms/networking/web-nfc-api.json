@@ -1,0 +1,19 @@
+{
+  "id": "networking_web_nfc_api",
+  "term": "Web NFC API",
+  "translation": "Web NFC API",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "Web NFC API 允许 Web 应用读写 NFC（近场通信）标签，实现浏览器中的 NFC 数据交换功能。",
+  "actual_meaning": "Web NFC 使 PWA 和 Web 应用能够与 NFC 标签交互，用于资产追踪、门禁系统、电子名片交换等场景。",
+  "when_used": "NFC 标签读写应用、资产管理系统、门禁控制、电子名片应用。",
+  "example": "const reader = new NDEFReader();\nawait reader.scan();\nreader.addEventListener('reading', ({ serialNumber, message }) => {\n  console.log('NFC tag:', serialNumber);\n  for (const record of message.records) {\n    console.log('Record type:', record.recordType);\n  }\n});\nawait writer.write('Hello NFC');",
+  "best_practices": ["处理多种 NDEF 记录类型", "提供清晰的 NFC 使用引导", "处理 NFC 不可用的回退"],
+  "common_mistakes": ["仅支持 NDEF 格式忽略原始数据", "未处理 NFC 读取器冲突", "忽略设备 NFC 开关状态检查"],
+  "error_cases": [{"error": "NFC not supported or not enabled", "solution": "确认设备支持 NFC 且浏览器支持 Web NFC API（仅 Chrome Android）"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["web-serial-api"], "related_skills": ["web-bluetooth-api", "web-usb-api"], "scenarios": ["NFC 标签读写", "资产追踪", "门禁系统"]},
+  "related_terms": ["web-bluetooth-api", "web-usb-api"],
+  "tags": ["networking", "nfc", "iot", "web-api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Web_NFC_API"
+}

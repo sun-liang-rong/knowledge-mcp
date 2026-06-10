@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-log-driver",
+  "term": "Docker Log Driver",
+  "translation": "Docker 日志驱动",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "Docker 用于收集和转发容器日志的驱动程序",
+  "actual_meaning": "日志驱动决定容器日志的存储和转发方式，默认 json-file 存储在本地，可配置为 syslog、fluentd、awslogs 等将日志发送到外部系统",
+  "when_used": "需要将容器日志发送到集中式日志系统，或需要自定义日志格式时",
+  "example": "# 全局配置 /etc/docker/daemon.json\n{\"log-driver\": \"fluentd\", \"log-opts\": {\"fluentd-address\": \"localhost:24224\"}}\n# 单容器配置\ndocker run --log-driver=json-file --log-opt max-size=10m myapp",
+  "best_practices": ["生产环境使用集中式日志方案", "配置日志轮转防止磁盘占满", "选择与现有日志基础设施兼容的驱动"],
+  "common_mistakes": ["使用默认配置导致日志无限增长", "日志驱动不支持 docker logs 命令", "未配置日志轮转导致磁盘空间耗尽"],
+  "error_cases": [{"error": "docker logs 命令无输出", "solution": "检查当前日志驱动是否支持 docker logs，非 json-file 和 local 驱动可能不支持"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-logging"], "next_skills": ["docker-log-rotation"], "related_skills": ["docker-log-rotation", "docker-logging"], "scenarios": ["集中式日志收集", "日志系统配置"]},
+  "related_terms": ["docker-logging", "docker-log-rotation"],
+  "tags": ["logging", "driver", "observability"],
+  "source": "Docker 官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-memory-types",
+  "term": "Claude Code Memory Types",
+  "translation": "Claude Code 记忆类型",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code 的多层次记忆系统，包括 CLAUDE.md 文件、会话记忆和项目上下文三种类型。",
+  "actual_meaning": "记忆系统使 Claude Code 能跨会话保留项目知识：CLAUDE.md 存储持久化指令，会话记忆保存当前对话上下文，项目上下文自动索引代码库结构。",
+  "when_used": "需要让 Claude 记住项目规范、编码风格、架构决策等长期知识时。",
+  "example": "```markdown\n# CLAUDE.md 中的记忆管理\n\n## 项目架构\n- 使用 NestJS + TypeORM + PostgreSQL\n- 遵循 DDD 分层架构\n\n## 编码规范\n- 使用 2 空格缩进\n- 所有 API 使用 DTO 验证\n- 错误处理使用 ExceptionFilter\n\n## 重要决策\n- 2024-01: 迁移到 UUID 主键\n- 2024-02: 引入 Redis 缓存层\n```",
+  "best_practices": ["将项目关键决策记录在 CLAUDE.md 中", "定期清理过时的记忆内容", "使用子目录的 CLAUDE.md 记录模块特定信息"],
+  "common_mistakes": ["CLAUDE.md 内容过多导致浪费上下文窗口", "不更新过时的架构信息导致 Claude 给出错误建议"],
+  "error_cases": [{"error": "Claude not following project conventions", "solution": "检查 CLAUDE.md 是否包含相关规范且路径正确"}, {"error": "Memory not persisting across sessions", "solution": "确认 CLAUDE.md 文件在项目根目录"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-cli", "claude-md-frontmatter"], "next_skills": ["claude-projects-workspace", "claude-teams"], "related_skills": ["memory", "project-context"], "scenarios": ["团队知识管理", "项目规范维护"]},
+  "related_terms": ["memory", "claude-md", "project-context"],
+  "tags": ["memory", "knowledge", "persistence"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/memory"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "testing_percy_test",
+  "term": "Percy",
+  "translation": "Percy视觉测试平台",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "BrowserStack旗下的视觉测试平台，支持跨浏览器视觉回归测试，可集成多种测试框架和CI工具。",
+  "actual_meaning": "Percy捕获页面快照并进行智能像素对比，支持跨浏览器（Chrome、Firefox、Safari）视觉测试。与Cypress、Playwright、Selenium等测试框架集成。支持响应式测试（不同屏幕尺寸）。提供Review工作流和API。适合需要跨浏览器视觉一致性的项目。",
+  "when_used": "1. 跨浏览器视觉回归测试\n2. 响应式设计验证\n3. PR中的视觉变更审查\n4. 设计系统一致性验证",
+  "example": "```javascript\n// Playwright集成\nimport { test, expect } from '@playwright/test';\nimport percySnapshot from '@percy/playwright';\n\ntest('homepage visual test', async ({ page }) => {\n  await page.goto('/');\n  await percySnapshot(page, 'Homepage');\n});\n\ntest('responsive visual test', async ({ page }) => {\n  await page.goto('/');\n  await percySnapshot(page, 'Homepage - Desktop', {\n    widths: [1280, 768, 375]\n  });\n});\n\n// Cypress集成\ndescribe('Visual Tests', () => {\n  it('should match snapshot', () => {\n    cy.visit('/');\n    cy.percySnapshot('Homepage');\n  });\n});\n\n// CLI运行\n// npx percy exec -- node test-script.js\n```",
+  "best_practices": ["为关键页面创建视觉快照", "配置响应式宽度测试多尺寸", "使用Percy Review工作流审批变更"],
+  "common_mistakes": ["未等待页面加载完成就截图", "动态内容导致快照不稳定", "未配置基线分支导致首次运行全部为新增"],
+  "error_cases": [{"error": "Visual diff detected", "solution": "在Percy UI中审查差异，Approve或Reject"}, {"error": "Snapshot failed", "solution": "检查Percy token配置和网络连接"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["applitools"], "related_skills": ["chromatic-test"], "scenarios": ["跨浏览器视觉测试", "响应式设计验证"]},
+  "related_terms": ["testing_chromatic_test"],
+  "tags": ["testing", "Percy", "视觉测试", "跨浏览器", "BrowserStack"],
+  "source": "开发者知识图谱"
+}

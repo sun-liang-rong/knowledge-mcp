@@ -1,0 +1,19 @@
+{
+  "id": "vue_functional-component",
+  "term": "Functional Component",
+  "translation": "函数式组件",
+  "layer": "概念层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "没有状态和实例的组件，仅是一个接收props并返回VNode的纯函数，Vue 3中无需特殊声明。",
+  "actual_meaning": "在Vue 3中函数式组件已无显著性能优势，主要用于纯展示型组件，不涉及响应式状态和生命周期。",
+  "when_used": "渲染纯展示型UI、包装第三方组件、需要高性能的列表项渲染时使用。",
+  "example": "function MyComponent(props, { slots, emit, attrs }) {\n  return h('div', { class: 'wrapper' }, slots.default?.())\n}\nMyComponent.props = ['title']",
+  "best_practices": ["仅在确实不需要响应式状态时使用", "配合h函数或JSX编写", "明确声明props"],
+  "common_mistakes": ["在函数式组件中尝试使用this访问响应式数据", "误以为函数式组件在Vue 3中仍有性能优势", "忘记声明props导致属性被当作attrs"],
+  "error_cases": [{"error": "函数式组件无法触发事件", "solution": "通过第二个参数的emit函数触发事件，而非this.$emit"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_component", "vue_render-function"], "next_skills": ["vue_jsx", "vue_render-function"], "related_skills": ["vue_render-function", "vue_jsx"], "scenarios": ["纯展示组件", "高性能列表", "组件包装"]},
+  "related_terms": ["render-function", "h()", "VNode", "JSX"],
+  "tags": ["函数式", "组件模式", "性能"],
+  "source": "Vue.js官方文档"
+}

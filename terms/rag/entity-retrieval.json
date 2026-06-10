@@ -1,0 +1,19 @@
+{
+  "id": "rag_entity_retrieval",
+  "term": "Entity Retrieval",
+  "translation": "实体检索",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "以命名实体为中心进行检索，找到与查询实体相关的信息和文档",
+  "actual_meaning": "在实际开发中，识别查询中的实体，在实体索引中查找实体信息及其关联文档，支持实体级别的精确检索",
+  "when_used": "当查询明确涉及特定人名、地名、组织或产品等实体时",
+  "example": "```python\ndef entity_retrieval(query):\n    # 实体识别\n    entities = ner_model.extract(query)\n    \n    results = []\n    for entity in entities:\n        # 查找实体信息\n        entity_info = entity_index.lookup(entity)\n        # 查找相关文档\n        related_docs = entity_doc_index.get_docs(entity)\n        results.append({\n            'entity': entity,\n            'info': entity_info,\n            'documents': related_docs\n        })\n    return results\n```",
+  "best_practices": ["建立实体索引和实体消歧", "维护实体间关系", "支持实体属性查询", "实体检索与全文检索结合"],
+  "common_mistakes": ["实体识别不准确", "同名实体未消歧", "实体索引更新不及时"],
+  "error_cases": [{"error": "同名不同实体被混淆", "solution": "实现基于上下文的实体消歧"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["knowledge-graph-retrieval", "graph-retrieval"], "related_skills": ["metadata-enrichment", "citation-retrieval"], "scenarios": ["实体问答", "知识库搜索", "人物/组织信息查询"]},
+  "related_terms": ["knowledge-graph-retrieval", "graph-retrieval"],
+  "tags": ["retrieval", "entity", "ner", "knowledge"],
+  "source": "Entity-centric IR Research"
+}

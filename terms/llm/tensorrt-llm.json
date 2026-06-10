@@ -1,0 +1,19 @@
+{
+  "id": "llm_tensorrt-llm",
+  "term": "TensorRT-LLM",
+  "translation": "TensorRT-LLM",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "NVIDIA提供的LLM推理优化工具，通过TensorRT编译器和专用优化实现NVIDIA GPU上的最高推理性能。",
+  "actual_meaning": "TensorRT-LLM将LLM模型编译为TensorRT引擎，包含算子融合、量化、KV缓存优化、 inflight batching等优化。相比vLLM和HuggingFace，TensorRT-LLM在NVIDIA GPU上通常能提供2-3倍的吞吐量提升。支持FP8、INT4等量化精度，与Triton服务器深度集成。",
+  "when_used": "1. 追求极致推理性能\n2. NVIDIA GPU部署\n3. 大规模推理服务\n4. 与Triton服务器集成\n5. 生产环境优化",
+  "example": "```bash\n# 安装\npip install tensorrt-llm -U --pre --extra-index-url https://pypi.nvidia.com\n\n# 转换模型为TensorRT引擎\npython convert_checkpoint.py \\\n    --model_dir ./llama-2-7b \\\n    --output_dir ./trtllm_checkpoint \\\n    --dtype float16 \\\n    --use_gemm_plugin auto\n\n# 构建TensorRT引擎\ntrtllm-build \\\n    --checkpoint_dir ./trtllm_checkpoint \\\n    --output_dir ./trtllm_engine \\\n    --gemm_plugin float16 \\\n    --max_batch_size 8 \\\n    --max_input_len 2048 \\\n    --max_output_len 512\n\n# 运行推理\npython run.py \\\n    --engine_dir ./trtllm_engine \\\n    --max_output_len 100 \\\n    --tokenizer_dir ./llama-2-7b\n```\n\n```python\n# Python API\nimport tensorrt_llm\nfrom tensorrt_llm.runtime import ModelRunner\n\n# 加载引擎\nrunner = ModelRunner.from_dir(\n    engine_dir=\"./trtllm_engine\",\n    lora_dir=None\n)\n\n# 推理\noutputs = runner.generate(\n    batch_input_ids=[input_ids],\n    max_new_tokens=256,\n    end_id=2,  # EOS token\n    pad_id=0,\n    temperature=0.7,\n    top_k=50,\n    top_p=0.9\n)\n\n# 与Triton集成部署\n# 配置ensemble模型:\n# preprocessor -> tensorrt_llm -> postprocessor\n\n# 量化构建\ntrtllm-build \\\n    --checkpoint_dir ./trtllm_checkpoint \\\n    --output_dir ./trtllm_engine_int4 \\\n    --use_gemm_plugin auto \\\n    --use_weight_only \\\n    --weight_only_precision int4\n```",
+  "best_practices": ["使用FP8或INT4量化获得最佳性能", "合理设置max_batch_size平衡延迟和吞吐", "使用inflight batching处理动态负载", "与Triton服务器配合使用"],
+  "common_mistakes": ["引擎参数与实际输入不匹配", "不使用专用插件导致性能损失", "忽略warmup导致首次推理延迟高", "版本不兼容导致构建失败"],
+  "error_cases": [{"error": "引擎构建失败", "solution": "检查GPU架构兼容性和TensorRT版本"}, {"error": "推理结果错误", "solution": "检查量化精度，使用FP16验证"}, {"error": "性能未达预期", "solution": "启用所有优化插件，调整批处理参数"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["llm", "gpu", "tensorrt", "cuda"], "next_skills": ["triton-server", "distributed-inference"], "related_skills": ["triton-server", "quantized-model", "vllm-deploy"], "scenarios": ["极致性能优化", "NVIDIA GPU部署", "生产推理服务"]},
+  "related_terms": ["triton-server", "quantized-model", "flash-attention", "vllm-deploy"],
+  "tags": ["LLM", "NVIDIA", "推理优化", "TensorRT"],
+  "source": "NVIDIA TensorRT-LLM文档"
+}

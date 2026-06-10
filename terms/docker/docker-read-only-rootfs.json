@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-read-only-rootfs",
+  "term": "Read-Only Root Filesystem",
+  "translation": "只读根文件系统",
+  "layer": "最佳实践层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "通过 --read-only 参数将容器的根文件系统设置为只读，防止运行时修改",
+  "actual_meaning": "只读根文件系统防止容器内恶意进程修改系统文件或写入后门，需要写入的目录通过 tmpfs 挂载",
+  "when_used": "需要增强容器安全性，防止容器被入侵后篡改文件时",
+  "example": "docker run --read-only --tmpfs /tmp:rw,noexec,nosuid myapp\n# docker-compose\nservices:\n  app:\n    read_only: true\n    tmpfs:\n      - /tmp:rw,noexec,nosuid\n      - /var/run:rw,noexec,nosuid",
+  "best_practices": ["生产容器使用只读根文件系统", "通过 tmpfs 挂载需要写入的目录", "配合 tmpfs 的 noexec 选项增强安全"],
+  "common_mistakes": ["未提供 tmpfs 导致应用无法写临时文件", "tmpfs 路径遗漏导致应用启动失败", "未测试就启用只读导致运行时错误"],
+  "error_cases": [{"error": "Read-only file system 错误", "solution": "识别应用需要写入的目录，通过 tmpfs 挂载这些目录"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-security", "docker-user"], "next_skills": ["docker-capabilities", "seccomp-profile"], "related_skills": ["docker-tmpfs", "docker-capabilities"], "scenarios": ["容器安全加固", "不可变基础设施"]},
+  "related_terms": ["docker-tmpfs", "docker-security"],
+  "tags": ["security", "filesystem", "read-only"],
+  "source": "Docker 官方文档"
+}

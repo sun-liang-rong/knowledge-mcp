@@ -1,0 +1,28 @@
+{
+  "id": "backend_api_gateway",
+  "term": "API Gateway",
+  "translation": "API网关",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "API网关是微服务架构中的统一入口点，负责请求路由、认证、限流、协议转换等横切关注点。",
+  "actual_meaning": "将认证、限流、日志等公共逻辑集中处理，简化各微服务的实现复杂度。",
+  "when_used": "微服务架构统一入口、API管理、对外暴露API。",
+  "example": "# Kong/Nginx配置示例\n/api/users/** -> user-service:8001\n/api/orders/** -> order-service:8002\n\n# 网关处理：认证、限流、日志、负载均衡",
+  "best_practices": [
+    "网关只做路由和横切关注点处理，不包含业务逻辑",
+    "网关本身需要高可用部署",
+    "使用成熟的API网关产品（Kong, APISIX, AWS API Gateway）"
+  ],
+  "common_mistakes": [
+    "在网关中编写业务逻辑导致单点瓶颈",
+    "网关成为单点故障"
+  ],
+  "error_cases": [
+    {"error": "网关超时但后端服务正常", "solution": "调整网关的超时配置，匹配后端服务的实际响应时间"}
+  ],
+  "skill_tree": {"level": "senior", "prerequisites": ["rest-api", "microservices"], "next_skills": ["service-mesh", "service-discovery"], "related_skills": ["load-balancing", "reverse-proxy", "authentication"], "scenarios": ["微服务架构", "API管理"]},
+  "related_terms": ["service-discovery", "load-balancing", "reverse-proxy"],
+  "tags": ["微服务", "架构", "网关"],
+  "source": "微服务架构设计"
+}

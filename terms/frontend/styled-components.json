@@ -1,0 +1,32 @@
+{
+  "id": "frontend_styled_components",
+  "term": "Styled Components",
+  "translation": "CSS-in-JS 样式方案",
+  "layer": "框架层",
+  "category": "frontend",
+  "sub_category": "前端开发",
+  "difficulty": "intermediate",
+  "definition": "一种 CSS-in-JS 方案，允许在 JavaScript 中直接编写带有实际 CSS 语法的组件样式，通过标签模板字符串创建带有样式的 React 组件。",
+  "actual_meaning": "Styled Components 将样式与组件紧密绑定，每个样式组件生成唯一的类名，实现样式局部作用域。它支持基于 props 的动态样式、主题系统（ThemeProvider）、自动添加浏览器前缀等功能。虽然有运行时开销，但在 React 生态中非常流行。近年社区逐渐向零运行时方案（如 CSS Modules、vanilla-extract、Tailwind CSS）迁移。",
+  "when_used": "1. React 项目中需要组件级别的样式隔离时\n2. 需要根据组件 props 动态切换样式时\n3. 需要主题切换（暗黑模式等）功能时\n4. 偏好在 JS 中编写完整 CSS 语法时",
+  "example": "```javascript\nimport styled, { ThemeProvider } from 'styled-components';\n\nconst Button = styled.button`\n  background: ${props => props.primary ? '#1890ff' : '#fff'};\n  color: ${props => props.primary ? '#fff' : '#333'};\n  padding: 8px 16px;\n  border-radius: 4px;\n  border: 1px solid #1890ff;\n\n  &:hover {\n    opacity: 0.8;\n  }\n`;\n\nfunction App() {\n  return (\n    <div>\n      <Button>Default</Button>\n      <Button primary>Primary</Button>\n    </div>\n  );\n}\n```",
+  "common_misunderstanding": "1. 认为 CSS-in-JS 没有性能问题，实际上运行时注入样式有额外开销，大型项目中可能影响性能\n2. 认为 styled-components 是唯一选择，实际上还有 emotion、vanilla-extract、Stitches 等替代方案",
+  "error_cases": [
+    {
+      "error": "服务端渲染（SSR）时样式闪烁",
+      "description": "服务端和客户端生成的类名不一致导致 hydration 不匹配",
+      "solution": "正确配置 SSR 的 ServerStyleSheet，确保服务端和客户端使用相同的样式"
+    },
+    {
+      "error": "动态样式导致大量类名生成",
+      "description": "每个不同的 props 值都生成一个新的样式类，导致 CSS 膨胀",
+      "solution": "减少基于连续值的动态样式，使用 CSS 变量传递动态值"
+    }
+  ],
+  "related_terms": ["css-modules", "css-variables", "tailwindcss"],
+  "tags": ["frontend", "前端", "CSS", "CSS-in-JS", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "llm_model_merging_llm",
+  "term": "Model Merging (LLM)",
+  "translation": "模型合并（LLM）",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "将多个微调模型的参数合并为一个模型的技术，无需额外训练即可获得综合多个模型能力的新模型。",
+  "actual_meaning": "在实际开发中，模型合并通过权重平均、SLERP、TIES等方法将多个LoRA或全参数模型合并。可以组合不同模型的特长，如代码能力+数学能力。mergekit是最常用的工具。",
+  "when_used": "组合多个模型能力、创建定制模型、无需额外训练获取新能力时使用。",
+  "example": "# mergekit配置示例\n# merge_config.yaml\nmodels:\n  - model: model_a  # 代码模型\n    parameters:\n      weight: 0.5\n  - model: model_b  # 数学模型\n    parameters:\n      weight: 0.5\nmerge_method: slerp\nbase_model: base_model\ndtype: bfloat16\n# 执行合并\n# mergekit-yaml merge_config.yaml --out-shard-size 1B merged_model",
+  "best_practices": ["选择能力互补的模型", "使用SLERP而非简单平均", "评估合并后模型的综合能力"],
+  "common_mistakes": ["合并不相关的模型导致能力退化", "权重分配不合理", "不评估合并效果"],
+  "error_cases": [{"error": "合并后模型性能下降", "solution": "调整权重比例或使用TIES/DARE方法"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["fine-tuning-adv", "lora"], "next_skills": ["model-soup", "model-ensemble"], "related_skills": ["model-soup", "model-ensemble"], "scenarios": ["模型组合", "能力增强"]},
+  "related_terms": ["model-soup", "model-ensemble", "lora"],
+  "tags": ["merging", "combination", "efficiency"],
+  "source": "mergekit / DARE"
+}

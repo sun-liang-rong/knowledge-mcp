@@ -1,0 +1,32 @@
+{
+  "id": "data_warehouse",
+  "term": "Data Warehouse",
+  "translation": "数据仓库",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "advanced",
+  "definition": "一个面向主题的、集成的、相对稳定的、反映历史变化的数据集合，用于支持管理决策。数据在入库前经过清洗和结构化处理（Schema-on-Write），通常采用星型模型或雪花模型组织数据。",
+  "actual_meaning": "数据仓库是经过精心建模的分析型数据存储。在实际开发中，数据仓库通常采用分层架构：ODS（操作数据层）存放原始数据，DWD（明细数据层）进行数据清洗，DWS（汇总数据层）进行聚合计算，ADS（应用数据层）面向具体业务场景。典型的数据仓库技术包括 ClickHouse、Snowflake、BigQuery、Apache Doris、Greenplum 等。",
+  "when_used": "1. 业务需要多维度的历史数据分析和报表时\n2. 需要整合来自多个业务系统的数据进行统一分析时\n3. BI 工具需要高性能的结构化数据查询时",
+  "example": "```\n-- 数据仓库分层建模示例\n\n-- ODS层：原始数据\nCREATE TABLE ods_order (\n  order_id BIGINT,\n  user_id BIGINT,\n  amount DECIMAL(10,2),\n  status VARCHAR(20),\n  created_at TIMESTAMP\n);\n\n-- DWD层：清洗后的明细数据\nCREATE TABLE dwd_order_detail (\n  order_id BIGINT PRIMARY KEY,\n  user_id BIGINT,\n  amount DECIMAL(10,2),\n  order_status VARCHAR(20),\n  order_date DATE,\n  user_level VARCHAR(10)  -- 关联用户维度\n);\n\n-- DWS层：汇总数据\nCREATE TABLE dws_daily_order_summary (\n  order_date DATE,\n  user_level VARCHAR(10),\n  order_count BIGINT,\n  total_amount DECIMAL(15,2),\n  avg_amount DECIMAL(10,2)\n);\n\n-- ADS层：面向报表的宽表\nCREATE TABLE ads_sales_dashboard (\n  report_date DATE,\n  region VARCHAR(50),\n  category VARCHAR(50),\n  revenue DECIMAL(15,2),\n  order_count BIGINT\n);\n```",
+  "common_misunderstanding": "1. 误认为数据仓库就是大号的数据库，实际上数据仓库面向分析场景优化，采用列式存储、预聚合等技术，不适合高并发的事务处理\n2. 误认为数据仓库和数据湖是二选一的关系，实际上现代企业通常两者结合使用，形成湖仓一体架构",
+  "error_cases": [
+    {
+      "error": "ETL 管道数据延迟大",
+      "description": "数据从源系统到数据仓库的延迟过长，报表数据不及时",
+      "solution": "采用实时/准实时数据管道（如 Flink CDC），逐步从 T+1 迁移到近实时"
+    },
+    {
+      "error": "数据不一致",
+      "description": "不同层级或不同报表的数据对不上",
+      "solution": "建立数据质量监控体系，在每层数据入库时进行校验，记录数据血缘关系"
+    }
+  ],
+  "related_terms": ["data-lake", "etl", "olap", "data-pipeline"],
+  "tags": ["system-design", "架构", "大数据", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

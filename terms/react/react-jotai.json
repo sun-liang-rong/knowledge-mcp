@@ -1,0 +1,20 @@
+{
+  "id": "react_react-jotai",
+  "term": "Jotai",
+  "translation": "Jotai原子状态",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "基于原子（atom）模型的React状态管理库，采用自底向上的方式管理状态，类似Redux的反面——从最小状态单元开始。",
+  "实际_meaning": "在实际开发中用于需要细粒度状态管理的场景，每个atom独立更新，天然支持代码分割和并发模式。",
+  "实际_meaning": "在实际开发中用于需要细粒度状态管理的场景，每个atom独立更新，天然支持代码分割和并发模式。",
+  "when_used": "需要细粒度状态更新、代码分割友好的状态管理、与Suspense集成时使用。",
+  "example": "import { atom, useAtom } from 'jotai'\nconst countAtom = atom(0)\nconst doubledAtom = atom((get) => get(countAtom) * 2)\nfunction Counter() {\n  const [count, setCount] = useAtom(countAtom)\n  const [doubled] = useAtom(doubledAtom)\n  return <button onClick={() => setCount(c => c + 1)}>{count} x2={doubled}</button>\n}",
+  "best_practices": ["使用派生atom实现计算状态", "将atom定义在组件外部", "使用atomWithStorage持久化"],
+  "common_mistakes": ["在组件内定义atom导致每次渲染创建新atom", "过度使用atom导致状态碎片化", "未使用Provider（Jotai默认需要Provider）"],
+  "error_cases": [{"error": "Jotai atom状态未在组件间共享", "solution": "确保atom定义在模块顶层，而非组件内部"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["react_hooks", "react_state-management"], "next_skills": ["react_valtio", "react_xstate"], "related_skills": ["react_zustand", "react_state-management"], "scenarios": ["细粒度状态", "代码分割", "并发模式"]},
+  "related_terms": ["atom", "useAtom", "atomFamily", "atomWithStorage"],
+  "tags": ["状态管理", "Jotai", "原子模型", "轻量级"],
+  "source": "Jotai文档"
+}

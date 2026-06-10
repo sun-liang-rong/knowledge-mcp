@@ -1,0 +1,19 @@
+{
+  "id": "backend_rest_versioning",
+  "term": "REST API Versioning",
+  "translation": "REST API 版本控制",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "REST API 版本管理策略，包括 URL 路径版本、查询参数版本、请求头版本和媒体类型版本。",
+  "actual_meaning": "API 版本控制是 API 演进的关键，需要平衡向后兼容性和 API 清洁度。",
+  "when_used": "API 需要向后兼容、多客户端并存、API 演进重构。",
+  "example": "# URL 路径版本\nGET /api/v1/users\nGET /api/v2/users\n\n# 请求头版本\nGET /api/users\nX-API-Version: 2\n\n# 媒体类型版本\nGET /api/users\nAccept: application/vnd.myapp.v2+json",
+  "best_practices": ["选择一种版本策略并保持一致", "提供版本迁移指南", "设置合理的废弃周期"],
+  "common_mistakes": ["版本策略不一致", "过早废弃旧版本", "破坏向后兼容性"],
+  "error_cases": [{"error": "404 Not Found after version upgrade", "solution": "检查 URL 路径和版本号是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api-design"], "next_skills": ["rest-pagination-adv", "rest-filtering-adv"], "related_skills": ["api-versioning"], "scenarios": ["API 演进", "多客户端支持", "API 废弃管理"]},
+  "related_terms": ["rest", "versioning", "api", "backward-compatibility"],
+  "tags": ["rest", "versioning", "api", "compatibility"],
+  "source": "API Versioning Best Practices"
+}

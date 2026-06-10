@@ -1,0 +1,38 @@
+{
+  "id": "nestjs_kafka",
+  "term": "Kafka Integration",
+  "translation": "Kafka 集成",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "Kafka 是分布式流处理平台。NestJS 通过 Transport.KAFKA 提供 Kafka 集成，支持生产者、消费者、消费者组和事务。",
+  "actual_meaning": "Kafka 适用于高吞吐量的事件流处理场景。NestJS 的 Kafka 集成通过 ClientKafka 发送消息，使用 @MessagePattern 或 @EventPattern 消费消息。支持消费者组实现负载均衡，支持 Exactly-Once 语义。",
+  "when_used": "事件流处理、日志聚合、实时数据管道、微服务间高吞吐通信。",
+  "example": "```typescript\nimport { Transport, ClientsModule } from '@nestjs/microservices';\n\n// 模块配置\n@Module({\n  imports: [\n    ClientsModule.register([{\n      name: 'KAFKA_SERVICE',\n      transport: Transport.KAFKA,\n      options: {\n        client: {\n          clientId: 'my-app',\n          brokers: ['localhost:9092'],\n        },\n        consumer: {\n          groupId: 'my-consumer-group',\n        },\n      },\n    }]),\n  ],\n})\nexport class AppModule {}\n\n// 生产者\n@Injectable()\nexport class EventsService {\n  constructor(@Inject('KAFKA_SERVICE') private client: ClientKafka) {}\n\n  async emitEvent(data: any) {\n    this.client.emit('order.created', JSON.stringify(data));\n  }\n}\n\n// 消费者\n@Controller()\nexport class EventsController {\n  @EventPattern('order.created')\n  handleOrderCreated(data: any) {\n    console.log('Order created:', data);\n  }\n}\n```",
+  "best_practices": [
+    "使用消费者组实现消息的负载均衡消费",
+    "为消息定义明确的 Schema（如 Avro 或 JSON Schema）",
+    "配置合理的重试和死信队列处理消费失败"
+  ],
+  "common_mistakes": [
+    "消费者组 ID 配置错误导致消息重复消费",
+    "未正确处理消费失败导致消息卡死",
+    "Kafka broker 地址配置错误导致连接失败"
+  ],
+  "error_cases": [
+    {
+      "error": "KafkaJSConnectionError: Failed to connect",
+      "solution": "检查 Kafka broker 地址和端口是否正确，网络是否可达"
+    }
+  ],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["Kafka 概念", "NestJS 微服务", "消息队列"],
+    "next_skills": ["kafka-streams", "kafka-transaction", "schema-registry"],
+    "related_skills": ["microservice", "rabbitmq", "event-emitter"],
+    "scenarios": ["事件流处理", "日志聚合", "实时数据管道"]
+  },
+  "related_terms": ["nestjs_microservice", "nestjs_rabbitmq", "nestjs_transport"],
+  "tags": ["kafka", "messaging", "streaming", "distributed"],
+  "source": "https://docs.nestjs.com/microservices/kafka"
+}

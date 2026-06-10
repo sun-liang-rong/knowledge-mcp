@@ -1,0 +1,21 @@
+{
+  "id": "rag_graph_rag",
+  "term": "Graph RAG",
+  "translation": "图检索增强生成",
+  "layer": "架构层",
+  "category": "rag",
+  "sub_category": "检索增强生成",
+  "difficulty": "expert",
+  "definition": "结合知识图谱和RAG的检索方法，通过图结构的实体关系来增强上下文理解。",
+  "actual_meaning": "Graph RAG将传统RAG的向量检索与知识图谱的关系遍历相结合。先通过实体识别找到相关节点，再沿关系边扩展上下文。特别适合需要多跳推理的复杂问题，如\"这个作者的导师的学生写了哪些论文\"。",
+  "when_used": "1. 需要多跳推理的问答\n2. 实体关系密集的知识库\n3. 复杂因果关系分析\n4. 企业知识图谱集成",
+  "example": "```python\n# 1. 实体识别\nentities = extract_entities(query)\n# 2. 图谱检索\nsubgraph = knowledge_graph.expand(entities, hops=2)\n# 3. 向量检索\nvector_context = vector_db.search(query)\n# 4. 融合\ncontext = merge_contexts(subgraph, vector_context)\n```",
+  "common_misunderstanding": "1. 构建高质量知识图谱成本很高\n2. 图谱维护需要持续投入\n3. 不适合简单问答场景",
+  "error_cases": [{"error": "图谱噪声", "description": "图谱中的错误关系导致推理错误", "solution": "添加关系置信度评分和验证机制"}],
+  "related_terms": ["knowledge_graph", "entity_extraction", "multi_hop_reasoning", "vector_search"],
+  "tags": ["rag", "检索增强生成", "expert"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

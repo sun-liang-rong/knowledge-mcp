@@ -1,0 +1,51 @@
+{
+  "id": "frontend_tailwindcss",
+  "term": "Tailwind CSS",
+  "translation": "Tailwind CSS",
+  "category": "frontend",
+  "sub_category": "CSS框架",
+  "difficulty": "beginner",
+  "definition": "实用优先的CSS框架，通过组合原子类快速构建用户界面。",
+  "实际含义": "Tailwind CSS是一种实用优先的CSS框架，它提供了大量的原子类（如flex、pt-4、text-center），可以直接在HTML中组合使用。与传统CSS框架不同，Tailwind不提供预定义的组件，而是提供构建设计系统的工具。它支持响应式设计、暗色模式、自定义主题等。",
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["html", "css"],
+    "next_skills": ["responsive_design", "component_library"],
+    "related_skills": ["css", "responsive_design", "ui_design"],
+    "scenarios": ["快速原型开发", "组件库开发", "响应式设计"]
+  },
+  "when_used": [
+    "快速构建UI时",
+    "需要一致的设计系统时",
+    "开发组件库时",
+    "需要响应式设计时"
+  ],
+  "example": "```html\n<!-- 1. 基础用法 -->\n<div class=\"bg-white shadow-md rounded-lg p-6\">\n  <h1 class=\"text-2xl font-bold text-gray-900 mb-4\">\n    Hello World\n  </h1>\n  <p class=\"text-gray-600 leading-relaxed\">\n    This is a Tailwind CSS example.\n  </p>\n  <button class=\"mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600\">\n    Click me\n  </button>\n</div>\n\n<!-- 2. 响应式设计 -->\n<div class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4\">\n  <div class=\"bg-white p-4 rounded shadow\">\n    Card 1\n  </div>\n  <div class=\"bg-white p-4 rounded shadow\">\n    Card 2\n  </div>\n  <div class=\"bg-white p-4 rounded shadow\">\n    Card 3\n  </div>\n</div>\n\n<!-- 3. Flexbox布局 -->\n<div class=\"flex items-center justify-between p-4\">\n  <div class=\"flex items-center space-x-4\">\n    <img class=\"w-10 h-10 rounded-full\" src=\"avatar.jpg\" alt=\"\">\n    <div>\n      <p class=\"font-medium\">John Doe</p>\n      <p class=\"text-sm text-gray-500\">@johndoe</p>\n    </div>\n  </div>\n  <button class=\"px-4 py-2 bg-blue-500 text-white rounded\">\n    Follow\n  </button>\n</div>\n\n<!-- 4. 暗色模式 -->\n<div class=\"bg-white dark:bg-gray-800 text-gray-900 dark:text-white\">\n  <h1 class=\"text-2xl font-bold\">\n    Dark Mode Support\n  </h1>\n</div>\n\n<!-- 5. 表单 -->\n<form class=\"space-y-4\">\n  <div>\n    <label class=\"block text-sm font-medium text-gray-700\">\n      Email\n    </label>\n    <input \n      type=\"email\" \n      class=\"mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500\"\n      placeholder=\"you@example.com\"\n    />\n  </div>\n  <div>\n    <label class=\"block text-sm font-medium text-gray-700\">\n      Password\n    </label>\n    <input \n      type=\"password\" \n      class=\"mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500\"\n    />\n  </div>\n  <button \n    type=\"submit\" \n    class=\"w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500\"\n  >\n    Sign in\n  </button>\n</form>\n\n<!-- 6. 导航栏 -->\n<nav class=\"bg-white shadow\">\n  <div class=\"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8\">\n    <div class=\"flex justify-between h-16\">\n      <div class=\"flex\">\n        <div class=\"flex-shrink-0 flex items-center\">\n          <img class=\"h-8 w-8\" src=\"logo.svg\" alt=\"Logo\">\n        </div>\n        <div class=\"hidden sm:ml-6 sm:flex sm:space-x-8\">\n          <a href=\"/\" class=\"border-blue-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium\">\n            Home\n          </a>\n          <a href=\"/about\" class=\"border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium\">\n            About\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n</nav>\n```\n\n```jsx\n// 7. React组件\nfunction Button({ children, variant = 'primary', size = 'md', ...props }) {\n  const baseClasses = 'font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2';\n  \n  const variantClasses = {\n    primary: 'bg-blue-500 text-white hover:bg-blue-600 focus:ring-blue-500',\n    secondary: 'bg-gray-200 text-gray-900 hover:bg-gray-300 focus:ring-gray-500',\n    danger: 'bg-red-500 text-white hover:bg-red-600 focus:ring-red-500'\n  };\n  \n  const sizeClasses = {\n    sm: 'px-3 py-1.5 text-sm',\n    md: 'px-4 py-2 text-base',\n    lg: 'px-6 py-3 text-lg'\n  };\n  \n  return (\n    <button\n      className={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]}`}\n      {...props}\n    >\n      {children}\n    </button>\n  );\n}\n\n// 8. 响应式Hook\nimport { useState, useEffect } from 'react';\n\nfunction useMediaQuery(query) {\n  const [matches, setMatches] = useState(false);\n  \n  useEffect(() => {\n    const media = window.matchMedia(query);\n    if (media.matches !== matches) {\n      setMatches(media.matches);\n    }\n    \n    const listener = (e) => setMatches(e.matches);\n    media.addEventListener('change', listener);\n    \n    return () => media.removeEventListener('change', listener);\n  }, [matches, query]);\n  \n  return matches;\n}\n\n// 使用\nfunction App() {\n  const isMobile = useMediaQuery('(max-width: 768px)');\n  \n  return (\n    <div className={isMobile ? 'p-4' : 'p-8'}>\n      {isMobile ? <MobileLayout /> : <DesktopLayout />}\n    </div>\n  );\n}\n```\n\n```javascript\n// 9. 自定义配置\n// tailwind.config.js\nmodule.exports = {\n  content: ['./src/**/*.{js,jsx,ts,tsx}'],\n  darkMode: 'media', // or 'class'\n  theme: {\n    extend: {\n      colors: {\n        primary: {\n          50: '#eff6ff',\n          500: '#3b82f6',\n          600: '#2563eb',\n          700: '#1d4ed8'\n        }\n      },\n      fontFamily: {\n        sans: ['Inter', 'sans-serif']\n      }\n    }\n  },\n  plugins: [\n    require('@tailwindcss/forms'),\n    require('@tailwindcss/typography')\n  ]\n}\n```",
+  "common_misunderstanding": [
+    "Tailwind CSS很难维护：原子类反而更容易维护",
+    "Tailwind CSS不适合大型项目：很多大公司使用Tailwind",
+    "Tailwind CSS没有设计系统：可以通过配置创建设计系统"
+  ],
+  "error_cases": [
+    {
+      "error": "类名冲突",
+      "description": "多个类名冲突导致样式问题",
+      "solution": "使用Tailwind的前缀功能或CSS Modules"
+    },
+    {
+      "error": "构建体积大",
+      "description": "未使用的CSS导致文件过大",
+      "solution": "配置content选项，启用Tree Shaking"
+    },
+    {
+      "error": "响应式问题",
+      "description": "响应式断点设置不当",
+      "solution": "使用Tailwind的响应式前缀"
+    }
+  ],
+  "related_terms": ["css", "responsive_design", "ui_design", "postcss"],
+  "tags": ["前端", "Tailwind CSS", "CSS框架", "UI"],
+  "source": "Tailwind CSS官方文档, Tailwind UI",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

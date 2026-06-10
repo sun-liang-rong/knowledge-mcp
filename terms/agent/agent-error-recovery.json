@@ -1,0 +1,19 @@
+{
+  "id": "agent_error_recovery",
+  "term": "Agent Error Recovery",
+  "translation": "Agent错误恢复",
+  "layer": "最佳实践层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent在执行过程中检测错误并自动恢复的能力，包括重试、回退和替代方案",
+  "actual_meaning": "在实际开发中，实现多层错误恢复策略：瞬态错误重试、逻辑错误反思修正、工具失败回退替代方案",
+  "when_used": "当Agent执行过程中遇到API失败、工具错误或推理错误时",
+  "example": "```python\nclass ErrorRecovery:\n    def handle_error(self, error, context):\n        error_type = classify_error(error)\n        \n        if error_type == 'transient':\n            return self.retry_with_backoff(context)\n        elif error_type == 'logical':\n            return self.reflect_and_retry(context, error)\n        elif error_type == 'tool_failure':\n            return self.try_alternative_tool(context)\n        elif error_type == 'capability':\n            return self.escalate_to_human(context, error)\n        \n    def retry_with_backoff(self, context, max_retries=3):\n        for i in range(max_retries):\n            time.sleep(2 ** i)\n            try:\n                return context.retry()\n            except Exception:\n                continue\n        return self.try_alternative(context)\n```",
+  "best_practices": ["分类错误类型并针对性处理", "实现指数退避重试", "维护备选方案", "记录错误模式用于改进"],
+  "common_mistakes": ["盲目重试不区分错误类型", "未设置重试上限导致无限循环", "忽略错误的根本原因"],
+  "error_cases": [{"error": "相同错误反复重试浪费资源", "solution": "实现错误去重和升级机制，相同错误超过阈值时切换策略"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-error-handling"], "next_skills": ["agent-fallback-strategy"], "related_skills": ["agent-self-correction", "agent-tool-retry"], "scenarios": ["生产环境Agent", "长时间运行任务", "可靠性要求高的系统"]},
+  "related_terms": ["agent-error-handling", "agent-fallback-strategy", "agent-self-correction"],
+  "tags": ["error", "recovery", "resilience", "reliability"],
+  "source": "Fault Tolerance + Agent Design"
+}

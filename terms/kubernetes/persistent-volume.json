@@ -1,0 +1,32 @@
+{
+  "id": "kubernetes_persistent_volume",
+  "term": "Persistent Volume",
+  "translation": "持久卷",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "sub_category": "存储",
+  "difficulty": "intermediate",
+  "definition": "Persistent Volume（PV）是Kubernetes集群中的一块存储资源，由管理员预先供给或通过StorageClass动态创建，独立于Pod的生命周期存在。",
+  "actual_meaning": "Kubernetes通过PV和PVC两层抽象实现存储管理：PV是集群级别的存储资源，描述存储的容量、访问模式和后端实现；PVC是用户的存储请求，描述需要多大容量和什么访问模式。PV支持多种后端：本地存储（hostPath）、NFS、云存储（EBS、Azure Disk）、分布式存储（Ceph、GlusterFS）等。PV有三种回收策略：Retain（保留）、Delete（删除）、Recycle（已废弃）。",
+  "when_used": "1. 为数据库等有状态服务提供持久化存储\n2. 需要在Pod重启或重新调度后保留数据\n3. 在多个Pod之间共享文件存储\n4. 管理员预先分配特定存储资源给应用使用",
+  "example": "```yaml\n# PersistentVolume - 管理员创建\napiVersion: v1\nkind: PersistentVolume\nmetadata:\n  name: pv-nfs-data\nspec:\n  capacity:\n    storage: 50Gi\n  accessModes:\n    - ReadWriteMany\n  persistentVolumeReclaimPolicy: Retain\n  nfs:\n    server: 192.168.1.200\n    path: /data/nfs/share\n---\n# PersistentVolumeClaim - 用户申请\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: pvc-myapp-data\nspec:\n  accessModes:\n    - ReadWriteMany\n  resources:\n    requests:\n      storage: 20Gi\n  storageClassName: \"\"  # 空字符串表示手动绑定\n  volumeName: pv-nfs-data  # 直接指定PV\n---\n# Pod中使用PVC\napiVersion: v1\nkind: Pod\nmetadata:\n  name: myapp\nspec:\n  containers:\n    - name: app\n      image: nginx:1.25\n      volumeMounts:\n        - name: data\n          mountPath: /usr/share/nginx/html\n  volumes:\n    - name: data\n      persistentVolumeClaim:\n        claimName: pvc-myapp-data\n```\n\n```bash\n# 查看PV和PVC\nkubectl get pv\nkubectl get pvc\nkubectl describe pv pv-nfs-data\n\n# 查看PVC绑定状态\nkubectl get pvc pvc-myapp-data -o wide\n```",
+  "common_misunderstanding": "1. 混淆PV和PVC的概念，PV是供给方（集群资源），PVC是消费方（用户请求）\n2. 使用hostPath作为PV用于生产环境，hostPath不具备数据持久化保障\n3. 忽视accessModes的含义：ReadWriteOnce（单节点读写）、ReadOnlyMany（多节点只读）、ReadWriteMany（多节点读写）",
+  "error_cases": [
+    {
+      "error": "PVC一直处于Pending状态",
+      "description": "没有满足条件的PV可用",
+      "solution": "检查是否有匹配的PV（容量、accessModes、storageClassName），或配置StorageClass实现动态供给"
+    },
+    {
+      "error": "Pod挂载PVC失败",
+      "description": "PV被其他PVC占用或存储后端不可用",
+      "solution": "检查PV的绑定状态，确认存储后端服务正常，查看Events中的详细错误信息"
+    }
+  ],
+  "related_terms": ["kubernetes_storage_class", "kubernetes_statefulset", "kubernetes_configmap"],
+  "tags": ["kubernetes", "存储", "持久化", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

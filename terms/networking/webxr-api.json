@@ -1,0 +1,19 @@
+{
+  "id": "networking_webxr_api",
+  "term": "WebXR API",
+  "translation": "WebXR API",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "WebXR API 是 Web 平台的沉浸式 3D 体验标准，统一了 VR（虚拟现实）和 AR（增强现实）的浏览器访问接口。",
+  "actual_meaning": "WebXR 替代了已废弃的 WebVR，支持沉浸式 VR、AR 和混合现实体验，可与 Three.js、A-Frame 等 3D 框架配合使用。",
+  "when_used": "Web VR/AR 应用开发、3D 产品展示、虚拟培训、沉浸式游戏。",
+  "example": "const session = await navigator.xr.requestSession('immersive-vr', {\n  requiredFeatures: ['local-floor']\n});\nconst gl = canvas.getContext('webgl2', { xrCompatible: true });\nsession.updateRenderState({ baseLayer: new XRWebGLLayer(session, gl) });\nconst referenceSpace = await session.requestReferenceSpace('local-floor');",
+  "best_practices": ["检测 XR 支持后再请求会话", "提供非 XR 的回退体验", "优化渲染性能避免晕动症"],
+  "common_mistakes": ["未正确处理 XR 会话生命周期", "帧率不足导致晕动症", "忽略不同 XR 设备的兼容性"],
+  "error_cases": [{"error": "WebXR not supported", "solution": "使用 navigator.xr.isSessionSupported() 检测，提供 3D 回退方案"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["web-codecs"], "next_skills": [], "related_skills": ["web-codecs"], "scenarios": ["VR/AR 应用", "3D 展示", "沉浸式体验"]},
+  "related_terms": ["web-codecs"],
+  "tags": ["networking", "webxr", "vr", "ar", "web-api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_API"
+}

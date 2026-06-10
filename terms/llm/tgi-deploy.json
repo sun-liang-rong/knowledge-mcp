@@ -1,0 +1,19 @@
+{
+  "id": "llm_tgi-deploy",
+  "term": "TGI Deploy",
+  "translation": "TGI部署",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "使用Hugging Face Text Generation Inference（TGI）部署大语言模型的高性能推理方案。",
+  "actual_meaning": "TGI是Hugging Face官方的LLM推理服务器，使用Rust和Python编写。支持Flash Attention、连续批处理、张量并行等优化。与Hugging Face生态系统深度集成，可以无缝加载Hub上的模型。支持多种量化格式（GPTQ、AWQ、bitsandbytes），并提供OpenAI兼容API。",
+  "when_used": "1. Hugging Face生态内的模型部署\n2. 生产环境推理服务\n3. 多模型网关\n4. 与HF Hub集成的场景\n5. Docker容器化部署",
+  "example": "```bash\n# Docker部署（推荐）\ndocker run --gpus all -p 8080:80 \\\n    -v $PWD/data:/data \\\n    ghcr.io/huggingface/text-generation-inference:latest \\\n    --model-id meta-llama/Llama-2-7b-chat-hf \\\n    --max-input-length 4096 \\\n    --max-total-tokens 4096\n\n# 多GPU部署\ndocker run --gpus all -p 8080:80 \\\n    -v $PWD/data:/data \\\n    ghcr.io/huggingface/text-generation-inference:latest \\\n    --model-id meta-llama/Llama-2-70b-chat-hf \\\n    --num-shard 4  # 4个GPU张量并行\n```\n\n```python\n# 使用Python客户端\nfrom huggingface_hub import InferenceClient\n\nclient = InferenceClient(\"http://localhost:8080\")\n\n# 文本生成\nresponse = client.text_generation(\n    \"什么是深度学习？\",\n    max_new_tokens=512,\n    temperature=0.7,\n    details=True\n)\nprint(response.generated_text)\n\n# 对话格式\nfrom huggingface_hub import ChatCompletionOutput\n\nresponse = client.chat_completion(\n    messages=[{\"role\": \"user\", \"content\": \"什么是深度学习？\"}],\n    model=\"meta-llama/Llama-2-7b-chat-hf\",\n    max_tokens=512\n)\nprint(response.choices[0].message.content)\n\n# 流式输出\nstream = client.text_generation(\n    \"写一个快速排序算法\",\n    max_new_tokens=1024,\n    stream=True\n)\nfor token in stream:\n    print(token, end=\"\", flush=True)\n\n# 使用curl\n# curl localhost:8080/generate \\\n#     -X POST \\\n#     -H 'Content-Type: application/json' \\\n#     -d '{\"inputs\": \"什么是AI？\", \"parameters\": {\"max_new_tokens\": 200}}'\n```",
+  "best_practices": ["使用Docker简化部署和依赖管理", "根据GPU数量设置num_shard", "配置输入输出长度限制", "使用健康检查端点监控服务"],
+  "common_mistakes": ["模型下载路径配置不当", "num_shard与GPU数量不匹配", "不设置长度限制导致OOM", "忽略模型许可证要求"],
+  "error_cases": [{"error": "启动失败", "solution": "检查GPU驱动和CUDA版本，确保模型可访问"}, {"error": "内存不足", "solution": "使用量化模型或减少max_total_tokens"}, {"error": "响应慢", "solution": "启用Flash Attention，调整批处理参数"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["llm", "docker", "huggingface-hub"], "next_skills": ["triton-server", "kubernetes-deploy"], "related_skills": ["vllm-deploy", "triton-server", "model-serving"], "scenarios": ["生产部署", "容器化部署", "HF生态集成"]},
+  "related_terms": ["vllm-deploy", "huggingface-hub", "triton-server", "model-serving"],
+  "tags": ["LLM", "部署", "TGI", "HuggingFace"],
+  "source": "Hugging Face TGI文档"
+}

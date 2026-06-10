@@ -1,0 +1,25 @@
+{
+  "id": "ai_label_annotation",
+  "term": "Label Annotation",
+  "translation": "数据标注",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "为训练数据添加标签或注释的过程，是监督学习的基础",
+  "actual_meaning": "高质量的标注数据是模型性能的关键，标注质量和成本需要平衡",
+  "when_used": "监督学习数据准备、模型训练前",
+  "example": "```python\nimport json\nfrom dataclasses import dataclass\nfrom typing import List\n\n@dataclass\nclass Annotation:\n    image_path: str\n    labels: List[dict]\n    annotator: str\n    timestamp: str\n\n# 图像分类标注示例\nclassification_annotation = {\n    'image_id': 'img_001',\n    'label': 'cat',\n    'confidence': 1.0,\n    'annotator': 'user_1'\n}\n\n# 目标检测标注示例（COCO格式）\ndetection_annotation = {\n    'image_id': 'img_001',\n    'annotations': [\n        {\n            'category_id': 1,\n            'bbox': [100, 200, 150, 180],  # x, y, width, height\n            'area': 27000,\n            'iscrowd': 0\n        }\n    ]\n}\n\n# 文本分类标注示例\ntext_annotation = {\n    'text': '这个产品非常好用',\n    'label': 'positive',\n    'annotator': 'user_1',\n    'agreement_score': 0.95  # 标注一致性分数\n}\n\n# NER标注示例（BIO格式）\nner_annotation = {\n    'text': '苹果公司发布了iPhone',\n    'entities': [\n        {'start': 0, 'end': 3, 'label': 'ORG'},\n        {'start': 7, 'end': 12, 'label': 'PRODUCT'}\n    ]\n}\n\n# 标注质量检查\ndef calculate_agreement(annotations1, annotations2):\n    \"\"\"计算标注者间的一致性\"\"\"\n    agreement = sum(1 for a, b in zip(annotations1, annotations2) if a == b)\n    return agreement / len(annotations1)\n```",
+  "best_practices": ["制定明确的标注规范", "使用多人标注提高质量", "定期检查标注一致性"],
+  "common_mistakes": ["标注规范不清晰", "没有质量控制", "标注成本估算不足"],
+  "error_cases": [{"error": "标注质量差导致模型效果差", "solution": "加强标注培训，使用多人标注和一致性检查"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["机器学习基础", "数据处理"],
+    "next_skills": ["主动学习", "半监督学习", "数据增强"],
+    "related_skills": ["数据清洗", "数据管理", "质量控制"],
+    "scenarios": ["模型训练", "数据集构建", "质量控制"]
+  },
+  "related_terms": ["ai_data_augmentation", "ai_supervised_learning", "ai_data_quality"],
+  "tags": ["数据标注", "数据质量", "监督学习", "数据准备"],
+  "source": "机器学习数据工程"
+}

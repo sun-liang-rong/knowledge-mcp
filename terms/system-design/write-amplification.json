@@ -1,0 +1,19 @@
+{
+  "id": "system-design_write-amplification",
+  "term": "Write Amplification",
+  "translation": "写放大",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "LSM-Tree中实际写入磁盘的数据量与应用写入数据量的比值，由Compaction过程中反复读写SSTable导致。",
+  "actual_meaning": "写放大直接影响SSD寿命和写入吞吐量，Leveled Compaction的写放大约为10-30倍，Universal约为3-10倍。",
+  "when_used": "当评估LSM-Tree存储引擎的写入性能或SSD使用寿命时需要关注写放大。",
+  "example": "// 写放大计算\n// 写放大 = 实际磁盘写入量 / 应用写入量\n// Leveled Compaction示例:\n// L0: 64MB 写入\n// L1: 64MB -> 640MB (10x放大)\n// L2: 640MB -> 6.4GB (10x放大)\n// 总写放大 ≈ 20-30x\n\n// 监控写放大\n// RocksDB统计\noptions.statistics = Statistics.createDefault();\n// 读取统计\nlong bytesWritten = options.statistics.getTickerCount(\n  InternalKeyEnum.BYTES_WRITTEN);\nlong bytesRead = options.statistics.getTickerCount(\n  InternalKeyEnum.BYTES_READ);\nlong writeAmp = bytesWritten / applicationWriteBytes;\n\n// 优化写放大:\n// 1. 使用Universal Compaction\n// 2. 减少层数\n// 3. 增大每层大小比例",
+  "best_practices": ["监控写放大系数(目标<10)", "选择合适的Compaction策略", "使用Direct IO减少Page Cache开销", "在SSD上关注写放大对寿命的影响"],
+  "common_mistakes": ["不监控写放大的实际值", "过度优化读放大导致写放大飙升", "忽略SSD的写入寿命限制"],
+  "error_cases": [{"error": "写放大超过30倍", "solution": "切换到Universal Compaction或调整Leveled参数"}, {"error": "SSD寿命快速消耗", "solution": "降低写放大，使用写入寿命更长的SSD"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_compaction-strategy", "system-design_lsm-tree"], "next_skills": ["system-design_read-amplification", "system-design_space-amplification"], "related_skills": ["system-design_sstable"], "scenarios": ["存储引擎调优", "SSD寿命评估", "写入性能优化"]},
+  "related_terms": ["read-amplification", "space-amplification", "compaction-strategy"],
+  "tags": ["performance", "amplification", "storage"],
+  "source": "RocksDB调优指南"
+}

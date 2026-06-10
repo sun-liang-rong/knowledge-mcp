@@ -1,0 +1,19 @@
+{
+  "id": "typescript_global-types",
+  "term": "Global Types",
+  "translation": "全局类型",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "在 .d.ts 文件中不使用 import/export 声明的类型，自动对整个项目可见。",
+  "实际含义": "全局类型不需要导入即可在任何文件中使用，适合扩展全局变量、环境变量类型等。",
+  "when_used": "扩展全局对象（如 Window）、定义全局常量类型、声明环境变量类型。",
+  "example": "// global.d.ts\ndeclare const APP_VERSION: string;\ndeclare namespace NodeJS {\n  interface ProcessEnv {\n    NODE_ENV: 'development' | 'production' | 'test';\n    API_KEY: string;\n  }\n}\n\n// 任意文件中可直接使用\nconsole.log(APP_VERSION);",
+  "best_practices": ["将全局类型集中在 types/ 目录下", "避免过多全局类型导致命名冲突", "优先使用模块类型 + import"],
+  "common_mistakes": ["全局类型文件未被 tsconfig 包含", "全局类型与模块类型冲突", "滥用全局类型导致隐式依赖"],
+  "error_cases": [{"error": "TS2304: Cannot find name 'xxx'", "solution": "检查 .d.ts 文件是否在 tsconfig include 范围内"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ambient-declarations", "declaration"], "next_skills": ["module-augmentation"], "related_skills": ["ambient-declarations", "declaration-merging", "triple-slash-directives"], "scenarios": ["全局变量声明", "环境变量类型", "测试全局 mock"]},
+  "related_terms": ["ambient-declarations", "declaration", ".d.ts", "global-scope"],
+  "tags": ["type-system", "global", "declaration"],
+  "source": "TypeScript Handbook"
+}

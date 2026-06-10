@@ -1,0 +1,19 @@
+{
+  "id": "database_sql-profile",
+  "term": "SQL Profile",
+  "translation": "SQL概要/SQL配置文件",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "Oracle中存储的SQL执行辅助信息，包含优化器遗漏的统计校正数据，帮助优化器生成更好的执行计划",
+  "actual_meaning": "SQL Profile比Hint更灵活，它给优化器提供额外信息而非强制指定计划，可以适应数据变化",
+  "when_used": "优化器统计信息不准确、SQL调优自动化",
+  "example": "-- Oracle SQL Profile\n-- 使用SQL Tuning Advisor自动创建\nBEGIN\n  DBMS_SQLTUNE.ACCEPT_SQL_PROFILE(\n    task_name => 'my_tuning_task',\n    object_id => 1,\n    replace => TRUE\n  );\nEND;\n/",
+  "best_practices": ["使用SQL Tuning Advisor自动生成", "定期审查Profile的有效性"],
+  "common_mistakes": ["Profile过期后不更新", "过度依赖Profile而忽略根本优化"],
+  "error_cases": [{"error": "Profile随数据变化失效", "solution": "定期重新运行SQL Tuning Advisor"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["Oracle数据库", "查询优化"], "next_skills": ["sql-plan-baseline"], "related_skills": ["plan-stability", "query-hints-db"], "scenarios": ["Oracle调优"]},
+  "related_terms": ["sql-plan-baseline", "outline-hint", "query-hints-db"],
+  "tags": ["Oracle", "调优", "SQL"],
+  "source": "数据库调优"
+}

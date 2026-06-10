@@ -1,0 +1,19 @@
+{
+  "id": "networking_nat-type",
+  "term": "NAT Types",
+  "translation": "NAT 类型",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "网络地址转换的不同实现方式，影响 P2P 通信和端口映射行为",
+  "actual_meaning": "不同 NAT 类型对入站连接的限制程度不同，直接影响 WebRTC、游戏联机等 P2P 应用的连接成功率",
+  "when_used": "WebRTC 应用 NAT 穿越、游戏联机、P2P 文件传输",
+  "example": "# NAT 类型\n# 1. Full Cone NAT: 完全锥形，最宽松\n# 2. Restricted Cone NAT: 限制锥形\n# 3. Port Restricted Cone NAT: 端口限制锥形\n# 4. Symmetric NAT: 对称型，最严格\n# 检测 NAT 类型\nstun stun.l.google.com:19302\n# 使用 pystun3\npip install pystun3\npython -c \"import stun; stun.get_ip_info()\"",
+  "best_practices": ["了解目标用户的 NAT 类型分布", "部署 TURN 服务器处理对称 NAT", "使用 ICE 框架自动选择最佳连接方式"],
+  "common_mistakes": ["忽略对称 NAT 导致 P2P 连接失败", "仅使用 STUN 无法穿越对称 NAT", "不了解 NAT 类型导致调试困难"],
+  "error_cases": [{"error": "P2P 连接在某些网络环境下失败", "solution": "检测 NAT 类型，部署 TURN 服务器作为备选中继方案"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["stun-turn"], "next_skills": ["port-forwarding"], "related_skills": ["stun-turn", "port-forwarding", "webrtc"], "scenarios": ["WebRTC NAT 穿越", "P2P 应用开发"]},
+  "related_terms": ["stun-turn", "port-forwarding", "webrtc"],
+  "tags": ["nat", "p2p", "networking"],
+  "source": "RFC 3489"
+}

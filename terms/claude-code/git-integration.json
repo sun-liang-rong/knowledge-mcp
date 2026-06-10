@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_git-integration",
+  "term": "Git Integration",
+  "translation": "Git 集成",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "Claude Code 与 Git 版本控制系统的深度集成能力。",
+  "actual_meaning": "Claude 可以执行 git 操作、理解 git 历史、生成 commit 消息等。",
+  "when_used": "需要 AI 辅助版本控制操作时。",
+  "example": "```bash\n# Claude 可以执行 git 操作\nclaude \"查看当前分支的变更并生成 commit 消息\"\n\n# Claude 会执行:\ngit status\ngit diff\n# 然后生成合适的 commit 消息\n```",
+  "best_practices": ["让 Claude 生成符合规范的 commit 消息", "使用 Claude 分析 git 历史"],
+  "common_mistakes": ["让 Claude 直接执行危险的 git 操作如 force push"],
+  "error_cases": [{"error": "Claude 生成的 commit 消息不符合团队规范", "solution": "在 CLAUDE.md 中定义 commit 消息规范"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["claude-code_cli-interface"], "next_skills": ["claude-code_ci-integration"], "related_skills": ["claude-code_pipe-mode"], "scenarios": ["版本控制", "代码审查"]},
+  "related_terms": ["claude-code_pipe-mode", "claude-code_ci-integration"],
+  "tags": ["git", "vcs", "集成"],
+  "source": "Claude Code 官方文档"
+}

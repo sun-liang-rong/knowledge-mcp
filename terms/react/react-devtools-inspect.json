@@ -1,0 +1,20 @@
+{
+  "id": "react_react-devtools-inspect",
+  "term": "React DevTools Inspect",
+  "translation": "React DevTools检查",
+  "layer": "最佳实践层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "React DevTools浏览器扩展的组件检查功能，用于查看组件树、props、state、hooks、context等信息，辅助调试和性能分析。",
+  "实际_meaning": "在实际开发中是最常用的调试工具，用于检查组件的props和state、查看组件层级、定位重渲染原因、检查Context值等。",
+  "实际_meaning": "在实际开发中是最常用的调试工具，用于检查组件的props和state、查看组件层级、定位重渲染原因、检查Context值等。",
+  "when_used": "调试组件props/state、查看组件树结构、分析重渲染原因、检查Context和hooks值时使用。",
+  "example": "// 在浏览器中安装React DevTools扩展后\n// 1. 打开开发者工具\n// 2. 切换到Components标签查看组件树\n// 3. 切换到Profiler标签分析性能\n// 4. 点击组件查看props、state、hooks",
+  "best_practices": ["使用Highlight Updates功能可视化重渲染", "使用Profiler标签录制性能数据", "使用Components标签的搜索功能快速定位组件"],
+  "common_mistakes": ["忘记安装DevTools扩展", "在production build中DevTools功能受限", "未更新DevTools版本导致与React版本不兼容"],
+  "error_cases": [{"error": "DevTools无法检测到React应用", "solution": "检查是否使用了production build，确认React版本与DevTools版本兼容"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["react_basics"], "next_skills": ["react_profiler", "react_debugging"], "related_skills": ["react_profiler", "react_debugging"], "scenarios": ["组件调试", "性能分析", "状态检查"]},
+  "related_terms": ["React DevTools", "Components", "Profiler", "Highlight Updates"],
+  "tags": ["调试", "DevTools", "工具", "基础"],
+  "source": "React官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-tmpfs",
+  "term": "Docker tmpfs Mount",
+  "translation": "Docker 临时文件系统挂载",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "在容器中挂载基于内存的临时文件系统，数据不会持久化到磁盘",
+  "actual_meaning": "tmpfs 挂载提供临时存储空间，适合存放敏感数据或临时文件，容器停止后数据自动消失，不写入镜像层",
+  "when_used": "需要临时存储空间、存放敏感数据不想持久化、或配合只读根文件系统使用时",
+  "example": "docker run --tmpfs /tmp:rw,noexec,nosuid,size=100m myapp\n# docker-compose\nservices:\n  app:\n    tmpfs:\n      - /tmp:rw,noexec,nosuid,size=100m\n      - /run:rw,noexec,nosuid",
+  "best_practices": ["使用 tmpfs 存放临时敏感数据", "设置 size 限制防止内存耗尽", "配合 --read-only 使用"],
+  "common_mistakes": ["未设置 size 导致内存无限使用", "将需要持久化的数据放在 tmpfs 中", "tmpfs 挂载路径与应用预期不匹配"],
+  "error_cases": [{"error": "tmpfs 空间不足导致写入失败", "solution": "增加 tmpfs 的 size 限制或清理不需要的临时文件"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-volume", "bind-mount"], "next_skills": ["docker-read-only-rootfs"], "related_skills": ["docker-read-only-rootfs", "tmpfs-mount"], "scenarios": ["临时数据存储", "安全容器配置"]},
+  "related_terms": ["docker-volume", "docker-read-only-rootfs"],
+  "tags": ["tmpfs", "memory", "security", "storage"],
+  "source": "Docker 官方文档"
+}

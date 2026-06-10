@@ -1,0 +1,19 @@
+{
+  "id": "linux_ssh",
+  "term": "SSH",
+  "translation": "安全外壳协议",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "用于安全远程登录和执行命令的加密网络协议，是 Linux 服务器管理的标准工具。",
+  "actual_meaning": "SSH 是连接远程服务器的\"网线\"。除了远程登录，还支持端口转发、文件传输（SCP/SFTP）、隧道代理等。使用密钥认证替代密码认证是安全最佳实践。",
+  "when_used": "远程登录服务器、执行远程命令、文件传输、端口转发和隧道。",
+  "example": "# 基本连接\nssh user@hostname\nssh -p 2222 user@hostname  # 指定端口\n\n# 密钥认证\nssh-keygen -t ed25519 -C \"your_email@example.com\"\nssh-copy-id user@hostname\n\n# SSH 配置（~/.ssh/config）\nHost production\n  HostName 192.168.1.100\n  User deploy\n  Port 22\n  IdentityFile ~/.ssh/id_ed25519\n\n# 端口转发\nssh -L 8080:localhost:80 user@server  # 本地转发\nssh -R 9090:localhost:3000 user@server  # 远程转发\n\n# 远程执行命令\nssh user@server 'df -h && free -m'",
+  "best_practices": ["使用密钥认证而非密码认证", "使用 Ed25519 密钥算法", "修改默认端口（22）减少扫描攻击", "使用 SSH Config 简化连接"],
+  "common_mistakes": ["SSH 密钥权限设置过宽（应为 600）", "将私钥提交到代码仓库", "使用弱密码保护密钥", "未禁用密码认证"],
+  "error_cases": [{"error": "Permission denied (publickey)", "solution": "检查公钥是否已添加到 ~/.ssh/authorized_keys，确认文件权限"}, {"error": "Connection refused", "solution": "检查 SSH 服务是否运行，端口和防火墙配置"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["linux-basics"], "next_skills": ["scp", "rsync"], "related_skills": ["scp", "rsync", "file-permissions"], "scenarios": ["远程服务器管理", "自动化部署", "安全隧道配置"]},
+  "related_terms": ["scp", "rsync", "file-permissions"],
+  "tags": ["linux", "networking", "ssh", "security"],
+  "source": "SSH 实践"
+}

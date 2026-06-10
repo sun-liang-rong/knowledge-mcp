@@ -1,0 +1,19 @@
+{
+  "id": "ai_text_to_image",
+  "term": "Text-to-Image",
+  "translation": "文本到图像",
+  "layer": "应用层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "根据文本描述生成对应图像的技术，使用扩散模型和大语言模型的结合实现高质量图像生成。",
+  "actual_meaning": "在实际开发中，文本到图像模型（如DALL-E、Stable Diffusion、Midjourney）通过CLIP等文本编码器理解语义，再用扩散模型生成图像。提示词工程对生成质量至关重要。",
+  "when_used": "创意设计、概念艺术、广告素材、游戏资产、产品设计时使用。",
+  "example": "from diffusers import StableDiffusionPipeline\nimport torch\npipe = StableDiffusionPipeline.from_pretrained(\n    'stabilityai/stable-diffusion-2-1',\n    torch_dtype=torch.float16\n).to('cuda')\n# 使用负面提示词\nimage = pipe(\n    prompt='a red car on a mountain road, photorealistic',\n    negative_prompt='blurry, low quality, distorted',\n    guidance_scale=7.5\n).images[0]",
+  "best_practices": ["精心设计提示词", "使用负面提示词排除不需要的元素", "调整引导强度平衡质量和多样性"],
+  "common_mistakes": ["提示词太简单导致结果随机", "引导强度太高导致过饱和", "忽略负面提示词的作用"],
+  "error_cases": [{"error": "生成图像与文本不匹配", "solution": "优化提示词结构，增加细节描述，调整引导强度"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["image-generation", "diffusion-model"], "next_skills": ["image-to-text", "multimodal-model"], "related_skills": ["image-generation", "style-transfer"], "scenarios": ["创意设计", "内容创作"]},
+  "related_terms": ["image-generation", "image-to-text", "diffusion-model", "dall-e"],
+  "tags": ["generative", "text-image", "multimodal"],
+  "source": "DALL-E / Stable Diffusion"
+}

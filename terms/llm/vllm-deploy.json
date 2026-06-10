@@ -1,0 +1,19 @@
+{
+  "id": "llm_vllm-deploy",
+  "term": "vLLM Deploy",
+  "translation": "vLLM部署",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "使用vLLM高性能推理引擎部署大语言模型，支持连续批处理、PagedAttention等优化技术。",
+  "actual_meaning": "vLLM是目前最流行的LLM推理引擎之一。核心创新是PagedAttention（借鉴操作系统虚拟内存思想管理KV缓存），实现近乎零浪费的内存管理。支持连续批处理（Continuous Batching）动态处理请求，吞吐量比Hugging Face Transformers高14-24倍。兼容OpenAI API格式。",
+  "when_used": "1. 生产环境LLM服务部署\n2. 高吞吐量推理\n3. 多模型服务\n4. API服务替代OpenAI\n5. 大规模推理集群",
+  "example": "```python\n# 安装: pip install vllm\n\n# 命令行启动API服务\n# python -m vllm.entrypoints.openai.api_server \\\n#     --model meta-llama/Llama-2-7b-chat-hf \\\n#     --tensor-parallel-size 1 \\\n#     --gpu-memory-utilization 0.9 \\\n#     --max-model-len 4096\n\n# Python API使用\nfrom vllm import LLM, SamplingParams\n\n# 初始化LLM引擎\nllm = LLM(\n    model=\"meta-llama/Llama-2-7b-chat-hf\",\n    tensor_parallel_size=1,       # GPU数量\n    gpu_memory_utilization=0.9,  # GPU显存利用率\n    max_model_len=4096,          # 最大序列长度\n    dtype=\"auto\",                # 自动选择精度\n    trust_remote_code=True       # 信任远程代码\n)\n\n# 采样参数\nsampling = SamplingParams(\n    temperature=0.7,\n    top_p=0.9,\n    max_tokens=512,\n    repetition_penalty=1.1\n)\n\n# 批量推理\nprompts = [\n    \"什么是机器学习？\",\n    \"解释量子计算的原理\",\n    \"Python和JavaScript的区别是什么？\"\n]\n\noutputs = llm.generate(prompts, sampling)\nfor output in outputs:\n    prompt = output.prompt\n    generated = output.outputs[0].text\n    print(f\"Q: {prompt}\\nA: {generated}\\n\")\n\n# 使用OpenAI兼容客户端\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"http://localhost:8000/v1\",\n    api_key=\"token-abc123\"\n)\n\nresponse = client.chat.completions.create(\n    model=\"meta-llama/Llama-2-7b-chat-hf\",\n    messages=[{\"role\": \"user\", \"content\": \"你好\"}],\n    temperature=0.7,\n    max_tokens=512\n)\nprint(response.choices[0].message.content)\n\n# 多GPU张量并行\n# --tensor-parallel-size 4  (4个GPU)\n```",
+  "best_practices": ["根据GPU数量设置tensor_parallel_size", "调整gpu_memory_utilization平衡性能和稳定性", "使用连续批处理提升吞吐量", "监控GPU利用率和请求延迟"],
+  "common_mistakes": ["tensor_parallel_size与GPU数量不匹配", "gpu_memory_utilization过高导致OOM", "不设置max_model_len导致内存分配过大", "忽略模型加载时间"],
+  "error_cases": [{"error": "OOM错误", "solution": "降低gpu_memory_utilization或max_model_len"}, {"error": "加载时间过长", "solution": "使用量化模型或减少tensor_parallel_size"}, {"error": "延迟过高", "solution": "启用连续批处理，优化采样参数"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["llm", "gpu", "docker"], "next_skills": ["triton-server", "distributed-inference"], "related_skills": ["tensorrt-llm", "triton-server", "model-serving"], "scenarios": ["生产部署", "高吞吐推理", "API服务"]},
+  "related_terms": ["triton-server", "tensorrt-llm", "flash-attention", "model-serving"],
+  "tags": ["LLM", "部署", "vLLM", "高性能推理"],
+  "source": "vLLM(Kwon et al. 2023), PagedAttention"
+}

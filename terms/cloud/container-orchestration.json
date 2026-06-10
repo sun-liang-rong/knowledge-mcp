@@ -1,0 +1,38 @@
+{
+  "id": "cloud_container_orchestration",
+  "term": "Container Orchestration",
+  "translation": "容器编排",
+  "category": "cloud",
+  "sub_category": "容器管理",
+  "difficulty": "advanced",
+  "definition": "自动化管理容器化应用的部署、扩缩容、网络和存储的技术。",
+  "实际含义": "容器编排是云原生应用的核心技术。它解决了容器化应用在生产环境中的管理问题，包括服务发现、负载均衡、自动扩缩容、滚动更新、故障恢复等。Kubernetes是目前最流行的容器编排平台。",
+  "when_used": "1. 部署微服务应用时\n2. 需要自动扩缩容时\n3. 管理多个容器时\n4. 实现高可用时\n5. 云原生应用开发时",
+  "example": "```yaml\n# 1. Kubernetes Deployment\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: my-app\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: my-app\n  template:\n    metadata:\n      labels:\n        app: my-app\n    spec:\n      containers:\n      - name: my-app\n        image: my-app:1.0.0\n        ports:\n        - containerPort: 8080\n        resources:\n          requests:\n            memory: \"64Mi\"\n            cpu: \"250m\"\n          limits:\n            memory: \"128Mi\"\n            cpu: \"500m\"\n        livenessProbe:\n          httpGet:\n            path: /health\n            port: 8080\n          initialDelaySeconds: 30\n          periodSeconds: 10\n        readinessProbe:\n          httpGet:\n            path: /ready\n            port: 8080\n          initialDelaySeconds: 5\n          periodSeconds: 5\n---\n# 2. Service\napiVersion: v1\nkind: Service\nmetadata:\n  name: my-app\nspec:\n  type: LoadBalancer\n  selector:\n    app: my-app\n  ports:\n  - port: 80\n    targetPort: 8080\n---\n# 3. HPA (Horizontal Pod Autoscaler)\napiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: my-app-hpa\nspec:\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: my-app\n  minReplicas: 2\n  maxReplicas: 10\n  metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 70\n  - type: Resource\n    resource:\n      name: memory\n      target:\n        type: Utilization\n        averageUtilization: 80\n---\n# 4. ConfigMap\napiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: my-app-config\ndata:\n  DATABASE_URL: \"postgresql://user:pass@db:5432/mydb\"\n  REDIS_URL: \"redis://redis:6379\"\n---\n# 5. Secret\napiVersion: v1\nkind: Secret\nmetadata:\n  name: my-app-secret\ntype: Opaque\ndata:\n  DB_PASSWORD: cGFzc3dvcmQ=  # base64编码\n  API_KEY: c2VjcmV0LWtleQ==\n```\n\n```bash\n# 6. Kubernetes命令\n# 部署\nkubectl apply -f deployment.yaml\n\n# 查看状态\nkubectl get pods\nkubectl get services\nkubectl get deployments\n\n# 扩缩容\nkubectl scale deployment my-app --replicas=5\n\n# 滚动更新\nkubectl set image deployment/my-app my-app=my-app:2.0.0\n\n# 回滚\nkubectl rollout undo deployment/my-app\n\n# 查看日志\nkubectl logs -f deployment/my-app\n\n# 进入容器\nkubectl exec -it pod/my-app-xxx -- /bin/sh\n\n# 7. Helm Chart\n# Chart.yaml\napiVersion: v2\nname: my-app\nversion: 1.0.0\n---\n# values.yaml\nreplicaCount: 3\nimage:\n  repository: my-app\n  tag: \"1.0.0\"\n  pullPolicy: IfNotPresent\nservice:\n  type: LoadBalancer\n  port: 80\nresources:\n  limits:\n    cpu: 500m\n    memory: 128Mi\n  requests:\n    cpu: 250m\n    memory: 64Mi\n---\n# templates/deployment.yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: {{ .Release.Name }}\nspec:\n  replicas: {{ .Values.replicaCount }}\n  selector:\n    matchLabels:\n      app: {{ .Release.Name }}\n  template:\n    metadata:\n      labels:\n        app: {{ .Release.Name }}\n    spec:\n      containers:\n      - name: {{ .Release.Name }}\n        image: \"{{ .Values.image.repository }}:{{ .Values.image.tag }}\"\n        ports:\n        - containerPort: 8080\n        resources:\n          {{- toYaml .Values.resources | nindent 10 }}\n```\n\n```yaml\n# 8. Docker Swarm\nversion: '3.8'\nservices:\n  web:\n    image: my-app:1.0.0\n    deploy:\n      replicas: 3\n      resources:\n        limits:\n          cpus: '0.5'\n          memory: 512M\n      restart_policy:\n        condition: on-failure\n    ports:\n      - \"80:8080\"\n    networks:\n      - webnet\n\nnetworks:\n  webnet:\n```\n\n```yaml\n# 9. 服务网格 (Istio)\napiVersion: networking.istio.io/v1alpha3\nkind: VirtualService\nmetadata:\n  name: my-app\nspec:\n  hosts:\n  - my-app\n  http:\n  - route:\n    - destination:\n        host: my-app\n        subset: v1\n      weight: 90\n    - destination:\n        host: my-app\n        subset: v2\n      weight: 10\n---\napiVersion: networking.istio.io/v1alpha3\nkind: DestinationRule\nmetadata:\n  name: my-app\nspec:\n  host: my-app\n  subsets:\n  - name: v1\n    labels:\n      version: v1\n  - name: v2\n    labels:\n      version: v2\n```\n\n```typescript\n// 10. 容器编排监控\nimport { PrometheusExporter } from '@opentelemetry/exporter-prometheus';\nimport { MeterProvider } from '@opentelemetry/sdk-metrics';\n\n// 创建指标\nconst meter = new MeterProvider().getMeter('my-app');\n\n// 请求计数器\nconst requestCounter = meter.createCounter('http_requests_total', {\n  description: 'Total HTTP requests'\n});\n\n// 响应时间直方图\nconst responseTime = meter.createHistogram('http_response_time_seconds', {\n  description: 'HTTP response time'\n});\n\n// 活跃连接数\nconst activeConnections = meter.createUpDownCounter('active_connections', {\n  description: 'Active connections'\n});\n\n// 中间件\napp.use((req, res, next) => {\n  const start = Date.now();\n  \n  res.on('finish', () => {\n    const duration = (Date.now() - start) / 1000;\n    \n    requestCounter.add(1, {\n      method: req.method,\n      path: req.path,\n      status: res.statusCode\n    });\n    \n    responseTime.record(duration, {\n      method: req.method,\n      path: req.path\n    });\n  });\n  \n  next();\n});\n```\n\n```bash\n# 11. 容器编排工具比较\n# Kubernetes: 功能最全，生产级\n# Docker Swarm: 简单易用，适合小团队\n# Nomad: 灵活，支持多种工作负载\n# Mesos: 大规模，复杂\n\n# 12. 云服务\n# AWS: EKS, ECS, Fargate\n# Azure: AKS\n# Google: GKE\n# 阿里云: ACK\n# 腾讯云: TKE\n```",
+  "common_misunderstanding": "1. 容器编排很简单：实际上很复杂\n2. 只需要Kubernetes：有些场景不需要\n3. 忽略网络配置：网络是关键\n4. 不监控资源：应该监控资源使用\n5. 忽略安全：容器安全很重要",
+  "error_cases": [
+    {
+      "error": "Pod启动失败",
+      "description": "容器无法启动或崩溃",
+      "solution": "检查镜像、资源限制、配置"
+    },
+    {
+      "error": "服务无法访问",
+      "description": "无法通过Service访问应用",
+      "solution": "检查标签选择器、端口配置"
+    },
+    {
+      "error": "资源不足",
+      "description": "集群资源不足导致调度失败",
+      "solution": "增加节点，优化资源请求"
+    }
+  ],
+  "related_terms": ["kubernetes", "docker", "helm", "istio", "service_mesh", "microservices"],
+  "upstream_concepts": ["容器化", "微服务", "云原生"],
+  "downstream_concepts": ["服务发现", "负载均衡", "自动扩缩容"],
+  "tags": ["容器", "编排", "Kubernetes", "云原生"],
+  "source": "Kubernetes官方文档, Docker文档, Helm文档",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

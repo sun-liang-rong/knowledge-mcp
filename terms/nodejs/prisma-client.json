@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_prisma_client",
+  "term": "Prisma Client",
+  "translation": "Prisma Client",
+  "layer": "框架层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Prisma Client 是 Prisma ORM 的自动生成的类型安全数据库客户端，提供直观的 API 和完整的 TypeScript 支持。",
+  "实际含义": "Prisma Client 根据 schema.prisma 自动生成，提供完全类型安全的数据库操作。支持 PostgreSQL、MySQL、SQLite、MongoDB 等。",
+  "when_used": "TypeScript 项目数据库操作、需要类型安全的 ORM、快速开发时。",
+  "example": "// schema.prisma\n// model User {\n//   id    Int     @id @default(autoincrement())\n//   name  String\n//   email String  @unique\n//   posts Post[]\n// }\n\nimport { PrismaClient } from '@prisma/client';\n\nconst prisma = new PrismaClient();\n\n// 类型安全的查询\nconst user = await prisma.user.create({\n  data: { name: 'John', email: 'john@example.com' }\n});\n\n// 关联查询\nconst usersWithPosts = await prisma.user.findMany({\n  include: { posts: true },\n  where: { posts: { some: { published: true } } }\n});\n\n// 事务\nawait prisma.$transaction([\n  prisma.user.update({ where: { id: 1 }, data: { balance: { decrement: 100 } } }),\n  prisma.user.update({ where: { id: 2 }, data: { balance: { increment: 100 } } })\n]);",
+  "best_practices": ["使用 prisma generate 保持客户端最新", "使用 include/select 控制查询字段", "使用 $transaction 处理事务"],
+  "common_mistakes": ["修改 schema 后忘记 generate", "N+1 查询问题", "不使用 select 导致查询过多字段"],
+  "error_cases": [{"error": "PrismaClient is not generated", "solution": "运行 npx prisma generate 重新生成客户端"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["knex"], "next_skills": [], "related_skills": ["knex", "pg-node"], "scenarios": ["TypeScript 项目", "快速开发", "类型安全 ORM"]},
+  "related_terms": ["knex", "pg-node", "mysql2"],
+  "tags": ["database", "orm", "typescript"],
+  "source": "https://www.prisma.io/docs/concepts/components/prisma-client"
+}

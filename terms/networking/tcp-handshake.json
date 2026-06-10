@@ -1,0 +1,19 @@
+{
+  "id": "networking_tcp_handshake",
+  "term": "TCP Three-Way Handshake",
+  "translation": "TCP三次握手",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "TCP三次握手是建立TCP连接的过程：客户端发送SYN，服务端回复SYN-ACK，客户端再发送ACK，双方确认初始序列号后连接建立。",
+  "actual_meaning": "三次握手确保双方都能发送和接收数据，同步序列号用于后续可靠传输。理解握手过程对排查连接超时、网络延迟问题至关重要。",
+  "when_used": "排查网络连接问题、优化连接延迟、理解HTTP连接建立开销、配置TCP参数。",
+  "example": "# 抓包观察三次握手\ntcpdump -i eth0 'tcp[tcpflags] & (tcp-syn) != 0' -nn\n\n# 客户端 -> 服务端: SYN (seq=100)\n# 服务端 -> 客户端: SYN-ACK (seq=300, ack=101)\n# 客户端 -> 服务端: ACK (seq=101, ack=301)\n\n# 查看连接状态\nss -t state established",
+  "best_practices": ["理解SYN洪泛攻击原理及防御", "合理配置TCP连接超时", "使用连接池减少握手开销", "监控SYN_RECV状态连接数"],
+  "common_mistakes": ["将三次握手延迟误认为应用延迟", "未配置SYN Cookie防御SYN Flood", "忽略TIME_WAIT状态的影响", "在高并发场景未使用连接复用"],
+  "error_cases": [{"error": "连接建立超时", "solution": "检查网络可达性、防火墙规则、服务端SYN队列是否满"}, {"error": "大量SYN_RECV状态堆积", "solution": "增大半连接队列，启用SYN Cookie，检查是否有SYN Flood攻击"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["tcp-ip"], "next_skills": ["ssl-tls-handshake", "network-latency"], "related_skills": ["udp", "traceroute", "ping"], "scenarios": ["网络故障排查", "性能优化", "安全防护"]},
+  "related_terms": ["tcp-ip", "syn", "ack", "handshake"],
+  "tags": ["TCP", "握手", "传输层", "连接建立"],
+  "source": "RFC 793"
+}

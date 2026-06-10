@@ -1,0 +1,19 @@
+{
+  "id": "devops_continuous_deployment",
+  "term": "Continuous Deployment",
+  "translation": "持续部署",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "一种软件发布策略，代码变更在通过所有自动化测试后自动部署到生产环境，无需人工干预。",
+  "actual_meaning": "持续部署是CI/CD流程的最终阶段，意味着每次通过测试的提交都会自动发布到生产环境。它要求极高的测试覆盖率、可靠的回滚机制和完善的监控。与持续交付不同，持续交付需要人工审批才部署，而持续部署是全自动的。",
+  "when_used": "1. 团队有完善的自动化测试套件时\n2. 需要快速迭代和频繁发布时\n3. 微服务架构中频繁更新服务时",
+  "example": "```yaml\n# GitHub Actions 持续部署\nname: Continuous Deployment\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci && npm test\n  deploy:\n    needs: test\n    runs-on: ubuntu-latest\n    steps:\n      - run: kubectl apply -f k8s/\n      - run: kubectl rollout status deployment/app\n```",
+  "best_practices": ["确保测试覆盖率至少80%", "实现完善的回滚机制", "使用金丝雀发布降低风险", "配置完善的监控和告警"],
+  "common_mistakes": ["测试覆盖率不足就启用持续部署", "没有回滚机制", "直接部署到生产环境没有预发布阶段"],
+  "error_cases": [{"error": "部署后服务不可用", "solution": "配置健康检查和自动回滚，使用kubectl rollout undo快速回退"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["ci-cd", "automated-testing"], "next_skills": ["gitops", "chaos-engineering"], "related_skills": ["blue-green-deployment", "canary-deployment"], "scenarios": ["SaaS产品发布", "微服务更新"]},
+  "related_terms": ["devops_ci_cd", "devops_github_actions"],
+  "tags": ["devops", "ci-cd", "deployment", "automation"],
+  "source": "开发者知识图谱"
+}

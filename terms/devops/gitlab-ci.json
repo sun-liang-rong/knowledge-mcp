@@ -1,0 +1,51 @@
+{
+  "id": "devops_gitlab_ci",
+  "term": "GitLab CI",
+  "translation": "GitLab CI",
+  "category": "devops",
+  "sub_category": "CI/CD",
+  "difficulty": "intermediate",
+  "definition": "GitLab内置的CI/CD平台，使用.gitlab-ci.yml定义流水线。",
+  "实际含义": "GitLab CI是GitLab内置的CI/CD解决方案，与GitLab深度集成。它使用YAML格式的.gitlab-ci.yml定义流水线，支持多种执行器（Docker、Shell、Kubernetes等）。GitLab CI提供了完整的DevOps工具链，包括代码管理、CI/CD、监控等。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["git", "ci_cd"],
+    "next_skills": ["github_actions", "jenkins"],
+    "related_skills": ["ci_cd", "gitlab", "docker"],
+    "scenarios": ["持续集成", "持续部署", "自动化测试"]
+  },
+  "when_used": [
+    "使用GitLab时",
+    "需要CI/CD时",
+    "需要自动化测试时",
+    "需要自动化部署时"
+  ],
+  "example": "```yaml\n# .gitlab-ci.yml\nstages:\n  - lint\n  - test\n  - build\n  - deploy\n\nvariables:\n  NODE_VERSION: \"18\"\n  DOCKER_REGISTRY: registry.example.com\n\n# 代码检查\nlint:\n  stage: lint\n  image: node:$NODE_VERSION\n  script:\n    - npm ci\n    - npm run lint\n    - npm run typecheck\n  only:\n    - merge_requests\n    - main\n    - develop\n\n# 单元测试\ntest:\n  stage: test\n  image: node:$NODE_VERSION\n  services:\n    - postgres:15\n    - redis:7\n  variables:\n    POSTGRES_DB: test\n    POSTGRES_USER: test\n    POSTGRES_PASSWORD: test\n    DATABASE_URL: postgresql://test:test@postgres:5432/test\n  script:\n    - npm ci\n    - npm run test:coverage\n  artifacts:\n    reports:\n      junit: junit.xml\n      coverage_report:\n        coverage_format: cobertura\n        path: coverage/cobertura-coverage.xml\n  coverage: '/All files[^|]*\\|[^|]*\\s+([\\d\\.]+)/'\n\n# 构建\nbuild:\n  stage: build\n  image: node:$NODE_VERSION\n  script:\n    - npm ci\n    - npm run build\n  artifacts:\n    paths:\n      - dist/\n    expire_in: 1 week\n\n# Docker构建\ndocker-build:\n  stage: build\n  image: docker:24\n  services:\n    - docker:24-dind\n  variables:\n    DOCKER_TLS_CERTDIR: \"/certs\"\n  script:\n    - docker build -t $DOCKER_REGISTRY/myapp:$CI_COMMIT_SHA .\n    - docker push $DOCKER_REGISTRY/myapp:$CI_COMMIT_SHA\n  only:\n    - main\n\n# 部署到Staging\ndeploy-staging:\n  stage: deploy\n  image: bitnami/kubectl:latest\n  script:\n    - kubectl config use-context staging\n    - kubectl set image deployment/myapp myapp=$DOCKER_REGISTRY/myapp:$CI_COMMIT_SHA\n    - kubectl rollout status deployment/myapp\n  environment:\n    name: staging\n    url: https://staging.example.com\n  only:\n    - develop\n\n# 部署到Production\ndeploy-production:\n  stage: deploy\n  image: bitnami/kubectl:latest\n  script:\n    - kubectl config use-context production\n    - kubectl set image deployment/myapp myapp=$DOCKER_REGISTRY/myapp:$CI_COMMIT_SHA\n    - kubectl rollout status deployment/myapp\n  environment:\n    name: production\n    url: https://example.com\n  only:\n    - main\n  when: manual\n\n# 定时任务\ncleanup:\n  stage: deploy\n  script:\n    - ./scripts/cleanup.sh\n  only:\n    - schedules\n\n# 1. 缓存\ncache:\n  key: ${CI_COMMIT_REF_SLUG}\n  paths:\n    - node_modules/\n\n# 2. 并行测试\ntest:\n  stage: test\n  parallel: 3\n  script:\n    - npm ci\n    - npm run test -- --shard=$CI_NODE_INDEX/$CI_NODE_TOTAL\n\n# 3. 条件执行\ndeploy:\n  stage: deploy\n  script:\n    - ./deploy.sh\n  rules:\n    - if: $CI_COMMIT_BRANCH == \"main\"\n    - if: $CI_COMMIT_TAG\n\n# 4. 手动触发\ndeploy-production:\n  stage: deploy\n  script:\n    - ./deploy.sh\n  when: manual\n  allow_failure: false\n\n# 5. 环境变量\n# 在GitLab UI中设置\n# Settings -> CI/CD -> Variables\n\n# 6. Secret管理\n# 使用GitLab CI/CD变量\n# 使用Vault集成\n# 使用Kubernetes Secrets\n\n# 7. 通知\nnotify:\n  stage: deploy\n  script:\n    - curl -X POST -H 'Content-type: application/json' --data '{\"text\":\"Deployed!\"}' $SLACK_WEBHOOK\n  when: on_success\n```\n\n```yaml\n# 8. 多项目流水线\n# .gitlab-ci.yml\ntrigger:\n  project: my-group/my-other-project\n  branch: main\n  strategy: depend\n\n# 9. 矩阵构建\ntest:\n  stage: test\n  parallel:\n    matrix:\n      - NODE_VERSION: [\"16\", \"18\", \"20\"]\n        OS: [\"ubuntu-latest\", \"windows-latest\"]\n  image: node:$NODE_VERSION\n  script:\n    - npm test\n\n# 10. 动态子流水线\ngenerate:\n  stage: build\n  script:\n    - echo \"child-pipeline\" > child.yml\n  artifacts:\n    paths:\n      - child.yml\n\nchild:\n  stage: test\n  trigger:\n    include:\n      - artifact: child.yml\n        job: generate\n```\n\n```bash\n# 11. GitLab Runner\n# 安装Runner\n# curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | sudo bash\n# sudo apt install gitlab-runner\n\n# 注册Runner\n# sudo gitlab-runner register\n\n# 查看Runner\n# sudo gitlab-runner list\n\n# 运行Runner\n# sudo gitlab-runner run\n```",
+  "common_misunderstanding": [
+    "GitLab CI只适合GitLab：GitLab CI与GitLab深度集成",
+    "GitLab CI比GitHub Actions差：两者各有优势",
+    "GitLab CI很难配置：YAML配置很直观"
+  ],
+  "error_cases": [
+    {
+      "error": "流水线失败",
+      "description": "GitLab CI流水线失败",
+      "solution": "检查Job日志，修复代码问题"
+    },
+    {
+      "error": "Runner问题",
+      "description": "GitLab Runner无法执行Job",
+      "solution": "检查Runner状态，重新注册"
+    },
+    {
+      "error": "变量问题",
+      "description": "CI/CD变量配置错误",
+      "solution": "检查变量设置，确保正确"
+    }
+  ],
+  "related_terms": ["ci_cd", "gitlab", "pipeline", "runner"],
+  "tags": ["DevOps", "GitLab CI", "CI/CD", "自动化"],
+  "source": "GitLab CI文档, GitLab Runner文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "testing_security-test",
+  "term": "Security Test",
+  "translation": "安全测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "验证系统是否存在安全漏洞的测试方法，包括静态分析、动态分析和渗透测试。",
+  "actual_meaning": "安全测试包括SAST（静态应用安全测试，如Semgrep、SonarQube）、DAST（动态应用安全测试，如OWASP ZAP）、IAST（交互式安全测试）和渗透测试。在DevSecOps中，安全测试集成到CI/CD管道中，实现\"安全左移\"。",
+  "when_used": "1. CI/CD管道安全检查\n2. 上线前安全评估\n3. 合规性要求\n4. 安全审计",
+  "example": "```javascript\n// 安全测试套件\n\n// 1. 使用Semgrep进行SAST\n// semgrep --config=p/javascript\n\n// 2. 使用OWASP ZAP进行DAST\n// zap-cli quick-scan http://localhost:3000\n\n// 3. 依赖安全检查\nimport { execSync } from 'child_process';\n\ndescribe('Security Tests', () => {\n  it('should have no critical dependency vulnerabilities', () => {\n    const result = execSync('npm audit --json', { encoding: 'utf-8' });\n    const audit = JSON.parse(result);\n    \n    const critical = audit.metadata?.vulnerabilities?.critical || 0;\n    expect(critical).toBe(0);\n  });\n  \n  it('should not expose sensitive headers', async () => {\n    const response = await fetch('http://localhost:3000/api/test');\n    \n    expect(response.headers.get('x-powered-by')).toBeNull();\n    expect(response.headers.get('server')).toBeNull();\n  });\n  \n  it('should have security headers', async () => {\n    const response = await fetch('http://localhost:3000/');\n    \n    expect(response.headers.get('x-frame-options')).toBeTruthy();\n    expect(response.headers.get('x-content-type-options')).toBe('nosniff');\n    expect(response.headers.get('strict-transport-security')).toBeTruthy();\n  });\n  \n  it('should prevent SQL injection', async () => {\n    const maliciousInput = \"' OR '1'='1\";\n    const response = await fetch(\n      `http://localhost:3000/api/users?name=${encodeURIComponent(maliciousInput)}`\n    );\n    \n    expect(response.status).not.toBe(500);\n    const data = await response.json();\n    // 应该返回空结果，而不是所有用户\n    expect(data.length).toBeLessThanOrEqual(0);\n  });\n  \n  it('should prevent XSS', async () => {\n    const xssPayload = '<script>alert(1)</script>';\n    const response = await fetch('http://localhost:3000/api/comments', {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ content: xssPayload })\n    });\n    \n    const data = await response.json();\n    expect(data.content).not.toContain('<script>');\n  });\n});\n\n// GitHub Actions安全扫描\n// - name: Security Scan\n//   uses: github/codeql-action/analyze@v2\n// - name: Dependency Check\n//   run: npm audit --audit-level=critical\n```",
+  "best_practices": ["在CI/CD中集成安全扫描", "使用多种安全测试方法", "安全左移，尽早发现漏洞", "建立安全测试基线"],
+  "common_mistakes": ["只做一种安全测试", "不及时修复发现的漏洞", "安全测试误报不处理", "忽略依赖安全"],
+  "error_cases": [{"error": "发现安全漏洞", "solution": "按风险等级优先修复"}, {"error": "误报率高", "solution": "调整规则，建立白名单"}, {"error": "测试覆盖不全", "solution": "结合SAST和DAST"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["security-basics", "unit-test"], "next_skills": ["penetration-testing", "security-audit"], "related_skills": ["vulnerability-scanning", "waf", "owasp-top10"], "scenarios": ["CI/CD安全", "上线前检查", "合规审计"]},
+  "related_terms": ["owasp-top10", "vulnerability-scanning", "waf", "penetration-testing"],
+  "tags": ["测试", "安全测试", "SAST", "DAST"],
+  "source": "OWASP测试指南, Semgrep, ZAP"
+}

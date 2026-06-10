@@ -1,0 +1,19 @@
+{
+  "id": "database_schema-evolution",
+  "term": "Schema Evolution",
+  "translation": "模式演进/Schema演进",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "数据库表结构随业务需求变化而平滑演进的过程，包括添加列、修改类型、删除字段等",
+  "actual_meaning": "需要在不停机的情况下安全地修改表结构，是数据库运维的核心挑战之一",
+  "when_used": "业务迭代、表结构调整、数据库版本管理",
+  "example": "-- 安全的Schema演进步骤\n-- Step 1: 新增列(向后兼容)\nALTER TABLE users ADD COLUMN email VARCHAR(255);\n-- Step 2: 填充数据\nUPDATE users SET email = generate_email(id);\n-- Step 3: 添加约束\nALTER TABLE users ALTER COLUMN email SET NOT NULL;",
+  "best_practices": ["增量式变更", "向后兼容", "自动化迁移脚本"],
+  "common_mistakes": ["大表直接ALTER导致锁表", "不考虑向后兼容性"],
+  "error_cases": [{"error": "ALTER TABLE锁表导致服务不可用", "solution": "使用在线DDL工具如gh-ost或pt-online-schema-change"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["SQL DDL", "数据库运维"], "next_skills": ["schema-migration", "zero-downtime-migration"], "related_skills": ["schema-versioning"], "scenarios": ["数据库运维", "版本管理"]},
+  "related_terms": ["schema-migration", "schema-versioning", "zero-downtime-migration"],
+  "tags": ["Schema", "演进", "DDL"],
+  "source": "数据库运维"
+}

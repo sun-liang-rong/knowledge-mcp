@@ -1,0 +1,19 @@
+{
+  "id": "rag_faithfulness",
+  "term": "Faithfulness",
+  "translation": "忠实度",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "RAG评估指标之一，衡量生成的回答是否忠实于检索到的上下文文档，即回答中的每个声明是否都能从提供的上下文中找到支撑依据。",
+  "actual_meaning": "检测模型是否\"编造\"了检索结果中没有的信息。高忠实度意味着回答完全基于检索到的内容，低忠实度则意味着模型加入了外部知识或幻觉内容。",
+  "when_used": "需要验证RAG回答的事实可靠性、检测幻觉问题、保证回答可溯源。",
+  "example": "from ragas.metrics import Faithfulness\n\n# RAGAS忠实度评估\n# 输入：question, answer, contexts\nfaithfulness_score = Faithfulness().score({\n    'question': '什么是RAG？',\n    'answer': 'RAG是一种结合检索和生成的技术...',\n    'contexts': ['检索到的相关文档片段...']\n})\n# 分数范围0-1，越高表示回答越忠实于上下文",
+  "best_practices": ["将忠实度作为RAG系统的核心监控指标", "对忠实度低的回答做人工复核", "结合引用生成提升可验证性"],
+  "common_mistakes": ["忽略忠实度与信息完整性的平衡", "仅关注忠实度忽略回答的实际帮助性", "评估时未区分直接支撑和间接推理"],
+  "error_cases": [{"error": "忠实度高但回答过于保守遗漏关键信息", "solution": "同时监控忠实度和回答完整性，找到最佳平衡点"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag-evaluation"], "next_skills": ["hallucination-detection", "citation-generation"], "related_skills": ["relevancy", "answer-correctness"], "scenarios": ["RAG回答质量监控", "幻觉检测", "事实核查系统"]},
+  "related_terms": ["hallucination-detection", "relevancy", "answer-correctness"],
+  "tags": ["rag", "evaluation", "metric", "quality"],
+  "source": "RAGAS Faithfulness Metric"
+}

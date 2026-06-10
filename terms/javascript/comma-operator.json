@@ -1,0 +1,19 @@
+{
+  "id": "javascript_comma_operator",
+  "term": "Comma Operator",
+  "translation": "逗号运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "逗号运算符 (,) 从左到右依次执行每个操作数，返回最后一个操作数的值。与函数参数列表和数组/对象中的逗号分隔符不同。",
+  "actual_meaning": "逗号运算符在实际开发中很少直接使用，但在 for 循环的初始化和更新部分可以同时执行多个表达式。了解它可以避免与逗号分隔符混淆。",
+  "when_used": "for 循环中同时更新多个变量、在单个表达式中执行多个操作（代码压缩工具常用）。",
+  "example": "// 逗号运算符返回最后一个值\nlet x = (1, 2, 3); // x = 3\n\n// for 循环中使用\nfor (let i = 0, j = 10; i < j; i++, j--) {\n  console.log(i, j);\n}\n\n// 与逗号分隔符的区别\nconst arr = [1, 2, 3]; // 这是数组字面量的逗号分隔符\nconst obj = { a: 1, b: 2 }; // 这是对象字面量的逗号分隔符\nfunc(1, 2, 3); // 这是函数参数的逗号分隔符\n\n// 逗号运算符\nconst result = (console.log('a'), console.log('b'), 42);\n// 打印 'a' 'b'，result = 42",
+  "best_practices": ["在 for 循环中使用逗号运算符更新多个变量", "日常代码中避免使用逗号运算符，会降低可读性", "理解与逗号分隔符的区别"],
+  "common_mistakes": ["混淆逗号运算符和逗号分隔符", "在不期望的地方使用逗号运算符导致意外返回值", "解构赋值中的逗号不是逗号运算符"],
+  "error_cases": [{"error": "意外的赋值结果", "solution": "检查是否在赋值语句中误用了逗号运算符"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_operators"], "next_skills": ["javascript_void_operator"], "related_skills": ["javascript_for_of", "javascript_while_loops"], "scenarios": ["for 循环多变量更新", "代码压缩"]},
+  "related_terms": ["comma-operator", "for-loop", "operators"],
+  "tags": ["operator", "comma", "expression"],
+  "source": "ECMAScript Specification"
+}

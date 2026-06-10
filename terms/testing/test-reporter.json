@@ -1,0 +1,19 @@
+{
+  "id": "testing_test-reporter",
+  "term": "Test Reporter",
+  "translation": "测试报告器",
+  "layer": "术语层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "将测试结果格式化为可读报告的工具，支持多种输出格式（终端、HTML、JSON、XML）。",
+  "实际_mean义": "测试报告器将原始测试结果转换为结构化报告。常用格式：终端输出（人类可读）、JUnit XML（CI/CD集成）、HTML（交互式浏览）、JSON（程序化处理）、LCOV（覆盖率工具集成）。",
+  "when_used": "1. CI/CD测试结果展示\n2. 测试覆盖率报告\n3. 团队测试结果分享\n4. 测试趋势分析",
+  "example": "```javascript\n// Vitest报告器配置\n// vitest.config.ts\nexport default defineConfig({\n  test: {\n    reporters: [\n      'default',           // 终端输出\n      'html',              // HTML报告\n      'json',              // JSON报告\n      'junit'              // JUnit XML（CI集成）\n    ],\n    outputFile: {\n      html: './test-results/index.html',\n      json: './test-results/results.json',\n      junit: './test-results/junit.xml'\n    }\n  }\n});\n\n// 自定义报告器\nclass CustomReporter {\n  onInit(context) {\n    console.log('Starting tests...');\n  }\n  \n  onFinished(files, errors) {\n    const results = files.map(file => ({\n      name: file.name,\n      passed: file.result.state === 'pass',\n      duration: file.result.duration\n    }));\n    \n    const summary = {\n      total: results.length,\n      passed: results.filter(r => r.passed).length,\n      failed: results.filter(r => !r.passed).length,\n      duration: results.reduce((sum, r) => sum + r.duration, 0)\n    };\n    \n    console.log(`Tests: ${summary.passed} passed, ${summary.failed} failed`);\n    console.log(`Duration: ${summary.duration}ms`);\n    \n    // 生成自定义报告\n    fs.writeFileSync('./custom-report.json', JSON.stringify({\n      summary,\n      results,\n      timestamp: new Date().toISOString()\n    }, null, 2));\n  }\n}\n\n// GitHub Actions中的测试报告\n// - name: Test Report\n//   uses: dorny/test-reporter@v1\n//   if: always()\n//   with:\n//     name: Test Results\n//     path: './test-results/junit.xml'\n//     reporter: 'jest-junit'\n\n// Allure报告（高级测试报告）\n// npm install allure-commandline\n// allure generate ./allure-results --clean\n// allure open\n```",
+  "best_practices": ["CI/CD中使用JUnit XML格式", "生成HTML报告方便浏览", "配置覆盖率报告", "集成到PR检查中"],
+  "common_mistakes": ["报告格式不适合CI工具", "报告文件不清理导致积累", "不配置覆盖率报告", "报告信息过于冗长"],
+  "error_cases": [{"error": "报告生成失败", "solution": "检查输出目录权限和磁盘空间"}, {"error": "CI不识别报告", "solution": "使用正确的报告格式（JUnit XML）"}, {"error": "报告内容不全", "solution": "配置报告器包含所有必要信息"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["test-runner"], "next_skills": ["test-ci", "coverage-reporting"], "related_skills": ["test-runner", "test-ci", "test-coverage"], "scenarios": ["CI/CD集成", "测试结果展示", "覆盖率报告"]},
+  "related_terms": ["test-runner", "test-ci", "test-coverage", "allure"],
+  "tags": ["测试", "测试报告", "CI/CD", "覆盖率"],
+  "source": "Vitest报告器, Jest报告器, Allure"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-pretty-format",
+  "term": "Aider Pretty Format",
+  "translation": "Aider美化格式",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider的输出美化配置，控制代码差异、对话内容和状态信息的显示格式和颜色。",
+  "actual_meaning": "Pretty Format影响Aider的终端显示效果。包括代码高亮、差异颜色、状态栏样式等。良好的显示格式提高可读性和使用体验。",
+  "when_used": "1. 自定义终端显示风格\n2. 调整差异显示格式\n3. 优化阅读体验\n4. 适配不同终端\n5. 演示和展示",
+  "example": "```bash\n# 使用不同的显示风格\naider --pretty\n\n# 关闭美化\naider --no-pretty\n\n# 自定义颜色主题\naider --dark-mode\naider --light-mode\n\n# 查看差异格式\n/diff\n\n# 调整显示详细度\n/show-repo-map\n```\n\n```yaml\n# .aider.conf.yml\npretty: true\ndark-mode: true\n\n# 差异显示设置\ndiff-context: 5\n```\n\n```\n# Pretty格式的差异显示\n\n<<<<<<< SEARCH (红色)\ndef calculate(a, b):\n    return a + b\n\n======= (绿色)\ndef calculate(a: int, b: int) -> int:\n    \"\"\"Add two numbers.\"\"\"\n    return a + b\n>>>>>>> REPLACE\n\n# 状态栏显示\nFiles: src/main.py, src/utils.py\nModel: gpt-4o\nTokens: 1.2k in / 0.8k out\n```",
+  "best_practices": ["根据终端环境选择dark/light模式", "保持pretty格式开启以提高可读性", "自定义颜色适配个人偏好"],
+  "common_mistakes": ["在不支持颜色的终端中使用", "pretty模式消耗额外资源", "不调整diff-context影响显示"],
+  "error_cases": [{"error": "Colors not showing", "solution": "检查终端是否支持256色"}, {"error": "Display corrupted", "solution": "尝试--no-pretty或调整终端设置"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider"], "next_skills": [], "related_skills": ["aider-diff-context"], "scenarios": ["显示优化", "个人配置"]},
+  "related_terms": ["aider-diff-context", "aider-diff"],
+  "tags": ["aider", "display", "format", "ui"],
+  "source": "Aider文档 Display Options"
+}

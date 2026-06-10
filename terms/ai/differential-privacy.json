@@ -1,0 +1,25 @@
+{
+  "id": "ai_differential_privacy",
+  "term": "Differential Privacy",
+  "translation": "差分隐私",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "expert",
+  "definition": "通过添加可控噪声保护个体数据隐私的数学框架",
+  "actual_meaning": "在数据发布或模型训练中添加噪声，使得无法从输出推断任何个体的数据",
+  "when_used": "隐私保护、数据分析、机器学习、联邦学习",
+  "example": "```python\nimport torch\nimport numpy as np\n\nclass DifferentiallyPrivateTrainer:\n    def __init__(self, model, epsilon=1.0, delta=1e-5, max_grad_norm=1.0):\n        self.model = model\n        self.epsilon = epsilon  # 隐私预算\n        self.delta = delta\n        self.max_grad_norm = max_grad_norm\n    \n    def add_noise_to_gradients(self, gradients):\n        \"\"\"为梯度添加噪声\"\"\"\n        # 计算梯度裁剪阈值\n        grad_norm = torch.norm(torch.stack([torch.norm(g) for g in gradients]))\n        clip_factor = min(1, self.max_grad_norm / grad_norm)\n        \n        # 裁剪梯度\n        clipped_gradients = [g * clip_factor for g in gradients]\n        \n        # 添加高斯噪声\n        noise_scale = self.max_grad_norm * np.sqrt(2 * np.log(1.25 / self.delta)) / self.epsilon\n        noisy_gradients = []\n        for g in clipped_gradients:\n            noise = torch.randn_like(g) * noise_scale\n            noisy_gradients.append(g + noise)\n        \n        return noisy_gradients\n    \n    def train_step(self, data, target, optimizer):\n        \"\"\"差分隐私训练步骤\"\"\"\n        self.model.train()\n        optimizer.zero_grad()\n        \n        output = self.model(data)\n        loss = torch.nn.functional.cross_entropy(output, target)\n        loss.backward()\n        \n        # 获取并处理梯度\n        gradients = [p.grad for p in self.model.parameters()]\n        noisy_gradients = self.add_noise_to_gradients(gradients)\n        \n        # 更新梯度\n        for param, grad in zip(self.model.parameters(), noisy_gradients):\n            param.grad = grad\n        \n        optimizer.step()\n        return loss.item()\n\n# 拉普拉斯机制\ndef laplace_mechanism(value, sensitivity, epsilon):\n    \"\"\"拉普拉斯机制\"\"\"\n    scale = sensitivity / epsilon\n    noise = np.random.laplace(0, scale)\n    return value + noise\n\n# 指数机制\ndef exponential_mechanism(scores, epsilon, sensitivity=1):\n    \"\"\"指数机制\"\"\"\n    probabilities = np.exp(epsilon * scores / (2 * sensitivity))\n    probabilities /= probabilities.sum()\n    return np.random.choice(len(scores), p=probabilities)\n\n# 使用Opacus库\n# from opacus import PrivacyEngine\n# privacy_engine = PrivacyEngine()\n# model, optimizer, data_loader = privacy_engine.make_private_with_epsilon(\n#     module=model,\n#     optimizer=optimizer,\n#     data_loader=data_loader,\n#     epochs=10,\n#     target_epsilon=8.0,\n#     target_delta=1e-5\n# )\n```",
+  "best_practices": ["合理选择隐私预算epsilon", "使用梯度裁剪控制敏感度", "组合使用多种隐私机制"],
+  "common_mistakes": ["隐私预算设置不当", "忽略组合定理的影响", "噪声添加方式不正确"],
+  "error_cases": [{"error": "隐私保护与模型性能矛盾", "solution": "调整隐私预算，使用更高效的隐私机制"}],
+  "skill_tree": {
+    "level": "expert",
+    "prerequisites": ["概率论", "统计学", "机器学习"],
+    "next_skills": ["联邦学习", "安全计算", "隐私工程"],
+    "related_skills": ["数据隐私", "合规性", "安全机器学习"],
+    "scenarios": ["医疗数据", "金融数据", "用户数据保护"]
+  },
+  "related_terms": ["ai_federated_learning", "ai_data_privacy", "ai_secure_computation"],
+  "tags": ["差分隐私", "隐私保护", "安全机器学习", "前沿技术"],
+  "source": "Dwork & Roth, 2014"
+}

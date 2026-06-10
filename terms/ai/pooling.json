@@ -1,0 +1,19 @@
+{
+  "id": "ai_pooling",
+  "term": "Pooling",
+  "translation": "池化",
+  "layer": "术语层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "对局部区域进行下采样操作，减少特征图的空间维度，常见的有最大池化和平均池化。",
+  "actual_meaning": "CNN中的标准操作，用于降低计算量和提取主要特征。现代架构中逐渐被步长卷积替代。在NLP中，平均池化常用于将序列表示聚合为固定长度向量。",
+  "when_used": "CNN中降低特征图分辨率；将序列embedding聚合为句子表示；全局平均池化替代全连接层。",
+  "example": "import torch.nn as nn\n# 最大池化\nmax_pool = nn.MaxPool2d(kernel_size=2, stride=2)\n# 全局平均池化\ngap = nn.AdaptiveAvgPool2d(1)\n# NLP中的池化\n# 对token embeddings取平均得到句子表示\nsentence_emb = token_embeddings.mean(dim=1)  # 平均池化\nsentence_emb = token_embeddings[:, 0, :]     # 使用[CLS]token",
+  "best_practices": ["CNN中使用MaxPool提取显著特征", "NLP中平均池化或[CLS]token获取句子表示", "全局平均池化可替代全连接层减少参数", "考虑用步长卷积替代池化(可学习)"],
+  "common_mistakes": ["池化窗口过大导致信息损失过多", "NLP中忘记对padding位置做mask", "混淆不同池化方式的适用场景"],
+  "error_cases": [{"error": "池化后特征维度计算错误", "solution": "使用公式: output_size = (input_size - kernel) / stride + 1"}, {"error": "序列池化结果包含padding信息", "solution": "使用attention mask在池化前屏蔽padding"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["convolution", "neural-network"], "next_skills": ["global-pooling", "attention-pooling"], "related_skills": ["convolution", "stride"], "scenarios": ["CNN设计", "序列特征提取"]},
+  "related_terms": ["convolution", "stride", "feature-engineering"],
+  "tags": ["CNN", "下采样", "基础"],
+  "source": "卷积神经网络"
+}

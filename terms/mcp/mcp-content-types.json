@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_content_types",
+  "term": "MCP Content Types",
+  "translation": "MCP内容类型",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "beginner",
+  "definition": "MCP协议中消息内容的类型定义，主要包括TextContent（文本）、ImageContent（图片）和EmbeddedResource（嵌入资源）三种类型，用于在工具调用、资源访问等场景中传输不同格式的数据。",
+  "actual_meaning": "MCP使用三种内容类型来承载不同格式的数据：TextContent用于传输纯文本和JSON数据；ImageContent用于传输base64编码的图片；EmbeddedResource用于内联嵌入资源内容。工具的返回值、资源的内容都使用这些类型封装。",
+  "when_used": "开发MCP工具返回不同类型的结果、处理Server返回的多模态内容、设计工具返回格式。",
+  "example": "# TextContent - 文本内容\n{\"type\": \"text\", \"text\": \"查询结果：找到42条记录\"}\n\n# ImageContent - 图片内容\n{\"type\": \"image\", \"data\": \"base64编码的图片数据\", \"mimeType\": \"image/png\"}\n\n# EmbeddedResource - 嵌入资源\n{\"type\": \"resource\", \"resource\": {\"uri\": \"file:///data.json\", \"text\": \"{...}\", \"mimeType\": \"application/json\"}}\n\n# 工具返回多种内容\n@server.tool()\\def generate_report(data: str) -> list:\n    return [\n        TextContent(type='text', text='报告摘要...'),\n        ImageContent(type='image', data=chart_base64, mimeType='image/png')\n    ]",
+  "best_practices": ["根据内容特性选择合适的类型", "图片使用base64编码并声明mimeType", "大文件使用EmbeddedResource而非内联TextContent"],
+  "common_mistakes": ["将图片数据放入TextContent导致解析失败", "不声明mimeType导致Client无法正确渲染", "大数据直接内联导致消息过大"],
+  "error_cases": [{"error": "图片数据未正确base64编码导致显示失败", "solution": "确保图片数据经过标准base64编码，mimeType与实际图片格式一致"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["mcp-protocol", "mcp-tools"], "next_skills": ["mcp-resources", "mcp-annotations"], "related_skills": ["mcp-tools"], "scenarios": ["工具返回值设计", "多模态内容传输", "资源内联"]},
+  "related_terms": ["mcp-tools", "mcp-resources", "mcp-protocol"],
+  "tags": ["mcp", "content-types", "data-format"],
+  "source": "MCP Specification - Content Types"
+}

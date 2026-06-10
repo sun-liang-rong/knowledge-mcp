@@ -1,0 +1,19 @@
+{
+  "id": "javascript_short_circuit",
+  "term": "Short-Circuit Evaluation",
+  "translation": "短路求值",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "逻辑运算符 && 和 || 采用短路求值策略：&& 在左侧为假值时直接返回左侧，否则返回右侧；|| 在左侧为真值时直接返回左侧，否则返回右侧。",
+  "actual_meaning": "利用短路求值实现条件执行和默认值设置的惯用模式。|| 用于设置默认值（会被 0、''、false 触发），&& 用于条件执行。",
+  "when_used": "需要条件执行、设置默认值、避免空值访问时使用。",
+  "example": "// || 设置默认值\nconst name = user.name || 'Anonymous';\n\n// && 条件执行\nisLoggedIn && showDashboard();\n\n// 实际返回值\nconsole.log(0 || 'default'); // 'default'\nconsole.log('hello' || 'default'); // 'hello'\nconsole.log(null && 'test'); // null\nconsole.log('hello' && 'world'); // 'world'\n\n// 嵌套短路\nconst value = obj && obj.prop && obj.prop.nested;\n\n// 现代替代\nconst name2 = user.name ?? 'Anonymous'; // 只检查 null/undefined\nif (isLoggedIn) showDashboard(); // 更清晰",
+  "best_practices": ["使用 ?? 替代 || 设置默认值（更精确）", "使用可选链 ?. 替代 && 链式空值检查", "简单场景短路求值仍然有用", "注意 || 和 ?? 的区别"],
+  "common_mistakes": ["使用 || 设置默认值时 0、''、false 也会触发", "短路表达式返回的不一定是布尔值", "过度使用短路求值降低可读性"],
+  "error_cases": [{"error": "使用 || 给数字设置默认值时 0 被覆盖", "solution": "使用 ?? 替代 ||，只在 null/undefined 时使用默认值"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_logical_operators", "javascript_truthy_falsy"], "next_skills": ["javascript_nullish_coalescing_js", "javascript_optional_chaining_js"], "related_skills": ["javascript_ternary", "javascript_logical_assignment_operators"], "scenarios": ["默认值设置", "条件执行", "空值保护"]},
+  "related_terms": ["logical-operators", "nullish-coalescing-js", "optional-chaining-js", "ternary"],
+  "tags": ["operator", "short-circuit", "evaluation"],
+  "source": "ECMAScript Specification"
+}

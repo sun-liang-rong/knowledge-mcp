@@ -1,0 +1,19 @@
+{
+  "id": "backend_event-bus",
+  "term": "Event Bus",
+  "translation": "事件总线",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "Event Bus 是发布-订阅模式的实现，组件通过事件总线发布和订阅事件，实现松耦合的通信。",
+  "actual_meaning": "Event Bus 是微服务架构中事件驱动通信的核心，支持事件的发布、路由和消费。",
+  "when_used": "需要在多个服务间实现事件驱动通信时使用。",
+  "example": "# Node.js EventEmitter (进程内)\nclass EventBus {\n  constructor() { this.listeners = {}; }\n  on(event, handler) {\n    (this.listeners[event] = this.listeners[event] || []).push(handler);\n  }\n  emit(event, data) {\n    (this.listeners[event] || []).forEach(h => h(data));\n  }\n}\n\n# 分布式事件总线 (Redis)\nconst redis = require('redis');\npublisher = redis.createClient();\nsubscriber = redis.createClient();\n\n// 发布事件\nawait publisher.publish('user-events', JSON.stringify({ type: 'user.created', data: user }));\n\n// 订阅事件\nsubscriber.subscribe('user-events');\nsubscriber.on('message', (channel, message) => {\n  const event = JSON.parse(message);\n  handleEvent(event);\n});",
+  "best_practices": ["事件包含足够的上下文信息", "使用事件版本号支持演进", "消费者应幂等处理事件", "使用事件溯源记录所有事件"],
+  "common_mistakes": ["事件格式不统一导致消费者解析失败", "未处理事件顺序导致数据不一致", "事件耦合过紧失去解耦意义"],
+  "error_cases": [{"error": "Event processing failed", "solution": "实现重试机制和死信队列"}, {"error": "Event ordering issue", "solution": "使用分区键保证相关事件的顺序"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["message-broker"], "next_skills": ["saga-orchestrator"], "related_skills": ["message-queue", "pubsub"], "scenarios": ["微服务通信", "事件驱动架构", "领域事件"]},
+  "related_terms": ["message-broker", "saga-orchestrator"],
+  "tags": ["event-driven", "pub-sub", "microservices", "architecture"],
+  "source": "Event-Driven Architecture Patterns"
+}

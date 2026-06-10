@@ -1,0 +1,19 @@
+{
+  "id": "system-design_sharding-sd",
+  "term": "Sharding",
+  "translation": "分片",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "将数据水平拆分到多个节点上，每个节点只存储部分数据",
+  "actual_meaning": "突破单机存储和计算瓶颈的核心手段，需要考虑分片键选择、数据迁移、跨片查询等问题",
+  "when_used": "大数据量存储、高并发写入、水平扩展",
+  "example": "// 按用户ID分片\nfunction getShardKey(userId) {\n  return userId % SHARD_COUNT;\n}\nfunction getShard(userId) {\n  const shardIndex = getShardKey(userId);\n  return shards[shardIndex];\n}",
+  "best_practices": ["选择高基数低频变化的分片键", "避免跨片查询", "预留扩展空间"],
+  "common_mistakes": ["分片键选择不当导致热点", "需要重新分片时数据迁移困难"],
+  "error_cases": [{"error": "分片键分布不均导致热点节点", "solution": "使用一致性哈希或复合分片键分散负载"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["数据库基础", "分布式基础"], "next_skills": ["consistent-hashing-sd", "virtual-nodes"], "related_skills": ["read-replica-sd"], "scenarios": ["大规模数据", "高并发系统"]},
+  "related_terms": ["consistent-hashing-sd", "virtual-nodes", "read-replica-sd"],
+  "tags": ["数据库", "扩展性", "分片"],
+  "source": "系统设计"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "kubernetes_rbac",
+  "term": "RBAC",
+  "translation": "RBAC（基于角色的访问控制）",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "sub_category": "安全",
+  "difficulty": "intermediate",
+  "definition": "Role-Based Access Control，Kubernetes中通过角色（Role）和角色绑定（RoleBinding）控制用户和服务账户对集群资源访问权限的机制。",
+  "actual_meaning": "RBAC是Kubernetes的安全基石。它通过三个核心概念实现权限管理：Role（定义一组权限规则，如可以对哪些资源执行什么操作）、Subject（被授权的主体，如用户、组或ServiceAccount）、RoleBinding（将Role绑定到Subject）。Role是命名空间级别的，ClusterRole是集群级别的。在生产环境中，应遵循最小权限原则，为不同的用户和服务分配最小必要权限。",
+  "when_used": "1. 多团队共用集群时，隔离不同团队的资源访问权限\n2. CI/CD系统需要部署权限时，通过ServiceAccount限定权限范围\n3. 限制开发人员只能访问特定命名空间时\n4. 审计和合规要求需要明确的权限矩阵时",
+  "example": "```yaml\n# 1. Role（命名空间级别）\napiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  name: pod-reader\n  namespace: development\nrules:\n- apiGroups: [\"\"]\n  resources: [\"pods\", \"pods/log\"]\n  verbs: [\"get\", \"list\", \"watch\"]\n- apiGroups: [\"\"]\n  resources: [\"pods/portforward\"]\n  verbs: [\"create\"]\n\n---\n# 2. RoleBinding\napiVersion: rbac.authorization.k8s.io/v1\nkind: RoleBinding\nmetadata:\n  name: read-pods\n  namespace: development\nsubjects:\n- kind: User\n  name: developer@example.com\n  apiGroup: rbac.authorization.k8s.io\n- kind: Group\n  name: dev-team\n  apiGroup: rbac.authorization.k8s.io\nroleRef:\n  kind: Role\n  name: pod-reader\n  apiGroup: rbac.authorization.k8s.io\n\n---\n# 3. ClusterRole（集群级别）\napiVersion: rbac.authorization.k8s.io/v1\nkind: ClusterRole\nmetadata:\n  name: cluster-reader\nrules:\n- apiGroups: [\"\"]\n  resources: [\"nodes\", \"namespaces\", \"persistentvolumes\"]\n  verbs: [\"get\", \"list\", \"watch\"]\n- apiGroups: [\"apps\"]\n  resources: [\"deployments\", \"statefulsets\"]\n  verbs: [\"get\", \"list\", \"watch\"]\n\n---\n# 4. ClusterRoleBinding\napiVersion: rbac.authorization.k8s.io/v1\nkind: ClusterRoleBinding\nmetadata:\n  name: cluster-read-binding\nsubjects:\n- kind: Group\n  name: ops-team\n  apiGroup: rbac.authorization.k8s.io\nroleRef:\n  kind: ClusterRole\n  name: cluster-reader\n  apiGroup: rbac.authorization.k8s.io\n\n---\n# 5. ServiceAccount及权限\napiVersion: v1\nkind: ServiceAccount\nmetadata:\n  name: ci-deployer\n  namespace: production\n\n---\napiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  name: deployer\n  namespace: production\nrules:\n- apiGroups: [\"apps\"]\n  resources: [\"deployments\"]\n  verbs: [\"get\", \"list\", \"patch\", \"update\"]\n- apiGroups: [\"\"]\n  resources: [\"pods\"]\n  verbs: [\"get\", \"list\"]\n\n---\napiVersion: rbac.authorization.k8s.io/v1\nkind: RoleBinding\nmetadata:\n  name: ci-deployer-binding\n  namespace: production\nsubjects:\n- kind: ServiceAccount\n  name: ci-deployer\n  namespace: production\nroleRef:\n  kind: Role\n  name: deployer\n  apiGroup: rbac.authorization.k8s.io\n\n---\n# 6. 使用ServiceAccount的Deployment\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: my-app\n  namespace: production\nspec:\n  template:\n    spec:\n      serviceAccountName: ci-deployer\n      containers:\n      - name: my-app\n        image: my-app:1.0.0\n```\n\n```bash\n# 常用命令\n# 查看权限\nkubectl auth can-i list pods\nkubectl auth can-i list pods --as=developer@example.com\nkubectl auth can-i create deployments --namespace=production\n\n# 查看Role和RoleBinding\nkubectl get roles,rolebindings -n development\nkubectl get clusterroles,clusterrolebindings\n\n# 查看ServiceAccount\nkubectl get serviceaccounts -n production\n\n# 绑定集群管理员\nkubectl create clusterrolebinding admin-binding \\\n  --clusterrole=cluster-admin \\\n  --user=admin@example.com\n\n# 查看当前用户的权限\nkubectl auth can-i --list\n```",
+  "common_misunderstanding": "1. 使用cluster-admin角色给普通用户，应遵循最小权限原则创建细粒度角色\n2. 混淆Role和ClusterRole的作用域，Role是命名空间级别，ClusterRole是集群级别\n3. 忘记为ServiceAccount配置RBAC，默认ServiceAccount权限非常有限",
+  "error_cases": [
+    {
+      "error": "权限不足",
+      "description": "kubectl操作报forbidden错误",
+      "solution": "使用kubectl auth can-i检查当前用户权限，创建对应的Role和RoleBinding"
+    },
+    {
+      "error": "ServiceAccount无权限",
+      "description": "Pod内的应用调用Kubernetes API报403错误",
+      "solution": "为ServiceAccount创建合适的Role和RoleBinding，在Deployment中指定serviceAccountName"
+    },
+    {
+      "error": "RoleBinding绑定错误",
+      "description": "权限配置正确但用户仍无法访问",
+      "solution": "检查RoleBinding的namespace是否正确，确认subjects中的name和kind拼写正确"
+    }
+  ],
+  "related_terms": ["kubernetes_secret", "kubernetes_deployment", "kubernetes_service"],
+  "tags": ["kubernetes", "安全", "RBAC", "权限控制", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

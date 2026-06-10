@@ -1,0 +1,21 @@
+{
+  "id": "backend_reverse_proxy",
+  "term": "Reverse Proxy",
+  "translation": "反向代理",
+  "layer": "架构层",
+  "category": "backend",
+  "sub_category": "系统架构",
+  "difficulty": "intermediate",
+  "definition": "反向代理是位于客户端和后端服务器之间的代理服务器，客户端请求先到达反向代理，再由代理转发到内部服务器，对外隐藏了真实的服务端架构。",
+  "actual_meaning": "反向代理是现代Web架构的标配组件，通常由Nginx、Caddy等承担。它提供多重功能：SSL/TLS终结（HTTPS卸载）、负载均衡、静态文件服务、请求缓存、安全防护（WAF）、URL重写和压缩等。客户端只知道代理的地址，不知道背后有多少台服务器。",
+  "when_used": "1. 为HTTP服务添加HTTPS支持（SSL终结）\n2. 将不同URL路径路由到不同的后端服务\n3. 提供静态文件服务和请求缓存",
+  "example": "```nginx\n# Nginx反向代理配置\nserver {\n    listen 443 ssl;\n    server_name example.com;\n\n    ssl_certificate /etc/ssl/cert.pem;\n    ssl_certificate_key /etc/ssl/key.pem;\n\n    # API请求代理到后端服务\n    location /api/ {\n        proxy_pass http://127.0.0.1:3000/;\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n\n    # 静态文件直接服务\n    location / {\n        root /var/www/html;\n        try_files $uri $uri/ /index.html;\n    }\n}\n```",
+  "common_misunderstanding": "1. 反向代理和正向代理是一回事——正向代理代表客户端（如VPN），反向代理代表服务端\n2. 有反向代理就不需要后端配置CORS——反向代理同域转发可以规避浏览器同源策略，但跨域场景仍需正确配置",
+  "error_cases": [{"error": "WebSocket连接失败", "description": "反向代理默认配置不支持WebSocket升级", "solution": "配置proxy_set_header Upgrade和Connection头部以支持WebSocket"}, {"error": "大文件上传超时", "description": "上传大文件时代理超时断开连接", "solution": "调整proxy_read_timeout、client_max_body_size等相关配置"}],
+  "related_terms": ["load-balancing", "nginx", "api-gateway", "ssl-termination"],
+  "tags": ["backend", "系统架构", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

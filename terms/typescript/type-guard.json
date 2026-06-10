@@ -1,0 +1,32 @@
+{
+  "id": "typescript_type-guard",
+  "term": "Type Guard",
+  "translation": "类型守卫",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "类型系统",
+  "difficulty": "intermediate",
+  "definition": "类型守卫是一种在运行时检查变量类型的表达式，TypeScript编译器利用它来缩小（narrow）联合类型的范围，从而在特定代码块中获得更精确的类型信息。",
+  "actual_meaning": "类型守卫让TypeScript在运行时进行类型判断后，自动在后续代码中推断出更精确的类型。这在处理联合类型时特别有用，可以安全地访问特定类型独有的属性和方法。常见的类型守卫包括typeof、instanceof、in操作符和自定义类型谓词函数。",
+  "when_used": "1. 处理联合类型时，需要根据实际类型执行不同逻辑\n2. 从API获取数据后，判断返回值的具体类型\n3. 处理可能为null或undefined的值时进行安全检查",
+  "example": "```typescript\ninterface Fish { swim(): void; }\ninterface Bird { fly(): void; }\n\n// typeof守卫\nfunction padLeft(value: string | number) {\n  if (typeof value === 'string') {\n    return value.padStart(10); // string类型\n  }\n  return value.toFixed(2); // number类型\n}\n\n// 自定义类型谓词\nfunction isFish(pet: Fish | Bird): pet is Fish {\n  return (pet as Fish).swim !== undefined;\n}\n\n// 使用\nfunction move(pet: Fish | Bird) {\n  if (isFish(pet)) {\n    pet.swim(); // TypeScript知道这里是Fish\n  } else {\n    pet.fly(); // TypeScript知道这里是Bird\n  }\n}\n\n// instanceof守卫\nfunction processInput(input: Date | string) {\n  if (input instanceof Date) {\n    return input.getFullYear(); // Date类型\n  }\n  return input.toUpperCase(); // string类型\n}\n```",
+  "common_misunderstanding": "1. 认为类型守卫只支持typeof和instanceof，实际上自定义类型谓词（pet is Fish）更灵活\n2. 忽略类型守卫的类型收窄是暂时的，离开if代码块后类型会恢复为联合类型",
+  "error_cases": [
+    {
+      "error": "Property 'xxx' does not exist on type 'A | B'",
+      "description": "未使用类型守卫收窄类型就直接访问特定类型的属性",
+      "solution": "添加typeof、instanceof或自定义类型守卫进行类型收窄后再访问"
+    },
+    {
+      "error": "A type predicate's type must be assignable to its parameter's type",
+      "description": "自定义类型谓词的返回类型与参数类型不兼容",
+      "solution": "确保谓词函数的类型参数是输入参数类型的子类型"
+    }
+  ],
+  "related_terms": ["typescript_generics", "typescript_conditional-types", "typescript_interface"],
+  "tags": ["typescript", "类型系统", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

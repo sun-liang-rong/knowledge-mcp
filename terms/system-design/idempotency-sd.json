@@ -1,0 +1,19 @@
+{
+  "id": "system-design_idempotency-sd",
+  "term": "Idempotency",
+  "translation": "幂等性",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "同一个操作执行一次和执行多次的效果完全相同",
+  "actual_meaning": "在分布式系统中，通过幂等键等机制确保重复请求不会产生副作用，是保证系统可靠性的基础",
+  "when_used": "支付系统、消息消费、API设计、分布式事务",
+  "example": "// 幂等支付接口\nasync function pay(idempotencyKey, amount) {\n  const existing = await db.findPayment(idempotencyKey);\n  if (existing) return existing.result;\n  const result = await charge(amount);\n  await db.savePayment(idempotencyKey, result);\n  return result;\n}",
+  "best_practices": ["使用唯一幂等键", "在数据库层做唯一约束", "幂等键设置过期时间"],
+  "common_mistakes": ["只在应用层检查幂等而不在数据库层约束", "幂等键过期时间设置不合理"],
+  "error_cases": [{"error": "幂等键冲突导致正常请求被拒绝", "solution": "幂等键绑定用户维度，设置合理的过期窗口"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["分布式基础", "HTTP协议"], "next_skills": ["saga-sd", "outbox-pattern"], "related_skills": ["exactly-once-delivery", "compensating-transaction"], "scenarios": ["支付系统", "订单系统"]},
+  "related_terms": ["exactly-once-delivery", "retry-sd", "compensating-transaction"],
+  "tags": ["可靠性", "分布式", "幂等"],
+  "source": "分布式系统设计"
+}

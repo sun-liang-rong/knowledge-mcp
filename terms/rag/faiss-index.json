@@ -1,0 +1,19 @@
+{
+  "id": "rag_faiss-index",
+  "term": "FAISS Index (Facebook AI Similarity Search)",
+  "translation": "FAISS向量索引",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "Meta(Facebook)开源的高效向量相似度搜索库，提供多种索引类型(Flat/IVF/HNSW/PQ)，支持GPU加速。",
+  "actual_meaning": "FAISS在实际开发中是最广泛使用的向量检索库，提供了从精确搜索到十亿级近似搜索的完整解决方案。",
+  "when_used": "当需要高性能本地向量检索、支持GPU加速或需要灵活的索引类型选择时使用FAISS。",
+  "example": "// FAISS使用\nimport faiss\nimport numpy as np\n\n# 创建索引\nindex = faiss.IndexFlatIP(1536)  # 精确搜索\n# 或\nnlist = 1000\nquantizer = faiss.IndexFlatL2(1536)\nindex = faiss.IndexIVFFlat(quantizer, 1536, nlist)\nindex.train(train_vectors)\n\n# 添加向量\nindex.add(vectors)  # shape: (n, 1536)\n\n# 搜索\nk = 10\ndistances, indices = index.search(query_vector, k)\n\n# GPU加速\nres = faiss.StandardGpuResources()\ngpu_index = faiss.index_cpu_to_gpu(res, 0, index)\n\n# 保存/加载\nfaiss.write_index(index, 'index.faiss')\nindex = faiss.read_index('index.faiss')",
+  "best_practices": ["根据数据规模选择索引类型", "使用GPU加速大规模检索", "定期重建索引", "使用IndexIDMap支持ID映射"],
+  "common_mistakes": ["索引类型选择不当", "不训练IVF索引就添加数据", "忽略GPU资源管理"],
+  "error_cases": [{"error": "内存溢出", "solution": "使用PQ压缩或磁盘索引"}, {"error": "训练数据不足", "solution": "提供足够的训练向量"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["rag_vector-index"], "next_skills": ["rag_hnsw-index", "rag_ivf-index", "rag_pq-index"], "related_skills": ["rag_vector-quantization"], "scenarios": ["高性能向量检索", "GPU加速", "大规模数据"]},
+  "related_terms": ["vector-index", "hnsw-index", "ivf-index"],
+  "tags": ["index", "faiss", "gpu", "facebook"],
+  "source": "FAISS文档"
+}

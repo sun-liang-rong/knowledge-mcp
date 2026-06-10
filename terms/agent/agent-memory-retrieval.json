@@ -1,0 +1,19 @@
+{
+  "id": "agent_memory_retrieval",
+  "term": "Agent Memory Retrieval",
+  "translation": "Agent记忆检索",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "从Agent的记忆系统中高效提取与当前任务相关信息的机制",
+  "actual_meaning": "在实际开发中，通过语义搜索、关键词匹配或时间衰减等策略，从长期记忆库中找到最有价值的历史信息辅助当前决策",
+  "when_used": "当Agent需要利用历史经验解决当前问题，或需要回忆之前的上下文信息时",
+  "example": "```python\ndef retrieve_memory(query, top_k=5):\n    embeddings = encode(query)\n    candidates = vector_store.search(embeddings, top_k * 3)\n    scored = [(m, relevance_score(query, m)) for m in candidates]\n    return sorted(scored, key=lambda x: x[1], reverse=True)[:top_k]\n```",
+  "best_practices": ["结合语义和关键词双重检索", "实现时间衰减权重", "缓存高频访问记忆", "设置相关性阈值过滤噪声"],
+  "common_mistakes": ["只用精确匹配导致召回率低", "未考虑记忆时效性", "检索结果过多导致上下文溢出"],
+  "error_cases": [{"error": "检索到过时的错误记忆误导决策", "solution": "为记忆添加时间戳和有效性标记，过期记忆降权或标记"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-memory"], "next_skills": ["agent-memory-consolidation"], "related_skills": ["agent-memory-semantic", "vector-search"], "scenarios": ["对话上下文恢复", "知识问答", "个性化推荐"]},
+  "related_terms": ["vector-search", "embedding", "agent-memory-semantic"],
+  "tags": ["memory", "retrieval", "search"],
+  "source": "Information Retrieval + Cognitive Science"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "typescript_decorators",
+  "term": "Decorators",
+  "translation": "装饰器",
+  "category": "typescript",
+  "sub_category": "高级特性",
+  "difficulty": "advanced",
+  "definition": "TypeScript中用于修改类、方法、属性或参数的特殊声明，使用@语法。",
+  "实际含义": "装饰器是TypeScript的实验性特性，广泛用于Angular、NestJS等框架。它提供了一种灵活的方式来扩展和修改类的行为。装饰器可以叠加使用，执行顺序从下到上。TypeScript 5.0开始支持标准装饰器提案。",
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["typescript", "class"],
+    "next_skills": ["nestjs", "angular"],
+    "related_skills": ["typescript", "decorators", "dependency_injection"],
+    "scenarios": ["框架开发", "AOP编程", "元编程"]
+  },
+  "when_used": [
+    "使用Angular或NestJS框架时",
+    "实现AOP编程时",
+    "添加元数据时",
+    "实现依赖注入时"
+  ],
+  "example": "```typescript\n// 1. 类装饰器\nfunction Logger<T extends new (...args: any[]) => any>(target: T) {\n  return class extends target {\n    constructor(...args: any[]) {\n      super(...args);\n      console.log(`Created instance of ${target.name}`);\n    }\n  };\n}\n\n@Logger\nclass MyClass {\n  constructor(public name: string) {}\n}\n\nconst instance = new MyClass('test'); // 输出: Created instance of MyClass\n\n// 2. 方法装饰器\nfunction Log(target: any, propertyKey: string, descriptor: PropertyDescriptor) {\n  const originalMethod = descriptor.value;\n  \n  descriptor.value = function (...args: any[]) {\n    console.log(`Calling ${propertyKey} with args:`, args);\n    const result = originalMethod.apply(this, args);\n    console.log(`Result:`, result);\n    return result;\n  };\n  \n  return descriptor;\n}\n\nclass Calculator {\n  @Log\n  add(a: number, b: number): number {\n    return a + b;\n  }\n}\n\nconst calc = new Calculator();\ncalc.add(1, 2);\n// 输出:\n// Calling add with args: [1, 2]\n// Result: 3\n\n// 3. 属性装饰器\nfunction DefaultValue(value: any) {\n  return function (target: any, propertyKey: string) {\n    let currentValue = value;\n    \n    Object.defineProperty(target, propertyKey, {\n      get: () => currentValue,\n      set: (newValue) => {\n        currentValue = newValue;\n      },\n      enumerable: true,\n      configurable: true\n    });\n  };\n}\n\nclass Config {\n  @DefaultValue('default')\n  setting: string;\n}\n\nconst config = new Config();\nconsole.log(config.setting); // 'default'\n\n// 4. 参数装饰器\nfunction Required(target: any, propertyKey: string, parameterIndex: number) {\n  const requiredParams: number[] = Reflect.getOwnMetadata('required', target, propertyKey) || [];\n  requiredParams.push(parameterIndex);\n  Reflect.defineMetadata('required', requiredParams, target, propertyKey);\n}\n\nfunction Validate(target: any, propertyKey: string, descriptor: PropertyDescriptor) {\n  const originalMethod = descriptor.value;\n  \n  descriptor.value = function (...args: any[]) {\n    const requiredParams: number[] = Reflect.getOwnMetadata('required', target, propertyKey) || [];\n    \n    for (const paramIndex of requiredParams) {\n      if (args[paramIndex] === undefined || args[paramIndex] === null) {\n        throw new Error(`Parameter at index ${paramIndex} is required`);\n      }\n    }\n    \n    return originalMethod.apply(this, args);\n  };\n  \n  return descriptor;\n}\n\nclass UserService {\n  @Validate\n  createUser(@Required name: string, email: string) {\n    return { name, email };\n  }\n}\n\n// 5. 装饰器工厂\nfunction Throttle(delay: number) {\n  return function (target: any, propertyKey: string, descriptor: PropertyDescriptor) {\n    const originalMethod = descriptor.value;\n    let lastCall = 0;\n    \n    descriptor.value = function (...args: any[]) {\n      const now = Date.now();\n      if (now - lastCall >= delay) {\n        lastCall = now;\n        return originalMethod.apply(this, args);\n      }\n      console.log(`Method ${propertyKey} throttled`);\n    };\n    \n    return descriptor;\n  };\n}\n\nclass ApiClient {\n  @Throttle(1000)\n  fetchData() {\n    console.log('Fetching data...');\n  }\n}\n\n// 6. 组合装饰器\nfunction first() {\n  console.log('first(): factory evaluated');\n  return function (target: any, propertyKey: string, descriptor: PropertyDescriptor) {\n    console.log('first(): called');\n  };\n}\n\nfunction second() {\n  console.log('second(): factory evaluated');\n  return function (target: any, propertyKey: string, descriptor: PropertyDescriptor) {\n    console.log('second(): called');\n  };\n}\n\nclass ExampleClass {\n  @first()\n  @second()\n  method() {}\n}\n// 输出:\n// first(): factory evaluated\n// second(): factory evaluated\n// second(): called\n// first(): called\n\n// 7. 使用reflect-metadata\nimport 'reflect-metadata';\n\nfunction Route(path: string) {\n  return function (target: any) {\n    Reflect.defineMetadata('route', path, target);\n  };\n}\n\nfunction Get(path: string) {\n  return function (target: any, propertyKey: string) {\n    Reflect.defineMetadata('route', path, target, propertyKey);\n  };\n}\n\n@Route('/users')\nclass UserController {\n  @Get('/')\n  list() {\n    return [];\n  }\n  \n  @Get('/:id')\n  getById() {\n    return {};\n  }\n}\n\n// 读取元数据\nconst route = Reflect.getMetadata('route', UserController);\nconsole.log(route); // '/users'\n\nconst listRoute = Reflect.getMetadata('route', UserController.prototype, 'list');\nconsole.log(listRoute); // '/'\n\n// 8. NestJS风格的装饰器\nimport { Injectable, Controller, Get, Post, Body } from '@nestjs/common';\n\n@Injectable()\nclass UserService {\n  findAll() {\n    return [];\n  }\n}\n\n@Controller('users')\nclass UserController {\n  constructor(private userService: UserService) {}\n  \n  @Get()\n  findAll() {\n    return this.userService.findAll();\n  }\n  \n  @Post()\n  create(@Body() createUserDto: any) {\n    return {};\n  }\n}\n\n// 9. TypeScript 5.0标准装饰器\ntype DecoratorContext = {\n  kind: 'class' | 'method' | 'getter' | 'setter' | 'field';\n  name: string | symbol;\n  static: boolean;\n  private: boolean;\n  access: { get(): unknown; set(value: unknown): void };\n  addInitializer(initializer: () => void): void;\n};\n\nfunction logged(originalMethod: any, context: DecoratorContext) {\n  const methodName = String(context.name);\n  \n  return function (this: any, ...args: any[]) {\n    console.log(`LOG: Entering method ${methodName}`);\n    const result = originalMethod.call(this, ...args);\n    console.log(`LOG: Exiting method ${methodName}`);\n    return result;\n  };\n}\n\nclass MyClass {\n  @logged\n  greet(name: string) {\n    return `Hello, ${name}!`;\n  }\n}\n```",
+  "common_misunderstanding": [
+    "装饰器是标准特性：目前还是实验性特性",
+    "装饰器执行顺序：从下到上执行",
+    "忽略reflect-metadata：需要安装和导入"
+  ],
+  "error_cases": [
+    {
+      "error": "装饰器未生效",
+      "description": "装饰器没有按预期工作",
+      "solution": "检查experimentalDecorators配置，确保正确导入"
+    },
+    {
+      "error": "元数据丢失",
+      "description": "reflect-metadata未正确初始化",
+      "solution": "导入reflect-metadata，确保emitDecoratorMetadata启用"
+    },
+    {
+      "error": "类型错误",
+      "description": "装饰器返回的类型不匹配",
+      "solution": "正确声明装饰器返回类型"
+    }
+  ],
+  "related_terms": ["typescript", "reflect_metadata", "nestjs", "angular", "dependency_injection"],
+  "tags": ["TypeScript", "装饰器", "高级特性", "元编程"],
+  "source": "TypeScript官方文档, 装饰器提案, Angular文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

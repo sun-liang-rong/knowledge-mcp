@@ -1,0 +1,19 @@
+{
+  "id": "system-design_fallback-sd",
+  "term": "Fallback Pattern",
+  "translation": "降级模式",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "当主逻辑失败时，执行备选逻辑以提供有损但可用的服务",
+  "actual_meaning": "通过返回缓存数据、默认值或简化功能来保证系统基本可用，是用户体验的最后一道防线",
+  "when_used": "推荐系统、搜索服务、第三方API依赖",
+  "example": "// 降级策略\nasync function getRecommendations(userId) {\n  try {\n    return await mlService.recommend(userId);\n  } catch (e) {\n    // 降级为热门推荐\n    return await cache.get('hot_recommendations');\n  }\n}",
+  "best_practices": ["提前规划降级方案", "降级结果要有意义", "配合监控统计降级率"],
+  "common_mistakes": ["降级逻辑中也抛异常", "降级返回空数据影响用户体验"],
+  "error_cases": [{"error": "降级服务也被拖垮", "solution": "降级逻辑使用本地缓存，不依赖外部服务"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["容错模式基础"], "next_skills": ["circuit-breaker-sd", "bulkhead-sd"], "related_skills": ["retry-sd"], "scenarios": ["电商推荐", "搜索服务"]},
+  "related_terms": ["circuit-breaker-sd", "retry-sd", "bulkhead-sd"],
+  "tags": ["容错", "用户体验"],
+  "source": "分布式系统设计"
+}

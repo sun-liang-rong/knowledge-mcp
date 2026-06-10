@@ -1,0 +1,19 @@
+{
+  "id": "testing_test-retry",
+  "term": "Test Retry",
+  "translation": "测试重试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "当测试失败时自动重新运行的机制，用于处理间歇性失败（flaky tests）的临时解决方案。",
+  "实际_mean义": "测试重试是处理flaky tests的权宜之计。当测试因网络延迟、时序问题、资源竞争等偶尔失败时，重试可以在不修复根因的情况下通过测试。但重试不应替代修复不稳定的测试。Jest、Vitest和Playwright都支持重试配置。",
+  "when_used": "1. E2E测试稳定性\n2. 网络依赖测试\n3. CI/CD管道稳定性",
+  "example": "```javascript\n// Vitest测试重试\n// vitest.config.ts\nexport default defineConfig({\n  test: {\n    retry: 2  // 全局重试2次\n  }\n});\n\n// 单个测试重试\ntest('flaky test', async () => {\n  // 这个测试不稳定，失败时重试\n  const result = await fetchExternalApi();\n  expect(result.status).toBe(200);\n});\n// 使用retry装饰器\ntest.retry(3)('flaky test', async () => {\n  // 失败时最多重试3次\n});\n\n// Playwright E2E重试配置\n// playwright.config.ts\nimport { defineConfig } from '@playwright/test';\n\nexport default defineConfig({\n  retries: process.env.CI ? 2 : 0,  // CI中重试2次\n  workers: process.env.CI ? 1 : undefined\n});\n\n// 单个测试重试\ntest('unstable test', async ({ page }) => {\n  test.retry(3);  // 失败时重试3次\n  await page.goto('/');\n  await expect(page.locator('.dynamic-content')).toBeVisible();\n});\n\n// Jest重试配置\n// jest.config.js\nmodule.exports = {\n  // Jest没有内置重试，需要使用jest-retry\n  // 或自定义重试逻辑\n};\n\n// 自定义重试函数\nasync function withRetry(fn, maxRetries = 3, delay = 1000) {\n  for (let i = 0; i < maxRetries; i++) {\n    try {\n      return await fn();\n    } catch (error) {\n      if (i === maxRetries - 1) throw error;\n      await new Promise(resolve => setTimeout(resolve, delay * (i + 1)));\n    }\n  }\n}\n```",
+  "best_practices": ["重试只是临时方案，应修复根因", "限制重试次数避免无限重试", "记录重试的测试以便后续修复", "CI中使用重试但本地开发不用"],
+  "common_mistakes": ["过度依赖重试掩盖问题", "重试次数过多浪费时间", "不追踪和修复flaky tests", "重试导致真正的失败被忽略"],
+  "error_cases": [{"error": "测试仍然不稳定", "solution": "分析根因，修复flaky test"}, {"error": "重试掩盖问题", "solution": "监控重试率，定期审查"}, {"error": "CI时间增加", "solution": "限制重试次数，优先修复"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["test-ci"], "next_skills": ["flaky-test", "test-ci"], "related_skills": ["flaky-test", "test-ci", "e2e-test"], "scenarios": ["CI稳定性", "E2E测试", "间歇性失败"]},
+  "related_terms": ["flaky-test", "test-ci", "e2e-test"],
+  "tags": ["测试", "重试", "CI稳定性", "Flaky Test"],
+  "source": "Playwright重试文档, Vitest重试文档"
+}

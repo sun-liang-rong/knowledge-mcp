@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-slash-commands",
+  "term": "Claude Code Slash Commands",
+  "translation": "Claude Code斜杠命令",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "Claude Code中以/开头的快捷命令，用于执行特定操作如清除上下文、切换模式、查看帮助等",
+  "actual_meaning": "内置命令如/clear(清除上下文)、/compact(压缩对话)、/model(切换模型)、/config(配置)。也可以通过.claude/commands/目录创建自定义斜杠命令",
+  "when_used": "需要快速执行常见操作、切换工作模式、运行自定义工作流时",
+  "example": "/clear  # 清除当前对话上下文\n/compact  # 压缩对话历史\n/model sonnet  # 切换到Sonnet模型\n/my-command  # 执行自定义命令",
+  "best_practices": ["常用命令记在肌肉记忆中", "为团队工作流创建自定义命令", "使用/help查看所有可用命令"],
+  "common_mistakes": ["混淆内置命令和自定义命令", "自定义命令放在错误的目录", "命令参数格式错误"],
+  "error_cases": [{"error": "Unknown command: /xxx", "solution": "检查命令拼写，使用/help查看可用命令列表"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["cli-interface"], "next_skills": ["custom-commands"], "related_skills": ["claude-cli"], "scenarios": ["日常使用", "工作流自动化"]},
+  "related_terms": ["custom-commands", "cli-interface"],
+  "tags": ["slash-command", "cli", "shortcut", "workflow"],
+  "source": "Claude Code文档"
+}

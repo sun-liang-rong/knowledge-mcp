@@ -1,0 +1,19 @@
+{
+  "id": "rag_advanced_rag",
+  "term": "Advanced RAG",
+  "translation": "高级RAG",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "在朴素RAG基础上，通过前检索优化（查询改写、扩展）、检索优化（混合搜索、重排序）、后检索优化（压缩、摘要）等策略系统性提升RAG效果的架构范式。",
+  "actual_meaning": "工程实践中对RAG全链路的增强：包括查询理解层（意图识别、查询改写）、多路召回（向量+关键词+知识图谱）、结果重排序、上下文压缩等模块的组合优化。",
+  "when_used": "朴素RAG效果不满足需求、需要处理复杂查询、对回答准确性和完整性有较高要求的生产环境。",
+  "example": "# Advanced RAG Pipeline示例\nquery = query_rewriter.run(original_query)  # 查询改写\nresults = hybrid_retriever.search(query)     # 混合检索\nresults = reranker.rank(query, results)      # 重排序\nresults = context_compressor.compress(results) # 上下文压缩\nanswer = llm.generate(query, results)        # 生成回答",
+  "best_practices": ["先建立RAG评估基线再逐步优化", "每一层优化都要有独立的评估指标", "根据业务场景选择合适的优化组合"],
+  "common_mistakes": ["过度优化单个环节而忽略整体效果", "盲目堆叠优化模块导致延迟过高", "缺乏系统性评估导致优化方向不明确"],
+  "error_cases": [{"error": "多层优化后效果反而下降", "solution": "逐步添加优化模块，每步进行A/B测试定位问题环节"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["naive-rag", "vector-search", "reranking"], "next_skills": ["modular-rag", "self-rag", "agentic-rag"], "related_skills": ["query-rewriting", "metadata-filtering", "hybrid-search"], "scenarios": ["企业级知识库问答", "客服系统", "技术支持系统"]},
+  "related_terms": ["naive-rag", "modular-rag", "self-rag"],
+  "tags": ["rag", "architecture", "optimization"],
+  "source": "Gao et al., 2024 - Retrieval-Augmented Generation for Large Language Models: A Survey"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-cgroup",
+  "term": "cgroups (Control Groups)",
+  "translation": "控制组",
+  "layer": "架构层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "Linux 内核功能，用于限制、控制和隔离进程组的资源使用（CPU、内存、IO 等）",
+  "actual_meaning": "cgroups 是 Docker 资源限制的底层实现机制，Docker 通过 cgroups 为每个容器分配和限制系统资源",
+  "when_used": "理解 Docker 资源限制的工作原理，排查资源相关问题时",
+  "example": "# 查看容器 cgroup 配置\ndocker inspect --format '{{.HostConfig.Memory}}' container_id\n# 查看 cgroup 文件\ncat /sys/fs/cgroup/memory/docker/<container-id>/memory.limit_in_bytes",
+  "best_practices": ["了解 cgroups v1 和 v2 的区别", "使用 systemd 驱动管理 cgroups", "监控 cgroup 使用情况"],
+  "common_mistakes": ["不了解 cgroup 版本导致配置不生效", "在 cgroups v2 中使用 v1 的配置参数", "未考虑 cgroup 开销对性能的影响"],
+  "error_cases": [{"error": "资源限制配置不生效", "solution": "检查内核 cgroup 版本，确认 Docker 使用的 cgroup 驱动与系统一致"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["docker-resource-limits", "docker-namespace"], "next_skills": [], "related_skills": ["docker-namespace", "docker-resource-limits"], "scenarios": ["资源隔离原理", "内核级排查"]},
+  "related_terms": ["docker-namespace", "docker-resource-limits"],
+  "tags": ["cgroup", "kernel", "resource", "isolation"],
+  "source": "Linux 内核文档"
+}

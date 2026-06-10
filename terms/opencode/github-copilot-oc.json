@@ -1,0 +1,19 @@
+{
+  "id": "opencode_github-copilot-oc",
+  "term": "GitHub Copilot",
+  "translation": "GitHub Copilot",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "GitHub 与 OpenAI 合作推出的 AI 编程助手，提供代码补全、聊天和代码审查功能。",
+  "actual_meaning": "Copilot 是最广泛使用的 AI 编程工具，深度集成 GitHub 生态，支持 VS Code、JetBrains 等主流 IDE。",
+  "when_used": "日常编码需要 AI 补全、代码审查、或与 GitHub 工作流集成时。",
+  "example": "```json\n// Copilot 功能:\n// - 内联代码补全\n// - Copilot Chat\n// - PR 摘要\n// - CLI 集成\n\n// VS Code settings.json\n{\n  \"github.copilot.enable\": true,\n  \"github.copilot.editor.enableCodeActions\": true\n}\n\n// Copilot Chat 命令:\n// /explain - 解释代码\n// /fix - 修复代码\n// /tests - 生成测试\n// /doc - 生成文档\n\n// 快捷键:\n// Tab: 接受建议\n// Esc: 拒绝建议\n// Alt+]: 下一个建议\n// Alt+[: 上一个建议\n```",
+  "best_practices": ["编写清晰的注释引导 Copilot", "审查所有建议再使用", "利用 Chat 功能获取复杂帮助"],
+  "common_mistakes": ["盲目接受所有建议", "不使用 Chat 功能"],
+  "error_cases": [{"error": "Copilot not showing suggestions", "solution": "检查订阅状态和网络连接"}, {"error": "Irrelevant suggestions", "solution": "添加更多上下文如注释和类型"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": [], "related_skills": ["code-completion", "cursor-ide"], "scenarios": ["日常编码", "代码补全", "GitHub 集成"]},
+  "related_terms": ["codex-copilot-integration", "code-completion"],
+  "tags": ["github", "copilot", "ai-assistant"],
+  "source": "https://github.com/features/copilot"
+}

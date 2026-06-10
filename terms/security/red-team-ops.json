@@ -1,0 +1,19 @@
+{
+  "id": "security_red_team_ops",
+  "term": "Red Team Operations",
+  "translation": "红队运营",
+  "layer": "架构层",
+  "category": "security",
+  "difficulty": "expert",
+  "definition": "红队运营是模拟真实攻击者的行为和能力，在授权范围内对组织进行全方位安全评估，包括技术、物理和社会工程攻击。",
+  "actual_meaning": "红队不同于渗透测试，它更接近真实攻击，包括长期持久化、横向移动、数据窃取等完整的攻击链，目标是测试组织的整体防御能力。",
+  "when_used": "评估组织安全防御能力、测试事件响应流程、验证安全投资的有效性。",
+  "example": "# 红队攻击链\n1. 侦察: OSINT 收集目标信息\n2. 武器化: 定制钓鱼邮件和恶意载荷\n3. 投递: 鱼叉式钓鱼攻击\n4. 利用: 漏洞利用获取立足点\n5. 安装: 后门和 C2 通道\n6. 横向移动: 域内攻击\n7. 目标达成: 数据窃取",
+  "best_practices": ["明确定义交战规则和范围", "使用 MITRE ATT&CK 框架规划攻击", "详细记录所有行动和发现"],
+  "common_mistakes": ["超出授权范围操作", "红队行动未与蓝队协调", "发现的漏洞未及时修复"],
+  "error_cases": [{"error": "红队行动触发真实安全事件", "solution": "预先与管理层和安全团队协调，建立紧急停止机制"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["exploit-development", "bug-bounty"], "next_skills": ["purple-team"], "related_skills": ["blue-team-ops", "threat-intelligence"], "scenarios": ["安全评估", "攻击模拟", "防御验证"]},
+  "related_terms": ["blue-team-ops", "purple-team", "penetration-testing"],
+  "tags": ["security", "red-team", "offensive", "operations"],
+  "source": "https://attack.mitre.org/"
+}

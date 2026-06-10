@@ -1,0 +1,19 @@
+{
+  "id": "frontend_largest_contentful_paint",
+  "term": "Largest Contentful Paint (LCP)",
+  "translation": "最大内容绘制",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "Core Web Vitals 指标之一，衡量页面主要内容加载完成的时间点，即视口内最大可见内容元素（图片、视频海报、大块文本等）完成渲染的时刻。",
+  "actual_meaning": "LCP 衡量的是用户感知的主要内容加载速度。LCP 元素会随着页面加载动态变化，浏览器记录最后一个成为最大内容元素的渲染时间。常见的 LCP 元素包括：Hero 图片、标题文本、视频海报帧。目标值 <= 2.5s。优化 LCP 需要同时优化服务器响应、资源加载和渲染阻塞。",
+  "when_used": "1. 衡量页面主要内容加载速度\n2. 优化 SEO 排名的 Core Web Vitals\n3. 定位加载性能瓶颈\n4. 对比不同页面的加载体验",
+  "example": "```javascript\n// 使用 PerformanceObserver 监控 LCP\nconst observer = new PerformanceObserver((list) => {\n  const entries = list.getEntries();\n  const lcp = entries[entries.length - 1];\n  console.log('LCP:', lcp.startTime.toFixed(1) + 'ms');\n  console.log('LCP 元素:', lcp.element);\n  console.log('LCP URL:', lcp.url);\n  console.log('LCP 尺寸:', lcp.size);\n});\ntry {\n  observer.observe({ type: 'largest-contentful-paint', buffered: true });\n} catch (e) {}\n\n// 使用 web-vitals\nimport { onLCP } from 'web-vitals';\nonLCP(({ value, attribution }) => {\n  console.log(`LCP: ${value}ms`);\n  console.log('元素:', attribution.element);\n  console.log('URL:', attribution.url);\n  console.log('TTFB:', attribution.timeToFirstByte);\n  console.log('资源加载延迟:', attribution.resourceLoadDelay);\n  console.log('资源加载时间:', attribution.resourceLoadDuration);\n  console.log('元素渲染延迟:', attribution.elementRenderDelay);\n});\n\n// LCP 阈值:\n// Good: <= 2.5s\n// Needs Improvement: 2.5s - 4s\n// Poor: > 4s\n```",
+  "best_practices": ["使用 fetchpriority='high' 提升 LCP 资源优先级", "使用 preload 预加载 LCP 资源", "减少服务器响应时间（TTFB）", "避免在 LCP 元素上方的 render-blocking 资源"],
+  "common_mistakes": ["LCP 元素不是预期的主要内容", "LCP 资源加载被低优先级资源阻塞", "SSR 返回的 HTML 中 LCP 元素被 CSS 隐藏", "未考虑 LCP 元素在加载过程中的动态变化"],
+  "error_cases": [{"error": "LCP > 4s", "solution": "使用 attribution 分析瓶颈：TTFB 高则优化服务端，resourceLoadDelay 高则加 preload，elementRenderDelay 高则减少 render-blocking 资源"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["performance-observer", "navigation-timing"], "next_skills": ["speed-index", "time-to-interactive"], "related_skills": ["render-blocking", "preload-hint"], "scenarios": ["加载性能", "Core Web Vitals", "SEO 优化"]},
+  "related_terms": ["render-blocking", "preload-hint", "time-to-first-byte"],
+  "tags": ["frontend", "性能", "Core Web Vitals", "加载"],
+  "source": "开发者知识图谱"
+}

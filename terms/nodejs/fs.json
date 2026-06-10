@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_fs",
+  "term": "fs",
+  "translation": "文件系统模块",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "Node.js 内置的文件系统模块，提供文件和目录的读写、创建、删除、监听等操作。",
+  "actual_meaning": "封装了 POSIX 文件操作 API，同时提供同步（Sync）、回调、Promise（fs.promises）三种风格。大文件应使用流式 API 而非一次性读写。",
+  "when_used": "读写配置文件、处理上传文件、日志写入、静态资源服务。",
+  "example": "const fs = require('fs');\nconst fsPromises = require('fs/promises');\n\n// Promise 风格（推荐）\nconst content = await fsPromises.readFile('data.txt', 'utf8');\nawait fsPromises.writeFile('out.txt', 'Hello');\nawait fsPromises.mkdir('dist', { recursive: true });\n\n// 流式读写大文件\nfs.createReadStream('large.bin')\n  .pipe(fs.createWriteStream('copy.bin'));\n\n// 文件监听\nfs.watch('./src', (eventType, filename) => {\n  console.log(`${eventType}: ${filename}`);\n});",
+  "best_practices": ["使用 fs/promises 获得 async/await 支持", "大文件用流式 API（createReadStream/createWriteStream）", "使用 recursive: true 选项创建嵌套目录"],
+  "common_mistakes": ["用 readFile 读取大文件导致内存溢出", "不处理文件操作的 ENOENT 错误", "同步 API 阻塞事件循环"],
+  "error_cases": [{"error": "ENOENT: no such file or directory", "solution": "文件或目录不存在，先检查路径或使用 fs.access 检测"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["path", "streams-readable"], "next_skills": ["streams-writable", "streams-pipeline"], "related_skills": ["path", "buffer", "streams-readable"], "scenarios": ["文件读写", "目录操作", "文件监听"]},
+  "related_terms": ["readFile", "writeFile", "createReadStream", "watch", "promises"],
+  "tags": ["core-module", "filesystem", "io"],
+  "source": "Node.js Documentation"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "js_security",
+  "term": "JavaScript Security",
+  "translation": "JavaScript安全",
+  "layer": "最佳实践层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "JavaScript应用的安全防护措施。",
+  "实际含义": "JavaScript安全包括XSS防护、CSRF防护、内容安全策略、输入验证等。安全漏洞可能导致数据泄露、会话劫持、恶意代码执行等严重后果。",
+  "when_used": "1. 用户输入处理\n2. 表单验证\n3. API调用\n4. Cookie管理\n5. 第三方脚本",
+  "example": "```javascript\n// 1. XSS防护\nfunction escapeHtml(str) {\n  return str\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace(/\"/g, '&quot;')\n    .replace(/'/g, '&#039;');\n}\n\n// 2. CSP\n// Content-Security-Policy: default-src 'self'\n\n// 3. 输入验证\nfunction validateInput(input) {\n  const sanitized = input.replace(/<script>.*?<\\/script>/gi, '');\n  return sanitized;\n}\n\n// 4. Cookie安全\ndocument.cookie = \"name=value; Secure; HttpOnly; SameSite=Strict\";\n\n// 5. CSRF防护\n// 使用CSRF Token\n// 检查Referer头\n\n// 6. 安全的JSON解析\nfunction safeJsonParse(str) {\n  try {\n    return JSON.parse(str);\n  } catch (e) {\n    return null;\n  }\n}\n\n// 7. 防止原型污染\nfunction safeMerge(target, source) {\n  for (const key in source) {\n    if (key === '__proto__' || key === 'constructor') continue;\n    target[key] = source[key];\n  }\n  return target;\n}\n```",
+  "best_practices": ["验证所有输入", "使用CSP", "使用HTTPS"],
+  "common_mistakes": ["信任用户输入", "不使用CSP", "不验证来源"],
+  "error_cases": [{"error": "XSS攻击", "solution": "转义用户输入"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "web_basics"],
+    "next_skills": ["security_audit", "penetration_testing"],
+    "related_skills": ["xss", "csrf", "csp"],
+    "scenarios": ["安全防护", "漏洞修复", "安全审计"]
+  },
+  "related_terms": ["xss", "csrf", "csp", "cors", "https"],
+  "tags": ["JavaScript", "安全", "最佳实践"],
+  "source": "OWASP, MDN安全文档"
+}

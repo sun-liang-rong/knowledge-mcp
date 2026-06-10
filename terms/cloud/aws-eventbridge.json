@@ -1,0 +1,19 @@
+{
+  "id": "cloud_aws_eventbridge",
+  "term": "Amazon EventBridge",
+  "translation": "Amazon 事件桥",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS的无服务器事件总线服务，支持在AWS服务、SaaS应用和自定义应用之间路由事件，实现事件驱动架构。",
+  "actual_meaning": "EventBridge是AWS事件驱动架构的核心。通过事件规则（Rules）将事件路由到目标服务（Lambda、SQS、Step Functions等）。支持AWS服务事件、自定义事件和SaaS事件。支持事件总线（EventBus）隔离、Schema Registry自动发现事件结构和Archive事件回放。",
+  "when_used": "1. AWS服务间的事件驱动集成\n2. SaaS应用与AWS服务的事件路由\n3. 定时任务调度（替代CloudWatch Events）\n4. 事件驱动的微服务架构",
+  "example": "```json\n{\n  \"source\": [\"aws.ec2\"],\n  \"detail-type\": [\"EC2 Instance State-change Notification\"],\n  \"detail\": {\n    \"state\": [\"running\"]\n  }\n}\n\n// Terraform配置\nresource \"aws_cloudwatch_event_rule\" \"ec2_running\" {\n  name        = \"capture-ec2-running\"\n  description = \"Capture EC2 running events\"\n\n  event_pattern = jsonencode({\n    source      = [\"aws.ec2\"]\n    detail-type = [\"EC2 Instance State-change Notification\"]\n    detail = {\n      state = [\"running\"]\n    }\n  })\n}\n\nresource \"aws_cloudwatch_event_target\" \"lambda\" {\n  rule = aws_cloudwatch_event_rule.ec2_running.name\n  arn  = aws_lambda_function.ec2_handler.arn\n}\n```",
+  "best_practices": ["使用事件规则过滤减少不必要的处理", "为不同环境使用独立的事件总线", "使用Schema Registry管理事件结构"],
+  "common_mistakes": ["事件规则过滤条件不正确导致事件丢失", "未配置死信队列（DLQ）处理失败事件", "事件大小超过256KB限制"],
+  "error_cases": [{"error": "Event not delivered", "solution": "检查事件规则的过滤条件和目标服务权限"}, {"error": "Event size exceeded", "solution": "事件最大256KB，大数据通过S3传递引用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["lambda"], "next_skills": ["aws-sns-sqs"], "related_skills": ["aws-step-functions"], "scenarios": ["事件驱动架构", "服务间解耦"]},
+  "related_terms": ["cloud_sns", "cloud_sqs"],
+  "tags": ["cloud", "AWS", "事件驱动", "EventBridge", "无服务器"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "react_server_actions",
+  "term": "Server Actions",
+  "translation": "服务器动作",
+  "layer": "架构层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "在客户端组件中调用的服务器端函数",
+  "actual_meaning": "Server Actions允许客户端直接调用服务器端函数，无需手动创建API端点。简化了表单提交和数据变更的流程，配合渐进增强可以在无JS时也能工作",
+  "when_used": "1. 表单提交\n2. 数据变更\n3. 文件上传\n4. 认证操作",
+  "example": "```jsx\n'use server';\n\nasync function createPost(formData) {\n  const title = formData.get('title');\n  const content = formData.get('content');\n  await db.posts.create({ data: { title, content } });\n  revalidatePath('/posts');\n}\n\nfunction CreatePostForm() {\n  return (\n    <form action={createPost}>\n      <input name=\"title\" required />\n      <textarea name=\"content\" required />\n      <button type=\"submit\">Create</button>\n    </form>\n  );\n}\n```",
+  "best_practices": ["Server Action用'use server'标记", "处理表单验证", "配合revalidatePath更新缓存"],
+  "common_mistakes": ["不处理错误", "不验证输入", "不更新缓存"],
+  "error_cases": [{"error": "Server Actions only work in Server Components", "solution": "确保Server Action在服务端组件或单独的服务器文件中定义"}],
+  "skill_tree": {
+    "level": "advanced",
+    "prerequisites": ["rsc", "form-handling"],
+    "next_skills": ["optimistic-updates", "form-validation"],
+    "related_skills": ["rsc", "form-handling"],
+    "scenarios": ["表单处理", "数据变更"]
+  },
+  "related_terms": ["rsc", "forms", "data-mutation"],
+  "tags": ["Server Actions", "服务器动作", "React"],
+  "source": "React官方文档"
+}

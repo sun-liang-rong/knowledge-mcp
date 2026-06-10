@@ -1,0 +1,19 @@
+{
+  "id": "devops_change-management",
+  "term": "Change Management",
+  "translation": "变更管理",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "对生产环境变更进行评估、审批、实施和验证的规范化流程，旨在降低变更带来的风险。",
+  "actual_meaning": "变更管理不是传统 ITIL 的繁重审批流程，而是在 DevOps 语境下通过自动化检查、渐进式发布和快速回滚来管理变更风险。核心是从\"审批变更\"转向\"验证变更\"。",
+  "when_used": "任何影响生产环境的变更（代码发布、配置修改、基础设施调整）都需要经过变更管理流程。",
+  "example": "# 变更管理流程\n1. 变更请求：提交变更说明和影响评估\n2. 自动化检查：安全扫描、性能测试、兼容性检查\n3. 同行 Review：至少一人 Review 变更内容\n4. 灰度发布：先在小范围验证\n5. 监控验证：观察关键指标 15 分钟\n6. 全量发布：指标正常后全量推送\n7. 回滚预案：异常时自动或手动回滚",
+  "best_practices": ["用自动化检查替代人工审批", "变更窗口与错误预算挂钩", "高风险变更需要更严格的灰度策略", "保持变更记录可追溯"],
+  "common_mistakes": ["变更管理流程过于繁琐导致团队绕过", "所有变更一刀切使用相同流程", "变更记录不完整无法追溯", "紧急变更没有事后补录流程"],
+  "error_cases": [{"error": "变更引发级联故障", "solution": "变更前评估依赖关系，使用功能开关隔离变更影响范围"}, {"error": "变更管理流程成为发布瓶颈", "solution": "区分高风险和低风险变更，低风险变更使用简化流程"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ci-cd", "deployment-strategy"], "next_skills": ["gitops", "policy-as-code", "progressive-delivery"], "related_skills": ["deployment-strategy", "gitops", "feature-flag"], "scenarios": ["建立变更管理流程规范", "数据库 schema 变更的特殊管理", "紧急变更的快速通道"]},
+  "related_terms": ["deployment-strategy", "gitops", "progressive-delivery", "error-budget"],
+  "tags": ["devops", "change-management", "governance", "process"],
+  "source": "变更管理实践"
+}

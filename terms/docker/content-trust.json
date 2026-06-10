@@ -1,0 +1,19 @@
+{
+  "id": "docker_content_trust",
+  "term": "Docker Content Trust",
+  "translation": "Docker 内容信任",
+  "layer": "安全层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "基于 Notary 的镜像签名和验证机制，确保镜像来源可信且未被篡改，通过数字签名保障供应链安全。",
+  "actual_meaning": "DCT 使用 TUF (The Update Framework) 实现镜像签名。启用后 docker push 自动签名，docker pull 自动验证。是镜像供应链安全的基础能力。",
+  "when_used": "企业镜像仓库安全、供应链攻击防护、合规要求、受信任镜像分发。",
+  "example": "export DOCKER_CONTENT_TRUST=1\ndocker push myregistry/myapp:1.0  # 自动签名\ndocker pull myregistry/myapp:1.0  # 自动验证",
+  "best_practices": ["生产环境启用 DCT", "安全管理签名密钥", "配合私有 registry 使用", "CI/CD 中集成签名流程"],
+  "common_mistakes": ["忘记备份签名密钥导致无法更新镜像", "DCT 启用后无法拉取未签名镜像", "团队成员密钥管理混乱"],
+  "error_cases": [{"error": "image verification failed", "solution": "确认镜像已签名且签名密钥有效"}, {"error": "no trust data available", "solution": "镜像未签名，联系镜像发布者签名或临时禁用 DCT"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["docker-security", "docker-registry"], "next_skills": ["image-scan"], "related_skills": ["docker-registry", "docker-scout", "image-scan"], "scenarios": ["企业镜像分发", "供应链安全", "合规审计"]},
+  "related_terms": ["docker-registry", "docker-security", "image-scan", "oci-image"],
+  "tags": ["docker", "security", "signing", "trust", "supply-chain"],
+  "source": "https://docs.docker.com/engine/security/trust/"
+}

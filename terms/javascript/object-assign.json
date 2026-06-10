@@ -1,0 +1,19 @@
+{
+  "id": "javascript_object_assign",
+  "term": "Object.assign",
+  "translation": "Object.assign 合并对象",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "Object.assign(target, ...sources) 将一个或多个源对象的所有可枚举自有属性复制到目标对象，并返回目标对象。执行的是浅拷贝。",
+  "actual_meaning": "用于对象合并和浅拷贝的经典方法，常见于合并默认配置、更新对象状态等。现代开发中展开运算符 {...obj} 更简洁，但 Object.assign 可以直接修改目标对象。",
+  "when_used": "需要合并多个对象、拷贝对象、设置默认配置、在 Redux reducer 中更新状态等场景。",
+  "example": "// 合并对象\nconst defaults = { color: 'red', size: 'medium' };\nconst custom = { size: 'large', weight: 'bold' };\nconst config = Object.assign({}, defaults, custom);\n// { color: 'red', size: 'large', weight: 'bold' }\n\n// 浅拷贝\nconst copy = Object.assign({}, original);\n\n// 在 Redux reducer 中更新状态\nconst newState = Object.assign({}, state, { isLoading: false });",
+  "best_practices": ["第一个参数用空对象 {} 避免修改原对象", "现代代码优先使用展开运算符 {...a, ...b}", "注意嵌套对象是浅拷贝，引用类型不会深拷贝", "Symbol 属性也会被复制"],
+  "common_mistakes": ["误以为是深拷贝，嵌套对象仍共享引用", "目标对象被直接修改（第一个参数）", "getter 属性会被求值并作为数据属性复制"],
+  "error_cases": [{"error": "Cannot convert undefined or null to object", "solution": "确保 target 参数不为 null 或 undefined"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["javascript_objects"], "next_skills": ["javascript_spread_rest", "javascript_deep_clone"], "related_skills": ["javascript_object_freeze_seal", "javascript_shallow_clone"], "scenarios": ["配置合并", "状态更新", "对象拷贝"]},
+  "related_terms": ["spread-operator", "Object.freeze", "structuredClone"],
+  "tags": ["object", "merge", "assign", "es6"],
+  "source": "ECMAScript Specification"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_nosql-patterns",
+  "term": "NoSQL Patterns",
+  "translation": "NoSQL设计模式",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "NoSQL数据库中常用的数据建模和访问模式，包括文档模型、键值对、宽列族和图数据库等不同范式下的最佳实践。",
+  "actual_meaning": "在实际开发中，NoSQL模式指的是根据数据访问特征选择合适的数据存储结构，强调反规范化、冗余存储和查询驱动的schema设计。",
+  "when_used": "当关系型数据库无法满足高并发读写、水平扩展或灵活schema需求时，选择NoSQL模式进行数据建模。",
+  "example": "// MongoDB文档嵌入模式\ndb.orders.insertOne({\n  orderId: \"ORD-001\",\n  customer: { name: \"张三\", email: \"zhang@example.com\" },\n  items: [\n    { product: \"笔记本电脑\", price: 5999, qty: 1 },\n    { product: \"鼠标\", price: 99, qty: 2 }\n  ],\n  total: 6197\n});",
+  "best_practices": ["根据查询模式设计schema而非数据关系", "嵌入频繁一起访问的数据，引用偶尔访问的数据", "利用反规范化减少JOIN操作", "为热点查询设计专用的聚合文档结构"],
+  "common_mistakes": ["将NoSQL当作关系型数据库使用，过度规范化", "忽略数据一致性问题，盲目冗余存储", "不考虑文档大小限制导致嵌入过深"],
+  "error_cases": [{"error": "文档超过16MB限制", "solution": "将大数组拆分为独立集合，使用引用关系"}, {"error": "跨集合数据不一致", "solution": "使用事务或最终一致性策略，设计幂等更新操作"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_nosql", "database_acid"], "next_skills": ["database_document-model", "database_key-value-store"], "related_skills": ["database_sharding", "database_eventual-consistency"], "scenarios": ["电商订单系统", "社交网络动态", "IoT时序数据"]},
+  "related_terms": ["nosql", "document-model", "key-value-store", "wide-column"],
+  "tags": ["nosql", "data-modeling", "patterns"],
+  "source": "NoSQL Distilled - Pramod Sadalage"
+}

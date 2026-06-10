@@ -1,0 +1,19 @@
+{
+  "id": "devops_jenkins_pipeline",
+  "term": "Jenkins Pipeline",
+  "translation": "Jenkins 流水线",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "使用Jenkinsfile以代码形式定义CI/CD流水线的机制，支持声明式（Declarative）和脚本式（Scripted）两种语法。",
+  "actual_meaning": "Jenkins Pipeline是Jenkins 2.0的核心功能，将CI/CD流程定义为代码（Jenkinsfile）。声明式语法结构化程度高，使用pipeline/stages/steps关键字；脚本式语法灵活强大，使用node/stage/steps。Pipeline支持持久化，即使Jenkins重启也能从断点恢复。",
+  "when_used": "1. 将CI/CD流程版本化管理\n2. 需要复杂的多阶段构建流程\n3. 需要条件分支和并行执行\n4. 需要跨节点的分布式构建",
+  "example": "```groovy\n// 声明式Pipeline\npipeline {\n    agent any\n    parameters {\n        string(name: 'DEPLOY_ENV', defaultValue: 'staging')\n    }\n    stages {\n        stage('Build') {\n            steps {\n                sh 'npm ci'\n                sh 'npm run build'\n            }\n        }\n        stage('Test') {\n            parallel {\n                stage('Unit') { steps { sh 'npm test' } }\n                stage('E2E') { steps { sh 'npm run test:e2e' } }\n            }\n        }\n        stage('Deploy') {\n            when { branch 'main' }\n            steps {\n                sh \"deploy.sh ${params.DEPLOY_ENV}\"\n            }\n        }\n    }\n    post {\n        always { junit 'reports/*.xml' }\n        failure { mail to: 'team@example.com', subject: 'Build Failed' }\n    }\n}\n```",
+  "best_practices": ["优先使用声明式Pipeline而非脚本式", "使用stages关键字组织清晰的阶段", "使用post处理清理和通知逻辑"],
+  "common_mistakes": ["在声明式Pipeline中混用脚本式语法导致语法错误", "未使用stash/unstash在节点间传递文件", "忽略agent配置导致Pipeline无法分配节点"],
+  "error_cases": [{"error": "Groovy syntax error", "solution": "检查Jenkinsfile语法，声明式Pipeline有严格的结构要求"}, {"error": "No agent available", "solution": "检查agent标签是否匹配可用节点"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["jenkins"], "next_skills": ["jenkins-shared-library", "jenkins-multibranch"], "related_skills": ["tekton-pipeline"], "scenarios": ["CI/CD流程代码化", "复杂构建流程编排"]},
+  "related_terms": ["devops_jenkins"],
+  "tags": ["devops", "CI/CD", "Jenkins", "Pipeline", "Jenkinsfile"],
+  "source": "开发者知识图谱"
+}

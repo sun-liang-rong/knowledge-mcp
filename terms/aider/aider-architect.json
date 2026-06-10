@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-architect",
+  "term": "Aider Architect Mode",
+  "translation": "Aider 架构师模式",
+  "layer": "概念层",
+  "category": "aider",
+  "difficulty": "advanced",
+  "definition": "Aider 的架构师模式，使用一个 LLM 进行高层设计规划，另一个 LLM 执行具体代码编辑。",
+  "actual_meaning": "架构师模式实现了规划与执行的分离：强模型(如 GPT-4)负责架构设计和任务分解，快模型负责代码实现，兼顾质量和效率。",
+  "when_used": "处理复杂架构任务、需要先设计再实现、或希望用强模型指导弱模型时。",
+  "example": "```bash\n# 启用架构师模式\naider --model gpt-4 --editor-model gpt-4-turbo\n\n# 架构师模式工作流:\n# 1. GPT-4 (架构师) 分析需求，生成编辑计划\n# 2. GPT-4-turbo (编辑器) 执行具体代码修改\n# 3. 架构师审查编辑器的输出\n\n# 架构师模式的典型场景:\n# - 重构整个模块\n# - 添加新的架构层\n# - 跨文件的复杂修改\n\n# 配置文件中启用\n# architect: true\n# editor-model: gpt-4-turbo\n```",
+  "best_practices": ["复杂任务使用架构师模式", "架构师模型选择最强的", "编辑器模型选择快且便宜的"],
+  "common_mistakes": ["简单任务也用架构师模式浪费成本", "两个模型选择不当导致质量下降"],
+  "error_cases": [{"error": "Architect plan too vague", "solution": "提供更具体的需求描述"}, {"error": "Editor failed to implement", "solution": "尝试使用更强的编辑器模型"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["aider-models", "aider-multi-file"], "next_skills": ["aider-benchmark"], "related_skills": ["aider-editor", "aider-ask"], "scenarios": ["架构设计", "复杂重构", "规划与执行分离"]},
+  "related_terms": ["aider-editor", "aider-ask", "aider-models"],
+  "tags": ["architect", "dual-model", "planning"],
+  "source": "https://aider.chat/docs/usage/architect.html"
+}

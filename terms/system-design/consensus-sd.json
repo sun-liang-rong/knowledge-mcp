@@ -1,0 +1,19 @@
+{
+  "id": "system-design_consensus-sd",
+  "term": "Consensus",
+  "translation": "共识",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "expert",
+  "definition": "分布式系统中的多个节点就某个值达成一致的过程",
+  "actual_meaning": "Paxos、Raft、ZAB等算法的核心目标，是分布式系统可靠性的基石",
+  "when_used": "选主、分布式锁、配置管理、状态机复制",
+  "example": "// Raft共识的核心流程:\n// 1. Leader选举: 节点发起投票\n// 2. 日志复制: Leader将日志复制到多数节点\n// 3. 安全性: 已提交的日志不会被覆盖",
+  "best_practices": ["理解不同共识算法的适用场景", "Raft用于工程实现", "Paxos用于理论证明"],
+  "common_mistakes": ["在不需要共识的场景引入共识算法", "不理解共识和复制的区别"],
+  "error_cases": [{"error": "网络分区导致脑裂", "solution": "使用多数派投票机制"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["分布式理论", "Paxos/Raft"], "next_skills": ["leader-election", "distributed-lock"], "related_skills": ["split-brain", "network-partition"], "scenarios": ["分布式存储", "集群管理"]},
+  "related_terms": ["leader-election", "distributed-lock", "split-brain"],
+  "tags": ["分布式", "算法", "一致性"],
+  "source": "分布式系统设计"
+}

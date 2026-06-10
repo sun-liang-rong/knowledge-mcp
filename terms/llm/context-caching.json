@@ -1,0 +1,19 @@
+{
+  "id": "llm_context-caching",
+  "term": "Context Caching",
+  "translation": "上下文缓存",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "缓存已计算的上下文表示（如KV缓存），避免重复计算相同前缀，从而加速LLM推理和降低成本。",
+  "actual_meaning": "上下文缓存主要指两个层面：一是KV缓存（推理时缓存已计算的Key和Value矩阵），避免自回归生成时重复计算；二是API层面的上下文缓存（如Google Gemini的Context Caching、Anthropic的Prompt Caching），对重复前缀只计算一次并缓存，大幅降低延迟和成本。",
+  "when_used": "1. 多轮对话中缓存历史上下文\n2. 批量处理共享前缀的请求\n3. RAG系统中缓存系统提示\n4. 降低API调用成本\n5. 加速推理响应",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nfrom typing import Optional, Tuple\n\nclass KVCache:\n    \"\"\"标准KV缓存\"\"\"\n    def __init__(self, max_batch_size, max_seq_len, n_heads, d_head, device, dtype):\n        self.cache_k = torch.zeros(\n            max_batch_size, n_heads, max_seq_len, d_head,\n            device=device, dtype=dtype\n        )\n        self.cache_v = torch.zeros(\n            max_batch_size, n_heads, max_seq_len, d_head,\n            device=device, dtype=dtype\n        )\n        self.seq_len = 0\n    \n    def update(self, new_k, new_v):\n        \"\"\"追加新的KV到缓存\"\"\"\n        batch_size = new_k.shape[0]\n        seq_len = new_k.shape[2]\n        \n        self.cache_k[:batch_size, :, self.seq_len:self.seq_len + seq_len] = new_k\n        self.cache_v[:batch_size, :, self.seq_len:self.seq_len + seq_len] = new_v\n        self.seq_len += seq_len\n        \n        return (\n            self.cache_k[:batch_size, :, :self.seq_len],\n            self.cache_v[:batch_size, :, :self.seq_len]\n        )\n\n# API层面的上下文缓存（以Google Gemini为例）\nimport google.generativeai as genai\n\n# 创建缓存\ncache = genai.caching.CachedContent.create(\n    model=\"models/gemini-1.5-pro\",\n    display_name=\"system-context\",\n    system_instruction=\"你是一个专业的法律顾问...\",\n    contents=[\n        # 大量参考文档\n        {\"role\": \"user\", \"parts\": [long_document_text]}\n    ],\n    ttl=\"3600s\"  # 缓存1小时\n)\n\n# 使用缓存（共享前缀只需计算一次）\nmodel = genai.GenerativeModel.from_cached_content(cache)\nresponse = model.generate_content(\"请问合同中的违约条款是什么？\")\n\n# Anthropic Prompt Caching示例\n# 在system prompt中标记缓存断点\nresponse = client.messages.create(\n    model=\"claude-sonnet-4-20250514\",\n    max_tokens=1024,\n    system=[\n        {\n            \"type\": \"text\",\n            \"text\": long_system_prompt,\n            \"cache_control\": {\"type\": \"ephemeral\"}\n        }\n    ],\n    messages=[{\"role\": \"user\", \"content\": \"问题\"}]\n)\n```",
+  "best_practices": ["将稳定的系统提示放在缓存前缀中", "合理设置缓存TTL避免过期", "监控缓存命中率优化缓存策略", "使用滑动窗口KV缓存控制内存"],
+  "common_mistakes": ["缓存过期不及时导致结果不一致", "KV缓存不释放导致内存泄漏", "不区分可缓存和不可缓存内容", "缓存粒度太细导致命中率低"],
+  "error_cases": [{"error": "缓存一致性问题", "solution": "使用版本控制或TTL管理缓存"}, {"error": "内存占用过大", "solution": "使用量化KV缓存或分页管理"}, {"error": "缓存命中率低", "solution": "分析请求模式，优化缓存粒度"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["attention", "transformer", "llm-inference"], "next_skills": ["prompt-caching-llm", "vllm-deploy"], "related_skills": ["prompt-caching", "streaming", "batch-api"], "scenarios": ["推理优化", "成本控制", "延迟优化"]},
+  "related_terms": ["prompt-caching", "kv-cache", "streaming", "batch-api"],
+  "tags": ["LLM", "缓存", "推理优化", "成本控制"],
+  "source": "Google Gemini Context Caching, Anthropic Prompt Caching"
+}

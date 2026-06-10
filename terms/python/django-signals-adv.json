@@ -1,0 +1,19 @@
+{
+  "id": "python_django_signals_adv",
+  "term": "Django Signals Advanced",
+  "translation": "Django 信号高级用法",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "Django 信号系统的高级用法，包括自定义信号、信号的弱引用特性、信号与事务的配合、信号的线程安全性等。",
+  "actual_meaning": "信号在特定事件发生时通知接收者，但需注意：信号是同步执行的、与数据库事务的关系、以及弱引用可能导致接收者被回收。",
+  "when_used": "模型保存后触发缓存更新、用户注册后发送欢迎邮件、审计日志记录、跨应用解耦通信等场景。",
+  "example": "from django.db.models.signals import post_save\nfrom django.dispatch import receiver, Signal\n\n# 自定义信号\npayment_completed = Signal()\n\n@receiver(post_save, sender='orders.Order')\ndef on_order_saved(sender, instance, created, **kwargs):\n    if created:\n        # 在事务提交后执行\n        transaction.on_commit(lambda: send_confirmation(instance))",
+  "best_practices": ["使用 transaction.on_commit() 确保信号在事务提交后执行", "使用 @receiver 装饰器替代 connect()", "保持信号接收者轻量，耗时操作使用 Celery"],
+  "common_mistakes": ["信号中执行耗时操作阻塞请求", "信号中访问未提交的数据", "弱引用导致接收者函数被垃圾回收"],
+  "error_cases": [{"error": "信号接收者未被调用", "solution": "确保接收者模块被导入，或使用 strong=True 参数保持强引用"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["django-signals", "django-migrations"], "next_skills": ["django-celery", "django-channels"], "related_skills": ["django-signals"], "scenarios": ["事件驱动架构", "审计日志", "缓存同步"]},
+  "related_terms": ["django", "signals", "event-driven", "post-save"],
+  "tags": ["django", "signals", "advanced", "event-driven"],
+  "source": "Django 官方文档"
+}

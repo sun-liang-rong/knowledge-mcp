@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_npx",
+  "term": "npx",
+  "translation": "npm 包执行器",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "npm 5.2+ 自带的包执行工具，可以直接运行 npm 包中的可执行文件而无需全局安装。",
+  "实际含义": "先在本地 node_modules/.bin 中查找，找不到则临时下载到缓存目录执行。解决了全局安装 CLI 工具的版本冲突和环境污染问题。",
+  "when_used": "运行一次性命令（如 create-react-app）、执行项目本地的 CLI 工具、测试特定版本的包。",
+  "example": "# 创建项目（无需全局安装脚手架）\nnpx create-react-app my-app\nnpx create-next-app my-app\n\n# 运行本地安装的 CLI\nnpx tsc --version\nnpx eslint src/\n\n# 指定版本运行\nnpx typescript@5.0 tsc --version\n\n# 不安装直接运行\nnpx cowsay Hello",
+  "best_practices": ["用 npx 替代全局安装 CLI 工具", "用 npx 指定版本测试不同版本的工具", "CI/CD 中使用 npx 执行本地依赖"],
+  "common_mistakes": ["以为 npx 会安装包到 node_modules（不会，除非 --package）", "在 CI 中使用 npx 但包未在 dependencies 中", "不理解 npx 的查找优先级（本地 > 缓存）"],
+  "error_cases": [{"error": "npx: command not found", "solution": "确保 npm 5.2+，或使用 npm exec 替代"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["package-json"], "next_skills": ["npm-scripts"], "related_skills": ["npm-scripts", "package-json", "pnpm"], "scenarios": ["脚手架工具", "一次性命令执行", "CLI 工具测试"]},
+  "related_terms": ["npm exec", "npm init", "create-*", "CLI"],
+  "tags": ["npm", "cli", "tool"],
+  "source": "npm Documentation"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ai_positional_encoding",
+  "term": "Positional Encoding",
+  "translation": "位置编码",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "为Transformer模型添加序列位置信息的技术",
+  "actual_meaning": "由于Transformer没有循环结构，需要显式注入位置信息让模型理解词序",
+  "when_used": "Transformer模型中处理序列数据",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport math\n\nclass PositionalEncoding(nn.Module):\n    def __init__(self, d_model, max_len=5000):\n        super().__init__()\n        pe = torch.zeros(max_len, d_model)\n        position = torch.arange(0, max_len, dtype=torch.float).unsqueeze(1)\n        div_term = torch.exp(torch.arange(0, d_model, 2).float() * (-math.log(10000.0) / d_model))\n        pe[:, 0::2] = torch.sin(position * div_term)\n        pe[:, 1::2] = torch.cos(position * div_term)\n        pe = pe.unsqueeze(0)\n        self.register_buffer('pe', pe)\n    \n    def forward(self, x):\n        return x + self.pe[:, :x.size(1)]\n\n# 使用示例\nembedding = nn.Embedding(1000, 512)\npos_encoder = PositionalEncoding(d_model=512)\ntokens = torch.randint(0, 1000, (32, 100))\nembedded = embedding(tokens)\nencoded = pos_encoder(embedded)\n```",
+  "best_practices": ["根据任务选择正弦/余弦或可学习位置编码", "确保max_len足够", "考虑相对位置编码"],
+  "common_mistakes": ["max_len设置太小", "忘记添加位置编码", "位置编码和嵌入维度不匹配"],
+  "error_cases": [{"error": "模型无法学习词序", "solution": "检查位置编码是否正确添加"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["Transformer基础", "序列模型"],
+    "next_skills": ["相对位置编码", "旋转位置编码", "ALiBi"],
+    "related_skills": ["Transformer", "注意力机制", "嵌入"],
+    "scenarios": ["文本生成", "机器翻译", "长序列处理"]
+  },
+  "related_terms": ["ai_transformer", "ai_embedding", "ai_rope"],
+  "tags": ["Transformer", "位置编码", "序列模型", "基础组件"],
+  "source": "Vaswani et al., 2017"
+}

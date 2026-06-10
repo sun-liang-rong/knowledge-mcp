@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_authentication-nestjs",
+  "term": "NestJS Authentication",
+  "translation": "NestJS 认证",
+  "layer": "架构层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "NestJS 中实现用户认证的完整方案，包括 JWT、Passport.js 集成和认证守卫。",
+  "actual_meaning": "NestJS 通过 Passport.js 策略实现多种认证方式，结合 Guard 和 Decorator 实现声明式的认证控制。",
+  "when_used": "需要实现用户登录、Token 认证、OAuth 登录或 API 认证时。",
+  "example": "```typescript\nimport { JwtModule } from '@nestjs/jwt';\nimport { PassportModule } from '@nestjs/passport';\nimport { JwtStrategy } from './jwt.strategy';\n\n// JWT 策略\n@Injectable()\nexport class JwtStrategy extends PassportStrategy(Strategy) {\n  constructor() {\n    super({\n      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),\n      ignoreExpiration: false,\n      secretOrKey: 'jwt-secret',\n    });\n  }\n\n  async validate(payload: any) {\n    return { userId: payload.sub, username: payload.username };\n  }\n}\n\n// 认证服务\n@Injectable()\nexport class AuthService {\n  constructor(private jwtService: JwtService) {}\n\n  async login(user: User) {\n    const payload = { sub: user.id, username: user.username };\n    return { access_token: this.jwtService.sign(payload) };\n  }\n}\n\n// 使用认证守卫\n@UseGuards(AuthGuard('jwt'))\n@Get('profile')\ngetProfile(@CurrentUser() user: User) {\n  return user;\n}\n```",
+  "best_practices": ["使用 Passport.js 策略模式", "配置 JWT 过期时间", "实现刷新 Token 机制"],
+  "common_mistakes": ["Token 密钥硬编码", "不配置 Token 过期"],
+  "error_cases": [{"error": "Unauthorized", "solution": "检查 Token 是否有效和过期"}, {"error": "Strategy not found", "solution": "确保 Passport 策略已注册"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["guard", "nestjs-guards-advanced"], "next_skills": ["authorization-nestjs"], "related_skills": ["guard", "nestjs-guards-advanced"], "scenarios": ["用户认证", "JWT", "OAuth"]},
+  "related_terms": ["guard", "nestjs-guards-advanced", "authorization-nestjs"],
+  "tags": ["authentication", "jwt", "passport"],
+  "source": "https://docs.nestjs.com/security/authentication"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "python_pydantic_model_validator",
+  "term": "Pydantic Model Validator",
+  "translation": "Pydantic 模型验证器",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Pydantic v2 中用于对整个模型进行验证的装饰器，可以在所有字段验证完成后执行跨字段的验证逻辑。",
+  "actual_meaning": "替代 v1 中的 @validator(mode='before/after') 和 @root_validator，提供更清晰的验证时机控制。",
+  "when_used": "需要验证多个字段之间的关系，如开始时间必须早于结束时间，密码与确认密码一致等。",
+  "example": "from pydantic import BaseModel, model_validator\n\nclass DateRange(BaseModel):\n    start_date: str\n    end_date: str\n\n    @model_validator(mode='after')\n    def check_dates(self):\n        if self.start_date > self.end_date:\n            raise ValueError('start_date must be before end_date')\n        return self",
+  "best_practices": ["使用 mode='before' 在字段验证前处理原始数据", "使用 mode='after' 在字段验证后做跨字段校验", "验证器中返回 self 以保持链式调用"],
+  "common_mistakes": ["混淆 mode='before' 和 mode='after' 的时机", "忘记在验证器中返回模型实例", "在 before 模式中访问已验证的字段"],
+  "error_cases": [{"error": "ValidationError 提示字段不存在", "solution": "在 mode='before' 中使用 dict 类型访问原始数据，而非模型属性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["pydantic-v2", "pydantic-field-validator"], "next_skills": ["pydantic-serialization", "fastapi-body-params"], "related_skills": ["pydantic-field-validator"], "scenarios": ["跨字段验证", "条件必填字段", "数据预处理"]},
+  "related_terms": ["pydantic-v2", "pydantic-field-validator", "root-validator"],
+  "tags": ["pydantic", "v2", "validation", "model"],
+  "source": "Pydantic v2 官方文档"
+}

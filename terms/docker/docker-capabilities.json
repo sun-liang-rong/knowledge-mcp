@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-capabilities",
+  "term": "Linux Capabilities",
+  "translation": "Linux 能力机制",
+  "layer": "架构层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "Linux 内核将 root 权限细分为多个独立的能力（capability），实现最小权限原则",
+  "actual_meaning": "Docker 默认授予容器部分 capability（如 NET_BIND_SERVICE），可通过 --cap-drop 和 --cap-add 精细控制，避免容器获得不必要的特权",
+  "when_used": "需要加固容器安全，遵循最小权限原则时",
+  "example": "# 移除所有能力，仅添加需要的\ndocker run --cap-drop=ALL --cap-add=NET_BIND_SERVICE myapp\n# docker-compose\nservices:\n  app:\n    cap_drop:\n      - ALL\n    cap_add:\n      - NET_BIND_SERVICE",
+  "best_practices": ["始终使用 --cap-drop=ALL 移除所有能力", "仅添加应用必需的能力", "避免使用 --privileged 参数"],
+  "common_mistakes": ["使用 --privileged 获得所有能力", "未移除不需要的默认能力", "不了解所需能力导致应用运行异常"],
+  "error_cases": [{"error": "Bind for 0.0.0.0:80 failed: permission denied", "solution": "添加 NET_BIND_SERVICE 能力允许绑定低端口"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["docker-user", "docker-security"], "next_skills": ["docker-read-only-rootfs", "seccomp-profile"], "related_skills": ["seccomp-profile", "docker-read-only-rootfs"], "scenarios": ["容器安全加固", "最小权限配置"]},
+  "related_terms": ["docker-security", "seccomp-profile"],
+  "tags": ["security", "capabilities", "privilege"],
+  "source": "Docker 官方文档"
+}

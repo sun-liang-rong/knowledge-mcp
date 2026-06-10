@@ -1,0 +1,19 @@
+{
+  "id": "docker_dockerignore",
+  "term": ".dockerignore",
+  "translation": "Docker 忽略文件",
+  "layer": "术语层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "项目根目录下的配置文件，用于排除不需要发送到 Docker 构建上下文的文件和目录，类似 .gitignore 语法。",
+  "actual_meaning": ".dockerignore 减少发送到 daemon 的构建上下文大小，加快构建速度，同时防止敏感文件（如 .env、.git）进入镜像。",
+  "when_used": "所有 Docker 构建项目、包含大量非必要文件的项目、需要排除敏感文件时。",
+  "example": "# .dockerignore\n.git\nnode_modules\n*.md\n.env\n.dockerignore\nDockerfile\ndist/",
+  "best_practices": ["每个 Docker 项目都创建 .dockerignore", "排除 .git 和 node_modules 等大目录", "排除敏感文件如 .env 和密钥", "使用 ** 通配符模式"],
+  "common_mistakes": ["忘记创建 .dockerignore 导致上下文过大", "模式写错导致需要的文件被排除", "在 .dockerignore 中排除了 Dockerfile 本身"],
+  "error_cases": [{"error": "file not found in build context", "solution": "检查 .dockerignore 是否误排除了该文件"}, {"error": "build context too large", "solution": "添加更多排除规则，特别是 node_modules 和 .git"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["dockerfile"], "next_skills": ["docker-cache", "docker-security"], "related_skills": ["docker-cache", "docker-security"], "scenarios": ["项目初始化", "构建优化", "安全防护"]},
+  "related_terms": ["dockerfile", "docker-cache", "docker-image"],
+  "tags": ["docker", "build", "ignore", "optimization"],
+  "source": "https://docs.docker.com/engine/reference/builder/#dockerignore-file"
+}

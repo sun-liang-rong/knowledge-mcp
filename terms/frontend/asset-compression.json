@@ -1,0 +1,19 @@
+{
+  "id": "frontend_asset_compression",
+  "term": "Asset Compression",
+  "translation": "资源压缩",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "对网页传输的文本资源（HTML、CSS、JS、JSON 等）进行压缩以减少传输大小的技术，是加载优化的基础手段。",
+  "actual_meaning": "资源压缩通过在服务端压缩、浏览器解压的方式减少传输数据量。常用算法：gzip（最广泛，压缩率约 60-80%）、Brotli（压缩率比 gzip 高 15-25%）、Zstandard（新兴，速度和压缩率平衡好）。压缩效果取决于内容类型，文本资源压缩效果好，已压缩资源（图片、视频）不再有效。",
+  "when_used": "1. 减少资源传输大小\n2. 加速页面加载\n3. 降低带宽成本\n4. 优化 Core Web Vitals 指标",
+  "example": "```javascript\n// Nginx 配置 gzip\n// gzip on;\n// gzip_vary on;\n// gzip_proxied any;\n// gzip_comp_level 6;\n// gzip_types text/plain text/css application/json application/javascript text/xml;\n\n// Nginx 配置 Brotli\n// brotli on;\n// brotli_comp_level 6;\n// brotli_types text/plain text/css application/json application/javascript;\n\n// Node.js Express 压缩\nconst compression = require('compression');\napp.use(compression({\n  level: 6,\n  threshold: 1024,\n  filter: (req, res) => {\n    if (req.headers['x-no-compression']) return false;\n    return compression.filter(req, res);\n  }\n}));\n\n// 检查响应是否已压缩\n// curl -I -H 'Accept-Encoding: br, gzip' https://example.com\n// Content-Encoding: br\n```",
+  "best_practices": ["优先使用 Brotli，回退到 gzip", "仅压缩文本资源，不压缩已压缩的图片/视频", "设置合理的压缩级别（通常 4-6）", "使用 CDN 自动处理压缩"],
+  "common_mistakes": ["压缩已压缩资源（JPEG、PNG、MP4）浪费 CPU", "压缩级别过高（9-11）导致 CPU 开销过大", "未设置 Vary: Accept-Encoding 导致缓存问题", "忽略压缩小文件的开销（设置 threshold）"],
+  "error_cases": [{"error": "Content-Encoding 不生效", "solution": "检查 Content-Type 是否在压缩类型列表中，检查 Content-Length 是否超过 threshold"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["http-caching"], "next_skills": ["brotli"], "related_skills": ["render-blocking", "asset-compression"], "scenarios": ["传输优化", "带宽节省", "加载加速"]},
+  "related_terms": ["brotli", "http-caching", "asset-compression"],
+  "tags": ["frontend", "性能", "压缩", "网络"],
+  "source": "开发者知识图谱"
+}

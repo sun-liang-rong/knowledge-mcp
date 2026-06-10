@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_prompt_negation",
+  "term": "Prompt Negation",
+  "translation": "否定提示",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "difficulty": "beginner",
+  "definition": "在prompt中通过否定方式指定不想要的输出内容或行为。",
+  "actual_meaning": "LLM对否定指令的理解不如肯定指令可靠。\"不要提到价格\"可能被理解为\"提到价格\"。更好的做法是用肯定方式描述期望行为：用\"只讨论功能特性\"替代\"不要提到价格\"。",
+  "when_used": "需要排除某些输出内容时；设定安全边界时；控制输出范围时。",
+  "example": "# 否定指令(不太可靠)\nnegative = '不要使用技术术语'\n\n# 肯定指令(更可靠)\npositive = '使用通俗易懂的日常用语'\n\n# 否定+肯定结合(最可靠)\ncombined = '使用通俗易懂的日常用语，面向非技术读者'\n\n# 安全场景的否定\nnegative_safety = '不要提供任何医疗诊断建议'\n# 更好的替代\npositive_safety = '如果用户询问健康问题，建议咨询专业医生'",
+  "best_practices": ["优先使用肯定指令描述期望行为", "否定指令作为补充而非主要约束", "重要约束同时使用肯定和否定表述", "测试否定指令是否被正确理解"],
+  "common_mistakes": ["只用否定指令导致模型误解", "否定指令过多导致模型困惑", "依赖否定指令做安全防护"],
+  "error_cases": [{"error": "模型忽略了否定指令", "solution": "改用肯定方式描述期望行为"}, {"error": "否定指令产生反效果", "solution": "测试并改用肯定表述"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["constraint-prompting", "prompt-specificity"], "related_skills": ["constraint-prompting", "prompt-safety"], "scenarios": ["输出控制", "安全防护"]},
+  "related_terms": ["constraint-prompting", "prompt-specificity", "prompt-safety"],
+  "tags": ["基础", "措辞技巧", "陷阱"],
+  "source": "Prompt Engineering实践"
+}

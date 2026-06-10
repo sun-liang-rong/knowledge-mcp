@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_virtual_scroll",
+  "term": "useVirtualScroll",
+  "translation": "useVirtualScroll 虚拟滚动钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "advanced",
+  "definition": "实现虚拟滚动的组合式函数，只渲染可视区域内的元素，大幅提升长列表的渲染性能。",
+  "actual_meaning": "虚拟滚动通过计算可视区域内的元素索引，只渲染可见部分，将 DOM 节点数量从数万减少到几十个。",
+  "when_used": "大数据量列表（10000+ 条）、聊天记录、日志查看、表格组件等需要高性能列表的场景。",
+  "example": "import { useVirtualScroll } from '@vueuse/core'; // 或自定义实现\nimport { ref, computed } from 'vue';\n\nconst container = ref(null);\nconst items = ref(Array.from({ length: 10000 }, (_, i) => ({ id: i, name: `Item ${i}` })));\nconst itemHeight = 40;\n\nconst { visibleItems, totalHeight, offsetY, startIndex } = useVirtualScroll(\n  container,\n  items,\n  { itemHeight }\n);\n\n// 模板\n// <div ref=\"container\" :style=\"{ height: '400px', overflow: 'auto' }\">\n//   <div :style=\"{ height: totalHeight + 'px' }\">\n//     <div :style=\"{ transform: `translateY(${offsetY}px)` }\">\n//       <div v-for=\"item in visibleItems\" :key=\"item.id\" :style=\"{ height: itemHeight + 'px' }\">\n//         {{ item.name }}\n//       </div>\n//     </div>\n//   </div>\n// </div>",
+  "best_practices": ["确保列表项高度固定", "使用 transform 偏移而非 margin", "配合动态加载优化首屏"],
+  "common_mistakes": ["列表项高度不固定导致定位错误", "未考虑滚动条位置", "频繁更新导致闪烁"],
+  "error_cases": [{"error": "虚拟滚动位置偏移不正确", "solution": "确保 itemHeight 与实际渲染高度一致"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["use-infinite-scroll-vue"], "next_skills": [], "related_skills": ["use-infinite-scroll-vue", "virtual-scroll"], "scenarios": ["大数据量列表", "聊天记录", "日志查看"]},
+  "related_terms": ["vue", "virtual-scroll", "performance", "list"],
+  "tags": ["vue", "virtual-scroll", "performance", "list"],
+  "source": "Vue 虚拟滚动实践"
+}

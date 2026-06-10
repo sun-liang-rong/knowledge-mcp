@@ -1,0 +1,19 @@
+{
+  "id": "database_gremlin-query",
+  "term": "Gremlin Query Language",
+  "translation": "Gremlin查询语言",
+  "layer": "术语层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "Apache TinkerPop图计算框架的遍历语言，以函数式编程风格构建图遍历管道，支持多种图数据库。",
+  "actual_meaning": "Gremlin采用管道式语法，每个步骤接收上一步的输出作为输入，通过链式调用实现复杂的图遍历逻辑。",
+  "when_used": "当使用Apache TinkerPop兼容的图数据库(如JanusGraph、Amazon Neptune、Cosmos DB)进行图遍历时使用Gremlin。",
+  "example": "// 查找张三的2度好友\ng.V().has('person', 'name', '张三')\n  .out('knows')\n  .out('knows')\n  .dedup()\n  .where(not(out('knows').has('name', '张三')))\n  .valueMap(true)\n\n// 路径查询\ng.V().has('city', 'name', '北京')\n  .repeat(out().simplePath()).until(has('city', 'name', '上海'))\n  .path().by('name').limit(5)",
+  "best_practices": ["使用has()步骤尽早过滤数据", "利用sideEffect进行批量操作", "使用profile()分析遍历性能", "将复杂查询拆分为子遍历"],
+  "common_mistakes": ["忽略遍历器分裂导致结果指数增长", "在大图上使用无限制的repeat步骤", "不理解惰性求值导致多次执行"],
+  "error_cases": [{"error": "遍历超时", "solution": "添加has过滤减少遍历范围，设置超时限制"}, {"error": "结果集过大导致OOM", "solution": "使用limit()和tail()限制结果数量"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_graph-query", "database_cypher-query"], "next_skills": [], "related_skills": ["database_sparql"], "scenarios": ["分布式图计算", "知识图谱推理", "网络安全分析"]},
+  "related_terms": ["graph-query", "graph-database", "tinkerpop"],
+  "tags": ["graph", "gremlin", "traversal"],
+  "source": "Apache TinkerPop文档"
+}

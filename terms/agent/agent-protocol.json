@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_protocol",
+  "term": "Agent Protocol",
+  "翻译": "智能体协议",
+  "layer": "术语层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "定义AI Agent之间或Agent与外部系统之间通信和交互的标准化协议和接口规范，旨在实现Agent系统的互操作性和可组合性。",
+  "实际_mean义": "Agent Protocol标准化了Agent的输入输出格式、任务提交和结果获取接口、状态查询方法等。类似MCP标准化了LLM与工具的交互，Agent Protocol标准化了Agent与外部世界的交互。包括Agent Communication Protocol (ACP)、Agent-to-Agent (A2A)等具体实现。",
+  "when_used": "构建可互操作的Agent系统、不同团队开发的Agent需要协作、Agent平台化建设。",
+  "example": "# Agent Protocol REST API示例\n# POST /agent/tasks - 提交任务\ncurl -X POST https://agent.example.com/tasks \\\n  -d '{\"input\": \"分析这份报告\", \"params\": {\"format\": \"json\"}}'\n# 返回 task_id\n\n# GET /agent/tasks/{id} - 查询任务状态\n# GET /agent/tasks/{id}/artifacts - 获取结果\n\n# A2A Protocol (Google)\n# 定义了Agent Card、Task、Message等标准概念\n# 支持跨平台Agent互操作",
+  "best_practices": ["遵循标准协议规范而非自定义接口", "协议设计要考虑异步任务场景", "版本化协议确保向前兼容"],
+  "common_mistakes": ["自定义协议导致系统间无法互通", "协议设计过于复杂难以实现", "忽略异步长时间任务的支持"],
+  "error_cases": [{"error": "不同Agent框架使用不同接口格式导致无法协作", "solution": "统一使用Agent Protocol标准接口，或实现适配器层做格式转换"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-loop", "multi-agent"], "next_skills": ["agent-supervisor", "agent-delegation"], "related_skills": ["mcp-protocol", "agent-communication"], "scenarios": ["Agent平台建设", "跨团队Agent协作", "Agent市场生态"]},
+  "related_terms": ["mcp-protocol", "agent-communication", "multi-agent"],
+  "tags": ["agent", "protocol", "interoperability", "standard"],
+  "source": "Agent Protocol / Google A2A Protocol"
+}

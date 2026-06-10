@@ -1,0 +1,28 @@
+{
+  "id": "backend_retry_policy",
+  "term": "Retry Policy",
+  "translation": "重试策略",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "重试策略定义在操作失败时如何自动重试，包括重试次数、间隔、退避算法和可重试的错误类型。",
+  "actual_meaning": "应对瞬时故障（网络抖动、服务短暂不可用）的标准手段，提高请求成功率。",
+  "when_used": "HTTP请求、数据库操作、消息发送等可能因瞬时故障失败的操作。",
+  "example": "import tenacity\n\n@tenacity.retry(\n    stop=tenacity.stop_after_attempt(3),\n    wait=tenacity.wait_exponential(multiplier=1, max=10),\n    retry=tenacity.retry_if_exception_type(ConnectionError)\n)\ndef call_api():\n    return requests.get('http://api.example.com')",
+  "best_practices": [
+    "使用指数退避（exponential backoff）避免重试风暴",
+    "只重试幂等操作和瞬时错误",
+    "设置最大重试次数和总超时"
+  ],
+  "common_mistakes": [
+    "对非幂等操作（如扣款）进行重试",
+    "所有客户端同时重试导致雪崩"
+  ],
+  "error_cases": [
+    {"error": "重试导致下游服务压力倍增", "solution": "添加随机抖动（jitter）分散重试时间"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["timeout"], "next_skills": ["circuit-breaker", "resilience-patterns"], "related_skills": ["timeout", "circuit-breaker"], "scenarios": ["容错处理", "高可用"]},
+  "related_terms": ["timeout", "circuit-breaker", "idempotency"],
+  "tags": ["容错", "重试", "可靠性"],
+  "source": "微服务设计模式"
+}

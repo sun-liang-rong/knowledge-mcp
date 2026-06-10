@@ -1,0 +1,19 @@
+{
+  "id": "system_design_cap_theorem",
+  "term": "CAP Theorem",
+  "translation": "CAP定理",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "分布式系统中一致性、可用性、分区容错性三者最多只能同时满足两个。",
+  "actual_meaning": "CAP定理指出在网络分区发生时，系统必须在一致性（C）和可用性（A）之间做选择。实际系统通常在CP和AP之间权衡，而非严格的二选一。",
+  "when_used": "1. 分布式数据库选型\n2. 系统架构设计\n3. 数据一致性方案",
+  "example": "```\nCP系统（一致性+分区容错）：\n- ZooKeeper、etcd、HBase\n- 网络分区时拒绝写入保证一致性\n\nAP系统（可用性+分区容错）：\n- Cassandra、DynamoDB、CouchDB\n- 网络分区时允许写入但可能不一致\n\nCA系统（理论存在，实际不现实）：\n- 单机数据库（MySQL单实例）\n```",
+  "best_practices": ["根据业务场景选择CP或AP", "使用PACELC扩展理论做更细粒度的权衡"],
+  "common_mistakes": ["认为CAP是严格的三选二", "忽略网络分区的必然性"],
+  "error_cases": [{"error": "系统在分区时表现异常", "solution": "明确定义分区时的降级策略"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["distributed_systems"], "next_skills": ["consistency_models"], "related_skills": ["consensus", "replication"], "scenarios": ["数据库选型", "架构设计"]},
+  "related_terms": ["consistency", "availability", "partition_tolerance", "pacelc"],
+  "tags": ["system-design", "distributed", "theory"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-model-selection",
+  "term": "LangGraph Model Selection",
+  "translation": "LangGraph模型选择",
+  "layer": "最佳实践层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中根据任务特性选择合适LLM模型的策略，考虑成本、速度、能力和质量的平衡，在不同节点使用不同模型。",
+  "实际_meaning": "在实际开发中用于优化Agent的成本和性能，如简单任务用小模型、复杂推理用大模型、代码生成用专用模型。",
+  "实际_meaning": "在实际开发中用于优化Agent的成本和性能，如简单任务用小模型、复杂推理用大模型、代码生成用专用模型。",
+  "when_used": "需要优化成本和性能、不同任务需要不同模型能力、需要模型降级策略时使用。",
+  "example": "from langchain_openai import ChatOpenAI\n\n# 不同节点使用不同模型\nfast_model = ChatOpenAI(model='gpt-3.5-turbo', temperature=0)\nsmart_model = ChatOpenAI(model='gpt-4', temperature=0)\ncode_model = ChatOpenAI(model='gpt-4-turbo', temperature=0)\n\nbuilder = StateGraph(State)\nbuilder.add_node('classifier', classify_with(fast_model))\nbuilder.add_node('reasoner', reason_with(smart_model))\nbuilder.add_node('coder', code_with(code_model))\n\n# 动态选择模型\ndef select_model(task_type):\n    if task_type == 'simple':\n        return fast_model\n    elif task_type == 'complex':\n        return smart_model\n    return code_model",
+  "best_practices": ["简单任务使用小模型降低成本", "关键决策使用大模型保证质量", "建立模型降级策略"],
+  "common_mistakes": ["所有任务都使用最贵的模型", "未测试不同模型在特定任务上的表现", "模型切换时未考虑prompt兼容性"],
+  "error_cases": [{"error": "小模型在复杂任务上表现差", "solution": "根据任务类型动态选择模型，关键任务使用大模型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_node", "langgraph_cost-tracking"], "next_skills": ["langgraph_fallback", "langgraph_optimization"], "related_skills": ["langgraph_cost-tracking", "langgraph_fallback"], "scenarios": ["成本优化", "性能调优", "模型降级"]},
+  "related_terms": ["model-routing", "cost-optimization", "fallback-model", "task-specific"],
+  "tags": ["模型选择", "成本优化", "性能", "策略"],
+  "source": "LangGraph官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rag_vector-quantization",
+  "term": "Vector Quantization",
+  "translation": "向量量化",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "将高维连续向量映射到有限码本(Codebook)中离散码字的技术，用于压缩向量存储和加速距离计算。",
+  "actual_meaning": "向量量化在实际开发中是大规模向量检索的核心压缩技术，通过量化将存储需求降低1-2个数量级。",
+  "when_used": "当向量规模大导致内存不足、需要压缩存储或加速计算时使用向量量化。",
+  "example": "// 向量量化类型\n// 1. 标量量化 (Scalar Quantization)\n//    每个维度独立量化 (float32 -> int8)\n//    压缩比: 4x\n\n// 2. 乘积量化 (Product Quantization)\n//    将向量分割为子空间分别量化\n//    压缩比: 32-256x\n\n// 3. 残差量化 (Residual Quantization)\n//    多级量化，每级量化残差\n//    压缩比: 64-1024x\n\n// FAISS标量量化\nconst index = faiss.IndexScalarQuantizer(\n  1536,\n  faiss.ScalarQuantizer.QT_8bit  // 8bit量化\n);\n\n// FAISS乘积量化\nconst index = faiss.IndexPQ(1536, 16, 8);  // 16子空间, 8bit\n\n// 量化误差分析\nconst original = vectors[0];\nconst quantized = index.sa_decode(index.sa_encode(original));\nconst error = l2distance(original, quantized);",
+  "best_practices": ["根据精度需求选择量化类型", "使用训练数据优化码本", "监控量化误差", "平衡压缩比和精度"],
+  "common_mistakes": ["量化精度损失不可接受", "训练数据不代表实际分布", "不监控量化误差"],
+  "error_cases": [{"error": "量化后精度大幅下降", "solution": "使用更高精度的量化或增加子空间数"}, {"error": "量化后距离计算不准确", "solution": "使用重排序(Re-ranking)校正"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["rag_faiss-index"], "next_skills": ["rag_product-quantization", "rag_scalar-quantization"], "related_skills": ["rag_pq-index"], "scenarios": ["大规模向量压缩", "内存优化", "距离计算加速"]},
+  "related_terms": ["product-quantization", "scalar-quantization", "pq-index"],
+  "tags": ["quantization", "compression", "optimization"],
+  "source": "FAISS向量量化文档"
+}

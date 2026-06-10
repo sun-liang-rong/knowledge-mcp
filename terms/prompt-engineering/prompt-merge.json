@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-merge",
+  "term": "Prompt Merge",
+  "translation": "提示合并",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "将多个并行修改的提示版本合并为一个统一版本的操作，需要处理冲突和保持语义一致性。",
+  "actual_meaning": "Prompt Merge在实际开发中用于团队协作场景，当多人同时修改同一提示时需要合并各自的修改。",
+  "when_used": "当多个团队成员并行修改同一提示、需要合并分支或整合不同来源的优化时使用。",
+  "example": "// Prompt Merge实现\nasync function mergePrompts(base, branchA, branchB) {\n  // 分析各分支的修改\n  const diffA = promptDiff(base, branchA);\n  const diffB = promptDiff(base, branchB);\n  \n  // 检查冲突\n  const conflicts = findConflicts(diffA, diffB);\n  \n  if (conflicts.length === 0) {\n    // 无冲突，自动合并\n    return autoMerge(base, branchA, branchB);\n  }\n  \n  // 有冲突，使用LLM辅助解决\n  const resolution = await llm.generate(`\n    以下提示有多个修改版本，请合并为最佳版本:\n    \n    原始版本:\n    ${base}\n    \n    修改A (by ${branchA.author}):\n    ${branchA.prompt}\n    \n    修改B (by ${branchB.author}):\n    ${branchB.prompt}\n    \n    冲突点:\n    ${conflicts.map(c => c.description).join('\\n')}\n    \n    要求: 保留两方的有效修改，解决冲突\n  `);\n  \n  return resolution;\n}",
+  "best_practices": ["自动检测冲突", "使用LLM辅助解决语义冲突", "合并后验证效果", "保留合并历史"],
+  "common_mistakes": ["忽略语义冲突", "合并后不验证效果", "丢失某一方的修改"],
+  "error_cases": [{"error": "自动合并丢失重要修改", "solution": "手动审查冲突点，保留重要修改"}, {"error": "合并后效果下降", "solution": "回滚并重新分析冲突解决方案"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-engineering_prompt-diff"], "next_skills": ["prompt-engineering_prompt-review"], "related_skills": ["prompt-engineering_prompt-version-control"], "scenarios": ["团队协作", "分支合并", "版本整合"]},
+  "related_terms": ["prompt-diff", "prompt-review", "prompt-version-control"],
+  "tags": ["merge", "collaboration", "conflict-resolution"],
+  "source": "Prompt协作工具"
+}

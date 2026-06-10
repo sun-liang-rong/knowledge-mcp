@@ -1,0 +1,27 @@
+{
+  "id": "vue_naive-ui",
+  "term": "Naive UI",
+  "translation": "Naive UI 框架",
+  "layer": "框架层",
+  "category": "vue",
+  "sub_category": "UI框架",
+  "difficulty": "intermediate",
+  "definition": "Naive UI是图森未来开源的Vue 3 UI组件库，完全使用TypeScript开发，以高度可定制的主题系统和优秀的TypeScript类型推断著称，是Vue 3生态中TypeScript支持最好的UI框架之一。",
+  "actual_meaning": "Naive UI的核心优势是TypeScript原生开发和强大的主题定制系统。它通过CSS-in-JS实现主题切换，支持运行时动态修改主题变量、暗黑模式、多主题并存。组件API设计以TypeScript类型推断为中心，IDE中可以获得完整的类型提示。相比Element Plus，Naive UI的API设计更现代，TypeScript支持更深入；但社区和生态相对较小，文档以英文为主。",
+  "when_used": "1. TypeScript项目需要类型推断最好的Vue 3 UI组件库\n2. 需要高度可定制的主题系统，支持运行时主题切换\n3. 偏好现代化的API设计，不介意较小的社区生态",
+  "example": "```vue\n<template>\n  <n-config-provider :theme-overrides=\"themeOverrides\">\n    <n-space vertical>\n      <n-card title=\"用户表单\">\n        <n-form :model=\"form\" :rules=\"rules\" ref=\"formRef\">\n          <n-form-item label=\"姓名\" path=\"name\">\n            <n-input v-model:value=\"form.name\" placeholder=\"请输入\" />\n          </n-form-item>\n          <n-form-item label=\"角色\" path=\"role\">\n            <n-select v-model:value=\"form.role\" :options=\"roleOptions\" />\n          </n-form-item>\n          <n-form-item label=\"启用\" path=\"active\">\n            <n-switch v-model:value=\"form.active\" />\n          </n-form-item>\n          <n-button type=\"primary\" @click=\"onSubmit\">提交</n-button>\n        </n-form>\n      </n-card>\n\n      <n-data-table :columns=\"columns\" :data=\"tableData\" />\n    </n-space>\n  </n-config-provider>\n</template>\n\n<script setup lang=\"ts\">\nimport { ref, reactive } from 'vue';\nimport type { FormInst, DataTableColumns } from 'naive-ui';\n\nconst formRef = ref<FormInst | null>(null);\nconst form = reactive({ name: '', role: null, active: false });\nconst rules = {\n  name: { required: true, message: '请输入姓名', trigger: 'blur' },\n};\nconst roleOptions = [\n  { label: '管理员', value: 'admin' },\n  { label: '用户', value: 'user' },\n];\n\nconst columns: DataTableColumns = [\n  { title: '姓名', key: 'name' },\n  { title: '角色', key: 'role' },\n];\nconst tableData = ref([]);\n\nconst themeOverrides = {\n  common: {\n    primaryColor: '#18a058',\n    primaryColorHover: '#36ad6a',\n  },\n};\n\nconst onSubmit = () => {\n  formRef.value?.validate((errors) => {\n    if (!errors) console.log('提交成功');\n  });\n};\n</script>\n```",
+  "common_misunderstanding": "1. 认为Naive UI的功能不如Element Plus，实际上Naive UI的组件功能同样丰富，且TypeScript支持更好\n2. 忽略NConfigProvider的主题定制能力，直接修改CSS变量覆盖样式",
+  "error_cases": [
+    {
+      "error": "Type inference not working for component props",
+      "description": "组件的props类型推断不正确，可能是未正确安装TypeScript类型",
+      "solution": "确保在tsconfig.json中包含naive-ui的类型声明，或手动导入组件的类型定义"
+    }
+  ],
+  "related_terms": ["vue_element-plus", "vue_vuetify", "vue_component"],
+  "tags": ["vue", "UI框架", "TypeScript", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

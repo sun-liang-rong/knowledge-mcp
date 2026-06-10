@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-notebook",
+  "term": "VS Code Notebook",
+  "translation": "VS Code笔记本",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "VS Code的笔记本编辑器，支持Jupyter Notebook (.ipynb)、Polyglot Notebook等格式，混合代码、文本和输出。",
+  "actual_meaning": "VS Code Notebook提供了类似Jupyter的交互式编程体验，但集成在编辑器中。支持多种语言内核、实时预览、版本控制友好。特别适合数据分析、机器学习和教学。",
+  "when_used": "1. 数据分析\n2. 机器学习实验\n3. 教学演示\n4. 文档编写\n5. 快速原型",
+  "example": "```json\n// .ipynb 文件结构\n{\n  \"cells\": [\n    {\n      \"cell_type\": \"markdown\",\n      \"source\": [\"# Data Analysis\\n\", \"Load and analyze the dataset.\"]\n    },\n    {\n      \"cell_type\": \"code\",\n      \"source\": [\n        \"import pandas as pd\\n\",\n        \"df = pd.read_csv('data.csv')\\n\",\n        \"df.head()\"\n      ],\n      \"outputs\": [],\n      \"execution_count\": null\n    }\n  ],\n  \"metadata\": {\n    \"kernelspec\": {\n      \"name\": \"python3\",\n      \"display_name\": \"Python 3\"\n    }\n  }\n}\n```\n\n```python\n# VS Code Notebook快捷键\n# Shift+Enter: 运行当前单元格\n# Ctrl+Enter: 运行但不移动\n# A: 上方插入单元格\n# B: 下方插入单元格\n# DD: 删除单元格\n# M: 转为Markdown\n# Y: 转为代码\n```\n\n```\n# Polyglot Notebook (多语言)\n# %% [markdown]\n# This notebook uses multiple languages\n\n# %% csharp\n# var x = 42;\n# Console.WriteLine(x);\n\n# %% python\n# print(f\"Result: {x}\")\n```",
+  "best_practices": ["使用Markdown单元格添加文档", "定期清理输出保持文件小", "用版本控制跟踪notebook"],
+  "common_mistakes": ["输出过大导致文件臃肿", "不清理输出就提交到git", "内核未选择正确"],
+  "error_cases": [{"error": "Kernel not found", "solution": "安装对应语言的Jupyter内核"}, {"error": "Output too large", "solution": "清理输出或限制输出大小"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vscode"], "next_skills": [], "related_skills": ["vscode-workspace"], "scenarios": ["数据分析", "机器学习"]},
+  "related_terms": ["vscode-workspace"],
+  "tags": ["vscode", "notebook", "jupyter", "data-science"],
+  "source": "VS Code文档 Jupyter Notebooks"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cloud_fly_io",
+  "term": "Fly.io",
+  "translation": "Fly.io边缘计算平台",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "专注于在全球边缘节点部署应用的云平台，支持Docker容器部署，提供低延迟的全球分发和自动扩缩容。",
+  "actual_meaning": "Fly.io将应用部署到全球30+边缘节点，通过Anycast路由将用户请求路由到最近的节点。支持Dockerfile和Buildpacks。Fly Machines提供秒级启动的轻量级VM。支持PostgreSQL全球复制、Redis和Upstash。适合需要低延迟的全球分发应用。",
+  "when_used": "1. 全球低延迟应用\n2. 边缘计算场景\n3. 需要全球分发的API\n4. 实时应用和游戏",
+  "example": "```bash\n# 安装Flyctl CLI\ncurl -L https://fly.io/install.sh | sh\n\n# 登录\nfly auth login\n\n# 初始化应用\nfly launch\n\n# 部署\nfly deploy\n\n# 扩展\nfly scale count 3 --region ord,iad,lhr\n\n# 查看状态\nfly status\n\n# fly.toml配置\n# app = \"my-app\"\n# primary_region = \"iad\"\n#\n# [http_service]\n#   internal_port = 8080\n#   force_https = true\n#   auto_stop_machines = true\n#   auto_start_machines = true\n#\n# [[services]]\n#   http_checks = []\n#   [[services.ports]]\n#     port = 443\n#     handlers = [\"tls\", \"http\"]\n```",
+  "best_practices": ["选择靠近用户的区域部署", "使用Fly Machines实现秒级扩缩容", "配置PostgreSQL全球复制实现低延迟读取"],
+  "common_mistakes": ["未选择合适的区域导致延迟高", "Fly Machines配置不当导致启动慢", "未配置健康检查导致流量路由到不健康实例"],
+  "error_cases": [{"error": "Deployment failed", "solution": "检查fly.toml配置和Dockerfile"}, {"error": "Health check failed", "solution": "配置正确的HTTP健康检查端点"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker"], "next_skills": [], "related_skills": ["railway-cloud", "render-cloud"], "scenarios": ["全球边缘部署", "低延迟API"]},
+  "related_terms": [],
+  "tags": ["cloud", "Fly.io", "边缘计算", "全球分发", "容器"],
+  "source": "开发者知识图谱"
+}

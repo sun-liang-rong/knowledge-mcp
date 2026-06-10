@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-cli",
+  "term": "Claude CLI",
+  "translation": "Claude 命令行工具",
+  "layer": "术语层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "Claude Code 的命令行界面，通过终端直接与 Claude AI 进行交互式编程辅助。",
+  "actual_meaning": "开发者在终端中启动 Claude Code 的入口工具，支持交互式对话、文件操作和代码生成，是使用 Claude Code 的核心方式。",
+  "when_used": "日常开发中需要 AI 辅助编写、修改或分析代码时，通过终端启动 Claude 进行对话。",
+  "example": "```bash\n# 启动交互式会话\nclaude\n\n# 使用提示直接执行任务\nclaude \"重构 src/utils.ts 中的函数\"\n\n# 管道模式读取输入\ncat main.py | claude \"解释这段代码\"\n\n# 非交互式执行\nclaude -p \"生成单元测试\" --output-file test.spec.ts\n```",
+  "best_practices": ["使用管道模式集成到现有脚本和 CI 流程中", "通过 --output-format json 获取结构化输出", "结合 --allowedTools 限制可用工具范围"],
+  "common_mistakes": ["在没有 CLAUDE.md 的项目中启动导致上下文不足", "未配置权限导致频繁的权限确认弹窗"],
+  "error_cases": [{"error": "命令未找到: claude", "solution": "通过 npm install -g @anthropic-ai/claude-code 安装"}, {"error": "API key 未设置", "solution": "设置环境变量 ANTHROPIC_API_KEY 或在配置文件中设置"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["terminal-basics", "nodejs"], "next_skills": ["claude-md", "claude-hooks", "claude-config"], "related_skills": ["cli-interface", "pipe-mode", "headless-mode"], "scenarios": ["代码编写", "代码审查", "调试"]},
+  "related_terms": ["cli-interface", "pipe-mode", "headless-mode"],
+  "tags": ["cli", "terminal", "tool", "entry-point"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code"
+}

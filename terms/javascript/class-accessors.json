@@ -1,0 +1,19 @@
+{
+  "id": "javascript_class_accessors",
+  "term": "Class Accessors (get/set)",
+  "translation": "类访问器（getter/setter）",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "get 和 set 关键字定义类的属性访问器，拦截属性的读取和赋值操作，实现计算属性、数据验证、惰性加载等功能。",
+  "actual_meaning": "访问器让属性看起来像普通属性但实际执行函数逻辑，实现「统一访问原则」。常用于计算属性、数据验证、响应式系统。",
+  "when_used": "需要计算属性、数据验证、惰性加载、响应式数据绑定时使用。",
+  "example": "class Person {\n  #firstName;\n  #lastName;\n\n  constructor(first, last) {\n    this.#firstName = first;\n    this.#lastName = last;\n  }\n\n  // getter - 计算属性\n  get fullName() {\n    return `${this.#firstName} ${this.#lastName}`;\n  }\n\n  // setter - 数据验证\n  set fullName(value) {\n    const [first, last] = value.split(' ');\n    if (!first || !last) throw new Error('Invalid name');\n    this.#firstName = first;\n    this.#lastName = last;\n  }\n\n  // 惰性加载\n  #expensiveData = null;\n  get expensiveData() {\n    if (!this.#expensiveData) {\n      this.#expensiveData = computeExpensiveData();\n    }\n    return this.#expensiveData;\n  }\n}\n\nconst p = new Person('John', 'Doe');\nconsole.log(p.fullName); // 'John Doe'\np.fullName = 'Jane Smith'; // 触发 setter",
+  "best_practices": ["使用 getter 实现计算属性", "使用 setter 进行数据验证", "getter 不应有副作用", "getter/setter 与私有字段配合使用"],
+  "common_mistakes": ["getter 中递归调用自身（栈溢出）", "setter 和 getter 必须成对定义（或只读）", "在构造函数中触发 getter 可能访问未初始化的属性"],
+  "error_cases": [{"error": "Maximum call stack size exceeded", "solution": "getter 中不要递归引用同名属性，使用私有字段存储实际值"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_class", "javascript_class_fields"], "next_skills": ["javascript_class_inheritance"], "related_skills": ["javascript_class_private", "javascript_proxy_pattern"], "scenarios": ["计算属性", "数据验证", "惰性加载", "响应式系统"]},
+  "related_terms": ["class-fields", "class-private", "Object.defineProperty", "Proxy"],
+  "tags": ["class", "getter", "setter", "accessor"],
+  "source": "ECMAScript 2015"
+}

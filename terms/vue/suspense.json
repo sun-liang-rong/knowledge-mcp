@@ -1,0 +1,19 @@
+{
+  "id": "vue_suspense",
+  "term": "Suspense",
+  "translation": "异步边界",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "advanced",
+  "definition": "Vue实验性内置组件，用于协调异步依赖的加载状态，在异步组件或setup中使用await时自动显示加载/错误状态。",
+  "actual_meaning": "在实际开发中用于包裹异步组件树，自动处理异步setup()函数和异步组件的加载状态，提供#default和#fallback两个插槽。",
+  "when_used": "组件setup中有await异步操作、使用异步组件且需要统一加载状态时使用。",
+  "example": "<Suspense>\n  <template #default>\n    <AsyncComponent />\n  </template>\n  <template #fallback>\n    <LoadingSpinner />\n  </template>\n</Suspense>",
+  "best_practices": ["配合error-boundary处理异步错误", "在嵌套异步组件时使用嵌套Suspense", "使用onErrorCaptured处理Suspense内的错误"],
+  "common_mistakes": ["未处理Suspense内的错误导致白屏", "误以为Suspense已正式稳定（目前仍为实验性）", "在Suspense外使用await导致编译错误"],
+  "error_cases": [{"error": "Suspense组件一直处于fallback状态", "solution": "检查异步setup函数是否正确resolve，检查网络请求是否正常返回"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["vue_async-component", "vue_composition-api"], "next_skills": ["vue_ssr", "vue_error-handling"], "related_skills": ["vue_async-component", "vue_error-boundary"], "scenarios": ["异步数据加载", "SSR", "代码分割"]},
+  "related_terms": ["async-component", "fallback", "error-boundary", "await"],
+  "tags": ["异步", "实验性", "加载状态", "内置组件"],
+  "source": "Vue.js官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_covering-index",
+  "term": "Covering Index",
+  "translation": "覆盖索引",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "索引中包含了查询所需的所有列，使得数据库可以直接从索引中返回结果而无需回表查询数据行。",
+  "actual_meaning": "通过在索引中包含SELECT所需的列，避免了随机I/O读取数据页的开销。EXPLAIN中会显示Using index。",
+  "when_used": "高频查询只需要少量列；需要极致优化某些热点查询；读多写少的场景可以接受索引冗余。",
+  "example": "-- 创建覆盖索引\nCREATE INDEX idx_covering ON orders(customer_id, order_date, total_amount);\n-- 以下查询可以完全从索引获取数据\nSELECT order_date, total_amount FROM orders WHERE customer_id = 100;\n\n-- EXPLAIN显示Using index\nEXPLAIN SELECT order_date, total_amount FROM orders WHERE customer_id = 100;",
+  "best_practices": ["将SELECT的列包含在索引中以实现覆盖", "在高频查询上优先考虑覆盖索引", "权衡索引大小和查询性能的收益", "定期检查覆盖索引的实际使用情况"],
+  "common_mistakes": ["包含过多列导致索引过大", "SELECT * 无法利用覆盖索引", "忽略写入性能的额外开销", "不清楚聚簇索引和非聚簇索引对覆盖索引的影响"],
+  "error_cases": [{"error": "覆盖索引未显示Using index", "solution": "检查SELECT的列是否全部在索引中，注意隐式类型转换可能阻止索引使用"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_composite-index", "database_b-tree-index"], "next_skills": ["database_query-plan", "database_query-optimization"], "related_skills": ["database_composite-index", "database_partial-index"], "scenarios": ["高频只读查询优化", "报表和统计查询加速", "避免回表的极致优化"]},
+  "related_terms": ["composite-index", "b-tree-index", "query-optimization"],
+  "tags": ["index", "covering", "performance", "query-optimization"],
+  "source": "高性能MySQL"
+}

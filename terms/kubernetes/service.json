@@ -1,0 +1,51 @@
+{
+  "id": "kubernetes_service",
+  "term": "Service",
+  "translation": "服务",
+  "category": "kubernetes",
+  "sub_category": "网络",
+  "difficulty": "intermediate",
+  "definition": "Kubernetes中用于暴露应用的网络抽象，提供稳定的网络端点和负载均衡。",
+  "实际含义": "Service是Kubernetes网络模型的核心。它为Pod提供稳定的IP和DNS名，并实现负载均衡。Service有多种类型：ClusterIP（集群内部）、NodePort（节点端口）、LoadBalancer（云负载均衡器）等。Service通过标签选择器关联Pod。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["kubernetes_pod", "kubernetes_deployment"],
+    "next_skills": ["ingress", "network_policy"],
+    "related_skills": ["kubernetes", "networking", "load_balancing"],
+    "scenarios": ["服务发现", "负载均衡", "应用暴露"]
+  },
+  "when_used": [
+    "暴露应用给其他服务时",
+    "需要负载均衡时",
+    "需要稳定网络端点时",
+    "实现服务发现时"
+  ],
+  "example": "```yaml\n# 1. ClusterIP Service（默认）\napiVersion: v1\nkind: Service\nmetadata:\n  name: my-app\nspec:\n  type: ClusterIP\n  selector:\n    app: my-app\n  ports:\n  - protocol: TCP\n    port: 80\n    targetPort: 8080\n\n# 2. NodePort Service\napiVersion: v1\nkind: Service\nmetadata:\n  name: my-app-nodeport\nspec:\n  type: NodePort\n  selector:\n    app: my-app\n  ports:\n  - protocol: TCP\n    port: 80\n    targetPort: 8080\n    nodePort: 30080  # 范围：30000-32767\n\n# 3. LoadBalancer Service\napiVersion: v1\nkind: Service\nmetadata:\n  name: my-app-lb\nspec:\n  type: LoadBalancer\n  selector:\n    app: my-app\n  ports:\n  - protocol: TCP\n    port: 80\n    targetPort: 8080\n\n# 4. ExternalName Service\napiVersion: v1\nkind: Service\nmetadata:\n  name: external-db\nspec:\n  type: ExternalName\n  externalName: db.example.com\n\n# 5. 多端口Service\napiVersion: v1\nkind: Service\nmetadata:\n  name: my-app-multi\nspec:\n  type: ClusterIP\n  selector:\n    app: my-app\n  ports:\n  - name: http\n    protocol: TCP\n    port: 80\n    targetPort: 8080\n  - name: https\n    protocol: TCP\n    port: 443\n    targetPort: 8443\n\n# 6. Headless Service（无集群IP）\napiVersion: v1\nkind: Service\nmetadata:\n  name: my-app-headless\nspec:\n  type: ClusterIP\n  clusterIP: None  # 无集群IP\n  selector:\n    app: my-app\n  ports:\n  - protocol: TCP\n    port: 80\n    targetPort: 8080\n\n# 7. 带会话亲和性的Service\napiVersion: v1\nkind: Service\nmetadata:\n  name: my-app-sticky\nspec:\n  type: ClusterIP\n  selector:\n    app: my-app\n  sessionAffinity: ClientIP\n  sessionAffinityConfig:\n    clientIP:\n      timeoutSeconds: 10800\n  ports:\n  - protocol: TCP\n    port: 80\n    targetPort: 8080\n\n# 8. Ingress\napiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: my-app-ingress\n  annotations:\n    nginx.ingress.kubernetes.io/rewrite-target: /\nspec:\n  rules:\n  - host: myapp.example.com\n    http:\n      paths:\n      - path: /\n        pathType: Prefix\n        backend:\n          service:\n            name: my-app\n            port:\n              number: 80\n      - path: /api\n        pathType: Prefix\n        backend:\n          service:\n            name: my-api\n            port:\n              number: 8080\n  tls:\n  - hosts:\n    - myapp.example.com\n    secretName: tls-secret\n```\n\n```bash\n# 常用命令\n# 查看Service\nkubectl get services\nkubectl get svc\nkubectl describe service my-app\n\n# 查看Endpoints\nkubectl get endpoints my-app\n\n# 测试Service\nkubectl run curl --image=curlimages/curl -it --rm -- /bin/sh\n# 在容器内\ncurl http://my-app.default.svc.cluster.local\n\n# 查看Service的DNS\nkubectl run dns-test --image=busybox -it --rm -- nslookup my-app\n\n# 端口转发\nkubectl port-forward service/my-app 8080:80\n\n# 删除Service\nkubectl delete service my-app\n```\n\n```yaml\n# 9. Service与Deployment完整示例\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: my-app\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: my-app\n  template:\n    metadata:\n      labels:\n        app: my-app\n    spec:\n      containers:\n      - name: my-app\n        image: my-app:1.0.0\n        ports:\n        - containerPort: 8080\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: my-app\nspec:\n  type: ClusterIP\n  selector:\n    app: my-app\n  ports:\n  - port: 80\n    targetPort: 8080\n```\n\n```typescript\n// 10. 服务发现在应用中\n// 在Kubernetes Pod内访问其他服务\n// 使用环境变量\n// MY_APP_SERVICE_HOST\n// MY_APP_SERVICE_PORT\n\n// 使用DNS\n// http://my-app\n// http://my-app.default.svc.cluster.local\n\n// Node.js示例\nimport axios from 'axios';\n\n// 访问同命名空间的服务\nconst response = await axios.get('http://my-app/api/data');\n\n// 访问其他命名空间的服务\nconst response = await axios.get('http://my-app.other-namespace.svc.cluster.local/api/data');\n```",
+  "common_misunderstanding": [
+    "Service是Pod：Service是网络抽象，不是Pod",
+    "忽略标签选择器：Service通过标签关联Pod",
+    "混淆Service类型：不同类型有不同的使用场景"
+  ],
+  "error_cases": [
+    {
+      "error": "Service无法访问",
+      "description": "无法通过Service访问Pod",
+      "solution": "检查标签选择器是否匹配，检查端口配置"
+    },
+    {
+      "error": "负载均衡不生效",
+      "description": "请求总是发送到同一个Pod",
+      "solution": "检查Service配置，确保有多个Pod"
+    },
+    {
+      "error": "DNS解析失败",
+      "description": "无法通过DNS名访问Service",
+      "solution": "检查CoreDNS是否正常，使用全限定域名"
+    }
+  ],
+  "related_terms": ["pod", "deployment", "ingress", "endpoint", "load_balancer"],
+  "tags": ["Kubernetes", "Service", "网络", "服务发现"],
+  "source": "Kubernetes官方文档, Kubernetes网络模型",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

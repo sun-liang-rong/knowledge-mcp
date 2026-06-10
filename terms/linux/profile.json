@@ -1,0 +1,19 @@
+{
+  "id": "linux_profile",
+  "term": ".profile / .bash_profile",
+  "translation": "登录 Shell 配置文件",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "Bash 登录 Shell 的配置文件，用户登录时（SSH 登录、tty 登录）自动执行一次。",
+  "actual_meaning": ".profile（或 .bash_profile）在用户登录时执行，适合放置只需要执行一次的环境变量和 PATH 设置。它通常会 source .bashrc。理解登录 Shell 和非登录 Shell 的配置文件加载顺序很重要。",
+  "when_used": "设置全局环境变量、配置 PATH、SSH 登录后的环境初始化。",
+  "example": "# ~/.bash_profile 示例\n\n# 加载 .bashrc\nif [ -f ~/.bashrc ]; then\n  source ~/.bashrc\nfi\n\n# 环境变量\nexport LANG=en_US.UTF-8\nexport GOPATH=$HOME/go\nexport PATH=$GOPATH/bin:$HOME/.local/bin:$PATH\n\n# 登录时显示系统信息\necho \"Welcome $(whoami) on $(hostname)\"\necho \"Uptime: $(uptime -p)\"",
+  "best_practices": ["在 .bash_profile 中 source .bashrc", "将 PATH 设置放在 .profile 或 .bash_profile 中", "使用 .profile 兼容其他 Shell（sh/dash）", "区分登录 Shell 和非登录 Shell 的配置"],
+  "common_mistakes": [".bash_profile 和 .bashrc 职责不清", "修改 .profile 后未重新登录", "在 .profile 中放置交互式配置（应放在 .bashrc）", "未考虑不同 Linux 发行版的配置文件差异"],
+  "error_cases": [{"error": "PATH 修改后 SSH 登录才生效", "solution": "PATH 设置应放在 .profile/.bash_profile 中，而非 .bashrc"}, {"error": "登录后环境变量不正确", "solution": "检查 .profile 和 .bash_profile 的加载顺序和内容"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["linux-basics", "bashrc"], "next_skills": ["environment-variables-linux", "ssh"], "related_skills": ["bashrc", "environment-variables-linux", "ssh"], "scenarios": ["服务器登录环境配置", "全局 PATH 设置", "多 Shell 环境的配置管理"]},
+  "related_terms": ["bashrc", "environment-variables-linux", "ssh"],
+  "tags": ["linux", "shell", "configuration", "login"],
+  "source": "Bash 参考手册"
+}

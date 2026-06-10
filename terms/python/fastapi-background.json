@@ -1,0 +1,19 @@
+{
+  "id": "python_fastapi-background",
+  "term": "FastAPI Background Tasks",
+  "translation": "FastAPI 后台任务",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "FastAPI Background Tasks 允许在请求响应后执行后台操作，如发送邮件、记录日志、清理缓存等。",
+  "actual_meaning": "Background Tasks 在响应发送给客户端后继续执行，不阻塞请求处理，适合轻量级异步操作。",
+  "when_used": "需要在请求处理后执行非阻塞操作（如发送通知、写日志）时使用。",
+  "example": "from fastapi import FastAPI, BackgroundTasks\n\napp = FastAPI()\n\ndef send_email(email: str, message: str):\n    # 耗时的邮件发送逻辑\n    print(f'Sending email to {email}: {message}')\n\ndef log_action(user_id: int, action: str):\n    print(f'User {user_id} performed {action}')\n\n@app.post('/users/')\nasync def create_user(user: User, background_tasks: BackgroundTasks):\n    db_user = save_to_db(user)\n    background_tasks.add_task(send_email, user.email, 'Welcome!')\n    background_tasks.add_task(log_action, db_user.id, 'created')\n    return db_user",
+  "best_practices": ["仅用于轻量级后台操作", "耗时任务使用 Celery 或专用任务队列", "后台任务中的异常不会影响客户端响应", "可以添加多个后台任务"],
+  "common_mistakes": ["在后台任务中执行耗时操作阻塞事件循环", "后台任务中的异常未被捕获导致静默失败", "依赖已关闭的数据库连接"],
+  "error_cases": [{"error": "Background task failed silently", "solution": "在后台任务中添加异常处理和日志记录"}, {"error": "Database connection closed in background task", "solution": "在后台任务中创建新的数据库连接"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["fastapi"], "next_skills": ["celery"], "related_skills": ["background-tasks", "celery"], "scenarios": ["发送通知", "日志记录", "缓存清理", "异步处理"]},
+  "related_terms": ["fastapi-depends", "celery"],
+  "tags": ["fastapi", "background", "async", "tasks"],
+  "source": "FastAPI Documentation"
+}

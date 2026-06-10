@@ -1,0 +1,19 @@
+{
+  "id": "ai_underfitting_overfitting_adv",
+  "term": "Underfitting vs Overfitting (Advanced)",
+  "translation": "欠拟合与过拟合（进阶）",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "深入分析欠拟合和过拟合的成因、诊断方法和解决策略，包括在深度学习和复杂模型中的特殊表现。",
+  "actual_meaning": "在实际开发中，欠拟合表现为模型无法捕捉数据模式，过拟合表现为模型记忆了训练数据的噪声。深度学习中还可能出现双下降现象，即模型复杂度极高时反而泛化变好。",
+  "when_used": "模型性能调优、选择正则化策略、理解深度学习训练动态时使用。",
+  "example": "# 诊断：比较训练和验证性能\ntrain_acc = model.evaluate(X_train, y_train)[1]  # 0.99\nval_acc = model.evaluate(X_val, y_val)[1]  # 0.75\n# 过拟合：差距大\n# 解决方案组合\nmodel = Sequential([\n    Dense(256, activation='relu'),\n    Dropout(0.5),  # 正则化\n    BatchNormalization(),  # 稳定训练\n    Dense(10, activation='softmax')\n])",
+  "best_practices": ["综合使用多种诊断指标", "结合早停、正则化、数据增强", "监控训练过程中的梯度和权重分布"],
+  "common_mistakes": ["单一指标判断过拟合", "过度正则化导致欠拟合", "忽略数据分布变化的影响"],
+  "error_cases": [{"error": "添加正则化后性能反而下降", "solution": "调整正则化强度或检查数据质量"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["overfitting", "underfitting", "bias-variance-tradeoff"], "next_skills": ["regularization", "ensemble"], "related_skills": ["early-stopping", "dropout", "data-augmentation"], "scenarios": ["模型调优", "训练诊断"]},
+  "related_terms": ["bias-variance-tradeoff", "regularization", "learning-curve", "early-stopping"],
+  "tags": ["diagnosis", "regularization", "generalization"],
+  "source": "深度学习理论与实践"
+}

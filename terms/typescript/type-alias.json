@@ -1,0 +1,32 @@
+{
+  "id": "typescript_type-alias",
+  "term": "Type Alias",
+  "translation": "类型别名",
+  "layer": "术语层",
+  "category": "typescript",
+  "sub_category": "类型系统",
+  "difficulty": "beginner",
+  "definition": "类型别名使用type关键字为现有类型创建一个新名称，可以为任意类型（包括原始类型、联合类型、元组等）定义别名，从而简化复杂类型的使用和提高代码可读性。",
+  "actual_meaning": "类型别名是TypeScript中定义类型的两种主要方式之一（另一种是interface）。与interface不同，type可以定义联合类型、交叉类型、元组、原始类型别名等更灵活的类型。type不支持声明合并，但可以使用交叉类型组合多个类型。在实际开发中，type常用于定义联合类型、字面量类型和复杂组合类型。",
+  "when_used": "1. 定义联合类型，如字符串字面量联合表示状态\n2. 为复杂的嵌套类型创建简短别名\n3. 定义元组类型或映射类型的结果",
+  "example": "```typescript\n// 基础类型别名\ntype ID = string | number;\ntype Callback = (data: any) => void;\n\n// 联合类型\ntype Status = 'idle' | 'loading' | 'success' | 'error';\ntype Result<T> =\n  | { status: 'success'; data: T }\n  | { status: 'error'; message: string };\n\n// 交叉类型\ntype Timestamped = {\n  createdAt: Date;\n  updatedAt: Date;\n};\ntype UserWithTimestamp = User & Timestamped;\n\n// 元组类型\ntype Point = [number, number];\ntype HttpResponse = [number, string, object];\n\n// 工具类型组合\ntype ReadonlyPartial<T> = {\n  readonly [K in keyof T]?: T[K];\n};\n\n// 使用\nconst userId: ID = 'abc123';\nconst status: Status = 'loading';\nconst point: Point = [10, 20];\n```",
+  "common_misunderstanding": "1. 认为type和interface完全可互换，实际上type支持联合类型和元组，interface支持声明合并\n2. 认为type定义的类型会出现在运行时JavaScript代码中，实际上类型别名仅在编译阶段存在",
+  "error_cases": [
+    {
+      "error": "Duplicate identifier",
+      "description": "同一作用域内定义了同名的type，type不支持声明合并",
+      "solution": "使用不同的类型名称，或将类型拆分后使用交叉类型组合"
+    },
+    {
+      "error": "Type alias circularly references itself",
+      "description": "类型别名直接或间接引用自身导致循环引用",
+      "solution": "使用interface替代（interface支持递归），或在递归点使用泛型断开循环"
+    }
+  ],
+  "related_terms": ["typescript_interface", "typescript_utility-types", "typescript_enum"],
+  "tags": ["typescript", "类型系统", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

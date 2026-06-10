@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-sampling-params",
+  "term": "MCP Sampling Parameters",
+  "translation": "MCP采样参数",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中控制LLM采样行为的参数集合，包括temperature、maxTokens、modelPreferences等。",
+  "actual_meaning": "MCP Sampling Parameters在实际开发中允许服务端表达对LLM输出的期望，同时客户端保留最终控制权。",
+  "when_used": "当服务端请求采样时需要指定输出约束和模型偏好时使用采样参数。",
+  "example": "// MCP Sampling Parameters\nconst samplingRequest = {\n  messages: [\n    { role: 'user', content: { type: 'text', text: '分析这段代码' } }\n  ],\n  modelPreferences: {\n    hints: [\n      { name: 'gpt-4', cost: 0.8, speed: 0.3 },\n      { name: 'gpt-3.5-turbo', cost: 0.2, speed: 0.9 }\n    ],\n    costPriority: 0.5,    // 成本优先级 0-1\n    speedPriority: 0.3,   // 速度优先级\n    intelligencePriority: 0.8  // 智能优先级\n  },\n  systemPrompt: '你是一位代码分析专家',\n  maxTokens: 2000,\n  temperature: 0.3,\n  includeContext: 'thisServer',  // 包含的上下文\n  metadata: {\n    purpose: 'code_analysis',\n    requestId: 'req-123'\n  }\n};",
+  "best_practices": ["使用hints而非硬编码模型名", "合理设置优先级权重", "maxTokens根据任务调整", "temperature根据确定性需求调整"],
+  "common_mistakes": ["hints与实际可用模型不匹配", "maxTokens设置过大", "不理解客户端可能忽略参数"],
+  "error_cases": [{"error": "客户端不支持请求的模型", "solution": "提供多个hints和降级选项"}, {"error": "输出被截断", "solution": "增加maxTokens或优化提示"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-sampling-model"], "next_skills": ["mcp_mcp-sampling-stop"], "related_skills": ["mcp_mcp-sampling"], "scenarios": ["模型选择", "输出控制", "成本优化"]},
+  "related_terms": ["mcp-sampling", "mcp-sampling-model", "temperature"],
+  "tags": ["sampling", "parameters", "configuration"],
+  "source": "MCP规范 - Sampling Parameters"
+}

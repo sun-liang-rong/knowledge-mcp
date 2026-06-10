@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_battery_vue",
+  "term": "useBattery",
+  "translation": "useBattery 电池状态钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "VueUse 提供的组合式函数，响应式地获取设备电池状态，包括电量百分比和充电状态。",
+  "actual_meaning": "useBattery 封装了 Battery Status API，返回响应式的 level、charging、chargingTime 等状态。",
+  "when_used": "PWA 低电量优化、减少动画、显示电量信息、省电模式切换。",
+  "example": "import { useBattery } from '@vueuse/core';\n\nconst { isSupported, charging, chargingTime, dischargingTime, level } = useBattery();\n\n// 模板\n// <div v-if=\"isSupported\">\n//   Battery: {{ (level * 100).toFixed(0) }}%\n//   {{ charging ? 'Charging' : 'Not charging' }}\n// </div>",
+  "best_practices": ["检查 isSupported 兼容性", "低电量时减少资源消耗", "提供默认值"],
+  "common_mistakes": ["API 不支持时未处理", "电量显示精度问题", "在非 PWA 环境使用"],
+  "error_cases": [{"error": "Battery API not available", "solution": "使用 isSupported 检查并提供默认行为"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["use-clipboard-vue"], "next_skills": ["use-network"], "related_skills": ["use-online"], "scenarios": ["PWA 优化", "低电量模式", "设备信息"]},
+  "related_terms": ["vue", "vueuse", "battery", "pwa"],
+  "tags": ["vue", "vueuse", "battery", "device"],
+  "source": "VueUse 官方文档"
+}

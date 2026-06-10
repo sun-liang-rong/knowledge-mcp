@@ -1,0 +1,19 @@
+{
+  "id": "cloud_vercel_cloud",
+  "term": "Vercel",
+  "translation": "Vercel前端云平台",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "beginner",
+  "definition": "专注于前端框架（Next.js、React、Vue等）的全托管部署平台，提供全球CDN、Serverless Functions和预览部署。",
+  "actual_meaning": "Vercel是Next.js的创建公司，其云平台与前端框架深度集成。支持Git推送自动部署、PR预览部署、全球边缘网络加速。Serverless Functions支持API路由。Edge Functions支持边缘计算。Analytics提供性能监控。适合前端团队的快速部署和协作。",
+  "when_used": "1. Next.js应用部署\n2. 静态站点和Jamstack应用\n3. 前端团队的CI/CD\n4. PR预览和协作",
+  "example": "```bash\n# 安装Vercel CLI\nnpm i -g vercel\n\n# 部署\nvercel\n\n# 生产部署\nvercel --prod\n\n# 项目配置 vercel.json\n# {\n#   \"framework\": \"nextjs\",\n#   \"regions\": [\"iad1\", \"sfo1\"],\n#   \"functions\": {\n#     \"api/**/*.ts\": {\n#       \"memory\": 256,\n#       \"maxDuration\": 10\n#     }\n#   },\n#   \"headers\": [\n#     {\n#       \"source\": \"/api/(.*)\",\n#       \"headers\": [\n#         {\"key\": \"Cache-Control\", \"value\": \"s-maxage=60\"}\n#       ]\n#     }\n#   ]\n# }\n```",
+  "best_practices": ["使用环境变量管理不同环境的配置", "配置Edge Functions实现低延迟", "使用Analytics监控Core Web Vitals"],
+  "common_mistakes": ["Serverless Function超时导致API失败", "未配置环境变量导致构建失败", "使用不适合静态生成的动态路由"],
+  "error_cases": [{"error": "Function execution timeout", "solution": "优化函数逻辑或增加maxDuration配置"}, {"error": "Build failed", "solution": "检查构建日志，确保依赖和环境变量正确"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["netlify-cloud"], "related_skills": ["netlify-cloud"], "scenarios": ["前端部署", "Next.js应用"]},
+  "related_terms": [],
+  "tags": ["cloud", "Vercel", "前端", "Next.js", "Jamstack"],
+  "source": "开发者知识图谱"
+}

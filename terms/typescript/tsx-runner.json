@@ -1,0 +1,19 @@
+{
+  "id": "typescript_tsx_runner",
+  "term": "tsx",
+  "translation": "tsx 运行器",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "tsx 是基于 esbuild 的 TypeScript 运行器，比 ts-node 更快，零配置运行 TypeScript 文件。",
+  "实际含义": "tsx 使用 esbuild 进行极快的转译，支持 ESM 和 CJS，无需配置即可运行 .ts/.tsx 文件。是 ts-node 的现代替代品。",
+  "when_used": "快速运行 TypeScript 脚本、替代 ts-node、CI/CD 脚本执行时。",
+  "example": "# 安装\nnpm install -g tsx\n\n# 运行 TypeScript 文件\nnpx tsx script.ts\n\n# 使用 watch 模式\nnpx tsx watch script.ts\n\n# 作为 Node.js loader\nnode --import tsx script.ts\n\n# 在 package.json scripts 中\n{\n  \"scripts\": {\n    \"dev\": \"tsx watch src/index.ts\",\n    \"start\": \"tsx src/index.ts\"\n  }\n}",
+  "best_practices": ["替代 ts-node 获得更快的执行速度", "使用 watch 模式进行开发", "无需配置 tsconfig 即可使用"],
+  "common_mistakes": ["混淆 tsx 运行器和 React JSX", "不理解 tsx 不做类型检查", "在生产环境使用 tsx"],
+  "error_cases": [{"error": "tsx command not found", "solution": "安装 tsx: npm install -g tsx 或使用 npx tsx"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["ts-node"], "next_skills": ["swc-ts", "esbuild-ts"], "related_skills": ["ts-node"], "scenarios": ["脚本运行", "开发调试", "快速原型"]},
+  "related_terms": ["ts-node", "esbuild-ts", "swc-ts"],
+  "tags": ["tooling", "runtime", "esbuild"],
+  "source": "https://github.com/privatenumber/tsx"
+}

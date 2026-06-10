@@ -1,0 +1,19 @@
+{
+  "id": "react_use_media_query",
+  "term": "useMediaQuery",
+  "translation": "useMediaQuery 媒体查询钩子",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "自定义 Hook，使用 CSS 媒体查询在 JavaScript 中响应视口大小变化，实现响应式组件逻辑。",
+  "actual_meaning": "useMediaQuery 封装了 window.matchMedia API，监听媒体查询变化并返回布尔值，用于条件渲染和布局切换。",
+  "when_used": "响应式布局切换、移动端/桌面端条件渲染、暗色模式检测、屏幕方向检测。",
+  "example": "import { useState, useEffect } from 'react';\n\nfunction useMediaQuery(query) {\n  const [matches, setMatches] = useState(\n    () => window.matchMedia(query).matches\n  );\n\n  useEffect(() => {\n    const media = window.matchMedia(query);\n    const listener = (e) => setMatches(e.matches);\n    media.addEventListener('change', listener);\n    return () => media.removeEventListener('change', listener);\n  }, [query]);\n\n  return matches;\n}\n\n// 使用\nfunction App() {\n  const isMobile = useMediaQuery('(max-width: 768px)');\n  return isMobile ? <MobileLayout /> : <DesktopLayout />;\n}",
+  "best_practices": ["使用 CSS 变量一致的断点值", "SSR 时提供合理的默认值", "使用 usehooks-ts 等成熟库"],
+  "common_mistakes": ["SSR 时 window 未定义导致报错", "频繁变更 query 字符串导致重复订阅", "未处理 matchMedia 不支持的情况"],
+  "error_cases": [{"error": "window is not defined", "solution": "SSR 环境中使用 typeof window 检查或提供默认值"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["use-effect"], "next_skills": ["react-use-geolocation"], "related_skills": ["react-use-battery"], "scenarios": ["响应式布局", "移动端适配", "暗色模式"]},
+  "related_terms": ["react", "media-query", "responsive", "custom-hook"],
+  "tags": ["react", "media-query", "responsive", "hook"],
+  "source": "自定义 Hook 实践"
+}

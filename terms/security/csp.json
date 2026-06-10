@@ -1,0 +1,32 @@
+{
+  "id": "csp",
+  "term": "CSP",
+  "translation": "内容安全策略",
+  "layer": "框架层",
+  "category": "security",
+  "sub_category": "安全",
+  "difficulty": "intermediate",
+  "definition": "内容安全策略（Content Security Policy）是一种安全机制，通过HTTP响应头或Meta标签定义页面可以加载和执行哪些资源，从而有效防御XSS攻击和数据注入。",
+  "actual_meaning": "CSP在实际开发中通过白名单机制控制页面可加载的资源来源，包括脚本、样式、图片、字体等。开发者通过配置Content-Security-Policy响应头，指定允许的域名、协议和资源类型。现代浏览器会严格执行这些策略，阻止不符合规则的资源加载。",
+  "when_used": "1. 防范XSS跨站脚本攻击，限制内联脚本和外部脚本来源\n2. 防止页面被嵌入恶意资源（恶意脚本、钓鱼页面）\n3. 企业级Web应用需要严格的安全合规时\n4. 需要监控和报告页面安全违规行为时",
+  "example": "```javascript\n// Node.js/Express 设置 CSP 响应头\nconst helmet = require('helmet');\napp.use(helmet.contentSecurityPolicy({\n  directives: {\n    defaultSrc: [\"'self'\"],\n    scriptSrc: [\"'self'\", \"https://cdn.example.com\"],\n    styleSrc: [\"'self'\", \"'unsafe-inline'\"],\n    imgSrc: [\"'self'\", \"data:\", \"https:\"],\n    connectSrc: [\"'self'\", \"https://api.example.com\"],\n    reportUri: '/csp-violation-report'\n  }\n}));\n```\n```html\n<!-- 或通过 Meta 标签设置 -->\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self' https://cdn.example.com\">\n```",
+  "common_misunderstanding": "1. 认为CSP可以完全替代输入过滤和输出编码 — CSP是纵深防御的一层，不能替代基础安全编码\n2. 认为'unsafe-inline'是安全的 — 允许内联脚本会削弱CSP对XSS的防护效果，应尽量避免",
+  "error_cases": [
+    {
+      "error": "页面资源加载被阻止",
+      "description": "浏览器控制台报CSP违规，外部资源无法加载",
+      "solution": "检查CSP策略白名单是否包含所需资源的域名，逐步调整策略；使用report-only模式先测试"
+    },
+    {
+      "error": "内联脚本不执行",
+      "description": "CSP默认阻止内联脚本，导致页面JS不生效",
+      "solution": "将内联脚本改为外部文件引用；或使用nonce/hash方式允许特定内联脚本"
+    }
+  ],
+  "related_terms": ["xss", "cors", "csrf_token", "hsts"],
+  "tags": ["security", "安全", "intermediate", "http", "防护"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

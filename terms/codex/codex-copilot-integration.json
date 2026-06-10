@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-copilot-integration",
+  "term": "Codex Copilot Integration",
+  "translation": "Codex Copilot 集成",
+  "layer": "框架层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "GitHub Copilot 与 Codex 模型的深度集成，提供基于上下文的智能代码补全和聊天功能。",
+  "actual_meaning": "Copilot 是 Codex 技术最广泛的应用，通过分析当前文件、打开的标签页和项目结构提供精准的代码建议。",
+  "when_used": "使用 GitHub Copilot 进行日常编码、需要理解 Copilot 的底层机制或优化其使用效果时。",
+  "example": "```javascript\n// Copilot 根据上下文自动建议\n// 输入: function calculateTotal(items) {\n// Copilot 建议:\n  return items.reduce((total, item) => {\n    return total + item.price * item.quantity;\n  }, 0);\n}\n\n// 使用 Copilot Chat\n// @workspace 解释这个函数的作用\n// /fix 修复这个错误\n// /tests 为这个函数生成测试\n```",
+  "best_practices": ["编写清晰的函数名和注释引导 Copilot", "审查所有 Copilot 建议再使用", "利用 Copilot Chat 获取更复杂的帮助"],
+  "common_mistakes": ["盲目接受所有建议导致引入 bug", "不理解建议的代码就使用"],
+  "error_cases": [{"error": "Copilot suggestions are irrelevant", "solution": "添加更多上下文如函数签名、类型注释"}, {"error": "Copilot generating incorrect code", "solution": "使用 Copilot Chat 要求解释和修正"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-ide"], "next_skills": ["codex-agents"], "related_skills": ["codex-completions", "codex-chat"], "scenarios": ["日常编码", "代码补全", "快速原型"]},
+  "related_terms": ["codex-ide", "codex-completions", "github-copilot"],
+  "tags": ["copilot", "github", "ide", "completion"],
+  "source": "https://docs.github.com/en/copilot"
+}

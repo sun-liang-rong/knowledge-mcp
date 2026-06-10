@@ -1,0 +1,19 @@
+{
+  "id": "devops_vault-injector",
+  "term": "Vault Agent Injector",
+  "translation": "Vault 代理注入器",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "Vault Agent Injector 是 Kubernetes Mutating Webhook，自动将 Vault Agent Sidecar 容器注入到 Pod 中，通过注解驱动密钥获取和注入。",
+  "actual_meaning": "通过 Kubernetes 注解声明式地指定需要从 Vault 获取的密钥，Injector 自动处理认证和注入逻辑。",
+  "when_used": "需要在 Kubernetes 中无侵入地从 Vault 获取密钥时使用。",
+  "example": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: my-app\n  annotations:\n    vault.hashicorp.com/agent-inject: 'true'\n    vault.hashicorp.com/role: 'my-app'\n    vault.hashicorp.com/agent-inject-secret-db-creds: 'database/creds/my-role'\n    vault.hashicorp.com/agent-inject-template-db-creds: |\n      {{- with secret \"database/creds/my-role\" -}}\n      DB_USER={{ .Data.username }}\n      DB_PASS={{ .Data.password }}\n      {{- end }}",
+  "best_practices": ["使用模板渲染生成应用所需的配置格式", "配置 annotations 前确认 Injector 已部署", "使用 agent-inject-command 在密钥更新后重启应用", "设置 agent-inject-token 控制是否注入 token"],
+  "common_mistakes": ["忘记设置 vault.hashicorp.com/agent-inject 注解", "role 配置与 Vault 策略不匹配", "模板语法错误导致渲染失败"],
+  "error_cases": [{"error": "error validating Pod: missing required annotation", "solution": "确保 Pod 注解包含 vault.hashicorp.com/agent-inject 和 vault.hashicorp.com/role"}, {"error": "failed to get secret: 403 forbidden", "solution": "检查 Vault role 的策略是否有权限访问指定路径"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["vault-agent", "kubernetes"], "next_skills": ["consul-template"], "related_skills": ["external-secrets", "sidecar-pattern"], "scenarios": ["无侵入密钥注入", "数据库凭证动态生成", "证书注入"]},
+  "related_terms": ["vault-agent", "external-secrets"],
+  "tags": ["vault", "secrets", "webhook", "kubernetes"],
+  "source": "HashiCorp Vault Agent Injector Documentation"
+}

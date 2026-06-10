@@ -1,0 +1,19 @@
+{
+  "id": "typescript_tsconfig_references",
+  "term": "tsconfig references",
+  "translation": "tsconfig 项目引用",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "tsconfig.json 中的 references 选项允许将大型项目拆分为多个子项目，实现增量编译和更好的构建性能。",
+  "实际含义": "references 配合 composite 选项使用，每个子项目独立编译，只重新编译发生变化的项目。需要子项目开启 composite 和 declaration。",
+  "when_used": "monorepo 项目、大型 TypeScript 项目、需要增量编译优化时。",
+  "example": "// tsconfig.json (根)\n{\n  \"references\": [\n    { \"path\": \"./packages/core\" },\n    { \"path\": \"./packages/utils\" },\n    { \"path\": \"./packages/app\" }\n  ],\n  \"files\": []\n}\n\n// packages/core/tsconfig.json\n{\n  \"compilerOptions\": {\n    \"composite\": true,\n    \"declaration\": true,\n    \"outDir\": \"./dist\"\n  },\n  \"references\": [\n    { \"path\": \"../utils\" }\n  ]\n}\n\n// 构建\ntsc --build --verbose",
+  "best_practices": ["使用 tsc --build 进行增量编译", "每个子项目必须开启 composite", "合理规划项目依赖关系避免循环"],
+  "common_mistakes": ["子项目未开启 composite", "循环引用导致构建失败", "未开启 declaration 选项"],
+  "error_cases": [{"error": "Referenced project must have setting \"composite\": true", "solution": "在被引用的子项目 tsconfig 中添加 composite: true"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["composite-project", "incremental-compilation"], "next_skills": ["declaration-map"], "related_skills": ["project-references"], "scenarios": ["monorepo 构建", "大型项目拆分", "增量编译"]},
+  "related_terms": ["project-references", "composite-project", "incremental-compilation"],
+  "tags": ["tsconfig", "monorepo", "build"],
+  "source": "https://www.typescriptlang.org/docs/handbook/project-references.html"
+}

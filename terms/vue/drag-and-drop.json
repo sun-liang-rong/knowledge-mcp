@@ -1,0 +1,20 @@
+{
+  "id": "vue_drag-and-drop",
+  "term": "Drag and Drop",
+  "translation": "拖放",
+  "layer": "最佳实践层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "在Vue中实现元素拖拽排序、跨区域拖放的交互技术，可使用HTML5 Drag API或专用库（如vue.draggable）。",
+  "实际_meaning": "在实际开发中用于看板拖拽、列表排序、文件拖放上传、可视化编辑器等交互场景，vue.draggable（基于SortableJS）是最常用的方案。",
+  "实际_meaning": "在实际开发中用于看板拖拽、列表排序、文件拖放上传、可视化编辑器等交互场景，vue.draggable（基于SortableJS）是最常用的方案。",
+  "when_used": "看板卡片拖拽、列表项排序、文件拖放上传、页面构建器等场景。",
+  "example": "<draggable v-model=\"list\" item-key=\"id\" group=\"tasks\">\n  <template #item=\"{ element }\">\n    <div class=\"task-card\">{{ element.title }}</div>\n  </template>\n</draggable>",
+  "best_practices": ["使用vuedraggable等成熟库而非自己实现", "为拖拽项提供明确的拖拽手柄", "设置group属性控制跨列表拖放"],
+  "common_mistakes": ["直接在drag事件中修改DOM而非数据", "未考虑移动端触摸拖拽的兼容性", "拖拽后key变化导致组件重建"],
+  "error_cases": [{"error": "拖拽排序后数据顺序不同步", "solution": "使用v-model双向绑定，确保list是响应式数组，检查item-key是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_component", "vue_events"], "next_skills": ["vue_kanban", "vue_visual-editor"], "related_skills": ["vue_events", "vue_transition-group"], "scenarios": ["看板", "排序", "文件上传", "页面构建器"]},
+  "related_terms": ["vuedraggable", "SortableJS", "DragEvent", "dropzone"],
+  "tags": ["拖放", "交互", "排序", "用户体验"],
+  "source": "vuedraggable文档"
+}

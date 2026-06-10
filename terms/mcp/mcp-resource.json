@@ -1,0 +1,21 @@
+{
+  "id": "mcp_mcp_resource",
+  "term": "MCP Resource",
+  "translation": "MCP资源",
+  "layer": "术语层",
+  "category": "mcp",
+  "sub_category": "MCP协议",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中暴露的数据源，通过URI标识，可以被AI模型读取和引用。",
+  "actual_meaning": "MCP Resource是只读的数据源，类似于REST API中的GET端点。它可以是文件内容、数据库查询结果、API响应等。Resource通过URI标识（如file:///path或db://table），支持模板化URI实现动态资源。",
+  "when_used": "1. 暴露文件系统内容\n2. 提供数据库查询结果\n3. 共享配置和知识库\n4. 实现上下文注入",
+  "example": "```json\n// 资源定义\n{\n  \"uri\": \"file:///project/README.md\",\n  \"name\": \"项目说明\",\n  \"mimeType\": \"text/markdown\"\n}\n\n// 模板化资源\n{\n  \"uriTemplate\": \"db://users/{user_id}\",\n  \"name\": \"用户信息\",\n  \"mimeType\": \"application/json\"\n}\n```",
+  "common_misunderstanding": "1. Resource是只读的，Tool才能执行操作\n2. URI必须是有效的标识符\n3. 需要考虑访问权限控制",
+  "error_cases": [{"error": "资源不存在", "description": "请求的URI对应的资源不存在", "solution": "实现资源发现和错误处理机制"}],
+  "related_terms": ["mcp_server", "mcp_tool", "uri", "resource_template"],
+  "tags": ["mcp", "MCP协议", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

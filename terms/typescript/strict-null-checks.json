@@ -1,0 +1,19 @@
+{
+  "id": "typescript_strict-null-checks",
+  "term": "strictNullChecks",
+  "translation": "严格空值检查",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "TypeScript 编译器选项，开启后 null 和 undefined 不再是所有类型的子类型，必须显式处理。",
+  "actual_meaning": "开启前 number 可以是 null；开启后 number 只能是 number，需要用 number | null 显式声明。这是 TypeScript 类型安全最重要的选项之一。",
+  "when_used": "所有现代 TypeScript 项目都应开启，是 strict 模式的核心组件。",
+  "example": "// strictNullChecks: false\nlet name: string = null; // OK（不安全）\n\n// strictNullChecks: true\nlet name: string | null = null; // OK\nlet length = name.length; // Error: name 可能为 null\nlet length = name?.length ?? 0; // OK",
+  "best_practices": ["新项目必须通过 strict: true 开启", "配合可选链 ?. 和空值合并 ?? 使用", "用类型守卫或断言函数收窄 null/undefined"],
+  "common_mistakes": ["以为 null 和 undefined 是一样的（undefined 表示未定义，null 表示空值）", "不处理 DOM API 返回的可能 null 值", "用 ! 非空断言绕过检查而非真正处理 null"],
+  "error_cases": [{"error": "TS2531: Object is possibly 'null'", "solution": "使用条件判断、可选链 ?. 或非空断言 ! 处理"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["strict-mode", "no-implicit-any"], "next_skills": ["type-narrowing", "optional-chaining"], "related_skills": ["strict-mode", "type-narrowing", "type-guard"], "scenarios": ["null 安全编程", "API 响应处理", "DOM 操作安全"]},
+  "related_terms": ["strict", "null", "undefined", "optional-chaining", "nullish-coalescing"],
+  "tags": ["compiler-option", "type-safety", "null-safety"],
+  "source": "TypeScript Handbook"
+}

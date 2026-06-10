@@ -1,0 +1,19 @@
+{
+  "id": "docker_bridge_network",
+  "term": "Bridge Network",
+  "translation": "桥接网络",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "Docker 默认的网络驱动，为同一主机上的容器创建独立的虚拟网络，容器间通过虚拟网桥通信。",
+  "actual_meaning": "bridge 网络是单机 Docker 的默认网络模式。每个容器获得独立 IP，通过 docker0 虚拟网桥互联。自定义 bridge 网络支持自动 DNS 解析。",
+  "when_used": "单机多容器通信、开发环境、不需要跨主机通信的场景、Docker Compose 默认网络。",
+  "example": "docker network create mybridge\ndocker run -d --name app --network mybridge nginx\ndocker run -d --name db --network mybridge postgres\n# app 容器可通过 db 主机名访问数据库",
+  "best_practices": ["使用自定义 bridge 而非默认 bridge", "利用自定义网络的 DNS 解析功能", "限制容器间通信范围", "生产环境考虑 overlay 网络"],
+  "common_mistakes": ["使用默认 bridge 网络无法 DNS 解析", "忘记将需要通信的容器加入同一网络", "端口映射与网络模式混淆"],
+  "error_cases": [{"error": "name resolution failed", "solution": "使用自定义 bridge 网络而非默认 bridge"}, {"error": "network already in use", "solution": "docker network rm 断开连接后删除"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["docker-network"], "next_skills": ["host-network", "overlay-network"], "related_skills": ["docker-network", "docker-compose"], "scenarios": ["本地开发", "单机部署", "容器互联"]},
+  "related_terms": ["host-network", "overlay-network", "docker-network", "docker-compose"],
+  "tags": ["docker", "network", "bridge", "default"],
+  "source": "https://docs.docker.com/network/bridge/"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "system_design_message_queue",
+  "term": "Message Queue",
+  "translation": "消息队列",
+  "category": "system-design",
+  "sub_category": "分布式系统",
+  "difficulty": "advanced",
+  "definition": "异步通信的消息传递系统，用于解耦服务和处理高并发。",
+  "实际含义": "消息队列是构建分布式系统的关键组件。它实现了服务间的异步通信，解耦了生产者和消费者，提高了系统的可扩展性和可靠性。常见的消息队列包括RabbitMQ、Kafka、Redis Streams、Amazon SQS等。",
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["distributed_systems", "microservices"],
+    "next_skills": ["event_sourcing", "cqrs"],
+    "related_skills": ["kafka", "rabbitmq", "redis"],
+    "scenarios": ["异步处理", "系统解耦", "流量削峰", "事件驱动"]
+  },
+  "when_used": [
+    "需要异步处理任务时",
+    "需要解耦服务时",
+    "处理高并发流量时",
+    "实现事件驱动架构时"
+  ],
+  "example": "```typescript\n// 1. RabbitMQ\nimport amqp from 'amqplib';\n\n// 生产者\nasync function publishMessage(queue: string, message: any) {\n  const connection = await amqp.connect('amqp://localhost');\n  const channel = await connection.createChannel();\n  \n  await channel.assertQueue(queue, { durable: true });\n  channel.sendToQueue(queue, Buffer.from(JSON.stringify(message)), {\n    persistent: true\n  });\n  \n  console.log(`Message sent to ${queue}:`, message);\n  \n  setTimeout(() => {\n    connection.close();\n  }, 500);\n}\n\n// 消费者\nasync function consumeMessages(queue: string) {\n  const connection = await amqp.connect('amqp://localhost');\n  const channel = await connection.createChannel();\n  \n  await channel.assertQueue(queue, { durable: true });\n  channel.prefetch(1);\n  \n  console.log(`Waiting for messages in ${queue}`);\n  \n  channel.consume(queue, (message) => {\n    const content = JSON.parse(message.content.toString());\n    console.log('Received:', content);\n    \n    // 处理消息\n    processMessage(content);\n    \n    // 确认消息\n    channel.ack(message);\n  });\n}\n\n// 2. Kafka\nimport { Kafka } from 'kafkajs';\n\nconst kafka = new Kafka({\n  clientId: 'my-app',\n  brokers: ['localhost:9092']\n});\n\n// 生产者\nasync function publishToKafka(topic: string, message: any) {\n  const producer = kafka.producer();\n  await producer.connect();\n  \n  await producer.send({\n    topic,\n    messages: [\n      { value: JSON.stringify(message) }\n    ]\n  });\n  \n  await producer.disconnect();\n}\n\n// 消费者\nasync function consumeFromKafka(topic: string, groupId: string) {\n  const consumer = kafka.consumer({ groupId });\n  await consumer.connect();\n  \n  await consumer.subscribe({ topic, fromBeginning: true });\n  \n  await consumer.run({\n    eachMessage: async ({ topic, partition, message }) => {\n      const content = JSON.parse(message.value.toString());\n      console.log('Received:', content);\n      \n      // 处理消息\n      await processMessage(content);\n    }\n  });\n}\n\n// 3. Redis Streams\nimport Redis from 'ioredis';\n\nconst redis = new Redis();\n\n// 生产者\nasync function publishToStream(stream: string, message: any) {\n  await redis.xadd(stream, '*', 'data', JSON.stringify(message));\n}\n\n// 消费者\nasync function consumeFromStream(stream: string, group: string, consumer: string) {\n  // 创建消费者组\n  try {\n    await redis.xgroup('CREATE', stream, group, '0', 'MKSTREAM');\n  } catch (e) {\n    // 组已存在\n  }\n  \n  // 读取消息\n  while (true) {\n    const results = await redis.xreadgroup(\n      'GROUP', group, consumer,\n      'COUNT', 1,\n      'BLOCK', 2000,\n      'STREAMS', stream, '>'\n    );\n    \n    if (results) {\n      for (const [stream, messages] of results) {\n        for (const [id, fields] of messages) {\n          const data = JSON.parse(fields[1]);\n          console.log('Received:', data);\n          \n          // 确认消息\n          await redis.xack(stream, group, id);\n        }\n      }\n    }\n  }\n}\n\n// 4. 任务队列 (Bull)\nimport Queue from 'bull';\n\nconst emailQueue = new Queue('email', 'redis://localhost:6379');\n\n// 添加任务\nasync function sendEmail(to: string, subject: string, body: string) {\n  await emailQueue.add('send', {\n    to,\n    subject,\n    body\n  }, {\n    attempts: 3,\n    backoff: {\n      type: 'exponential',\n      delay: 2000\n    }\n  });\n}\n\n// 处理任务\nemailQueue.process('send', async (job) => {\n  const { to, subject, body } = job.data;\n  \n  // 发送邮件\n  await sendEmailToUser(to, subject, body);\n  \n  return { success: true };\n});\n\n// 监听事件\nemailQueue.on('completed', (job, result) => {\n  console.log(`Job ${job.id} completed:`, result);\n});\n\nemailQueue.on('failed', (job, err) => {\n  console.error(`Job ${job.id} failed:`, err);\n});\n```\n\n```python\n# 5. Python Celery\nfrom celery import Celery\n\napp = Celery('tasks', broker='redis://localhost:6379/0')\n\n@app.task\ndef send_email(to: str, subject: str, body: str):\n    # 发送邮件\n    print(f'Sending email to {to}')\n    return True\n\n# 添加任务\nsend_email.delay('user@example.com', 'Hello', 'World')\n\n# 带重试的任务\n@app.task(bind=True, max_retries=3)\ndef process_data(self, data):\n    try:\n        # 处理数据\n        result = heavy_processing(data)\n        return result\n    except Exception as exc:\n        raise self.retry(exc=exc, countdown=60)\n```",
+  "common_misunderstanding": [
+    "消息队列总是提高性能：引入消息队列会增加复杂性",
+    "消息队列可以解决所有问题：不适合需要同步响应的场景",
+    "消息不会丢失：需要配置持久化和确认机制"
+  ],
+  "error_cases": [
+    {
+      "error": "消息丢失",
+      "description": "消息在传输过程中丢失",
+      "solution": "使用持久化队列，启用消息确认"
+    },
+    {
+      "error": "消息重复",
+      "description": "消息被多次消费",
+      "solution": "实现幂等性处理"
+    },
+    {
+      "error": "队列积压",
+      "description": "消息处理速度跟不上生产速度",
+      "solution": "增加消费者数量，优化处理逻辑"
+    }
+  ],
+  "related_terms": ["kafka", "rabbitmq", "redis", "event_driven", "microservices"],
+  "tags": ["系统设计", "消息队列", "分布式", "异步"],
+  "source": "RabbitMQ文档, Kafka文档, Redis文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

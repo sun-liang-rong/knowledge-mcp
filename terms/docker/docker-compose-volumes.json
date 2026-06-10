@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-compose-volumes",
+  "term": "Docker Compose Volumes",
+  "translation": "Docker Compose 卷配置",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "在 Compose 文件中声明和管理数据卷，实现数据持久化和共享",
+  "actual_meaning": "通过顶层 volumes 声明命名卷，服务中引用实现数据持久化，支持多种驱动和外部卷",
+  "when_used": "需要持久化数据库数据、在服务间共享文件、或挂载配置文件时",
+  "example": "services:\n  db:\n    image: postgres\n    volumes:\n      - db-data:/var/lib/postgresql/data\n      - ./init.sql:/docker-entrypoint-initdb.d/init.sql\nvolumes:\n  db-data:\n    driver: local",
+  "best_practices": ["使用命名卷而非匿名卷", "生产环境使用外部卷驱动", "开发时用绑定挂载实现热重载"],
+  "common_mistakes": ["混淆命名卷和绑定挂载语法", "未声明顶层 volumes 导致创建匿名卷", "权限问题导致容器无法写入卷"],
+  "error_cases": [{"error": "卷数据在 compose down 后丢失", "solution": "使用命名卷而非匿名卷，compose down 不会删除命名卷，需加 -v 参数才会删除"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["docker-compose", "docker-volume"], "next_skills": ["docker-compose-networks", "docker-swarm-service"], "related_skills": ["named-volume", "bind-mount"], "scenarios": ["数据库数据持久化", "服务间文件共享"]},
+  "related_terms": ["docker-compose", "docker-volume", "named-volume"],
+  "tags": ["compose", "volume", "persistence"],
+  "source": "Docker 官方文档"
+}

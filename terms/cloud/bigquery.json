@@ -1,0 +1,19 @@
+{
+  "id": "cloud_bigquery",
+  "term": "BigQuery",
+  "translation": "BigQuery",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "BigQuery 是 Google Cloud 的无服务器数据仓库，支持 PB 级数据的 SQL 分析查询，采用列式存储和按量计费模式。",
+  "actual_meaning": "BigQuery 将存储和计算分离，无需预先配置集群即可运行大规模 SQL 查询，适合 OLAP 分析场景。",
+  "when_used": "需要分析大规模数据集、构建数据仓库或进行数据探索时使用。",
+  "example": "-- 创建外部表\nCREATE EXTERNAL TABLE dataset.logs\nOPTIONS (\n  format = 'CSV',\n  uris = ['gs://bucket/data/*.csv']\n);\n\n-- 分析查询\nSELECT\n  user_id,\n  COUNT(*) as event_count,\n  MAX(timestamp) as last_event\nFROM `project.dataset.events`\nWHERE _PARTITIONDATE BETWEEN '2024-01-01' AND '2024-01-31'\nGROUP BY user_id\nORDER BY event_count DESC\nLIMIT 100;",
+  "best_practices": ["使用分区表减少扫描数据量", "使用聚簇优化查询性能", "使用预估查询检查扫描量", "合理设置 slot 预留控制成本"],
+  "common_mistakes": ["SELECT * 导致扫描全表产生高额费用", "未使用分区过滤导致性能差", "频繁小量写入导致过多小分区", "未设置查询限制导致意外大查询"],
+  "error_cases": [{"error": "Quota exceeded: too many partitions per table", "solution": "使用 ingestion-time 分区或减少分区粒度"}, {"error": "Resources exceeded during query execution", "solution": "优化查询或增加 slot 预留"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["sql", "data-warehousing"], "next_skills": ["dataflow", "dataproc"], "related_skills": ["redshift", "snowflake"], "scenarios": ["数据分析", "BI 报表", "ETL 处理", "日志分析"]},
+  "related_terms": ["dataflow", "dataproc", "pubsub"],
+  "tags": ["data-warehouse", "analytics", "sql", "google-cloud"],
+  "source": "Google BigQuery Documentation"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "backend_rest-range-request",
+  "term": "Range Request",
+  "translation": "范围请求",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "Range Request 使用 Range 头部请求资源的部分内容，支持断点续传和大文件分块下载，服务器返回 206 Partial Content。",
+  "actual_meaning": "范围请求是处理大文件下载的标准机制，支持断点续传和并行下载。",
+  "when_used": "需要支持大文件下载、断点续传或视频流播放时使用。",
+  "example": "# 请求部分内容\nGET /api/files/large-file.zip\nRange: bytes=0-1023\n\n# 响应\nHTTP/1.1 206 Partial Content\nContent-Range: bytes 0-1023/146515\nAccept-Ranges: bytes\nContent-Length: 1024\n\n# 服务器端实现 (Node.js)\napp.get('/api/files/:name', (req, res) => {\n  const stat = fs.statSync(filePath);\n  const range = req.headers.range;\n\n  if (range) {\n    const [start, end] = range.replace(/bytes=/, '').split('-');\n    res.writeHead(206, {\n      'Content-Range': `bytes ${start}-${end}/${stat.size}`,\n      'Accept-Ranges': 'bytes',\n      'Content-Length': end - start + 1,\n    });\n    fs.createReadStream(filePath, { start: +start, end: +end }).pipe(res);\n  } else {\n    res.writeHead(200, { 'Content-Length': stat.size });\n    fs.createReadStream(filePath).pipe(res);\n  }\n});",
+  "best_practices": ["返回 Accept-Ranges 头部声明支持", "支持多范围请求", "处理无效范围返回 416", "使用 ETag 配合范围请求"],
+  "common_mistakes": ["未返回 206 状态码", "Content-Range 格式不正确", "未处理 Range 超出文件大小的情况"],
+  "error_cases": [{"error": "416 Range Not Satisfiable", "solution": "检查 Range 头部值是否在有效范围内"}, {"error": "Incomplete download", "solution": "实现断点续传逻辑和重试机制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api"], "next_skills": ["rest-bulk-operations"], "related_skills": ["rest-conditional-request"], "scenarios": ["大文件下载", "断点续传", "视频流播放"]},
+  "related_terms": ["rest-conditional-request", "rest-content-negotiation"],
+  "tags": ["rest", "http", "range", "download"],
+  "source": "RFC 7233 - HTTP/1.1 Range Requests"
+}

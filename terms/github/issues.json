@@ -1,0 +1,32 @@
+{
+  "id": "github_issues",
+  "term": "Issues (问题跟踪)",
+  "translation": "问题/议题",
+  "layer": "术语层",
+  "category": "github",
+  "sub_category": "项目管理",
+  "difficulty": "beginner",
+  "definition": "GitHub提供的内置问题跟踪系统，用于记录、追踪和管理项目中的Bug报告、功能需求、任务和讨论，是项目管理和团队协作的核心工具。",
+  "actual_meaning": "Issues是GitHub项目管理的基石。每个Issue可以包含标题、描述、标签（Labels）、里程碑（Milestone）、指派人（Assignee）和评论。通过Issue可以追踪Bug修复进度、讨论功能设计方案、管理待办任务。Issue可以与Pull Request关联（如Closes #123语法），实现从问题发现到修复的完整闭环。配合GitHub Projects可以实现看板式项目管理。",
+  "when_used": "1. 报告和追踪项目Bug\n2. 提出和讨论新功能需求\n3. 作为任务分配给团队成员\n4. 与PR关联实现问题到修复的闭环",
+  "example": "```bash\n# 使用GitHub CLI管理Issues\n\n# 创建Issue\ngh issue create --title \"修复登录页面样式问题\" --body \"描述...\"\n\n# 查看Issue列表\ngit issue list\n\n# 查看特定Issue\ngit issue view 123\n\n# 关闭Issue\ngit issue close 123\n\n# 重新打开Issue\ngit issue reopen 123\n\n# 添加标签\ngit issue edit 123 --add-label \"bug,priority-high\"\n\n# 指派负责人\ngit issue edit 123 --add-assignee \"@username\"\n\n# 在PR中自动关闭Issue\n# PR描述中添加：Closes #123 或 Fixes #123\n# 合并PR后Issue会自动关闭\n\n# Issue模板 .github/ISSUE_TEMPLATE/bug_report.md\n# ---\n# name: Bug报告\n# about: 报告一个Bug\n# ---\n# ## 描述\n# 简明描述Bug\n# ## 复现步骤\n# 1. ...\n# 2. ...\n# ## 期望行为\n# ## 实际行为\n# ## 环境信息\n```",
+  "common_misunderstanding": "1. 认为Issue只是提Bug的地方：Issue也用于功能需求、技术讨论和任务管理\n2. 忽略Issue模板：使用模板可以让Bug报告和需求描述更加规范和完整",
+  "error_cases": [
+    {
+      "error": "Issue数量膨胀难以管理",
+      "description": "项目中积累了大量未关闭的Issue，难以追踪和优先排序",
+      "solution": "使用Labels分类、Milestones分阶段、定期清理过时Issue，使用Projects看板管理"
+    },
+    {
+      "error": "Issue与代码变更脱节",
+      "description": "代码提交和PR没有关联对应的Issue",
+      "solution": "在PR描述中使用Closes #123等关键词自动关联和关闭Issue"
+    }
+  ],
+  "related_terms": ["pull-request", "projects", "milestones", "labels"],
+  "tags": ["github", "项目管理", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

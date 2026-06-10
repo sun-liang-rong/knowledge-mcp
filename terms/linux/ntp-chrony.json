@@ -1,0 +1,19 @@
+{
+  "id": "linux_ntp-chrony",
+  "term": "Chrony NTP",
+  "translation": "Chrony 时间同步",
+  "layer": "框架层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "Chrony 是 Linux 的 NTP 客户端/服务器实现，用于保持系统时钟与时间服务器同步，比传统 ntpd 更适合间歇性网络连接。",
+  "actual_meaning": "时间同步对分布式系统至关重要，Kerberos 认证、日志关联、证书验证都依赖准确的时间。",
+  "when_used": "需要配置系统时间同步时使用。",
+  "example": "# /etc/chrony/chrony.conf\nserver ntp.aliyun.com iburst\nserver cn.pool.ntp.org iburst\npool time.google.com iburst\n\n# 允许本地网络同步\nallow 192.168.1.0/24\n\n# 管理命令\nsudo systemctl restart chronyd\nchronyc sources -v  # 查看时间源\nchronyc tracking    # 查看同步状态\nchronyc makestep    # 强制立即同步\n\n# 查看时间偏差\nchronyc tracking\n# System time : 0.000001234 seconds fast of NTP time",
+  "best_practices": ["配置多个时间源提高可靠性", "使用 iburst 加速初始同步", "在虚拟机中使用 chrony 而非 ntpd", "监控时间偏差告警"],
+  "common_mistakes": ["防火墙阻断 NTP 端口（UDP 123）", "仅配置单个时间源", "虚拟机时间漂移未配置 chrony"],
+  "error_cases": [{"error": "No suitable source found", "solution": "检查网络连通性和防火墙规则"}, {"error": "Clock not synchronising", "solution": "运行 chronyc makestep 强制同步"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["linux-basics"], "next_skills": ["kerberos"], "related_skills": ["systemd-timer"], "scenarios": ["时间同步", "分布式系统基础", "证书验证"]},
+  "related_terms": ["kerberos"],
+  "tags": ["ntp", "chrony", "time-sync", "infrastructure"],
+  "source": "Chrony Documentation"
+}

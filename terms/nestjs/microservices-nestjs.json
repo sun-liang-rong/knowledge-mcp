@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_microservices-nestjs",
+  "term": "NestJS Microservices",
+  "translation": "NestJS 微服务",
+  "layer": "架构层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "NestJS 的微服务架构支持，通过传输层抽象实现多种消息协议的微服务通信。",
+  "actual_meaning": "NestJS 微服务模块支持 TCP、Redis、MQTT、NATS、gRPC、Kafka、RabbitMQ 等多种传输方式，实现服务间的异步通信。",
+  "when_used": "构建分布式系统、需要服务间异步通信、或实现事件驱动架构时。",
+  "example": "```typescript\nimport { ClientsModule, Transport, MessagePattern } from '@nestjs/microservices';\n\n// 微服务客户端配置\n@Module({\n  imports: [\n    ClientsModule.register([\n      {\n        name: 'MATH_SERVICE',\n        transport: Transport.TCP,\n        options: { host: '127.0.0.1', port: 3001 }\n      },\n    ]),\n  ],\n})\nexport class AppModule {}\n\n// 微服务控制器\n@Controller()\nexport class MathController {\n  @MessagePattern({ cmd: 'sum' })\n  sum(data: number[]): number {\n    return data.reduce((a, b) => a + b, 0);\n  }\n}\n\n// 使用微服务客户端\n@Injectable()\nexport class AppService {\n  constructor(\n    @Inject('MATH_SERVICE') private client: ClientProxy,\n  ) {}\n\n  async calculateSum(nums: number[]) {\n    return this.client.send<number>({ cmd: 'sum' }, nums).toPromise();\n  }\n}\n\n// main.ts 启动微服务\nconst app = await NestFactory.createMicroservice<MicroserviceOptions>(AppModule, {\n  transport: Transport.TCP,\n  options: { host: '127.0.0.1', port: 3001 }\n});\nawait app.listen();\n```",
+  "best_practices": ["使用 MessagePattern 定义消息处理", "使用 EventPattern 处理事件", "配置健康检查和重连机制"],
+  "common_mistakes": ["不处理消息序列化", "不配置重连策略"],
+  "error_cases": [{"error": "Connection refused", "solution": "检查微服务是否启动和端口配置"}, {"error": "Message not received", "solution": "检查消息模式匹配"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["module", "dependency-injection"], "next_skills": ["kafka", "rabbitmq"], "related_skills": ["kafka", "rabbitmq"], "scenarios": ["分布式系统", "事件驱动", "异步通信"]},
+  "related_terms": ["kafka", "rabbitmq", "redis-adapter"],
+  "tags": ["microservices", "distributed", "async"],
+  "source": "https://docs.nestjs.com/microservices/basics"
+}

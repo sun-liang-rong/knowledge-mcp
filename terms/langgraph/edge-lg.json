@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_edge_lg",
+  "term": "LangGraph Edge",
+  "translation": "LangGraph边",
+  "layer": "术语层",
+  "category": "langgraph",
+  "difficulty": "beginner",
+  "definition": "LangGraph中连接两个节点的有向连接线，定义了执行流从一个节点到另一个节点的转移路径。边可以是无条件的（直接连接）或有条件的（根据状态决定路由）。",
+  "实际_mean义": "Edge定义了图中节点间的执行顺序：从节点A执行完后下一步到节点B。无条件边用add_edge直接连接，有条件边用add_conditional_edges根据状态中的值决定走向哪个节点。",
+  "when_used": "定义节点间的执行流、构建条件分支逻辑、实现Agent的决策路由。",
+  "example": "from langgraph.graph import StateGraph, START, END\n\ngraph = StateGraph(AgentState)\n\n# 无条件边：START -> agent\ngraph.add_edge(START, 'agent')\n\n# 无条件边：tools -> agent（工具执行后回到Agent）\ngraph.add_edge('tools', 'agent')\n\n# 条件边：agent根据是否有tool_calls决定走向\ndef should_use_tools(state):\n    last_msg = state['messages'][-1]\n    if last_msg.tool_calls:\n        return 'tools'  # 有工具调用→去tools节点\n    return END  # 无工具调用→结束\n\ngraph.add_conditional_edges('agent', should_use_tools)",
+  "best_practices": ["确保图没有死循环（除非有意为之）", "条件边的路由函数要有明确的终止条件", "使用END节点明确标记图的结束"],
+  "common_mistakes": ["条件边缺少通向END的路径导致无限循环", "路由函数返回了不存在的节点名", "忘记添加START边导致图没有入口"],
+  "error_cases": [{"error": "图执行陷入无限循环", "solution": "在条件边中确保有END路径，或设置recursion_limit限制执行轮次"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["node-lg"], "next_skills": ["conditional-edge", "graph-builder"], "related_skills": ["state-graph", "graph-compile"], "scenarios": ["图流程控制", "条件路由", "循环和终止"]},
+  "related_terms": ["conditional-edge", "node-lg", "graph-builder"],
+  "tags": ["langgraph", "edge", "routing", "flow-control"],
+  "source": "LangGraph Documentation - Edges"
+}

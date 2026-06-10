@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-trace",
+  "term": "LangGraph Trace",
+  "translation": "LangGraph追踪",
+  "layer": "最佳实践层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中的执行追踪机制，记录图的每一步执行、状态变化和LLM调用，支持与LangSmith集成进行可视化分析。",
+  "实际_meaning": "在实际开发中用于调试Agent的决策过程、分析性能瓶颈、监控生产环境的Agent行为、排查错误。",
+  "实际_meaning": "在实际开发中用于调试Agent的决策过程、分析性能瓶颈、监控生产环境的Agent行为、排查错误。",
+  "when_used": "调试Agent行为、分析执行流程、性能监控、生产环境问题排查时使用。",
+  "example": "import os\nos.environ['LANGCHAIN_TRACING_V2'] = 'true'\nos.environ['LANGCHAIN_API_KEY'] = 'your-key'\n# 所有LangGraph执行自动追踪到LangSmith\nresult = graph.invoke(input_data, config=config)\n# 在LangSmith UI中查看执行轨迹",
+  "best_practices": ["开发和生产环境都启用追踪", "使用tags和metadata标记不同的执行", "配置采样率控制追踪开销"],
+  "common_mistakes": ["未启用追踪导致无法调试", "追踪数据包含敏感信息", "追踪开销影响性能"],
+  "error_cases": [{"error": "追踪数据未出现在LangSmith", "solution": "检查LANGCHAIN_TRACING_V2和LANGCHAIN_API_KEY环境变量是否正确设置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_basics", "langgraph_streaming"], "next_skills": ["langgraph_debug", "langgraph_benchmark"], "related_skills": ["langgraph_debug", "langgraph_evaluation"], "scenarios": ["调试", "性能分析", "监控", "问题排查"]},
+  "related_terms": ["LangSmith", "tracing", "observability", "monitoring"],
+  "tags": ["追踪", "调试", "LangSmith", "监控"],
+  "source": "LangGraph官方文档"
+}

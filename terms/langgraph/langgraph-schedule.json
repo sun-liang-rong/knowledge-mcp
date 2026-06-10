@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-schedule",
+  "term": "LangGraph Schedule",
+  "translation": "LangGraph调度",
+  "layer": "架构层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中的任务调度系统，管理图的执行时机，支持立即执行、延迟执行、定时执行和条件触发执行。",
+  "实际_meaning": "在实际开发中用于管理Agent的执行计划，实现异步处理、批量处理、条件触发等复杂的执行调度需求。",
+  "实际_meaning": "在实际开发中用于管理Agent的执行计划，实现异步处理、批量处理、条件触发等复杂的执行调度需求。",
+  "when_used": "异步任务处理、批量数据处理、条件触发执行、任务优先级管理时使用。",
+  "example": "# 使用APScheduler管理任务调度\nfrom apscheduler.schedulers.asyncio import AsyncIOScheduler\n\nscheduler = AsyncIOScheduler()\n\n# 立即执行\nscheduler.add_job(run_agent, 'date', run_date=datetime.now())\n\n# 延迟执行\nscheduler.add_job(run_agent, 'date', run_date=datetime.now() + timedelta(minutes=5))\n\n# 定时执行\nscheduler.add_job(run_agent, 'cron', hour=9, minute=0)\n\nscheduler.start()",
+  "best_practices": ["使用成熟的调度框架（APScheduler）", "配置任务优先级", "监控任务执行状态"],
+  "common_mistakes": ["调度器未正确启动", "任务冲突导致资源竞争", "未处理调度器崩溃后的恢复"],
+  "error_cases": [{"error": "调度任务堆积未执行", "solution": "检查调度器是否正常运行，增加worker数量，优化任务执行时间"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_cron", "langgraph_deploy"], "next_skills": ["langgraph_queue", "langgraph_scale"], "related_skills": ["langgraph_cron", "langgraph_queue"], "scenarios": ["异步处理", "批量处理", "任务调度"]},
+  "related_terms": ["APScheduler", "task-scheduler", "job-queue", "async"],
+  "tags": ["调度", "任务管理", "异步", "批量"],
+  "source": "LangGraph官方文档"
+}

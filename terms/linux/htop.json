@@ -1,0 +1,19 @@
+{
+  "id": "linux_htop",
+  "term": "htop",
+  "translation": "增强进程监控",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "Linux 中 top 命令的增强版，提供彩色界面、鼠标支持和更多交互功能的进程监控工具。",
+  "actual_meaning": "htop 比 top 更易用：支持鼠标点击、树状视图显示进程层级、可以直接用 F9 杀死进程。是日常运维的首选监控工具。需要单独安装（apt install htop）。",
+  "when_used": "日常系统监控、进程管理和调试、排查性能问题时替代 top 使用。",
+  "example": "# 安装 htop\nsudo apt install htop    # Debian/Ubuntu\nsudo yum install htop    # CentOS/RHEL\n\n# 启动 htop\nhtop\n\n# htop 常用快捷键\n# F1 - 帮助\n# F2 - 设置\n# F3 - 搜索进程\n# F4 - 过滤进程\n# F5 - 树状视图\n# F6 - 选择排序列\n# F9 - 杀死进程\n# F10 - 退出\n\n# 监控特定用户\nhtop -u www-data\n\n# 树状视图启动\nhtop -t",
+  "best_practices": ["使用树状视图（F5）理解进程层级关系", "使用过滤（F4）快速定位进程", "使用 F6 选择排序列", "定期检查僵尸进程（Z 状态）"],
+  "common_mistakes": ["服务器未安装 htop", "不熟悉快捷键导致效率低", "忽略僵尸进程的处理", "混淆 htop 和 top 的显示差异"],
+  "error_cases": [{"error": "htop: command not found", "solution": "安装 htop：sudo apt install htop"}, {"error": "htop 显示不全或乱码", "solution": "检查终端编码设置，使用支持 256 色的终端"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["top"], "next_skills": ["ps", "systemctl"], "related_skills": ["top", "ps", "kill"], "scenarios": ["日常系统监控", "进程树分析", "快速定位资源消耗进程"]},
+  "related_terms": ["top", "ps", "kill"],
+  "tags": ["linux", "commands", "monitoring", "processes"],
+  "source": "Linux 命令手册"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cloud_render_cloud",
+  "term": "Render",
+  "translation": "Render云部署平台",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "beginner",
+  "definition": "现代化的全托管云平台，支持Web服务、静态站点、数据库、定时任务和后台Worker的部署。",
+  "actual_meaning": "Render提供从代码到部署的全托管体验。支持Web Service、Static Site、Private Service、Background Worker和Cron Job。内置PostgreSQL和Redis。支持Docker和原生构建。Blueprints（IaC）通过render.yaml定义基础设施。自动SSL、自定义域名和全球CDN。适合全栈应用和API服务。",
+  "when_used": "1. Web应用和API部署\n2. 后台任务和定时任务\n3. 托管数据库服务\n4. 全栈应用基础设施",
+  "example": "```yaml\n# render.yaml - Blueprint配置\ndatabases:\n  - name: my-db\n    databaseName: myapp\n    plan: free\n\nservices:\n  - type: web\n    name: my-api\n    runtime: node\n    buildCommand: npm install && npm run build\n    startCommand: npm start\n    envVars:\n      - key: DATABASE_URL\n        fromDatabase:\n          name: my-db\n          property: connectionString\n    healthCheckPath: /health\n    scaling:\n      minInstances: 1\n      maxInstances: 3\n\n  - type: cron\n    name: cleanup-job\n    runtime: node\n    schedule: \"0 2 * * *\"\n    buildCommand: npm install\n    startCommand: node scripts/cleanup.js\n```",
+  "best_practices": ["使用render.yaml版本管理基础设施", "配置健康检查确保服务可用", "使用Environment Groups统一管理环境变量"],
+  "common_mistakes": ["Free Plan服务会休眠导致首次请求延迟", "数据库连接字符串配置不正确", "未配置健康检查导致部署状态不准确"],
+  "error_cases": [{"error": "Build failed", "solution": "检查构建日志和render.yaml配置"}, {"error": "Service crashed", "solution": "检查服务日志和启动命令"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["fly-io"], "related_skills": ["railway-cloud"], "scenarios": ["全栈应用部署", "API服务托管"]},
+  "related_terms": [],
+  "tags": ["cloud", "Render", "PaaS", "部署", "全托管"],
+  "source": "开发者知识图谱"
+}

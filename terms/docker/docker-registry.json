@@ -1,0 +1,32 @@
+{
+  "id": "docker_docker_registry",
+  "term": "Docker Registry",
+  "translation": "镜像仓库",
+  "layer": "框架层",
+  "category": "docker",
+  "sub_category": "容器化",
+  "difficulty": "intermediate",
+  "definition": "Docker Registry是用于存储和分发Docker镜像的服务端应用，支持镜像的推送（push）、拉取（pull）和版本管理。",
+  "actual_meaning": "Docker Registry是容器生态中的镜像分发中心。最常用的公共仓库是Docker Hub，企业通常会搭建私有仓库（如Harbor）来存储内部镜像并控制访问权限。Registry采用分层存储，支持镜像标签管理和垃圾回收。在CI/CD流程中，Registry是构建产物的关键存储节点。",
+  "when_used": "1. 企业内部搭建私有镜像仓库，管理内部应用镜像\n2. CI/CD流水线中自动构建并推送镜像到仓库\n3. 多环境部署时从仓库拉取统一版本的镜像\n4. 跨团队共享基础镜像时",
+  "example": "```yaml\n# Harbor私有仓库部署 (docker-compose.yml片段)\nversion: '3'\nservices:\n  registry:\n    image: goharbor/registry-photon:v2.8.0\n    ports:\n      - 5000:5000\n    volumes:\n      - /data/registry:/storage\n    environment:\n      REGISTRY_STORAGE_DELETE_ENABLED: \"true\"\n```\n\n```bash\n# 登录私有仓库\ndocker login myregistry.example.com\n\n# 推送镜像到私有仓库\ndocker tag myapp:1.0.0 myregistry.example.com/project/myapp:1.0.0\ndocker push myregistry.example.com/project/myapp:1.0.0\n\n# 拉取镜像\ndocker pull myregistry.example.com/project/myapp:1.0.0\n```",
+  "common_misunderstanding": "1. 认为Docker Hub是唯一选择，实际上Harbor、GitLab Registry、AWS ECR等都是常用方案\n2. 忽视仓库的认证和TLS配置，导致安全隐患\n3. 不清理旧镜像导致仓库存储空间耗尽",
+  "error_cases": [
+    {
+      "error": "push denied: requested access to the resource is denied",
+      "description": "没有对目标仓库的推送权限",
+      "solution": "执行docker login登录仓库，确认账号有对应项目的写入权限"
+    },
+    {
+      "error": "tls: bad certificate",
+      "description": "私有仓库未配置有效TLS证书",
+      "solution": "为Registry配置SSL证书，或将仓库地址加入Docker的insecure-registries配置"
+    }
+  ],
+  "related_terms": ["docker_docker_image", "docker_dockerfile", "kubernetes_helm"],
+  "tags": ["docker", "镜像仓库", "CI/CD", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

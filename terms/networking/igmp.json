@@ -1,0 +1,19 @@
+{
+  "id": "networking_igmp",
+  "term": "IGMP (Internet Group Management Protocol)",
+  "translation": "互联网组管理协议",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "管理 IP 组播组成员关系的协议",
+  "actual_meaning": "IGMP 允许主机加入或离开组播组，路由器通过 IGMP 了解哪些接口有组播接收者，决定是否转发组播流量",
+  "when_used": "IPTV、视频会议、金融数据分发等组播应用场景",
+  "example": "# IGMP 版本\n# IGMPv1: 基础加入/离开\n# IGMPv2: 支持离开消息\n# IGMPv3: 支持源过滤\n# 查看 IGMP 组\nnetstat -gn\n# 或\nip maddr show\n# IGMP 抓包\ntcpdump -i eth0 igmp\n# 路由器配置（Cisco）\ninterface GigabitEthernet0/0\n  ip igmp version 3\n  ip pim sparse-mode",
+  "best_practices": ["使用 IGMPv3 支持源过滤", "配置 IGMP snooping 减少二层组播泛洪", "合理设置 IGMP 查询间隔"],
+  "common_mistakes": ["未配置 IGMP snooping 导致交换机泛洪", "IGMP 版本不兼容导致组播接收失败", "未考虑 IGMP 离开延迟"],
+  "error_cases": [{"error": "组播流量泛洪到所有端口", "solution": "在交换机上启用 IGMP snooping 功能"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["multicast"], "next_skills": [], "related_skills": ["multicast", "icmp"], "scenarios": ["组播网络管理", "IPTV 部署"]},
+  "related_terms": ["multicast", "icmp"],
+  "tags": ["igmp", "multicast", "group-management"],
+  "source": "RFC 3376"
+}

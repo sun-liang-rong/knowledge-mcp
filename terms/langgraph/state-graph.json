@@ -1,0 +1,21 @@
+{
+  "id": "langgraph_state_graph",
+  "term": "StateGraph",
+  "translation": "状态图",
+  "layer": "概念层",
+  "category": "langgraph",
+  "sub_category": "图工作流",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中用于定义有状态工作流的核心类，通过节点和边组织Agent的执行流程。",
+  "actual_meaning": "StateGraph是LangGraph的核心抽象，将Agent的工作流表示为有向图。节点代表处理步骤（如LLM调用、工具执行），边代表状态转移。状态在节点间传递和累积，支持条件路由、循环和并行执行。",
+  "when_used": "1. 构建复杂Agent工作流\n2. 实现有状态的对话系统\n3. 多步骤任务编排\n4. 需要人工干预的流程",
+  "example": "```python\nfrom langgraph.graph import StateGraph, END\nfrom typing import TypedDict\n\nclass State(TypedDict):\n    messages: list\n    next_step: str\n\ngraph = StateGraph(State)\ngraph.add_node(\"think\", think_node)\ngraph.add_node(\"act\", act_node)\ngraph.add_edge(\"think\", \"act\")\ngraph.add_conditional_edges(\"act\", should_continue, {\"continue\": \"think\", \"end\": END})\ngraph.set_entry_point(\"think\")\napp = graph.compile()\n```",
+  "common_misunderstanding": "1. 状态类型必须明确定义\n2. 节点函数必须返回状态更新\n3. 循环需要设置最大迭代次数",
+  "error_cases": [{"error": "无限循环", "description": "条件路由导致图陷入无限循环", "solution": "设置recursion_limit参数限制迭代次数"}],
+  "related_terms": ["langgraph", "node", "edge", "conditional_routing"],
+  "tags": ["langgraph", "图工作流", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

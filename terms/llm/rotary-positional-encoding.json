@@ -1,0 +1,19 @@
+{
+  "id": "llm_rotary_positional_encoding",
+  "term": "Rotary Positional Encoding",
+  "translation": "旋转位置编码",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "通过旋转矩阵将位置信息编码到查询和键向量中的位置编码方法，使注意力分数自然包含相对位置信息。",
+  "actual_meaning": "在实际开发中，RoPE是目前主流LLM（LLaMA、Qwen等）的标准位置编码。通过在复数空间旋转实现相对位置编码，支持长度外推，配合NTK-aware缩放可扩展上下文长度。",
+  "when_used": "构建Transformer模型、需要相对位置编码、扩展上下文长度时使用。",
+  "example": "import torch\ndef apply_rotary_emb(x, freqs):\n    # x: [B, H, T, D], freqs: [T, D//2]\n    x_complex = torch.view_as_complex(x.float().reshape(*x.shape[:-1], -1, 2))\n    freqs_complex = torch.polar(torch.ones_like(freqs), freqs)\n    x_rotated = x_complex * freqs_complex.unsqueeze(0).unsqueeze(0)\n    return torch.view_as_real(x_rotated).reshape(*x.shape)\n# 频率计算\ndef precompute_freqs(dim, max_len, theta=10000.0):\n    freqs = 1.0 / (theta ** (torch.arange(0, dim, 2).float() / dim))\n    return torch.outer(torch.arange(max_len), freqs)",
+  "best_practices": ["使用NTK-aware缩放进行长度外推", "base频率theta根据目标长度调整", "配合YaRN等技术扩展上下文"],
+  "common_mistakes": ["不理解旋转角度与位置的关系", "长度外推时忘记调整base频率", "混淆RoPE和ALiBi的适用场景"],
+  "error_cases": [{"error": "超过训练长度后性能急剧下降", "solution": "使用NTK-aware缩放或YaRN方法扩展"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["positional-encoding", "attention"], "next_skills": ["alibi-positional", "long-context"], "related_skills": ["alibi-positional", "sliding-window-attention"], "scenarios": ["模型架构设计", "上下文扩展"]},
+  "related_terms": ["alibi-positional", "positional-encoding", "llama-architecture"],
+  "tags": ["positional-encoding", "rotary", "transformer"],
+  "source": "Su et al. 2021"
+}

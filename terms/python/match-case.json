@@ -1,0 +1,32 @@
+{
+  "id": "python_match_case",
+  "term": "Match Case",
+  "translation": "模式匹配",
+  "layer": "概念层",
+  "category": "python",
+  "sub_category": "Python",
+  "difficulty": "intermediate",
+  "definition": "match-case是Python 3.10引入的结构化模式匹配语法，类似于其他语言的switch-case，但功能更强大，支持对数据结构进行解构匹配。",
+  "actual_meaning": "match-case不仅仅是简单的值匹配，它支持字面量匹配、变量捕获、序列解构、映射解构、类解构以及守卫条件（if子句）。这使得复杂的条件分支代码可以写得更加清晰和简洁。特别适合处理AST解析、协议消息分发、命令路由等场景。与其他语言的switch不同，Python的match默认不会穿透（fall through）到下一个case。",
+  "when_used": "1. 处理不同格式的输入数据（如JSON结构分发）\n2. 解析协议消息或命令（如HTTP请求路由）\n3. 替代复杂的if-elif-else链\n4. 处理AST节点或树形结构\n5. 解构复杂数据类型并提取字段",
+  "example": "```python\n# 处理不同类型的命令\ndef handle_command(command):\n    match command.split():\n        case ['quit']:\n            return '退出程序'\n        case ['hello', name]:\n            return f'你好，{name}！'\n        case ['add', *numbers]:\n            return sum(int(n) for n in numbers)\n        case ['set', key, value]:\n            return f'设置 {key} = {value}'\n        case _:\n            return '未知命令'\n\nprint(handle_command('hello Alice'))   # 你好，Alice！\nprint(handle_command('add 1 2 3'))     # 6\nprint(handle_command('unknown'))       # 未知命令\n\n# 类解构匹配\nfrom dataclasses import dataclass\n@dataclass\nclass Point:\n    x: int\n    y: int\n\ndef describe(point):\n    match point:\n        case Point(0, 0):\n            return '原点'\n        case Point(x, 0):\n            return f'X轴上: {x}'\n        case Point(0, y):\n            return f'Y轴上: {y}'\n        case Point(x, y):\n            return f'坐标: ({x}, {y})'\n```",
+  "common_misunderstanding": "1. 认为match-case等同于if-elif，实际上它支持结构化解构匹配\n2. 忘记使用_作为通配符匹配所有剩余情况\n3. 不理解捕获变量的陷阱：case中的变量名会绑定值，不是比较",
+  "error_cases": [
+    {
+      "error": "SyntaxError: invalid syntax",
+      "description": "Python版本低于3.10，不支持match-case语法",
+      "solution": "升级到Python 3.10+或改用if-elif-else链"
+    },
+    {
+      "error": "变量名被意外捕获",
+      "description": "case中使用了变量名而非字面量，导致变量被赋值而非比较",
+      "solution": "使用点号访问模块属性（如Color.RED）或使用守卫条件if"
+    }
+  ],
+  "related_terms": ["python_destructuring", "python_dataclass", "python_expression"],
+  "tags": ["python", "Python", "intermediate", "模式匹配", "Python3.10"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

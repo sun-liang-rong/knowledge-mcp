@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_fetch",
+  "term": "useFetch",
+  "translation": "useFetch 数据请求钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "VueUse 提供的数据请求组合式函数，封装了 fetch API 的响应式调用，支持自动请求、缓存、轮询和错误处理。",
+  "actual_meaning": "useFetch 将异步数据获取封装为响应式状态，自动处理 loading、error、data 三个状态。",
+  "when_used": "API 数据请求、表单提交、文件上传、需要自动请求和缓存的场景。",
+  "example": "import { useFetch } from '@vueuse/core';\n\nconst { data, error, isFetching, execute } = useFetch(\n  'https://api.example.com/users'\n).json();\n\n// 手动触发\nconst { execute: submit } = useFetch('/api/submit', {\n  immediate: false\n}).post(formData);",
+  "best_practices": ["使用 immediate: false 控制请求时机", "使用 .json() 自动解析响应", "配合 ref 实现动态 URL"],
+  "common_mistakes": ["未处理错误状态", "URL 变化时未重新请求", "请求未取消导致竞态条件"],
+  "error_cases": [{"error": "请求失败但未显示错误", "solution": "检查 error 状态并在模板中显示错误信息"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vueuse"], "next_skills": ["use-intersection-observer"], "related_skills": ["use-async-data"], "scenarios": ["数据请求", "表单提交", "文件上传"]},
+  "related_terms": ["vue", "vueuse", "fetch", "data-fetching"],
+  "tags": ["vue", "vueuse", "fetch", "data"],
+  "source": "VueUse 官方文档"
+}

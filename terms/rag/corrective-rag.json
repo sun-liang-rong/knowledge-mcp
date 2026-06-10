@@ -1,0 +1,19 @@
+{
+  "id": "rag_corrective_rag",
+  "term": "Corrective RAG (CRAG)",
+  "translation": "纠正式RAG",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "一种带自我纠正机制的RAG架构，在检索后通过评估模块判断检索质量，对低质量结果触发纠正策略（如重新检索、知识精炼或回退到纯LLM生成）。",
+  "actual_meaning": "在检索和生成之间增加一个质量评估和纠正环节：检索结果被评估为Correct/Ambiguous/Incorrect三种状态，分别触发不同的处理路径。Correct直接使用，Ambiguous做知识精炼，Incorrect则回退到Web搜索或纯LLM生成。",
+  "when_used": "检索质量不稳定、知识库可能存在过时或不准确信息、需要高可靠性的问答场景。",
+  "example": "class CorrectiveRAG:\n    def run(self, query):\n        docs = self.retriever.retrieve(query)\n        quality = self.evaluator.assess(query, docs)\n        \n        if quality == 'correct':\n            context = self.refine_knowledge(docs)\n        elif quality == 'ambiguous':\n            context = self.refine_knowledge(docs)\n            context += self.web_search(query)  # 补充Web搜索\n        else:  # incorrect\n            context = self.web_search(query)  # 完全回退到Web搜索\n        \n        return self.generator.generate(query, context)",
+  "best_practices": ["评估模型需要针对领域数据微调", "Web搜索作为兜底策略需要控制成本", "对纠正路径做统计分析优化知识库"],
+  "common_mistakes": ["评估模型误判导致正确结果被丢弃", "纠正策略切换过于频繁影响回答一致性", "Web搜索兜底导致延迟不可控"],
+  "error_cases": [{"error": "评估模块将相关文档误判为incorrect导致过度回退", "solution": "设置评估置信度阈值，在低置信度时同时使用检索结果和Web搜索结果"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["self-rag", "rag-evaluation"], "next_skills": ["agentic-rag"], "related_skills": ["self-rag", "adaptive-rag", "hallucination-detection"], "scenarios": ["高可靠性知识问答", "实时信息查询系统", "知识库质量参差不齐的场景"]},
+  "related_terms": ["self-rag", "adaptive-rag", "hallucination-detection"],
+  "tags": ["rag", "self-correction", "quality-assurance"],
+  "source": "Yan et al., 2024 - Corrective Retrieval Augmented Generation"
+}

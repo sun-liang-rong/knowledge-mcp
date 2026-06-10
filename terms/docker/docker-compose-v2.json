@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_compose_v2",
+  "term": "Docker Compose V2",
+  "translation": "Docker Compose V2 版本",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "Docker Compose V2 是 Compose 的重写版本，作为 Docker CLI 的子命令运行而非独立二进制文件，性能和功能全面提升。",
+  "actual_meaning": "V2 使用 Go 语言重写，性能显著提升，支持 compose watch、GPU 支持等新特性，是官方推荐的生产版本。",
+  "when_used": "多容器应用的开发和部署，替代旧版 docker-compose 二进制文件。",
+  "example": "docker compose up -d\ndocker compose -f docker-compose.yml -f docker-compose.prod.yml up -d",
+  "best_practices": ["使用 docker compose（空格）替代 docker-compose（连字符）", "利用 profiles 管理不同环境", "使用 include 拆分大型配置"],
+  "common_mistakes": ["混用 V1 和 V2 语法", "未注意 depends_on 行为变化"],
+  "error_cases": [{"error": "docker-compose command not found", "solution": "V2 已集成到 Docker CLI，使用 'docker compose' 替代 'docker-compose'"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-compose"], "next_skills": ["docker-compose-build", "docker-compose-profiles"], "related_skills": ["docker-swarm"], "scenarios": ["本地开发", "CI/CD 流水线", "多环境部署"]},
+  "related_terms": ["compose", "docker-compose-profiles"],
+  "tags": ["docker", "compose", "orchestration"],
+  "source": "https://docs.docker.com/compose/"
+}

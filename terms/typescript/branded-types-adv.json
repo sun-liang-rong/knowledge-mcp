@@ -1,0 +1,19 @@
+{
+  "id": "typescript_branded_types_adv",
+  "term": "Branded Types (Advanced)",
+  "translation": "品牌类型（进阶）",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "expert",
+  "definition": "品牌类型的进阶用法，包括递归品牌、品牌组合、品牌转换、运行时品牌验证以及与 Zod 等验证库的深度集成。",
+  "actual_meaning": "进阶品牌类型包括：1) 递归品牌实现多层类型区分（USD vs EUR vs GBP）；2) 品牌组合支持运算（USD + USD = USD）；3) 运行时品牌验证通过 Symbol 附加元数据；4) 与 Zod 结合实现编译时+运行时双重安全。品牌类型的核心是在编译时添加语义约束，运行时完全透明。",
+  "when_used": "1. 多货币系统的类型安全运算\n2. ID 系统的层级品牌区分\n3. 编译时+运行时双重类型验证\n4. 单位转换系统的类型约束",
+  "example": "```typescript\n// 递归品牌\ntype Brand<T, B extends string> = T & { readonly __brand: B };\ntype USD = Brand<number, 'USD'>;\ntype EUR = Brand<number, 'EUR'>;\n\n// 品牌构造函数\nfunction usd(value: number): USD { return value as USD; }\nfunction eur(value: number): EUR { return value as EUR; }\n\n// 品牌运算\ntype Add<A extends Brand<number, string>, B extends Brand<number, string>> =\n  A extends Brand<number, infer N1>\n    ? B extends Brand<number, infer N1>\n      ? Brand<number, N1>\n      : never\n    : never;\n\n// 与 Zod 结合的运行时品牌\nimport { z } from 'zod';\n\nconst UserIdSchema = z.string().uuid().brand<'UserId'>();\ntype UserId = z.infer<typeof UserIdSchema>; // string & { __brand: 'UserId' }\n\nfunction getUser(id: UserId) { /* ... */ }\n\nconst id = UserIdSchema.parse(input); // 运行时验证 + 编译时品牌\ngetUser(id); // OK\n// getUser('not-uuid'); // Error: string 不能赋值给 UserId\n\n// 品牌提取\ntype UnBrand<T> = T extends Brand<infer U, string> ? U : T;\ntype Raw = UnBrand<USD>; // number\n```",
+  "best_practices": ["使用 unique symbol 避免品牌冲突", "配合 Zod 实现编译时+运行时安全", "为品牌类型提供构造和解构函数", "在团队中建立品牌类型命名规范"],
+  "common_mistakes": ["品牌类型在运行时是原始类型，不要做 instanceof 检查", "过度品牌化导致类型系统过于复杂", "品牌不支持类型转换，需要显式 as 或构造函数", "不同模块的品牌 unique symbol 冲突"],
+  "error_cases": [{"error": "Cannot assign branded type to base type", "solution": "使用品牌类型的构造函数创建值，或使用 as 断言"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["branded-types", "intersection-types"], "next_skills": [], "related_skills": ["nominal-types", "opaque-types"], "scenarios": ["货币系统", "ID 安全", "单位系统"]},
+  "related_terms": ["branded-types", "nominal-types", "opaque-types"],
+  "tags": ["typescript", "类型系统", "品牌类型", "高级"],
+  "source": "开发者知识图谱"
+}

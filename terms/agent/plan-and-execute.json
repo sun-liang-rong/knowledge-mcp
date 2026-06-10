@@ -1,0 +1,19 @@
+{
+  "id": "agent_plan_and_execute",
+  "term": "Plan-and-Execute Agent",
+  "translation": "规划执行智能体",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "一种Agent架构模式，将任务处理分为两个阶段：先由Planner生成完整的执行计划，再由Executor按计划逐步执行。支持执行过程中的动态重规划。",
+  "actual_meaning": "与ReAct的逐步推理不同，Plan-and-Execute先\"想清楚再动手\"：Planner分析任务生成步骤列表，Executor依次执行每步，如果某步失败或发现新信息，Replanner可以调整后续计划。适合需要全局规划的复杂任务。",
+  "when_used": "复杂多步骤任务需要先规划再执行、任务步骤间有强依赖关系、需要全局最优而非局部贪心策略。",
+  "example": "from langgraph.prebuilt import create_react_agent\nfrom langgraph.graph import StateGraph\n\n# Plan-and-Execute架构\ndef planner(state):\n    plan = llm.invoke(f'为以下任务制定执行计划：{state[\"task\"]}')\n    return {'plan': parse_plan(plan)}\n\ndef executor(state):\n    step = state['plan'][state['current_step']]\n    result = execute_step(step, state['context'])\n    return {'results': [result], 'current_step': state['current_step'] + 1}\n\ndef replanner(state):\n    if needs_replanning(state):\n        new_plan = llm.invoke(f'根据当前进度重新规划：{state}')\n        return {'plan': parse_plan(new_plan)}\n    return {}\n\ngraph = StateGraph(AgentState)\ngraph.add_node('planner', planner)\ngraph.add_node('executor', executor)\ngraph.add_node('replanner', replanner)",
+  "best_practices": ["计划步骤粒度要适中，既不太粗也不太细", "Replanner的触发条件要明确", "保持计划的可视化便于用户理解和干预"],
+  "common_mistakes": ["计划过于刚性不支持动态调整", "Planner和Executor使用同一模型导致能力浪费", "缺乏计划执行的进度追踪"],
+  "error_cases": [{"error": "计划中的某步反复失败导致Agent卡住", "solution": "设置每步最大重试次数，超过后触发重规划或请求人类协助"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-planning", "react-agent"], "next_skills": ["reflexion-agent"], "related_skills": ["agent-reflection", "agent-supervisor"], "scenarios": ["复杂项目管理", "研究报告撰写", "多步骤数据分析"]},
+  "related_terms": ["agent-planning", "reflexion-agent", "agent-reflection"],
+  "tags": ["agent", "planning", "execution", "architecture"],
+  "source": "Wang et al., 2023 - Plan-and-Solve Prompting"
+}

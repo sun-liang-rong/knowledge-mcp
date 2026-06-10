@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_graph_invoke",
+  "term": "Graph Invoke",
+  "translation": "图调用",
+  "layer": "术语层",
+  "category": "langgraph",
+  "difficulty": "beginner",
+  "definition": "LangGraph中同步执行编译后图的方法，传入初始状态(input)后依次执行各节点直到图结束，返回最终状态。是最基本的图执行方式。",
+  "实际_mean义": "app.invoke(input)同步执行整个图：从START节点开始，按边的定义依次执行各节点，每个节点的状态更新自动传递给下一个节点，直到到达END或无更多节点。支持传入config指定thread_id等配置。",
+  "when_used": "同步执行Agent或工作流、不需要流式输出的场景、测试和调试图执行。",
+  "example": "# 基本调用\nresult = app.invoke({'messages': [('user', '你好')]})\n\n# 带配置的调用\nresult = app.invoke(\n    {'messages': [('user', '你好')]},\n    config={'configurable': {'thread_id': 'user-123'}}\n)\n\n# 带额外参数的调用\nresult = app.invoke(\n    {'messages': [('user', '你好')]},\n    config={\n        'configurable': {'thread_id': 'user-123'},\n        'recursion_limit': 15,  # 最大循环次数\n        'tags': ['production']\n    }\n)\n\n# invoke不传input则从上次中断处恢复\nresult = app.invoke(None, config={'configurable': {'thread_id': 'user-123'}})",
+  "best_practices": ["生产环境配合thread_id使用以便状态管理", "设置recursion_limit防止无限循环", "长时间任务考虑使用astream替代invoke"],
+  "common_mistakes": ["不传thread_id导致无法持久化状态", "不设置recursion_limit导致循环执行", "在需要流式输出时使用invoke而非stream"],
+  "error_cases": [{"error": "invoke执行超时或卡住", "solution": "检查是否有无限循环，设置recursion_limit，使用stream查看中间状态"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["graph-compile"], "next_skills": ["graph-stream", "checkpoint-lg"], "related_skills": ["graph-compile", "graph-visualize"], "scenarios": ["图执行", "测试调试", "同步处理"]},
+  "related_terms": ["graph-stream", "graph-compile", "checkpoint-lg"],
+  "tags": ["langgraph", "invoke", "execution", "core"],
+  "source": "LangGraph Documentation - Invoke"
+}

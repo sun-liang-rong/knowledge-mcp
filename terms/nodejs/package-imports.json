@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_package_imports",
+  "term": "Package Imports",
+  "translation": "包导入映射",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "package.json 中的 imports 字段，定义 # 开头的内部导入映射，支持条件解析，替代路径别名方案。",
+  "actual_meaning": "imports 字段定义以 # 开头的模块标识符映射，仅在当前包内可用。支持条件导出（import/require/node/browser），比 tsconfig paths 更标准化。常用于 monorepo 内部模块引用、环境条件切换。",
+  "when_used": "1. 包内部模块的别名\n2. 环境相关的模块切换\n3. Monorepo 内部引用\n4. 替代 tsconfig paths",
+  "example": "```json\n{\n  \"imports\": {\n    \"#utils\": \"./src/utils/index.js\",\n    \"#utils/*\": \"./src/utils/*.js\",\n    \"#db\": {\n      \"node\": \"./src/db/node.js\",\n      \"browser\": \"./src/db/browser.js\"\n    },\n    \"#config\": {\n      \"import\": \"./src/config/esm.js\",\n      \"require\": \"./src/config/cjs.cjs\"\n    }\n  }\n}\n```\n```javascript\n// 使用\nimport { helper } from '#utils';\nimport { query } from '#utils/db.js';\nimport db from '#db'; // 自动选择 node 或 browser 版本\nimport config from '#config'; // 自动选择 ESM 或 CJS 版本\n\n// Monorepo 内部引用\n// packages/core/package.json:\n// { \"imports\": { \"#shared\": \"../shared/src/index.js\" } }\n```",
+  "best_practices": ["使用 # 前缀区分包内部导入", "利用条件导出实现环境适配", "imports 仅在当前包内可用，不暴露给消费者", "配合 TypeScript 的 paths 映射使用"],
+  "common_mistakes": ["imports 字段必须以 # 开头", "imports 仅在当前包内可用，消费者无法使用", "通配符 * 必须在末尾", "与 tsconfig paths 的作用域不同"],
+  "error_cases": [{"error": "Import specifier must start with \"#\"", "solution": "确保 imports 的键以 # 开头"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["package-exports", "module-resolution"], "next_skills": [], "related_skills": ["package-workspaces", "npm-workspaces"], "scenarios": ["路径别名", "环境适配", "Monorepo"]},
+  "related_terms": ["package-exports", "module-resolution", "package-workspaces"],
+  "tags": ["nodejs", "npm", "模块映射", "别名"],
+  "source": "开发者知识图谱"
+}

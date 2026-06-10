@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-config-dynamic",
+  "term": "MCP Dynamic Config",
+  "translation": "MCP动态配置",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "advanced",
+  "definition": "MCP服务器运行时动态更新配置的能力，无需重启即可加载新的配置参数、工具或资源。",
+  "actual_meaning": "MCP Dynamic Config在实际开发中用于支持热更新、功能开关和运行时调优，提高系统的灵活性。",
+  "when_used": "当需要运行时更新MCP服务器配置、支持功能开关或实现热部署时使用动态配置。",
+  "example": "// MCP动态配置实现\nimport { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';\nimport chokidar from 'chokidar';\n\nconst server = new McpServer({ name: 'dynamic-server', version: '1.0.0' });\nlet config = loadConfig();\n\n// 文件监控热更新\nchokidar.watch('config.json').on('change', () => {\n  config = loadConfig();\n  updateServerConfig(server, config);\n  console.log('Config reloaded');\n});\n\n// 配置中心集成\nasync function pollConfigCenter() {\n  const remoteConfig = await fetch('https://config-center/app/mcp');\n  if (remoteConfig.version > config.version) {\n    config = remoteConfig;\n    updateServerConfig(server, config);\n  }\n}\nsetInterval(pollConfigCenter, 30000);\n\n// 动态工具注册\ndynamicConfig.tools.forEach(tool => {\n  if (!server.hasTool(tool.name)) {\n    server.tool(tool.name, tool.handler);\n  }\n});\n\n// 动态工具卸载\nremovedTools.forEach(tool => {\n  server.removeTool(tool.name);\n});",
+  "best_practices": ["使用配置版本号检测变化", "实现配置回滚机制", "验证配置有效性后再应用", "监控配置更新状态"],
+  "common_mistakes": ["配置更新不生效", "不验证新配置的有效性", "配置回滚机制缺失"],
+  "error_cases": [{"error": "配置更新导致服务异常", "solution": "实现配置验证和自动回滚"}, {"error": "配置竞争条件", "solution": "使用锁机制保证配置更新的原子性"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["mcp_mcp-config-env"], "next_skills": [], "related_skills": ["mcp_mcp-registry"], "scenarios": ["热更新", "功能开关", "运行时调优"]},
+  "related_terms": ["mcp-config-file", "mcp-config-env", "mcp-registry"],
+  "tags": ["config", "dynamic", "hot-reload"],
+  "source": "MCP动态配置最佳实践"
+}

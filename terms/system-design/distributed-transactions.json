@@ -1,0 +1,50 @@
+{
+  "id": "system_design_distributed_transactions",
+  "term": "Distributed Transactions",
+  "translation": "分布式事务",
+  "category": "system-design",
+  "sub_category": "分布式系统",
+  "difficulty": "expert",
+  "definition": "跨多个服务或数据库的事务，需要保证数据一致性。",
+  "实际含义": "分布式事务是微服务架构中的核心挑战。由于每个服务有自己的数据库，传统的ACID事务无法直接应用。常见的解决方案包括Saga模式、两阶段提交（2PC）、最终一致性等。选择合适的方案需要在一致性和可用性之间权衡。",
+  "skill_tree": {
+    "level": "architect",
+    "prerequisites": ["microservices", "database"],
+    "next_skills": ["event_sourcing", "cqrs"],
+    "related_skills": ["saga", "event_driven", "message_queue"],
+    "scenarios": ["微服务架构", "跨服务操作", "数据一致性"]
+  },
+  "when_used": [
+    "微服务架构中需要跨服务事务时",
+    "需要保证数据一致性时",
+    "处理分布式订单、支付等场景时"
+  ],
+  "example": "```typescript\n// 1. Saga模式实现\n// 编排式Saga\ninterface SagaStep {\n  name: string;\n  execute: () => Promise<void>;\n  compensate: () => Promise<void>;\n}\n\nclass SagaOrchestrator {\n  private steps: SagaStep[] = [];\n  private completedSteps: SagaStep[] = [];\n  \n  addStep(step: SagaStep) {\n    this.steps.push(step);\n  }\n  \n  async execute() {\n    for (const step of this.steps) {\n      try {\n        console.log(`Executing step: ${step.name}`);\n        await step.execute();\n        this.completedSteps.push(step);\n      } catch (error) {\n        console.error(`Step ${step.name} failed:`, error);\n        await this.compensate();\n        throw error;\n      }\n    }\n  }\n  \n  private async compensate() {\n    console.log('Starting compensation...');\n    \n    // 逆序执行补偿操作\n    for (const step of this.completedSteps.reverse()) {\n      try {\n        console.log(`Compensating step: ${step.name}`);\n        await step.compensate();\n      } catch (error) {\n        console.error(`Compensation failed for ${step.name}:`, error);\n        // 补偿失败需要人工介入\n      }\n    }\n  }\n}\n\n// 使用示例：订单创建\nasync function createOrderSaga(orderData: OrderData) {\n  const saga = new SagaOrchestrator();\n  \n  // 步骤1：创建订单\n  saga.addStep({\n    name: 'create-order',\n    execute: async () => {\n      await orderService.create(orderData);\n    },\n    compensate: async () => {\n      await orderService.cancel(orderData.id);\n    }\n  });\n  \n  // 步骤2：扣减库存\n  saga.addStep({\n    name: 'reserve-inventory',\n    execute: async () => {\n      await inventoryService.reserve(orderData.items);\n    },\n    compensate: async () => {\n      await inventoryService.release(orderData.items);\n    }\n  });\n  \n  // 步骤3：扣款\n  saga.addStep({\n    name: 'process-payment',\n    execute: async () => {\n      await paymentService.charge(orderData.userId, orderData.total);\n    },\n    compensate: async () => {\n      await paymentService.refund(orderData.userId, orderData.total);\n    }\n  });\n  \n  // 步骤4：发送通知\n  saga.addStep({\n    name: 'send-notification',\n    execute: async () => {\n      await notificationService.send(orderData.userId, 'Order confirmed');\n    },\n    compensate: async () => {\n      // 通知不需要补偿\n    }\n  });\n  \n  await saga.execute();\n}\n\n// 2. 事件驱动Saga\nimport { Kafka } from 'kafkajs';\n\nconst kafka = new Kafka({ clientId: 'order-service', brokers: ['localhost:9092'] });\nconst producer = kafka.producer();\nconst consumer = kafka.consumer({ groupId: 'order-group' });\n\n// 发布事件\nasync function publishEvent(topic: string, event: any) {\n  await producer.send({\n    topic,\n    messages: [{ value: JSON.stringify(event) }]\n  });\n}\n\n// 订单服务\nasync function createOrder(orderData: OrderData) {\n  // 创建订单\n  const order = await Order.create(orderData);\n  \n  // 发布订单创建事件\n  await publishEvent('order.created', {\n    orderId: order.id,\n    userId: orderData.userId,\n    items: orderData.items,\n    total: orderData.total\n  });\n  \n  return order;\n}\n\n// 库存服务消费者\nasync function handleOrderCreated(event: any) {\n  try {\n    await inventoryService.reserve(event.items);\n    await publishEvent('inventory.reserved', {\n      orderId: event.orderId,\n      items: event.items\n    });\n  } catch (error) {\n    await publishEvent('inventory.failed', {\n      orderId: event.orderId,\n      reason: error.message\n    });\n  }\n}\n\n// 支付服务消费者\nasync function handleInventoryReserved(event: any) {\n  try {\n    await paymentService.charge(event.userId, event.total);\n    await publishEvent('payment.completed', {\n      orderId: event.orderId\n    });\n  } catch (error) {\n    await publishEvent('payment.failed', {\n      orderId: event.orderId,\n      reason: error.message\n    });\n  }\n}\n\n// 3. 两阶段提交（2PC）\ninterface TwoPhaseCommitCoordinator {\n  prepare(): Promise<boolean>;\n  commit(): Promise<void>;\n  rollback(): Promise<void>;\n}\n\nclass DistributedTransactionCoordinator implements TwoPhaseCommitCoordinator {\n  private participants: TwoPhaseCommitCoordinator[] = [];\n  \n  addParticipant(participant: TwoPhaseCommitCoordinator) {\n    this.participants.push(participant);\n  }\n  \n  async prepare(): Promise<boolean> {\n    const results = await Promise.all(\n      this.participants.map(p => p.prepare())\n    );\n    return results.every(r => r === true);\n  }\n  \n  async commit(): Promise<void> {\n    await Promise.all(\n      this.participants.map(p => p.commit())\n    );\n  }\n  \n  async rollback(): Promise<void> {\n    await Promise.all(\n      this.participants.map(p => p.rollback())\n    );\n  }\n  \n  async execute() {\n    const prepared = await this.prepare();\n    \n    if (prepared) {\n      await this.commit();\n    } else {\n      await this.rollback();\n      throw new Error('Transaction failed: prepare phase failed');\n    }\n  }\n}\n\n// 4. 最终一致性\n// 使用消息队列实现最终一致性\nasync function eventualConsistencyExample() {\n  // 1. 写入主数据库\n  await db.write(data);\n  \n  // 2. 发布变更事件\n  await publishEvent('data.changed', { data });\n  \n  // 3. 其他服务异步更新\n  // 服务A接收事件后更新自己的数据库\n  // 服务B接收事件后更新自己的数据库\n  // 最终所有服务数据一致\n}\n```",
+  "common_misunderstanding": [
+    "分布式事务可以像本地事务一样简单：分布式事务复杂度更高",
+    "2PC总是最好的选择：2PC有性能和可用性问题",
+    "最终一致性不可靠：最终一致性是很多场景的最佳选择"
+  ],
+  "error_cases": [
+    {
+      "error": "Saga补偿失败",
+      "description": "补偿操作执行失败",
+      "solution": "实现重试机制，记录失败状态，支持人工介入"
+    },
+    {
+      "error": "数据不一致",
+      "description": "服务间数据不一致",
+      "solution": "实现对账机制，定期检查和修复"
+    },
+    {
+      "error": "性能问题",
+      "description": "分布式事务导致性能下降",
+      "solution": "优化事务范围，使用异步处理"
+    }
+  ],
+  "related_terms": ["saga", "event_sourcing", "message_queue", "microservices", "consistency"],
+  "tags": ["系统设计", "分布式事务", "微服务", "Saga"],
+  "source": "Microservices Patterns, 分布式系统设计",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

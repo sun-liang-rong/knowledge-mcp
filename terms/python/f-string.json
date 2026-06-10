@@ -1,0 +1,32 @@
+{
+  "id": "python_f_string",
+  "term": "f-string",
+  "translation": "格式化字符串",
+  "layer": "概念层",
+  "category": "python",
+  "sub_category": "Python",
+  "difficulty": "beginner",
+  "definition": "f-string（格式化字符串字面量）是Python 3.6引入的字符串格式化方式，在字符串前加f前缀，使用花括号{}嵌入表达式，是目前最推荐的字符串格式化方法。",
+  "actual_meaning": "f-string在运行时将表达式直接嵌入字符串，比%格式化和str.format()更简洁、可读性更好，且性能更优（编译时优化）。支持内联表达式、格式规范（如精度、对齐、填充）、甚至可以嵌套使用。Python 3.12+还支持在f-string中使用引号和多行表达式。",
+  "when_used": "1. 日志输出和调试打印\n2. 构建用户界面显示文本\n3. 生成SQL查询、API请求等模板字符串\n4. 需要内联表达式计算的场景\n5. 任何需要字符串拼接的场景",
+  "example": "```python\nname = 'Alice'\nage = 25\npi = 3.14159265\n\n# 基本用法\nprint(f'我叫{name}，今年{age}岁')  # 我叫Alice，今年25岁\n\n# 表达式计算\nprint(f'明年{age + 1}岁')  # 明年26岁\n\n# 格式规范\nprint(f'圆周率: {pi:.2f}')      # 圆周率: 3.14\nprint(f'左对齐: |{name:<10}|')   # 左对齐: |Alice     |\nprint(f'右对齐: |{name:>10}|')   # 右对齐: |     Alice|\nprint(f'居中:   |{name:^10}|')   # 居中:   |  Alice   |\nprint(f'百分比: {0.856:.1%}')    # 百分比: 85.6%\n\n# 调试模式 (Python 3.8+)\nprint(f'{name=}, {age=}')  # name='Alice', age=25\n```",
+  "common_misunderstanding": "1. 在f-string中使用反斜杠（Python 3.11之前不支持），应预先赋值给变量\n2. 混淆f-string和普通字符串，忘记加f前缀\n3. 在f-string中使用与外部相同的引号导致语法错误，应使用不同引号或三引号",
+  "error_cases": [
+    {
+      "error": "SyntaxError: f-string expression part cannot include a backslash",
+      "description": "Python 3.11之前，f-string的花括号内不能使用反斜杠",
+      "solution": "将含反斜杠的表达式先赋值给变量，或升级到Python 3.12+"
+    },
+    {
+      "error": "SyntaxError: f-string: unterminated string",
+      "description": "f-string中引号嵌套冲突",
+      "solution": "使用不同类型的引号，或使用三引号"
+    }
+  ],
+  "related_terms": ["python_str_format", "python_walrus_operator", "python_string"],
+  "tags": ["python", "Python", "beginner", "字符串", "格式化"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-resource-template",
+  "term": "MCP Resource Template",
+  "translation": "MCP资源模板",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中使用URI模板定义的动态资源，允许客户端通过模板参数动态构造资源URI并获取资源内容。",
+  "actual_meaning": "MCP Resource Template在实际开发中用于暴露参数化的资源，如数据库查询结果、API端点等，客户端根据模板构造具体URI。",
+  "when_used": "当需要暴露参数化的资源(如数据库记录、API响应)而非固定资源时使用资源模板。",
+  "example": "// MCP Resource Template定义\n{\n  \"name\": \"database_record\",\n  \"uriTemplate\": \"db://mydb/{table}/{id}\",\n  \"description\": \"获取数据库记录\",\n  \"mimeType\": \"application/json\"\n}\n\n// 服务端实现\nserver.setRequestHandler(ListResourceTemplatesRequestSchema, () => ({\n  resourceTemplates: [{\n    name: 'database_record',\n    uriTemplate: 'db://mydb/{table}/{id}',\n    description: '获取数据库记录'\n  }]\n}));\n\nserver.setRequestHandler(ReadResourceRequestSchema, async (request) => {\n  const { table, id } = parseUri(request.params.uri);\n  const record = await db.query(`SELECT * FROM ${table} WHERE id = ?`, [id]);\n  return {\n    contents: [{ uri: request.params.uri, text: JSON.stringify(record) }]\n  };\n});\n\n// 客户端使用\nconst resources = await client.listResourceTemplates();\nconst uri = 'db://mydb/users/123';\nconst result = await client.readResource({ uri });",
+  "best_practices": ["使用清晰的URI模板语法", "为模板参数添加描述", "处理无效参数", "验证URI安全性"],
+  "common_mistakes": ["URI模板语法错误", "不验证参数导致注入攻击", "模板过于复杂"],
+  "error_cases": [{"error": "URI模板解析失败", "solution": "使用标准RFC 6570 URI模板语法"}, {"error": "参数注入导致安全问题", "solution": "验证和转义所有模板参数"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-resource"], "next_skills": ["mcp_mcp-resource-subscription"], "related_skills": ["mcp_mcp-resource-update"], "scenarios": ["动态资源暴露", "数据库查询", "API代理"]},
+  "related_terms": ["mcp-resource", "mcp-resource-subscription"],
+  "tags": ["resource", "template", "dynamic"],
+  "source": "MCP规范 - Resource Templates"
+}

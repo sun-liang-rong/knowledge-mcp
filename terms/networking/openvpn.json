@@ -1,0 +1,19 @@
+{
+  "id": "networking_openvpn",
+  "term": "OpenVPN",
+  "translation": "OpenVPN 虚拟专用网",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "基于 OpenSSL 的开源 VPN 解决方案，支持多种认证方式",
+  "actual_meaning": "OpenVPN 使用 TLS/SSL 加密，支持 TCP 和 UDP 传输，跨平台兼容性好，是传统企业 VPN 的主流选择",
+  "when_used": "企业远程接入 VPN、站点间 VPN、个人隐私保护",
+  "example": "# 服务端配置\n# /etc/openvpn/server.conf\nport 1194\nproto udp\ndev tun\nca ca.crt\ncert server.crt\nkey server.key\ndh dh2048.pem\nserver 10.8.0.0 255.255.255.0\npush \"redirect-gateway def1 bypass-dhcp\"\npush \"dhcp-option DNS 8.8.8.8\"\nkeepalive 10 120\ncomp-lzo\npersist-key\npersist-tun\nverb 3\n\n# 客户端配置\nclient\ndev tun\nproto udp\nremote vpn.example.com 1194\nresolv-retry infinite\nnobind\npersist-key\npersist-tun\nca ca.crt\ncert client.crt\nkey client.key\ncomp-lzo\nverb 3\n\n# 启动\nopenvpn --config client.ovpn",
+  "best_practices": ["使用证书认证而非密码", "启用 TLS 认证防止端口扫描", "配置 CRL 吊销泄露证书"],
+  "common_mistakes": ["证书过期导致连接失败", "NAT 穿越配置不当", "未配置推送路由导致流量不经过 VPN"],
+  "error_cases": [{"error": "TLS handshake failed", "solution": "检查证书有效期和 CA 链，确认时间同步正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vpn-net", "ssl-tls-handshake"], "next_skills": ["wireguard"], "related_skills": ["wireguard", "ipsec", "vpn-net"], "scenarios": ["企业 VPN", "远程办公"]},
+  "related_terms": ["wireguard", "ipsec", "vpn-net"],
+  "tags": ["vpn", "openvpn", "tls"],
+  "source": "https://openvpn.net/"
+}

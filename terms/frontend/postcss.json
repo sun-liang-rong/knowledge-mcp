@@ -1,0 +1,32 @@
+{
+  "id": "frontend_postcss",
+  "term": "PostCSS",
+  "translation": "PostCSS CSS 处理工具",
+  "layer": "框架层",
+  "category": "frontend",
+  "sub_category": "前端开发",
+  "difficulty": "intermediate",
+  "definition": "一个用 JavaScript 转换 CSS 的工具，通过插件体系实现 CSS 的语法转换、优化和未来特性提前使用。",
+  "actual_meaning": "PostCSS 本身只是一个 CSS 解析器和 AST 处理框架，其强大功能完全来自插件生态。最常用的插件包括 autoprefixer（自动添加浏览器前缀）、postcss-preset-env（使用未来 CSS 语法）、cssnano（CSS 压缩）等。几乎所有现代前端构建工具（Vite、Webpack、Next.js）都内置了 PostCSS 支持，Tailwind CSS 的底层也依赖 PostCSS。",
+  "when_used": "1. 需要自动添加浏览器兼容前缀（autoprefixer）时\n2. 想要使用嵌套规则、自定义属性等未来 CSS 语法时\n3. 使用 Tailwind CSS 时（Tailwind 作为 PostCSS 插件运行）\n4. 需要对 CSS 进行压缩优化时",
+  "example": "```javascript\n// postcss.config.js\nmodule.exports = {\n  plugins: [\n    require('autoprefixer'),\n    require('postcss-preset-env')({ stage: 1 }),\n    require('cssnano')({ preset: 'default' }),\n  ],\n};\n\n// 或在 Vite 中 postcss.config.js 会被自动读取\n// 也可以在 vite.config.js 中内联配置\n```",
+  "common_misunderstanding": "1. 认为 PostCSS 是 Sass/Less 的替代品，实际上 PostCSS 是通用的 CSS 处理平台，两者定位不同\n2. 认为 PostCSS 只用于添加浏览器前缀，实际上它拥有数百个插件可完成各类 CSS 处理任务",
+  "error_cases": [
+    {
+      "error": "PostCSS 插件执行顺序问题",
+      "description": "插件执行顺序影响最终结果，如 autoprefixer 必须在语法转换插件之后",
+      "solution": "在 plugins 数组中正确排列插件顺序，语法转换类插件在前，优化类插件在后"
+    },
+    {
+      "error": "与 Sass/Less 预处理器集成报错",
+      "description": "PostCSS 和预处理器的处理顺序配置不当",
+      "solution": "确保预处理器先执行（如 sass-loader），PostCSS 后执行（如 postcss-loader）"
+    }
+  ],
+  "related_terms": ["sass", "css-modules", "tailwindcss", "babel"],
+  "tags": ["frontend", "前端", "CSS", "工程化", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

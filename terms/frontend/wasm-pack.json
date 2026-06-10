@@ -1,0 +1,19 @@
+{
+  "id": "frontend_wasm_pack",
+  "term": "wasm-pack",
+  "translation": "wasm-pack",
+  "layer": "框架层",
+  "category": "frontend",
+  "difficulty": "expert",
+  "definition": "wasm-pack 是 Rust WebAssembly 的一站式构建工具，编译 Rust 代码为 WASM 并生成可发布的 npm 包。",
+  "实际含义": "wasm-pack build 自动生成 WASM 二进制、JS 胶水代码和 package.json，可直接在前端项目中 import 使用。",
+  "when_used": "将 Rust 库发布为 npm 包、在前端项目中集成 Rust WASM 模块时。",
+  "example": "# 构建 WASM 包\nwasm-pack build --target web\n\n# 发布到 npm\nwasm-pack publish\n\n# 在 JS 中使用\nimport init, { fibonacci } from './pkg/my_lib.js';\nawait init();\nconsole.log(fibonacci(40));",
+  "best_practices": ["使用 --target web 适配现代打包工具", "配合 wasm-opt 优化 WASM 体积", "使用 --release 构建生产版本"],
+  "common_mistakes": ["忘记 --target web 参数导致无法在浏览器中使用", "不使用 release 构建导致文件过大", "未安装 wasm32-unknown-unknown 目标"],
+  "error_cases": [{"error": "wasm-pack: wasm32-unknown-unknown target not found", "solution": "运行 rustup target add wasm32-unknown-unknown 安装编译目标"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["wasm-bindgen"], "next_skills": [], "related_skills": ["webgl", "webgpu"], "scenarios": ["Rust 库发布", "WASM 模块集成", "性能关键代码"]},
+  "related_terms": ["wasm-bindgen"],
+  "tags": ["wasm", "rust", "tooling", "npm"],
+  "source": "https://rustwasm.github.io/docs/wasm-pack/"
+}

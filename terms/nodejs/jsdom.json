@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_jsdom",
+  "term": "jsdom",
+  "translation": "jsdom",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "jsdom 是 Node.js 的纯 JavaScript DOM 实现，提供完整的 Web API 模拟环境。",
+  "实际含义": "jsdom 实现了浏览器的 DOM 和部分 Web API（如 document、window、fetch），可在 Node.js 中运行依赖 DOM 的代码。Jest 默认使用 jsdom 作为测试环境。",
+  "when_used": "Jest 测试环境、服务器端 DOM 操作、在 Node.js 中运行浏览器代码时。",
+  "example": "const { JSDOM } = require('jsdom');\n\n// 解析 HTML\nconst dom = new JSDOM('<!DOCTYPE html><p>Hello</p>');\nconsole.log(dom.window.document.querySelector('p').textContent);\n\n// 带选项\nconst dom = new JSDOM(html, {\n  url: 'https://example.com',\n  pretendToBeVisual: true,\n  runScripts: 'dangerously'\n});\n\n// 在 Jest 中使用\n// jest.config.js\nmodule.exports = {\n  testEnvironment: 'jsdom'\n};",
+  "best_practices": ["Jest 中使用 testEnvironment: 'jsdom'", "需要完整浏览器行为时使用 Puppeteer", "避免 runScripts: 'dangerously' 处理不可信 HTML"],
+  "common_mistakes": ["在 jsdom 中期望完整的浏览器 API", "处理不可信 HTML 时开启 runScripts", "混淆 jsdom 和真实浏览器环境"],
+  "error_cases": [{"error": "xxx is not a function (jsdom)", "solution": "jsdom 未实现某些浏览器 API，需要 polyfill 或使用 Puppeteer"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["cheerio"], "next_skills": [], "related_skills": ["cheerio"], "scenarios": ["Jest 测试", "DOM 解析", "服务器渲染"]},
+  "related_terms": ["cheerio"],
+  "tags": ["dom", "testing", "parser"],
+  "source": "https://github.com/jsdom/jsdom"
+}

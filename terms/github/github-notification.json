@@ -1,0 +1,19 @@
+{
+  "id": "github_notification",
+  "term": "GitHub Notifications",
+  "translation": "GitHub 通知",
+  "layer": "工具层",
+  "category": "github",
+  "difficulty": "beginner",
+  "definition": "GitHub 的通知系统，当关注的仓库、Issue、PR 有更新时发送通知，支持邮件、Web 和移动端推送。",
+  "actual_meaning": "通知管理是 GitHub 日常使用的重要环节。支持 Participating、Watching、Custom 等订阅级别，可按仓库自定义通知策略。",
+  "when_used": "跟踪 Issue/PR 更新、团队协作沟通、仓库变更监控。",
+  "example": "# 管理通知\n# 访问 github.com/notifications\n# gh CLI 查看通知\ngh api notifications\n# 标记已读\ngh api notifications/threads/{id} -X PATCH\n# 设置仓库通知级别\n# 仓库页面 > Unwatch > Custom",
+  "best_practices": ["按仓库设置通知级别", "使用 Participating 减少噪音", "定期清理已读通知", "配合邮件过滤规则"],
+  "common_mistakes": ["Watch 所有仓库导致通知爆炸", "忽略重要通知", "未设置邮件通知偏好"],
+  "error_cases": [{"error": "notification overload", "solution": "调整仓库 Watch 级别为 Custom 或 Participating"}, {"error": "missing notifications", "solution": "检查通知设置和邮件过滤规则"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": [], "related_skills": ["github-codeowners"], "scenarios": ["团队协作", "项目跟踪", "信息管理"]},
+  "related_terms": ["github-codeowners", "pull-request", "issues"],
+  "tags": ["github", "notification", "collaboration", "communication"],
+  "source": "https://docs.github.com/en/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications"
+}

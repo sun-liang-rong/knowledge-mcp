@@ -1,0 +1,19 @@
+{
+  "id": "testing_test-fixture",
+  "term": "Test Fixture",
+  "translation": "测试固件",
+  "layer": "术语层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "测试运行前的固定状态和环境准备，包括测试数据、配置和初始化逻辑，确保测试在一致的条件下运行。",
+  "实际_mean义": "测试固件提供测试所需的前置条件和后置清理。包括：创建测试数据、初始化数据库、配置测试环境、清理资源等。使用beforeEach/afterEach（Jest/Vitest）或pytest fixture（Python）管理。",
+  "when_used": "1. 测试数据准备\n2. 数据库初始化\n3. 测试环境配置\n4. 资源清理",
+  "example": "```javascript\n// Vitest/Jest Fixture\ndescribe('User API', () => {\n  let server;\n  let testUser;\n  \n  beforeAll(async () => {\n    // 全局Fixture - 启动服务器\n    server = await startTestServer();\n  });\n  \n  afterAll(async () => {\n    await server.close();\n  });\n  \n  beforeEach(async () => {\n    // 每个测试前的Fixture - 创建测试数据\n    testUser = await db.users.create({\n      name: 'Test User',\n      email: 'test@example.com',\n      password: 'hashedpassword'\n    });\n  });\n  \n  afterEach(async () => {\n    // 清理Fixture\n    await db.users.delete(testUser.id);\n  });\n  \n  it('should get user by id', async () => {\n    const response = await request(server).get(`/api/users/${testUser.id}`);\n    expect(response.body.name).toBe('Test User');\n  });\n});\n\n// Python pytest Fixture\nimport pytest\nfrom app import create_app, db\nfrom models import User\n\n@pytest.fixture(scope='session')\ndef app():\n    app = create_app(testing=True)\n    with app.app_context():\n        db.create_all()\n        yield app\n        db.drop_all()\n\n@pytest.fixture\ndef client(app):\n    return app.test_client()\n\n@pytest.fixture\ndef test_user(app):\n    with app.app_context():\n        user = User(name='Test', email='test@example.com')\n        db.session.add(user)\n        db.session.commit()\n        yield user\n        db.session.delete(user)\n        db.session.commit()\n\n@pytest.fixture\ndef authenticated_client(client, test_user):\n    client.post('/login', json={'email': 'test@example.com', 'password': 'password'})\n    return client\n\ndef test_get_user(authenticated_client, test_user):\n    response = authenticated_client.get(f'/api/users/{test_user.id}')\n    assert response.status_code == 200\n    assert response.json['name'] == 'Test'\n```",
+  "best_practices": ["使用合适的fixture作用域", "每个测试后清理fixture", "使用工厂函数创建复杂fixture", "共享通用fixture减少重复"],
+  "common_mistakes": ["fixture不清理导致测试污染", "fixture作用域过大导致测试间依赖", "fixture创建失败不处理", "不使用事务回滚清理数据"],
+  "error_cases": [{"error": "测试数据污染", "solution": "使用事务回滚或独立数据库"}, {"error": "fixture初始化慢", "solution": "使用更大的作用域（session/module）"}, {"error": "测试间依赖", "solution": "确保每个测试的fixture独立"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["unit-test"], "next_skills": ["test-suite", "test-runner"], "related_skills": ["test-suite", "mock", "test-runner"], "scenarios": ["测试准备", "数据初始化", "环境配置"]},
+  "related_terms": ["test-suite", "test-runner", "beforeEach"],
+  "tags": ["测试", "Fixture", "测试准备", "测试数据"],
+  "source": "xUnit Test Patterns, pytest文档"
+}

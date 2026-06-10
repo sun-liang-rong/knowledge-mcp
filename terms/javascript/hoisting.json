@@ -1,0 +1,25 @@
+{
+  "id": "js_hoisting",
+  "term": "Hoisting",
+  "translation": "提升",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "变量和函数声明被提升到作用域顶部的机制。",
+  "实际含义": "JavaScript引擎在执行代码前会先处理声明。var声明的变量会被提升并初始化为undefined，let/const声明的变量会被提升但不初始化。函数声明会被完整提升。",
+  "when_used": "1. 理解执行顺序\n2. 调试问题\n3. 代码组织\n4. 面试问题\n5. 避免bug",
+  "example": "```javascript\n// 1. 变量提升\nconsole.log(a); // undefined\nvar a = 1;\n\n// 等价于\nvar a;\nconsole.log(a);\na = 1;\n\n// 2. let/const暂时性死区\n// console.log(b); // ReferenceError\nlet b = 2;\n\n// 3. 函数提升\nfoo(); // 'foo'\nfunction foo() {\n  console.log('foo');\n}\n\n// 4. 函数表达式不提升\n// bar(); // TypeError\nvar bar = function() {\n  console.log('bar');\n};\n\n// 5. 类不提升\n// new MyClass(); // ReferenceError\nclass MyClass {}\n\n// 6. 优先级\n// 函数声明 > 变量声明\nvar foo = 1;\nfunction foo() {}\nconsole.log(foo); // 1\n\n// 7. 实际应用\nfunction doSomething() {\n  // 函数声明提升，可以在声明前使用\n  helper();\n  \n  function helper() {\n    console.log('helper');\n  }\n}\n```",
+  "best_practices": ["使用const/let", "在作用域顶部声明", "理解暂时性死区"],
+  "common_mistakes": ["var提升导致bug", "暂时性死区错误", "函数表达式不提升"],
+  "error_cases": [{"error": "Cannot access before initialization", "solution": "使用let/const并在声明后使用"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "scope"],
+    "next_skills": ["closure", "execution_context"],
+    "related_skills": ["scope", "var", "let_const"],
+    "scenarios": ["理解执行顺序", "调试", "代码组织"]
+  },
+  "related_terms": ["scope", "temporal_dead_zone", "execution_context", "var"],
+  "tags": ["JavaScript", "提升", "核心概念"],
+  "source": "MDN JavaScript文档, JavaScript高级程序设计"
+}

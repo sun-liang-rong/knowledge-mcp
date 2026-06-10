@@ -1,0 +1,19 @@
+{
+  "id": "typescript_distributive_conditional",
+  "term": "Distributive Conditional Types",
+  "translation": "分配条件类型",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "当条件类型的 T 是裸类型参数时，对联合类型自动逐个成员应用条件类型并合并结果的特性。",
+  "actual_meaning": "分配条件类型是 TypeScript 条件类型的核心机制。当 T 是裸类型参数（未被包装在元组或对象中）时，T extends U ? X : Y 对联合类型 A | B 的每个成员分别应用：(A extends U ? X : Y) | (B extends U ? X : Y)。用 [T] extends [U] 可以包裹裸参数以禁用分配。",
+  "when_used": "1. 从联合类型中过滤成员\n2. 条件映射联合类型\n3. 理解内置工具类型（Exclude、Extract）的工作原理\n4. 实现自定义类型过滤",
+  "example": "```typescript\n// 分配行为示例\ntype IsString<T> = T extends string ? 'yes' : 'no';\ntype Result = IsString<string | number>;\n// = IsString<string> | IsString<number>\n// = 'yes' | 'no'\n\n// Exclude 的实现原理\ntype Exclude<T, U> = T extends U ? never : T;\ntype Excluded = Exclude<'a' | 'b' | 'c', 'a'>;\n// = ('a' extends 'a' ? never : 'a')\n// | ('b' extends 'a' ? never : 'b')\n// | ('c' extends 'a' ? never : 'c')\n// = 'b' | 'c'\n\n// 禁用分配（包裹裸参数）\ntype NoDistribute<T> = [T] extends [string] ? 'yes' : 'no';\ntype NDResult = NoDistribute<string | number>;\n// = 'no'（整体判断，不是逐个判断）\n\n// 提取函数类型\ntype ExtractFunctions<T> = T extends Function ? T : never;\ntype Fns = ExtractFunctions<(() => void) | string | number>;\n// = () => void\n\n// 过滤 null 和 undefined\ntype NonNullable<T> = T & {};\n// 或: T extends null | undefined ? never : T;\ntype Clean = NonNullable<string | null | undefined | number>;\n// string | number\n```",
+  "best_practices": ["利用分配特性实现联合类型过滤", "用 [T] extends [U] 包裹禁用分配做整体判断", "理解 Exclude 和 Extract 的分配原理", "注意分配仅对裸类型参数生效"],
+  "common_mistakes": ["不理解为什么联合类型被拆开处理", "误用分配导致意外的 never 类型", "在不需要分配时忘记包裹裸参数", "混淆 T extends U 和 [T] extends [U] 的行为"],
+  "error_cases": [{"error": "条件类型结果出现意外的 never", "solution": "检查是否启用了分配，T 的某个成员匹配后产生 never 被过滤掉了"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["conditional-types", "union-types"], "next_skills": ["conditional-types-adv", "non-distributive"], "related_skills": ["never", "mapped-types"], "scenarios": ["联合类型过滤", "类型排除", "条件映射"]},
+  "related_terms": ["conditional-types", "never", "union-types"],
+  "tags": ["typescript", "类型系统", "分配", "条件类型"],
+  "source": "开发者知识图谱"
+}

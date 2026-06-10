@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-ask-mode",
+  "term": "Aider Ask Mode",
+  "translation": "Aider询问模式",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider的只读询问模式，AI可以阅读代码库并回答问题，但不会修改任何文件。适合代码理解和探索。",
+  "actual_meaning": "Ask Mode让开发者可以在不修改代码的情况下与AI讨论代码库。AI能看到已添加的文件，回答架构问题、解释代码逻辑、建议改进方案。是安全的代码探索工具。",
+  "when_used": "1. 理解陌生代码库\n2. 讨论架构设计\n3. 询问代码逻辑\n4. 获取改进建议\n5. 代码审查前的探索",
+  "example": "```bash\n# 启动ask模式\naider --ask\n\n# 在会话中切换到ask模式\n/ask\n\n# 示例对话\n> 解释src/core/engine.py中的execute方法\n\n> 这个项目使用了什么设计模式？\n\n> 找出所有处理用户输入的地方\n\n> 这个函数有什么潜在的性能问题？\n\n# ask模式不会修改文件，可以放心探索\n```\n\n```bash\n# 与architect模式结合\naider --ask --model gpt-4o\n\n# 添加多个文件进行全局分析\n/add src/**/*.py\n> 分析这个项目的整体架构\n```\n\n```\n# Ask模式的典型对话\n用户: 这个项目的数据库层是怎么设计的？\nAI: 项目使用Repository模式：\n1. src/db/repository.py 定义了BaseRepository\n2. src/db/user_repo.py 继承并实现用户相关操作\n3. 使用SQLAlchemy作为ORM...\n\n用户: 有什么改进建议？\nAI: 建议：\n1. 缺少连接池配置\n2. 没有事务管理\n3. 查询没有分页...\n```",
+  "best_practices": ["用ask模式探索新代码库", "在重构前先用ask理解现有设计", "结合repo-map获取全局视图"],
+  "common_mistakes": ["混淆ask模式和code模式", "ask模式下期望AI修改文件", "不添加足够文件导致AI理解不全面"],
+  "error_cases": [{"error": "AI answer too vague", "solution": "添加更多相关文件到会话中"}, {"error": "Cannot find relevant code", "solution": "用/add命令添加更多文件"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider"], "next_skills": ["aider-architect-mode"], "related_skills": ["aider-show-repo-map"], "scenarios": ["代码探索", "学习理解"]},
+  "related_terms": ["aider-architect-mode", "aider-show-repo-map"],
+  "tags": ["aider", "ask", "mode", "read-only", "exploration"],
+  "source": "Aider文档 Ask Mode"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pe_function_calling",
+  "term": "Function Calling",
+  "translation": "函数调用",
+  "layer": "框架层",
+  "category": "prompt-engineering",
+  "sub_category": "工具使用",
+  "difficulty": "intermediate",
+  "definition": "让LLM根据用户请求选择并调用预定义函数的能力，实现与外部系统的交互。",
+  "actual_meaning": "Function Calling是LLM从纯文本生成进化到实际操作的关键能力。通过定义函数的名称、描述和参数Schema，模型能智能选择合适的函数并生成正确的调用参数。这是构建Agent和工具链的基础。",
+  "when_used": "1. 构建AI Agent和助手\n2. 与API和数据库交互\n3. 执行计算和数据处理\n4. 多步骤任务自动化",
+  "example": "```json\n// 函数定义\n{\n  \"name\": \"get_weather\",\n  \"description\": \"获取指定城市的天气\",\n  \"parameters\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"city\": {\"type\": \"string\"}\n    }\n  }\n}\n\n// 模型输出\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"北京\"}}\n```",
+  "common_misunderstanding": "1. 函数描述不清晰导致调用错误\n2. 忽略错误处理和重试机制\n3. 不考虑并行函数调用的场景",
+  "error_cases": [{"error": "参数类型错误", "description": "模型生成了错误类型的参数", "solution": "使用严格的JSON Schema验证参数"}],
+  "related_terms": ["tool_use", "parallel_tool", "agent", "json_mode"],
+  "tags": ["prompt-engineering", "工具使用", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

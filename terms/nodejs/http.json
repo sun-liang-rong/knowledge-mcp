@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_http",
+  "term": "http",
+  "translation": "HTTP 模块",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "Node.js 内置的 HTTP 模块，提供创建 HTTP 服务器和客户端的底层 API，是 Express 等框架的基础。",
+  "actual_meaning": "基于 net 模块和 HTTP 解析器 llhttp 实现。createServer 创建的服务器接收 IncomingMessage（请求）和 ServerResponse（响应）对象。在生产中通常由 Nginx 反代或使用框架封装。",
+  "when_used": "创建 HTTP API 服务、理解框架底层原理、构建自定义 HTTP 工具。",
+  "example": "const http = require('http');\n\n// HTTP 服务器\nconst server = http.createServer((req, res) => {\n  if (req.url === '/api/users' && req.method === 'GET') {\n    res.writeHead(200, { 'Content-Type': 'application/json' });\n    res.end(JSON.stringify([{ id: 1, name: 'Alice' }]));\n  } else {\n    res.writeHead(404);\n    res.end('Not Found');\n  }\n});\nserver.listen(3000);\n\n// HTTP 客户端\nhttp.get('http://example.com', (res) => {\n  let data = '';\n  res.on('data', (chunk) => data += chunk);\n  res.on('end', () => console.log(data));\n});",
+  "best_practices": ["生产环境使用框架（Express/Fastify）而非原生 http", "使用 Nginx 反代处理 TLS 和静态文件", "设置合理的超时和 keepAlive"],
+  "common_mistakes": ["不设置 Content-Type 导致客户端解析错误", "不处理请求体的分块传输", "在高并发场景不使用 keepAliveAgent"],
+  "error_cases": [{"error": "EADDRINUSE: address already in use :::3000", "solution": "端口被占用，更换端口或关闭占用进程"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["net", "streams-readable"], "next_skills": ["express", "tls"], "related_skills": ["net", "tls", "dns"], "scenarios": ["REST API 开发", "Web 服务构建", "框架原理理解"]},
+  "related_terms": ["createServer", "IncomingMessage", "ServerResponse", "Express"],
+  "tags": ["core-module", "networking", "http"],
+  "source": "Node.js Documentation"
+}

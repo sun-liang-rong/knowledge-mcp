@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_startup_probe",
+  "term": "Startup Probe",
+  "translation": "启动探针",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Kubernetes 用于检测容器是否完成启动的探针，启动探针成功后才会启用 liveness 和 readiness 探针。",
+  "actual_meaning": "启动探针解决慢启动应用被 liveness probe 误杀的问题。对于启动时间不确定的应用（如 Java、大型应用），使用 startup probe 避免设置过长的 initialDelaySeconds。",
+  "when_used": "Java 应用启动、大型单体应用、启动时间不确定的服务、数据库初始化。",
+  "example": "startupProbe:\n  httpGet:\n    path: /healthz\n    port: 8080\n  failureThreshold: 30\n  periodSeconds: 10\n# 最多等待 300 秒启动\nlivenessProbe:\n  httpGet:\n    path: /healthz\n    port: 8080\n  periodSeconds: 10",
+  "best_practices": ["启动慢的应用使用 startup probe", "failureThreshold * periodSeconds = 最大启动时间", "startup probe 期间 liveness probe 暂停", "启动完成后 startup probe 停止执行"],
+  "common_mistakes": ["同时设置 startup probe 和过长的 initialDelaySeconds", "startup probe 参数设置不合理导致启动超时", "startup probe 和 liveness probe 使用不同端点"],
+  "error_cases": [{"error": "startup probe failed", "solution": "增加 failureThreshold 或检查应用启动慢的原因"}, {"error": "container killed during startup", "solution": "确认 startup probe 已正确配置且参数足够"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["liveness-probe", "readiness-probe"], "next_skills": [], "related_skills": ["liveness-probe", "readiness-probe"], "scenarios": ["Java 应用部署", "慢启动服务", "数据库初始化"]},
+  "related_terms": ["liveness-probe", "readiness-probe", "pod"],
+  "tags": ["kubernetes", "probe", "health", "startup"],
+  "source": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "python_django_custom_command",
+  "term": "Django Custom Management Command",
+  "translation": "Django 自定义管理命令",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Django 中通过继承 BaseCommand 创建自定义管理命令，可通过 python manage.py 命令行调用，支持参数解析和进度显示。",
+  "actual_meaning": "管理命令是 Django 的 CLI 扩展机制，适合数据导入导出、定时任务、系统维护等脚本化操作。",
+  "when_used": "数据初始化、批量数据处理、定时清理、报表生成、系统维护等需要命令行执行的场景。",
+  "example": "from django.core.management.base import BaseCommand\nfrom django.utils import timezone\nfrom .models import ExpiredToken\n\nclass Command(BaseCommand):\n    help = '清理过期的 Token'\n\n    def add_arguments(self, parser):\n        parser.add_argument('--days', type=int, default=30)\n\n    def handle(self, *args, **options):\n        days = options['days']\n        cutoff = timezone.now() - timezone.timedelta(days=days)\n        count, _ = ExpiredToken.objects.filter(created_at__lt=cutoff).delete()\n        self.stdout.write(self.style.SUCCESS(f'已清理 {count} 个过期 Token'))",
+  "best_practices": ["使用 add_arguments 定义命令参数", "使用 self.stdout 输出带颜色的结果", "长时间运行的命令添加进度条"],
+  "common_mistakes": ["未处理命令执行中的异常", "命令参数类型未声明导致解析错误", "未使用事务包裹批量操作"],
+  "error_cases": [{"error": "CommandError: 命令执行失败", "solution": "使用 self.stderr.write 输出错误信息，或抛出 CommandError"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["django-management"], "next_skills": ["django-celery"], "related_skills": ["django-management"], "scenarios": ["数据导入导出", "定时清理", "系统维护"]},
+  "related_terms": ["django", "management-command", "cli", "script"],
+  "tags": ["django", "command", "cli", "management"],
+  "source": "Django 官方文档"
+}

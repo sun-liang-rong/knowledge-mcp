@@ -1,0 +1,21 @@
+{
+  "id": "mcp_mcp_client",
+  "term": "MCP Client",
+  "translation": "MCP客户端",
+  "layer": "框架层",
+  "category": "mcp",
+  "sub_category": "MCP协议",
+  "difficulty": "intermediate",
+  "definition": "实现MCP协议的客户端程序，连接MCP Server并使用其提供的工具和资源。",
+  "actual_meaning": "MCP Client是AI应用中负责与MCP Server通信的组件。它发现可用的工具，将模型的工具调用请求转发给Server，并将结果返回给模型。Claude Code、Cursor等AI编程工具都实现了MCP Client。",
+  "when_used": "1. AI应用集成外部工具\n2. 管理多个工具服务的连接\n3. 处理工具调用的路由和分发\n4. 实现工具结果的缓存和重试",
+  "example": "```python\nfrom mcp import Client\n\nasync with Client() as client:\n    # 连接服务器\n    await client.connect(\"stdio://path/to/server\")\n    \n    # 列出可用工具\n    tools = await client.list_tools()\n    \n    # 调用工具\n    result = await client.call_tool(\"read_file\", {\"path\": \"test.py\"})\n```",
+  "common_misunderstanding": "1. Client不等于AI模型本身\n2. 需要处理连接管理和错误恢复\n3. 多Server连接需要路由策略",
+  "error_cases": [{"error": "连接超时", "description": "MCP Server响应超时", "solution": "实现重试机制和超时设置"}],
+  "related_terms": ["mcp_server", "model_context_protocol", "mcp_tool", "transport"],
+  "tags": ["mcp", "MCP协议", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

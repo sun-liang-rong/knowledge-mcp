@@ -1,0 +1,19 @@
+{
+  "id": "github_starter_workflows",
+  "term": "Starter Workflows",
+  "translation": "入门工作流模板",
+  "layer": "工具层",
+  "category": "github",
+  "difficulty": "beginner",
+  "definition": "GitHub 提供的预配置 Actions 工作流模板，覆盖常见语言和框架的 CI/CD 场景，可一键添加到仓库。",
+  "actual_meaning": "Starter Workflows 帮助快速搭建 CI/CD 流水线。在仓库的 Actions 页面点击 New workflow 即可浏览和使用模板。组织也可自定义模板。",
+  "when_used": "新项目快速搭建 CI/CD、学习 GitHub Actions、标准化组织 CI 模板。",
+  "example": "# 在 GitHub 仓库 Actions 页面\n# 点击 \"New workflow\"\n# 选择模板如 \"Node.js\"、\"Python\"、\"Docker\"\n# 或使用组织自定义模板\n# 组织 .github 仓库中添加 .github/workflow-templates/",
+  "best_practices": ["新项目从模板开始定制", "组织自定义标准模板", "根据项目需求修改模板", "保持模板更新"],
+  "common_mistakes": ["直接使用模板不根据项目调整", "模板中的默认值不适合项目", "忽略模板中的安全建议"],
+  "error_cases": [{"error": "workflow template not found", "solution": "检查组织模板仓库配置"}, {"error": "template syntax error", "solution": "模板可能过时，手动更新 YAML 语法"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["actions-workflow"], "related_skills": ["actions-workflow", "actions"], "scenarios": ["快速上手", "CI/CD 搭建", "模板管理"]},
+  "related_terms": ["actions", "actions-workflow", "github-reusable-workflows"],
+  "tags": ["github", "actions", "template", "starter"],
+  "source": "https://docs.github.com/en/actions/using-workflows/using-starter-workflows"
+}

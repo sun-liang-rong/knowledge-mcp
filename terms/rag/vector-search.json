@@ -1,0 +1,21 @@
+{
+  "id": "rag_vector_search",
+  "term": "Vector Search",
+  "translation": "向量搜索",
+  "layer": "概念层",
+  "category": "rag",
+  "sub_category": "检索增强生成",
+  "difficulty": "intermediate",
+  "definition": "基于向量相似度的语义搜索技术，将文本转换为高维向量后通过距离计算找到最相似的内容。",
+  "actual_meaning": "Vector Search是RAG系统的核心检索技术。通过Embedding模型将查询和文档转换为向量，再使用余弦相似度或欧氏距离计算相似性。相比关键词搜索，向量搜索能理解语义相似性，如\"苹果\"和\"水果\"的关系。",
+  "when_used": "1. 构建语义搜索引擎\n2. RAG系统的文档检索\n3. 推荐系统中的相似内容匹配\n4. 重复内容检测",
+  "example": "```python\nfrom sentence_transformers import SentenceTransformer\nimport numpy as np\n\nmodel = SentenceTransformer('all-MiniLM-L6-v2')\ndocs = ['机器学习入门', '深度学习基础', '烹饪美食教程']\nvectors = model.encode(docs)\nquery = model.encode(['AI基础知识'])\nsimilarities = np.dot(vectors, query.T)\n```",
+  "common_misunderstanding": "1. 向量维度越高不一定效果越好\n2. 忽略Embedding模型的选择\n3. 不考虑向量索引的性能优化",
+  "error_cases": [{"error": "语义漂移", "description": "向量搜索返回语义相关但不正确的结果", "solution": "结合关键词搜索进行混合检索"}],
+  "related_terms": ["embedding", "cosine_similarity", "vector_database", "hybrid_search"],
+  "tags": ["rag", "检索增强生成", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

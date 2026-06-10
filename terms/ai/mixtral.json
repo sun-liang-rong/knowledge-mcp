@@ -1,0 +1,19 @@
+{
+  "id": "ai_mixtral",
+  "term": "Mixtral",
+  "translation": "Mixtral模型",
+  "layer": "框架层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "Mistral AI提出的混合专家（Mixture of Experts）大语言模型，通过稀疏激活实现高效推理。",
+  "actual_meaning": "Mixtral 8x7B使用8个专家的MoE架构，每个token只激活其中2个专家（top-2路由）。总参数47B但每个token只使用约13B参数的计算量，实现了大模型能力与小模型效率的平衡。Mixtral在多个基准测试上超过了LLaMA 2 70B，同时推理速度快6倍。",
+  "when_used": "1. 高性能但低延迟的文本生成\n2. 多语言任务\n3. 代码生成和理解\n4. 本地部署的大模型应用\n5. 需要平衡质量和成本的场景",
+  "example": "```python\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nimport torch\n\n# 加载Mixtral\ntokenizer = AutoTokenizer.from_pretrained(\"mistralai/Mixtral-8x7B-Instruct-v0.1\")\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"mistralai/Mixtral-8x7B-Instruct-v0.1\",\n    torch_dtype=torch.float16,\n    device_map=\"auto\",\n    load_in_4bit=True  # 4bit量化减少显存\n)\n\n# 对话生成\nmessages = [\n    {\"role\": \"user\", \"content\": \"解释什么是混合专家模型\"}\n]\n\ninputs = tokenizer.apply_chat_template(messages, return_tensors=\"pt\").to(model.device)\n\nwith torch.no_grad():\n    outputs = model.generate(\n        inputs,\n        max_new_tokens=512,\n        temperature=0.7,\n        top_p=0.9,\n        do_sample=True\n    )\n\nresponse = tokenizer.decode(outputs[0][inputs.shape[1]:], skip_special_tokens=True)\nprint(response)\n\n# 使用vLLM高效部署\n# pip install vllm\nfrom vllm import LLM, SamplingParams\n\nllm = LLM(\n    model=\"mistralai/Mixtral-8x7B-Instruct-v0.1\",\n    tensor_parallel_size=2,  # 多GPU张量并行\n    gpu_memory_utilization=0.9\n)\n\nsampling = SamplingParams(temperature=0.7, max_tokens=512)\noutputs = llm.generate([\"解释什么是混合专家模型\"], sampling)\nprint(outputs[0].outputs[0].text)\n\n# 使用Ollama本地部署\n# ollama run mixtral\nimport ollama\n\nresponse = ollama.chat(\n    model=\"mixtral\",\n    messages=[{\"role\": \"user\", \"content\": \"解释什么是混合专家模型\"}]\n)\nprint(response[\"message\"][\"content\"])\n```",
+  "best_practices": ["使用量化（4bit/8bit）减少显存占用", "使用vLLM或TGI进行高效推理", "合理设置tensor_parallel_size充分利用多GPU", "使用Instruct版本获得更好的指令跟随能力"],
+  "common_mistakes": ["不使用量化导致显存不足", "路由器负载不均衡导致部分专家过载", "不使用chat模板导致输出格式混乱", "混合使用不同量化格式"],
+  "error_cases": [{"error": "显存不足", "solution": "使用4bit量化，减少batch size，使用tensor并行"}, {"error": "推理速度慢", "solution": "使用vLLM，启用连续批处理"}, {"error": "专家路由不均", "solution": "使用负载均衡损失函数训练"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["mixture-of-experts", "llm", "transformer"], "next_skills": ["moe-training", "distributed-inference"], "related_skills": ["mixture-of-experts", "llm-deployment", "quantization"], "scenarios": ["高效推理", "多语言任务", "本地部署"]},
+  "related_terms": ["mixture-of-experts", "mistral", "llm", "quantization", "vllm"],
+  "tags": ["AI", "LLM", "MoE", "Mixtral"],
+  "source": "Mixtral(Jiang et al. 2024), Mistral AI"
+}

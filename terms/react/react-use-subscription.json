@@ -1,0 +1,19 @@
+{
+  "id": "react_use_subscription",
+  "term": "useSubscription",
+  "translation": "useSubscription 钩子",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "React 官方 Hook，用于订阅外部数据源，确保在并发渲染中数据同步正确，是 useSyncExternalStore 的简化版本。",
+  "actual_meaning": "useSubscription 封装了外部 store 的订阅逻辑，自动处理订阅/取消订阅，并在数据变化时触发重新渲染。",
+  "when_used": "订阅外部状态管理库、WebSocket 数据流、Redux store、自定义事件总线。",
+  "example": "import { useSubscription } from 'react';\n\nfunction useStoreSubscription(store) {\n  return useSubscription({\n    getCurrentValue: () => store.getState(),\n    subscribe: (callback) => {\n      store.subscribe(callback);\n      return () => store.unsubscribe(callback);\n    }\n  });\n}",
+  "best_practices": ["使用 useSyncExternalStore 替代（更稳定）", "确保 subscribe 返回清理函数", "getCurrentValue 应该是同步的"],
+  "common_mistakes": ["未返回清理函数导致内存泄漏", "getCurrentValue 中执行异步操作", "在并发渲染中数据撕裂"],
+  "error_cases": [{"error": "数据撕裂（tearing）", "solution": "使用 useSyncExternalStore 替代 useSubscription 以获得更强的保证"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["use-sync-external-store"], "next_skills": [], "related_skills": ["use-sync-external-store", "react-context-pattern"], "scenarios": ["外部 store 集成", "实时数据订阅", "状态同步"]},
+  "related_terms": ["react", "use-subscription", "external-store", "sync"],
+  "tags": ["react", "subscription", "external-store", "concurrent"],
+  "source": "React 官方文档"
+}

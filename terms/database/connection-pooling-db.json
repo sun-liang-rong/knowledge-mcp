@@ -1,0 +1,19 @@
+{
+  "id": "database_connection-pooling-db",
+  "term": "Connection Pooling",
+  "translation": "连接池",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "预先创建并维护一组数据库连接的集合，应用程序从池中获取连接而非每次新建连接，用完后归还而非关闭。",
+  "actual_meaning": "每次建立数据库连接需要TCP握手和认证，开销较大。连接池复用连接降低开销。常见实现：HikariCP(Java)、pgbouncer(PostgreSQL)、ProxySQL(MySQL)。",
+  "when_used": "高并发Web应用；微服务架构中数据库连接管理；需要限制数据库最大连接数；Serverless环境。",
+  "example": "// Java HikariCP配置\nHikariConfig config = new HikariConfig();\nconfig.setJdbcUrl(\"jdbc:postgresql://localhost/mydb\");\nconfig.setMaximumPoolSize(20);\nconfig.setMinimumIdle(5);\nconfig.setConnectionTimeout(30000);\nconfig.setIdleTimeout(600000);\n\nHikariDataSource ds = new HikariDataSource(config);",
+  "best_practices": ["根据数据库承载能力设置合理的池大小", "设置连接超时和空闲超时", "启用连接有效性检测", "监控池使用率和等待队列"],
+  "common_mistakes": ["池大小设置过大导致数据库过载", "没有设置连接超时导致请求长时间阻塞", "连接泄漏未归还导致池耗尽", "每个微服务独立池但总量超出数据库承受能力"],
+  "error_cases": [{"error": "Connection pool exhausted - 请求等待超时", "solution": "检查是否有连接泄漏（未正确关闭），增大池大小或优化查询减少连接占用时间，使用连接泄漏检测功能"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_transaction", "database_connection-pool"], "next_skills": ["database_prepared-statements", "database_replication-lag"], "related_skills": ["database_connection-pool", "database_read-replica"], "scenarios": ["Web应用数据库连接管理", "微服务数据库访问", "Serverless数据库连接"]},
+  "related_terms": ["connection-pool", "transaction", "postgresql"],
+  "tags": ["connection-pool", "performance", "scalability", "hikaricp"],
+  "source": "数据库连接管理"
+}

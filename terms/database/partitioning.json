@@ -1,0 +1,19 @@
+{
+  "id": "database_partitioning",
+  "term": "Partitioning",
+  "translation": "分区",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "将一个大表按照某种规则拆分为多个较小的物理存储单元（分区），每个分区可独立管理和查询。",
+  "actual_meaning": "分为范围分区、列表分区、哈希分区等类型。分区裁剪(Partition Pruning)可以跳过无关分区，大幅提升查询性能。大表分区后维护操作更灵活。",
+  "when_used": "表数据量超过千万级；需要按时间范围管理历史数据；需要加速特定范围的查询；需要快速删除历史数据。",
+  "example": "-- PostgreSQL范围分区\nCREATE TABLE orders (\n  id BIGSERIAL,\n  created_at TIMESTAMP,\n  amount DECIMAL\n) PARTITION BY RANGE (created_at);\n\nCREATE TABLE orders_2024_q1 PARTITION OF orders\n  FOR VALUES FROM ('2024-01-01') TO ('2024-04-01');\n\nCREATE TABLE orders_2024_q2 PARTITION OF orders\n  FOR VALUES FROM ('2024-04-01') TO ('2024-07-01');",
+  "best_practices": ["选择合适的分区键和分区策略", "确保查询条件包含分区键以触发分区裁剪", "预先创建未来的分区", "定期归档和清理旧分区"],
+  "common_mistakes": ["分区键选择不当导致数据倾斜", "查询不带分区键导致全分区扫描", "分区数量过多导致优化器开销增大", "忘记创建新分区导致插入失败"],
+  "error_cases": [{"error": "插入数据报错：no partition of relation found", "solution": "创建匹配的分区，或设置DEFAULT分区兜底，或使用pg_partman自动管理分区"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_index", "database_query-optimization"], "next_skills": ["database_sharding", "database_replication"], "related_skills": ["database_sharding", "database_index"], "scenarios": ["时序数据管理", "大数据量表性能优化", "历史数据归档"]},
+  "related_terms": ["sharding", "index", "query-optimization"],
+  "tags": ["partitioning", "performance", "scalability", "maintenance"],
+  "source": "数据库分区策略"
+}

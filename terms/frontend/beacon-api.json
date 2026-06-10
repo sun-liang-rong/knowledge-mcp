@@ -1,0 +1,19 @@
+{
+  "id": "frontend_beacon_api",
+  "term": "Beacon API",
+  "translation": "信标 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "浏览器提供的用于异步发送少量数据到服务器的 API，保证在页面卸载时也能可靠发送，适合分析和诊断数据上报。",
+  "actual_meaning": "navigator.sendBeacon() 以 POST 方式发送数据，浏览器会在合适的时机（如页面关闭后）发送，不阻塞页面卸载。相比 unload 事件中的同步 XMLHttpRequest，Beacon API 更可靠且不影响页面关闭性能。数据大小限制通常为 64KB。",
+  "when_used": "1. 页面关闭前上报用户行为数据\n2. 发送分析和诊断信息\n3. 上报性能指标数据\n4. 会话结束时同步状态",
+  "example": "```javascript\n// 页面关闭时上报分析数据\nwindow.addEventListener('visibilitychange', () => {\n  if (document.visibilityState === 'hidden') {\n    const data = JSON.stringify({\n      event: 'page_leave',\n      duration: Date.now() - pageLoadTime,\n      scrollDepth: maxScrollPercent\n    });\n    navigator.sendBeacon('/api/analytics', data);\n  }\n});\n\n// 使用 Blob 发送 JSON 数据\nconst blob = new Blob([JSON.stringify({ metric: 'lcp', value: 2500 })], {\n  type: 'application/json'\n});\nnavigator.sendBeacon('/api/metrics', blob);\n\n// 上报用户会话数据\nwindow.addEventListener('beforeunload', () => {\n  navigator.sendBeacon('/api/session', JSON.stringify({\n    sessionId,\n    lastActiveTime: Date.now()\n  }));\n});\n```",
+  "best_practices": ["使用 visibilitychange 事件而非 beforeunload 发送信标", "数据大小控制在 64KB 以内", "使用 Blob 指定 Content-Type", "仅用于关键的诊断和分析数据"],
+  "common_mistakes": ["在 beforeunload 中使用 fetch 替代 Beacon 导致数据丢失", "发送过大数据导致请求被丢弃", "误用 Beacon API 传输需要响应的数据", "未设置正确的 Content-Type"],
+  "error_cases": [{"error": "sendBeacon 返回 false", "solution": "数据大小超过限制或浏览器不支持，检查数据大小和浏览器兼容性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["fetch-api"], "next_skills": ["performance-timeline", "service-worker"], "related_skills": ["performance-observer", "navigation-timing"], "scenarios": ["分析数据上报", "性能指标采集", "用户行为追踪"]},
+  "related_terms": ["fetch-api", "performance-observer", "navigation-timing"],
+  "tags": ["frontend", "网络", "性能监控", "数据上报"],
+  "source": "开发者知识图谱"
+}

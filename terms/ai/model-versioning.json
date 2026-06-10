@@ -1,0 +1,25 @@
+{
+  "id": "ai_model_versioning",
+  "term": "Model Versioning",
+  "translation": "模型版本管理",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "跟踪和管理机器学习模型不同版本的技术",
+  "actual_meaning": "包括模型、数据、代码和配置的版本管理，确保可重现性和可追溯性",
+  "when_used": "模型迭代、团队协作、生产环境管理",
+  "example": "```python\nimport mlflow\nimport hashlib\nimport json\nfrom datetime import datetime\n\nclass ModelVersionManager:\n    def __init__(self, registry_path='model_registry'):\n        self.registry_path = registry_path\n        self.versions = {}\n    \n    def register_model(self, model, metadata):\n        \"\"\"注册新模型版本\"\"\"\n        version_id = self._generate_version_id(metadata)\n        \n        # 保存模型\n        model_path = f'{self.registry_path}/{version_id}/model.pth'\n        torch.save(model.state_dict(), model_path)\n        \n        # 保存元数据\n        metadata['version_id'] = version_id\n        metadata['timestamp'] = datetime.now().isoformat()\n        metadata['model_path'] = model_path\n        \n        with open(f'{self.registry_path}/{version_id}/metadata.json', 'w') as f:\n            json.dump(metadata, f, indent=2)\n        \n        self.versions[version_id] = metadata\n        return version_id\n    \n    def _generate_version_id(self, metadata):\n        content = json.dumps(metadata, sort_keys=True)\n        return hashlib.md5(content.encode()).hexdigest()[:8]\n    \n    def get_model(self, version_id):\n        metadata = self.versions[version_id]\n        model = torch.load(metadata['model_path'])\n        return model, metadata\n\n# 使用MLflow管理版本\nmlflow.set_tracking_uri('http://localhost:5000')\n\nwith mlflow.start_run() as run:\n    # 训练模型\n    model = train_model()\n    \n    # 记录参数\n    mlflow.log_params({'learning_rate': 0.001, 'epochs': 100})\n    \n    # 记录指标\n    mlflow.log_metrics({'accuracy': 0.95, 'loss': 0.05})\n    \n    # 注册模型\n    mlflow.pytorch.log_model(model, 'model')\n    mlflow.register_model(f'runs:/{run.info.run_id}/model', 'my_model')\n\n# 使用DVC进行数据版本控制\n# dvc add data/train.csv\n# git add data/train.csv.dvc\n# git commit -m 'version 1.0'\n# git tag -a v1.0 -m 'first version'\n```",
+  "best_practices": ["使用版本控制工具", "记录完整的训练配置", "维护模型谱系"],
+  "common_mistakes": ["只保存模型不保存配置", "没有版本标签", "忽略数据版本"],
+  "error_cases": [{"error": "无法复现之前的模型", "solution": "记录完整的训练环境和配置"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["版本控制", "模型训练", "实验管理"],
+    "next_skills": ["模型注册", "模型谱系", "MLOps"],
+    "related_skills": ["Git", "实验跟踪", "模型部署"],
+    "scenarios": ["模型迭代", "团队协作", "生产管理"]
+  },
+  "related_terms": ["ai_mlops", "ai_model_deployment", "ai_model_monitoring"],
+  "tags": ["版本管理", "模型管理", "可重现性", "MLOps"],
+  "source": "MLOps实践"
+}

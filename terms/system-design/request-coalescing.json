@@ -1,0 +1,19 @@
+{
+  "id": "system-design_request-coalescing",
+  "term": "Request Coalescing",
+  "translation": "请求合并",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "将多个对同一资源的并发请求合并为一次后端调用的优化模式，减少后端压力并提高整体吞吐量。",
+  "actual_meaning": "Request Coalescing在实际开发中用于解决缓存击穿和并发重复请求问题，确保同一时刻只有一个请求访问后端。",
+  "when_used": "当同一资源可能被大量并发请求且希望减少后端调用次数时使用Request Coalescing。",
+  "example": "// Request Coalescing实现\npublic class CoalescingLoader {\n  private final ConcurrentHashMap<String, CompletableFuture<Data>> inFlight\n    = new ConcurrentHashMap<>();\n  \n  public CompletableFuture<Data> load(String key) {\n    return inFlight.computeIfAbsent(key, k -> {\n      CompletableFuture<Data> future = CompletableFuture.supplyAsync(\n        () -> database.load(k));\n      \n      future.whenComplete((result, error) -> {\n        inFlight.remove(k);  // 完成后移除\n      });\n      \n      return future;\n    });\n  }\n}\n\n// 使用\nCoalescingLoader loader = new CoalescingLoader();\n// 100个并发请求只会触发1次数据库查询\nfor (int i = 0; i < 100; i++) {\n  CompletableFuture<Data> future = loader.load(\"user:123\");\n  future.thenAccept(data -> process(data));\n}",
+  "best_practices": ["使用ConcurrentHashMap跟踪进行中的请求", "设置请求超时避免无限等待", "处理请求失败时通知所有等待者", "监控合并率评估效果"],
+  "common_mistakes": ["不处理请求失败导致等待者永远阻塞", "不清理已完成的Future导致内存泄漏", "合并粒度过大导致延迟增加"],
+  "error_cases": [{"error": "等待者因主请求失败而永远阻塞", "solution": "确保异常时CompletableFuture也完成"}, {"error": "并发量过大导致CompletableFuture堆积", "solution": "设置超时和限制最大等待者数量"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_cache-aside"], "next_skills": ["system-design_request-collapsing"], "related_skills": ["system-design_circuit-breaker"], "scenarios": ["缓存击穿防护", "并发请求优化", "数据库保护"]},
+  "related_terms": ["request-collapsing", "cache-aside", "circuit-breaker"],
+  "tags": ["performance", "concurrency", "optimization"],
+  "source": "缓存击穿防护模式"
+}

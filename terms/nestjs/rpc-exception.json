@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_rpc-exception",
+  "term": "RPC Exception",
+  "translation": "RPC异常",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS微服务中专用的异常类型，用于在RPC通信中抛出和传递错误信息",
+  "actual_meaning": "RpcException包装了微服务调用中的错误，支持传递字符串或对象作为错误信息。会被微服务异常过滤器捕获并转换为对应的错误响应",
+  "when_used": "微服务处理器中需要抛出业务错误、验证失败、资源不存在等场景",
+  "example": "@MessagePattern('find_user')\nasync findUser(@Payload() id: string) {\n  const user = await this.userService.findById(id);\n  if (!user) throw new RpcException('User not found');\n  return user;\n}",
+  "best_practices": ["使用有意义的错误消息", "结合异常过滤器统一处理RPC错误", "避免暴露内部实现细节"],
+  "common_mistakes": ["在HTTP处理器中使用RpcException而非HttpException", "错误消息包含敏感信息"],
+  "error_cases": [{"error": "RpcException未被客户端正确捕获", "solution": "确保客户端使用catchError处理微服务调用错误"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["microservices-nestjs"], "next_skills": ["base-exception-filter"], "related_skills": ["http-exception", "ws-exception", "message-pattern"], "scenarios": ["微服务错误处理", "跨服务错误传播"]},
+  "related_terms": ["http-exception", "ws-exception", "base-exception-filter"],
+  "tags": ["exception", "rpc", "microservice", "error"],
+  "source": "NestJS官方文档"
+}

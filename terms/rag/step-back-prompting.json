@@ -1,0 +1,19 @@
+{
+  "id": "rag_step_back_prompting",
+  "term": "Step-Back Prompting",
+  "translation": "回退提示",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "在回答具体问题前，先生成一个更高层次的抽象问题，检索背景知识后再回答原问题",
+  "actual_meaning": "在实际开发中，将具体问题转化为更一般的背景问题进行检索，获取相关背景知识后再结合原问题生成答案",
+  "when_used": "当具体问题需要背景知识支撑，或直接检索具体问题效果不佳时",
+  "example": "```python\ndef step_back_rag(query):\n    # 生成抽象问题\n    step_back_query = llm.generate(\n        f\"将以下具体问题转化为更一般的背景知识问题:\\n{query}\"\n    )\n    \n    # 先检索背景知识\n    background = retriever.retrieve(step_back_query)\n    \n    # 再检索具体信息\n    specific = retriever.retrieve(query)\n    \n    # 结合生成答案\n    answer = llm.generate(\n        f\"背景知识: {background}\\n具体信息: {specific}\\n问题: {query}\"\n    )\n    return answer\n```",
+  "best_practices": ["设计好的抽象化提示模板", "平衡背景和具体信息", "验证抽象问题的相关性", "两阶段检索结果融合"],
+  "common_mistakes": ["抽象化过度丢失关键信息", "背景信息与原问题关联弱", "两阶段检索增加延迟未优化"],
+  "error_cases": [{"error": "抽象问题偏离原问题意图", "solution": "同时使用原问题和抽象问题进行检索，融合结果"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["query-decomposition"], "next_skills": ["multi-hop-retrieval"], "related_skills": ["query-rewriting", "hypothetical-document-embedding"], "scenarios": ["需要背景知识的问答", "复杂推理", "专业知识查询"]},
+  "related_terms": ["query-decomposition", "query-rewriting"],
+  "tags": ["query", "step-back", "abstraction", "reasoning"],
+  "source": "Step-Back Prompting Research (Google)"
+}

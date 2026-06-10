@@ -1,0 +1,25 @@
+{
+  "id": "js_streaming",
+  "term": "Streaming SSR",
+  "translation": "流式SSR",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "服务端渲染的流式传输技术。",
+  "实际含义": "Streaming SSR允许服务端逐步发送HTML到客户端，而不是等待整个页面渲染完成。它与Suspense配合，提供了更快的首屏加载和更好的用户体验。",
+  "when_used": "1. 首屏加载\n2. 大数据量\n3. SEO\n4. 用户体验\n5. 性能优化",
+  "example": "```javascript\n// 1. React流式SSR\nimport { renderToPipeableStream } from 'react-dom/server';\n\nfunction App() {\n  return (\n    <html>\n      <body>\n        <Suspense fallback={<Skeleton />}>\n          <SlowComponent />\n        </Suspense>\n      </body>\n    </html>\n  );\n}\n\napp.get('/', (req, res) => {\n  const { pipe } = renderToPipeableStream(<App />, {\n    bootstrapScripts: ['/client.js'],\n    onShellReady() {\n      res.statusCode = 200;\n      pipe(res);\n    },\n    onShellError(error) {\n      res.statusCode = 500;\n      res.send('<h1>Something went wrong</h1>');\n    }\n  });\n});\n\n// 2. Next.js App Router\n// 自动支持流式SSR\nexport default function Page() {\n  return (\n    <Suspense fallback={<Skeleton />}>\n      <SlowComponent />\n    </Suspense>\n  );\n}\n\n// 3. 好处\n// 更快的首屏加载\n// 更好的用户体验\n// 支持SEO\n// 渐进式渲染\n\n// 4. 限制\n// 需要Suspense\n// 需要错误边界\n// 需要正确的HTML结构\n```",
+  "best_practices": ["使用Suspense", "使用错误边界", "优化首屏加载"],
+  "common_mistakes": ["不使用Suspense", "不处理错误", "不理解流式"],
+  "error_cases": [{"error": "流式SSR错误", "solution": "检查Suspense和错误边界"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "react", "ssr"],
+    "next_skills": ["react_server_components", "nextjs"],
+    "related_skills": ["react", "ssr", "suspense"],
+    "scenarios": ["首屏加载", "SEO", "性能优化"]
+  },
+  "related_terms": ["ssr", "suspense", "react", "nextjs"],
+  "tags": ["JavaScript", "流式SSR", "React"],
+  "source": "React文档, Next.js文档"
+}

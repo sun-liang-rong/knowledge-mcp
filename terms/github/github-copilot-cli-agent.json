@@ -1,0 +1,19 @@
+{
+  "id": "github_github-copilot-cli-agent",
+  "term": "GitHub Copilot CLI Agent",
+  "translation": "GitHub Copilot命令行Agent",
+  "layer": "Agent层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Copilot在命令行终端中的AI代理模式，可以用自然语言描述操作意图，自动生成并执行shell命令。",
+  "actual_meaning": "CLI Agent将自然语言转换为shell命令，支持gh CLI的扩展。用户描述想要完成的任务，Agent生成对应的命令并解释其作用，可以确认后执行。支持git操作、gh命令、系统管理等。",
+  "when_used": "1. 不确定命令语法时用自然语言描述\n2. 执行复杂的Git操作\n3. GitHub CLI操作辅助\n4. 学习新的命令行工具\n5. 自动化脚本编写",
+  "example": "```bash\n# 使用gh copilot suggest\ngh copilot suggest \"find all PRs authored by me that are still open\"\n# 生成: gh pr list --author @me --state open\n\ngh copilot suggest \"delete all local branches that have been merged\"\n# 生成: git branch --merged main | grep -v main | xargs git branch -d\n\ngh copilot suggest \"show the last 5 commits with their diffs\"\n# 生成: git log -5 -p\n\n# 解释已有命令\ngit rebase -i HEAD~5\ngh copilot explain \"git rebase -i HEAD~5\"\n# 输出详细解释\n\n# 配置\ngit config --global alias.copilot '!gh copilot'\n# 然后使用\ngit copilot suggest \"undo last commit but keep changes\"\n\n# 组合操作\ncopilot \"find files larger than 100MB in git history\"\n# 生成: git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' | awk '/^blob/ {print $3, $4}' | sort -rn | head\n```",
+  "best_practices": ["先理解生成的命令再执行", "用explain模式学习不熟悉的命令", "避免对生产环境直接执行AI生成的命令"],
+  "common_mistakes": ["盲目执行AI生成的rm/mv等破坏性命令", "不理解命令含义就执行", "忽略AI可能生成的过时语法"],
+  "error_cases": [{"error": "copilot command not found", "solution": "安装gh CLI并执行gh extension install github/gh-copilot"}, {"error": "生成的命令不正确", "solution": "提供更多上下文，明确指定操作系统和工具版本"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["github-cli"], "next_skills": ["github-copilot-chat-agent"], "related_skills": ["github-copilot-inline"], "scenarios": ["命令行操作", "自动化脚本"]},
+  "related_terms": ["github-copilot-chat-agent", "github-cli"],
+  "tags": ["github", "copilot", "cli", "agent", "terminal"],
+  "source": "GitHub Copilot CLI文档"
+}

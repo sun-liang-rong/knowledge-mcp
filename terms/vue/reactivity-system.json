@@ -1,0 +1,25 @@
+{
+  "id": "vue_reactivity_system",
+  "term": "Reactivity System",
+  "translation": "响应式系统",
+  "layer": "概念层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "Vue自动追踪数据变化并更新DOM的机制",
+  "actual_meaning": "Vue 3使用Proxy实现响应式，当响应式数据变化时自动触发依赖更新。ref用于基本类型，reactive用于对象，computed用于派生状态",
+  "when_used": "1. 状态管理\n2. 自动DOM更新\n3. 计算属性\n4. 侦听器",
+  "example": "```vue\n<script setup>\nimport { ref, reactive, computed, watch, watchEffect } from 'vue';\n\nconst count = ref(0);\nconst state = reactive({ name: 'Vue', version: 3 });\nconst doubleCount = computed(() => count.value * 2);\n\nwatch(count, (newVal, oldVal) => {\n  console.log(`count changed: ${oldVal} -> ${newVal}`);\n});\n\nwatchEffect(() => {\n  console.log(`Count is: ${count.value}`);\n});\n</script>\n```",
+  "best_practices": ["基本类型用ref，对象用reactive", "computed用于派生状态", "watch用于副作用"],
+  "common_mistakes": ["在模板外忘记.value", "解构reactive丢失响应性", "watch中产生无限循环"],
+  "error_cases": [{"error": "解构reactive对象丢失响应性", "solution": "使用toRefs保持响应性"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["vue-basics", "javascript-proxy"],
+    "next_skills": ["composables", "state-management"],
+    "related_skills": ["ref", "reactive", "computed"],
+    "scenarios": ["状态管理", "数据绑定"]
+  },
+  "related_terms": ["vue", "reactivity"],
+  "tags": ["响应式", "Vue 3", "Proxy"],
+  "source": "Vue官方文档"
+}

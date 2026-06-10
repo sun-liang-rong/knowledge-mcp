@@ -1,0 +1,19 @@
+{
+  "id": "llm_multi_query_attention",
+  "term": "Multi-Query Attention",
+  "translation": "多查询注意力",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "所有查询头共享同一组Key和Value的注意力机制，是GQA的极端情况（G=1），极大减少KV Cache内存。",
+  "actual_meaning": "在实际开发中，MQA将KV Cache减少到1/H，显著降低推理内存和延迟。但可能带来轻微的质量损失。PaLM、Falcon等模型使用MQA。GQA是MQA和MHA之间的折中方案。",
+  "when_used": "极致推理优化、内存受限场景、对推理速度要求极高时使用。",
+  "example": "class MultiQueryAttention(nn.Module):\n    def __init__(self, d_model, n_heads):\n        super().__init__()\n        self.n_heads = n_heads\n        self.d_head = d_model // n_heads\n        self.wq = nn.Linear(d_model, n_heads * self.d_head, bias=False)\n        # K和V只有1个头\n        self.wk = nn.Linear(d_model, self.d_head, bias=False)\n        self.wv = nn.Linear(d_model, self.d_head, bias=False)\n    def forward(self, x):\n        q = self.wq(x).view(B, T, self.n_heads, self.d_head)\n        k = self.wk(x).view(B, T, 1, self.d_head).expand(-1, -1, self.n_heads, -1)\n        v = self.wv(x).view(B, T, 1, self.d_head).expand(-1, -1, self.n_heads, -1)",
+  "best_practices": ["评估质量损失是否可接受", "配合KV Cache优化使用", "考虑使用GQA作为折中"],
+  "common_mistakes": ["不评估质量损失直接使用", "不理解KV Cache的内存节省", "混淆MQA和GQA"],
+  "error_cases": [{"error": "MQA质量明显下降", "solution": "改用GQA增加KV头数"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["multi-head-attention", "grouped-query-attention"], "next_skills": ["flash-attention-v2"], "related_skills": ["grouped-query-attention", "flash-attention-v2"], "scenarios": ["极致推理优化", "内存受限"]},
+  "related_terms": ["grouped-query-attention", "multi-head-attention", "flash-attention-v2"],
+  "tags": ["attention", "efficiency", "mqa"],
+  "source": "Shazeer 2019"
+}

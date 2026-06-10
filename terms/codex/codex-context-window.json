@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-context-window",
+  "term": "Codex Context Window",
+  "translation": "Codex上下文窗口",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "Codex模型单次请求能处理的最大token数量，包括输入（prompt）和输出（completion）的总和。不同模型有不同的窗口大小。",
+  "actual_meaning": "上下文窗口决定了模型能\"看到\"多少信息。GPT-4支持8K/32K/128K tokens，Claude支持200K tokens。超出限制需要截断、摘要或使用检索增强（RAG）策略。",
+  "when_used": "1. 设计prompt时考虑token预算\n2. 处理长文档分析\n3. 多轮对话的历史管理\n4. 选择合适的模型\n5. 优化成本和质量平衡",
+  "example": "```python\nimport tiktoken\n\n# 计算token数量\ndef count_tokens(text: str, model: str = \"gpt-4\") -> int:\n    encoding = tiktoken.encoding_for_model(model)\n    return len(encoding.encode(text))\n\n# 检查是否超出上下文窗口\ndef check_context_limit(messages: list, model: str = \"gpt-4\") -> dict:\n    limits = {\n        \"gpt-4\": 8192,\n        \"gpt-4-32k\": 32768,\n        \"gpt-4-turbo\": 128000,\n        \"gpt-3.5-turbo\": 16385\n    }\n    total_tokens = sum(count_tokens(m[\"content\"], model) for m in messages)\n    limit = limits.get(model, 8192)\n    return {\n        \"used\": total_tokens,\n        \"limit\": limit,\n        \"remaining\": limit - total_tokens,\n        \"percentage\": f\"{total_tokens/limit*100:.1f}%\"\n    }\n\n# 截断策略\ndef truncate_messages(messages: list, max_tokens: int = 4000) -> list:\n    \"\"\"保留system prompt和最近的消息\"\"\"\n    system_msgs = [m for m in messages if m[\"role\"] == \"system\"]\n    other_msgs = [m for m in messages if m[\"role\"] != \"system\"]\n\n    truncated = []\n    current_tokens = sum(count_tokens(m[\"content\"]) for m in system_msgs)\n\n    # 从最新的消息开始保留\n    for msg in reversed(other_msgs):\n        msg_tokens = count_tokens(msg[\"content\"])\n        if current_tokens + msg_tokens > max_tokens:\n            break\n        truncated.insert(0, msg)\n        current_tokens += msg_tokens\n\n    return system_msgs + truncated\n```",
+  "best_practices": ["选择模型前评估上下文需求", "实现自动截断避免超出限制", "用tiktoken准确计算token数"],
+  "common_mistakes": ["忽略输出token也占用窗口", "不考虑不同模型的token化差异", "截断时丢失关键上下文"],
+  "error_cases": [{"error": "maximum context length exceeded", "solution": "截断消息或切换到更大窗口的模型"}, {"error": "token计算不准确", "solution": "使用tiktoken库而非简单字符计数"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": ["codex-token-counting", "codex-memory-management"], "related_skills": ["codex-cost-calculation"], "scenarios": ["API开发", "成本优化"]},
+  "related_terms": ["codex-token-counting", "codex-cost-calculation", "codex-memory-management"],
+  "tags": ["codex", "context", "tokens", "limits"],
+  "source": "OpenAI API文档 Models"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-refactoring-techniques",
+  "term": "Claude Refactoring Techniques",
+  "translation": "Claude 重构技巧",
+  "layer": "最佳实践层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "使用 Claude Code 进行代码重构的技术和方法论，包括安全重构策略和大范围变更管理。",
+  "actual_meaning": "Claude 可以安全地进行跨文件重构，通过理解代码依赖关系避免破坏性变更，并在重构后运行测试验证正确性。",
+  "when_used": "需要重命名公共接口、提取组件、改善代码结构或进行大规模架构调整时。",
+  "example": "```bash\n# 安全重构：重命名函数并更新所有引用\nclaude \"将 UserService.findAll() 重命名为 getAllUsers()，更新所有引用\"\n\n# 提取组件\nclaude \"将 Dashboard.tsx 中的图表逻辑提取到独立的 ChartComponent\"\n\n# 渐进式重构\nclaude \"将这个 class 组件重构为函数组件，保持相同的 props 接口\"\n```",
+  "best_practices": ["重构前确保有完整的测试覆盖", "让 Claude 先分析影响范围再执行", "分步骤进行大范围重构，每步验证"],
+  "common_mistakes": ["一次性进行过大的重构", "重构后不运行测试验证", "不考虑向后兼容性"],
+  "error_cases": [{"error": "Refactoring broke tests", "solution": "让 Claude 运行测试并修复失败的测试"}, {"error": "Missing references after rename", "solution": "使用 Grep 搜索确认所有引用已更新"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["claude-code-review", "claude-test-strategy"], "next_skills": ["claude-teams"], "related_skills": ["refactoring-pattern", "multi-file-editing", "test-generation"], "scenarios": ["架构优化", "代码清理", "技术债处理"]},
+  "related_terms": ["refactoring-pattern", "multi-file-editing", "test-generation"],
+  "tags": ["refactoring", "code-quality", "architecture"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/overview"
+}

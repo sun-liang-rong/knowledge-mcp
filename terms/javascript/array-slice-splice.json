@@ -1,0 +1,19 @@
+{
+  "id": "javascript_array_slice_splice",
+  "term": "Array Slice vs Splice",
+  "translation": "数组截取与拼接方法",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "slice() 返回数组的浅拷贝片段（不修改原数组），splice() 从数组中删除/插入/替换元素（修改原数组）。两者名称相似但行为截然不同。",
+  "actual_meaning": "slice 用于提取子数组或复制数组，是非变异操作；splice 用于就地修改数组（增删改），是变异操作。名称容易混淆，是初学者常见坑点。",
+  "when_used": "slice: 需要复制数组、获取子集、分页时使用。splice: 需要在指定位置插入/删除/替换元素时使用。",
+  "example": "const arr = [1, 2, 3, 4, 5];\n\n// slice - 不修改原数组\nconst sub = arr.slice(1, 3); // [2, 3]\nconst copy = arr.slice(); // [1,2,3,4,5] 浅拷贝\nconst last = arr.slice(-2); // [4, 5]\n\n// splice - 修改原数组\nconst removed = arr.splice(1, 2); // 返回 [2,3]，arr 变为 [1,4,5]\narr.splice(1, 0, 'a', 'b'); // 在索引1插入，arr 变为 [1,'a','b',4,5]\narr.splice(1, 1, 'x'); // 替换索引1的元素",
+  "best_practices": ["记住 slice 是非变异的，splice 是变异的", "复制数组优先用 [...arr] 或 structuredClone", "splice 返回被删除元素的数组", "slice 支持负数索引表示从末尾计算"],
+  "common_mistakes": ["混淆 slice 和 splice 的行为", "slice 的结束索引不包含在结果中", "splice 的第二个参数是删除数量而非结束索引"],
+  "error_cases": [{"error": "arr.slice is not a function", "solution": "确认变量是数组，类数组对象需要先 Array.from() 转换"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["javascript_arrays"], "next_skills": ["javascript_array_mutation", "javascript_shallow_clone"], "related_skills": ["javascript_spread_rest", "javascript_array_iteration"], "scenarios": ["分页功能", "数组复制", "列表增删改"]},
+  "related_terms": ["Array.prototype.slice", "Array.prototype.splice", "Array.prototype.toSpliced"],
+  "tags": ["array", "slice", "splice", "mutation"],
+  "source": "ECMAScript Specification"
+}

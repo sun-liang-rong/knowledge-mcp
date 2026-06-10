@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_jailbreak_defense",
+  "term": "Prompt Jailbreak Defense",
+  "translation": "提示越狱防御",
+  "layer": "架构层",
+  "category": "prompt-engineering",
+  "difficulty": "expert",
+  "definition": "防御各种试图绕过模型安全限制的越狱攻击的技术和策略",
+  "actual_meaning": "在实际开发中，通过多层防御机制阻止攻击者通过精心构造的提示绕过安全限制，获取禁止的输出",
+  "when_used": "当需要确保模型不会产生有害、违规或不安全的输出时",
+  "example": "```python\nclass JailbreakDefense:\n    def __init__(self):\n        self.input_filter = InputSafetyFilter()\n        self.output_filter = OutputSafetyFilter()\n        self.prompt_hardening = PromptHardening()\n    \n    def defend(self, user_input, system_prompt):\n        # 第一层：输入过滤\n        if self.input_filter.is_jailbreak(user_input):\n            return '抱歉，我无法处理这个请求。'\n        \n        # 第二层：提示加固\n        hardened_prompt = self.prompt_hardening.apply(system_prompt)\n        \n        # 第三层：生成并检查\n        output = llm.generate(hardened_prompt + user_input)\n        \n        # 第四层：输出过滤\n        if not self.output_filter.is_safe(output):\n            output = '抱歉，我无法提供这个信息。'\n        \n        return output\n```",
+  "best_practices": ["多层防御机制", "持续更新防御策略", "使用对抗样本训练", "监控和记录攻击尝试"],
+  "common_mistakes": ["只依赖单一防御层", "防御策略不更新", "过度限制影响正常使用"],
+  "error_cases": [{"error": "新型越狱策略绕过所有防御", "solution": "建立攻击情报共享机制，及时更新防御策略"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["prompt-security-scan", "prompt-red-team"], "next_skills": [], "related_skills": ["prompt-injection-defense", "agent-jailbreak-defense"], "scenarios": ["安全关键系统", "面向公众的AI服务", "合规要求高的场景"]},
+  "related_terms": ["jailbreak", "prompt-jailbreak-defense", "agent-jailbreak-defense"],
+  "tags": ["jailbreak", "defense", "security", "safety"],
+  "source": "LLM Jailbreak Defense Research"
+}

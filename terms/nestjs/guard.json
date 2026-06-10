@@ -1,0 +1,21 @@
+{
+  "id": "nestjs_guard",
+  "term": "Guard",
+  "translation": "守卫",
+  "layer": "概念层",
+  "category": "nestjs",
+  "sub_category": "NestJS框架",
+  "difficulty": "intermediate",
+  "definition": "NestJS中用于权限控制的类，实现CanActivate接口，决定请求是否被允许处理。",
+  "actual_meaning": "Guard是NestJS的授权层。它在路由处理之前执行，根据用户身份、角色或权限决定是否放行请求。Guard可以应用于控制器、方法或全局级别。常见的AuthGuard验证JWT token，RoleGuard检查用户角色。",
+  "when_used": "1. 用户认证验证\n2. 角色权限控制\n3. API访问限制\n4. 条件性路由保护",
+  "example": "```typescript\n@Injectable()\nexport class RolesGuard implements CanActivate {\n  constructor(private reflector: Reflector) {}\n\n  canActivate(context: ExecutionContext): boolean {\n    const roles = this.reflector.get<string[]>('roles', context.getHandler());\n    if (!roles) return true;\n    \n    const request = context.switchToHttp().getRequest();\n    const user = request.user;\n    return roles.includes(user.role);\n  }\n}\n\n// 使用\n@Roles('admin')\n@UseGuards(AuthGuard, RolesGuard)\n@Delete(':id')\nremove(@Param('id') id: string) {\n  return this.userService.remove(id);\n}\n```",
+  "common_misunderstanding": "1. Guard不是中间件\n2. Guard按顺序执行，顺序很重要\n3. 返回false会抛出ForbiddenException",
+  "error_cases": [{"error": "Guard顺序错误", "description": "AuthGuard在RoleGuard之后执行导致错误", "solution": "确保认证Guard在授权Guard之前"}],
+  "related_terms": ["nestjs_interceptor", "nestjs_pipe", "nestjs_decorator", "auth"],
+  "tags": ["nestjs", "NestJS框架", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

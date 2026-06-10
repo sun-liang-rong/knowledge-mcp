@@ -1,0 +1,19 @@
+{
+  "id": "javascript_logical_assignment_operators",
+  "term": "Logical Assignment Operators",
+  "translation": "逻辑赋值运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "ES2021 引入的三个逻辑赋值运算符：&&=（逻辑与赋值）、||=（逻辑或赋值）、??=（空值合并赋值），结合逻辑运算和赋值操作。",
+  "actual_meaning": "简化了条件赋值的常见模式，使代码更简洁。||= 用于设置默认值，&&= 用于条件清理，??= 用于 nullish 检查后赋值。",
+  "when_used": "需要根据条件为变量赋值、设置默认值、条件更新属性时使用。",
+  "example": "// ||= 逻辑或赋值（假值时赋值）\nlet a = '';\na ||= 'default'; // a = 'default'\n\n// &&= 逻辑与赋值（真值时赋值）\nlet b = 'hello';\nb &&= b.toUpperCase(); // b = 'HELLO'\nlet c = 0;\nc &&= c * 2; // c = 0（短路，不执行赋值）\n\n// ??= 空值合并赋值\nlet d = null;\nd ??= 42; // d = 42\n\n// 实际应用\nconst options = {\n  debug: false,\n  name: null,\n  timeout: 0\n};\noptions.debug ||= true; // false → true\noptions.name ??= 'default'; // null → 'default'\noptions.timeout ||= 5000; // 0 → 5000（注意！）",
+  "best_practices": ["||= 适合设置默认值但注意 0、''、false 也会触发", "??= 更精确，只在 null/undefined 时赋值", "&&= 适合条件性清理或转换", "理解短路求值：左侧为假值时 &&= 不执行，为真值时 ||= 不执行"],
+  "common_mistakes": ["对 0 或 '' 使用 ||= 导致意外覆盖", "混淆 ||= 和 ??= 的行为差异", "左侧表达式有副作用时可能导致意外"],
+  "error_cases": [{"error": "Unexpected token '||='", "solution": "检查环境是否支持 ES2021，使用 Babel 转译"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_logical_operators", "javascript_assignment_operators"], "next_skills": ["javascript_short_circuit"], "related_skills": ["javascript_nullish_coalescing_js", "javascript_truthy_falsy"], "scenarios": ["默认值设置", "条件更新", "配置初始化"]},
+  "related_terms": ["nullish-coalescing-assign", "logical-operators", "assignment-operators"],
+  "tags": ["operator", "es2021", "logical", "assignment"],
+  "source": "ECMAScript 2021"
+}

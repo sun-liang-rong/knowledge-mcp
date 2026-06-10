@@ -1,0 +1,21 @@
+{
+  "id": "frontend_media_queries",
+  "term": "Media Queries",
+  "translation": "媒体查询",
+  "layer": "术语层",
+  "category": "frontend",
+  "sub_category": "CSS布局",
+  "difficulty": "beginner",
+  "definition": "Media Queries是CSS3的条件规则，根据设备特性（如屏幕宽度、分辨率、方向等）应用不同的样式规则，是实现响应式设计的核心技术。",
+  "actual_meaning": "媒体查询通过@media规则定义断点，在不同屏幕尺寸下切换布局和样式。它是最基础也是最常用的响应式设计方案。通常结合移动优先策略，先写移动端样式，再通过min-width逐步增强桌面端样式。",
+  "when_used": "1. 实现响应式网页布局，适配手机、平板、桌面\n2. 根据设备方向（横屏/竖屏）调整样式\n3. 针对打印样式做特殊处理",
+  "example": "```css\n/* 移动优先：默认移动端样式 */\n.container {\n  padding: 16px;\n  font-size: 14px;\n}\n\n/* 平板 */\n@media (min-width: 768px) {\n  .container {\n    padding: 24px;\n    font-size: 16px;\n    max-width: 720px;\n    margin: 0 auto;\n  }\n}\n\n/* 桌面 */\n@media (min-width: 1024px) {\n  .container {\n    max-width: 960px;\n  }\n}\n\n/* 横屏模式 */\n@media (orientation: landscape) {\n  .sidebar { display: block; }\n}\n```",
+  "common_misunderstanding": "1. 媒体查询断点应该跟随设备尺寸——断点应根据内容布局何时需要调整来决定，而非特定设备\n2. 媒体查询会影响性能——CSS媒体查询本身性能开销可忽略不计",
+  "error_cases": [{"error": "媒体查询不生效", "description": "CSS规则在目标尺寸下未被应用", "solution": "检查viewport meta标签是否设置、媒体查询语法是否正确、CSS优先级是否被覆盖"}, {"error": "断点闪烁", "description": "页面加载时出现布局跳动", "solution": "确保关键CSS内联，避免在不同断点间有大的布局差异"}],
+  "related_terms": ["container-queries", "responsive-design", "viewport", "breakpoints"],
+  "tags": ["frontend", "css布局", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

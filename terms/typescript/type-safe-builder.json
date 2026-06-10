@@ -1,0 +1,19 @@
+{
+  "id": "typescript_type_safe_builder",
+  "term": "Type-Safe Builder Pattern",
+  "translation": "类型安全的构建者模式",
+  "layer": "架构层",
+  "category": "typescript",
+  "difficulty": "expert",
+  "definition": "使用 TypeScript 条件类型和泛型实现的构建者模式，确保构建过程中的每一步都产生正确的类型，build() 时验证所有必填属性已设置。",
+  "actual_meaning": "传统构建者模式在 TypeScript 中不检查必填属性是否已设置。类型安全版本通过追踪已设置的属性集合（使用泛型参数或映射类型），在编译时确保 build() 只能在所有必填属性设置后调用。常用于复杂配置对象、SQL 查询构建器、HTTP 请求构建器。",
+  "when_used": "1. 构建复杂配置对象\n2. SQL 查询构建器\n3. HTTP 请求构建器\n4. 表单验证器链",
+  "example": "```typescript\n// 类型安全的构建者\ntype RequiredKeys<T> = {\n  [K in keyof T]-?: undefined extends T[K] ? never : K\n}[keyof T];\n\ninterface UserConfig {\n  name: string;\n  email: string;\n  age?: number;\n  role?: string;\n}\n\ntype Missing<T, K extends keyof T = keyof T> =\n  K extends K ? undefined extends T[K] ? never : K : never;\n\nclass UserBuilder<Set extends keyof UserConfig = never> {\n  private data: Partial<UserConfig> = {};\n\n  set<K extends keyof UserConfig>(key: K, value: UserConfig[K]):\n    UserBuilder<Set | K> {\n    this.data[key] = value;\n    return this as any;\n  }\n\n  build(this: UserBuilder<RequiredKeys<UserConfig>>): UserConfig {\n    return this.data as UserConfig;\n  }\n}\n\n// 使用\nconst user = new UserBuilder()\n  .set('name', 'Alice')  // Set: 'name'\n  .set('email', 'a@b.com') // Set: 'name' | 'email'\n  .build(); // OK: 必填属性已全部设置\n\n// const bad = new UserBuilder()\n//   .set('name', 'Alice')\n//   .build(); // Error: 缺少 email\n```",
+  "best_practices": ["使用泛型参数追踪已设置的属性", "在 build() 上使用 this 类型约束", "支持链式调用返回更新后的类型", "提供默认值简化构建过程"],
+  "common_mistakes": ["泛型参数追踪不完整导致类型漏洞", "链式调用中间类型丢失", "build 方法约束过严或过松", "忽略可选属性的正确处理"],
+  "error_cases": [{"error": "Property 'build' does not exist", "solution": "确保所有必填属性已通过 set 设置"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["mapped-types", "conditional-types-adv", "generic-constraints"], "next_skills": ["type-safe-api-client", "type-safe-orm"], "related_skills": ["type-safe-state-machine"], "scenarios": ["配置构建", "查询构建器", "请求构建器"]},
+  "related_terms": ["mapped-types", "conditional-types", "generics"],
+  "tags": ["typescript", "设计模式", "构建者", "类型安全"],
+  "source": "开发者知识图谱"
+}

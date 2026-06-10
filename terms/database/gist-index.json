@@ -1,0 +1,19 @@
+{
+  "id": "database_gist-index",
+  "term": "GiST Index (Generalized Search Tree)",
+  "translation": "通用搜索树索引",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "PostgreSQL中的通用搜索树索引框架，支持多种数据类型的复杂查询，包括几何数据、范围类型、全文搜索和相似度查询。",
+  "actual_meaning": "GiST索引在实际开发中主要用于空间数据查询(如PostGIS)、范围类型查询(如时间范围重叠)和KNN最近邻搜索。",
+  "when_used": "当需要进行空间查询、范围重叠查询或最近邻搜索时使用GiST索引。",
+  "example": "-- 时间范围重叠查询\nCREATE INDEX idx_timerange ON reservations USING GST(period);\n\nSELECT * FROM reservations\nWHERE period && tstzrange('2024-06-01', '2024-06-30');\n\n-- PostGIS空间查询\nCREATE INDEX idx_geom ON places USING GIST(location);\n\nSELECT name FROM places\nWHERE ST_DWithin(\n  location,\n  ST_MakePoint(116.4, 39.9)::geography,\n  1000  -- 1公里\n);\n\n-- KNN最近邻\nSELECT name, location <-> ST_MakePoint(116.4, 39.9) AS distance\nFROM places ORDER BY distance LIMIT 5;",
+  "best_practices": ["对空间数据和范围类型使用GiST索引", "利用KNN操作符进行最近邻搜索", "平衡索引大小和查询精度", "定期VACUUM维护索引"],
+  "common_mistakes": ["GiST索引误用为精确匹配索引", "不理解GiST的损失性(Lossy)特点", "忽略了GiST索引的构建时间"],
+  "error_cases": [{"error": "GiST索引查询结果不精确", "solution": "GiST是损失性索引，需要二次验证(Recheck)"}, {"error": "空间查询未使用索引", "solution": "确保使用ST_DWithin而非ST_Distance，检查数据类型"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_index", "database_gin-index"], "next_skills": ["database_spgist-index"], "related_skills": ["database_gin-index"], "scenarios": ["GIS地理查询", "时间范围查询", "KNN搜索"]},
+  "related_terms": ["index", "gin-index", "spgist-index"],
+  "tags": ["index", "gist", "spatial", "postgresql"],
+  "source": "PostgreSQL GiST文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ai_t5",
+  "term": "T5",
+  "translation": "T5模型",
+  "layer": "框架层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "Google提出的Text-to-Text Transfer Transformer，将所有NLP任务统一为文本到文本的格式进行处理。",
+  "actual_meaning": "T5的核心创新是将分类、翻译、摘要、问答等所有任务都转化为\"输入文本→输出文本\"的统一框架。它使用完整的Encoder-Decoder Transformer架构，通过C4（Colossal Clean Crawled Corpus）数据集进行预训练。T5的统一框架简化了多任务学习，也便于迁移学习。",
+  "when_used": "1. 多任务NLP系统\n2. 文本摘要\n3. 机器翻译\n4. 文本分类（以文本形式输出标签）\n5. 问答系统",
+  "example": "```python\nfrom transformers import T5Tokenizer, T5ForConditionalGeneration\nimport torch\n\n# 加载T5模型\ntokenizer = T5Tokenizer.from_pretrained(\"t5-base\")\nmodel = T5ForConditionalGeneration.from_pretrained(\"t5-base\")\n\n# 文本摘要\ndef summarize(text, max_length=150):\n    input_text = f\"summarize: {text}\"\n    inputs = tokenizer(input_text, return_tensors=\"pt\", max_length=512, truncation=True)\n    \n    with torch.no_grad():\n        summary_ids = model.generate(\n            inputs[\"input_ids\"],\n            max_length=max_length,\n            num_beams=4,\n            length_penalty=2.0,\n            early_stopping=True\n        )\n    \n    return tokenizer.decode(summary_ids[0], skip_special_tokens=True)\n\n# 翻译\ndef translate_en_to_fr(text):\n    input_text = f\"translate English to French: {text}\"\n    inputs = tokenizer(input_text, return_tensors=\"pt\", max_length=512, truncation=True)\n    \n    with torch.no_grad():\n        output_ids = model.generate(inputs[\"input_ids\"], max_length=128)\n    \n    return tokenizer.decode(output_ids[0], skip_special_tokens=True)\n\n# 文本分类（作为文本生成任务）\ndef classify(text):\n    input_text = f\"classify: {text}\"\n    inputs = tokenizer(input_text, return_tensors=\"pt\", max_length=512, truncation=True)\n    \n    with torch.no_grad():\n        output_ids = model.generate(inputs[\"input_ids\"], max_length=10)\n    \n    return tokenizer.decode(output_ids[0], skip_special_tokens=True)\n\n# 使用FLAN-T5（指令微调版本）\nfrom transformers import AutoTokenizer, AutoModelForSeq2SeqLM\n\ntokenizer = AutoTokenizer.from_pretrained(\"google/flan-t5-large\")\nmodel = AutoModelForSeq2SeqLM.from_pretrained(\"google/flan-t5-large\")\n\n# FLAN-T5支持更好的零样本和少样本能力\ninput_text = \"Is the following sentence positive or negative? The movie was amazing.\"\ninputs = tokenizer(input_text, return_tensors=\"pt\")\noutput = model.generate(**inputs, max_new_tokens=10)\nprint(tokenizer.decode(output[0], skip_special_tokens=True))  # positive\n```",
+  "best_practices": ["根据任务添加正确的前缀提示", "选择合适大小的T5版本平衡性能和资源", "使用FLAN-T5获得更好的指令跟随能力", "微调时保持文本到文本格式的一致性"],
+  "common_mistakes": ["忘记添加任务前缀导致效果差", "输入长度超限不做截断", "混淆T5和BERT的使用场景", "生成任务不设置max_length导致无限生成"],
+  "error_cases": [{"error": "生成质量差", "solution": "调整beam search参数，使用FLAN-T5版本"}, {"error": "推理速度慢", "solution": "使用较小模型或量化加速"}, {"error": "多任务冲突", "solution": "使用混合训练策略和任务采样"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["transformer", "bert", "gpt-architecture"], "next_skills": ["llm-fine-tuning", "instruction-tuning"], "related_skills": ["bert", "gpt-architecture", "seq2seq"], "scenarios": ["文本摘要", "翻译", "多任务NLP"]},
+  "related_terms": ["transformer", "bert", "gpt-architecture", "encoder-decoder"],
+  "tags": ["AI", "NLP", "T5", "文本生成"],
+  "source": "T5(Raffel et al. 2020), FLAN-T5(Wei et al. 2022)"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "git_patch",
+  "term": "git format-patch / git am",
+  "translation": "Git 补丁",
+  "layer": "工具层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "Git 的补丁生成和应用工具，format-patch 将提交导出为 .patch 文件，am 将补丁文件应用为提交。",
+  "actual_meaning": "补丁工作流在邮件列表协作的开源项目中常见，也用于离线传输代码变更。补丁文件保留提交信息和作者信息。",
+  "when_used": "邮件列表协作、离线传输代码变更、开源贡献、代码审查（非 GitHub）。",
+  "example": "# 生成最近 3 个提交的补丁\ngit format-patch HEAD~3\n# 生成单个补丁\ngit format-patch -1 HEAD\n# 应用补丁\ngit am 0001-fix-bug.patch\n# 应用普通 diff 补丁\ngit apply fix.patch",
+  "best_practices": ["使用 format-patch 而非简单 diff", "补丁文件命名有意义", "应用前先检查补丁内容", "配合 git send-email 发送补丁"],
+  "common_mistakes": ["混淆 format-patch 和 git diff 输出", "am 失败时不知道 --abort", "补丁不包含二进制文件变更"],
+  "error_cases": [{"error": "patch does not apply", "solution": "git apply --reject 查看失败部分手动处理"}, {"error": "am failed", "solution": "git am --abort 后调整补丁重新应用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["git-remote"], "next_skills": [], "related_skills": ["git-bundle", "git-remote"], "scenarios": ["邮件列表贡献", "离线协作", "代码分发"]},
+  "related_terms": ["git-bundle", "git-remote"],
+  "tags": ["git", "patch", "format-patch", "contribution"],
+  "source": "https://git-scm.com/docs/git-format-patch"
+}

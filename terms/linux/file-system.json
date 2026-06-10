@@ -1,0 +1,37 @@
+{
+  "id": "linux_file_system",
+  "term": "File System",
+  "translation": "Linux文件系统",
+  "layer": "术语层",
+  "category": "linux",
+  "sub_category": "系统基础",
+  "difficulty": "beginner",
+  "definition": "Linux中文件和目录的组织方式，采用树形层级结构，一切皆文件（Everything is a file）是其核心设计哲学。",
+  "actual_meaning": "Linux文件系统以根目录（/）为起点形成单一的树形结构。所有硬件设备、进程信息、网络配置等都以文件形式呈现。常见的文件系统类型包括ext4（最常用）、XFS（适合大文件）、Btrfs（支持快照和压缩）等。理解Linux目录结构（如/etc存放配置、/var存放可变数据、/home存放用户目录）是进行系统管理和应用部署的基础。",
+  "when_used": "1. 部署应用时需要了解日志、配置文件、数据文件的存放位置\n2. 磁盘空间不足时需要排查大文件和清理空间\n3. 配置Docker Volume或Kubernetes PV时需要理解挂载点\n4. 编写Shell脚本处理文件路径时",
+  "example": "```bash\n# 1. 目录结构概览\n# /              根目录\n# /bin           基本命令（ls, cp, mv等）\n# /sbin          系统管理命令（fdisk, iptables等）\n# /etc           系统和应用配置文件\n# /home          用户主目录\n# /root          root用户主目录\n# /var           可变数据（日志、缓存、数据库）\n# /var/log       系统和应用日志\n# /tmp           临时文件（重启后可能清除）\n# /opt           第三方软件安装目录\n# /usr           用户级程序和数据\n# /usr/local     本地安装的软件\n# /proc          虚拟文件系统（进程和内核信息）\n# /sys           硬件和内核信息\n# /dev           设备文件\n# /mnt           临时挂载点\n# /boot          启动相关文件\n\n# 2. 文件类型\n# -  普通文件\n# d  目录\n# l  符号链接（软链接）\n# b  块设备（硬盘、U盘）\n# c  字符设备（终端、串口）\n# p  命名管道\n# s  套接字\nls -la  # 查看文件类型和权限\n\n# 3. 常用文件操作\n# 查看文件系统使用情况\ndf -h\n\n# 查看目录大小\ndu -sh /var/log\ndu -sh /var/log/* | sort -rh | head -10\n\n# 查找大文件\nfind / -type f -size +100M -exec ls -lh {} \\; 2>/dev/null\n\n# 查找文件\nfind /etc -name \"*.conf\" -type f\nfind /var/log -name \"*.log\" -mtime -7  # 最近7天修改的\n\n# 文件链接\n# 硬链接（同一文件系统，删除原文件不影响）\nln /path/to/file /path/to/hardlink\n\n# 软链接/符号链接（可跨文件系统）\nln -s /path/to/file /path/to/symlink\n\n# 4. 磁盘管理\n# 查看磁盘分区\nlsblk\nfdisk -l\n\n# 查看挂载点\nmount | grep \"^/\"\ncat /etc/fstab  # 开机自动挂载配置\n\n# 挂载文件系统\nmount /dev/sdb1 /mnt/data\n\n# 5. /proc文件系统（运行时信息）\n# CPU信息\ncat /proc/cpuinfo\n\n# 内存信息\ncat /proc/meminfo\n\n# 进程信息\ncat /proc/self/status  # 当前进程状态\nls /proc/1234/fd       # 进程打开的文件描述符\n\n# 系统信息\ncat /proc/version\ncat /proc/uptime\n\n# 6. 重要配置文件\n# /etc/fstab          文件系统挂载表\n# /etc/hosts          主机名解析\n# /etc/resolv.conf    DNS配置\n# /etc/passwd         用户信息\n# /etc/group          组信息\n# /etc/shadow         密码信息\n# /etc/sudoers        sudo权限配置\n# /etc/ssh/sshd_config  SSH服务配置\n# /etc/nginx/nginx.conf  Nginx配置\n# /etc/systemd/system/   自定义服务单元\n```\n\n```bash\n# 7. 文件系统检查和修复\n# 检查文件系统\nfsck /dev/sda1\n\n# 查看文件系统类型\nblkid /dev/sda1\nfile -sL /dev/sda1\n\n# 8. inotify文件监控\n# 监控文件变化（需要inotify-tools）\ninotifywait -m /etc/nginx/\ninotifywait -m -r /app/config/ -e modify,create,delete\n```",
+  "common_misunderstanding": "1. 混淆硬链接和软链接，硬链接共享同一inode不能跨文件系统，软链接是独立文件可以跨文件系统\n2. 忽略/tmp和/var/tmp的区别，/tmp重启后可能被清理，/var/tmp通常保留更长时间\n3. 在/目录下随意创建文件，应遵循FHS（Filesystem Hierarchy Standard）规范",
+  "error_cases": [
+    {
+      "error": "磁盘空间不足",
+      "description": "系统提示No space left on device",
+      "solution": "使用df -h查看磁盘使用，du -sh定位大文件，清理日志（/var/log）和临时文件（/tmp）"
+    },
+    {
+      "error": "文件系统只读",
+      "description": "无法写入文件，提示Read-only file system",
+      "solution": "可能是磁盘错误导致自动只读挂载，使用fsck修复后重新挂载：mount -o remount,rw /"
+    },
+    {
+      "error": "inode耗尽",
+      "description": "磁盘空间有剩余但无法创建文件",
+      "solution": "使用df -i查看inode使用情况，清理大量小文件（如邮件队列、session文件）"
+    }
+  ],
+  "related_terms": ["linux_permissions", "linux_shell_scripting", "linux_process_management"],
+  "tags": ["linux", "文件系统", "系统基础", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

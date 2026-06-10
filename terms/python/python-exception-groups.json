@@ -1,0 +1,19 @@
+{
+  "id": "python_python_exception_groups",
+  "term": "Python Exception Groups",
+  "translation": "Python 异常组",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "Python 3.11 引入的 ExceptionGroup，可以将多个异常打包为一个组同时抛出，配合 except* 语法分别处理不同类型的异常。",
+  "actual_meaning": "ExceptionGroup 解决了并发场景下多个任务同时失败时只能抛出一个异常的问题，TaskGroup 自动使用 ExceptionGroup。",
+  "when_used": "asyncio.TaskGroup 中多个任务并发失败、批量处理中多个项同时出错、需要同时报告多个验证错误时。",
+  "example": "import asyncio\n\nasync def main():\n    try:\n        async with asyncio.TaskGroup() as tg:\n            tg.create_task(task1())\n            tg.create_task(task2())\n    except* ValueError as eg:\n        for exc in eg.exceptions:\n            print(f'ValueError: {exc}')\n    except* TypeError as eg:\n        for exc in eg.exceptions:\n            print(f'TypeError: {exc}')",
+  "best_practices": ["使用 except* 处理 ExceptionGroup 中的特定类型", "TaskGroup 自动包装并发异常为 ExceptionGroup", "在库代码中合理使用 ExceptionGroup 传递多个错误"],
+  "common_mistakes": ["用普通 except 捕获 ExceptionGroup", "未处理 ExceptionGroup 中的所有异常类型", "混淆 ExceptionGroup 和单个异常的处理"],
+  "error_cases": [{"error": "unhandled ExceptionGroup", "solution": "使用 except* 语法捕获并处理 ExceptionGroup 中的异常"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["exceptions", "asyncio-task"], "next_skills": [], "related_skills": ["asyncio-task", "exceptions"], "scenarios": ["并发错误处理", "批量验证", "异步任务组"]},
+  "related_terms": ["exception-group", "except*", "task-group", "asyncio"],
+  "tags": ["python", "exceptions", "asyncio", "3.11"],
+  "source": "PEP 654"
+}

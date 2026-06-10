@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_compose_include",
+  "term": "Docker Compose Include",
+  "translation": "Docker Compose 引入配置",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "include 关键字允许在 Compose 文件中引入一个或多个其他 Compose 文件，支持路径通配符和远程 URL。",
+  "actual_meaning": "Compose V2 引入的特性，用于替代 extends 实现更灵活的配置组合，支持模块化管理大型 Compose 配置。",
+  "when_used": "大型项目的配置模块化管理、跨团队共享通用服务定义、微服务架构中的服务组合。",
+  "example": "include:\n  - path: ./common.yml\n  - path: ./services/web/*.yml\n  - path: https://example.com/compose.yml",
+  "best_practices": ["按功能模块拆分 Compose 文件", "使用路径通配符简化配置", "避免循环引用"],
+  "common_mistakes": ["路径错误导致文件未找到", "循环引用导致无限递归", "未理解 include 与 extends 的区别"],
+  "error_cases": [{"error": "include path not found", "solution": "检查路径是否正确，使用相对于主文件的路径"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["docker-compose-v2", "docker-compose-extends"], "next_skills": ["docker-compose-profiles"], "related_skills": ["kustomize-base", "kustomize-overlay"], "scenarios": ["大型项目配置管理", "微服务组合", "跨团队协作"]},
+  "related_terms": ["docker-compose-extends", "docker-compose-profiles"],
+  "tags": ["docker", "compose", "configuration", "modularity"],
+  "source": "https://docs.docker.com/compose/compose-file/14-include/"
+}

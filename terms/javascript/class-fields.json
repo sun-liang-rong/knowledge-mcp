@@ -1,0 +1,19 @@
+{
+  "id": "javascript_class_fields",
+  "term": "Class Fields",
+  "translation": "类字段",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "类字段（Class Fields）允许在类中直接声明实例属性和静态属性，无需在 constructor 中赋值。语法：propertyName = value。",
+  "actual_meaning": "类字段简化了属性声明，替代在 constructor 中逐个赋值。支持实例字段、静态字段、字段初始化顺序有明确定义。",
+  "when_used": "需要在类中声明默认属性值、声明类型注解（TypeScript）、简化构造函数时使用。",
+  "example": "class Counter {\n  // 实例字段\n  count = 0;\n  name = 'Counter';\n\n  // 带初始化的字段\n  items = [];\n\n  // 字段也可以用表达式\n  id = crypto.randomUUID();\n\n  constructor(initialCount) {\n    this.count = initialCount ?? this.count;\n  }\n\n  increment() {\n    this.count++;\n  }\n}\n\n// 声明顺序\nconsole.log(new Counter(5).count); // 5\nconsole.log(new Counter().count); // 0\nconsole.log(new Counter().items); // []\n\n// 字段初始化在 constructor 之前执行\nclass Log {\n  timestamp = Date.now(); // 先执行\n  constructor() {\n    console.log(this.timestamp); // 已初始化\n  }\n}",
+  "best_practices": ["使用类字段声明默认值", "字段初始化顺序：父类字段 → 子类字段 → super() → constructor", "配合 TypeScript 类型注解使用", "数组和对象默认值在每次实例化时创建新引用"],
+  "common_mistakes": ["字段初始化在 super() 之前（但不能访问 this）", "每次实例化都会创建新的引用类型值（数组/对象）", "字段声明顺序可能影响行为"],
+  "error_cases": [{"error": "Cannot access 'this' before super call", "solution": "类字段初始化在 super() 之后才能访问 this"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_class"], "next_skills": ["javascript_class_static", "javascript_class_private"], "related_skills": ["javascript_class_accessors", "javascript_class_inheritance"], "scenarios": ["类属性默认值", "TypeScript 类型声明", "组件状态初始化"]},
+  "related_terms": ["class", "class-static", "class-private", "class-accessors"],
+  "tags": ["class", "fields", "es2022", "property"],
+  "source": "ECMAScript 2022"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-planning-hierarchical",
+  "term": "Agent Hierarchical Planning",
+  "translation": "Agent分层规划",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "将复杂任务分解为多层级的子任务树，高层规划宏观策略，低层规划具体执行步骤",
+  "actual_meaning": "类似项目管理的WBS（工作分解结构）。顶层Agent负责战略规划，将任务分解给下层Agent执行。每层只需要关注自己的职责粒度，降低规划复杂度",
+  "when_used": "复杂项目管理、多步骤工作流、需要领域专业知识的大型任务",
+  "example": "hierarchy = {\n  level_0: '完成电商平台开发',\n  level_1: ['设计数据库', '开发API', '构建前端', '测试部署'],\n  level_2: {\n    '设计数据库': ['用户表设计', '商品表设计', '订单表设计'],\n    '开发API': ['用户API', '商品API', '订单API']\n  }\n};",
+  "best_practices": ["每层任务粒度适中，不宜过细或过粗", "层间通信使用标准化接口", "设置任务依赖和执行顺序", "支持任务的动态调整"],
+  "common_mistakes": ["分层过深导致协调开销过大", "层间信息丢失导致下游理解偏差", "未处理跨层级的依赖关系"],
+  "error_cases": [{"error": "子任务执行结果与父任务预期不一致", "solution": "在每层设置验证检查点，确保子任务结果满足父任务需求"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["agent-planning", "agent-delegation"], "next_skills": ["agent-tool-composition-adv"], "related_skills": ["agent-hierarchy", "agent-supervisor"], "scenarios": ["复杂项目管理", "多Agent协作"]},
+  "related_terms": ["agent-planning", "agent-hierarchy", "agent-supervisor"],
+  "tags": ["planning", "hierarchical", "decomposition", "wbs"],
+  "source": "Agent架构设计"
+}

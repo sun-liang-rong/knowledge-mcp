@@ -1,0 +1,19 @@
+{
+  "id": "opencode_tree-sitter",
+  "term": "Tree-sitter",
+  "translation": "Tree-sitter 解析器",
+  "layer": "框架层",
+  "category": "opencode",
+  "difficulty": "advanced",
+  "definition": "增量解析框架，为编辑器提供快速、准确的代码语法树解析，支持语法高亮和代码导航。",
+  "实际_meaning": "Tree-sitter 是 Neovim 和许多现代编辑器的语法分析基础，提供增量解析能力，即使在大文件中也能实时更新语法树。",
+  "when_used": "配置语法高亮、开发编辑器插件、或需要精确的代码结构分析时。",
+  "example": "```lua\n-- Neovim 中的 tree-sitter 配置\nrequire('nvim-treesitter.configs').setup({\n  ensure_installed = {\"typescript\", \"python\", \"rust\", \"go\"},\n  highlight = {\n    enable = true,\n    additional_vim_regex_highlighting = false,\n  },\n  indent = {\n    enable = true\n  },\n  textobjects = {\n    select = {\n      enable = true,\n      keymaps = {\n        [\"af\"] = \"@function.outer\",\n        [\"if\"] = \"@function.inner\",\n        [\"ac\"] = \"@class.outer\",\n        [\"ic\"] = \"@class.inner\",\n      }\n    }\n  }\n})\n\n-- tree-sitter 查询语法\n-- (function_definition\n--   name: (identifier) @function.name)\n```",
+  "best_practices": ["为常用语言安装 tree-sitter 解析器", "使用 tree-sitter textobjects 提高编辑效率", "利用增量解析处理大文件"],
+  "common_mistakes": ["解析器未安装导致语法高亮缺失", "与正则高亮冲突"],
+  "error_cases": [{"error": "Parser not found", "solution": "安装对应的 tree-sitter 解析器"}, {"error": "Highlight not working", "solution": "检查 tree-sitter 配置和解析器版本"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["neovim-lsp", "language-server"], "next_skills": [], "related_skills": ["language-server", "code-outline"], "scenarios": ["语法高亮", "代码分析", "编辑器开发"]},
+  "related_terms": ["language-server", "code-outline"],
+  "tags": ["tree-sitter", "parsing", "syntax"],
+  "source": "https://tree-sitter.github.io/tree-sitter/"
+}

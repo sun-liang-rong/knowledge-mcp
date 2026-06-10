@@ -1,0 +1,21 @@
+{
+  "id": "rag_document_loader",
+  "term": "Document Loader",
+  "translation": "文档加载器",
+  "layer": "术语层",
+  "category": "rag",
+  "sub_category": "检索增强生成",
+  "difficulty": "beginner",
+  "definition": "用于从各种来源（文件、URL、数据库）读取文档并转换为统一格式的组件。",
+  "actual_meaning": "Document Loader是RAG数据处理的第一步。不同来源的文档格式各异（PDF、Word、网页、Markdown），Loader将它们统一转换为文本格式。LangChain提供了丰富的Loader，支持几乎所有常见文档格式。",
+  "when_used": "1. 构建RAG知识库\n2. 批量导入文档\n3. 多源数据整合\n4. 文档预处理流水线",
+  "example": "```python\nfrom langchain_community.document_loaders import (\n    PyPDFLoader,\n    TextLoader,\n    CSVLoader,\n    WebBaseLoader\n)\n\n# 加载PDF\npdf_docs = PyPDFLoader(\"report.pdf\").load()\n\n# 加载网页\nweb_docs = WebBaseLoader(\"https://example.com\").load()\n\n# 加载CSV\ncsv_docs = CSVLoader(\"data.csv\").load()\n```",
+  "common_misunderstanding": "1. Loader不处理分块，只负责读取\n2. 不同Loader输出格式可能不同\n3. 大文件需要注意内存使用",
+  "error_cases": [{"error": "编码问题", "description": "文档编码不正确导致乱码", "solution": "指定正确的编码格式"}],
+  "related_terms": ["chunking", "embedding", "text_splitter", "rag"],
+  "tags": ["rag", "检索增强生成", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

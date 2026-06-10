@@ -1,0 +1,19 @@
+{
+  "id": "docker_tmpfs_mount",
+  "term": "tmpfs Mount",
+  "translation": "临时文件系统挂载",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "在容器内存中创建的临时文件系统挂载，数据不持久化到磁盘，容器停止后数据消失。",
+  "actual_meaning": "tmpfs 挂载提供内存级 I/O 性能且不写入宿主机文件系统，适合存储敏感临时数据和高频读写的缓存数据。仅 Linux 支持。",
+  "when_used": "存储临时敏感数据（密钥、token）、高性能缓存、不需持久化的临时文件、安全敏感场景。",
+  "example": "docker run -d --tmpfs /tmp:rw,noexec,nosuid,size=100m nginx\ndocker run -d --mount type=tmpfs,destination=/secrets,tmpfs-size=10m app",
+  "best_practices": ["敏感临时数据使用 tmpfs", "设置合理的 size 限制", "添加 noexec,nosuid 安全选项", "仅在 Linux 环境使用"],
+  "common_mistakes": ["在 macOS/Windows 上使用 tmpfs（不支持）", "忘记设置 size 限制导致内存耗尽", "误以为 tmpfs 数据会持久化"],
+  "error_cases": [{"error": "tmpfs size exceeded", "solution": "增加 tmpfs size 限制或清理临时文件"}, {"error": "not supported on this platform", "solution": "tmpfs 仅在 Linux 上支持"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["named-volume", "bind-mount"], "next_skills": ["docker-security"], "related_skills": ["named-volume", "bind-mount", "docker-security"], "scenarios": ["敏感数据处理", "高性能缓存", "安全容器"]},
+  "related_terms": ["named-volume", "bind-mount", "docker-volume", "docker-security"],
+  "tags": ["docker", "volume", "tmpfs", "security", "memory"],
+  "source": "https://docs.docker.com/storage/tmpfs/"
+}

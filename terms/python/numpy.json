@@ -1,0 +1,32 @@
+{
+  "id": "python_numpy",
+  "term": "NumPy",
+  "translation": "NumPy数值计算库",
+  "layer": "框架层",
+  "category": "python",
+  "sub_category": "数据科学",
+  "difficulty": "intermediate",
+  "definition": "NumPy是Python科学计算的基础库，提供高性能的多维数组对象ndarray和大量数学函数。它是Pandas、scikit-learn、TensorFlow等数据科学库的底层基础。",
+  "actual_meaning": "NumPy的核心优势在于向量化运算——用底层C实现的数组操作替代Python循环，性能提升可达100倍以上。在数据分析、机器学习、图像处理、信号处理等领域，NumPy数组是数据交换的标准格式。掌握NumPy是进入数据科学领域的必备技能。",
+  "when_used": "1. 大规模数值计算和矩阵运算\n2. 数据预处理和特征工程\n3. 图像处理（图像本质是像素数组）\n4. 机器学习算法实现（权重矩阵、梯度计算）",
+  "example": "```python\nimport numpy as np\n\n# 创建数组\narr = np.array([1, 2, 3, 4, 5])\nmatrix = np.array([[1, 2, 3], [4, 5, 6]])\n\n# 常用创建方法\nzeros = np.zeros((3, 4))       # 3x4全零矩阵\nones = np.ones((2, 3))         # 2x3全一矩阵\nidentity = np.eye(3)           # 3x3单位矩阵\nrandom = np.random.randn(3, 3) # 3x3标准正态分布\n\n# 向量化运算（比Python循环快100倍）\na = np.array([1, 2, 3])\nb = np.array([4, 5, 6])\nprint(a + b)       # [5 7 9]\nprint(a * b)       # [4 10 18]  逐元素相乘\nprint(a @ b)       # 32  矩阵点积\nprint(np.dot(a, b)) # 32  等价写法\n\n# 数组切片和索引\nmatrix = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\nprint(matrix[0, :])     # 第一行: [1 2 3]\nprint(matrix[:, 1])     # 第二列: [2 5 8]\nprint(matrix[matrix > 5]) # 条件筛选: [6 7 8 9]\n\n# 形状操作\narr = np.arange(12)\nreshaped = arr.reshape(3, 4)  # 变为3x4矩阵\nflattened = reshaped.flatten() # 展平为一维\n\n# 统计函数\ndata = np.random.randn(1000)\nprint(f\"均值: {data.mean():.2f}\")\nprint(f\"标准差: {data.std():.2f}\")\nprint(f\"最大值: {data.max():.2f}\")\n```",
+  "common_misunderstanding": "1. 用Python循环遍历NumPy数组——应使用向量化操作，避免逐元素循环\n2. 深拷贝和浅拷贝——arr2 = arr1只是引用赋值，需要用arr2 = arr1.copy()深拷贝\n3. 不理解广播机制——NumPy会自动扩展不同形状的数组进行运算",
+  "error_cases": [
+    {
+      "error": "形状不匹配",
+      "description": "两个数组进行运算时维度不兼容导致ValueError",
+      "solution": "使用reshape或广播规则调整数组形状，理解NumPy广播机制"
+    },
+    {
+      "error": "内存溢出",
+      "description": "创建超大数组时内存不足",
+      "solution": "使用np.float32替代np.float64减少内存占用，或分块处理数据"
+    }
+  ],
+  "related_terms": ["python_pandas", "python_scipy", "python_scikit_learn", "python_tensorflow"],
+  "tags": ["python", "数据科学", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

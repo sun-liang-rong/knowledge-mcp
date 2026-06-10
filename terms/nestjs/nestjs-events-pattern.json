@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_nestjs-events-pattern",
+  "term": "NestJS Events Pattern",
+  "translation": "NestJS 事件模式",
+  "layer": "架构层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "NestJS 中实现事件驱动架构的模式，包括事件发射器和事件处理器。",
+  "actual_meaning": "事件模式通过解耦事件的发布和处理，实现松耦合的组件通信，支持同步和异步事件处理。",
+  "when_used": "需要实现组件间解耦通信、事件驱动架构、或发布-订阅模式时。",
+  "example": "```typescript\nimport { EventEmitterModule, OnEvent } from '@nestjs/event-emitter';\n\n// 模块配置\n@Module({\n  imports: [EventEmitterModule.forRoot()],\n})\nexport class AppModule {}\n\n// 事件定义\nexport class UserCreatedEvent {\n  constructor(\n    public readonly userId: string,\n    public readonly email: string,\n  ) {}\n}\n\n// 事件发射\n@Injectable()\nexport class UsersService {\n  constructor(private eventEmitter: EventEmitter2) {}\n\n  async create(dto: CreateUserDto) {\n    const user = await this.usersRepo.create(dto);\n    \n    // 发射事件\n    this.eventEmitter.emit('user.created', new UserCreatedEvent(\n      user.id,\n      user.email\n    ));\n    \n    return user;\n  }\n}\n\n// 事件处理器\n@Injectable()\nexport class UserEventsHandler {\n  @OnEvent('user.created')\n  handleUserCreated(event: UserCreatedEvent) {\n    console.log(`User created: ${event.userId}`);\n    // 发送欢迎邮件等\n  }\n\n  // 异步事件处理\n  @OnEvent('user.created', { async: true })\n  async handleUserCreatedAsync(event: UserCreatedEvent) {\n    await this.sendWelcomeEmail(event.email);\n  }\n}\n```",
+  "best_practices": ["使用强类型事件类", "异步事件处理长时间操作", "事件处理器保持幂等"],
+  "common_mistakes": ["事件处理器中抛出异常", "不处理事件顺序"],
+  "error_cases": [{"error": "Event not received", "solution": "检查事件名称和处理器注册"}, {"error": "Event handler failed", "solution": "添加错误处理和日志"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["event-emitter", "module"], "next_skills": ["microservices-nestjs"], "related_skills": ["event-emitter", "microservices-nestjs"], "scenarios": ["事件驱动", "组件解耦", "发布订阅"]},
+  "related_terms": ["event-emitter", "microservices-nestjs"],
+  "tags": ["events", "event-emitter", "pub-sub"],
+  "source": "https://docs.nestjs.com/techniques/events"
+}

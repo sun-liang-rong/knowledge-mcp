@@ -1,0 +1,21 @@
+{
+  "id": "frontend_wasm",
+  "term": "WebAssembly",
+  "translation": "Web汇编",
+  "layer": "概念层",
+  "category": "frontend",
+  "sub_category": "运行时",
+  "difficulty": "advanced",
+  "definition": "WebAssembly（Wasm）是一种二进制指令格式，可以在浏览器中以接近原生的速度运行C、C++、Rust等语言编译的代码，与JavaScript互操作，扩展Web平台的能力边界。",
+  "actual_meaning": "WebAssembly不是用来替代JavaScript的，而是作为JavaScript的补充。它将计算密集型任务（如视频编码、3D渲染、加密算法）以接近原生的性能运行在浏览器中。典型应用包括Figma（C++编译为Wasm）、AutoCAD Web、Google Earth等。开发者通常用Rust或C/C++编写性能关键模块，然后编译为Wasm在前端调用。",
+  "when_used": "1. 将现有的C/C++/Rust代码库移植到Web平台\n2. 前端需要执行计算密集型任务（图像处理、音视频编解码）\n3. 在浏览器中运行游戏引擎或CAD等重型应用",
+  "example": "```rust\n// Rust源码 (lib.rs)\n#[wasm_bindgen]\npub fn fibonacci(n: u32) -> u32 {\n    match n {\n        0 => 0,\n        1 => 1,\n        _ => fibonacci(n - 1) + fibonacci(n - 2),\n    }\n}\n```\n```javascript\n// JavaScript调用Wasm模块\nimport init, { fibonacci } from './pkg/my_wasm.js';\n\nawait init();\nconst result = fibonacci(40); // 以接近原生速度计算\n```",
+  "common_misunderstanding": "1. WebAssembly比JavaScript快所以应该全面使用——Wasm适合计算密集型任务，DOM操作和业务逻辑仍用JavaScript更合适\n2. 任何语言都能直接编译为Wasm——需要工具链支持，目前Rust和C/C++的工具链最成熟",
+  "error_cases": [{"error": "Wasm模块加载失败", "description": "浏览器无法编译或实例化Wasm模块", "solution": "检查.wasm文件是否正确部署、MIME类型是否设置为application/wasm"}, {"error": "JS-Wasm交互开销大", "description": "频繁在JS和Wasm之间传递数据导致性能下降", "solution": "减少跨边界调用次数，批量传递数据，使用共享内存"}],
+  "related_terms": ["webgpu", "emscripten", "wasm-bindgen", "assemblyscript"],
+  "tags": ["frontend", "运行时", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

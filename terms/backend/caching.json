@@ -1,0 +1,21 @@
+{
+  "id": "backend_caching",
+  "term": "Caching",
+  "translation": "缓存策略",
+  "layer": "概念层",
+  "category": "backend",
+  "sub_category": "性能优化",
+  "difficulty": "intermediate",
+  "definition": "缓存是将频繁访问的数据存储在高速存储层中以减少重复计算和数据库查询的策略，通过空间换时间来提升系统性能和响应速度。",
+  "actual_meaning": "缓存存在于系统的多个层面：浏览器缓存、CDN缓存、反向代理缓存、应用层缓存（Redis/Memcached）、数据库查询缓存。核心挑战在于缓存一致性——如何在数据更新时及时失效或更新缓存。常见策略包括Cache-Aside（旁路缓存）、Write-Through（写穿透）、Write-Behind（写回）等。",
+  "when_used": "1. 缓存数据库查询结果减少数据库压力\n2. 缓存API响应减少重复计算\n3. 会话存储和用户状态缓存",
+  "example": "```javascript\nconst Redis = require('ioredis');\nconst redis = new Redis();\n\n// Cache-Aside模式\nasync function getUserById(id) {\n  const cacheKey = `user:${id}`;\n\n  // 1. 先查缓存\n  const cached = await redis.get(cacheKey);\n  if (cached) return JSON.parse(cached);\n\n  // 2. 缓存未命中，查数据库\n  const user = await db.users.findById(id);\n\n  // 3. 写入缓存，设置过期时间\n  if (user) {\n    await redis.setex(cacheKey, 3600, JSON.stringify(user));\n  }\n\n  return user;\n}\n\n// 更新时清除缓存\nasync function updateUser(id, data) {\n  await db.users.update(id, data);\n  await redis.del(`user:${id}`);\n}\n```",
+  "common_misunderstanding": "1. 缓存越多越好——缓存增加了系统复杂度，冷门数据缓存反而浪费内存\n2. 设置了缓存就不需要优化数据库——缓存只是辅助手段，数据库本身的优化仍然重要",
+  "error_cases": [{"error": "缓存穿透", "description": "大量请求查询不存在的数据，每次都穿透到数据库", "solution": "对空结果也缓存（设较短TTL），或使用布隆过滤器预判"}, {"error": "缓存雪崩", "description": "大量缓存同时过期，请求瞬间涌向数据库", "solution": "在TTL上加随机偏移量，避免同时过期"}, {"error": "缓存与数据库不一致", "description": "数据库更新后缓存未及时失效", "solution": "采用先更新数据库再删除缓存的策略，或使用延迟双删"}],
+  "related_terms": ["redis", "memcached", "cdn", "cache-aside"],
+  "tags": ["backend", "性能优化", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

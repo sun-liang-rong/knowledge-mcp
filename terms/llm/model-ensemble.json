@@ -1,0 +1,19 @@
+{
+  "id": "llm_model_ensemble",
+  "term": "Model Ensemble",
+  "translation": "模型集成",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "组合多个模型的预测结果以获得更好性能的技术，通过多样化模型减少个体模型的偏差和方差。",
+  "actual_meaning": "在实际开发中，模型集成通过投票、平均、堆叠等方法组合多个模型。在LLM中可以通过多个模型的输出取多数票、加权平均logits等方式集成。推理成本随模型数量线性增加。",
+  "when_used": "需要最高精度、竞赛场景、关键任务决策时使用。",
+  "example": "import torch\ndef ensemble_predict(models, input_ids, method='voting'):\n    if method == 'voting':\n        predictions = [model.generate(input_ids) for model in models]\n        # 多数投票\n        return torch.mode(torch.stack(predictions), dim=0).values\n    elif method == 'average_logits':\n        logits = [model(input_ids).logits for model in models]\n        avg_logits = torch.stack(logits).mean(dim=0)\n        return avg_logits.argmax(dim=-1)",
+  "best_practices": ["使用多样化的模型", "选择合适的集成策略", "评估集成的边际收益"],
+  "common_mistakes": ["集成高度相关的模型", "推理成本过高", "不评估集成的实际收益"],
+  "error_cases": [{"error": "集成效果不如单个最佳模型", "solution": "增加模型多样性或使用加权集成"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["machine-learning", "ensemble"], "next_skills": ["speculative-decoding"], "related_skills": ["model-merging-llm", "model-soup"], "scenarios": ["高精度需求", "竞赛"]},
+  "related_terms": ["model-merging-llm", "model-soup"],
+  "tags": ["ensemble", "combination", "voting"],
+  "source": "集成学习"
+}

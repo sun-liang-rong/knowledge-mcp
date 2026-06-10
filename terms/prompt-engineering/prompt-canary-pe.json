@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_canary",
+  "term": "Prompt Canary Deployment",
+  "translation": "提示金丝雀发布",
+  "layer": "架构层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "将新提示版本先部署到小比例流量进行验证，逐步扩大到全量的发布策略",
+  "actual_meaning": "在实际开发中，新提示先接收5-10%的流量，监控质量指标，无异常后逐步扩大到50%、100%",
+  "when_used": "当需要安全地发布提示更新，降低全量部署风险时",
+  "example": "```python\nclass CanaryDeployment:\n    def __init__(self, current_prompt, new_prompt):\n        self.current = current_prompt\n        self.new = new_prompt\n        self.canary_ratio = 0.1  # 10%流量\n        self.health_metrics = []\n    \n    def process_request(self, request):\n        if random.random() < self.canary_ratio:\n            result = self.new.execute(request)\n            self.record_metric('canary', result)\n        else:\n            result = self.current.execute(request)\n            self.record_metric('current', result)\n        return result\n    \n    def check_health(self):\n        canary_stats = self.compute_stats('canary')\n        current_stats = self.compute_stats('current')\n        \n        if canary_stats.quality < current_stats.quality * 0.95:\n            return 'ROLLBACK'\n        elif canary_stats.quality >= current_stats.quality:\n            return 'PROMOTE'\n        else:\n            return 'MONITOR'\n```",
+  "best_practices": ["从小比例流量开始", "定义明确的健康指标", "自动回退机制", "逐步扩大流量"],
+  "common_mistakes": ["初始流量比例过大", "健康指标定义不合理", "未设置自动回退"],
+  "error_cases": [{"error": "金丝雀版本质量下降但未及时发现", "solution": "缩短健康检查间隔，设置紧急告警"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-ab-test-pe"], "next_skills": ["prompt-rollback-pe"], "related_skills": ["prompt-ci-cd-pe", "prompt-version-control-pe"], "scenarios": ["安全发布", "灰度部署", "风险管理"]},
+  "related_terms": ["prompt-canary", "prompt-rollback-pe", "prompt-ci-cd-pe"],
+  "tags": ["canary", "deployment", "gradual-release", "safety"],
+  "source": "Canary Deployment Patterns"
+}

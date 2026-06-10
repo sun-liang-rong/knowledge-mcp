@@ -1,0 +1,19 @@
+{
+  "id": "javascript_crypto_random",
+  "term": "crypto.getRandomValues / crypto.randomUUID",
+  "translation": "加密安全随机数",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "Web Crypto API 提供的加密安全随机数生成方法。crypto.getRandomValues() 填充 TypedArray 为随机值，crypto.randomUUID() 生成 v4 UUID。",
+  "actual_meaning": "Math.random() 不是加密安全的，安全场景（令牌、密钥、UUID）必须使用 crypto API。crypto.randomUUID() 是生成 UUID 的标准方式。",
+  "when_used": "生成安全令牌、UUID、加密密钥、随机密码、任何需要密码学安全随机数的场景。",
+  "example": "// crypto.getRandomValues\nconst array = new Uint32Array(10);\ncrypto.getRandomValues(array);\nconsole.log(array); // 10 个随机 32 位整数\n\n// 生成随机字符串\nfunction secureRandom(length = 32) {\n  const bytes = new Uint8Array(length);\n  crypto.getRandomValues(bytes);\n  return Array.from(bytes, b => b.toString(36).padStart(2, '0')).join('').slice(0, length);\n}\n\n// crypto.randomUUID\nconst uuid = crypto.randomUUID();\nconsole.log(uuid); // '3b241101-e2bb-4d7a-8702-9e1a51234567'\n\n// 生成随机整数（指定范围）\nfunction secureRandomInt(min, max) {\n  const range = max - min + 1;\n  const bytes = new Uint32Array(1);\n  crypto.getRandomValues(bytes);\n  return min + (bytes[0] % range);\n}\n\n// 生成安全令牌\nfunction generateToken() {\n  const bytes = new Uint8Array(32);\n  crypto.getRandomValues(bytes);\n  return btoa(String.fromCharCode(...bytes));\n}",
+  "best_practices": ["安全场景使用 crypto.getRandomValues 而非 Math.random()", "使用 crypto.randomUUID() 生成 UUID", "浏览器和 Node.js 都支持 crypto API", "不要用 Math.random() 生成密码或令牌"],
+  "common_mistakes": ["使用 Math.random() 生成安全相关的随机值", "crypto.getRandomValues 的数组长度有上限", "混淆 crypto（Web Crypto）和 Node.js 的 crypto 模块"],
+  "error_cases": [{"error": "crypto is not defined", "solution": "Node.js 中使用 require('crypto').webcrypto 或 globalThis.crypto"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_security"], "next_skills": ["javascript_structured_clone_adv"], "related_skills": ["javascript_security", "javascript_globalThis"], "scenarios": ["安全令牌生成", "UUID 生成", "加密密钥生成"]},
+  "related_terms": ["crypto", "UUID", "security", "random"],
+  "tags": ["crypto", "random", "uuid", "security"],
+  "source": "Web Crypto API"
+}

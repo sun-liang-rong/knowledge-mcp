@@ -1,0 +1,45 @@
+{
+  "id": "junior_api",
+  "term": "API Fundamentals",
+  "translation": "API基础",
+  "category": "junior",
+  "sub_category": "后端开发",
+  "difficulty": "beginner",
+  "definition": "应用程序接口的基础知识。",
+  "实际含义": "API是现代Web应用的核心。掌握API基础包括HTTP方法、RESTful设计、请求响应处理、错误处理等。这些知识是前后端分离开发和微服务架构的基础。",
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["nodejs_basics"],
+    "next_skills": ["api_design", "graphql", "authentication"],
+    "related_skills": ["rest_api"],
+    "scenarios": ["构建REST API", "前后端分离", "第三方API集成"]
+  },
+  "when_used": "1. 构建后端API时\n2. 前后端分离开发时\n3. 集成第三方服务时\n4. 移动端后端开发时\n5. 微服务通信时",
+  "example": "```javascript\n// 1. Express基础API\nconst express = require('express');\nconst app = express();\n\napp.use(express.json());\n\n// GET请求\napp.get('/api/users', (req, res) => {\n  const users = [\n    { id: 1, name: 'John' },\n    { id: 2, name: 'Jane' }\n  ];\n  res.json(users);\n});\n\n// POST请求\napp.post('/api/users', (req, res) => {\n  const { name, email } = req.body;\n  // 创建用户\n  res.status(201).json({ id: 3, name, email });\n});\n\n// PUT请求\napp.put('/api/users/:id', (req, res) => {\n  const { id } = req.params;\n  const { name } = req.body;\n  // 更新用户\n  res.json({ id, name });\n});\n\n// DELETE请求\napp.delete('/api/users/:id', (req, res) => {\n  // 删除用户\n  res.status(204).send();\n});\n\n// 2. 错误处理\napp.use((err, req, res, next) => {\n  console.error(err.stack);\n  res.status(500).json({ error: 'Something went wrong!' });\n});\n\n// 3. 状态码\n// 200: 成功\n// 201: 创建成功\n// 204: 删除成功\n// 400: 请求错误\n// 401: 未授权\n// 404: 未找到\n// 500: 服务器错误\n\n// 4. 请求参数\napp.get('/api/users', (req, res) => {\n  const { page = 1, limit = 10 } = req.query;\n  // 分页查询\n});\n\n// 5. 中间件\nconst authenticate = (req, res, next) => {\n  const token = req.headers.authorization;\n  if (!token) {\n    return res.status(401).json({ error: 'No token' });\n  }\n  // 验证token\n  next();\n};\n\napp.get('/api/profile', authenticate, (req, res) => {\n  res.json({ user: req.user });\n});\n\napp.listen(3000);\n```\n\n```python\n# 6. FastAPI基础API\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass User(BaseModel):\n    name: str\n    email: str\n\n@app.get('/api/users')\nasync def get_users():\n    return [{'id': 1, 'name': 'John'}]\n\n@app.post('/api/users')\nasync def create_user(user: User):\n    return {'id': 2, **user.dict()}\n\n@app.put('/api/users/{user_id}')\nasync def update_user(user_id: int, user: User):\n    return {'id': user_id, **user.dict()}\n\n@app.delete('/api/users/{user_id}')\nasync def delete_user(user_id: int):\n    return None\n```\n\n```bash\n# 7. API测试\ncurl http://localhost:3000/api/users\ncurl -X POST http://localhost:3000/api/users -H 'Content-Type: application/json' -d '{\"name\":\"John\"}'\n```",
+  "common_misunderstanding": "1. API就是REST：还有GraphQL、gRPC等\n2. 不需要错误处理：应该返回有意义的错误\n3. 状态码不重要：应该使用正确的状态码\n4. 不需要版本控制：API应该有版本策略\n5. 不需要文档：API应该有清晰的文档",
+  "error_cases": [
+    {
+      "error": "CORS错误",
+      "description": "跨域请求被阻止",
+      "solution": "配置CORS中间件"
+    },
+    {
+      "error": "请求体解析失败",
+      "description": "JSON格式错误",
+      "solution": "添加错误处理中间件"
+    },
+    {
+      "error": "路由冲突",
+      "description": "多个路由匹配同一路径",
+      "solution": "调整路由顺序"
+    }
+  ],
+  "related_terms": ["rest_api", "graphql", "http", "authentication"],
+  "upstream_concepts": ["nodejs_basics"],
+  "downstream_concepts": ["api_design", "graphql", "authentication"],
+  "tags": ["初级", "API", "后端"],
+  "source": "Express文档, FastAPI文档, RESTful Web Services",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

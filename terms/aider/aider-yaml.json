@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-yaml",
+  "term": "Aider YAML Config",
+  "translation": "Aider YAML 配置",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider 的 YAML 格式配置文件 .aider.conf.yml，用于持久化项目和全局设置。",
+  "actual_meaning": "YAML 配置文件是 Aider 的主要配置方式，支持模型选择、编辑格式、Git 行为、UI 偏好等全面设置。",
+  "when_used": "需要持久化 Aider 配置、在团队中共享设置、或定制默认行为时。",
+  "example": "```yaml\n# .aider.conf.yml 完整配置示例\n\n# 模型配置\nmodel: gpt-4-turbo\neditor-model: gpt-4-turbo\n\n# 编辑配置\nedit-format: diff\nauto-commits: true\ndirty-commits: false\n\n# UI 配置\ndark-mode: true\n\n# Git 配置\ngit: true\n\n# 上下文配置\nmap-tokens: 2048\n\n# 测试和 Lint\ntest-cmd: npm test\nlint-cmd: eslint --fix\n\n# 语音配置\nvoice-language: en\n```",
+  "best_practices": ["将项目配置提交到 Git", "敏感信息使用环境变量", "团队统一配置减少差异"],
+  "common_mistakes": ["YAML 格式错误导致配置不生效", "API key 写入配置文件"],
+  "error_cases": [{"error": "YAML parsing error", "solution": "使用 YAML 验证器检查格式"}, {"error": "Configuration not applied", "solution": "检查文件位置和优先级"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-config"], "next_skills": ["aider-modes"], "related_skills": ["aider-config"], "scenarios": ["项目配置", "团队协作"]},
+  "related_terms": ["aider-config", "aider-models"],
+  "tags": ["yaml", "configuration", "settings"],
+  "source": "https://aider.chat/docs/config.html"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_drop_zone",
+  "term": "useDropZone",
+  "translation": "useDropZone 拖放区域钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "VueUse 提供的组合式函数，实现拖放区域功能，支持文件拖放和数据拖放。",
+  "actual_meaning": "useDropZone 封装了 dragenter/dragover/dragleave/drop 事件，返回拖放状态和拖入的文件列表。",
+  "when_used": "文件上传拖放、拖拽排序、拖拽移动元素、自定义拖放交互。",
+  "example": "import { useDropZone } from '@vueuse/core';\nimport { ref } from 'vue';\n\nconst dropZone = ref(null);\nconst { isOverDropZone, files } = useDropZone(dropZone, {\n  onDrop(files) {\n    console.log('Dropped files:', files);\n    // 处理文件上传\n  },\n  dataTypes: ['image/jpeg', 'image/png']\n});\n\n// 模板\n// <div ref=\"dropZone\" :class=\"{ 'drag-over': isOverDropZone }\">\n//   <p v-if=\"isOverDropZone\">Drop files here!</p>\n//   <p v-else>Drag files here or click to upload</p>\n// </div>",
+  "best_practices": ["限制文件类型", "显示拖放状态反馈", "处理多文件拖放"],
+  "common_mistakes": ["未阻止默认拖放行为", "未验证文件类型", "大文件未异步处理"],
+  "error_cases": [{"error": "拖放事件不触发", "solution": "确保在 dragover 事件中 preventDefault()"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["use-draggable"], "next_skills": ["use-sortable"], "related_skills": ["use-draggable"], "scenarios": ["文件拖放上传", "拖拽排序", "拖拽移动"]},
+  "related_terms": ["vue", "vueuse", "drop-zone", "file-upload"],
+  "tags": ["vue", "vueuse", "drop-zone", "file"],
+  "source": "VueUse 官方文档"
+}

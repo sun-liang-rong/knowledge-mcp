@@ -1,0 +1,19 @@
+{
+  "id": "ai_style_transfer",
+  "term": "Style Transfer",
+  "translation": "风格迁移",
+  "layer": "应用层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "将一幅图像的艺术风格应用到另一幅图像上，同时保持内容图像的结构和语义信息。",
+  "actual_meaning": "在实际开发中，风格迁移通过优化图像像素或训练前馈网络实现。基于Gram矩阵的方法计算风格，基于AdaIN的方法实现任意风格迁移。Diffusion模型也能实现高质量风格迁移。",
+  "when_used": "艺术创作、图像编辑、数据增强、视觉特效时使用。",
+  "example": "# 基于优化的风格迁移\ncontent_loss = mse_loss(relu(content_features), relu(generated_features))\nstyle_loss = mse_loss(gram(style_features), gram(generated_features))\ntotal_loss = alpha * content_loss + beta * style_loss\ntotal_loss.backward()\noptimizer.step()",
+  "best_practices": ["调整内容和风格损失的权重平衡", "使用感知损失提升效果", "考虑使用AdaIN实现快速迁移"],
+  "common_mistakes": ["风格权重过大丢失内容", "内容权重过大风格不明显", "使用低层特征导致效果差"],
+  "error_cases": [{"error": "迁移结果出现明显伪影", "solution": "使用总变差正则化或调整优化步数"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["convolution", "transfer-learning"], "next_skills": ["image-generation"], "related_skills": ["gan-training", "image-generation"], "scenarios": ["艺术创作", "图像编辑"]},
+  "related_terms": ["gan-training", "image-generation", "transfer-learning"],
+  "tags": ["computer-vision", "style", "artistic"],
+  "source": "Gatys et al. 2015"
+}

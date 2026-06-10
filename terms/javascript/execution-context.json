@@ -1,0 +1,25 @@
+{
+  "id": "js_execution_context",
+  "term": "Execution Context",
+  "translation": "执行上下文",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "JavaScript代码执行的环境。",
+  "实际含义": "执行上下文是JavaScript引擎执行代码的抽象概念。每个函数调用都会创建一个新的执行上下文。执行上下文包含变量对象、作用域链、this指向。理解执行上下文有助于理解闭包、this、作用域等概念。",
+  "when_used": "1. 理解作用域\n2. 理解this\n3. 理解闭包\n4. 理解变量提升\n5. 调试问题",
+  "example": "```javascript\n// 1. 执行上下文类型\n// 全局执行上下文\n// 函数执行上下文\n// Eval执行上下文\n\n// 2. 执行上下文创建\n// 创建阶段\n// - 创建变量对象\n// - 建立作用域链\n// - 确定this指向\n\n// 执行阶段\n// - 变量赋值\n// - 函数引用\n// - 代码执行\n\n// 3. 调用栈\nfunction first() {\n  second();\n}\nfunction second() {\n  third();\n}\nfunction third() {\n  console.log('third');\n}\nfirst();\n// 调用栈: global -> first -> second -> third\n\n// 4. 变量对象\nfunction foo(a) {\n  var b = 2;\n  function c() {}\n}\nfoo(1);\n// 变量对象: { a: 1, b: undefined, c: function }\n\n// 5. 作用域链\nfunction outer() {\n  var a = 1;\n  function inner() {\n    console.log(a); // 沿作用域链查找\n  }\n}\n\n// 6. this指向\nconst obj = {\n  greet() {\n    console.log(this); // obj\n  }\n};\n```",
+  "best_practices": ["理解调用栈", "理解作用域链", "理解this规则"],
+  "common_mistakes": ["不理解this指向", "不理解作用域链", "不理解变量提升"],
+  "error_cases": [{"error": "执行上下文错误", "solution": "检查调用栈和作用域"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "scope"],
+    "next_skills": ["closure", "this", "prototype"],
+    "related_skills": ["scope", "hoisting", "this"],
+    "scenarios": ["理解作用域", "理解this", "调试"]
+  },
+  "related_terms": ["call_stack", "scope_chain", "variable_object", "this"],
+  "tags": ["JavaScript", "执行上下文", "核心概念"],
+  "source": "ECMAScript规范, JavaScript高级程序设计"
+}

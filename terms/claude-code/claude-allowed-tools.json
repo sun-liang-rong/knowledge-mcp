@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-allowed-tools",
+  "term": "Claude Code Allowed Tools",
+  "translation": "Claude Code允许的工具",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "在Claude Code权限系统中被明确授权可以自动执行的工具列表，无需用户逐次确认",
+  "actual_meaning": "通过settings.json中的allowedTools配置，可以预授权特定工具（如Read、Glob、Grep等只读工具）。减少权限弹窗，提高工作效率。支持通配符模式匹配",
+  "when_used": "配置常用只读工具的自动授权、减少交互确认频率、团队统一权限配置",
+  "example": "// settings.json\n{\n  \"allowedTools\": [\n    \"Read\",\n    \"Glob\",\n    \"Grep\",\n    \"Bash(npm test)\",\n    \"Bash(git *)\"\n  ]\n}",
+  "best_practices": ["只读工具可以放心授权", "Bash工具使用最小权限模式", "团队共享权限配置", "定期审查授权列表"],
+  "common_mistakes": ["过度授权导致安全风险", "通配符模式过于宽泛", "未区分项目级和全局级授权"],
+  "error_cases": [{"error": "授权的Bash命令被意外执行", "solution": "使用更精确的命令模式而非宽泛通配符"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["permission-system"], "next_skills": ["claude-blocked-tools"], "related_skills": ["claude-tool-approve", "allowlist"], "scenarios": ["权限配置", "团队协作"]},
+  "related_terms": ["claude-blocked-tools", "claude-tool-approve", "permission-system"],
+  "tags": ["tools", "allowed", "permissions", "security"],
+  "source": "Claude Code文档"
+}

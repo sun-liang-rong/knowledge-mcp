@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_require-vs-import",
+  "term": "require vs import",
+  "translation": "require 与 import 对比",
+  "layer": "概念层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "CommonJS 的 require 和 ES Module 的 import 是 Node.js 中两种模块加载方式的对比。",
+  "actual_meaning": "require 是同步加载、运行时解析、值拷贝；import 是异步加载（可被静态分析）、编译时解析、值引用（live binding）。Node.js 12+ 原生支持 ESM。",
+  "when_used": "选择模块系统时：新项目推荐 ESM，旧项目可继续用 CJS 或逐步迁移。",
+  "example": "// CommonJS (require)\nconst fs = require('fs');\nconst { readFile } = require('fs');\nconst config = require('./config');\nmodule.exports = { foo: 'bar' };\n\n// ES Module (import)\nimport fs from 'fs';\nimport { readFile } from 'fs';\nimport config from './config.js'; // ESM 必须带扩展名\nexport const foo = 'bar';\n\n// ESM 中使用 CJS\nimport { createRequire } from 'module';\nconst require = createRequire(import.meta.url);\nconst legacy = require('./legacy.cjs');",
+  "best_practices": ["新项目使用 ESM（在 package.json 设置 type: module）", "库开发同时支持 CJS 和 ESM（双格式发布）", "ESM 中 import 必须带文件扩展名"],
+  "common_mistakes": ["ESM 中不带扩展名导致 MODULE_NOT_FOUND", "CJS 中不能直接使用 await（顶层）", "在 ESM 中 require 未定义"],
+  "error_cases": [{"error": "ERR_REQUIRE_ESM: require() of ES Module not supported", "solution": "将被 require 的模块改为 CJS 或改用 import() 动态导入"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["module-system"], "next_skills": ["package-json"], "related_skills": ["module-system", "package-json"], "scenarios": ["模块系统选型", "CJS 到 ESM 迁移", "库双格式发布"]},
+  "related_terms": ["CommonJS", "ESM", "module.exports", "import.meta"],
+  "tags": ["module-system", "migration", "comparison"],
+  "source": "Node.js Documentation"
+}

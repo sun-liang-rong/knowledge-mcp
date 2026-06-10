@@ -1,0 +1,28 @@
+{
+  "id": "python_pip",
+  "term": "pip",
+  "translation": "Python包管理器",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "pip是Python的标准包管理工具，用于安装和管理来自PyPI的第三方库。",
+  "actual_meaning": "日常开发中最常用的包安装工具，负责下载、安装、升级和卸载Python包。",
+  "when_used": "安装第三方库、管理项目依赖、升级已安装的包。",
+  "example": "pip install requests==2.28.0 && pip freeze > requirements.txt",
+  "best_practices": [
+    "在虚拟环境中使用pip",
+    "使用requirements.txt锁定版本",
+    "定期更新pip自身"
+  ],
+  "common_mistakes": [
+    "不指定包版本导致兼容性问题",
+    "使用sudo pip install污染系统环境"
+  ],
+  "error_cases": [
+    {"error": "pip版本过旧导致安装失败", "solution": "运行pip install --upgrade pip"}
+  ],
+  "skill_tree": {"level": "junior", "prerequisites": ["virtual-environments"], "next_skills": ["poetry", "pyproject-toml"], "related_skills": ["packaging", "pypi"], "scenarios": ["安装依赖", "环境配置"]},
+  "related_terms": ["virtual-environments", "poetry", "pyproject-toml"],
+  "tags": ["包管理", "依赖安装", "PyPI"],
+  "source": "pip官方文档"
+}

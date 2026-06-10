@@ -1,0 +1,19 @@
+{
+  "id": "networking_dns_resolution",
+  "term": "DNS Resolution",
+  "translation": "DNS解析",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "DNS解析是将域名转换为IP地址的过程，通过递归查询浏览器缓存、操作系统缓存、本地DNS服务器、根域名服务器、TLD服务器、权威服务器逐级解析。",
+  "actual_meaning": "DNS解析延迟直接影响网站首次加载速度。开发中需要理解DNS缓存、TTL设置、DNS轮询负载均衡、DNS故障转移、DNS-over-HTTPS等概念。",
+  "when_used": "网站部署配置、CDN配置、故障排查、性能优化、多地域部署。",
+  "example": "# DNS查询工具\ndig example.com A          # 查询A记录\ndig example.com @8.8.8.8   # 指定DNS服务器\ndig +trace example.com     # 追踪完整解析过程\nnslookup example.com\n\n# 查看本地DNS缓存\n# Windows\nipconfig /displaydns\n# Linux\nsystemd-resolve --statistics\n\n# 清除DNS缓存\n# Windows\nipconfig /flushdns",
+  "best_practices": ["合理设置TTL值（太短增加查询，太长影响切换速度）", "配置多DNS服务器提高可用性", "使用DNS预取减少解析延迟", "监控DNS解析成功率"],
+  "common_mistakes": ["TTL设置过短导致DNS服务器压力大", "DNS切换时未考虑旧TTL缓存", "忽略DNS故障对应用的影响", "未配置DNS备份服务器"],
+  "error_cases": [{"error": "域名解析失败", "solution": "检查DNS配置、NS记录是否正确，确认域名未过期"}, {"error": "DNS缓存导致流量未切换到新IP", "solution": "提前降低TTL值，等待旧缓存过期"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ip-address"], "next_skills": ["cdn-net", "load-balancer-net"], "related_skills": ["dns-record-types", "proxy-net"], "scenarios": ["域名配置", "CDN部署", "故障排查"]},
+  "related_terms": ["dns-record-types", "ttl", "a-record", "cname"],
+  "tags": ["DNS", "域名", "解析", "基础"],
+  "source": "RFC 1035"
+}

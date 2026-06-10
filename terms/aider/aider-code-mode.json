@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-code-mode",
+  "term": "Aider Code Mode",
+  "translation": "Aider编码模式",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider的默认编码模式，AI可以直接修改代码文件，执行完整的编码-修改-提交工作流。",
+  "actual_meaning": "Code Mode是Aider的主要工作模式。开发者描述需求，AI生成代码修改，审查后确认。支持自动提交、自动lint、自动测试等自动化流程。是日常编码的主要交互方式。",
+  "when_used": "1. 日常功能开发\n2. Bug修复\n3. 代码重构\n4. 测试编写\n5. 任何需要修改代码的场景",
+  "example": "```bash\n# 默认就是code模式\naider\n\n# 显式指定code模式\naider --code\n\n# 添加文件并开始编码\n/add src/main.py src/utils.py\n\n# 描述需求\n> 在main.py中添加命令行参数解析\n\n# AI生成修改，确认后自动应用\n\n# 使用auto-commit\naider --auto-commits\n\n# 结合auto-lint和auto-test\naider --auto-lint --lint-cmd 'npm run lint' \\\n      --auto-test --test-cmd 'npm test'\n\n# 完整的编码工作流\n/add src/api/users.ts tests/users.test.ts\n> 添加用户注册API的验证逻辑，并编写测试\n# AI会:\n# 1. 修改API代码\n# 2. 编写测试\n# 3. 运行测试\n# 4. 自动提交\n```\n\n```yaml\n# .aider.conf.yml\nauto-commits: true\nauto-lint: true\nlint-cmd: \"ruff check .\"\nauto-test: true\ntest-cmd: \"pytest\"\n```",
+  "best_practices": ["添加相关文件提供上下文", "启用auto-lint和auto-test", "审查AI的修改再确认"],
+  "common_mistakes": ["不添加足够文件导致上下文不足", "不审查直接接受所有修改", "不启用自动化检查"],
+  "error_cases": [{"error": "AI modifies wrong file", "solution": "明确指定要修改的文件"}, {"error": "Auto-test fails", "solution": "查看测试输出，向AI描述问题"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider"], "next_skills": ["aider-architect-mode", "aider-editor-mode"], "related_skills": ["aider-auto-commit"], "scenarios": ["日常开发", "功能实现"]},
+  "related_terms": ["aider-editor-mode", "aider-auto-commit", "aider-diff"],
+  "tags": ["aider", "code", "mode", "coding"],
+  "source": "Aider文档 Code Mode"
+}

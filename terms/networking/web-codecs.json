@@ -1,0 +1,19 @@
+{
+  "id": "networking_web_codecs",
+  "term": "Web Codecs API",
+  "translation": "Web 编解码器 API",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "Web Codecs API 提供对浏览器内置音视频编解码器的底层访问，支持高效的视频帧编码、解码和音频处理。",
+  "actual_meaning": "Web Codecs 解锁了浏览器原生的编解码能力，无需 WebAssembly 解码器即可实现低延迟的音视频处理，是 WebRTC 和流媒体应用的核心 API。",
+  "when_used": "实时视频处理和滤镜、自定义流媒体方案、视频会议应用、屏幕录制、WebRTC 自定义编解码。",
+  "example": "const decoder = new VideoDecoder({\n  output: (frame) => {\n    // 处理解码后的视频帧\n    const ctx = canvas.getContext('2d');\n    ctx.drawImage(frame, 0, 0);\n    frame.close();\n  },\n  error: (e) => console.error(e)\n});\ndecoder.configure({ codec: 'avc1.42001E', width: 640, height: 480 });\ndecoder.decode(chunk);",
+  "best_practices": ["正确管理编解码器资源（close/flush）", "处理编码器的背压", "选择合适的编解码器配置"],
+  "common_mistakes": ["未关闭 VideoFrame 导致内存泄漏", "编解码器配置不匹配", "忽略浏览器编解码器支持差异"],
+  "error_cases": [{"error": "Codec not supported", "solution": "使用 VideoDecoder.isConfigSupported() 检测编解码器支持"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["webrtc"], "next_skills": ["webxr-api"], "related_skills": ["webrtc"], "scenarios": ["实时视频处理", "流媒体", "视频会议"]},
+  "related_terms": ["webrtc", "webxr-api"],
+  "tags": ["networking", "codecs", "video", "audio", "web-api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API"
+}

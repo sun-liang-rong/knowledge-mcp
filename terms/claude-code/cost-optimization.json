@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_cost-optimization",
+  "term": "Cost Optimization",
+  "translation": "成本优化",
+  "layer": "最佳实践层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "通过合理使用 Claude Code 来控制和降低 API 调用成本的策略。",
+  "actual_meaning": "结合提示词缓存、模型选择、上下文管理等手段优化成本。",
+  "when_used": "团队或个人使用 Claude Code 需要控制成本时。",
+  "example": "```bash\n# 使用更小的模型处理简单任务\nclaude --model claude-haiku \"格式化这段代码\"\n\n# 使用缓存友好的提示模式\n# 相同的 CLAUDE.md 和项目上下文会被缓存\n\n# 批量处理相似任务减少调用次数\n```",
+  "best_practices": ["简单任务使用 Haiku 模型", "利用提示词缓存", "批量处理相似任务", "合理控制上下文长度"],
+  "common_mistakes": ["所有任务都使用最贵的模型", "不利用缓存机制"],
+  "error_cases": [{"error": "月度成本超出预期", "solution": "分析 token 使用分布，优化模型选择和缓存策略"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-code_token-usage"], "next_skills": ["claude-code_enterprise-deployment"], "related_skills": ["claude-code_prompt-caching"], "scenarios": ["团队成本管理", "大规模使用优化"]},
+  "related_terms": ["claude-code_token-usage", "claude-code_prompt-caching"],
+  "tags": ["cost", "optimization", "效率"],
+  "source": "Claude Code 最佳实践"
+}

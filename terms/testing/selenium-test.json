@@ -1,0 +1,19 @@
+{
+  "id": "testing_selenium_test",
+  "term": "Selenium",
+  "translation": "Selenium自动化测试",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "Web浏览器自动化测试的行业标准，通过WebDriver协议控制浏览器，支持多种编程语言和浏览器。",
+  "actual_meaning": "Selenium是最早的Web自动化测试工具。Selenium WebDriver通过浏览器驱动程序（ChromeDriver、GeckoDriver等）控制浏览器。Selenium Grid支持分布式并行测试。支持Java、Python、C#、JavaScript等语言。Selenium 4引入了WebDriver BiDi协议和相对定位器。",
+  "when_used": "1. 跨浏览器Web应用测试\n2. 自动化回归测试\n3. 爬虫和数据抓取\n4. 自动化表单填写",
+  "example": "```python\nfrom selenium import webdriver\nfrom selenium.webdriver.common.by import By\nfrom selenium.webdriver.support.ui import WebDriverWait\nfrom selenium.webdriver.support import expected_conditions as EC\n\n# 初始化浏览器\ndriver = webdriver.Chrome()\ndriver.get('https://example.com')\n\n# 等待元素并交互\nwait = WebDriverWait(driver, 10)\nsearch_box = wait.until(\n    EC.presence_of_element_located((By.ID, 'search'))\n)\nsearch_box.send_keys('Selenium')\n\n# 点击按钮\nbutton = driver.find_element(By.CSS_SELECTOR, 'button[type=\"submit\"]')\nbutton.click()\n\n# 断言\nassert 'Selenium' in driver.title\n\n# 截图\ndriver.save_screenshot('result.png')\n\ndriver.quit()\n```",
+  "best_practices": ["使用显式等待（WebDriverWait）替代隐式等待", "使用Page Object Model组织代码", "使用Selenium Grid实现并行测试"],
+  "common_mistakes": ["使用Thread.sleep导致测试慢且不稳定", "选择器过于脆弱导致测试频繁失败", "未正确关闭浏览器导致资源泄漏"],
+  "error_cases": [{"error": "NoSuchElementException", "solution": "使用显式等待元素出现"}, {"error": "StaleElementReferenceException", "solution": "重新查找元素或使用ExpectedConditions处理"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["webdriverio"], "related_skills": ["playwright-test", "cypress-test"], "scenarios": ["Web自动化测试", "跨浏览器测试"]},
+  "related_terms": [],
+  "tags": ["testing", "Selenium", "WebDriver", "浏览器自动化", "E2E"],
+  "source": "开发者知识图谱"
+}

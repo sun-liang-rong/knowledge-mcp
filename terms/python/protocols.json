@@ -1,0 +1,28 @@
+{
+  "id": "python_protocols",
+  "term": "Protocols",
+  "translation": "协议类",
+  "layer": "概念层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "Protocol是typing模块中的结构化子类型机制，定义对象必须具有的属性和方法，无需显式继承。",
+  "actual_meaning": "实现鸭子类型的静态检查，比ABC更灵活——只要结构匹配就视为兼容，无需继承关系。",
+  "when_used": "定义松耦合接口、依赖注入、编写可测试的代码。",
+  "example": "from typing import Protocol\nclass Drawable(Protocol):\n    def draw(self) -> None: ...\n\ndef render(obj: Drawable) -> None:\n    obj.draw()",
+  "best_practices": [
+    "优先使用Protocol而非ABC实现接口",
+    "配合runtime_checkable装饰器支持isinstance检查",
+    "保持Protocol定义精简"
+  ],
+  "common_mistakes": [
+    "忘记导入Protocol导致类型检查失败",
+    "过度设计Protocol导致接口碎片化"
+  ],
+  "error_cases": [
+    {"error": "类型检查器报告不兼容", "solution": "确认对象实现了Protocol中定义的所有方法和属性"}
+  ],
+  "skill_tree": {"level": "senior", "prerequisites": ["abc", "type-hints"], "next_skills": ["typing-protocol", "dependency-injection"], "related_skills": ["structural-typing", "duck-typing"], "scenarios": ["接口设计", "类型安全"]},
+  "related_terms": ["abc", "typing-protocol", "type-hints"],
+  "tags": ["类型系统", "接口", "结构化子类型"],
+  "source": "PEP 544"
+}

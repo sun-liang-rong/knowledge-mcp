@@ -1,0 +1,38 @@
+{
+  "id": "testing_integration_testing",
+  "term": "Integration Testing",
+  "translation": "集成测试",
+  "category": "testing",
+  "sub_category": "测试方法",
+  "difficulty": "intermediate",
+  "definition": "测试多个模块或服务之间交互的测试方法。",
+  "实际含义": "集成测试验证不同模块或服务之间的交互是否正确。它介于单元测试和端到端测试之间，测试模块间的接口、数据流和依赖关系。集成测试能发现单元测试无法发现的问题，如接口不匹配、数据格式错误等。",
+  "when_used": "1. 测试模块间交互时\n2. 测试API接口时\n3. 测试数据库操作时\n4. 测试第三方服务集成时\n5. 微服务测试时",
+  "example": "```javascript\n// 1. API集成测试 (Jest + Supertest)\nconst request = require('supertest');\nconst app = require('../app');\nconst db = require('../db');\n\ndescribe('User API', () => {\n  beforeAll(async () => {\n    // 初始化测试数据库\n    await db.migrate.latest();\n    await db.seed.run();\n  });\n  \n  afterAll(async () => {\n    // 清理数据库\n    await db.destroy();\n  });\n  \n  beforeEach(async () => {\n    // 每个测试前重置数据\n    await db('users').truncate();\n  });\n  \n  describe('GET /api/users', () => {\n    it('should return all users', async () => {\n      // 准备数据\n      await db('users').insert([\n        { name: 'John', email: 'john@example.com' },\n        { name: 'Jane', email: 'jane@example.com' }\n      ]);\n      \n      // 执行请求\n      const response = await request(app)\n        .get('/api/users')\n        .expect(200);\n      \n      // 验证结果\n      expect(response.body).toHaveLength(2);\n      expect(response.body[0].name).toBe('John');\n    });\n    \n    it('should return 404 for non-existent user', async () => {\n      await request(app)\n        .get('/api/users/999')\n        .expect(404);\n    });\n  });\n  \n  describe('POST /api/users', () => {\n    it('should create a new user', async () => {\n      const userData = { name: 'John', email: 'john@example.com' };\n      \n      const response = await request(app)\n        .post('/api/users')\n        .send(userData)\n        .expect(201);\n      \n      expect(response.body.name).toBe('John');\n      expect(response.body.email).toBe('john@example.com');\n      \n      // 验证数据库\n      const user = await db('users').where({ id: response.body.id }).first();\n      expect(user).toBeTruthy();\n    });\n    \n    it('should return 400 for invalid data', async () => {\n      await request(app)\n        .post('/api/users')\n        .send({ name: 'John' }) // 缺少email\n        .expect(400);\n    });\n  });\n});\n```\n\n```python\n# 2. Python集成测试 (pytest)\nimport pytest\nfrom fastapi.testclient import TestClient\nfrom sqlalchemy import create_engine\nfrom sqlalchemy.orm import sessionmaker\n\nfrom app.main import app\nfrom app.database import Base, get_db\n\n# 测试数据库\nSQLALCHEMY_DATABASE_URL = \"sqlite:///./test.db\"\nengine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={\"check_same_thread\": False})\nTestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)\n\ndef override_get_db():\n    db = TestingSessionLocal()\n    try:\n        yield db\n    finally:\n        db.close()\n\napp.dependency_overrides[get_db] = override_get_db\n\n@pytest.fixture(autouse=True)\ndef setup_db():\n    Base.metadata.create_all(bind=engine)\n    yield\n    Base.metadata.drop_all(bind=engine)\n\nclass TestUsersAPI:\n    def test_create_user(self):\n        client = TestClient(app)\n        response = client.post(\n            \"/users/\",\n            json={\"name\": \"John\", \"email\": \"john@example.com\"}\n        )\n        assert response.status_code == 200\n        data = response.json()\n        assert data[\"name\"] == \"John\"\n        assert data[\"email\"] == \"john@example.com\"\n    \n    def test_get_users(self):\n        client = TestClient(app)\n        \n        # 创建用户\n        client.post(\"/users/\", json={\"name\": \"John\", \"email\": \"john@example.com\"})\n        client.post(\"/users/\", json={\"name\": \"Jane\", \"email\": \"jane@example.com\"})\n        \n        # 获取用户列表\n        response = client.get(\"/users/\")\n        assert response.status_code == 200\n        data = response.json()\n        assert len(data) == 2\n    \n    def test_get_user_not_found(self):\n        client = TestClient(app)\n        response = client.get(\"/users/999\")\n        assert response.status_code == 404\n```\n\n```typescript\n// 3. 数据库集成测试\nimport { PrismaClient } from '@prisma/client';\nimport { mockDeep, mockReset } from 'jest-mock-extended';\n\nconst prisma = mockDeep<PrismaClient>();\n\nbeforeEach(() => {\n  mockReset(prisma);\n});\n\ndescribe('UserRepository', () => {\n  it('should create user', async () => {\n    const userData = { name: 'John', email: 'john@example.com' };\n    \n    prisma.user.create.mockResolvedValue({\n      id: 1,\n      ...userData,\n      createdAt: new Date()\n    });\n    \n    const user = await userRepository.create(userData);\n    \n    expect(user.name).toBe('John');\n    expect(prisma.user.create).toHaveBeenCalledWith({\n      data: userData\n    });\n  });\n});\n```\n\n```yaml\n# 4. Docker Compose集成测试\ndocker-compose.test.yml:\nversion: '3.8'\nservices:\n  app:\n    build: .\n    environment:\n      - NODE_ENV=test\n      - DATABASE_URL=postgresql://postgres:password@db:5432/test\n    depends_on:\n      db:\n        condition: service_healthy\n    command: npm test\n  \n  db:\n    image: postgres:15\n    environment:\n      - POSTGRES_DB=test\n      - POSTGRES_USER=postgres\n      - POSTGRES_PASSWORD=password\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n```\n\n```javascript\n// 5. 消息队列集成测试\nconst amqp = require('amqplib');\n\ndescribe('Message Queue Integration', () => {\n  let connection;\n  let channel;\n  \n  beforeAll(async () => {\n    connection = await amqp.connect('amqp://localhost');\n    channel = await connection.createChannel();\n  });\n  \n  afterAll(async () => {\n    await connection.close();\n  });\n  \n  it('should publish and consume message', async () => {\n    const queue = 'test-queue';\n    const message = { test: 'data' };\n    \n    // 发布消息\n    await channel.assertQueue(queue, { durable: false });\n    channel.sendToQueue(queue, Buffer.from(JSON.stringify(message)));\n    \n    // 消费消息\n    const consumed = await new Promise((resolve) => {\n      channel.consume(queue, (msg) => {\n        const content = JSON.parse(msg.content.toString());\n        channel.ack(msg);\n        resolve(content);\n      });\n    });\n    \n    expect(consumed).toEqual(message);\n  });\n});\n```\n\n```bash\n# 6. 运行集成测试\n# JavaScript\nnpm run test:integration\n\n# Python\npytest tests/integration/\n\n# 使用Docker\ndocker-compose -f docker-compose.test.yml up --abort-on-container-exit\n```\n\n```markdown\n# 7. 集成测试最佳实践\n\n## 测试策略\n- 测试关键路径\n- 测试边界条件\n- 测试错误场景\n- 测试并发场景\n\n## 测试环境\n- 使用测试数据库\n- Mock外部服务\n- 隔离测试环境\n- 清理测试数据\n\n## 测试数据\n- 使用fixtures\n- 每个测试独立\n- 测试后清理\n- 避免测试依赖\n```",
+  "common_misunderstanding": "1. 集成测试很慢：可以通过优化提高速度\n2. 集成测试很难维护：良好的结构可以简化维护\n3. 只需要单元测试：集成测试同样重要\n4. 集成测试替代单元测试：两者互补\n5. 不需要Mock：某些场景需要Mock外部依赖",
+  "error_cases": [
+    {
+      "error": "测试环境不一致",
+      "description": "测试在不同环境结果不同",
+      "solution": "使用Docker统一环境"
+    },
+    {
+      "error": "测试数据污染",
+      "description": "测试间数据互相影响",
+      "solution": "每个测试前清理数据"
+    },
+    {
+      "error": "外部依赖不稳定",
+      "description": "依赖外部服务导致测试不稳定",
+      "solution": "Mock外部服务"
+    }
+  ],
+  "related_terms": ["unit_testing", "e2e_testing", "mock", "test_database", "test_environment"],
+  "upstream_concepts": ["单元测试", "软件测试", "质量保证"],
+  "downstream_concepts": ["持续集成", "自动化测试", "测试金字塔"],
+  "tags": ["测试", "集成测试", "质量保证", "自动化"],
+  "source": "Jest文档, pytest文档, 测试驱动开发",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

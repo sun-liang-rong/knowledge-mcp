@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_workflow_graph",
+  "term": "Workflow Graph",
+  "translation": "工作流图",
+  "layer": "架构层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "使用LangGraph构建的确定性或半确定性业务工作流，定义明确的步骤顺序和条件分支，适用于有固定流程的业务场景，区别于Agent的自主决策模式。",
+  "实际_mean义": "Workflow Graph用于构建有明确步骤的业务流程：文档审批流、数据处理管道、ETL流程等。与Agent不同，Workflow的步骤是预先定义好的，条件分支也是确定性的，不需要LLM自主决策每一步。",
+  "when_used": "有固定流程的业务自动化、数据处理管道、文档审批流、确定性的多步骤处理。",
+  "example": "workflow = StateGraph(WorkflowState)\n\n# 定义工作流步骤\nworkflow.add_node('extract', extract_data)\nworkflow.add_node('validate', validate_data)\nworkflow.add_node('transform', transform_data)\nworkflow.add_node('load', load_data)\nworkflow.add_node('notify', send_notification)\n\n# 定义流程\nworkflow.add_edge(START, 'extract')\nworkflow.add_edge('extract', 'validate')\n\n# 条件分支：验证失败则通知，成功则继续\nworkflow.add_conditional_edges('validate', lambda s: 'transform' if s['valid'] else 'notify')\nworkflow.add_edge('transform', 'load')\nworkflow.add_edge('load', END)\nworkflow.add_edge('notify', END)\n\napp = workflow.compile()",
+  "best_practices": ["工作流步骤要有明确的输入输出定义", "错误处理路径要完整", "支持步骤重试和补偿"],
+  "common_mistakes": ["将需要LLM决策的场景用确定性工作流实现", "错误处理路径不完整", "步骤间数据传递格式不统一"],
+  "error_cases": [{"error": "工作流某步失败但没有错误处理路径", "solution": "为每个关键步骤添加条件边处理失败情况"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["graph-builder", "conditional-edge"], "next_skills": ["graph-deployment", "graph-testing"], "related_skills": ["map-reduce-lg", "parallel-branch"], "scenarios": ["业务流程自动化", "数据处理管道", "文档审批流"]},
+  "related_terms": ["graph-builder", "conditional-edge", "graph-deployment"],
+  "tags": ["langgraph", "workflow", "automation", "business-process"],
+  "source": "LangGraph Documentation - Workflows"
+}

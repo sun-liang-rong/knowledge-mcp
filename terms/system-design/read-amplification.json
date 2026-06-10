@@ -1,0 +1,19 @@
+{
+  "id": "system-design_read-amplification",
+  "term": "Read Amplification",
+  "translation": "读放大",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "LSM-Tree中一次读取操作需要访问的磁盘页数量，由多层SSTable的存在导致需要检查多个文件才能确认数据位置。",
+  "actual_meaning": "读放大是LSM-Tree的主要性能瓶颈，Bloom Filter和合理的Compaction策略可以显著降低读放大。",
+  "when_used": "当评估LSM-Tree存储引擎的读取性能或诊断查询延迟时需要关注读放大。",
+  "example": "// 读放大分析\n// 无Bloom Filter的最坏情况:\n// 需要检查 L0 + L1 + L2 + ... + Ln 每层的SSTable\n// 读放大 ≈ 所有层的SSTable数量\n\n// 使用Bloom Filter后:\n// 99%的不存在key可以在内存中判断\n// 实际读放大 ≈ 1-2次磁盘IO\n\n// 配置Bloom Filter\nBlockBasedTableOptions table_options;\ntable_options.filter_policy.reset(\n  NewBloomFilterPolicy(10,  // bits per key\n  false));  // 不使用block-based filter\n\n// 监控读放大\n// RocksDB PerfContext\nPerfContext perf = getPerfContext();\nlong readAmp = perf.internal_key_skipped_count\n             + perf.internal_delete_skipped_count;",
+  "best_practices": ["为所有SSTable配置Bloom Filter", "使用Bloom Filter减少不存在key的IO", "优化Compaction减少层数", "使用Block Cache缓存热数据"],
+  "common_mistakes": ["不使用Bloom Filter导致读放大严重", "Bloom Filter的bits_per_key设置过低", "不监控实际的读放大情况"],
+  "error_cases": [{"error": "点查询延迟不稳定", "solution": "检查Bloom Filter命中率，调整bits_per_key"}, {"error": "范围查询性能差", "solution": "优化Compaction减少需要扫描的SSTable数量"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_lsm-tree", "system-design_write-amplification"], "next_skills": ["system-design_space-amplification"], "related_skills": ["system-design_compaction-strategy"], "scenarios": ["查询性能优化", "存储引擎调优", "延迟分析"]},
+  "related_terms": ["write-amplification", "space-amplification", "lsm-tree"],
+  "tags": ["performance", "amplification", "read"],
+  "source": "RocksDB调优指南"
+}

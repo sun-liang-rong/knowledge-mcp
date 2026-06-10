@@ -1,0 +1,21 @@
+{
+  "id": "frontend_svg",
+  "term": "SVG",
+  "translation": "可缩放矢量图形",
+  "layer": "术语层",
+  "category": "frontend",
+  "sub_category": "图形渲染",
+  "difficulty": "intermediate",
+  "definition": "SVG（Scalable Vector Graphics）是一种基于XML的矢量图像格式，使用数学公式描述图形，可以无损缩放至任意大小，支持CSS样式和JavaScript交互。",
+  "actual_meaning": "SVG的优势在于矢量特性——无论放大多少倍都不会失真，且文件体积通常比位图小。SVG元素是DOM的一部分，可以直接用CSS设置样式，用JavaScript绑定事件，支持动画。适合用于图标、Logo、数据图表、地图等需要清晰缩放和交互的图形场景。",
+  "when_used": "1. 制作图标系统和可缩放的UI图形\n2. 数据可视化（D3.js等图表库基于SVG）\n3. 需要交互和动画的矢量图形",
+  "example": "```xml\n<!-- 内联SVG -->\n<svg width=\"200\" height=\"200\" viewBox=\"0 0 200 200\">\n  <circle cx=\"100\" cy=\"100\" r=\"80\" fill=\"#4285f4\" />\n  <rect x=\"60\" y=\"60\" width=\"80\" height=\"80\" fill=\"#ea4335\" rx=\"10\" />\n  <text x=\"100\" y=\"180\" text-anchor=\"middle\" font-size=\"16\">\n    SVG图形\n  </text>\n</svg>\n\n<style>\n  circle:hover { fill: #34a853; cursor: pointer; }\n  rect { transition: transform 0.3s; }\n  rect:hover { transform: rotate(45deg); transform-origin: center; }\n</style>\n```",
+  "common_misunderstanding": "1. SVG不适合复杂图形——SVG可以表达非常复杂的矢量图形，但大量节点会影响性能\n2. SVG比PNG/JPG更小——复杂图形的SVG文件可能比对应的PNG大，简单的图标才通常更小",
+  "error_cases": [{"error": "SVG动画性能差", "description": "大量SVG元素同时动画导致页面卡顿", "solution": "减少同时动画的元素数量，或对复杂场景使用Canvas替代"}, {"error": "SVG跨浏览器渲染差异", "description": "不同浏览器对SVG滤镜和渐变的渲染效果略有不同", "solution": "使用基础SVG特性，避免过于复杂的滤镜效果，必要时进行浏览器测试"}],
+  "related_terms": ["canvas", "d3-js", "svg-animation", "icon-system"],
+  "tags": ["frontend", "图形渲染", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

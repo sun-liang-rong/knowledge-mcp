@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-repo-map",
+  "term": "Aider Repo Map",
+  "translation": "Aider 仓库地图",
+  "layer": "概念层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider 自动生成的代码仓库结构摘要，提供项目全局视图帮助 AI 理解代码库。",
+  "actual_meaning": "Repo Map 使用 tree-sitter 解析代码库，提取类、函数、导入等关键信息形成结构化摘要，让 AI 在不读取所有文件的情况下理解项目架构。",
+  "when_used": "大型项目中让 AI 理解项目结构、跨文件修改时提供上下文、或处理不熟悉的代码库时。",
+  "example": "```bash\n# Aider 默认启用 repo-map\naider main.py\n# 自动生成的 repo-map 类似:\n# ├── src/\n# │   ├── models/\n# │   │   └── user.py: class User, class UserManager\n# │   ├── services/\n# │   │   └── auth.py: def login, def logout\n# │   └── main.py: def app\n\n# 控制 repo-map 行为\naider --map-refresh auto    # 自动刷新\naider --map-refresh manual  # 手动刷新\naider --no-git              # 禁用 git 信息\n\n# 查看当前 repo-map\n/map\n```",
+  "best_practices": ["大型项目保持 repo-map 启用", "定期刷新 repo-map 反映代码变更", "在 repo-map 中排除生成文件和依赖"],
+  "common_mistakes": ["禁用 repo-map 导致 AI 缺少项目上下文", "不刷新 repo-map 使用过时信息"],
+  "error_cases": [{"error": "Repo-map generation slow", "solution": "使用 .gitignore 排除大目录"}, {"error": "Repo-map missing files", "solution": "检查 .gitignore 和文件权限"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-context", "aider-multi-file"], "next_skills": ["aider-architect"], "related_skills": ["aider-context", "aider-multi-file"], "scenarios": ["大型项目", "代码理解", "架构分析"]},
+  "related_terms": ["aider-context", "aider-multi-file"],
+  "tags": ["repo-map", "context", "codebase-understanding"],
+  "source": "https://aider.chat/docs/repomap.html"
+}

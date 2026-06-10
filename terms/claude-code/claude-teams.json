@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-teams",
+  "term": "Claude Code Teams",
+  "translation": "Claude Code 团队协作",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "Claude Code 的团队协作功能，支持共享配置、统一权限策略和团队级 CLAUDE.md 管理。",
+  "actual_meaning": "团队功能允许多个开发者共享 Claude Code 的配置和规范，通过版本控制的 CLAUDE.md 和 settings.json 确保团队一致性。",
+  "when_used": "团队项目中需要统一 Claude Code 的行为规范、权限策略和编码标准时。",
+  "example": "```json\n// .claude/settings.json (提交到 git)\n{\n  \"permissions\": {\n    \"allow\": [\"Read\", \"Glob\", \"Grep\", \"Bash(npm test)\", \"Bash(npm run lint)\"]\n  },\n  \"hooks\": {\n    \"PostToolUse\": [{\n      \"matcher\": \"Write\",\n      \"hooks\": [{\"type\": \"command\", \"command\": \"prettier --write $CLAUDE_FILE_PATH\"}]\n    }]\n  }\n}\n```",
+  "best_practices": ["将 .claude/ 目录纳入版本控制", "在 CLAUDE.md 中记录团队编码规范", "使用项目级权限配置统一安全策略"],
+  "common_mistakes": ["个人配置覆盖团队配置导致行为不一致", "敏感信息写入团队共享的配置文件"],
+  "error_cases": [{"error": "Team settings conflict with personal settings", "solution": "了解配置优先级：会话 > 项目 > 全局"}, {"error": "Hooks not running for team members", "solution": "确保 .claude/settings.json 已提交到版本控制"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["claude-hooks-patterns", "claude-permissions-scope"], "next_skills": ["enterprise-deployment"], "related_skills": ["claude-config-precedence", "ci-integration"], "scenarios": ["团队规范统一", "代码质量保障", "新成员入职"]},
+  "related_terms": ["settings-json", "hooks", "permission-system", "ci-integration"],
+  "tags": ["teams", "collaboration", "enterprise"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/teams"
+}

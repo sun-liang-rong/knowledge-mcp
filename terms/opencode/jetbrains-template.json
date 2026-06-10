@@ -1,0 +1,19 @@
+{
+  "id": "opencode_jetbrains-template",
+  "term": "JetBrains Live Template",
+  "translation": "JetBrains实时模板",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "JetBrains IDE的代码模板系统，通过缩写词+Tab快速插入预定义的代码结构，支持变量和表达式。",
+  "actual_meaning": "Live Template是JetBrains的代码片段系统。比VS Code Snippets更强大，支持更丰富的变量（当前类名、方法名、日期等）和表达式。可以项目级或全局定义。",
+  "when_used": "1. 快速插入代码模板\n2. 标准化代码结构\n3. 减少重复输入\n4. 团队代码规范\n5. 特定框架模板",
+  "example": "```bash\n# Live Template使用\n# 输入缩写词后按Tab\n\n# 内置模板\n# Java\npsvm → public static void main(String[] args)\nsout → System.out.println()\nfori → for (int i = 0; i < ; i++)\n\n# JavaScript\nfn → function()\nafn → () => {}\nimp → import {} from ''\n\n# Python\ndef → def function_name():\nclass → class ClassName:\n\n# 自定义模板\n# Settings > Editor > Live Templates\n# + > Live Template\n```\n\n```xml\n<!-- 自定义Live Template -->\n<template name=\"rest\" value=\"@RestController\n@RequestMapping(&quot;/api/$END$&quot;)\npublic class $CLASS$Controller {\n  @GetMapping\n  public List&lt;$ENTITY$&gt; getAll() {\n    return service.getAll();\n  }\n}\" description=\"REST Controller\">\n  <context>\n    <option name=\"JAVA\" value=\"true\" />\n  </context>\n</template>\n```\n\n```bash\n# Live Template变量\n# $END$ - 光标最终位置\n# $CLASS$ - 当前类名\n# $METHOD$ - 当前方法名\n# $DATE$ - 当前日期\n# $TIME$ - 当前时间\n# $USER$ - 当前用户\n# $SELECTION$ - 选中的文本\n```",
+  "best_practices": ["为常用代码结构创建模板", "使用$END$标记光标位置", "团队共享模板配置"],
+  "common_mistakes": ["不使用变量", "缩写词与关键字冲突", "不测试模板"],
+  "error_cases": [{"error": "Template not expanding", "solution": "检查缩写词和上下文"}, {"error": "Variables not working", "solution": "确认变量名正确"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["jetbrains-ai"], "next_skills": [], "related_skills": ["vscode-snippets"], "scenarios": ["效率提升", "代码模板"]},
+  "related_terms": ["vscode-snippets"],
+  "tags": ["jetbrains", "template", "live-template", "productivity"],
+  "source": "JetBrains文档 Live Templates"
+}

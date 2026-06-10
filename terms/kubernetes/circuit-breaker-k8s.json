@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_circuit-breaker-k8s",
+  "term": "Circuit Breaker",
+  "translation": "熔断器",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "当后端服务错误率超过阈值时自动断开连接，防止故障扩散的保护机制",
+  "actual_meaning": "熔断器在检测到后端故障时快速失败，避免请求堆积导致级联故障，配合健康检查在服务恢复后自动关闭熔断",
+  "when_used": "需要防止后端服务故障扩散到整个系统时",
+  "example": "# Istio DestinationRule\napiVersion: networking.istio.io/v1beta1\nkind: DestinationRule\nmetadata:\n  name: circuit-breaker\nspec:\n  host: my-service\n  trafficPolicy:\n    connectionPool:\n      tcp:\n        maxConnections: 100\n      http:\n        h2UpgradePolicy: DEFAULT\n        http1MaxPendingRequests: 50\n        maxRequestsPerConnection: 10\n    outlierDetection:\n      consecutive5xxErrors: 5\n      interval: 10s\n      baseEjectionTime: 30s\n      maxEjectionPercent: 50",
+  "best_practices": ["合理设置错误阈值和恢复时间", "配合健康检查使用", "监控熔断事件"],
+  "common_mistakes": ["阈值设置过低导致频繁熔断", "恢复时间过长导致服务不可用", "未监控熔断状态"],
+  "error_cases": [{"error": "服务频繁被熔断", "solution": "检查后端服务健康状态，调整 consecutive5xxErrors 和 interval 参数"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kubernetes_backend-traffic-policy"], "next_skills": [], "related_skills": ["kubernetes_rate-limit-k8s", "kubernetes_retry-policy-k8s"], "scenarios": ["故障隔离", "级联故障防护"]},
+  "related_terms": ["backend-traffic-policy", "rate-limit-k8s", "istio-destination-rule"],
+  "tags": ["circuit-breaker", "resilience", "traffic-management"],
+  "source": "Istio / Gateway API 文档"
+}

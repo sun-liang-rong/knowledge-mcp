@@ -1,0 +1,19 @@
+{
+  "id": "javascript_shallow_clone",
+  "term": "Shallow Clone",
+  "translation": "浅拷贝",
+  "layer": "最佳实践层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "浅拷贝创建对象的顶层副本，但嵌套的引用类型仍共享引用。修改顶层属性不影响原对象，但修改嵌套对象会影响原对象。",
+  "actual_meaning": "浅拷贝是最常用的拷贝方式，性能好且覆盖大部分场景。展开运算符、Object.assign、Array.from、slice 等都是浅拷贝。",
+  "when_used": "需要复制对象但不关心嵌套引用、性能敏感场景、大部分日常开发场景。",
+  "example": "// 对象浅拷贝\nconst original = { a: 1, b: { c: 2 } };\nconst copy1 = { ...original }; // 展开运算符\nconst copy2 = Object.assign({}, original); // Object.assign\n\n// 修改顶层属性\ncopy1.a = 99;\noriginal.a; // 1（不受影响）\n\n// 修改嵌套对象（共享引用！）\noriginal.b.c = 99;\ncopy1.b.c; // 99（受影响！）\n\n// 数组浅拷贝\nconst arr = [1, [2, 3]];\nconst arrCopy1 = [...arr];\nconst arrCopy2 = arr.slice();\nconst arrCopy3 = Array.from(arr);\n\n// structuredClone 是深拷贝\nconst deepCopy = structuredClone(original); // 完全独立",
+  "best_practices": ["大部分场景浅拷贝足够", "需要深拷贝时使用 structuredClone", "展开运算符 {...obj} 是最简洁的写法", "注意嵌套对象是共享引用"],
+  "common_mistakes": ["以为浅拷贝是完全独立的副本", "修改嵌套对象时影响原对象", "混淆浅拷贝和深拷贝的使用场景"],
+  "error_cases": [{"error": "修改副本影响原对象", "solution": "嵌套对象是共享引用，需要使用 structuredClone 进行深拷贝"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_objects", "javascript_spread_rest"], "next_skills": ["javascript_deep_clone"], "related_skills": ["javascript_object_assign", "javascript_structured_clone"], "scenarios": ["对象复制", "状态更新", "配置处理"]},
+  "related_terms": ["deep-clone", "spread-rest", "Object.assign", "structuredClone"],
+  "tags": ["clone", "shallow", "copy", "reference"],
+  "source": "JavaScript Basics"
+}

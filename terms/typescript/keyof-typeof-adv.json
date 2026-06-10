@@ -1,0 +1,19 @@
+{
+  "id": "typescript_keyof_typeof_adv",
+  "term": "keyof/typeof (Advanced)",
+  "translation": "keyof/typeof 进阶用法",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "keyof 和 typeof 操作符的进阶组合用法，包括从值推导类型、keyof 与映射类型结合、typeof 在类型上下文中的高级应用。",
+  "actual_meaning": "keyof 获取类型的所有键的联合，typeof 从值推导类型。进阶用法：1) typeof + keyof 从对象值推导键类型；2) keyof 与条件类型结合过滤键；3) typeof 在模块级别获取导出类型；4) typeof 类名获取实例类型。",
+  "when_used": "1. 从常量对象推导类型\n2. 类型安全的对象键遍历\n3. 模块导出类型提取\n4. 函数重载类型推导",
+  "example": "```typescript\n// typeof + keyof 从值推导\nconst ROUTES = {\n  home: '/',\n  users: '/users',\n  settings: '/settings'\n} as const;\n\ntype RouteKey = keyof typeof ROUTES; // 'home' | 'users' | 'settings'\ntype RoutePath = typeof ROUTES[RouteKey]; // '/' | '/users' | '/settings'\n\n// 类型安全的对象键遍历\nfunction getValues<T extends Record<string, unknown>>(obj: T): T[keyof T][] {\n  return Object.values(obj);\n}\n\n// keyof 与条件类型结合过滤\ntype NonFunctionKeys<T> = {\n  [K in keyof T]: T[K] extends Function ? never : K\n}[keyof T];\n\ndata User {\n  name: string;\n  email: string;\n  save: () => void;\n  delete: () => void;\n}\n\ntype UserDataKeys = NonFunctionKeys<User>; // 'name' | 'email'\n\n// typeof 类名获取实例类型\nclass Animal {\n  constructor(public name: string) {}\n  speak() { return ''; }\n}\n\ntype AnimalInstance = InstanceType<typeof Animal>; // Animal\ntype AnimalConstructor = typeof Animal; // typeof Animal\n\n// typeof 在模块中的使用\nimport { createUser, deleteUser } from './api';\n\ntype CreateUserFn = typeof createUser;\ntype DeleteUserFn = typeof deleteUser;\n\n// 函数参数类型提取\nfunction wrapFunction<T extends (...args: any[]) => any>(fn: T) {\n  return (...args: Parameters<T>): ReturnType<T> => {\n    console.log('Calling with', args);\n    return fn(...args);\n  };\n}\n```",
+  "best_practices": ["使用 as const 保留字面量类型配合 keyof", "typeof + keyof 组合从值推导完整类型", "使用映射类型 + as 子句过滤 keyof", "配合 InstanceType 提取类实例类型"],
+  "common_mistakes": ["typeof 仅在类型上下文中获取类型，值上下文中返回运行时类型", "keyof any 返回 string | number | symbol", "忽略 as const 对 typeof 结果的影响", "混淆 typeof 类和 typeof 实例"],
+  "error_cases": [{"error": "Type 'string' is not assignable to type 'keyof T'", "solution": "使用泛型约束 extends keyof T 或 as 断言"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["keyof", "typeof", "mapped-types"], "next_skills": [], "related_skills": ["conditional-types", "template-literal-types"], "scenarios": ["类型推导", "类型安全遍历", "模块类型提取"]},
+  "related_terms": ["keyof", "typeof", "mapped-types", "utility-types"],
+  "tags": ["typescript", "类型系统", "keyof", "typeof"],
+  "source": "开发者知识图谱"
+}

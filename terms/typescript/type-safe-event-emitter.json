@@ -1,0 +1,19 @@
+{
+  "id": "typescript_type_safe_event_emitter",
+  "term": "Type-Safe Event Emitter",
+  "translation": "类型安全的事件发射器",
+  "layer": "架构层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "使用 TypeScript 泛型和条件类型实现的事件发射器，确保事件名称和对应的回调参数类型在编译时完全匹配。",
+  "actual_meaning": "传统 EventEmitter 使用 string 作为事件名、any[] 作为参数，类型不安全。类型安全版本通过泛型约束事件映射类型，使 on() 和 emit() 的参数自动推导。支持事件名称自动补全、参数类型检查、返回类型约束。",
+  "when_used": "1. 事件驱动架构的类型安全实现\n2. 插件系统的事件通信\n3. 组件间的松耦合通信\n4. 替代 Node.js EventEmitter 的类型安全版本",
+  "example": "```typescript\n// 类型安全的事件发射器实现\ntype EventMap = Record<string, (...args: any[]) => void>;\n\nclass TypedEmitter<T extends EventMap> {\n  private listeners = new Map<string, Set<Function>>();\n\n  on<K extends keyof T>(event: K, listener: T[K]): void {\n    if (!this.listeners.has(event as string)) {\n      this.listeners.set(event as string, new Set());\n    }\n    this.listeners.get(event as string)!.add(listener);\n  }\n\n  off<K extends keyof T>(event: K, listener: T[K]): void {\n    this.listeners.get(event as string)?.delete(listener);\n  }\n\n  emit<K extends keyof T>(event: K, ...args: Parameters<T[K]>): void {\n    this.listeners.get(event as string)?.forEach(fn => fn(...args));\n  }\n}\n\n// 使用\ninterface AppEvents {\n  'user:login': (user: { id: string; name: string }) => void;\n  'user:logout': (userId: string) => void;\n  'error': (error: Error) => void;\n}\n\nconst emitter = new TypedEmitter<AppEvents>();\n\n// 类型安全的事件监听\nemitter.on('user:login', (user) => {\n  console.log(user.name); // 自动推导 user 类型\n});\n\n// 编译时检查\n// emitter.emit('user:login', 'wrong'); // Error\nemitter.emit('user:login', { id: '1', name: 'Alice' }); // OK\n// emitter.emit('unknown'); // Error: 事件名不在映射中\n```",
+  "best_practices": ["使用接口定义完整的事件映射", "事件名使用冒号分隔的命名空间格式", "回调参数使用具名对象而非位置参数", "配合 TypeScript 严格模式使用"],
+  "common_mistakes": ["泛型约束过于宽泛导致类型推导失败", "未处理 once 等一次性监听的类型", "忽略 emit 返回值的类型安全", "事件映射接口未导出导致无法复用"],
+  "error_cases": [{"error": "类型推导为 unknown", "solution": "确保事件映射接口正确约束了回调参数类型"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["generics", "mapped-types"], "next_skills": ["type-safe-state-machine"], "related_skills": ["type-safe-builder", "discriminated-union"], "scenarios": ["事件系统", "插件架构", "组件通信"]},
+  "related_terms": ["generics", "mapped-types", "template-literal-types"],
+  "tags": ["typescript", "设计模式", "事件", "类型安全"],
+  "source": "开发者知识图谱"
+}

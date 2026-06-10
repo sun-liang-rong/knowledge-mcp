@@ -1,0 +1,24 @@
+{
+  "id": "nodejs_nx",
+  "term": "Nx",
+  "translation": "Nx (Monorepo工具)",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Node.js",
+  "difficulty": "intermediate",
+  "definition": "一个全功能的Monorepo开发平台，提供任务编排、代码生成、依赖图可视化、增量构建和分布式任务执行等能力，支持前端和后端混合项目。",
+  "actual_meaning": "Nx不仅是构建工具，更是一个完整的开发平台。它提供了强大的代码生成器(schematics)、插件生态系统、依赖图可视化、受影响项目检测等功能。相比Turborepo，Nx功能更全面但学习曲线更陡，适合大型企业级Monorepo。",
+  "when_used": "1. 大型企业级Monorepo项目\n2. 需要统一的代码生成和项目脚手架\n3. 前后端混合的Monorepo架构\n4. 需要依赖图分析和受影响项目检测",
+  "example": "```javascript\n// nx.json\n{\n  \"tasksRunnerOptions\": {\n    \"default\": {\n      \"runner\": \"nx/tasks-runners/default\",\n      \"options\": {\n        \"cacheableOperations\": [\"build\", \"test\", \"lint\"]\n      }\n    }\n  },\n  \"targetDefaults\": {\n    \"build\": {\n      \"dependsOn\": [\"^build\"],\n      \"inputs\": [\"production\", \"^production\"]\n    }\n  }\n}\n// 运行: nx run-many --target=build --all\n// 受影响项目: nx affected --target=test\n// 依赖图: nx dep-graph\n```",
+  "common_misunderstanding": "1. 误以为Nx只适用于Angular项目，实际上它支持React、Vue、Node.js等多种技术栈\n2. 误以为Nx和Turborepo功能完全相同，实际上Nx提供了更多开发平台功能如代码生成和插件系统",
+  "error_cases": [
+    {"error": "NX Cannot find project 'xxx'", "description": "项目名在workspace中未注册", "solution": "检查project.json或workspace.json中的项目配置"},
+    {"error": "NX Circular dependency detected", "description": "项目间存在循环依赖", "solution": "使用nx dep-graph查看依赖图，重构消除循环依赖"}
+  ],
+  "related_terms": ["turborepo", "lerna", "monorepo"],
+  "tags": ["nodejs", "Node.js", "monorepo", "build-tool", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

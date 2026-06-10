@@ -1,0 +1,19 @@
+{
+  "id": "security_rate_limiting_security",
+  "term": "Rate Limiting",
+  "translation": "速率限制",
+  "layer": "最佳实践层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "速率限制是通过限制客户端在特定时间窗口内的请求数量来防止滥用、暴力破解和DDoS攻击的安全机制。",
+  "actual_meaning": "速率限制是API安全的基础措施，通常基于IP、用户ID或API Key进行限制。常用算法包括令牌桶、滑动窗口。超出限制返回429状态码。",
+  "when_used": "API安全防护、登录接口防暴力破解、防止爬虫滥用、防止DoS攻击。",
+  "example": "# Nginx限流配置\nhttp {\n    limit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;\n    limit_req_zone $binary_remote_addr zone=login:10m rate=5r/m;\n\n    server {\n        location /api/ {\n            limit_req zone=api burst=20 nodelay;\n        }\n        location /login {\n            limit_req zone=login burst=3 nodelay;\n        }\n    }\n}\n\n# Node.js + express-rate-limit\nconst rateLimit = require('express-rate-limit');\nconst limiter = rateLimit({\n    windowMs: 15 * 60 * 1000, // 15分钟\n    max: 100, // 每个IP最多100次\n    message: { error: 'Too many requests' },\n    standardHeaders: true,\n    legacyHeaders: false\n});\napp.use('/api/', limiter);",
+  "best_practices": ["不同接口设置不同限流阈值", "基于多种维度限流（IP/用户/API Key）", "返回429状态码和Retry-After头部", "实现滑动窗口算法更平滑"],
+  "common_mistakes": ["仅基于IP限流可被代理池绕过", "限流状态存储在单机内存", "未区分正常用户和恶意请求", "限流策略过于宽松或过于严格"],
+  "error_cases": [{"error": "CDN后面无法获取真实IP限流失效", "solution": "使用X-Forwarded-For或X-Real-IP获取真实IP"}, {"error": "分布式部署限流状态不同步", "solution": "使用Redis存储限流状态"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["broken-authentication"], "next_skills": ["input-sanitization"], "related_skills": ["waf", "security-misconfiguration"], "scenarios": ["API安全", "登录防护", "DDoS防护"]},
+  "related_terms": ["waf", "ddos", "throttling", "429"],
+  "tags": ["安全", "限流", "防护", "API"],
+  "source": "OWASP"
+}

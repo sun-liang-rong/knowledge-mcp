@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_istio_ambient",
+  "term": "Istio Ambient Mesh",
+  "translation": "Istio 环境网格模式",
+  "layer": "架构层",
+  "category": "kubernetes",
+  "difficulty": "expert",
+  "definition": "Istio Ambient Mesh 是一种无 sidecar 的服务网格架构，使用 ztunnel（零信任隧道）和 waypoint proxy 实现 L4/L7 功能分离。",
+  "actual_meaning": "消除了 sidecar 代理的资源开销和运维复杂性，通过共享的 per-node ztunnel 提供 L4 安全，按需部署 waypoint proxy 提供 L7 功能。",
+  "when_used": "降低服务网格资源开销、简化网格运维、需要渐进式启用网格功能的场景。",
+  "example": "# 标记命名空间启用 ambient 模式\nkubectl label namespace default istio.io/dataplane-mode=ambient\n# 安装 ambient 模式\nistioctl install --set profile=ambient",
+  "best_practices": ["从 L4 安全开始渐进启用", "监控 ztunnel 资源使用", "评估 waypoint proxy 的延迟影响"],
+  "common_mistakes": ["从 sidecar 模式直接切换导致服务中断", "未正确配置 HBONE 隧道", "忽略 waypoint proxy 的资源规划"],
+  "error_cases": [{"error": "ztunnel pod not running", "solution": "检查节点 CNI 配置兼容性，确认 Kubernetes 版本支持"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["service-mesh", "istio-gateway"], "next_skills": [], "related_skills": ["istio-virtual-service", "istio-security"], "scenarios": ["无 sidecar 服务网格", "资源优化", "渐进式安全"]},
+  "related_terms": ["service-mesh", "istio-gateway", "istio-security"],
+  "tags": ["kubernetes", "istio", "ambient", "service-mesh"],
+  "source": "https://istio.io/latest/docs/ops/ambient/"
+}

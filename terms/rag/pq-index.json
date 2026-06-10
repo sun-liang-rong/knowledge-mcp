@@ -1,0 +1,19 @@
+{
+  "id": "rag_pq-index",
+  "term": "PQ Index (Product Quantization)",
+  "translation": "乘积量化索引",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "expert",
+  "definition": "通过将高维向量分割为多个子空间并分别量化来大幅压缩向量存储的索引技术，以少量精度损失换取极低的内存占用。",
+  "actual_meaning": "PQ在实际开发中用于大规模向量检索(十亿级)，将1536维float向量压缩到几十字节，使海量数据可以在内存中检索。",
+  "when_used": "当向量规模达到千万到十亿级、内存成为瓶颈且可以接受一定精度损失时使用PQ索引。",
+  "example": "// PQ索引配置\n// m: 子量化器数量 (维度的约数)\n// nbits: 每个子量化器的比特数 (通常8)\n\n// FAISS PQ\nconst index = new faiss.IndexPQ(\n  1536,  // 维度\n  16,    // m: 分为16个子空间\n  8      // nbits: 每个子空间8bit (256个聚类)\n);\nindex.train(vectors);  // 需要训练码本\nindex.add(vectors);\n\n// IVF+PQ组合 (推荐)\nconst index = new faiss.IndexIVFPQ(\n  quantizer, 1536, 1000,  // IVF参数\n  16, 8                    // PQ参数\n);\n\n// 内存计算:\n// 原始: 1536 * 4 bytes = 6KB/向量\n// PQ: 16 bytes/向量 (压缩375倍)\n// 1亿向量: 原始600TB -> PQ 1.6GB",
+  "best_practices": ["m通常设为维度的1/4到1/8", "使用OPQ(优化PQ)提高精度", "与IVF结合使用", "用足够的训练数据"],
+  "common_mistakes": ["训练数据不足导致码本质量差", "m值过大失去压缩效果", "不理解精度-内存的权衡"],
+  "error_cases": [{"error": "精度下降严重", "solution": "增大m或使用OPQ优化码本"}, {"error": "训练时间过长", "solution": "使用数据子集训练"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["rag_ivf-index", "rag_vector-quantization"], "next_skills": [], "related_skills": ["rag_flat-index"], "scenarios": ["十亿级向量检索", "内存受限", "大规模推荐"]},
+  "related_terms": ["vector-quantization", "ivf-index", "faiss-index"],
+  "tags": ["index", "pq", "compression", "billion-scale"],
+  "source": "FAISS产品量化文档"
+}

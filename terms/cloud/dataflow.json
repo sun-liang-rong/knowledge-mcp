@@ -1,0 +1,19 @@
+{
+  "id": "cloud_dataflow",
+  "term": "Dataflow",
+  "translation": "数据流",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "Google Cloud Dataflow 是完全托管的流处理和批处理服务，基于 Apache Beam 编程模型，支持自动扩缩容和数据一致性保证。",
+  "actual_meaning": "Dataflow 统一了流处理和批处理，使用 Apache Beam SDK 编写管道，Google 负责资源管理和扩缩容。",
+  "when_used": "需要处理大规模实时数据流或批处理 ETL 任务时使用。",
+  "example": "# Apache Beam Python 管道\nimport apache_beam as beam\n\nwith beam.Pipeline() as pipeline:\n  (\n    pipeline\n    | 'Read' >> beam.io.ReadFromText('gs://bucket/input.csv')\n    | 'Parse' >> beam.Map(lambda line: line.split(','))\n    | 'Filter' >> beam.Filter(lambda row: float(row[2]) > 100)\n    | 'Write' >> beam.io.WriteToText('gs://bucket/output')\n  )",
+  "best_practices": ["使用窗口函数处理无界数据流", "合理设置 worker 机器类型和数量", "使用 side inputs 减少数据重复读取", "监控管道指标确保数据处理正常"],
+  "common_mistakes": ["未设置窗口导致无界数据流无法处理", "worker 数量不足导致数据积压", "数据倾斜导致部分 worker 过载", "未正确处理迟到数据"],
+  "error_errors": [{"error": "The pipeline failed with status: FAILED", "solution": "查看 Dataflow 作业日志定位具体失败步骤"}, {"error": "Insufficient quota for CPUs", "solution": "增加项目配额或减少 worker 数量"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["bigquery", "stream-processing"], "next_skills": ["dataproc"], "related_skills": ["kafka-streams", "spark-streaming"], "scenarios": ["实时数据处理", "ETL 管道", "数据集成", "IoT 数据处理"]},
+  "related_terms": ["bigquery", "pubsub", "dataproc"],
+  "tags": ["stream-processing", "etl", "apache-beam", "google-cloud"],
+  "source": "Google Cloud Dataflow Documentation"
+}

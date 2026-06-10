@@ -1,0 +1,32 @@
+{
+  "id": "networking_grpc_protocol",
+  "term": "gRPC Protocol",
+  "translation": "gRPC协议",
+  "layer": "框架层",
+  "category": "networking",
+  "sub_category": "网络",
+  "difficulty": "intermediate",
+  "definition": "gRPC是Google开源的高性能远程过程调用(RPC)框架，基于HTTP/2协议和Protocol Buffers序列化格式，支持多种编程语言，用于构建高效的分布式系统和微服务通信。",
+  "actual_meaning": "gRPC使用Protocol Buffers(.proto文件)定义服务接口和消息格式，自动生成多语言客户端和服务端代码。基于HTTP/2支持多路复用、头部压缩和双向流式传输。相比REST的JSON文本传输，gRPC的二进制序列化更高效，延迟更低。四种通信模式：一元RPC（请求-响应）、服务端流式、客户端流式和双向流式。在实际开发中，gRPC特别适合微服务间内部通信、对性能要求高的场景，以及需要强类型接口定义的项目。",
+  "when_used": "1. 微服务之间需要高性能、低延迟的内部通信时\n2. 需要跨语言的服务间调用（如Go服务调用Java服务）时\n3. 需要流式传输数据（如实时日志推送、大文件传输）时\n4. 需要强类型的接口定义和自动代码生成时",
+  "example": "```\n// Protocol Buffers定义文件 (user.proto)\nsyntax = \"proto3\";\npackage user;\n\nservice UserService {\n  rpc GetUser (GetUserRequest) returns (User);\n  rpc ListUsers (ListUsersRequest) returns (stream User);  // 服务端流式\n}\n\nmessage GetUserRequest {\n  int32 id = 1;\n}\n\nmessage User {\n  int32 id = 1;\n  string name = 2;\n  string email = 3;\n}\n\nmessage ListUsersRequest {\n  int32 page_size = 1;\n  int32 page_token = 2;\n}\n\n// Go服务端示例\n// type server struct {\n//   pb.UnimplementedUserServiceServer\n// }\n//\n// func (s *server) GetUser(ctx context.Context, req *pb.GetUserRequest) (*pb.User, error) {\n//   return &pb.User{Id: req.Id, Name: \"张三\", Email: \"zhangsan@example.com\"}, nil\n// }\n//\n// 生成Go代码命令:\n// protoc --go_out=. --go-grpc_out=. user.proto\n\n// Python客户端调用示例\n// import grpc\n// import user_pb2_grpc, user_pb2\n// channel = grpc.insecure_channel('localhost:50051')\n// stub = user_pb2_grpc.UserServiceStub(channel)\n// response = stub.GetUser(user_pb2.GetUserRequest(id=1))\n```",
+  "common_misunderstanding": "1. 认为gRPC可以直接在浏览器中使用：浏览器原生不支持HTTP/2上的gRPC，需要使用gRPC-Web作为代理层，或使用gRPC-Gateway将gRPC转为REST\n2. 认为gRPC完全取代REST：gRPC适合内部服务间通信，对外公开的API通常仍用REST/JSON（更好的兼容性和可调试性）",
+  "error_cases": [
+    {
+      "error": "UNAVAILABLE: connection refused",
+      "description": "gRPC服务端未启动或端口不对",
+      "solution": "确认服务端进程正在运行，检查端口是否正确，防火墙/安全组是否放行"
+    },
+    {
+      "error": "INVALID_ARGUMENT",
+      "description": "请求参数不符合proto定义的格式要求",
+      "solution": "检查请求消息字段是否与proto定义匹配，确认必填字段是否已设置，枚举值是否在有效范围内"
+    }
+  ],
+  "related_terms": ["networking_rest", "networking_http", "networking_websocket_protocol"],
+  "tags": ["networking", "网络", "intermediate", "gRPC", "RPC", "微服务", "Protocol Buffers"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

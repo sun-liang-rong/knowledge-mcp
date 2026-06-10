@@ -1,0 +1,19 @@
+{
+  "id": "linux_environment-variables-linux",
+  "term": "Environment Variables",
+  "translation": "环境变量",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "Linux 中存储系统和用户配置信息的键值对，影响进程的行为和系统运行环境。",
+  "actual_meaning": "环境变量是 Linux 配置管理的基础。PATH 决定命令搜索路径，HOME 是用户主目录，LANG 控制语言编码。应用配置（数据库地址、API 密钥）也通过环境变量注入，这是 Twelve-Factor App 的重要原则。",
+  "when_used": "配置应用运行参数时、设置 PATH 让自定义命令可用时、注入敏感配置（不写入代码）时。",
+  "example": "# 查看环境变量\necho $PATH\necho $HOME\nenv | grep DB\n\n# 设置环境变量（当前会话）\nexport DB_HOST=localhost\nexport DB_PORT=5432\n\n# 永久设置（写入配置文件）\necho 'export APP_ENV=production' >> ~/.bashrc\nsource ~/.bashrc\n\n# 临时设置（只对单条命令有效）\nDB_HOST=remote-db ./start-server.sh\n\n# .env 文件\n# APP_SECRET=xxx\n# DB_PASSWORD=yyy",
+  "best_practices": ["敏感配置使用环境变量而非硬编码", "使用 .env 文件管理应用配置（加入 .gitignore）", "区分系统变量和用户变量", "使用 env 命令验证变量是否正确设置"],
+  "common_mistakes": ["忘记 export 导致变量不传递给子进程", "将敏感信息写入 .bashrc 而非 .env", "环境变量修改后未 source 配置文件", "PATH 变量顺序错误导致使用了错误的命令"],
+  "error_cases": [{"error": "command not found: 命令找不到", "solution": "检查 PATH 是否包含命令所在目录"}, {"error": "应用读取不到环境变量", "solution": "确认变量已 export，检查应用的环境变量读取方式"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["linux-basics"], "next_skills": ["bashrc", "profile", "shell-expansion"], "related_skills": ["bashrc", "profile", "shell-scripting"], "scenarios": ["应用配置管理", "开发环境设置", "CI/CD 中的配置注入"]},
+  "related_terms": ["bashrc", "profile", "shell-expansion"],
+  "tags": ["linux", "shell", "configuration", "environment"],
+  "source": "Linux 系统管理"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "vue_pinia",
+  "term": "Pinia",
+  "translation": "状态管理库",
+  "layer": "框架层",
+  "category": "vue",
+  "sub_category": "状态管理",
+  "difficulty": "intermediate",
+  "definition": "Pinia是Vue官方推荐的状态管理库，是Vuex的继任者，提供基于组合式API的简洁状态管理方案，支持TypeScript、模块化Store和DevTools集成。",
+  "actual_meaning": "Pinia的设计理念是去掉了Vuex中的mutations概念，只保留state、getters和actions，与Composition API的风格高度一致。Store通过defineStore()定义，可以使用Option Store或Composition Store两种写法。Pinia天然支持TypeScript类型推断，支持多个Store之间的互相调用，并且内置了持久化插件支持。",
+  "when_used": "1. 应用需要跨组件共享全局状态，如用户信息、购物车\n2. 状态逻辑需要在多个不相关的组件间复用\n3. 需要状态持久化、DevTools调试等高级功能",
+  "example": "```typescript\n// stores/counter.ts\nimport { defineStore } from 'pinia';\n\n// Option Store风格\nexport const useCounterStore = defineStore('counter', {\n  state: () => ({\n    count: 0,\n    name: '计数器'\n  }),\n  getters: {\n    doubleCount: (state) => state.count * 2,\n    displayName: (state) => `${state.name}: ${state.count}`\n  },\n  actions: {\n    increment() {\n      this.count++;\n    },\n    async fetchCount() {\n      const res = await fetch('/api/count');\n      this.count = await res.json();\n    }\n  }\n});\n\n// Composition Store风格\nexport const useCounterStore = defineStore('counter', () => {\n  const count = ref(0);\n  const doubleCount = computed(() => count.value * 2);\n\n  function increment() {\n    count.value++;\n  }\n\n  return { count, doubleCount, increment };\n});\n\n// 在组件中使用\n<script setup>\nimport { useCounterStore } from '@/stores/counter';\nimport { storeToRefs } from 'pinia';\n\nconst counter = useCounterStore();\nconst { count, doubleCount } = storeToRefs(counter); // 解构保持响应性\nconst { increment } = counter; // 方法可直接解构\n</script>\n\n<template>\n  <p>{{ count }} x 2 = {{ doubleCount }}</p>\n  <button @click=\"increment\">+1</button>\n</template>\n```",
+  "common_misunderstanding": "1. 直接解构Pinia Store的state会丢失响应性，应使用storeToRefs()\n2. 混淆Pinia和Vuex的使用方式，Pinia没有mutations，actions直接修改state",
+  "error_cases": [
+    {
+      "error": "Store is not defined / getActivePinia was called with no active Pinia",
+      "description": "Pinia实例未在应用中安装，或在setup外使用Store",
+      "solution": "确保在main.ts中调用app.use(createPinia())，且Store在组件setup中使用"
+    }
+  ],
+  "related_terms": ["vue_reactivity", "vue_composition-api"],
+  "tags": ["vue", "状态管理", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

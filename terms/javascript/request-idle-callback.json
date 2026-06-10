@@ -1,0 +1,32 @@
+{
+  "id": "js_request_idle_callback",
+  "term": "requestIdleCallback",
+  "translation": "空闲回调",
+  "layer": "概念层",
+  "category": "javascript",
+  "sub_category": "JavaScript核心",
+  "difficulty": "advanced",
+  "definition": "requestIdleCallback 方法在浏览器空闲时段调用排队的函数，允许开发者在主线程空闲时执行低优先级或非紧急的工作，不会影响关键的用户交互、动画和输入响应。",
+  "actual_meaning": "在实际开发中，requestIdleCallback 是实现时间切片（Time Slicing）的重要手段，适合将耗时但不紧急的任务（如日志上报、数据预处理、后台分析）拆分到空闲时段执行。React 的 Concurrent Mode 也是类似思想。需要注意的是，不保证回调一定被执行（如果页面一直忙），可通过 timeout 参数设置最长等待时间。",
+  "when_used": "1. 非关键任务的延迟执行（日志上报、分析数据发送）\n2. 大数据列表的分批处理或渲染\n3. 预加载或预计算下一步用户可能需要的数据\n4. 低优先级的 DOM 更新操作",
+  "example": "```javascript\n// 基本用法\nrequestIdleCallback((deadline) => {\n  // deadline.timeRemaining() 返回当前帧剩余空闲时间（毫秒）\n  while (deadline.timeRemaining() > 0 && tasks.length > 0) {\n    const task = tasks.shift();\n    processTask(task);\n  }\n\n  // 如果还有任务，继续安排到下一个空闲期\n  if (tasks.length > 0) {\n    requestIdleCallback(processRemainingTasks);\n  }\n});\n\n// 带超时参数\nrequestIdleCallback((deadline) => {\n  doWork();\n}, { timeout: 3000 }); // 最多等3秒就必须执行\n\n// 取回调\nconst id = requestIdleCallback(callback);\ncancelIdleCallback(id);\n```",
+  "common_misunderstanding": "1. 认为 requestIdleCallback 保证回调一定执行，实际上如果主线程始终繁忙，没有空闲期，回调可能永远不被执行（除非设置 timeout）\n2. 在回调中执行过重的操作而不检查 timeRemaining()，导致占用过多空闲时间影响下一帧的渲染",
+  "error_cases": [
+    {
+      "error": "Safari 不支持",
+      "description": "截至目前 Safari 仍未实现 requestIdleCallback API",
+      "solution": "使用 polyfill 或 requestAnimationFrame + 时间检查作为降级方案"
+    },
+    {
+      "error": "回调不执行",
+      "description": "页面持续处于高负载状态，没有空闲时段",
+      "solution": "设置 timeout 参数确保在指定时间后强制执行"
+    }
+  ],
+  "related_terms": ["request-animation-frame", "queue-microtask", "event-loop", "performance"],
+  "tags": ["javascript", "核心", "性能", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

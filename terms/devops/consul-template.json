@@ -1,0 +1,19 @@
+{
+  "id": "devops_consul-template",
+  "term": "Consul Template",
+  "translation": "Consul 模板",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "Consul Template 是一个守护进程，从 Consul 和 Vault 中获取数据并渲染 Go 模板，生成配置文件，支持在数据变更时自动重新渲染和执行命令。",
+  "actual_meaning": "在微服务架构中，Consul Template 将服务发现数据和密钥管理数据转换为应用配置文件，实现配置的动态更新。",
+  "when_used": "需要根据 Consul 服务目录或 Vault 密钥动态生成应用配置文件时使用。",
+  "example": "consul {\n  address = \"consul:8500\"\n}\ntemplate {\n  source      = \"/etc/consul-template/config.ctmpl\"\n  destination = \"/etc/nginx/conf.d/upstream.conf\"\n  command     = \"nginx -s reload\"\n  wait {\n    min = \"2s\"\n    max = \"10s\"\n  }\n}\n\n# 模板内容\n{{ range service \"web\" }}\nupstream {{ .Name }} {\n  {{ range .Endpoints }}\n  server {{ .Address }}:{{ .Port }};\n  {{ end }}\n}\n{{ end }}",
+  "best_practices": ["使用 wait 配置减少频繁渲染", "command 使用信号而非重启进程", "备份渲染前的配置文件", "配置重试策略应对 Consul 暂时不可用"],
+  "common_mistakes": ["模板语法错误导致配置文件损坏", "command 中的重载命令失败未被检测", "未配置 wait 导致过于频繁的配置更新"],
+  "error_cases": [{"error": "template: template: :1: function \"service\" not defined", "solution": "确认 Consul 连接正常且服务已注册"}, {"error": "failed to render template: permission denied", "solution": "检查目标文件的写入权限"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["consul", "vault"], "next_skills": ["vault-agent"], "related_skills": ["vault-agent", "service-discovery"], "scenarios": ["动态配置生成", "服务发现集成", "Nginx 上游配置"]},
+  "related_terms": ["vault-agent", "vault-injector"],
+  "tags": ["consul", "templating", "configuration", "service-discovery"],
+  "source": "HashiCorp Consul Template Documentation"
+}

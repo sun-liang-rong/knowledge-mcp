@@ -1,0 +1,19 @@
+{
+  "id": "vue_keep-alive",
+  "term": "KeepAlive",
+  "translation": "缓存组件",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "Vue内置抽象组件，用于缓存不活动的组件实例，避免重复渲染和状态丢失。",
+  "actual_meaning": "在实际开发中用于缓存页面组件状态，如表单输入、滚动位置等，常配合路由切换使用以提升用户体验。",
+  "when_used": "需要在组件切换时保留其状态，如标签页切换、路由缓存、表单暂存等场景。",
+  "example": "<KeepAlive :include=\"['PageA', 'PageB']\" :max=\"10\">\n  <component :is=\"currentComponent\" />\n</KeepAlive>",
+  "best_practices": ["使用include/exclude精确控制缓存范围", "设置max限制缓存实例数量防止内存溢出", "配合onActivated/onDeactivated处理缓存生命周期"],
+  "common_mistakes": ["缓存过多组件导致内存占用过高", "未考虑缓存组件的副作用清理", "include传入组件名称而非文件名"],
+  "error_cases": [{"error": "缓存组件数据未更新", "solution": "在onActivated钩子中刷新数据，或使用key强制重新创建"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_component", "vue_lifecycle"], "next_skills": ["vue_router_cache", "vue_performance"], "related_skills": ["vue_lifecycle", "vue_router"], "scenarios": ["页面缓存", "标签页", "表单暂存"]},
+  "related_terms": ["onActivated", "onDeactivated", "component", "router-view"],
+  "tags": ["缓存", "性能优化", "内置组件", "状态保持"],
+  "source": "Vue.js官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "javascript_throttle",
+  "term": "Throttle",
+  "translation": "节流",
+  "layer": "最佳实践层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "节流是一种优化技术，确保函数在指定时间间隔内最多执行一次。与防抖不同，节流会定期执行，适合持续触发的事件。",
+  "actual_meaning": "节流保证函数以固定频率执行，适合滚动、拖拽、游戏循环等持续触发的事件。比防抖更适合需要实时反馈的场景。",
+  "when_used": "滚动事件、鼠标移动、拖拽、游戏循环、实时搜索、滚动加载等场景。",
+  "example": "function throttle(fn, interval = 100) {\n  let lastTime = 0;\n  return function(...args) {\n    const now = Date.now();\n    if (now - lastTime >= interval) {\n      lastTime = now;\n      fn.apply(this, args);\n    }\n  };\n}\n\n// 滚动事件\nconst onScroll = throttle(() => {\n  console.log('Scroll position:', window.scrollY);\n}, 100);\nwindow.addEventListener('scroll', onScroll);\n\n// 带定时器的节流（保证最后一次也执行）\nfunction throttle(fn, interval) {\n  let timer = null;\n  let lastTime = 0;\n  return function(...args) {\n    const now = Date.now();\n    const remaining = interval - (now - lastTime);\n    if (remaining <= 0) {\n      if (timer) { clearTimeout(timer); timer = null; }\n      lastTime = now;\n      fn.apply(this, args);\n    } else if (!timer) {\n      timer = setTimeout(() => {\n        lastTime = Date.now();\n        timer = null;\n        fn.apply(this, args);\n      }, remaining);\n    }\n  };\n}",
+  "best_practices": ["滚动/拖拽事件使用节流而非防抖", "选择合适的间隔时间（通常 100-200ms）", "需要最后一次也执行时使用带定时器的版本", "配合 requestAnimationFrame 使用"],
+  "common_mistakes": ["混淆节流和防抖的使用场景", "节流间隔太长导致操作不流畅", "忘记清理节流定时器"],
+  "error_cases": [{"error": "节流函数在组件卸载后仍执行", "solution": "在组件卸载时取消节流监听器"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_closure", "javascript_debounce"], "next_skills": ["javascript_performance"], "related_skills": ["javascript_memoize", "javascript_request_animation_frame"], "scenarios": ["滚动事件", "拖拽", "游戏循环", "实时搜索"]},
+  "related_terms": ["debounce", "requestAnimationFrame", "performance"],
+  "tags": ["optimization", "throttle", "performance", "event"],
+  "source": "Performance Optimization"
+}

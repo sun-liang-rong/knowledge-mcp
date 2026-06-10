@@ -1,0 +1,19 @@
+{
+  "id": "typescript_emit_decorator_metadata",
+  "term": "emitDecoratorMetadata",
+  "translation": "发射装饰器元数据",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "emitDecoratorMetadata 选项让 TypeScript 在编译装饰器时生成类型元数据，供运行时反射使用。",
+  "实际含义": "配合 reflect-metadata 库，框架（如 NestJS、TypeORM）可以在运行时获取参数类型信息，实现依赖注入、自动验证等功能。",
+  "when_used": "NestJS 开发、TypeORM 实体定义、依赖注入框架、运行时类型反射时。",
+  "example": "import 'reflect-metadata';\nimport { Injectable } from '@nestjs/common';\n\n@Injectable()\nclass UserService {\n  constructor(\n    @InjectRepository(User)\n    private userRepo: Repository<User>\n  ) {}\n}\n\n// 运行时获取类型元数据\nconst paramTypes = Reflect.getMetadata('design:paramtypes', UserService);\nconsole.log(paramTypes); // [Repository]",
+  "best_practices": ["仅在需要运行时反射的项目中开启", "配合 experimentalDecorators 使用", "导入 reflect-metadata"],
+  "common_mistakes": ["未导入 reflect-metadata", "不理解仅支持基础类型反射", "在不需要时开启增加编译产物大小"],
+  "error_cases": [{"error": "Reflect.getMetadata is not a function", "solution": "确保在入口文件顶部导入 reflect-metadata"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["experimental-decorators"], "next_skills": [], "related_skills": ["decorators"], "scenarios": ["NestJS", "TypeORM", "依赖注入"]},
+  "related_terms": ["experimental-decorators", "decorators"],
+  "tags": ["tsconfig", "decorators", "metadata"],
+  "source": "https://www.typescriptlang.org/tsconfig#emitDecoratorMetadata"
+}

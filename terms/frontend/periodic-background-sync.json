@@ -1,0 +1,19 @@
+{
+  "id": "frontend_periodic_background_sync",
+  "term": "Periodic Background Sync API",
+  "translation": "周期性后台同步 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "Periodic Background Sync API 允许 Service Worker 在后台定期同步数据，即使页面未打开也能执行。",
+  "actual_meaning": "通过 ServiceWorkerRegistration.periodicSync 注册周期性任务，浏览器会在合适的时机（考虑电量和网络）执行同步。仅在 PWA 中可用。",
+  "when_used": "定期更新缓存内容、后台数据同步、新闻/邮件定期检查时。",
+  "example": "// 注册周期性同步\nasync function registerPeriodicSync() {\n  const registration = await navigator.serviceWorker.ready;\n  try {\n    await registration.periodicSync.register('content-sync', {\n      minInterval: 24 * 60 * 60 * 1000 // 24小时\n    });\n  } catch (err) {\n    console.log('周期性后台同步不支持');\n  }\n}\n\n// 在 Service Worker 中处理\nself.addEventListener('periodicsync', (event) => {\n  if (event.tag === 'content-sync') {\n    event.waitUntil(updateContent());\n  }\n});",
+  "best_practices": ["设置合理的最小同步间隔", "在同步任务中处理网络错误", "提供手动刷新的降级方案"],
+  "common_mistakes": ["未安装为 PWA 就尝试使用", "间隔设置过短被浏览器忽略", "不处理同步失败的情况"],
+  "error_cases": [{"error": "periodicSync is not defined", "solution": "确保页面已安装为 PWA 且浏览器支持此 API"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["idle-detection", "service-worker"], "next_skills": ["content-index"], "related_skills": ["service-worker"], "scenarios": ["PWA 数据更新", "内容缓存", "后台同步"]},
+  "related_terms": ["service-worker", "idle-detection"],
+  "tags": ["api", "background-sync", "pwa"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Periodic_Background_Sync_API"
+}

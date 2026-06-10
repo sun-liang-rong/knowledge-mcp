@@ -1,0 +1,25 @@
+{
+  "id": "agent_tool_calling",
+  "term": "Tool Calling",
+  "translation": "工具调用",
+  "layer": "Agent层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "AI Agent 调用外部工具（函数、API、服务）来执行具体操作的能力。",
+  "actual_meaning": "Tool Calling 是 Agent 系统的核心能力，允许大语言模型通过结构化的方式调用预定义的函数。模型根据用户请求生成函数名和参数，系统执行后将结果返回给模型继续推理。",
+  "when_used": "1. Agent 需要查询数据库或 API\n2. 执行代码或系统命令\n3. 操作文件系统\n4. 调用第三方服务",
+  "example": "```python\nimport openai\nclient = openai.OpenAI()\ntools = [{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"get_weather\",\n        \"description\": \"获取指定城市的天气信息\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"city\": {\"type\": \"string\", \"description\": \"城市名称\"}\n            },\n            \"required\": [\"city\"]\n        }\n    }\n}]\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"北京天气如何？\"}],\n    tools=tools,\n    tool_choice=\"auto\"\n)\n```",
+  "best_practices": ["为工具提供清晰的描述和参数说明", "限制工具数量避免选择困难", "实现工具调用的错误处理和超时机制"],
+  "common_mistakes": ["工具描述不够清晰导致模型选错工具", "未处理工具调用失败的情况", "返回过多上下文信息给模型"],
+  "error_cases": [{"error": "模型调用了不存在的工具", "solution": "确保工具列表与模型训练时一致，添加工具存在性检查"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["llm_basics", "api_design"],
+    "next_skills": ["multi_agent", "agent_planning"],
+    "related_skills": ["function_calling", "structured_output"],
+    "scenarios": ["AI助手执行任务", "自动化工作流", "代码生成与执行"]
+  },
+  "related_terms": ["function_calling", "structured_output", "agent_loop"],
+  "tags": ["agent", "ai", "tool_use"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_discover-service",
+  "term": "Discover Service",
+  "translation": "服务发现",
+  "layer": "架构层",
+  "category": "nestjs",
+  "difficulty": "expert",
+  "definition": "在运行时自动发现和枚举已注册的提供者、控制器和守卫等组件的能力",
+  "actual_meaning": "通过ModuleRef遍历模块元数据，查找带有特定装饰器或满足特定条件的类。常用于构建插件化架构和自动化注册机制",
+  "when_used": "构建插件系统、自动注册路由、运行时元数据分析、动态代理生成",
+  "example": "@Injectable()\nexport class DiscoveryService {\n  constructor(private moduleRef: ModuleRef) {}\n  findProvidersWithDecorator(decorator: Function) {\n    const providers = this.moduleRef.get(PROVIDERS, { strict: false });\n    return providers.filter(p => Reflect.hasMetadata(decorator, p));\n  }\n}",
+  "best_practices": ["结合NestJS内置的DiscoveryModule使用", "缓存发现结果避免重复扫描", "与自定义装饰器配合使用"],
+  "common_mistakes": ["在启动时大量扫描导致启动慢", "未考虑懒加载模块中的提供者"],
+  "error_cases": [{"error": "发现不到懒加载模块中的服务", "solution": "确保懒加载模块已加载，或使用eager模式注册关键服务"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["module-ref", "application-context"], "next_skills": [], "related_skills": ["execution-context", "custom-decorators"], "scenarios": ["插件系统", "自动注册", "元编程"]},
+  "related_terms": ["module-ref", "application-context"],
+  "tags": ["discovery", "runtime", "plugin", "meta"],
+  "source": "NestJS官方文档"
+}

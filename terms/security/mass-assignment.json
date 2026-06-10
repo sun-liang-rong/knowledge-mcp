@@ -1,0 +1,19 @@
+{
+  "id": "security_mass_assignment",
+  "term": "Mass Assignment",
+  "translation": "批量赋值漏洞",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "批量赋值是应用框架自动将用户输入绑定到对象属性时，未限制可绑定字段，导致攻击者可修改不应由用户控制的敏感属性（如角色、权限）。",
+  "actual_meaning": "批量赋值在Rails、Spring、Express等框架中常见。GitHub在2012年因此漏洞被攻破（mass-assignment导致攻击者向任意项目添加SSH密钥）。",
+  "when_used": "表单提交处理、API数据绑定、用户资料更新、管理员功能。",
+  "example": "# 漏洞代码（Express + Mongoose）\napp.put('/api/users/:id', async (req, res) => {\n    // 危险：直接用请求体更新用户\n    await User.findByIdAndUpdate(req.params.id, req.body);\n    // 攻击者可发送 {\"role\": \"admin\"}\n});\n\n# 防御代码\napp.put('/api/users/:id', async (req, res) => {\n    const allowedFields = ['name', 'email', 'bio'];\n    const updates = {};\n    for (const field of allowedFields) {\n        if (req.body[field] !== undefined) {\n            updates[field] = req.body[field];\n        }\n    }\n    await User.findByIdAndUpdate(req.params.id, updates);\n});\n\n# Rails strong parameters\n# params.require(:user).permit(:name, :email)",
+  "best_practices": ["使用白名单显式定义允许更新的字段", "使用框架的强参数功能", "DTO层隔离API输入和数据库模型", "最小权限原则设计数据模型"],
+  "common_mistakes": ["直接将req.body传给ORM更新", "白名单遗漏新增的用户可控字段", "忽略嵌套对象的批量赋值", "管理员API未额外校验"],
+  "error_cases": [{"error": "普通用户通过批量赋值提升为管理员", "solution": "严格白名单控制可更新字段，敏感字段单独接口更新"}, {"error": "通过嵌套对象绕过字段白名单", "solution": "深度过滤嵌套对象字段"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-net"], "next_skills": ["broken-authorization"], "related_skills": ["input-sanitization", "broken-authentication"], "scenarios": ["API安全", "Web应用防护", "安全审计"]},
+  "related_terms": ["broken-authorization", "rbac", "input-sanitization"],
+  "tags": ["安全", "漏洞", "API", "权限提升"],
+  "source": "OWASP"
+}

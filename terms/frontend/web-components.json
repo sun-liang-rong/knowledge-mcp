@@ -1,0 +1,21 @@
+{
+  "id": "frontend_web_components",
+  "term": "Web Components",
+  "translation": "Web组件",
+  "layer": "概念层",
+  "category": "frontend",
+  "sub_category": "组件化",
+  "difficulty": "intermediate",
+  "definition": "Web Components是一套浏览器原生支持的组件化技术标准，包含Custom Elements、Shadow DOM和HTML Templates三项核心技术，允许创建可复用的自定义HTML元素。",
+  "actual_meaning": "Web Components是浏览器原生的组件方案，不依赖任何框架。它通过Custom Elements定义新标签，通过Shadow DOM实现样式隔离，通过HTML Templates定义组件结构。主要优势是跨框架复用，一个Web Component可以在React、Vue、Angular中通用。",
+  "when_used": "1. 构建需要跨框架共享的UI组件库时\n2. 需要强样式隔离的嵌入式组件（如第三方Widget）\n3. 希望减少对前端框架的依赖时",
+  "example": "```javascript\nclass MyButton extends HTMLElement {\n  constructor() {\n    super();\n    const shadow = this.attachShadow({ mode: 'open' });\n    shadow.innerHTML = `\n      <style>\n        button { padding: 8px 16px; background: #4285f4; color: white; }\n      </style>\n      <button><slot></slot></button>\n    `;\n  }\n  connectedCallback() {\n    this.shadowRoot.querySelector('button')\n      .addEventListener('click', () => this.dispatchEvent(new Event('my-click')));\n  }\n}\ncustomElements.define('my-button', MyButton);\n// 使用：<my-button>Click Me</my-button>\n```",
+  "common_misunderstanding": "1. Web Components可以完全替代React/Vue——Web Components功能较底层，缺乏状态管理、虚拟DOM等框架提供的便利\n2. 所有浏览器都完整支持——部分API如form-associated custom elements支持度仍在完善中",
+  "error_cases": [{"error": "自定义元素未注册", "description": "使用了自定义标签但未调用customElements.define", "solution": "确保在使用自定义元素之前完成define注册"}, {"error": "样式穿透失效", "description": "外部样式无法影响Shadow DOM内部", "solution": "使用CSS自定义属性（::part或CSS变量）从外部影响Shadow DOM内部样式"}],
+  "related_terms": ["shadow-dom", "custom-elements", "html-templates", "slot"],
+  "tags": ["frontend", "组件化", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

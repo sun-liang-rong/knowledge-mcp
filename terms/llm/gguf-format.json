@@ -1,0 +1,19 @@
+{
+  "id": "llm_gguf-format",
+  "term": "GGUF Format",
+  "translation": "GGUF格式",
+  "layer": "术语层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "llama.cpp使用的模型文件格式，支持多种量化精度，可在CPU和GPU上高效运行大语言模型。",
+  "actual_meaning": "GGUF（GPT-Generated Unified Format）是GGML的后继格式，专为本地推理优化。它将模型权重、tokenizer、配置等信息打包在一个文件中。支持Q2_K到Q8_0等多种量化级别，以及混合精度量化。通过Ollama、llama.cpp等工具，GGUF模型可以在消费级硬件上运行。",
+  "when_used": "1. 本地运行大语言模型\n2. CPU推理场景\n3. 资源受限环境部署\n4. 使用Ollama部署模型\n5. 边缘设备推理",
+  "example": "```python\n# 转换HuggingFace模型为GGUF\n# python convert-hf-to-gguf.py ./model-output --outfile model.gguf\n\n# 量化GGUF模型\n# ./llama-quantize model-f16.gguf model-q4_K_M.gguf Q4_K_M\n\n# 常用量化级别:\n# Q2_K: 2-bit, 最小体积，质量损失大\n# Q3_K_M: 3-bit, 体积小，质量尚可\n# Q4_0: 4-bit, 基础量化\n# Q4_K_M: 4-bit, 推荐的平衡选择\n# Q5_K_M: 5-bit, 质量好，体积适中\n# Q6_K: 6-bit, 高质量\n# Q8_0: 8-bit, 接近原始质量\n\n# 使用llama-cpp-python\nfrom llama_cpp import Llama\n\nllm = Llama(\n    model_path=\"./models/llama-2-7b-q4_K_M.gguf\",\n    n_ctx=4096,        # 上下文长度\n    n_gpu_layers=35,   # GPU卸载层数\n    n_threads=8        # CPU线程数\n)\n\n# 推理\noutput = llm.create_chat_completion(\n    messages=[{\"role\": \"user\", \"content\": \"什么是量子计算？\"}],\n    max_tokens=512,\n    temperature=0.7\n)\nprint(output[\"choices\"][0][\"message\"][\"content\"])\n\n# 使用Ollama\nimport ollama\n\n# 拉取GGUF模型\n# ollama pull llama2:7b-q4_K_M\n\n# Python API\nresponse = ollama.chat(\n    model=\"llama2:7b-q4_K_M\",\n    messages=[{\"role\": \"user\", \"content\": \"什么是量子计算？\"}]\n)\nprint(response[\"message\"][\"content\"])\n```",
+  "best_practices": ["Q4_K_M是性价比最高的量化级别", "根据RAM/VRAM选择合适的量化精度", "使用n_gpu_layers进行CPU/GPU混合推理", "使用Ollama简化GGUF模型部署"],
+  "common_mistakes": ["量化级别选择不当导致质量差", "n_ctx设置过大导致内存不足", "不设置n_gpu_layers导致只用CPU", "使用过时的GGML格式"],
+  "error_cases": [{"error": "模型加载失败", "solution": "检查GGUF版本兼容性，重新转换"}, {"error": "推理质量差", "solution": "使用更高精度的量化级别"}, {"error": "速度太慢", "solution": "增加GPU卸载层数，优化线程设置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["quantized-model", "ollama-deploy"], "next_skills": ["ollama-deploy", "local-inference"], "related_skills": ["quantized-model", "ollama-deploy", "llama-cpp"], "scenarios": ["本地部署", "CPU推理", "边缘设备"]},
+  "related_terms": ["quantized-model", "ollama-deploy", "llama-cpp", "ggml"],
+  "tags": ["LLM", "GGUF", "量化格式", "本地部署"],
+  "source": "llama.cpp, GGUF规范, Ollama"
+}

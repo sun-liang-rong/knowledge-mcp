@@ -1,0 +1,19 @@
+{
+  "id": "llm_user_prompt",
+  "term": "User Prompt",
+  "translation": "用户提示",
+  "layer": "术语层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "在聊天API中role为\"user\"的消息，代表用户向模型提出的输入内容。",
+  "actual_meaning": "与system prompt(系统设定)和assistant message(模型回复)构成对话的三个基本角色。user prompt是模型需要回应的直接输入，可以包含文本、图片(多模态)等内容。",
+  "when_used": "调用聊天API时构造消息列表；多轮对话中每轮的用户输入；结合system prompt引导模型行为。",
+  "example": "import openai\nresponse = openai.chat.completions.create(\n    model='gpt-4',\n    messages=[\n        {'role': 'system', 'content': '你是一个Python专家'},\n        {'role': 'user', 'content': '如何读取CSV文件？'},\n        {'role': 'assistant', 'content': '使用pandas库的read_csv函数...'},\n        {'role': 'user', 'content': '如果文件很大怎么办？'}  # 后续user prompt\n    ]\n)",
+  "best_practices": ["user prompt应清晰表达意图", "多轮对话保持消息列表的完整性", "长文本可使用多模态方式分段发送", "结合system prompt优化回复质量"],
+  "common_mistakes": ["忘记在多轮对话中保留历史消息", "user prompt过长浪费context window", "混淆user prompt和system prompt的用途"],
+  "error_cases": [{"error": "模型忽略了之前对话的上下文", "solution": "确保消息列表包含完整的对话历史"}, {"error": "回复与预期不符", "solution": "检查system prompt是否正确设置角色"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["system-prompt", "multi-turn-conversation"], "related_skills": ["system-prompt", "assistant-message"], "scenarios": ["API调用", "对话设计"]},
+  "related_terms": ["system-prompt", "assistant-message", "context-window"],
+  "tags": ["API", "对话", "基础"],
+  "source": "LLM API"
+}

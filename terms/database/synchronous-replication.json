@@ -1,0 +1,19 @@
+{
+  "id": "database_synchronous-replication",
+  "term": "Synchronous Replication",
+  "translation": "同步复制",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "主库在事务提交前等待从库确认已接收并持久化WAL数据",
+  "actual_meaning": "保证零数据丢失但增加写延迟，适用于金融等对数据安全要求极高的场景",
+  "when_used": "金融交易、核心账务、零数据丢失要求",
+  "example": "-- PostgreSQL同步复制\n-- 主库配置\nALTER SYSTEM SET synchronous_standby_names = 'standby1';\n\n-- 事务提交流程:\n-- 1. 主库写WAL\n-- 2. 发送WAL到从库\n-- 3. 从库确认接收\n-- 4. 主库返回commit成功",
+  "best_practices": ["至少一个同步从库", "配置备用同步从库", "监控同步延迟"],
+  "common_mistakes": ["唯一的同步从库宕机导致主库无法提交", "不配置备用同步从库"],
+  "error_cases": [{"error": "同步从库宕机导致主库写入阻塞", "solution": "配置多个同步从库或使用quorum同步"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["流式复制"], "next_skills": ["cascading-replication"], "related_skills": ["streaming-replication", "physical-replication"], "scenarios": ["金融系统", "零丢失"]},
+  "related_terms": ["streaming-replication", "cascading-replication"],
+  "tags": ["复制", "同步", "一致性"],
+  "source": "数据库运维"
+}

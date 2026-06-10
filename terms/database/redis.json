@@ -1,0 +1,51 @@
+{
+  "id": "database_redis",
+  "term": "Redis",
+  "translation": "Redis",
+  "category": "database",
+  "sub_category": "缓存数据库",
+  "difficulty": "intermediate",
+  "definition": "开源的内存数据结构存储，用作数据库、缓存和消息代理。",
+  "实际含义": "Redis是最流行的内存数据库，支持字符串、哈希、列表、集合、有序集合等数据结构。它常用于缓存、会话管理、排行榜、消息队列等场景。Redis的高性能和丰富的数据结构使其成为现代应用的标配。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["database_basics"],
+    "next_skills": ["caching", "message_queue"],
+    "related_skills": ["caching", "session_management", "pub_sub"],
+    "scenarios": ["缓存", "会话管理", "排行榜", "消息队列"]
+  },
+  "when_used": [
+    "需要缓存加速时",
+    "管理用户会话时",
+    "实现实时排行榜时",
+    "构建消息队列时"
+  ],
+  "example": "```typescript\n// 1. Node.js Redis\nimport Redis from 'ioredis';\n\nconst redis = new Redis({\n  host: 'localhost',\n  port: 6379,\n  password: 'your-password'\n});\n\n// 字符串操作\nawait redis.set('key', 'value');\nawait redis.set('key', 'value', 'EX', 3600); // 1小时过期\nconst value = await redis.get('key');\n\n// 哈希操作\nawait redis.hset('user:1', 'name', 'John');\nawait redis.hset('user:1', 'email', 'john@example.com');\nconst user = await redis.hgetall('user:1');\n\n// 列表操作\nawait redis.lpush('queue', 'task1');\nawait redis.lpush('queue', 'task2');\nconst task = await redis.rpop('queue');\n\n// 集合操作\nawait redis.sadd('tags', 'javascript');\nawait redis.sadd('tags', 'typescript');\nconst tags = await redis.smembers('tags');\n\n// 有序集合（排行榜）\nawait redis.zadd('leaderboard', 100, 'player1');\nawait redis.zadd('leaderboard', 200, 'player2');\nconst topPlayers = await redis.zrevrange('leaderboard', 0, 9);\n\n// 2. 缓存模式\nasync function getCachedUser(userId: string) {\n  const cacheKey = `user:${userId}`;\n  \n  // 尝试从缓存获取\n  const cached = await redis.get(cacheKey);\n  if (cached) {\n    return JSON.parse(cached);\n  }\n  \n  // 从数据库获取\n  const user = await getUserFromDB(userId);\n  \n  // 写入缓存\n  await redis.setex(cacheKey, 3600, JSON.stringify(user));\n  \n  return user;\n}\n\n// 3. 会话管理\nimport session from 'express-session';\nimport RedisStore from 'connect-redis';\n\napp.use(session({\n  store: new RedisStore({ client: redis }),\n  secret: 'your-secret',\n  resave: false,\n  saveUninitialized: false,\n  cookie: {\n    secure: true,\n    httpOnly: true,\n    maxAge: 24 * 60 * 60 * 1000 // 24小时\n  }\n}));\n\n// 4. 发布/订阅\n// 发布者\nawait redis.publish('notifications', JSON.stringify({\n  type: 'new_message',\n  userId: 123,\n  message: 'Hello!'\n}));\n\n// 订阅者\nconst subscriber = redis.duplicate();\nawait subscriber.subscribe('notifications');\nsubscriber.on('message', (channel, message) => {\n  console.log(`Received from ${channel}:`, JSON.parse(message));\n});\n\n// 5. 分布式锁\nasync function acquireLock(key: string, ttl: number = 10) {\n  const lockKey = `lock:${key}`;\n  const lockValue = Date.now().toString();\n  \n  const acquired = await redis.set(\n    lockKey,\n    lockValue,\n    'EX',\n    ttl,\n    'NX'\n  );\n  \n  return acquired === 'OK';\n}\n\nasync function releaseLock(key: string) {\n  const lockKey = `lock:${key}`;\n  await redis.del(lockKey);\n}\n\n// 6. 限流\nasync function checkRateLimit(\n  userId: string,\n  limit: number = 100,\n  window: number = 60\n): Promise<boolean> {\n  const key = `rate:${userId}`;\n  \n  const current = await redis.incr(key);\n  \n  if (current === 1) {\n    await redis.expire(key, window);\n  }\n  \n  return current <= limit;\n}\n\n// 7. 缓存穿透防护\nasync function getProductWithNullCache(productId: string) {\n  const cacheKey = `product:${productId}`;\n  \n  const cached = await redis.get(cacheKey);\n  if (cached === 'NULL') {\n    return null;\n  }\n  if (cached) {\n    return JSON.parse(cached);\n  }\n  \n  const product = await getProductFromDB(productId);\n  \n  if (product) {\n    await redis.setex(cacheKey, 3600, JSON.stringify(product));\n  } else {\n    // 缓存空值，防止缓存穿透\n    await redis.setex(cacheKey, 60, 'NULL');\n  }\n  \n  return product;\n}\n```\n\n```python\n# 8. Python Redis\nimport redis\n\nr = redis.Redis(\n    host='localhost',\n    port=6379,\n    password='your-password',\n    decode_responses=True\n)\n\n# 字符串操作\nr.set('key', 'value')\nr.set('key', 'value', ex=3600)  # 1小时过期\nvalue = r.get('key')\n\n# 哈希操作\nr.hset('user:1', mapping={'name': 'John', 'email': 'john@example.com'})\nuser = r.hgetall('user:1')\n\n# 列表操作\nr.lpush('queue', 'task1')\ntask = r.rpop('queue')\n\n# 集合操作\nr.sadd('tags', 'javascript', 'typescript')\ntags = r.smembers('tags')\n\n# 有序集合\nr.zadd('leaderboard', {'player1': 100, 'player2': 200})\ntop_players = r.zrevrange('leaderboard', 0, 9)\n```",
+  "common_misunderstanding": [
+    "Redis只是缓存：Redis也可以作为数据库和消息队列",
+    "Redis数据不会丢失：需要配置持久化",
+    "Redis总是很快：大数据量查询可能很慢"
+  ],
+  "error_cases": [
+    {
+      "error": "内存不足",
+      "description": "Redis内存使用超出限制",
+      "solution": "设置maxmemory，配置淘汰策略"
+    },
+    {
+      "error": "缓存雪崩",
+      "description": "大量缓存同时过期",
+      "solution": "设置随机过期时间，使用多级缓存"
+    },
+    {
+      "error": "数据丢失",
+      "description": "Redis重启后数据丢失",
+      "solution": "配置RDB或AOF持久化"
+    }
+  ],
+  "related_terms": ["caching", "session", "pub_sub", "message_queue"],
+  "tags": ["数据库", "Redis", "缓存", "内存数据库"],
+  "source": "Redis官方文档, ioredis文档, redis-py文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

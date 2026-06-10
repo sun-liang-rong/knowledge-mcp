@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-collaboration",
+  "term": "Agent Collaboration",
+  "translation": "Agent协作",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "多个Agent通过共享信息、分工合作和协调行动来共同完成复杂任务的机制",
+  "actual_meaning": "Agent之间通过消息传递、共享记忆或黑板系统交换信息。每个Agent负责自己的专长领域，通过协调器或对等方式协作。是多Agent系统的核心能力",
+  "when_used": "需要多种专业能力的复杂任务、大规模并行处理、跨领域知识整合",
+  "example": "collaboration = {\n  agents: ['code_agent', 'test_agent', 'doc_agent'],\n  coordinator: 'project_manager_agent',\n  protocol: 'request-response',\n  shared_memory: 'project_context',\n  workflow: 'code_agent.implment() -> test_agent.verify() -> doc_agent.document()'\n};",
+  "best_practices": ["明确定义每个Agent的职责边界", "使用标准化的通信协议", "共享上下文减少重复工作", "设置冲突解决机制"],
+  "common_mistakes": ["Agent间职责不清导致重复或遗漏", "通信开销过大影响效率", "缺乏冲突解决机制"],
+  "error_cases": [{"error": "两个Agent对同一资源产生冲突操作", "solution": "实现资源锁定机制或协调器统一调度"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["multi-agent", "agent-communication"], "next_skills": ["agent-negotiation", "agent-swarm"], "related_skills": ["agent-hierarchy", "agent-supervisor"], "scenarios": ["团队协作开发", "多Agent推理"]},
+  "related_terms": ["agent-negotiation", "agent-competition", "agent-swarm", "multi-agent"],
+  "tags": ["collaboration", "multi-agent", "cooperation", "teamwork"],
+  "source": "Agent架构设计"
+}

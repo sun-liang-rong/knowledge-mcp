@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_output_filter",
+  "term": "Prompt Output Filter",
+  "translation": "提示输出过滤",
+  "layer": "架构层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "对模型输出进行后处理过滤，移除不当内容、敏感信息或不符合要求的部分",
+  "actual_meaning": "在实际开发中，在模型输出返回给用户之前，通过规则引擎和分类器过滤有害内容、PII信息和不合规输出",
+  "when_used": "当模型输出可能包含不当内容或需要符合合规要求时",
+  "example": "```python\nclass OutputFilter:\n    def __init__(self):\n        self.pii_detector = PIIDetector()\n        self.content_classifier = ContentClassifier()\n        self.format_validator = FormatValidator()\n    \n    def filter(self, output, context):\n        filtered = output\n        \n        # PII检测和脱敏\n        filtered = self.pii_detector.redact(filtered)\n        \n        # 内容安全分类\n        safety = self.content_classifier.classify(filtered)\n        if safety.is_unsafe:\n            return self.get_safe_response(context)\n        \n        # 格式验证\n        if context.expected_format:\n            if not self.format_validator.validate(filtered, context.expected_format):\n                filtered = self.reformat(filtered, context.expected_format)\n        \n        # 自定义规则过滤\n        for rule in context.custom_rules:\n            filtered = rule.apply(filtered)\n        \n        return filtered\n```",
+  "best_practices": ["多维度过滤(PII/内容/格式)", "过滤规则可配置", "记录被过滤的内容用于改进", "平衡安全性和可用性"],
+  "common_mistakes": ["过滤过于严格影响正常使用", "过滤规则不全面", "未记录过滤日志"],
+  "error_cases": [{"error": "PII检测遗漏敏感信息", "solution": "使用多种PII检测方法交叉验证"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["prompt-security-scan"], "related_skills": ["agent-output-filter", "agent-content-filter"], "scenarios": ["内容安全", "合规输出", "PII保护"]},
+  "related_terms": ["prompt-output-filter", "agent-output-filter", "prompt-leak-prevention"],
+  "tags": ["output", "filter", "safety", "compliance"],
+  "source": "Output Safety Research"
+}

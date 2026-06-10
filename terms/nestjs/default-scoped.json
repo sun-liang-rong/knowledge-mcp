@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_default-scoped",
+  "term": "Default Scoped",
+  "translation": "默认作用域（单例）",
+  "layer": "概念层",
+  "category": "nestjs",
+  "difficulty": "beginner",
+  "definition": "NestJS提供者的默认作用域，整个应用中只创建一个实例（单例模式）",
+  "actual_meaning": "所有消费者共享同一个实例，性能最优、内存占用最少。绝大多数服务应使用此作用域。实例在应用启动时创建，应用关闭时销毁",
+  "when_used": "大多数服务的默认选择，无状态服务、数据库连接池、配置服务等",
+  "example": "@Injectable() // 等同于 { scope: Scope.DEFAULT }\nexport class UserService {\n  constructor(private readonly prisma: PrismaService) {}\n}",
+  "best_practices": ["默认使用此作用域", "确保单例服务不存储请求级别的状态", "注意测试时需要手动reset单例状态"],
+  "common_mistakes": ["在单例中存储请求级别的用户信息导致数据泄漏", "忘记单例中注入的依赖也必须是单例或请求作用域"],
+  "error_cases": [{"error": "不同请求间用户数据混淆", "solution": "将需要请求级状态的逻辑移到REQUEST作用域服务中"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["dependency-injection"], "next_skills": ["inject-scope", "request-scoped"], "related_skills": ["inject-scope"], "scenarios": ["通用业务服务", "数据访问层"]},
+  "related_terms": ["inject-scope", "request-scoped", "transient-scoped"],
+  "tags": ["scope", "singleton", "lifecycle", "default"],
+  "source": "NestJS官方文档"
+}

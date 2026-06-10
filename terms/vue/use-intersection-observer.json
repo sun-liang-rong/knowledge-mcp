@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_intersection_observer",
+  "term": "useIntersectionObserver",
+  "translation": "useIntersectionObserver 交叉观察钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "VueUse 提供的组合式函数，封装 IntersectionObserver API，响应式地检测元素是否进入视口。",
+  "actual_meaning": "useIntersectionObserver 将 IntersectionObserver 封装为响应式状态，支持懒加载、无限滚动、曝光统计等场景。",
+  "when_used": "图片懒加载、无限滚动加载、元素曝光统计、动画触发等场景。",
+  "example": "import { useIntersectionObserver } from '@vueuse/core';\nimport { ref } from 'vue';\n\nconst target = ref(null);\nconst isVisible = ref(false);\n\nuseIntersectionObserver(\n  target,\n  ([{ isIntersecting }]) => {\n    isVisible.value = isIntersecting;\n  },\n  { threshold: 0.1 }\n);\n\n// 模板中\n// <div ref=\"target\" v-show=\"isVisible\">Content</div>",
+  "best_practices": ["使用 threshold 控制触发时机", "配合 v-lazy 实现图片懒加载", "停止观察以节省资源"],
+  "common_mistakes": ["未提供 target 元素", "threshold 设置不合理", "未在组件卸载时停止观察"],
+  "error_cases": [{"error": "IntersectionObserver 未触发", "solution": "检查 target 元素是否正确绑定，确认元素在 DOM 中"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["vueuse"], "next_skills": ["use-mutation-observer", "use-resize-observer"], "related_skills": ["use-resize-observer"], "scenarios": ["懒加载", "无限滚动", "曝光统计"]},
+  "related_terms": ["vue", "vueuse", "intersection-observer", "lazy-loading"],
+  "tags": ["vue", "vueuse", "observer", "performance"],
+  "source": "VueUse 官方文档"
+}

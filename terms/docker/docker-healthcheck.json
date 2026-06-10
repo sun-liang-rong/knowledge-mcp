@@ -1,0 +1,19 @@
+{
+  "id": "docker_healthcheck",
+  "term": "Docker HEALTHCHECK",
+  "translation": "Docker 健康检查",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "在 Dockerfile 中定义容器健康状态检测指令，Docker 定期执行检查命令并根据返回值标记容器健康状态。",
+  "actual_meaning": "HEALTHCHECK 让 Docker 和编排器知道容器是否真正可用，而非仅检查进程是否存在。是容器可观测性的基础能力。",
+  "when_used": "Web 服务、数据库容器、微服务部署、需要自动恢复的场景、Docker Compose 和 Swarm 编排。",
+  "example": "HEALTHCHECK --interval=30s --timeout=3s --retries=3 \\\n  CMD curl -f http://localhost:8080/health || exit 1",
+  "best_practices": ["设置合理的检查间隔和超时时间", "使用轻量级检查命令避免资源浪费", "在 Compose 和 Swarm 中利用健康状态做自动恢复", "暴露专用的健康检查端点"],
+  "common_mistakes": ["HEALTHCHECK 命令过于复杂影响性能", "检查间隔过短导致容器频繁重启", "未安装检查工具（如 curl）导致始终 unhealthy"],
+  "error_cases": [{"error": "container is unhealthy", "solution": "检查 HEALTHCHECK 命令是否能在容器内正确执行"}, {"error": "health check timeout", "solution": "增加 --timeout 值或优化健康检查端点响应速度"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dockerfile", "docker-entrypoint"], "next_skills": ["docker-monitoring"], "related_skills": ["docker-compose", "docker-swarm"], "scenarios": ["服务可用性监控", "自动故障恢复", "滚动更新"]},
+  "related_terms": ["docker-entrypoint", "docker-cmd", "docker-compose", "container"],
+  "tags": ["docker", "health", "monitoring", "reliability"],
+  "source": "https://docs.docker.com/engine/reference/builder/#healthcheck"
+}

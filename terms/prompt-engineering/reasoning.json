@@ -1,0 +1,32 @@
+{
+  "id": "prompt-engineering_reasoning",
+  "term": "Reasoning",
+  "translation": "推理",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "sub_category": "推理技术",
+  "difficulty": "intermediate",
+  "definition": "让大语言模型通过逐步逻辑思考来解决复杂问题的技术。",
+  "actual_meaning": "推理能力是 LLM 的核心能力之一，通过 Chain-of-Thought 等提示技术可以激发模型的推理潜力。现代模型如 Claude 支持 Extended Thinking 模式，可以在回答前进行深度推理，显著提升数学、逻辑和代码任务的表现。",
+  "when_used": "1. 解决数学题、逻辑推理等需要多步思考的问题\n2. 代码调试和复杂算法设计\n3. 需要模型展示推理过程以便验证结果正确性时",
+  "example": "```\n问题：一个水池有两个进水管，A管单独注满需要6小时，B管单独注满需要4小时。两管同时开，多久注满？\n\n请一步步推理：\n1. A管每小时注入 1/6 池\n2. B管每小时注入 1/4 池\n3. 两管同时：1/6 + 1/4 = 5/12 池/小时\n4. 注满时间：12/5 = 2.4 小时\n```",
+  "common_misunderstanding": "1. 认为模型越大推理能力一定越强——推理能力与模型架构和训练方式密切相关\n2. 混淆推理和记忆，模型可能通过记忆而非推理得出答案",
+  "error_cases": [
+    {
+      "error": "推理链中出现逻辑跳跃",
+      "description": "模型在推理过程中跳过关键步骤，导致后续结论不可靠",
+      "solution": "在提示中明确要求每一步都要详细说明，使用 Chain-of-Thought 技术"
+    },
+    {
+      "error": "推理结果与推理过程矛盾",
+      "description": "模型的最终答案与之前的推理步骤不一致",
+      "solution": "要求模型在最后验证答案是否与推理过程一致"
+    }
+  ],
+  "related_terms": ["chain-of-thought", "tree-of-thought", "self-consistency"],
+  "tags": ["prompt-engineering", "推理技术", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

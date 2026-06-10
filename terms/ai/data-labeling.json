@@ -1,0 +1,25 @@
+{
+  "id": "ai_data_labeling",
+  "term": "Data Labeling",
+  "translation": "数据标注",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "为机器学习训练数据添加标签或注释的过程",
+  "actual_meaning": "高质量标注数据是监督学习的基础，直接影响模型性能",
+  "when_used": "监督学习、计算机视觉、自然语言处理",
+  "example": "```python\nimport json\nfrom typing import List, Dict\n\nclass DataLabelingTool:\n    def __init__(self):\n        self.annotations = []\n    \n    def add_annotation(self, data_id: str, label: str, metadata: Dict = None):\n        annotation = {\n            'data_id': data_id,\n            'label': label,\n            'metadata': metadata or {},\n            'timestamp': datetime.now().isoformat()\n        }\n        self.annotations.append(annotation)\n    \n    def export_annotations(self, format='json'):\n        if format == 'json':\n            return json.dumps(self.annotations, indent=2)\n        elif format == 'csv':\n            import csv\n            import io\n            output = io.StringIO()\n            writer = csv.DictWriter(output, fieldnames=['data_id', 'label'])\n            writer.writeheader()\n            writer.writerows(self.annotations)\n            return output.getvalue()\n\n# 使用Label Studio进行标注\n# from label_studio_sdk import Client\n# ls = Client(url='http://localhost:8080', api_key='your_key')\n# project = ls.get_project(1)\n# tasks = project.get_tasks()\n\n# 标注质量评估\ndef calculate_inter_annotator_agreement(annotations1, annotations2):\n    \"\"\"计算标注者间一致性\"\"\"\n    agreements = sum(1 for a, b in zip(annotations1, annotations2) if a == b)\n    return agreements / len(annotations1)\n\n# 主动学习选择样本\nimport numpy as np\ndef select_uncertain_samples(predictions, n_samples=10):\n    \"\"\"选择最不确定的样本进行标注\"\"\"\n    uncertainties = -np.max(predictions, axis=1)\n    uncertain_indices = np.argsort(uncertainties)[-n_samples:]\n    return uncertain_indices\n```",
+  "best_practices": ["制定清晰的标注规范", "使用多人标注提高质量", "定期进行标注质量检查"],
+  "common_mistakes": ["标注规范不明确", "标注人员培训不足", "缺乏质量控制"],
+  "error_cases": [{"error": "标注不一致", "solution": "加强培训，使用多人标注和一致性检查"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["机器学习基础", "数据处理"],
+    "next_skills": ["主动学习", "半监督学习", "数据增强"],
+    "related_skills": ["数据清洗", "质量控制", "项目管理"],
+    "scenarios": ["模型训练", "数据集构建", "质量控制"]
+  },
+  "related_terms": ["ai_label_annotation", "ai_data_augmentation", "ai_supervised_learning"],
+  "tags": ["数据标注", "数据质量", "监督学习", "基础"],
+  "source": "机器学习数据工程"
+}

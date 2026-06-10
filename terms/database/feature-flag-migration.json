@@ -1,0 +1,19 @@
+{
+  "id": "database_feature-flag-migration",
+  "term": "Feature Flag Migration",
+  "translation": "特性开关迁移",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "使用特性开关控制应用代码对新旧Schema的访问，实现Schema变更的渐进式切换",
+  "actual_meaning": "将Schema迁移与代码部署解耦，通过特性开关控制何时使用新schema，降低变更风险",
+  "when_used": "渐进式Schema迁移、A/B测试数据库变更、灰度发布",
+  "example": "// 特性开关控制Schema访问\nasync function getUser(id) {\n  if (featureFlag.isEnabled('new_user_schema')) {\n    return await dbNew.query('SELECT * FROM users_v2 WHERE id = ?', [id]);\n  } else {\n    return await db.query('SELECT * FROM users WHERE id = ?', [id]);\n  }\n}\n\n// 渐进式切换\n// 1. 内部测试 -> 1%用户 -> 10% -> 50% -> 100%\n// 2. 每步验证无问题后继续",
+  "best_practices": ["特性开关粒度要细", "监控新旧schema的性能差异", "设置回滚条件"],
+  "common_mistakes": ["特性开关不支持快速回滚", "不监控新schema的性能"],
+  "error_cases": [{"error": "新schema性能差但没有及时发现", "solution": "监控关键指标，设置自动回滚阈值"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["特性开关", "Schema迁移"], "next_skills": [], "related_skills": ["expand-contract", "zero-downtime-migration"], "scenarios": ["灰度发布", "渐进式迁移"]},
+  "related_terms": ["expand-contract", "zero-downtime-migration"],
+  "tags": ["特性开关", "Schema", "灰度"],
+  "source": "数据库运维"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_key-value-store",
+  "term": "Key-Value Store",
+  "translation": "键值存储",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "beginner",
+  "definition": "最简单的NoSQL数据库类型，通过唯一的键(Key)来存取值(Value)，提供极高的读写性能和水平扩展能力。",
+  "actual_meaning": "键值存储在实际开发中常用于缓存、会话管理、配置存储等场景，值可以是任意数据类型，不支持复杂查询。",
+  "when_used": "当需要简单快速的键值查找、缓存热数据或存储会话状态时使用键值存储。",
+  "example": "// Redis键值操作\nSET user:1001 '{\"name\":\"张三\",\"age\":30}'\nGET user:1001\nSET session:abc123 '{\"userId\":1001,\"loginAt\":\"2024-01-01\"}' EX 3600\nHSET product:100 name \"笔记本电脑\" price 5999 stock 100",
+  "best_practices": ["设计合理的键命名规范", "设置合适的TTL过期时间", "使用哈希结构存储对象字段避免序列化开销", "批量操作减少网络往返"],
+  "common_mistakes": ["将键值存储当作关系数据库使用", "键名过长浪费内存", "不设置过期时间导致内存溢出"],
+  "error_cases": [{"error": "内存使用持续增长导致OOM", "solution": "设置maxmemory策略和键的TTL过期时间"}, {"error": "热点键导致单节点过载", "solution": "使用本地缓存或键名分散策略"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["database_nosql"], "next_skills": ["database_redis", "database_caching"], "related_skills": ["database_wide-column"], "scenarios": ["缓存层", "会话管理", "排行榜", "分布式锁"]},
+  "related_terms": ["redis", "caching", "nosql"],
+  "tags": ["nosql", "key-value", "cache"],
+  "source": "Redis官方文档"
+}

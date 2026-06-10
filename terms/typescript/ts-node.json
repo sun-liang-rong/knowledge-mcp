@@ -1,0 +1,19 @@
+{
+  "id": "typescript_ts_node",
+  "term": "ts-node",
+  "translation": "ts-node",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "ts-node 是 TypeScript 的直接执行工具，无需预编译即可在 Node.js 中运行 TypeScript 代码。",
+  "实际含义": "ts-node 在内存中编译 TypeScript 并执行，支持 tsconfig.json 配置。通过 --transpileOnly 跳过类型检查加速执行。是开发和脚本执行的常用工具。",
+  "when_used": "开发调试、运行 TypeScript 脚本、Node.js 项目开发时。",
+  "example": "# 直接运行 TypeScript\nnpx ts-node script.ts\n\n# 跳过类型检查加速\nnpx ts-node --transpileOnly script.ts\n\n# 在 tsconfig.json 中配置\n{\n  \"ts-node\": {\n    \"transpileOnly\": true,\n    \"compilerOptions\": {\n      \"module\": \"commonjs\"\n    }\n  }\n}\n\n# 作为 Node.js loader\nnode --loader ts-node/esm script.ts",
+  "best_practices": ["开发时使用 transpileOnly 加速", "生产环境使用编译后的 JS", "配置 ts-node 选项在 tsconfig 中"],
+  "common_mistakes": ["在生产环境使用 ts-node", "不配置 transpileOnly 导致启动慢", "ESM 项目未正确配置 ts-node"],
+  "error_cases": [{"error": "ts-node ESM loader not working", "solution": "使用 node --loader ts-node/esm 或在 tsconfig 中配置 ts-node.esm: true"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["tsconfig"], "next_skills": ["tsx-runner", "swc-ts"], "related_skills": ["esbuild-ts"], "scenarios": ["开发调试", "脚本运行", "快速原型"]},
+  "related_terms": ["tsx-runner", "swc-ts", "esbuild-ts"],
+  "tags": ["tooling", "runtime", "cli"],
+  "source": "https://typestrong.org/ts-node/"
+}

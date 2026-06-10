@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_graph_deployment",
+  "term": "Graph Deployment",
+  "translation": "图部署",
+  "layer": "最佳实践层",
+  "category": "langgraph",
+  "difficulty": "advanced",
+  "definition": "将LangGraph图部署为生产服务的实践，包括使用LangGraph Cloud/LangServe部署为API服务、配置持久化存储、设置监控告警、管理版本和灰度发布等。",
+  "实际_mean义": "Graph Deployment涉及：将编译好的图部署为可调用的API服务，配置PostgreSQL等持久化存储，设置认证和限流，接入监控和日志，管理不同版本的图。LangGraph Cloud提供了开箱即用的部署方案。",
+  "when_used": "Agent系统从开发转向生产、需要API化提供服务、需要高可用和可扩展的部署。",
+  "example": "# 方式1: LangGraph Cloud部署\n# langgraph deploy --config langgraph.json\n\n# langgraph.json配置\n{\n  \"dependencies\": [\".\"],\n  \"graphs\": {\n    \"agent\": \"./agent.py:app\"\n  },\n  \"env\": \".env\"\n}\n\n# 方式2: 自托管部署\nfrom langserve import add_routes\nfrom fastapi import FastAPI\n\napp = FastAPI()\nadd_routes(app, compiled_graph, path='/agent')\n\n# 方式3: Docker部署\n# Dockerfile\n# FROM python:3.11\n# COPY . /app\n# RUN pip install -r requirements.txt\n# CMD [\"uvicorn\", \"server:app\", \"--host\", \"0.0.0.0\"]",
+  "best_practices": ["使用LangGraph Cloud简化部署", "配置持久化存储避免状态丢失", "设置健康检查和自动重启"],
+  "common_mistakes": ["使用内存存储导致重启后状态丢失", "不配置限流导致资源耗尽", "不做版本管理导致回滚困难"],
+  "error_cases": [{"error": "部署后图执行报错找不到依赖", "solution": "确保dependencies配置完整，使用Docker打包确保环境一致性"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["graph-compile", "persistence-lg"], "next_skills": [], "related_skills": ["graph-testing", "graph-error-handling"], "scenarios": ["生产部署", "API服务化", "高可用部署"]},
+  "related_terms": ["persistence-lg", "graph-testing", "graph-compile"],
+  "tags": ["langgraph", "deployment", "production", "devops"],
+  "source": "LangGraph Cloud Documentation"
+}

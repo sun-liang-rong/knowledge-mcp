@@ -1,0 +1,28 @@
+{
+  "id": "python_abc",
+  "term": "ABC (Abstract Base Classes)",
+  "translation": "抽象基类",
+  "layer": "概念层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "ABC是Python的抽象基类机制，通过abc模块定义接口规范，强制子类实现指定方法。",
+  "actual_meaning": "定义类的契约接口，确保子类遵循特定结构，是面向对象设计中实现多态的基础。",
+  "when_used": "设计框架插件系统、定义接口规范、实现策略模式。",
+  "example": "from abc import ABC, abstractmethod\nclass Plugin(ABC):\n    @abstractmethod\n    def execute(self): pass",
+  "best_practices": [
+    "使用ABCMeta或继承ABC来定义抽象类",
+    "抽象方法应有清晰的文档说明预期行为",
+    "考虑使用Protocol替代ABC实现结构化子类型"
+  ],
+  "common_mistakes": [
+    "忘记实现抽象方法导致实例化时报错",
+    "过度使用ABC导致继承层次过深"
+  ],
+  "error_cases": [
+    {"error": "TypeError: Can't instantiate abstract class", "solution": "实现所有抽象方法"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["dataclass", "type-hints"], "next_skills": ["protocols", "design-patterns"], "related_skills": ["interface", "polymorphism"], "scenarios": ["框架设计", "插件系统"]},
+  "related_terms": ["protocols", "typing-protocol"],
+  "tags": ["面向对象", "接口设计", "抽象"],
+  "source": "Python标准库abc模块"
+}

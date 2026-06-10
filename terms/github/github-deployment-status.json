@@ -1,0 +1,19 @@
+{
+  "id": "github_github-deployment-status",
+  "term": "Deployment status",
+  "translation": "GitHub部署状态",
+  "layer": "术语层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub部署（Deployment）的状态更新机制，支持pending、in_progress、success、failure、queued、inactive等状态，反映部署的生命周期。",
+  "actual_meaning": "部署状态通过GitHub API或Actions步骤更新，实时反映部署进度。状态变更会触发通知，显示在PR的部署卡片中。支持关联环境URL和日志链接。",
+  "when_used": "1. 更新部署进度状态\n2. 在PR中显示部署结果\n3. 失败时触发告警\n4. 记录部署历史\n5. 集成第三方部署工具",
+  "example": "```yaml\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment:\n      name: production\n      url: https://example.com\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Create deployment\n        uses: actions/github-script@v7\n        with:\n          script: |\n            const deployment = await github.rest.repos.createDeployment({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              ref: context.sha,\n              environment: 'production',\n              required_contexts: [],\n              auto_merge: false\n            });\n            core.setOutput('deployment_id', deployment.data.id);\n\n      - name: Deploy\n        id: deploy\n        run: |\n          echo \"Deploying...\"\n          # 模拟部署\n          echo \"success\" >> $GITHUB_OUTPUT\n\n      - name: Update status\n        if: always()\n        uses: actions/github-script@v7\n        with:\n          script: |\n            await github.rest.repos.createDeploymentStatus({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              deployment_id: ${{ steps.create.outputs.deployment_id }},\n              state: '${{ steps.deploy.outcome }}' === 'success' ? 'success' : 'failure',\n              environment_url: 'https://example.com'\n            });\n```",
+  "best_practices": ["始终在always()中更新最终状态", "失败状态关联日志链接", "使用GitHub API而非手动操作"],
+  "common_mistakes": ["部署失败但未更新failure状态", "未关联environment_url", "deployment_id未正确传递"],
+  "error_cases": [{"error": "Deployment not found", "solution": "确认deployment已创建且ID正确"}, {"error": "Invalid status transition", "solution": "检查状态更新顺序是否合法"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["github-environment-urls"], "next_skills": ["github-auto-deploy"], "related_skills": ["github-deployment-protection"], "scenarios": ["部署监控", "状态追踪"]},
+  "related_terms": ["github-deployment-protection", "github-auto-deploy", "github-environment-urls"],
+  "tags": ["github", "deployment", "status", "monitoring"],
+  "source": "GitHub API文档 deployment statuses"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-url-fetch",
+  "term": "Aider URL Fetch",
+  "translation": "Aider URL抓取",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider的URL抓取功能，获取网页内容并转换为Markdown格式，作为AI的上下文信息。",
+  "actual_meaning": "URL Fetch是轻量级的网页内容获取方式，比完整的浏览器控制更简单。它获取网页HTML并转换为Markdown，保留主要内容结构但去除样式和脚本。",
+  "when_used": "1. 获取API文档\n2. 抓取技术文章\n3. 获取代码示例\n4. 参考在线教程\n5. 获取实时信息",
+  "example": "```bash\n# 抓取URL内容\n/add https://example.com/api-docs\n\n# Aider会自动获取并转换为Markdown\n# AI可以看到网页内容\n\n# 抓取GitHub README\n/add https://github.com/user/repo\n\n# 抓取技术博客\n/add https://blog.example.com/post/python-tips\n\n# 多个URL\n/add https://docs1.example.com https://docs2.example.com\n```\n\n```bash\n# URL Fetch vs Web Browser\n# URL Fetch: 轻量、快速、只获取文本\n# Web Browser: 完整、可交互、支持SPA\n\n# 选择建议\n# 静态文档 → URL Fetch\n# 动态页面 → Web Browser\n# API文档 → URL Fetch\n# 设计稿 → Web Browser\n```\n\n```\n# 使用URL内容\n/add https://fastapi.tiangolo.com/tutorial/first-steps/\n> 根据这个教程创建一个FastAPI项目\n\n# AI会参考网页内容\n# 生成符合教程风格的代码\n```",
+  "best_practices": ["静态文档用URL Fetch", "动态页面用Web Browser", "添加官方文档确保准确性"],
+  "common_mistakes": ["网页内容太长浪费token", "添加需要认证的URL", "不检查网页是否可访问"],
+  "error_cases": [{"error": "URL not accessible", "solution": "检查URL是否正确，是否需要认证"}, {"error": "Content too long", "solution": "选择更具体的页面或手动摘要"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider-add-file"], "next_skills": ["aider-web-browser"], "related_skills": ["aider-context"], "scenarios": ["文档获取", "在线参考"]},
+  "related_terms": ["aider-web-browser", "aider-context"],
+  "tags": ["aider", "url", "fetch", "web"],
+  "source": "Aider文档 URL Fetch"
+}

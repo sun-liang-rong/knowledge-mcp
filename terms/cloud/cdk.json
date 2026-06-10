@@ -1,0 +1,32 @@
+{
+  "id": "cloud_cdk",
+  "term": "CDK",
+  "translation": "云开发工具包",
+  "layer": "框架层",
+  "category": "cloud",
+  "sub_category": "云计算",
+  "difficulty": "advanced",
+  "definition": "AWS Cloud Development Kit，是AWS提供的开源软件开发框架，允许开发者使用TypeScript、Python、Java、Go等编程语言来定义和管理云基础设施，底层通过CloudFormation实现部署。",
+  "actual_meaning": "CDK在CloudFormation之上提供了更高层的抽象（Construct），开发者可以用熟悉的编程语言和IDE来编写基础设施代码，享受代码补全、类型检查、单元测试等开发体验。L2 Construct封装了AWS最佳实践（如自动配置安全组规则），L3 Pattern进一步提供常见架构模式（如Fargate服务）。在实际开发中，CDK相比纯CloudFormation模板更易于维护复杂基础设施，特别适合有编程背景的团队。",
+  "when_used": "1. 团队熟悉编程语言，希望用代码而非YAML/JSON管理基础设施时\n2. 需要构建可复用的基础设施组件库时\n3. 基础设施逻辑较复杂，需要条件判断、循环等编程能力时\n4. 希望对基础设施代码进行单元测试时",
+  "example": "```\n// TypeScript CDK示例：创建一个Fargate服务\nimport * as cdk from 'aws-cdk-lib';\nimport * as ec2 from 'aws-cdk-lib/aws-ec2';\nimport * as ecs from 'aws-cdk-lib/aws-ecs';\nimport * as ecs_patterns from 'aws-cdk-lib/aws-ecs-patterns';\n\nexport class MyStack extends cdk.Stack {\n  constructor(scope: cdk.App, id: string, props?: cdk.StackProps) {\n    super(scope, id, props);\n\n    new ecs_patterns.ApplicationLoadBalancedFargateService(this, 'WebService', {\n      memoryLimitMiB: 512,\n      cpu: 256,\n      taskImageOptions: {\n        image: ecs.ContainerImage.fromRegistry('amazon/amazon-ecs-sample'),\n      },\n      publicLoadBalancer: true,\n    });\n  }\n}\n\n// 部署命令\n// npx cdk deploy\n```",
+  "common_misunderstanding": "1. 认为CDK完全取代了CloudFormation：CDK编译后仍生成CloudFormation模板，理解CloudFormation有助于排查部署问题\n2. 认为CDK Construct只能用AWS官方的：社区有大量第三方Construct库（Construct Hub），也可自定义封装",
+  "error_cases": [
+    {
+      "error": "cdk synth失败",
+      "description": "CDK应用合成CloudFormation模板时出错",
+      "solution": "检查代码中的类型错误和资源引用，确保cdk.json配置正确，执行npx cdk doctor诊断环境"
+    },
+    {
+      "error": "Circular dependency",
+      "description": "资源间存在循环依赖，CloudFormation无法确定创建顺序",
+      "solution": "重构资源定义打破循环，可通过将共享资源提取为独立Construct或使用addDependency明确依赖方向"
+    }
+  ],
+  "related_terms": ["cloud_cloudformation", "cloud_iam", "cloud_ecs", "cloud_lambda"],
+  "tags": ["cloud", "云计算", "advanced", "IaC", "基础设施即代码", "CDK"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

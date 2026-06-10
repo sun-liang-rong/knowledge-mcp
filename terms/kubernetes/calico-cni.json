@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_calico_cni",
+  "term": "Calico CNI",
+  "translation": "Calico 容器网络接口",
+  "layer": "架构层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Calico 是广泛使用的 CNI 插件，提供高性能网络连接和网络安全策略，支持 BGP、VXLAN 和 IPIP 多种数据平面。",
+  "actual_meaning": "Calico 以其成熟的 NetworkPolicy 实现和灵活的数据平面选择著称，适合需要 BGP 路由和大规模集群的场景。",
+  "when_used": "需要 BGP 路由的大规模集群、混合云网络方案、网络策略强制执行。",
+  "example": "kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/calico.yaml\n# 或使用 Helm\nhelm install calico projectcalico/tigera-operator --namespace calico-system",
+  "best_practices": ["根据基础设施选择合适的数据平面（BGP/VXLAN/IPIP）", "使用 Calico 的 GlobalNetworkPolicy 实现集群级策略", "配置 FelixPrometheus 监控"],
+  "common_mistakes": ["BGP 配置错误导致路由问题", "VXLAN 开销影响性能", "NetworkPolicy 不生效（未使用 Calico 数据平面）"],
+  "error_cases": [{"error": "Pod 无法获取 IP", "solution": "检查 calico-kube-controllers 和 calico-node Pod 状态，确认 IPAM 配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["network-policy"], "next_skills": ["cilium-cni", "network-policy-adv"], "related_skills": ["flannel-cni"], "scenarios": ["集群网络", "网络安全策略", "混合云方案"]},
+  "related_terms": ["cilium-cni", "flannel-cni", "network-policy"],
+  "tags": ["kubernetes", "cni", "calico", "networking"],
+  "source": "https://docs.tigera.io/calico/latest/about/"
+}

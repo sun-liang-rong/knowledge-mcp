@@ -1,0 +1,19 @@
+{
+  "id": "networking_sensor_api",
+  "term": "Sensor APIs",
+  "translation": "传感器 API 集合",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "Sensor APIs 是一组访问设备传感器的 Web API，包括加速度计、陀螺仪、磁力计、环境光和距离传感器等。",
+  "actual_meaning": "Sensor APIs 统一了不同设备传感器的访问方式，使用 Generic Sensor Model，提供一致的事件接口和权限管理。",
+  "when_used": "运动检测应用、设备方向控制、环境感知应用、游戏交互。",
+  "example": "const sensor = new Accelerometer({ frequency: 60 });\nsensor.addEventListener('reading', () => {\n  console.log(`X: ${sensor.x}, Y: ${sensor.y}, Z: ${sensor.z}`);\n});\nsensor.start();",
+  "best_practices": ["使用特性检测确认传感器可用", "合理设置采样频率", "在不需要时停止传感器以节省电量"],
+  "common_mistakes": ["未处理传感器不可用的情况", "采样频率过高导致电量消耗", "忽略传感器权限请求"],
+  "error_cases": [{"error": "Sensor not available", "solution": "使用 navigator.permissions.query() 检查传感器权限和可用性"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["gyroscope", "accelerometer"], "related_skills": ["ambient-light", "proximity-sensor"], "scenarios": ["运动检测", "设备交互", "环境感知"]},
+  "related_terms": ["accelerometer", "gyroscope", "magnetometer", "ambient-light"],
+  "tags": ["networking", "sensors", "device", "web-api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Sensor_APIs"
+}

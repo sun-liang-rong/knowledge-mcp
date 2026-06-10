@@ -1,0 +1,19 @@
+{
+  "id": "testing_storybook_test",
+  "term": "Storybook",
+  "translation": "Storybook组件开发工具",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "UI组件的独立开发和测试环境，支持React、Vue、Angular等框架，提供组件文档、交互测试和视觉测试。",
+  "actual_meaning": "Storybook是组件驱动开发的核心工具。每个组件以Story形式展示不同状态（props、用户交互）。支持Controls（交互式调整props）、Actions（记录事件）、Accessibility（无障碍检查）。与Playwright集成支持浏览器测试。Chromatic提供视觉回归测试。是设计系统文档的标准工具。",
+  "when_used": "1. 组件库开发和文档\n2. 组件交互测试\n3. 设计系统文档\n4. 视觉回归测试",
+  "example": "```javascript\n// Button.stories.jsx\nimport { Button } from './Button';\n\nexport default {\n  title: 'Components/Button',\n  component: Button,\n  tags: ['autodocs'],\n  argTypes: {\n    variant: {\n      control: 'select',\n      options: ['primary', 'secondary', 'danger'],\n    },\n    size: {\n      control: 'select',\n      options: ['sm', 'md', 'lg'],\n    },\n  },\n};\n\nexport const Primary = {\n  args: { variant: 'primary', label: 'Click me' },\n};\n\nexport const Disabled = {\n  args: { disabled: true, label: 'Click me' },\n};\n\nexport const WithInteraction = {\n  args: { label: 'Click me' },\n  play: async ({ canvasElement }) => {\n    const canvas = within(canvasElement);\n    const button = canvas.getByRole('button');\n    await userEvent.click(button);\n    await expect(button).toHaveTextContent('Clicked!');\n  },\n};\n```",
+  "best_practices": ["为每个组件创建多个Story覆盖不同状态", "使用autodocs自动生成文档", "使用play函数测试交互"],
+  "common_mistakes": ["Story命名不规范导致文档混乱", "未使用Controls导致调试困难", "组件依赖未Mock导致Story无法渲染"],
+  "error_cases": [{"error": "Story not rendering", "solution": "检查组件import和依赖是否正确"}, {"error": "Controls not working", "solution": "检查argTypes配置是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["storybook-test", "chromatic-test"], "related_skills": ["chromatic-test"], "scenarios": ["组件开发", "设计系统文档"]},
+  "related_terms": ["testing_chromatic_test"],
+  "tags": ["testing", "Storybook", "组件", "文档", "设计系统"],
+  "source": "开发者知识图谱"
+}

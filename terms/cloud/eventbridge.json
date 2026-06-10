@@ -1,0 +1,19 @@
+{
+  "id": "cloud_eventbridge",
+  "term": "EventBridge",
+  "translation": "事件桥",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "AWS 提供的无服务器事件总线服务，用于构建事件驱动架构，实现服务间的解耦通信。",
+  "actual_meaning": "EventBridge 是 AWS 的事件中枢，支持 AWS 服务事件、自定义事件和第三方 SaaS 事件的路由和过滤。与 SQS 不同，EventBridge 基于事件内容进行智能路由，适合复杂的事件驱动场景。",
+  "when_used": "构建事件驱动架构时、跨服务解耦通信时、响应 AWS 服务状态变化时、集成第三方 SaaS 事件时。",
+  "example": "# EventBridge 规则：EC2 状态变更触发通知\naws events put-rule \\\n  --name ec2-state-change \\\n  --event-pattern '{\n    \"source\": [\"aws.ec2\"],\n    \"detail-type\": [\"EC2 Instance State-change Notification\"],\n    \"detail\": {\n      \"state\": [\"stopped\", \"terminated\"]\n    }\n  }'\n\naws events put-targets \\\n  --rule ec2-state-change \\\n  --targets Id=1,Arn=arn:aws:sns:us-east-1:123456789:alerts",
+  "best_practices": ["使用事件模式精确过滤减少不必要的处理", "自定义事件使用 JSON Schema 定义事件结构", "使用死信队列（DLQ）处理投递失败的事件", "EventBridge 与 SQS 配合实现事件缓冲"],
+  "common_mistakes": ["事件模式过于宽泛导致大量无关事件", "未配置 DLQ 导致事件丢失", "事件大小限制（256KB）未考虑", "跨账户事件共享权限配置不当"],
+  "error_cases": [{"error": "EventBridge 规则未触发", "solution": "检查事件模式是否匹配，确认目标服务的 Resource Policy"}, {"error": "事件投递失败", "solution": "检查 DLQ 中的失败事件，确认目标服务的权限和可用性"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["lambda", "sqs"], "next_skills": ["step-functions"], "related_skills": ["lambda", "sqs", "step-functions"], "scenarios": ["微服务事件驱动通信", "AWS 服务状态变更响应", "SaaS 事件集成"]},
+  "related_terms": ["sqs", "sns", "lambda", "step-functions"],
+  "tags": ["cloud", "events", "serverless", "aws"],
+  "source": "AWS EventBridge 文档"
+}

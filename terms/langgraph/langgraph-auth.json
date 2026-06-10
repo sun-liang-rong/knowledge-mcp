@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-auth",
+  "term": "LangGraph Auth",
+  "translation": "LangGraph认证",
+  "layer": "架构层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph API的身份认证机制，支持API Key认证、JWT Token认证和OAuth集成，确保API访问的安全性。",
+  "实际_meaning": "在实际开发中用于保护LangGraph API端点，验证调用者身份，控制访问权限，是生产部署的必要配置。",
+  "实际_meaning": "在实际开发中用于保护LangGraph API端点，验证调用者身份，控制访问权限，是生产部署的必要配置。",
+  "when_used": "生产环境API部署、多用户访问控制、与第三方系统集成时使用。",
+  "example": "# 使用API Key认证\ncurl -X POST http://localhost:2024/runs/stream \\\n  -H 'x-api-key: YOUR_API_KEY' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"assistant_id\": \"agent\", \"input\": {...}}'\n\n# 环境变量配置\n# LANGGRAPH_API_KEY=your-secret-key",
+  "best_practices": ["使用环境变量管理密钥", "配置HTTPS加密传输", "定期轮换API密钥"],
+  "common_mistakes": ["API密钥硬编码在代码中", "未使用HTTPS导致密钥泄露", "未定期轮换密钥"],
+  "error_cases": [{"error": "认证失败返回401", "solution": "检查API密钥是否正确，确认请求头格式正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_deploy", "langgraph_api"], "next_skills": ["langgraph_rbac", "langgraph_security"], "related_skills": ["langgraph_rbac", "langgraph_deploy"], "scenarios": ["API安全", "身份验证", "访问控制"]},
+  "related_terms": ["API-Key", "JWT", "OAuth", "HTTPS"],
+  "tags": ["认证", "安全", "API", "权限"],
+  "source": "LangGraph官方文档"
+}

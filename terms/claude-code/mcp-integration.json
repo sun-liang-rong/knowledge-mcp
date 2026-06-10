@@ -1,0 +1,24 @@
+{
+  "id": "claude_code_mcp_integration",
+  "term": "MCP Integration",
+  "translation": "MCP集成",
+  "layer": "概念层",
+  "category": "claude-code",
+  "sub_category": "集成方式",
+  "difficulty": "intermediate",
+  "definition": "MCP集成是指将Model Context Protocol服务器与Claude Code CLI或应用进行连接，使Claude能够通过标准化接口访问外部工具、数据源和系统资源。",
+  "actual_meaning": "Claude Code作为MCP Host，可以连接多个MCP服务器来扩展其能力。集成方式包括：在Claude Code的settings.json中配置MCP服务器、使用stdio模式连接本地MCP服务、使用SSE模式连接远程MCP服务。通过MCP集成，Claude Code可以访问数据库、文件系统、API服务、开发工具等各种外部资源，而无需为每种资源编写专门的集成代码。MCP使得Claude的能力可以无限扩展。",
+  "when_used": "1. 需要让Claude Code访问特定的外部工具或数据源\n2. 团队希望将内部开发工具通过MCP协议标准化暴露给AI\n3. 需要在Claude Code中集成第三方服务（如数据库、监控系统等）",
+  "example": "```json\n// .claude/settings.json - MCP服务器配置\n{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/path/to/dir\"]\n    },\n    \"database\": {\n      \"command\": \"node\",\n      \"args\": [\"./mcp-servers/db-server.js\"],\n      \"env\": {\n        \"DATABASE_URL\": \"postgresql://localhost/mydb\"\n      }\n    },\n    \"remote-api\": {\n      \"url\": \"http://api.example.com/mcp/sse\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${API_TOKEN}\"\n      }\n    }\n  }\n}\n```",
+  "common_misunderstanding": "1. 以为MCP集成需要修改Claude Code的源代码，实际上只需在配置文件中声明MCP服务器即可\n2. 认为MCP服务器只能使用TypeScript/JavaScript编写，实际上任何语言都可以实现MCP协议",
+  "error_cases": [
+    {"error": "MCP服务器启动失败", "description": "配置的命令或路径不正确导致服务器进程无法启动", "solution": "检查command和args配置是否正确，确保依赖已安装"},
+    {"error": "MCP工具调用超时", "description": "MCP服务器处理请求时间过长导致超时", "solution": "优化服务器性能，或在服务器端实现超时处理和异步操作"}
+  ],
+  "related_terms": ["mcp_server", "mcp_client", "claude_api", "tool_selection"],
+  "tags": ["claude-code", "集成方式", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "git_git-gc",
+  "term": "git gc",
+  "translation": "Git垃圾回收",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "执行Git仓库的垃圾回收，清理不可达对象、压缩松散对象为packfile、优化仓库存储结构。",
+  "actual_meaning": "gc（garbage collection）是Git的自动优化机制。它将松散对象打包为packfile以节省空间，清理不被引用指向的悬空对象，并优化引用存储。Git会自动在某些操作后触发gc，也可手动执行。",
+  "when_used": "1. 仓库体积过大时压缩\n2. 大量fetch/commit操作后\n3. 清理已合并的分支后的残留\n4. 仓库性能下降时优化\n5. CI/CD中定期维护",
+  "example": "```bash\n# 基本垃圾回收\ngit gc\n\n# 激进模式（更彻底但更慢）\ngit gc --aggressive\n\n# 仅打包松散对象\ngit gc --auto\n\n# 保留最近的reflog\ngit gc --prune=now\n\n# 配置自动gc阈值\ngit config gc.auto 6700\n# 松散对象超过6700个时自动gc\n\n# 禁用自动gc\ngit config gc.auto 0\n\n# 清理大文件\ngit gc --aggressive --prune=now\n\n# 查看gc前后的大小\ndu -sh .git\ngit gc\ndu -sh .git\n\n# gc策略配置\ngit config gc.bigPackThreshold 2g\ngit config gc.writeCommitGraph true\n\n# 排除某些ref不被gc清理\ngit config gc.pruneExpire never\n```",
+  "best_practices": ["定期运行gc保持仓库精简", "用--aggressive进行深度优化", "配置gc.auto让Git自动管理"],
+  "common_mistakes": ["在gc前不备份导致误删数据", "在共享仓库中运行gc影响他人", "不理解gc.auto的触发条件"],
+  "error_cases": [{"error": "gc太慢", "solution": "不用--aggressive，或限制pack大小"}, {"error": "gc后文件丢失", "solution": "用git reflog找回引用，再用git fsck --lost-found找回对象"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["git-fsck"], "next_skills": ["git-prune", "git-reflog-expire"], "related_skills": ["git-maintenance"], "scenarios": ["仓库维护", "存储优化"]},
+  "related_terms": ["git-fsck", "git-prune", "git-reflog-expire", "git-maintenance"],
+  "tags": ["git", "gc", "garbage-collection", "optimization"],
+  "source": "Git官方文档 git-gc(1)"
+}

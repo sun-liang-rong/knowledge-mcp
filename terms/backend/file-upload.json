@@ -1,0 +1,28 @@
+{
+  "id": "backend_file_upload",
+  "term": "File Upload",
+  "translation": "文件上传",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "文件上传是客户端将文件发送到服务器的过程，通常使用multipart/form-data编码或分块上传。",
+  "actual_meaning": "处理用户上传的图片、文档、视频等文件，需要考虑文件大小限制、类型校验和存储方案。",
+  "when_used": "头像上传、文档管理、媒体资源处理。",
+  "example": "POST /api/upload\nContent-Type: multipart/form-data\n\n--boundary\nContent-Disposition: form-data; name=\"file\"; filename=\"photo.jpg\"\n<binary data>",
+  "best_practices": [
+    "限制文件大小和类型",
+    "使用对象存储（S3/OSS）而非本地文件系统",
+    "大文件使用分块上传"
+  ],
+  "common_mistakes": [
+    "未限制文件大小导致服务器内存溢出",
+    "未校验文件类型导致安全风险"
+  ],
+  "error_cases": [
+    {"error": "413 Payload Too Large", "solution": "增加服务器文件大小限制或使用分块上传"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api", "middleware"], "next_skills": ["cloud-storage", "cdn"], "related_skills": ["compression", "request-validation"], "scenarios": ["文件管理", "媒体处理"]},
+  "related_terms": ["compression", "request-validation"],
+  "tags": ["文件处理", "上传", "存储"],
+  "source": "Web开发最佳实践"
+}

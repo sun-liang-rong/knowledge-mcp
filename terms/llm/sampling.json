@@ -1,0 +1,27 @@
+{
+  "id": "llm_sampling",
+  "term": "Sampling",
+  "translation": "采样",
+  "layer": "概念层",
+  "category": "llm",
+  "sub_category": "大语言模型",
+  "difficulty": "intermediate",
+  "definition": "采样是从模型输出的Token概率分布中选择下一个Token的过程，是文本生成的核心机制。",
+  "actual_meaning": "采样策略决定了模型如何从概率分布中选取Token。不同的采样方法（贪心、随机、Top-K、Top-P等）会产生不同的生成效果。采样是平衡输出质量和多样性的关键环节，直接影响模型响应的风格和可靠性。",
+  "when_used": "1. 理解文本生成的底层机制\n2. 选择合适的生成策略\n3. 调优模型输出质量\n4. 实现自定义生成逻辑",
+  "example": "```python\nimport random\nimport numpy as np\n\ndef sample_from_distribution(tokens, probabilities, temperature=1.0):\n    \"\"\"从概率分布中采样一个Token\"\"\"\n    # 应用温度\n    logits = [np.log(p) / temperature for p in probabilities]\n    exp_logits = [np.exp(l) for l in logits]\n    total = sum(exp_logits)\n    probs = [e / total for e in exp_logits]\n    \n    # 按概率采样\n    return random.choices(tokens, weights=probs, k=1)[0]\n\ntokens = [\"hello\", \"hi\", \"hey\", \"greetings\"]\nprobs = [0.5, 0.3, 0.15, 0.05]\nresult = sample_from_distribution(tokens, probs, temperature=0.8)\nprint(f\"采样结果: {result}\")\n```",
+  "common_misunderstanding": "1. 采样不是简单的随机选择，而是基于概率的加权选择\n2. 每次采样是独立的，相同输入可能产生不同输出",
+  "error_cases": [
+    {
+      "error": "采样结果质量差",
+      "description": "采样策略与任务不匹配导致输出不理想",
+      "solution": "精确任务用低temperature或贪心解码，创意任务用高temperature或核采样"
+    }
+  ],
+  "related_terms": ["decoding", "temperature", "nucleus_sampling", "greedy_decoding"],
+  "tags": ["llm", "大语言模型", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

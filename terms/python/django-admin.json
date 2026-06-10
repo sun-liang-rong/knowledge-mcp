@@ -1,0 +1,19 @@
+{
+  "id": "python_django-admin",
+  "term": "Django Admin",
+  "translation": "Django 管理后台",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "Django Admin 是 Django 自动生成的管理后台界面，通过注册模型和自定义 AdminClass 提供数据的增删改查功能。",
+  "actual_meaning": "Django Admin 是快速搭建后台管理系统的利器，适合内部管理和数据维护，不建议暴露给终端用户。",
+  "when_used": "需要快速搭建数据管理后台或内部运维工具时使用。",
+  "example": "from django.contrib import admin\nfrom .models import Article, Category\n\n@admin.register(Article)\nclass ArticleAdmin(admin.ModelAdmin):\n    list_display = ['title', 'author', 'created_at', 'is_published']\n    list_filter = ['is_published', 'category', 'created_at']\n    search_fields = ['title', 'content']\n    prepopulated_fields = {'slug': ('title',)}\n    list_editable = ['is_published']\n    date_hierarchy = 'created_at'\n    raw_id_fields = ['author']\n\n@admin.register(Category)\nclass CategoryAdmin(admin.ModelAdmin):\n    list_display = ['name', 'slug']\n    prepopulated_fields = {'slug': ('name',)}",
+  "best_practices": ["使用 @admin.register 装饰器注册", "自定义 list_display 显示关键字段", "使用 list_filter 和 search_fields 优化查找", "使用 readonly_fields 保护不可编辑字段"],
+  "common_mistakes": ["未限制 admin 访问权限", "暴露过多字段导致安全风险", "未自定义 Admin 导致操作效率低"],
+  "error_cases": [{"error": "SiteNotFoundError: admin site not found", "solution": "确认 urls.py 中包含 admin.site.urls"}, {"error": "You don't have permission to edit", "solution": "检查用户是否为 staff 或 superuser"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["django-model"], "next_skills": ["django-signals"], "related_skills": ["django-form", "django-view"], "scenarios": ["数据管理", "内容审核", "运维后台"]},
+  "related_terms": ["django-model", "django-form"],
+  "tags": ["django", "admin", "backend", "management"],
+  "source": "Django Documentation"
+}

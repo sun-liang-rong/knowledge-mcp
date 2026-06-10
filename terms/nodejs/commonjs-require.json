@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_commonjs_require",
+  "term": "CommonJS require",
+  "translation": "CommonJS 模块加载",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "Node.js 传统的模块加载机制，使用 require() 函数同步加载模块，通过 module.exports 导出。",
+  "actual_meaning": "CommonJS 是 Node.js 的默认模块系统。require() 同步执行模块文件，缓存结果（相同模块只执行一次）。module.exports 可以导出任意值，exports 是 module.exports 的引用。CommonJS 是运行时加载，支持动态路径，但不支持 tree shaking。",
+  "when_used": "1. 传统 Node.js 项目\n2. 需要同步加载的场景\n3. npm 包内部使用\n4. 与现有 CommonJS 代码兼容",
+  "example": "```javascript\n// 导入\nconst fs = require('fs');\nconst { readFile, writeFile } = require('fs/promises');\nconst express = require('express');\nconst config = require('./config.json');\n\n// 动态导入\nconst moduleName = 'express';\nconst mod = require(moduleName);\n\n// 条件加载\nlet db;\ntry {\n  db = require('better-sqlite3');\n} catch {\n  db = require('sqlite3');\n}\n\n// 导出\nmodule.exports = function helper() { /* ... */ };\nmodule.exports = { add, subtract };\n\n// exports 是 module.exports 的引用\nexports.add = (a, b) => a + b;\nexports.subtract = (a, b) => a - b;\n\n// 注意：不能直接赋值 exports\n// exports = { add }; // 错误！切断了引用\n\n// 模块缓存\nconsole.log(require.cache); // 已缓存的模块\ndelete require.cache[require.resolve('./config.json')]; // 清除缓存\n\n// 模块路径解析\nconsole.log(require.resolve('express')); // 完整路径\n```",
+  "best_practices": ["新项目优先使用 ESM", "使用解构导入获取特定成员", "避免在循环中 require 同一模块", "使用 require.resolve() 获取模块路径"],
+  "common_mistakes": ["exports = {} 切断了 module.exports 引用", "循环依赖导致导入不完整的对象", "require 是同步的，在 ESM 中不能使用", "JSON 文件 require 后有缓存问题"],
+  "error_cases": [{"error": "MODULE_NOT_FOUND", "solution": "检查模块是否安装，路径是否正确"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["esm-import", "module-resolution"], "related_skills": ["module-system", "package-json"], "scenarios": ["模块化", "npm 包", "传统项目"]},
+  "related_terms": ["esm-import", "module-system", "module-resolution"],
+  "tags": ["nodejs", "CommonJS", "模块", "require"],
+  "source": "开发者知识图谱"
+}

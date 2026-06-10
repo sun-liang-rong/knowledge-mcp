@@ -1,0 +1,19 @@
+{
+  "id": "cloud_step-functions",
+  "term": "Step Functions",
+  "translation": "步骤函数",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "AWS 提供的无服务器工作流编排服务，通过状态机定义和协调多个 AWS 服务的执行顺序。",
+  "actual_meaning": "Step Functions 是 Serverless 架构的\"胶水\"，将 Lambda、ECS、SQS、DynamoDB 等服务编排成复杂工作流。支持顺序、并行、条件分支、循环和错误处理，避免在代码中硬编排逻辑。",
+  "when_used": "编排多步骤业务流程时、需要错误处理和重试的工作流时、长时间运行的任务协调时、微服务间的复杂交互时。",
+  "example": "# Step Functions 状态机定义\n{\n  \"Comment\": \"Order processing workflow\",\n  \"StartAt\": \"ValidateOrder\",\n  \"States\": {\n    \"ValidateOrder\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"arn:aws:lambda:us-east-1:123456789:function:validate\",\n      \"Next\": \"ProcessPayment\",\n      \"Retry\": [{\"ErrorEquals\": [\"States.ALL\"], \"MaxAttempts\": 3}]\n    },\n    \"ProcessPayment\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"arn:aws:lambda:us-east-1:123456789:function:payment\",\n      \"Next\": \"ShipOrder\"\n    },\n    \"ShipOrder\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"arn:aws:lambda:us-east-1:123456789:function:ship\",\n      \"End\": true\n    }\n  }\n}",
+  "best_practices": ["使用 Express 工作流处理高频短时任务", "合理设置重试和错误处理策略", "使用 Parallel 状态实现并行处理", "利用 Map 状态处理数组数据"],
+  "common_mistakes": ["状态机定义过于复杂难以维护", "未设置超时导致工作流无限运行", "错误处理不当导致工作流卡住", "Step Functions 和 Lambda 的 IAM 权限未正确配置"],
+  "error_cases": [{"error": "Step Functions 执行超时", "solution": "检查各步骤的超时设置，优化 Lambda 执行时间"}, {"error": "状态机启动失败：Access Denied", "solution": "检查 Step Functions 的 IAM Role 是否有调用目标服务的权限"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["lambda", "serverless-cloud"], "next_skills": ["eventbridge"], "related_skills": ["lambda", "eventbridge", "dynamodb"], "scenarios": ["订单处理工作流", "ETL 数据处理管道", "多服务编排的业务流程"]},
+  "related_terms": ["lambda", "eventbridge", "serverless-cloud", "dynamodb"],
+  "tags": ["cloud", "serverless", "workflow", "aws"],
+  "source": "AWS Step Functions 文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "typescript_non_null_assertion",
+  "term": "Non-Null Assertion Operator",
+  "translation": "非空断言操作符",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "TypeScript 的 ! 后缀操作符，告诉编译器某个值不为 null 或 undefined，移除类型中的 null 和 undefined。",
+  "actual_meaning": "非空断言操作符 ! 在表达式后使用，如 value!.method()，告诉 TypeScript 编译器该值一定不是 null/undefined。它不产生运行时代码，仅影响类型检查。与可选链 ?. 互补：?. 安全处理可能为 null 的情况，! 跳过 null 检查。",
+  "when_used": "1. 确定 DOM 元素存在\n2. 链式属性访问中跳过 null 检查\n3. 配合类型守卫后的收窄补充\n4. 第三方库返回值可能为 null 但你确定不为 null",
+  "example": "```typescript\n// DOM 元素非空断言\nconst element = document.getElementById('root')!;\nelement.innerHTML = 'Hello';\n\n// 链式属性访问\ninterface Config {\n  database?: {\n    host: string;\n    port: number;\n  };\n}\n\nfunction init(config: Config) {\n  const host = config.database!.host; // 确定 database 存在\n}\n\n// 配合数组方法\nconst items = [1, 2, 3];\nconst first = items.find(x => x > 0)!; // 确定找到\n\n// 类型守卫后补充\nfunction process(value: string | null) {\n  if (value !== null) {\n    // value: string（已收窄）\n    // 不需要 !\n  }\n  // 如果确定此处 value 不为 null\n  console.log(value!.length); // 但更好的做法是添加守卫\n}\n\n// 与可选链对比\ninterface User {\n  address?: { city: string };\n}\n\nfunction getCity(user: User) {\n  // 可选链（安全）\n  const city1 = user.address?.city; // string | undefined\n\n  // 非空断言（不安全，但你知道 address 一定存在）\n  const city2 = user.address!.city; // string\n}\n```",
+  "best_practices": ["优先使用可选链 ?. 和空值合并 ?? 替代 !", "仅在确实确定值不为 null 时使用", "在 DOM 操作中配合 querySelector 使用", "避免在可能为 null 的地方使用"],
+  "common_mistakes": ["在确实可能为 null 的地方使用 ! 导致运行时错误", "过度使用 ! 掩盖了实际的 null 风险", "与明确赋值断言 ! 混淆（属性声明 vs 表达式）", "! 不产生运行时检查，null 时直接报错"],
+  "error_cases": [{"error": "Cannot read properties of null", "solution": "该值实际为 null，! 断言不产生运行时检查，改用 ?. 或 null 检查"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["strict-null-checks", "optional-chaining"], "next_skills": [], "related_skills": ["nullish-coalescing", "definite-assignment"], "scenarios": ["DOM 操作", "null 处理", "类型断言"]},
+  "related_terms": ["optional-chaining", "nullish-coalescing", "definite-assignment"],
+  "tags": ["typescript", "类型系统", "断言", "null"],
+  "source": "开发者知识图谱"
+}

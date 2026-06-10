@@ -1,0 +1,51 @@
+{
+  "id": "devops_monitoring",
+  "term": "Monitoring",
+  "translation": "监控",
+  "category": "devops",
+  "sub_category": "可观测性",
+  "difficulty": "intermediate",
+  "definition": "持续观察和记录系统运行状态、性能指标和健康状况的过程。",
+  "实际含义": "监控是DevOps和SRE的核心实践。它包括指标（Metrics）、日志（Logs）和追踪（Traces）三大支柱。良好的监控系统能及时发现问题、分析性能瓶颈、预测潜在风险。Prometheus和Grafana是现代监控的主流方案。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["devops_basics"],
+    "next_skills": ["alerting", "observability"],
+    "related_skills": ["logging", "tracing", "prometheus"],
+    "scenarios": ["系统监控", "性能分析", "故障排查", "容量规划"]
+  },
+  "when_used": [
+    "保障系统可用性时",
+    "分析性能问题时",
+    "容量规划时",
+    "故障预警时"
+  ],
+  "example": "```typescript\n// 1. Node.js监控\nimport { Registry, Counter, Histogram, Gauge } from 'prom-client';\n\nconst register = new Registry();\n\n// 请求计数器\nconst httpRequestCounter = new Counter({\n  name: 'http_requests_total',\n  help: 'Total HTTP requests',\n  labelNames: ['method', 'path', 'status'],\n  registers: [register]\n});\n\n// 响应时间直方图\nconst httpRequestDuration = new Histogram({\n  name: 'http_request_duration_seconds',\n  help: 'HTTP request duration in seconds',\n  labelNames: ['method', 'path'],\n  buckets: [0.1, 0.5, 1, 2, 5],\n  registers: [register]\n});\n\n// 活跃连接数\nconst activeConnections = new Gauge({\n  name: 'active_connections',\n  help: 'Number of active connections',\n  registers: [register]\n});\n\n// 中间件\nfunction metricsMiddleware(req: Request, res: Response, next: NextFunction) {\n  const start = Date.now();\n  \n  res.on('finish', () => {\n    const duration = (Date.now() - start) / 1000;\n    \n    httpRequestCounter.inc({\n      method: req.method,\n      path: req.route?.path || req.path,\n      status: res.statusCode\n    });\n    \n    httpRequestDuration.observe(\n      { method: req.method, path: req.route?.path || req.path },\n      duration\n    );\n  });\n  \n  next();\n}\n\n// 指标端点\napp.get('/metrics', async (req, res) => {\n  res.set('Content-Type', register.contentType);\n  res.send(await register.metrics());\n});\n\n// 2. Prometheus配置\n// prometheus.yml\nglobal:\n  scrape_interval: 15s\n  evaluation_interval: 15s\n\nrule_files:\n  - \"alert_rules.yml\"\n\nscrape_configs:\n  - job_name: 'node-app'\n    static_configs:\n      - targets: ['localhost:3000']\n    metrics_path: '/metrics'\n```\n\n```yaml\n# 3. 告警规则\n# alert_rules.yml\ngroups:\n  - name: app_alerts\n    rules:\n      - alert: HighErrorRate\n        expr: rate(http_requests_total{status=~\"5..\"}[5m]) / rate(http_requests_total[5m]) > 0.1\n        for: 5m\n        labels:\n          severity: critical\n        annotations:\n          summary: \"High error rate detected\"\n          description: \"Error rate is above 10% for 5 minutes\"\n      \n      - alert: HighLatency\n        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 2\n        for: 5m\n        labels:\n          severity: warning\n        annotations:\n          summary: \"High latency detected\"\n          description: \"95th percentile latency is above 2 seconds\"\n      \n      - alert: HighMemoryUsage\n        expr: process_resident_memory_bytes / 1024 / 1024 > 512\n        for: 5m\n        labels:\n          severity: warning\n        annotations:\n          summary: \"High memory usage\"\n          description: \"Memory usage is above 512MB\"\n```\n\n```typescript\n// 4. 分布式追踪\nimport { NodeTracerProvider } from '@opentelemetry/sdk-trace-node';\nimport { SimpleSpanProcessor } from '@opentelemetry/sdk-trace-base';\nimport { JaegerExporter } from '@opentelemetry/exporter-jaeger';\nimport { trace } from '@opentelemetry/api';\n\n// 初始化追踪\nconst provider = new NodeTracerProvider();\nconst exporter = new JaegerExporter();\nprovider.addSpanProcessor(new SimpleSpanProcessor(exporter));\nprovider.register();\n\nconst tracer = trace.getTracer('my-app');\n\n// 追踪函数\nasync function tracedFunction() {\n  const span = tracer.startSpan('my-function');\n  \n  try {\n    // 执行操作\n    const result = await doSomething();\n    span.setStatus({ code: 0 });\n    return result;\n  } catch (error) {\n    span.setStatus({ code: 2, message: error.message });\n    throw error;\n  } finally {\n    span.end();\n  }\n}\n\n// 5. 健康检查\napp.get('/health', (req, res) => {\n  const health = {\n    status: 'healthy',\n    uptime: process.uptime(),\n    timestamp: new Date().toISOString(),\n    checks: {\n      database: checkDatabase(),\n      redis: checkRedis(),\n      memory: checkMemory()\n    }\n  };\n  \n  const isHealthy = Object.values(health.checks).every(c => c.status === 'healthy');\n  \n  res.status(isHealthy ? 200 : 503).json(health);\n});\n\napp.get('/ready', (req, res) => {\n  // 就绪检查\n  const isReady = checkDependencies();\n  res.status(isReady ? 200 : 503).json({ ready: isReady });\n});\n```\n\n```yaml\n# 6. Grafana仪表板\n# dashboard.json\n{\n  \"dashboard\": {\n    \"title\": \"Application Dashboard\",\n    \"panels\": [\n      {\n        \"title\": \"Request Rate\",\n        \"type\": \"graph\",\n        \"targets\": [\n          {\n            \"expr\": \"rate(http_requests_total[5m])\",\n            \"legendFormat\": \"{{method}} {{path}}\"\n          }\n        ]\n      },\n      {\n        \"title\": \"Error Rate\",\n        \"type\": \"graph\",\n        \"targets\": [\n          {\n            \"expr\": \"rate(http_requests_total{status=~\\\"5..\\\"}[5m]) / rate(http_requests_total[5m])\",\n            \"legendFormat\": \"Error Rate\"\n          }\n        ]\n      },\n      {\n        \"title\": \"Response Time\",\n        \"type\": \"graph\",\n        \"targets\": [\n          {\n            \"expr\": \"histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))\",\n            \"legendFormat\": \"p95\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```\n\n```bash\n# 7. 常用监控命令\n# 查看Prometheus指标\ncurl http://localhost:3000/metrics\n\n# 查看健康状态\ncurl http://localhost:3000/health\n\n# 查看Grafana\n# http://localhost:3000\n\n# 查看Prometheus\n# http://localhost:9090\n```",
+  "common_misunderstanding": [
+    "监控只是看图表：监控是主动发现问题",
+    "监控越多越好：应该关注关键指标",
+    "忽略告警：应该及时响应告警"
+  ],
+  "error_cases": [
+    {
+      "error": "监控盲区",
+      "description": "某些关键指标未被监控",
+      "solution": "梳理关键路径，补充监控指标"
+    },
+    {
+      "error": "告警疲劳",
+      "description": "太多告警导致忽视重要告警",
+      "solution": "优化告警规则，设置合理阈值"
+    },
+    {
+      "error": "监控延迟",
+      "description": "监控数据延迟影响问题发现",
+      "solution": "优化采集频率，使用实时监控"
+    }
+  ],
+  "related_terms": ["prometheus", "grafana", "alerting", "logging", "tracing", "observability"],
+  "tags": ["DevOps", "监控", "可观测性", "Prometheus"],
+  "source": "Prometheus文档, Grafana文档, Google SRE手册",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

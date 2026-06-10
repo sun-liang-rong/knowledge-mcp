@@ -1,0 +1,38 @@
+{
+  "id": "nestjs_rate-limiting",
+  "term": "Rate Limiting",
+  "translation": "速率限制",
+  "layer": "最佳实践层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "速率限制用于控制客户端在一定时间内的请求次数，防止 API 被滥用。NestJS 可通过 @nestjs/throttler 包实现开箱即用的速率限制。",
+  "actual_meaning": "ThrottlerModule 基于滑动窗口算法实现速率限制。通过 @Throttle() 装饰器为特定路由设置自定义限制，全局默认值通过 forRoot() 配置。支持基于 IP 或用户自定义 key 的限制策略。",
+  "when_used": "API 防刷保护、登录接口防暴力破解、公开 API 限流、防止 DDoS 攻击。",
+  "example": "```typescript\nimport { ThrottlerModule, Throttle, ThrottlerGuard } from '@nestjs/throttler';\n\n@Module({\n  imports: [\n    ThrottlerModule.forRoot({\n      ttl: 60000,  // 60 秒时间窗口\n      limit: 10,   // 最多 10 次请求\n    }),\n  ],\n  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],\n})\nexport class AppModule {}\n\n@Controller('auth')\nexport class AuthController {\n  @Throttle(5, 60) // 60 秒内最多 5 次\n  @Post('login')\n  login(@Body() dto: LoginDto) {\n    return this.authService.login(dto);\n  }\n\n  @Throttle(0, 0) // 不限制\n  @Get('public')\n  getPublic() {\n    return { message: 'public' };\n  }\n}\n```",
+  "best_practices": [
+    "为登录、注册等敏感接口设置更严格的限制",
+    "使用 Redis 存储限流状态以支持多实例部署",
+    "返回 429 状态码和 Retry-After header"
+  ],
+  "common_mistakes": [
+    "限流 TTL 设置过短导致正常用户被误限",
+    "未排除内部服务调用或健康检查端点",
+    "内存存储在多实例间不共享导致限流失效"
+  ],
+  "error_cases": [
+    {
+      "error": "Too Many Requests - 429",
+      "solution": "客户端应在 Retry-After 时间后重试，或服务端调整限流参数"
+    }
+  ],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["NestJS Guard", "HTTP 状态码"],
+    "next_skills": ["custom-throttler", "redis-throttler", "sliding-window"],
+    "related_skills": ["guard", "middleware", "security"],
+    "scenarios": ["API 防刷", "登录保护", "公开 API 限流"]
+  },
+  "related_terms": ["nestjs_guard", "nestjs_throttler", "nestjs_security"],
+  "tags": ["rate-limiting", "security", "throttler", "api"],
+  "source": "https://docs.nestjs.com/security/rate-limiting"
+}

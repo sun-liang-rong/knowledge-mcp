@@ -1,0 +1,19 @@
+{
+  "id": "vue_async-component",
+  "term": "Async Component",
+  "translation": "异步组件",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "使用defineAsyncComponent定义的组件，支持异步加载，实现代码分割和懒加载。",
+  "actual_meaning": "在实际开发中用于路由级别的代码分割，按需加载大型组件以减小初始包体积，提升首屏加载速度。",
+  "when_used": "路由页面加载、大型第三方组件按需加载、条件性加载低优先级组件时使用。",
+  "example": "import { defineAsyncComponent } from 'vue'\nconst HeavyComponent = defineAsyncComponent({\n  loader: () => import('./HeavyComponent.vue'),\n  loadingComponent: LoadingSpinner,\n  delay: 200,\n  errorComponent: ErrorDisplay\n})",
+  "best_practices": ["配合Suspense组件处理加载状态", "设置合理的delay避免闪烁", "提供errorComponent处理加载失败"],
+  "common_mistakes": ["未处理加载失败的情况", "过度拆分导致过多HTTP请求", "在模板中直接使用import()导致每次渲染都触发加载"],
+  "error_cases": [{"error": "异步组件加载超时", "solution": "配置timeout选项并提供错误组件，或使用Suspense的fallback"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_component", "es_modules"], "next_skills": ["vue_suspense", "vue_ssr"], "related_skills": ["vue_router", "vite_code-splitting"], "scenarios": ["代码分割", "懒加载", "性能优化"]},
+  "related_terms": ["defineAsyncComponent", "Suspense", "lazy", "code-splitting"],
+  "tags": ["异步", "懒加载", "性能优化", "代码分割"],
+  "source": "Vue.js官方文档"
+}

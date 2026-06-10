@@ -1,0 +1,37 @@
+{
+  "id": "testing_testing_library",
+  "term": "Testing Library",
+  "translation": "测试库",
+  "layer": "框架层",
+  "category": "testing",
+  "sub_category": "软件测试",
+  "difficulty": "beginner",
+  "definition": "一套以用户行为为导向的测试工具集，鼓励测试软件的实际使用方式而非实现细节。",
+  "actual_meaning": "Testing Library是一组轻量级库，核心理念是\"测试越像用户使用软件的方式，测试就越能提供信心\"。它提供了查询DOM元素的实用方法（如getByText、getByRole），不鼓励测试组件内部状态或实现细节。支持React、Vue、Angular、Svelte等多种框架，是目前前端测试的推荐方案。",
+  "when_used": "1. 前端组件功能测试时\n2. 需要以用户视角编写测试时\n3. 想避免测试实现细节时\n4. 需要框架无关的测试工具时\n5. 配合Jest或Vitest使用时",
+  "example": "```javascript\nimport { render, screen, fireEvent } from '@testing-library/react';\nimport Button from './Button';\n\n// 以用户视角测试\ntest('点击按钮触发回调', () => {\n  const handleClick = jest.fn();\n  render(<Button onClick={handleClick}>提交</Button>);\n\n  // 通过文本找到按钮（像用户一样）\n  const button = screen.getByText('提交');\n  fireEvent.click(button);\n\n  expect(handleClick).toHaveBeenCalledTimes(1);\n});\n\n// 查询元素的优先级\n// 1. getByRole - 推荐，无障碍友好\nscreen.getByRole('button', { name: '提交' });\n// 2. getByLabelText - 表单元素\nscreen.getByLabelText('用户名');\n// 3. getByPlaceholderText\nscreen.getByPlaceholderText('请输入密码');\n// 4. getByText - 文本内容\nscreen.getByText('欢迎回来');\n// 5. getByTestId - 最后的选择\nscreen.getByTestId('custom-element');\n```\n\n```javascript\n// 异步测试\nimport { render, screen, waitFor } from '@testing-library/react';\nimport UserList from './UserList';\ntest('加载并显示用户列表', async () => {\n  render(<UserList />);\n  // 等待元素出现\n  const items = await screen.findAllByRole('listitem');\n  expect(items).toHaveLength(5);\n});\n```",
+  "common_misunderstanding": "1. Testing Library是一个测试框架：它是一组工具库，通常需要配合Jest或Vitest等测试运行器使用\n2. 不能测试复杂交互：Testing Library支持各种用户交互，包括键盘事件、表单输入等\n3. 无法测试异步操作：提供了waitFor、findBy等异步查询方法",
+  "error_cases": [
+    {
+      "error": "Unable to find an element",
+      "description": "查询的元素不存在或尚未渲染",
+      "solution": "使用screen.debug()查看当前DOM，检查查询方式是否正确"
+    },
+    {
+      "error": "Warning: An update to Component was not wrapped in act",
+      "description": "异步状态更新未被正确处理",
+      "solution": "使用waitFor或findBy替代getBy来等待异步更新"
+    },
+    {
+      "error": "TestingLibraryElementError: Found multiple elements",
+      "description": "查询匹配到多个元素",
+      "solution": "使用getAllBy系列方法，或使查询条件更精确"
+    }
+  ],
+  "related_terms": ["react-testing-library", "jest", "vitest", "mock", "unit-testing"],
+  "tags": ["testing", "软件测试", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

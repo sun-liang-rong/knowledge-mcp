@@ -1,0 +1,19 @@
+{
+  "id": "frontend_web_audio",
+  "term": "Web Audio API",
+  "translation": "Web 音频 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "Web Audio API 提供了在浏览器中处理和合成音频的能力，支持音频处理图、空间音频和实时音频操作。",
+  "actual_meaning": "通过 AudioContext 创建音频处理图，使用各种音频节点（OscillatorNode、GainNode、AnalyserNode 等）进行音频合成、分析和效果处理。",
+  "when_used": "音乐播放器、音频可视化、游戏音效、语音处理、音频合成时。",
+  "example": "const audioCtx = new AudioContext();\n\n// 播放音频文件\nasync function playAudio(url) {\n  const response = await fetch(url);\n  const arrayBuffer = await response.arrayBuffer();\n  const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);\n  \n  const source = audioCtx.createBufferSource();\n  source.buffer = audioBuffer;\n  source.connect(audioCtx.destination);\n  source.start();\n}\n\n// 音频可视化\nconst analyser = audioCtx.createAnalyser();\nconst dataArray = new Uint8Array(analyser.frequencyBinCount);\nanalyser.getByteFrequencyData(dataArray);",
+  "best_practices": ["用户交互后创建 AudioContext", "使用 Web Workers 处理复杂音频计算", "完成后关闭 AudioContext 释放资源"],
+  "common_mistakes": ["在用户交互前创建 AudioContext 被浏览器阻止", "不关闭 AudioContext 导致内存泄漏", "在主线程进行大量音频处理"],
+  "error_cases": [{"error": "The AudioContext was not allowed to start", "solution": "必须在用户手势（点击等）事件中创建或恢复 AudioContext"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["media-stream"], "next_skills": [], "related_skills": ["canvas-2d", "webgl"], "scenarios": ["音乐应用", "音频可视化", "游戏音效"]},
+  "related_terms": ["media-stream", "canvas-2d"],
+  "tags": ["api", "audio", "multimedia"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "javascript_explicit_resource_management",
+  "term": "Explicit Resource Management",
+  "translation": "显式资源管理",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "ES2024 引入的显式资源管理提案，通过 using 和 await using 声明自动管理资源的生命周期。资源在作用域结束时自动调用 dispose/asyncDispose 方法。",
+  "actual_meaning": "类似 C# 的 using、Python 的 with、Java 的 try-with-resources。解决了 JavaScript 中资源泄漏的问题（忘记关闭文件、连接等）。",
+  "when_used": "需要确保资源被正确释放（文件、连接、定时器、锁）时使用。",
+  "example": "// 同步资源管理 (using)\n{\n  using file = openFile('data.txt');\n  using lock = acquireLock();\n  const content = file.read();\n  process(content);\n} // file 和 lock 自动释放\n\n// 异步资源管理 (await using)\nasync function process() {\n  await using db = await connectDB();\n  await using cache = await connectRedis();\n\n  const data = await db.query('SELECT ...');\n  await cache.set('key', data);\n} // db 和 cache 自动关闭\n\n// DisposableStack（一次性管理多个资源）\n{\n  using stack = new DisposableStack();\n  const file1 = stack.use(openFile('a.txt'));\n  const file2 = stack.use(openFile('b.txt'));\n  const timer = stack.use(new Timer(fn, 1000));\n  // 全部在作用域结束时按逆序释放\n}\n\n// AsyncDisposableStack\nasync function init() {\n  await using stack = new AsyncDisposableStack();\n  const db = stack.use(await connectDB());\n  const ws = stack.use(new WebSocketClient(url));\n}",
+  "best_practices": ["使用 using 替代 try-finally 进行资源清理", "使用 DisposableStack 管理多个资源", "异步资源使用 await using", "实现 Symbol.dispose 的对象应尽量安全清理"],
+  "common_mistakes": ["使用 using 而非 await using 处理异步资源", "DisposableStack 中资源按逆序释放", "忘记实现 Symbol.dispose/asyncDispose"],
+  "error_cases": [{"error": "using 声明要求对象实现 Symbol.dispose", "solution": "确保对象实现了 Symbol.dispose 或 Symbol.asyncDispose"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["javascript_symbol_dispose", "javascript_symbol_async_dispose"], "next_skills": [], "related_skills": ["javascript_supressed_error", "javascript_error_cause"], "scenarios": ["文件操作", "数据库连接", "锁管理", "定时器清理"]},
+  "related_terms": ["symbol-dispose", "symbol-async-dispose", "supressed-error", "DisposableStack"],
+  "tags": ["resource-management", "using", "es2024", "dispose"],
+  "source": "ECMAScript 2024"
+}

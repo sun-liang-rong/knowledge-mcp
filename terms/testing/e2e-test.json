@@ -1,0 +1,19 @@
+{
+  "id": "testing_e2e-test",
+  "term": "End-to-End Test",
+  "translation": "端到端测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "模拟真实用户操作流程，从用户界面到底层数据库的完整链路测试，验证整个系统的行为。",
+  "actual_meaning": "E2E测试位于测试金字塔顶层，测试完整的用户场景。使用浏览器自动化工具（Cypress、Playwright）模拟用户点击、输入、导航等操作。E2E测试覆盖范围最广但成本最高（编写、维护、执行时间），应该用于关键业务流程。",
+  "when_used": "1. 关键业务流程验证\n2. 上线前回归测试\n3. 多系统集成验证\n4. 用户体验验证",
+  "example": "```javascript\n// Playwright E2E测试\nimport { test, expect } from '@playwright/test';\n\ntest.describe('User Login Flow', () => {\n  test('should login successfully with valid credentials', async ({ page }) => {\n    await page.goto('/login');\n    \n    await page.fill('[data-testid=email]', 'user@example.com');\n    await page.fill('[data-testid=password]', 'password123');\n    await page.click('[data-testid=login-button]');\n    \n    await expect(page).toHaveURL('/dashboard');\n    await expect(page.locator('[data-testid=welcome]')).toContainText('Welcome');\n  });\n  \n  test('should show error for invalid credentials', async ({ page }) => {\n    await page.goto('/login');\n    \n    await page.fill('[data-testid=email]', 'wrong@example.com');\n    await page.fill('[data-testid=password]', 'wrongpassword');\n    await page.click('[data-testid=login-button]');\n    \n    await expect(page.locator('[data-testid=error]')).toBeVisible();\n    await expect(page.locator('[data-testid=error]')).toContainText('Invalid credentials');\n  });\n  \n  test('should complete checkout flow', async ({ page }) => {\n    // 添加商品到购物车\n    await page.goto('/products');\n    await page.click('[data-testid=add-to-cart-1]');\n    \n    // 查看购物车\n    await page.click('[data-testid=cart-icon]');\n    await expect(page.locator('.cart-item')).toHaveCount(1);\n    \n    // 结账\n    await page.click('[data-testid=checkout-button]');\n    await page.fill('[data-testid=card-number]', '4242424242424242');\n    await page.fill('[data-testid=card-expiry]', '12/25');\n    await page.fill('[data-testid=card-cvc]', '123');\n    await page.click('[data-testid=pay-button]');\n    \n    // 验证订单确认\n    await expect(page).toHaveURL('/order-confirmation');\n    await expect(page.locator('[data-testid=order-status]')).toContainText('Confirmed');\n  });\n});\n\n// Cypress E2E测试\ndescribe('Product Search', () => {\n  it('should filter products by category', () => {\n    cy.visit('/products');\n    cy.get('[data-testid=category-filter]').select('electronics');\n    cy.get('[data-testid=product-card]').should('have.length.greaterThan', 0);\n    cy.get('[data-testid=product-category]').each(($el) => {\n      expect($el.text()).to.equal('Electronics');\n    });\n  });\n});\n```",
+  "best_practices": ["使用data-testid选择器避免脆弱的选择器", "测试关键业务路径，不追求全覆盖", "使用Page Object模式提高可维护性", "在CI/CD中并行执行E2E测试"],
+  "common_mistakes": ["使用CSS选择器导致测试脆弱", "测试覆盖过多导致维护成本高", "不处理异步操作导致测试不稳定", "测试数据依赖外部系统"],
+  "error_cases": [{"error": "测试不稳定", "solution": "使用自动等待，避免硬编码等待时间"}, {"error": "选择器失效", "solution": "使用data-testid，避免依赖样式类名"}, {"error": "执行时间长", "solution": "并行执行，只测试关键路径"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["integration-test", "cypress", "playwright"], "next_skills": ["visual-regression", "accessibility-test"], "related_skills": ["cypress", "playwright", "smoke-test"], "scenarios": ["回归测试", "业务流程验证", "上线前检查"]},
+  "related_terms": ["cypress", "playwright", "smoke-test", "regression-test"],
+  "tags": ["测试", "E2E", "端到端", "自动化测试"],
+  "source": "Playwright文档, Cypress最佳实践"
+}

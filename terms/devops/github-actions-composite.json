@@ -1,0 +1,19 @@
+{
+  "id": "devops_github_actions_composite",
+  "term": "GitHub Actions Composite Action",
+  "translation": "GitHub Actions 复合操作",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "将多个步骤组合成一个可复用的操作，使用action.yml定义，可在同一仓库或其他仓库中引用。",
+  "actual_meaning": "Composite Action允许将一系列步骤（steps）打包成一个独立的Action，支持在多个工作流中复用。与Reusable Workflow不同，Composite Action运行在调用者的Job上下文中，共享同一个运行环境。适合封装常见的构建、测试、部署步骤序列。",
+  "when_used": "1. 多个工作流有重复的步骤序列\n2. 需要跨仓库共享标准化的构建流程\n3. 封装团队统一的代码检查和测试流程\n4. 简化复杂工作流的可读性",
+  "example": "```yaml\n# .github/actions/setup-and-test/action.yml\nname: 'Setup and Test'\ndescription: 'Install dependencies and run tests'\ninputs:\n  node-version:\n    description: 'Node.js version'\n    required: false\n    default: '18'\nruns:\n  using: 'composite'\n  steps:\n    - name: Setup Node.js\n      uses: actions/setup-node@v4\n      with:\n        node-version: ${{ inputs.node-version }}\n        cache: 'npm'\n    - name: Install\n      shell: bash\n      run: npm ci\n    - name: Test\n      shell: bash\n      run: npm test\n\n# 引用：\n# jobs:\n#   test:\n#     steps:\n#       - uses: actions/checkout@v4\n#       - uses: ./.github/actions/setup-and-test\n#         with:\n#           node-version: '20'\n```",
+  "best_practices": ["为每个step指定shell类型", "使用inputs参数化而非硬编码", "在action.yml中添加清晰的description"],
+  "common_mistakes": ["忘记在shell类型的step中指定shell", "在composite action中使用GITHUB_TOKEN等环境变量时未传入", "与Reusable Workflow混淆使用场景"],
+  "error_cases": [{"error": "Composite action not found", "solution": "确保action.yml路径正确，且仓库已被checkout到本地"}, {"error": "shell is required", "solution": "composite action中每个run step必须指定shell参数"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["github-actions"], "next_skills": ["github-actions-reusable"], "related_skills": ["github-actions-matrix"], "scenarios": ["统一团队CI步骤", "跨仓库复用构建逻辑"]},
+  "related_terms": ["devops_github_actions", "devops_github_actions_reusable"],
+  "tags": ["devops", "CI/CD", "GitHub Actions", "复用", "composite"],
+  "source": "开发者知识图谱"
+}

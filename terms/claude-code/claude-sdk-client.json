@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-sdk-client",
+  "term": "Claude Code SDK Client",
+  "translation": "Claude Code SDK 客户端",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "通过编程方式集成 Claude Code 的 SDK，支持 TypeScript/JavaScript 中以 API 形式调用 Claude Code 功能。",
+  "actual_meaning": "SDK 允许开发者将 Claude Code 作为库嵌入到自己的应用中，实现自定义的 AI 编程助手、IDE 插件或自动化工具。",
+  "when_used": "需要构建自定义 AI 编程工具、将 Claude Code 集成到现有 IDE 或开发自动化流水线时。",
+  "example": "```typescript\nimport { ClaudeCode } from '@anthropic-ai/claude-code';\n\nconst claude = new ClaudeCode({\n  apiKey: process.env.ANTHROPIC_API_KEY,\n  model: 'claude-sonnet-4-20250514'\n});\n\n// 以编程方式执行任务\nconst result = await claude.run({\n  prompt: '为 UserService 添加单元测试',\n  projectPath: './my-project',\n  allowedTools: ['Read', 'Write', 'Bash']\n});\n\nconsole.log(result.output);\n```",
+  "best_practices": ["使用环境变量管理 API key", "合理设置超时和重试策略", "使用流式输出获取实时结果"],
+  "common_mistakes": ["硬编码 API key", "未处理 SDK 调用的错误和超时", "在无头环境中忘记配置认证"],
+  "error_cases": [{"error": "Authentication failed", "solution": "检查 ANTHROPIC_API_KEY 环境变量"}, {"error": "Rate limit exceeded", "solution": "实现指数退避重试策略"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["claude-api", "claude-cli"], "next_skills": ["claude-teams", "enterprise-deployment"], "related_skills": ["claude-api", "headless-mode"], "scenarios": ["IDE 插件开发", "自动化工具", "CI/CD 集成"]},
+  "related_terms": ["claude-api", "headless-mode", "ci-integration"],
+  "tags": ["sdk", "api", "integration", "programmatic"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/sdk"
+}

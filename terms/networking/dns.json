@@ -1,0 +1,32 @@
+{
+  "id": "networking_dns",
+  "term": "DNS",
+  "translation": "域名系统",
+  "layer": "概念层",
+  "category": "networking",
+  "sub_category": "网络",
+  "difficulty": "beginner",
+  "definition": "Domain Name System（域名系统），是互联网的基础服务之一，负责将人类可读的域名（如www.example.com）解析为机器可识别的IP地址（如93.184.216.34）。",
+  "actual_meaning": "DNS是一个分层、分布式的命名系统，采用客户端/服务器架构工作。解析过程通常包括：浏览器缓存 -> 操作系统缓存 -> 本地DNS服务器 -> 根域名服务器 -> 顶级域服务器 -> 权威域名服务器。常见记录类型包括A记录（IPv4地址）、AAAA记录（IPv6地址）、CNAME记录（别名）、MX记录（邮件服务器）等。在实际开发中，DNS是应用上线的必备环节，TTL设置、DNS负载均衡、故障转移都直接影响用户体验。",
+  "when_used": "1. 网站或应用上线，需要将域名指向服务器IP时\n2. 需要配置邮件服务（MX记录）时\n3. 需要实现DNS层面的负载均衡或故障转移时\n4. 使用CDN时需要配置CNAME记录指向CDN域名时",
+  "example": "```\n# 常见DNS记录示例\n# A记录：将域名指向IPv4地址\nexample.com.    IN  A     93.184.216.34\n\n# CNAME记录：将子域名指向另一个域名\nwww.example.com.  IN  CNAME  example.com.\n\n# MX记录：指定邮件服务器\nexample.com.    IN  MX  10 mail.example.com.\nexample.com.    IN  MX  20 mail2.example.com.\n\n# 使用dig命令查询DNS\ndig example.com A\ndig example.com MX\ndig +trace example.com  # 追踪完整解析路径\n\n# AWS Route53 Terraform配置\nresource \"aws_route53_record\" \"www\" {\n  zone_id = aws_route53_zone.main.zone_id\n  name    = \"www.example.com\"\n  type    = \"A\"\n  ttl     = 300\n  records = [\"93.184.216.34\"]\n}\n```",
+  "common_misunderstanding": "1. 认为DNS修改立即生效：DNS有缓存机制，修改后需等待TTL过期才能全球生效，通常需要几分钟到48小时\n2. 认为域名注册商和DNS服务商必须相同：域名可以在一个注册商购买，使用其他DNS服务商（如Cloudflare、Route53）进行解析",
+  "error_cases": [
+    {
+      "error": "NXDOMAIN",
+      "description": "查询的域名不存在",
+      "solution": "检查域名是否正确拼写，确认域名是否已注册且DNS记录是否已配置"
+    },
+    {
+      "error": "SERVFAIL",
+      "description": "DNS服务器无法完成查询",
+      "solution": "检查权威DNS服务器是否正常运行，NS记录是否正确指向"
+    }
+  ],
+  "related_terms": ["networking_cdn", "networking_http", "cloud_route53"],
+  "tags": ["networking", "网络", "beginner", "DNS", "域名解析"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

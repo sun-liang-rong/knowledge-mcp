@@ -1,0 +1,19 @@
+{
+  "id": "python_django_celery",
+  "term": "Django Celery Integration",
+  "translation": "Django Celery 集成",
+  "layer": "架构层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "将 Celery 分布式任务队列与 Django 集成，实现异步任务处理、定时任务、任务链和任务监控。",
+  "actual_meaning": "Celery Worker 独立于 Web 进程运行，通过消息中间件（Redis/RabbitMQ）接收任务，适合处理耗时操作和定时任务。",
+  "when_used": "发送邮件/短信、图片处理、数据导出、定时报表、消息推送等耗时或定时任务场景。",
+  "example": "# tasks.py\nfrom celery import shared_task\nfrom django.core.mail import send_mail\n\n@shared_task\ndef send_welcome_email(user_id):\n    user = User.objects.get(id=user_id)\n    send_mail('Welcome', 'Hello!', 'from@example.com', [user.email])\n\n# views.py\nsend_welcome_email.delay(user.id)",
+  "best_practices": ["使用 shared_task 装饰器保持应用解耦", "设置任务超时和重试策略", "使用 Celery Beat 管理定时任务"],
+  "common_mistakes": ["任务中访问已关闭的数据库连接", "未设置任务超时导致 Worker 阻塞", "序列化复杂对象导致任务失败"],
+  "error_cases": [{"error": "ConnectionError: 无法连接到消息中间件", "solution": "检查 Redis/RabbitMQ 服务是否运行，CELERY_BROKER_URL 配置是否正确"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["django-signals-adv", "celery"], "next_skills": ["django-channels"], "related_skills": ["celery"], "scenarios": ["异步任务处理", "定时任务", "微服务通信"]},
+  "related_terms": ["django", "celery", "task-queue", "async"],
+  "tags": ["django", "celery", "async", "task-queue"],
+  "source": "Celery 官方文档 + Django 集成指南"
+}

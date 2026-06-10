@@ -1,0 +1,19 @@
+{
+  "id": "networking_priority_hints",
+  "term": "Priority Hints",
+  "translation": "优先级提示",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "Priority Hints 通过 HTML fetchpriority 属性告诉浏览器资源的相对重要性，影响资源加载的优先级排序。",
+  "actual_meaning": "浏览器默认的资源优先级算法可能不准确，Priority Hints 允许开发者显式指定关键资源（如 LCP 图片）的高优先级和低优先级资源的低优先级。",
+  "when_used": "优化 LCP（最大内容绘制）指标、控制图片和脚本加载优先级、优化首屏渲染性能。",
+  "example": "<!-- 高优先级 LCP 图片 -->\n<img src=\"hero.webp\" fetchpriority=\"high\">\n<!-- 低优先级图片 -->\n<img src=\"footer.webp\" fetchpriority=\"low\">\n<!-- 脚本优先级控制 -->\n<script src=\"analytics.js\" fetchpriority=\"low\"></script>",
+  "best_practices": ["为 LCP 元素设置 fetchpriority=high", "为非关键图片和脚本设置 fetchpriority=low", "结合 preload 使用效果更佳"],
+  "common_mistakes": ["过度使用 high 优先级导致效果减弱", "未配合性能指标验证效果", "与 preload 策略冲突"],
+  "error_cases": [{"error": "fetchpriority 属性无效", "solution": "确认浏览器支持（Chrome 101+），检查拼写是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["early-hints"], "next_skills": ["client-hints"], "related_skills": ["server-push", "early-hints"], "scenarios": ["Web 性能优化", "Core Web Vitals", "资源加载优化"]},
+  "related_terms": ["early-hints", "client-hints", "server-push"],
+  "tags": ["networking", "performance", "priority", "web-vitals"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/fetchPriority"
+}

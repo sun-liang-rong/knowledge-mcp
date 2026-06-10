@@ -1,0 +1,19 @@
+{
+  "id": "react_suspense_with_transitions",
+  "term": "Suspense with Transitions",
+  "translation": "Suspense 与 Transitions 配合",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "将 useTransition 与 Suspense 结合使用的技术，在数据加载期间保持当前 UI 可交互，加载完成后平滑切换。",
+  "actual_meaning": "useTransition 标记状态更新为非紧急，Suspense 在数据准备好前显示旧内容，两者配合实现无闪烁的页面切换。",
+  "when_used": "Tab 切换、路由导航、搜索结果更新等需要平滑过渡的场景。",
+  "example": "function TabContainer() {\n  const [isPending, startTransition] = useTransition();\n  const [tab, setTab] = useState('home');\n\n  function selectTab(nextTab) {\n    startTransition(() => {\n      setTab(nextTab);\n    });\n  }\n\n  return (\n    <div>\n      <TabBar onChange={selectTab} />\n      {isPending && <Spinner />}\n      <Suspense fallback={<TabSkeleton />}>\n        <TabContent tab={tab} />\n      </Suspense>\n    </div>\n  );\n}",
+  "best_practices": ["使用 startTransition 包裹非紧急更新", "用 isPending 显示加载指示器", "Suspense fallback 作为后备显示"],
+  "common_mistakes": ["在 startTransition 中执行紧急更新", "未配合 Suspense 使用导致无法显示旧内容", "过度使用 startTransition 导致响应变慢"],
+  "error_cases": [{"error": "Suspense 边界未捕获 Transition 中的 Promise", "solution": "确保 Suspense 边界包裹了可能 suspend 的组件"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["use-transition", "suspense", "react-concurrent-root"], "next_skills": [], "related_skills": ["react-suspense-list", "use-deferred-value"], "scenarios": ["Tab 切换", "路由导航", "搜索结果更新"]},
+  "related_terms": ["react", "suspense", "useTransition", "concurrent"],
+  "tags": ["react", "suspense", "transition", "concurrent"],
+  "source": "React 官方文档"
+}

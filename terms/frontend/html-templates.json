@@ -1,0 +1,19 @@
+{
+  "id": "frontend_html_templates",
+  "term": "HTML Templates",
+  "translation": "HTML 模板",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "beginner",
+  "definition": "<template> 元素用于声明可复用的 HTML 片段，在页面加载时不会渲染，需要通过 JavaScript 激活。",
+  "actual_meaning": "template 标签内的 DOM 不会被渲染和执行，直到使用 document.importNode() 或 cloneNode(true) 克隆后才激活。",
+  "when_used": "Web Components 开发、延迟渲染内容、批量创建重复 DOM 结构时。",
+  "example": "<template id=\"my-tpl\">\n  <div class=\"item\">\n    <h3></h3>\n    <p></p>\n  </div>\n</template>\n<script>\n  const tpl = document.getElementById('my-tpl');\n  const clone = tpl.content.cloneNode(true);\n  document.body.appendChild(clone);\n</script>",
+  "best_practices": ["配合 Web Components 使用", "避免在 template 中放置外部资源引用", "使用 cloneNode(true) 深拷贝"],
+  "common_mistakes": ["误以为 template 内容会自动渲染", "忘记克隆直接使用 content", "在 template 中使用 id 导致重复"],
+  "error_cases": [{"error": "模板内容未显示", "solution": "需要通过 JavaScript 克隆 template.content 并插入 DOM"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["html"], "next_skills": ["custom-elements", "shadow-dom"], "related_skills": ["html-slots"], "scenarios": ["组件模板定义", "邮件模板", "打印模板"]},
+  "related_terms": ["custom-elements", "shadow-dom", "html-slots"],
+  "tags": ["html", "web-components", "dom"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template"
+}

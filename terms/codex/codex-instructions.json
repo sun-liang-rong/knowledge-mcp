@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-instructions",
+  "term": "Codex Instructions",
+  "translation": "Codex 指令系统",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "通过系统提示(System Prompt)向 Codex 模型提供行为指令和约束条件的机制。",
+  "actual_meaning": "指令系统允许开发者定义 Codex 的行为边界，如编码风格、安全约束、输出格式等，是控制 AI 输出质量的关键手段。",
+  "when_used": "需要定制 Codex 行为、强制执行编码规范、或设置安全边界时。",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 使用指令定制行为\ninstructions = \"\"\"You are a TypeScript/React expert.\nRules:\n1. Always use functional components with hooks\n2. Use TypeScript strict mode\n3. Follow Airbnb style guide\n4. Include proper error handling\n5. Add JSDoc comments for public functions\n\"\"\"\n\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[\n        {\"role\": \"system\", \"content\": instructions},\n        {\"role\": \"user\", \"content\": \"Create a user profile component\"}\n    ]\n)\n```",
+  "best_practices": ["在 system message 中明确编码规范", "使用具体的示例说明期望行为", "定期更新指令以反映项目变化"],
+  "common_mistakes": ["指令过于模糊导致行为不一致", "指令冲突导致模型困惑"],
+  "error_cases": [{"error": "Model ignoring instructions", "solution": "使指令更具体、使用更强的措辞"}, {"error": "Inconsistent behavior", "solution": "减少指令冲突、使用优先级"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": ["codex-agents", "codex-workflows"], "related_skills": ["codex-chat", "codex-safety"], "scenarios": ["行为定制", "规范执行", "安全约束"]},
+  "related_terms": ["codex-chat", "codex-safety"],
+  "tags": ["instructions", "system-prompt", "configuration"],
+  "source": "https://platform.openai.com/docs/guides/prompt-engineering"
+}

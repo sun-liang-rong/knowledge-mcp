@@ -1,0 +1,19 @@
+{
+  "id": "devops_chaos-engineering",
+  "term": "Chaos Engineering",
+  "translation": "混沌工程",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "expert",
+  "definition": "通过在生产或预生产环境中主动注入故障来验证系统韧性的实验方法论。",
+  "actual_meaning": "混沌工程不是\"随机搞破坏\"，而是基于假设的科学实验：先假设\"数据库主库宕机后自动切换到从库\"，然后验证这个假设是否成立。通过 Chaos Monkey、LitmusChaos、Gremlin 等工具实现可控的故障注入。",
+  "when_used": "验证系统的高可用设计是否真正有效时、大型活动前的故障演练时、培养团队的应急响应能力时。",
+  "example": "# LitmusChaos 实验示例\napiVersion: litmuschaos.io/v1alpha1\nkind: ChaosEngine\nspec:\n  experiments:\n    - name: pod-delete\n      spec:\n        components:\n          env:\n            - name: TOTAL_CHAOS_DURATION\n              value: '30'\n            - name: CHAOS_INTERVAL\n              value: '10'\n            - name: FORCE\n              value: 'false'\n\n# 假设：删除 Pod 后 Kubernetes 能在 30 秒内恢复\n# 验证：通过监控指标确认恢复时间",
+  "best_practices": ["从最小爆炸半径开始逐步扩大", "实验前定义明确的假设和稳态指标", "在预生产环境验证后再在生产环境执行", "混沌实验纳入 CI/CD 定期自动执行"],
+  "common_mistakes": ["直接在生产环境进行大规模故障注入", "没有定义稳态假设就进行实验", "实验后不分析结果不改进系统", "只做一次演练不形成常态化"],
+  "error_cases": [{"error": "混沌实验导致真实故障", "solution": "设置自动终止条件（Abort），实验指标异常时立即停止注入"}, {"error": "实验结果无法复现", "solution": "记录实验的完整环境和参数，确保实验可重复"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["sre", "sli-slo-sla", "incident-management"], "next_skills": [], "related_skills": ["sre", "postmortem", "monitoring-stack"], "scenarios": ["验证微服务的容错能力", "数据库故障切换演练", "网络分区对分布式系统的影响"]},
+  "related_terms": ["sre", "postmortem", "incident-management", "sli-slo-sla"],
+  "tags": ["devops", "chaos", "reliability", "testing"],
+  "source": "混沌工程实践"
+}

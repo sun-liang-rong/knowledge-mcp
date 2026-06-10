@@ -1,0 +1,19 @@
+{
+  "id": "typescript_nominal_types",
+  "term": "Nominal Types",
+  "translation": "名义类型",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "一种类型系统策略，类型兼容性基于类型名称（名义）而非结构，同结构但不同名称的类型不兼容。",
+  "actual_meaning": "TypeScript 使用结构化类型系统（鸭子类型），名义类型是 Java、Rust 等语言的默认行为。在 TypeScript 中通过品牌类型（Branded Types）或 opaque types 模拟名义类型。名义类型防止语义不同但结构相同的值被误用。",
+  "when_used": "1. 区分语义不同但结构相同的类型\n2. 防止 ID 类型混淆\n3. 类型安全的单位系统\n4. 货币和度量衡区分",
+  "example": "```typescript\n// 模拟名义类型的方法 1：品牌类型\ntype UserId = string & { readonly __brand: unique symbol };\ntype OrderId = string & { readonly __brand: unique symbol };\n\nconst userId = '123' as UserId;\nconst orderId = '456' as OrderId;\n\nfunction getUser(id: UserId) {}\n// getUser(orderId); // Error: OrderId 不能赋值给 UserId\n// getUser('123'); // Error: string 不能赋值给 UserId\n\n// 模拟名义类型的方法 2：类包装\nclass UserId {\n  constructor(public readonly value: string) {}\n}\nclass OrderId {\n  constructor(public readonly value: string) {}\n}\n\n// 模拟名义类型的方法 3：unique symbol\ndeclare const UserIdBrand: unique symbol;\ndeclare const OrderIdBrand: unique symbol;\ntype UserId = string & { [UserIdBrand]: true };\ntype OrderId = string & { [OrderIdBrand]: true };\n\n// 与 Java 对比：\n// Java: class UserId { String value; }\n// Java: class OrderId { String value; }\n// Java: UserId id = new OrderId(); // 编译错误\n```",
+  "best_practices": ["使用 unique symbol 作为品牌标记避免冲突", "提供类型安全的构造函数", "在团队文档中说明名义类型的设计意图", "考虑使用 Zod 等库补充运行时验证"],
+  "common_mistakes": ["误以为 TypeScript 原生支持名义类型", "品牌标记名称冲突导致类型不安全", "过度使用名义类型增加复杂度", "忽略运行时类型检查的补充"],
+  "error_cases": [{"error": "Type A is not assignable to type B", "solution": "使用正确的类型构造函数创建值，检查是否使用了正确的名义类型"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["branded-types", "type-compatibility"], "next_skills": ["opaque-types", "branded-types-adv"], "related_skills": ["intersection-types", "type-assertion"], "scenarios": ["类型安全", "ID 系统", "单位系统"]},
+  "related_terms": ["branded-types", "opaque-types", "type-compatibility"],
+  "tags": ["typescript", "类型系统", "名义类型"],
+  "source": "开发者知识图谱"
+}

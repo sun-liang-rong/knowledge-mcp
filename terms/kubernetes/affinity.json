@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_affinity",
+  "term": "Affinity",
+  "translation": "亲和性",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Kubernetes 中控制 Pod 调度位置的机制，分为节点亲和性（nodeAffinity）和 Pod 亲和性/反亲和性（podAffinity/podAntiAffinity）。",
+  "actual_meaning": "亲和性提供比 nodeSelector 更灵活的调度约束，支持软性偏好（preferredDuringSchedulingIgnoredDuringExecution）和硬性要求（requiredDuringSchedulingIgnoredDuringExecution）。",
+  "when_used": "特定节点调度、Pod 分散部署、同地部署减少延迟、GPU 节点调度、跨可用区分布。",
+  "example": "affinity:\n  podAntiAffinity:\n    preferredDuringSchedulingIgnoredDuringExecution:\n      - weight: 100\n        podAffinityTerm:\n          labelSelector:\n            matchLabels:\n              app: myapp\n          topologyKey: kubernetes.io/hostname\n  nodeAffinity:\n    requiredDuringSchedulingIgnoredDuringExecution:\n      nodeSelectorTerms:\n        - matchExpressions:\n            - key: gpu\n              operator: In\n              values: [\"true\"]",
+  "best_practices": ["使用反亲和性分散关键服务", "硬性要求失败会导致 Pod Pending", "软性偏好作为最佳努力", "结合 topologyKey 控制分散粒度"],
+  "common_mistakes": ["硬性要求过于严格导致 Pod 无法调度", "topologyKey 选择不当", "亲和性规则冲突导致调度失败"],
+  "error_cases": [{"error": "pod has unbound immediate PersistentVolumeClaims", "solution": "检查节点亲和性与 PV 拓扑约束是否匹配"}, {"error": "insufficient cpu/memory", "solution": "亲和性要求的节点资源不足"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["selector", "label"], "next_skills": ["taint-toleration"], "related_skills": ["taint-toleration", "label", "selector"], "scenarios": ["高可用部署", "GPU 调度", "跨可用区分布"]},
+  "related_terms": ["taint-toleration", "label", "selector"],
+  "tags": ["kubernetes", "scheduling", "affinity", "topology"],
+  "source": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "backend_validation",
+  "term": "Validation",
+  "translation": "数据验证",
+  "layer": "概念层",
+  "category": "backend",
+  "sub_category": "后端开发",
+  "difficulty": "beginner",
+  "definition": "数据验证是对用户输入或系统数据进行规则检查的过程，确保数据符合预期的格式、类型和业务规则后再进行处理或存储。",
+  "actual_meaning": "在实际开发中，数据验证是保障系统安全和数据完整性的第一道防线。验证通常包括：格式验证（邮箱、手机号、URL）、类型验证（数字、字符串、日期）、范围验证（长度、大小、枚举值）、业务规则验证（用户名唯一、密码强度）。验证应在前端和后端都执行，但后端验证是必须的，因为前端验证可以被绕过。常用验证库包括 Joi、Zod、class-validator、express-validator 等。",
+  "when_used": "1. 接收用户提交的表单数据时\n2. 处理 API 请求的参数和请求体\n3. 导入外部数据（CSV、Excel）前检查数据格式\n4. 写入数据库前确保数据符合约束条件",
+  "example": "```javascript\n// 使用 Joi 进行数据验证\nconst Joi = require('joi');\n\n// 定义验证规则\nconst userSchema = Joi.object({\n  name: Joi.string().min(2).max(50).required(),\n  email: Joi.string().email().required(),\n  age: Joi.number().integer().min(0).max(150),\n  password: Joi.string().min(8).pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)/),\n  role: Joi.string().valid('admin', 'user', 'guest').default('user')\n});\n\n// Express 中间件验证\napp.post('/users', (req, res) => {\n  const { error, value } = userSchema.validate(req.body, { abortEarly: false });\n\n  if (error) {\n    const errors = error.details.map(d => ({\n      field: d.path.join('.'),\n      message: d.message\n    }));\n    return res.status(400).json({ errors });\n  }\n\n  // 验证通过，使用 value（已类型转换和默认值填充）\n  createUser(value);\n  res.status(201).json({ message: '创建成功' });\n});\n```",
+  "common_misunderstanding": "1. 认为前端验证就够了，后端可以省略 — 前端验证可以被绕过（如直接用 curl 请求），后端验证是必须的安全措施\n2. 认为验证只是检查数据格式 — 完整的验证还应包括业务规则（如用户名是否已存在）和安全检查（如 SQL 注入防护）",
+  "error_cases": [
+    {
+      "error": "验证规则不一致",
+      "description": "前端和后端的验证规则不同步，导致前端通过验证但后端拒绝",
+      "solution": "将验证规则定义抽取为共享模块，前后端共用同一套规则定义"
+    },
+    {
+      "error": "验证遗漏导致注入攻击",
+      "description": "未对特殊字符进行验证和转义，导致 SQL 注入或 XSS 攻击",
+      "solution": "使用参数化查询防止 SQL 注入，使用模板引擎的自动转义防止 XSS，对用户输入进行白名单验证"
+    }
+  ],
+  "related_terms": ["serialization", "deserialization", "middleware"],
+  "tags": ["backend", "后端", "安全", "数据校验", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

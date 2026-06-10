@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-config-precedence",
+  "term": "Claude Config Precedence",
+  "translation": "Claude 配置优先级",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code 多层配置系统的优先级规则，从高到低依次为：命令行参数 > 会话设置 > 项目配置 > 全局配置。",
+  "actual_meaning": "理解配置优先级对于排查 Claude Code 行为异常至关重要。当多层配置冲突时，高优先级的配置会覆盖低优先级的。",
+  "when_used": "配置不生效、需要理解当前配置来源、或需要在不同层级设置不同行为时。",
+  "example": "```bash\n# 配置优先级从高到低：\n# 1. 命令行参数 (最高)\nclaude --model claude-opus-4-20250514\n\n# 2. 项目 .claude/settings.local.json\n# 3. 项目 .claude/settings.json\n# 4. 项目 CLAUDE.md\n# 5. 全局 ~/.claude/settings.local.json\n# 6. 全局 ~/.claude/settings.json (最低)\n\n# 查看当前生效的配置\n/config\n```",
+  "best_practices": ["团队共享配置放在 .claude/settings.json", "个人偏好放在 settings.local.json 并加入 gitignore", "使用 /config 命令验证当前配置"],
+  "common_mistakes": ["不理解优先级导致配置不生效", "个人配置被意外提交到版本控制", "在错误的层级设置配置"],
+  "error_cases": [{"error": "Configuration not taking effect", "solution": "使用 /config 检查实际生效的配置，排查是否有高优先级覆盖"}, {"error": "Team member has different behavior", "solution": "检查是否有 settings.local.json 覆盖了团队配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-cli", "settings-json"], "next_skills": ["claude-hooks-patterns", "claude-teams"], "related_skills": ["settings-json", "claude-permissions-scope"], "scenarios": ["配置调试", "团队协作", "环境管理"]},
+  "related_terms": ["settings-json", "claude-permissions-scope", "claude-teams"],
+  "tags": ["configuration", "precedence", "debugging"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/settings"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-metrics",
+  "term": "MCP Metrics",
+  "translation": "MCP指标监控",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "advanced",
+  "definition": "MCP服务器暴露的性能和使用指标，包括请求量、延迟、错误率、工具调用次数等，用于监控和告警。",
+  "actual_meaning": "MCP Metrics在实际开发中是服务可观测性的关键组成部分，支持Prometheus等监控系统采集和分析。",
+  "when_used": "当需要监控MCP服务器性能、分析使用模式或设置告警规则时使用指标监控。",
+  "example": "// MCP指标实现\nimport { Counter, Histogram, Gauge } from 'prom-client';\n\nconst metrics = {\n  requests: new Counter({\n    name: 'mcp_requests_total',\n    help: 'Total MCP requests',\n    labelNames: ['method', 'status']\n  }),\n  \n  latency: new Histogram({\n    name: 'mcp_request_duration_seconds',\n    help: 'MCP request latency',\n    labelNames: ['method'],\n    buckets: [0.01, 0.05, 0.1, 0.5, 1, 5]\n  }),\n  \n  toolCalls: new Counter({\n    name: 'mcp_tool_calls_total',\n    help: 'Total tool calls',\n    labelNames: ['tool', 'status']\n  }),\n  \n  activeConnections: new Gauge({\n    name: 'mcp_active_connections',\n    help: 'Active MCP connections'\n  })\n};\n\n// 中间件\napp.use((req, res, next) => {\n  const start = Date.now();\n  res.on('finish', () => {\n    metrics.requests.inc({ method: req.method, status: res.statusCode });\n    metrics.latency.observe({ method: req.method }, (Date.now() - start) / 1000);\n  });\n  next();\n});\n\n// Prometheus端点\napp.get('/metrics', async (req, res) => {\n  res.set('Content-Type', register.contentType);\n  res.end(await register.metrics());\n});",
+  "best_practices": ["使用标准Prometheus格式", "监控关键业务指标", "设置合理的告警阈值", "使用标签区分维度"],
+  "common_mistakes": ["指标标签过多导致基数爆炸", "不监控工具级别的指标", "告警阈值设置不合理"],
+  "error_cases": [{"error": "指标数据丢失", "solution": "实现指标持久化和备份"}, {"error": "监控系统过载", "solution": "控制指标采集频率和标签基数"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["mcp_mcp-health-check"], "next_skills": ["mcp_mcp-tracing-mcp"], "related_skills": ["mcp_mcp-logging"], "scenarios": ["性能监控", "使用分析", "告警配置"]},
+  "related_terms": ["mcp-health-check", "mcp-logging", "mcp-tracing-mcp"],
+  "tags": ["metrics", "prometheus", "monitoring"],
+  "source": "MCP指标最佳实践"
+}

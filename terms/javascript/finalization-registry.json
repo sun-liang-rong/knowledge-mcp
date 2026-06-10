@@ -1,0 +1,32 @@
+{
+  "id": "js_finalization_registry",
+  "term": "FinalizationRegistry",
+  "translation": "终结注册表",
+  "layer": "概念层",
+  "category": "javascript",
+  "sub_category": "JavaScript核心",
+  "difficulty": "advanced",
+  "definition": "FinalizationRegistry 提供了一种请求在对象被垃圾回收后执行回调（清理回调）的机制。通过 register() 方法注册目标对象及其关联的持有值（holdings），当目标对象被回收时，清理回调会被调用并传入持有值。",
+  "actual_meaning": "在实际开发中，FinalizationRegistry 用于在对象被垃圾回收时执行资源清理操作，如关闭 WebSocket 连接、释放 GPU 资源、清除缓存映射等。但需要注意：回调的执行时机是不确定的，甚至可能永远不执行（如页面关闭前），因此不应将其作为资源清理的主要手段，而应作为最后的安全网。优先使用显式清理（如 dispose/close 模式）。",
+  "when_used": "1. 库开发中为托管资源（如文件句柄、网络连接）提供自动回收保障\n2. 清理与被回收对象关联的外部缓存或映射表\n3. 检测内存泄漏（监控对象是否被正确回收）\n4. 释放 WASM 模块或 GPU 资源",
+  "example": "```javascript\n// 创建注册表\nconst registry = new FinalizationRegistry((holdings) => {\n  console.log('对象被回收，清理资源:', holdings);\n  // 执行清理操作\n  cleanupResource(holdings);\n});\n\n// 注册对象\nlet obj = { data: 'some data' };\nregistry.register(obj, 'resource-id-123');\n\n// 对象被置为 null 后，垃圾回收时会触发回调\nobj = null;\n// 注意：回调不会立即执行，而是在 GC 运行后才执行\n\n// 主动取消注册（如果对象还存在）\nregistry.unregister(obj);\n```",
+  "common_misunderstanding": "1. 认为清理回调会在对象被置为 null 后立即执行，实际上回调在垃圾回收后才执行，时机完全由引擎决定\n2. 依赖清理回调执行关键业务逻辑，实际上回调可能因页面关闭、浏览器策略等原因不被执行",
+  "error_cases": [
+    {
+      "error": "回调中引用已回收对象",
+      "description": "在清理回调中试图访问目标对象，但该对象已被回收",
+      "solution": "清理回调只应处理通过 holdings 参数传入的信息，不应引用目标对象本身"
+    },
+    {
+      "error": "内存泄漏",
+      "description": "注册了大量对象但忘记 unregister，导致注册表本身占用大量内存",
+      "solution": "在对象被显式销毁时调用 unregister() 取消注册"
+    }
+  ],
+  "related_terms": ["weak-ref", "garbage-collection", "memory-management", "proxy-reflect"],
+  "tags": ["javascript", "核心", "内存管理", "es2021", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

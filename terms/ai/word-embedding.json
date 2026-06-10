@@ -1,0 +1,19 @@
+{
+  "id": "ai_word-embedding",
+  "term": "Word Embedding",
+  "translation": "词嵌入",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "将单词映射到低维稠密向量空间的技术，使得语义相似的词在向量空间中距离相近。",
+  "actual_meaning": "词嵌入是NLP的基础技术，将离散的单词符号转换为连续的向量表示。Word2Vec、GloVe和FastText是经典的词嵌入方法。词嵌入能捕获语义关系，如king-man+woman=queen。现代的上下文相关嵌入（BERT、GPT）能根据上下文为同一个词生成不同的向量。",
+  "when_used": "1. NLP任务的输入特征\n2. 文本相似度计算\n3. 文本分类和聚类\n4. 推荐系统中的物品表示\n5. 知识图谱中的实体表示",
+  "example": "```python\nimport gensim.downloader as api\nimport numpy as np\n\n# 加载预训练词向量\nmodel = api.load(\"word2vec-google-news-300\")\n\n# 查找相似词\nsimilar_words = model.most_similar(\"computer\", topn=5)\nprint(\"与computer最相似的词:\")\nfor word, score in similar_words:\n    print(f\"  {word}: {score:.4f}\")\n\n# 词向量运算\nresult = model.most_similar(positive=[\"king\", \"woman\"], negative=[\"man\"])\nprint(f\"king - man + woman = {result[0][0]}\")  # queen\n\n# 计算词相似度\nsimilarity = model.similarity(\"cat\", \"dog\")\nprint(f\"cat与dog的相似度: {similarity:.4f}\")\n\n# 使用Gensim训练自定义词向量\nfrom gensim.models import Word2Vec\n\nsentences = [\n    [\"我\", \"喜欢\", \"自然\", \"语言\", \"处理\"],\n    [\"深度\", \"学习\", \"是\", \"人工\", \"智能\", \"的\", \"核心\"],\n    # ... 更多句子\n]\n\nmodel = Word2Vec(\n    sentences,\n    vector_size=128,\n    window=5,\n    min_count=1,\n    workers=4,\n    sg=1  # 1=Skip-gram, 0=CBOW\n)\n\nvector = model.wv[\"深度\"]  # 获取词向量\nprint(f\"词向量维度: {vector.shape}\")\n\n# 使用Transformers获取上下文相关嵌入\nfrom transformers import AutoTokenizer, AutoModel\nimport torch\n\ntokenizer = AutoTokenizer.from_pretrained(\"bert-base-chinese\")\nmodel = AutoModel.from_pretrained(\"bert-base-chinese\")\n\ninputs = tokenizer(\"深度学习\", return_tensors=\"pt\")\nwith torch.no_grad():\n    outputs = model(**inputs)\n    # outputs.last_hidden_state包含每个token的上下文相关嵌入\n    embeddings = outputs.last_hidden_state\n```",
+  "best_practices": ["根据语言和领域选择合适的预训练词向量", "处理未登录词（OOV）问题", "对词向量进行归一化处理", "评估词向量质量使用类比任务和相似度任务"],
+  "common_mistakes": ["忽略OOV问题导致程序崩溃", "使用过小的语料训练词向量", "混淆静态词嵌入和上下文嵌入", "不进行词向量维度调优"],
+  "error_cases": [{"error": "OOV词无法处理", "solution": "使用FastText处理子词信息，或使用BERT等上下文嵌入"}, {"error": "词向量质量差", "solution": "增加训练语料，调整窗口大小和维度"}, {"error": "多义词处理不当", "solution": "使用上下文相关嵌入（BERT）替代静态词向量"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["nlp基础", "线性代数"], "next_skills": ["bert", "gpt-architecture", "transformer"], "related_skills": ["word2vec", "glove", "fasttext"], "scenarios": ["文本分类", "相似度计算", "信息检索"]},
+  "related_terms": ["word2vec", "glove", "fasttext", "bert", "embedding"],
+  "tags": ["AI", "NLP", "词嵌入", "向量表示"],
+  "source": "Word2Vec(Mikolov et al. 2013), GloVe(Pennington et al. 2014)"
+}

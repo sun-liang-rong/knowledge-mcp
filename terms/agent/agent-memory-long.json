@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-memory-long",
+  "term": "Agent Long-Term Memory",
+  "translation": "Agent长期记忆",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent在多次会话间持久化存储的知识和经验，包括用户偏好、学习到的模式和历史交互摘要",
+  "actual_meaning": "通过向量数据库、KV存储或关系数据库实现跨会话的知识持久化。需要记忆检索机制，在新对话中召回相关历史信息。是Agent个性化和持续学习的基础",
+  "when_used": "记住用户偏好、跨会话延续项目上下文、学习用户工作模式、积累领域知识",
+  "example": "long_term_memory.store({\n  key: 'user_pref_language',\n  value: 'TypeScript',\n  source: 'conversation_2024_01',\n  confidence: 0.95\n});\nconst prefs = await long_term_memory.retrieve('user coding preferences');",
+  "best_practices": ["对记忆进行分类和标签化", "设置记忆过期和更新机制", "使用语义搜索而非精确匹配", "保护敏感信息"],
+  "common_mistakes": ["记忆不更新导致过时信息干扰", "检索噪声过大召回不相关记忆", "未设置记忆容量限制"],
+  "error_cases": [{"error": "召回的记忆与当前任务不相关", "solution": "改进检索策略，使用相关性评分过滤低质量记忆"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-memory-short"], "next_skills": ["agent-memory-semantic"], "related_skills": ["agent-memory-episodic", "memory-system"], "scenarios": ["个性化助手", "持续学习"]},
+  "related_terms": ["agent-memory-short", "agent-memory-semantic", "agent-memory-episodic"],
+  "tags": ["memory", "long-term", "persistence", "vector-db"],
+  "source": "Agent架构设计"
+}

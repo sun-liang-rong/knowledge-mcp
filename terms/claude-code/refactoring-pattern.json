@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_refactoring-pattern",
+  "term": "Refactoring Pattern",
+  "translation": "重构模式",
+  "layer": "最佳实践层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "使用 Claude Code 进行代码重构的标准模式和策略。",
+  "actual_meaning": "Claude 可以理解代码意图并进行结构优化，同时保持行为不变。",
+  "when_used": "代码需要优化结构、提升可读性、消除技术债务时。",
+  "example": "```bash\n# 重构模式\nclaude \"将这个 class 组件重构为 hooks，保持所有功能不变\"\n\n# Claude 会:\n# 1. 分析现有代码\n# 2. 设计重构方案\n# 3. 执行重构\n# 4. 确保测试通过\n```",
+  "best_practices": ["重构前确保测试覆盖", "小步重构，逐步验证", "保持公共 API 不变"],
+  "common_mistakes": ["大规模重构没有测试保障", "重构改变了原有行为"],
+  "error_cases": [{"error": "重构后功能行为变化", "solution": "运行完整测试套件验证行为一致性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-code_multi-file-editing"], "next_skills": ["claude-code_architecture-review"], "related_skills": ["claude-code_test-generation"], "scenarios": ["技术债务清理", "代码现代化"]},
+  "related_terms": ["claude-code_multi-file-editing", "claude-code_test-generation"],
+  "tags": ["refactoring", "patterns", "重构"],
+  "source": "Claude Code 最佳实践"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "testing_property-based-test",
+  "term": "Property-Based Test",
+  "translation": "基于属性的测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "advanced",
+  "definition": "通过定义代码应满足的属性（不变量），由框架自动生成大量随机输入来验证这些属性是否始终成立的测试方法。",
+  "actual_mean义": "传统测试是\"示例驱动\"（给定输入验证输出），属性测试是\"属性驱动\"（定义规则，自动生成输入验证）。常用工具包括fast-check（JS）、Hypothesis（Python）、QuickCheck（Haskell）。属性测试能发现开发者没想到的边界情况。",
+  "when_used": "1. 序列化/反序列化测试\n2. 算法正确性验证\n3. 数据结构不变量\n4. 编解码器测试",
+  "example": "```javascript\n// fast-check属性测试\ntest.prop([fc.integer(), fc.integer()])('addition is commutative', (a, b) => {\n  expect(add(a, b)).toBe(add(b, a));\n});\n\ntest.prop([fc.integer(), fc.integer(), fc.integer()])('addition is associative', (a, b, c) => {\n  expect(add(add(a, b), c)).toBe(add(a, add(b, c)));\n});\n\n// 序列化属性测试\ntest.prop([fc.object()])('JSON parse is inverse of stringify', (obj) => {\n  const serialized = JSON.stringify(obj);\n  const deserialized = JSON.parse(serialized);\n  expect(deserialized).toEqual(obj);\n});\n\n// 排序属性测试\ntest.prop([fc.array(fc.integer())])('sorted array is ordered', (arr) => {\n  const sorted = sort(arr);\n  for (let i = 1; i < sorted.length; i++) {\n    expect(sorted[i]).toBeGreaterThanOrEqual(sorted[i - 1]);\n  }\n});\n\ntest.prop([fc.array(fc.integer())])('sorted preserves elements', (arr) => {\n  const sorted = sort([...arr]);\n  expect(sorted.sort((a, b) => a - b)).toEqual(arr.sort((a, b) => a - b));\n});\n\n// Python Hypothesis属性测试\n// from hypothesis import given, strategies as st\n// \n// @given(st.lists(st.integers()))\n// def test_sort_is_sorted(lst):\n//     result = sorted(lst)\n//     assert all(result[i] <= result[i+1] for i in range(len(result)-1))\n// \n// @given(st.text())\n// def test_encode_decode_roundtrip(s):\n//     assert decode(encode(s)) == s\n\n// 常见属性:\n// 1. 幂等性: f(f(x)) == f(x)\n// 2. 可逆性: decode(encode(x)) == x\n// 3. 交换律: f(a, b) == f(b, a)\n// 4. 结合律: f(f(a, b), c) == f(a, f(b, c))\n// 5. 单调性: x <= y => f(x) <= f(y)\n```",
+  "best_practices": ["定义有意义的属性而非随机测试", "使用缩小（shrinking）找到最小反例", "结合领域知识设计属性", "对关键算法使用属性测试"],
+  "common_mistakes": ["属性定义不正确", "不使用缩小功能", "忽略生成器的质量", "属性测试替代所有示例测试"],
+  "error_cases": [{"error": "发现反例", "solution": "分析缩小后的最小反例，修复代码"}, {"error": "测试太慢", "solution": "减少测试运行次数，优化生成器"}, {"error": "属性不充分", "solution": "结合示例测试和属性测试"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["unit-test", "fuzz-test"], "next_skills": ["formal-verification", "contract-testing"], "related_skills": ["fuzz-test", "mutation-test", "tdd"], "scenarios": ["算法测试", "编解码测试", "数据结构测试"]},
+  "related_terms": ["fuzz-test", "fast-check", "hypothesis", "quickcheck"],
+  "tags": ["测试", "属性测试", "随机测试", "形式化验证"],
+  "source": "fast-check, Hypothesis, QuickCheck"
+}

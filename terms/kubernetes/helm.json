@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_helm",
+  "term": "Helm",
+  "translation": "Helm包管理器",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Kubernetes的包管理工具，通过Chart模板化管理K8s应用部署。",
+  "actual_meaning": "Helm将K8s资源定义打包为Chart，支持模板变量、版本管理、回滚和依赖管理。是K8s应用部署的事实标准工具。",
+  "when_used": "1. 应用部署标准化\n2. 多环境配置管理\n3. 应用版本和回滚",
+  "example": "```bash\n# 安装Chart\nhelm install my-release bitnami/nginx\n\n# 自定义值安装\nhelm install my-release bitnami/nginx \\n  --set replicaCount=3 \\n  --set service.type=LoadBalancer\n\n# 升级和回滚\nhelm upgrade my-release bitnami/nginx --set replicaCount=5\nhelm rollback my-release 1\n\n# 创建自定义Chart\nhelm create my-app\n```",
+  "best_practices": ["使用values.yaml管理配置", "Chart版本遵循语义化版本"],
+  "common_mistakes": ["敏感信息硬编码在values中", "未使用--dry-run测试"],
+  "error_cases": [{"error": "helm install超时", "solution": "检查Pod状态和资源限制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["kubernetes_basics"], "next_skills": ["helm_advanced", "gitops"], "related_skills": ["kustomize", "argocd"], "scenarios": ["应用部署", "多环境管理"]},
+  "related_terms": ["kustomize", "argocd", "gitops"],
+  "tags": ["kubernetes", "deployment", "tools"],
+  "source": "开发者知识图谱"
+}

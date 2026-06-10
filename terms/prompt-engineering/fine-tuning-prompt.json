@@ -1,0 +1,32 @@
+{
+  "id": "prompt-engineering_fine-tuning-prompt",
+  "term": "Fine-tuning Prompt",
+  "translation": "微调提示",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "sub_category": "高级技术",
+  "difficulty": "advanced",
+  "definition": "为微调模型准备训练数据时使用的提示词设计和优化策略。",
+  "actual_meaning": "微调提示是连接 Prompt Engineering 和模型微调的桥梁。在微调前，需要设计高质量的 prompt-response 对作为训练数据。好的微调提示设计能让模型更好地学习目标任务的模式。微调后的模型通常需要更简洁的提示，因为模型已经内化了任务理解。",
+  "when_used": "1. 准备微调训练数据集时设计高质量示例\n2. 优化微调后的模型推理提示\n3. 设计 SFT(监督微调)和 RLHF 的训练样本",
+  "example": "```\n# 微调训练数据格式示例\n{\n  \"messages\": [\n    {\"role\": \"system\", \"content\": \"你是一个专业的代码审查助手\"},\n    {\"role\": \"user\", \"content\": \"审查以下代码：\\n```python\\ndef add(a,b): return a+b\\n```\"},\n    {\"role\": \"assistant\", \"content\": \"代码审查结果：\\n1. 缺少类型注解\\n2. 缺少文档字符串\\n建议修改为：\\n```python\\ndef add(a: int, b: int) -> int:\\n    \\\"\\\"\\\"计算两数之和\\\"\\\"\\\"\\n    return a + b\\n```\"}\n  ]\n}\n```",
+  "common_misunderstanding": "1. 认为微调后就不需要提示词了——微调后的模型仍需要适当的提示来引导\n2. 认为微调数据的提示格式不重要——训练和推理的提示格式必须一致",
+  "error_cases": [
+    {
+      "error": "训练和推理格式不一致",
+      "description": "微调时用的 prompt 格式与推理时不同，导致模型表现下降",
+      "solution": "严格保持训练数据和推理时使用完全相同的 prompt 格式"
+    },
+    {
+      "error": "微调数据质量低",
+      "description": "训练样本中的回答质量差或不一致，导致微调效果差",
+      "solution": "人工审核训练数据，确保回答质量和风格一致性"
+    }
+  ],
+  "related_terms": ["model-fine-tuning", "prompt-template", "system-prompt"],
+  "tags": ["prompt-engineering", "高级技术", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ai_contrastive_loss",
+  "term": "Contrastive Loss",
+  "translation": "对比损失",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "通过拉近相似样本、推远不相似样本来学习表示空间的损失函数。",
+  "actual_meaning": "自监督学习和表示学习的核心损失函数。CLIP、SimCLR等模型都基于对比学习。InfoNCE是最常用的变体，也被用于LLM训练中的embedding模型。",
+  "when_used": "训练embedding模型；图像自监督学习(CLIP、SimCLR)；度量学习；检索和排序任务。",
+  "example": "import torch\nimport torch.nn.functional as F\ndef info_nce_loss(features, temperature=0.07):\n    # features: [2N, D] (正样本对)\n    features = F.normalize(features, dim=1)\n    similarity_matrix = torch.matmul(features, features.T) / temperature\n    # 对角线为正样本对\n    labels = torch.arange(len(features) // 2)\n    labels = torch.cat([labels + len(features) // 2, labels])\n    loss = F.cross_entropy(similarity_matrix, labels)\n    return loss",
+  "best_practices": ["温度参数通常设为0.05-0.1", "使用大批量获取更多负样本", "难负样本挖掘可提升效果", "梯度只在正样本和负样本对上计算"],
+  "common_mistakes": ["温度参数设太大导致学习信号弱", "负样本数量不足导致表示坍塌", "正负样本定义不正确"],
+  "error_cases": [{"error": "表示坍塌(所有输出相同)", "solution": "增加负样本数量或使用更大的batch size"}, {"error": "训练收敛慢", "solution": "调整温度参数或增加难负样本"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["softmax", "loss-function"], "next_skills": ["clip", "simclr"], "related_skills": ["contrastive-learning", "siamese-network"], "scenarios": ["表示学习", "检索系统", "多模态对齐"]},
+  "related_terms": ["contrastive-learning", "siamese-network", "embedding-model"],
+  "tags": ["损失函数", "表示学习", "自监督"],
+  "source": "对比学习"
+}

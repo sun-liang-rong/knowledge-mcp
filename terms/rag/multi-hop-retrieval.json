@@ -1,0 +1,19 @@
+{
+  "id": "rag_multi_hop_retrieval",
+  "term": "Multi-Hop Retrieval",
+  "translation": "多跳检索",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "通过多轮迭代检索逐步收集信息来回答需要多个推理步骤的复杂问题",
+  "actual_meaning": "在实际开发中，第一轮检索获取初始信息，基于初始结果生成后续查询，逐步累积证据直到获得完整答案",
+  "when_used": "当问题需要跨越多个文档或多次推理才能回答时",
+  "example": "```python\ndef multi_hop_retrieval(question, max_hops=3):\n    context = []\n    current_query = question\n    \n    for hop in range(max_hops):\n        # 检索\n        results = retriever.retrieve(current_query)\n        context.extend(results)\n        \n        # 判断信息是否充足\n        sufficiency = llm.evaluate(\n            f\"基于已有信息能否回答: {question}\\n信息: {context}\"\n        )\n        if sufficiency.can_answer:\n            break\n        \n        # 生成下一跳查询\n        current_query = llm.generate(\n            f\"基于已有信息，还需要查询什么来回答: {question}\"\n        )\n    \n    return llm.generate(f\"问题: {question}\\n信息: {context}\")\n```",
+  "best_practices": ["设置最大跳数防止无限循环", "每跳后评估信息充足性", "避免信息冗余和重复检索", "追踪推理链路"],
+  "common_mistakes": ["跳数过多增加延迟和成本", "后续查询偏离原始问题", "未检测信息重复"],
+  "error_cases": [{"error": "多跳检索陷入信息循环", "solution": "记录已检索内容，避免重复，并设置跳数上限"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["query-decomposition", "step-back-prompting"], "next_skills": ["iterative-retrieval", "recursive-retrieval"], "related_skills": ["query-routing-rag", "knowledge-graph-retrieval"], "scenarios": ["复杂问答", "多文档推理", "因果分析"]},
+  "related_terms": ["query-decomposition", "iterative-retrieval", "recursive-retrieval"],
+  "tags": ["retrieval", "multi-hop", "reasoning", "complex-qa"],
+  "source": "Multi-Hop QA Research"
+}

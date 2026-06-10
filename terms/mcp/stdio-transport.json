@@ -1,0 +1,21 @@
+{
+  "id": "mcp_stdio_transport",
+  "term": "stdio Transport",
+  "translation": "标准输入输出传输",
+  "layer": "术语层",
+  "category": "mcp",
+  "sub_category": "MCP协议",
+  "difficulty": "intermediate",
+  "definition": "MCP协议的传输方式之一，通过进程的标准输入输出(stdin/stdout)进行通信。",
+  "actual_meaning": "stdio是MCP最常用的传输方式。MCP Client启动Server进程，通过stdin发送请求，通过stdout接收响应。这种方式简单可靠，不需要网络配置，适合本地工具集成。Claude Code主要使用stdio方式连接MCP Server。",
+  "when_used": "1. 本地工具集成\n2. CLI工具封装\n3. 开发和调试阶段\n4. 不需要网络通信的场景",
+  "example": "```json\n// MCP配置 (claude_desktop_config.json)\n{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/path\"]\n    }\n  }\n}\n```",
+  "common_misunderstanding": "1. stdio不是HTTP通信\n2. 每个Client连接对应一个Server进程\n3. 需要处理进程生命周期管理",
+  "error_cases": [{"error": "进程崩溃", "description": "MCP Server进程意外退出", "solution": "实现进程监控和自动重启机制"}],
+  "related_terms": ["mcp_server", "mcp_client", "sse_transport", "transport"],
+  "tags": ["mcp", "MCP协议", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

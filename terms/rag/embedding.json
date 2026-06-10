@@ -1,0 +1,21 @@
+{
+  "id": "rag_embedding",
+  "term": "Embedding",
+  "translation": "嵌入向量",
+  "layer": "概念层",
+  "category": "rag",
+  "sub_category": "检索增强生成",
+  "difficulty": "beginner",
+  "definition": "将文本、图像等非结构化数据转换为固定维度的数值向量的技术。",
+  "actual_meaning": "Embedding是连接非结构化数据和向量空间的桥梁。好的Embedding模型能将语义相似的文本映射到相近的向量位置。常用模型包括OpenAI text-embedding-3-small、BGE、E5等。选择合适的Embedding模型对RAG效果至关重要。",
+  "when_used": "1. 构建向量数据库\n2. 语义搜索和相似度计算\n3. 文本分类和聚类\n4. 推荐系统",
+  "example": "```python\nfrom openai import OpenAI\nclient = OpenAI()\n\nresponse = client.embeddings.create(\n    model=\"text-embedding-3-small\",\n    input=\"什么是机器学习？\"\n)\nvector = response.data[0].embedding  # 1536维向量\n```",
+  "common_misunderstanding": "1. 不同模型的向量不能混用\n2. 忽略向量维度对存储和性能的影响\n3. 不考虑多语言支持需求",
+  "error_cases": [{"error": "向量质量差", "description": "Embedding模型不适合特定领域", "solution": "使用领域专用模型或进行微调"}],
+  "related_terms": ["vector_search", "vector_database", "chunking", "semantic_similarity"],
+  "tags": ["rag", "检索增强生成", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

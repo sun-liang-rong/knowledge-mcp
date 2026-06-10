@@ -1,0 +1,19 @@
+{
+  "id": "networking_ice-candidate",
+  "term": "ICE Candidate",
+  "translation": "ICE 候选地址",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "ICE 框架中用于建立 P2P 连接的网络地址候选列表",
+  "actual_meaning": "ICE 收集本地、服务器反射和中继三种候选地址，通过连通性检查找到最佳传输路径",
+  "when_used": "WebRTC 连接建立过程中需要交换网络地址时",
+  "example": "// ICE 候选类型\n// host: 本地网络地址\n// srflx: STUN 获取的公网地址\n// relay: TURN 中继地址\npc.onicecandidate = event => {\n  if (event.candidate) {\n    // 发送到对端\n    signalingServer.send({\n      type: 'candidate',\n      candidate: event.candidate.candidate,\n      sdpMid: event.candidate.sdpMid,\n      sdpMLineIndex: event.candidate.sdpMLineIndex\n    });\n  }\n};\n// 候选格式\n// candidate:1 1 UDP 2122252543 192.168.1.100 54321 typ host",
+  "best_practices": ["收集所有类型候选以提高成功率", "使用 trickle ICE 加速连接", "限制候选收集超时时间"],
+  "common_mistakes": ["未收集 relay 候选导致对称 NAT 失败", "候选交换时序错误", "未处理 ICE 重启"],
+  "error_cases": [{"error": "ICE 连接检查失败", "solution": "确认 STUN/TURN 服务器配置，检查防火墙是否允许候选端口"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["stun-turn", "webrtc"], "next_skills": [], "related_skills": ["stun-turn", "sdp", "webrtc"], "scenarios": ["WebRTC 连接建立", "NAT 穿越"]},
+  "related_terms": ["webrtc", "stun-turn", "sdp"],
+  "tags": ["ice", "webrtc", "nat", "candidate"],
+  "source": "RFC 8445"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cloud_fargate",
+  "term": "Fargate",
+  "translation": "Fargate 无服务器容器",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS 提供的无服务器容器运行时，无需管理底层 EC2 实例即可运行 ECS/EKS 容器。",
+  "actual_meaning": "Fargate 是容器即服务的实现：只需定义容器镜像、CPU 和内存需求，Fargate 自动处理基础设施 provisioning、集群管理和扩缩。比 EC2 模式更简单但单位成本更高，适合不想管理服务器的团队。",
+  "when_used": "不想管理 EC2 实例但需要运行容器时、微服务部署、批处理任务、混合工作负载。",
+  "example": "# ECS Fargate Task 定义\n{\n  \"family\": \"my-app\",\n  \"networkMode\": \"awsvpc\",\n  \"requiresCompatibilities\": [\"FARGATE\"],\n  \"cpu\": \"256\",\n  \"memory\": \"512\",\n  \"containerDefinitions\": [\n    {\n      \"name\": \"app\",\n      \"image\": \"123456789.dkr.ecr.us-east-1.amazonaws.com/my-app:latest\",\n      \"portMappings\": [\n        {\n          \"containerPort\": 8080,\n          \"protocol\": \"tcp\"\n        }\n      ],\n      \"logConfiguration\": {\n        \"logDriver\": \"awslogs\",\n        \"options\": {\n          \"awslogs-group\": \"/ecs/my-app\",\n          \"awslogs-region\": \"us-east-1\",\n          \"awslogs-stream-prefix\": \"ecs\"\n        }\n      }\n    }\n  ]\n}",
+  "best_practices": ["合理分配 CPU 和内存避免浪费", "使用 Spot 容器降低成本（支持中断的任务）", "配置日志和监控便于排查问题", "使用 VPC Endpoints 减少数据传输费用"],
+  "common_mistakes": ["CPU/内存配置过高导致成本浪费", "未配置日志导致容器问题无法排查", "安全组配置不当导致容器间通信失败", "镜像过大导致启动缓慢"],
+  "error_cases": [{"error": "Fargate Task 启动失败：CannotPullContainerError", "solution": "检查 ECR 权限和网络配置，确保 VPC 有 NAT Gateway 或 VPC Endpoint"}, {"error": "Fargate Task 运行后立即停止", "solution": "检查容器日志和健康检查配置，确保应用正确绑定端口"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ecs", "docker"], "next_skills": ["eks"], "related_skills": ["ecs", "eks", "ec2"], "scenarios": ["微服务无服务器部署", "批处理任务执行", "开发测试环境快速搭建"]},
+  "related_terms": ["ecs", "eks", "ec2", "lambda"],
+  "tags": ["cloud", "containers", "serverless", "aws"],
+  "source": "AWS Fargate 文档"
+}

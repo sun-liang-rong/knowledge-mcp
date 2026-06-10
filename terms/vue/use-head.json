@@ -1,0 +1,20 @@
+{
+  "id": "vue_use-head",
+  "term": "useHead",
+  "translation": "文档头钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "VueUse/Nuxt提供的组合式函数，用于在组件中响应式地管理HTML文档的<head>标签，如title、meta、link、script等。",
+  "实际_meaning": "在实际开发中用于动态管理页面标题、注入外部脚本/样式、设置favicon、添加结构化数据等，是SEO和页面配置的基础工具。",
+  "actual_meaning": "在实际开发中用于动态管理页面标题、注入外部脚本/样式、设置favicon、添加结构化数据等，是SEO和页面配置的基础工具。",
+  "when_used": "动态修改页面标题、注入第三方脚本、设置页面图标、管理CSS预加载时使用。",
+  "example": "useHead({\n  title: computed(() => `${user.value.name} - 个人主页`),\n  link: [{ rel: 'icon', href: '/favicon.ico' }],\n  script: [{ src: 'https://analytics.js', defer: true }],\n  meta: [{ name: 'theme-color', content: '#ffffff' }]\n})",
+  "best_practices": ["使用computed实现响应式标题", "使用useSeoMeta处理SEO相关的meta标签", "避免在head中注入过多第三方脚本"],
+  "common_mistakes": ["在head中直接写死title未使用响应式", "使用innerHTML注入不安全内容", "忽略SSR场景下head的处理差异"],
+  "error_cases": [{"error": "页面标题未更新", "solution": "确保useHead在setup中调用，检查title值是否为响应式引用"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vue_composition-api", "vue_lifecycle"], "next_skills": ["vue_use-seo-meta", "vue_ssr"], "related_skills": ["vue_use-seo-meta", "vue_ssr"], "scenarios": ["页面标题", "外部脚本", "SEO", "PWA"]},
+  "related_terms": ["useSeoMeta", "useServerHead", "@unhead/vue", "SSR"],
+  "tags": ["head管理", "SEO", "VueUse", "Nuxt"],
+  "source": "Unhead文档"
+}

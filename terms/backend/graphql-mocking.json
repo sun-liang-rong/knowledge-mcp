@@ -1,0 +1,19 @@
+{
+  "id": "backend_graphql_mocking",
+  "term": "GraphQL Mocking",
+  "translation": "GraphQL Mock 数据",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "为 GraphQL Schema 自动生成模拟数据的技术，用于前端开发和测试，无需依赖真实后端服务。",
+  "actual_meaning": "通过 Schema 类型推断自动生成符合结构的模拟数据，支持自定义 Mock 函数和随机数据生成。",
+  "when_used": "前端独立开发、单元测试、原型演示、CI/CD 流水线中的集成测试。",
+  "example": "import { addMocksToSchema } from '@graphql-tools/mock';\n\nconst mocks = {\n  Int: () => Math.floor(Math.random() * 100),\n  String: () => 'Hello World',\n  User: () => ({\n    name: 'John Doe',\n    email: 'john@example.com'\n  })\n};\n\nconst mockedSchema = addMocksToSchema({ schema, mocks });",
+  "best_practices": ["使用有意义的 Mock 数据", "保持 Mock 数据一致性", "支持部分 Mock 部分真实"],
+  "common_mistakes": ["Mock 数据过于简单无法反映真实场景", "未处理嵌套关系导致循环", "Mock 数据不一致导致前端困惑"],
+  "error_cases": [{"error": "Mock data does not match schema", "solution": "检查 Mock 函数返回值是否符合 Schema 定义"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["graphql"], "next_skills": ["graphql-testing", "graphql-federation"], "related_skills": ["graphql-testing"], "scenarios": ["前端独立开发", "单元测试", "原型演示"]},
+  "related_terms": ["graphql", "mock", "testing", "schema"],
+  "tags": ["graphql", "testing", "mock", "development"],
+  "source": "GraphQL Tools Documentation"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "system-design_timestamp-ordered",
+  "term": "Timestamp-Ordered ID",
+  "translation": "时间戳有序ID",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "以时间戳为前缀生成的ID，天然按生成时间排序",
+  "actual_meaning": "适合数据库B+树索引的ID方案，包括雪花ID、ULID、UUIDv7等，避免随机ID的页分裂问题",
+  "when_used": "数据库主键、时序数据、事件ID",
+  "example": "// 时间有序ID方案对比\n// Snowflake: 64位, 自定义epoch, 趋势递增\n// ULID: 128位, 字符串友好, Crockford Base32\n// UUIDv7: 128位, IETF标准, 随机+时间",
+  "best_practices": ["根据存储和排序需求选择", "注意时钟同步", "考虑分库分表场景"],
+  "common_mistakes": ["使用随机UUID导致索引性能差"],
+  "error_cases": [{"error": "分布式节点时钟不同步导致ID乱序", "solution": "使用NTP同步时钟或接受跨节点的微小乱序"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["分布式ID"], "next_skills": ["event-stream"], "related_skills": ["snowflake-id", "ulid-sd", "uuid-sd"], "scenarios": ["数据库设计"]},
+  "related_terms": ["snowflake-id", "ulid-sd", "uuid-sd"],
+  "tags": ["ID", "排序", "性能"],
+  "source": "系统设计"
+}

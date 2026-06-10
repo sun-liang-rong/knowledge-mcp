@@ -1,0 +1,19 @@
+{
+  "id": "python_python_type_guards",
+  "term": "Python Type Guards",
+  "translation": "Python 类型守卫",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "Python 类型系统中使用 TypeGuard 或 TypeIs 来缩小类型范围的机制，让类型检查器在条件分支中推断更精确的类型。",
+  "actual_meaning": "typeguard 函数返回 TypeGuard[T] 告诉类型检查器：如果返回 True，则参数类型为 T。Python 3.13+ 的 TypeIs 提供更精确的双向类型收窄。",
+  "when_used": "编写通用的类型检查函数、API 响应类型收窄、联合类型的条件分支处理等场景。",
+  "example": "from typing import TypeGuard, TypeIs\n\ndef is_string_list(val: list[object]) -> TypeGuard[list[str]]:\n    return all(isinstance(x, str) for x in val)\n\ndef process(data: list[object]):\n    if is_string_list(data):\n        # 类型检查器知道 data 是 list[str]\n        print(data[0].upper())",
+  "best_practices": ["TypeGuard 用于单向类型收窄", "TypeIs 用于双向类型收窄（Python 3.13+）", "类型守卫函数应保持简单和高效"],
+  "common_mistakes": ["TypeGuard 返回 True 但实际类型不匹配", "在守卫函数中执行副作用", "混淆 TypeGuard 和 TypeIs 的语义"],
+  "error_cases": [{"error": "类型检查器未正确收窄类型", "solution": "确认 TypeGuard 的参数和返回类型注解正确"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["type-hints", "typing-protocol"], "next_skills": [], "related_skills": ["type-hints", "typing-overload"], "scenarios": ["类型安全的数据处理", "API 响应类型收窄", "泛型函数编写"]},
+  "related_terms": ["type-hints", "TypeGuard", "TypeIs", "type-narrowing"],
+  "tags": ["python", "type-hints", "type-guard", "typing"],
+  "source": "PEP 647 / PEP 742"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "js_performance",
+  "term": "Performance",
+  "translation": "性能优化",
+  "layer": "最佳实践层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "提高JavaScript代码执行效率的技术。",
+  "实际含义": "性能优化包括减少DOM操作、避免内存泄漏、使用缓存、代码分割等。良好的性能优化可以提高用户体验和SEO排名。",
+  "when_used": "1. 页面加载优化\n2. 运行时优化\n3. 内存优化\n4. 网络优化\n5. 渲染优化",
+  "example": "```javascript\n// 1. 防抖\nfunction debounce(fn, delay) {\n  let timer;\n  return function(...args) {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn.apply(this, args), delay);\n  };\n}\n\n// 2. 节流\nfunction throttle(fn, limit) {\n  let inThrottle;\n  return function(...args) {\n    if (!inThrottle) {\n      fn.apply(this, args);\n      inThrottle = true;\n      setTimeout(() => inThrottle = false, limit);\n    }\n  };\n}\n\n// 3. 虚拟列表\n// 只渲染可见区域的元素\n\n// 4. 代码分割\nconst LazyComponent = React.lazy(() => import('./Component'));\n\n// 5. 缓存\nconst memoize = (fn) => {\n  const cache = new Map();\n  return (...args) => {\n    const key = JSON.stringify(args);\n    if (cache.has(key)) return cache.get(key);\n    const result = fn(...args);\n    cache.set(key, result);\n    return result;\n  };\n};\n\n// 6. Web Workers\nconst worker = new Worker('worker.js');\nworker.postMessage(data);\n\n// 7. requestAnimationFrame\nfunction animate() {\n  requestAnimationFrame(animate);\n  // 动画逻辑\n}\n\n// 8. 懒加载\nconst observer = new IntersectionObserver((entries) => {\n  entries.forEach(entry => {\n    if (entry.isIntersecting) {\n      loadImage(entry.target);\n    }\n  });\n});\n```",
+  "best_practices": ["使用防抖节流", "减少DOM操作", "使用代码分割"],
+  "common_mistakes": ["过度优化", "不测量性能", "忽略内存泄漏"],
+  "error_cases": [{"error": "页面卡顿", "solution": "使用Performance面板分析"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "dom"],
+    "next_skills": ["monitoring", "optimization"],
+    "related_skills": ["dom", "memory", "rendering"],
+    "scenarios": ["页面优化", "运行时优化", "用户体验"]
+  },
+  "related_terms": ["debounce", "throttle", "lazy_loading", "code_splitting"],
+  "tags": ["JavaScript", "性能优化", "最佳实践"],
+  "source": "MDN JavaScript文档, Web性能优化指南"
+}

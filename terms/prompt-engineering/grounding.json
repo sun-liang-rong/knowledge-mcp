@@ -1,0 +1,32 @@
+{
+  "id": "prompt-engineering_grounding",
+  "term": "Grounding",
+  "translation": "事实锚定",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "sub_category": "可靠性技术",
+  "difficulty": "advanced",
+  "definition": "将模型的输出锚定在可验证的事实来源上，以减少幻觉和提高可信度的技术。",
+  "actual_meaning": "Grounding 是解决 LLM 幻觉问题的核心策略。通过在提示中提供明确的事实来源（如文档片段、数据库查询结果），要求模型仅基于这些来源回答，可以大幅降低编造信息的风险。RAG 系统本质上就是一种 Grounding 机制。",
+  "when_used": "1. 构建企业知识库问答系统，要求回答基于公司文档\n2. 法律、医疗等高风险领域的信息检索系统\n3. 需要模型引用具体来源来增强可信度时",
+  "example": "```\n根据以下参考资料回答问题。如果参考资料中没有相关信息，请明确说明\"根据提供的资料无法回答\"。\n\n参考资料：\n[文档1] 公司年假政策：入职满1年享有5天年假，满3年10天，满5年15天。\n\n问题：新入职员工有多少天年假？\n```",
+  "common_misunderstanding": "1. 认为 Grounding 能完全消除幻觉——模型仍可能错误理解或错误引用来源\n2. 混淆 Grounding 和微调，Grounding 是推理时的技术，不改变模型参数",
+  "error_cases": [
+    {
+      "error": "模型仍产生来源外的信息",
+      "description": "即使提供了参考资料，模型仍可能混入训练数据中的信息",
+      "solution": "在提示中强调严格限制，使用系统提示设定角色为仅基于给定资料回答"
+    },
+    {
+      "error": "来源质量差导致错误锚定",
+      "description": "提供的参考资料本身有错误或过时信息",
+      "solution": "建立来源质量审核机制，确保参考资料的准确性和时效性"
+    }
+  ],
+  "related_terms": ["rag", "citation", "hallucination"],
+  "tags": ["prompt-engineering", "可靠性技术", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

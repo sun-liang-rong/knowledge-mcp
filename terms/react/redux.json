@@ -1,0 +1,27 @@
+{
+  "id": "react_redux",
+  "term": "Redux",
+  "translation": "状态管理库",
+  "layer": "框架层",
+  "category": "react",
+  "sub_category": "状态管理",
+  "difficulty": "intermediate",
+  "definition": "Redux是一个用于JavaScript应用的可预测状态容器，基于单一数据源、纯函数reducer和不可变数据更新三大原则管理应用的全局状态。",
+  "actual_meaning": "Redux通过Store（单一状态树）、Action（描述状态变化的对象）和Reducer（纯函数，根据Action计算新状态）来管理状态。Redux Toolkit（RTK）是官方推荐的现代Redux写法，内置了Immer（简化不可变更新）、createSlice、createAsyncThunk等工具，大幅简化了Redux的样板代码。React-Redux库提供了useSelector和useDispatch Hook连接React组件。",
+  "when_used": "1. 大型应用需要可预测的全局状态管理，有时间旅行调试需求\n2. 状态变更逻辑复杂，需要中间件处理异步操作（如RTK Query）\n3. 多个组件需要读写同一份全局状态",
+  "example": "```jsx\nimport { createSlice, configureStore } from '@reduxjs/toolkit';\nimport { useSelector, useDispatch, Provider } from 'react-redux';\n\n// 创建Slice\nconst counterSlice = createSlice({\n  name: 'counter',\n  initialState: { value: 0 },\n  reducers: {\n    increment: (state) => { state.value += 1; },\n    decrement: (state) => { state.value -= 1; },\n    incrementByAmount: (state, action) => { state.value += action.payload; },\n  },\n});\n\nconst { increment, decrement, incrementByAmount } = counterSlice.actions;\n\n// 创建Store\nconst store = configureStore({\n  reducer: { counter: counterSlice.reducer },\n});\n\n// 连接React组件\nfunction Counter() {\n  const count = useSelector((state) => state.counter.value);\n  const dispatch = useDispatch();\n  return (\n    <div>\n      <button onClick={() => dispatch(decrement())}>-</button>\n      <span>{count}</span>\n      <button onClick={() => dispatch(increment())}>+</button>\n    </div>\n  );\n}\n\n// App入口\nfunction App() {\n  return (\n    <Provider store={store}>\n      <Counter />\n    </Provider>\n  );\n}\n```",
+  "common_misunderstanding": "1. 认为Redux是React的必需品，实际上大多数中小型应用不需要Redux，Context或Zustand更轻量\n2. 仍然使用旧式的Redux写法（手写switch-case、action creator），应该使用Redux Toolkit",
+  "error_cases": [
+    {
+      "error": "Reducers may not dispatch actions",
+      "description": "在Reducer内部调用dispatch，违反纯函数原则",
+      "solution": "将异步逻辑放在thunk或RTK Query中，Reducer只负责同步状态转换"
+    }
+  ],
+  "related_terms": ["react_state-management", "react_context"],
+  "tags": ["react", "状态管理", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

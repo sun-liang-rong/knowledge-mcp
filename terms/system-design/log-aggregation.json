@@ -1,0 +1,19 @@
+{
+  "id": "system-design_log-aggregation",
+  "term": "Log Aggregation",
+  "translation": "日志聚合",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "将分布式系统中各节点的日志收集到统一的集中式平台进行存储、索引、搜索和分析的过程。",
+  "actual_meaning": "ELK(Elasticsearch+Logstash+Kibana)是经典方案。现代方案使用Loki+Grafana更轻量。日志通过Fluentd/Filebeat等采集器发送到中心化存储。",
+  "when_used": "分布式系统的日志集中管理；生产环境问题排查；安全审计日志收集；业务数据分析。",
+  "example": "# Fluentd日志采集配置\n<source>\n  @type tail\n  path /var/log/app/*.log\n  pos_file /var/log/fluentd/app.log.pos\n  tag app.*\n  <parse>\n    @type json\n    time_key timestamp\n  </parse>\n</source>\n\n<match app.**>\n  @type elasticsearch\n  host elasticsearch\n  port 9200\n  logstash_format true\n  logstash_prefix app-logs\n</match>",
+  "best_practices": ["定义统一的日志格式（JSON结构化日志）", "日志包含trace ID便于关联链路追踪", "设置合理的日志级别和采样策略", "日志保留策略要满足合规和排查需求"],
+  "common_mistakes": ["日志格式不统一导致搜索困难", "日志量过大导致存储成本飙升", "敏感信息（密码、token）出现在日志中", "日志采集器占用过多应用资源"],
+  "error_cases": [{"error": "日志搜索响应缓慢，Elasticsearch集群过载", "solution": "优化索引策略，设置日志生命周期管理(ILM)，冷热数据分离，控制日志量"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_observability", "system-design_microservices"], "next_skills": ["system-design_distributed-tracing", "system-design_alerting"], "related_skills": ["system-design_observability", "system-design_metrics-collection"], "scenarios": ["集中式日志管理", "生产问题排查", "安全审计"]},
+  "related_terms": ["observability", "distributed-tracing", "metrics-collection"],
+  "tags": ["logging", "elk", "observability", "fluentd"],
+  "source": "SRE实践"
+}

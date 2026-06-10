@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-editor",
+  "term": "Aider Editor Mode",
+  "translation": "Aider 编辑器模式",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider 的默认编辑模式，使用单一 LLM 同时进行代码理解和编辑。",
+  "actual_meaning": "编辑器模式是最常用的模式，LLM 直接接收用户的编辑请求并生成代码修改，适合大多数日常编程任务。",
+  "when_used": "日常代码修改、bug 修复、功能添加等不需要复杂架构设计的任务。",
+  "example": "```bash\n# 默认编辑器模式\naider main.py\n\n# 编辑器模式下的典型交互:\n> 为 main 函数添加错误处理\n> 修复第 42 行的类型错误\n> 将这个循环重构为列表推导式\n\n# 指定编辑格式\naider --edit-format diff main.py\naider --edit-format whole main.py\naider --edit-format udiff main.py\n```",
+  "best_practices": ["日常任务使用编辑器模式足够", "根据模型选择合适的编辑格式", "在编辑器模式下保持请求具体明确"],
+  "common_mistakes": ["不指定编辑格式导致与模型不匹配", "请求过于模糊导致编辑不准确"],
+  "error_cases": [{"error": "Edit format not supported by model", "solution": "查看模型支持的编辑格式"}, {"error": "Incorrect edits", "solution": "使用 /undo 撤销并提供更清晰的指令"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-install", "aider-models"], "next_skills": ["aider-architect", "aider-multi-file"], "related_skills": ["aider-ask", "aider-chat"], "scenarios": ["日常编码", "Bug 修复", "代码优化"]},
+  "related_terms": ["aider-architect", "aider-ask", "aider-chat"],
+  "tags": ["editor", "mode", "default"],
+  "source": "https://aider.chat/docs/usage.html"
+}

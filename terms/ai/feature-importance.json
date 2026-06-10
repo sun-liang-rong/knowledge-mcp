@@ -1,0 +1,19 @@
+{
+  "id": "ai_feature_importance",
+  "term": "Feature Importance",
+  "translation": "特征重要性",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "衡量每个特征对模型预测贡献程度的指标，用于理解模型决策依据和进行特征选择。",
+  "actual_meaning": "在实际开发中，特征重要性帮助理解模型、筛选特征、减少维度。不同模型有不同的特征重要性计算方法：树模型用分裂增益，线性模型用系数绝对值，SHAP用博弈论方法。",
+  "when_used": "特征选择、模型解释、理解数据驱动因素、减少特征维度时使用。",
+  "example": "from sklearn.ensemble import RandomForestClassifier\nimport shap\nmodel = RandomForestClassifier().fit(X_train, y_train)\nimportances = model.feature_importances_\n# SHAP值\nexplainer = shap.TreeExplainer(model)\nshap_values = explainer.shap_values(X_test)\nshap.summary_plot(shap_values, X_test)",
+  "best_practices": ["使用SHAP值获得更可靠的特征重要性", "结合领域知识验证重要特征", "注意特征相关性对重要性的影响"],
+  "common_mistakes": ["忽略特征相关性导致重要性偏差", "将特征重要性等同于因果关系", "不同模型的特征重要性不可直接比较"],
+  "error_cases": [{"error": "重要特征在新数据上无预测力", "solution": "检查是否存在数据泄露或过拟合"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["machine-learning", "feature-engineering"], "next_skills": ["feature-selection", "dimensionality-reduction"], "related_skills": ["feature-selection", "pca"], "scenarios": ["特征选择", "模型解释"]},
+  "related_terms": ["feature-selection", "dimensionality-reduction", "feature-engineering"],
+  "tags": ["interpretability", "feature", "explanation"],
+  "source": "可解释AI"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "nodejs_bullmq",
+  "term": "BullMQ",
+  "translation": "BullMQ任务队列",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Node.js",
+  "difficulty": "intermediate",
+  "definition": "一个基于Redis的高性能分布式任务队列库，是Bull的TypeScript重写版本，支持延迟任务、优先级队列、任务重试、并发控制和任务流等功能。",
+  "actual_meaning": "BullMQ利用Redis实现了可靠的任务队列系统，支持生产者-消费者模式。它能处理异步任务（如邮件发送、图片处理）、定时任务、延迟任务等场景，内置了任务重试、死信队列、速率限制、任务依赖（Flow）等企业级特性。",
+  "when_used": "1. 后台异步任务处理（邮件、通知、报表生成）\n2. 需要任务重试和失败处理机制\n3. 分布式系统中的任务协调\n4. 需要延迟执行或定时任务",
+  "example": "```typescript\nimport { Queue, Worker, FlowProducer } from 'bullmq';\nimport IORedis from 'ioredis';\n\nconst connection = new IORedis({ maxRetriesPerRequest: null });\n\n// 生产者\nconst emailQueue = new Queue('email', { connection });\nawait emailQueue.add('send-welcome', {\n  to: 'user@example.com',\n  subject: 'Welcome!',\n}, {\n  attempts: 3,\n  backoff: { type: 'exponential', delay: 1000 },\n  delay: 5000, // 5秒后执行\n});\n\n// 消费者\nconst worker = new Worker('email', async (job) => {\n  await sendEmail(job.data);\n  console.log(`Email sent to ${job.data.to}`);\n}, {\n  connection,\n  concurrency: 5,\n});\n\nworker.on('failed', (job, err) => {\n  console.error(`Job ${job.id} failed: ${err.message}`);\n});\n```",
+  "common_misunderstanding": "1. 误以为BullMQ和Bull完全兼容，实际上BullMQ是重写版本，API有较大差异\n2. 误以为BullMQ可以不依赖Redis运行，实际上Redis是必需的存储后端",
+  "error_cases": [
+    {"error": "ECONNREFUSED - Redis connection failed", "description": "无法连接到Redis服务器", "solution": "确保Redis服务正在运行，检查连接配置中的host和port"},
+    {"error": "MaxRetriesPerRequestError", "description": "Redis客户端配置错误导致连接问题", "solution": "创建Redis连接时设置maxRetriesPerRequest: null"}
+  ],
+  "related_terms": ["redis", "bull", "agenda", "bee-queue"],
+  "tags": ["nodejs", "Node.js", "queue", "redis", "distributed", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

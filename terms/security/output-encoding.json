@@ -1,0 +1,19 @@
+{
+  "id": "security_output_encoding",
+  "term": "Output Encoding",
+  "translation": "输出编码",
+  "layer": "最佳实践层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "输出编码是在将数据发送到客户端之前，根据输出上下文（HTML、JavaScript、URL、CSS）对特殊字符进行转义，防止XSS等注入攻击。",
+  "actual_meaning": "输出编码是防御XSS的最后一道防线。不同上下文需要不同的编码方式：HTML实体编码、JavaScript Unicode编码、URL编码、CSS编码。",
+  "when_used": "模板引擎渲染、动态生成HTML、JavaScript数据注入、URL构建、JSON响应。",
+  "example": "# HTML上下文编码\ndef html_encode(text):\n    return (text\n        .replace('&', '&amp;')\n        .replace('<', '&lt;')\n        .replace('>', '&gt;')\n        .replace('\"', '&quot;')\n        .replace(\"'\", '&#x27;'))\n\n# JavaScript上下文编码\ndef js_encode(text):\n    return text.replace('\\\\', '\\\\\\\\')\n               .replace('\"', '\\\\\"')\n               .replace(\"'\", \"\\\\'\")\n               .replace('\\n', '\\\\n')\n               .replace('\\r', '\\\\r')\n\n# 模板引擎自动编码（Jinja2）\n# {{ user_input }} 自动HTML编码\n# {{ user_input | tojson }} 安全注入JavaScript\n\n# React自动编码\n# {userInput} 自动HTML编码\n# dangerouslySetInnerHTML 需要手动净化",
+  "best_practices": ["根据输出上下文选择正确的编码", "使用模板引擎的自动编码功能", "JSON数据注入使用JSON.stringify", "HTML属性和JavaScript使用不同编码"],
+  "common_mistakes": ["在HTML属性中使用HTML编码不够", "JavaScript字符串注入未做JS编码", "双重编码导致显示异常", "关闭模板引擎自动编码"],
+  "error_cases": [{"error": "HTML编码后仍可XSS（在事件处理器属性中）", "solution": "属性值中的数据需要额外的JavaScript编码"}, {"error": "JSON注入导致XSS", "solution": "使用JSON.stringify并做HTML编码"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["xss", "input-sanitization"], "next_skills": ["content-security-policy"], "related_skills": ["parameterized-queries", "header-injection"], "scenarios": ["XSS防护", "模板引擎安全", "Web应用防护"]},
+  "related_terms": ["xss", "input-sanitization", "encoding", "escaping"],
+  "tags": ["安全", "编码", "XSS防护", "输出"],
+  "source": "OWASP"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "linux_top",
+  "term": "top",
+  "translation": "进程监控",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "Linux 中实时显示系统进程和资源使用情况的动态监控工具。",
+  "actual_meaning": "top 是排查系统性能问题的第一道工具。它实时显示 CPU、内存使用率和进程列表。按 P 按 CPU 排序，按 M 按内存排序，按 k 杀死进程。htop 是其增强替代品。",
+  "when_used": "排查系统负载高时、查看哪个进程占用资源最多时、实时监控系统状态时。",
+  "example": "# 启动 top\ntop\n\n# top 界面常用快捷键\n# P - 按 CPU 使用率排序\n# M - 按内存使用率排序\n# k - 杀死进程（输入 PID）\n# 1 - 显示每个 CPU 核心的使用率\n# c - 显示完整命令行\n# q - 退出\n\n# 非交互模式（脚本中使用）\ntop -bn1 | head -20\n\n# 监控特定用户\ntop -u www-data\n\n# 监控特定进程\ntop -p 1234,5678",
+  "best_practices": ["使用 htop 替代 top 获得更好的体验", "按 P 和 M 快速切换 CPU/内存排序", "使用 1 查看每个 CPU 核心的负载", "关注 load average 判断系统整体负载"],
+  "common_mistakes": ["只看 CPU 使用率忽略内存", "不理解 load average 的含义", "混淆 %CPU 和 %MEM 的意义", "未使用 -bn1 在脚本中非交互使用"],
+  "error_cases": [{"error": "系统负载高但 CPU 使用率不高", "solution": "可能是 I/O 等待导致，检查 wa% 指标"}, {"error": "top 显示的内存使用率接近 100%", "solution": "Linux 会尽量使用内存做缓存，关注 available 而非 free"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["linux-basics"], "next_skills": ["htop", "ps"], "related_skills": ["htop", "ps", "kill"], "scenarios": ["系统性能排查", "进程资源监控", "找出占用资源最多的进程"]},
+  "related_terms": ["htop", "ps", "kill"],
+  "tags": ["linux", "commands", "monitoring", "performance"],
+  "source": "Linux 命令手册"
+}

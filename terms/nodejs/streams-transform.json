@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_streams-transform",
+  "term": "Transform Stream",
+  "翻译": "转换流",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 双工流的一种，数据在通过时会被转换处理，输入和输出可以不同。",
+  "实际含义": "继承自 Duplex 流，必须实现 _transform 方法。常见实例包括 zlib 压缩流、crypto 加密流。是数据处理管道的核心组件。",
+  "when_used": "数据格式转换、压缩/解压、加密/解密、数据过滤和映射。",
+  "example": "const { Transform } = require('stream');\n\nclass UpperCaseTransform extends Transform {\n  _transform(chunk, encoding, callback) {\n    this.push(chunk.toString().toUpperCase());\n    callback();\n  }\n}\n\nprocess.stdin\n  .pipe(new UpperCaseTransform())\n  .pipe(process.stdout);\n\n// 内置 Transform 示例\nconst zlib = require('zlib');\nconst gzip = zlib.createGzip(); // Transform stream",
+  "best_practices": ["_transform 中必须调用 callback 通知完成", "使用 highWaterMark 控制背压", "处理 _flush 以输出缓冲区中剩余数据"],
+  "common_mistakes": ["忘记调用 callback 导致流挂起", "不处理背压导致内存溢出", "在 _transform 中抛出异常未传给 callback"],
+  "error_cases": [{"error": "ERR_STREAM_PREMATURE_CLOSE", "solution": "流在数据处理完成前被关闭，确保正确等待流的 finish/end 事件"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["streams-readable", "streams-writable"], "next_skills": ["streams-pipeline", "zlib"], "related_skills": ["streams-readable", "streams-writable", "streams-pipeline"], "scenarios": ["数据压缩", "加密处理", "格式转换"]},
+  "related_terms": ["Duplex", "pipe", "_transform", "_flush"],
+  "tags": ["stream", "data-processing", "pipe"],
+  "source": "Node.js Documentation"
+}

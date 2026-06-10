@@ -1,0 +1,19 @@
+{
+  "id": "networking_ocsp-stapling",
+  "term": "OCSP Stapling",
+  "translation": "OCSP 装订",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "服务器主动获取并缓存 OCSP 响应，在 TLS 握手时一并发送给客户端",
+  "actual_meaning": "OCSP Stapling 解决了传统 OCSP 查询的隐私和性能问题，由服务器周期性获取证书状态，客户端无需单独查询 CA",
+  "when_used": "优化 TLS 握手性能，提升用户隐私保护时",
+  "example": "# Nginx 配置\nssl_stapling on;\nssl_stapling_verify on;\nssl_trusted_certificate /path/to/ca-bundle.crt;\nresolver 8.8.8.8 8.8.4.4 valid=300s;\n# 验证\necho | openssl s_client -connect example.com:443 -status 2>/dev/null | grep -i \"OCSP\"",
+  "best_practices": ["在所有 HTTPS 服务器上启用 OCSP Stapling", "配置正确的 CA 证书链", "设置 DNS 解析器"],
+  "common_mistakes": ["未配置 ssl_trusted_certificate", "未设置 resolver 导致 OCSP 响应获取失败", "证书链不完整导致验证失败"],
+  "error_cases": [{"error": "OCSP Stapling 未生效", "solution": "检查 ssl_trusted_certificate 配置，确认 CA 证书链完整，验证 resolver 配置"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["ocsp", "ssl-tls-handshake"], "next_skills": [], "related_skills": ["ocsp", "tls-1-3"], "scenarios": ["HTTPS 性能优化", "证书验证优化"]},
+  "related_terms": ["ocsp", "certificate-chain", "tls-1-3"],
+  "tags": ["tls", "ocsp", "performance"],
+  "source": "RFC 6066"
+}

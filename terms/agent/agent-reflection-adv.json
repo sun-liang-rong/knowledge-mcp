@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-reflection-adv",
+  "term": "Agent Advanced Reflection",
+  "translation": "Agent高级反思",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "Agent超越简单的结果检查，进行深度的策略评估、假设验证和元认知分析",
+  "actual_meaning": "不仅反思'做对了什么/做错了什么'，还反思'为什么选择这个策略'、'我的假设是否正确'、'有更好的方法吗'。通过反思积累元知识，改进未来的决策质量",
+  "when_used": "复杂任务完成后的经验总结、策略优化、假设检验、能力边界探索",
+  "example": "reflection = {\n  task: '实现认证系统',\n  strategy_used: 'JWT + Redis',\n  why_this_strategy: '团队熟悉度高',\n  assumption_check: {\n    assumption: 'Redis可用性99.9%',\n    validated: false,\n    evidence: '上周Redis故障2小时'\n  },\n  alternative_strategies: ['Session + Cookie', 'OAuth2'],\n  lesson_learned: '应该考虑Redis故障的降级方案',\n  updated_knowledge: '认证方案选择需要考虑基础设施可靠性'\n};",
+  "best_practices": ["反思应包括假设验证", "将反思结果存入长期记忆", "定期回顾反思发现的模式"],
+  "common_mistakes": ["只做表面反思不深入分析", "反思结果未用于改进后续行为", "过度反思导致效率低下"],
+  "error_cases": [{"error": "反思发现的模式未被应用到新任务", "solution": "将反思结果转化为可操作的规则或检查清单"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["agent-reflection", "agent-memory-episodic"], "next_skills": ["agent-self-critique"], "related_skills": ["agent-self-correction"], "scenarios": ["策略优化", "元学习"]},
+  "related_terms": ["agent-reflection", "agent-self-critique", "agent-self-correction"],
+  "tags": ["reflection", "meta-cognition", "learning", "strategy"],
+  "source": "Agent架构设计"
+}

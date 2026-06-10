@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-tool-validation",
+  "term": "Agent Tool Validation",
+  "translation": "Agent工具验证",
+  "layer": "框架层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "对Agent使用或创建的工具进行安全性、正确性和可靠性验证的机制",
+  "actual_meaning": "包括参数校验（类型、范围、格式）、权限检查（是否有权执行）、副作用评估（是否会产生不可逆影响）和输出验证（结果是否符合预期）。是Agent安全运行的关键保障",
+  "when_used": "工具创建后的验证、执行高风险操作前的确认、工具输出结果的质量检查",
+  "example": "validation_result = validate_tool_call({\n  tool: 'delete_file',\n  params: { path: '/important/data.csv' },\n  checks: [\n    'param_types_valid',\n    'path_not_protected',\n    'user_has_permission',\n    'backup_exists'\n  ]\n});",
+  "best_practices": ["高风险操作必须经过确认", "对参数进行严格的类型和范围校验", "记录工具验证日志", "区分可逆和不可逆操作"],
+  "common_mistakes": ["只做类型校验不做业务校验", "忽略副作用评估", "验证逻辑绕过导致安全漏洞"],
+  "error_cases": [{"error": "工具执行了意外的破坏性操作", "solution": "实现dry-run模式先预览执行结果，确认后再真正执行"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-tool-creation"], "next_skills": ["agent-safety"], "related_skills": ["agent-tool-fallback", "agent-guardrails"], "scenarios": ["安全执行", "风险控制"]},
+  "related_terms": ["agent-tool-creation", "agent-safety", "agent-guardrails"],
+  "tags": ["tool", "validation", "safety", "security"],
+  "source": "Agent架构设计"
+}

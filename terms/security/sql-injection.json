@@ -1,0 +1,32 @@
+{
+  "id": "security_sql_injection",
+  "term": "SQL Injection (SQL注入)",
+  "translation": "SQL注入",
+  "layer": "术语层",
+  "category": "security",
+  "sub_category": "Web安全",
+  "difficulty": "intermediate",
+  "definition": "一种代码注入攻击，攻击者通过在用户输入中插入恶意SQL代码，欺骗后端数据库执行非预期的SQL命令，可能导致数据泄露、数据篡改甚至服务器被控制。",
+  "actual_meaning": "SQL注入是最古老也最危险的Web安全漏洞之一。核心原因是将用户输入直接拼接到SQL语句中。防御的核心方法是使用参数化查询（Prepared Statements）或ORM框架。永远不要信任任何用户输入，即使前端做了校验也不行，因为攻击者可以直接发送HTTP请求绕过前端。",
+  "when_used": "1. 构建数据库查询时处理用户输入的参数\n2. 动态生成SQL查询的报表和搜索功能\n3. 管理后台的数据过滤和排序功能",
+  "example": "```javascript\n// 错误做法：直接拼接SQL（危险！）\nconst query = `SELECT * FROM users WHERE name = '${userName}'`;\n// userName = \"'; DROP TABLE users;--\" 时会导致灾难\n\n// 正确做法：使用参数化查询\nconst [rows] = await db.execute(\n  'SELECT * FROM users WHERE name = ?',\n  [userName]\n);\n\n// 正确做法：使用 ORM（如 Sequelize）\nconst user = await User.findOne({\n  where: { name: userName }\n});\n```",
+  "common_misunderstanding": "1. 认为使用存储过程就能防止SQL注入：如果存储过程中仍然拼接用户输入，同样存在注入风险\n2. 认为前端做了输入校验就够了：攻击者可以完全绕过前端直接发送请求，后端必须独立进行安全防护",
+  "error_cases": [
+    {
+      "error": "Syntax error in SQL statement",
+      "description": "用户输入中的特殊字符（如单引号）破坏了SQL语法",
+      "solution": "使用参数化查询，让数据库驱动自动处理特殊字符的转义"
+    },
+    {
+      "error": "数据被意外修改或删除",
+      "description": "攻击者通过注入修改了数据库内容",
+      "solution": "使用最小权限原则配置数据库账户，对查询使用只读账户，写操作使用单独的受限账户"
+    }
+  ],
+  "related_terms": ["xss", "csrf", "prepared-statement", "orm"],
+  "tags": ["security", "Web安全", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

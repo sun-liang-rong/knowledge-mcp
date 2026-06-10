@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_bridge_cni",
+  "term": "Bridge CNI",
+  "translation": "网桥容器网络接口",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "beginner",
+  "definition": "Bridge CNI 在宿主机上创建 Linux 网桥，将 Pod 连接到该网桥实现同一节点上的容器间通信，是最基础的 CNI 插件之一。",
+  "actual_meaning": "Bridge CNI 是最简单的 CNI 插件，创建 Linux bridge 并通过 veth pair 连接 Pod，通常配合其他插件（如 Flannel）使用。",
+  "when_used": "单节点测试环境、CNI 插件开发学习、作为多网卡场景的辅助网络。",
+  "example": "apiVersion: k8s.cni.cncf.io/v1\nkind: NetworkAttachmentDefinition\nmetadata:\n  name: bridge-conf\nspec:\n  config: '{\"cniVersion\":\"0.3.1\",\"type\":\"bridge\",\"bridge\":\"cbr0\",\"isGateway\":true,\"ipam\":{\"type\":\"host-local\",\"subnet\":\"10.10.0.0/16\"}}'",
+  "best_practices": ["使用 host-local IPAM 避免 IP 冲突", "设置合适的 MTU", "了解网桥与宿主机网络的交互"],
+  "common_mistakes": ["未设置 isGateway 导致 Pod 无法访问外部网络", "MTU 不匹配导致分片问题"],
+  "error_cases": [{"error": "bridge creation failed", "solution": "确认宿主机有 bridge 内核模块，检查是否有同名网桥冲突"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["flannel-cni", "macvlan-cni"], "related_skills": ["multus-cni"], "scenarios": ["单节点测试", "CNI 学习", "辅助网络"]},
+  "related_terms": ["flannel-cni", "multus-cni", "host-device-cni"],
+  "tags": ["kubernetes", "cni", "bridge", "basic"],
+  "source": "https://github.com/containernetworking/plugins/tree/main/plugins/main/bridge"
+}

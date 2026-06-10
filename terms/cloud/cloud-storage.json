@@ -1,0 +1,19 @@
+{
+  "id": "cloud_cloud-storage",
+  "term": "Cloud Storage",
+  "translation": "云存储",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "beginner",
+  "definition": "Google Cloud Storage 是对象存储服务，提供多种存储类别（Standard、Nearline、Coldline、Archive），支持全球访问和高持久性。",
+  "actual_meaning": "Cloud Storage 是 Google Cloud 中的基础存储服务，用于存储非结构化数据如图片、视频、备份和日志。",
+  "when_used": "需要存储文件、静态资源、备份数据或作为数据湖的存储层时使用。",
+  "example": "# 创建存储桶\ngsutil mb -l us-central1 -c standard gs://my-bucket\n\n# 上传文件\ngsutil cp file.txt gs://my-bucket/\n\n# 设置生命周期规则\ngsutil lifecycle set lifecycle.json gs://my-bucket\n\n# Python SDK\nfrom google.cloud import storage\nclient = storage.Client()\nbucket = client.bucket('my-bucket')\nblob = bucket.blob('path/to/file')\nblob.upload_from_string('data')",
+  "best_practices": ["使用生命周期规则自动管理存储类别", "配置 CORS 用于 Web 前端直接访问", "使用 Signed URL 临时授权访问", "启用版本控制防止误删"],
+  "common_mistakes": ["存储桶权限配置过于宽泛导致数据泄露", "未使用生命周期规则导致存储成本过高", "大文件未使用分片上传导致失败", "未配置版本控制导致数据无法恢复"],
+  "error_cases": [{"error": "AccessDenied: does not have storage.objects.create access", "solution": "检查 IAM 权限或服务账号是否有所需角色"}, {"error": "EntityTooLarge: object size exceeds limit", "solution": "使用分片上传（resumable upload）处理大文件"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["cloud-build", "dataflow"], "related_skills": ["s3", "blob-storage"], "scenarios": ["静态资源托管", "数据备份", "数据湖", "文件共享"]},
+  "related_terms": ["artifact-registry", "cloud-build"],
+  "tags": ["storage", "object-storage", "google-cloud"],
+  "source": "Google Cloud Storage Documentation"
+}

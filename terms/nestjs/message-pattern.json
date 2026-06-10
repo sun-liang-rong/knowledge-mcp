@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_message-pattern",
+  "term": "Message Pattern",
+  "translation": "消息模式",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS微服务中用于处理请求-响应模式消息的装饰器，处理需要返回结果的同步通信",
+  "actual_meaning": "@MessagePattern('pattern')标记的方法处理微服务消息并返回结果。调用方通过ClientProxy.send()发送消息并等待响应，实现请求-响应模式",
+  "when_used": "微服务间的请求-响应通信、API网关转发、跨服务数据查询",
+  "example": "@MessagePattern({ cmd: 'get_user' })\nasync getUser(@Payload() data: { id: string }, @Ctx() context: KafkaContext) {\n  return this.userService.findById(data.id);\n}",
+  "best_practices": ["使用对象形式的pattern便于路由匹配", "用Payload和Ctx获取数据和上下文", "返回可序列化的数据", "设置合理的超时"],
+  "common_mistakes": ["在MessagePattern中返回不可序列化的对象", "忘记返回值导致调用方超时", "Pattern命名冲突"],
+  "error_cases": [{"error": "客户端send()调用超时", "solution": "检查处理器是否正确返回了值，确认消息路由是否匹配"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["microservices-nestjs"], "next_skills": ["rpc-transport"], "related_skills": ["event-pattern", "rpc-exception"], "scenarios": ["微服务通信", "API网关", "跨服务查询"]},
+  "related_terms": ["event-pattern", "rpc-transport", "rpc-exception"],
+  "tags": ["message", "pattern", "microservice", "request-response"],
+  "source": "NestJS官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "llm_vector_space",
+  "term": "Vector Space",
+  "translation": "向量空间",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "由embedding向量构成的高维空间，语义相近的文本在空间中距离更近。",
+  "actual_meaning": "理解embedding的基础概念。每个文本对应空间中的一个点，语义关系通过向量运算表达(如: king - man + woman = queen)。向量数据库就是高效管理这个空间的工具。",
+  "when_used": "理解embedding的工作原理；设计RAG系统时选择合适的向量维度；向量数据库的索引和检索；聚类和可视化分析。",
+  "example": "# 向量空间中的语义运算\nimport numpy as np\n# 加载预训练词向量(示例)\nking = np.array([0.2, 0.5, ...])\nman = np.array([0.1, 0.3, ...])\nwoman = np.array([0.15, 0.35, ...])\nqueen = king - man + woman  # 语义类比\n# 向量空间可视化(降维)\nfrom sklearn.manifold import TSNE\nvectors_2d = TSNE(n_components=2).fit_transform(all_vectors)\n# 相似文档聚类\nfrom sklearn.cluster import KMeans\nclusters = KMeans(n_clusters=5).fit_predict(vectors)",
+  "best_practices": ["维度选择需平衡精度和效率(768-1536常用)", "使用PCA或t-SNE可视化向量空间", "同一任务使用统一的embedding模型", "向量数据库索引选择HNSW或IVF"],
+  "common_mistakes": ["不同模型的向量不能放在同一空间", "维度过高导致存储和计算成本高", "未考虑向量空间中的outlier"],
+  "error_cases": [{"error": "聚类结果没有意义", "solution": "检查embedding模型是否适合当前数据"}, {"error": "检索结果全是噪声", "solution": "检查向量维度是否匹配，索引是否正确构建"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["embeddings", "cosine-similarity"], "next_skills": ["vector-database", "ann-search"], "related_skills": ["embeddings", "cosine-similarity"], "scenarios": ["RAG系统设计", "向量检索"]},
+  "related_terms": ["embeddings", "cosine-similarity", "vector-space"],
+  "tags": ["概念", "向量", "检索"],
+  "source": "向量空间理论"
+}

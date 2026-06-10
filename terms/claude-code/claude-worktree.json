@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-worktree",
+  "term": "Claude Code Worktree",
+  "translation": "Claude Code 工作树",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "Claude Code 利用 Git Worktree 功能在隔离环境中并行处理多个任务的能力。",
+  "actual_meaning": "通过 Git Worktree，Claude Code 可以在不影响当前工作分支的情况下处理独立任务，每个 worktree 有自己的工作目录和文件状态。",
+  "when_used": "需要同时处理多个不相关的任务、在后台运行长时间重构、或需要隔离实验性修改时。",
+  "example": "```bash\n# Claude 创建 worktree 处理独立任务\nclaude\n> 创建一个 worktree 来重构认证模块\n\n# 手动创建 worktree\ngit worktree add ../feature-auth -b feature/auth-refactor\ncd ../feature-auth && claude \"重构认证模块\"\n\n# 列出所有 worktree\ngit worktree list\n```",
+  "best_practices": ["为独立任务使用 worktree 隔离", "定期清理不需要的 worktree", "在 worktree 中运行独立的测试"],
+  "common_mistakes": ["忘记清理已完成的 worktree", "在 worktree 间共享未提交的变更"],
+  "error_cases": [{"error": "Worktree creation failed", "solution": "检查是否有未提交的变更或分支名冲突"}, {"error": "Cannot remove worktree", "solution": "使用 git worktree remove --force 强制移除"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["claude-git-workflow", "claude-subagent-delegation"], "next_skills": ["claude-parallel"], "related_skills": ["claude-parallel", "subagent"], "scenarios": ["并行开发", "任务隔离", "实验性修改"]},
+  "related_terms": ["claude-parallel", "subagent", "git-integration"],
+  "tags": ["worktree", "parallel", "isolation"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/worktrees"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-verifiability",
+  "term": "Prompt Verifiability",
+  "translation": "提示可验证性",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "设计提示使输出能够被独立验证的技术，通过要求结构化输出、提供证据链或包含可检查的声明来实现。",
+  "actual_meaning": "Prompt Verifiability在实际开发中用于构建可信AI系统，使输出能够被程序化验证或人工审核。",
+  "when_used": "当需要确保AI输出可验证、构建高可信度系统或满足合规要求时使用。",
+  "example": "// Prompt Verifiability实现\nconst verifiablePrompt = `回答以下问题，确保每个声明都可验证:\n\n问题: ${question}\n\n要求:\n1. 每个事实声明附带验证方法\n2. 数字声明附带计算过程\n3. 逻辑声明附带推理步骤\n\n输出格式:\n{\n  \"claims\": [\n    {\n      \"statement\": \"声明内容\",\n      \"type\": \"fact|calculation|logic\",\n      \"evidence\": \"证据或来源\",\n      \"verification\": \"如何验证此声明\",\n      \"confidence\": 0.95\n    }\n  ],\n  \"overall_confidence\": 0.85\n}`;\n\n// 自动化验证\nasync function verifyOutput(output) {\n  const verifications = output.claims.map(async claim => {\n    switch(claim.type) {\n      case 'fact':\n        return await factCheck(claim.statement, claim.evidence);\n      case 'calculation':\n        return verifyCalculation(claim.statement);\n      case 'logic':\n        return verifyLogic(claim.statement);\n    }\n  });\n  return Promise.all(verifications);\n}",
+  "best_practices": ["要求结构化可验证的输出", "分类不同类型的声明", "提供自动化验证机制", "设置验证阈值"],
+  "common_mistakes": ["不要求可验证格式", "验证逻辑过于简单", "忽略非事实类声明的验证"],
+  "error_cases": [{"error": "声明无法自动验证", "solution": "提供人工审核流程或更详细的验证方法"}, {"error": "验证通过但结果不准确", "solution": "改进验证逻辑，增加多维度验证"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-engineering_prompt-attribution"], "next_skills": [], "related_skills": ["prompt-engineering_prompt-explainability"], "scenarios": ["合规系统", "高可靠性应用", "审计追踪"]},
+  "related_terms": ["prompt-attribution", "prompt-explainability", "prompt-citation"],
+  "tags": ["verification", "trust", "compliance"],
+  "source": "可验证AI系统设计"
+}

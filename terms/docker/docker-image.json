@@ -1,0 +1,37 @@
+{
+  "id": "docker_docker_image",
+  "term": "Docker Image",
+  "translation": "Docker镜像",
+  "layer": "术语层",
+  "category": "docker",
+  "sub_category": "容器基础",
+  "difficulty": "beginner",
+  "definition": "Docker镜像是一个只读模板，包含运行应用所需的所有内容：代码、运行时、库、环境变量和配置文件。",
+  "actual_meaning": "Docker镜像采用分层存储（Union File System），每一层代表Dockerfile中的一条指令。相同的层可以在不同镜像之间共享，大大节省存储空间。镜像通过标签（tag）进行版本管理，例如nginx:1.25。镜像是不可变的（immutable），任何修改都会创建新的层。",
+  "when_used": "1. 构建和分发应用时，将应用及其依赖打包为可移植的镜像\n2. CI/CD流水线中构建产物的标准交付格式\n3. 确保开发、测试、生产环境一致性时",
+  "example": "```bash\n# 构建镜像\ndocker build -t myapp:1.0.0 .\n\n# 从Dockerfile构建并指定标签\ndocker build -t myapp:latest -t myapp:1.0.0 .\n\n# 查看本地镜像\ndocker images\ndocker image ls\n\n# 拉取镜像\ndocker pull nginx:1.25-alpine\n\n# 推送镜像到仓库\ndocker tag myapp:1.0.0 myregistry.com/myapp:1.0.0\ndocker push myregistry.com/myapp:1.0.0\n\n# 查看镜像层\ndocker history myapp:1.0.0\n\n# 检查镜像详情\ndocker inspect myapp:1.0.0\n\n# 删除镜像\ndocker rmi myapp:1.0.0\n\n# 清理未使用的镜像\ndocker image prune -a\n\n# 镜像安全扫描\ndocker scout cves myapp:1.0.0\n```\n\n```dockerfile\n# Dockerfile示例 - 理解层的概念\nFROM node:18-alpine      # 第1层：基础镜像\nWORKDIR /app             # 第2层：设置工作目录\nCOPY package*.json ./    # 第3层：复制依赖清单\nRUN npm ci --production  # 第4层：安装依赖\nCOPY . .                 # 第5层：复制源代码\nEXPOSE 3000              # 第6层：声明端口\nCMD [\"node\", \"server.js\"] # 第7层：启动命令\n```",
+  "common_misunderstanding": "1. 把镜像和容器混为一谈，镜像是只读模板，容器是镜像的运行实例\n2. 使用latest标签在生产环境中，应始终使用明确的版本标签\n3. 认为镜像越大功能越全，应尽量使用Alpine等轻量基础镜像减小体积",
+  "error_cases": [
+    {
+      "error": "镜像拉取失败",
+      "description": "网络问题或镜像仓库认证失败导致pull失败",
+      "solution": "检查网络连接和仓库认证配置，配置镜像加速器（registry-mirrors）"
+    },
+    {
+      "error": "镜像体积过大",
+      "description": "构建的镜像达到GB级别，影响部署速度",
+      "solution": "使用多阶段构建（multi-stage build），选择Alpine基础镜像，合并RUN指令减少层数"
+    },
+    {
+      "error": "构建缓存未命中",
+      "description": "每次构建都重新执行所有步骤，构建缓慢",
+      "solution": "优化Dockerfile指令顺序，将变化频率低的操作放在前面"
+    }
+  ],
+  "related_terms": ["docker_dockerfile", "docker_container", "docker_volume", "multi_stage_build"],
+  "tags": ["docker", "镜像", "容器基础", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

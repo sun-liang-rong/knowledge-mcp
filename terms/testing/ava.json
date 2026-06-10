@@ -1,0 +1,37 @@
+{
+  "id": "testing_ava",
+  "term": "AVA",
+  "translation": "测试框架",
+  "layer": "框架层",
+  "category": "testing",
+  "sub_category": "测试框架",
+  "difficulty": "intermediate",
+  "definition": "Node.js并发测试框架，强调简洁API、并行执行和良好的ESM支持。",
+  "actual_meaning": "AVA是一个专注于简洁和并发的测试框架。它在独立的worker进程中并行运行测试文件，天然隔离测试状态。内置断言库无需额外引入，原生支持ESM和TypeScript。AVA的API设计简洁（test函数、t.is/t.deepEqual等断言），适合追求速度和简洁的项目。在npm生态中有一定用户基础。",
+  "when_used": "1. 需要并行执行测试来提升速度时\n2. 使用ESM模块的Node.js项目时\n3. 需要内置断言的简洁框架时\n4. 需要测试隔离性好时\n5. 不想配置Jest的项目时",
+  "example": "```javascript\nimport test from 'ava';\n\n// 基础测试\ntest('加法运算', t => {\n  t.is(1 + 1, 2);\n});\n\n// 深比较\ntest('对象比较', t => {\n  const obj = { a: 1, b: [2, 3] };\n  t.deepEqual(obj, { a: 1, b: [2, 3] });\n});\n\n// 异步测试\ntest('异步操作', async t => {\n  const result = await fetchData();\n  t.is(result.status, 'ok');\n  t.truthy(result.data);\n});\n\n// Promise测试\ntest('Promise解析', t => {\n  return Promise.resolve('hello').then(val => {\n    t.is(val, 'hello');\n  });\n});\n\n// 异常测试\ntest('抛出错误', t => {\n  const err = t.throws(() => {\n    throw new Error('出错了');\n  });\n  t.is(err.message, '出错了');\n});\n\n// 异步异常\ntest('异步错误', async t => {\n  await t.throwsAsync(async () => {\n    await failingAsync();\n  }, { instanceOf: Error });\n});\n\n// 跳过测试\ntest.skip('暂时跳过', t => {\n  t.fail();\n});\n\n// 测试前/后钩子\ntest.before('全局准备', async t => {\n  // 只执行一次\n});\n\ntest.beforeEach('每个测试前', async t => {\n  // 每个测试前执行\n});\n```",
+  "common_misunderstanding": "1. AVA只是Mocha的替代品：AVA的并发模型和内置断言使其设计理念不同\n2. 并行执行会导致测试不稳定：AVA的进程隔离确保测试之间不会相互影响\n3. AVA没有生态插件：虽然不如Jest生态丰富，但有snapshot、coverage等插件支持",
+  "error_cases": [
+    {
+      "error": "Test timeout",
+      "description": "测试未在默认10秒内完成",
+      "solution": "使用test('name', { timeout: '30s' }, t => {...})增加超时"
+    },
+    {
+      "error": "Module not found in worker",
+      "description": "worker进程中模块解析失败",
+      "solution": "检查AVA配置中的require和nodeArguments设置"
+    },
+    {
+      "error": "t.deepEqual失败但看起来相同",
+      "description": "对象的原型或属性顺序不同",
+      "solution": "使用t.like进行部分匹配，或检查对象来源"
+    }
+  ],
+  "related_terms": ["jest", "vitest", "mocha", "tdd", "unit-testing"],
+  "tags": ["testing", "软件测试", "测试框架", "Node.js", "ESM", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

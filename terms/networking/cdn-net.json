@@ -1,0 +1,19 @@
+{
+  "id": "networking_cdn_net",
+  "term": "CDN",
+  "translation": "内容分发网络",
+  "layer": "架构层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "CDN是分布在全球各地的服务器网络，通过将内容缓存到边缘节点，使用户从最近的节点获取资源，显著降低访问延迟和源站压力。",
+  "actual_meaning": "CDN是现代Web架构的核心组件，用于加速静态资源分发、视频流媒体、软件下载。主流CDN服务包括Cloudflare、AWS CloudFront、阿里云CDN。CDN还提供DDoS防护和WAF功能。",
+  "when_used": "静态资源加速、视频点播/直播、大文件下载、全球用户访问加速、DDoS防护。",
+  "example": "# CDN配置示例（Cloudflare）\n# 1. 将DNS的NS记录指向Cloudflare\n# 2. 配置缓存规则\n# Cache-Control: public, max-age=31536000  (静态资源)\n# Cache-Control: no-cache  (动态API)\n\n# Nginx源站配置\nlocation /static/ {\n    expires 1y;\n    add_header Cache-Control \"public, immutable\";\n}\n\n# 验证CDN命中\ncurl -I https://cdn.example.com/static/app.js\n# cf-cache-status: HIT  (缓存命中)\n# cf-cache-status: MISS (缓存未命中)",
+  "best_practices": ["静态资源使用长缓存+内容哈希文件名", "配置正确的Cache-Control头部", "使用版本号或哈希实现缓存更新", "配置CDN回源规则和降级策略"],
+  "common_mistakes": ["动态内容被CDN缓存导致数据不一致", "缓存更新不及时", "未配置CORS导致跨域资源加载失败", "忽略CDN的费用优化"],
+  "error_cases": [{"error": "CDN缓存了旧版本资源", "solution": "使用内容哈希文件名或手动清除CDN缓存"}, {"error": "CDN回源率过高", "solution": "检查缓存规则配置，增加缓存时间，排查是否有异常请求"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dns-resolution", "proxy-net"], "next_skills": ["edge-computing-net"], "related_skills": ["load-balancer-net", "ssl-tls-handshake"], "scenarios": ["网站加速", "视频流媒体", "安全防护"]},
+  "related_terms": ["edge-computing-net", "cache", "cloudflare", "cloudfront"],
+  "tags": ["架构", "性能", "缓存", "全球分发"],
+  "source": "Cloudflare / AWS CloudFront文档"
+}

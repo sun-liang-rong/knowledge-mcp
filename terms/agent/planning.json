@@ -1,0 +1,21 @@
+{
+  "id": "agent_planning",
+  "term": "Agent Planning",
+  "translation": "智能体规划",
+  "layer": "框架层",
+  "category": "agent",
+  "sub_category": "智能体架构",
+  "difficulty": "advanced",
+  "definition": "Agent将复杂任务分解为可执行步骤并制定执行计划的能力。",
+  "actual_meaning": "规划能力是高级Agent的核心特征。Agent分析任务需求，分解为子任务，确定执行顺序和依赖关系。好的规划能力让Agent能处理多步骤复杂任务，如\"帮我搭建一个博客系统\"。",
+  "when_used": "1. 复杂任务自动化\n2. 项目管理和执行\n3. 多步骤工作流\n4. 需要预判和调整的场景",
+  "example": "```python\nclass PlannerAgent:\n    def plan(self, task):\n        # 1. 分析任务\n        analysis = self.analyze(task)\n        \n        # 2. 分解子任务\n        subtasks = self.decompose(analysis)\n        \n        # 3. 确定依赖\n        dependencies = self.resolve_deps(subtasks)\n        \n        # 4. 生成执行计划\n        return ExecutionPlan(subtasks, dependencies)\n    \n    def execute(self, plan):\n        for task in plan.topological_sort():\n            result = self.execute_task(task)\n            plan.update(task, result)\n```",
+  "common_misunderstanding": "1. 规划不等于死板执行\n2. 需要支持计划的动态调整\n3. 过度规划可能浪费时间",
+  "error_cases": [{"error": "计划失败", "description": "子任务执行失败导致整体计划中断", "solution": "实现计划修复和重规划机制"}],
+  "related_terms": ["agent", "task_decomposition", "multi_agent", "execution"],
+  "tags": ["agent", "智能体架构", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

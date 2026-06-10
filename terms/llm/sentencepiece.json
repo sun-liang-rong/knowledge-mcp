@@ -1,0 +1,19 @@
+{
+  "id": "llm_sentencepiece",
+  "term": "SentencePiece",
+  "translation": "SentencePiece分词器",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "Google开发的文本分词库，支持BPE和Unigram算法，直接处理原始文本无需预分词，是LLaMA等模型的默认分词器。",
+  "actual_meaning": "在实际开发中，SentencePiece将空格作为特殊字符处理（用_替代），实现语言无关的分词。支持BPE和Unigram两种算法。LLaMA、T5等模型使用SentencePiece训练的分词器。",
+  "when_used": "训练新模型的分词器、处理多语言文本、使用LLaMA/T5等模型时使用。",
+  "example": "import sentencepiece as spm\n# 训练SentencePiece\nspm.SentencePieceTrainer.train(\n    input='data.txt', model_prefix='my_tokenizer',\n    vocab_size=32000, model_type='bpe',\n    character_coverage=0.9995\n)\n# 使用SentencePiece\nsp = spm.SentencePieceProcessor(model_file='my_tokenizer.model')\ntokens = sp.encode('Hello world', out_type=str)  # ['▁Hello', '▁world']\nids = sp.encode('Hello world', out_type=int)\ntext = sp.decode(ids)",
+  "best_practices": ["设置合适的character_coverage", "使用byte_fallback处理未知字符", "评估在目标语言上的分词质量"],
+  "common_mistakes": ["character_coverage设置过低", "不使用byte_fallback导致UNK token", "混淆BPE和Unigram模式"],
+  "error_cases": [{"error": "出现大量UNK token", "solution": "增大character_coverage或使用byte_fallback"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["tokenization", "byte-pair-encoding"], "next_skills": ["unigram-tokenizer"], "related_skills": ["byte-pair-encoding", "wordpiece"], "scenarios": ["分词器训练", "多语言处理"]},
+  "related_terms": ["byte-pair-encoding", "unigram-tokenizer", "wordpiece"],
+  "tags": ["tokenization", "sentencepiece", "google"],
+  "source": "Kudo & Richardson 2018"
+}

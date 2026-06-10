@@ -1,0 +1,19 @@
+{
+  "id": "git_rerere",
+  "term": "git rerere",
+  "translation": "Git 重用记录解决方案",
+  "layer": "最佳实践层",
+  "category": "git",
+  "difficulty": "advanced",
+  "definition": "Git 的 \"reuse recorded resolution\" 功能，自动记录冲突解决方案，下次遇到相同冲突时自动应用。",
+  "actual_meaning": "rerere 在频繁 rebase 或合并的场景中非常有用，避免重复解决相同的冲突。需要手动启用 git config rerere.enabled true。",
+  "when_used": "长期功能分支频繁 rebase、重复合并冲突、主题分支与主分支同步、复杂合并场景。",
+  "example": "# 启用 rerere\ngit config rerere.enabled true\n# 解决冲突后\ngit add .\ngit rerere\n# 下次遇到相同冲突自动解决",
+  "best_practices": ["在频繁 rebase 的项目中启用", "rerere 记录存储在 .git/rr-cache", "解决冲突后确认自动应用结果", "rerere 不适合学习阶段"],
+  "common_mistakes": ["忘记启用 rerere 功能", "过度依赖 rerere 不检查自动解决方案", "不了解 rerere 的缓存位置"],
+  "error_cases": [{"error": "rerere recorded resolution does not apply", "solution": "冲突模式已变化，需要手动重新解决"}, {"error": "rerere not enabled", "solution": "git config rerere.enabled true"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["git-merge-strategy", "rebase"], "next_skills": [], "related_skills": ["git-merge-strategy", "rebase"], "scenarios": ["频繁 rebase", "长期分支维护", "冲突管理"]},
+  "related_terms": ["git-merge-strategy", "rebase", "merge"],
+  "tags": ["git", "rerere", "conflict", "automation"],
+  "source": "https://git-scm.com/docs/git-rerere"
+}

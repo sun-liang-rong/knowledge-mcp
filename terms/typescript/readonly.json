@@ -1,0 +1,19 @@
+{
+  "id": "typescript_readonly",
+  "term": "readonly",
+  "translation": "只读修饰符",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "TypeScript 中的修饰符，用于标记对象属性或数组不可修改。",
+  "actual_meaning": "在编译时防止对对象属性或数组元素的意外修改，运行时不生效。",
+  "when_used": "需要保护对象不被意外修改时，如函数参数、配置对象、Redux state 等。",
+  "example": "interface Config {\n  readonly host: string;\n  readonly port: number;\n}\nconst config: Config = { host: 'localhost', port: 3000 };\n// config.port = 8080; // Error: Cannot assign to 'port'",
+  "best_practices": ["对不应被修改的对象接口使用 readonly", "配合 Readonly<T> 工具类型批量设置", "在 React props 中默认使用 readonly"],
+  "common_mistakes": ["误以为 readonly 在运行时也会阻止修改", "深层对象只标记顶层为 readonly，内部仍可变", "与 Object.freeze 混淆"],
+  "error_cases": [{"error": "Cannot assign to 'x' because it is a read-only property", "solution": "创建新对象代替修改，或去掉 readonly 修饰符"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["interface", "type-alias"], "next_skills": ["readonly-arrays", "mapped-types", "as-const"], "related_skills": ["const-assertions", "satisfies-operator"], "scenarios": ["不可变数据结构", "函数式编程", "React 状态管理"]},
+  "related_terms": ["Readonly", "as-const", "Object.freeze", "immutable"],
+  "tags": ["type-system", "immutability", "modifier"],
+  "source": "TypeScript Handbook"
+}

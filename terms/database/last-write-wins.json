@@ -1,0 +1,19 @@
+{
+  "id": "database_last-write-wins",
+  "term": "Last-Write-Wins",
+  "translation": "最后写入获胜",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "冲突解决策略中，时间戳最新的写入覆盖之前的写入",
+  "actual_meaning": "最简单的冲突解决策略，实现简单但可能丢失并发写入，依赖时钟同步",
+  "when_used": "多主复制冲突解决、最终一致性系统、缓存更新",
+  "example": "// LWW实现\nclass LWWRegister {\n  constructor() { this.value = null; this.timestamp = 0; }\n  write(value, timestamp) {\n    if (timestamp > this.timestamp) {\n      this.value = value;\n      this.timestamp = timestamp;\n    }\n  }\n  merge(other) {\n    if (other.timestamp > this.timestamp) {\n      this.value = other.value;\n      this.timestamp = other.timestamp;\n    }\n  }\n}",
+  "best_practices": ["使用混合逻辑时钟减少时钟偏移影响", "适用于可容忍数据丢失的场景"],
+  "common_mistakes": ["时钟不同步导致错误的冲突解决", "在需要保留所有更新的场景使用LWW"],
+  "error_cases": [{"error": "时钟回拨导致旧数据覆盖新数据", "solution": "使用HLC或NTP严格同步时钟"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["冲突解决", "时钟同步"], "next_skills": ["crdt-db"], "related_skills": ["conflict-resolution", "merge-replication"], "scenarios": ["最终一致性", "分布式缓存"]},
+  "related_terms": ["conflict-resolution", "crdt-db", "merge-replication"],
+  "tags": ["冲突", "策略", "最终一致性"],
+  "source": "数据库架构"
+}

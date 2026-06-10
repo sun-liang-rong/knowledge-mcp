@@ -1,0 +1,19 @@
+{
+  "id": "react_use_event_listener",
+  "term": "useEventListener",
+  "translation": "useEventListener 事件监听钩子",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "自定义 Hook，封装 DOM 事件监听器的添加和清理，支持任意 DOM 元素和事件类型，自动处理清理。",
+  "actual_meaning": "useEventListener 封装了 addEventListener/removeEventListener，自动在组件卸载时清理，避免内存泄漏。",
+  "when_used": "键盘快捷键、鼠标事件、窗口 resize、滚动事件、自定义 DOM 事件等场景。",
+  "example": "import { useEffect, useRef } from 'react';\n\nfunction useEventListener(eventName, handler, element = window) {\n  const savedHandler = useRef(handler);\n\n  useEffect(() => {\n    savedHandler.current = handler;\n  }, [handler]);\n\n  useEffect(() => {\n    if (!element?.addEventListener) return;\n    const listener = (e) => savedHandler.current(e);\n    element.addEventListener(eventName, listener);\n    return () => element.removeEventListener(eventName, listener);\n  }, [eventName, element]);\n}\n\n// 使用\nfunction App() {\n  const [position, setPosition] = useState({ x: 0, y: 0 });\n  useEventListener('mousemove', (e) => {\n    setPosition({ x: e.clientX, y: e.clientY });\n  });\n\n  useEventListener('keydown', (e) => {\n    if (e.key === 'Escape') closeModal();\n  });\n}",
+  "best_practices": ["使用 useRef 避免闭包陷阱", "支持自定义目标元素", "自动清理事件监听器"],
+  "common_mistakes": ["未清理事件监听器导致内存泄漏", "闭包捕获过时的回调函数", "元素不存在时未处理"],
+  "error_cases": [{"error": "事件监听器未清理导致内存泄漏", "solution": "在 useEffect 的返回函数中调用 removeEventListener"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["react-use-set-state"], "next_skills": [], "related_skills": ["react-use-set-state"], "scenarios": ["键盘快捷键", "鼠标追踪", "窗口事件"]},
+  "related_terms": ["react", "event-listener", "dom", "custom-hook"],
+  "tags": ["react", "event", "dom", "hook"],
+  "source": "自定义 Hook 实践"
+}

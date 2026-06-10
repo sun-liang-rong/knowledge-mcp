@@ -1,0 +1,19 @@
+{
+  "id": "security_owasp_crs",
+  "term": "OWASP CRS",
+  "translation": "OWASP 核心规则集",
+  "layer": "框架层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "OWASP CRS（Core Rule Set）是 ModSecurity/Coraza WAF 的开源规则集，提供针对常见 Web 攻击的检测和防护规则。",
+  "actual_meaning": "CRS 是最广泛使用的 WAF 规则集，覆盖 SQL 注入、XSS、命令注入等攻击检测，支持三种安全级别（PL1-PL3）和多阶段检测。",
+  "when_used": "WAF 部署和配置、Web 应用防护、安全基线建立。",
+  "example": "# CRS 配置示例（Nginx + ModSecurity）\nSecRuleEngine On\nInclude /etc/modsecurity/crs/crs-setup.conf\nInclude /etc/modsecurity/crs/rules/*.conf\n\n# 安全级别设置\nSecAction \"id:900000,phase:1,nolog,pass,t:none,setvar:tx.blocking_paranoia_level=2\"",
+  "best_practices": ["从 PL1 开始逐步提升安全级别", "定期更新 CRS 规则", "使用异常评分模式而非阻断模式调优"],
+  "common_mistakes": ["直接启用 PL3 导致大量误报", "未调优导致正常业务被阻断", "忽略 CRS 更新导致新攻击绕过"],
+  "error_cases": [{"error": "正常请求被 CRS 误拦截", "solution": "检查 CRS 误报日志，添加自定义排除规则"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["waf", "owasp-asvs"], "next_skills": ["owasp-mastg"], "related_skills": ["waf", "owasp-top10"], "scenarios": ["WAF 配置", "Web 防护", "安全基线"]},
+  "related_terms": ["waf", "owasp-asvs", "owasp-top10"],
+  "tags": ["security", "owasp", "crs", "waf"],
+  "source": "https://coreruleset.org/"
+}

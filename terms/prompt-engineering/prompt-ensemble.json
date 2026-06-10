@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-ensemble",
+  "term": "Prompt Ensemble",
+  "translation": "提示集成",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "同时使用多个不同提示处理同一输入，然后聚合各提示的结果以获得更准确、更稳定的输出。",
+  "actual_meaning": "Prompt Ensemble类似机器学习中的集成学习，通过多个提示的投票或加权平均提高结果的可靠性和准确性。",
+  "when_used": "当需要提高结果准确性、降低单个提示的偏差或处理不确定性高的任务时使用提示集成。",
+  "example": "// Prompt Ensemble实现\nasync function promptEnsemble(input, prompts) {\n  // 并行执行多个提示\n  const results = await Promise.all(\n    prompts.map(p => llm.generate(p + input))\n  );\n  \n  // 方法1: 多数投票 (分类任务)\n  const votes = results.map(r => parseClassification(r));\n  const majority = mode(votes);\n  \n  // 方法2: 加权平均 (评分任务)\n  const scores = results.map(r => parseFloat(r));\n  const weights = [0.4, 0.3, 0.3];  // 基于历史效果\n  const weighted = scores.reduce((sum, s, i) => sum + s * weights[i], 0);\n  \n  // 方法3: LLM聚合 (生成任务)\n  const aggregated = await llm.generate(`\n    以下是多个助手的回答:\n    ${results.map((r, i) => `助手${i+1}: ${r}`).join('\\n')}\n    \n    请综合以上回答，给出最佳答案。\n  `);\n  \n  return { majority, weighted, aggregated };\n}",
+  "best_practices": ["使用多样化的提示增加覆盖", "基于历史效果设置权重", "并行执行提高效率", "选择合适的聚合策略"],
+  "common_mistakes": ["提示过于相似导致集成效果差", "权重设置不合理", "不考虑成本增加"],
+  "error_cases": [{"error": "集成结果与单个结果差异大", "solution": "检查提示多样性和聚合逻辑"}, {"error": "成本过高", "solution": "减少提示数量或使用更小的模型"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-engineering_prompt-selection"], "next_skills": [], "related_skills": ["prompt-engineering_self-consistency"], "scenarios": ["高准确性需求", "关键决策", "结果验证"]},
+  "related_terms": ["self-consistency", "prompt-selection", "prompt-routing"],
+  "tags": ["ensemble", "accuracy", "reliability"],
+  "source": "Prompt Ensembling研究"
+}

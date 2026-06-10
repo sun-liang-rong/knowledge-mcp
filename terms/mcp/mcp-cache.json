@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-cache",
+  "term": "MCP Cache",
+  "translation": "MCP缓存",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP服务器对工具调用结果、资源内容等进行缓存的机制，减少重复计算和外部调用。",
+  "actual_meaning": "MCP Cache在实际开发中用于提高响应速度、降低外部API调用成本和减少数据库负载。",
+  "when_used": "当工具调用结果可重复使用、资源内容变化不频繁或需要降低外部调用成本时使用缓存。",
+  "example": "// MCP缓存实现\nimport NodeCache from 'node-cache';\n\nconst cache = new NodeCache({\n  stdTTL: 300,        // 默认5分钟过期\n  checkperiod: 60,    // 每分钟检查过期\n  maxKeys: 10000\n});\n\n// 工具结果缓存\nasync function cachedToolCall(toolName, params) {\n  const cacheKey = `tool:${toolName}:${hashParams(params)}`;\n  \n  let result = cache.get(cacheKey);\n  if (result) {\n    return { ...result, fromCache: true };\n  }\n  \n  result = await executeTool(toolName, params);\n  cache.set(cacheKey, result, getTTL(toolName));\n  \n  return result;\n}\n\n// 资源内容缓存\nasync function cachedResourceRead(uri) {\n  const cacheKey = `resource:${uri}`;\n  \n  let content = cache.get(cacheKey);\n  if (!content) {\n    content = await readResource(uri);\n    cache.set(cacheKey, content, 600);  // 10分钟\n  }\n  \n  return content;\n}\n\n// 缓存失效\nfunction invalidateCache(pattern) {\n  const keys = cache.keys().filter(k => k.includes(pattern));\n  cache.del(keys);\n}",
+  "best_practices": ["为不同工具设置不同TTL", "实现缓存失效机制", "监控缓存命中率", "控制缓存大小"],
+  "common_mistakes": ["缓存过期策略不合理", "不处理缓存失效", "缓存大小不控制"],
+  "error_cases": [{"error": "返回过期数据", "solution": "实现主动缓存失效和合理的TTL"}, {"error": "缓存内存溢出", "solution": "设置maxKeys和LRU淘汰策略"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-server"], "next_skills": [], "related_skills": ["mcp_mcp-rate-limit"], "scenarios": ["性能优化", "成本控制", "响应加速"]},
+  "related_terms": ["mcp-server", "cache-aside"],
+  "tags": ["cache", "performance", "optimization"],
+  "source": "MCP缓存最佳实践"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "security_path_traversal",
+  "term": "Path Traversal",
+  "translation": "路径遍历攻击",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "路径遍历是通过在文件路径中使用../等特殊序列突破目录限制，访问服务器上任意文件的攻击技术，也称为目录遍历或目录穿越。",
+  "actual_meaning": "路径遍历常见于文件下载、文件上传、模板加载等功能。攻击者可读取/etc/passwd、应用配置文件、数据库凭证等敏感文件。",
+  "when_used": "文件下载功能、文件上传处理、模板引擎渲染、静态资源服务。",
+  "example": "# 攻击示例\ncurl https://app.com/download?file=../../../etc/passwd\ncurl https://app.com/download?file=....//....//etc/passwd  # 双重编码绕过\n\n# 防御代码（Node.js）\nconst path = require('path');\n\nfunction safePath(baseDir, userInput) {\n    const resolved = path.resolve(baseDir, userInput);\n    if (!resolved.startsWith(path.resolve(baseDir))) {\n        throw new Error('Path traversal detected');\n    }\n    return resolved;\n}\n\n// 使用\nconst filePath = safePath('/uploads', userInput);",
+  "best_practices": ["使用chroot或容器隔离文件系统访问", "校验最终路径是否在允许的目录内", "使用文件ID映射替代直接路径", "限制文件扩展名白名单"],
+  "common_mistakes": ["仅过滤../可被编码绕过", "未规范化路径直接校验", "允许用户控制完整路径", "未限制符号链接"],
+  "error_cases": [{"error": "通过URL编码%2e%2e%2f绕过过滤", "solution": "先URL解码再规范化路径，最后校验是否在允许目录"}, {"error": "通过符号链接绕过目录限制", "solution": "解析符号链接后再校验路径"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["http"], "next_skills": ["command-injection", "input-sanitization"], "related_skills": ["ssrf", "sensitive-data-exposure"], "scenarios": ["文件处理安全", "Web应用防护", "安全审计"]},
+  "related_terms": ["command-injection", "file-inclusion", "lfi"],
+  "tags": ["安全", "漏洞", "文件系统", "注入"],
+  "source": "OWASP Top 10"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rag_query_decomposition",
+  "term": "Query Decomposition",
+  "translation": "查询分解",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "将复杂的用户查询分解为多个简单子查询，分别检索后综合答案",
+  "actual_meaning": "在实际开发中，识别复合查询中的多个信息需求，拆分为独立子查询分别执行检索，最后合并结果生成完整答案",
+  "when_used": "当查询包含多个信息需求、涉及比较或多步骤推理时",
+  "example": "```python\ndef decompose_query(complex_query):\n    # LLM分解查询\n    sub_queries = llm.generate(\n        f\"将以下查询分解为独立的子查询:\\n{complex_query}\",\n        output_format='list'\n    )\n    \n    # 分别检索\n    all_results = []\n    for sq in sub_queries:\n        results = retriever.retrieve(sq)\n        all_results.append({'sub_query': sq, 'results': results})\n    \n    # 综合答案\n    answer = llm.generate(\n        f\"基于以下信息回答: {complex_query}\\n\" + \n        format_results(all_results)\n    )\n    return answer\n```",
+  "best_practices": ["确保子查询相互独立", "子查询数量适当", "维护子查询间的依赖关系", "验证综合答案的完整性"],
+  "common_mistakes": ["分解粒度不适当", "子查询之间存在重叠", "综合答案遗漏子查询信息"],
+  "error_cases": [{"error": "分解后的子查询丢失原始查询的关键约束", "solution": "保留原始查询上下文，将约束传递给每个子查询"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["query-classification"], "next_skills": ["multi-hop-retrieval", "step-back-prompting"], "related_skills": ["query-rewriting", "iterative-retrieval"], "scenarios": ["复杂问答", "比较分析", "多跳推理"]},
+  "related_terms": ["query-rewriting", "multi-hop-retrieval", "query-expansion"],
+  "tags": ["query", "decomposition", "multi-hop", "complex-qa"],
+  "source": "Query Decomposition Research"
+}

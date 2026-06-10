@@ -1,0 +1,19 @@
+{
+  "id": "agent_tool_versioning",
+  "term": "Agent Tool Versioning",
+  "translation": "Agent工具版本管理",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "对Agent使用的工具进行版本控制和兼容性管理的机制",
+  "actual_meaning": "在实际开发中，维护工具的多个版本，支持回滚、灰度发布和向后兼容，确保Agent在工具升级时的稳定性",
+  "when_used": "当工具需要迭代更新，或多个Agent共享工具且对版本有不同要求时",
+  "example": "```python\nclass ToolVersionManager:\n    def get_tool(self, name, version=None):\n        if version:\n            return self.registry[name][version]\n        return self.registry[name].latest_compatible()\n    \n    def deprecate_version(self, name, version):\n        self.registry[name].mark_deprecated(version)\n        notify_dependents(name, version)\n```",
+  "best_practices": ["遵循语义化版本规范", "维护工具变更日志", "实现版本兼容性检查", "支持渐进式迁移"],
+  "common_mistakes": ["破坏性更新未标记版本号", "未记录版本间的兼容性关系", "缺少回滚机制"],
+  "error_cases": [{"error": "工具升级后Agent调用失败", "solution": "实现版本锁定和兼容性测试，升级前验证所有依赖"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-tool-creation"], "next_skills": [], "related_skills": ["agent-tool-testing", "agent-protocol"], "scenarios": ["企业级Agent平台", "多Agent协作系统"]},
+  "related_terms": ["agent-tool-creation", "agent-protocol"],
+  "tags": ["tool", "versioning", "compatibility"],
+  "source": "Software Engineering Best Practices"
+}

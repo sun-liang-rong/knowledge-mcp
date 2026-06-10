@@ -1,0 +1,19 @@
+{
+  "id": "backend_rest_expand",
+  "term": "REST Resource Expansion",
+  "translation": "REST 资源展开",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "REST API 的资源展开机制，允许客户端指定需要嵌套展开的关联资源。",
+  "actual_meaning": "通过 expand 或 include 参数，客户端可以在一次请求中获取关联资源的完整数据，减少请求数量。",
+  "when_used": "需要获取关联资源、减少请求数量、移动端优化等场景。",
+  "example": "# 展开关联资源\nGET /api/posts?expand=author,comments\n\n# 嵌套展开\nGET /api/posts?expand=author.profile,comments.user\n\n# 响应\n{\n  \"data\": [{\n    \"id\": 1,\n    \"title\": \"Hello\",\n    \"author\": {\"id\": 1, \"name\": \"Alice\", \"profile\": {...}}\n  }]\n}",
+  "best_practices": ["限制展开深度", "限制可展开的关联", "提供默认展开配置"],
+  "common_mistakes": ["无限展开深度（性能问题）", "未限制展开数量", "循环展开"],
+  "error_cases": [{"error": "400 Bad Request: expand depth exceeded", "solution": "减少展开深度或分多次请求"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-field-selection", "rest-sorting-adv"], "next_skills": ["rest-partial-response"], "related_skills": ["rest-field-selection"], "scenarios": ["关联资源获取", "请求数优化", "移动端优化"]},
+  "related_terms": ["rest", "expand", "include", "embed"],
+  "tags": ["rest", "expand", "include", "optimization"],
+  "source": "JSON:API Specification"
+}

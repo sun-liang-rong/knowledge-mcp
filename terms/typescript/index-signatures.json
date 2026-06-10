@@ -1,0 +1,25 @@
+{
+  "id": "typescript_index_signatures",
+  "term": "Index Signatures",
+  "translation": "索引签名",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "定义对象可以有任意数量的特定类型属性",
+  "actual_meaning": "索引签名允许对象有任意数量的属性，只要键和值满足指定类型。常用于字典、映射、动态属性的对象类型定义",
+  "when_used": "1. 字典/映射类型\n2. 动态属性对象\n3. 缓存对象\n4. 配置对象",
+  "example": "```typescript\n// 字符串索引\ntype Dictionary = { [key: string]: string };\nconst dict: Dictionary = { hello: '你好', world: '世界' };\n\n// 数字索引\ntype NumberMap = { [index: number]: string };\nconst arr: NumberMap = { 0: 'a', 1: 'b', 2: 'c' };\n\n// 混合已有属性和索引签名\ntype Config = {\n  name: string;           // 必须属性\n  version: number;        // 必须属性\n  [key: string]: string | number; // 索引签名\n};\n\n// Readonly索引签名\ntype ReadonlyDict = { readonly [key: string]: string };\n\n// Record工具类型等价\ntype UserRoles = Record<string, string[]>;\n// 等价于\n// type UserRoles = { [key: string]: string[] };\n```",
+  "best_practices": ["索引签名的值类型应包含所有属性值类型", "优先使用Record工具类型", "考虑使用Map替代索引签名"],
+  "common_mistakes": ["索引签名值类型不包含已有属性类型", "混淆string和number索引", "过度使用索引签名丢失类型安全"],
+  "error_cases": [{"error": "Index signature value type doesn't include all property types", "solution": "确保索引签名的值类型是所有属性值类型的联合"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["typescript-interface", "typescript-type-alias"],
+    "next_skills": ["mapped-types", "utility-types"],
+    "related_skills": ["mapped-types", "record"],
+    "scenarios": ["字典类型", "配置对象"]
+  },
+  "related_terms": ["mapped-types", "utility-types", "record"],
+  "tags": ["TypeScript", "索引签名", "对象类型"],
+  "source": "TypeScript Handbook"
+}

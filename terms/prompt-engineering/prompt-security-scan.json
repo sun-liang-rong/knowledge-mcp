@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_security_scan",
+  "term": "Prompt Security Scan",
+  "translation": "提示安全扫描",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "对提示进行自动化安全检测，识别注入风险、信息泄露和滥用可能",
+  "actual_meaning": "在实际开发中，使用静态分析和动态测试检测提示中的安全漏洞，包括注入攻击面、敏感信息泄露和越权风险",
+  "when_used": "在提示部署前的安全审查，或定期安全审计时",
+  "example": "```python\nclass PromptSecurityScanner:\n    def scan(self, prompt):\n        findings = []\n        \n        # 注入风险检测\n        if self.has_injection_surface(prompt):\n            findings.append(Finding('injection', 'high', '存在提示注入攻击面'))\n        \n        # 信息泄露检测\n        leaked = self.detect_info_leakage(prompt)\n        if leaked:\n            findings.append(Finding('leakage', 'medium', f'可能泄露: {leaked}'))\n        \n        # 越权风险\n        if self.has_privilege_escalation(prompt):\n            findings.append(Finding('privilege', 'high', '存在越权风险'))\n        \n        # 敏感指令检测\n        if self.contains_sensitive_instructions(prompt):\n            findings.append(Finding('sensitive', 'medium', '包含敏感指令'))\n        \n        return SecurityReport(findings)\n```",
+  "best_practices": ["集成到CI/CD流程", "多维度安全检测", "定期更新检测规则", "结合人工审查"],
+  "common_mistakes": ["只做静态分析不测试", "检测规则不全面", "发现漏洞后未修复"],
+  "error_cases": [{"error": "新型注入攻击未被检测到", "solution": "使用对抗样本测试和红队演练发现新漏洞"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-review-pe"], "next_skills": ["prompt-red-team"], "related_skills": ["prompt-injection-defense", "prompt-jailbreak-defense"], "scenarios": ["安全审计", "合规检查", "部署前验证"]},
+  "related_terms": ["prompt-security-scan", "prompt-injection-defense", "agent-safety"],
+  "tags": ["security", "scanning", "vulnerability", "audit"],
+  "source": "LLM Security Research"
+}

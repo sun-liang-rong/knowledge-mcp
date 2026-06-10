@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-benchmark",
+  "term": "Agent Benchmark",
+  "translation": "Agent基准测试",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "用于标准化评估Agent能力的测试集和评测框架，提供可比较的能力量化指标",
+  "actual_meaning": "常用benchmark包括：HumanEval(代码)、GSM8K(数学)、MMLU(知识)、WebArena(Web操作)、SWE-bench(软件工程)等。用于横向比较不同Agent或同一Agent不同版本的能力",
+  "when_used": "Agent开发中的能力评估、模型选型、版本发布前的回归测试",
+  "example": "benchmark_results = {\n  model: 'agent-v2.1',\n  scores: {\n    'HumanEval': 0.82,\n    'GSM8K': 0.78,\n    'SWE-bench': 0.45,\n    'WebArena': 0.67\n  },\n  comparison: {\n    'agent-v2.0': { 'HumanEval': 0.75, 'GSM8K': 0.72 },\n    'baseline': { 'HumanEval': 0.60 }\n  }\n};",
+  "best_practices": ["选择与目标场景相关的benchmark", "使用多个benchmark综合评估", "固定测试条件确保可比性", "记录详细的评测日志"],
+  "common_mistakes": ["只追求benchmark分数忽略实际效果", "使用过时的benchmark", "未考虑benchmark的局限性"],
+  "error_cases": [{"error": "benchmark分数高但实际任务完成率低", "solution": "补充自定义的场景化测试集，覆盖真实使用模式"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-evaluation"], "next_skills": ["agent-evaluation-adv"], "related_skills": ["agent-red-team"], "scenarios": ["能力评估", "模型选型"]},
+  "related_terms": ["agent-evaluation-adv", "agent-red-team"],
+  "tags": ["benchmark", "evaluation", "testing", "metrics"],
+  "source": "Agent架构设计"
+}

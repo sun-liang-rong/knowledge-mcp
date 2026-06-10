@@ -1,0 +1,19 @@
+{
+  "id": "linux_tar",
+  "term": "tar",
+  "translation": "归档工具",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "Linux 中用于将多个文件和目录打包成单个归档文件的工具，常与压缩工具配合使用。",
+  "actual_meaning": "tar 是 Linux 最常用的打包工具。它只负责打包不负责压缩，但支持调用 gzip/bzip2/xz 进行压缩。掌握 tar 的参数组合（c/x/z/v/f）是 Linux 基本功。",
+  "when_used": "文件打包备份、软件源码分发、日志归档、数据迁移。",
+  "example": "# 创建 tar 包\ntar -cvf archive.tar /path/to/dir\n\n# 创建 gzip 压缩包\ntar -czvf archive.tar.gz /path/to/dir\n\n# 创建 bzip2 压缩包\ntar -cjvf archive.tar.bz2 /path/to/dir\n\n# 解压 tar 包\ntar -xvf archive.tar\n\n# 解压 gzip 压缩包\ntar -xzvf archive.tar.gz\n\n# 解压到指定目录\ntar -xzvf archive.tar.gz -C /destination/\n\n# 查看归档内容\ntar -tzvf archive.tar.gz\n\n# 排除文件\ntar -czvf backup.tar.gz --exclude='*.log' /var/www/",
+  "best_practices": ["使用 -z（gzip）或 -j（bzip2）压缩", "使用 -v 查看处理的文件列表", "解压前用 -t 查看归档内容", "使用 -C 指定解压目标目录"],
+  "common_mistakes": ["参数顺序错误（f 必须在最后）", "解压时路径覆盖问题", "混淆 .tar.gz 和 .tar.bz2 的解压参数", "打包时使用绝对路径导致解压覆盖系统文件"],
+  "error_cases": [{"error": "tar: Error is not recoverable", "solution": "检查文件是否损坏，尝试使用其他压缩格式"}, {"error": "tar: Permission denied", "solution": "使用 sudo 或检查文件权限"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["linux-basics"], "next_skills": ["gzip", "rsync"], "related_skills": ["gzip", "rsync", "scp"], "scenarios": ["项目打包分发", "日志归档备份", "数据迁移"]},
+  "related_terms": ["gzip", "rsync", "scp"],
+  "tags": ["linux", "commands", "archive", "compression"],
+  "source": "Linux 命令手册"
+}

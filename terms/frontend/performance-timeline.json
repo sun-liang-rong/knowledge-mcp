@@ -1,0 +1,19 @@
+{
+  "id": "frontend_performance_timeline",
+  "term": "Performance Timeline",
+  "translation": "性能时间线",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "浏览器提供的统一性能数据模型，通过 performance.getEntries() 和 PerformanceObserver 获取各类性能条目数据。",
+  "actual_meaning": "Performance Timeline 是所有浏览器性能 API 的统一入口，涵盖 Navigation Timing、Resource Timing、User Timing、Paint Timing 等。所有性能条目继承 PerformanceEntry 接口，包含 name、entryType、startTime、duration 等标准属性。Performance Timeline Level 2 引入了 PerformanceObserver 实现异步监听。",
+  "when_used": "1. 获取页面加载各阶段时间数据\n2. 分析资源加载耗时和瀑布图\n3. 采集自定义性能标记\n4. 监控首屏渲染和交互指标",
+  "example": "```javascript\n// 获取所有性能条目\nconst entries = performance.getEntries();\nentries.forEach(e => console.log(e.name, e.startTime, e.duration));\n\n// 获取导航时间线\nconst nav = performance.getEntriesByType('navigation')[0];\nconsole.log('DNS:', nav.domainLookupEnd - nav.domainLookupStart);\nconsole.log('TCP:', nav.connectEnd - nav.connectStart);\nconsole.log('TTFB:', nav.responseStart - nav.requestStart);\nconsole.log('DOM解析:', nav.domContentLoadedEventEnd - nav.domContentLoadedEventStart);\n\n// 获取资源时间线\nconst resources = performance.getEntriesByType('resource');\nresources.forEach(r => {\n  console.log(`${r.name}: ${r.duration.toFixed(1)}ms, size: ${r.transferSize}`);\n});\n\n// 自定义标记和度量\nperformance.mark('data-fetch-start');\nconst data = await fetchData();\nperformance.mark('data-fetch-end');\nperformance.measure('data-fetch', 'data-fetch-start', 'data-fetch-end');\n\nconst measures = performance.getEntriesByName('data-fetch');\nconsole.log('数据获取耗时:', measures[0].duration);\n```",
+  "best_practices": ["使用 PerformanceObserver 替代轮询 getEntries()", "定期清理条目避免内存积累（performance.clearResourceTimings()）", "配合 User Timing 标记业务关键节点", "使用 getEntriesByName 精确查询特定条目"],
+  "common_mistakes": ["getEntries() 返回的是快照而非实时数据", "不同浏览器支持的 entryType 有差异", "大量资源条目可能影响内存", "未区分 PerformanceEntry 子类型的不同属性"],
+  "error_cases": [{"error": "performance.getEntries() 返回空数组", "solution": "检查浏览器支持和页面加载阶段，确保在相关事件发生后调用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["user-timing", "navigation-timing"], "next_skills": ["performance-observer", "largest-contentful-paint"], "related_skills": ["resource-timing", "long-task-api"], "scenarios": ["性能分析", "加载优化", "监控系统"]},
+  "related_terms": ["performance-observer", "navigation-timing", "resource-timing", "user-timing"],
+  "tags": ["frontend", "性能", "API", "监控"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "frontend_pointer_events",
+  "term": "Pointer Events",
+  "translation": "指针事件",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "Pointer Events API 统一了鼠标、触摸和笔输入的事件处理模型，提供一致的输入设备抽象。",
+  "actual_meaning": "pointerdown/pointermove/pointerup 等事件统一处理所有输入设备，通过 pointerType 区分设备类型（mouse/touch/pen），推荐替代鼠标和触摸事件。",
+  "when_used": "需要同时支持鼠标和触屏设备、实现跨设备交互、绘图应用时。",
+  "example": "canvas.addEventListener('pointerdown', (e) => {\n  console.log(`设备类型: ${e.pointerType}`); // mouse/touch/pen\n  console.log(`压力: ${e.pressure}`);\n  canvas.setPointerCapture(e.pointerId);\n});\n\ncanvas.addEventListener('pointermove', (e) => {\n  draw(e.clientX, e.clientY);\n});",
+  "best_practices": ["优先使用 Pointer Events 替代 Mouse/Touch Events", "使用 setPointerCapture 处理拖拽", "利用 pointerType 区分输入设备"],
+  "common_mistakes": ["同时监听 mouse 和 pointer 事件导致重复触发", "忘记使用 setPointerCapture 导致拖拽丢失", "不处理 touch-action CSS 属性"],
+  "error_cases": [{"error": "触摸拖拽时页面滚动干扰", "solution": "设置 CSS touch-action: none 并在 pointerdown 中调用 setPointerCapture"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mouse-events", "touch-events"], "next_skills": ["drag-drop-api"], "related_skills": ["keyboard-events"], "scenarios": ["跨设备交互", "绘图应用", "手势识别"]},
+  "related_terms": ["mouse-events", "touch-events", "drag-drop-api"],
+  "tags": ["events", "pointer", "dom", "cross-device"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events"
+}

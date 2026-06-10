@@ -1,0 +1,19 @@
+{
+  "id": "frontend_brotli",
+  "term": "Brotli",
+  "translation": "Brotli 压缩",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "Google 开发的通用无损压缩算法，比 gzip 压缩率高 15-25%，已成为现代 Web 压缩的标准选择。",
+  "actual_meaning": "Brotli 使用 LZ77 算法的变体加上静态字典（包含常见 Web 资源的子串），在相同压缩级别下比 gzip 产出更小的文件。Brotli 有 0-11 共 12 个压缩级别，级别 4-6 适合动态内容，级别 11 适合静态预压缩。所有现代浏览器均支持。CDN 通常自动协商 Brotli。",
+  "when_used": "1. 替代 gzip 作为首选压缩算法\n2. 静态资源预压缩（构建时）\n3. CDN 压缩配置\n4. 减少 JavaScript 和 CSS 传输大小",
+  "example": "```javascript\n// Node.js 服务端 Brotli 压缩\nconst zlib = require('zlib');\n\n// 动态 Brotli 压缩（级别 4）\nconst brotli = zlib.createBrotliCompress({\n  params: {\n    [zlib.constants.BROTLI_PARAM_QUALITY]: 4\n  }\n});\n\n// 静态资源预压缩（级别 11）\nconst fs = require('fs');\nconst input = fs.readFileSync('app.js');\nzlib.brotliCompress(input, {\n  params: {\n    [zlib.constants.BROTLI_PARAM_QUALITY]: 11\n  }\n}, (err, output) => {\n  fs.writeFileSync('app.js.br', output);\n});\n\n// Webpack 配置 Brotli\n// npm install compression-webpack-plugin\nconst CompressionPlugin = require('compression-webpack-plugin');\nmodule.exports = {\n  plugins: [\n    new CompressionPlugin({\n      algorithm: 'brotliCompress',\n      test: /\\.(js|css|html|svg)$/,\n      threshold: 1024,\n      minRatio: 0.8\n    })\n  ]\n};\n```",
+  "best_practices": ["静态资源在构建时以级别 11 预压缩", "动态内容使用级别 4-6 平衡 CPU 和压缩率", "确保服务端正确设置 Content-Encoding: br", "使用 CDN 自动协商 Brotli"],
+  "common_mistakes": ["动态请求使用 Brotli 级别 11 导致 CPU 过载", "未预压缩静态资源导致每次请求都重新压缩", "服务端未正确配置 Content-Encoding", "浏览器不支持 Brotli 时未回退到 gzip"],
+  "error_cases": [{"error": "Content-Encoding: br 不生效", "solution": "检查 Accept-Encoding 请求头是否包含 br，确保服务端 Brotli 支持已启用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["asset-compression"], "next_skills": ["http-caching"], "related_skills": ["render-blocking", "time-to-first-byte"], "scenarios": ["压缩优化", "构建优化", "CDN 配置"]},
+  "related_terms": ["asset-compression", "http-caching", "time-to-first-byte"],
+  "tags": ["frontend", "性能", "压缩", "Brotli"],
+  "source": "开发者知识图谱"
+}

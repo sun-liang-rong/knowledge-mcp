@@ -1,0 +1,19 @@
+{
+  "id": "github_github-copilot-test",
+  "term": "GitHub Copilot Test Generation",
+  "translation": "GitHub Copilot测试生成",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Copilot根据函数实现自动生成单元测试用例，覆盖正常路径、边界条件和错误场景。",
+  "actual_meaning": "Copilot可以分析函数签名和实现，自动生成使用Jest、pytest、JUnit等测试框架的测试代码。它能识别边界条件、异常路径，生成的测试覆盖率通常较好，但仍需人工审查。",
+  "when_used": "1. 为现有函数快速生成测试\n2. 提高测试覆盖率\n3. 学习测试最佳实践\n4. 生成边界条件测试\n5. TDD中的测试用例辅助",
+  "example": "```python\n# 原函数\ndef divide(a: float, b: float) -> float:\n    if b == 0:\n        raise ValueError('Division by zero')\n    return a / b\n\n# Copilot生成的测试（输入 test_ 后自动建议）\ndef test_divide_normal():\n    assert divide(10, 2) == 5.0\n    assert divide(7, 3) == pytest.approx(2.333, rel=1e-2)\n\ndef test_divide_negative():\n    assert divide(-10, 2) == -5.0\n    assert divide(10, -2) == -5.0\n\ndef test_divide_by_zero():\n    with pytest.raises(ValueError, match='Division by zero'):\n        divide(10, 0)\n\ndef test_divide_zero_numerator():\n    assert divide(0, 5) == 0.0\n```\n\n```javascript\n// Copilot生成的Jest测试\nfunction formatCurrency(amount, currency = 'USD') {\n  return new Intl.NumberFormat('en-US', {\n    style: 'currency', currency\n  }).format(amount);\n}\n\n// Copilot suggests:\ndescribe('formatCurrency', () => {\n  it('formats USD by default', () => {\n    expect(formatCurrency(1234.5)).toBe('$1,234.50');\n  });\n  it('formats with specified currency', () => {\n    expect(formatCurrency(100, 'EUR')).toMatch(/€/);\n  });\n  it('handles zero', () => {\n    expect(formatCurrency(0)).toBe('$0.00');\n  });\n  it('handles negative values', () => {\n    expect(formatCurrency(-50)).toBe('-$50.00');\n  });\n});\n```",
+  "best_practices": ["审查生成的测试是否覆盖关键场景", "补充Copilot可能遗漏的业务逻辑测试", "结合TDD使用提高测试质量"],
+  "common_mistakes": ["不审查就接受可能遗漏重要测试", "过度依赖AI生成导致测试理解不足", "忽略集成测试和E2E测试"],
+  "error_cases": [{"error": "生成的测试语法错误", "solution": "确认测试框架版本和配置正确"}, {"error": "测试与实际实现不匹配", "solution": "更新函数后重新生成测试"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["github-copilot-inline"], "next_skills": ["github-copilot-docs"], "related_skills": ["github-copilot-edits"], "scenarios": ["单元测试", "TDD开发"]},
+  "related_terms": ["github-copilot-inline", "github-copilot-edits"],
+  "tags": ["github", "copilot", "testing", "tdd", "ai"],
+  "source": "GitHub Copilot文档"
+}

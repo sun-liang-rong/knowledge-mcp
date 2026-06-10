@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_switch-to-rpc",
+  "term": "Switch To RPC",
+  "translation": "切换到RPC上下文",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "将ArgumentsHost切换为微服务RPC上下文，获取RPC特定的数据和上下文对象",
+  "actual_meaning": "在微服务守卫、拦截器中，通过host.switchToRpc()获取RPC数据和上下文。用于Kafka、RabbitMQ等消息队列的消息处理",
+  "when_used": "微服务消息守卫、RPC拦截器、消息队列处理器中需要访问RPC上下文时",
+  "example": "const rpcContext = host.switchToRpc();\nconst data = rpcContext.getData();\nconst context = rpcContext.getContext();",
+  "best_practices": ["配合MessagePattern或EventPattern使用", "使用RpcException抛出RPC异常", "注意RPC数据的序列化/反序列化"],
+  "common_mistakes": ["在HTTP处理器中调用switchToRpc()", "未处理消息队列的连接异常"],
+  "error_cases": [{"error": "data中的字段丢失", "solution": "检查消息生产端的序列化配置，确保字段完整传递"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["arguments-host"], "next_skills": ["rpc-exception"], "related_skills": ["switch-to-http", "switch-to-ws", "message-pattern"], "scenarios": ["微服务消息处理", "消息队列鉴权"]},
+  "related_terms": ["arguments-host", "switch-to-http", "rpc-exception", "message-pattern"],
+  "tags": ["rpc", "microservice", "context", "message-queue"],
+  "source": "NestJS官方文档"
+}

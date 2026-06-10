@@ -1,0 +1,27 @@
+{
+  "id": "llm_completion_model",
+  "term": "Completion Model",
+  "translation": "补全模型",
+  "layer": "框架层",
+  "category": "llm",
+  "sub_category": "大语言模型",
+  "difficulty": "beginner",
+  "definition": "补全模型是接受纯文本提示并生成后续文本的大语言模型，基于给定前缀续写内容，不区分角色。",
+  "actual_meaning": "补全模型是早期LLM的主要形式，接收一个prompt字符串并返回续写文本。它没有内置的角色概念，需要通过prompt工程来模拟对话。现在大多被对话模型取代，但在代码补全、文本续写等场景仍有应用。代表模型如GPT-3.5-turbo-instruct。",
+  "when_used": "1. 代码自动补全\n2. 文本续写和扩写\n3. 基于模板的内容生成\n4. 简单的单轮指令执行",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 使用补全API\nresponse = client.completions.create(\n    model=\"gpt-3.5-turbo-instruct\",\n    prompt=\"写一首关于春天的诗：\\n\",\n    max_tokens=200\n)\n\nprint(response.choices[0].text)\n```",
+  "common_misunderstanding": "1. 补全模型不是对话模型，不支持messages格式\n2. 补全模型需要通过prompt设计来控制输出格式",
+  "error_cases": [
+    {
+      "error": "API调用方式错误",
+      "description": "对补全模型使用chat.completions接口",
+      "solution": "补全模型应使用completions接口而非chat.completions"
+    }
+  ],
+  "related_terms": ["chat_model", "prompt", "text_generation"],
+  "tags": ["llm", "大语言模型", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

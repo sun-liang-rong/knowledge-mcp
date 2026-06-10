@@ -1,0 +1,19 @@
+{
+  "id": "js_symbol_has_instance",
+  "term": "Symbol.hasInstance",
+  "translation": "实例检测协议",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "定义 instanceof 操作符行为的内置 Symbol，允许自定义对象的实例检测逻辑。",
+  "actual_meaning": "Symbol.hasInstance 是一个静态方法，当使用 instanceof 操作符时自动调用。接收被检测的对象作为参数，返回 boolean。可以用于自定义类型检查、接口检测、品牌类型验证等场景。",
+  "when_used": "1. 自定义 instanceof 行为\n2. 接口兼容性检查\n3. 品牌类型验证\n4. 库的类型检测",
+  "example": "```javascript\n// 自定义 instanceof\nclass Validatable {\n  static [Symbol.hasInstance](instance) {\n    return typeof instance?.validate === 'function';\n  }\n}\n\nconst form = { validate: () => true };\nconsole.log(form instanceof Validatable); // true\n\nconst obj = { name: 'test' };\nconsole.log(obj instanceof Validatable); // false\n\n// 接口检查\nclass Serializable {\n  static [Symbol.hasInstance](obj) {\n    return typeof obj?.toJSON === 'function' &&\n           typeof obj?.fromJSON === 'function';\n  }\n}\n\nconst data = {\n  value: 42,\n  toJSON() { return JSON.stringify(this); },\n  fromJSON(str) { return JSON.parse(str); }\n};\nconsole.log(data instanceof Serializable); // true\n\n// 品牌类型检查\nclass UserId {\n  static [Symbol.hasInstance](value) {\n    return typeof value === 'string' && value.startsWith('usr_');\n  }\n}\n\nconsole.log('usr_123' instanceof UserId); // true\nconsole.log('ord_456' instanceof UserId); // false\n```",
+  "best_practices": ["使用 Symbol.hasInstance 实现鸭子类型检查", "在库中定义自定义类型检测", "返回明确的 boolean 值", "注意性能影响（每次 instanceof 都会调用）"],
+  "common_mistakes": ["忘记 Symbol.hasInstance 必须是静态方法", "在 Symbol.hasInstance 中抛出异常", "混淆 Symbol.hasInstance 和 Symbol.species", "未考虑 null/undefined 参数"],
+  "error_cases": [{"error": "instanceof 检查结果不符合预期", "solution": "检查 Symbol.hasInstance 的实现逻辑，确保处理了所有边界情况"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["class"], "next_skills": [], "related_skills": ["symbol-species", "symbol-to-primitive"], "scenarios": ["类型检查", "接口检测", "品牌类型"]},
+  "related_terms": ["symbol-species", "class", "type-coercion"],
+  "tags": ["javascript", "ES6", "Symbol", "instanceof"],
+  "source": "开发者知识图谱"
+}

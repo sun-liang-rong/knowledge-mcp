@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_http",
+  "term": "MCP Streamable HTTP Transport",
+  "translation": "MCP流式HTTP传输",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP 2025-03-26版本引入的新传输层方式，统一了SSE和HTTP POST的通信模式。Client通过HTTP POST发送请求，Server可以选择普通HTTP响应或升级为SSE流式响应。",
+  "actual_meaning": "取代了之前分离的SSE传输方式，提供更灵活的通信模式：Server对简单请求返回普通JSON响应，对需要流式推送的场景自动升级为SSE。支持无状态和有状态两种模式，更适合大规模部署。",
+  "when_used": "新的MCP远程服务开发（推荐替代SSE传输）、需要灵活选择同步/异步响应的场景、大规模MCP Server部署。",
+  "example": "# Streamable HTTP MCP Server\nfrom mcp.server.streamable_http import StreamableHTTPServerTransport\nfrom starlette.applications import Starlette\n\ntransport = StreamableHTTPServerTransport(\n    is_json_response_enabled=True  # 支持直接JSON响应\n)\n\n# POST /mep - 统一端点\n# Server根据需要自动选择响应模式\napp = Starlette(routes=[\n    Route('/mcp', endpoint=transport.handle_request, methods=['POST', 'GET', 'DELETE'])\n])",
+  "best_practices": ["优先使用Streamable HTTP替代SSE传输", "合理配置session管理策略", "利用JSON响应模式处理简单请求降低开销"],
+  "common_mistakes": ["与旧SSE传输方式混淆配置", "不理解session管理导致状态丢失", "忽略GET端点用于SSE流式连接的用途"],
+  "error_cases": [{"error": "Client不支持Streamable HTTP导致连接失败", "solution": "确认Client SDK版本支持2025-03-26规范，或降级使用SSE传输"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-sse", "mcp-protocol"], "next_skills": ["mcp-auth", "mcp-security"], "related_skills": ["mcp-stdio", "mcp-lifecycle"], "scenarios": ["新版MCP远程服务", "云端AI工具平台", "大规模MCP部署"]},
+  "related_terms": ["mcp-sse", "mcp-auth", "mcp-security"],
+  "tags": ["mcp", "transport", "http", "streamable"],
+  "source": "MCP Specification 2025-03-26 - Streamable HTTP"
+}

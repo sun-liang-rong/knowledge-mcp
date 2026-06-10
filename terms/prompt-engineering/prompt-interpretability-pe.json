@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_interpretability",
+  "term": "Prompt Interpretability",
+  "translation": "提示可理解性",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "设计提示使模型的内部决策过程可以被人类理解和分析",
+  "actual_meaning": "在实际开发中，通过结构化输出、决策树可视化和因素分析等方式，使模型的决策过程对人类透明可理解",
+  "when_used": "当需要深入理解模型决策机制，或满足监管对可解释性的要求时",
+  "example": "```python\\def interpretable_prompt(decision_task):\n    return f\"\"\"{decision_task}\n\n请以结构化方式回答:\n\n决策: [最终决定]\n\n影响因素(按重要性排序):\n1. [因素1]: [影响方向和程度]\n2. [因素2]: [影响方向和程度]\n3. [因素3]: [影响方向和程度]\n\n决策规则:\n- 如果[条件]则[结果]\n- 如果[条件]则[结果]\n\n反事实分析:\n- 如果[因素1]不同，结果会是: [不同结果]\n\n置信度: [百分比]\n\"\"\"\n```",
+  "best_practices": ["要求列出影响因素", "展示决策规则", "进行反事实分析", "量化因素影响程度"],
+  "common_mistakes": ["因素分析过于表面", "未进行反事实分析", "决策规则不明确"],
+  "error_cases": [{"error": "模型列出的因素与实际决策不相关", "solution": "要求模型验证每个因素的实际影响"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-explainability-pe"], "next_skills": [], "related_skills": ["prompt-verifiability-pe"], "scenarios": ["监管合规", "风险评估", "决策审计"]},
+  "related_terms": ["prompt-interpretability", "prompt-explainability-pe"],
+  "tags": ["interpretability", "transparency", "audit", "compliance"],
+  "source": "Interpretable AI Research"
+}

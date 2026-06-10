@@ -1,0 +1,38 @@
+{
+  "id": "docker_container",
+  "term": "Container",
+  "translation": "容器",
+  "category": "docker",
+  "sub_category": "核心概念",
+  "difficulty": "beginner",
+  "definition": "轻量级、可移植的软件包，包含应用程序及其所有依赖项，在隔离环境中运行。",
+  "actual_meaning": "容器是Docker的核心概念，它将应用程序代码、运行时、系统工具、库和配置打包在一起。与虚拟机不同，容器共享主机操作系统内核，更加轻量级和高效。容器确保应用在任何环境中都能以相同方式运行。",
+  "when_used": "1. 部署应用程序时确保环境一致性\n2. 微服务架构中隔离各个服务\n3. CI/CD流水线中构建和测试\n4. 开发环境标准化\n5. 快速扩缩容时",
+  "example": "```bash\n# 运行一个Nginx容器\ndocker run -d -p 80:80 --name my-nginx nginx:latest\n\n# 查看运行中的容器\ndocker ps\n\n# 进入容器内部\ndocker exec -it my-nginx /bin/bash\n\n# 查看容器日志\ndocker logs my-nginx\n\n# 停止并删除容器\ndocker stop my-nginx\ndocker rm my-nginx\n\n# Dockerfile示例\nFROM node:18-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --only=production\nCOPY . .\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]\n```\n\n```yaml\n# docker-compose.yml示例\nversion: '3.8'\nservices:\n  web:\n    build: .\n    ports:\n      - \"3000:3000\"\n    environment:\n      - NODE_ENV=production\n      - DATABASE_URL=postgresql://user:pass@db:5432/mydb\n    depends_on:\n      - db\n      - redis\n    \n  db:\n    image: postgres:15\n    volumes:\n      - postgres_data:/var/lib/postgresql/data\n    environment:\n      - POSTGRES_DB=mydb\n      - POSTGRES_USER=user\n      - POSTGRES_PASSWORD=pass\n    \n  redis:\n    image: redis:7-alpine\n    ports:\n      - \"6379:6379\"\n\nvolumes:\n  postgres_data:\n```",
+  "common_misunderstanding": "1. 混淆容器和虚拟机：容器共享主机内核，虚拟机有独立内核\n2. 在容器中存储持久数据：容器是临时的，应该使用卷(Volume)\n3. 使用root用户运行容器：应该创建非root用户提高安全性\n4. 忽略多阶段构建：导致镜像过大\n5. 不使用.dockerignore：导致构建上下文过大",
+  "error_cases": [
+    {
+      "error": "容器启动失败",
+      "description": "容器立即退出，状态为Exited",
+      "solution": "检查日志docker logs，确保主进程不退出，检查端口冲突"
+    },
+    {
+      "error": "镜像过大",
+      "description": "构建的Docker镜像体积过大，部署缓慢",
+      "solution": "使用多阶段构建，选择Alpine基础镜像，清理不必要文件"
+    },
+    {
+      "error": "数据丢失",
+      "description": "容器重启后数据丢失",
+      "solution": "使用Docker Volume或bind mount持久化数据"
+    }
+  ],
+  "related_terms": ["docker_image", "dockerfile", "docker_compose", "volume", "network", "registry"],
+  "upstream_concepts": ["Linux容器技术", "cgroups", "namespaces"],
+  "downstream_concepts": ["容器编排", "微服务", "CI/CD", "云原生"],
+  "tags": ["Docker", "容器", "部署", "微服务", "DevOps"],
+  "source": "Docker官方文档, Dockerfile最佳实践, 生产环境经验",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

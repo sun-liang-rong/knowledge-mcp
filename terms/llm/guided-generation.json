@@ -1,0 +1,19 @@
+{
+  "id": "llm_guided_generation",
+  "term": "Guided Generation",
+  "translation": "引导生成",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "通过外部引导信号（如分类器、价值模型、语法约束）指导LLM生成方向的技术。",
+  "actual_meaning": "在实际开发中，引导生成通过在解码过程中添加引导信号来控制生成内容的方向和质量。分类器引导（Classifier-Free Guidance）是Diffusion Model和文本生成的常用技术。",
+  "when_used": "控制生成方向、提升生成质量、符合特定风格或约束时使用。",
+  "example": "def guided_decode(model, prompt, classifier, guidance_scale=2.0):\n    tokens = encode(prompt)\n    for _ in range(max_tokens):\n        logits = model(tokens).logits[-1]\n        # 分类器引导\n        classifier_logits = classifier(tokens)\n        guided_logits = logits + guidance_scale * classifier_logits\n        # 温度采样\n        probs = softmax(guided_logits / temperature)\n        next_token = torch.multinomial(probs, 1)\n        tokens = torch.cat([tokens, next_token])\n    return decode(tokens)",
+  "best_practices": ["调整引导强度平衡质量和多样性", "使用Classifier-Free Guidance", "结合结构化约束"],
+  "common_mistakes": ["引导强度过高导致重复", "引导信号与生成目标冲突", "不评估引导效果"],
+  "error_cases": [{"error": "引导后生成质量下降", "solution": "降低引导强度或调整引导信号"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["structured-decoding", "decoding"], "next_skills": ["constrained-decoding"], "related_skills": ["structured-decoding", "constrained-decoding"], "scenarios": ["内容控制", "质量提升"]},
+  "related_terms": ["structured-decoding", "constrained-decoding"],
+  "tags": ["decoding", "guidance", "control"],
+  "source": "引导生成技术"
+}

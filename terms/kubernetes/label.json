@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_label",
+  "term": "Label",
+  "translation": "标签",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "beginner",
+  "definition": "附加到 Kubernetes 资源对象上的键值对元数据，用于组织和选择资源，是 K8s 资源关联机制的基础。",
+  "actual_meaning": "标签是 K8s 中资源选择和关联的核心机制。Service 通过标签选择器关联 Pod，Deployment 通过标签管理 Pod 副本。合理的标签策略对集群管理至关重要。",
+  "when_used": "资源组织分类、Service 选择 Pod、Deployment 管理副本、监控告警筛选、成本分摊。",
+  "example": "metadata:\n  labels:\n    app: myapp\n    version: v1\n    environment: production\n    team: backend",
+  "best_practices": ["建立统一的标签命名规范", "使用 app、version、environment 等标准标签", "标签值不超过 63 字符", "使用标签选择器过滤资源"],
+  "common_mistakes": ["标签值格式不规范", "修改标签导致 Service 断开连接", "标签过多影响 API 性能"],
+  "error_cases": [{"error": "no endpoints available", "solution": "检查 Service selector 是否匹配 Pod labels"}, {"error": "label value invalid", "solution": "标签值只能包含字母数字、-、_、."}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["kubectl"], "next_skills": ["annotation", "selector"], "related_skills": ["annotation", "selector", "affinity"], "scenarios": ["资源组织", "服务发现", "运维管理"]},
+  "related_terms": ["annotation", "selector", "affinity", "taint-toleration"],
+  "tags": ["kubernetes", "metadata", "label", "organization"],
+  "source": "https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/"
+}

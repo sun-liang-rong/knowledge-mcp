@@ -1,0 +1,19 @@
+{
+  "id": "ai_dimensionality_reduction",
+  "term": "Dimensionality Reduction",
+  "translation": "降维",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "将高维数据映射到低维空间的技术，在保留数据主要信息的同时减少特征数量。",
+  "actual_meaning": "在实际开发中，降维用于可视化高维数据、减少计算量、去除噪声和冗余特征。主要方法包括PCA（线性）、t-SNE/UMAP（非线性）和自编码器（神经网络）。",
+  "when_used": "数据可视化、特征预处理、减少计算复杂度、去除噪声时使用。",
+  "example": "from sklearn.decomposition import PCA\nfrom sklearn.manifold import TSNE\n# PCA线性降维\npca = PCA(n_components=50)\nX_pca = pca.fit_transform(X)\n# t-SNE非线性降维用于可视化\ntsne = TSNE(n_components=2, perplexity=30)\nX_2d = tsne.fit_transform(X_pca)",
+  "best_practices": ["先标准化数据再降维", "PCA后检查解释方差比例", "非线性降维主要用于可视化而非特征工程"],
+  "common_mistakes": ["在非线性数据上使用PCA", "降维后不检查信息保留量", "将t-SNE用于特征工程"],
+  "error_cases": [{"error": "PCA后模型性能下降", "solution": "检查保留的主成分数量是否足够"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["feature-engineering", "linear-algebra"], "next_skills": ["pca", "t-sne", "umap", "autoencoder"], "related_skills": ["feature-selection", "pca"], "scenarios": ["数据可视化", "特征预处理"]},
+  "related_terms": ["pca", "t-sne", "umap", "autoencoder", "feature-selection"],
+  "tags": ["dimensionality", "preprocessing", "visualization"],
+  "source": "降维技术综述"
+}

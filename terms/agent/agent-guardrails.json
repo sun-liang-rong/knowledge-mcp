@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_guardrails",
+  "term": "Agent Guardrails",
+  "translation": "智能体护栏",
+  "layer": "最佳实践层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "对Agent行为进行约束和引导的机制集合，包括输入护栏（验证用户输入）、Agent护栏（约束推理和决策过程）、输出护栏（验证和过滤生成内容），确保Agent行为在可控范围内。",
+  "actual_meaning": "Guardrails是Agent的\"安全网\"：输入层拦截恶意/无效输入，推理层约束Agent不偏离目标，输出层确保内容安全合规。常见实现包括正则验证、LLM审查、业务规则引擎、内容安全检测等。",
+  "when_used": "Agent面向外部用户需要安全防护、需要确保输出质量一致性、合规性要求严格的场景。",
+  "example": "from nemoguardrails import RailsConfig, LLMRails\n\nconfig = RailsConfig.from_path('./guardrails_config')\nrails = LLMRails(config)\n\n# Guardrails配置示例\n# config.yml:\n# rails:\n#   input:\n#     flows:\n#       - check jailbreak\n#       - check topic allowed\n#   output:\n#     flows:\n#       - check factual consistency\n#       - check toxic language\n#       - mask pii\n\n# 使用Guardrails\nresult = rails.generate(messages=[{'role': 'user', 'content': user_input}])",
+  "best_practices": ["分层设计护栏：输入/推理/输出各有侧重", "护栏规则要可配置可更新", "监控护栏触发频率优化规则"],
+  "common_mistakes": ["护栏过于严格导致正常请求被拦截", "只做输入护栏忽略输出验证", "护栏规则硬编码无法灵活调整"],
+  "error_cases": [{"error": "正常用户请求被护栏误判为恶意输入", "solution": "设置护栏置信度阈值，低置信度时放行并记录日志供后续优化"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-safety", "agent-loop"], "next_skills": ["agent-observability"], "related_skills": ["agent-safety", "agent-evaluation"], "scenarios": ["面向用户的Agent服务", "合规性要求高的场景", "内容安全防护"]},
+  "related_terms": ["agent-safety", "agent-evaluation", "agent-observability"],
+  "tags": ["agent", "guardrails", "safety", "content-moderation"],
+  "source": "NVIDIA NeMo Guardrails"
+}

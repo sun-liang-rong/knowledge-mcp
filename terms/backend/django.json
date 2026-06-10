@@ -1,0 +1,51 @@
+{
+  "id": "backend_django",
+  "term": "Django",
+  "translation": "Django",
+  "category": "backend",
+  "sub_category": "Python框架",
+  "difficulty": "intermediate",
+  "definition": "Python高级Web框架，鼓励快速开发和简洁、实用的设计。",
+  "实际含义": "Django是Python生态中最成熟的全栈Web框架。它遵循'电池全包'理念，提供了ORM、认证、管理后台、表单处理、模板引擎等完整功能。Django特别适合内容管理系统、电商网站、社交网络等需要快速开发的项目。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["python"],
+    "next_skills": ["rest_api", "graphql"],
+    "related_skills": ["orm", "templates", "authentication"],
+    "scenarios": ["内容管理系统", "电商网站", "社交网络", "API开发"]
+  },
+  "when_used": [
+    "构建内容管理系统时",
+    "开发电商网站时",
+    "构建社交网络时",
+    "快速原型开发时"
+  ],
+  "example": "```python\n# 1. 模型\nfrom django.db import models\nfrom django.contrib.auth.models import User\n\nclass Post(models.Model):\n    title = models.CharField(max_length=200)\n    content = models.TextField()\n    author = models.ForeignKey(User, on_delete=models.CASCADE)\n    created_at = models.DateTimeField(auto_now_add=True)\n    updated_at = models.DateTimeField(auto_now=True)\n    status = models.CharField(\n        max_length=10,\n        choices=[('draft', 'Draft'), ('published', 'Published')],\n        default='draft'\n    )\n    \n    class Meta:\n        ordering = ['-created_at']\n    \n    def __str__(self):\n        return self.title\n\n# 2. 视图\nfrom django.shortcuts import render, get_object_or_404\nfrom django.http import JsonResponse\nfrom django.views import View\nfrom django.views.generic import ListView, DetailView\nfrom .models import Post\n\n# 函数视图\ndef post_list(request):\n    posts = Post.objects.filter(status='published')\n    return render(request, 'blog/post_list.html', {'posts': posts})\n\ndef post_detail(request, pk):\n    post = get_object_or_404(Post, pk=pk)\n    return render(request, 'blog/post_detail.html', {'post': post})\n\n# 类视图\nclass PostListView(ListView):\n    model = Post\n    template_name = 'blog/post_list.html'\n    context_object_name = 'posts'\n    paginate_by = 10\n    \n    def get_queryset(self):\n        return Post.objects.filter(status='published')\n\nclass PostDetailView(DetailView):\n    model = Post\n    template_name = 'blog/post_detail.html'\n    context_object_name = 'post'\n\n# 3. URL\nfrom django.urls import path\nfrom . import views\n\nurlpatterns = [\n    path('', views.PostListView.as_view(), name='post_list'),\n    path('post/<int:pk>/', views.PostDetailView.as_view(), name='post_detail'),\n]\n\n# 4. 表单\nfrom django import forms\nfrom .models import Post\n\nclass PostForm(forms.ModelForm):\n    class Meta:\n        model = Post\n        fields = ['title', 'content', 'status']\n        widgets = {\n            'title': forms.TextInput(attrs={'class': 'form-control'}),\n            'content': forms.Textarea(attrs={'class': 'form-control'}),\n        }\n\n# 5. Django REST Framework\nfrom rest_framework import serializers, viewsets\nfrom rest_framework.decorators import action\nfrom rest_framework.response import Response\nfrom .models import Post\n\nclass PostSerializer(serializers.ModelSerializer):\n    class Meta:\n        model = Post\n        fields = ['id', 'title', 'content', 'author', 'status', 'created_at']\n        read_only_fields = ['author', 'created_at']\n\nclass PostViewSet(viewsets.ModelViewSet):\n    queryset = Post.objects.all()\n    serializer_class = PostSerializer\n    \n    def perform_create(self, serializer):\n        serializer.save(author=self.request.user)\n    \n    @action(detail=False, methods=['get'])\n    def published(self, request):\n        published_posts = Post.objects.filter(status='published')\n        serializer = self.get_serializer(published_posts, many=True)\n        return Response(serializer.data)\n\n# 6. 管理后台\nfrom django.contrib import admin\nfrom .models import Post\n\n@admin.register(Post)\nclass PostAdmin(admin.ModelAdmin):\n    list_display = ['title', 'author', 'status', 'created_at']\n    list_filter = ['status', 'created_at']\n    search_fields = ['title', 'content']\n    prepopulated_fields = {'slug': ('title',)}\n\n# 7. 认证\nfrom django.contrib.auth import authenticate, login, logout\nfrom django.contrib.auth.decorators import login_required\n\ndef user_login(request):\n    if request.method == 'POST':\n        username = request.POST['username']\n        password = request.POST['password']\n        user = authenticate(request, username=username, password=password)\n        if user is not None:\n            login(request, user)\n            return redirect('post_list')\n    return render(request, 'auth/login.html')\n\n@login_required\ndef dashboard(request):\n    return render(request, 'dashboard.html')\n\n# 8. 中间件\nclass RequestLoggingMiddleware:\n    def __init__(self, get_response):\n        self.get_response = get_response\n    \n    def __call__(self, request):\n        print(f\"{request.method} {request.path}\")\n        response = self.get_response(request)\n        return response\n\n# 9. 信号\nfrom django.db.models.signals import post_save\nfrom django.dispatch import receiver\n\n@receiver(post_save, sender=Post)\ndef notify_author(sender, instance, created, **kwargs):\n    if created:\n        # 发送通知给作者\n        pass\n\n# 10. 设置\n# settings.py\nINSTALLED_APPS = [\n    'django.contrib.admin',\n    'django.contrib.auth',\n    'django.contrib.contenttypes',\n    'django.contrib.sessions',\n    'django.contrib.messages',\n    'django.contrib.staticfiles',\n    'blog',\n    'rest_framework',\n]\n\nDATABASES = {\n    'default': {\n        'ENGINE': 'django.db.backends.postgresql',\n        'NAME': 'mydb',\n        'USER': 'myuser',\n        'PASSWORD': 'mypassword',\n        'HOST': 'localhost',\n        'PORT': '5432',\n    }\n}\n```\n\n```bash\n# 11. Django命令\n# 创建项目\ndjango-admin startproject myproject\n\n# 创建应用\npython manage.py startapp blog\n\n# 数据库迁移\npython manage.py makemigrations\npython manage.py migrate\n\n# 创建超级用户\npython manage.py createsuperuser\n\n# 运行开发服务器\npython manage.py runserver\n```",
+  "common_misunderstanding": [
+    "Django太重：Django可以按需使用功能",
+    "Django不灵活：Django高度可定制",
+    "Django不适合API：Django REST Framework很强大"
+  ],
+  "error_cases": [
+    {
+      "error": "N+1查询问题",
+      "description": "模板中频繁查询数据库",
+      "solution": "使用select_related和prefetch_related"
+    },
+    {
+      "error": "迁移冲突",
+      "description": "多人同时修改模型导致迁移冲突",
+      "solution": "解决冲突，重新生成迁移"
+    },
+    {
+      "error": "静态文件问题",
+      "description": "静态文件无法正确加载",
+      "solution": "检查STATIC_URL和STATIC_ROOT配置"
+    }
+  ],
+  "related_terms": ["python", "rest_framework", "orm", "template", "admin"],
+  "tags": ["后端", "Django", "Python", "Web框架"],
+  "source": "Django官方文档, Django REST Framework文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

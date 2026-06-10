@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_prompt_optimization",
+  "term": "Prompt Optimization",
+  "translation": "提示优化",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "系统化地改进prompt以提高LLM输出质量、一致性和可控性的过程。",
+  "actual_meaning": "prompt engineering的核心活动。包括手动优化(调整措辞、添加示例、改进结构)和自动优化(使用LLM生成和评估prompt)。DSPy等框架可自动化prompt优化流程。",
+  "when_used": "prompt效果不达标时；需要系统化提升质量；构建可靠的LLM应用；自动化prompt工程流程。",
+  "example": "# 手动优化清单\noptimization_checklist = [\n    '指令是否清晰无歧义？',\n    '是否提供了足够的上下文？',\n    '输出格式是否明确指定？',\n    '是否有few-shot示例？',\n    '约束条件是否充分？',\n    '是否处理了边界情况？'\n]\n\n# DSPy自动化优化\nimport dspy\n\nclass QA(dspy.Module):\n    def __init__(self):\n        self.generate = dspy.ChainOfThought('question -> answer')\n\n    def forward(self, question):\n        return self.generate(question=question)\n\n# 自动优化prompt\noptimizer = dspy.MIPROv2(metric=exact_match)\noptimized_qa = optimizer.compile(QA(), trainset=trainset)",
+  "best_practices": ["建立优化-评估-迭代的循环", "用测试集评估而非主观判断", "记录每次优化的变更和效果", "考虑使用DSPy等自动化工具"],
+  "common_mistakes": ["凭直觉优化不做量化评估", "过度优化导致在测试集上过拟合", "忽略优化的边际收益递减"],
+  "error_cases": [{"error": "优化后效果反而下降", "solution": "回滚到上一版本，分析失败原因"}, {"error": "优化在测试集上有效但实际场景无效", "solution": "确保测试集覆盖真实使用场景"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-scoring"], "next_skills": ["meta-prompting", "prompt-automation"], "related_skills": ["prompt-scoring", "ab-testing-prompts"], "scenarios": ["prompt迭代", "质量提升"]},
+  "related_terms": ["prompt-scoring", "meta-prompting", "ab-testing-prompts"],
+  "tags": ["优化", "迭代", "最佳实践"],
+  "source": "Prompt Engineering最佳实践"
+}

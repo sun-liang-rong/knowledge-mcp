@@ -1,0 +1,19 @@
+{
+  "id": "agent_multi_agent_collaboration",
+  "term": "Multi-Agent Collaboration",
+  "translation": "多智能体协作",
+  "layer": "Agent层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "多个AI Agent通过通信和分工协同完成复杂任务的架构模式。",
+  "actual_meaning": "多智能体协作让不同专长的Agent各司其职，通过消息传递共享信息，由协调者分配任务。比单Agent能处理更复杂的场景，但增加了系统复杂度。",
+  "when_used": "1. 复杂软件开发\n2. 多领域问题求解\n3. 模拟团队协作\n4. 自动化工作流",
+  "example": "```python\nclass MultiAgentSystem:\n    def __init__(self):\n        self.agents = {\n            'researcher': ResearchAgent(),\n            'coder': CodeAgent(),\n            'reviewer': ReviewAgent()\n        }\n    \n    async def execute(self, task):\n        # 研究阶段\n        research = await self.agents['researcher'].run(task)\n        # 编码阶段\n        code = await self.agents['coder'].run(research)\n        # 审查阶段\n        review = await self.agents['reviewer'].run(code)\n        return review\n```",
+  "best_practices": ["明确定义每个Agent的职责边界", "实现标准化的通信协议"],
+  "common_mistakes": ["Agent间职责重叠导致冲突", "缺乏统一的协调机制"],
+  "error_cases": [{"error": "Agent间通信死循环", "solution": "设置最大通信轮次和超时机制"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["agent_basics", "tool_calling"], "next_skills": ["agent_orchestration"], "related_skills": ["agent_planning", "agent_memory"], "scenarios": ["团队协作模拟", "复杂任务分解"]},
+  "related_terms": ["agent_orchestration", "agent_communication", "swarm_intelligence"],
+  "tags": ["agent", "architecture", "collaboration"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "backend_websocket-server-bp",
+  "term": "WebSocket Server Best Practices",
+  "translation": "WebSocket 服务器最佳实践",
+  "layer": "最佳实践层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "WebSocket 服务器最佳实践包括连接管理、心跳检测、消息队列、水平扩展和错误处理等方面的设计模式。",
+  "actual_meaning": "生产环境的 WebSocket 服务需要处理连接生命周期、负载均衡会话亲和性、消息持久化和故障恢复。",
+  "when_used": "构建生产级 WebSocket 服务时参考。",
+  "example": "// Node.js WebSocket 服务器示例\nconst WebSocket = require('ws');\nconst wss = new WebSocket.Server({ port: 8080 });\n\nconst clients = new Map();\n\nwss.on('connection', (ws, req) => {\n  const clientId = generateId();\n  clients.set(clientId, { ws, alive: true });\n\n  ws.isAlive = true;\n  ws.on('pong', () => { ws.isAlive = true; });\n\n  ws.on('message', (data) => {\n    const message = JSON.parse(data);\n    handleMessage(clientId, message);\n  });\n\n  ws.on('close', () => { clients.delete(clientId); });\n});\n\n// 心跳检测\nsetInterval(() => {\n  wss.clients.forEach((ws) => {\n    if (!ws.isAlive) return ws.terminate();\n    ws.isAlive = false;\n    ws.ping();\n  });\n}, 30000);",
+  "best_practices": ["实现心跳检测清理死连接", "使用 Redis Pub/Sub 跨实例广播", "限制单 IP 连接数防 DDoS", "使用消息队列处理离线消息"],
+  "common_mistakes": ["未实现心跳导致僵尸连接占用资源", "水平扩展时未使用 Redis 广播导致消息丢失", "未限制连接数导致资源耗尽", "消息未持久化导致离线消息丢失"],
+  "error_cases": [{"error": "WebSocket connection closed unexpectedly", "solution": "实现自动重连和指数退避策略"}, {"error": "Memory leak from unclosed connections", "solution": "实现心跳检测和连接超时清理"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["websocket", "networking"], "next_skills": ["grpc-interceptor"], "related_skills": ["socketio", "ws"], "scenarios": ["实时通信", "在线状态", "实时通知", "多人协作"]},
+  "related_terms": ["server-sent-events", "long-polling"],
+  "tags": ["websocket", "realtime", "server", "best-practices"],
+  "source": "WebSocket Protocol RFC 6455"
+}

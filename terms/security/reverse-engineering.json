@@ -1,0 +1,19 @@
+{
+  "id": "security_reverse_engineering",
+  "term": "Reverse Engineering",
+  "translation": "逆向工程",
+  "layer": "架构层",
+  "category": "security",
+  "difficulty": "expert",
+  "definition": "逆向工程是通过分析编译后的程序来理解其内部结构、算法和行为的过程，广泛应用于安全研究和漏洞发现。",
+  "actual_meaning": "安全领域的逆向工程主要用于分析恶意软件、发现软件漏洞、理解专有协议和破解混淆代码，需要汇编语言和系统底层知识。",
+  "when_used": "恶意软件分析、漏洞研究、协议分析、软件安全审计。",
+  "example": "# 常用逆向工具\n# Ghidra（NSA 开源）\nghidraRun\n# IDA Pro\n# Radare2\nr2 -A malware.exe\n# Binary Ninja",
+  "best_practices": ["使用多种工具交叉分析", "建立良好的注释和命名习惯", "从高层抽象开始逐步深入"],
+  "common_mistakes": ["过早陷入底层细节", "忽略编译器优化的影响", "未考虑不同架构的差异"],
+  "error_cases": [{"error": "反汇编结果不准确", "solution": "检查是否使用了正确的架构和编译器签名，使用多种反汇编器对比"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["malware-analysis"], "next_skills": ["exploit-development"], "related_skills": ["malware-analysis", "bug-bounty"], "scenarios": ["漏洞研究", "恶意软件分析", "协议逆向"]},
+  "related_terms": ["malware-analysis", "exploit-development", "bug-bounty"],
+  "tags": ["security", "reverse-engineering", "research"],
+  "source": "https://ghidra-sre.org/"
+}

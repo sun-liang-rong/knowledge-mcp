@@ -1,0 +1,19 @@
+{
+  "id": "frontend_input_events",
+  "term": "Input Events",
+  "translation": "输入事件",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "beginner",
+  "definition": "Input 事件在表单元素值发生变化时触发，包括 input、change、beforeinput 等事件类型。",
+  "actual_meaning": "input 事件在每次值变化时触发（适合实时搜索），change 事件在失去焦点且值变化时触发（适合表单确认），beforeinput 可拦截输入行为。",
+  "when_used": "实时搜索、表单自动保存、输入格式化、IME 输入处理时。",
+  "example": "const searchInput = document.getElementById('search');\nsearchInput.addEventListener('input', debounce((e) => {\n  fetchResults(e.target.value);\n}, 300));\n\nsearchInput.addEventListener('change', (e) => {\n  savePreference(e.target.value);\n});",
+  "best_practices": ["实时搜索使用 input + debounce", "表单确认使用 change 事件", "使用 beforeinput 拦截非法输入"],
+  "common_mistakes": ["混淆 input 和 change 的触发时机", "对 IME 输入不处理 compositionstart/end", "未使用 debounce 导致频繁请求"],
+  "error_cases": [{"error": "中文输入时触发多次搜索", "solution": "监听 compositionstart/compositionend，IME 输入完成后再触发搜索"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["html"], "next_skills": ["keyboard-events", "form-validation-api"], "related_skills": ["mouse-events", "pointer-events"], "scenarios": ["实时搜索", "表单自动保存", "输入格式化"]},
+  "related_terms": ["keyboard-events", "form-validation-api"],
+  "tags": ["events", "form", "dom"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event"
+}

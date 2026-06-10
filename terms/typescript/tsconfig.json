@@ -1,0 +1,19 @@
+{
+  "id": "typescript_tsconfig",
+  "term": "tsconfig.json",
+  "translation": "TypeScript 配置文件",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "TypeScript 项目的配置文件，定义编译选项、文件包含规则和项目引用。",
+  "actual_meaning": "控制 TypeScript 编译器行为的核心文件，决定了类型检查严格程度、模块系统、目标 JavaScript 版本等。",
+  "when_used": "每个 TypeScript 项目的根目录都需要此文件来配置编译行为。",
+  "example": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"ESNext\",\n    \"strict\": true,\n    \"esModuleInterop\": true,\n    \"outDir\": \"./dist\",\n    \"rootDir\": \"./src\"\n  },\n  \"include\": [\"src/**/*\"],\n  \"exclude\": [\"node_modules\"]\n}",
+  "best_practices": ["新项目始终开启 strict: true", "使用 extends 继承基础配置减少重复", "区分开发和生产环境的配置"],
+  "common_mistakes": ["不理解 include/exclude/files 的优先级", "target 和 module 设置不匹配", "忘记配置 paths 导致路径别名不生效"],
+  "error_cases": [{"error": "TS5023: Unknown compiler option", "solution": "检查拼写或 TypeScript 版本是否支持该选项"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["strict-mode", "strict-null-checks", "no-implicit-any"], "related_skills": ["module-augmentation", "declaration-merging"], "scenarios": ["项目初始化", "编译错误排查", "构建配置优化"]},
+  "related_terms": ["strict", "compilerOptions", "declaration", "project-references"],
+  "tags": ["configuration", "compiler", "project-setup"],
+  "source": "TypeScript Handbook"
+}

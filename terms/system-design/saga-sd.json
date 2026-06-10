@@ -1,0 +1,19 @@
+{
+  "id": "system-design_saga-sd",
+  "term": "Saga Pattern",
+  "translation": "Saga模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "管理分布式事务的模式，将长事务拆分为一系列本地事务，每个步骤有对应的补偿操作",
+  "actual_meaning": "替代2PC的方案，通过编排或协调实现跨服务的最终一致性，是微服务事务的核心模式",
+  "when_used": "跨服务业务流程、电商下单、旅行预订",
+  "example": "// Saga编排\nconst orderSaga = [\n  { action: createOrder, compensation: cancelOrder },\n  { action: reserveInventory, compensation: releaseInventory },\n  { action: processPayment, compensation: refundPayment },\n  { action: confirmOrder, compensation: null }\n];\nasync function executeSaga(saga, data) {\n  const completed = [];\n  for (const step of saga) {\n    try {\n      await step.action(data);\n      completed.push(step);\n    } catch (e) {\n      for (const s of completed.reverse()) {\n        if (s.compensation) await s.compensation(data);\n      }\n      throw e;\n    }\n  }\n}",
+  "best_practices": ["补偿操作必须是幂等的", "考虑网络超时和重试", "记录Saga执行状态"],
+  "common_mistakes": ["补偿操作不是幂等的", "不考虑部分成功的状态"],
+  "error_cases": [{"error": "补偿操作失败导致数据不一致", "solution": "补偿操作加入重试机制和人工介入兜底"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["微服务", "分布式事务"], "next_skills": ["process-manager", "outbox-pattern"], "related_skills": ["compensating-transaction"], "scenarios": ["电商", "金融"]},
+  "related_terms": ["process-manager", "compensating-transaction", "outbox-pattern"],
+  "tags": ["分布式事务", "微服务", "最终一致性"],
+  "source": "系统设计"
+}

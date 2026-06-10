@@ -1,0 +1,19 @@
+{
+  "id": "opencode_jetbrains-vcs",
+  "term": "JetBrains VCS Integration",
+  "translation": "JetBrains版本控制集成",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "JetBrains IDE的版本控制系统集成，支持Git、SVN、Mercurial等，提供图形化的提交、分支、合并、冲突解决界面。",
+  "actual_meaning": "JetBrains的VCS集成是最完善的IDE版本控制功能。Git工具窗口显示提交历史、分支图、差异对比。支持暂存、提交、推送、拉取、合并、变基等完整Git操作。",
+  "when_used": "1. 代码提交\n2. 分支管理\n3. 冲突解决\n4. 查看历史\n5. 代码审查",
+  "example": "```bash\n# VCS快捷键\nCtrl+K: 提交\nCtrl+Shift+K: 推送\nCtrl+T: 拉取\nCtrl+Shift+T: 更新项目\nAlt+Shift+C: 查看最近更改\n\n# Git工具窗口\n# 1. Log: 提交历史\n# 2. Branches: 分支列表\n# 3. Local Changes: 本地更改\n# 4. Console: Git命令行\n```\n\n```bash\n# 常用操作\n# 1. 提交\n# Ctrl+K > 选择文件 > 输入信息 > Commit\n\n# 2. 分支\n# 右下角分支名 > New Branch\n# 或 Git > Branches > New Branch\n\n# 3. 合并\n# Git > Branches > Merge\n# 选择要合并的分支\n\n# 4. 冲突解决\n# 双击冲突文件\n# 使用图形化合并工具\n# 选择保留的内容\n\n# 5. 变基\n# Git > Rebase\n# 选择目标分支\n```\n\n```bash\n# 高级功能\n# 1. 交互式变基\n# Git > Rebase > Interactive\n\n# 2. Cherry-pick\n# 选择提交 > Cherry-pick\n\n# 3. Stash\n# Git > Stash > Stash Changes\n\n# 4. 标签\n# Git > Tag\n```",
+  "best_practices": ["使用图形化界面处理冲突", "定期查看提交历史", "使用暂存区组织提交"],
+  "common_mistakes": ["不使用暂存区", "提交信息不规范", "忽略冲突解决"],
+  "error_cases": [{"error": "Merge conflict", "solution": "使用图形化合并工具"}, {"error": "Push rejected", "solution": "先拉取再推送"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["jetbrains-ai"], "next_skills": [], "related_skills": ["vscode-git-integration"], "scenarios": ["版本控制", "团队协作"]},
+  "related_terms": ["vscode-git-integration"],
+  "tags": ["jetbrains", "vcs", "git", "version-control"],
+  "source": "JetBrains文档 Version Control"
+}

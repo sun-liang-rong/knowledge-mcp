@@ -1,0 +1,19 @@
+{
+  "id": "backend_websocket_scaling",
+  "term": "WebSocket Scaling",
+  "translation": "WebSocket 水平扩展",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "expert",
+  "definition": "将 WebSocket 连接分布到多个服务器实例的技术，通过 Redis Pub/Sub、消息队列或粘性会话实现跨实例消息广播。",
+  "actual_meaning": "WebSocket 是有状态长连接，不能像 HTTP 那样随意负载均衡，需要消息中间件同步各实例间的消息。",
+  "when_used": "用户量增长需要多实例部署、WebSocket 服务高可用、跨数据中心实时通信等场景。",
+  "example": "// 使用 Redis Pub/Sub 跨实例广播\nconst Redis = require('ioredis');\nconst sub = new Redis();\nconst pub = new Redis();\n\nsub.subscribe('broadcast');\nsub.on('message', (channel, message) => {\n  // 广播给本实例的所有连接\n  wss.clients.forEach(ws => ws.send(message));\n});\n\n// 发送消息时发布到 Redis\nfunction broadcast(message) {\n  pub.publish('broadcast', message);\n}",
+  "best_practices": ["使用 Redis Pub/Sub 做跨实例消息同步", "实现连接心跳检测清理死连接", "使用粘性会话确保同一用户连接到同一实例"],
+  "common_mistakes": ["直接使用轮询负载均衡导致连接断开", "未同步消息导致部分用户收不到通知", "单点 Redis 成为瓶颈"],
+  "error_cases": [{"error": "消息只发送到部分用户", "solution": "确认所有实例都订阅了 Redis Pub/Sub 频道"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["websocket-auth", "message-broker"], "next_skills": [], "related_skills": ["load-balancing", "message-broker"], "scenarios": ["大规模实时系统", "高可用 WebSocket", "跨数据中心通信"]},
+  "related_terms": ["websocket", "scaling", "redis-pubsub", "load-balancing"],
+  "tags": ["websocket", "scaling", "distributed", "redis"],
+  "source": "WebSocket 扩展架构实践"
+}

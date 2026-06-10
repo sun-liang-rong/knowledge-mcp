@@ -1,0 +1,45 @@
+{
+  "id": "junior_git",
+  "term": "Git Fundamentals",
+  "translation": "Git基础",
+  "category": "junior",
+  "sub_category": "版本控制",
+  "difficulty": "beginner",
+  "definition": "Git版本控制系统的基础知识。",
+  "实际含义": "Git是现代软件开发的必备工具。掌握Git基础包括提交、分支、合并、远程仓库等操作。这些知识是团队协作和代码管理的基础。",
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": [],
+    "next_skills": ["github_workflows", "branching_strategy", "ci_cd"],
+    "related_skills": ["ci_cd"],
+    "scenarios": ["代码版本管理", "团队协作", "代码回滚"]
+  },
+  "when_used": "1. 代码版本管理时\n2. 团队协作开发时\n3. 代码回滚时\n4. 多分支开发时\n5. 开源项目贡献时",
+  "example": "```bash\n# 1. 基础操作\n# 初始化仓库\ngit init\n\n# 克隆仓库\ngit clone https://github.com/user/repo.git\n\n# 查看状态\ngit status\n\n# 添加文件到暂存区\ngit add .\ngit add file.txt\n\n# 提交\ngit commit -m \"feat: add new feature\"\n\n# 查看提交历史\ngit log\ngit log --oneline\n\n# 2. 分支操作\n# 创建分支\ngit branch feature/new-feature\n\n# 切换分支\ngit checkout feature/new-feature\n\n# 创建并切换分支\ngit checkout -b feature/new-feature\n\n# 查看分支\ngit branch\ngit branch -a\n\n# 合并分支\ngit checkout main\ngit merge feature/new-feature\n\n# 删除分支\ngit branch -d feature/new-feature\n\n# 3. 远程操作\n# 添加远程仓库\ngit remote add origin https://github.com/user/repo.git\n\n# 推送到远程\ngit push origin main\n\n# 拉取远程更新\ngit pull origin main\n\n# 获取远程更新\ngit fetch origin\n\n# 4. 撤销操作\n# 撤销工作区修改\ngit checkout -- file.txt\n\n# 撤销暂存\ngit reset HEAD file.txt\n\n# 撤销提交\ngit reset --soft HEAD~1\n\n# 5. 标签\ngit tag v1.0.0\ngit push origin v1.0.0\n\n# 6. 暂存\ngit stash\ngit stash pop\ngit stash list\n\n# 7. .gitignore\n# node_modules/\n# .env\n# dist/\n```\n\n```markdown\n# 8. 提交规范\n# feat: 新功能\n# fix: 修复bug\n# docs: 文档更新\n# style: 代码格式\n# refactor: 重构\n# test: 测试\n# chore: 构建/工具\n```",
+  "common_misunderstanding": "1. Git就是GitHub：Git是版本控制，GitHub是平台\n2. 不需要分支：分支是Git的核心功能\n3. 提交信息不重要：提交信息应该清晰描述变更\n4. 不需要.gitignore：应该忽略不需要版本控制的文件\n5. force push安全：force push可能覆盖他人代码",
+  "error_cases": [
+    {
+      "error": "合并冲突",
+      "description": "多人修改同一文件导致冲突",
+      "solution": "手动解决冲突后提交"
+    },
+    {
+      "error": "误删分支",
+      "description": "删除了未合并的分支",
+      "solution": "使用git reflog找回"
+    },
+    {
+      "error": "提交敏感信息",
+      "description": "提交了密码或密钥",
+      "solution": "使用git filter-branch清除"
+    }
+  ],
+  "related_terms": ["github", "branching_strategy", "ci_cd", "pull_request"],
+  "upstream_concepts": [],
+  "downstream_concepts": ["github_workflows", "branching_strategy", "ci_cd"],
+  "tags": ["初级", "Git", "版本控制"],
+  "source": "Git官方文档, Pro Git书籍",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

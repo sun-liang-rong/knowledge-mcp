@@ -1,0 +1,19 @@
+{
+  "id": "cloud_auto-scaling-group",
+  "term": "Auto Scaling Group",
+  "translation": "自动伸缩组",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS 自动根据负载条件增加或减少 EC2 实例数量的服务，确保应用在流量波动时保持性能和可用性。",
+  "actual_meaning": "ASG 是云计算弹性的核心实现。通过定义最小/最大/期望实例数和扩展策略（CPU、内存、自定义指标），在流量高峰时自动扩容、低谷时缩容，兼顾性能和成本。配合 Load Balancer 实现流量均匀分配。",
+  "when_used": "Web 应用应对流量波动时、电商大促等临时高流量场景、批处理任务的并行执行。",
+  "example": "# 创建 Auto Scaling Group\naws autoscaling create-auto-scaling-group \\\n  --auto-scaling-group-name web-asg \\\n  --launch-template LaunchTemplateName=web-template \\\n  --min-size 2 \\\n  --max-size 10 \\\n  --desired-capacity 2 \\\n  --target-group-arns arn:aws:elasticloadbalancing:... \\\n  --vpc-zone-identifier \"subnet-1a,subnet-1b\"\n\n# 扩展策略：CPU > 70% 时扩容\naws autoscaling put-scaling-policy \\\n  --auto-scaling-group-name web-asg \\\n  --policy-name scale-up \\\n  --policy-type TargetTrackingScaling \\\n  --target-tracking-configuration '{\n    \"PredefinedMetricSpecification\": {\n      \"PredefinedMetricType\": \"ASGAverageCPUUtilization\"\n    },\n    \"TargetValue\": 70.0\n  }'",
+  "best_practices": ["使用启动模板而非启动配置（更灵活）", "配置多种扩展策略（预测性+反应性）", "设置合理的冷却时间避免频繁伸缩", "配合 ALB 使用实现流量均匀分配"],
+  "common_mistakes": ["最小实例数设置过低导致高可用性不足", "扩展策略过于激进导致频繁伸缩", "未配置缩容策略导致资源浪费", "实例启动时间过长影响扩容效果"],
+  "error_cases": [{"error": "ASG 扩容但新实例未接收流量", "solution": "检查实例是否注册到 Target Group 并通过健康检查"}, {"error": "ASG 频繁伸缩（抖动）", "solution": "增加冷却时间，使用步进策略而非简单阈值"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ec2", "load-balancer-cloud"], "next_skills": ["route53", "cloudwatch"], "related_skills": ["ec2", "load-balancer-cloud", "launch-template"], "scenarios": ["Web 应用的自动扩缩容", "电商大促的弹性扩容", "批处理任务的并行执行"]},
+  "related_terms": ["ec2", "load-balancer-cloud", "cloudwatch", "route53"],
+  "tags": ["cloud", "scaling", "compute", "aws"],
+  "source": "AWS Auto Scaling 文档"
+}

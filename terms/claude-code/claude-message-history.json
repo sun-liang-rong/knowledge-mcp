@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-message-history",
+  "term": "Claude Code Message History",
+  "translation": "Claude Code消息历史",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "当前Claude Code会话中所有用户消息和Claude响应的有序记录",
+  "actual_meaning": "消息历史是上下文窗口的主要组成部分。每条消息包含角色(user/assistant)、内容和工具调用信息。历史过长会压缩上下文空间，需要通过/compact压缩或/clear清除",
+  "when_used": "回顾之前的对话、理解Claude的决策依据、调试意外行为",
+  "example": "message_history = [\n  { role: 'user', content: '帮我创建一个Express路由' },\n  { role: 'assistant', content: '好的，我来创建...', tool_calls: [...] },\n  { role: 'tool', content: '文件创建成功' },\n  { role: 'user', content: '添加输入验证' },\n  { role: 'assistant', content: '我来添加ValidationPipe...' }\n];",
+  "best_practices": ["定期压缩历史保持上下文空间", "重要决策后总结关键点", "使用/compact智能压缩"],
+  "common_mistakes": ["不管理历史导致上下文溢出", "历史中的错误信息影响后续输出"],
+  "error_cases": [{"error": "消息历史过长导致新消息无法处理", "solution": "使用/compact压缩历史，或/clear重新开始"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["claude-session-state"], "next_skills": [], "related_skills": ["claude-context-window", "compact-command"], "scenarios": ["对话管理", "上下文优化"]},
+  "related_terms": ["claude-session-state", "claude-context-window", "compact-command"],
+  "tags": ["message", "history", "context", "conversation"],
+  "source": "Claude Code文档"
+}

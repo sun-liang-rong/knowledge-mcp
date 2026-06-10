@@ -1,0 +1,19 @@
+{
+  "id": "github_merge_queue",
+  "term": "GitHub Merge Queue",
+  "translation": "GitHub 合并队列",
+  "layer": "工具层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub 的自动化 PR 合并管理功能，将多个 PR 排队合并，确保每个 PR 在合并前都通过了基于最新 main 分支的 CI 检查。",
+  "actual_meaning": "合并队列解决大批量 PR 合并时的\"合并后 CI 失败\"问题。通过自动 rebase 和测试，确保合并后 main 分支始终通过 CI。",
+  "when_used": "高频率 PR 合并的团队、防止合并后 CI 失败、大型项目分支管理。",
+  "example": "# 在分支保护规则中启用\n# Settings > Branches > Branch protection rules\n# 勾选 \"Require merge queue\"\n# 在 PR 中点击 \"Merge when ready\"",
+  "best_practices": ["高流量仓库启用合并队列", "设置合理的队列容量", "配合分支保护规则使用", "监控队列合并成功率"],
+  "common_mistakes": ["未启用合并队列导致合并后 CI 失败", "队列容量设置过小导致合并延迟", "合并队列与 required checks 配置冲突"],
+  "error_cases": [{"error": "merge queue failed", "solution": "检查 CI 配置和分支保护规则"}, {"error": "PR removed from queue", "solution": "PR 有新提交或 CI 失败，重新加入队列"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["pull-request"], "next_skills": [], "related_skills": ["github-branch-protection", "github-auto-merge"], "scenarios": ["高流量仓库", "CI 可靠性", "批量合并"]},
+  "related_terms": ["pull-request", "github-branch-protection", "github-auto-merge"],
+  "tags": ["github", "merge-queue", "automation", "ci-cd"],
+  "source": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue"
+}

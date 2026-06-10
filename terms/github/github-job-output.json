@@ -1,0 +1,19 @@
+{
+  "id": "github_github-job-output",
+  "term": "job outputs",
+  "translation": "GitHub Actions作业输出",
+  "layer": "术语层",
+  "category": "github",
+  "difficulty": "advanced",
+  "definition": "GitHub Actions中作业（job）级别的输出参数，通过job的outputs属性声明，可被其他依赖该作业的作业通过needs.<job_id>.outputs引用。",
+  "actual_meaning": "job outputs是跨作业数据传递的关键机制。它将步骤输出（step outputs）提升到作业级别，使下游作业可以消费上游作业的结果。是构建多阶段流水线的基础。",
+  "when_used": "1. 构建作业向部署作业传递镜像信息\n2. 测试作业向发布作业传递覆盖率\n3. 多阶段流水线的参数传递\n4. 可复用工作流的接口输出\n5. 条件化后续作业的判断依据",
+  "example": "```yaml\njobs:\n  build:\n    runs-on: ubuntu-latest\n    outputs:\n      image_tag: ${{ steps.meta.outputs.tags }}\n      version: ${{ steps.version.outputs.v }}\n    steps:\n      - uses: actions/checkout@v4\n\n      - id: version\n        run: echo \"v=1.0.${{ github.run_number }}\" >> $GITHUB_OUTPUT\n\n      - id: meta\n        run: |\n          TAG=\"ghcr.io/${{ github.repository }}:${{ steps.version.outputs.v }}\"\n          echo \"tags=$TAG\" >> $GITHUB_OUTPUT\n\n  test:\n    needs: build\n    runs-on: ubuntu-latest\n    steps:\n      - run: |\n          echo \"Testing version: ${{ needs.build.outputs.version }}\"\n          echo \"Image: ${{ needs.build.outputs.image_tag }}\"\n\n  deploy:\n    needs: [build, test]\n    runs-on: ubuntu-latest\n    environment: production\n    steps:\n      - run: |\n          docker pull ${{ needs.build.outputs.image_tag }}\n          docker run -d ${{ needs.build.outputs.image_tag }}\n```",
+  "best_practices": ["在job的outputs中明确声明所有输出", "用needs访问上游job的outputs", "输出值保持简洁的字符串格式"],
+  "common_mistakes": ["忘记在job的outputs属性中映射步骤输出", "未在needs中声明依赖导致outputs不可用", "outputs值过大或包含特殊字符"],
+  "error_cases": [{"error": "needs context not found", "solution": "确保在job的needs数组中声明了依赖"}, {"error": "Output value empty", "solution": "检查步骤id和$GITHUB_OUTPUT写入是否正确"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["github-step-output"], "next_skills": ["github-workflow-outputs"], "related_skills": ["github-expression"], "scenarios": ["多阶段流水线", "跨作业通信"]},
+  "related_terms": ["github-step-output", "github-workflow-outputs", "github-expression"],
+  "tags": ["github", "actions", "job", "outputs", "pipeline"],
+  "source": "GitHub Actions文档 jobs.<job_id>.outputs"
+}

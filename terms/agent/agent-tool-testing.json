@@ -1,0 +1,19 @@
+{
+  "id": "agent_tool_testing",
+  "term": "Agent Tool Testing",
+  "translation": "Agent工具测试",
+  "layer": "最佳实践层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "对Agent工具进行功能验证、边界测试和集成测试的系统化方法",
+  "actual_meaning": "在实际开发中，为Agent调用的每个工具建立自动化测试套件，包括正常路径、错误处理、并发安全和性能基准",
+  "when_used": "在工具开发、工具更新、或Agent行为出现异常需要排查时",
+  "example": "```python\nclass ToolTestSuite:\n    def test_normal_path(self):\n        result = tool.execute(valid_input)\n        assert result.status == 'success'\n    \n    def test_edge_cases(self):\n        for edge_input in self.edge_cases:\n            result = tool.execute(edge_input)\n            assert result.status in ('success', 'handled_error')\n    \n    def test_timeout(self):\n        with pytest.raises(TimeoutError):\n            tool.execute(slow_input, timeout=5)\n```",
+  "best_practices": ["为每个工具编写测试用例", "包含性能基准测试", "测试工具组合场景", "自动化回归测试"],
+  "common_mistakes": ["只测试正常路径忽略异常", "未测试工具间的依赖关系", "缺少性能和超时测试"],
+  "error_cases": [{"error": "工具测试通过但实际调用失败", "solution": "增加端到端集成测试，模拟真实Agent调用环境"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-tool-validation"], "next_skills": [], "related_skills": ["agent-tool-versioning", "agent-error-recovery"], "scenarios": ["CI/CD流水线中的工具验证", "工具质量保证"]},
+  "related_terms": ["agent-tool-validation", "agent-error-handling"],
+  "tags": ["tool", "testing", "quality-assurance"],
+  "source": "Software Testing Best Practices"
+}

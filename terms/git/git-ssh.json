@@ -1,0 +1,19 @@
+{
+  "id": "git_ssh",
+  "term": "Git SSH",
+  "translation": "Git SSH 认证",
+  "layer": "工具层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "使用 SSH 密钥对对 Git 仓库进行认证的方式，无需输入密码，是 Git 远程访问的常用认证方式。",
+  "actual_meaning": "SSH 认证是 Git 最常用的认证方式，通过公私钥对实现免密操作。需要在远程平台添加公钥，私钥妥善保管。",
+  "when_used": "日常 Git 操作、团队协作、CI/CD 流水线、服务器部署。",
+  "example": "# 生成 SSH 密钥\nssh-keygen -t ed25519 -C \"your@email.com\"\n# 启动 ssh-agent\neval $(ssh-agent -s)\nssh-add ~/.ssh/id_ed25519\n# 测试连接\nssh -T git@github.com",
+  "best_practices": ["使用 Ed25519 算法生成密钥", "设置密钥密码保护", "使用 ssh-agent 管理密钥", "不同平台使用不同密钥"],
+  "common_mistakes": ["密钥权限过于开放（应为 600）", "未添加公钥到远程平台", "使用过时的 RSA 密钥"],
+  "error_cases": [{"error": "Permission denied (publickey)", "solution": "检查公钥是否添加到远程平台，私钥是否正确加载"}, {"error": "Host key verification failed", "solution": "ssh-keygen -R hostname 或手动确认主机指纹"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["git-credential", "git-gpg"], "related_skills": ["git-credential"], "scenarios": ["远程仓库认证", "CI/CD 配置", "团队协作"]},
+  "related_terms": ["git-credential", "git-gpg"],
+  "tags": ["git", "ssh", "authentication", "security"],
+  "source": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh"
+}

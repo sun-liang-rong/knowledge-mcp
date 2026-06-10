@@ -1,0 +1,19 @@
+{
+  "id": "devops_image_mutation",
+  "term": "Image Mutation",
+  "translation": "镜像变更",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "容器镜像在构建后被修改或替换的风险，以及通过签名、摘要固定等手段防止镜像被恶意篡改的安全实践。",
+  "actual_meaning": "镜像变更指镜像在Registry中被意外或恶意修改的风险。使用镜像摘要（sha256）而非标签引用可防止标签被覆盖。镜像签名可检测篡改。不可变标签（immutable tags）策略可从Registry层面防止覆盖。Mutation Webhook可在Kubernetes中自动将标签替换为摘要。",
+  "when_used": "1. 防止镜像标签被恶意覆盖\n2. 确保部署的镜像与构建的镜像一致\n3. Kubernetes中自动固定镜像版本\n4. Registry安全策略配置",
+  "example": "```yaml\n# 使用镜像摘要而非标签\napiVersion: apps/v1\nkind: Deployment\nspec:\n  template:\n    spec:\n      containers:\n        - name: myapp\n          image: registry.example.com/myapp@sha256:abc123...\n\n# Kyverno自动将标签替换为摘要\napiVersion: kyverno.io/v1\nkind: ClusterPolicy\nmetadata:\n  name: resolve-image-to-digest\nspec:\n  rules:\n    - name: mutate-image-tag-to-digest\n      match:\n        resources:\n          kinds: [\"Pod\"]\n      mutate:\n        patchStrategicMerge:\n          spec:\n            containers:\n              - name: \"*\"\n                image: \"*\"\n```",
+  "best_practices": ["使用镜像摘要（@sha256）而非标签引用", "在Registry中启用不可变标签策略", "使用Mutation Webhook自动固定镜像版本"],
+  "common_mistakes": ["使用latest标签导致部署不确定性", "Registry允许标签覆盖导致镜像被替换", "未验证镜像摘要导致使用被篡改的镜像"],
+  "error_cases": [{"error": "Image not found by digest", "solution": "检查镜像是否已被删除或Registry是否支持摘要引用"}, {"error": "Tag was overwritten", "solution": "启用不可变标签策略，使用摘要引用替代标签"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["container-signing"], "next_skills": ["admission-webhook"], "related_skills": ["cosign"], "scenarios": ["镜像安全策略", "部署一致性保证"]},
+  "related_terms": ["devops_container_signing"],
+  "tags": ["devops", "安全", "容器", "镜像", "供应链安全"],
+  "source": "开发者知识图谱"
+}

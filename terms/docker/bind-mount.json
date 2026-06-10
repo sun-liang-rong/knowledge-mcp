@@ -1,0 +1,19 @@
+{
+  "id": "docker_bind_mount",
+  "term": "Bind Mount",
+  "translation": "绑定挂载",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "将宿主机上的文件或目录直接挂载到容器中的数据卷方式，容器和主机共享同一份文件。",
+  "actual_meaning": "bind mount 直接映射主机路径到容器，适合开发环境的代码热重载。但依赖主机文件系统结构，移植性差，且存在安全隐患。",
+  "when_used": "开发环境代码挂载热重载、配置文件注入、需要直接访问主机文件时。",
+  "example": "docker run -d -v $(pwd)/src:/app/src:ro node-dev\ndocker run -d -v /var/run/docker.sock:/var/run/docker.sock docker-cli\n# :ro 只读挂载",
+  "best_practices": ["开发环境使用 bind mount 实现热重载", "生产环境尽量使用命名卷", "使用 :ro 标记只读挂载提高安全性", "避免挂载敏感主机目录"],
+  "common_mistakes": ["生产环境使用 bind mount 导致可移植性差", "挂载目录覆盖容器内已有内容", "权限问题导致容器无法写入"],
+  "error_cases": [{"error": "permission denied", "solution": "检查主机目录权限，或在 Dockerfile 中创建对应用户"}, {"error": "mount denied path not shared", "solution": "macOS/Windows 需要配置文件共享路径"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["docker-volume", "named-volume"], "next_skills": ["tmpfs-mount"], "related_skills": ["named-volume", "docker-compose"], "scenarios": ["开发环境热重载", "配置注入", "日志收集"]},
+  "related_terms": ["named-volume", "tmpfs-mount", "docker-volume", "docker-compose"],
+  "tags": ["docker", "volume", "mount", "development"],
+  "source": "https://docs.docker.com/storage/bind-mounts/"
+}

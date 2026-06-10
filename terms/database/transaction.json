@@ -1,0 +1,38 @@
+{
+  "id": "database_transaction",
+  "term": "Transaction",
+  "translation": "事务",
+  "category": "database",
+  "sub_category": "核心概念",
+  "difficulty": "intermediate",
+  "definition": "数据库操作的逻辑单元，要么全部成功，要么全部失败，确保数据一致性。",
+  "实际含义": "事务是数据库管理系统的核心概念，遵循ACID原则：原子性（Atomicity）、一致性（Consistency）、隔离性（Isolation）、持久性（Durability）。事务确保即使在系统故障或并发访问时，数据也能保持一致状态。",
+  "when_used": "1. 执行多个相关操作时\n2. 需要确保数据一致性时\n3. 处理并发访问时\n4. 实现业务逻辑时\n5. 处理金融交易时",
+  "example": "```sql\n-- 1. 基础事务\nBEGIN TRANSACTION;\n\n-- 转账操作\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\n\n-- 如果没有错误，提交事务\nCOMMIT;\n\n-- 如果有错误，回滚事务\n-- ROLLBACK;\n\n-- 2. 带错误处理的事务\nBEGIN TRANSACTION;\n\nBEGIN TRY\n    -- 检查余额\n    DECLARE @balance DECIMAL(10,2);\n    SELECT @balance = balance FROM accounts WHERE id = 1;\n    \n    IF @balance < 100\n    BEGIN\n        RAISERROR ('Insufficient balance', 16, 1);\n        RETURN;\n    END\n    \n    -- 执行转账\n    UPDATE accounts SET balance = balance - 100 WHERE id = 1;\n    UPDATE accounts SET balance = balance + 100 WHERE id = 2;\n    \n    -- 记录交易\n    INSERT INTO transactions (from_account, to_account, amount, created_at)\n    VALUES (1, 2, 100, GETDATE());\n    \n    COMMIT;\nEND TRY\nBEGIN CATCH\n    ROLLBACK;\n    THROW;\nEND CATCH\n\n-- 3. 事务隔离级别\n-- 读未提交（Read Uncommitted）\nSET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;\nBEGIN TRANSACTION;\nSELECT * FROM accounts; -- 可能读到未提交的数据\nCOMMIT;\n\n-- 读已提交（Read Committed）\nSET TRANSACTION ISOLATION LEVEL READ COMMITTED;\nBEGIN TRANSACTION;\nSELECT * FROM accounts; -- 只能读到已提交的数据\nCOMMIT;\n\n-- 可重复读（Repeatable Read）\nSET TRANSACTION ISOLATION LEVEL REPEATABLE READ;\nBEGIN TRANSACTION;\nSELECT * FROM accounts WHERE id = 1; -- 第一次读取\n-- 其他事务不能修改id=1的记录\nSELECT * FROM accounts WHERE id = 1; -- 结果相同\nCOMMIT;\n\n-- 串行化（Serializable）\nSET TRANSACTION ISOLATION LEVEL SERIALIZABLE;\nBEGIN TRANSACTION;\nSELECT * FROM accounts WHERE balance > 1000; -- 范围锁\n-- 其事务不能插入或修改满足条件的记录\nCOMMIT;\n```\n\n```typescript\n// 4. TypeORM中的事务\nimport { getManager, getRepository } from 'typeorm';\n\n// 使用EntityManager\nasync function transferMoney(fromId: number, toId: number, amount: number) {\n  await getManager().transaction(async transactionalEntityManager => {\n    // 获取账户\n    const fromAccount = await transactionalEntityManager.findOne(Account, {\n      where: { id: fromId },\n      lock: { mode: 'pessimistic_write' }\n    });\n    \n    const toAccount = await transactionalEntityManager.findOne(Account, {\n      where: { id: toId },\n      lock: { mode: 'pessimistic_write' }\n    });\n    \n    if (!fromAccount || !toAccount) {\n      throw new Error('Account not found');\n    }\n    \n    if (fromAccount.balance < amount) {\n      throw new Error('Insufficient balance');\n    }\n    \n    // 执行转账\n    fromAccount.balance -= amount;\n    toAccount.balance += amount;\n    \n    await transactionalEntityManager.save(fromAccount);\n    await transactionalEntityManager.save(toAccount);\n    \n    // 记录交易\n    const transaction = new Transaction();\n    transaction.fromAccount = fromId;\n    transaction.toAccount = toId;\n    transaction.amount = amount;\n    await transactionalEntityManager.save(transaction);\n  });\n}\n\n// 使用QueryRunner\nasync function transferMoneyWithQueryRunner(fromId: number, toId: number, amount: number) {\n  const queryRunner = getConnection().createQueryRunner();\n  \n  await queryRunner.connect();\n  await queryRunner.startTransaction();\n  \n  try {\n    // 锁定账户\n    const fromAccount = await queryRunner.manager.findOne(Account, {\n      where: { id: fromId },\n      lock: { mode: 'pessimistic_write' }\n    });\n    \n    const toAccount = await queryRunner.manager.findOne(Account, {\n      where: { id: toId },\n      lock: { mode: 'pessimistic_write' }\n    });\n    \n    if (!fromAccount || !toAccount) {\n      throw new Error('Account not found');\n    }\n    \n    if (fromAccount.balance < amount) {\n      throw new Error('Insufficient balance');\n    }\n    \n    // 执行转账\n    fromAccount.balance -= amount;\n    toAccount.balance += amount;\n    \n    await queryRunner.manager.save(fromAccount);\n    await queryRunner.manager.save(toAccount);\n    \n    // 提交事务\n    await queryRunner.commitTransaction();\n  } catch (error) {\n    // 回滚事务\n    await queryRunner.rollbackTransaction();\n    throw error;\n  } finally {\n    // 释放连接\n    await queryRunner.release();\n  }\n}\n\n// 5. Prisma中的事务\nimport { PrismaClient } from '@prisma/client';\n\nconst prisma = new PrismaClient();\n\n// 交互式事务\nasync function transferMoneyPrisma(fromId: number, toId: number, amount: number) {\n  return await prisma.$transaction(async (tx) => {\n    // 获取账户\n    const fromAccount = await tx.account.findUnique({\n      where: { id: fromId }\n    });\n    \n    const toAccount = await tx.account.findUnique({\n      where: { id: toId }\n    });\n    \n    if (!fromAccount || !toAccount) {\n      throw new Error('Account not found');\n    }\n    \n    if (fromAccount.balance < amount) {\n      throw new Error('Insufficient balance');\n    }\n    \n    // 执行转账\n    const updatedFrom = await tx.account.update({\n      where: { id: fromId },\n      data: { balance: { decrement: amount } }\n    });\n    \n    const updatedTo = await tx.account.update({\n      where: { id: toId },\n      data: { balance: { increment: amount } }\n    });\n    \n    // 记录交易\n    const transaction = await tx.transaction.create({\n      data: {\n        fromAccountId: fromId,\n        toAccountId: toId,\n        amount\n      }\n    });\n    \n    return { from: updatedFrom, to: updatedTo, transaction };\n  });\n}\n\n// 批量事务\nasync function batchUpdate(accounts: { id: number, amount: number }[]) {\n  const updates = accounts.map(({ id, amount }) =>\n    prisma.account.update({\n      where: { id },\n      data: { balance: { increment: amount } }\n    })\n  );\n  \n  return await prisma.$transaction(updates);\n}\n```",
+  "common_misunderstanding": "1. 事务总是很慢：合理使用事务不会显著影响性能\n2. 忽略隔离级别：不同隔离级别有不同的并发问题\n3. 长事务：长事务会锁定资源，影响并发性能\n4. 不处理错误：事务中的错误需要正确处理和回滚\n5. 忽略死锁：并发事务可能导致死锁",
+  "error_cases": [
+    {
+      "error": "死锁",
+      "description": "两个或多个事务相互等待对方释放资源",
+      "solution": "按固定顺序访问资源，设置超时时间，使用死锁检测"
+    },
+    {
+      "error": "脏读",
+      "description": "读取到未提交的数据",
+      "solution": "使用合适的隔离级别，如READ COMMITTED"
+    },
+    {
+      "error": "不可重复读",
+      "description": "同一事务中两次读取结果不同",
+      "solution": "使用REPEATABLE READ或SERIALIZABLE隔离级别"
+    }
+  ],
+  "related_terms": ["acid", "isolation_level", "commit", "rollback", "lock", "deadlock", "savepoint"],
+  "upstream_concepts": ["数据库原理", "并发控制", "数据一致性"],
+  "downstream_concepts": ["分布式事务", "数据库优化", "高并发系统"],
+  "tags": ["数据库", "事务", "ACID", "并发控制", "数据一致性"],
+  "source": "MySQL文档, PostgreSQL文档, 《高性能MySQL》",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

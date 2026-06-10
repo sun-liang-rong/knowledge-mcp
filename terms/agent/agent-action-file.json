@@ -1,0 +1,19 @@
+{
+  "id": "agent_action_file",
+  "term": "Agent File Action",
+  "translation": "Agent文件操作",
+  "layer": "术语层",
+  "category": "agent",
+  "difficulty": "beginner",
+  "definition": "Agent对文件系统进行读取、写入、修改和管理操作的能力",
+  "actual_meaning": "在实际开发中，Agent安全地操作文件系统，包括读写文件、目录管理、格式转换等，需要严格的权限控制",
+  "when_used": "当任务涉及文件处理、文档生成、数据导入导出时",
+  "example": "```python\ndef execute_file_action(action, path, content=None):\n    safe_path = validate_path(path)\n    if action == 'read':\n        return read_file(safe_path)\n    elif action == 'write':\n        return write_file(safe_path, content)\n    elif action == 'list':\n        return list_directory(safe_path)\n    elif action == 'delete':\n        confirm_deletion(safe_path)\n        return delete_file(safe_path)\n```",
+  "best_practices": ["严格限制可访问目录", "验证文件路径防止遍历攻击", "操作前备份重要文件", "记录所有文件操作日志"],
+  "common_mistakes": ["未限制文件访问范围", "路径遍历漏洞", "未处理文件编码问题"],
+  "error_cases": [{"error": "Agent修改了系统关键文件", "solution": "设置严格的路径白名单和写入保护"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["agent-action-code"], "related_skills": ["agent-action-shell"], "scenarios": ["文档处理", "数据管理", "文件转换"]},
+  "related_terms": ["agent-action-shell", "agent-action-code"],
+  "tags": ["action", "file", "filesystem", "io"],
+  "source": "File System + Agent Basics"
+}

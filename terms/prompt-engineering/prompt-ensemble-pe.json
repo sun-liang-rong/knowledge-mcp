@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_ensemble",
+  "term": "Prompt Ensemble",
+  "translation": "提示集成",
+  "layer": "架构层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "同时使用多个不同的提示处理同一输入，通过集成策略产生更可靠的输出",
+  "actual_meaning": "在实际开发中，使用多个提示变体并行处理输入，通过投票、加权平均或选择最佳等方式提高输出质量和稳定性",
+  "when_used": "当需要提高输出的可靠性和一致性，或减少单个提示的随机性影响时",
+  "example": "```python\nclass PromptEnsemble:\n    def __init__(self, prompts, weights=None):\n        self.prompts = prompts\n        self.weights = weights or [1/len(prompts)] * len(prompts)\n    \n    def execute(self, input_text):\n        results = []\n        for prompt in self.prompts:\n            result = prompt.execute(input_text)\n            results.append(result)\n        \n        # 投票或加权融合\n        if self.is_classification(input_text):\n            return self.majority_vote(results)\n        else:\n            return self.weighted_merge(results)\n    \n    def majority_vote(self, results):\n        counts = Counter(results)\n        return counts.most_common(1)[0][0]\n```",
+  "best_practices": ["选择多样化的提示变体", "根据历史表现调整权重", "使用多数投票或加权融合", "监控单个提示的贡献度"],
+  "common_mistakes": ["提示变体过于相似失去多样性意义", "融合策略不适合输出类型", "计算成本过高未优化"],
+  "error_cases": [{"error": "多个提示输出完全不一致无法融合", "solution": "增加置信度评估，不一致时使用最高置信度结果"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-selection-pe"], "next_skills": [], "related_skills": ["prompt-calibration-pe", "self-consistency"], "scenarios": ["高可靠性系统", "减少幻觉", "稳定输出"]},
+  "related_terms": ["prompt-ensemble", "self-consistency", "prompt-calibration-pe"],
+  "tags": ["ensemble", "voting", "robustness", "reliability"],
+  "source": "Ensemble Methods in Prompt Engineering"
+}

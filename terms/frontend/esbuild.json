@@ -1,0 +1,32 @@
+{
+  "id": "frontend_esbuild",
+  "term": "esbuild",
+  "translation": "esbuild 构建工具",
+  "layer": "框架层",
+  "category": "frontend",
+  "sub_category": "前端开发",
+  "difficulty": "intermediate",
+  "definition": "用 Go 语言编写的超快 JavaScript/TypeScript 打包器和压缩器，比传统工具快 10-100 倍。",
+  "actual_meaning": "esbuild 通过 Go 语言的并行编译能力和高度优化的算法实现了极快的构建速度，通常比 Webpack 快数十倍。它内置支持 TypeScript、JSX、CSS 等，无需额外 Loader。esbuild 通常不直接作为最终生产打包工具使用，而是作为底层引擎被 Vite、Remix 等工具集成，负责开发阶段的快速转译和依赖预构建。",
+  "when_used": "1. 作为 Vite 等工具的底层依赖预构建引擎使用时\n2. 需要极快的 TypeScript/JSX 转译速度时\n3. CI/CD 流水线中需要加速构建时\n4. 构建 Node.js 库或 CLI 工具时",
+  "example": "```javascript\n// esbuild 构建脚本\nconst esbuild = require('esbuild');\n\nesbuild.build({\n  entryPoints: ['src/index.ts'],\n  bundle: true,\n  outfile: 'dist/index.js',\n  minify: true,\n  sourcemap: true,\n  platform: 'node',\n  target: ['node18'],\n  external: ['express'],\n}).catch(() => process.exit(1));\n```",
+  "common_misunderstanding": "1. 认为 esbuild 可以完全替代 Webpack，实际上 esbuild 的 Plugin 生态和代码分割能力相对有限\n2. 认为用了 Vite 就不需要了解 esbuild，实际上理解 esbuild 有助于排查依赖预构建相关问题",
+  "error_cases": [
+    {
+      "error": "某些语法特性不支持",
+      "description": "esbuild 为了速度不支持某些 TC39 提案语法（如装饰器旧版语法）",
+      "solution": "检查 esbuild 的兼容性文档，必要时通过 Babel 补充处理"
+    },
+    {
+      "error": "CSS 代码分割不支持",
+      "description": "esbuild 原生不支持 CSS 代码分割",
+      "solution": "对于需要 CSS 代码分割的项目，使用 Vite（底层用 Rollup 处理生产构建）等工具"
+    }
+  ],
+  "related_terms": ["bundler", "vite", "webpack", "turbopack"],
+  "tags": ["frontend", "前端", "工程化", "构建工具", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

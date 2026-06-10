@@ -1,0 +1,19 @@
+{
+  "id": "testing_regression-test",
+  "term": "Regression Test",
+  "translation": "回归测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "在代码变更后重新运行已有测试，确保修改没有破坏现有功能的测试方法。",
+  "actual_mean义": "回归测试是软件质量保障的核心。每次代码变更（新功能、bug修复、重构）后，都需要运行回归测试确保没有引入新的bug。自动化回归测试通常集成到CI/CD管道中，在每次提交时自动运行。",
+  "when_used": "1. 代码变更后验证\n2. CI/CD管道自动化\n3. 发版前回归验证\n4. 重构后功能验证",
+  "example": "```javascript\n// 回归测试套件组织\n// tests/\n//   unit/           # 单元测试\n//   integration/    # 集成测试\n//   e2e/            # E2E测试\n//   regression/     # 回归测试（关键路径）\n\n// regression/critical-paths.spec.ts\nimport { test, expect } from '@playwright/test';\n\ntest.describe('Critical Path Regression', () => {\n  test('user registration flow', async ({ page }) => {\n    // 注册 -> 邮箱验证 -> 首次登录 -> 完善资料\n    await page.goto('/register');\n    await page.fill('[data-testid=email]', `test-${Date.now()}@example.com`);\n    await page.fill('[data-testid=password]', 'StrongPass123!');\n    await page.click('[data-testid=register-button]');\n    await expect(page.locator('[data-testid=success-message]')).toBeVisible();\n  });\n  \n  test('product purchase flow', async ({ page }) => {\n    // 浏览商品 -> 加购 -> 结算 -> 支付 -> 确认\n    // ... 完整购物流程\n  });\n  \n  test('admin content management', async ({ page }) => {\n    // 登录 -> 创建内容 -> 编辑 -> 发布 -> 验证显示\n    // ... 管理后台关键流程\n  });\n});\n\n// CI/CD中的回归测试策略\ncode\n// .github/workflows/regression.yml\n// name: Regression Tests\n// on: [push, pull_request]\n// jobs:\n//   test:\n//     runs-on: ubuntu-latest\n//     steps:\n//       - uses: actions/checkout@v3\n//       - run: npm ci\n//       - run: npm run test:unit        # 快速反馈\n//       - run: npm run test:integration # 中等速度\n//       - run: npm run test:e2e         # 完整回归\n\n// 智能回归测试 - 只运行受影响的测试\ncode\nfunction getAffectedTests(changedFiles) {\n  const dependencyGraph = buildDependencyGraph();\n  const affectedTests = new Set();\n  \n  for (const file of changedFiles) {\n    const tests = dependencyGraph.getTestsForFile(file);\n    tests.forEach(test => affectedTests.add(test));\n  }\n  \n  return Array.from(affectedTests);\n}\n```",
+  "best_practices": ["自动化回归测试集成到CI/CD", "分层运行：先单元测试，再集成测试", "使用测试影响分析优化执行范围", "维护测试套件，定期清理过时测试"],
+  "common_mistakes": ["回归测试执行时间过长", "不维护测试导致大量失败", "忽略间歇性失败", "测试覆盖不全面"],
+  "error_cases": [{"error": "回归测试时间长", "solution": "并行执行，使用测试影响分析"}, {"error": "测试大量失败", "solution": "优先修复关键路径测试，清理过时测试"}, {"error": "间歇性失败", "solution": "识别并修复flaky tests"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["unit-test", "e2e-test"], "next_skills": ["smoke-test", "test-ci"], "related_skills": ["smoke-test", "test-ci", "flaky-test"], "scenarios": ["代码变更验证", "发版前检查", "CI/CD自动化"]},
+  "related_terms": ["smoke-test", "e2e-test", "test-ci", "flaky-test"],
+  "tags": ["测试", "回归测试", "自动化测试", "CI/CD"],
+  "source": "Continuous Delivery, Regression Testing Patterns"
+}

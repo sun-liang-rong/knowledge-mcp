@@ -1,0 +1,24 @@
+{
+  "id": "agent_tool_selection",
+  "term": "Tool Selection",
+  "translation": "工具选择",
+  "layer": "概念层",
+  "category": "agent",
+  "sub_category": "工具管理",
+  "difficulty": "intermediate",
+  "definition": "工具选择是AI智能体根据当前任务需求，从可用工具集中选择最合适工具来执行的能力，是智能体自主决策能力的核心体现。",
+  "actual_meaning": "工具选择的质量直接影响智能体的执行效率和准确性。大模型通常基于工具名称、描述和参数定义来判断哪个工具最适合当前步骤。当工具数量增多时，选择难度增大，需要通过工具分类、语义搜索或层级选择等策略来优化。良好的工具描述和参数文档是提高工具选择准确率的关键。在MCP生态中，一个智能体可能需要从数百个MCP服务器提供的工具中选择，工具发现和选择机制变得更加重要。",
+  "when_used": "1. 智能体需要从大量可用工具中选择合适的工具执行任务\n2. 多个工具功能相似，需要智能体根据上下文做出精确选择\n3. 设计MCP工具时需要优化工具描述以提高被选中的准确率",
+  "example": "```python\nfrom langchain.agents import tool\n\n# 良好的工具定义：清晰的名称和描述\n@tool\ndef search_web(query: str) -> str:\n    \"\"\"搜索互联网获取最新信息。当需要查找实时数据、新闻或知识库中没有的信息时使用。\"\"\"\n    return web_search(query)\n\n@tool\ndef query_database(sql: str) -> str:\n    \"\"\"执行SQL查询获取结构化数据。当需要查询业务数据、统计数据或进行数据分析时使用。\"\"\"\n    return db.execute(sql)\n\n# 工具选择的准确性取决于描述的质量\n# 模糊的描述会导致选择错误\n```",
+  "common_misunderstanding": "1. 以为工具选择只靠工具名称，实际上模型主要依赖工具描述来理解工具用途和适用场景\n2. 认为提供越多工具越好，过多的工具会增加选择难度并消耗上下文窗口",
+  "error_cases": [
+    {"error": "工具描述模糊导致误选", "description": "两个工具描述相似，模型无法区分适用场景", "solution": "在工具描述中明确说明适用场景和不适用场景，增加区分度"},
+    {"error": "工具参数不匹配", "description": "选对了工具但传入了错误的参数", "solution": "使用严格的参数schema定义，添加参数示例和约束说明"}
+  ],
+  "related_terms": ["react_pattern", "tool_use", "mcp_server", "function_calling"],
+  "tags": ["agent", "工具管理", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

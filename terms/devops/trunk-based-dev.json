@@ -1,0 +1,19 @@
+{
+  "id": "devops_trunk-based-dev",
+  "term": "Trunk-Based Development",
+  "translation": "主干开发",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "所有开发者直接向主干分支（main/trunk）频繁提交小批量代码变更的开发模式，避免长期存在的功能分支。",
+  "actual_meaning": "主干开发强调\"小批量、高频率\"的集成方式。配合功能开关，开发者可以在功能未完成时就将代码合入主干，通过开关控制功能对用户的可见性。这从根本上减少了合并冲突和集成风险。",
+  "when_used": "团队希望减少分支管理复杂度时、持续交付要求频繁集成时、配合功能开关实现松耦合发布时。",
+  "example": "# 主干开发工作流\n1. 从 main 分支创建短生命周期分支（< 1天）\n2. 小批量提交，频繁 rebase/merge main\n3. PR 通过 CI 检查后合并到 main\n4. 未完成功能使用 Feature Flag 隐藏\n5. main 分支始终可部署\n\n# 功能开关示例\nif feature_flags.enabled?(:new_checkout)\n  render_new_checkout\nelse\n  render_old_checkout\nend",
+  "best_practices": ["分支生命周期不超过一天", "配合功能开关管理未完成的功能", "强大的 CI 保障主干分支质量", "小批量提交降低合并冲突概率"],
+  "common_mistakes": ["名义上主干开发实际仍有长期分支", "没有功能开关导致半成品功能暴露", "CI 保障不够强导致主干不稳定", "团队规模大时未做好代码所有权管理"],
+  "error_cases": [{"error": "频繁合并导致主干不稳定", "solution": "加强 CI 检查门禁，使用特性开关隔离不完整的功能"}, {"error": "功能开关管理混乱", "solution": "建立功能开关生命周期管理，定期清理过期开关"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["ci-cd", "feature-flag"], "next_skills": ["gitops", "progressive-delivery"], "related_skills": ["feature-flag", "ci-cd", "deployment-strategy"], "scenarios": ["团队从 Git Flow 迁移到主干开发", "大团队的主干开发协作模式", "主干开发与发布节奏的协调"]},
+  "related_terms": ["feature-flag", "ci-cd", "progressive-delivery", "gitops"],
+  "tags": ["devops", "development", "branching", "agile"],
+  "source": "Trunk-Based Development"
+}

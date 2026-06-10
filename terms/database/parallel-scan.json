@@ -1,0 +1,19 @@
+{
+  "id": "database_parallel-scan",
+  "term": "Parallel Scan",
+  "translation": "并行扫描",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "多个工作进程同时扫描表的不同部分，利用多核CPU加速查询",
+  "actual_meaning": "现代数据库的OLAP优化手段，PostgreSQL、MySQL 8.0+都支持并行查询，大数据量查询效果显著",
+  "when_used": "大表扫描、OLAP查询、数据仓库",
+  "example": "-- PostgreSQL并行查询\nSET max_parallel_workers_per_gather = 4;\nEXPLAIN ANALYZE\nSELECT customer_id, SUM(total)\nFROM orders\nGROUP BY customer_id;\n-- EXPLAIN显示: Parallel Seq Scan ... Workers: 4",
+  "best_practices": ["大表查询利用并行", "调整并行度参数", "注意并行对系统负载的影响"],
+  "common_mistakes": ["小表查询并行反而更慢", "并行度设置过高影响其他查询"],
+  "error_cases": [{"error": "并行查询消耗过多CPU影响在线服务", "solution": "限制并行度，使用资源队列隔离"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["查询执行计划", "并行计算"], "next_skills": ["adaptive-query"], "related_skills": ["bitmap-scan", "table-scan"], "scenarios": ["数据仓库", "OLAP"]},
+  "related_terms": ["bitmap-scan", "adaptive-query"],
+  "tags": ["并行", "性能", "OLAP"],
+  "source": "数据库调优"
+}

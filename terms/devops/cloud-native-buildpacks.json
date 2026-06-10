@@ -1,0 +1,19 @@
+{
+  "id": "devops_cloud_native_buildpacks",
+  "term": "Cloud Native Buildpacks",
+  "translation": "云原生构建包",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "CNCF孵化的Buildpacks标准实现，定义了Platform API和Buildpack API，支持生成符合OCI标准的多层容器镜像。",
+  "actual_meaning": "Cloud Native Buildpacks（CNB）是Buildpacks的标准化实现，由Heroku和Pivotal发起，现为CNCF Sandbox项目。定义了三个核心API：Platform API（平台集成）、Buildpack API（语言检测和构建）和Distribution API（分发）。支持rebasing（更新基础镜像层而不重新构建）和扩展（extensions）。",
+  "when_used": "1. 企业级容器镜像标准化\n2. 需要rebasing快速更新基础镜像\n3. 多团队统一构建流程\n4. 与Kubernetes平台深度集成",
+  "example": "```bash\n# 使用CNB Platform API\npack build myapp \\\n  --builder cnbs/sample-builder:bionic \\\n  --env BP_JVM_VERSION=17\n\n# Rebasing（更新基础镜像层）\npack rebase myapp\n\n# 自定义Buildpack\n# bin/detect - 检测阶段\n# bin/build - 构建阶段\n# buildpack.toml - Buildpack元数据\n\necho '{\"buildpacks\": [{\"id\": \"my-buildpack\", \"version\": \"1.0\"}]}' > buildpack.toml\n```",
+  "best_practices": ["使用rebasing而非rebuild更新基础镜像", "利用Buildpack的缓存层加速构建", "遵循CNB API规范开发自定义Buildpack"],
+  "common_mistakes": ["混淆Buildpack版本和Builder版本", "rebasing时目标基础镜像不兼容", "自定义Buildpack未正确处理缓存层"],
+  "error_cases": [{"error": "Rebase failed", "solution": "检查目标基础镜像是否与原Buildpack兼容"}, {"error": "Buildpack API version mismatch", "solution": "确保Buildpack的api版本与Platform兼容"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["buildpacks"], "next_skills": [], "related_skills": ["kaniko", "buildah-devops"], "scenarios": ["企业级镜像标准化", "快速基础镜像更新"]},
+  "related_terms": ["devops_buildpacks"],
+  "tags": ["devops", "容器", "CNCF", "Buildpacks", "OCI"],
+  "source": "开发者知识图谱"
+}

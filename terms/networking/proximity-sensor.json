@@ -1,0 +1,19 @@
+{
+  "id": "networking_proximity_sensor",
+  "term": "Proximity Sensor",
+  "translation": "接近传感器",
+  "layer": "术语层",
+  "category": "networking",
+  "difficulty": "beginner",
+  "definition": "Proximity Sensor API 读取设备接近传感器数据，检测物体（通常是用户面部）与设备的距离。",
+  "actual_meaning": "基于 Generic Sensor Model，返回距离（厘米）和是否接近的布尔值，常用于通话时自动关闭屏幕等功能。",
+  "when_used": "通话时自动锁屏、手势检测、物体接近检测、交互式应用。",
+  "example": "const sensor = new ProximitySensor();\nsensor.addEventListener('reading', () => {\n  console.log('Distance:', sensor.distance);\n  console.log('Near:', sensor.near);\n  if (sensor.near) {\n    // 物体接近\n  }\n});\nsensor.start();",
+  "best_practices": ["结合其他传感器综合判断", "提供灵敏度设置", "处理传感器不可用的回退"],
+  "common_mistakes": ["忽略环境光干扰", "未处理传感器不可用", "误判接近事件"],
+  "error_cases": [{"error": "ProximitySensor not available", "solution": "检查设备是否有接近传感器，使用特性检测提供回退"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["sensor-api"], "next_skills": ["ambient-light"], "related_skills": ["ambient-light"], "scenarios": ["通话锁屏", "手势检测", "交互控制"]},
+  "related_terms": ["sensor-api", "ambient-light"],
+  "tags": ["networking", "sensor", "proximity", "web-api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/ProximitySensor"
+}

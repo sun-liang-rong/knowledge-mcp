@@ -1,0 +1,19 @@
+{
+  "id": "llm_gemini_architecture",
+  "term": "Gemini Architecture",
+  "translation": "Gemini架构",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "expert",
+  "definition": "Google DeepMind开发的原生多模态大语言模型架构，从预训练阶段就同时处理文本、图像、音频和视频。",
+  "actual_meaning": "在实际开发中，Gemini系列（Nano/Pro/Ultra/Flash）是Google的旗舰LLM，原生支持多模态输入。Gemini 1.5 Pro支持100万token上下文窗口。使用MoE架构和高效注意力机制。",
+  "when_used": "需要原生多模态能力、超长上下文处理、Google Cloud AI服务时使用。",
+  "example": "import google.generativeai as genai\ngenai.configure(api_key='YOUR_API_KEY')\nmodel = genai.GenerativeModel('gemini-1.5-pro')\n# 文本生成\nresponse = model.generate_content('Explain quantum computing')\n# 多模态输入\nimport PIL.Image\nimage = PIL.Image.open('image.jpg')\nresponse = model.generate_content(['Describe this image', image])\n# 超长上下文\nresponse = model.generate_content([long_document, 'Summarize this document'])",
+  "best_practices": ["利用原生多模态能力", "使用Gemini 1.5 Pro处理超长文档", "选择合适规模的模型（Nano/Pro/Ultra）"],
+  "common_mistakes": ["忽略多模态输入的预处理", "不考虑API的速率限制", "混淆不同版本的能力差异"],
+  "error_cases": [{"error": "多模态理解不准确", "solution": "优化输入格式，提供更清晰的指令"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["transformer", "multimodal-model"], "next_skills": ["claude-architecture"], "related_skills": ["claude-architecture", "gpt-architecture"], "scenarios": ["多模态应用", "长文档处理"]},
+  "related_terms": ["claude-architecture", "gpt-architecture", "multimodal-model"],
+  "tags": ["architecture", "gemini", "multimodal"],
+  "source": "Google DeepMind 2023"
+}

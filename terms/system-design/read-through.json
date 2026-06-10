@@ -1,0 +1,19 @@
+{
+  "id": "system-design_read-through",
+  "term": "Read-Through Pattern",
+  "translation": "读穿透模式",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "缓存代理模式，应用程序只与缓存交互，缓存层自动从数据源加载缺失数据，简化应用层逻辑。",
+  "actual_meaning": "Read-Through将数据加载逻辑封装在缓存层中，应用无需关心缓存未命中时的处理，由缓存库或中间件自动完成。",
+  "when_used": "当希望简化应用层缓存逻辑、统一数据加载策略时使用Read-Through模式。",
+  "example": "// Read-Through实现 (以Caffeine为例)\nLoadingCache<String, User> cache = Caffeine.newBuilder()\n  .maximumSize(10000)\n  .expireAfterWrite(Duration.ofMinutes(30))\n  .build(userId -> {\n    // 缓存未命中时自动调用\n    return userRepository.findById(userId);\n  });\n\n// 使用: 直接从缓存获取，未命中自动加载\nUser user = cache.get(\"user:123\");\n\n// Spring Cache注解方式\n@Cacheable(value = \"users\", key = \"#userId\")\npublic User getUser(long userId) {\n  return userRepository.findById(userId);  // 缓存未命中时调用\n}",
+  "best_practices": ["使用LoadingCache统一加载逻辑", "设置合理的过期和大小限制", "处理加载失败的降级策略", "预热关键缓存"],
+  "common_mistakes": ["加载逻辑耗时过长阻塞请求", "不处理加载异常导致缓存污染", "缓存穿透防护缺失"],
+  "error_cases": [{"error": "缓存加载失败导致请求阻塞", "solution": "设置加载超时和降级策略"}, {"error": "大量并发请求同时触发加载", "solution": "Caffeine自动合并相同key的加载请求"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_cache-aside"], "next_skills": ["system-design_write-through"], "related_skills": ["system-design_write-behind"], "scenarios": ["统一缓存策略", "微服务缓存层", "ORM二级缓存"]},
+  "related_terms": ["cache-aside", "write-through", "caching"],
+  "tags": ["cache", "pattern", "read"],
+  "source": "Caffeine/Spring Cache文档"
+}

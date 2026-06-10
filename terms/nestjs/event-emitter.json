@@ -1,0 +1,38 @@
+{
+  "id": "nestjs_event-emitter",
+  "term": "Event Emitter",
+  "translation": "事件发射器",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "事件发射器实现了发布-订阅模式。NestJS 通过 @nestjs/event-emitter 包（基于 EventEmitter2）提供模块内的事件驱动通信机制。",
+  "actual_meaning": "EventEmitterModule 允许应用内部实现松耦合的事件驱动架构。通过 @OnEvent() 装饰器订阅事件，通过 EventEmitter2.emit() 发布事件。适合解耦业务逻辑，如用户注册后发送欢迎邮件、下单后更新库存。",
+  "when_used": "业务逻辑解耦、异步任务触发、跨模块通信、审计日志记录。",
+  "example": "```typescript\nimport { OnEvent } from '@nestjs/event-emitter';\nimport { EventEmitter2 } from 'eventemitter2';\n\n// 发布事件\n@Injectable()\nexport class UsersService {\n  constructor(private eventEmitter: EventEmitter2) {}\n\n  async create(dto: CreateUserDto) {\n    const user = await this.usersRepository.save(dto);\n    this.eventEmitter.emit('user.created', user);\n    return user;\n  }\n}\n\n// 订阅事件\n@Injectable()\nexport class NotificationService {\n  @OnEvent('user.created')\n  handleUserCreated(user: User) {\n    console.log(`Send welcome email to ${user.email}`);\n  }\n}\n\n@Module({\n  imports: [EventEmitterModule.forRoot()],\n})\nexport class AppModule {}\n```",
+  "best_practices": [
+    "事件名称使用点分隔的命名空间（如 order.created）",
+    "事件处理器应轻量且快速，重逻辑委托给队列",
+    "使用事件 DTO 定义事件数据结构"
+  ],
+  "common_mistakes": [
+    "事件处理器中抛出异常会中断事件传播",
+    "过度使用事件导致代码流程难以追踪",
+    "未在模块中导入 EventEmitterModule.forRoot()"
+  ],
+  "error_cases": [
+    {
+      "error": "Event handler not triggered",
+      "solution": "确认 EventEmitterModule.forRoot() 已导入，@OnEvent 装饰器中的事件名与 emit 一致"
+    }
+  ],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["发布-订阅模式", "NestJS 模块"],
+    "next_skills": ["cqrs", "event-sourcing", "message-queue"],
+    "related_skills": ["microservice", "scheduling", "cqrs"],
+    "scenarios": ["业务解耦", "审计日志", "异步通知"]
+  },
+  "related_terms": ["nestjs_cqrs", "nestjs_microservice", "nestjs_scheduling"],
+  "tags": ["event", "pub-sub", "decoupling", "patterns"],
+  "source": "https://docs.nestjs.com/techniques/events"
+}

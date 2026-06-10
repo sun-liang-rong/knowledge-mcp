@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-show-prompts",
+  "term": "Aider Show Prompts",
+  "translation": "Aider显示提示词",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "advanced",
+  "definition": "Aider的调试功能，显示发送给AI模型的完整prompt内容，包括系统提示、文件内容、聊天历史等。",
+  "actual_meaning": "Show Prompts让开发者看到Aider发送给模型的完整请求。这对于理解AI的决策过程、调试输出问题、优化token使用非常有价值。",
+  "when_used": "1. 调试AI输出问题\n2. 理解token消耗\n3. 优化prompt策略\n4. 学习Aider的工作原理\n5. 排查上下文不足问题",
+  "example": "```bash\n# 显示完整prompt\n/show-prompts\n\n# 启动时显示\naider --show-prompts\n\n# 输出示例:\n# === SYSTEM PROMPT ===\n# You are an expert pair programmer...\n# \n# === REPO MAP ===\n# src/main.py:\n#   class App\n# \n# === FILES ===\n# --- src/main.py ---\n# def main():\n#     print('hello')\n# \n# === CHAT HISTORY ===\n# user: Add logging\n# assistant: I'll add logging...\n# \n# === CURRENT REQUEST ===\n# user: Also add error handling\n```\n\n```bash\n# 分析token使用\n# show-prompts会显示每个部分的token数\n# SYSTEM: 500 tokens\n# REPO MAP: 300 tokens\n# FILES: 2000 tokens\n# HISTORY: 1000 tokens\n# REQUEST: 100 tokens\n# TOTAL: 3900 tokens\n```\n\n```python\n# 理解Aider的prompt结构\nprompt_structure = {\n    \"system\": \"角色定义和编辑格式说明\",\n    \"repo_map\": \"仓库结构摘要\",\n    \"files\": \"已添加文件的内容\",\n    \"history\": \"聊天历史\",\n    \"request\": \"当前用户请求\"\n}\n\n# 优化建议\n# 1. 减少不必要的文件\n# 2. 压缩聊天历史\n# 3. 优化repo-map大小\n# 4. 精简系统提示\n```",
+  "best_practices": ["调试时使用show-prompts", "分析token分布优化配置", "理解Aider的prompt架构"],
+  "common_mistakes": ["不看prompt就抱怨AI输出差", "忽略token消耗分布", "不基于prompt分析优化"],
+  "error_cases": [{"error": "Prompt too long", "solution": "减少文件数量或使用/clear清理历史"}, {"error": "Missing context", "solution": "添加更多文件或增加diff-context"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["aider-code-mode"], "next_skills": [], "related_skills": ["aider-show-repo-map", "aider-tokens"], "scenarios": ["调试优化", "深度理解"]},
+  "related_terms": ["aider-show-repo-map", "aider-tokens", "aider-cost"],
+  "tags": ["aider", "debug", "prompt", "tokens"],
+  "source": "Aider文档 Show Prompts"
+}

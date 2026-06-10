@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_sharp",
+  "term": "Sharp",
+  "translation": "Sharp",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Sharp 是 Node.js 高性能图像处理库，基于 libvips，支持图片缩放、裁剪、格式转换等操作。",
+  "实际含义": "Sharp 的处理速度远超其他 Node.js 图像库，支持流式处理大图，内存占用低。是图片处理的首选方案。",
+  "when_used": "图片缩放裁剪、生成缩略图、格式转换（WebP/AVIF）、图片压缩优化时。",
+  "example": "const sharp = require('sharp');\n\n// 缩放和裁剪\nawait sharp('input.jpg')\n  .resize(300, 200, { fit: 'cover' })\n  .toFormat('webp', { quality: 80 })\n  .toFile('output.webp');\n\n// 生成缩略图\nawait sharp('photo.jpg')\n  .resize(150)\n  .jpeg({ quality: 70 })\n  .toBuffer();\n\n// 图片信息\nconst metadata = await sharp('image.png').metadata();\nconsole.log(metadata.width, metadata.height, metadata.format);",
+  "best_practices": ["使用 toBuffer 而非 toFile 处理临时图片", "设置 fit 选项控制裁剪行为", "使用 WebP/AVIF 格式减小体积"],
+  "common_mistakes": ["不处理大图片的内存限制", "不设置并发限制导致内存溢出", "在 Docker 中未安装 libvips"],
+  "error_cases": [{"error": "sharp: Installation error", "solution": "在 Docker 中需要安装 libvips-dev，或使用 npm rebuild sharp"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["canvas-node"], "related_skills": ["jimp"], "scenarios": ["图片处理", "缩略图生成", "格式转换"]},
+  "related_terms": ["jimp", "canvas-node"],
+  "tags": ["image", "performance", "media"],
+  "source": "https://sharp.pixelplumbing.com/"
+}

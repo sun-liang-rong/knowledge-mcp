@@ -1,0 +1,19 @@
+{
+  "id": "system-design_cqrs-es",
+  "term": "CQRS with Event Sourcing",
+  "translation": "CQRS结合事件溯源",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "expert",
+  "definition": "将CQRS（命令查询职责分离）与事件溯源（Event Sourcing）结合使用的架构模式，写操作以事件形式存储，读操作从物化视图查询。",
+  "actual_meaning": "写端处理命令并产生事件，事件存储在Event Store中。读端消费事件构建物化视图（Projection）。实现了读写完全独立扩展和完整的审计追踪。",
+  "when_used": "需要读写负载独立扩展；需要完整的操作审计日志；需要支持时间旅行查询；复杂领域模型的事件驱动系统。",
+  "example": "// CQRS+ES架构示例\n// 命令端 - 处理写操作\npublic class OrderCommandHandler {\n  public void handle(CreateOrderCommand cmd) {\n    OrderAggregate order = new OrderAggregate();\n    order.apply(new OrderCreatedEvent(cmd.getOrderId(),\n      cmd.getItems(), cmd.getTotal()));\n    eventStore.append(\"order-\" + cmd.getOrderId(),\n      order.getPendingEvents());\n  }\n}\n\n// 查询端 - 从物化视图读取\npublic class OrderQueryService {\n  public OrderView getOrder(String orderId) {\n    return readModelRepository.findById(orderId);\n  }\n}\n\n// 事件处理器 - 更新读模型\n@EventHandler\npublic void on(OrderCreatedEvent event) {\n  OrderView view = new OrderView(event.getOrderId(),\n    event.getItems(), event.getTotal());\n  readModelRepository.save(view);\n}",
+  "best_practices": ["事件设计要体现业务语言而非技术细节", "事件schema要做好版本兼容", "读模型可以针对不同查询场景优化", "处理好事件消费的幂等性和顺序性"],
+  "common_mistakes": ["事件粒度设计不当（太细或太粗）", "读写模型数据不一致（最终一致性延迟）", "事件schema变更导致历史事件无法重放", "过度设计，简单CRUD场景不需要此模式"],
+  "error_cases": [{"error": "读模型数据与事件存储不一致", "solution": "实现读模型的重建机制，可以从事件存储重新播放事件构建读模型"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["system-design_cqrs", "system-design_event-sourcing", "system-design_database-per-service"], "next_skills": ["system-design_distributed-transactions"], "related_skills": ["system-design_cqrs", "system-design_event-sourcing"], "scenarios": ["复杂领域模型系统", "需要完整审计的操作", "读写负载差异大的系统"]},
+  "related_terms": ["cqrs", "event-sourcing", "database-per-service"],
+  "tags": ["cqrs", "event-sourcing", "architecture", "ddd"],
+  "source": "领域驱动设计与事件驱动架构"
+}

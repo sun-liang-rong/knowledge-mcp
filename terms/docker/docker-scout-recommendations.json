@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_scout_recommendations",
+  "term": "Docker Scout Recommendations",
+  "translation": "Docker Scout 修复建议",
+  "layer": "最佳实践层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "docker scout recommendations 基于镜像分析结果提供具体的安全修复建议，包括基础镜像升级和包更新建议。",
+  "actual_meaning": "将漏洞扫描结果转化为可操作的修复建议，帮助开发者快速定位和修复安全问题。",
+  "when_used": "需要修复镜像漏洞时、选择更安全的基础镜像时、优化镜像安全策略时。",
+  "example": "docker scout recommendations myapp:latest\ndocker scout recommendations --only-refresh myapp:latest",
+  "best_practices": ["按建议优先级逐步修复", "验证建议的兼容性后再实施", "关注基础镜像的长期维护状态"],
+  "common_mistakes": ["盲目应用所有建议而不验证兼容性", "忽略建议中的基础镜像升级"],
+  "error_cases": [{"error": "建议的包版本不可用", "solution": "检查建议的版本是否与当前基础镜像兼容，必要时更换基础镜像"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-scout-cves"], "next_skills": ["docker-scout-sbom"], "related_skills": ["docker-scout-compare"], "scenarios": ["漏洞修复", "镜像安全优化", "基础镜像选择"]},
+  "related_terms": ["docker-scout-cves", "docker-scout-compare"],
+  "tags": ["docker", "scout", "security", "remediation"],
+  "source": "https://docs.docker.com/scout/recommendations/"
+}

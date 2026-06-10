@@ -1,0 +1,32 @@
+{
+  "id": "python_magic_methods",
+  "term": "Magic Methods",
+  "translation": "魔术方法",
+  "layer": "概念层",
+  "category": "python",
+  "sub_category": "Python",
+  "difficulty": "intermediate",
+  "definition": "魔术方法（又称dunder方法）是以双下划线开头和结尾的特殊方法，Python在特定语法操作时自动调用它们，用于自定义类的行为。",
+  "actual_meaning": "魔术方法是Python面向对象编程的核心机制，使得自定义类可以像内置类型一样支持运算符重载、容器协议、上下文管理等功能。常见的如__init__初始化、__str__字符串表示、__len__获取长度、__getitem__索引访问等。掌握魔术方法是编写Pythonic代码的关键。",
+  "when_used": "1. 运算符重载（__add__、__eq__、__lt__等）\n2. 自定义容器类型（__len__、__getitem__、__iter__等）\n3. 上下文管理器（__enter__、__exit__）\n4. 自定义对象的字符串表示（__str__、__repr__）\n5. 属性访问控制（__getattr__、__setattr__、__delattr__）\n6. 可调用对象（__call__）",
+  "example": "```python\nclass Money:\n    def __init__(self, amount, currency='CNY'):\n        self.amount = amount\n        self.currency = currency\n\n    def __str__(self):\n        return f'{self.amount} {self.currency}'\n\n    def __repr__(self):\n        return f'Money({self.amount!r}, {self.currency!r})'\n\n    def __add__(self, other):\n        if isinstance(other, Money) and self.currency == other.currency:\n            return Money(self.amount + other.amount, self.currency)\n        raise TypeError('无法相加不同币种')\n\n    def __eq__(self, other):\n        return self.amount == other.amount and self.currency == other.currency\n\na = Money(100)\nb = Money(200)\nprint(a + b)        # 300 CNY\nprint(repr(a))       # Money(100, 'CNY')\nprint(a == b)        # False\n```",
+  "common_misunderstanding": "1. __str__和__repr__的区别：__str__面向用户，__repr__面向开发者\n2. 认为魔术方法只能通过特殊语法触发，实际上也可以显式调用（如obj.__len__()）\n3. 忘记__hash__和__eq__需要一起定义，否则可能导致set/dict行为异常",
+  "error_cases": [
+    {
+      "error": "TypeError: object does not support indexing",
+      "description": "类没有定义__getitem__方法",
+      "solution": "实现__getitem__方法支持索引访问"
+    },
+    {
+      "error": "TypeError: argument of type 'X' is not iterable",
+      "description": "类没有定义__contains__或__iter__方法",
+      "solution": "实现__contains__或__iter__方法支持in运算符"
+    }
+  ],
+  "related_terms": ["python_descriptor", "python_metaclass", "python_class", "python_operator_overloading"],
+  "tags": ["python", "Python", "intermediate", "魔术方法", "面向对象"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ai_prefix_tuning",
+  "term": "Prefix Tuning",
+  "translation": "前缀调优",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "在Transformer的每一层注意力中添加可学习的前缀向量，冻结原始模型参数，只训练前缀的参数高效微调方法。",
+  "actual_meaning": "在实际开发中，前缀调优在每层的Key和Value前拼接可训练的前缀向量，影响模型的注意力计算。比提示调优更强大因为影响每层，但仍比全参数微调轻量。",
+  "when_used": "生成任务适配、多任务学习、需要更强适配能力但资源有限时使用。",
+  "example": "from peft import PrefixTuningConfig, get_peft_model\nconfig = PrefixTuningConfig(\n    task_type='CAUSAL_LM',\n    num_virtual_tokens=30,\n    prefix_projection=True  # 使用投影层\n)\nmodel = get_peft_model(base_model, config)\n# 前缀向量在每层注意力中使用",
+  "best_practices": ["调整前缀长度平衡效果和效率", "使用投影层提升表达能力", "对不同任务使用不同前缀"],
+  "common_mistakes": ["前缀过长导致效率下降", "不使用投影层效果差", "与prompt tuning混淆"],
+  "error_cases": [{"error": "前缀调优训练不稳定", "solution": "降低学习率或使用投影层稳定训练"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["fine-tuning-adv", "prompt-tuning"], "next_skills": ["adapter-tuning"], "related_skills": ["prompt-tuning", "lora"], "scenarios": ["生成任务适配", "多任务学习"]},
+  "related_terms": ["prompt-tuning", "adapter-tuning", "fine-tuning-adv"],
+  "tags": ["peft", "prefix", "tuning"],
+  "source": "Li & Liang 2021"
+}

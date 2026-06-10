@@ -1,0 +1,21 @@
+{
+  "id": "rag_chunking",
+  "term": "Chunking",
+  "translation": "文档分块",
+  "layer": "概念层",
+  "category": "rag",
+  "sub_category": "检索增强生成",
+  "difficulty": "intermediate",
+  "definition": "将长文档分割为适合向量化和检索的小段落的技术。",
+  "actual_meaning": "Chunking策略直接影响RAG系统的检索质量。分块太大会丢失精确性，太小会丢失上下文。常用策略包括固定长度分块、按语义分块、按句子分块等。重叠分块能保持跨块信息的连贯性。",
+  "when_used": "1. 处理长文档的向量化\n2. 优化检索精度\n3. 控制上下文窗口使用\n4. 提升RAG系统效果",
+  "example": "```python\nfrom langchain.text_splitter import RecursiveCharacterTextSplitter\n\nsplitter = RecursiveCharacterTextSplitter(\n    chunk_size=500,\n    chunk_overlap=50,\n    separators=['\\n\\n', '\\n', '。', '，']\n)\nchunks = splitter.split_text(long_document)\n```",
+  "common_misunderstanding": "1. 固定大小分块不考虑语义边界\n2. 忽略重叠的重要性\n3. 不同类型文档应使用不同策略",
+  "error_cases": [{"error": "上下文断裂", "description": "分块切断了完整的语义单元", "solution": "使用语义感知的分块策略"}],
+  "related_terms": ["embedding", "vector_search", "text_splitter", "context_window"],
+  "tags": ["rag", "检索增强生成", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

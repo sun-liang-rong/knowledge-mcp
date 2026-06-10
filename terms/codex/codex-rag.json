@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-rag",
+  "term": "Codex RAG",
+  "translation": "Codex 检索增强生成",
+  "layer": "架构层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "结合检索系统和 Codex 模型，从代码库中检索相关上下文后生成更准确的代码响应。",
+  "actual_meaning": "RAG 架构使 Codex 能够基于项目的实际代码库生成响应，而不是依赖通用知识，显著提高生成代码与项目的一致性。",
+  "when_used": "构建理解项目上下文的 AI 编程助手、处理大型代码库的问答系统时。",
+  "example": "```python\nfrom openai import OpenAI\nfrom vector_store import VectorStore\n\nclient = OpenAI()\nstore = VectorStore()\n\ndef rag_code_assistant(query: str) -> str:\n    # 1. 检索相关代码片段\n    relevant_chunks = store.search(query, top_k=5)\n    \n    # 2. 构建增强提示\n    context = \"\\n\\n\".join([f\"```{chunk.language}\\n{chunk.code}\\n```\" for chunk in relevant_chunks])\n    \n    prompt = f\"\"\"Based on the following code context:\n{context}\n\nAnswer the question: {query}\"\"\"\n    \n    # 3. 生成响应\n    response = client.chat.completions.create(\n        model=\"gpt-4\",\n        messages=[{\"role\": \"user\", \"content\": prompt}]\n    )\n    return response.choices[0].message.content\n```",
+  "best_practices": ["定期更新向量索引以反映代码变更", "优化检索策略提高相关性", "控制上下文长度避免超出 token 限制"],
+  "common_mistakes": ["向量索引过期导致检索到过时代码", "检索结果不够相关导致生成质量下降", "上下文过长导致成本过高"],
+  "error_cases": [{"error": "Retrieved code is outdated", "solution": "建立代码变更时的自动索引更新机制"}, {"error": "Context too long", "solution": "优化检索策略减少不相关内容"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-embeddings", "codex-api"], "next_skills": ["codex-agents"], "related_skills": ["codex-embeddings", "codex-fine-tuning"], "scenarios": ["智能代码助手", "代码库问答", "文档生成"]},
+  "related_terms": ["codex-embeddings", "codex-agents"],
+  "tags": ["rag", "retrieval", "context-augmentation"],
+  "source": "https://platform.openai.com/docs/guides/retrieval-augmented-generation"
+}

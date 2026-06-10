@@ -1,0 +1,24 @@
+{
+  "id": "nodejs_zod",
+  "term": "Zod",
+  "translation": "Zod数据验证",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Node.js",
+  "difficulty": "intermediate",
+  "definition": "一个TypeScript优先的数据验证库，通过声明式Schema定义实现运行时数据验证和静态类型推断，零外部依赖。",
+  "actual_meaning": "Zod的核心价值是\"定义一次Schema，同时获得验证逻辑和TypeScript类型\"。它的API设计简洁直观，支持链式调用定义复杂的数据结构。广泛用于API请求验证、表单验证、环境变量校验、tRPC等场景，已成为TypeScript生态中最流行的数据验证方案。",
+  "when_used": "1. API请求体/查询参数的运行时验证\n2. 表单数据验证\n3. 环境变量和配置文件校验\n4. 与tRPC、React Hook Form等工具集成",
+  "example": "```javascript\nimport { z } from 'zod';\n\nconst UserSchema = z.object({\n  name: z.string().min(2).max(50),\n  email: z.string().email(),\n  age: z.number().int().positive().optional(),\n  role: z.enum(['admin', 'user', 'guest']),\n});\n\ntype User = z.infer<typeof UserSchema>; // 自动推断TypeScript类型\n\n// 运行时验证\nconst result = UserSchema.safeParse(inputData);\nif (result.success) {\n  console.log(result.data); // 类型安全的数据\n} else {\n  console.error(result.error.issues);\n}\n```",
+  "common_misunderstanding": "1. 误以为Zod只是运行时验证工具，实际上它的核心价值是类型推断与验证的统一\n2. 误以为Zod性能差不适合高并发场景，实际上Zod的验证性能已经过多次优化",
+  "error_cases": [
+    {"error": "ZodError: Expected string, received number", "description": "输入数据类型与Schema定义不匹配", "solution": "使用safeParse获取结构化错误信息，或使用parse的try/catch处理"},
+    {"error": "ZodError: Unrecognized key(s) in object", "description": "输入对象包含Schema未定义的字段", "solution": "使用strip()（默认）移除多余字段，或使用passthrough()保留多余字段"}
+  ],
+  "related_terms": ["trpc", "yup", "joi", "valibot"],
+  "tags": ["nodejs", "Node.js", "validation", "typescript", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "js_signals",
+  "term": "Signals",
+  "translation": "Signals",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "细粒度响应式状态管理原语。",
+  "实际含义": "Signals是一种新的响应式状态管理原语，在Solid.js、Preact、Angular等框架中使用。它提供了比useState更细粒度的响应式更新，性能更好。",
+  "when_used": "1. 响应式状态\n2. 性能优化\n3. 框架开发\n4. 状态管理\n5. 细粒度更新",
+  "example": "```javascript\n// 1. Solid.js Signals\nimport { createSignal } from 'solid-js';\n\nconst [count, setCount] = createSignal(0);\ncount(); // 0\nsetCount(1);\ncount(); // 1\n\n// 2. Preact Signals\nimport { signal, computed } from '@preact/signals';\n\nconst count = signal(0);\nconst double = computed(() => count.value * 2);\n\ncount.value = 1;\ndouble.value; // 2\n\n// 3. Angular Signals\nimport { signal, computed } from '@angular/core';\n\nconst count = signal(0);\nconst double = computed(() => count() * 2);\n\ncount.set(1);\ndouble(); // 2\n\n// 4. 使用场景\n// 细粒度更新\nconst name = signal('John');\nconst greeting = computed(() => `Hello, ${name.value}`);\n\n// 5. 与React对比\n// React: 状态变化 -> 重新渲染组件\n// Signals: 状态变化 -> 只更新依赖的DOM\n\n// 6. 好处\n// 性能更好\n// 自动追踪依赖\n// 不需要useMemo/useCallback\n// 更少的重新渲染\n\n// 7. 实际应用\nfunction Counter() {\n  const count = signal(0);\n  \n  return (\n    <button onClick={() => count.value++}>\n      {count}\n    </button>\n  );\n}\n```",
+  "best_practices": ["使用Signals进行状态管理", "理解细粒度更新", "与框架集成"],
+  "common_mistakes": ["不理解Signals", "过度使用", "性能问题"],
+  "error_cases": [{"error": "Signals不支持", "solution": "使用框架提供的Signals"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "reactivity"],
+    "next_skills": ["solid", "preact", "angular"],
+    "related_skills": ["reactivity", "state_management", "performance"],
+    "scenarios": ["响应式状态", "性能优化", "框架开发"]
+  },
+  "related_terms": ["reactivity", "state_management", "solid_js", "preact"],
+  "tags": ["JavaScript", "Signals", "响应式"],
+  "source": "Solid.js, Preact, Angular文档"
+}

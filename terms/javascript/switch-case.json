@@ -1,0 +1,19 @@
+{
+  "id": "javascript_switch_case",
+  "term": "switch...case",
+  "translation": "switch...case 语句",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "switch 语句对表达式求值后与多个 case 子句进行严格相等（===）比较，执行匹配的 case 代码块。支持 default 分支处理未匹配情况。",
+  "actual_meaning": "多分支条件判断的结构化写法，比多个 if-else 更清晰。注意每个 case 需要 break，否则会「贯穿」执行后续 case。",
+  "when_used": "需要根据一个变量的不同值执行不同逻辑时使用，如状态机、命令分发、枚举处理等。",
+  "example": "const status = 'loading';\n\nswitch (status) {\n  case 'idle':\n    console.log('Waiting...');\n    break;\n  case 'loading':\n    console.log('Loading...');\n    break;\n  case 'success':\n    console.log('Done!');\n    break;\n  case 'error':\n    console.log('Failed!');\n    break;\n  default:\n    console.log('Unknown status');\n}\n\n// 贯穿（fall-through）技巧\nswitch (day) {\n  case 'Monday':\n  case 'Tuesday':\n  case 'Wednesday':\n  case 'Thursday':\n  case 'Friday':\n    console.log('Weekday');\n    break;\n  case 'Saturday':\n  case 'Sunday':\n    console.log('Weekend');\n    break;\n}",
+  "best_practices": ["每个 case 都添加 break 或 return", "使用贯穿技巧处理多个 case 共享逻辑", "始终提供 default 分支", "复杂条件优先使用 Map 或对象映射替代"],
+  "common_mistakes": ["忘记 break 导致贯穿执行", "switch 使用严格相等比较，类型不同不匹配", "case 中声明变量需要块作用域 {}"],
+  "error_cases": [{"error": "switch 分支意外贯穿", "solution": "确保每个 case 结尾有 break 或 return，使用 ESLint no-fallthrough 规则检查"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_equality_comparison"], "next_skills": ["javascript_ternary", "javascript_strategy_pattern"], "related_skills": ["javascript_logical_operators"], "scenarios": ["状态机", "命令分发", "枚举处理"]},
+  "related_terms": ["if-else", "ternary", "equality-comparison"],
+  "tags": ["control-flow", "switch", "branching"],
+  "source": "ECMAScript Specification"
+}

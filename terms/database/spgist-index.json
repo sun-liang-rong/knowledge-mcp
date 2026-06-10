@@ -1,0 +1,19 @@
+{
+  "id": "database_spgist-index",
+  "term": "SP-GiST Index (Space-Partitioned GiST)",
+  "translation": "空间分区GiST索引",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "expert",
+  "definition": "PostgreSQL中基于空间分区的索引框架，使用非平衡的分区结构(如四叉树、KD树、基数树)索引非平衡数据结构。",
+  "actual_meaning": "SP-GiST在实际开发中用于电话号码前缀匹配、IP地址范围、邮编搜索等需要前缀树结构的场景。",
+  "when_used": "当数据具有前缀性质(如电话号码、IP地址)或需要空间分区搜索时使用SP-GiST索引。",
+  "example": "-- 电话号码前缀搜索\nCREATE INDEX idx_phone ON contacts USING SPGIST(phone_number text_ops);\n\nSELECT * FROM contacts WHERE phone_number ^@ '138';  -- 以138开头\n\n-- IP地址范围\nCREATE INDEX idx_ip ON access_log USING SPGIST(ip_address inet_ops);\n\nSELECT * FROM access_log\nWHERE ip_address <<= '192.168.1.0/24';  -- 属于该子网\n\n-- 范围类型\nCREATE INDEX idx_range ON events USING SPGIST(duration);\nSELECT * FROM events\nWHERE duration @> '2024-06-01'::date;",
+  "best_practices": ["对前缀搜索场景使用SP-GiST", "选择合适的操作符类(text_ops/inet_ops等)", "理解SP-GiST的不可变节点特性", "对比GIN/GiST选择最适合的索引"],
+  "common_mistakes": ["将SP-GiST用于不适合的场景", "不理解SP-GiST的平衡策略", "混淆SP-GiST和GiST的使用场景"],
+  "error_cases": [{"error": "SP-GiST索引构建缓慢", "solution": "SP-GiST适合读多写少的场景，批量导入后再建索引"}, {"error": "查询未使用SP-GiST索引", "solution": "检查是否使用了正确的操作符(如^@前缀操作符)"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["database_gist-index", "database_gin-index"], "next_skills": [], "related_skills": ["database_bloom-index"], "scenarios": ["电话号码搜索", "IP地址过滤", "前缀匹配"]},
+  "related_terms": ["index", "gist-index", "gin-index"],
+  "tags": ["index", "spgist", "prefix", "postgresql"],
+  "source": "PostgreSQL SP-GiST文档"
+}

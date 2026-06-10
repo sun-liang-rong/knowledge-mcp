@@ -1,0 +1,38 @@
+{
+  "id": "nodejs_module_system",
+  "term": "Module System",
+  "translation": "模块系统",
+  "category": "nodejs",
+  "sub_category": "核心概念",
+  "difficulty": "beginner",
+  "definition": "Node.js中组织和复用代码的机制，包括CommonJS和ES Modules两种主要系统。",
+  "实际含义": "Node.js的模块系统是代码组织的基础。CommonJS是Node.js的传统模块系统，使用require()和module.exports。ES Modules是JavaScript标准模块系统，使用import和export。Node.js 12+支持ES Modules，但需要配置或使用.mjs扩展名。",
+  "when_used": "1. 组织代码结构时\n2. 复用代码逻辑时\n3. 管理依赖关系时\n4. 构建大型应用时\n5. 发布npm包时",
+  "example": "```javascript\n// 1. CommonJS模块\n// math.js\nconst add = (a, b) => a + b;\nconst subtract = (a, b) => a - b;\nconst multiply = (a, b) => a * b;\n\n// 导出方式1\nmodule.exports = {\n  add,\n  subtract,\n  multiply\n};\n\n// 导出方式2\nexports.add = add;\nexports.subtract = subtract;\nexports.multiply = multiply;\n\n// main.js\nconst math = require('./math');\nconsole.log(math.add(1, 2)); // 3\n\n// 解构导入\nconst { add, subtract } = require('./math');\nconsole.log(add(1, 2)); // 3\n\n// 2. ES Modules\n// math.mjs 或 package.json中设置\"type\": \"module\"\nexport const add = (a, b) => a + b;\nexport const subtract = (a, b) => a - b;\nexport const multiply = (a, b) => a * b;\n\n// 默认导出\nexport default class Calculator {\n  add(a, b) { return a + b; }\n  subtract(a, b) { return a - b; }\n}\n\n// main.mjs\nimport Calculator, { add, subtract } from './math.mjs';\nconsole.log(add(1, 2)); // 3\n\n// 动态导入\nconst module = await import('./math.mjs');\nconsole.log(module.add(1, 2));\n\n// 3. CommonJS与ES Modules互操作\n// 在CommonJS中导入ES模块\nasync function loadESModule() {\n  const { add } = await import('./math.mjs');\n  console.log(add(1, 2));\n}\n\n// 在ES Modules中导入CommonJS\nimport { createRequire } from 'module';\nconst require = createRequire(import.meta.url);\nconst commonjsModule = require('./commonjs-module.cjs');\n\n// 4. 模块缓存\n// 每个模块只加载一次\nconst module1 = require('./math');\nconst module2 = require('./math');\nconsole.log(module1 === module2); // true\n\n// 5. 循环依赖\n// a.js\nconst b = require('./b');\nmodule.exports = {\n  name: 'a',\n  getB: () => b\n};\n\n// b.js\nconst a = require('./a');\nmodule.exports = {\n  name: 'b',\n  getA: () => a\n};\n\n// 6. 模块路径解析\nrequire('./math');      // 相对路径\nrequire('lodash');      // node_modules\nrequire('lodash/math'); // node_modules子目录\nrequire('/absolute/path/math'); // 绝对路径\n\n// 7. package.json中的模块配置\n// {\n//   \"name\": \"my-package\",\n//   \"version\": \"1.0.0\",\n//   \"main\": \"./dist/index.js\",        // CommonJS入口\n//   \"module\": \"./dist/index.mjs\",      // ES Modules入口\n//   \"exports\": {\n//     \".\": {\n//       \"import\": \"./dist/index.mjs\",\n//       \"require\": \"./dist/index.js\"\n//     },\n//     \"./utils\": {\n//       \"import\": \"./dist/utils.mjs\",\n//       \"require\": \"./dist/utils.js\"\n//     }\n//   },\n//   \"type\": \"module\"                    // 默认使用ES Modules\n// }\n\n// 8. 动态导入和代码分割\nasync function loadFeature() {\n  if (process.env.NODE_ENV === 'development') {\n    const devTools = await import('./dev-tools.js');\n    devTools.enableDevMode();\n  }\n}\n\n// 9. 模块级副作用\n// 只执行一次\nconsole.log('Module loaded');\n\n// 导出单例\nlet instance = null;\nmodule.exports = {\n  getInstance: () => {\n    if (!instance) {\n      instance = new DatabaseConnection();\n    }\n    return instance;\n  }\n};\n\n// 10. 条件导入\nlet fs;\nif (process.platform === 'win32') {\n  fs = require('fs-win32');\n} else {\n  fs = require('fs-posix');\n}\n```\n\n```typescript\n// 11. TypeScript模块\n// types.d.ts\ndeclare module 'my-module' {\n  export function add(a: number, b: number): number;\n  export function subtract(a: number, b: number): number;\n  \n  export interface Calculator {\n    add(a: number, b: number): number;\n    subtract(a: number, b: number): number;\n  }\n  \n  export default class implements Calculator {\n    add(a: number, b: number): number;\n    subtract(a: number, b: number): number;\n  }\n}\n\n// 使用\nimport Calculator, { add } from 'my-module';\n\n// 12. 模块别名\n// tsconfig.json\n// {\n//   \"compilerOptions\": {\n//     \"baseUrl\": \".\",\n//     \"paths\": {\n//       \"@/*\": [\"src/*\"],\n//       \"@utils/*\": [\"src/utils/*\"]\n//     }\n//   }\n// }\n\nimport { helper } from '@/utils/helper';\nimport { config } from '@utils/config';\n```",
+  "common_misunderstanding": "1. 混用CommonJS和ES Modules：应该选择一种并保持一致\n2. 忘记文件扩展名：ES Modules需要完整路径\n3. 不理解模块缓存：模块只加载一次\n4. 循环依赖问题：应该避免或正确处理\n5. 不使用package.json的exports：应该明确定义模块入口",
+  "error_cases": [
+    {
+      "error": "模块找不到",
+      "description": "require或import失败",
+      "solution": "检查路径是否正确，文件是否存在"
+    },
+    {
+      "error": "语法错误",
+      "description": "在CommonJS中使用ES Modules语法",
+      "solution": "统一使用一种模块系统，或正确配置"
+    },
+    {
+      "error": "循环依赖",
+      "description": "模块互相引用导致加载问题",
+      "solution": "重构代码，消除循环依赖"
+    }
+  ],
+  "related_terms": ["commonjs", "es_modules", "require", "import", "export", "npm", "package_json"],
+  "upstream_concepts": ["JavaScript基础", "包管理"],
+  "downstream_concepts": ["npm包", "构建工具", "代码组织"],
+  "tags": ["Node.js", "模块系统", "CommonJS", "ES Modules"],
+  "source": "Node.js官方文档, MDN模块文档",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

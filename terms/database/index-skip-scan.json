@@ -1,0 +1,19 @@
+{
+  "id": "database_index-skip-scan",
+  "term": "Index Skip Scan",
+  "translation": "索引跳跃扫描",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "当复合索引的前导列基数(Cardinality)较低时，优化器跳过前导列的不同值，直接在后续列上进行范围扫描的索引访问方式。",
+  "actual_meaning": "索引跳跃扫描在实际开发中使得某些看似无法使用复合索引的查询也能利用索引，避免全表扫描。",
+  "when_used": "当复合索引的第一列有少量不同值(如性别、状态)，但查询不包含该列条件时自动触发。",
+  "example": "-- 假设有索引 CREATE INDEX idx_status_email ON users(status, email)\n-- 查询不包含status但包含email\nEXPLAIN SELECT * FROM users WHERE email = 'test@example.com';\n\n-- 使用Skip Scan时的执行计划:\n-- Index Skip Scan on idx_status_email\n--   -> 对每个status值: Index Range Scan on email\n\n-- Oracle中的显式使用\nSELECT /*+ INDEX_SS(users idx_status_email) */ *\nFROM users WHERE email = 'test@example.com';",
+  "best_practices": ["确保前导列基数较低", "在WHERE条件中包含后续高基数列", "监控Skip Scan的实际效果", "对比其他访问路径的成本"],
+  "common_mistakes": ["期望所有复合索引都支持Skip Scan", "前导列基数过高导致效果差", "不理解Skip Scan的适用条件"],
+  "error_cases": [{"error": "Skip Scan未被选中", "solution": "检查前导列基数是否足够低，或使用Hint强制"}, {"error": "Skip Scan反而更慢", "solution": "前导列基数过高，考虑创建新的索引或调整查询"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_index", "database_execution-plan"], "next_skills": ["database_query-hint"], "related_skills": ["database_index-range-scan"], "scenarios": ["复合索引优化", "低基数前导列查询"]},
+  "related_terms": ["index-range-scan", "composite-index", "execution-plan"],
+  "tags": ["index", "optimization", "access-path"],
+  "source": "Oracle/MySQL优化器文档"
+}

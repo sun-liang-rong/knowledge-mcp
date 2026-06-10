@@ -1,0 +1,19 @@
+{
+  "id": "python_fastapi_response_model",
+  "term": "FastAPI Response Model",
+  "translation": "FastAPI 响应模型",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "FastAPI 中通过 response_model 参数声明接口返回数据的结构，用于自动序列化输出、过滤敏感字段和生成 OpenAPI 文档。",
+  "actual_meaning": "response_model 会拦截返回值并用 Pydantic 模型重新序列化，确保 API 响应与文档一致，同时可隐藏内部字段。",
+  "when_used": "需要控制 API 响应结构、隐藏敏感字段（如密码）、统一返回格式或自动生成接口文档时。",
+  "example": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass UserOut(BaseModel):\n    name: str\n    email: str\n\nclass UserIn(BaseModel):\n    name: str\n    email: str\n    password: str\n\n@app.post('/users', response_model=UserOut)\ndef create_user(user: UserIn):\n    return user",
+  "best_practices": ["请求模型和响应模型分开定义", "响应模型中排除敏感字段", "使用 response_model_exclude_unset=True 排除默认值字段"],
+  "common_mistakes": ["请求和响应共用同一个模型导致敏感信息泄露", "response_model 与实际返回类型不匹配", "忘记 response_model 会重新序列化导致性能损失"],
+  "error_cases": [{"error": "响应中包含不应暴露的字段", "solution": "创建独立的响应模型，只包含需要暴露的字段"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["fastapi", "pydantic-v2"], "next_skills": ["fastapi-path-params", "fastapi-dependency-injection"], "related_skills": ["pydantic-serialization"], "scenarios": ["API 响应格式统一", "敏感数据过滤", "OpenAPI 文档生成"]},
+  "related_terms": ["fastapi", "pydantic-v2", "openapi"],
+  "tags": ["fastapi", "response-model", "serialization", "api"],
+  "source": "FastAPI 官方文档"
+}

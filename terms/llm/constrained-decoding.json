@@ -1,0 +1,19 @@
+{
+  "id": "llm_constrained_decoding",
+  "term": "Constrained Decoding",
+  "translation": "约束解码",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "在解码过程中施加各种约束条件（词表约束、格式约束、语义约束）来控制LLM输出的技术。",
+  "actual_meaning": "在实际开发中，约束解码是结构化解码的更广泛概念，包括强制特定token出现、禁止某些token、限制输出长度等。vLLM、TGI等推理框架内置支持多种约束。",
+  "when_used": "需要精确控制输出格式、避免有害内容、强制特定术语时使用。",
+  "example": "from vllm import LLM, SamplingParams\nllm = LLM(model='model')\n# 使用guided decoding\nsampling_params = SamplingParams(\n    temperature=0.7,\n    max_tokens=100,\n    guided_decoding_backend='outlines',\n    guided_json={'type': 'object', 'properties': {'answer': {'type': 'string'}}}\n)\noutputs = llm.generate(['What is 2+2?'], sampling_params)",
+  "best_practices": ["选择合适的约束后端", "定义严格的约束条件", "处理约束无法满足的情况"],
+  "common_mistakes": ["约束过严导致无有效token可选", "不处理约束冲突", "忽略约束对生成质量的影响"],
+  "error_cases": [{"error": "约束解码陷入死循环", "solution": "设置最大尝试次数和回退策略"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["structured-decoding", "guided-generation"], "next_skills": ["json-constrained", "grammar-constrained"], "related_skills": ["structured-decoding", "guided-generation"], "scenarios": ["格式控制", "安全过滤"]},
+  "related_terms": ["structured-decoding", "guided-generation", "json-constrained"],
+  "tags": ["decoding", "constraint", "control"],
+  "source": "vLLM / TGI"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cloud_azure_cognitive_search",
+  "term": "Azure Cognitive Search",
+  "translation": "Azure 认知搜索",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Azure的AI驱动搜索服务，支持全文搜索、向量搜索和混合搜索，集成AI技能实现内容智能处理。",
+  "actual_meaning": "Azure Cognitive Search（原Azure Search）提供企业级搜索能力。支持向量搜索（与AI嵌入集成）、语义搜索、分面导航和自动补全。AI技能管道可自动提取和丰富文档内容（OCR、实体识别、关键短语提取）。是构建RAG应用的核心组件。",
+  "when_used": "1. 企业知识库搜索\n2. RAG应用的检索组件\n3. 电商产品搜索\n4. 文档智能搜索",
+  "example": "```python\nfrom azure.search.documents import SearchClient\nfrom azure.core.credentials import AzureKeyCredential\n\nclient = SearchClient(\n    endpoint=\"https://mysearch.search.windows.net\",\n    index_name=\"my-index\",\n    credential=AzureKeyCredential(\"your-key\")\n)\n\n# 全文搜索\nresults = client.search(\n    search_text=\"quantum computing\",\n    filter=\"category eq 'science'\",\n    order_by=[\"rating desc\"],\n    top=10\n)\n\nfor result in results:\n    print(f\"Title: {result['title']}, Score: {result['@search.score']}\")\n\n# 向量搜索\nfrom azure.search.documents.models import VectorizedQuery\n\nvector_query = VectorizedQuery(\n    vector=embedding_vector,\n    k_nearest_neighbors=50,\n    fields=\"content_vector\"\n)\n\nresults = client.search(\n    search_text=None,\n    vector_queries=[vector_query]\n)\n```",
+  "best_practices": ["使用混合搜索结合关键词和向量搜索", "配置语义排名器提升搜索质量", "使用AI技能管道自动处理文档"],
+  "common_mistakes": ["索引schema设计不合理导致搜索效果差", "向量维度与嵌入模型不匹配", "未配置语义排名导致相关性低"],
+  "error_cases": [{"error": "IndexerFailed", "solution": "检查数据源连接和AI技能配置"}, {"error": "Vector dimension mismatch", "solution": "确保索引向量字段维度与嵌入模型输出一致"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["azure-openai"], "related_skills": ["gcp-vertex-ai"], "scenarios": ["企业搜索", "RAG检索"]},
+  "related_terms": ["cloud_azure_openai"],
+  "tags": ["cloud", "Azure", "搜索", "AI", "RAG"],
+  "source": "开发者知识图谱"
+}

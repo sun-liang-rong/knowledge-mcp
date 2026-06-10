@@ -1,0 +1,21 @@
+{
+  "id": "claude-code_claude_code",
+  "term": "Claude Code",
+  "translation": "Claude代码助手",
+  "layer": "概念层",
+  "category": "claude-code",
+  "sub_category": "Claude CLI",
+  "difficulty": "beginner",
+  "definition": "Anthropic推出的AI编程助手，支持在终端、IDE和Web中使用Claude模型进行代码生成、审查和调试。",
+  "actual_meaning": "Claude Code是Anthropic的旗舰AI编程产品。它结合了Claude的强大代码理解能力，支持代码生成、重构、调试、测试等全流程开发任务。通过MCP协议可以扩展工具能力，通过CLAUDE.md可以自定义项目行为。",
+  "when_used": "1. 日常代码编写和调试\n2. 代码审查和重构\n3. 项目理解和文档生成\n4. 自动化开发任务",
+  "example": "```bash\n# 终端使用\nclaude \"帮我优化这个函数的性能\"\n\n# 代码审查\nclaude review src/app.ts\n\n# 生成测试\nclaude test src/utils.ts\n```",
+  "common_misunderstanding": "1. Claude Code不是简单的代码补全\n2. 需要理解上下文才能发挥最佳效果\n3. 不能完全替代人工审查",
+  "error_cases": [{"error": "上下文不足", "description": "Claude缺少项目上下文导致生成不相关代码", "solution": "使用CLAUDE.md配置项目信息和MCP工具"}],
+  "related_terms": ["claude_model", "mcp_integration", "code_generation", "ai_pair_programming"],
+  "tags": ["claude-code", "Claude CLI", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_routing",
+  "term": "Prompt Routing",
+  "translation": "提示路由",
+  "layer": "架构层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "根据输入特征将请求动态路由到最合适的提示模板或模型",
+  "actual_meaning": "在实际开发中，通过分类器或规则引擎分析输入，选择最适合的提示策略，如不同难度、不同语言或不同领域的专用提示",
+  "when_used": "当单一提示无法有效处理所有类型的输入，需要差异化策略时",
+  "example": "```python\nclass PromptRouter:\n    def __init__(self):\n        self.routes = {\n            'simple': SimplePrompt(),\n            'complex': ChainOfThoughtPrompt(),\n            'creative': CreativePrompt(),\n            'technical': TechnicalPrompt()\n        }\n        self.classifier = InputClassifier()\n    \n    def route(self, input_text):\n        category = self.classifier.classify(input_text)\n        prompt = self.routes.get(category, self.routes['simple'])\n        return prompt.execute(input_text)\n```",
+  "best_practices": ["基于输入特征进行路由", "实现路由回退机制", "监控各路由的使用和效果", "支持A/B测试不同路由策略"],
+  "common_mistakes": ["路由分类不准确", "未实现路由回退", "路由策略过于复杂难以维护"],
+  "error_cases": [{"error": "输入被路由到不合适的提示模板", "solution": "增加路由置信度检查，低置信度时使用通用提示"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-chaining-adv"], "next_skills": [], "related_skills": ["prompt-selection-pe", "query-routing-rag"], "scenarios": ["多类型输入处理", "智能客服", "自适应系统"]},
+  "related_terms": ["prompt-routing", "query-routing-rag", "prompt-selection-pe"],
+  "tags": ["routing", "dynamic", "classification", "adaptive"],
+  "source": "Prompt Routing Research"
+}

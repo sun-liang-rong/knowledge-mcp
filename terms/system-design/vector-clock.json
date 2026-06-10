@@ -1,0 +1,19 @@
+{
+  "id": "system-design_vector-clock",
+  "term": "Vector Clock",
+  "translation": "向量时钟",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "用于在分布式系统中追踪事件因果关系的数据结构，每个节点维护一个逻辑时钟向量，通过比较向量确定事件的先后顺序。",
+  "actual_meaning": "向量时钟在实际开发中用于检测并发写入冲突、实现最终一致性的冲突检测，被Amazon Dynamo、Riak等采用。",
+  "when_used": "当需要在最终一致性系统中检测写入冲突、确定事件因果关系或实现乐观并发控制时使用向量时钟。",
+  "example": "// 向量时钟实现\npublic class VectorClock {\n  Map<String, Long> clocks = new HashMap<>();\n  \n  // 本地事件发生时递增\n  public void increment(String nodeId) {\n    clocks.merge(nodeId, 1L, Long::sum);\n  }\n  \n  // 发送消息时附带当前时钟\n  public VectorClock snapshot() {\n    return new VectorClock(new HashMap<>(clocks));\n  }\n  \n  // 接收消息时合并时钟\n  public void merge(VectorClock remote) {\n    for (var entry : remote.clocks.entrySet()) {\n      clocks.merge(entry.getKey(), entry.getValue(), Math::max);\n    }\n    increment(localNodeId);\n  }\n  \n  // 判断因果关系\n  public Relation compareTo(VectorClock other) {\n    boolean before = false, after = false;\n    Set<String> allNodes = Sets.union(clocks.keySet(), other.clocks.keySet());\n    for (String node : allNodes) {\n      long a = clocks.getOrDefault(node, 0L);\n      long b = other.clocks.getOrDefault(node, 0L);\n      if (a < b) before = true;\n      if (a > b) after = true;\n    }\n    if (before && after) return Relation.CONCURRENT;\n    if (before) return Relation.BEFORE;\n    if (after) return Relation.AFTER;\n    return Relation.EQUAL;\n  }\n}",
+  "best_practices": ["限制向量大小(节点数过多时裁剪)", "结合版本向量检测冲突", "使用Dotted Version Vector改进", "理解与Lamport时钟的区别"],
+  "common_mistakes": ["向量时钟无限增长导致内存问题", "混淆向量时钟和Lamport时钟", "不理解并发(Concurrent)的含义"],
+  "error_cases": [{"error": "向量时钟过大占用过多内存", "solution": "实现向量裁剪(Vector Pruning)策略"}, {"error": "无法检测所有冲突", "solution": "使用Dotted Version Vectors改进"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_distributed-systems", "system-design_gossip-protocol"], "next_skills": ["system-design_lamport-timestamp"], "related_skills": ["system-design_eventual-consistency"], "scenarios": ["冲突检测", "因果排序", "最终一致性"]},
+  "related_terms": ["lamport-timestamp", "eventual-consistency", "gossip-protocol"],
+  "tags": ["distributed", "clock", "conflict-detection"],
+  "source": "Dynamo: Amazon's Highly Available Key-value Store"
+}

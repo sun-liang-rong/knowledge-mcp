@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_net",
+  "term": "net",
+  "translation": "网络模块",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 内置的 TCP/IPC 网络模块，提供创建 TCP 服务器和客户端的底层 API。",
+  "actual_meaning": "基于 libuv 实现的异步 TCP 通信，是 HTTP 模块的底层基础。支持 Unix socket 和 Windows named pipe 的 IPC 通信。",
+  "when_used": "需要创建原始 TCP 服务器、IPC 通信、自定义协议实现。",
+  "example": "const net = require('net');\n\n// TCP 服务器\nconst server = net.createServer((socket) => {\n  socket.on('data', (data) => {\n    console.log('Received:', data.toString());\n    socket.write('Echo: ' + data);\n  });\n});\nserver.listen(3000);\n\n// TCP 客户端\nconst client = net.createConnection({ port: 3000 }, () => {\n  client.write('Hello Server');\n});",
+  "best_practices": ["处理 socket 的 error 事件避免进程崩溃", "设置合理的超时和 keepAlive", "使用 IPC socket 进行进程间通信"],
+  "common_mistakes": ["不监听 error 事件导致未捕获异常", "不处理连接断开和重连逻辑", "在高并发场景不使用连接池"],
+  "error_cases": [{"error": "EADDRINUSE: address already in use :::3000", "solution": "端口被占用，更换端口或关闭占用进程"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["streams-readable"], "next_skills": ["tls", "dns"], "related_skills": ["tls", "dns", "crypto"], "scenarios": ["自定义 TCP 服务", "IPC 进程通信", "协议实现"]},
+  "related_terms": ["socket", "TCP", "IPC", "libuv", "createServer"],
+  "tags": ["core-module", "networking", "tcp"],
+  "source": "Node.js Documentation"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "js_symbol_iterator",
+  "term": "Symbol/Iterator",
+  "translation": "Symbol/迭代器",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "ES6引入的Symbol类型和迭代器协议。",
+  "actual_meaning": "Symbol是新的原始类型，用于创建唯一标识符。迭代器协议定义了如何遍历数据结构。它们是for...of、展开运算符、解构赋值的基础。理解它们有助于开发自定义数据结构。",
+  "when_used": "1. 唯一属性键\n2. 自定义迭代\n3. 协议实现\n4. 元编程\n5. 防止属性冲突",
+  "example": "```javascript\n// 1. Symbol\nconst sym1 = Symbol();\nconst sym2 = Symbol('description');\nconsole.log(sym1 === sym2); // false\n\n// 2. 作为属性键\nconst obj = {\n  [Symbol('id')]: 123,\n  name: 'John'\n};\n\n// 3. 内置Symbol\nSymbol.iterator\nSymbol.asyncIterator\nSymbol.toPrimitive\nSymbol.toStringTag\n\n// 4. 自定义迭代器\nclass Range {\n  constructor(start, end) {\n    this.start = start;\n    this.end = end;\n  }\n  \n  [Symbol.iterator]() {\n    let current = this.start;\n    const end = this.end;\n    \n    return {\n      next() {\n        return current <= end\n          ? { value: current++, done: false }\n          : { done: true };\n      }\n    };\n  }\n}\n\nfor (const num of new Range(1, 5)) {\n  console.log(num); // 1, 2, 3, 4, 5\n}\n\n// 5. 生成器函数\nfunction* fibonacci() {\n  let [a, b] = [0, 1];\n  while (true) {\n    yield a;\n    [a, b] = [b, a + b];\n  }\n}\n\nconst fib = fibonacci();\nfib.next().value; // 0\nfib.next().value; // 1\n```",
+  "best_practices": ["使用Symbol作为私有属性", "实现迭代器协议", "使用生成器简化迭代"],
+  "common_mistakes": ["Symbol不能new", "迭代器协议不理解", "生成器使用错误"],
+  "error_cases": [{"error": "Symbol比较错误", "solution": "Symbol是唯一的"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "prototype"],
+    "next_skills": ["generators", "async_iterators"],
+    "related_skills": ["iterator", "generator", "proxy"],
+    "scenarios": ["自定义数据结构", "迭代控制", "元编程"]
+  },
+  "related_terms": ["iterator", "generator", "iterable", "async_iterator"],
+  "tags": ["JavaScript", "ES6", "Symbol"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ai_speech-recognition",
+  "term": "Speech Recognition",
+  "translation": "语音识别",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "将人类语音自动转换为文字的技术，也称为自动语音识别（ASR）。",
+  "actual_meaning": "语音识别经历了从GMM-HMM到DNN-HMM再到端到端模型的发展。现代方法使用CTC、Attention或Transducer架构，直接从音频波形或频谱图预测文字。Whisper模型通过大规模弱监督训练，在多语言识别上达到了接近人类的水平。Conformer模型结合CNN和Transformer的优势，在工业界广泛应用。",
+  "when_used": "1. 语音助手和智能音箱\n2. 会议实时转写\n3. 语音搜索和语音输入\n4. 字幕自动生成\n5. 电话客服语音分析",
+  "example": "```python\nimport whisper\nimport torch\n\n# OpenAI Whisper语音识别\nmodel = whisper.load_model(\"base\")  # tiny/base/small/medium/large\n\n# 识别音频文件\nresult = model.transcribe(\"audio.mp3\")\nprint(\"识别结果:\", result[\"text\"])\nprint(\"检测语言:\", result[\"language\"])\n\n# 分段识别（带时间戳）\nfor segment in result[\"segments\"]:\n    start = segment[\"start\"]\n    end = segment[\"end\"]\n    text = segment[\"text\"]\n    print(f\"[{start:.1f}s - {end:.1f}s] {text}\")\n\n# 实时识别（使用PyAudio）\nimport pyaudio\nimport numpy as np\n\ndef realtime_recognition(model):\n    CHUNK = 16000 * 30  # 30秒\n    FORMAT = pyaudio.paFloat32\n    CHANNELS = 1\n    RATE = 16000\n    \n    p = pyaudio.PyAudio()\n    stream = p.open(format=FORMAT, channels=CHANNELS, rate=RATE, input=True, frames_per_buffer=1024)\n    \n    print(\"开始说话...\")\n    while True:\n        audio_data = []\n        for _ in range(CHUNK // 1024):\n            data = stream.read(1024)\n            audio_data.append(np.frombuffer(data, dtype=np.float32))\n        \n        audio = np.concatenate(audio_data)\n        result = model.transcribe(audio, language=\"zh\")\n        print(f\">>> {result['text']}\")\n\n# 使用Hugging Face的Wav2Vec2\nfrom transformers import Wav2Vec2ForCTC, Wav2Vec2Processor\n\nprocessor = Wav2Vec2Processor.from_pretrained(\"facebook/wav2vec2-large-960h\")\nmodel = Wav2Vec2ForCTC.from_pretrained(\"facebook/wav2vec2-large-960h\")\n```",
+  "best_practices": ["根据场景选择合适的模型大小", "对音频进行预处理（降噪、采样率统一）", "使用语言模型进行解码优化", "支持流式识别提升用户体验"],
+  "common_mistakes": ["忽略音频采样率匹配问题", "不处理背景噪声导致识别率下降", "使用过小的模型导致准确率不足", "忽略多语言场景的语言检测"],
+  "error_cases": [{"error": "识别准确率低", "solution": "使用更大的模型，添加语言模型纠错"}, {"error": "实时性差", "solution": "使用流式模型，降低音频块大小"}, {"error": "方言识别困难", "solution": "使用方言数据微调或多语言模型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["信号处理", "深度学习", "rnn"], "next_skills": ["whisper", "speaker-diarization", "voice-cloning"], "related_skills": ["text-to-speech", "speaker-recognition", "nlp"], "scenarios": ["语音助手", "会议转写", "字幕生成"]},
+  "related_terms": ["whisper", "text-to-speech", "tts", "asr", "wav2vec"],
+  "tags": ["AI", "语音识别", "ASR", "NLP"],
+  "source": "Whisper(Radford et al. 2022), Wav2Vec2, Conformer"
+}

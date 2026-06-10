@@ -1,0 +1,21 @@
+{
+  "id": "frontend_hydration",
+  "term": "Hydration",
+  "translation": "水合/激活",
+  "layer": "框架层",
+  "category": "frontend",
+  "sub_category": "渲染策略",
+  "difficulty": "advanced",
+  "definition": "将服务端渲染的静态HTML转变为可交互的客户端应用的过程。",
+  "actual_meaning": "Hydration是SSR的关键步骤。服务器生成HTML后，客户端JavaScript需要\"激活\"这些DOM元素，绑定事件处理器，恢复组件状态。这个过程如果耗时过长，用户会看到页面但无法交互（TTI延迟）。",
+  "when_used": "1. SSR应用的客户端激活\n2. 性能优化（减少hydration时间）\n3. 部分hydration（Islands Architecture）\n4. 流式hydration",
+  "example": "```javascript\n// Next.js自动处理hydration\n// 服务端渲染HTML\n// 客户端hydration\nimport { hydrateRoot } from 'react-dom/client';\n\nhydrateRoot(\n  document.getElementById('root'),\n  <App />\n);\n```",
+  "common_misunderstanding": "1. Hydration不是重新渲染\n2. 服务端和客户端状态必须一致\n3. 过大的hydration bundle影响性能",
+  "error_cases": [{"error": "Hydration不匹配", "description": "服务端和客户端HTML不一致", "solution": "使用suppressHydrationWarning或确保一致性"}],
+  "related_terms": ["ssr", "ssg", "islands_architecture", "streaming_ssr"],
+  "tags": ["frontend", "渲染策略", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

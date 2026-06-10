@@ -1,0 +1,19 @@
+{
+  "id": "llm_batch-api",
+  "term": "Batch API",
+  "translation": "批量API",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "LLM提供商提供的异步批量处理接口，允许一次性提交大量请求，以更低的成本和更高的吞吐量处理。",
+  "actual_meaning": "Batch API适用于不需要实时响应的大规模处理场景。提交一批请求后，系统在后台异步处理，通常24小时内返回结果。相比实时API，Batch API通常有50%的折扣，且没有并发限制。适合数据标注、内容审核、批量翻译等场景。",
+  "when_used": "1. 大规模数据标注\n2. 内容审核和分类\n3. 批量翻译\n4. 文档摘要生成\n5. 数据清洗和转换",
+  "example": "```python\nfrom anthropic import Anthropic\nimport json\n\nclient = Anthropic()\n\n# 创建批量请求文件\nrequests = []\ntexts = [\"文本1\", \"文本2\", \"文本3\", ...]  # 大量文本\n\nfor i, text in enumerate(texts):\n    requests.append({\n        \"custom_id\": f\"task-{i}\",\n        \"params\": {\n            \"model\": \"claude-sonnet-4-20250514\",\n            \"max_tokens\": 1024,\n            \"messages\": [\n                {\"role\": \"user\", \"content\": f\"请分类以下文本的情感（正面/负面/中性）：{text}\"}\n            ]\n        }\n    })\n\n# 写入JSONL文件\nwith open(\"batch_requests.jsonl\", \"w\") as f:\n    for req in requests:\n        f.write(json.dumps(req) + \"\\n\")\n\n# 上传文件\nbatch_input_file = client.files.create(\n    file=open(\"batch_requests.jsonl\", \"rb\"),\n    purpose=\"batch\"\n)\n\n# 创建批量任务\nbatch = client.batches.create(\n    input_file_id=batch_input_file.id,\n    endpoint=\"/v1/messages\",\n    completion_window=\"24h\"\n)\n\nprint(f\"批次ID: {batch.id}\")\nprint(f\"状态: {batch.status}\")\n\n# 查询状态\nbatch = client.batches.retrieve(batch.id)\nprint(f\"处理进度: {batch.request_counts}\")\n\n# 获取结果\nif batch.status == \"ended\":\n    results = client.files.content(batch.output_file_id)\n    for line in results.text.strip().split(\"\\n\"):\n        result = json.loads(line)\n        custom_id = result[\"custom_id\"]\n        content = result[\"result\"][\"message\"][\"content\"][0][\"text\"]\n        print(f\"{custom_id}: {content}\")\n\n# OpenAI Batch API\nfrom openai import OpenAI\nclient = OpenAI()\n\n# 类似的流程\nbatch_input_file = client.files.create(file=open(\"requests.jsonl\", \"rb\"), purpose=\"batch\")\nbatch = client.batches.create(input_file_id=batch_input_file.id, endpoint=\"/v1/chat/completions\", completion_window=\"24h\")\n```",
+  "best_practices": ["将大规模处理任务提交到Batch API降低成本", "合理分批避免单批次过大", "使用custom_id追踪每个请求的结果", "处理失败的请求需要重试机制"],
+  "common_mistakes": ["将需要实时响应的任务提交到Batch API", "不处理批量任务中的失败请求", "单批次文件过大导致上传失败", "不监控批量任务状态"],
+  "error_cases": [{"error": "批量任务超时", "solution": "减小批次大小或增加completion_window"}, {"error": "部分请求失败", "solution": "解析错误日志，重新提交失败请求"}, {"error": "结果格式解析错误", "solution": "检查JSONL格式，处理边界情况"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["llm-api"], "next_skills": ["async-api", "cost-optimization"], "related_skills": ["async-api", "prompt-caching-llm", "streaming"], "scenarios": ["数据标注", "批量处理", "成本优化"]},
+  "related_terms": ["async-api", "streaming", "prompt-caching-llm"],
+  "tags": ["LLM", "API", "批量处理", "成本优化"],
+  "source": "Anthropic Batch API, OpenAI Batch API"
+}

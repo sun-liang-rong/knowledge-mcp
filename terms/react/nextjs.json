@@ -1,0 +1,27 @@
+{
+  "id": "react_nextjs",
+  "term": "Next.js",
+  "translation": "React框架",
+  "layer": "框架层",
+  "category": "react",
+  "sub_category": "元框架",
+  "difficulty": "intermediate",
+  "definition": "Next.js是基于React的全栈Web框架，由Vercel开发和维护，提供服务端渲染（SSR）、静态站点生成（SSG）、增量静态再生（ISR）、API路由、文件系统路由、App Router等开箱即用的功能。",
+  "actual_meaning": "Next.js App Router（v13+）基于React Server Components构建，使用app目录结构定义路由，每个page.tsx默认是服务端组件。它支持Server Actions实现服务端表单处理，内置图片优化、字体优化、元数据管理等能力。在实际开发中，Next.js适合需要SEO、首屏性能和全栈能力的项目。",
+  "when_used": "1. 需要SEO优化的内容型网站（博客、电商、营销页面）\n2. 需要SSR/SSG混合渲染策略的应用\n3. 需要前后端一体的全栈项目，使用API Route或Server Actions",
+  "example": "```jsx\n// app/page.tsx - 服务端组件（默认）\nexport default async function HomePage() {\n  const data = await fetch('https://api.example.com/posts', {\n    cache: 'no-store' // SSR: 每次请求获取最新数据\n  });\n  const posts = await data.json();\n\n  return (\n    <main>\n      {posts.map(post => (\n        <article key={post.id}>\n          <h2>{post.title}</h2>\n          <p>{post.summary}</p>\n        </article>\n      ))}\n    </main>\n  );\n}\n\n// app/posts/[slug]/page.tsx - 动态路由\nexport default async function PostPage({ params }) {\n  const post = await getPost(params.slug);\n  return <article>{post.content}</article>;\n}\n\n// app/posts/[slug]/loading.tsx - 加载状态\nexport default function Loading() {\n  return <div>加载中...</div>;\n}\n\n// Server Actions\n'use server';\nexport async function createPost(formData) {\n  const title = formData.get('title');\n  await db.posts.create({ title });\n  revalidatePath('/posts');\n}\n```",
+  "common_misunderstanding": "1. 认为Next.js中所有组件都是服务端组件，实际上可以通过'use client'标记客户端组件\n2. 混淆Pages Router和App Router，两者是不同的路由和渲染模式",
+  "error_cases": [
+    {
+      "error": "Event handlers cannot be passed to Server Component",
+      "description": "在服务端组件中使用了onClick等客户端交互",
+      "solution": "将交互组件标记为'use client'，或将交互逻辑提取到客户端子组件中"
+    }
+  ],
+  "related_terms": ["react_server-components", "react_react-router", "react_suspense"],
+  "tags": ["react", "元框架", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "database_connection_pool",
+  "term": "Connection Pool",
+  "translation": "连接池",
+  "category": "database",
+  "sub_category": "性能优化",
+  "difficulty": "intermediate",
+  "definition": "预先创建并维护一组数据库连接，供应用程序重复使用的技术。",
+  "实际含义": "连接池是数据库性能优化的关键技术。它避免了频繁创建和销毁数据库连接的开销。连接池维护一组空闲连接，当应用需要时从池中获取，使用后归还。这显著提高了数据库访问性能，特别是在高并发场景下。",
+  "when_used": "1. 高并发应用时\n2. 数据库访问频繁时\n3. 连接建立开销大时\n4. 需要控制数据库连接数时\n5. 优化应用性能时",
+  "example": "```javascript\n// 1. Node.js连接池 (PostgreSQL)\nconst { Pool } = require('pg');\n\n// 创建连接池\nconst pool = new Pool({\n  host: 'localhost',\n  port: 5432,\n  database: 'mydb',\n  user: 'myuser',\n  password: 'mypassword',\n  max: 20, // 最大连接数\n  idleTimeoutMillis: 30000, // 空闲超时\n  connectionTimeoutMillis: 2000, // 连接超时\n});\n\n// 使用连接池\nasync function getUsers() {\n  const client = await pool.connect();\n  try {\n    const result = await client.query('SELECT * FROM users');\n    return result.rows;\n  } finally {\n    client.release(); // 归还连接到池\n  }\n}\n\n// 更简洁的方式\nasync function getUserById(id) {\n  const result = await pool.query('SELECT * FROM users WHERE id = $1', [id]);\n  return result.rows[0];\n}\n\n// 事务\nasync function transferMoney(fromId, toId, amount) {\n  const client = await pool.connect();\n  try {\n    await client.query('BEGIN');\n    \n    await client.query('UPDATE accounts SET balance = balance - $1 WHERE id = $2', [amount, fromId]);\n    await client.query('UPDATE accounts SET balance = balance + $1 WHERE id = $2', [amount, toId]);\n    \n    await client.query('COMMIT');\n  } catch (e) {\n    await client.query('ROLLBACK');\n    throw e;\n  } finally {\n    client.release();\n  }\n}\n\n// 监听连接池事件\npool.on('connect', () => {\n  console.log('New client connected to pool');\n});\n\npool.on('error', (err, client) => {\n  console.error('Unexpected error on idle client', err);\n});\n\npool.on('remove', () => {\n  console.log('Client removed from pool');\n});\n```\n\n```typescript\n// 2. TypeORM连接池配置\nimport { createConnection } from 'typeorm';\n\nconst connection = await createConnection({\n  type: 'postgres',\n  host: 'localhost',\n  port: 5432,\n  username: 'myuser',\n  password: 'mypassword',\n  database: 'mydb',\n  entities: [User, Post],\n  synchronize: true,\n  // 连接池配置\n  poolSize: 20, // 最大连接数\n  extra: {\n    max: 20,\n    min: 5, // 最小连接数\n    idleTimeoutMillis: 30000,\n    connectionTimeoutMillis: 2000\n  }\n});\n```\n\n```python\n# 3. Python连接池 (SQLAlchemy)\nfrom sqlalchemy import create_engine\nfrom sqlalchemy.orm import sessionmaker\nfrom sqlalchemy.pool import QueuePool\n\n# 创建连接池\nengine = create_engine(\n    'postgresql://user:password@localhost/mydb',\n    pool_size=20, # 连接池大小\n    max_overflow=10, # 超出pool_size后最多可创建的连接数\n    pool_timeout=30, # 获取连接的超时时间\n    pool_recycle=3600, # 连接回收时间\n    pool_pre_ping=True # 使用前检查连接是否有效\n)\n\n# 创建会话工厂\nSession = sessionmaker(bind=engine)\n\n# 使用会话\ndef get_users():\n    session = Session()\n    try:\n        users = session.query(User).all()\n        return users\n    finally:\n        session.close()\n\n# 使用上下文管理器\ndef get_user_by_id(user_id):\n    with Session() as session:\n        user = session.query(User).filter_by(id=user_id).first()\n        return user\n```\n\n```java\n// 4. Java连接池 (HikariCP)\nimport com.zaxxer.hikari.HikariConfig;\nimport com.zaxxer.hikari.HikariDataSource;\n\nHikariConfig config = new HikariConfig();\nconfig.setJdbcUrl(\"jdbc:postgresql://localhost:5432/mydb\");\nconfig.setUsername(\"myuser\");\nconfig.setPassword(\"mypassword\");\nconfig.setMaximumPoolSize(20);\nconfig.setMinimumIdle(5);\nconfig.setIdleTimeout(30000);\nconfig.setConnectionTimeout(2000);\nconfig.setMaxLifetime(1800000);\n\nHikariDataSource dataSource = new HikariDataSource(config);\n\n// 使用连接\ntry (Connection conn = dataSource.getConnection()) {\n    PreparedStatement stmt = conn.prepareStatement(\"SELECT * FROM users\");\n    ResultSet rs = stmt.executeQuery();\n    // 处理结果\n}\n```\n\n```yaml\n# 5. 连接池监控\n# Prometheus指标\n# - db_pool_size: 连接池大小\n# - db_pool_active: 活跃连接数\n# - db_pool_idle: 空闲连接数\n# - db_pool_waiting: 等待连接的请求数\n\n# Grafana仪表板\n# - 连接池使用率\n# - 连接等待时间\n# - 连接错误率\n# - 查询性能\n```\n\n```javascript\n// 6. 连接池最佳实践\n// 1. 合理设置池大小\n// 公式：connections = (core_count * 2) + effective_spindle_count\n// 例如：4核CPU，SSD -> (4 * 2) + 1 = 9\n\n// 2. 设置合理的超时\n// connectionTimeout: 获取连接的超时\n// idleTimeout: 空闲连接的超时\n// maxLifetime: 连接的最大生命周期\n\n// 3. 监控连接池\nconst poolStats = {\n  totalCount: pool.totalCount,\n  idleCount: pool.idleCount,\n  waitingCount: pool.waitingCount\n};\nconsole.log('Pool stats:', poolStats);\n\n// 4. 优雅关闭\nprocess.on('SIGTERM', async () => {\n  await pool.end();\n  process.exit(0);\n});\n\n// 5. 连接健康检查\npool.on('connect', (client) => {\n  client.query('SELECT 1');\n});\n```\n\n```typescript\n// 7. 连接池封装\nclass DatabasePool {\n  private pool: Pool;\n  \n  constructor(config: PoolConfig) {\n    this.pool = new Pool({\n      host: config.host,\n      port: config.port,\n      database: config.database,\n      user: config.user,\n      password: config.password,\n      max: config.max || 20,\n      idleTimeoutMillis: config.idleTimeout || 30000,\n      connectionTimeoutMillis: config.connectionTimeout || 2000\n    });\n    \n    this.setupEventListeners();\n  }\n  \n  private setupEventListeners() {\n    this.pool.on('connect', () => {\n      console.log('New client connected');\n    });\n    \n    this.pool.on('error', (err) => {\n      console.error('Pool error:', err);\n    });\n  }\n  \n  async query(text: string, params?: any[]) {\n    const start = Date.now();\n    const result = await this.pool.query(text, params);\n    const duration = Date.now() - start;\n    \n    console.log('Query executed', { text, duration, rows: result.rowCount });\n    \n    return result;\n  }\n  \n  async getClient() {\n    return await this.pool.connect();\n  }\n  \n  async end() {\n    await this.pool.end();\n  }\n  \n  getStats() {\n    return {\n      totalCount: this.pool.totalCount,\n      idleCount: this.pool.idleCount,\n      waitingCount: this.pool.waitingCount\n    };\n  }\n}\n```",
+  "common_misunderstanding": "1. 连接数越多越好：过多连接会消耗资源\n2. 忽略连接泄漏：未释放的连接会导致池耗尽\n3. 不监控连接池：应该监控连接池状态\n4. 忽略超时设置：应该设置合理的超时\n5. 不处理连接错误：应该有重试机制",
+  "error_cases": [
+    {
+      "error": "连接池耗尽",
+      "description": "所有连接都被占用，新请求等待超时",
+      "solution": "增加池大小，优化查询，检查连接泄漏"
+    },
+    {
+      "error": "连接泄漏",
+      "description": "连接未正确释放",
+      "solution": "使用try-finally确保释放连接"
+    },
+    {
+      "error": "连接超时",
+      "description": "获取连接等待超时",
+      "solution": "增加池大小，优化查询性能"
+    }
+  ],
+  "related_terms": ["database", "connection", "pool", "performance", "concurrency", "resource_management"],
+  "upstream_concepts": ["数据库", "连接管理", "并发编程"],
+  "downstream_concepts": ["性能优化", "高并发系统", "微服务"],
+  "tags": ["数据库", "连接池", "性能优化", "并发"],
+  "source": "PostgreSQL文档, HikariCP文档, SQLAlchemy文档",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

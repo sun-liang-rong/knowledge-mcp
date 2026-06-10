@@ -1,0 +1,19 @@
+{
+  "id": "testing_nock_test",
+  "term": "Nock",
+  "translation": "Nock HTTP Mock库",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "Node.js的HTTP请求拦截库，用于Mock HTTP API调用，支持录制和回放HTTP交互。",
+  "actual_meaning": "Nock拦截Node.js中的http/https请求，返回预定义的响应。支持URL匹配、请求体匹配、响应延迟模拟。可录制真实的HTTP交互并保存为fixtures用于回放。是Node.js后端测试中Mock外部API的标准工具。",
+  "when_used": "1. Node.js后端测试Mock外部API\n2. 录制和回放HTTP交互\n3. 模拟API错误和超时\n4. 集成测试中隔离外部服务",
+  "example": "```javascript\nconst nock = require('nock');\nconst { expect } = require('chai');\nconst { fetchUser } = require('./api');\n\ndescribe('API', () => {\n  afterEach(() => {\n    nock.cleanAll();\n  });\n\n  it('should fetch user data', async () => {\n    nock('https://api.example.com')\n      .get('/users/1')\n      .reply(200, { id: 1, name: 'Alice' });\n\n    const user = await fetchUser(1);\n    expect(user.name).to.equal('Alice');\n  });\n\n  it('should handle API errors', async () => {\n    nock('https://api.example.com')\n      .get('/users/999')\n      .reply(404, { error: 'Not found' });\n\n    try {\n      await fetchUser(999);\n      expect.fail('Should have thrown');\n    } catch (error) {\n      expect(error.status).to.equal(404);\n    }\n  });\n\n  it('should simulate timeout', async () => {\n    nock('https://api.example.com')\n      .get('/users/1')\n      .delayConnection(5000)\n      .reply(200, {});\n\n    try {\n      await fetchUser(1);\n      expect.fail('Should have thrown');\n    } catch (error) {\n      expect(error.code).to.equal('ETIMEDOUT');\n    }\n  });\n});\n```",
+  "best_practices": ["在afterEach中调用nock.cleanAll()", "使用nock.disableNetConnect()禁止真实请求", "录制真实交互用于集成测试"],
+  "common_mistakes": ["未清理Nock导致测试间干扰", "URL匹配不精确导致Mock未命中", "未处理请求体导致POST请求Mock失败"],
+  "error_cases": [{"error": "Nock: No match for request", "solution": "检查URL、方法和请求体是否与Nock定义匹配"}, {"error": "Net connect not disabled", "solution": "使用nock.disableNetConnect()禁止真实网络请求"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mocha-test"], "next_skills": ["supertest"], "related_skills": ["msw-test"], "scenarios": ["后端API Mock", "HTTP交互录制"]},
+  "related_terms": ["testing_msw_test"],
+  "tags": ["testing", "Nock", "HTTP", "Mock", "Node.js"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "react_use_resource",
+  "term": "useResource",
+  "translation": "useResource 钩子",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "React 实验性 API，用于声明式地获取和缓存异步资源，与 Suspense 和 Error Boundary 配合处理加载和错误状态。",
+  "actual_meaning": "useResource 封装了异步数据获取的完整生命周期，包括缓存、去重、错误处理和加载状态管理。",
+  "when_used": "需要声明式数据获取、需要自动缓存和去重、与 Suspense 配合显示加载状态。",
+  "example": "import { useResource, Suspense } from 'react';\n\nfunction UserProfile({ userId }) {\n  const user = useResource(() => fetchUser(userId), [userId]);\n  return <div>{user.name}</div>;\n}\n\nfunction App() {\n  return (\n    <ErrorBoundary fallback={<Error />}>\n      <Suspense fallback={<Loading />}>\n        <UserProfile userId={1} />\n      </Suspense>\n    </ErrorBoundary>\n  );\n}",
+  "best_practices": ["依赖数组正确设置触发条件", "配合 ErrorBoundary 处理错误", "利用缓存避免重复请求"],
+  "common_mistakes": ["依赖数组设置不正确导致不更新", "未处理错误状态", "缓存策略不合理"],
+  "error_cases": [{"error": "useResource 未触发更新", "solution": "检查依赖数组是否包含所有相关变量"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["suspense", "react-use-hook"], "next_skills": [], "related_skills": ["react-query", "swr"], "scenarios": ["声明式数据获取", "自动缓存", "Suspense 集成"]},
+  "related_terms": ["react", "use-resource", "suspense", "data-fetching"],
+  "tags": ["react", "resource", "data-fetching", "suspense"],
+  "source": "React 实验性 API 文档"
+}

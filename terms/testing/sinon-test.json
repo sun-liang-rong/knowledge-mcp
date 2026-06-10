@@ -1,0 +1,19 @@
+{
+  "id": "testing_sinon_test",
+  "term": "Sinon.js",
+  "translation": "Sinon测试替身库",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "JavaScript的测试替身（Test Double）库，提供Spy、Stub和Mock功能，用于隔离被测代码的外部依赖。",
+  "actual_meaning": "Sinon是JavaScript测试中最常用的测试替身库。Spy监控函数调用。Stub替换函数实现。Mock创建完整的测试替身。FakeServer模拟HTTP请求。FakeTimer控制时间。与Mocha/Chai配合使用是经典组合。",
+  "when_used": "1. 隔离外部依赖\n2. 模拟API调用\n3. 验证函数调用\n4. 控制时间相关逻辑",
+  "example": "```javascript\nconst sinon = require('sinon');\nconst { expect } = require('chai');\nconst { UserService } = require('./user-service');\n\ndescribe('UserService', () => {\n  let sandbox;\n\n  beforeEach(() => {\n    sandbox = sinon.createSandbox();\n  });\n\n  afterEach(() => {\n    sandbox.restore();\n  });\n\n  describe('getUser', () => {\n    it('should call API with correct URL', async () => {\n      const stub = sandbox.stub(global, 'fetch').resolves({\n        json: () => Promise.resolve({ id: 1, name: 'Alice' })\n      });\n\n      const service = new UserService();\n      const user = await service.getUser(1);\n\n      expect(user.name).to.equal('Alice');\n      expect(stub.calledOnce).to.be.true;\n      expect(stub.calledWith('/api/users/1')).to.be.true;\n    });\n\n    it('should handle errors', async () => {\n      sandbox.stub(global, 'fetch').rejects(new Error('Network error'));\n\n      const service = new UserService();\n      try {\n        await service.getUser(1);\n        expect.fail('Should have thrown');\n      } catch (error) {\n        expect(error.message).to.equal('Network error');\n      }\n    });\n  });\n});\n```",
+  "best_practices": ["使用sandbox统一管理测试替身", "在afterEach中调用sandbox.restore()", "使用stub.returns/stub.resolves设置返回值"],
+  "common_mistakes": ["未恢复测试替身导致测试间污染", "Stub了错误的函数导致测试假通过", "Spy和Stub混用导致行为不符预期"],
+  "error_cases": [{"error": "Already stubbed", "solution": "确保在beforeEach中创建sandbox，在afterEach中restore"}, {"error": "Cannot stub non-existent property", "solution": "检查要Stub的属性名是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mocha-test", "chai-test"], "next_skills": ["msw-test"], "related_skills": ["nock-test"], "scenarios": ["函数Mock", "依赖隔离"]},
+  "related_terms": ["testing_mocha_test", "testing_chai_test"],
+  "tags": ["testing", "Sinon", "Mock", "Stub", "Spy"],
+  "source": "开发者知识图谱"
+}

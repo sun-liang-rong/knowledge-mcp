@@ -1,0 +1,45 @@
+{
+  "id": "junior_testing",
+  "term": "Testing Fundamentals",
+  "translation": "测试基础",
+  "category": "junior",
+  "sub_category": "质量保证",
+  "difficulty": "beginner",
+  "definition": "软件测试的基础知识和实践。",
+  "actual含义": "测试是保证代码质量的关键。掌握测试基础包括单元测试、测试框架、断言、Mock等。这些知识是TDD、集成测试等高级测试方法的基础。",
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["javascript"],
+    "next_skills": ["testing_advanced", "tdd", "e2e_testing"],
+    "related_skills": ["ci_cd"],
+    "scenarios": ["编写单元测试", "测试驱动开发", "回归测试"]
+  },
+  "when_used": "1. 编写单元测试时\n2. 验证代码功能时\n3. 回归测试时\n4. 测试驱动开发时\n5. 持续集成时",
+  "example": "```javascript\n// 1. Jest基础测试\n// math.js\nconst add = (a, b) => a + b;\nconst multiply = (a, b) => a * b;\n\nmodule.exports = { add, multiply };\n\n// math.test.js\nconst { add, multiply } = require('./math');\n\ndescribe('Math functions', () => {\n  test('add returns sum', () => {\n    expect(add(1, 2)).toBe(3);\n  });\n  \n  test('multiply returns product', () => {\n    expect(multiply(2, 3)).toBe(6);\n  });\n  \n  test('add handles negative numbers', () => {\n    expect(add(-1, 1)).toBe(0);\n  });\n});\n\n// 2. 测试异步函数\ndescribe('Async functions', () => {\n  test('fetchUser returns user data', async () => {\n    const user = await fetchUser(1);\n    expect(user).toHaveProperty('name');\n  });\n  \n  test('fetchUser throws on error', async () => {\n    await expect(fetchUser(999)).rejects.toThrow();\n  });\n});\n\n// 3. Mock\ndescribe('Mock functions', () => {\n  test('calls callback', () => {\n    const callback = jest.fn();\n    callback('hello');\n    expect(callback).toHaveBeenCalledWith('hello');\n  });\n  \n  test('mock implementation', () => {\n    const mockFn = jest.fn().mockReturnValue(42);\n    expect(mockFn()).toBe(42);\n  });\n});\n\n// 4. 测试覆盖率\n// package.json\n// {\n//   \"scripts\": {\n//     \"test\": \"jest --coverage\"\n//   }\n// }\n\n// 5. 测试金字塔\n// 单元测试：快速，隔离\n// 集成测试：验证组件交互\n// E2E测试：验证完整流程\n```\n\n```python\n# 6. pytest基础\ndef test_add():\n    assert add(1, 2) == 3\n\ndef test_multiply():\n    assert multiply(2, 3) == 6\n\n# 7. pytest fixtures\nimport pytest\n\n@pytest.fixture\ndef sample_data():\n    return {'name': 'John', 'age': 30}\n\ndef test_sample(sample_data):\n    assert sample_data['name'] == 'John'\n\n# 8. pytest参数化\n@pytest.mark.parametrize('a, b, expected', [\n    (1, 2, 3),\n    (-1, 1, 0),\n    (0, 0, 0),\n])\ndef test_add_parametrize(a, b, expected):\n    assert add(a, b) == expected\n```",
+  "common_misunderstanding": "1. 测试浪费时间：测试实际上节省时间\n2. 只测试happy path：应该测试边界和错误\n3. 测试很复杂：基础测试很简单\n4. 不需要测试：所有代码都需要测试\n5. 测试覆盖率100%：不需要100%覆盖",
+  "error_cases": [
+    {
+      "error": "测试不稳定",
+      "description": "测试时而通过时而失败",
+      "solution": "隔离测试，避免依赖外部状态"
+    },
+    {
+      "error": "测试太慢",
+      "description": "测试执行时间过长",
+      "solution": "使用Mock，避免真实调用"
+    },
+    {
+      "error": "测试难以维护",
+      "description": "代码变更导致大量测试失败",
+      "solution": "测试行为而不是实现"
+    }
+  ],
+  "related_terms": ["tdd", "bdd", "mock", "assertion", "coverage"],
+  "upstream_concepts": ["javascript"],
+  "downstream_concepts": ["testing_advanced", "tdd", "e2e_testing"],
+  "tags": ["初级", "测试", "质量保证"],
+  "source": "Jest文档, pytest文档, 测试驱动开发",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

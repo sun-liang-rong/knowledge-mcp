@@ -1,0 +1,32 @@
+{
+  "id": "docker_docker_logging",
+  "term": "Docker Logging",
+  "translation": "容器日志",
+  "layer": "框架层",
+  "category": "docker",
+  "sub_category": "容器化",
+  "difficulty": "intermediate",
+  "definition": "Docker Logging是Docker提供的日志管理机制，支持将容器内进程的标准输出和标准错误通过不同的日志驱动进行收集和转发。",
+  "actual_meaning": "Docker默认使用json-file日志驱动，将容器日志存储为JSON文件。生产环境中通常使用syslog、fluentd、awslogs等驱动将日志转发到集中式日志系统（如ELK、Loki）。日志管理的关键挑战包括：日志轮转防止磁盘占满、结构化日志便于检索、日志与容器生命周期的关联。建议应用将日志输出到stdout/stderr，由Docker统一收集。",
+  "when_used": "1. 排查容器化应用问题时查看容器日志\n2. 搭建集中式日志收集系统（ELK/Loki）\n3. 配置日志轮转策略防止磁盘空间耗尽\n4. 生产环境中实现日志的实时监控和告警",
+  "example": "```yaml\n# docker-compose.yml - 配置日志驱动\nversion: '3.8'\nservices:\n  web:\n    image: nginx:1.25\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n  api:\n    image: myapi:1.0\n    logging:\n      driver: fluentd\n      options:\n        fluentd-address: \"localhost:24224\"\n        tag: \"myapp.api\"\n```\n\n```bash\n# 查看容器日志\ndocker logs <container_id>\ndocker logs -f <container_id>     # 实时跟踪\ndocker logs --tail 100 <container_id>  # 最后100行\ndocker logs --since 1h <container_id>  # 最近1小时\n\n# 全局配置日志驱动\ndaemon.json:\n{\n  \"log-driver\": \"json-file\",\n  \"log-opts\": {\n    \"max-size\": \"10m\",\n    \"max-file\": \"5\"\n  }\n}\n```",
+  "common_misunderstanding": "1. 不配置日志轮转，导致日志文件占满磁盘\n2. 在容器内部写日志文件而非输出到stdout，失去Docker日志管理能力\n3. 生产环境使用默认json-file驱动，日志无法集中检索和分析",
+  "error_cases": [
+    {
+      "error": "磁盘空间不足",
+      "description": "容器日志文件不断增长，最终占满宿主机磁盘",
+      "solution": "配置日志驱动的max-size和max-file选项，定期执行docker system prune清理"
+    },
+    {
+      "error": "日志中文乱码",
+      "description": "容器日志中的中文显示为乱码",
+      "solution": "确保容器设置了正确的LANG环境变量（如LANG=C.UTF-8），检查终端编码设置"
+    }
+  ],
+  "related_terms": ["docker_docker_monitoring", "kubernetes_deployment"],
+  "tags": ["docker", "日志", "运维", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

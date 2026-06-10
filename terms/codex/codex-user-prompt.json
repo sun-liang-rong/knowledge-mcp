@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-user-prompt",
+  "term": "Codex User Prompt",
+  "translation": "Codex用户提示词",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "beginner",
+  "definition": "Codex API中用户角色的消息，代表用户的问题、指令或输入内容，是与模型交互的主要输入。",
+  "actual_meaning": "User prompt是开发者发送给Codex模型的实际请求内容。它的质量直接影响输出质量。好的user prompt应清晰、具体、包含足够上下文。支持文本、图片（多模态）等输入。",
+  "when_used": "1. 向模型提出问题\n2. 提供代码让模型分析\n3. 请求生成代码\n4. 多轮对话中的用户输入\n5. 链式提示中的中间步骤",
+  "example": "```python\n# 基础user prompt\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"You are a Python expert.\"},\n        {\"role\": \"user\", \"content\": \"Write a function to validate email addresses using regex.\"}\n    ]\n)\n\n# 带上下文的user prompt\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"You are a code reviewer.\"},\n        {\"role\": \"user\", \"content\": \"\"\"Review this Python function:\n\ndef process_data(data):\n    result = []\n    for item in data:\n        if item:\n            result.append(item * 2)\n    return result\n\nFocus on: performance, error handling, Pythonic style.\"\"\"}\n    ]\n)\n\n# 多轮对话\nmessages = [\n    {\"role\": \"system\", \"content\": \"You are a helpful assistant.\"},\n    {\"role\": \"user\", \"content\": \"What is a decorator in Python?\"},\n    {\"role\": \"assistant\", \"content\": \"A decorator is...\"},\n    {\"role\": \"user\", \"content\": \"Show me an example with parameters.\"}\n]\n```",
+  "best_practices": ["提供具体的任务描述", "包含相关上下文和约束", "分步骤描述复杂需求"],
+  "common_mistakes": ["prompt过于模糊导致输出不理想", "一次塞入过多不相关需求", "忽略提供必要的代码上下文"],
+  "error_cases": [{"error": "输出与预期不符", "solution": "更具体地描述需求，添加示例"}, {"error": "超出上下文窗口", "solution": "精简prompt或使用摘要"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["codex-api"], "next_skills": ["codex-system-prompt"], "related_skills": ["codex-context-window"], "scenarios": ["日常开发", "代码生成"]},
+  "related_terms": ["codex-system-prompt", "codex-assistant-prompt", "codex-context-window"],
+  "tags": ["codex", "user-prompt", "ai", "prompt"],
+  "source": "OpenAI API文档 Messages"
+}

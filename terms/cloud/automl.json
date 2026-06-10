@@ -1,0 +1,19 @@
+{
+  "id": "cloud_automl",
+  "term": "AutoML",
+  "translation": "AutoML",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AutoML 是 Google Cloud 提供的自动化机器学习服务，无需 ML 专业知识即可训练高质量的自定义模型。",
+  "actual_meaning": "AutoML 自动执行特征工程、模型选择和超参数调优，用户只需提供标注数据即可获得可部署的模型。",
+  "when_used": "没有 ML 专业知识但需要训练自定义模型时使用。",
+  "example": "# AutoML Tables 训练\nfrom google.cloud import automl_v1beta1 as automl\n\nclient = automl.AutoMlClient()\ndataset = client.create_dataset(\n    parent='projects/my-project/locations/us-central1',\n    dataset={'display_name': 'my-dataset', 'tables_dataset_metadata': {}}\n)\n\n# 导入数据\nimport_data = client.import_data(\n    name=dataset.name,\n    input_config={'gcs_source': {'input_uris': ['gs://bucket/data.csv']}}\n)",
+  "best_practices": ["确保训练数据质量（准确标注、足够数量）", "使用 AutoML 评估指标选择最佳模型", "部署前使用测试集验证模型效果", "从 AutoML 开始，必要时再使用自定义训练"],
+  "common_mistakes": ["训练数据量不足导致模型质量差", "标注数据存在偏差导致模型偏见", "未在独立测试集上评估导致高估模型效果"],
+  "error_cases": [{"error": "Dataset import failed: invalid format", "solution": "检查数据格式是否符合 AutoML 要求"}, {"error": "Training failed: insufficient data", "solution": "增加训练数据量，每个类别至少需要 100 个样本"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": [], "next_skills": ["vertex-ai"], "related_skills": ["vision-ai", "natural-language"], "scenarios": ["图像分类", "文本分类", "表格预测", "自定义模型"]},
+  "related_terms": ["vertex-ai", "vision-ai"],
+  "tags": ["automl", "machine-learning", "no-code", "google-cloud"],
+  "source": "Google Cloud AutoML Documentation"
+}

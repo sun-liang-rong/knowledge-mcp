@@ -1,0 +1,19 @@
+{
+  "id": "linux_systemd",
+  "term": "systemd",
+  "translation": "systemd系统管理器",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "Linux系统的初始化系统和服务管理器，负责启动和管理系统服务。",
+  "actual_meaning": "systemd是现代Linux发行版的标准init系统，管理服务生命周期、日志、定时任务、挂载点等。通过unit文件定义服务配置。",
+  "when_used": "1. 管理系统服务\n2. 配置开机自启\n3. 查看服务日志\n4. 设置定时任务",
+  "example": "```bash\n# 管理服务\nsudo systemctl start nginx\nsudo systemctl stop nginx\nsudo systemctl restart nginx\nsudo systemctl status nginx\nsudo systemctl enable nginx  # 开机自启\n\n# 查看日志\njournalctl -u nginx -f\n\n# 自定义服务文件 /etc/systemd/system/myapp.service\n[Unit]\nDescription=My Application\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/node /app/server.js\nRestart=always\n\n[Install]\nWantedBy=multi-user.target\n```",
+  "best_practices": ["使用Restart=always确保服务自动恢复", "通过journalctl查看服务日志"],
+  "common_mistakes": ["修改unit文件后忘记systemctl daemon-reload", "日志未配置轮转导致磁盘满"],
+  "error_cases": [{"error": "服务启动失败", "solution": "使用journalctl -u查看详细错误日志"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["linux_basics"], "next_skills": ["linux_networking"], "related_skills": ["cron", "logging"], "scenarios": ["服务管理", "系统运维"]},
+  "related_terms": ["systemctl", "journalctl", "cron", "init"],
+  "tags": ["linux", "system", "service"],
+  "source": "开发者知识图谱"
+}

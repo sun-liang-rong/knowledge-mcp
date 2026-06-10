@@ -1,0 +1,19 @@
+{
+  "id": "devops_tekton_trigger",
+  "term": "Tekton Trigger",
+  "translation": "Tekton 触发器",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "Tekton中响应外部事件（如Webhook、定时器）自动创建PipelineRun的机制，由EventListener、TriggerTemplate和TriggerBinding组成。",
+  "actual_meaning": "Tekton Trigger实现了事件驱动的CI/CD。EventListener监听HTTP请求，TriggerBinding提取事件数据，TriggerTemplate创建PipelineRun。三者组合实现了从Webhook到Pipeline执行的完整链路。支持CEL表达式进行事件过滤。",
+  "when_used": "1. 代码推送自动触发CI/CD\n2. GitHub/GitLab Webhook触发构建\n3. 定时执行自动化任务\n4. 事件驱动的部署流程",
+  "example": "```yaml\napiVersion: triggers.tekton.dev/v1alpha1\nkind: EventListener\nmetadata:\n  name: github-listener\nspec:\n  serviceAccountName: tekton-triggers\n  triggers:\n    - name: github-push\n      interceptors:\n        - ref:\n            name: \"github\"\n          params:\n            - name: \"eventTypes\"\n              value: [\"push\"]\n      bindings:\n        - ref: github-push-binding\n      template:\n        ref: pipeline-template\n---\napiVersion: triggers.tekton.dev/v1alpha1\nkind: TriggerTemplate\nmetadata:\n  name: pipeline-template\nspec:\n  params:\n    - name: git-revision\n    - name: git-repo-url\n  resourcetemplates:\n    - apiVersion: tekton.dev/v1\n      kind: PipelineRun\n      spec:\n        pipelineRef:\n          name: build-and-deploy\n        params:\n          - name: repo-url\n            value: $(tt.params.git-repo-url)\n```",
+  "best_practices": ["使用interceptors过滤和验证事件", "为EventListener配置RBAC权限", "使用CEL表达式实现复杂的事件过滤"],
+  "common_mistakes": ["EventListener ServiceAccount权限不足导致无法创建PipelineRun", "TriggerBinding参数名与Pipeline参数不匹配", "未配置interceptors导致任意请求都能触发"],
+  "error_cases": [{"error": "EventListener not receiving events", "solution": "检查EventListener的Service和Ingress配置"}, {"error": "TriggerBinding parse error", "solution": "检查JSONPath表达式是否匹配Webhook payload结构"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["tekton", "tekton-pipeline"], "next_skills": ["tekton-dashboard"], "related_skills": ["github-actions-reusable"], "scenarios": ["Webhook自动触发", "事件驱动CI/CD"]},
+  "related_terms": ["devops_tekton", "devops_tekton_pipeline"],
+  "tags": ["devops", "CI/CD", "Tekton", "触发器", "Webhook"],
+  "source": "开发者知识图谱"
+}

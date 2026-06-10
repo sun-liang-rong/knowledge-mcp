@@ -1,0 +1,32 @@
+{
+  "id": "frontend_webpack",
+  "term": "Webpack",
+  "translation": "Webpack 模块打包器",
+  "layer": "框架层",
+  "category": "frontend",
+  "sub_category": "前端开发",
+  "difficulty": "intermediate",
+  "definition": "一个功能强大的静态模块打包工具，通过 Loader 和 Plugin 机制可处理各类资源，是前端工程化历史上最具影响力的打包器。",
+  "actual_meaning": "Webpack 以 entry 为入口递归构建整个项目的依赖图，通过 Loader 转换各类文件（JSX、TypeScript、CSS、图片等），通过 Plugin 在打包生命周期的各个阶段执行额外逻辑（压缩、提取 CSS、生成 HTML 等）。虽然构建速度不如新一代工具，但其生态最为成熟，配置灵活度极高，在大型企业项目中仍广泛使用。",
+  "when_used": "1. 中大型项目需要高度定制化的构建流程时\n2. 项目需要处理复杂的资源类型和转换逻辑时\n3. 团队已有成熟的 Webpack 配置和 Plugin 生态时\n4. 需要 Module Federation 等高级功能实现微前端时",
+  "example": "```javascript\n// webpack.config.js\nconst HtmlWebpackPlugin = require('html-webpack-plugin');\n\nmodule.exports = {\n  mode: 'production',\n  entry: './src/index.js',\n  output: {\n    filename: '[name].[contenthash].js',\n    path: path.resolve(__dirname, 'dist'),\n    clean: true,\n  },\n  module: {\n    rules: [\n      { test: /\\.tsx?$/, use: 'ts-loader' },\n      { test: /\\.scss$/, use: ['style-loader', 'css-loader', 'sass-loader'] },\n      { test: /\\.png$/, type: 'asset/resource' },\n    ],\n  },\n  plugins: [\n    new HtmlWebpackPlugin({ template: './src/index.html' }),\n  ],\n};\n```",
+  "common_misunderstanding": "1. 认为 Webpack 已经过时应该完全弃用，实际上在复杂场景下 Webpack 的灵活性仍然不可替代\n2. 认为 Webpack 配置一定很复杂，实际上 webpack 5 的零配置模式已能处理大多数简单场景",
+  "error_cases": [
+    {
+      "error": "Loader 配置顺序错误导致样式不生效",
+      "description": "Webpack Loader 从右到左执行，顺序错误会导致处理结果不符合预期",
+      "solution": "确保 Loader 数组中顺序正确，如 CSS 处理应为 ['style-loader', 'css-loader', 'sass-loader']"
+    },
+    {
+      "error": "HMR（热模块替换）不生效",
+      "description": "修改代码后页面没有自动刷新或更新",
+      "solution": "检查 devServer.hot 是否开启，确认模块是否正确导出，某些文件类型需要额外配置 HMR"
+    }
+  ],
+  "related_terms": ["bundler", "loader", "plugin", "vite", "turbopack", "code-splitting"],
+  "tags": ["frontend", "前端", "工程化", "构建工具", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

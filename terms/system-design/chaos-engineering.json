@@ -1,0 +1,19 @@
+{
+  "id": "system-design_chaos-engineering",
+  "term": "Chaos Engineering",
+  "translation": "混沌工程",
+  "layer": "最佳实践层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "通过在生产或预生产环境中主动注入故障（如服务宕机、网络延迟、磁盘满），验证系统在异常条件下的韧性和容错能力。",
+  "actual_meaning": "Netflix开创的实践，通过混沌猴子(Chaos Monkey)等工具随机终止实例。核心理念：通过实验发现系统弱点，而非等待生产事故。工具：Chaos Monkey、LitmusChaos、Gremlin。",
+  "when_used": "验证系统的容错和恢复能力；在可控条件下发现系统薄弱环节；提升团队对故障的响应能力；作为SRE实践的一部分。",
+  "example": "# LitmusChaos实验定义\napiVersion: litmuschaos.io/v1alpha1\nkind: ChaosEngine\nmetadata:\n  name: pod-delete\nspec:\n  appinfo:\n    appns: default\n    applabel: app=myapp\n    appkind: deployment\n  chaosServiceAccount: litmus-admin\n  experiments:\n    - name: pod-delete\n      spec:\n        components:\n          env:\n            - name: TOTAL_CHAOS_DURATION\n              value: '30'\n            - name: CHAOS_INTERVAL\n              value: '10'\n            - name: FORCE\n              value: 'false'",
+  "best_practices": ["从小规模实验开始，逐步扩大范围", "在生产环境实验前先在测试环境验证", "定义明确的爆炸半径和回滚机制", "建立稳态假设并通过指标验证"],
+  "common_mistakes": ["直接在生产环境大规模注入故障", "没有定义实验的成功/失败标准", "实验范围不明确导致影响扩散", "混沌实验变成一次性的而非持续实践"],
+  "error_cases": [{"error": "混沌实验导致生产环境大面积故障", "solution": "设置实验的爆炸半径限制，准备快速回滚手段，实验前确保监控告警正常"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_observability", "system-design_microservices"], "next_skills": ["system-design_capacity-planning"], "related_skills": ["system-design_observability", "system-design_alerting"], "scenarios": ["系统韧性验证", "故障演练", "SRE实践"]},
+  "related_terms": ["observability", "alerting", "microservices"],
+  "tags": ["chaos-engineering", "resilience", "sre", "testing"],
+  "source": "混沌工程实践"
+}

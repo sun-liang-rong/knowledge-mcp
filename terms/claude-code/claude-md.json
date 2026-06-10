@@ -1,0 +1,21 @@
+{
+  "id": "claude-code_claude_md",
+  "term": "CLAUDE.md",
+  "translation": "Claude配置文件",
+  "layer": "框架层",
+  "category": "claude-code",
+  "sub_category": "Claude CLI",
+  "difficulty": "intermediate",
+  "definition": "项目根目录下的配置文件，用于定义Claude Code在该项目中的行为规范、代码风格和特殊指令。",
+  "actual_meaning": "CLAUDE.md是Claude Code的项目级配置文件，类似于.editorconfig或.gitignore。它告诉Claude项目的编码规范、架构约定、测试要求等信息。好的CLAUDE.md能显著提升Claude生成代码的质量和一致性。",
+  "when_used": "1. 定义项目编码规范\n2. 指定技术栈和框架偏好\n3. 设置测试和构建命令\n4. 定义代码审查标准",
+  "example": "```markdown\n# CLAUDE.md\n\n## 项目信息\n这是一个Next.js + TypeScript项目\n\n## 编码规范\n- 使用函数式组件和Hooks\n- 使用Zustand进行状态管理\n- 测试使用Vitest + Testing Library\n\n## 常用命令\n- npm run dev: 启动开发服务器\n- npm run test: 运行测试\n- npm run lint: 代码检查\n```",
+  "common_misunderstanding": "1. CLAUDE.md不是必须的，但强烈建议\n2. 内容应该简洁明确\n3. 需要随项目演进定期更新",
+  "error_cases": [{"error": "配置冲突", "description": "CLAUDE.md中的规范与实际代码不一致", "solution": "保持CLAUDE.md与项目实际状态同步"}],
+  "related_terms": ["claude_code", "project_config", "coding_standards", "ai_assistant"],
+  "tags": ["claude-code", "Claude CLI", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

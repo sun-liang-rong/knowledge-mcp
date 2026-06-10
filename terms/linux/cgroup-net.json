@@ -1,0 +1,19 @@
+{
+  "id": "linux_cgroup-net",
+  "term": "cgroup Network Controller",
+  "translation": "cgroup 网络控制器",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "cgroup 网络控制器用于限制和管理进程组的网络带宽，通过 tc (traffic control) 实现网络流量控制。",
+  "实际_mean性": "网络 cgroup 限制不如 CPU 和内存成熟，通常使用 tc 或容器网络策略实现网络隔离。",
+  "when_used": "需要限制进程的网络带宽时使用。",
+  "example": "# 使用 tc 限制容器网络带宽\n# 创建队列规则\ntc qdisc add dev eth0 root handle 1: htb default 10\n\n# 创建类（限制 100Mbit）\ntc class add dev eth0 parent 1: classid 1:10 htb rate 100mbit\n\n# 使用 cgroup 匹配\ntc filter add dev eth0 parent 1: protocol ip cgroup\n\n# Docker 网络限制\ndocker run --network=my-net my-image\n\n# 使用 Kubernetes NetworkPolicy\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: limit-traffic\nspec:\n  podSelector:\n    matchLabels:\n      app: my-app\n  policyTypes:\n    - Ingress\n  ingress:\n    - from:\n        - podSelector:\n            matchLabels:\n              app: allowed",
+  "best_practices": ["使用 tc 进行带宽限制", "使用 NetworkPolicy 进行流量控制", "监控网络使用情况", "结合 QoS 策略管理网络优先级"],
+  "common_mistakes": ["tc 规则配置不正确导致网络不通", "cgroup 网络限制与 tc 混淆", "未考虑容器网络的特殊性"],
+  "error_cases": [{"error": "Network bandwidth limit not applied", "solution": "检查 tc 规则和 cgroup 配置"}, {"error": "Container network isolation broken", "solution": "检查 NetworkPolicy 和网络命名空间配置"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["cgroup"], "next_skills": [], "related_skills": ["namespace"], "scenarios": ["网络带宽限制", "流量控制", "网络隔离"]},
+  "related_terms": ["cgroup-io", "namespace"],
+  "tags": ["cgroup", "network", "traffic-control", "containers"],
+  "source": "Linux Kernel Documentation - cgroup v2"
+}

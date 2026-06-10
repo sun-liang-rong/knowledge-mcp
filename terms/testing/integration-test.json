@@ -1,0 +1,19 @@
+{
+  "id": "testing_integration-test",
+  "term": "Integration Test",
+  "translation": "集成测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "验证多个模块或服务之间交互是否正确的测试方法，测试组件之间的接口和数据流。",
+  "actual_meaning": "集成测试位于测试金字塔的中间层，验证组件之间的协作。与单元测试不同，集成测试涉及真实或部分真实的依赖（数据库、API、文件系统）。常见场景包括：API端到端测试、数据库交互测试、服务间通信测试。",
+  "when_used": "1. API接口测试\n2. 数据库操作验证\n3. 服务间通信测试\n4. 第三方集成验证",
+  "example": "```javascript\n// Supertest API集成测试\nimport { describe, it, expect, beforeAll, afterAll } from 'vitest';\nimport request from 'supertest';\nimport { app } from '../src/app';\nimport { db } from '../src/database';\n\ndescribe('Users API', () => {\n  beforeAll(async () => {\n    await db.migrate.latest();\n    await db('users').insert({ name: 'Test User', email: 'test@example.com' });\n  });\n  \n  afterAll(async () => {\n    await db.destroy();\n  });\n  \n  describe('GET /api/users', () => {\n    it('should return all users', async () => {\n      const response = await request(app)\n        .get('/api/users')\n        .expect(200);\n      \n      expect(response.body).toBeInstanceOf(Array);\n      expect(response.body.length).toBeGreaterThan(0);\n      expect(response.body[0]).toHaveProperty('name');\n    });\n  });\n  \n  describe('POST /api/users', () => {\n    it('should create a new user', async () => {\n      const newUser = { name: 'New User', email: 'new@example.com' };\n      \n      const response = await request(app)\n        .post('/api/users')\n        .send(newUser)\n        .expect(201);\n      \n      expect(response.body.name).toBe(newUser.name);\n      expect(response.body.email).toBe(newUser.email);\n      expect(response.body).toHaveProperty('id');\n    });\n    \n    it('should return 400 for invalid data', async () => {\n      await request(app)\n        .post('/api/users')\n        .send({ name: '' })\n        .expect(400);\n    });\n  });\n});\n\n// Python集成测试\nimport pytest\nimport httpx\nfrom app import create_app\nfrom database import get_db\n\n@pytest.fixture\nasync def client():\n    app = create_app(testing=True)\n    async with httpx.AsyncClient(app=app, base_url=\"http://test\") as client:\n        yield client\n\n@pytest.mark.asyncio\nasync def test_create_user(client):\n    response = await client.post(\"/api/users\", json={\n        \"name\": \"Test User\",\n        \"email\": \"test@example.com\"\n    })\n    assert response.status_code == 201\n    data = response.json()\n    assert data[\"name\"] == \"Test User\"\n    assert \"id\" in data\n```",
+  "best_practices": ["使用测试数据库隔离测试数据", "测试前设置测试数据，测试后清理", "测试正常流程和异常流程", "使用容器化数据库简化环境"],
+  "common_mistakes": ["测试依赖生产数据库", "不清理测试数据影响其他测试", "不测试错误处理路径", "测试环境与生产环境差异大"],
+  "error_cases": [{"error": "测试数据污染", "solution": "使用事务回滚或独立测试数据库"}, {"error": "测试不稳定", "solution": "使用固定测试数据，避免随机性"}, {"error": "环境差异", "solution": "使用Docker统一测试环境"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["unit-test", "api-design"], "next_skills": ["e2e-test", "contract-test"], "related_skills": ["e2e-test", "supertest", "msw"], "scenarios": ["API测试", "数据库测试", "服务集成"]},
+  "related_terms": ["unit-test", "e2e-test", "contract-test", "supertest"],
+  "tags": ["测试", "集成测试", "API测试", "自动化测试"],
+  "source": "Testing Microservices, Integration Testing Patterns"
+}

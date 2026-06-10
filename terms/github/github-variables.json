@@ -1,0 +1,19 @@
+{
+  "id": "github_variables",
+  "term": "GitHub Variables",
+  "translation": "GitHub 变量",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "beginner",
+  "definition": "GitHub 中存储的非敏感配置变量，可在 Actions 工作流中使用，支持仓库级、环境级和组织级三种作用域。",
+  "actual_meaning": "Variables 用于存储非敏感的配置信息（如环境 URL、功能开关），与 Secrets 的区别是 Variables 不加密且可在日志中查看。",
+  "when_used": "存储环境 URL、功能开关、配置参数、非敏感的环境变量。",
+  "example": "# 在 workflow 中使用变量\nsteps:\n  - name: Build\n    run: echo \"Deploying to ${{ vars.DEPLOY_URL }}\"\n    env:\n      NODE_ENV: ${{ vars.NODE_ENV }}\n# 在脚本中使用\n${{ vars.API_VERSION }}",
+  "best_practices": ["非敏感配置使用 Variables 而非 Secrets", "使用环境级变量区分环境", "组织级变量用于共享配置", "变量名使用大写下划线命名"],
+  "common_mistakes": ["敏感信息误存为 Variables", "混淆 Variables 和 Secrets 的使用场景", "变量作用域配置错误"],
+  "error_cases": [{"error": "variable not set", "solution": "在仓库 Settings > Variables 中配置"}, {"error": "variable not accessible", "solution": "检查变量作用域是否正确"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["actions"], "next_skills": ["github-secrets"], "related_skills": ["github-secrets", "github-environments"], "scenarios": ["配置管理", "环境区分", "功能开关"]},
+  "related_terms": ["github-secrets", "github-environments", "actions"],
+  "tags": ["github", "variables", "configuration", "ci-cd"],
+  "source": "https://docs.github.com/en/actions/learn-github-actions/variables"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "javascript_pub_sub",
+  "term": "Pub/Sub Pattern",
+  "translation": "发布/订阅模式",
+  "layer": "架构层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "发布/订阅模式是观察者模式的变体，通过一个消息代理（事件通道）解耦发布者和订阅者。发布者不直接通知订阅者，而是向通道发布消息。",
+  "actual_meaning": "与观察者模式的区别在于有一个中间事件通道，实现完全解耦。常用于跨组件通信、微前端、微服务间通信。",
+  "when_used": "需要完全解耦的组件通信、跨模块消息传递、事件总线、微前端通信时使用。",
+  "example": "class PubSub {\n  constructor() {\n    this.channels = new Map();\n  }\n\n  subscribe(channel, callback) {\n    if (!this.channels.has(channel)) {\n      this.channels.set(channel, new Set());\n    }\n    this.channels.get(channel).add(callback);\n\n    // 返回取消订阅函数\n    return () => {\n      this.channels.get(channel)?.delete(callback);\n    };\n  }\n\n  publish(channel, data) {\n    this.channels.get(channel)?.forEach(callback => {\n      callback(data);\n    });\n  }\n}\n\n// 使用\nconst bus = new PubSub();\n\nconst unsub = bus.subscribe('user:login', (user) => {\n  console.log('User logged in:', user.name);\n});\n\nbus.subscribe('user:login', (user) => {\n  updateUI(user);\n});\n\nbus.publish('user:login', { name: 'Alice' });\n// 两个订阅者都会收到通知\n\nunsub(); // 取消第一个订阅",
+  "best_practices": ["提供取消订阅机制", "使用命名空间避免频道冲突", "考虑异步发布", "在组件销毁时清理订阅"],
+  "common_mistakes": ["忘记取消订阅导致内存泄漏", "频道名称冲突", "发布时订阅者抛错影响其他订阅者"],
+  "error_cases": [{"error": "内存泄漏", "solution": "始终保存 unsubscribe 函数并在适当时机调用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_observer_pattern"], "next_skills": ["javascript_command_pattern"], "related_skills": ["javascript_events", "javascript_strategy_pattern"], "scenarios": ["组件通信", "事件总线", "微前端", "跨模块通信"]},
+  "related_terms": ["observer-pattern", "EventEmitter", "events"],
+  "tags": ["pattern", "pub-sub", "messaging", "decoupling"],
+  "source": "Design Patterns"
+}

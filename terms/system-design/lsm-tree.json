@@ -1,0 +1,19 @@
+{
+  "id": "system-design_lsm-tree",
+  "term": "LSM-Tree (Log-Structured Merge Tree)",
+  "translation": "日志结构合并树",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "一种为写入优化的存储结构，通过MemTable(内存)和SSTable(磁盘)的多层合并实现高写入吞吐量，牺牲部分读取性能。",
+  "actual_meaning": "LSM-Tree是RocksDB、LevelDB、Cassandra、HBase等写密集型存储引擎的核心数据结构，将随机写转化为顺序写。",
+  "when_used": "当写入吞吐量是瓶颈、数据以追加为主或存储介质为SSD时，LSM-Tree比B+树更合适。",
+  "example": "// LSM-Tree写入流程\n// 1. 写入WAL(保证持久性)\n// 2. 写入MemTable(内存中的有序结构)\n// 3. MemTable满后刷盘为SSTable\n// 4. 后台Compaction合并SSTable\n\n// RocksDB配置示例\nOptions options = new Options();\noptions.setCreateIfMissing(true);\noptions.setWriteBufferSize(64 * 1024 * 1024);  // MemTable 64MB\noptions.setMaxWriteBufferNumber(4);\noptions.setLevel0FileNumCompactionTrigger(4);\noptions.setTargetFileSizeBase(64 * 1024 * 1024);\n\nDB db = DB.open(options, \"/data/mydb\");\nWriteOptions writeOpts = new WriteOptions();\nwriteOpts.setSync(false);  // 异步写入\n\nbyte[] value = db.get(readOpts, key.getBytes());",
+  "best_practices": ["合理设置MemTable大小和数量", "选择合适的Compaction策略", "使用Bloom Filter优化点查询", "监控写放大和空间放大"],
+  "common_mistakes": ["Compaction配置不当导致写放大", "不使用Bloom Filter导致读性能差", "忽略WAL的配置和管理"],
+  "error_cases": [{"error": "写入性能下降", "solution": "检查L0文件数是否触发Compaction，调整阈值"}, {"error": "读放大严重", "solution": "使用Bloom Filter，优化Compaction策略"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_skip-list", "system-design_b-tree-variant"], "next_skills": ["system-design_sstable", "system-design_compaction-strategy"], "related_skills": ["system-design_memtable"], "scenarios": ["写密集存储引擎", "时序数据库", "NoSQL存储"]},
+  "related_terms": ["sstable", "memtable", "compaction-strategy"],
+  "tags": ["storage", "lsm-tree", "write-optimized"],
+  "source": "The Log-Structured Merge-Tree (LSM-Tree) - Patrick O'Neil"
+}

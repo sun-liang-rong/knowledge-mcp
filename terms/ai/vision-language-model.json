@@ -1,0 +1,19 @@
+{
+  "id": "ai_vision_language_model",
+  "term": "Vision-Language Model",
+  "translation": "视觉语言模型",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "融合视觉和语言能力的模型，能够理解图像内容并用自然语言进行交互，如GPT-4V、LLaVA、Qwen-VL等。",
+  "actual_meaning": "在实际开发中，VLM通常使用视觉编码器（如ViT、CLIP）提取图像特征，投影到语言模型的嵌入空间，由LLM生成文本响应。支持图像理解、视觉推理、图文对话等能力。",
+  "when_used": "图像理解、视觉推理、图文对话、文档分析、多模态Agent时使用。",
+  "example": "from transformers import LlavaForConditionalGeneration, AutoProcessor\nmodel = LlavaForConditionalGeneration.from_pretrained('llava-hf/llava-1.5-7b-hf')\nprocessor = AutoProcessor.from_pretrained('llava-hf/llava-1.5-7b-hf')\nconversation = [{'role': 'user', 'content': [{'type': 'image'}, {'type': 'text', 'text': 'What is in this image?'}]}]\ninputs = processor.apply_chat_template(conversation, images=[image], return_tensors='pt')\noutput = model.generate(**inputs, max_new_tokens=200)",
+  "best_practices": ["选择合适的视觉编码器", "使用指令微调提升对话能力", "评估视觉理解和语言生成质量"],
+  "common_mistakes": ["视觉编码器分辨率不足", "投影层设计不当导致信息损失", "幻觉问题比纯文本LLM更严重"],
+  "error_cases": [{"error": "VLM产生视觉幻觉", "solution": "使用RLHF训练、增加视觉grounding约束"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["multimodal-model", "transformer"], "next_skills": ["foundation-model"], "related_skills": ["multimodal-model", "image-to-text"], "scenarios": ["视觉问答", "文档分析"]},
+  "related_terms": ["multimodal-model", "image-to-text", "foundation-model"],
+  "tags": ["multimodal", "vision-language", "vlm"],
+  "source": "视觉语言模型综述"
+}

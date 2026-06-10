@@ -1,0 +1,19 @@
+{
+  "id": "python_django_rest_framework",
+  "term": "Django REST Framework",
+  "translation": "Django REST 框架",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "基于 Django 的强大 Web API 框架，提供序列化器、视图集、路由、认证、权限、限流等开箱即用的 RESTful API 开发工具。",
+  "actual_meaning": "DRF 通过 Serializer 处理数据序列化/反序列化，ViewSet+Router 自动生成 CRUD 接口，大幅减少 API 开发代码量。",
+  "when_used": "Django 项目中需要构建 RESTful API、需要自动生成 API 文档、需要标准化的认证和权限管理时。",
+  "example": "from rest_framework import serializers, viewsets, routers\nfrom .models import Book\n\nclass BookSerializer(serializers.ModelSerializer):\n    class Meta:\n        model = Book\n        fields = '__all__'\n\nclass BookViewSet(viewsets.ModelViewSet):\n    queryset = Book.objects.all()\n    serializer_class = BookSerializer",
+  "best_practices": ["使用 ModelSerializer 减少重复代码", "ViewSet 中复用 get_queryset 做权限过滤", "使用 Router 自动生成 URL 配置"],
+  "common_mistakes": ["Serializer 中字段过多导致性能问题", "ViewSet 中未正确处理查询集权限", "过度依赖默认配置不做定制"],
+  "error_cases": [{"error": "AssertionError: `basename` argument not specified", "solution": "为 ViewSet 指定 model 属性或在 Router 注册时指定 basename"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["django-model", "django-view"], "next_skills": ["django-queryset", "django-testing"], "related_skills": ["django-orm-adv"], "scenarios": ["RESTful API 开发", "前后端分离项目", "移动端后端"]},
+  "related_terms": ["django", "rest-api", "serializer", "viewset"],
+  "tags": ["django", "drf", "rest", "api"],
+  "source": "Django REST Framework 官方文档"
+}

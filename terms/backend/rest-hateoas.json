@@ -1,0 +1,19 @@
+{
+  "id": "backend_rest-hateoas",
+  "term": "HATEOAS",
+  "translation": "超媒体即应用状态引擎",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "HATEOAS (Hypermedia As The Engine Of Application State) 是 REST 架构的最高级别约束，响应中包含相关操作的链接，客户端通过链接发现可用操作。",
+  "actual_meaning": "HATEOAS 让 API 自描述，客户端不需要预先知道所有 URL，通过响应中的链接导航。",
+  "when_used": "构建高度可演进的 REST API 时使用。",
+  "example": "# 响应示例\nGET /api/orders/123\n{\n  \"id\": 123,\n  \"status\": \"pending\",\n  \"total\": 99.99,\n  \"_links\": {\n    \"self\": { \"href\": \"/api/orders/123\" },\n    \"payment\": { \"href\": \"/api/orders/123/payment\", \"method\": \"POST\" },\n    \"cancel\": { \"href\": \"/api/orders/123/cancel\", \"method\": \"POST\" },\n    \"customer\": { \"href\": \"/api/customers/456\" }\n  },\n  \"_embedded\": {\n    \"items\": [\n      { \"name\": \"Widget\", \"quantity\": 2, \"_links\": { \"product\": { \"href\": \"/api/products/789\" } } }\n    ]\n  }\n}",
+  "best_practices": ["使用 HAL 或 JSON:LD 标准格式", "链接包含 HTTP 方法信息", "根据资源状态动态返回可用链接", "使用 CURIEs 简化链接关系名"],
+  "common_mistakes": ["返回所有链接不管资源状态", "链接格式不一致", "过度设计导致 API 复杂度增加"],
+  "error_cases": [{"error": "Client follows deprecated link", "solution": "使用 @deprecated 标记旧链接并提供替代"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["rest-api"], "next_skills": ["rest-content-negotiation"], "related_skills": ["rest-api", "api-design"], "scenarios": ["API 可演进性", "自描述 API", "客户端导航"]},
+  "related_terms": ["rest-content-negotiation", "rest-conditional-request"],
+  "tags": ["rest", "hateoas", "hypermedia", "api-design"],
+  "source": "REST API Design - Roy Fielding"
+}

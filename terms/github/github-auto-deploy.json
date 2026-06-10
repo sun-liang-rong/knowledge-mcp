@@ -1,0 +1,19 @@
+{
+  "id": "github_github-auto-deploy",
+  "term": "Auto deploy",
+  "translation": "GitHub自动部署",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "基于Git事件（push、merge、tag）自动触发的部署流程，无需手动干预，实现持续部署（CD）。",
+  "actual_meaning": "自动部署是CI/CD的核心环节。通过配置触发器和环境规则，代码合入main后自动构建、测试、部署。结合保护规则可以实现安全的自动化部署流水线。",
+  "when_used": "1. 合入main后自动部署到staging\n2. 创建tag后自动部署到production\n3. PR合并后自动部署预览环境\n4. 定时自动部署\n5. 特定路径变更触发部署",
+  "example": "```yaml\nname: Auto Deploy\non:\n  push:\n    branches: [main]\n    paths:\n      - 'src/**'\n      - 'Dockerfile'\n  release:\n    types: [published]\n\njobs:\n  # 自动部署到staging\n  deploy-staging:\n    if: github.event_name == 'push'\n    runs-on: ubuntu-latest\n    environment:\n      name: staging\n      url: https://staging.example.com\n    steps:\n      - uses: actions/checkout@v4\n      - name: Build and push\n        run: |\n          docker build -t myapp:${{ github.sha }} .\n          docker push myapp:${{ github.sha }}\n      - name: Deploy\n        run: |\n          kubectl set image deployment/myapp \\\n            myapp=myapp:${{ github.sha }}\n\n  # tag创建时自动部署到production\n  deploy-production:\n    if: github.event_name == 'release'\n    runs-on: ubuntu-latest\n    environment:\n      name: production\n      url: https://example.com\n    steps:\n      - uses: actions/checkout@v4\n      - name: Deploy release\n        run: |\n          echo \"Deploying ${{ github.event.release.tag_name }}\"\n```",
+  "best_practices": ["staging自动，production加保护规则", "用paths限制触发条件避免无意义构建", "部署前包含自动化测试"],
+  "common_mistakes": ["未配置保护规则导致任何人都能触发部署", "paths配置不当导致频繁触发", "部署失败无告警"],
+  "error_cases": [{"error": "Deployment not triggered", "solution": "检查触发器条件和paths过滤"}, {"error": "Auto deploy to production without review", "solution": "配置environment protection rules"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["github-deployment-protection"], "next_skills": ["github-rollback-action"], "related_skills": ["github-deployment-status"], "scenarios": ["持续部署", "自动化运维"]},
+  "related_terms": ["github-deployment-protection", "github-rollback-action", "github-deployment-status"],
+  "tags": ["github", "actions", "auto-deploy", "cd", "automation"],
+  "source": "GitHub Actions文档 continuous deployment"
+}

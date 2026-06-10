@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_merge",
+  "term": "Prompt Merge",
+  "translation": "提示合并",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "将多个提示版本或分支的变更合并为统一版本的机制",
+  "actual_meaning": "在实际开发中，当多个团队成员修改同一提示的不同部分时，需要智能合并变更并解决冲突",
+  "when_used": "当团队协作产生多个提示分支需要合并时",
+  "example": "```python\ndef prompt_merge(base, branch_a, branch_b):\n    base_sections = parse_sections(base)\n    a_sections = parse_sections(branch_a)\n    b_sections = parse_sections(branch_b)\n    \n    merged = {}\n    conflicts = []\n    \n    all_keys = set(base_sections) | set(a_sections) | set(b_sections)\n    \n    for key in all_keys:\n        a_changed = a_sections.get(key) != base_sections.get(key)\n        b_changed = b_sections.get(key) != base_sections.get(key)\n        \n        if a_changed and b_changed:\n            conflicts.append(key)\n        elif a_changed:\n            merged[key] = a_sections[key]\n        elif b_changed:\n            merged[key] = b_sections[key]\n        else:\n            merged[key] = base_sections.get(key, '')\n    \n    return merged, conflicts\n```",
+  "best_practices": ["基于语义而非文本合并", "自动解决无冲突部分", "清晰展示需要手动解决的冲突", "验证合并后效果"],
+  "common_mistakes": ["简单的文本合并破坏结构", "冲突解决不当", "合并后未测试效果"],
+  "error_cases": [{"error": "合并后提示结构被破坏", "solution": "使用结构化解析确保合并后格式正确"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-diff-pe"], "next_skills": [], "related_skills": ["prompt-version-control-pe", "prompt-review-pe"], "scenarios": ["团队协作", "分支合并", "版本管理"]},
+  "related_terms": ["prompt-merge", "prompt-version-control-pe", "prompt-diff-pe"],
+  "tags": ["merge", "collaboration", "conflict-resolution"],
+  "source": "Collaborative Prompt Development"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "security_defense-in-depth",
+  "term": "Defense in Depth",
+  "translation": "纵深防御",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "通过部署多层安全控制措施，即使某一层被突破，其他层仍能提供保护的安全架构策略。",
+  "actual_meaning": "纵深防御源自军事战略，在信息安全中指不依赖单一安全措施，而是构建多层防御体系。典型的层次包括：网络安全（防火墙、WAF）、主机安全（防病毒、HIDS）、应用安全（输入验证、输出编码）、数据安全（加密、访问控制）、人员安全（培训、意识）。",
+  "when_used": "1. 安全架构设计\n2. 网络安全规划\n3. 应用安全设计\n4. 云安全架构\n5. 企业安全体系建设",
+  "example": "```javascript\n// 纵深防御示例 - Web应用多层安全\n\n// 第1层：网络层防护\n// WAF (Web Application Firewall)\n// Cloudflare/AWS WAF配置\n// DDoS防护\n\n// 第2层：传输层安全\napp.use(helmet());\napp.use(cors({ origin: 'https://trusted.com' }));\n\n// 强制HTTPS\napp.use((req, res, next) => {\n  if (req.header('x-forwarded-proto') !== 'https') {\n    res.redirect(301, `https://${req.header('host')}${req.url}`);\n  } else {\n    next();\n  }\n});\n\n// 第3层：应用层防护\n// 输入验证\nconst { body, validationResult } = require('express-validator');\napp.post('/api/users',\n  body('email').isEmail().normalizeEmail(),\n  body('password').isLength({ min: 8 }).matches(/^(?=.*[A-Z])(?=.*\\d)/),\n  body('name').trim().escape(),\n  (req, res, next) => {\n    const errors = validationResult(req);\n    if (!errors.isEmpty()) {\n      return res.status(400).json({ errors: errors.array() });\n    }\n    next();\n  }\n);\n\n// 第4层：认证和授权\napp.use('/api', authenticate);\napp.use('/api/admin', requireRole('admin'));\n\n// 第5层：数据层安全\n// 参数化查询防止SQL注入\nconst user = await db.query('SELECT * FROM users WHERE id = ?', [userId]);\n\n// 敏感数据加密存储\nconst encryptedSSN = encrypt(sensitiveData, encryptionKey);\n\n// 第6层：监控和响应\n// 安全日志\napp.use((req, res, next) => {\n  securityLog.info({\n    method: req.method,\n    path: req.path,\n    ip: req.ip,\n    user: req.user?.id,\n    timestamp: new Date()\n  });\n  next();\n});\n\n// 异常检测\nfunction detectAnomaly(req) {\n  const suspicious = [];\n  if (req.body && JSON.stringify(req.body).length > 10000) {\n    suspicious.push('large-payload');\n  }\n  if (req.path.includes('../')) {\n    suspicious.push('path-traversal');\n  }\n  return suspicious;\n}\n```",
+  "best_practices": ["每层独立防御不互相依赖", "假设其他层已被突破", "定期测试各层防御有效性", "平衡安全性和可用性"],
+  "common_mistakes": ["只依赖单一层的防护", "安全措施互相冲突", "过度防御影响用户体验", "不测试防御层的协同效果"],
+  "error_cases": [{"error": "单点防御失效", "solution": "添加冗余安全层，确保多层覆盖"}, {"error": "安全措施绕过", "solution": "实施不可绕过的安全控制"}, {"error": "层间通信不安全", "solution": "加密内部通信，实施零信任"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["security-basics", "architecture"], "next_skills": ["zero-trust", "security-audit"], "related_skills": ["least-privilege", "zero-trust", "security-headers"], "scenarios": ["安全架构", "网络设计", "应用安全"]},
+  "related_terms": ["least-privilege", "zero-trust", "security-headers", "waf"],
+  "tags": ["安全", "安全架构", "纵深防御", "多层防护"],
+  "source": "NIST安全架构指南, 企业安全最佳实践"
+}

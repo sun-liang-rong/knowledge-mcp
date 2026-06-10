@@ -1,0 +1,19 @@
+{
+  "id": "devops_admission_webhook",
+  "term": "Admission Webhook",
+  "translation": "准入控制器Webhook",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "Kubernetes中拦截API请求并进行验证或修改的扩展机制，包括ValidatingAdmissionWebhook（验证）和MutatingAdmissionWebhook（修改）。",
+  "actual_meaning": "Admission Webhook是Kubernetes API请求处理流程中的扩展点。ValidatingWebhook验证资源是否符合策略（如镜像签名验证），不通过则拒绝。MutatingWebhook修改资源（如注入sidecar、替换镜像标签为摘要）。是实现策略引擎和安全控制的核心机制。",
+  "when_used": "1. 强制镜像签名验证\n2. 注入安全策略和资源限制\n3. 自动修改Pod配置（如注入sidecar）\n4. 实施命名空间和RBAC策略",
+  "example": "```yaml\napiVersion: admissionregistration.k8s.io/v1\nkind: ValidatingWebhookConfiguration\nmetadata:\n  name: image-policy-webhook\nwebhooks:\n  - name: validate.images.example.com\n    rules:\n      - operations: [\"CREATE\", \"UPDATE\"]\n        apiGroups: [\"\"]\n        apiVersions: [\"v1\"]\n        resources: [\"pods\"]\n    clientConfig:\n      service:\n        name: image-policy-svc\n        namespace: default\n        path: /validate\n      caBundle: <base64-ca-cert>\n    admissionReviewVersions: [\"v1\"]\n    sideEffects: None\n```",
+  "best_practices": ["Webhook服务高可用部署避免阻塞API请求", "设置合理的timeout避免影响API性能", "使用failurePolicy: Ignore避免Webhook故障导致集群不可用"],
+  "common_mistakes": ["Webhook服务不可用导致所有API请求被阻塞", "超时设置过长影响API响应速度", "Webhook逻辑有误导致合法资源被拒绝"],
+  "error_cases": [{"error": "Webhook timeout", "solution": "优化Webhook逻辑性能，调整timeout设置"}, {"error": "Webhook service unavailable", "solution": "确保Webhook服务高可用，配置failurePolicy"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["kubernetes"], "next_skills": ["policy-engine", "kyverno"], "related_skills": ["container-signing"], "scenarios": ["镜像策略强制执行", "Pod配置自动注入"]},
+  "related_terms": ["devops_policy_engine"],
+  "tags": ["devops", "Kubernetes", "安全", "Webhook", "策略"],
+  "source": "开发者知识图谱"
+}

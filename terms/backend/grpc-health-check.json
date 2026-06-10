@@ -1,0 +1,19 @@
+{
+  "id": "backend_grpc_health_check",
+  "term": "gRPC Health Checking",
+  "translation": "gRPC 健康检查",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "gRPC 内置的健康检查协议，用于检测服务是否可用，支持服务级别和整体健康状态的检查。",
+  "actual_meaning": "gRPC 健康检查是服务发现和负载均衡的基础，Kubernetes 等编排工具使用它判断服务是否就绪。",
+  "when_used": "服务部署、负载均衡、服务发现、Kubernetes 存活探针和就绪探针。",
+  "example": "// Go 实现健康检查\nimport \"google.golang.org/grpc/health\"\nimport \"google.golang.org/grpc/health/grpc_health_v1\"\n\nhealthServer := health.NewServer()\ngrpc_health_v1.RegisterHealthServer(server, healthServer)\n\n// 设置服务状态\nhealthServer.SetServingStatus(\"my.service\", grpc_health_v1.HealthCheckResponse_SERVING)",
+  "best_practices": ["为每个服务单独设置健康状态", "实现自定义健康检查逻辑", "配合 Kubernetes 探针使用"],
+  "common_mistakes": ["未实现健康检查", "健康状态未及时更新", "未区分就绪和存活状态"],
+  "error_cases": [{"error": "health check failed", "solution": "检查服务是否正确注册健康检查服务"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["grpc"], "next_skills": ["grpc-reflection", "grpc-web"], "related_skills": ["health-check"], "scenarios": ["Kubernetes 部署", "服务发现", "负载均衡"]},
+  "related_terms": ["grpc", "health-check", "kubernetes", "service-discovery"],
+  "tags": ["grpc", "health-check", "kubernetes", "deployment"],
+  "source": "gRPC Health Checking Protocol"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "nodejs_callback",
+  "term": "Callback",
+  "translation": "回调函数",
+  "layer": "概念层",
+  "category": "nodejs",
+  "sub_category": "异步编程",
+  "difficulty": "beginner",
+  "definition": "回调函数是作为参数传递给另一个函数的函数，在异步操作完成后被调用。它是Node.js最早的异步编程模式，遵循\"Error-First Callback\"约定：第一个参数为错误对象，第二个为结果。",
+  "actual_meaning": "回调是Node.js异步编程的基础，所有Node.js核心API（如fs.readFile、http.get）都使用回调模式。虽然现代开发更推荐Promise和async/await，但理解回调对于维护旧代码和理解Node.js底层机制仍然很重要。嵌套回调过多会形成\"回调地狱\"，这也是Promise诞生的原因。",
+  "when_used": "1. Node.js核心API（文件操作、网络请求、定时器）\n2. 事件监听器的处理函数\n3. 中间件模式中的next()回调\n4. 兼容不支持Promise的旧库",
+  "example": "```javascript\nconst fs = require('fs');\n\n// Error-First Callback模式\nfs.readFile('data.txt', 'utf8', (err, data) => {\n    if (err) {\n        console.error('读取文件失败:', err.message);\n        return;\n    }\n    console.log('文件内容:', data);\n});\n\n// 回调地狱（应避免）\nfs.readFile('config.json', 'utf8', (err, config) => {\n    if (err) return console.error(err);\n    const parsed = JSON.parse(config);\n    fs.readFile(parsed.dataPath, 'utf8', (err, data) => {\n        if (err) return console.error(err);\n        fs.writeFile('output.txt', data, (err) => {\n            if (err) return console.error(err);\n            console.log('处理完成');\n        });\n    });\n});\n\n// 转换为Promise解决回调地狱\nconst { promisify } = require('util');\nconst readFileAsync = promisify(fs.readFile);\nconst writeFileAsync = promisify(fs.writeFile);\n\nasync function processFile() {\n    try {\n        const config = JSON.parse(await readFileAsync('config.json', 'utf8'));\n        const data = await readFileAsync(config.dataPath, 'utf8');\n        await writeFileAsync('output.txt', data);\n        console.log('处理完成');\n    } catch (err) {\n        console.error(err);\n    }\n}\n```",
+  "common_misunderstanding": "1. 忽略err参数——Error-First模式下应始终检查第一个参数是否有错误\n2. 回调被多次调用——在条件分支中多次调用回调会导致不可预期的行为\n3. 不理解回调是同步还是异步——Node.js约定回调应始终异步调用，避免Zalgo问题",
+  "error_cases": [
+    {
+      "error": "回调地狱（Callback Hell）",
+      "description": "多层嵌套回调导致代码难以阅读和维护",
+      "solution": "使用Promise或async/await重构，或将回调提取为命名函数"
+    },
+    {
+      "error": "回调未处理错误",
+      "description": "忽略了Error-First回调中的err参数，导致错误被静默吞掉",
+      "solution": "始终在回调的第一行检查err并做适当处理"
+    }
+  ],
+  "related_terms": ["nodejs_promise", "nodejs_async_await", "nodejs_event_loop", "nodejs_event_emitter"],
+  "tags": ["nodejs", "异步编程", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

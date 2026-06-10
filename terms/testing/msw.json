@@ -1,0 +1,37 @@
+{
+  "id": "testing_msw",
+  "term": "MSW",
+  "translation": "Mock Service Worker",
+  "layer": "框架层",
+  "category": "testing",
+  "sub_category": "软件测试",
+  "difficulty": "intermediate",
+  "definition": "通过Service Worker拦截网络请求的API模拟库，无需修改应用代码即可模拟后端接口。",
+  "actual_meaning": "MSW（Mock Service Worker）采用网络层拦截而非函数mock的方式来模拟API。在浏览器中使用Service Worker拦截，在Node.js中使用请求拦截。测试时不需要修改fetch或axios的实现，业务代码完全无感知。支持REST和GraphQL，是目前最推荐的API mock方案。",
+  "when_used": "1. 前端测试中模拟后端API时\n2. 开发环境中模拟未完成的接口时\n3. 演示或原型开发中隔离后端依赖时\n4. 集成测试中模拟外部服务时\n5. Storybook中模拟API响应时",
+  "example": "```javascript\n// src/mocks/handlers.js\nimport { http, HttpResponse } from 'msw';\n\nexport const handlers = [\n  // 拦截GET请求\n  http.get('/api/users', () => {\n    return HttpResponse.json([\n      { id: 1, name: '张三' },\n      { id: 2, name: '李四' }\n    ]);\n  }),\n\n  // 拦截POST请求，读取请求体\n  http.post('/api/users', async ({ request }) => {\n    const body = await request.json();\n    return HttpResponse.json(\n      { id: 3, ...body },\n      { status: 201 }\n    );\n  }),\n\n  // 模拟错误响应\n  http.get('/api/error', () => {\n    return HttpResponse.json(\n      { message: '服务器错误' },\n      { status: 500 }\n    );\n  })\n];\n```\n\n```javascript\n// src/mocks/server.js (Node.js测试环境)\nimport { setupServer } from 'msw/node';\nimport { handlers } from './handlers';\nexport const server = setupServer(...handlers);\n\n// src/mocks/browser.js (浏览器开发环境)\nimport { setupWorker } from 'msw/browser';\nimport { handlers } from './handlers';\nexport const worker = setupWorker(...handlers);\n```\n\n```javascript\n// jest.setup.js\nimport { server } from './src/mocks/server';\nbeforeAll(() => server.listen());\nafterEach(() => server.resetHandlers());\nafterAll(() => server.close());\n\n// 测试中覆盖默认handler\ntest('模拟网络错误', async () => {\n  server.use(\n    http.get('/api/users', () => {\n      return HttpResponse.error();\n    })\n  );\n\n  await expect(fetchUsers()).rejects.toThrow();\n});\n```",
+  "common_misunderstanding": "1. MSW只能在浏览器中使用：也支持Node.js环境，适用于单元测试和集成测试\n2. MSW会修改fetch：MSW在网络层拦截，不修改任何全局API\n3. 和nock功能一样：MSW支持浏览器和Node.js，nock仅支持Node.js",
+  "error_cases": [
+    {
+      "error": "请求未被拦截",
+      "description": "handler的URL模式不匹配或setupServer未启动",
+      "solution": "检查URL模式是否正确，确认beforeAll中调用了server.listen()"
+    },
+    {
+      "error": "Service Worker注册失败",
+      "description": "浏览器环境中MSW的Service Worker文件未正确部署",
+      "solution": "运行npx msw init public/生成Service Worker文件"
+    },
+    {
+      "error": "测试之间请求状态泄漏",
+      "description": "前一个测试的handler影响后续测试",
+      "solution": "在afterEach中调用server.resetHandlers()重置"
+    }
+  ],
+  "related_terms": ["nock", "mock", "integration-testing", "sinon"],
+  "tags": ["testing", "软件测试", "API Mock", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

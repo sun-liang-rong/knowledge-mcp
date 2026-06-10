@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-webhook",
+  "term": "LangGraph Webhook",
+  "translation": "LangGraph Webhook",
+  "layer": "架构层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph支持的Webhook回调机制，在图执行完成或特定事件发生时通过HTTP回调通知外部系统。",
+  "实际_meaning": "在实际开发中用于异步通知、与外部系统集成、触发后续工作流、更新数据库状态等场景。",
+  "实际_meaning": "在实际开发中用于异步通知、与外部系统集成、触发后续工作流、更新数据库状态等场景。",
+  "when_used": "需要在Agent执行完成后通知外部系统、异步工作流集成、事件驱动架构时使用。",
+  "example": "# 通过API配置webhook\ncurl -X POST http://localhost:2024/runs/stream \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"assistant_id\": \"agent\",\n    \"input\": {\"messages\": [...]},\n    \"webhook\": \"https://my-app.com/webhook/langgraph\"\n  }'",
+  "best_practices": ["验证webhook请求的签名", "实现webhook的重试机制", "使用队列处理webhook事件"],
+  "common_mistakes": ["未验证webhook来源导致安全风险", "webhook端点不可用导致事件丢失", "未处理webhook的重复投递"],
+  "error_cases": [{"error": "webhook回调未触发", "solution": "检查webhook URL是否可达，确认网络配置和防火墙规则"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_api", "langgraph_deploy"], "next_skills": ["langgraph_schedule", "langgraph_queue"], "related_skills": ["langgraph_api", "langgraph_schedule"], "scenarios": ["异步通知", "系统集成", "事件驱动"]},
+  "related_terms": ["webhook", "callback", "event-driven", "async-notification"],
+  "tags": ["Webhook", "回调", "集成", "异步"],
+  "source": "LangGraph官方文档"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "frontend_websocket",
+  "term": "WebSocket",
+  "translation": "WebSocket协议",
+  "layer": "术语层",
+  "category": "frontend",
+  "sub_category": "网络通信",
+  "difficulty": "intermediate",
+  "definition": "WebSocket是一种在单个TCP连接上进行全双工通信的网络协议，浏览器和服务器之间可以随时互相发送数据，无需像HTTP那样由客户端反复发起请求。",
+  "actual_meaning": "WebSocket解决了HTTP协议单向通信的限制。连接建立后，客户端和服务端都可以主动发送数据，实现真正的实时双向通信。相比轮询方案，WebSocket大幅减少了网络开销和延迟，非常适合聊天、实时数据推送、协同编辑等场景。",
+  "when_used": "1. 实现在线聊天和即时通讯功能\n2. 实时数据展示（股票行情、监控面板）\n3. 多人协同编辑和在线游戏",
+  "example": "```javascript\n// 客户端\nconst ws = new WebSocket('wss://example.com/socket');\n\nws.onopen = () => {\n  console.log('连接已建立');\n  ws.send(JSON.stringify({ type: 'greeting', data: 'hello' }));\n};\n\nws.onmessage = (event) => {\n  const msg = JSON.parse(event.data);\n  console.log('收到消息:', msg);\n};\n\nws.onclose = () => console.log('连接已关闭');\nws.onerror = (err) => console.error('错误:', err);\n```",
+  "common_misunderstanding": "1. WebSocket是HTTP的替代品——WebSocket主要用于实时双向场景，普通数据请求仍应使用HTTP\n2. WebSocket连接永远不断开——网络波动、服务器重启等都会导致连接中断，必须实现重连机制",
+  "error_cases": [{"error": "WebSocket连接被拒绝", "description": "无法建立WebSocket连接，返回403或连接超时", "solution": "检查服务器是否支持WebSocket升级、防火墙和代理是否放行WebSocket协议"}, {"error": "消息丢失", "description": "在网络不稳定时WebSocket消息可能丢失", "solution": "在应用层实现消息确认和重发机制"}],
+  "related_terms": ["server-sent-events", "socket-io", "long-polling", "webrtc"],
+  "tags": ["frontend", "网络通信", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

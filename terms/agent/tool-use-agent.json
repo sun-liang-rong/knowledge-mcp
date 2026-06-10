@@ -1,0 +1,19 @@
+{
+  "id": "agent_tool_use_agent",
+  "term": "Tool Use Agent",
+  "translation": "工具使用智能体",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "beginner",
+  "definition": "能够根据任务需要选择和调用外部工具（API、数据库、搜索引擎等）来完成任务的Agent。工具使用是现代Agent最核心的能力之一。",
+  "实际_mean义": "Tool Use Agent在推理过程中判断需要外部信息或操作时，选择合适的工具并构造正确的参数进行调用。例如需要查天气时调用天气API，需要计算时调用计算器工具，需要搜索时调用搜索引擎。",
+  "when_used": "需要扩展LLM能力边界的场景（实时数据、精确计算、外部系统操作）、构建实用的AI助手。",
+  "example": "from langchain.agents import create_tool_calling_agent, AgentExecutor\nfrom langchain.tools import Tool\n\ntools = [\n    Tool(name='search', func=search_web, description='搜索互联网'),\n    Tool(name='calculate', func=calculator, description='数学计算'),\n    Tool(name='weather', func=get_weather, description='查询天气')\n]\n\nagent = create_tool_calling_agent(llm, tools, prompt)\nexecutor = AgentExecutor(agent=agent, tools=tools)\nresult = executor.invoke({'input': '北京今天适合户外活动吗？'})",
+  "best_practices": ["工具描述要清晰准确便于LLM选择", "工具数量适中不宜过多", "实现工具调用的错误处理和重试"],
+  "common_mistakes": ["工具描述模糊导致LLM选错工具", "工具数量过多导致选择困难", "不处理工具执行失败导致Agent中断"],
+  "error_cases": [{"error": "Agent选错工具因为描述相似", "solution": "优化工具描述使其互相区分，使用命名约定帮助LLM理解"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["agent-loop"], "next_skills": ["function-calling-agent", "agent-planning"], "related_skills": ["agent-reasoning", "tool-selection"], "scenarios": ["AI助手构建", "自动化工具链", "智能客服"]},
+  "related_terms": ["function-calling-agent", "tool-selection", "tool-calling"],
+  "tags": ["agent", "tool-use", "function-calling", "core"],
+  "source": "Tool-Augmented Language Models"
+}

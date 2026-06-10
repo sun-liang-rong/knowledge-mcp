@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_macvlan_cni",
+  "term": "Macvlan CNI",
+  "translation": "Macvlan 容器网络接口",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Macvlan CNI 在物理网卡上创建虚拟子接口，每个 Pod 获得独立的 MAC 地址和 IP 地址，直接接入物理网络。",
+  "actual_meaning": "Macvlan 允许 Pod 像物理设备一样直接出现在物理网络中，无需 NAT 和端口映射，适合需要与物理网络直接互通的场景。",
+  "when_used": "Pod 需要与物理网络设备通信、遗留系统迁移、网络监控和安全设备容器化。",
+  "example": "apiVersion: k8s.cni.cncf.io/v1\nkind: NetworkAttachmentDefinition\nmetadata:\n  name: macvlan-conf\nspec:\n  config: '{\"cniVersion\":\"0.3.1\",\"type\":\"macvlan\",\"master\":\"eth0\",\"mode\":\"bridge\",\"ipam\":{\"type\":\"whereabouts\",\"range\":\"10.0.1.0/24\"}}'",
+  "best_practices": ["选择合适的模式（bridge/vepa/private/passthru）", "配合 Multus 和 Whereabouts 使用", "注意 MAC 地址数量限制"],
+  "common_mistakes": ["宿主机和 Pod 之间无法直接通信（macvlan 限制）", "模式选择不当导致网络隔离", "MAC 地址溢出"],
+  "error_cases": [{"error": "macvlan 接口创建失败", "solution": "检查宿主机内核是否加载 macvlan 模块，确认主接口名称正确"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["multus-cni"], "next_skills": ["ipvlan-cni"], "related_skills": ["sr-iov-cni", "host-device-cni"], "scenarios": ["物理网络集成", "网络监控", "遗留迁移"]},
+  "related_terms": ["multus-cni", "ipvlan-cni", "host-device-cni"],
+  "tags": ["kubernetes", "cni", "macvlan", "layer2"],
+  "source": "https://github.com/containernetworking/plugins/tree/main/plugins/main/macvlan"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rag_sentence_window",
+  "term": "Sentence Window Retrieval",
+  "translation": "句子窗口检索",
+  "layer": "框架层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "以句子为检索单元，检索到相关句子后扩展其上下文窗口（前后N个句子）作为最终返回内容",
+  "actual_meaning": "在实际开发中，先将文档按句子分割并索引，检索时找到最相关句子后，返回包含该句子的更大上下文窗口",
+  "when_used": "当需要高精度定位关键信息，同时保留足够上下文理解时",
+  "example": "```python\nclass SentenceWindowRetriever:\n    def __init__(self, window_size=3):\n        self.window_size = window_size\n    \n    def index(self, documents):\n        sentences = split_into_sentences(documents)\n        embeddings = batch_encode(sentences)\n        self.sentences = sentences\n        self.embeddings = embeddings\n    \n    def retrieve(self, query, top_k=5):\n        query_emb = encode(query)\n        top_sentences = search(query_emb, self.embeddings, top_k)\n        \n        results = []\n        for sent in top_sentences:\n            # 扩展窗口\n            start = max(0, sent.index - self.window_size)\n            end = min(len(self.sentences), sent.index + self.window_size + 1)\n            window_text = ' '.join(self.sentences[start:end])\n            results.append(window_text)\n        return results\n```",
+  "best_practices": ["根据文档类型调整窗口大小", "索引时保存句子位置信息", "支持动态窗口大小", "处理文档边界情况"],
+  "common_mistakes": ["窗口大小固定不灵活", "未处理跨段落窗口", "句子分割不准确影响效果"],
+  "error_cases": [{"error": "窗口扩展到不相关内容", "solution": "使用段落边界限制窗口扩展范围"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["semantic-chunking"], "next_skills": ["auto-merging"], "related_skills": ["contextual-retrieval", "small-to-big"], "scenarios": ["精确问答", "文档检索", "事实查找"]},
+  "related_terms": ["semantic-chunking", "auto-merging", "small-to-big"],
+  "tags": ["retrieval", "sentence", "window", "precision"],
+  "source": "LlamaIndex Sentence Window"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rag_annoy-index",
+  "term": "Annoy Index (Approximate Nearest Neighbors Oh Yeah)",
+  "translation": "Annoy近似最近邻索引",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "Spotify开发的近似最近邻搜索库，使用随机投影树(Random Projection Trees)构建索引，支持内存映射和跨进程共享。",
+  "actual_meaning": "Annoy在实际开发中以简单易用和内存映射特性著称，适合只读场景下的中等规模向量检索。",
+  "when_used": "当需要简单易用的ANN搜索、支持内存映射或跨进程共享索引时使用Annoy。",
+  "example": "// Annoy索引使用\nimport { AnnoyIndex } from 'annoy';\n\n// 创建索引\nconst index = new AnnoyIndex(1536, 'angular');  // 维度, 距离类型\n\nfor (let i = 0; i < vectors.length; i++) {\n  index.addItem(i, vectors[i]);\n}\n\nindex.build(10);  // 10棵树\nindex.save('index.ann');\n\n// 查询\nconst { neighbors, distances } = index.getNNsByVector(\n  queryVector, 10, { searchK: 1000 }\n);\n\n// Python示例\n// from annoy import AnnoyIndex\n// t = AnnoyIndex(1536, 'angular')\n// t.add_item(i, vector)\n// t.build(10)\n// t.save('index.ann')\n// neighbors = t.get_nns_by_vector(query, 10, search_k=1000)",
+  "best_practices": ["n_trees越多精度越高但构建越慢", "search_k控制搜索精度", "使用angular距离适合归一化向量", "利用内存映射减少加载时间"],
+  "common_mistakes": ["n_trees过少导致精度差", "search_k太小导致召回率低", "不支持增量添加"],
+  "error_cases": [{"error": "召回率不达标", "solution": "增加n_trees和search_k"}, {"error": "构建时间过长", "solution": "减少n_trees或使用数据子集"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag_vector-index"], "next_skills": [], "related_skills": ["rag_hnsw-index"], "scenarios": ["中等规模检索", "只读场景", "跨进程共享"]},
+  "related_terms": ["vector-index", "ann", "embedding"],
+  "tags": ["index", "annoy", "spotify"],
+  "source": "Annoy GitHub"
+}

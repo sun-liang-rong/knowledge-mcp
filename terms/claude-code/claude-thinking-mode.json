@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-thinking-mode",
+  "term": "Claude Thinking Mode",
+  "translation": "Claude 思考模式",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code 中的扩展思考(Extended Thinking)模式，允许模型在回答前进行深度推理。",
+  "actual_meaning": "启用思考模式后，Claude 会在内部进行较长的推理链，特别适合复杂架构设计、调试疑难问题和算法优化等需要深度思考的任务。",
+  "when_used": "处理复杂架构决策、调试难以复现的问题、优化算法性能或进行系统设计时。",
+  "example": "```bash\n# 在交互式会话中使用 /think 命令\n> /think\n\n# 或在启动时指定\nclaude --thinking\n\n# 在 CLAUDE.md 中配置\n# 对于复杂任务，请使用扩展思考模式进行分析\n```",
+  "best_practices": ["在复杂架构决策前启用思考模式", "对于简单任务不需要启用，会增加延迟和成本", "使用 thinking budget 参数控制思考长度"],
+  "common_mistakes": ["所有任务都启用思考模式导致不必要的成本", "不理解思考模式的 token 消耗"],
+  "error_cases": [{"error": "Thinking mode not available", "solution": "确认使用的模型支持 extended thinking"}, {"error": "Response too slow", "solution": "调整 thinking budget 或对简单任务关闭思考模式"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-cli", "claude-model-routing"], "next_skills": ["claude-extended-thinking-params", "claude-thinking-budget"], "related_skills": ["extended-thinking", "model-selection"], "scenarios": ["架构设计", "复杂调试", "算法优化"]},
+  "related_terms": ["extended-thinking", "model-selection", "token-usage"],
+  "tags": ["thinking", "reasoning", "performance"],
+  "source": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking"
+}

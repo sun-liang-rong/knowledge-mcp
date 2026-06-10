@@ -1,0 +1,19 @@
+{
+  "id": "llm_triton-server",
+  "term": "Triton Inference Server",
+  "translation": "Triton推理服务器",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "NVIDIA开发的高性能推理服务器，支持多种模型框架（PyTorch、TensorRT、ONNX等）的统一部署和管理。",
+  "actual_meaning": "Triton是企业级推理平台，支持模型集成（Ensemble）、动态批处理、模型并发执行、A/B测试等功能。对于LLM，通常与TensorRT-LLM配合使用以获得最佳性能。支持HTTP/gRPC协议，可以部署在Kubernetes集群上，是大规模AI服务的基础设施。",
+  "when_used": "1. 企业级AI推理平台\n2. 多模型统一部署\n3. 大规模推理集群\n4. 模型A/B测试\n5. GPU资源池化管理",
+  "example": "```bash\n# 启动Triton服务器\ndocker run --gpus all -p 8000:8000 -p 8001:8001 -p 8002:8002 \\\n    -v /path/to/model_repository:/models \\\n    nvcr.io/nvidia/tritonserver:latest \\\n    tritonserver --model-repository=/models\n\n# 模型仓库结构:\n# model_repository/\n# └── my_model/\n#     ├── config.pbtxt\n#     └── 1/\n#         └── model.onnx (或model.plan)\n```\n\n```python\n# Python客户端\nimport tritonclient.http as httpclient\nimport numpy as np\n\n# 连接服务器\nclient = httpclient.InferenceServerClient(url=\"localhost:8000\")\n\n# 检查模型状态\nprint(client.is_model_ready(\"my_model\"))\n\n# 推理请求\ninputs = [\n    httpclient.InferInput(\"input_ids\", [1, 128], \"INT32\"),\n    httpclient.InferInput(\"attention_mask\", [1, 128], \"INT32\")\n]\n\ninput_ids = np.array([[101, 2003, 2023, ...]], dtype=np.int32)\nattention_mask = np.array([[1, 1, 1, ...]], dtype=np.int32)\n\ninputs[0].set_data_from_numpy(input_ids)\ninputs[1].set_data_from_numpy(attention_mask)\n\noutputs = [\n    httpclient.InferRequestedOutput(\"logits\")\n]\n\nresult = client.infer(\n    model_name=\"my_model\",\n    inputs=inputs,\n    outputs=outputs\n)\n\nlogits = result.as_numpy(\"logits\")\nprint(f\"输出形状: {logits.shape}\")\n\n# 与TensorRT-LLM集成\ndocker run --gpus all \\\n    -v /path/to/trtllm_engine:/models/ensemble/1 \\\n    nvcr.io/nvidia/tritonserver:latest \\\n    tritonserver --model-repository=/models\n```",
+  "best_practices": ["使用TensorRT-LLM后端获得最佳LLM性能", "配置动态批处理提升吞吐量", "使用模型集成简化复杂流水线", "监控GPU利用率和请求队列"],
+  "common_mistakes": ["config.pbtxt配置错误", "模型格式不兼容", "不配置批处理导致性能低下", "忽略健康检查和监控"],
+  "error_cases": [{"error": "模型加载失败", "solution": "检查config.pbtxt和模型文件格式"}, {"error": "推理延迟高", "solution": "启用动态批处理，使用TensorRT优化"}, {"error": "内存泄漏", "solution": "配置模型并发数限制，监控GPU内存"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["llm", "docker", "gpu", "tensorrt"], "next_skills": ["kubernetes-deploy", "mlops"], "related_skills": ["tensorrt-llm", "vllm-deploy", "model-serving"], "scenarios": ["企业部署", "推理集群", "多模型管理"]},
+  "related_terms": ["tensorrt-llm", "vllm-deploy", "model-serving", "triton"],
+  "tags": ["LLM", "部署", "NVIDIA", "推理服务器"],
+  "source": "NVIDIA Triton Inference Server文档"
+}

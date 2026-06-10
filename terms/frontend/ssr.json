@@ -1,0 +1,21 @@
+{
+  "id": "frontend_ssr",
+  "term": "Server-Side Rendering",
+  "translation": "服务端渲染",
+  "layer": "框架层",
+  "category": "frontend",
+  "sub_category": "渲染策略",
+  "difficulty": "advanced",
+  "definition": "在服务器端将React/Vue组件渲染为HTML字符串，发送给客户端的技术。",
+  "actual_meaning": "SSR解决了SPA的首屏加载慢和SEO问题。服务器生成完整的HTML，用户立即看到内容，然后客户端JavaScript接管（hydration）。Next.js和Nuxt.js是主流的SSR框架。SSR增加了服务器负载，但提升了用户体验和SEO。",
+  "when_used": "1. 需要SEO优化的页面\n2. 首屏加载性能要求高\n3. 社交媒体分享预览\n4. 内容型网站",
+  "example": "```javascript\n// Next.js SSR\nexport async function getServerSideProps(context) {\n  const data = await fetchData();\n  return { props: { data } };\n}\n\nexport default function Page({ data }) {\n  return <div>{data.title}</div>;\n}\n```",
+  "common_misunderstanding": "1. SSR不等于更好的性能\n2. hydration过程可能有闪烁\n3. 服务端和客户端环境不同",
+  "error_cases": [{"error": "hydration不匹配", "description": "服务端和客户端渲染结果不一致", "solution": "确保组件在两端产生相同输出"}],
+  "related_terms": ["ssg", "isr", "hydration", "nextjs"],
+  "tags": ["frontend", "渲染策略", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

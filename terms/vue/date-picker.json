@@ -1,0 +1,20 @@
+{
+  "id": "vue_date-picker",
+  "term": "Date Picker",
+  "translation": "日期选择器",
+  "layer": "最佳实践层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "Vue中用于选择日期的UI组件，支持单选、范围选择、时间选择等功能，常用element-plus或naive-ui的日期组件。",
+  "实际_meaning": "在实际开发中用于预约系统、行程规划、数据筛选、表单日期输入等场景，需要考虑时区、国际化、快捷选项等需求。",
+  "actual_meaning": "在实际开发中用于预约系统、行程规划、数据筛选、表单日期输入等场景，需要考虑时区、国际化、快捷选项等需求。",
+  "when_used": "表单中的日期/时间输入、日期范围筛选、预约选择、日程管理等场景。",
+  "example": "<el-date-picker\n  v-model=\"dateRange\"\n  type=\"daterange\"\n  range-separator=\"至\"\n  start-placeholder=\"开始日期\"\n  end-placeholder=\"结束日期\"\n  :shortcuts=\"shortcuts\"\n/>",
+  "best_practices": ["使用组件库自带的日期选择器而非自行开发", "配置快捷选项提升用户体验", "注意时区处理避免日期偏移"],
+  "common_mistakes": ["日期格式字符串与时区不匹配", "未处理跨时区的日期比较", "日期范围选择器默认值设置不当"],
+  "error_cases": [{"error": "日期选择后时区偏移一天", "solution": "使用UTC时间或指定时区，避免Date对象的时区自动转换问题"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vue_component", "vue_v-model"], "next_skills": ["vue_form-validation", "vue_i18n"], "related_skills": ["vue_form-validation", "vue_table-component"], "scenarios": ["预约系统", "日期筛选", "行程规划"]},
+  "related_terms": ["el-date-picker", "date-fns", "dayjs", "moment"],
+  "tags": ["UI组件", "日期", "表单", "选择器"],
+  "source": "Element Plus文档"
+}

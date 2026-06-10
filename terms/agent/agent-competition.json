@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-competition",
+  "term": "Agent Competition",
+  "translation": "Agent竞争",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "多个Agent独立完成同一任务，通过比较结果质量选择最优方案的机制",
+  "actual_meaning": "类似竞赛模式，多个Agent从不同角度或使用不同策略解决同一问题，由评估器比较结果选择最佳方案。可以提升输出质量和创新性，但消耗更多资源",
+  "when_used": "需要高质量输出的关键任务、创意竞赛、方案优选",
+  "example": "competition = {\n  task: '设计系统架构',\n  competitors: [\n    { agent: 'conservative_agent', approach: '单体架构' },\n    { agent: 'progressive_agent', approach: '微服务架构' },\n    { agent: 'pragmatic_agent', approach: '模块化单体' }\n  ],\n  evaluator: 'architect_agent',\n  criteria: ['可扩展性', '维护成本', '团队能力'],\n  winner: 'pragmatic_agent'\n};",
+  "best_practices": ["控制竞争者数量平衡成本和多样性", "评估标准应事先明确", "可结合投票机制选择最优"],
+  "common_mistakes": ["竞争者过多导致资源浪费", "评估标准不客观", "忽视多样性只追求最优"],
+  "error_cases": [{"error": "所有竞争方案质量都不高", "solution": "增加竞争者多样性或提供更多上下文信息"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-collaboration"], "next_skills": [], "related_skills": ["agent-negotiation", "agent-evaluation-adv"], "scenarios": ["方案优选", "创意生成"]},
+  "related_terms": ["agent-collaboration", "agent-negotiation", "agent-evaluation-adv"],
+  "tags": ["competition", "selection", "quality", "diversity"],
+  "source": "Agent架构设计"
+}

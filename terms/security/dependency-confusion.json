@@ -1,0 +1,19 @@
+{
+  "id": "security_dependency-confusion",
+  "term": "Dependency Confusion",
+  "translation": "依赖混淆攻击",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "利用包管理器优先从公共仓库下载的特性，发布与私有包同名的恶意包到公共仓库来劫持依赖。",
+  "actual_meaning": "依赖混淆攻击由安全研究员Alex Birsan在2021年公开。攻击原理：当项目同时使用私有和公共包仓库时，包管理器（npm、pip、gem等）可能优先选择公共仓库中版本号更高的同名包。攻击者在公共仓库发布同名高版本恶意包，就能在目标公司构建时自动执行恶意代码。",
+  "when_used": "1. 企业内部包安全管理\n2. 私有npm/PyPI仓库配置\n3. CI/CD管道安全\n4. 包管理器安全配置审查",
+  "example": "```javascript\n// 攻击场景:\n// 1. 公司有私有包 @company/internal-utils\n// 2. 攻击者在npmjs.com发布 internal-utils (更高版本)\n// 3. 构建时npm可能下载公共版本\n\n// 防御方法一：使用scoped包名\n// package.json\n{\n  \"dependencies\": {\n    \"@company/internal-utils\": \"1.0.0\"  // 使用scope前缀\n  }\n}\n// scoped包默认从配置的registry下载\n\n// 防御方法二：配置registry优先级\n// .npmrc\n// @company:registry=https://npm.company.com/\n// registry=https://registry.npmjs.org/\n\n// 防御方法三：使用lockfile\n// package-lock.json记录了确切的resolved URL\n// 如果URL指向错误的registry，可以被发现\n\n// 防御方法四：验证包的来源\n// .npmrc\n// package-lock=true\n// strict-ssl=true\n\n// Python pip防御\n// 使用私有源\n// pip install --extra-index-url https://pypi.company.com package-name\n\n// 或使用requirements.txt指定hash\n// internal-utils==1.0.0 --hash=sha256:abc123...\n\n// 企业级防御：使用Artifactory或Nexus\ncode\n// 配置虚拟仓库，优先使用私有仓库\n// 只有在私有仓库找不到时才从公共仓库下载\n// 且公共包需要经过安全审查\n\n// 检测脚本\ncode\nfunction checkDependencySources() {\n  const lockfile = require('./package-lock.json');\n  const suspicious = [];\n  \n  for (const [name, pkg] of Object.entries(lockfile.dependencies || {})) {\n    if (pkg.resolved && !pkg.resolved.startsWith('https://npm.company.com')) {\n      if (name.startsWith('company-') || name.includes('internal')) {\n        suspicious.push({ name, resolved: pkg.resolved });\n      }\n    }\n  }\n  \n  if (suspicious.length > 0) {\n    console.warn('可疑的依赖来源:', suspicious);\n  }\n}\n```",
+  "best_practices": ["使用scoped包名（@company/package）", "配置registry优先级和白名单", "使用lockfile并验证resolved URL", "定期审查依赖来源"],
+  "common_mistakes": ["不使用scoped包名", "lockfile不提交到版本控制", "不验证包的下载来源", "忽略版本号异常"],
+  "error_cases": [{"error": "恶意包被安装", "solution": "检查lockfile中的resolved URL是否正确"}, {"error": "私有包泄露", "solution": "使用scoped包名，配置正确的registry"}, {"error": "构建过程被劫持", "solution": "使用包完整性校验（hash验证）"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["supply-chain-attack", "package-management"], "next_skills": ["security-audit", "devsecops"], "related_skills": ["supply-chain-attack", "typosquatting", "npm-security"], "scenarios": ["企业包管理", "CI/CD安全", "依赖审计"]},
+  "related_terms": ["supply-chain-attack", "typosquatting", "npm", "pypi"],
+  "tags": ["安全", "供应链", "依赖混淆", "包管理"],
+  "source": "Alex Birsan的研究(2021), npm安全文档"
+}

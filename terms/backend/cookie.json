@@ -1,0 +1,32 @@
+{
+  "id": "backend_cookie",
+  "term": "Cookie",
+  "translation": "小型数据存储",
+  "layer": "概念层",
+  "category": "backend",
+  "sub_category": "后端开发",
+  "difficulty": "beginner",
+  "definition": "Cookie 是服务器发送到用户浏览器并保存在本地的一小段数据，浏览器会在后续请求中自动携带该数据发送给服务器。",
+  "actual_meaning": "在实际开发中，Cookie 是实现状态管理和用户追踪的基础手段。服务器通过 Set-Cookie 响应头将数据写入浏览器，浏览器在每次请求时自动附带对应域名的 Cookie。Cookie 常用于存储会话标识、用户偏好、跟踪信息等，但单个 Cookie 大小限制为 4KB，且需要注意安全性配置。",
+  "when_used": "1. 存储用户的登录状态（Session ID）\n2. 记住用户的语言、主题等偏好设置\n3. 实现「记住我」功能\n4. 网站访问统计和用户行为追踪",
+  "example": "```javascript\n// Express.js 中设置和读取 Cookie\nconst cookieParser = require('cookie-parser');\napp.use(cookieParser());\n\n// 设置 Cookie\napp.get('/set-cookie', (req, res) => {\n  res.cookie('username', 'john', {\n    maxAge: 7 * 24 * 60 * 60 * 1000, // 7天有效期\n    httpOnly: true,   // 防止 JavaScript 访问\n    secure: true,     // 仅通过 HTTPS 发送\n    sameSite: 'strict' // 防止 CSRF 攻击\n  });\n  res.send('Cookie 已设置');\n});\n\n// 读取 Cookie\napp.get('/get-cookie', (req, res) => {\n  const username = req.cookies.username;\n  res.send(`用户名: ${username}`);\n});\n\n// 删除 Cookie\napp.get('/clear-cookie', (req, res) => {\n  res.clearCookie('username');\n  res.send('Cookie 已删除');\n});\n```",
+  "common_misunderstanding": "1. 认为 Cookie 很安全可以存储敏感信息 — Cookie 默认是明文传输的，敏感数据应设置 HttpOnly 和 Secure 标志，或考虑加密\n2. 认为 Cookie 只能由后端设置 — 前端 JavaScript 也可以设置 Cookie，但 HttpOnly 的 Cookie 无法被前端访问",
+  "error_cases": [
+    {
+      "error": "Cookie 跨域不生效",
+      "description": "前端请求携带的 Cookie 未被浏览器发送到服务器",
+      "solution": "检查 SameSite 属性设置，确保 CORS 配置中设置了 withCredentials: true，并且 Access-Control-Allow-Credentials 为 true"
+    },
+    {
+      "error": "Cookie 超出大小限制",
+      "description": "单个 Cookie 超过 4KB 或单个域名下 Cookie 总数超过限制",
+      "solution": "精简 Cookie 数据，将大量数据存储在服务器端 Session 中，Cookie 只保留必要的标识符"
+    }
+  ],
+  "related_terms": ["session", "token", "cors"],
+  "tags": ["backend", "后端", "HTTP", "状态管理", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

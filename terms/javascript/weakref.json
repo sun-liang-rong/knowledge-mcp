@@ -1,0 +1,19 @@
+{
+  "id": "js_weakref",
+  "term": "WeakRef",
+  "translation": "弱引用",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "ES2021 引入的对对象的弱引用，不会阻止垃圾回收器回收被引用的对象。",
+  "actual_meaning": "WeakRef 允许创建对对象的弱引用，当对象没有其他强引用时，GC 可以回收该对象。通过 deref() 方法获取引用的对象，如果已被回收则返回 undefined。适用于缓存、大对象的临时引用等场景。",
+  "when_used": "1. 大对象的缓存\n2. 避免内存泄漏的引用\n3. 观察者模式中的弱引用\n4. DOM 元素的弱引用",
+  "example": "```javascript\n// 创建弱引用\nlet target = { data: 'large object' };\nconst weakRef = new WeakRef(target);\n\nconsole.log(weakRef.deref()); // { data: 'large object' }\n\n// 移除强引用\ntarget = null;\n\n// GC 后 deref 可能返回 undefined\n// （GC 时机不确定）\nconsole.log(weakRef.deref()); // undefined 或对象\n\n// 缓存示例\nclass WeakCache {\n  #cache = new Map();\n\n  set(key, value) {\n    this.#cache.set(key, new WeakRef(value));\n  }\n\n  get(key) {\n    const ref = this.#cache.get(key);\n    if (!ref) return undefined;\n    const value = ref.deref();\n    if (!value) {\n      this.#cache.delete(key); // 清理已回收的条目\n    }\n    return value;\n  }\n}\n\nconst cache = new WeakCache();\nlet obj = { id: 1 };\ncache.set('key1', obj);\nconsole.log(cache.get('key1')); // { id: 1 }\n\nobj = null; // 移除强引用\n// GC 后 cache.get('key1') 返回 undefined\n```",
+  "best_practices": ["WeakRef 仅用于对象引用，不能用于原始值", "deref() 返回 undefined 时处理好空值", "配合 FinalizationRegistry 清理关联资源", "不要依赖 GC 时机做逻辑判断"],
+  "common_mistakes": ["依赖 WeakRef.deref() 一定返回对象", "将 WeakRef 用于需要稳定引用的场景", "WeakRef 不是 Map/Set 的键", "混淆 WeakRef 和 WeakMap/WeakSet"],
+  "error_cases": [{"error": "WeakRef constructor requires an object", "solution": "WeakRef 只能引用对象，不能引用原始值（string/number/boolean）"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["garbage-collection"], "next_skills": ["finalization-registry"], "related_skills": ["weakmap-weakset", "proxy-revocable"], "scenarios": ["缓存", "内存管理", "弱引用观察者"]},
+  "related_terms": ["finalization-registry", "weakmap-weakset", "garbage-collection"],
+  "tags": ["javascript", "ES2021", "内存", "弱引用"],
+  "source": "开发者知识图谱"
+}

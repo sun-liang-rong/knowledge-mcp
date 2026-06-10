@@ -1,0 +1,37 @@
+{
+  "id": "testing_load_testing",
+  "term": "Load Testing",
+  "translation": "负载测试",
+  "layer": "概念层",
+  "category": "testing",
+  "sub_category": "测试方法",
+  "difficulty": "intermediate",
+  "definition": "模拟预期用户负载来验证系统在正常和峰值条件下的性能表现的测试方法。",
+  "actual_meaning": "负载测试是性能测试的一种，专注于验证系统在预期负载下的行为。它模拟真实用户访问模式，逐步增加并发用户数，观察系统的响应时间、吞吐量和错误率变化。负载测试帮助确定系统的性能基线，发现性能退化点，为容量规划提供数据支撑。",
+  "when_used": "1. 验证系统能否承受预期流量时\n2. 大促活动前进行容量评估时\n3. 性能优化后的效果验证时\n4. 新功能上线前的性能评估时\n5. 制定SLA指标时",
+  "example": "```typescript\n// k6负载测试 - 阶梯式加压\nimport http from 'k6/http';\nimport { check, sleep } from 'k6';\nimport { Counter, Rate, Trend } from 'k6/metrics';\n\nconst reqCount = new Counter('total_requests');\nconst errorRate = new Rate('error_rate');\nconst latencyP95 = new Trend('latency_p95');\n\nexport const options = {\n  scenarios: {\n    // 阶梯式负载\n    ramp_up: {\n      executor: 'ramping-vus',\n      startVUs: 0,\n      stages: [\n        { duration: '2m', target: 50 },   // 2分钟内增加到50用户\n        { duration: '5m', target: 50 },   // 保持50用户5分钟\n        { duration: '2m', target: 100 },  // 2分钟内增加到100用户\n        { duration: '5m', target: 100 },  // 保持100用户5分钟\n        { duration: '2m', target: 200 },  // 峰值200用户\n        { duration: '5m', target: 200 },  // 保持峰值5分钟\n        { duration: '2m', target: 0 },    // 缓慢降低\n      ]\n    }\n  },\n  thresholds: {\n    http_req_duration: ['p(95)<800', 'p(99)<1500'],\n    error_rate: ['rate<0.05'],\n    http_reqs: ['rate>100']  // 吞吐量大于100请求/秒\n  }\n};\n\nexport default function () {\n  // 模拟用户浏览商品\n  const browseRes = http.get('http://localhost:3000/api/products');\n  check(browseRes, {\n    '商品列表加载成功': (r) => r.status === 200,\n    '响应时间<500ms': (r) => r.timings.duration < 500\n  });\n  reqCount.add(1);\n  errorRate.add(browseRes.status !== 200);\n  sleep(2);\n\n  // 模拟用户查看详情\n  const productId = Math.floor(Math.random() * 100) + 1;\n  const detailRes = http.get(`http://localhost:3000/api/products/${productId}`);\n  check(detailRes, {\n    '商品详情加载成功': (r) => r.status === 200\n  });\n  reqCount.add(1);\n  sleep(1);\n\n  // 模拟用户下单\n  const orderRes = http.post('http://localhost:3000/api/orders',\n    JSON.stringify({ productId, quantity: 1 }),\n    { headers: { 'Content-Type': 'application/json' } }\n  );\n  check(orderRes, {\n    '下单成功': (r) => r.status === 201\n  });\n  reqCount.add(1);\n  sleep(3);\n}\n```\n\n```bash\n# 运行k6负载测试\nk6 run --out json=results.json load-test.js\n\n# 生成HTML报告\nk6 run --out csv=results.csv load-test.js\nk6 run --out experimental-prometheus-rw load-test.js\n```\n\n```python\n# Locust负载测试\nfrom locust import HttpUser, task, between, events\nimport time\n\nclass EcommerceUser(HttpUser):\n    wait_time = between(1, 5)\n\n    @task(5)\n    def browse_products(self):\n        with self.client.get('/api/products', catch_response=True) as resp:\n            if resp.status_code != 200:\n                resp.failure(f'Status code: {resp.status_code}')\n\n    @task(3)\n    def view_product(self):\n        product_id = self.environment.shared_data.get('product_id', 1)\n        self.client.get(f'/api/products/{product_id}')\n\n    @task(1)\n    def create_order(self):\n        self.client.post('/api/orders', json={\n            'productId': 1,\n            'quantity': 1\n        })\n\n@events.test_start.add_listener\ndef on_test_start(environment, **kwargs):\n    environment.shared_data = {'product_id': 42}\n```\n\n```bash\n# Locust Web UI模式\nlocust -f load-test.py --host http://localhost:3000\n\n# 无UI模式\nlocust -f load-test.py --host http://localhost:3000 --headless -u 100 -r 10 -t 5m\n```",
+  "common_misunderstanding": "1. 负载测试和压力测试相同：负载测试验证正常负载，压力测试寻找系统极限\n2. 并发用户数等于请求数：一个用户在会话中会产生多个请求\n3. 响应时间快就是好：还要关注吞吐量、错误率和资源使用",
+  "error_cases": [
+    {
+      "error": "测试结果不一致",
+      "description": "多次运行结果差异大",
+      "solution": "确保测试环境稳定，排除外部干扰因素"
+    },
+    {
+      "error": "未达到目标负载",
+      "description": "测试工具本身成为瓶颈",
+      "solution": "使用分布式负载生成，或多台机器分担负载"
+    },
+    {
+      "error": "系统过载后无法恢复",
+      "description": "负载测试导致系统崩溃",
+      "solution": "逐步增加负载，设置熔断保护，准备回滚方案"
+    }
+  ],
+  "related_terms": ["performance-testing", "stress-testing", "k6", "jmeter", "locust", "artillery"],
+  "tags": ["测试", "负载测试", "性能测试", "并发"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

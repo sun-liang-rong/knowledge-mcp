@@ -1,0 +1,32 @@
+{
+  "id": "kubernetes_operator",
+  "term": "Operator",
+  "translation": "操作器",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "sub_category": "扩展",
+  "difficulty": "expert",
+  "definition": "Operator是一种Kubernetes扩展模式，通过自定义控制器和CRD将领域知识编码到软件中，实现复杂有状态应用的自动化运维。",
+  "actual_meaning": "Operator = Custom Resource Definition (CRD) + Custom Controller。它将运维人员的操作经验（如数据库扩缩容、备份恢复、故障切换）编码为自动化逻辑。Operator持续监听自定义资源的状态变化，执行相应的协调（reconciliation）逻辑，确保实际状态趋向期望状态。常见Operator包括：数据库Operator（MySQL Operator、Postgres Operator）、消息队列Operator（Strimzi for Kafka）、监控Operator（Prometheus Operator）。",
+  "when_used": "1. 部署和管理复杂的有状态应用（数据库、消息队列）\n2. 实现应用的自动化运维（备份、恢复、扩缩容）\n3. 封装领域专家的运维经验为可复用的自动化逻辑\n4. 为第三方应用提供Kubernetes原生的管理接口",
+  "example": "```yaml\n# CRD定义示例 - 定义MyDatabase资源\ncrd:\n  apiVersion: apiextensions.k8s.io/v1\n  kind: CustomResourceDefinition\n  metadata:\n    name: mydatabases.database.example.com\n  spec:\n    group: database.example.com\n    versions:\n      - name: v1\n        served: true\n        storage: true\n        schema:\n          openAPIV3Schema:\n            type: object\n            properties:\n              spec:\n                type: object\n                properties:\n                  replicas:\n                    type: integer\n                  storage:\n                    type: string\n    scope: Namespaced\n    names:\n      plural: mydatabases\n      singular: mydatabase\n      kind: MyDatabase\n---\n# 使用CR创建数据库实例\napiVersion: database.example.com/v1\nkind: MyDatabase\nmetadata:\n  name: my-db\nspec:\n  replicas: 3\n  storage: 100Gi\n```\n\n```yaml\n# Prometheus Operator示例\napiVersion: monitoring.coreos.com/v1\nkind: Prometheus\nmetadata:\n  name: prometheus\nspec:\n  replicas: 2\n  serviceMonitorSelector:\n    matchLabels:\n      team: backend\n  resources:\n    requests:\n      memory: 400Mi\n```\n\n```bash\n# 查看集群中的CRD和Operator\ncubectl get crd\nkubectl get operators\n\n# 查看自定义资源\ncubectl get mydatabases\nkubectl describe mydatabase my-db\n```",
+  "common_misunderstanding": "1. 将Operator简单理解为Helm Chart，Operator包含自动化控制逻辑，而Helm只是模板渲染\n2. 开发Operator时不考虑幂等性，导致重复调谐产生副作用\n3. 不实现完善的错误处理和状态报告，导致问题难以排查",
+  "error_cases": [
+    {
+      "error": "Operator Pod反复CrashLoopBackOff",
+      "description": "Operator自身启动失败或RBAC权限不足",
+      "solution": "检查Operator日志，确认CRD已正确安装，验证ServiceAccount的RBAC权限"
+    },
+    {
+      "error": "自定义资源状态不更新",
+      "description": "Operator未正确执行协调逻辑",
+      "solution": "检查Operator日志中的调谐记录，确认Operator监听了正确的资源和事件"
+    }
+  ],
+  "related_terms": ["kubernetes_custom_resource", "kubernetes_statefulset", "kubernetes_admission_webhook"],
+  "tags": ["kubernetes", "扩展", "自动化", "expert"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "python_asyncio-shield",
+  "term": "asyncio.shield",
+  "translation": "asyncio 屏蔽",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "asyncio.shield() 保护一个协程不被外部取消，即使调用者被取消，被 shield 保护的任务仍会继续执行。",
+  "actual_meaning": "shield 用于确保关键操作（如数据持久化、清理资源）不会因为外部取消而中断。",
+  "when_used": "需要确保异步操作不被意外取消时使用，如关键的数据保存操作。",
+  "example": "import asyncio\n\nasync def save_data():\n    print('Saving data...')\n    await asyncio.sleep(2)  # 模拟耗时写入\n    print('Data saved!')\n\nasync def main():\n    try:\n        await asyncio.wait_for(asyncio.shield(save_data()), timeout=1.0)\n    except asyncio.TimeoutError:\n        print('Timeout but save_data continues...')\n        await asyncio.sleep(3)  # 等待 save 完成",
+  "best_practices": ["仅在必要时使用 shield，它增加了复杂性", "shield 后的任务仍需要处理取消异常", "配合 try/except 处理外层的 CancelledError"],
+  "common_mistakes": ["误以为 shield 完全阻止取消（仅保护内层协程）", "未等待 shield 任务完成就退出程序", "过度使用 shield 导致资源泄漏"],
+  "error_cases": [{"error": "shielded task still cancelled on program exit", "solution": "使用 atexit 或确保主程序等待所有 shield 任务完成"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["asyncio-task"], "next_skills": ["asyncio-wait"], "related_skills": ["asyncio-task"], "scenarios": ["关键操作保护", "资源清理", "优雅关闭"]},
+  "related_terms": ["asyncio-task", "asyncio-wait"],
+  "tags": ["asyncio", "cancellation", "concurrency"],
+  "source": "Python asyncio Documentation"
+}

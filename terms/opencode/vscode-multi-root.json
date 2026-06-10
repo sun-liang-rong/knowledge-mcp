@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-multi-root",
+  "term": "VS Code Multi-root Workspace",
+  "translation": "VS Code多根工作区",
+  "layer": "概念层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "VS Code的多根工作区功能，允许在一个VS Code窗口中同时打开多个不相关的文件夹，共享设置和扩展。",
+  "actual_meaning": "Multi-root Workspace适合微服务架构、monorepo、或同时开发前后端的场景。每个文件夹可以有独立的设置，同时共享工作区级别的配置。",
+  "when_used": "1. 微服务开发\n2. 前后端并行开发\n3. Monorepo管理\n4. 共享库开发\n5. 多项目协作",
+  "example": "```json\n// my-workspace.code-workspace\n{\n  \"folders\": [\n    {\n      \"name\": \"Frontend\",\n      \"path\": \"./frontend\"\n    },\n    {\n      \"name\": \"Backend\",\n      \"path\": \"./backend\"\n    },\n    {\n      \"name\": \"Shared Lib\",\n      \"path\": \"./shared-lib\"\n    },\n    {\n      \"name\": \"Docs\",\n      \"path\": \"./documentation\"\n    }\n  ],\n  \"settings\": {\n    \"editor.formatOnSave\": true,\n    \"files.exclude\": {\n      \"**/node_modules\": true\n    }\n  },\n  \"launch\": {\n    \"configurations\": [\n      {\n        \"name\": \"Debug Frontend\",\n        \"type\": \"chrome\",\n        \"request\": \"launch\",\n        \"url\": \"http://localhost:3000\"\n      },\n      {\n        \"name\": \"Debug Backend\",\n        \"type\": \"node\",\n        \"request\": \"launch\",\n        \"program\": \"${workspaceFolder:Backend}/src/index.js\"\n      }\n    ]\n  }\n}\n```\n\n```bash\n# 创建多根工作区\n# 1. File > Add Folder to Workspace\n# 2. 保存工作区\n# File > Save Workspace As...\n```\n\n```json\n// 每个文件夹的独立设置\n// frontend/.vscode/settings.json\n{\n  \"typescript.tsdk\": \"frontend/node_modules/typescript/lib\"\n}\n\n// backend/.vscode/settings.json\n{\n  \"python.defaultInterpreterPath\": \"backend/venv/bin/python\"\n}\n```",
+  "best_practices": ["用name给文件夹起有意义的名称", "共享设置放工作区级别", "独立设置放文件夹级别"],
+  "common_mistakes": ["不命名文件夹导致混淆", "设置优先级理解错误", "搜索范围包含不相关文件夹"],
+  "error_cases": [{"error": "Wrong workspace folder", "solution": "用${workspaceFolder:Name}指定文件夹"}, {"error": "Settings conflict", "solution": "理解文件夹设置覆盖工作区设置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vscode-workspace"], "next_skills": [], "related_skills": ["vscode-remote"], "scenarios": ["微服务开发", "多项目管理"]},
+  "related_terms": ["vscode-workspace", "vscode-remote"],
+  "tags": ["vscode", "workspace", "multi-root", "microservices"],
+  "source": "VS Code文档 Multi-root Workspaces"
+}

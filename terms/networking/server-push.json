@@ -1,0 +1,19 @@
+{
+  "id": "networking_server_push",
+  "term": "HTTP/2 Server Push",
+  "translation": "HTTP/2 服务器推送",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "HTTP/2 Server Push 允许服务器在客户端请求之前主动推送资源，减少往返延迟。该特性已在 Chrome 中被弃用。",
+  "actual_meaning": "Server Push 理论上可减少延迟，但实际效果不佳（无法利用浏览器缓存、难以判断用户是否需要），已被 103 Early Hints 替代。",
+  "when_used": "了解 HTTP/2 历史特性、遗留系统维护、对比 103 Early Hints 的演进。",
+  "example": "Link: </style.css>; rel=preload; as=style\nLink: </script.js>; rel=preload; as=script",
+  "best_practices": ["优先使用 103 Early Hints 替代 Server Push", "如需使用，仅推送关键渲染路径资源", "监控 Push 的命中率"],
+  "common_mistakes": ["推送过多资源浪费带宽", "忽略浏览器缓存导致重复推送", "无法判断客户端是否已缓存"],
+  "error_cases": [{"error": "Server Push 资源未被使用", "solution": "检查浏览器是否已缓存该资源，考虑使用 Early Hints 替代"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["http2"], "next_skills": ["early-hints"], "related_skills": ["early-hints", "priority-hints"], "scenarios": ["Web 性能优化", "历史特性了解"]},
+  "related_terms": ["early-hints", "priority-hints", "http2"],
+  "tags": ["networking", "http2", "push", "deprecated"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Server-Push"
+}

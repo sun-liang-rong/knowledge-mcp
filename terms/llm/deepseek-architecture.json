@@ -1,0 +1,19 @@
+{
+  "id": "llm_deepseek_architecture",
+  "term": "DeepSeek Architecture",
+  "translation": "DeepSeek架构",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "深度求索开发的开源大语言模型架构，DeepSeek-V2引入多头潜在注意力（MLA）和DeepSeekMoE技术。",
+  "actual_meaning": "在实际开发中，DeepSeek-V2/V3/R1系列通过MLA压缩KV Cache、使用细粒度MoE和辅助损失自由的负载均衡。R1系列在推理任务上表现突出，使用长思维链推理。架构创新对推理效率提升显著。",
+  "when_used": "需要高效推理的LLM应用、数学和代码推理任务、研究MoE和注意力优化时使用。",
+  "example": "# DeepSeek-V2的MLA核心思想\n# 将KV压缩到低维潜在空间\nclass MultiHeadLatentAttention(nn.Module):\n    def __init__(self, d_model, n_heads, kv_lora_rank):\n        self.kv_compress = nn.Linear(d_model, kv_lora_rank)  # 压缩\n        self.k_up = nn.Linear(kv_lora_rank, n_heads * d_head)  # 解压K\n        self.v_up = nn.Linear(kv_lora_rank, n_heads * d_head)  # 解压V\n    def forward(self, x):\n        kv = self.kv_compress(x)  # 只缓存这个低维表示\n        k = self.k_up(kv)\n        v = self.v_up(kv)",
+  "best_practices": ["理解MLA的KV压缩原理", "使用长思维链提示R1推理模型", "评估MoE的专家利用率"],
+  "common_mistakes": ["不理解MLA与GQA的区别", "R1模型不使用推理提示", "忽略DeepSeekMoE的负载均衡策略"],
+  "error_cases": [{"error": "MLA推理速度不如预期", "solution": "检查KV Cache实现是否正确利用了低维压缩"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["sparse-moe", "grouped-query-attention"], "next_skills": ["gemini-architecture"], "related_skills": ["llama-architecture", "qwen-architecture"], "scenarios": ["高效推理", "数学推理"]},
+  "related_terms": ["sparse-moe", "grouped-query-attention", "llama-architecture"],
+  "tags": ["architecture", "deepseek", "moe"],
+  "source": "DeepSeek 2024"
+}

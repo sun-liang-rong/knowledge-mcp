@@ -1,0 +1,19 @@
+{
+  "id": "ai_depth_estimation",
+  "term": "Depth Estimation",
+  "translation": "深度估计",
+  "layer": "应用层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "从图像或视频推断场景中每个像素到相机距离的计算机视觉任务，输出深度图。",
+  "actual_meaning": "在实际开发中，深度估计分为单目深度估计（从单张图像推断）和立体深度估计（从图像对推断）。DPT、MiDaS等模型实现了高质量的单目深度估计，广泛用于3D重建和AR。",
+  "when_used": "3D重建、AR/VR、自动驾驶、机器人导航、图像编辑时使用。",
+  "example": "import torch\n# MiDaS深度估计\nmodel = torch.hub.load('intel-isl/MiDaS', 'DPT_Large')\nmodel.eval()\ninput_batch = transform(image).unsqueeze(0)\nwith torch.no_grad():\n    prediction = model(input_batch)\n    prediction = torch.nn.functional.interpolate(\n        prediction.unsqueeze(1), size=image.shape[:2], mode='bicubic'\n    ).squeeze()\ndepth_map = prediction.cpu().numpy()",
+  "best_practices": ["使用预训练的深度估计模型", "结合多视图几何提升精度", "后处理平滑深度图"],
+  "common_mistakes": ["单目深度估计只有相对深度", "忽略相机内参的影响", "深度图边缘不准确"],
+  "error_cases": [{"error": "深度估计在透明/反射表面失效", "solution": "使用多传感器融合或专门的模型"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["convolution", "transfer-learning"], "next_skills": ["3d-reconstruction"], "related_skills": ["optical-flow", "pose-estimation"], "scenarios": ["3D重建", "AR/VR"]},
+  "related_terms": ["optical-flow", "pose-estimation"],
+  "tags": ["computer-vision", "depth", "3d"],
+  "source": "计算机视觉"
+}

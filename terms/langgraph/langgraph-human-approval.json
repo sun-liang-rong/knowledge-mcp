@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-human-approval",
+  "term": "LangGraph Human Approval",
+  "translation": "LangGraph人工审批",
+  "layer": "概念层",
+  "category": "langgraph",
+  "difficulty": "advanced",
+  "definition": "LangGraph中的人机交互机制，在Agent执行关键操作前暂停并等待人工审批，确保敏感操作的安全性。",
+  "实际_meaning": "在实际开发中用于需要人工确认的操作，如发送邮件、执行数据库变更、资金操作等，防止Agent误操作。",
+  "实际_meaning": "在实际开发中用于需要人工确认的操作，如发送邮件、执行数据库变更、资金操作等，防止Agent误操作。",
+  "when_used": "敏感操作确认、高风险决策审批、合规要求的人工审核、质量检查等场景。",
+  "example": "from langgraph.graph import StateGraph\n\n# 在关键节点前设置中断\ngraph = builder.compile(\n  interrupt_before=['execute_action'],  # 在执行前暂停\n  checkpointer=checkpointer\n)\n\n# Agent执行到中断点后暂停\nconfig = {\"configurable\": {\"thread_id\": \"approval-1\"}}\nresult = graph.invoke(input_data, config)\n# result 包含 interrupt 信息，等待人工审批\n\n# 人工审批后继续执行\nresult = graph.invoke(None, config=config)  # 继续执行",
+  "best_practices": ["在敏感操作前设置interrupt", "提供清晰的审批界面", "记录审批决策用于审计"],
+  "common_mistakes": ["中断点设置不当导致频繁打断", "审批后未正确恢复执行", "未记录审批历史"],
+  "error_cases": [{"error": "审批后执行恢复失败", "solution": "检查检查点是否正确保存，确保使用相同的thread_id恢复"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["langgraph_checkpoint", "langgraph_graph-builder"], "next_skills": ["langgraph_approval-workflow", "langgraph_compliance"], "related_skills": ["langgraph_checkpoint", "langgraph_interrupt"], "scenarios": ["敏感操作", "合规审批", "质量检查"]},
+  "related_terms": ["interrupt_before", "interrupt_after", "human-in-the-loop", "checkpoint"],
+  "tags": ["人工审批", "人机交互", "安全", "合规"],
+  "source": "LangGraph官方文档"
+}

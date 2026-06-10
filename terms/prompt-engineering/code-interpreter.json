@@ -1,0 +1,32 @@
+{
+  "id": "prompt-engineering_code-interpreter",
+  "term": "Code Interpreter",
+  "translation": "代码解释器",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "sub_category": "工具能力",
+  "difficulty": "intermediate",
+  "definition": "允许 LLM 在沙箱环境中执行代码来完成计算、数据处理等任务的工具能力。",
+  "actual_meaning": "代码解释器让 LLM 从纯文本生成器升级为能实际执行计算的工具。模型可以编写并运行 Python 代码来处理数据分析、数学计算、文件转换等任务。Claude 通过 Artifacts 和 Tool Use 实现类似能力，OpenAI 的 Code Interpreter 是其标志性的产品功能。",
+  "when_used": "1. 需要精确数学计算而非模型估算的场景\n2. 数据分析和可视化，如处理 CSV 文件生成图表\n3. 文件格式转换，如 JSON 转 CSV、图片格式转换",
+  "example": "```\n请分析以下销售数据并生成月度报告图表：\n\n[上传 sales_data.csv]\n\n要求：\n1. 计算每月总销售额\n2. 识别销售趋势\n3. 生成柱状图和趋势线\n```",
+  "common_misunderstanding": "1. 认为代码解释器能访问外部网络——通常运行在隔离沙箱中，无法访问外部资源\n2. 认为所有 LLM 都有代码解释器——这是特定产品/平台的功能，不是模型本身的能力",
+  "error_cases": [
+    {
+      "error": "代码执行超时",
+      "description": "复杂计算或大数据量处理超出沙箱的时间限制",
+      "solution": "优化代码效率，减少数据量，或拆分为多个子任务"
+    },
+    {
+      "error": "沙箱环境限制",
+      "description": "某些库或系统调用在沙箱中不可用",
+      "solution": "使用标准库替代，或在本地预处理后再交给模型"
+    }
+  ],
+  "related_terms": ["function-calling", "vision"],
+  "tags": ["prompt-engineering", "工具能力", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

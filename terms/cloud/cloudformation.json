@@ -1,0 +1,32 @@
+{
+  "id": "cloud_cloudformation",
+  "term": "CloudFormation",
+  "translation": "基础设施即代码",
+  "layer": "框架层",
+  "category": "cloud",
+  "sub_category": "云计算",
+  "difficulty": "advanced",
+  "definition": "AWS CloudFormation是AWS提供的基础设施即代码(IaC)服务，允许开发者使用JSON或YAML模板文件来定义和管理AWS资源栈，实现基础设施的自动化创建、更新和删除。",
+  "actual_meaning": "CloudFormation通过声明式模板将整个AWS基础设施（VPC、EC2、RDS、IAM等）定义为代码，支持版本控制和可重复部署。模板通过栈(Stack)进行管理，CloudFormation会自动处理资源间的依赖关系和创建顺序。变更集(Change Set)功能允许在执行前预览修改影响。在实际开发中，CloudFormation是实现环境一致性、灾备恢复和DevOps自动化的重要工具。",
+  "when_used": "1. 需要标准化和自动化AWS基础设施部署时\n2. 需要在多个环境中（开发、测试、生产）复用相同基础设施配置时\n3. 需要追踪和审计基础设施变更历史时\n4. 需要快速重建整个应用环境（灾备恢复）时",
+  "example": "```\n# CloudFormation模板示例（YAML）\nAWSTemplateFormatVersion: '2010-09-09'\nDescription: Simple EC2 and RDS stack\n\nParameters:\n  DBPassword:\n    Type: String\n    NoEcho: true\n    Description: Database password\n\nResources:\n  WebServer:\n    Type: AWS::EC2::Instance\n    Properties:\n      InstanceType: t3.micro\n      ImageId: ami-0abcdef1234567890\n      Tags:\n        - Key: Name\n          Value: WebServer\n\n  MyDatabase:\n    Type: AWS::RDS::DBInstance\n    Properties:\n      DBInstanceClass: db.t3.micro\n      Engine: mysql\n      MasterUsername: admin\n      MasterUserPassword: !Ref DBPassword\n\nOutputs:\n  WebServerIP:\n    Value: !GetAtt WebServer.PublicIp\n\n# 部署命令\n# aws cloudformation deploy \\\n#   --template-file template.yaml \\\n#   --stack-name my-stack \\\n#   --parameter-overrides DBPassword=xxx\n```",
+  "common_misunderstanding": "1. 认为CloudFormation模板修改后会自动更新资源：需要手动执行更新操作或通过CI/CD触发，且部分资源更新会导致重建\n2. 认为删除栈会保留所有资源：默认会删除栈中所有资源（除非设置了DeletionPolicy为Retain），操作前务必确认",
+  "error_cases": [
+    {
+      "error": "ROLLBACK_COMPLETE",
+      "description": "栈创建失败并已回滚，处于不可用状态",
+      "solution": "先删除失败的栈再重新创建，检查模板中的资源定义和权限是否正确"
+    },
+    {
+      "error": "Resource limit exceeded",
+      "description": "超出CloudFormation栈的资源数量限制（默认200个）",
+      "solution": "将大型栈拆分为多个嵌套栈(Nested Stack)，每个栈管理一部分资源"
+    }
+  ],
+  "related_terms": ["cloud_cdk", "cloud_iam", "cloud_ec2", "cloud_s3"],
+  "tags": ["cloud", "云计算", "advanced", "IaC", "基础设施即代码", "DevOps"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

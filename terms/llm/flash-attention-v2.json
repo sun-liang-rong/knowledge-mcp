@@ -1,0 +1,19 @@
+{
+  "id": "llm_flash_attention_v2",
+  "term": "Flash Attention V2",
+  "translation": "Flash Attention V2",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "Flash Attention的改进版本，通过优化GPU线程分配和工作分区，进一步提升注意力计算的并行效率和速度。",
+  "actual_meaning": "在实际开发中，Flash Attention V2通过减少非矩阵乘法操作、优化共享内存使用、改进线程块调度，比V1快约2倍。是目前大模型训练和推理的标准注意力实现，几乎所有主流框架都集成。",
+  "when_used": "大模型训练和推理、需要高效注意力计算、优化GPU利用率时使用。",
+  "example": "import torch\nfrom flash_attn import flash_attn_func\n# Flash Attention V2\noutput = flash_attn_func(\n    q, k, v,\n    dropout_p=0.0,\n    softmax_scale=None,\n    causal=True  # 因果注意力\n)\n# 在Hugging Face中使用\nfrom transformers import AutoModelForCausalLM\nmodel = AutoModelForCausalLM.from_pretrained('model', attn_implementation='flash_attention_2')",
+  "best_practices": ["使用causal=True处理自回归模型", "配合bf16/fp16混合精度", "确保GPU支持（A100/H100最佳）"],
+  "common_mistakes": ["GPU不支持导致回退到标准注意力", "不设置causal掩码导致信息泄露", "忽略内存节省的实际效果"],
+  "error_cases": [{"error": "Flash Attention在旧GPU上报错", "solution": "检查GPU架构支持，或使用Flash Attention v1"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["attention", "gpu-programming"], "next_skills": ["ring-attention"], "related_skills": ["grouped-query-attention", "sparse-attention"], "scenarios": ["训练加速", "推理优化"]},
+  "related_terms": ["flash-attention", "sparse-attention", "ring-attention"],
+  "tags": ["attention", "gpu", "optimization"],
+  "source": "Dao 2023"
+}

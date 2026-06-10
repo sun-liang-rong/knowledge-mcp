@@ -1,0 +1,19 @@
+{
+  "id": "system-design_hybrid-logical-clock",
+  "term": "Hybrid Logical Clock",
+  "translation": "混合逻辑时钟",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "expert",
+  "definition": "结合物理时钟和逻辑时钟的机制，既能反映物理时间又能捕获因果关系",
+  "actual_meaning": "CockroachDB和Spanner等分布式数据库采用的时间方案，在物理时间基础上用逻辑部分处理时钟偏移",
+  "when_used": "分布式数据库事务、全局快照、因果一致性",
+  "example": "// HLC简化实现\nclass HLC {\n  constructor() { this.pt = 0; this.lc = 0; }\n  now(physicalTime) {\n    if (physicalTime > this.pt) {\n      this.pt = physicalTime;\n      this.lc = 0;\n    } else {\n      this.lc++;\n    }\n    return { pt: this.pt, lc: this.lc };\n  }\n  receive(remote) {\n    const local = this.now(Date.now());\n    if (remote.pt > this.pt || (remote.pt === this.pt && remote.lc > this.lc)) {\n      this.pt = remote.pt;\n      this.lc = remote.lc + 1;\n    }\n  }\n}",
+  "best_practices": ["配合NTP同步物理时钟", "存储时钟状态实现持久化"],
+  "common_mistakes": ["不持久化HLC状态导致重启后时钟回退"],
+  "error_cases": [{"error": "NTP大幅跳变导致HLC异常", "solution": "限制HLC与物理时钟的最大偏差"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["Lamport时钟", "NTP"], "next_skills": ["consensus-sd"], "related_skills": ["lamport-clock", "vector-clock-sd"], "scenarios": ["分布式数据库", "Spanner"]},
+  "related_terms": ["lamport-clock", "vector-clock-sd"],
+  "tags": ["时钟", "分布式数据库"],
+  "source": "分布式系统设计"
+}

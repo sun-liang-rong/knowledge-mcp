@@ -1,0 +1,19 @@
+{
+  "id": "backend_long-polling",
+  "term": "Long Polling",
+  "translation": "长轮询",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "beginner",
+  "definition": "Long Polling 是一种模拟服务器推送的技术，客户端发送请求后服务器保持连接直到有新数据或超时才返回响应。",
+  "actual_meaning": "Long Polling 是 WebSocket 和 SSE 出现之前的实时通信方案，兼容性好但效率较低。",
+  "when_used": "需要兼容旧浏览器或无法使用 WebSocket/SSE 的环境时使用。",
+  "example": "// 服务器端 (Express)\napp.get('/poll', (req, res) => {\n  const lastId = req.query.lastId || 0;\n\n  const checkForUpdates = () => {\n    const newMessages = getMessagesAfter(lastId);\n    if (newMessages.length > 0) {\n      return res.json(newMessages);\n    }\n    setTimeout(checkForUpdates, 1000);\n  };\n\n  // 超时处理\n  req.setTimeout(30000, () => res.json([]));\n  checkForUpdates();\n});\n\n// 客户端\nasync function poll() {\n  const res = await fetch('/poll?lastId=' + lastId);\n  const data = await res.json();\n  if (data.length) processMessages(data);\n  poll(); // 继续轮询\n}",
+  "best_practices": ["设置合理的超时时间（30-60秒）", "使用指数退避处理连接失败", "传递 lastId 避免重复数据", "限制并发轮询连接数"],
+  "common_mistakes": ["超时时间过短导致频繁重连", "未处理超时返回空数据的情况", "多个客户端同时轮询导致服务器压力大"],
+  "error_cases": [{"error": "Connection timeout exceeded", "solution": "调整超时时间并实现客户端重试逻辑"}, {"error": "Too many open connections", "solution": "限制客户端并发轮询数或使用 SSE/WebSocket 替代"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["http"], "next_skills": ["server-sent-events"], "related_skills": ["websocket", "polling"], "scenarios": ["实时通知", "消息更新", "兼容旧浏览器"]},
+  "related_terms": ["server-sent-events", "rest-polling"],
+  "tags": ["polling", "realtime", "http", "legacy"],
+  "source": "Web Development Patterns"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "database_backup",
+  "term": "Backup",
+  "translation": "数据库备份",
+  "category": "database",
+  "sub_category": "数据保护",
+  "difficulty": "intermediate",
+  "definition": "创建数据库副本以防止数据丢失的过程。",
+  "实际含义": "数据库备份是数据保护的最后一道防线。它包括全量备份、增量备份、差异备份等策略。良好的备份策略应该考虑恢复时间目标（RTO）和恢复点目标（RPO）。备份应该定期测试恢复流程，确保备份有效。",
+  "when_used": "1. 生产环境数据保护时\n2. 数据库迁移前\n3. 系统升级前\n4. 灾难恢复时\n5. 合规要求时",
+  "example": "```bash\n# 1. PostgreSQL备份\n# 全量备份\ngpg_dump -U postgres -d mydb > backup.sql\npg_dump -U postgres -d mydb -F c -f backup.dump  # 自定义格式\n\n# 压缩备份\ngpg_dump -U postgres -d mydb | gzip > backup.sql.gz\n\n# 恢复\npsql -U postgres -d mydb < backup.sql\npg_restore -U postgres -d mydb backup.dump\n\n# 备份所有数据库\ngpg_dumpall -U postgres > all_databases.sql\n\n# 2. MySQL备份\n# 全量备份\nmysqldump -u root -p mydb > backup.sql\nmysqldump -u root -p mydb --single-transaction > backup.sql\n\n# 压缩备份\nmysqldump -u root -p mydb | gzip > backup.sql.gz\n\n# 恢复\nmysql -u root -p mydb < backup.sql\n\n# 备份所有数据库\nmysqldump -u root -p --all-databases > all_databases.sql\n\n# 3. MongoDB备份\n# 全量备份\nmongodump --db mydb --out /backup/\nmongodump --db mydb --gzip --out /backup/\n\n# 恢复\nmongorestore --db mydb /backup/mydb/\n\n# 备份所有数据库\nmongodump --out /backup/\n\n# 4. Redis备份\n# RDB备份\nredis-cli BGSAVE\ncp /var/lib/redis/dump.rdb /backup/\n\n# AOF备份\ncp /var/lib/redis/appendonly.aof /backup/\n\n# 恢复\nredis-cli SHUTDOWN NOSAVE\ncp /backup/dump.rdb /var/lib/redis/\nredis-server\n\n# 5. 自动备份脚本\n#!/bin/bash\n\n# 配置\nBACKUP_DIR=\"/backup/postgres\"\nDB_NAME=\"mydb\"\nDB_USER=\"postgres\"\nDATE=$(date +%Y%m%d_%H%M%S)\nRETENTION_DAYS=7\n\n# 创建备份目录\nmkdir -p $BACKUP_DIR\n\n# 执行备份\necho \"Starting backup of $DB_NAME...\"\ngpg_dump -U $DB_USER -d $DB_NAME -F c -f \"$BACKUP_DIR/${DB_NAME}_${DATE}.dump\"\n\nif [ $? -eq 0 ]; then\n    echo \"Backup successful: ${DB_NAME}_${DATE}.dump\"\n    \n    # 压缩\n    gzip \"$BACKUP_DIR/${DB_NAME}_${DATE}.dump\"\n    \n    # 删除旧备份\n    find $BACKUP_DIR -name \"*.gz\" -mtime +$RETENTION_DAYS -delete\n    \n    echo \"Old backups cleaned up\"\nelse\n    echo \"Backup failed!\"\n    exit 1\nfi\n\n# 6. 定时备份 (cron)\n# 每天凌晨2点备份\n0 2 * * * /path/to/backup.sh\n\n# 每小时增量备份\n0 * * * * /path/to/incremental_backup.sh\n```\n\n```yaml\n# 7. Docker环境备份\n# docker-compose.yml中的备份服务\nservices:\n  db:\n    image: postgres:15\n    volumes:\n      - postgres_data:/var/lib/postgresql/data\n      - ./backups:/backups\n    environment:\n      - POSTGRES_DB=mydb\n      - POSTGRES_USER=postgres\n      - POSTGRES_PASSWORD=password\n  \n  backup:\n    image: postgres:15\n    volumes:\n      - ./backups:/backups\n    command: >\n      bash -c '\n        while true; do\n          pg_dump -h db -U postgres -d mydb -F c -f /backups/backup_$$(date +%Y%m%d_%H%M%S).dump\n          sleep 86400\n        done\n      '\n    depends_on:\n      - db\n```\n\n```typescript\n// 8. Node.js备份工具\nimport { exec } from 'child_process';\nimport { promisify } from 'util';\nimport fs from 'fs';\nimport path from 'path';\n\nconst execAsync = promisify(exec);\n\nclass DatabaseBackup {\n  private backupDir: string;\n  \n  constructor(backupDir: string) {\n    this.backupDir = backupDir;\n    this.ensureBackupDir();\n  }\n  \n  private ensureBackupDir() {\n    if (!fs.existsSync(this.backupDir)) {\n      fs.mkdirSync(this.backupDir, { recursive: true });\n    }\n  }\n  \n  async backupPostgres(database: string, user: string) {\n    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');\n    const filename = `${database}_${timestamp}.dump`;\n    const filepath = path.join(this.backupDir, filename);\n    \n    try {\n      await execAsync(`pg_dump -U ${user} -d ${database} -F c -f ${filepath}`);\n      console.log(`Backup created: ${filepath}`);\n      return filepath;\n    } catch (error) {\n      console.error('Backup failed:', error);\n      throw error;\n    }\n  }\n  \n  async restorePostgres(database: string, user: string, filepath: string) {\n    try {\n      await execAsync(`pg_restore -U ${user} -d ${database} ${filepath}`);\n      console.log(`Database restored from: ${filepath}`);\n    } catch (error) {\n      console.error('Restore failed:', error);\n      throw error;\n    }\n  }\n  \n  listBackups() {\n    return fs.readdirSync(this.backupDir)\n      .filter(file => file.endsWith('.dump'))\n      .map(file => ({\n        name: file,\n        path: path.join(this.backupDir, file),\n        size: fs.statSync(path.join(this.backupDir, file)).size,\n        created: fs.statSync(path.join(this.backupDir, file)).mtime\n      }))\n      .sort((a, b) => b.created.getTime() - a.created.getTime());\n  }\n  \n  cleanupOldBackups(retentionDays: number) {\n    const cutoffDate = new Date();\n    cutoffDate.setDate(cutoffDate.getDate() - retentionDays);\n    \n    const backups = this.listBackups();\n    const oldBackups = backups.filter(b => b.created < cutoffDate);\n    \n    oldBackups.forEach(backup => {\n      fs.unlinkSync(backup.path);\n      console.log(`Deleted old backup: ${backup.name}`);\n    });\n  }\n}\n\n// 使用\nconst backup = new DatabaseBackup('/backups/postgres');\nawait backup.backupPostgres('mydb', 'postgres');\n```\n\n```markdown\n# 9. 备份策略\n\n## 全量备份\n- 完整备份整个数据库\n- 恢复简单\n- 存储空间大\n- 备份时间长\n\n## 增量备份\n- 只备份自上次备份后的变化\n- 存储空间小\n- 备份速度快\n- 恢复复杂\n\n## 差异备份\n- 备份自上次全量备份后的变化\n- 恢复比增量备份简单\n- 存储空间适中\n\n## 备份频率\n- 每日全量备份\n- 每小时增量备份\n- 实时binlog备份\n\n## 备份验证\n- 定期测试恢复\n- 验证备份完整性\n- 记录恢复时间\n```",
+  "common_misunderstanding": "1. 备份就是安全：还需要测试恢复\n2. 备份越多越好：需要平衡存储成本\n3. 本地备份足够：应该异地备份\n4. 不需要验证备份：备份可能损坏\n5. 忽略备份加密：敏感数据应该加密",
+  "error_cases": [
+    {
+      "error": "备份失败",
+      "description": "备份脚本执行失败",
+      "solution": "检查权限、磁盘空间、数据库连接"
+    },
+    {
+      "error": "恢复失败",
+      "description": "备份文件无法恢复",
+      "solution": "验证备份完整性，检查恢复步骤"
+    },
+    {
+      "error": "备份过期",
+      "description": "备份保留时间不足",
+      "solution": "调整备份策略，增加保留时间"
+    }
+  ],
+  "related_terms": ["database", "recovery", "disaster_recovery", "rpo", "rto", "replication"],
+  "upstream_concepts": ["数据库管理", "灾难恢复", "数据保护"],
+  "downstream_concepts": ["数据恢复", "业务连续性", "合规要求"],
+  "tags": ["数据库", "备份", "数据保护", "灾难恢复"],
+  "source": "PostgreSQL文档, MySQL文档, MongoDB文档",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

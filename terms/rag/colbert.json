@@ -1,0 +1,19 @@
+{
+  "id": "rag_colbert",
+  "term": "ColBERT",
+  "translation": "ColBERT上下文化晚期交互模型",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "使用上下文化token级表示和晚期交互机制进行高效检索的模型架构",
+  "actual_meaning": "ColBERT为每个token生成上下文化向量，通过MaxSim操作实现token级匹配，兼具双编码器的效率和交叉编码器的精度",
+  "when_used": "当需要比双编码器更准确但比交叉编码器更快的检索方案时",
+  "example": "```python\nclass ColBERTRetriever:\n    def __init__(self, model_name='colbert-ir/colbertv2.0'):\n        self.model = ColBERTModel(model_name)\n    \n    def index(self, documents):\n        # 为每个文档生成token级表示\n        doc_embeddings = []\n        for doc in documents:\n            token_embs = self.model.encode(doc.text)  # [seq_len, dim]\n            doc_embeddings.append(token_embs)\n        self.doc_embeddings = doc_embeddings\n    \n    def search(self, query, top_k=10):\n        query_embs = self.model.encode(query)  # [q_len, dim]\n        \n        scores = []\n        for doc_emb in self.doc_embeddings:\n            # MaxSim: 每个query token找最大相似度的doc token\n            sim_matrix = cosine_similarity(query_embs, doc_emb)\n            score = sim_matrix.max(axis=1).sum()\n            scores.append(score)\n        \n        top_indices = np.argsort(scores)[-top_k:][::-1]\n        return top_indices\n```",
+  "best_practices": ["使用Late Interaction进行精确匹配", "token级索引需要更多存储", "支持压缩减少存储开销", "适合中等规模检索场景"],
+  "common_mistakes": ["token级索引存储开销大", "MaxSim计算未优化", "模型选择不适合目标语言"],
+  "error_cases": [{"error": "token级索引占用过多内存", "solution": "使用残差压缩或量化技术减少token向量存储"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["bi-encoder"], "next_skills": [], "related_skills": ["cross-encoder", "splade"], "scenarios": ["高质量检索", "中等规模知识库", "精度敏感应用"]},
+  "related_terms": ["cross-encoder", "bi-encoder", "splade"],
+  "tags": ["colbert", "late-interaction", "token-level", "retrieval"],
+  "source": "ColBERT Research (Stanford)"
+}

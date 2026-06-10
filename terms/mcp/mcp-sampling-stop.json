@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-sampling-stop",
+  "term": "MCP Sampling Stop",
+  "translation": "MCP采样停止",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中控制LLM采样何时停止的机制，包括停止序列(stop sequences)、最大token数和完成原因。",
+  "actual_meaning": "MCP Sampling Stop在实际开发中用于控制LLM输出的长度和格式，防止输出过长或在特定位置截断。",
+  "when_used": "当需要精确控制LLM输出长度、格式或在特定标记处停止时使用采样停止机制。",
+  "example": "// MCP Sampling Stop配置\nconst samplingRequest = {\n  messages: [...],\n  maxTokens: 2000,\n  stopSequences: ['\\n\\n---', 'END_OF_OUTPUT', '```'],\n  metadata: {\n    timeout: 30000  // 30秒超时\n  }\n};\n\n// 客户端处理停止\nclient.setRequestHandler(CreateMessageRequestSchema, async (request) => {\n  const response = await llm.chat({\n    messages: request.params.messages,\n    maxTokens: request.params.maxTokens,\n    stop: request.params.stopSequences\n  });\n  \n  return {\n    model: response.model,\n    role: 'assistant',\n    content: { type: 'text', text: response.text },\n    stopReason: response.finishReason  // 'stop' | 'length' | 'timeout'\n  };\n});\n\n// 服务端检查停止原因\nconst result = await requestSampling(prompt);\nif (result.stopReason === 'length') {\n  // 输出被截断，可能需要继续\n  const continuation = await requestSampling(\n    result.content.text + '\\n请继续:'\n  );\n}",
+  "best_practices": ["设置合理的maxTokens", "使用stopSequences控制格式", "处理length停止的截断", "设置超时防止长时间等待"],
+  "common_mistakes": ["maxTokens过小导致输出不完整", "不处理length停止", "stopSequences与输出格式冲突"],
+  "error_cases": [{"error": "输出在不期望的位置停止", "solution": "调整stopSequences或移除冲突的停止序列"}, {"error": "采样超时", "solution": "增加超时时间或优化提示减少输出量"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-sampling-params"], "next_skills": [], "related_skills": ["mcp_mcp-sampling-model"], "scenarios": ["输出控制", "格式化输出", "超时处理"]},
+  "related_terms": ["mcp-sampling", "mcp-sampling-params", "max-tokens"],
+  "tags": ["sampling", "stop", "control"],
+  "source": "MCP规范 - Sampling Stop"
+}

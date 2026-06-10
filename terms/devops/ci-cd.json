@@ -1,0 +1,51 @@
+{
+  "id": "devops_ci_cd",
+  "term": "CI/CD",
+  "translation": "持续集成/持续部署",
+  "category": "devops",
+  "sub_category": "核心实践",
+  "difficulty": "intermediate",
+  "definition": "持续集成（CI）和持续部署（CD）的实践，自动化代码构建、测试和部署流程。",
+  "实际含义": "CI/CD是现代软件开发的核心实践。CI指开发人员频繁地将代码集成到共享仓库，每次集成都通过自动化构建和测试验证。CD指代码通过所有测试后自动部署到生产环境。CI/CD能快速发现问题、减少手动错误、提高交付效率。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["git", "testing"],
+    "next_skills": ["deployment", "monitoring"],
+    "related_skills": ["github_actions", "docker", "kubernetes"],
+    "scenarios": ["自动化部署", "质量保证", "团队协作"]
+  },
+  "when_used": [
+    "团队协作开发时",
+    "需要快速迭代发布时",
+    "减少手动部署错误时",
+    "实现自动化测试时"
+  ],
+  "example": "```yaml\n# GitHub Actions CI/CD流水线\nname: CI/CD Pipeline\n\non:\n  push:\n    branches: [ main, develop ]\n  pull_request:\n    branches: [ main ]\n\nenv:\n  NODE_VERSION: '18'\n  REGISTRY: ghcr.io\n  IMAGE_NAME: ${{ github.repository }}\n\njobs:\n  # 阶段1: 代码检查\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n      \n      - name: Setup Node.js\n        uses: actions/setup-node@v3\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n          cache: 'npm'\n      \n      - name: Install dependencies\n        run: npm ci\n      \n      - name: Run linter\n        run: npm run lint\n      \n      - name: Run type check\n        run: npm run typecheck\n  \n  # 阶段2: 单元测试\n  test:\n    needs: lint\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node-version: [16, 18, 20]\n    \n    steps:\n      - uses: actions/checkout@v3\n      \n      - name: Setup Node.js ${{ matrix.node-version }}\n        uses: actions/setup-node@v3\n        with:\n          node-version: ${{ matrix.node-version }}\n          cache: 'npm'\n      \n      - name: Install dependencies\n        run: npm ci\n      \n      - name: Run tests\n        run: npm test\n      \n      - name: Upload coverage\n        uses: codecov/codecov-action@v3\n        if: matrix.node-version == 18\n  \n  # 阶段3: 构建\n  build:\n    needs: test\n    runs-on: ubuntu-latest\n    \n    steps:\n      - uses: actions/checkout@v3\n      \n      - name: Setup Node.js\n        uses: actions/setup-node@v3\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n          cache: 'npm'\n      \n      - name: Install dependencies\n        run: npm ci\n      \n      - name: Build application\n        run: npm run build\n      \n      - name: Upload build artifact\n        uses: actions/upload-artifact@v3\n        with:\n          name: build\n          path: dist/\n  \n  # 阶段4: 部署到Staging\n  deploy-staging:\n    needs: build\n    runs-on: ubuntu-latest\n    if: github.ref == 'refs/heads/develop'\n    environment: staging\n    \n    steps:\n      - uses: actions/checkout@v3\n      \n      - name: Download build artifact\n        uses: actions/download-artifact@v3\n        with:\n          name: build\n          path: dist/\n      \n      - name: Deploy to staging\n        run: |\n          echo \"Deploying to staging...\"\n          # 实际部署命令\n      \n      - name: Run smoke tests\n        run: |\n          echo \"Running smoke tests...\"\n          # 冒烟测试\n  \n  # 阶段5: 部署到Production\n  deploy-production:\n    needs: build\n    runs-on: ubuntu-latest\n    if: github.ref == 'refs/heads/main'\n    environment: production\n    \n    steps:\n      - uses: actions/checkout@v3\n      \n      - name: Download build artifact\n        uses: actions/download-artifact@v3\n        with:\n          name: build\n          path: dist/\n      \n      - name: Deploy to production\n        run: |\n          echo \"Deploying to production...\"\n          # 实际部署命令\n      \n      - name: Notify deployment\n        uses: 8398a7/action-slack@v3\n        with:\n          status: ${{ job.status }}\n          text: 'Deployment to production completed'\n        env:\n          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}\n```\n\n```yaml\n# GitLab CI/CD示例\n# .gitlab-ci.yml\nstages:\n  - lint\n  - test\n  - build\n  - deploy\n\nlint:\n  stage: lint\n  script:\n    - npm ci\n    - npm run lint\n  only:\n    - merge_requests\n    - main\n    - develop\n\ntest:\n  stage: test\n  script:\n    - npm ci\n    - npm test\n  coverage: '/All files[^|]*\\|[^|]*\\s+([\\d\\.]+)/'\n  artifacts:\n    reports:\n      junit: junit.xml\n      coverage_report:\n        coverage_format: cobertura\n        path: coverage/cobertura-coverage.xml\n\nbuild:\n  stage: build\n  script:\n    - npm ci\n    - npm run build\n  artifacts:\n    paths:\n      - dist/\n\ndeploy_staging:\n  stage: deploy\n  script:\n    - echo \"Deploy to staging\"\n  environment:\n    name: staging\n  only:\n    - develop\n\ndeploy_production:\n  stage: deploy\n  script:\n    - echo \"Deploy to production\"\n  environment:\n    name: production\n  only:\n    - main\n  when: manual\n```",
+  "common_misunderstanding": [
+    "CI/CD只是自动化部署：CI更重要的是快速反馈",
+    "忽略测试质量：自动化测试必须可靠",
+    "不监控流水线：流水线失败需要及时处理"
+  ],
+  "error_cases": [
+    {
+      "error": "构建失败",
+      "description": "代码提交导致构建失败",
+      "solution": "本地运行构建脚本，确保代码质量"
+    },
+    {
+      "error": "测试不稳定",
+      "description": "测试时而通过时而失败",
+      "solution": "修复不稳定测试，隔离测试环境"
+    },
+    {
+      "error": "部署失败",
+      "description": "生产环境部署失败",
+      "solution": "实现回滚机制，使用蓝绿部署或金丝雀发布"
+    }
+  ],
+  "related_terms": ["github_actions", "gitlab_ci", "jenkins", "deployment", "testing"],
+  "tags": ["DevOps", "CI/CD", "自动化", "部署"],
+  "source": "GitHub Actions文档, GitLab CI文档, Jenkins文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

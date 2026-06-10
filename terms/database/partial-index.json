@@ -1,0 +1,19 @@
+{
+  "id": "database_partial-index",
+  "term": "Partial Index",
+  "translation": "部分索引/条件索引",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "只对表中满足特定条件的行创建索引，通过WHERE子句限定索引范围，减小索引体积并提升写入性能。",
+  "actual_meaning": "PostgreSQL原生支持，MySQL可通过生成列模拟。适用于只需索引部分数据的场景，如只索引活跃用户或未删除的记录。",
+  "when_used": "表中大部分行不参与查询；需要索引特定状态的数据；需要减小索引大小以提升性能。",
+  "example": "-- PostgreSQL部分索引\nCREATE INDEX idx_active_users ON users(email) WHERE is_active = true;\nCREATE INDEX idx_pending_orders ON orders(created_at) WHERE status = 'pending';\n\n-- 查询必须匹配索引条件\nSELECT * FROM users WHERE email = 'test@example.com' AND is_active = true;",
+  "best_practices": ["在有明显数据分布不均的列上使用", "确保查询条件与索引的WHERE条件匹配", "用于替代冗余的全表索引", "结合业务逻辑设计索引条件"],
+  "common_mistakes": ["查询条件不包含部分索引的WHERE子句导致索引不被使用", "在频繁变动的条件列上使用导致索引频繁重建", "不了解MySQL不原生支持部分索引", "索引条件过于复杂导致维护困难"],
+  "error_cases": [{"error": "部分索引未被查询使用", "solution": "检查查询的WHERE子句是否包含部分索引定义中的条件，优化器需要确认查询结果是索引结果的子集才会使用"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_b-tree-index", "database_composite-index"], "next_skills": ["database_query-optimization", "database_partitioning"], "related_skills": ["database_covering-index", "database_composite-index"], "scenarios": ["稀疏数据索引优化", "软删除表的查询加速", "多租户数据隔离索引"]},
+  "related_terms": ["b-tree-index", "composite-index", "covering-index", "postgresql"],
+  "tags": ["index", "partial", "postgresql", "performance"],
+  "source": "PostgreSQL官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_taint_toleration",
+  "term": "Taint and Toleration",
+  "translation": "污点与容忍",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Kubernetes 节点级别的调度约束机制。Taint 标记节点排斥某些 Pod，Toleration 允许 Pod 容忍特定 Taint 从而调度到该节点。",
+  "actual_meaning": "Taint/Toleration 是节点排斥机制（与亲和性的吸引机制互补）。常用于专用节点（GPU、高内存）、Master 节点保护、节点维护驱逐。",
+  "when_used": "专用硬件节点隔离、Master 节点保护、节点维护驱逐、混合工作负载隔离。",
+  "example": "# 给节点打污点\nkubectl taint nodes node1 gpu=true:NoSchedule\n# Pod 中添加容忍\ntolerations:\n  - key: \"gpu\"\n    operator: \"Equal\"\n    value: \"true\"\n    effect: \"NoSchedule\"",
+  "best_practices": ["GPU 等专用节点使用 taint 隔离", "NoExecute 效果用于节点维护驱逐", "合理设置 tolerationSeconds", "配合 nodeAffinity 确保调度到正确节点"],
+  "common_mistakes": ["只设 taint 不设 toleration 导致 Pod 无法调度", "混淆 taint 的三种效果（NoSchedule/PreferNoSchedule/NoExecute）", "忘记 toleration 只是允许调度不是强制调度"],
+  "error_cases": [{"error": "pod has untolerable taint", "solution": "在 Pod 中添加对应的 toleration"}, {"error": "taint not found", "solution": "kubectl describe node 检查节点 taint 状态"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["affinity", "label"], "next_skills": ["pod-disruption-budget"], "related_skills": ["affinity", "label"], "scenarios": ["专用节点管理", "节点维护", "工作负载隔离"]},
+  "related_terms": ["affinity", "label", "selector"],
+  "tags": ["kubernetes", "scheduling", "taint", "toleration"],
+  "source": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/"
+}

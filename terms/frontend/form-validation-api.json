@@ -1,0 +1,19 @@
+{
+  "id": "frontend_form_validation_api",
+  "term": "Form Validation API",
+  "translation": "表单验证 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "beginner",
+  "definition": "浏览器内置的表单验证 API，通过 HTML5 属性和 JavaScript 方法对表单输入进行客户端验证。",
+  "actual_meaning": "利用 required、pattern、min/max 等属性和 validity 对象进行验证，减少自定义验证代码，提供原生错误提示。",
+  "when_used": "需要客户端表单验证、提供即时反馈、减少无效提交时。",
+  "example": "const input = document.getElementById('email');\ninput.addEventListener('input', () => {\n  if (input.validity.typeMismatch) {\n    input.setCustomValidity('请输入有效的邮箱地址');\n  } else {\n    input.setCustomValidity('');\n  }\n});",
+  "best_practices": ["结合 HTML 属性和 JS 验证", "使用 setCustomValidity 自定义错误信息", "配合 CSS :invalid 伪类提供视觉反馈"],
+  "common_mistakes": ["仅依赖客户端验证", "不处理自定义验证的清除", "忽略 novalidate 属性的使用场景"],
+  "error_cases": [{"error": "表单提交时不显示错误", "solution": "确保调用 reportValidity() 或检查 form.checkValidity()"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["form-data"], "next_skills": ["constraint-validation"], "related_skills": ["input-events"], "scenarios": ["用户注册表单", "数据输入校验"]},
+  "related_terms": ["form-data", "constraint-validation"],
+  "tags": ["form", "validation", "api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation"
+}

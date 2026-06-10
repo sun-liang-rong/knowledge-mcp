@@ -1,0 +1,19 @@
+{
+  "id": "linux_lvm-pv",
+  "term": "LVM Physical Volume",
+  "translation": "LVM 物理卷",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "LVM Physical Volume (PV) 是 LVM 中的物理存储单元，可以是整个磁盘、磁盘分区或 RAID 设备。",
+  "actual_meaning": "PV 是 LVM 的基础层，将物理存储抽象为可管理的块，多个 PV 可以组成一个卷组。",
+  "when_used": "需要使用 LVM 管理磁盘存储时首先创建物理卷。",
+  "example": "# 创建物理卷\nsudo pvcreate /dev/sdb /dev/sdc\n\n# 查看物理卷\nsudo pvs\nsudo pvdisplay /dev/sdb\n\n# 扫描物理卷\nsudo pvscan\n\n# 扩展物理卷（添加新磁盘）\nsudo pvcreate /dev/sdd\nsudo vgextend vg_data /dev/sdd\n\n# 移动物理卷数据\nsudo pvmove /dev/sdb /dev/sdc\nsudo vgreduce vg_data /dev/sdb",
+  "best_practices": ["使用整个磁盘而非分区创建 PV", "记录 PV 的 UUID", "扩展前先创建 PV 再加入 VG", "移除 PV 前先 pvmove 数据"],
+  "common_mistakes": ["分区未设为 LVM 类型导致 pvcreate 失败", "未 pvmove 就移除 PV 导致数据丢失", "磁盘有分区表导致 pvcreate 失败"],
+  "error_cases": [{"error": "Device /dev/sdb not found or ignored", "solution": "确认设备存在且未被使用"}, {"error": "Can't open /dev/sdb exclusively", "solution": "卸载使用该设备的文件系统"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["linux-storage"], "next_skills": ["lvm-vg"], "related_skills": ["raid-mdadm"], "scenarios": ["LVM 管理", "磁盘扩展", "存储池管理"]},
+  "related_terms": ["lvm-vg", "lvm-lv"],
+  "tags": ["lvm", "storage", "physical-volume", "disk-management"],
+  "source": "LVM Documentation"
+}

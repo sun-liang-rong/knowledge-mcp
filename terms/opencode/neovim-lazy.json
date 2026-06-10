@@ -1,0 +1,19 @@
+{
+  "id": "opencode_neovim-lazy",
+  "term": "Neovim lazy.nvim",
+  "translation": "Neovim插件管理器",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "Neovim的现代插件管理器，支持延迟加载、依赖管理、版本锁定和自动更新。",
+  "actual_meaning": "lazy.nvim是Neovim生态中最流行的插件管理器。它支持声明式插件配置、自动懒加载（减少启动时间）、依赖解析、lockfile版本锁定。替代了packer.nvim。",
+  "when_used": "1. 管理Neovim插件\n2. 优化启动时间\n3. 版本锁定\n4. 自动更新\n5. 依赖管理",
+  "example": "```lua\n-- init.lua lazy.nvim配置\n\n-- 引导lazy.nvim\nlocal lazypath = vim.fn.stdpath(\"data\") .. \"/lazy/lazy.nvim\"\nif not vim.loop.fs_stat(lazypath) then\n  vim.fn.system({\n    \"git\", \"clone\", \"--filter=blob:none\",\n    \"https://github.com/folke/lazy.nvim.git\",\n    \"--branch=stable\",\n    lazypath,\n  })\nend\nvim.opt.rtp:prepend(lazypath)\n\n-- 插件配置\nrequire(\"lazy\").setup({\n  -- 核心插件\n  \"neovim/nvim-lspconfig\",\n  \"nvim-treesitter/nvim-treesitter\",\n  \"hrsh7th/nvim-cmp\",\n\n  -- 延迟加载\n  { \"nvim-telescope/telescope.nvim\",\n    cmd = \"Telescope\",\n    keys = {\n      { \"<leader>ff\", \"<cmd>Telescope find_files<cr>\", desc = \"Find files\" },\n      { \"<leader>fg\", \"<cmd>Telescope live_grep<cr>\", desc = \"Live grep\" }\n    }\n  },\n\n  -- 依赖管理\n  { \"nvim-lualine/lualine.nvim\",\n    dependencies = { \"nvim-tree/nvim-web-devicons\" }\n  },\n\n  -- 条件加载\n  { \"mfussenegger/nvim-dap\",\n    ft = {\"python\", \"javascript\"}  -- 仅在特定文件类型加载\n  }\n}, {\n  lockfile = \"~/.config/nvim/lazy-lock.json\",  -- 版本锁定\n  install = { colorscheme = {\"habamax\"} },\n})\n```\n\n```bash\n# lazy.nvim命令\n:Lazy          # 打开管理器\n:Lazy update   # 更新插件\n:Lazy sync     # 同步插件\n:Lazy clean    # 清理未用插件\n:Lazy profile  # 性能分析\n```",
+  "best_practices": ["使用延迟加载优化启动", "lockfile提交到git", "定期更新插件"],
+  "common_mistakes": ["不使用延迟加载", "依赖配置错误", "不锁定版本"],
+  "error_cases": [{"error": "Plugin not loading", "solution": "检查插件名和配置"}, {"error": "Slow startup", "solution": "使用延迟加载"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["neovim-lsp"], "next_skills": ["neovim-telescope", "neovim-treesitter"], "related_skills": ["neovim-mason"], "scenarios": ["插件管理", "性能优化"]},
+  "related_terms": ["neovim-mason", "neovim-lspconfig"],
+  "tags": ["neovim", "lazy", "plugin-manager", "performance"],
+  "source": "lazy.nvim文档"
+}

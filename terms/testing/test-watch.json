@@ -1,0 +1,19 @@
+{
+  "id": "testing_test-watch",
+  "term": "Test Watch",
+  "translation": "测试监听模式",
+  "layer": "术语层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "开发过程中自动监听文件变化并重新运行相关测试的开发模式，提供即时反馈。",
+  "实际_mean义": "测试监听模式是TDD开发的核心工具。保存文件时自动运行相关测试，几秒内看到结果。支持过滤测试、覆盖率显示、聚焦失败测试等功能。Jest --watch和Vitest的默认模式都支持监听。",
+  "when_used": "1. TDD开发过程\n2. 快速反馈循环\n3. 重构时验证\n4. 开发时持续测试",
+  "example": "```bash\n# Vitest监听模式（默认）\nnpx vitest\n\n# Jest监听模式\nnpx jest --watch\n\n# 监听特定文件\nnpx vitest src/services/user.test.ts\n\n# Vitest UI模式\nnpx vitest --ui\n```\n\n```javascript\n// Vitest监听模式配置\n// vitest.config.ts\nexport default defineConfig({\n  test: {\n    watch: true,\n    // 监听模式下的行为\n    passWithNoTests: true,\n    // 只运行变更相关的测试\n    related: ['src/services/user.ts'],  // 只运行与user.ts相关的测试\n  }\n});\n\n// 监听模式快捷键:\n// a - 运行所有测试\n// f - 只运行失败的测试\n// p - 按文件名过滤\n// t - 按测试名过滤\n// q - 退出监听\n// Enter - 重新运行\n\n// 开发工作流示例\n// 1. 启动监听: npx vitest\n// 2. 编写失败的测试\n// 3. 实现功能代码\n// 4. 保存，自动运行测试\n// 5. 看到绿色通过\n// 6. 重构，确认测试仍然通过\n// 7. 提交代码\n\n// VS Code集成\n// 安装Vitest扩展\n// 保存时自动运行测试\n// 在编辑器中直接查看测试结果\n// 点击运行单个测试\n```",
+  "best_practices": ["TDD开发时始终开启监听", "使用过滤功能只运行相关测试", "关注失败的测试", "定期运行全量测试"],
+  "common_mistakes": ["不使用监听模式手动运行测试", "监听太多文件导致频繁触发", "不关注测试失败", "监听模式下不做全量测试"],
+  "error_cases": [{"error": "测试频繁触发", "solution": "配置监听路径，排除不必要的文件"}, {"error": "反馈不及时", "solution": "检查测试执行时间，优化慢测试"}, {"error": "资源占用高", "solution": "限制并行测试数量"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["unit-test", "tdd"], "next_skills": ["tdd", "test-driven-development"], "related_skills": ["tdd", "test-runner", "unit-test"], "scenarios": ["TDD开发", "重构验证", "快速反馈"]},
+  "related_terms": ["tdd", "vitest", "jest", "test-runner"],
+  "tags": ["测试", "监听模式", "TDD", "开发效率"],
+  "source": "Vitest文档, Jest文档"
+}

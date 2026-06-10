@@ -1,0 +1,19 @@
+{
+  "id": "javascript_class_inheritance",
+  "term": "Class Inheritance",
+  "translation": "类继承",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "使用 extends 关键字实现类继承，子类继承父类的属性和方法，并可以覆盖和扩展。基于原型链实现。",
+  "actual_meaning": "类继承是面向对象的核心机制，JavaScript 的类继承基于原型链。子类可以调用 super 访问父类，覆盖父类方法实现多态。",
+  "when_used": "需要代码复用、建立类层次结构、实现多态、扩展现有类时使用。",
+  "example": "class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  speak() {\n    return `${this.name} makes a sound`;\n  }\n}\n\nclass Dog extends Animal {\n  #breed;\n\n  constructor(name, breed) {\n    super(name);\n    this.#breed = breed;\n  }\n\n  // 覆盖父类方法\n  speak() {\n    return `${this.name} barks!`;\n  }\n\n  // 扩展方法\n  fetch(item) {\n    return `${this.name} fetches the ${item}`;\n  }\n}\n\nconst dog = new Dog('Rex', 'Husky');\ndog.speak(); // 'Rex barks!'\ndog.fetch('ball'); // 'Rex fetches the ball'\ndog instanceof Dog; // true\ndog instanceof Animal; // true",
+  "best_practices": ["子类构造函数必须调用 super()", "使用 instanceof 检查继承关系", "优先使用组合而非继承（composition over inheritance）", "覆盖方法时可以使用 super.method() 调用父类版本"],
+  "common_mistakes": ["子类构造函数忘记调用 super()", "继承层次过深导致维护困难", "过度使用继承导致紧耦合"],
+  "error_cases": [{"error": "Class extends value undefined is not a constructor or null", "solution": "确保父类在子类定义之前已定义"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_class", "javascript_super_keyword"], "next_skills": ["javascript_mixin_pattern", "javascript_class_static"], "related_skills": ["javascript_prototype", "javascript_composition"], "scenarios": ["代码复用", "组件扩展", "插件系统"]},
+  "related_terms": ["class", "super-keyword", "extends", "prototype"],
+  "tags": ["class", "inheritance", "extends", "oop"],
+  "source": "ECMAScript 2015"
+}

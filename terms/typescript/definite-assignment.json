@@ -1,0 +1,19 @@
+{
+  "id": "typescript_definite_assignment",
+  "term": "Definite Assignment Assertion",
+  "translation": "明确赋值断言",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "使用 ! 后缀告诉 TypeScript 编译器某个属性或变量已经被初始化，即使编译器无法静态分析确认。",
+  "actual_meaning": "在 strictNullChecks 模式下，TypeScript 会检查类属性是否在构造函数中初始化。但某些场景（如依赖注入框架初始化、DOM API 赋值、反射设置属性）编译器无法追踪赋值。! 断言告诉编译器「我保证这个属性在使用前已被赋值」。过度使用会降低类型安全性。",
+  "when_used": "1. 依赖注入框架初始化的属性\n2. 第三方库通过反射设置的属性\n3. 生命周期钩子中赋值的属性\n4. Angular/NestJS 等框架的装饰器注入",
+  "example": "```typescript\n// 类属性明确赋值断言\nclass Component {\n  // Angular 依赖注入\n  private service!: DataService;\n\n  // 或在构造函数中通过框架注入\n  constructor() {\n    // service 由框架在构造函数后注入\n  }\n\n  // 生命周期钩子赋值\n  private container!: HTMLElement;\n\n  ngAfterViewInit() {\n    this.container = document.getElementById('app')!;\n  }\n}\n\n// 变量明确赋值断言\nlet x!: number;\ninitialize(); // 框架调用，内部赋值 x\nconsole.log(x * 2); // TypeScript 不报错\n\nfunction initialize() {\n  x = 42;\n}\n\n// DOM 元素断言\nconst btn = document.getElementById('submit')!;\nbtn.addEventListener('click', handler);\n\n// 替代方案：使用非空检查\nconst btn2 = document.getElementById('submit');\nif (btn2) {\n  btn2.addEventListener('click', handler);\n}\n```",
+  "best_practices": ["优先使用非空检查而非 ! 断言", "仅在框架初始化等无法静态分析的场景使用", "在注释中说明为什么使用 ! 断言", "定期审查 ! 断言的必要性"],
+  "common_mistakes": ["到处使用 ! 断言掩盖了实际的 null 风险", "在可能为 null 的地方错误使用 ! 断言", "! 断言不产生运行时检查，null 时会抛异常", "与非空断言操作符 ! 混淆（位置不同含义不同）"],
+  "error_cases": [{"error": "Property 'xxx' has no initializer and is not definitely assigned", "solution": "添加 ! 断言或在构造函数中初始化"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["strict-null-checks", "type-assertion"], "next_skills": [], "related_skills": ["non-null-assertion", "optional-chaining"], "scenarios": ["框架集成", "DOM 操作", "依赖注入"]},
+  "related_terms": ["non-null-assertion", "strict-null-checks", "type-assertion"],
+  "tags": ["typescript", "类型系统", "断言", "赋值"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "frontend_keyboard_events",
+  "term": "Keyboard Events",
+  "translation": "键盘事件",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "beginner",
+  "definition": "键盘事件在用户按下或释放键盘按键时触发，包括 keydown、keyup、keypress（已废弃）事件。",
+  "actual_meaning": "keydown 在按键按下时触发，keyup 在释放时触发。使用 event.key 获取按键值，event.code 获取物理键位。推荐使用 key 而非 keyCode。",
+  "when_used": "快捷键实现、键盘导航、游戏控制、表单快捷操作时。",
+  "example": "document.addEventListener('keydown', (e) => {\n  if (e.ctrlKey && e.key === 's') {\n    e.preventDefault();\n    saveDocument();\n  }\n  if (e.key === 'Escape') {\n    closeModal();\n  }\n});",
+  "best_practices": ["使用 event.key 而非 keyCode", "处理修饰键组合时检查 ctrlKey/shiftKey/altKey", "快捷键调用 preventDefault() 阻止默认行为"],
+  "common_mistakes": ["使用已废弃的 keyCode", "不区分 keydown 和 keyup 的使用场景", "忽略 IME 输入时的事件行为"],
+  "error_cases": [{"error": "快捷键在中文输入法下触发两次", "solution": "检查 e.isComposing 属性，IME 组合期间不处理快捷键"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["html"], "next_skills": ["pointer-events"], "related_skills": ["mouse-events", "touch-events"], "scenarios": ["快捷键系统", "键盘导航", "游戏控制"]},
+  "related_terms": ["mouse-events", "pointer-events", "touch-events"],
+  "tags": ["events", "keyboard", "dom"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent"
+}

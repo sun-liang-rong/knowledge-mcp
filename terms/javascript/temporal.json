@@ -1,0 +1,25 @@
+{
+  "id": "js_temporal",
+  "term": "Temporal API",
+  "translation": "Temporal API",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "现代日期时间API（提案中）。",
+  "实际含义": "Temporal API是JavaScript日期时间处理的现代化方案，解决了Date对象的诸多问题。它提供了不可变的日期时间类型，支持时区、日历等。目前仍在提案阶段。",
+  "when_used": "1. 日期时间处理\n2. 时区处理\n3. 日历计算\n4. 日期格式化\n5. 日期比较",
+  "example": "```javascript\n// 1. Temporal.Instant\nconst instant = Temporal.Instant.from('2024-01-15T12:00:00Z');\n\n// 2. Temporal.ZonedDateTime\nconst zonedDateTime = Temporal.ZonedDateTime.from({\n  year: 2024,\n  month: 1,\n  day: 15,\n  hour: 12,\n  timeZone: 'Asia/Shanghai'\n});\n\n// 3. Temporal.PlainDate\nconst date = Temporal.PlainDate.from('2024-01-15');\ndate.day; // 15\ndate.month; // 1\ndate.year; // 2024\n\n// 4. Temporal.PlainTime\nconst time = Temporal.PlainTime.from('12:00:00');\n\n// 5. Temporal.PlainDateTime\nconst dateTime = Temporal.PlainDateTime.from('2024-01-15T12:00:00');\n\n// 6. 日期计算\ndate.add({ days: 7 });\ndate.subtract({ months: 1 });\ndate.until(otherDate);\n\n// 7. 时区转换\nconst tokyo = zonedDateTime.withTimeZone('Asia/Tokyo');\n\n// 8. 格式化\nconst formatter = new Intl.DateTimeFormat('zh-CN', {\n  year: 'numeric',\n  month: 'long',\n  day: 'numeric'\n});\nformatter.format(date);\n\n// 9. 不可变性\ndate.with({ day: 16 }); // 返回新对象\n\n// 10. 比较\ndate.equals(otherDate);\ndate.compare(otherDate);\n```",
+  "best_practices": ["使用Temporal API", "理解时区", "使用不可变操作"],
+  "common_mistakes": ["不理解时区", "不使用不可变操作", "性能问题"],
+  "error_cases": [{"error": "Temporal API不支持", "solution": "使用polyfill"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "intl"],
+    "next_skills": ["date_handling", "timezone"],
+    "related_skills": ["intl", "date", "timezone"],
+    "scenarios": ["日期处理", "时区处理", "国际化"]
+  },
+  "related_terms": ["date", "timezone", "calendar", "instant"],
+  "tags": ["JavaScript", "Temporal", "日期时间"],
+  "source": "TC39提案, Temporal API文档"
+}

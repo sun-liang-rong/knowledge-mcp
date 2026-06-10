@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-timeout-config",
+  "term": "Codex Timeout Configuration",
+  "translation": "Codex超时配置",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "配置Codex API请求的超时时间，包括连接超时、读取超时和总超时，防止请求长时间挂起。",
+  "actual_meaning": "Codex API响应时间取决于模型、输入长度和服务器负载。GPT-4可能需要数十秒返回长响应。合理的超时配置避免资源浪费，同时给复杂请求足够时间。",
+  "when_used": "1. 生产环境的API调用\n2. 流式响应的超时控制\n3. 批量处理的单次超时\n4. 用户体验的响应时间控制\n5. 微服务中的超时级联",
+  "example": "```python\nfrom openai import OpenAI\n\n# 基础超时配置\nclient = OpenAI(timeout=30.0)  # 30秒总超时\n\n# 精细超时配置\nclient = OpenAI(\n    timeout=httpx.Timeout(\n        connect=5.0,      # 连接超时5秒\n        read=60.0,        # 读取超时60秒\n        write=10.0,       # 写入超时10秒\n        pool=5.0          # 连接池超时5秒\n    )\n)\n\n# 单次请求级别超时\nresponse = client.chat.completions.create(\n    model=\"gpt-4-turbo\",\n    messages=[{\"role\": \"user\", \"content\": \"Write a long essay...\"}],\n    timeout=120.0  # 这次请求用120秒超时\n)\n\n# 流式响应的超时处理\nimport signal\n\ndef timeout_handler(signum, frame):\n    raise TimeoutError(\"API call timed out\")\n\nsignal.signal(signal.SIGALRM, timeout_handler)\nsignal.alarm(60)  # 60秒超时\ntry:\n    stream = client.chat.completions.create(\n        model=\"gpt-4\",\n        messages=[{\"role\": \"user\", \"content\": \"Write code...\"}],\n        stream=True\n    )\n    for chunk in stream:\n        print(chunk.choices[0].delta.content or \"\", end=\"\")\nfinally:\n    signal.alarm(0)  # 取消超时\n```\n\n```javascript\n// Node.js 超时配置\nconst openai = new OpenAI({\n  timeout: 30000,  // 30秒\n  maxRetries: 3\n});\n```",
+  "best_practices": ["连接超时设短（5-10秒），读取超时设长（30-120秒）", "流式响应用更长的读取超时", "在微服务中设置比上游更短的超时"],
+  "common_mistakes": ["超时过短导致正常请求失败", "不区分连接和读取超时", "流式响应使用与非流式相同的超时"],
+  "error_cases": [{"error": "Timeout error", "solution": "增加timeout值或优化prompt减少输出长度"}, {"error": "Connection timeout", "solution": "检查网络连接和代理配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api", "codex-error-handling"], "next_skills": [], "related_skills": ["codex-retry-logic"], "scenarios": ["生产配置", "性能优化"]},
+  "related_terms": ["codex-error-handling", "codex-retry-logic", "codex-streaming-response"],
+  "tags": ["codex", "timeout", "configuration", "reliability"],
+  "source": "OpenAI Python SDK文档"
+}

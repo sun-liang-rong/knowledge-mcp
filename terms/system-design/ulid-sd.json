@@ -1,0 +1,19 @@
+{
+  "id": "system-design_ulid-sd",
+  "term": "Universally Unique Lexicographically Sortable Identifier",
+  "translation": "通用唯一字典排序标识符",
+  "layer": "术语层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "一种时间有序的128位标识符，编码为26个字符的Crockford Base32字符串",
+  "actual_meaning": "比UUID更适合做数据库主键，时间前缀保证有序性，字符串格式比UUID更紧凑",
+  "when_used": "数据库主键、日志追踪、时间序列数据",
+  "example": "// ULID格式: 01ARZ3NDEKTSV4RRFFQ69G5FAV\n// 前10字符: 时间戳(毫秒精度)\n// 后16字符: 随机数\nimport { ulid } from 'ulid';\nconst id = ulid(); // 时间有序，适合排序",
+  "best_practices": ["用作数据库主键替代UUIDv4", "利用前缀进行范围查询"],
+  "common_mistakes": ["同一毫秒内单调性由随机部分保证不绝对"],
+  "error_cases": [{"error": "高并发下同一毫秒生成的ULID可能重复", "solution": "使用ULID库的单调递增模式"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["UUID"], "next_skills": ["timestamp-ordered"], "related_skills": ["uuid-sd", "snowflake-id"], "scenarios": ["数据库设计", "时间序列"]},
+  "related_terms": ["uuid-sd", "snowflake-id", "timestamp-ordered"],
+  "tags": ["ID", "排序", "时间"],
+  "source": "系统设计"
+}

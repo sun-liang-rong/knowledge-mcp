@@ -1,0 +1,21 @@
+{
+  "id": "rag_bm25",
+  "term": "BM25",
+  "translation": "BM25算法",
+  "layer": "概念层",
+  "category": "rag",
+  "sub_category": "检索增强生成",
+  "difficulty": "intermediate",
+  "definition": "基于词频和逆文档频率的经典文本检索算法，是信息检索领域的标准方法。",
+  "actual_meaning": "BM25是Elasticsearch等搜索引擎的默认相关性算法。它通过词频(TF)、逆文档频率(IDF)和文档长度归一化来计算查询与文档的相关性。在RAG中，BM25常与向量搜索结合形成混合检索。",
+  "when_used": "1. 关键词精确匹配\n2. 与向量搜索混合使用\n3. 搜索引擎相关性排序\n4. 文档检索系统",
+  "example": "```python\nfrom rank_bm25 import BM25Okapi\nimport jieba\n\ncorpus = ['机器学习入门指南', '深度学习实战教程', 'Python编程基础']\ntokenized = [list(jieba.cut(doc)) for doc in corpus]\nbm25 = BM25Okapi(tokenized)\n\nquery = list(jieba.cut('机器学习教程'))\nscores = bm25.get_scores(query)\n```",
+  "common_misunderstanding": "1. BM25不理解语义，只匹配关键词\n2. 对同义词和近义词效果差\n3. 需要合适的分词器配合",
+  "error_cases": [{"error": "词汇不匹配", "description": "查询和文档使用不同表达但含义相同", "solution": "结合向量搜索进行语义匹配"}],
+  "related_terms": ["hybrid_search", "vector_search", "tf_idf", "information_retrieval"],
+  "tags": ["rag", "检索增强生成", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

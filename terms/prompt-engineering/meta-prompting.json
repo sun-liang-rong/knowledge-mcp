@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_meta_prompting",
+  "term": "Meta Prompting",
+  "translation": "元提示",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "让LLM生成、优化或选择提示词的提示技术，即\"提示的提示\"。",
+  "actual_meaning": "利用LLM自身能力来改进提示词。可以自动生成few-shot示例、优化指令措辞、选择最佳提示策略。是自动化prompt engineering的核心思想。",
+  "when_used": "自动化prompt优化；生成高质量few-shot示例；探索不同提示策略；构建自适应prompt系统。",
+  "example": "# 让LLM生成优化的prompt\nmeta_prompt = \"\"\"你是一个prompt engineering专家。\n请为以下任务设计一个最优的prompt：\n\n任务描述：{task_description}\n输入示例：{input_example}\n期望输出：{output_example}\n\n要求：\n1. 包含清晰的指令\n2. 提供3个few-shot示例\n3. 指定输出格式\n4. 包含约束条件\"\"\"\n# 自动生成few-shot示例\nexample_prompt = \"\"\"为以下任务生成3个高质量的输入输出示例：\n任务：{task}\n请确保示例覆盖不同的边界情况。\"\"\"",
+  "best_practices": ["先用meta prompt生成候选prompt", "用测试数据评估不同候选prompt", "迭代优化：生成->评估->改进", "将成功的meta prompt模板复用"],
+  "common_mistakes": ["meta prompt本身质量不高导致生成的prompt也差", "未对生成的prompt做验证就直接使用", "过度依赖自动化忽略人工精调"],
+  "error_cases": [{"error": "生成的prompt质量不稳定", "solution": "提供更详细的评估标准和示例"}, {"error": "meta prompt太复杂导致LLM困惑", "solution": "简化meta prompt，聚焦核心要求"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["few-shot-pe", "prompt-template-pe"], "next_skills": ["prompt-optimization", "prompt-evaluation"], "related_skills": ["prompt-scoring", "ab-testing-prompts"], "scenarios": ["prompt自动化", "prompt优化"]},
+  "related_terms": ["prompt-scoring", "prompt-optimization", "few-shot-pe"],
+  "tags": ["高级技术", "自动化", "优化"],
+  "source": "Meta Prompting研究"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "testing_axe_core",
+  "term": "axe-core",
+  "translation": "axe-core无障碍测试引擎",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "Deque Systems开发的无障碍（Accessibility）测试引擎，自动检测Web页面的WCAG合规性问题，支持多种集成方式。",
+  "actual_meaning": "axe-core是业界标准的无障碍测试引擎。可检测颜色对比度、键盘导航、ARIA属性、表单标签等WCAG问题。支持浏览器扩展（axe DevTools）、CI集成（@axe-core/cli）、测试框架集成（@axe-core/playwright、cypress-axe）。是Web无障碍合规的核心工具。",
+  "when_used": "1. Web无障碍合规测试\n2. CI/CD中的可访问性门禁\n3. WCAG 2.1 AA/AAA合规验证\n4. 自动化无障碍回归测试",
+  "example": "```javascript\n// Playwright集成\nimport { test, expect } from '@playwright/test';\nimport AxeBuilder from '@axe-core/playwright';\n\ntest('page should be accessible', async ({ page }) => {\n  await page.goto('/');\n\n  const results = await new AxeBuilder({ page })\n    .withTags(['wcag2a', 'wcag2aa'])\n    .analyze();\n\n  expect(results.violations).toEqual([]);\n});\n\n// Cypress集成\n// cypress/e2e/accessibility.cy.js\ndescribe('Accessibility', () => {\n  it('should have no violations', () => {\n    cy.visit('/');\n    cy.injectAxe();\n    cy.checkA11y(null, {\n      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] }\n    });\n  });\n});\n\n// CLI运行\n// npx @axe-core/cli http://localhost:3000\n```",
+  "best_practices": ["在CI中配置WCAG 2.1 AA作为最低标准", "使用withTags过滤检查规则", "将无障碍测试集成到E2E测试中"],
+  "common_mistakes": ["忽略颜色对比度问题", "未测试键盘导航", "ARIA属性使用不正确"],
+  "error_cases": [{"error": "Accessibility violations found", "solution": "查看axe-core报告中的具体问题和修复建议"}, {"error": "False positive", "solution": "使用rules配置排除特定规则或元素"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["pa11y"], "related_skills": ["pa11y"], "scenarios": ["无障碍测试", "WCAG合规"]},
+  "related_terms": ["testing_accessibility_test"],
+  "tags": ["testing", "无障碍", "WCAG", "axe-core", "可访问性"],
+  "source": "开发者知识图谱"
+}

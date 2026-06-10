@@ -1,0 +1,32 @@
+{
+  "id": "python_walrus_operator",
+  "term": "Walrus Operator",
+  "translation": "海象运算符",
+  "layer": "概念层",
+  "category": "python",
+  "sub_category": "Python",
+  "difficulty": "intermediate",
+  "definition": "海象运算符（:=）是Python 3.8引入的赋值表达式运算符，允许在表达式内部进行变量赋值，从而减少重复计算和代码冗余。",
+  "actual_meaning": "海象运算符的核心价值是在使用值的同时将其赋给变量，避免重复调用函数或计算表达式。它的名字来源于:=看起来像海象的眼睛和牙齿。最常见的使用场景包括while循环条件中赋值、列表推导式中的条件筛选、以及if语句中复用计算结果。合理使用可以提高代码可读性，过度使用则会降低可读性。",
+  "when_used": "1. while循环中同时赋值和判断条件\n2. 列表推导式中复用计算结果\n3. if语句中避免重复计算\n4. 正则表达式匹配后立即使用匹配结果",
+  "example": "```python\n# 传统写法：调用两次函数\ndef get_data():\n    print('获取数据...')\n    return input('请输入: ')\n\nline = get_data()\nwhile line != 'quit':\n    print(f'处理: {line}')\n    line = get_data()\n\n# 海象运算符：只调用一次\nwhile (line := get_data()) != 'quit':\n    print(f'处理: {line}')\n\n# 列表推导式中使用\ndata = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nresults = [y for x in data if (y := x * 2) > 5]\nprint(results)  # [6, 8, 10, 12, 14, 16, 18, 20]\n```",
+  "common_misunderstanding": "1. 在不需要的地方滥用海象运算符，反而降低代码可读性\n2. 试图在赋值语句的左侧使用（如a := 1 + (b := 2)），这会报错\n3. 混淆赋值表达式:=和关键字参数默认值=，两者是完全不同的概念",
+  "error_cases": [
+    {
+      "error": "SyntaxError: invalid syntax",
+      "description": "Python版本低于3.8，不支持海象运算符",
+      "solution": "升级到Python 3.8+或改用传统赋值方式"
+    },
+    {
+      "error": "SyntaxError: cannot use assignment expressions with ...",
+      "description": "在不支持的位置使用海象运算符（如lambda中直接赋值）",
+      "solution": "检查使用位置是否符合Python语法规范"
+    }
+  ],
+  "related_terms": ["python_f_string", "python_comprehension", "python_expression"],
+  "tags": ["python", "Python", "intermediate", "语法糖", "Python3.8"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

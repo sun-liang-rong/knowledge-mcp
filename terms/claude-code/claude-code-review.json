@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-code-review",
+  "term": "Claude Code Review",
+  "translation": "Claude 代码审查",
+  "layer": "最佳实践层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "使用 Claude Code 进行自动化代码审查，包括 PR 审查、diff 分析和改进建议。",
+  "actual_meaning": "Claude Code 可以分析 git diff、阅读 PR 变更并提供结构化的审查意见，支持在 CI 流程中自动执行或开发者手动触发。",
+  "when_used": "提交 PR 前自查、团队代码审查、CI 流程中自动审查代码质量时。",
+  "example": "```bash\n# 审查当前分支的变更\ngit diff main | claude \"审查这些代码变更，关注安全和性能问题\"\n\n# 审查特定文件\nclaude \"审查 src/auth/login.ts 的代码质量\"\n\n# CI 中自动审查\ngit diff HEAD~1 --name-only | xargs claude -p \"审查这些文件的变更\" --output-format json\n```",
+  "best_practices": ["在 PR 前使用 Claude 自查", "关注安全、性能和可维护性", "将审查结果整合到 PR 评论中"],
+  "common_mistakes": ["完全依赖 Claude 审查而忽略人工审查", "不提供足够的上下文导致审查不准确"],
+  "error_cases": [{"error": "Claude missed obvious issues", "solution": "在提示中明确指定审查重点"}, {"error": "Too many false positives", "solution": "调整提示要求聚焦于高置信度问题"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-cli", "claude-tool-use"], "next_skills": ["ci-integration", "claude-teams"], "related_skills": ["git-integration", "refactoring-pattern"], "scenarios": ["PR 审查", "代码质量保障", "CI 自动化"]},
+  "related_terms": ["git-integration", "ci-integration", "refactoring-pattern"],
+  "tags": ["code-review", "quality", "automation"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/overview"
+}

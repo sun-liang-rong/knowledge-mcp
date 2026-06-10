@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_mutation_observer",
+  "term": "useMutationObserver",
+  "translation": "useMutationObserver DOM 变化观察钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "VueUse 提供的组合式函数，封装 MutationObserver API，响应式地监听 DOM 元素的属性和子节点变化。",
+  "actual_meaning": "useMutationObserver 可以监听 DOM 元素的子节点增删、属性变化、文本内容变化等，常用于第三方库集成。",
+  "when_used": "富文本编辑器内容变化、第三方 DOM 库的同步、动态样式检测、DOM 结构变化回调。",
+  "example": "import { useMutationObserver } from '@vueuse/core';\nimport { ref } from 'vue';\n\nconst target = ref(null);\nconst changes = ref([]);\n\nuseMutationObserver(\n  target,\n  (mutations) => {\n    mutations.forEach((m) => changes.value.push(m.type));\n  },\n  { attributes: true, childList: true, subtree: true }\n);",
+  "best_practices": ["配置需要观察的变化类型以优化性能", "使用 debounce 处理高频变化", "及时停止观察"],
+  "common_mistakes": ["观察所有变化导致性能问题", "未配置具体的变化类型", "回调中执行复杂操作"],
+  "error_cases": [{"error": "MutationObserver 未触发", "solution": "检查 target 元素是否正确，确认配置了正确的观察类型"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["use-intersection-observer"], "next_skills": ["use-resize-observer"], "related_skills": ["use-intersection-observer"], "scenarios": ["DOM 变化监听", "第三方库集成", "内容同步"]},
+  "related_terms": ["vue", "vueuse", "mutation-observer", "dom"],
+  "tags": ["vue", "vueuse", "observer", "dom"],
+  "source": "VueUse 官方文档"
+}

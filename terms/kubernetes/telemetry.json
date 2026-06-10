@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_telemetry",
+  "term": "Telemetry API",
+  "translation": "遥测 API",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Istio 中用于配置可观测性（指标、日志、链路追踪）的 API",
+  "actual_meaning": "Telemetry API 允许细粒度控制 Istio 生成的遥测数据，替代传统的 MeshConfig 配置方式",
+  "when_used": "需要自定义 Istio 的指标收集、日志格式或链路追踪行为时",
+  "example": "apiVersion: telemetry.istio.io/v1alpha1\nkind: Telemetry\nmetadata:\n  name: custom-metrics\n  namespace: istio-system\nspec:\n  metrics:\n    - providers:\n        - name: prometheus\n      overrides:\n        - match:\n            metric: REQUEST_COUNT\n            mode: CLIENT_AND_SERVER\n          tagOverrides:\n            request_host:\n              operation: REMOVE\n  tracing:\n    - providers:\n        - name: jaeger\n      randomSamplingPercentage: 10",
+  "best_practices": ["在 istio-system 命名空间配置全局遥测", "合理设置采样率平衡性能和可观测性", "使用 tagOverrides 优化指标基数"],
+  "common_mistakes": ["指标基数过高导致 Prometheus 内存溢出", "采样率设置过高影响性能", "providers 名称与实际配置不匹配"],
+  "error_cases": [{"error": "指标数据缺失", "solution": "检查 Telemetry 资源的 providers 配置，确认 metrics provider 已正确部署"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kubernetes_istio-gateway"], "next_skills": [], "related_skills": ["kubernetes_envoy-proxy"], "scenarios": ["可观测性配置", "分布式追踪"]},
+  "related_terms": ["istio-gateway", "envoy-proxy"],
+  "tags": ["observability", "telemetry", "istio", "metrics"],
+  "source": "Istio 官方文档"
+}

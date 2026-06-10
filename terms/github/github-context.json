@@ -1,0 +1,19 @@
+{
+  "id": "github_github-context",
+  "term": "GitHub context",
+  "translation": "GitHub Actions上下文",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Actions中包含工作流运行信息的对象集合，如github、env、job、steps、runner、secrets、vars等上下文对象。",
+  "actual_meaning": "上下文是GitHub Actions表达式系统的核心。通过${{ context.property }}语法访问运行时信息，包括仓库信息、触发事件详情、运行环境变量、步骤结果等。是编写灵活工作流的基础。",
+  "when_used": "1. 获取触发事件的信息\n2. 访问仓库和分支名\n3. 获取运行环境变量\n4. 读取步骤输出\n5. 条件化执行逻辑",
+  "example": "```yaml\nsteps:\n  # github上下文\n  - name: Repo info\n    run: |\n      echo \"Repository: ${{ github.repository }}\"\n      echo \"Branch: ${{ github.ref_name }}\"\n      echo \"SHA: ${{ github.sha }}\"\n      echo \"Actor: ${{ github.actor }}\"\n      echo \"Event: ${{ github.event_name }}\"\n\n  # env上下文\n  - name: Environment\n    env:\n      NODE_ENV: production\n    run: echo \"Node env: ${{ env.NODE_ENV }}\"\n\n  # job上下文\n  - name: Job info\n    run: echo \"Job ID: ${{ job.id }}, Status: ${{ job.status }}\"\n\n  # steps上下文\n  - id: build\n    run: echo \"result=success\" >> $GITHUB_OUTPUT\n  - name: Check build\n    run: echo \"Build result: ${{ steps.build.outputs.result }}\"\n\n  # runner上下文\n  - name: Runner\n    run: |\n      echo \"OS: ${{ runner.os }}\"\n      echo \"Arch: ${{ runner.arch }}\"\n\n  # event上下文（push事件）\n  - name: Event details\n    if: github.event_name == 'push'\n    run: echo \"Commits: ${{ github.event.commits }}\"\n```",
+  "best_practices": ["用github.ref_name获取简洁的分支名", "区分github.ref（完整引用）和github.ref_name", "敏感数据用secrets而非vars"],
+  "common_mistakes": ["混淆github.sha和github.event.pull_request.head.sha", "在不同事件类型中访问不存在的属性", "直接使用上下文而不检查是否存在"],
+  "error_cases": [{"error": "property not found", "solution": "检查当前事件类型是否提供该属性"}, {"error": "empty context value", "solution": "用默认值：${{ github.event.pull_request.title || 'N/A' }}"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["actions-workflow"], "next_skills": ["github-expression", "github-default-variables"], "related_skills": ["github-if-condition"], "scenarios": ["工作流编写", "条件逻辑"]},
+  "related_terms": ["github-expression", "github-default-variables", "github-if-condition"],
+  "tags": ["github", "actions", "context", "expressions"],
+  "source": "GitHub Actions文档 contexts"
+}

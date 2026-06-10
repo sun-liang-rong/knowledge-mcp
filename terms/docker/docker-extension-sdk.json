@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_extension_sdk",
+  "term": "Docker Extension SDK",
+  "translation": "Docker 扩展开发工具包",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "Docker Extension SDK 提供开发 Docker Desktop 扩展所需的 API 和工具，支持前端 UI 和后端服务的集成。",
+  "actual_meaning": "允许开发者使用 React 等前端框架构建 Docker Desktop 扩展，通过 SDK API 与 Docker Engine 和宿主机交互。",
+  "when_used": "开发自定义 Docker Desktop 扩展、为团队构建专用开发工具、将内部工具集成到 Docker Desktop。",
+  "example": "# 创建扩展项目\ndocker extension init my-extension\n# 构建扩展\ndocker extension build -t my-extension:latest .",
+  "best_practices": ["使用官方模板快速开始", "遵循扩展的 UI 设计规范", "测试扩展在不同 Docker Desktop 版本的兼容性"],
+  "common_mistakes": ["未正确配置 metadata.json", "忽略扩展的权限声明", "UI 框架选择不当导致兼容性问题"],
+  "error_cases": [{"error": "extension failed to activate", "solution": "检查 metadata.json 配置和后端服务的启动日志"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["docker-desktop-extensions"], "next_skills": ["docker-extension-marketplace"], "related_skills": ["docker-desktop-extensions"], "scenarios": ["扩展开发", "内部工具集成", "开发者体验优化"]},
+  "related_terms": ["docker-desktop-extensions", "docker-extension-marketplace"],
+  "tags": ["docker", "extension", "sdk", "development"],
+  "source": "https://docs.docker.com/desktop/extensions-sdk/"
+}

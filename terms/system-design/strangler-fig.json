@@ -1,0 +1,32 @@
+{
+  "id": "strangler_fig",
+  "term": "Strangler Fig",
+  "translation": "绞杀者模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "advanced",
+  "definition": "绞杀者模式是一种渐进式系统迁移策略，通过在旧系统旁边逐步构建新系统，用代理层将流量逐步切换到新系统，直到完全替代旧系统。",
+  "actual_meaning": "在实际开发中，绞杀者模式是微服务拆分和遗留系统现代化的首选策略。具体做法是在老系统前加一层路由代理，新功能用新架构开发，旧功能按优先级逐个迁移并切换流量。整个过程对用户透明，风险可控。名称来源于热带雨林中绞杀榕逐渐包裹并替代宿主树的现象。",
+  "when_used": "1. 遗留单体应用迁移到微服务架构\n2. 旧技术栈（如PHP）迁移到新栈（如Go/Java）\n3. 不允许停机的大型系统重构",
+  "example": "```\n阶段1: 所有流量到旧系统\n用户 -> [路由代理] -> [旧单体应用]\n\n阶段2: 新模块逐步迁移\n用户 -> [路由代理] --/api/v2/users--> [新用户服务]\n                  --其他请求------> [旧单体应用]\n\n阶段3: 完全迁移\n用户 -> [路由代理] -> [新微服务集群]\n         [旧单体应用已退役]\n```",
+  "common_misunderstanding": "1. 认为绞杀者模式是一次性迁移——实际上是渐进式的，可能持续数月甚至数年\n2. 认为必须迁移所有功能——可以只迁移有价值的部分，旧功能维持现状",
+  "error_cases": [
+    {
+      "error": "新旧系统数据不一致",
+      "description": "迁移过程中两个系统同时读写数据，导致数据不同步",
+      "solution": "使用事件同步或双写策略，确保数据一致性；优先实现数据同步再切换流量"
+    },
+    {
+      "error": "路由代理层成为性能瓶颈",
+      "description": "所有请求都经过代理层，增加了延迟和故障点",
+      "solution": "优化代理层性能，使用高性能网关（如Nginx/Envoy），设置合理的超时和熔断"
+    }
+  ],
+  "related_terms": ["blue-green-deployment", "canary-release", "microservices", "api-gateway"],
+  "tags": ["system-design", "架构", "迁移策略", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

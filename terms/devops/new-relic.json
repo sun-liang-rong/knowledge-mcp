@@ -1,0 +1,21 @@
+{
+  "id": "devops_new_relic",
+  "term": "New Relic",
+  "translation": "New Relic（监控平台）",
+  "layer": "框架层",
+  "category": "devops",
+  "sub_category": "DevOps",
+  "difficulty": "intermediate",
+  "definition": "New Relic是一个全栈可观测性平台，提供APM、基础设施监控、日志管理、浏览器监控、移动端监控等功能，以NRQL查询语言为核心数据分析能力。",
+  "actual_meaning": "New Relic采用按数据摄入量（而非主机数）的定价模型，提供100GB/月的免费额度。它的核心是NRQL（New Relic Query Language），允许用户用类SQL语法查询所有遥测数据。New Relic支持OpenTelemetry数据接入，提供Errors Inbox统一错误管理、Service Maps服务拓扑图等能力。",
+  "when_used": "1. 需要全栈可观测性（前端到后端到基础设施）\n2. 希望用统一查询语言分析Metrics、Traces、Logs\n3. 小团队需要免费或低成本的可观测性方案\n4. 需要浏览器端和移动端的用户体验监控",
+  "example": "```yaml\n# New Relic Agent配置示例（Node.js）\n# 安装：npm install newrelic\n# newrelic.js配置文件\nexports.config = {\n  app_name: ['My Application'],\n  license_key: 'YOUR_LICENSE_KEY',\n  logging: {\n    level: 'info',\n    filepath: 'stdout'\n  },\n  distributed_tracing: {\n    enabled: true\n  },\n  browser_monitoring: {\n    enable: true\n  }\n};\n\n# NRQL查询示例\n# SELECT average(duration) FROM Transaction \n#   WHERE appName = 'My Application' \n#   TIMESERIES AUTO\n```",
+  "common_misunderstanding": "1. 认为New Relic比Datadog便宜——取决于使用场景，按数据量计费在高流量场景下也可能成本不低\n2. 认为New Relic只能监控Java应用——实际上支持Node.js、Python、Go、.NET、Ruby、PHP等主流语言",
+  "error_cases": [{"error": "APM数据未出现", "description": "Agent初始化失败或应用未正确引入New Relic SDK", "solution": "确认Agent是应用启动时第一个加载的模块，检查license_key配置是否正确"}, {"error": "NRQL查询超时", "description": "查询时间范围过大或数据量过多导致查询性能问题", "solution": "缩小查询时间范围，添加更多过滤条件，使用FACET减少返回数据量"}],
+  "related_terms": ["datadog", "prometheus", "grafana", "opentelemetry", "sentry"],
+  "tags": ["devops", "DevOps", "monitoring", "APM", "observability", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

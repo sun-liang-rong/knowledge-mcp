@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_canvas_node",
+  "term": "node-canvas",
+  "translation": "node-canvas",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "node-canvas 是 Node.js 的 Canvas API 实现，基于 Cairo，提供与浏览器 Canvas 2D 相同的绘图接口。",
+  "实际含义": "node-canvas 让服务器端可以使用 Canvas API 绘制图形、生成图片、创建图表。常用于生成 Open Graph 图片、验证码、图表导出。",
+  "when_used": "服务器端图片生成、图表导出、验证码生成、OG 图片生成时。",
+  "example": "const { createCanvas } = require('canvas');\nconst fs = require('fs');\n\nconst canvas = createCanvas(800, 600);\nconst ctx = canvas.getContext('2d');\n\n// 绘制背景\nctx.fillStyle = '#f0f0f0';\nctx.fillRect(0, 0, 800, 600);\n\n// 绘制文字\nctx.font = 'bold 48px sans-serif';\nctx.fillStyle = '#333';\nctx.fillText('Hello Canvas', 200, 300);\n\n// 导出图片\nconst buffer = canvas.toBuffer('image/png');\nfs.writeFileSync('output.png', buffer);",
+  "best_practices": ["使用 createCanvas 创建画布", "使用 toBuffer 导出图片", "加载字体使用 registerFont"],
+  "common_mistakes": ["在 Docker 中未安装 Cairo 依赖", "不注册自定义字体", "toDataURL 性能不如 toBuffer"],
+  "error_cases": [{"error": "Canvas 需要 Cairo 库", "solution": "安装系统依赖: apt-get install build-essential libcairo2-dev libjpeg-dev"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["sharp"], "related_skills": ["sharp", "jimp"], "scenarios": ["图片生成", "图表导出", "验证码"]},
+  "related_terms": ["sharp", "jimp"],
+  "tags": ["image", "canvas", "graphics"],
+  "source": "https://github.com/Automattic/node-canvas"
+}

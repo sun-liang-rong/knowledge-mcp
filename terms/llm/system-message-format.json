@@ -1,0 +1,19 @@
+{
+  "id": "llm_system_message_format",
+  "term": "System Message Format",
+  "translation": "系统消息格式",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "在对话开始前设置模型行为、角色和约束的特殊消息格式，定义模型的系统级指令。",
+  "actual_meaning": "在实际开发中，system message是控制LLM行为的关键工具。可以定义角色（如'你是一个专业的翻译'）、设置约束（如'只回答技术问题'）、提供背景信息。不同模型对system message的遵循程度不同。",
+  "when_used": "定义模型角色、设置行为约束、提供背景信息、构建特定领域助手时使用。",
+  "example": "# OpenAI system message\nmessages = [\n    {'role': 'system', 'content': 'You are a Python expert. Only provide code examples. Keep responses concise.'},\n    {'role': 'user', 'content': 'How to read a CSV file?'}\n]\n# Anthropic system message（单独传递）\nresponse = client.messages.create(\n    model='claude-sonnet-4-20250514',\n    system='You are a Python expert. Only provide code examples.',\n    messages=[{'role': 'user', 'content': 'How to read a CSV?'}]\n)",
+  "best_practices": ["明确具体地描述行为约束", "避免过于复杂的system prompt", "测试system message的效果"],
+  "common_mistakes": ["system message过长消耗上下文", "约束过于模糊", "不测试system message的实际效果"],
+  "error_cases": [{"error": "模型不遵循system message", "solution": "简化指令、使用更强的措辞或few-shot示例"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["multi-turn-format"], "next_skills": ["few-shot-format", "chain-of-thought-format"], "related_skills": ["chat-template", "multi-turn-format"], "scenarios": ["角色设定", "行为约束"]},
+  "related_terms": ["system-prompt", "chat-template", "multi-turn-format"],
+  "tags": ["system", "prompt", "format"],
+  "source": "LLM API文档"
+}

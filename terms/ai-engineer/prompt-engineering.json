@@ -1,0 +1,53 @@
+{
+  "id": "ai_prompt_engineering",
+  "term": "Prompt Engineering",
+  "translation": "提示工程",
+  "category": "ai_engineer",
+  "sub_category": "LLM应用",
+  "difficulty": "intermediate",
+  "definition": "设计和优化提示词以从大语言模型获得最佳输出的技术。",
+  "actual_meaning": "提示工程是AI工程师的核心技能。好的提示词能显著提高模型输出质量，减少幻觉，控制输出格式。它包括角色设定、思维链、少样本学习、输出格式控制等技术。",
+  "skill_tree": {
+    "level": "ai_engineer",
+    "prerequisites": ["llm_basics"],
+    "next_skills": ["rag", "agent_architecture"],
+    "related_skills": ["llm_basics", "prompt_templates"],
+    "scenarios": ["构建AI应用", "优化模型输出", "减少幻觉"]
+  },
+  "when_used": [
+    "构建AI聊天机器人时",
+    "实现内容生成时",
+    "优化模型输出质量时",
+    "构建RAG系统时",
+    "开发AI Agent时"
+  ],
+  "example": "```typescript\n// 1. 基础提示模板\nconst SYSTEM_PROMPT = `你是一位专业的代码审查专家。\n请按照以下标准审查代码：\n1. 代码质量和可读性\n2. 性能优化建议\n3. 安全性问题\n4. 最佳实践\n\n请用JSON格式返回结果：\n{\n  \"score\": 0-100,\n  \"issues\": [{\"type\": \"string\", \"description\": \"string\"}],\n  \"suggestions\": [\"string\"]\n}`;\n\n// 2. 思维链（Chain of Thought）\nconst COT_PROMPT = `请一步一步思考这个问题：\n\n问题：{question}\n\n请按以下格式回答：\n## 分析\n[分析问题]\n\n## 思考步骤\n1. [步骤1]\n2. [步骤2]\n...\n\n## 结论\n[最终答案]`;\n\n// 3. 少样本学习\nconst FEW_SHOT_PROMPT = `将以下文本分类为正面或负面情感：\n\n文本：这部电影太棒了！\n分类：正面\n\n文本：服务态度很差，不推荐。\n分类：负面\n\n文本：产品质量一般，勉强可以接受。\n分类：`;\n\n// 4. 实际应用：代码审查Agent\nimport { ChatOpenAI } from '@langchain/openai';\nimport { HumanMessage, SystemMessage } from '@langchain/core/messages';\n\nconst model = new ChatOpenAI({ modelName: 'gpt-4' });\n\nasync function reviewCode(code: string) {\n  const response = await model.invoke([\n    new SystemMessage(SYSTEM_PROMPT),\n    new HumanMessage(`请审查以下代码：\\n\\n\\`\\`\\`\\n${code}\\n\\`\\`\\``)\n  ]);\n  \n  return JSON.parse(response.content as string);\n}\n\n// 5. 提示词优化技巧\nconst OPTIMIZED_PROMPT = `# 角色\n你是一位资深的Python开发者\n\n# 任务\n优化以下代码的性能\n\n# 约束\n- 保持代码可读性\n- 不改变外部接口\n- 优先使用标准库\n\n# 输出格式\n1. 优化后的代码\n2. 性能对比说明\n3. 优化原因解释\n\n# 代码\n{code}`;\n```",
+  "common_misunderstanding": [
+    "提示词越长越好：关键是清晰和具体",
+    "一次尝试就足够：好的提示词需要迭代优化",
+    "所有模型使用相同提示：不同模型需要不同的提示策略",
+    "忽略模型局限性：模型有知识截止日期和能力边界"
+  ],
+  "error_cases": [
+    {
+      "error": "输出格式错误",
+      "description": "模型没有按照要求的格式输出",
+      "solution": "明确指定格式，提供示例，使用JSON模式"
+    },
+    {
+      "error": "忽略指令",
+      "description": "模型没有遵循提示中的指令",
+      "solution": "简化指令，使用强调词如'必须'、'确保'"
+    },
+    {
+      "error": "幻觉",
+      "description": "模型生成虚构信息",
+      "solution": "要求模型引用来源，添加不确定性说明"
+    }
+  ],
+  "related_terms": ["llm", "rag", "agent", "chain_of_thought", "few_shot_learning"],
+  "tags": ["AI", "提示工程", "LLM", "最佳实践"],
+  "source": "OpenAI提示工程指南, Anthropic文档, LangChain文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "git_trunk_based",
+  "term": "Trunk-Based Development",
+  "translation": "主干开发",
+  "layer": "框架层",
+  "category": "git",
+  "sub_category": "版本控制",
+  "difficulty": "advanced",
+  "definition": "一种开发模式，所有开发者在单一主干分支（main/trunk）上进行开发，通过短生命周期的特性分支和功能开关来管理未完成的功能。",
+  "actual_meaning": "主干开发强调频繁集成，所有代码变更在合入主干前保持短生命周期（通常不超过一天）。它依赖功能开关（Feature Flags）来隐藏未完成的功能，配合CI/CD实现持续交付。Google、Facebook等大厂广泛采用此模式，要求团队有良好的测试覆盖和代码审查流程。",
+  "when_used": "1. 持续交付/持续部署的项目\n2. 团队有完善的自动化测试\n3. 需要快速迭代和频繁发布\n4. 配合功能开关管理未完成功能",
+  "example": "```bash\n# 主干开发工作流\n# 1. 从主干创建短生命周期分支\ngit checkout -b feature/quick-fix main\n\n# 2. 小步提交，频繁推送\ngit add .\ngit commit -m \"feat: add login validation\"\ngit push origin feature/quick-fix\n\n# 3. 快速合并回主干（通过PR）\n# PR合并后删除分支\ngit checkout main\ngit pull origin main\ngit branch -d feature/quick-fix\n\n# 4. 使用功能开关控制未完成功能\n# 代码中使用开关\n# if (featureFlags.isEnabled('new-dashboard')) {\n#   renderNewDashboard();\n# } else {\n#   renderOldDashboard();\n# }\n```",
+  "common_misunderstanding": "1. 主干开发不需要分支：短生命周期分支仍然使用，只是生命周期很短\n2. 不需要代码审查：主干开发更需要严格的代码审查\n3. 适合所有团队：需要成熟的CI/CD和测试文化支撑",
+  "error_cases": [
+    {
+      "error": "主干不稳定",
+      "description": "未经充分测试的代码合入主干导致构建失败",
+      "solution": "建立门禁检查（CI流水线），确保合入前通过所有测试"
+    },
+    {
+      "error": "功能开关管理混乱",
+      "description": "大量过期的功能开关导致代码复杂度增加",
+      "solution": "定期清理功能开关，建立开关生命周期管理规范"
+    }
+  ],
+  "related_terms": ["git_flow", "feature_flags", "continuous_integration", "branching_strategy"],
+  "tags": ["git", "版本控制", "工作流", "持续交付", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

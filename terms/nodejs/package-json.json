@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_package-json",
+  "term": "package.json",
+  "translation": "包描述文件",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "Node.js 项目的配置清单文件，定义项目元数据、依赖、脚本、入口点等关键信息。",
+  "actual_meaning": "npm/yarn/pnpm 的核心配置文件。控制包的发布内容、安装行为、运行脚本、模块解析等。是 Node.js 生态的基石。",
+  "when_used": "每个 Node.js 项目都需要此文件来管理依赖和配置。",
+  "example": "{\n  \"name\": \"my-app\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"main\": \"./dist/index.js\",\n  \"exports\": {\n    \".\": {\n      \"import\": \"./dist/index.mjs\",\n      \"require\": \"./dist/index.cjs\"\n    }\n  },\n  \"scripts\": {\n    \"dev\": \"tsx watch src/index.ts\",\n    \"build\": \"tsup\",\n    \"test\": \"vitest\"\n  },\n  \"dependencies\": {\n    \"express\": \"^4.18.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.0.0\"\n  }\n}",
+  "best_practices": ["使用精确版本号或锁文件确保一致性", "合理区分 dependencies 和 devDependencies", "使用 exports 字段替代 main 条件导出"],
+  "common_mistakes": ["将 dev 依赖放入 dependencies", "不使用锁文件导致环境不一致", "type: module 但文件扩展名仍用 .js"],
+  "error_cases": [{"error": "MODULE_NOT_FOUND", "solution": "检查 package.json 中的 dependencies 是否正确，运行 npm install"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["npm-scripts", "require-vs-import"], "related_skills": ["npm-scripts", "npx", "pnpm"], "scenarios": ["项目初始化", "依赖管理", "包发布"]},
+  "related_terms": ["npm", "dependencies", "scripts", "exports", "workspaces"],
+  "tags": ["configuration", "package-management", "npm"],
+  "source": "npm Documentation"
+}

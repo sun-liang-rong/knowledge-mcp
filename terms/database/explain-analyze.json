@@ -1,0 +1,19 @@
+{
+  "id": "database_explain-analyze",
+  "term": "EXPLAIN ANALYZE",
+  "translation": "执行计划分析",
+  "layer": "术语层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "数据库提供的SQL命令，用于显示查询的实际执行计划和运行时统计信息，包括每个节点的实际执行时间、行数和资源消耗。",
+  "actual_meaning": "EXPLAIN只显示估算计划，EXPLAIN ANALYZE会真正执行查询并返回实际运行数据。PostgreSQL还支持BUFFERS选项查看I/O统计。",
+  "when_used": "分析慢查询的瓶颈；验证索引是否生效；比较不同查询写法的性能差异；数据库性能调优。",
+  "example": "-- PostgreSQL\nEXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT)\nSELECT * FROM orders WHERE customer_id = 100;\n\n-- MySQL\nEXPLAIN ANALYZE\nSELECT * FROM orders WHERE customer_id = 100;\n\n-- 关键输出字段：actual time, rows, loops, Buffers: shared hit/read",
+  "best_practices": ["开发环境使用ANALYZE，生产环境谨慎使用会真正执行", "关注actual rows与plan rows的差异", "使用BUFFERS选项分析I/O开销", "对比优化前后的执行计划变化"],
+  "common_mistakes": ["在生产环境对写操作使用EXPLAIN ANALYZE", "只看总时间不看各节点耗时", "忽略loops次数对实际行数的影响", "不理解cost和actual time的区别"],
+  "error_cases": [{"error": "EXPLAIN ANALYZE执行时间远超预期", "solution": "可能是统计信息不准确导致优化器选择了低效计划，运行ANALYZE更新表统计信息后重试"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_query-plan", "database_index"], "next_skills": ["database_query-optimization", "database_query-plan"], "related_skills": ["database_query-plan", "database_b-tree-index"], "scenarios": ["慢查询排查", "索引效果验证", "SQL调优对比分析"]},
+  "related_terms": ["query-plan", "query-optimization", "index"],
+  "tags": ["explain", "analyze", "performance", "debugging"],
+  "source": "PostgreSQL/MySQL官方文档"
+}

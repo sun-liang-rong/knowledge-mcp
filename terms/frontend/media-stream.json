@@ -1,0 +1,19 @@
+{
+  "id": "frontend_media_stream",
+  "term": "MediaStream API",
+  "translation": "媒体流 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "MediaStream API 表示来自音频或视频设备的媒体数据流，是 WebRTC 和媒体录制的基础。",
+  "actual_meaning": "navigator.mediaDevices.getUserMedia() 获取用户媒体流，getDisplayMedia() 获取屏幕流。流包含音频和视频轨道（Track），可独立控制。",
+  "when_used": "摄像头/麦克风访问、屏幕共享、视频通话、音频可视化时。",
+  "example": "// 获取摄像头和麦克风\nconst stream = await navigator.mediaDevices.getUserMedia({\n  video: { width: 1280, height: 720, facingMode: 'user' },\n  audio: { echoCancellation: true }\n});\n\n// 显示视频\nvideoElement.srcObject = stream;\n\n// 控制轨道\nconst videoTrack = stream.getVideoTracks()[0];\nvideoTrack.enabled = false; // 关闭摄像头\n\n// 屏幕共享\nconst screenStream = await navigator.mediaDevices.getDisplayMedia({\n  video: true\n});",
+  "best_practices": ["使用 constraints 指定媒体参数", "不使用时停止所有轨道释放资源", "处理权限被拒绝的情况"],
+  "common_mistakes": ["不调用 track.stop() 导致摄像头指示灯常亮", "未处理设备不存在的情况", "constraints 设置不切实际导致失败"],
+  "error_cases": [{"error": "NotAllowedError: Permission denied", "solution": "引导用户授权摄像头/麦克风权限，提供文字输入等降级方案"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["media-recorder", "webrtc-api"], "related_skills": ["web-audio"], "scenarios": ["视频通话", "屏幕共享", "音频录制"]},
+  "related_terms": ["media-recorder", "webrtc-api", "web-audio"],
+  "tags": ["api", "media", "stream"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ai_pytorch",
+  "term": "PyTorch",
+  "translation": "PyTorch",
+  "category": "ai",
+  "sub_category": "深度学习框架",
+  "difficulty": "advanced",
+  "definition": "Facebook开发的开源深度学习框架，以动态计算图和易用性著称。",
+  "actual含义": "PyTorch是目前最流行的深度学习框架之一，特别在研究领域占主导地位。它支持动态计算图（define-by-run），使得调试和实验更加方便。PyTorch生态系统包括TorchVision、TorchText、TorchAudio等库，以及PyTorch Lightning等高级封装。",
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["python", "machine_learning"],
+    "next_skills": ["deep_learning", "nlp", "computer_vision"],
+    "related_skills": ["python", "numpy", "tensorflow"],
+    "scenarios": ["深度学习研究", "模型训练", "AI应用开发"]
+  },
+  "when_used": [
+    "深度学习研究时",
+    "训练神经网络时",
+    "构建AI应用时",
+    "需要灵活的模型定义时"
+  ],
+  "example": "```python\n# 1. 基础张量操作\nimport torch\n\n# 创建张量\nx = torch.tensor([1, 2, 3])\ny = torch.randn(3, 4)  # 随机张量\nz = torch.zeros(2, 3)  # 零张量\n\n# 张量运算\na = torch.tensor([1.0, 2.0, 3.0])\nb = torch.tensor([4.0, 5.0, 6.0])\n\nc = a + b  # 加法\nd = a * b  # 逐元素乘法\ne = torch.matmul(a, b)  # 矩阵乘法\n\n# GPU支持\nif torch.cuda.is_available():\n    device = torch.device('cuda')\n    x_gpu = x.to(device)\n\n# 2. 自动微分\nx = torch.tensor(2.0, requires_grad=True)\ny = x ** 2 + 3 * x + 1\n\n# 计算梯度\ny.backward()\nprint(x.grad)  # dy/dx = 2x + 3 = 7\n\n# 3. 神经网络\nimport torch.nn as nn\nimport torch.optim as optim\n\nclass SimpleNet(nn.Module):\n    def __init__(self):\n        super(SimpleNet, self).__init__()\n        self.fc1 = nn.Linear(784, 128)\n        self.fc2 = nn.Linear(128, 64)\n        self.fc3 = nn.Linear(64, 10)\n        self.relu = nn.ReLU()\n        self.dropout = nn.Dropout(0.2)\n    \n    def forward(self, x):\n        x = self.relu(self.fc1(x))\n        x = self.dropout(x)\n        x = self.relu(self.fc2(x))\n        x = self.fc3(x)\n        return x\n\n# 创建模型\nmodel = SimpleNet()\n\n# 4. 训练循环\ncriterion = nn.CrossEntropyLoss()\noptimizer = optim.Adam(model.parameters(), lr=0.001)\n\nfor epoch in range(num_epochs):\n    for batch_idx, (data, target) in enumerate(train_loader):\n        # 前向传播\n        output = model(data)\n        loss = criterion(output, target)\n        \n        # 反向传播\n        optimizer.zero_grad()\n        loss.backward()\n        optimizer.step()\n        \n        if batch_idx % 100 == 0:\n            print(f'Epoch {epoch}, Batch {batch_idx}, Loss: {loss.item()}')\n\n# 5. 保存和加载模型\n# 保存模型\ntorch.save(model.state_dict(), 'model.pth')\n\n# 加载模型\nmodel = SimpleNet()\nmodel.load_state_dict(torch.load('model.pth'))\nmodel.eval()\n\n# 6. 数据加载\nfrom torch.utils.data import Dataset, DataLoader\n\nclass CustomDataset(Dataset):\n    def __init__(self, data, labels):\n        self.data = data\n        self.labels = labels\n    \n    def __len__(self):\n        return len(self.data)\n    \n    def __getitem__(self, idx):\n        return self.data[idx], self.labels[idx]\n\n# 创建数据加载器\ndataset = CustomDataset(data, labels)\ndataloader = DataLoader(dataset, batch_size=32, shuffle=True)\n\n# 7. 卷积神经网络\nclass CNN(nn.Module):\n    def __init__(self):\n        super(CNN, self).__init__()\n        self.conv1 = nn.Conv2d(1, 32, 3)\n        self.conv2 = nn.Conv2d(32, 64, 3)\n        self.pool = nn.MaxPool2d(2, 2)\n        self.fc1 = nn.Linear(64 * 6 * 6, 128)\n        self.fc2 = nn.Linear(128, 10)\n    \n    def forward(self, x):\n        x = self.pool(torch.relu(self.conv1(x)))\n        x = self.pool(torch.relu(self.conv2(x)))\n        x = x.view(-1, 64 * 6 * 6)\n        x = torch.relu(self.fc1(x))\n        x = self.fc2(x)\n        return x\n\n# 8. 循环神经网络\nclass RNN(nn.Module):\n    def __init__(self, input_size, hidden_size, output_size):\n        super(RNN, self).__init__()\n        self.hidden_size = hidden_size\n        self.rnn = nn.RNN(input_size, hidden_size, batch_first=True)\n        self.fc = nn.Linear(hidden_size, output_size)\n    \n    def forward(self, x):\n        h0 = torch.zeros(1, x.size(0), self.hidden_size)\n        out, _ = self.rnn(x, h0)\n        out = self.fc(out[:, -1, :])\n        return out\n\n# 9. 迁移学习\nimport torchvision.models as models\n\n# 加载预训练模型\nmodel = models.resnet50(pretrained=True)\n\n# 冻结参数\nfor param in model.parameters():\n    param.requires_grad = False\n\n# 替换最后一层\nmodel.fc = nn.Linear(2048, num_classes)\n\n# 10. PyTorch Lightning\nimport pytorch_lightning as pl\n\nclass LitModel(pl.LightningModule):\n    def __init__(self):\n        super().__init__()\n        self.model = SimpleNet()\n    \n    def training_step(self, batch, batch_idx):\n        x, y = batch\n        y_hat = self.model(x)\n        loss = nn.functional.cross_entropy(y_hat, y)\n        return loss\n    \n    def configure_optimizers(self):\n        return torch.optim.Adam(self.parameters(), lr=0.001)\n\n# 训练\ntrainer = pl.Trainer(max_epochs=10)\ntrainer.fit(model, train_dataloader)\n```",
+  "common_misunderstanding": [
+    "PyTorch只适合研究：PyTorch也适合生产环境",
+    "PyTorch比TensorFlow慢：性能取决于具体场景",
+    "PyTorch不适合移动端：PyTorch Mobile支持移动端部署"
+  ],
+  "error_cases": [
+    {
+      "error": "CUDA内存不足",
+      "description": "GPU内存不足导致训练失败",
+      "solution": "减小批量大小，使用梯度累积"
+    },
+    {
+      "error": "梯度消失/爆炸",
+      "description": "训练过程中梯度变得太小或太大",
+      "solution": "使用梯度裁剪，调整学习率"
+    },
+    {
+      "error": "过拟合",
+      "description": "模型在训练集上表现好但验证集差",
+      "solution": "使用正则化、Dropout、数据增强"
+    }
+  ],
+  "related_terms": ["tensorflow", "deep_learning", "neural_network", "gpu"],
+  "tags": ["AI", "PyTorch", "深度学习", "机器学习"],
+  "source": "PyTorch官方文档, PyTorch教程",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

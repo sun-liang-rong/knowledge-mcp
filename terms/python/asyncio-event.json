@@ -1,0 +1,19 @@
+{
+  "id": "python_asyncio-event",
+  "term": "asyncio.Event",
+  "translation": "asyncio 事件",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "asyncio.Event 是异步版本的事件标志，一个协程可以 set() 事件，其他协程可以 await 等待事件被设置。",
+  "actual_meaning": "Event 用于协程间的信号通知，一个协程发出信号，多个协程可以同时等待这个信号。",
+  "when_used": "需要一个协程通知其他协程某个条件已满足时使用。",
+  "example": "import asyncio\n\nasync def waiter(event, id):\n    print(f'Waiter {id}: waiting for event...')\n    await event.wait()\n    print(f'Waiter {id}: event received!')\n\nasync def setter(event):\n    await asyncio.sleep(2)\n    print('Setting event!')\n    event.set()\n\nasync def main():\n    event = asyncio.Event()\n    waiters = [asyncio.create_task(waiter(event, i)) for i in range(3)]\n    await asyncio.create_task(setter(event))\n    await asyncio.gather(*waiters)",
+  "best_practices": ["使用 clear() 重置事件以重复使用", "Event 适合一次性信号，Condition 适合复杂协调", "检查 is_set() 避免不必要的等待"],
+  "common_mistakes": ["在 set() 之前 clear() 导致信号丢失", "多个协程同时 set() 导致竞态", "Event 不适合传递数据，只适合传递信号"],
+  "error_cases": [{"error": "waiter never wakes up", "solution": "确保 set() 在 wait() 之后被调用，或使用 timeout"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["asyncio-task"], "next_skills": ["asyncio-condition"], "related_skills": ["threading.Event"], "scenarios": ["信号通知", "启动同步", "条件触发"]},
+  "related_terms": ["asyncio-queue", "asyncio-condition"],
+  "tags": ["asyncio", "event", "synchronization"],
+  "source": "Python asyncio Documentation"
+}

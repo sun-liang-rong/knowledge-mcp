@@ -1,0 +1,20 @@
+{
+  "id": "react_react-router-patterns",
+  "term": "React Router Patterns",
+  "translation": "React路由模式",
+  "layer": "最佳实践层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "使用React Router进行客户端路由管理的模式，包括嵌套路由、路由守卫、数据加载、错误处理和代码分割。",
+  "实际_meaning": "在实际开发中用于SPA的页面导航、权限控制、数据预加载、面包屑生成等，React Router v6+提供了loader/action等新范式。",
+  "实际_meaning": "在实际开发中用于SPA的页面导航、权限控制、数据预加载、面包屑生成等，React Router v6+提供了loader/action等新范式。",
+  "when_used": "SPA应用页面路由、权限控制、嵌套布局、数据预加载等场景。",
+  "example": "const router = createBrowserRouter([\n  {\n    path: '/',\n    element: <Layout />,\n    errorElement: <ErrorPage />,\n    children: [\n      { index: true, element: <Home /> },\n      { path: 'dashboard', element: <Dashboard />, loader: dashboardLoader },\n      { path: 'settings', element: <Settings />, action: settingsAction }\n    ]\n  }\n])",
+  "best_practices": ["使用loader预加载数据", "使用action处理表单提交", "使用errorElement处理路由错误"],
+  "common_mistakes": ["嵌套路由缺少Outlet组件", "loader中的错误未被errorElement捕获", "路由懒加载未配合Suspense"],
+  "error_cases": [{"error": "嵌套路由内容不显示", "solution": "在父路由组件中添加<Outlet />渲染子路由"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["react_component", "react_hooks"], "next_skills": ["react_data-router", "react_auth-patterns"], "related_skills": ["react_lazy-pattern", "react_suspense-pattern"], "scenarios": ["SPA路由", "权限控制", "嵌套布局"]},
+  "related_terms": ["createBrowserRouter", "loader", "action", "Outlet"],
+  "tags": ["路由", "SPA", "导航", "模式"],
+  "source": "React Router文档"
+}

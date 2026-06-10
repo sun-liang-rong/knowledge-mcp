@@ -1,0 +1,19 @@
+{
+  "id": "typescript_emit_helper",
+  "term": "Emit Helpers",
+  "translation": "发射辅助函数",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "TypeScript 在降级编译时生成辅助函数（如 __extends、__awaiter、__decorate），可通过 importHelpers 选项从 tslib 导入。",
+  "实际含义": "默认每个文件都内联一份辅助函数。importHelpers: true 改为从 tslib 包导入，减少打包体积。noEmitHelpers: true 完全禁止生成。",
+  "when_used": "优化打包体积、避免辅助函数重复、配置构建工具时。",
+  "example": "// tsconfig.json - 从 tslib 导入辅助函数\n{\n  \"compilerOptions\": {\n    \"importHelpers\": true\n  }\n}\n// 需要安装 tslib: npm install tslib\n\n// 编译后代码\nimport { __awaiter } from 'tslib';\n// 而非内联 __awaiter 函数",
+  "best_practices": ["多文件项目使用 importHelpers 减少体积", "确保 tslib 在 dependencies 中", "配合 tslib 使用"],
+  "common_mistakes": ["使用 importHelpers 但未安装 tslib", "将 tslib 放在 devDependencies 导致库使用者报错", "不理解 noEmitHelpers 的使用场景"],
+  "error_cases": [{"error": "Cannot find module 'tslib'", "solution": "npm install tslib 并将其放在 dependencies 中"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["tsconfig"], "next_skills": ["tslib"], "related_skills": ["import-helpers"], "scenarios": ["打包优化", "库开发", "构建配置"]},
+  "related_terms": ["tslib", "import-helpers"],
+  "tags": ["tsconfig", "build", "optimization"],
+  "source": "https://www.typescriptlang.org/tsconfig#importHelpers"
+}

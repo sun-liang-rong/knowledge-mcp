@@ -1,0 +1,19 @@
+{
+  "id": "frontend_resource_timing",
+  "term": "Resource Timing",
+  "translation": "资源计时",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "浏览器提供的用于获取页面加载的每个资源（脚本、样式、图片等）详细网络时间数据的 API。",
+  "actual_meaning": "Resource Timing 记录每个资源从发起请求到加载完成的完整时间线，包括 DNS 解析、TCP 连接、TLS 握手、请求/响应等阶段。通过 performance.getEntriesByType('resource') 获取。Level 2 增加了 transferSize、encodedBodySize、decodedBodySize 属性用于分析传输和缓存效率。",
+  "when_used": "1. 分析资源加载瀑布图\n2. 定位慢资源和瓶颈\n3. 验证缓存命中率\n4. 优化资源加载策略",
+  "example": "```javascript\n// 获取所有资源加载时间\nconst resources = performance.getEntriesByType('resource');\nresources.forEach(r => {\n  const phases = {\n    dns: r.domainLookupEnd - r.domainLookupStart,\n    tcp: r.connectEnd - r.connectStart,\n    ssl: r.secureConnectionStart > 0 ? r.connectEnd - r.secureConnectionStart : 0,\n    ttfb: r.responseStart - r.requestStart,\n    download: r.responseEnd - r.responseStart\n  };\n  console.log(`${r.name.split('/').pop()}: total=${r.duration.toFixed(1)}ms`, phases);\n});\n\n// 检查缓存命中\nresources.forEach(r => {\n  const cached = r.transferSize === 0 && r.decodedBodySize > 0;\n  if (!cached) {\n    console.warn(`未缓存: ${r.name} (${r.transferSize} bytes)`);\n  }\n});\n\n// 使用 PerformanceObserver 持续监控\nconst observer = new PerformanceObserver((list) => {\n  for (const entry of list.getEntries()) {\n    if (entry.duration > 1000) {\n      console.warn(`慢资源: ${entry.name} (${entry.duration.toFixed(0)}ms)`);\n    }\n  }\n});\nobserver.observe({ type: 'resource', buffered: true });\n```",
+  "best_practices": ["使用 PerformanceObserver 监控新资源而非轮询", "通过 transferSize 和 decodedBodySize 判断缓存命中", "对大资源设置大小告警阈值", "定期 clearResourceTimings() 防止条目过多"],
+  "common_mistakes": ["跨域资源未设置 Timing-Allow-Origin 头导致详细时间不可见", "transferSize 为 0 不一定代表缓存命中（可能是 opaque 响应）", "忽略 secureConnectionStart 为 0 表示无 TLS 的情况"],
+  "error_cases": [{"error": "资源条目中 connectStart 和 connectEnd 相同", "solution": "浏览器复用了已有连接（keep-alive），连接阶段时间为 0 属正常"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["performance-timeline"], "next_skills": ["performance-observer", "asset-compression"], "related_skills": ["navigation-timing", "http-caching"], "scenarios": ["资源加载分析", "缓存验证", "加载优化"]},
+  "related_terms": ["performance-timeline", "navigation-timing", "http-caching"],
+  "tags": ["frontend", "性能", "资源加载", "网络"],
+  "source": "开发者知识图谱"
+}

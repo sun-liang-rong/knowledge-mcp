@@ -1,0 +1,19 @@
+{
+  "id": "devops_configuration-management-devops",
+  "term": "Configuration Management",
+  "translation": "配置管理",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "通过代码和自动化工具管理和维护系统及应用配置的一致性，确保环境可重复构建。",
+  "actual_meaning": "配置管理解决的是\"雪花服务器\"问题——通过 Ansible、Puppet、Chef 等工具将服务器配置代码化，确保所有环境的配置一致且可审计。",
+  "when_used": "管理多台服务器的统一配置、确保开发/测试/生产环境一致、批量更新系统配置。",
+  "example": "# Ansible Playbook 配置管理示例\n---\n- hosts: webservers\n  tasks:\n    - name: Install nginx\n      apt:\n        name: nginx\n        state: present\n    - name: Deploy config\n      template:\n        src: nginx.conf.j2\n        dest: /etc/nginx/nginx.conf\n      notify: restart nginx",
+  "best_practices": ["配置文件纳入版本控制", "使用模板引擎管理环境差异", "幂等性：多次执行结果一致", "敏感配置使用 Vault 等工具加密管理"],
+  "common_mistakes": ["手动修改服务器配置导致漂移", "将敏感信息硬编码在配置文件中", "配置变更未经测试直接应用到生产", "缺乏配置变更的审计日志"],
+  "error_cases": [{"error": "配置应用后服务无法启动", "solution": "在预发布环境先验证配置变更，使用配置检查工具预校验"}, {"error": "不同环境配置不一致导致行为差异", "solution": "使用变量和模板分离环境差异，统一管理配置源"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["linux-basics", "shell-scripting"], "next_skills": ["infrastructure-as-code", "gitops", "policy-as-code"], "related_skills": ["ansible", "terraform", "puppet"], "scenarios": ["批量更新 Web 服务器的 Nginx 配置", "统一管理数据库连接参数", "自动部署应用到新服务器"]},
+  "related_terms": ["infrastructure-as-code", "ansible", "terraform", "drift-detection"],
+  "tags": ["devops", "configuration", "automation", "iac"],
+  "source": "配置管理实践"
+}

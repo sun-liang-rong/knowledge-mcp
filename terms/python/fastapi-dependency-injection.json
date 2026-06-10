@@ -1,0 +1,19 @@
+{
+  "id": "python_fastapi_dependency_injection",
+  "term": "FastAPI Dependency Injection",
+  "translation": "FastAPI 依赖注入",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "FastAPI 内置的依赖注入系统，通过 Depends() 声明函数或类的依赖关系，实现代码复用、解耦和测试友好。",
+  "actual_meaning": "依赖可以是函数、类或生成器，FastAPI 会自动解析依赖链并按需调用，支持依赖缓存和嵌套依赖。",
+  "when_used": "数据库连接、认证鉴权、权限检查、请求参数预处理、共享业务逻辑等需要复用的场景。",
+  "example": "from fastapi import FastAPI, Depends, HTTPException\n\napp = FastAPI()\n\ndef get_current_user(token: str):\n    if not token:\n        raise HTTPException(status_code=401)\n    return {'user': 'alice'}\n\n@app.get('/me')\ndef read_me(user = Depends(get_current_user)):\n    return user",
+  "best_practices": ["将可复用逻辑抽取为依赖函数", "使用 yield 依赖管理数据库会话等资源", "利用依赖缓存避免重复调用"],
+  "common_mistakes": ["依赖函数参数名与路径参数冲突", "yield 依赖中未正确处理异常", "过度嵌套依赖导致调试困难"],
+  "error_cases": [{"error": "依赖未被正确调用", "solution": "检查 Depends() 是否正确传递依赖函数引用（不加括号）"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["fastapi-body-params", "fastapi-response-model"], "next_skills": ["fastapi-middleware-adv", "fastapi-security"], "related_skills": ["fastapi-security", "fastapi-testing"], "scenarios": ["认证鉴权", "数据库会话管理", "请求预处理"]},
+  "related_terms": ["fastapi", "dependency-injection", "depends"],
+  "tags": ["fastapi", "dependency-injection", "architecture", "api"],
+  "source": "FastAPI 官方文档"
+}

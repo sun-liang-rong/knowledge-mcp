@@ -1,0 +1,19 @@
+{
+  "id": "typescript_readonly-arrays",
+  "term": "Readonly Arrays",
+  "translation": "只读数组",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "使用 readonly T[] 或 ReadonlyArray<T> 声明不可变的数组类型，禁止修改数组元素和结构。",
+  "actual_meaning": "编译时阻止 push、pop、splice 等修改方法和索引赋值，运行时仍是普通数组。",
+  "when_used": "函数参数不应被修改时、React 状态数组、不可变数据流。",
+  "example": "function sum(numbers: readonly number[]): number {\n  // numbers.push(1); // Error\n  // numbers[0] = 99; // Error\n  return numbers.reduce((a, b) => a + b, 0);\n}\n\nconst arr: readonly string[] = ['a', 'b', 'c'];",
+  "best_practices": ["函数参数中不需要修改的数组用 readonly 修饰", "配合 ReadonlyArray<T> 在泛型中使用", "与 as const 结合创建不可变常量数组"],
+  "common_mistakes": ["误以为 readonly 数组在运行时不可修改", "将 readonly 数组赋值给普通数组变量", "不理解 readonly 是浅层的"],
+  "error_cases": [{"error": "TS2339: Property 'push' does not exist on type 'readonly number[]'", "solution": "使用展开运算符创建新数组：[...arr, newItem]"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["readonly"], "next_skills": ["tuples", "mapped-types"], "related_skills": ["readonly", "as-const", "tuples"], "scenarios": ["函数式编程", "React 不可变状态", "纯函数参数设计"]},
+  "related_terms": ["readonly", "ReadonlyArray", "as-const", "immutable"],
+  "tags": ["type-system", "array", "immutability"],
+  "source": "TypeScript Handbook"
+}

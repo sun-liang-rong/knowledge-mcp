@@ -1,0 +1,19 @@
+{
+  "id": "backend_graphql-caching",
+  "term": "GraphQL Caching",
+  "translation": "GraphQL 缓存",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "GraphQL 缓存策略包括客户端缓存（Apollo Cache、Relay Store）和服务端缓存（响应缓存、持久化查询缓存），解决 GraphQL 动态查询的缓存难题。",
+  "actual_meaning": "GraphQL 的灵活性使传统 HTTP 缓存失效，需要使用归一化缓存（normalized cache）等特殊策略。",
+  "when_used": "需要优化 GraphQL 应用性能减少重复请求时使用。",
+  "example": "# Apollo Client 归一化缓存\nconst cache = new InMemoryCache({\n  typePolicies: {\n    Query: {\n      fields: {\n        posts: {\n          keyArgs: ['filter'], // 缓存键\n          merge(existing = [], incoming) {\n            return [...existing, ...incoming];\n          },\n        },\n      },\n    },\n  },\n});\n\n# 服务端响应缓存\nimport responseCachePlugin from 'apollo-server-plugin-response-cache';\nconst server = new ApolloServer({\n  plugins: [responseCachePlugin()],\n  cache: new RedisCache({ host: 'redis' }),\n});",
+  "best_practices": ["使用归一化缓存自动更新关联数据", "使用 cache.evict() 手动失效缓存", "服务端使用 Redis 缓存响应", "使用 keyArgs 控制缓存键"],
+  "common_mistakes": ["未正确配置缓存策略导致数据不一致", "缓存大小未限制导致内存溢出", "未处理缓存失效导致陈旧数据"],
+  "error_cases": [{"error": "Cache data inconsistency", "solution": "使用 cache.evict() 或 refetchQueries 更新缓存"}, {"error": "Out of memory", "solution": "配置缓存大小限制和 LRU 淘汰策略"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["graphql"], "next_skills": [], "related_skills": ["graphql-persisted-query", "caching"], "scenarios": ["性能优化", "离线支持", "实时数据更新"]},
+  "related_terms": ["graphql-persisted-query", "graphql-batching"],
+  "tags": ["graphql", "caching", "performance", "apollo"],
+  "source": "Apollo GraphQL Documentation"
+}

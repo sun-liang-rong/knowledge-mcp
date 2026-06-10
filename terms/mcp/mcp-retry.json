@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-retry",
+  "term": "MCP Retry",
+  "translation": "MCP重试机制",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP客户端在请求失败时自动重试的机制，通过指数退避和最大重试次数提高请求成功率。",
+  "actual_meaning": "MCP Retry在实际开发中用于处理瞬时故障(网络抖动、服务过载)，提高请求的可靠性。",
+  "when_used": "当MCP请求可能因瞬时故障失败、需要提高成功率时使用重试机制。",
+  "example": "// MCP重试实现\nasync function mcpRequestWithRetry(client, request, options = {}) {\n  const { maxRetries = 3, baseDelay = 1000, maxDelay = 10000 } = options;\n  \n  for (let attempt = 0; attempt <= maxRetries; attempt++) {\n    try {\n      return await client.request(request);\n    } catch (error) {\n      if (attempt === maxRetries) throw error;\n      \n      // 不重试的错误类型\n      if (['InvalidParams', 'MethodNotFound'].includes(error.code)) {\n        throw error;\n      }\n      \n      // 指数退避 + Jitter\n      const delay = Math.min(\n        baseDelay * Math.pow(2, attempt) + Math.random() * 1000,\n        maxDelay\n      );\n      \n      console.log(`重试 ${attempt + 1}/${maxRetries}, 等待 ${delay}ms`);\n      await new Promise(r => setTimeout(r, delay));\n    }\n  }\n}\n\n// 传输层重试\nconst transport = new HttpClientTransport({\n  url: 'https://mcp.example.com',\n  retry: {\n    maxRetries: 3,\n    retryableErrors: ['ECONNRESET', 'ETIMEDOUT', '503'],\n    onRetry: (error, attempt) => {\n      console.log(`Retry attempt ${attempt}: ${error.message}`);\n    }\n  }\n});",
+  "best_practices": ["只重试幂等操作", "使用指数退避+Jitter", "设置最大重试次数", "区分可重试和不可重试错误"],
+  "common_mistakes": ["重试非幂等操作", "不加Jitter导致惊群", "重试次数过多"],
+  "error_cases": [{"error": "重试导致重复操作", "solution": "实现幂等性检查"}, {"error": "重试风暴", "solution": "添加Jitter和最大退避时间"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-error-handling"], "next_skills": ["mcp_mcp-circuit-breaker"], "related_skills": ["mcp_mcp-rate-limit"], "scenarios": ["瞬时故障处理", "可靠性提升"]},
+  "related_terms": ["mcp-error-handling", "mcp-circuit-breaker", "retry-with-backoff"],
+  "tags": ["retry", "resilience", "reliability"],
+  "source": "MCP重试最佳实践"
+}

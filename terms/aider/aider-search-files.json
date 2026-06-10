@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-search-files",
+  "term": "Aider Search Files",
+  "translation": "Aider文件搜索",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider的文件搜索功能，在代码库中搜索特定模式或关键词，帮助定位需要修改的文件。",
+  "actual_meaning": "Search Files帮助开发者在大型代码库中快速定位相关文件。支持正则表达式和模糊匹配，搜索结果可以直接添加到编辑会话中。",
+  "when_used": "1. 定位相关代码\n2. 查找特定函数\n3. 搜索配置项\n4. 查找错误信息\n5. 快速导航",
+  "example": "```bash\n# 搜索文件名\n/search *.py\n\n# 搜索代码内容\n/search def authenticate\n\n# 正则表达式搜索\n/search import.*flask\n\n# 搜索后添加文件\n/search user_auth\n# 找到 src/auth/user_auth.py\n/add src/auth/user_auth.py\n```\n\n```bash\n# 使用grep搜索\n/grep def login\n\n# 搜索特定文件类型\n/grep --include='*.py' class User\n\n# 递归搜索\n/grep -r 'TODO' src/\n\n# 搜索结果处理\n# 1. /search找到文件\n# 2. /add添加到会话\n# 3. 描述修改需求\n```\n\n```\n# 搜索工作流\n# 1. 搜索相关文件\n/search authentication\n\n# 2. 查看搜索结果\n# src/auth/login.py\n# src/auth/middleware.py\n# src/models/user.py\n\n# 3. 添加到会话\n/add src/auth/login.py src/auth/middleware.py\n\n# 4. 开始修改\n> 更新认证逻辑支持OAuth2\n```",
+  "best_practices": ["用/search快速定位文件", "搜索后直接/add", "结合正则表达式精确搜索"],
+  "common_mistakes": ["搜索模式太宽泛", "不添加搜索到的文件", "搜索结果过多不筛选"],
+  "error_cases": [{"error": "No results found", "solution": "调整搜索模式或扩大搜索范围"}, {"error": "Too many results", "solution": "使用更精确的搜索模式"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider"], "next_skills": [], "related_skills": ["aider-add-file"], "scenarios": ["代码导航", "文件定位"]},
+  "related_terms": ["aider-add-file", "aider-list-files"],
+  "tags": ["aider", "search", "navigation", "files"],
+  "source": "Aider文档 Search"
+}

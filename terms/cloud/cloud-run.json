@@ -1,0 +1,19 @@
+{
+  "id": "cloud_cloud-run",
+  "term": "Cloud Run",
+  "translation": "Cloud Run",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Cloud Run 是 Google Cloud 的无服务器容器平台，允许直接运行容器镜像，无需管理基础设施，按请求计费。",
+  "actual_meaning": "Cloud Run 将容器部署简化为一个 gcloud run deploy 命令，自动处理扩缩容（包括缩容到零）和负载均衡。",
+  "when_used": "需要部署无状态 HTTP 服务但不想管理集群或虚拟机时使用。",
+  "example": "# 部署到 Cloud Run\ngcloud run deploy my-service \\\n  --image gcr.io/my-project/my-image:latest \\\n  --platform managed \\\n  --region us-central1 \\\n  --allow-unauthenticated \\\n  --memory 512Mi \\\n  --concurrency 80",
+  "best_practices": ["设置合理的 concurrency 和 memory 限制", "使用 --min-instances 避免冷启动", "配置健康检查确保服务可用性", "使用 Cloud Build 实现自动化部署"],
+  "common_mistakes": ["未设置 --min-instances 导致冷启动延迟高", "镜像启动时间过长被 Cloud Run 判定为超时", "未配置 VPC 连接器导致无法访问内部资源"],
+  "error_cases": [{"error": "Container failed to start and listen on the port defined by the PORT environment variable", "solution": "确认应用监听 $PORT 环境变量而非固定端口"}, {"error": "The request was aborted because there was no available instance", "solution": "增加 max-instances 或设置 min-instances 预热实例"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker", "serverless"], "next_skills": ["cloud-functions"], "related_skills": ["lambda", "fargate"], "scenarios": ["微服务部署", "API 服务", "事件驱动处理"]},
+  "related_terms": ["cloud-functions", "app-engine", "cloud-build"],
+  "tags": ["serverless", "containers", "google-cloud", "paas"],
+  "source": "Google Cloud Run Documentation"
+}

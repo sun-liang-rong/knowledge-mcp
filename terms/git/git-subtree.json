@@ -1,0 +1,19 @@
+{
+  "id": "git_subtree",
+  "term": "git subtree",
+  "translation": "Git 子树合并",
+  "layer": "概念层",
+  "category": "git",
+  "difficulty": "advanced",
+  "definition": "Git 中将一个仓库作为子目录合并到另一个仓库的策略，所有代码在同一仓库中，无需额外的元数据文件。",
+  "actual_meaning": "subtree 相比 submodule 更简单，代码直接嵌入主仓库，克隆者无需额外操作。适合将库代码嵌入项目，但双向同步较复杂。",
+  "when_used": "嵌入第三方库代码、共享库管理、单仓库多项目、避免 submodule 复杂性。",
+  "example": "# 添加子树\ngit subtree add --prefix=libs/utils https://github.com/user/utils.git main --squash\n# 更新子树\ngit subtree pull --prefix=libs/utils https://github.com/user/utils.git main --squash\n# 推送子树更改\ngit subtree push --prefix=libs/utils https://github.com/user/utils.git main",
+  "best_practices": ["使用 --squash 保持历史简洁", "选择 subtree 还是 submodule 基于团队偏好", "记录子树来源和版本", "使用前缀路径清晰组织"],
+  "common_mistakes": ["混淆 subtree 和 submodule 的使用场景", "忘记 --squash 导致历史混乱", "subtree push 冲突处理困难"],
+  "error_cases": [{"error": "prefix not found", "solution": "确认 --prefix 路径正确且子树已添加"}, {"error": "subtree merge conflict", "solution": "解决冲突后 git subtree push 重新推送"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["git-submodule"], "next_skills": [], "related_skills": ["git-submodule"], "scenarios": ["库代码嵌入", "多项目管理", "依赖管理"]},
+  "related_terms": ["git-submodule", "merge"],
+  "tags": ["git", "subtree", "monorepo", "dependency"],
+  "source": "https://git-scm.com/docs/git-subtree"
+}

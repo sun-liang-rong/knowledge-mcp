@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-keybindings",
+  "term": "VS Code Keybindings",
+  "translation": "VS Code快捷键",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "VS Code的快捷键配置系统，支持自定义键盘映射、键绑定规则和条件上下文。",
+  "actual_meaning": "Keybindings是VS Code高效使用的关键。通过keybindings.json自定义快捷键，支持when条件、组合键、多键序列。可以导入其他编辑器（Vim、Sublime）的键位方案。",
+  "when_used": "1. 自定义常用操作快捷键\n2. 导入其他编辑器键位\n3. 优化工作流效率\n4. 团队统一快捷键\n5. 无障碍访问配置",
+  "example": "```json\n// keybindings.json\n[\n  {\n    \"key\": \"ctrl+shift+f\",\n    \"command\": \"editor.action.formatDocument\",\n    \"when\": \"editorHasDocumentFormattingProvider\"\n  },\n  {\n    \"key\": \"ctrl+shift+enter\",\n    \"command\": \"editor.action.insertLineAfter\",\n    \"when\": \"editorTextFocus\"\n  },\n  {\n    \"key\": \"alt+up\",\n    \"command\": \"editor.action.moveLinesUpAction\",\n    \"when\": \"editorTextFocus\"\n  },\n  {\n    \"key\": \"ctrl+d\",\n    \"command\": \"editor.action.deleteLines\",\n    \"when\": \"editorTextFocus\"\n  },\n  {\n    \"key\": \"ctrl+shift+k\",\n    \"command\": \"editor.action.deleteLines\",\n    \"when\": \"editorTextFocus\"\n  },\n  {\n    \"key\": \"ctrl+shift+\",\n    \"command\": \"workbench.action.terminal.toggleTerminal\"\n  }\n]\n```\n\n```json\n// Vim插件键绑定\n{\n  \"key\": \"ctrl+shift+p\",\n  \"command\": \"workbench.action.quickOpen\",\n  \"when\": \"editorTextFocus\"\n}\n```\n\n```bash\n# 查看快捷键\n# File > Preferences > Keyboard Shortcuts\n# Ctrl+K Ctrl+S\n\n# 导出快捷键\n# File > Preferences > Keyboard Shortcuts > ...\n# Export Keybindings\n```",
+  "best_practices": ["记录自定义快捷键", "使用when条件避免冲突", "团队共享keybindings.json"],
+  "common_mistakes": ["快捷键冲突", "不使用when条件", "忘记考虑不同操作系统"],
+  "error_cases": [{"error": "Keybinding not working", "solution": "检查是否有冲突的快捷键"}, {"error": "Command not found", "solution": "确认命令ID正确"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vscode"], "next_skills": [], "related_skills": ["vscode-snippets"], "scenarios": ["效率优化", "个性化配置"]},
+  "related_terms": ["vscode-snippets"],
+  "tags": ["vscode", "keybindings", "shortcuts", "productivity"],
+  "source": "VS Code文档 Key Bindings"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_document-model",
+  "term": "Document Model",
+  "translation": "文档模型",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "以JSON/BSON等自描述文档为基本存储单位的数据模型，支持嵌套结构和灵活schema，是MongoDB、CouchDB等文档数据库的核心概念。",
+  "actual_meaning": "文档模型在实际开发中意味着将相关数据聚合在一个文档中，避免跨表JOIN，通过嵌套数组和子文档表达一对多关系。",
+  "when_used": "当数据具有层次结构、schema频繁变化或需要快速读取完整实体时使用文档模型。",
+  "example": "// 产品目录文档\ndb.products.insertOne({\n  sku: \"LAPTOP-001\",\n  name: \"ThinkPad X1 Carbon\",\n  specs: { cpu: \"i7-1365U\", ram: \"32GB\", storage: \"1TB SSD\" },\n  reviews: [\n    { user: \"user123\", rating: 5, comment: \"轻薄好用\" },\n    { user: \"user456\", rating: 4, comment: \"续航不错\" }\n  ],\n  tags: [\"laptop\", \"business\", \"lightweight\"]\n});",
+  "best_practices": ["按访问模式设计文档结构", "控制嵌套深度在3层以内", "对频繁更新的字段避免深层嵌入", "利用schema验证确保数据质量"],
+  "common_mistakes": ["将每个字段都设计为独立文档", "在文档中存储大量不访问的冗余数据", "忽略数组增长导致文档膨胀"],
+  "error_cases": [{"error": "数组无限增长超出文档大小限制", "solution": "使用capped collection或定期归档旧数据"}, {"error": "并发更新同一文档导致写冲突", "solution": "使用findAndModify的乐观锁或版本号字段"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_nosql"], "next_skills": ["database_nosql-patterns", "database_sharding"], "related_skills": ["database_mongodb", "database_normalization"], "scenarios": ["内容管理系统", "用户画像存储", "产品目录"]},
+  "related_terms": ["nosql", "mongodb", "nosql-patterns"],
+  "tags": ["nosql", "document", "data-model"],
+  "source": "MongoDB官方文档"
+}

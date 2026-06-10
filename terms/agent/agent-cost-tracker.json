@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-cost-tracker",
+  "term": "Agent Cost Tracker",
+  "translation": "Agent成本追踪器",
+  "layer": "框架层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "监控和记录Agent运行成本的系统，包括token消耗、API调用费用、计算资源使用等",
+  "actual_meaning": "追踪每次交互的输入/输出token数、使用的模型、工具调用次数、存储消耗等，汇总为成本报告。是Agent运营中控制开支、优化效率的关键工具",
+  "when_used": "成本控制和预算管理、模型选择优化、用户计费、效率分析",
+  "example": "cost_tracker = {\n  per_request: {\n    input_tokens: 500,\n    output_tokens: 200,\n    model: 'claude-3-opus',\n    tool_calls: 3,\n    cost_usd: 0.015\n  },\n  daily_summary: {\n    total_requests: 1000,\n    total_cost: 15.50,\n    avg_cost_per_request: 0.0155,\n    breakdown_by_model: { 'claude-3-opus': 12.00, 'claude-3-haiku': 3.50 }\n  }\n};",
+  "best_practices": ["实时追踪而非事后统计", "设置预算告警阈值", "按用户/项目/功能分维度统计", "用成本数据指导模型选择"],
+  "common_mistakes": ["只追踪token数不追踪实际费用", "未设置预算上限导致超支", "成本数据未用于优化决策"],
+  "error_cases": [{"error": "成本突然飙升", "solution": "设置异常检测，成本超过历史均值2倍时自动告警并暂停服务"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["agent-cost"], "next_skills": [], "related_skills": ["agent-rate-limiter", "agent-logger"], "scenarios": ["成本控制", "预算管理"]},
+  "related_terms": ["agent-rate-limiter", "agent-logger", "agent-cost"],
+  "tags": ["cost", "tracking", "billing", "optimization"],
+  "source": "Agent架构设计"
+}

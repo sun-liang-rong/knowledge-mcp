@@ -1,0 +1,19 @@
+{
+  "id": "agent_action_api",
+  "term": "Agent API Action",
+  "translation": "Agent API调用",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "Agent通过调用外部API来获取数据、执行操作或集成第三方服务的能力",
+  "actual_meaning": "在实际开发中，Agent构造HTTP请求调用RESTful/GraphQL API，处理认证、分页、限流和错误响应",
+  "when_used": "当需要访问外部数据源、调用第三方服务或与现有系统集成时",
+  "example": "```python\ndef execute_api_action(endpoint, method, params):\n    headers = get_auth_headers()\n    try:\n        response = requests.request(\n            method, endpoint,\n            json=params, headers=headers,\n            timeout=30\n        )\n        response.raise_for_status()\n        return response.json()\n    except RateLimitError:\n        wait_and_retry(endpoint, params)\n```",
+  "best_practices": ["实现认证和密钥管理", "处理限流和重试", "验证API响应格式", "缓存常用API结果"],
+  "common_mistakes": ["硬编码API密钥", "未处理API限流", "忽略错误响应处理"],
+  "error_cases": [{"error": "API密钥泄露导致安全风险", "solution": "使用环境变量或密钥管理服务存储API密钥"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": [], "related_skills": ["agent-action-browser", "agent-action-code"], "scenarios": ["数据集成", "服务调用", "自动化工作流"]},
+  "related_terms": ["agent-action-browser", "tool-calling"],
+  "tags": ["action", "api", "integration", "http"],
+  "source": "API Integration + Agent Systems"
+}

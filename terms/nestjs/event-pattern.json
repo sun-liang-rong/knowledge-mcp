@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_event-pattern",
+  "term": "Event Pattern",
+  "translation": "事件模式",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS微服务中用于订阅事件消息的装饰器，处理无需返回响应的异步事件",
+  "actual_meaning": "@EventPattern('event_name')标记的方法订阅微服务中的事件消息，不会返回响应给发送者。适用于发布-订阅模式，事件发送者不关心处理结果",
+  "when_used": "异步事件处理、日志记录、缓存更新、通知发送等不需要返回结果的场景",
+  "example": "@EventPattern('user_created')\nasync handleUserCreated(@Payload() data: { userId: string, email: string }) {\n  await this.emailService.sendWelcomeEmail(data.email);\n  await this.cacheService.invalidateUserList();\n}",
+  "best_practices": ["事件处理器应幂等", "使用Payload装饰器获取数据", "做好错误处理但不阻塞其他事件", "记录事件处理日志"],
+  "common_mistakes": ["在EventPattern处理器中返回值（应使用MessagePattern）", "事件处理器抛出异常导致消息被重试"],
+  "error_cases": [{"error": "事件处理器中的异常导致消息反复重试", "solution": "使用try-catch捕获异常，记录日志后正常返回"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["microservices-nestjs"], "next_skills": ["message-pattern"], "related_skills": ["rpc-transport", "event-emitter"], "scenarios": ["异步事件处理", "发布订阅模式"]},
+  "related_terms": ["message-pattern", "rpc-transport", "event-emitter"],
+  "tags": ["event", "pattern", "microservice", "pub-sub"],
+  "source": "NestJS官方文档"
+}

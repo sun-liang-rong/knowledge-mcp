@@ -1,0 +1,19 @@
+{
+  "id": "security_attack-surface",
+  "term": "Attack Surface",
+  "translation": "攻击面",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "系统中所有可能被攻击者利用的入口点和暴露点的总和，包括网络端口、API、用户输入、第三方组件等。",
+  "actual_meaning": "攻击面分析是安全设计的基础。攻击面越大，被攻击的可能性越高。减少攻击面是安全架构的核心原则，包括：关闭不必要的端口和服务、最小化API暴露、限制用户输入点、移除未使用的依赖、实施网络分段等。",
+  "when_used": "1. 安全架构设计\n2. 系统安全评估\n3. 上线前安全检查\n4. 安全加固\n5. 风险评估",
+  "example": "```javascript\n// 攻击面分析清单\n\n// 1. 网络攻击面\n// - 开放端口\n// - 暴露的服务\n// - DNS配置\nconst networkAttackSurface = {\n  openPorts: [80, 443, 22, 3306],\n  exposedServices: ['nginx', 'node', 'mysql'],\n  dnsRecords: ['A', 'MX', 'TXT']\n};\n\n// 2. API攻击面\n// - 公开的API端点\n// - 认证机制\n// - 输入参数\nconst apiEndpoints = [\n  { path: '/api/login', method: 'POST', auth: false, inputs: ['email', 'password'] },\n  { path: '/api/users', method: 'GET', auth: true, inputs: ['page', 'limit'] },\n  { path: '/api/users/:id', method: 'PUT', auth: true, inputs: ['name', 'email'] },\n  { path: '/api/admin', method: 'GET', auth: true, role: 'admin', inputs: [] }\n];\n\n// 3. 用户输入攻击面\n// - 表单字段\n// - URL参数\n// - 文件上传\n// - HTTP头\nconst userInputPoints = [\n  { type: 'form', fields: ['username', 'password', 'email'] },\n  { type: 'url', params: ['id', 'page', 'search'] },\n  { type: 'file', allowed: ['jpg', 'png', 'pdf'], maxSize: '5MB' },\n  { type: 'headers', trusted: ['authorization'] }\n];\n\n// 4. 减少攻击面的措施\nconst attackSurfaceReduction = [\n  '禁用不必要的HTTP方法（只允许GET/POST/PUT/DELETE）',\n  '移除Server和X-Powered-By头',\n  '实施CSP限制脚本来源',\n  '使用CORS限制跨域访问',\n  '限制请求体大小',\n  '禁用目录列表',\n  '移除未使用的API端点'\n];\n\n// 自动化攻击面扫描\nasync function scanAttackSurface(baseUrl) {\n  const findings = [];\n  \n  // 扫描常见路径\n  const paths = ['/admin', '/api', '/debug', '/.env', '/robots.txt', '/sitemap.xml'];\n  for (const path of paths) {\n    try {\n      const res = await fetch(baseUrl + path, { method: 'HEAD' });\n      if (res.status !== 404) {\n        findings.push({ path, status: res.status, exposed: true });\n      }\n    } catch (e) {}\n  }\n  \n  // 检查响应头\n  const res = await fetch(baseUrl);\n  const headers = {};\n  res.headers.forEach((value, key) => { headers[key] = value; });\n  \n  return { findings, headers };\n}\n```",
+  "best_practices": ["定期进行攻击面审计", "最小化暴露的端点和服务", "移除不必要的依赖和功能", "实施网络分段隔离"],
+  "common_mistakes": ["攻击面持续增长不监控", "开发环境暴露到公网", "不移除测试和调试端点", "忽略第三方组件的攻击面"],
+  "error_cases": [{"error": "攻击面过大", "solution": "关闭不必要的服务，实施最小暴露原则"}, {"error": "未知暴露点", "solution": "使用自动化工具扫描，定期审计"}, {"error": "第三方风险", "solution": "评估第三方组件安全性，限制访问权限"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["security-basics", "networking"], "next_skills": ["threat-modeling", "defense-in-depth"], "related_skills": ["threat-modeling", "security-headers", "vulnerability-scanning"], "scenarios": ["安全设计", "安全加固", "风险评估"]},
+  "related_terms": ["threat-modeling", "defense-in-depth", "security-headers", "vulnerability-scanning"],
+  "tags": ["安全", "攻击面", "安全设计", "风险评估"],
+  "source": "Microsoft Attack Surface Analyzer, OWASP"
+}

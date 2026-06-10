@@ -1,0 +1,19 @@
+{
+  "id": "linux_systemd-socket",
+  "term": "systemd Socket Activation",
+  "translation": "systemd 套接字激活",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "systemd Socket Activation 是 systemd 的按需启动机制，systemd 监听套接字，当有连接请求时才启动对应的服务。",
+  "actual_meaning": "Socket Activation 实现服务的按需启动，减少系统启动时间和资源占用，支持优雅的服务重启。",
+  "when_used": "需要按需启动服务或实现零停机时间重启时使用。",
+  "example": "# /etc/systemd/system/my-service.socket\n[Unit]\nDescription=My Service Socket\n\n[Socket]\nListenStream=8080\nBindIPv6Only=both\n\n[Install]\nWantedBy=sockets.target\n\n# /etc/systemd/system/my-service.service\n[Unit]\nDescription=My Service\nRequires=my-service.socket\n\n[Service]\nExecStart=/usr/local/bin/my-service\n\n# 启用套接字\nsudo systemctl enable --now my-service.socket\n\n# 服务自动在收到连接时启动\n# 停止服务后套接字仍然监听，下次连接时再次启动",
+  "best_practices": ["服务实现 sd_listen_fds() 接收套接字", "使用 WantedBy=sockets.target 启用", "配置 Accept=false 让服务管理连接", "利用 Socket Activation 实现优雅重启"],
+  "common_mistakes": ["服务未实现 socket 接收逻辑", "socket 和 service 名称不匹配", "端口冲突导致 socket 绑定失败"],
+  "error_cases": [{"error": "Address already in use", "solution": "检查是否有其他进程占用端口"}, {"error": "Service not starting on connection", "solution": "确认 socket 已 enable 且 service 配置正确"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["systemctl"], "next_skills": ["systemd-path"], "related_skills": ["systemd-timer"], "scenarios": ["按需启动", "零停机重启", "资源优化"]},
+  "related_terms": ["systemd-timer", "systemd-path"],
+  "tags": ["systemd", "socket", "activation", "on-demand"],
+  "source": "systemd Documentation"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "python_pydantic_deserialization",
+  "term": "Pydantic Deserialization",
+  "translation": "Pydantic 反序列化",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "将字典、JSON 等外部数据格式解析并验证为 Pydantic 模型实例的过程，包括类型转换和数据验证。",
+  "actual_meaning": "v2 中使用 model_validate() 和 model_validate_json() 替代 v1 的 parse_obj() 和 parse_raw()，解析过程会自动执行所有验证器。",
+  "when_used": "接收 API 请求体、解析配置文件、读取数据库记录、消费消息队列数据时。",
+  "example": "from pydantic import BaseModel\n\nclass User(BaseModel):\n    name: str\n    age: int\n\njson_data = '{\"name\": \"alice\", \"age\": \"25\"}'\nuser = User.model_validate_json(json_data)\n# age 被自动转换为 int 类型",
+  "best_practices": ["使用 model_validate_json() 直接解析 JSON 字符串", "利用 strict 模式控制类型强制转换", "对外部数据始终通过模型验证"],
+  "common_mistakes": ["使用已废弃的 parse_obj() 或 parse_raw()", "未处理验证异常导致程序崩溃", "对可信数据过度验证造成性能浪费"],
+  "error_cases": [{"error": "ValidationError: field required", "solution": "检查输入数据是否包含所有必填字段，或为字段设置默认值"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["pydantic-v2", "pydantic-field"], "next_skills": ["pydantic-serialization", "fastapi-body-params"], "related_skills": ["pydantic-serialization"], "scenarios": ["请求体解析", "配置加载", "数据导入"]},
+  "related_terms": ["pydantic-v2", "pydantic-serialization", "model-validate"],
+  "tags": ["pydantic", "v2", "deserialization", "json"],
+  "source": "Pydantic v2 官方文档"
+}

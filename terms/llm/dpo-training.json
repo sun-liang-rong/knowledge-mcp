@@ -1,0 +1,19 @@
+{
+  "id": "llm_dpo_training",
+  "term": "Direct Preference Optimization",
+  "translation": "直接偏好优化",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "绕过奖励模型，直接使用人类偏好数据优化语言模型的对齐方法，将RLHF简化为分类问题。",
+  "actual_meaning": "在实际开发中，DPO通过对比偏好响应和拒绝响应来直接优化模型，无需训练单独的奖励模型和使用PPO。训练更稳定、更简单、计算成本更低。已成为RLHF的主要替代方案。",
+  "when_used": "模型对齐训练、简化RLHF流程、资源受限的对齐训练时使用。",
+  "example": "from trl import DPOTrainer, DPOConfig\nfrom datasets import load_dataset\n# 准备偏好数据\ndataset = load_dataset('Anthropic/hh-rlhf')\n# DPO配置\nconfig = DPOConfig(\n    learning_rate=5e-7,\n    beta=0.1,  # KL散度约束强度\n    loss_type='sigmoid',\n    per_device_train_batch_size=4\n)\n# 训练\ntrainer = DPOTrainer(\n    model=model,\n    ref_model=ref_model,  # 参考模型\n    args=config,\n    train_dataset=dataset,\n    tokenizer=tokenizer\n)\ntrainer.train()",
+  "best_practices": ["选择合适的beta值", "使用高质量偏好数据", "监控DPO损失和KL散度"],
+  "common_mistakes": ["beta值设置不当", "偏好数据噪声大", "不监控训练过程中的KL散度"],
+  "error_cases": [{"error": "DPO训练后模型退化", "solution": "降低学习率，增大beta约束，检查数据质量"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["rlhf-training", "fine-tuning-adv"], "next_skills": ["constitutional-ai-llm"], "related_skills": ["rlhf-training", "safety-alignment"], "scenarios": ["模型对齐", "偏好学习"]},
+  "related_terms": ["rlhf-training", "safety-alignment", "constitutional-ai-llm"],
+  "tags": ["dpo", "alignment", "preference"],
+  "source": "Rafailov et al. 2023"
+}

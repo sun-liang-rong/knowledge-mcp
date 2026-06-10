@@ -1,0 +1,19 @@
+{
+  "id": "opencode_jetbrains-debugger",
+  "term": "JetBrains Debugger",
+  "translation": "JetBrains调试器",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "JetBrains IDE的内置调试器，支持断点、变量查看、表达式求值、调用栈分析、多线程调试等功能。",
+  "actual_meaning": "JetBrains调试器是最强大的IDE调试工具之一。支持条件断点、日志断点、字段断点、异常断点。变量视图支持内联值显示、集合展开、对象比较等。",
+  "when_used": "1. 设置断点调试\n2. 查看变量值\n3. 表达式求值\n4. 多线程调试\n5. 远程调试",
+  "example": "```bash\n# 调试快捷键\nF9: 继续执行\nF8: Step Over\nF7: Step Into\nShift+F8: Step Out\nAlt+F9: Run to Cursor\nCtrl+F8: Toggle Breakpoint\n\n# 断点类型\n# 1. 行断点: 点击行号\n# 2. 方法断点: 点击方法声明\n# 3. 字段断点: 点击字段声明\n# 4. 异常断点: 设置>Breakpoints>+\n# 5. 条件断点: 右键断点>Condition\n# 6. 日志断点: 右键断点>Evaluate and log\n```\n\n```json\n// 远程调试配置\n{\n  \"type\": \"remote\",\n  \"name\": \"Remote Debug\",\n  \"host\": \"localhost\",\n  \"port\": 5005,\n  \"mode\": \"attach\"\n}\n```\n\n```bash\n# JVM远程调试\njava -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005 -jar app.jar\n\n# Python远程调试\nimport debugpy\ndebugpy.listen(5678)\ndebugpy.wait_for_client()\n\n# 调试功能\n# 1. 内联变量值显示\n# 2. 集合类型展开\n# 3. 对象ID标记\n# 4. 帧内求值\n# 5. 内存视图\n```",
+  "best_practices": ["使用条件断点减少中断", "日志断点替代print调试", "远程调试用于服务器应用"],
+  "common_mistakes": ["断点太多影响性能", "不使用条件断点", "忽略异常断点"],
+  "error_cases": [{"error": "Breakpoint not hit", "solution": "检查代码是否重新编译"}, {"error": "Cannot evaluate", "solution": "检查变量作用域"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["jetbrains-ai"], "next_skills": [], "related_skills": ["jetbrains-refactoring"], "scenarios": ["调试开发", "问题排查"]},
+  "related_terms": ["jetbrains-refactoring", "debug-adapter"],
+  "tags": ["jetbrains", "debugger", "debugging", "breakpoints"],
+  "source": "JetBrains文档 Debugging"
+}

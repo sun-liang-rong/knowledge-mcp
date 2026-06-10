@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-resource-update",
+  "term": "MCP Resource Update",
+  "translation": "MCP资源更新",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中服务端通知客户端资源内容已变更的通知机制，是资源订阅的配套功能。",
+  "actual_meaning": "MCP Resource Update在实际开发中通过notifications/resources/updated通知实现资源变更的实时推送。",
+  "when_used": "当服务端需要主动通知客户端某个资源内容已更新时使用资源更新通知。",
+  "example": "// 服务端发送更新通知\nasync function notifyResourceUpdate(uri) {\n  await server.notification({\n    method: 'notifications/resources/updated',\n    params: { uri }\n  });\n}\n\n// 文件监控示例\nfs.watch('config.json', async (eventType) => {\n  if (eventType === 'change') {\n    await notifyResourceUpdate('file:///config.json');\n  }\n});\n\n// 客户端处理更新\nclient.setNotificationHandler(\n  ResourceUpdatedNotificationSchema,\n  async (notification) => {\n    const { uri } = notification.params;\n    \n    // 重新读取资源\n    const content = await client.readResource({ uri });\n    \n    // 更新缓存\n    cache.set(uri, content);\n    \n    // 通知UI\n    emit('resource:updated', { uri, content });\n  }\n);",
+  "best_practices": ["只在内容真正变化时发送通知", "批量更新时合并通知", "通知中包含变更类型", "处理通知失败的情况"],
+  "common_mistakes": ["频繁发送无意义的通知", "不处理通知丢失", "通知内容不完整"],
+  "error_cases": [{"error": "通知风暴导致性能问题", "solution": "实现防抖(debounce)机制"}, {"error": "客户端收到通知但资源未更新", "solution": "验证资源内容确实变化后再发送通知"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-resource-subscription"], "next_skills": [], "related_skills": ["mcp_mcp-resource-template"], "scenarios": ["实时数据同步", "配置热更新", "状态通知"]},
+  "related_terms": ["mcp-resource-subscription", "mcp-resource", "mcp-resource-template"],
+  "tags": ["resource", "update", "notification"],
+  "source": "MCP规范 - Resource Updates"
+}

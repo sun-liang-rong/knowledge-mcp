@@ -1,0 +1,19 @@
+{
+  "id": "react_use_boolean",
+  "term": "useBoolean",
+  "translation": "useBoolean 布尔状态钩子",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "自定义 Hook，管理布尔状态并提供 setTrue、setFalse、toggle 语义化方法，比 useToggle 语义更清晰。",
+  "actual_meaning": "useBoolean 是 useToggle 的语义化版本，方法命名更直观，适合需要显式设置 true/false 的场景。",
+  "when_used": "表单验证状态、加载状态、展开/收起、确认对话框等布尔状态管理。",
+  "example": "import { useState, useMemo } from 'react';\n\nfunction useBoolean(initialValue = false) {\n  const [value, setValue] = useState(initialValue);\n\n  const actions = useMemo(() => ({\n    setTrue: () => setValue(true),\n    setFalse: () => setValue(false),\n    toggle: () => setValue((v) => !v),\n    set: setValue\n  }), []);\n\n  return [value, actions];\n}\n\n// 使用\nfunction ConfirmDialog() {\n  const [isOpen, { setTrue: open, setFalse: close }] = useBoolean();\n  return (\n    <>\n      <button onClick={open}>Delete</button>\n      {isOpen && (\n        <dialog open>\n          <p>Are you sure?</p>\n          <button onClick={close}>Cancel</button>\n        </dialog>\n      )}\n    </>\n  );\n}",
+  "best_practices": ["使用 useMemo 缓存 actions 对象", "方法命名要语义化", "初始值支持函数"],
+  "common_mistakes": ["每次渲染创建新的 actions 对象", "混淆 useBoolean 和 useToggle", "未缓存 actions"],
+  "error_cases": [{"error": "actions 对象引用变化导致子组件重新渲染", "solution": "使用 useMemo 缓存 actions 对象"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["react-use-toggle"], "next_skills": ["react-use-set-state"], "related_skills": ["react-use-toggle"], "scenarios": ["确认对话框", "加载状态", "展开收起"]},
+  "related_terms": ["react", "boolean", "state", "custom-hook"],
+  "tags": ["react", "boolean", "state", "hook"],
+  "source": "自定义 Hook 实践"
+}

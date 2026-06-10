@@ -1,0 +1,19 @@
+{
+  "id": "docker_host_network",
+  "term": "Host Network",
+  "translation": "主机网络",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "Docker 网络驱动之一，容器直接共享宿主机的网络栈，不进行网络隔离，容器端口直接使用主机端口。",
+  "actual_meaning": "host 网络模式消除了 NAT 开销和端口映射，提供最佳网络性能，但牺牲了网络隔离性。Linux 上可用，macOS/Windows 不支持。",
+  "when_used": "对网络性能要求极高的场景、需要监听大量端口的服务、网络调试工具容器。",
+  "example": "docker run -d --network host nginx\n# nginx 直接监听主机的 80 端口，无需 -p 80:80",
+  "best_practices": ["仅在性能关键场景使用", "注意端口冲突风险", "Linux 生产环境可考虑", "不要用于多租户环境"],
+  "common_mistakes": ["在 macOS/Windows 上使用 host 网络", "忘记 host 模式下端口直接暴露", "多个容器使用 host 网络导致端口冲突"],
+  "error_cases": [{"error": "port already in use", "solution": "host 网络下端口直接使用主机端口，检查是否有冲突"}, {"error": "host network not supported", "solution": "macOS/Windows 不支持 host 网络，使用 bridge + 端口映射"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["bridge-network", "docker-network"], "next_skills": ["overlay-network"], "related_skills": ["bridge-network", "docker-network"], "scenarios": ["高性能网络服务", "网络监控工具", "负载测试"]},
+  "related_terms": ["bridge-network", "overlay-network", "docker-network"],
+  "tags": ["docker", "network", "host", "performance"],
+  "source": "https://docs.docker.com/network/host/"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "linux_proc-filesystem",
+  "term": "/proc Filesystem",
+  "translation": "/proc 文件系统",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "/proc 是 Linux 的虚拟文件系统，提供内核和进程信息的接口，每个进程在 /proc/[pid]/ 下有对应的目录。",
+  "实际_mean性": "/proc 是 Linux 系统监控和调试的核心接口，ps、top 等工具都通过读取 /proc 获取信息。",
+  "when_used": "需要查看系统信息、进程状态或调整内核参数时使用。",
+  "example": "# 系统信息\ncat /proc/cpuinfo      # CPU 信息\ncat /proc/meminfo      # 内存信息\ncat /proc/version      # 内核版本\ncat /proc/loadavg      # 负载平均值\n\n# 进程信息\ncat /proc/$$/status    # 进程状态\ncat /proc/$$/cmdline   # 命令行参数\nls -la /proc/$$/fd/    # 打开的文件描述符\ncat /proc/$$/maps      # 内存映射\n\n# 网络信息\ncat /proc/net/tcp      # TCP 连接\ncat /proc/net/arp      # ARP 表\n\n# 内核参数\ncat /proc/sys/net/ipv4/ip_forward\necho 1 > /proc/sys/net/ipv4/ip_forward\n\n# 磁盘信息\ncat /proc/diskstats    # 磁盘统计",
+  "best_practices": ["使用 /proc 获取实时系统信息", "通过 /proc/sys 调整内核参数", "监控 /proc/meminfo 和 /proc/loadavg", "使用 /proc/[pid]/ns 查看命名空间"],
+  "common_mistakes": ["直接写入 /proc/sys 重启后失效", "读取 /proc 信息频率过高影响性能", "未理解 /proc 是虚拟文件系统"],
+  "error_cases": [{"error": "Permission denied reading /proc/[pid]/", "solution": "使用 root 权限或检查 ptrace 设置"}, {"error": "No such file or directory", "solution": "确认进程存在且未退出"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["linux-basics"], "next_skills": ["sysctl-tuning"], "related_skills": ["sysctl-tuning"], "scenarios": ["系统监控", "进程调试", "内核参数调整"]},
+  "related_terms": ["sysctl-tuning", "namespace"],
+  "tags": ["proc", "filesystem", "monitoring", "kernel"],
+  "source": "Linux man pages - proc"
+}

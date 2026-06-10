@@ -1,0 +1,19 @@
+{
+  "id": "database_expand-contract",
+  "term": "Expand and Contract Pattern",
+  "translation": "扩展-收缩模式",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "分两步安全地进行破坏性Schema变更：先扩展(新增结构)再收缩(移除旧结构)",
+  "actual_meaning": "避免直接修改列类型或删除列导致的停机，是零停机Schema变更的标准模式",
+  "when_used": "修改列类型、重命名列、删除列、拆分表",
+  "example": "-- 扩展-收缩模式：修改列类型\n-- Expand阶段:\nALTER TABLE users ADD COLUMN email_new VARCHAR(255);\nUPDATE users SET email_new = email;\n-- 应用代码双写两个字段\n\n-- Contract阶段:\nALTER TABLE users DROP COLUMN email;\nALTER TABLE users RENAME COLUMN email_new TO email;\n-- 应用代码移除旧字段引用",
+  "best_practices": ["每步都可独立回滚", "应用代码兼容新旧字段", "充分测试每一步"],
+  "common_mistakes": ["跳过中间步骤直接修改", "不考虑应用代码的兼容性"],
+  "error_cases": [{"error": "收缩阶段删除旧列导致未更新的代码报错", "solution": "确保所有应用实例都已更新后再执行收缩"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["Schema迁移", "零停机"], "next_skills": ["feature-flag-migration"], "related_skills": ["blue-green-schema", "zero-downtime-migration"], "scenarios": ["列类型修改", "表重构"]},
+  "related_terms": ["blue-green-schema", "zero-downtime-migration", "feature-flag-migration"],
+  "tags": ["Schema", "零停机", "模式"],
+  "source": "数据库运维"
+}

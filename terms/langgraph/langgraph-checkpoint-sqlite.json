@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-checkpoint-sqlite",
+  "term": "LangGraph Checkpoint SQLite",
+  "translation": "LangGraph SQLite检查点",
+  "layer": "框架层",
+  "category": "langgraph",
+  "difficulty": "beginner",
+  "definition": "使用SQLite作为LangGraph检查点存储的实现，适合本地开发和测试，数据存储在单个文件中。",
+  "实际_meaning": "在实际开发中用于本地开发和单元测试，无需额外的数据库服务，开箱即用。生产环境应切换到Postgres。",
+  "实际_meaning": "在实际开发中用于本地开发和单元测试，无需额外的数据库服务，开箱即用。生产环境应切换到Postgres。",
+  "when_used": "本地开发、单元测试、快速原型、不需要外部数据库的场景。",
+  "example": "from langgraph.checkpoint.sqlite import SqliteSaver\n# 内存模式（测试用）\ncheckpointer = SqliteSaver.from_conn_string(':memory:')\n# 文件模式（本地开发）\ncheckpointer = SqliteSaver.from_conn_string('./checkpoints.db')\ngraph = builder.compile(checkpointer=checkpointer)",
+  "best_practices": ["开发环境使用SQLite，生产切换到Postgres", "测试时使用内存模式提高速度", "定期清理测试用的SQLite文件"],
+  "common_mistakes": ["在生产环境使用SQLite导致并发问题", "SQLite文件路径不正确导致数据丢失", "未考虑SQLite的并发写入限制"],
+  "error_cases": [{"error": "SQLite检查点写入失败", "solution": "检查文件路径和写入权限，确保没有其他进程锁定数据库文件"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["langgraph_checkpoint", "langgraph_state"], "next_skills": ["langgraph_checkpoint-postgres", "langgraph_checkpoint-redis"], "related_skills": ["langgraph_checkpoint-postgres", "langgraph_local"], "scenarios": ["本地开发", "单元测试", "快速原型"]},
+  "related_terms": ["SqliteSaver", "checkpoint", "PostgresSaver", "memory-checkpoint"],
+  "tags": ["SQLite", "检查点", "本地开发", "测试"],
+  "source": "LangGraph官方文档"
+}

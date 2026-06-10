@@ -1,0 +1,19 @@
+{
+  "id": "cloud_glacier",
+  "term": "S3 Glacier",
+  "translation": "S3 冰川存储",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS 提供的低成本归档存储服务，用于长期保存不经常访问的数据，支持不同的检索速度和成本选项。",
+  "actual_meaning": "Glacier 是冷数据存储的解决方案，成本比 S3 Standard 低约 80%。提供三种检索速度：Instant（毫秒级）、Flexible（分钟级）、Bulk（小时级）。适合合规归档、备份和灾难恢复数据的长期存储。",
+  "when_used": "合规数据长期归档、历史数据备份、不经常访问的数据存储、灾难恢复数据保存。",
+  "example": "# S3 生命周期策略：自动迁移到 Glacier\naws s3api put-bucket-lifecycle-configuration \\\n  --bucket my-bucket \\\n  --lifecycle-configuration '{\n    \"Rules\": [\n      {\n        \"ID\": \"ArchiveOldData\",\n        \"Filter\": {\"Prefix\": \"archive/\"},\n        \"Status\": \"Enabled\",\n        \"Transitions\": [\n          {\n            \"Days\": 90,\n            \"StorageClass\": \"GLACIER\"\n          }\n        ],\n        \"Expiration\": {\n          \"Days\": 365\n        }\n      }\n    ]\n  }'",
+  "best_practices": ["使用 S3 生命周期策略自动迁移冷数据", "选择合适的检索速度平衡成本和可用性", "使用 Glacier Deep Archive 存储 7-10 年的合规数据", "配合 S3 Object Lock 实现不可变归档"],
+  "common_mistakes": ["Glacier 数据检索费用未预估", "选择 Bulk 检索但业务需要快速访问", "未设置生命周期策略导致数据一直留在高价存储", "Glacier Deep Archive 检索需要 12 小时不满足紧急需求"],
+  "error_cases": [{"error": "Glacier 数据检索请求被拒绝", "solution": "检查是否有活跃的检索请求，Glacier 同时检索请求数有限制"}, {"error": "意外的 Glacier 检索费用", "solution": "使用 S3 Intelligent-Tiering 自动管理存储层级，避免手动检索"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["s3"], "next_skills": ["cloudtrail"], "related_skills": ["s3", "ebs", "efs"], "scenarios": ["合规数据长期归档", "历史日志数据存储", "数据库备份的低成本存储"]},
+  "related_terms": ["s3", "ebs", "cloudtrail"],
+  "tags": ["cloud", "storage", "archive", "aws"],
+  "source": "AWS S3 Glacier 文档"
+}

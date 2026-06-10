@@ -1,0 +1,19 @@
+{
+  "id": "cloud_aws_emr",
+  "term": "Amazon EMR",
+  "translation": "Amazon EMR大数据平台",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "AWS的大数据托管平台，支持Apache Spark、Hadoop、Hive、Presto等开源大数据框架的集群部署和管理。",
+  "actual_meaning": "EMR是AWS的托管大数据服务，简化了Hadoop生态集群的部署和管理。支持EMR on EC2（传统集群）和EMR on EKS（Kubernetes）。提供自动扩缩容、Spot实例优化、集群健康监控。适合大规模数据处理、机器学习训练和交互式分析。",
+  "when_used": "1. 大规模数据ETL处理\n2. Apache Spark批处理和流处理\n3. 机器学习模型训练\n4. 交互式数据分析（Jupyter/Zeppelin）",
+  "example": "```python\n# PySpark作业示例\nfrom pyspark.sql import SparkSession\n\nspark = SparkSession.builder \\\n    .appName(\"DataProcessing\") \\\n    .config(\"spark.sql.shuffle.partitions\", \"200\") \\\n    .getOrCreate()\n\n# 读取S3数据\ndf = spark.read.parquet(\"s3://data-lake/raw/events/\")\n\n# 转换处理\nresult = df.filter(df.status == \"active\") \\\n    .groupBy(\"user_id\") \\\n    .agg({\"amount\": \"sum\", \"event_id\": \"count\"}) \\\n    .withColumnRenamed(\"sum(amount)\", \"total_amount\") \\\n    .withColumnRenamed(\"count(event_id)\", \"event_count\")\n\n# 写入S3\nresult.write.mode(\"overwrite\") \\\n    .partitionBy(\"region\") \\\n    .parquet(\"s3://data-lake/aggregated/user_stats/\")\n\nspark.stop()\n```",
+  "best_practices": ["使用Spot实例降低成本", "配置自动扩缩容策略", "使用EMR Serverless替代长期运行集群"],
+  "common_mistakes": ["集群规模配置不合理导致成本浪费", "未使用Spot实例导致成本过高", "Spark配置不当导致Shuffle溢出"],
+  "error_cases": [{"error": "Cluster terminated with errors", "solution": "检查EMR日志和CloudWatch指标定位失败原因"}, {"error": "Spot instance interruption", "solution": "配置On-Demand容量作为补充，使用多种实例类型"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["s3"], "next_skills": ["aws-glue", "aws-sagemaker"], "related_skills": ["aws-kinesis"], "scenarios": ["大数据处理", "Spark集群管理"]},
+  "related_terms": ["cloud_s3"],
+  "tags": ["cloud", "AWS", "EMR", "大数据", "Spark", "Hadoop"],
+  "source": "开发者知识图谱"
+}

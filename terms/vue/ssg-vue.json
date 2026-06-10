@@ -1,0 +1,20 @@
+{
+  "id": "vue_ssg-vue",
+  "term": "SSG in Vue",
+  "translation": "Vue静态站点生成",
+  "layer": "架构层",
+  "category": "vue",
+  "difficulty": "advanced",
+  "definition": "在构建时预渲染所有页面为静态HTML文件的技术，兼具SSR的SEO优势和静态托管的性能优势。",
+  "实际_meaning": "在实际开发中用于文档站点、博客、营销页面等内容不频繁变化的网站，VitePress和Nuxt SSG是主流方案。",
+  "实际_meaning": "在实际开发中用于文档站点、博客、营销页面等内容不频繁变化的网站，VitePress和Nuxt SSG是主流方案。",
+  "when_used": "文档站点、博客、产品官网、营销落地页等以静态内容为主的网站。",
+  "example": "// nuxt.config.ts\nexport default defineNuxtConfig({\n  ssr: true,\n  nitro: { prerender: { routes: ['/about', '/blog'] } }\n})\n// 或使用VitePress\n// npx vitepress build",
+  "best_practices": ["配合CDN分发静态资源", "使用增量构建减少构建时间", "预渲染动态路由的所有可能页面"],
+  "common_mistakes": ["动态数据页面未在构建时获取数据", "频繁更新的内容使用SSG导致信息滞后", "未配置正确的路由预渲染"],
+  "error_cases": [{"error": "SSG构建时部分页面数据为空", "solution": "在构建配置中列出所有动态路由，或使用动态路由的预渲染函数"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["vue_ssr", "vue_router"], "next_skills": ["vue_isr", "vue_edge-rendering"], "related_skills": ["vue_ssr", "vue_vitepress"], "scenarios": ["文档站点", "博客", "官网", "营销页"]},
+  "related_terms": ["VitePress", "Nuxt SSG", "prerender", "CDN"],
+  "tags": ["SSG", "静态站点", "预渲染", "性能"],
+  "source": "Vue.js生态文档"
+}

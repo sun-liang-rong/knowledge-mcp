@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_headless-mode",
+  "term": "Headless Mode",
+  "translation": "无头模式",
+  "layer": "术语层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code 在无交互终端环境中运行的模式。",
+  "actual_meaning": "适合在 CI/CD、脚本、服务器等非交互环境中使用 Claude Code。",
+  "when_used": "在自动化脚本、CI 流水线、后台任务中使用 Claude Code。",
+  "example": "```bash\n# 使用 --print 标志进入无头模式\nclaude --print \"审查 main.ts 的代码质量\" > report.txt\n\n# 在脚本中使用\nresult=$(claude --print \"生成单元测试\" | tee test_output.txt)\n```",
+  "best_practices": ["使用 --print 标志确保非交互输出", "设置合理的超时时间", "将输出重定向到文件"],
+  "common_mistakes": ["未设置非交互标志导致等待输入", "输出过大导致管道缓冲区溢出"],
+  "error_cases": [{"error": "无头模式下 Claude 等待用户输入", "solution": "使用 --print 或 -p 标志确保非交互模式"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-code_pipe-mode"], "next_skills": ["claude-code_ci-integration"], "related_skills": ["claude-code_pipe-mode"], "scenarios": ["自动化脚本", "CI/CD 集成"]},
+  "related_terms": ["claude-code_pipe-mode", "claude-code_ci-integration"],
+  "tags": ["headless", "automation", "非交互"],
+  "source": "Claude Code 官方文档"
+}

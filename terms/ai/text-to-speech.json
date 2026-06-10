@@ -1,0 +1,19 @@
+{
+  "id": "ai_text-to-speech",
+  "term": "Text-to-Speech",
+  "translation": "文本转语音",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "将文本内容自动转换为自然语音的技术，也称为语音合成（TTS）。",
+  "actual_meaning": "TTS技术从拼接合成、参数合成发展到端到端神经网络合成。现代方法如VITS、Bark、XTTS等可以直接从文本生成高质量语音，支持多语言、多说话人和情感控制。语音克隆技术只需几秒参考音频就能复刻特定人的声音。",
+  "when_used": "1. 语音助手回复用户\n2. 有声读物自动朗读\n3. 视频配音和旁白\n4. 无障碍辅助功能\n5. 多语言内容本地化",
+  "example": "```python\nimport torch\nfrom TTS.api import TTS\n\n# Coqui TTS\ntts = TTS(model_name=\"tts_models/multilingual/multi-dataset/xtts_v2\", gpu=True)\n\n# 基础语音合成\ntts.tts_to_file(\n    text=\"Hello, this is a test of text to speech.\",\n    file_path=\"output.wav\",\n    speaker_wav=\"reference.wav\",  # 参考音频用于语音克隆\n    language=\"en\"\n)\n\n# 中文合成\ntts.tts_to_file(\n    text=\"你好，这是一段语音合成测试。\",\n    file_path=\"output_zh.wav\",\n    speaker_wav=\"reference_zh.wav\",\n    language=\"zh\"\n)\n\n# 使用Edge TTS（微软免费服务）\nimport edge_tts\nimport asyncio\n\nasync def generate_speech(text, voice=\"zh-CN-XiaoxiaoNeural\", output=\"output.mp3\"):\n    communicate = edge_tts.Communicate(text, voice)\n    await communicate.save(output)\n\nasyncio.run(generate_speech(\"你好，欢迎使用语音合成服务。\"))\n\n# 使用OpenAI TTS API\nfrom openai import OpenAI\nclient = OpenAI()\n\nresponse = client.audio.speech.create(\n    model=\"tts-1-hd\",\n    voice=\"alloy\",  # alloy/echo/fable/onyx/nova/shimmer\n    input=\"Hello, this is a high quality text to speech test.\",\n    speed=1.0\n)\nresponse.stream_to_file(\"openai_tts.mp3\")\n```",
+  "best_practices": ["根据应用场景选择合适的TTS服务", "对长文本进行合理分段处理", "使用SSML标记控制语速、语调和停顿", "评估MOS（平均意见分）确保语音质量"],
+  "common_mistakes": ["忽略多音字和专有名词的发音处理", "不考虑语音的自然度和流畅性", "音频编码格式不兼容", "忽略延迟对实时场景的影响"],
+  "error_cases": [{"error": "发音不自然", "solution": "使用SSML标记，选择更好的模型"}, {"error": "多音字错误", "solution": "添加拼音标注或使用词典修正"}, {"error": "延迟过高", "solution": "使用流式合成，选择轻量模型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["信号处理", "深度学习", "speech-recognition"], "next_skills": ["voice-cloning", "speech-emotion", "music-generation"], "related_skills": ["speech-recognition", "audio-processing", "nlp"], "scenarios": ["语音助手", "有声读物", "视频配音"]},
+  "related_terms": ["speech-recognition", "whisper", "voice-cloning", "vocoder"],
+  "tags": ["AI", "语音合成", "TTS", "文本转语音"],
+  "source": "Coqui TTS, VITS, Edge TTS, OpenAI TTS"
+}

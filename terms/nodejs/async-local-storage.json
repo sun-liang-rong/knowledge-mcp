@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_async_local_storage",
+  "term": "AsyncLocalStorage",
+  "translation": "异步本地存储",
+  "layer": "架构层",
+  "category": "nodejs",
+  "difficulty": "advanced",
+  "definition": "Node.js 提供的在异步调用链中传递上下文数据的 API，无需显式传递参数，类似线程本地存储（TLS）的异步版本。",
+  "actual_meaning": "AsyncLocalStorage 基于 async_hooks 实现，为每个异步调用链维护独立的上下文存储。run() 方法创建新的存储上下文，后续的异步操作自动继承该上下文。主要用于请求上下文传播（如 reqId、userId）、数据库事务管理、日志关联。",
+  "when_used": "1. HTTP 请求上下文传播\n2. 请求链路追踪\n3. 数据库事务上下文\n4. 日志关联（reqId）",
+  "example": "```javascript\nconst { AsyncLocalStorage } = require('async_hooks');\nconst http = require('http');\n\nconst requestContext = new AsyncLocalStorage();\n\n// 中间件：设置请求上下文\nfunction contextMiddleware(req, res, next) {\n  const store = {\n    requestId: req.headers['x-request-id'] || crypto.randomUUID(),\n    userId: null,\n    startTime: Date.now()\n  };\n  requestContext.run(store, () => next());\n}\n\n// 在任意异步操作中获取上下文\nfunction getLogger() {\n  const store = requestContext.getStore();\n  return {\n    info: (msg) => console.log(`[${store?.requestId}] ${msg}`),\n    error: (msg) => console.error(`[${store?.requestId}] ERROR: ${msg}`)\n  };\n}\n\n// 使用\nconst logger = getLogger();\nlogger.info('处理请求'); // 自动带上 requestId\n\n// 在数据库操作中获取上下文\nasync function getUser(id) {\n  const store = requestContext.getStore();\n  logger.info(`查询用户 ${id}`);\n  return db.query('SELECT * FROM users WHERE id = ?', [id]);\n}\n\nconst server = http.createServer((req, res) => {\n  requestContext.run({ requestId: crypto.randomUUID() }, async () => {\n    const user = await getUser('123');\n    res.json(user);\n  });\n});\n```",
+  "best_practices": ["使用 run() 而非 enterWith() 设置上下文", "在 HTTP 中间件最外层设置请求上下文", "配合日志库实现请求级日志关联", "store 中存储的数据应尽量精简"],
+  "common_mistakes": ["使用 enterWith() 导致上下文泄漏到其他请求", "store 中存储大对象导致内存膨胀", "在非异步代码中 getStore() 返回 undefined", "未正确嵌套 run() 导致上下文覆盖"],
+  "error_cases": [{"error": "getStore() returns undefined", "solution": "确保在 run() 回调链中调用 getStore()"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["async-hooks", "event-loop"], "next_skills": [], "related_skills": ["diagnostics-channel", "perf-hooks"], "scenarios": ["请求追踪", "日志关联", "上下文传播"]},
+  "related_terms": ["async-hooks", "diagnostics-channel", "event-emitter"],
+  "tags": ["nodejs", "异步", "上下文", "追踪"],
+  "source": "开发者知识图谱"
+}

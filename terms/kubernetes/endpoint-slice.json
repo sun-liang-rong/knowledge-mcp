@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_endpoint-slice",
+  "term": "EndpointSlice",
+  "translation": "端点切片",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Kubernetes 中替代 Endpoints 的资源，将服务端点分片管理以支持大规模集群",
+  "actual_meaning": "EndpointSlice 解决了传统 Endpoints 在大规模集群中的性能问题，将端点列表分片存储，支持拓扑感知路由和双栈网络",
+  "when_used": "大规模集群中服务有大量端点时，或需要拓扑感知路由时",
+  "example": "apiVersion: discovery.k8s.io/v1\nkind: EndpointSlice\nmetadata:\n  name: my-service-abc123\n  labels:\n    kubernetes.io/service-name: my-service\nendpoints:\n  - addresses: [\"10.1.2.3\"]\n    conditions:\n      ready: true\nports:\n  - name: http\n    port: 80\n    protocol: TCP",
+  "best_practices": ["了解 EndpointSlice 与 Endpoints 的区别", "监控 EndpointSlice 的分片数量", "利用拓扑感知路由优化流量"],
+  "common_mistakes": ["仍使用旧版 Endpoints 资源", "不了解 EndpointSlice 的分片机制", "忽略 topology.kubernetes.io/zone 标签"],
+  "error_cases": [{"error": "服务流量未正确路由到新 Pod", "solution": "检查 EndpointSlice 是否已更新，确认 kube-proxy 或 CNI 插件版本支持 EndpointSlice"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["kubernetes_service"], "next_skills": ["kubernetes_ingress-class"], "related_skills": ["kubernetes_service", "kubernetes_headless-service"], "scenarios": ["大规模集群服务发现", "拓扑感知路由"]},
+  "related_terms": ["service", "headless-service"],
+  "tags": ["networking", "service-discovery", "scalability"],
+  "source": "Kubernetes 官方文档"
+}

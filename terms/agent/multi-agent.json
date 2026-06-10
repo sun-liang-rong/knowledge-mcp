@@ -1,0 +1,51 @@
+{
+  "id": "agent_multi_agent",
+  "term": "Multi-Agent System",
+  "translation": "多智能体系统",
+  "category": "agent",
+  "sub_category": "Agent架构",
+  "difficulty": "expert",
+  "definition": "多个AI Agent协作完成复杂任务的系统架构。",
+  "实际含义": "多智能体系统是Agent技术的高级应用。它允许多个专业化的Agent协作，每个Agent负责特定任务。常见的模式包括主从模式、对等模式、分层模式等。多智能体系统可以处理更复杂的任务，提高系统的可扩展性和容错性。",
+  "skill_tree": {
+    "level": "agent_engineer",
+    "prerequisites": ["agent_architecture", "tool_calling"],
+    "next_skills": ["evaluation", "deployment"],
+    "related_skills": ["agent", "orchestration", "communication"],
+    "scenarios": ["复杂任务分解", "团队协作", "专业分工"]
+  },
+  "when_used": [
+    "处理复杂任务需要分工时",
+    "需要多个专业领域知识时",
+    "需要提高系统可扩展性时",
+    "需要容错和冗余时"
+  ],
+  "example": "```typescript\n// 1. 基础多Agent框架\ninterface Agent {\n  name: string;\n  role: string;\n  capabilities: string[];\n  process(task: Task): Promise<Result>;\n}\n\ninterface Task {\n  id: string;\n  type: string;\n  description: string;\n  context: any;\n}\n\ninterface Result {\n  success: boolean;\n  data: any;\n  agent: string;\n}\n\n// 2. 协调器\nclass AgentOrchestrator {\n  private agents: Map<string, Agent> = new Map();\n  \n  registerAgent(agent: Agent) {\n    this.agents.set(agent.name, agent);\n  }\n  \n  async executeTask(task: Task): Promise<Result> {\n    // 找到合适的Agent\n    const agent = this.findAgent(task);\n    \n    if (!agent) {\n      throw new Error(`No agent found for task: ${task.type}`);\n    }\n    \n    console.log(`Assigning task to ${agent.name}`);\n    return agent.process(task);\n  }\n  \n  private findAgent(task: Task): Agent | undefined {\n    for (const agent of this.agents.values()) {\n      if (agent.capabilities.includes(task.type)) {\n        return agent;\n      }\n    }\n    return undefined;\n  }\n  \n  async executeParallel(tasks: Task[]): Promise<Result[]> {\n    return Promise.all(tasks.map(task => this.executeTask(task)));\n  }\n}\n\n// 3. 专业化Agent\nclass ResearchAgent implements Agent {\n  name = 'research-agent';\n  role = 'Researcher';\n  capabilities = ['research', 'analysis', 'summarize'];\n  \n  async process(task: Task): Promise<Result> {\n    // 执行研究任务\n    const research = await this.research(task.description);\n    \n    return {\n      success: true,\n      data: research,\n      agent: this.name\n    };\n  }\n  \n  private async research(topic: string) {\n    // 调用搜索API\n    const results = await searchAPI(topic);\n    \n    // 分析和总结\n    const summary = await this.summarize(results);\n    \n    return { topic, results, summary };\n  }\n}\n\nclass CoderAgent implements Agent {\n  name = 'coder-agent';\n  role = 'Developer';\n  capabilities = ['code', 'debug', 'refactor'];\n  \n  async process(task: Task): Promise<Result> {\n    // 生成代码\n    const code = await this.generateCode(task.description);\n    \n    // 测试代码\n    const testResult = await this.testCode(code);\n    \n    return {\n      success: testResult.passed,\n      data: { code, testResult },\n      agent: this.name\n    };\n  }\n}\n\nclass ReviewerAgent implements Agent {\n  name = 'reviewer-agent';\n  role = 'Reviewer';\n  capabilities = ['review', 'feedback'];\n  \n  async process(task: Task): Promise<Result> {\n    // 审查代码\n    const review = await this.reviewCode(task.context.code);\n    \n    return {\n      success: true,\n      data: review,\n      agent: this.name\n    };\n  }\n}\n\n// 4. 工作流编排\nclass WorkflowEngine {\n  private orchestrator: AgentOrchestrator;\n  \n  constructor(orchestrator: AgentOrchestrator) {\n    this.orchestrator = orchestrator;\n  }\n  \n  async executeWorkflow(workflow: WorkflowStep[]): Promise<any> {\n    let context = {};\n    \n    for (const step of workflow) {\n      console.log(`Executing step: ${step.name}`);\n      \n      const task: Task = {\n        id: step.id,\n        type: step.type,\n        description: step.description,\n        context\n      };\n      \n      const result = await this.orchestrator.executeTask(task);\n      \n      // 更新上下文\n      context = { ...context, [step.name]: result.data };\n      \n      // 检查是否需要停止\n      if (!result.success && step.required) {\n        throw new Error(`Required step failed: ${step.name}`);\n      }\n    }\n    \n    return context;\n  }\n}\n\n// 5. 使用示例\nasync function main() {\n  // 创建Agent\n  const orchestrator = new AgentOrchestrator();\n  \n  orchestrator.registerAgent(new ResearchAgent());\n  orchestrator.registerAgent(new CoderAgent());\n  orchestrator.registerAgent(new ReviewerAgent());\n  \n  // 定义工作流\n  const workflow: WorkflowStep[] = [\n    {\n      id: '1',\n      name: 'research',\n      type: 'research',\n      description: 'Research best practices for API design',\n      required: true\n    },\n    {\n      id: '2',\n      name: 'code',\n      type: 'code',\n      description: 'Implement REST API based on research',\n      required: true\n    },\n    {\n      id: '3',\n      name: 'review',\n      type: 'review',\n      description: 'Review the generated code',\n      required: true\n    }\n  ];\n  \n  // 执行工作流\n  const engine = new WorkflowEngine(orchestrator);\n  const result = await engine.executeWorkflow(workflow);\n  \n  console.log('Workflow result:', result);\n}\n\n// 6. 消息传递\nclass MessageBus {\n  private subscribers: Map<string, Function[]> = new Map();\n  \n  subscribe(topic: string, handler: Function) {\n    if (!this.subscribers.has(topic)) {\n      this.subscribers.set(topic, []);\n    }\n    this.subscribers.get(topic)!.push(handler);\n  }\n  \n  async publish(topic: string, message: any) {\n    const handlers = this.subscribers.get(topic) || [];\n    \n    await Promise.all(\n      handlers.map(handler => handler(message))\n    );\n  }\n}\n\n// Agent间通信\nconst bus = new MessageBus();\n\nbus.subscribe('task.completed', async (message) => {\n  console.log(`Task completed by ${message.agent}`);\n  // 触发下一步\n});\n\nbus.subscribe('task.failed', async (message) => {\n  console.log(`Task failed: ${message.error}`);\n  // 触发补偿操作\n});\n```\n\n```python\n# 7. Python多Agent\nfrom abc import ABC, abstractmethod\nfrom typing import List, Dict, Any\nimport asyncio\n\nclass Agent(ABC):\n    def __init__(self, name: str, capabilities: List[str]):\n        self.name = name\n        self.capabilities = capabilities\n    \n    @abstractmethod\n    async def process(self, task: Dict[str, Any]) -> Dict[str, Any]:\n        pass\n\nclass MultiAgentSystem:\n    def __init__(self):\n        self.agents: Dict[str, Agent] = {}\n    \n    def register(self, agent: Agent):\n        self.agents[agent.name] = agent\n    \n    async def execute(self, task: Dict[str, Any]) -> Dict[str, Any]:\n        # 找到合适的Agent\n        agent = self._find_agent(task['type'])\n        \n        if not agent:\n            raise ValueError(f\"No agent for task type: {task['type']}\")\n        \n        return await agent.process(task)\n    \n    def _find_agent(self, task_type: str) -> Agent:\n        for agent in self.agents.values():\n            if task_type in agent.capabilities:\n                return agent\n        return None\n    \n    async def execute_parallel(self, tasks: List[Dict]) -> List[Dict]:\n        return await asyncio.gather(*[self.execute(task) for task in tasks])\n\n# 使用\nsystem = MultiAgentSystem()\nsystem.register(ResearchAgent())\nsystem.register(CoderAgent())\n\nresult = await system.execute({\n    'type': 'research',\n    'description': 'Find best practices for API design'\n})\n```",
+  "common_misunderstanding": [
+    "多Agent总是比单Agent好：简单任务不需要多Agent",
+    "多Agent很容易实现：协调和通信是主要挑战",
+    "Agent可以无限扩展：需要考虑资源和成本"
+  ],
+  "error_cases": [
+    {
+      "error": "协调失败",
+      "description": "Agent间协调出现问题",
+      "solution": "实现清晰的通信协议和错误处理"
+    },
+    {
+      "error": "死锁",
+      "description": "多个Agent相互等待",
+      "solution": "实现超时机制和死锁检测"
+    },
+    {
+      "error": "性能瓶颈",
+      "description": "单个Agent成为瓶颈",
+      "solution": "实现负载均衡和并行处理"
+    }
+  ],
+  "related_terms": ["agent", "orchestration", "workflow", "coordination", "communication"],
+  "tags": ["AI", "Agent", "多智能体", "协作"],
+  "source": "AutoGen文档, CrewAI文档, LangGraph文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

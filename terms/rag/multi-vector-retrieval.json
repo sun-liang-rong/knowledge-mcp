@@ -1,0 +1,19 @@
+{
+  "id": "rag_multi_vector_retrieval",
+  "term": "Multi-Vector Retrieval",
+  "translation": "多向量检索",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "为每个文档创建多个不同角度的向量表示（如摘要向量、问题向量、关键概念向量等），检索时通过多个维度匹配提高召回质量的策略。",
+  "actual_meaning": "突破单一embedding的局限，为同一份文档生成多种向量表示。例如为一段技术文档同时生成其摘要的向量、可能引发的问题向量、以及关键术语向量，从不同角度捕获文档的语义信息。",
+  "when_used": "单一embedding难以捕获文档多维度语义、需要从不同角度（问题/摘要/关键概念）检索文档、追求更高召回率的场景。",
+  "example": "from langchain.retrievers import MultiVectorRetriever\nfrom langchain.storage import InMemoryStore\n\n# 为每个文档生成摘要\nsummaries = [summarizer.summarize(doc) for doc in docs]\n# 使用摘要向量进行检索\nretriever = MultiVectorRetriever(\n    vectorstore=summary_vectorstore,\n    docstore=InMemoryStore(),\n    id_key='doc_id'\n)",
+  "best_practices": ["为不同类型的查询选择合适的向量维度", "合理融合多路检索结果的排序", "权衡多向量存储成本与检索效果"],
+  "common_mistakes": ["生成的多个向量高度相关导致冗余", "多路结果融合策略不合理", "存储成本随向量数线性增长未做评估"],
+  "error_cases": [{"error": "摘要生成质量差导致摘要向量检索效果不佳", "solution": "使用Few-shot提示词优化摘要质量，或使用LLM生成假设性问题替代摘要"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["parent-child-chunking", "query-expansion"], "next_skills": ["self-rag", "agentic-rag"], "related_skills": ["hybrid-search", "hypothetical-document-embedding"], "scenarios": ["高精度知识检索", "多角度文档理解", "复杂领域问答"]},
+  "related_terms": ["parent-child-chunking", "hybrid-search", "hypothetical-document-embedding"],
+  "tags": ["rag", "retrieval", "advanced-technique"],
+  "source": "LangChain MultiVectorRetriever"
+}

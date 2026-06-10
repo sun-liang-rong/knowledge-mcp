@@ -1,0 +1,19 @@
+{
+  "id": "agent_transfer_learning",
+  "term": "Agent Transfer Learning",
+  "translation": "Agent迁移学习",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "将Agent在源任务上学到的知识应用到新目标任务的学习方式",
+  "actual_meaning": "在实际开发中，通过微调预训练模型、迁移知识库或复用技能模块，使Agent快速适应新领域",
+  "when_used": "当新任务与已有任务存在相关性，或新领域数据不足时",
+  "example": "```python\ndef transfer_learning(source_agent, target_task):\n    # 提取可迁移的知识\n    transferable_skills = extract_transferable_knowledge(\n        source_agent.skills, target_task\n    )\n    \n    # 微调适应新任务\n    target_agent = create_agent(base_model=source_agent.model)\n    target_agent.fine_tune(\n        target_task.data,\n        frozen_layers=transferable_skills.frozen_layers,\n        learning_rate=1e-5  # 小学习率避免遗忘\n    )\n    \n    return target_agent\n```",
+  "best_practices": ["评估源任务和目标任务的相关性", "选择合适的迁移策略", "小学习率微调防止遗忘", "验证迁移后的性能提升"],
+  "common_mistakes": ["源目标任务差异过大导致负迁移", "未冻结相关层导致知识破坏", "忽略目标任务的特殊需求"],
+  "error_cases": [{"error": "迁移后性能反而下降(负迁移)", "solution": "评估任务相似度，相似度低时使用领域适应技术"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-active-learning"], "next_skills": ["agent-continual-learning", "agent-meta-learning"], "related_skills": ["agent-few-shot-adv", "few-shot"], "scenarios": ["领域适应", "新技能学习", "快速部署"]},
+  "related_terms": ["agent-active-learning", "agent-meta-learning", "fine-tuning-prompt"],
+  "tags": ["learning", "transfer", "adaptation", "fine-tuning"],
+  "source": "Transfer Learning Research"
+}

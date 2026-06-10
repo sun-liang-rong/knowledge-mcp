@@ -1,0 +1,24 @@
+{
+  "id": "agent_task_decomposition",
+  "term": "Task Decomposition",
+  "translation": "任务分解",
+  "layer": "概念层",
+  "category": "agent",
+  "sub_category": "任务规划",
+  "difficulty": "intermediate",
+  "definition": "任务分解是将复杂的高层任务拆分为一系列更小、更易管理的子任务的过程，使智能体能够逐步执行并最终完成原始目标。",
+  "actual_meaning": "任务分解是智能体处理复杂问题的关键能力。大模型往往难以一次性解决复杂任务，但通过将其分解为可执行的子步骤，每个步骤都可以被单独处理和验证。常见的分解策略包括：顺序分解（任务A完成后执行B）、层级分解（目标拆分为子目标再拆分为具体步骤）、并行分解（独立子任务同时执行）。在LangGraph中，可以通过Subgraph实现每个子任务的独立工作流。",
+  "when_used": "1. 用户提出的任务过于复杂，无法一步完成\n2. 需要多步骤协作的工作流，每步依赖前一步的结果\n3. 多个独立子任务可以并行执行以提高效率",
+  "example": "```python\nfrom langchain_openai import ChatOpenAI\n\nllm = ChatOpenAI(model=\"gpt-4\")\n\n# 使用LLM进行任务分解\ndecomposition_prompt = \"\"\"\n请将以下复杂任务分解为具体的执行步骤：\n任务：{task}\n\n要求：\n1. 每个步骤应该是独立可执行的\n2. 明确步骤之间的依赖关系\n3. 每个步骤需要指定所需的工具或资源\n\"\"\"\n\ntask = \"调研LangGraph框架，编写一个包含RAG和工具调用的智能体，并编写测试用例\"\n\nsteps = llm.invoke(decomposition_prompt.format(task=task))\n# 输出：\n# 1. 调研LangGraph文档和示例\n# 2. 设计智能体架构和状态图\n# 3. 实现RAG检索组件\n# 4. 实现工具调用组件\n# 5. 组装完整智能体\n# 6. 编写单元测试和集成测试\n```",
+  "common_misunderstanding": "1. 以为任务分解只是一次性的操作，实际上在执行过程中可能需要根据中间结果动态调整和重新分解\n2. 认为子任务越小越好，过细的分解会增加协调复杂度和执行开销",
+  "error_cases": [
+    {"error": "分解后的子任务缺少关键步骤", "description": "LLM在分解时遗漏了必要的前置条件或中间步骤", "solution": "在分解提示中明确要求检查依赖关系，添加验证步骤"},
+    {"error": "子任务之间的依赖关系混乱", "description": "执行顺序不当导致后续步骤缺少前置数据", "solution": "显式定义任务依赖图，使用有向无环图（DAG）管理执行顺序"}
+  ],
+  "related_terms": ["react_pattern", "agent_communication", "subgraph", "planning"],
+  "tags": ["agent", "任务规划", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

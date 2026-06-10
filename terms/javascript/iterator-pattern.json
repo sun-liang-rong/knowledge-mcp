@@ -1,0 +1,19 @@
+{
+  "id": "javascript_iterator_pattern",
+  "term": "Iterator Pattern",
+  "translation": "迭代器模式",
+  "layer": "架构层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "迭代器模式提供了一种统一的方式来遍历集合中的元素，而不暴露其内部结构。JavaScript 通过 Symbol.iterator 协议实现。",
+  "actual_meaning": "JavaScript 的 for...of、展开运算符、解构赋值等都依赖迭代器协议。自定义迭代器可以让任何对象可迭代。",
+  "when_used": "需要让自定义数据结构支持 for...of 遍历、实现惰性求值、创建自定义可迭代对象时使用。",
+  "example": "// 自定义迭代器\nclass Range {\n  constructor(start, end) {\n    this.start = start;\n    this.end = end;\n  }\n\n  [Symbol.iterator]() {\n    let current = this.start;\n    const end = this.end;\n    return {\n      next() {\n        return current <= end\n          ? { value: current++, done: false }\n          : { done: true };\n      }\n    };\n  }\n}\n\nconst range = new Range(1, 5);\nfor (const num of range) {\n  console.log(num); // 1, 2, 3, 4, 5\n}\n\n[...range]; // [1, 2, 3, 4, 5]\nArray.from(range); // [1, 2, 3, 4, 5]\n\n// 迭代器协议\nconst iter = range[Symbol.iterator]();\niter.next(); // { value: 1, done: false }\niter.next(); // { value: 2, done: false }",
+  "best_practices": ["实现 Symbol.iterator 让对象可迭代", "迭代器应该是惰性的（按需计算）", "使用生成器简化迭代器实现", "配合 for...of、展开、解构使用"],
+  "common_mistakes": ["忘记返回 { value, done } 格式", "迭代器是一次性的，遍历完需要重新获取", "混淆可迭代协议和迭代器协议"],
+  "error_cases": [{"error": "XXX is not iterable", "solution": "确保对象实现了 Symbol.iterator 方法"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_symbols", "javascript_for_of"], "next_skills": ["javascript_generator_pattern", "javascript_async_iterators"], "related_skills": ["javascript_generators", "javascript_iterator_helpers"], "scenarios": ["自定义数据结构", "惰性求值", "数据管道"]},
+  "related_terms": ["Symbol.iterator", "generators", "for...of", "async-iterators"],
+  "tags": ["pattern", "iterator", "es6", "iterable"],
+  "source": "ECMAScript 2015"
+}

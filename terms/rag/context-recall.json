@@ -1,0 +1,19 @@
+{
+  "id": "rag_context_recall",
+  "term": "Context Recall",
+  "translation": "上下文召回率",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "RAG评估指标之一，衡量检索到的上下文覆盖了标准答案中所需信息的程度，即需要的信息是否都被检索到了。",
+  "actual_meaning": "从标准答案出发，检查答案中的每个关键信息点是否能在检索到的上下文中找到支撑。高上下文召回率意味着检索结果包含了回答问题所需的全部信息。",
+  "when_used": "评估检索的完整性、判断是否需要扩大检索范围、优化分块和embedding策略。",
+  "example": "from ragas.metrics import ContextRecall\n\nrecall_score = ContextRecall().score({\n    'question': 'RAG的主要组成部分是什么？',\n    'answer': '...',\n    'contexts': ['检索到的文档片段...'],\n    'ground_truth': 'RAG由检索器和生成器两部分组成...'\n})\n# 检查标准答案中的信息点是否被上下文覆盖",
+  "best_practices": ["与context-precision配合评估检索质量", "对召回率低的查询做分块策略优化", "关注长尾查询的召回率表现"],
+  "common_mistakes": ["过度追求召回率导致检索噪声增加", "标准答案不全面导致召回率评估偏低", "忽略不同文档类型的召回率差异"],
+  "error_cases": [{"error": "需要的信息分散在多个文档块中但只检索到了部分", "solution": "优化分块策略或使用parent-child chunking确保关键信息不被分割"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag-evaluation"], "next_skills": ["faithfulness", "answer-correctness"], "related_skills": ["context-precision", "relevancy"], "scenarios": ["检索完整性评估", "分块策略优化", "embedding模型对比"]},
+  "related_terms": ["context-precision", "faithfulness", "retrieval-quality"],
+  "tags": ["rag", "evaluation", "metric", "retrieval"],
+  "source": "RAGAS Context Recall Metric"
+}

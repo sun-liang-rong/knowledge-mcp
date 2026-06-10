@@ -1,0 +1,19 @@
+{
+  "id": "frontend_abort_controller",
+  "term": "AbortController",
+  "translation": "中止控制器",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "浏览器提供的用于中止异步操作（如 fetch 请求）的控制器对象，通过 AbortSignal 信号机制实现取消逻辑。",
+  "actual_meaning": "AbortController 创建一个 signal 对象传递给 fetch 等支持的 API，调用 controller.abort() 后 signal 变为 aborted 状态，关联的异步操作会被取消并抛出 AbortError。广泛用于请求超时控制、组件卸载时取消未完成请求、搜索防抖取消旧请求等场景。",
+  "when_used": "1. 实现 fetch 请求超时\n2. 组件卸载时取消未完成请求\n3. 搜索框防抖取消前一次请求\n4. 取消事件监听器\n5. 取消 ReadableStream 读取",
+  "example": "```javascript\n// 请求超时\nconst controller = new AbortController();\nconst timeoutId = setTimeout(() => controller.abort(), 5000);\ntry {\n  const res = await fetch('/api/data', { signal: controller.signal });\n  clearTimeout(timeoutId);\n  return await res.json();\n} catch (e) {\n  if (e.name === 'AbortError') throw new Error('请求超时');\n  throw e;\n}\n\n// React 组件卸载取消请求\nuseEffect(() => {\n  const controller = new AbortController();\n  fetch('/api/data', { signal: controller.signal })\n    .then(res => res.json())\n    .then(setData)\n    .catch(e => { if (e.name !== 'AbortError') console.error(e); });\n  return () => controller.abort();\n}, []);\n\n// 搜索防抖取消旧请求\nlet controller;\nasync function search(query) {\n  controller?.abort();\n  controller = new AbortController();\n  const res = await fetch(`/api/search?q=${query}`, { signal: controller.signal });\n  return res.json();\n}\n```",
+  "best_practices": ["组件卸载时始终 abort 进行中的请求", "搜索场景中取消旧请求避免竞态条件", "abort 后清除关联的 setTimeout", "只在需要取消时创建 AbortController，避免不必要的对象创建"],
+  "common_mistakes": ["忘记清除 timeout 导致内存泄漏", "未区分 AbortError 和其他错误", "每个请求都创建新 controller 导致无法复用取消逻辑", "在不需要取消的简单请求中过度使用"],
+  "error_cases": [{"error": "AbortError: The user aborted a request", "solution": "在 catch 中检查 e.name === 'AbortError' 进行区分处理"}, {"error": "signal.aborted 为 true 后继续执行", "solution": "在关键逻辑前检查 signal.aborted 状态"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["fetch-api", "promise"], "next_skills": ["service-worker-cache", "streaming"], "related_skills": ["websocket", "beacon-api"], "scenarios": ["请求取消", "超时控制", "竞态条件处理"]},
+  "related_terms": ["fetch-api", "websocket", "readable-stream"],
+  "tags": ["frontend", "异步", "网络", "取消"],
+  "source": "开发者知识图谱"
+}

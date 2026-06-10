@@ -1,0 +1,25 @@
+{
+  "id": "js_console",
+  "term": "Console API",
+  "translation": "Console API",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "浏览器和Node.js的控制台API。",
+  "实际含义": "Console API是调试JavaScript代码的基本工具。它提供了log、warn、error、table、time等方法。掌握Console API可以提高调试效率。",
+  "when_used": "1. 调试代码\n2. 日志记录\n3. 性能测量\n4. 数据可视化\n5. 错误追踪",
+  "example": "```javascript\n// 1. 基础输出\nconsole.log('Hello');\nconsole.warn('Warning');\nconsole.error('Error');\nconsole.info('Info');\nconsole.debug('Debug');\n\n// 2. 格式化输出\nconsole.log('Name: %s, Age: %d', 'John', 25);\nconsole.log('Object: %o', { name: 'John' });\nconsole.log('JSON: %j', { name: 'John' });\n\n// 3. 样式输出\nconsole.log('%cStyled', 'color: red; font-size: 20px');\n\n// 4. 表格输出\nconsole.table([{ name: 'John', age: 25 }, { name: 'Jane', age: 30 }]);\n\n// 5. 分组输出\nconsole.group('Group');\nconsole.log('Item 1');\nconsole.log('Item 2');\nconsole.groupEnd();\n\n// 6. 计时\nconsole.time('timer');\n// 耗时操作\nconsole.timeEnd('timer');\n\n// 7. 计数\nconsole.count('count');\nconsole.count('count');\nconsole.countReset('count');\n\n// 8. 断言\nconsole.assert(true, 'This will not show');\nconsole.assert(false, 'This will show');\n\n// 9. 堆栈跟踪\nconsole.trace();\n\n// 10. 清空控制台\nconsole.clear();\n```",
+  "best_practices": ["使用console.warn/error", "使用console.time测量", "生产环境移除console"],
+  "common_mistakes": ["生产环境保留console", "不使用格式化", "不清理调试代码"],
+  "error_cases": [{"error": "console未定义", "solution": "检查环境和polyfill"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["javascript"],
+    "next_skills": ["debugging", "devtools"],
+    "related_skills": ["debugging", "logging", "devtools"],
+    "scenarios": ["调试", "日志记录", "性能测量"]
+  },
+  "related_terms": ["debugging", "devtools", "logging", "stack_trace"],
+  "tags": ["JavaScript", "Console", "调试"],
+  "source": "MDN JavaScript文档, Console API规范"
+}

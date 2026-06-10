@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-fallback",
+  "term": "LangGraph Fallback",
+  "translation": "LangGraph降级",
+  "layer": "最佳实践层",
+  "category": "langgraph",
+  "difficulty": "advanced",
+  "definition": "LangGraph中的模型和服务降级机制，当主模型或服务不可用时自动切换到备选方案，确保Agent服务的可用性。",
+  "实际_meaning": "在实际开发中用于处理API限流、服务不可用、成本超限等情况，自动降级到更便宜或更稳定的备选方案。",
+  "实际_meaning": "在实际开发中用于处理API限流、服务不可用、成本超限等情况，自动降级到更便宜或更稳定的备选方案。",
+  "when_used": "需要高可用的Agent服务、API限流频繁、需要成本控制的场景。",
+  "example": "from langchain_openai import ChatOpenAI\nfrom langchain_core.runnables import RunnableWithFallbacks\n\nprimary = ChatOpenAI(model='gpt-4')\nfallback1 = ChatOpenAI(model='gpt-3.5-turbo')\nfallback2 = ChatOpenAI(model='claude-3-sonnet')\n\nmodel_with_fallback = primary.with_fallbacks([fallback1, fallback2])\n\n# 在图中使用\nbuilder.add_node('agent', lambda state: model_with_fallback.invoke(state['messages']))",
+  "best_practices": ["配置多个备选模型", "按成本和能力排序降级顺序", "记录降级事件用于分析"],
+  "common_mistakes": ["降级模型能力差异太大导致质量下降", "未记录降级事件导致问题难以排查", "降级策略过于激进"],
+  "error_cases": [{"error": "所有模型都失败", "solution": "返回友好的错误提示，记录失败日志，配置告警通知"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["langgraph_model-selection", "langgraph_fault-tolerance"], "next_skills": ["langgraph_high-availability", "langgraph_optimization"], "related_skills": ["langgraph_model-selection", "langgraph_fault-tolerance"], "scenarios": ["高可用", "成本控制", "API限流"]},
+  "related_terms": ["fallback", "with_fallbacks", "high-availability", "degradation"],
+  "tags": ["降级", "高可用", "容错", "备选方案"],
+  "source": "LangGraph官方文档"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "python_threading_lock",
+  "term": "threading.Lock",
+  "translation": "线程锁",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Lock是threading模块提供的互斥锁，用于保护共享资源，确保同一时间只有一个线程访问临界区。",
+  "actual_meaning": "解决多线程环境下的竞态条件问题，是线程同步最基本的原语。",
+  "when_used": "多线程访问共享可变状态、保护文件写入、控制并发资源访问。",
+  "example": "import threading\nlock = threading.Lock()\ncounter = 0\n\ndef increment():\n    global counter\n    with lock:\n        counter += 1",
+  "best_practices": [
+    "使用with语句自动获取和释放锁",
+    "锁的粒度要尽可能小",
+    "避免嵌套锁防止死锁"
+  ],
+  "common_mistakes": [
+    "忘记释放锁导致死锁",
+    "锁的范围过大导致性能下降"
+  ],
+  "error_cases": [
+    {"error": "死锁：程序卡住不动", "solution": "检查是否有嵌套锁，使用with语句确保释放"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["threading"], "next_skills": ["asyncio-semaphore", "multiprocessing"], "related_skills": ["concurrent-futures", "queue"], "scenarios": ["并发编程", "资源同步"]},
+  "related_terms": ["threading", "asyncio-semaphore"],
+  "tags": ["并发", "线程安全", "同步原语"],
+  "source": "Python标准库threading模块"
+}

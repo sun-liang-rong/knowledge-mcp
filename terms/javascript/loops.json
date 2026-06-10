@@ -1,0 +1,25 @@
+{
+  "id": "js_loops",
+  "term": "JavaScript Loops",
+  "translation": "JavaScript循环",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "重复执行代码块的控制结构。",
+  "实际含义": "JavaScript提供了多种循环方式，包括for、while、do...while、for...in、for...of等。选择合适的循环方式可以提高代码可读性和性能。",
+  "when_used": "1. 数组遍历\n2. 对象遍历\n3. 重复操作\n4. 数据处理\n5. 异步操作",
+  "example": "```javascript\n// 1. for循环\nfor (let i = 0; i < 10; i++) {\n  console.log(i);\n}\n\n// 2. while循环\nlet i = 0;\nwhile (i < 10) {\n  console.log(i);\n  i++;\n}\n\n// 3. do...while循环\nlet i = 0;\ndo {\n  console.log(i);\n  i++;\n} while (i < 10);\n\n// 4. for...in (对象)\nconst obj = { a: 1, b: 2 };\nfor (const key in obj) {\n  console.log(key, obj[key]);\n}\n\n// 5. for...of (可迭代对象)\nconst arr = [1, 2, 3];\nfor (const value of arr) {\n  console.log(value);\n}\n\n// 6. 数组方法\narr.forEach((value, index) => {\n  console.log(index, value);\n});\n\n// 7. 中断循环\nfor (let i = 0; i < 10; i++) {\n  if (i === 5) break; // 跳出循环\n  if (i === 3) continue; // 跳过本次\n  console.log(i);\n}\n\n// 8. 标签循环\nouter: for (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 3; j++) {\n    if (i === 1 && j === 1) break outer;\n    console.log(i, j);\n  }\n}\n```",
+  "best_practices": ["使用for...of遍历数组", "使用for...in遍历对象", "避免嵌套循环"],
+  "common_mistakes": ["for...in遍历原型属性", "忘记break", "无限循环"],
+  "error_cases": [{"error": "无限循环", "solution": "确保循环条件会改变"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": [],
+    "next_skills": ["array_methods", "iterators"],
+    "related_skills": ["arrays", "objects", "control_flow"],
+    "scenarios": ["数据遍历", "重复操作", "数据处理"]
+  },
+  "related_terms": ["for", "while", "for_in", "for_of", "break", "continue"],
+  "tags": ["JavaScript", "循环", "控制流"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

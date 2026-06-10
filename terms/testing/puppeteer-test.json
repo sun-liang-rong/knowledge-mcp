@@ -1,0 +1,19 @@
+{
+  "id": "testing_puppeteer_test",
+  "term": "Puppeteer",
+  "translation": "Puppeteer浏览器自动化",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "Google开发的Node.js库，通过DevTools协议控制Chrome/Chromium浏览器，提供高级API用于自动化和测试。",
+  "actual_meaning": "Puppeteer通过Chrome DevTools Protocol直接控制Chromium浏览器。支持无头（headless）和有头模式。可生成PDF、截图、抓取页面内容、自动化表单提交。比Selenium更轻量且API更现代。适合Chrome特定的测试和自动化场景。",
+  "when_used": "1. Chrome浏览器自动化测试\n2. 网页截图和PDF生成\n3. 爬虫和数据抓取\n4. 性能分析和审计",
+  "example": "```javascript\nconst puppeteer = require('puppeteer');\n\n(async () => {\n  const browser = await puppeteer.launch({ headless: 'new' });\n  const page = await browser.newPage();\n\n  await page.goto('https://example.com');\n\n  // 截图\n  await page.screenshot({ path: 'screenshot.png', fullPage: true });\n\n  // 生成PDF\n  await page.pdf({ path: 'page.pdf', format: 'A4' });\n\n  // 页面交互\n  await page.type('#search', 'Puppeteer');\n  await page.click('button[type=\"submit\"]');\n  await page.waitForNavigation();\n\n  // 获取页面内容\n  const title = await page.title();\n  const content = await page.evaluate(() => document.body.innerText);\n\n  // 性能指标\n  const metrics = await page.metrics();\n  console.log('Performance:', metrics);\n\n  await browser.close();\n})();\n```",
+  "best_practices": ["使用waitForSelector等待元素出现", "使用page.evaluate执行浏览器上下文代码", "配置合理的超时和视口大小"],
+  "common_mistakes": ["未等待页面加载完成就操作元素", "headless模式下某些功能不可用", "未关闭浏览器导致进程泄漏"],
+  "error_cases": [{"error": "Timeout waiting for selector", "solution": "增加超时时间或检查选择器是否正确"}, {"error": "Navigation timeout", "solution": "检查网络连接或增加navigationTimeout配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["playwright-test"], "related_skills": ["selenium-test"], "scenarios": ["浏览器自动化", "网页截图"]},
+  "related_terms": [],
+  "tags": ["testing", "Puppeteer", "Chrome", "自动化", "Google"],
+  "source": "开发者知识图谱"
+}

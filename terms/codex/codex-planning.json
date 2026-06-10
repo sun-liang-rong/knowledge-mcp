@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-planning",
+  "term": "Codex Planning",
+  "translation": "Codex规划能力",
+  "layer": "Agent层",
+  "category": "codex",
+  "difficulty": "expert",
+  "definition": "Agent在执行复杂任务前制定执行计划的能力，将大任务分解为可执行的子步骤，按计划逐步执行。",
+  "actual_meaning": "Planning是高级Agent的核心能力。面对复杂任务，Agent先分析需求、分解步骤、规划工具调用顺序，然后按计划执行。支持RePlan（执行中动态调整计划）和多策略规划。",
+  "when_used": "1. 复杂编程任务的分解\n2. 多步骤数据分析\n3. 系统架构设计\n4. 项目管理辅助\n5. 自动化工作流编排",
+  "example": "```python\nfrom openai import OpenAI\nimport json\n\nclient = OpenAI()\n\nclass PlanningAgent:\n    def __init__(self):\n        self.client = OpenAI()\n\n    def create_plan(self, task: str) -> list[dict]:\n        \"\"\"创建执行计划\"\"\"\n        response = self.client.chat.completions.create(\n            model=\"gpt-4\",\n            messages=[\n                {\"role\": \"system\", \"content\": \"\"\"你是一个任务规划专家。\n将用户任务分解为具体的执行步骤。\n输出JSON数组，每个步骤包含:\n- step: 步骤编号\n- action: 具体操作\n- tool: 使用的工具\n- inputs: 所需输入\n- outputs: 预期输出\n- dependencies: 依赖的步骤编号\"\"\"},\n                {\"role\": \"user\", \"content\": task}\n            ],\n            response_format={\"type\": \"json_object\"}\n        )\n        return json.loads(response.choices[0].message.content)[\"steps\"]\n\n    def execute_plan(self, plan: list[dict]) -> dict:\n        \"\"\"按计划执行\"\"\"\n        results = {}\n        for step in plan:\n            step_num = step[\"step\"]\n            print(f\"Executing step {step_num}: {step['action']}\")\n\n            # 检查依赖\n            deps = step.get(\"dependencies\", [])\n            for dep in deps:\n                if dep not in results:\n                    print(f\"Dependency {dep} not met, skipping\")\n                    continue\n\n            # 执行步骤\n            try:\n                result = self.execute_step(step, results)\n                results[step_num] = result\n                print(f\"Step {step_num} completed: {result}\")\n            except Exception as e:\n                print(f\"Step {step_num} failed: {e}\")\n                # 动态调整计划\n                plan = self.replan(plan, step_num, str(e))\n\n        return results\n\n    def replan(self, plan: list, failed_step: int, error: str) -> list:\n        \"\"\"失败后重新规划\"\"\"\n        response = self.client.chat.completions.create(\n            model=\"gpt-4\",\n            messages=[\n                {\"role\": \"system\", \"content\": \"根据失败信息调整执行计划\"},\n                {\"role\": \"user\", \"content\": f\"原计划: {json.dumps(plan)}\\n步骤{failed_step}失败: {error}\\n请输出调整后的计划\"}\n            ],\n            response_format={\"type\": \"json_object\"}\n        )\n        return json.loads(response.choices[0].message.content)[\"steps\"]\n\n    def execute_step(self, step: dict, context: dict):\n        \"\"\"执行单个步骤\"\"\"\n        tool = step.get(\"tool\")\n        inputs = step.get(\"inputs\", {})\n        # 替换依赖结果\n        for key, value in inputs.items():\n            if isinstance(value, str) and value.startswith(\"$step.\"):\n                dep_step = int(value.split(\".\")[1])\n                inputs[key] = context.get(dep_step, value)\n        # 调用工具...\n        return {\"status\": \"success\"}\n```",
+  "best_practices": ["计划应包含依赖关系", "实现RePlan应对执行失败", "计划粒度适中（不过细也不过粗）"],
+  "common_mistakes": ["计划过于详细导致僵化", "不处理步骤间依赖", "失败后不重新规划"],
+  "error_cases": [{"error": "Plan too complex", "solution": "简化计划，合并相关步骤"}, {"error": "Execution order wrong", "solution": "正确设置dependencies字段"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["codex-agent-loop"], "next_skills": [], "related_skills": ["codex-agents", "codex-workflows"], "scenarios": ["Agent开发", "任务编排"]},
+  "related_terms": ["codex-agent-loop", "codex-agents", "codex-workflows"],
+  "tags": ["codex", "planning", "agent", "task-decomposition"],
+  "source": "Agent Planning架构"
+}

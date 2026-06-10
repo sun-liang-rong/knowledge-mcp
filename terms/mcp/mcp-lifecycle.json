@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_lifecycle",
+  "term": "MCP Lifecycle",
+  "translation": "MCP生命周期",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP连接从建立到终止的完整生命周期，包括初始化(Initialization)、能力协商(Capability Negotiation)、正常运行(Operation)和关闭(Shutdown)四个阶段。",
+  "actual_meaning": "MCP Client和Server的连接生命周期：1)Client发送initialize请求，声明支持的能力；2)Server响应自身能力；3)Client发送initialized通知确认；4)进入正常操作阶段，交换工具调用/资源访问等消息；5)任一方发送close终止连接。",
+  "when_used": "理解MCP连接管理机制、排查连接建立失败问题、实现健壮的MCP Server/Client。",
+  "example": "# MCP生命周期流程\n# Phase 1: 初始化\nClient → Server: initialize({protocolVersion, capabilities, clientInfo})\nServer → Client: initialize({protocolVersion, capabilities, serverInfo})\nClient → Server: notifications/initialized\n\n# Phase 2: 正常操作\nClient → Server: tools/list, tools/call, resources/read...\nServer → Client: responses, notifications...\n\n# Phase 3: 关闭\n任一方 → 对方: close() / 断开连接",
+  "best_practices": ["实现完整的生命周期回调处理", "在初始化阶段做好能力协商避免后续兼容问题", "优雅处理连接中断和重连"],
+  "common_mistakes": ["跳过initialized通知直接发送业务请求", "不处理Server初始化失败的情况", "连接异常断开后不做清理和重连"],
+  "error_cases": [{"error": "协议版本不匹配导致初始化失败", "solution": "在initialize时检查protocolVersion兼容性，不兼容时给出明确错误提示"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-protocol", "mcp-stdio"], "next_skills": ["mcp-initialization", "mcp-discovery"], "related_skills": ["mcp-auth", "mcp-error-handling"], "scenarios": ["MCP连接管理", "Server/Client开发", "连接故障排查"]},
+  "related_terms": ["mcp-initialization", "mcp-discovery", "mcp-error-handling"],
+  "tags": ["mcp", "lifecycle", "connection", "protocol"],
+  "source": "MCP Specification - Lifecycle"
+}

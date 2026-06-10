@@ -1,0 +1,25 @@
+{
+  "id": "js_dom",
+  "term": "DOM",
+  "translation": "文档对象模型",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "HTML文档的编程接口。",
+  "实际含义": "DOM是浏览器将HTML解析成的树形结构。JavaScript通过DOM API操作网页内容、结构和样式。理解DOM是前端开发的基础。",
+  "when_used": "1. 网页交互\n2. 内容更新\n3. 事件处理\n4. 样式操作\n5. 动画效果",
+  "example": "```javascript\n// 1. 获取元素\ndocument.getElementById('id');\ndocument.querySelector('.class');\ndocument.querySelectorAll('div');\n\n// 2. 修改内容\nelement.textContent = 'Hello';\nelement.innerHTML = '<b>Hello</b>';\nelement.setAttribute('class', 'active');\n\n// 3. 样式操作\nelement.style.color = 'red';\nelement.classList.add('active');\nelement.classList.remove('active');\nelement.classList.toggle('active');\n\n// 4. 创建元素\nconst div = document.createElement('div');\ndiv.textContent = 'Hello';\ndocument.body.appendChild(div);\n\n// 5. 事件处理\nelement.addEventListener('click', (e) => {\n  console.log(e.target);\n});\n\n// 6. 事件委托\ndocument.getElementById('list').addEventListener('click', (e) => {\n  if (e.target.tagName === 'LI') {\n    console.log(e.target.textContent);\n  }\n});\n\n// 7. 性能优化\nconst fragment = document.createDocumentFragment();\nfor (let i = 0; i < 1000; i++) {\n  const li = document.createElement('li');\n  li.textContent = i;\n  fragment.appendChild(li);\n}\ndocument.getElementById('list').appendChild(fragment);\n```",
+  "best_practices": ["使用事件委托", "批量DOM操作", "使用虚拟DOM"],
+  "common_mistakes": ["频繁操作DOM", "不使用事件委托", "innerHTML XSS"],
+  "error_cases": [{"error": "Cannot read property of null", "solution": "检查元素是否存在"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["javascript", "html"],
+    "next_skills": ["events", "performance_optimization"],
+    "related_skills": ["events", "selectors", "bom"],
+    "scenarios": ["网页交互", "内容更新", "事件处理"]
+  },
+  "related_terms": ["bom", "event", "selector", "virtual_dom"],
+  "tags": ["JavaScript", "DOM", "前端"],
+  "source": "MDN JavaScript文档, DOM规范"
+}

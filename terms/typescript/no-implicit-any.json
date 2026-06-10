@@ -1,0 +1,19 @@
+{
+  "id": "typescript_no-implicit-any",
+  "term": "noImplicitAny",
+  "translation": "禁止隐式 any",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "TypeScript 编译器选项，当变量类型无法推导时禁止隐式使用 any 类型，强制开发者显式标注。",
+  "actual_meaning": "开启后所有未标注类型的变量会报错，迫使开发者明确类型意图，是从 JavaScript 迁移到 TypeScript 的关键一步。",
+  "when_used": "所有 TypeScript 项目应开启此选项，作为 strict 模式的一部分。",
+  "example": "// noImplicitAny: false（不推荐）\nfunction add(a, b) { return a + b; } // a, b 隐式 any\n\n// noImplicitAny: true（推荐）\nfunction add(a: number, b: number) { return a + b; }\nfunction add(a: any, b: any) { return a + b; } // 显式 any 仍允许",
+  "best_practices": ["新项目通过 strict: true 间接开启", "旧项目逐步开启，先修复最明显的隐式 any", "使用 unknown 替代 any 作为临时占位"],
+  "common_mistakes": ["用 any 类型注解来'修复'所有报错", "在第三方库无类型时用 @ts-ignore 而非声明类型", "不理解 noImplicitAny 只影响隐式 any，显式 any 仍合法"],
+  "error_cases": [{"error": "TS7006: Parameter 'x' implicitly has an 'any' type", "solution": "为参数添加明确的类型注解"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["tsconfig", "strict-mode"], "next_skills": ["strict-null-checks", "type-compatibility"], "related_skills": ["strict-mode", "strict-null-checks"], "scenarios": ["JS 到 TS 迁移", "类型安全加固", "代码质量提升"]},
+  "related_terms": ["strict", "any", "unknown", "tsconfig"],
+  "tags": ["compiler-option", "type-safety", "strict"],
+  "source": "TypeScript Handbook"
+}

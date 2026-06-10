@@ -1,0 +1,37 @@
+{
+  "id": "git_signed_commits",
+  "term": "Signed Commits",
+  "translation": "签名提交",
+  "layer": "框架层",
+  "category": "git",
+  "sub_category": "版本控制",
+  "difficulty": "advanced",
+  "definition": "使用GPG或SSH密钥对Git提交进行加密签名，以验证提交者的身份，确保提交内容未被篡改。",
+  "actual_meaning": "签名提交通过GPG（GNU Privacy Guard）或SSH密钥为每次提交附加数字签名。GitHub、GitLab等平台会在提交记录上显示\"Verified\"标记，证明提交确实来自声称的作者。对于开源项目和企业内部仓库，签名提交可以防止身份冒充和提交篡改，是供应链安全的重要一环。",
+  "when_used": "1. 企业仓库要求提交必须签名\n2. 开源项目维护者验证贡献者身份\n3. 需要防止提交被篡改的安全敏感项目\n4. 合规要求需要可验证的提交历史",
+  "example": "```bash\n# 1. 生成GPG密钥\ngpg --full-generate-key\n# 选择RSA, 4096位, 设置过期时间\n\n# 2. 查看GPG密钥\ngpg --list-secret-keys --keyid-format=long\n# 输出: sec   rsa4096/XXXXXXXXXXXXXXXX\n# XXXXXXXXXXXXXXXX就是密钥ID\n\n# 3. 导出公钥\ngpg --armor --export XXXXXXXXXXXXXXXX\n\n# 4. 在Git中配置GPG签名\ngit config --global user.signingkey XXXXXXXXXXXXXXXX\ngit config --global commit.gpgsign true\n\n# 5. 在GitHub添加GPG公钥\n# Settings -> SSH and GPG keys -> New GPG key\n\n# 6. 签名单个提交\ngit commit -S -m \"feat: 签名提交示例\"\n\n# 7. 使用SSH签名（Git 2.34+）\ngit config --global gpg.format ssh\ngit config --global user.signingkey ~/.ssh/id_ed25519.pub\n\n# 8. 验证签名\ngit log --show-signature -1\n\n# 9. 强制所有提交签名\ngit config --global commit.gpgsign true\n```",
+  "common_misunderstanding": "1. 签名提交等于加密提交：签名只验证身份，不加密提交内容\n2. 只能用GPG：Git 2.34+支持SSH密钥签名\n3. 签名后不可修改：签名提交变基后需要重新签名",
+  "error_cases": [
+    {
+      "error": "签名验证失败",
+      "description": "提交显示\"Unverified\"标记",
+      "solution": "确认GPG公钥已添加到GitHub，且邮箱与提交邮箱匹配"
+    },
+    {
+      "error": "GPG密钥过期",
+      "description": "GPG密钥过期导致无法签名",
+      "solution": "续期密钥或生成新密钥：gpg --edit-key KEY_ID"
+    },
+    {
+      "error": "变基后签名丢失",
+      "description": "变基操作后提交的签名失效",
+      "solution": "变基后使用git rebase --exec 'git commit --amend --no-edit -S'重新签名"
+    }
+  ],
+  "related_terms": ["gpg", "ssh_keys", "git_config", "commit"],
+  "tags": ["git", "版本控制", "安全", "签名", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "typescript_type-only-imports",
+  "term": "Type-Only Imports",
+  "translation": "仅类型导入",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "使用 import type 语法仅导入类型信息，确保在编译输出中被完全擦除。",
+  "actual_meaning": "明确告知编译器此导入仅用于类型检查，不会产生任何运行时代码，有助于 tree-shaking 和避免循环依赖。",
+  "when_used": "导入接口、类型别名等纯类型时；需要避免运行时副作用时；解决循环依赖时。",
+  "example": "import type { User } from './models';\nimport type { Config } from './config';\n\n// 混合导入\nimport { createUser, type User } from './models';\n\nfunction greet(user: User) {\n  return `Hello, ${user.name}`;\n}",
+  "best_practices": ["所有仅在类型位置使用的导入都应加 type", "在 eslint 中配置 consistent-type-imports 规则", "迁移旧代码时逐步添加 type 修饰"],
+  "common_mistakes": ["在需要运行时值的地方误用 import type", "不了解 import type 不能用于 enum（因为 enum 有运行时值）", "以为 import type 会影响类型推导"],
+  "error_cases": [{"error": "TS1205: Re-exporting a type when 'isolatedModules' is enabled requires using 'export type'", "solution": "使用 export type { MyType } 或在 re-export 时加 type 修饰"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["module"], "next_skills": ["module-augmentation"], "related_skills": ["module", "declaration"], "scenarios": ["优化构建产物", "解决循环依赖", "Bundler tree-shaking"]},
+  "related_terms": ["import", "export", "type-erasure", "isolatedModules"],
+  "tags": ["import", "module-system", "type-erasure"],
+  "source": "TypeScript 3.8+"
+}

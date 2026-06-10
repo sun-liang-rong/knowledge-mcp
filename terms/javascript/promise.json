@@ -1,0 +1,25 @@
+{
+  "id": "js_promise",
+  "term": "Promise",
+  "translation": "Promise",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "异步操作的最终完成或失败的对象表示。",
+  "actual_meaning": "Promise是JavaScript异步编程的核心。它表示一个异步操作的最终结果，可以是成功（resolved）或失败（rejected）。Promise解决了回调地狱问题，提供了链式调用和错误处理机制。",
+  "when_used": "1. 异步操作处理\n2. 网络请求\n3. 文件操作\n4. 数据库查询\n5. 并发控制",
+  "example": "```javascript\n// 1. 创建Promise\nconst promise = new Promise((resolve, reject) => {\n  setTimeout(() => resolve('成功'), 1000);\n});\n\n// 2. 使用Promise\npromise\n  .then(result => console.log(result))\n  .catch(error => console.error(error));\n\n// 3. 链式调用\nfetch('/api/user')\n  .then(res => res.json())\n  .then(user => fetch(`/api/posts/${user.id}`))\n  .then(res => res.json())\n  .then(posts => console.log(posts))\n  .catch(err => console.error(err));\n\n// 4. Promise.all - 并发执行\nconst promises = [\n  fetch('/api/users'),\n  fetch('/api/posts'),\n  fetch('/api/comments')\n];\nPromise.all(promises)\n  .then(results => Promise.all(results.map(r => r.json())))\n  .then(([users, posts, comments]) => {\n    console.log(users, posts, comments);\n  });\n\n// 5. Promise.race - 竞争执行\nPromise.race([\n  fetch('/api/fast'),\n  new Promise((_, reject) => setTimeout(() => reject('timeout'), 5000))\n]);\n\n// 6. async/await\nasync function fetchData() {\n  try {\n    const response = await fetch('/api/data');\n    const data = await response.json();\n    return data;\n  } catch (error) {\n    console.error(error);\n  }\n}\n```",
+  "best_practices": ["使用async/await简化代码", "总是处理错误", "避免嵌套Promise"],
+  "common_mistakes": ["忘记return Promise", "不处理rejection", "嵌套Promise"],
+  "error_cases": [{"error": "UnhandledPromiseRejection", "solution": "添加catch处理或try/catch"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "callback"],
+    "next_skills": ["async_await", "observables"],
+    "related_skills": ["callback", "async_await", "event_loop"],
+    "scenarios": ["异步操作", "并发控制", "错误处理"]
+  },
+  "related_terms": ["async_await", "callback", "event_loop", "microtask"],
+  "tags": ["JavaScript", "异步", "Promise"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

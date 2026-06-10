@@ -1,0 +1,21 @@
+{
+  "id": "backend_websocket_server",
+  "term": "WebSocket Server",
+  "translation": "WebSocket服务器",
+  "layer": "概念层",
+  "category": "backend",
+  "sub_category": "网络通信",
+  "difficulty": "intermediate",
+  "definition": "WebSocket服务器是实现WebSocket协议的服务端程序，负责管理持久连接、消息路由、广播推送等功能，为客户端提供实时双向通信能力。",
+  "actual_meaning": "WebSocket服务器需要处理连接生命周期管理（建立、心跳保活、断开重连）、消息的接收和分发、多房间/频道管理、以及水平扩展时的连接状态同步。常用框架包括Socket.IO（Node.js）、ws（Node.js）、Gorilla WebSocket（Go）等。在多实例部署时，通常需要Redis Pub/Sub做消息广播。",
+  "when_used": "1. 构建即时通讯和在线聊天系统\n2. 实现实时数据推送服务（行情、监控）\n3. 开发多人在线协同编辑或游戏服务",
+  "example": "```javascript\n// Node.js WebSocket服务器 (ws库)\nconst WebSocket = require('ws');\nconst wss = new WebSocket.Server({ port: 8080 });\n\nconst clients = new Set();\n\nwss.on('connection', (ws) => {\n  clients.add(ws);\n  console.log('新连接，当前在线:', clients.size);\n\n  ws.on('message', (data) => {\n    const msg = JSON.parse(data);\n    // 广播给所有客户端\n    clients.forEach(client => {\n      if (client.readyState === WebSocket.OPEN) {\n        client.send(JSON.stringify(msg));\n      }\n    });\n  });\n\n  ws.on('close', () => clients.delete(ws));\n\n  // 心跳保活\n  ws.isAlive = true;\n  ws.on('pong', () => ws.isAlive = true);\n});\n```",
+  "common_misunderstanding": "1. WebSocket服务器可以直接水平扩展——多实例部署时需要共享连接状态，通常用Redis Pub/Sub解决\n2. WebSocket不需要处理超时——必须实现心跳机制检测死连接，否则会占用大量服务器资源",
+  "error_cases": [{"error": "连接数达到上限", "description": "单机WebSocket连接数超过操作系统文件描述符限制", "solution": "调整ulimit配置，或使用集群模式分担连接数"}, {"error": "消息广播性能下降", "description": "大量连接时广播消息耗时增长", "solution": "使用房间/频道机制减少广播范围，多实例用Redis Pub/Sub分发"}],
+  "related_terms": ["websocket", "socket-io", "redis-pubsub", "server-sent-events"],
+  "tags": ["backend", "网络通信", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_retry-policy-k8s",
+  "term": "Retry Policy",
+  "translation": "重试策略",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "在 Kubernetes 网关或服务网格中配置请求失败后的自动重试行为",
+  "actual_meaning": "重试策略定义了当后端请求失败时的重试次数、重试条件和退避策略，需配合超时和熔断策略使用",
+  "when_used": "后端服务可能出现瞬时故障，需要自动重试提高成功率时",
+  "example": "# Envoy Gateway 示例\napiVersion: gateway.envoyproxy.io/v1alpha1\nkind: BackendTrafficPolicy\nmetadata:\n  name: retry-policy\nspec:\n  targetRef:\n    group: gateway.networking.k8s.io\n    kind: HTTPRoute\n    name: my-route\n  retry:\n    numRetries: 3\n    retryOn:\n      conditions:\n        - \"5xx\"\n        - \"reset\"\n        - \"connect-failure\"\n    perRetry:\n      timeout: 2s",
+  "best_practices": ["限制重试次数防止雪崩", "仅对幂等操作启用重试", "配合退避策略避免重试风暴"],
+  "common_mistakes": ["对非幂等操作启用重试", "重试次数过多导致延迟放大", "未设置 perRetry timeout 导致长尾请求"],
+  "error_cases": [{"error": "重试导致服务雪崩", "solution": "限制重试次数和比例，配合熔断策略使用"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kubernetes_backend-traffic-policy"], "next_skills": [], "related_skills": ["kubernetes_circuit-breaker-k8s", "kubernetes_timeout-policy"], "scenarios": ["瞬时故障处理", "可靠性增强"]},
+  "related_terms": ["backend-traffic-policy", "circuit-breaker-k8s", "timeout-policy"],
+  "tags": ["reliability", "retry", "traffic-management"],
+  "source": "Gateway API 扩展文档"
+}

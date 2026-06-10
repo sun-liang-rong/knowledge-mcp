@@ -1,0 +1,19 @@
+{
+  "id": "python_django_permissions",
+  "term": "Django Permissions System",
+  "translation": "Django 权限系统",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Django 内置的权限和认证系统，支持用户认证、组权限、对象级权限、自定义权限和装饰器权限检查。",
+  "actual_meaning": "Django 提供 User、Group、Permission 模型，通过 has_perm() 检查权限，通过装饰器或 Mixin 保护视图。",
+  "when_used": "需要用户登录认证、角色权限控制、API 访问控制、管理后台权限管理等场景。",
+  "example": "from django.contrib.auth.decorators import permission_required, login_required\nfrom django.contrib.auth.mixins import PermissionRequiredMixin\nfrom django.views.generic import ListView\n\n@login_required\n@permission_required('app.add_article', raise_exception=True)\ndef create_article(request):\n    ...\n\nclass ArticleListView(PermissionRequiredMixin, ListView):\n    permission_required = 'app.view_article'\n    model = Article",
+  "best_practices": ["使用 Django 内置权限系统而非自建", "对象级权限使用 django-guardian", "API 权限结合 DRF 的 Permission 类"],
+  "common_mistakes": ["忘记同步权限到数据库", "权限检查放在视图内部而非装饰器", "超级用户权限被过度使用"],
+  "error_cases": [{"error": "PermissionDenied: 403 Forbidden", "solution": "检查用户是否有所需权限，或确认 permission_required 装饰器配置正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["django-view", "django-model"], "next_skills": ["django-rest-framework"], "related_skills": ["authentication"], "scenarios": ["用户认证", "角色管理", "API 访问控制"]},
+  "related_terms": ["django", "permissions", "authentication", "authorization"],
+  "tags": ["django", "permissions", "auth", "security"],
+  "source": "Django 官方文档"
+}

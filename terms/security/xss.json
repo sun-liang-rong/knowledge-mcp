@@ -1,0 +1,19 @@
+{
+  "id": "security_xss",
+  "term": "XSS",
+  "translation": "跨站脚本攻击",
+  "layer": "错误案例层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "攻击者在网页中注入恶意脚本，当其他用户访问时在浏览器中执行的安全漏洞。",
+  "actual_meaning": "XSS通过在页面注入JavaScript代码，窃取用户Cookie、会话token或执行恶意操作。分为存储型、反射型和DOM型三种。",
+  "when_used": "1. 用户输入未转义\n2. innerHTML直接插入内容\n3. URL参数直接渲染",
+  "example": "```javascript\n// 危险：直接插入用户输入\nelement.innerHTML = userInput; // XSS!\n\n// 安全：使用textContent\nelement.textContent = userInput;\n\n// 安全：React自动转义\n<div>{userInput}</div> // 安全\n<div dangerouslySetInnerHTML={{__html: userInput}} /> // 危险!\n\n// 安全：DOMPurify清理\nimport DOMPurify from 'dompurify';\nelement.innerHTML = DOMPurify.sanitize(userInput);\n```",
+  "best_practices": ["始终转义用户输入", "使用CSP限制脚本来源", "使用框架的自动转义"],
+  "common_mistakes": ["使用innerHTML插入用户内容", "CSP配置过于宽松"],
+  "error_cases": [{"error": "用户输入被当作HTML执行", "solution": "使用textContent代替innerHTML或进行HTML转义"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["web_security"], "next_skills": ["csrf", "csp"], "related_skills": ["input_validation", "csp"], "scenarios": ["Web安全", "安全审计"]},
+  "related_terms": ["csrf", "csp", "sanitization", "content_security_policy"],
+  "tags": ["security", "web", "vulnerability"],
+  "source": "开发者知识图谱"
+}

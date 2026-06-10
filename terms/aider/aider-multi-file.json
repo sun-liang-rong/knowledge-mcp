@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-multi-file",
+  "term": "Aider Multi-file Editing",
+  "translation": "Aider 多文件编辑",
+  "layer": "概念层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider 同时编辑多个文件的能力，支持跨文件的代码修改和重构。",
+  "actual_meaning": "Aider 可以将多个文件添加到聊天上下文中，AI 可以同时理解和修改这些文件，实现跨文件的重构和功能添加。",
+  "when_used": "需要修改多个相关文件、跨文件重构、或添加涉及多文件的功能时。",
+  "example": "```bash\n# 添加多个文件到聊天\naider\n/add src/models/user.ts\n/add src/services/user.service.ts\n/add src/controllers/user.controller.ts\n\n# 现在可以跨文件修改\n> 为 User 模型添加 createdAt 字段，并在 Service 和 Controller 中使用\n\n# 添加所有相关文件\n/add src/**/*.ts\n\n# 查看当前添加的文件\n/ls\n\n# 移除不需要的文件\ndrop src/unrelated.ts\n```",
+  "best_practices": ["只添加相关的文件到上下文", "使用 /add 命令精确控制文件范围", "在大修改前先用 /ls 确认文件列表"],
+  "common_mistakes": ["添加过多文件导致上下文溢出", "忘记添加相关的依赖文件"],
+  "error_cases": [{"error": "Context window exceeded", "solution": "减少添加的文件数量或使用更大上下文的模型"}, {"error": "AI missed a file reference", "solution": "手动添加缺失的文件到聊天"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-install", "aider-context"], "next_skills": ["aider-architect", "aider-repo-map"], "related_skills": ["aider-context", "aider-repo-map"], "scenarios": ["跨文件重构", "新功能开发", "代码迁移"]},
+  "related_terms": ["aider-context", "aider-repo-map", "aider-architect"],
+  "tags": ["multi-file", "editing", "refactoring"],
+  "source": "https://aider.chat/docs/usage.html"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "networking_gyroscope",
+  "term": "Gyroscope Sensor",
+  "translation": "陀螺仪传感器",
+  "layer": "术语层",
+  "category": "networking",
+  "difficulty": "beginner",
+  "definition": "Gyroscope API 读取设备陀螺仪数据，返回设备绕三个轴（X/Y/Z）的角速度（度/秒）。",
+  "actual_meaning": "陀螺仪测量设备的旋转运动，常与加速度计配合用于运动检测、游戏控制和增强现实应用。",
+  "when_used": "游戏体感控制、VR/AR 应用、运动检测、摇一摇功能。",
+  "example": "const sensor = new Gyroscope({ frequency: 60 });\nsensor.addEventListener('reading', () => {\n  console.log(`Angular velocity X: ${sensor.x}`);\n  console.log(`Angular velocity Y: ${sensor.y}`);\n  console.log(`Angular velocity Z: ${sensor.z}`);\n});\nsensor.start();",
+  "best_practices": ["与加速度计数据融合获得准确姿态", "设置合适的采样频率", "校准传感器偏移"],
+  "common_mistakes": ["未校准导致漂移", "采样频率过高浪费资源", "仅使用陀螺仪数据而忽略融合"],
+  "error_cases": [{"error": "Gyroscope not available", "solution": "确认设备有陀螺仪硬件，检查浏览器和权限支持"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["sensor-api"], "next_skills": ["accelerometer", "magnetometer"], "related_skills": ["accelerometer"], "scenarios": ["游戏控制", "运动检测", "AR/VR"]},
+  "related_terms": ["accelerometer", "magnetometer", "sensor-api"],
+  "tags": ["networking", "sensor", "gyroscope", "web-api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Gyroscope"
+}

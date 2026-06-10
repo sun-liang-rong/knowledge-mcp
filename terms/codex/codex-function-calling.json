@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-function-calling",
+  "term": "Codex Function Calling",
+  "translation": "Codex 函数调用",
+  "layer": "框架层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "Codex 模型根据用户请求自动选择并调用预定义函数的能力，实现结构化的工具交互。",
+  "actual_meaning": "函数调用使 Codex 能够与外部系统交互，如执行数据库查询、调用 API、操作文件系统等，是构建 AI 代理的核心能力。",
+  "when_used": "构建 AI 代理、需要 Codex 与外部系统交互、或需要结构化输出时。",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 定义可用函数\nfunctions = [\n    {\n        \"name\": \"execute_query\",\n        \"description\": \"Execute a SQL query\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"query\": {\"type\": \"string\", \"description\": \"SQL query to execute\"},\n                \"database\": {\"type\": \"string\", \"description\": \"Database name\"}\n            },\n            \"required\": [\"query\"]\n        }\n    }\n]\n\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"查询用户表中的所有活跃用户\"}],\n    functions=functions,\n    function_call=\"auto\"\n)\n\n# 解析函数调用\nfunction_call = response.choices[0].message.function_call\nprint(f\"Function: {function_call.name}\")\nprint(f\"Arguments: {function_call.arguments}\")\n```",
+  "best_practices": ["提供清晰的函数描述和参数说明", "实现函数调用的安全验证", "处理函数执行错误"],
+  "common_mistakes": ["函数描述不清晰导致调用错误", "不验证函数参数就直接执行", "不处理函数调用失败的情况"],
+  "error_cases": [{"error": "Invalid function call", "solution": "验证函数名称和参数是否在允许范围内"}, {"error": "Function execution failed", "solution": "实现错误处理并将结果反馈给模型"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-api", "codex-streaming"], "next_skills": ["codex-agents", "codex-workflows"], "related_skills": ["codex-agents", "codex-chat"], "scenarios": ["AI 代理", "工具集成", "自动化工作流"]},
+  "related_terms": ["codex-agents", "codex-chat"],
+  "tags": ["function-calling", "tools", "agents"],
+  "source": "https://platform.openai.com/docs/guides/function-calling"
+}

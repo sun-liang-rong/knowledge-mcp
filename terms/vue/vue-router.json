@@ -1,0 +1,27 @@
+{
+  "id": "vue_vue-router",
+  "term": "Vue Router",
+  "translation": "路由",
+  "layer": "框架层",
+  "category": "vue",
+  "sub_category": "路由",
+  "difficulty": "beginner",
+  "definition": "Vue Router是Vue.js官方的路由管理器，用于构建单页面应用（SPA），实现URL与组件的映射、嵌套路由、路由参数、导航守卫等功能。",
+  "actual_meaning": "Vue Router 4是Vue 3配套的路由库，使用createRouter()和createWebHistory()创建路由实例。它支持声明式导航（<router-link>）、编程式导航（useRouter().push()）、动态路由匹配（:id）、嵌套路由（children）、命名视图等。导航守卫（beforeEach、beforeEnter、beforeRouteEnter）用于权限控制和数据预加载。",
+  "when_used": "1. 构建多页面SPA应用，需要URL与组件的映射关系\n2. 需要路由参数、查询参数处理动态内容\n3. 需要路由守卫实现登录验证、权限控制",
+  "example": "```typescript\n// router/index.ts\nimport { createRouter, createWebHistory } from 'vue-router';\n\nconst routes = [\n  { path: '/', component: () => import('@/views/Home.vue') },\n  { path: '/about', component: () => import('@/views/About.vue') },\n  {\n    path: '/users',\n    component: () => import('@/views/Users.vue'),\n    children: [\n      { path: '', component: () => import('@/views/UserList.vue') },\n      { path: ':id', component: () => import('@/views/UserDetail.vue') }\n    ]\n  }\n];\n\nconst router = createRouter({\n  history: createWebHistory(),\n  routes\n});\n\n// 导航守卫\nrouter.beforeEach((to, from) => {\n  const isAuth = checkAuth();\n  if (to.meta.requiresAuth && !isAuth) {\n    return { path: '/login', query: { redirect: to.fullPath } };\n  }\n});\n\nexport default router;\n```\n\n```vue\n<!-- 组件中使用 -->\n<script setup>\nimport { useRouter, useRoute } from 'vue-router';\n\nconst router = useRouter();\nconst route = useRoute();\n\nconst userId = route.params.id; // 路由参数\nrouter.push('/users'); // 编程式导航\n</script>\n\n<template>\n  <router-link to=\"/\">首页</router-link>\n  <router-view /> <!-- 路由出口 -->\n</template>\n```",
+  "common_misunderstanding": "1. 混淆useRouter和useRoute，前者用于导航操作，后者用于获取当前路由信息\n2. 忘记在main.ts中app.use(router)安装路由插件",
+  "error_cases": [
+    {
+      "error": "No match found for location with path",
+      "description": "导航到一个未定义的路由路径",
+      "solution": "检查routes配置中是否包含该路径，或添加catch-all路由（/:pathMatch(.*)*）处理404"
+    }
+  ],
+  "related_terms": ["vue_composition-api", "vue_options-api"],
+  "tags": ["vue", "路由", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

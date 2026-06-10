@@ -1,0 +1,19 @@
+{
+  "id": "python_pydantic_computed_field",
+  "term": "Pydantic Computed Field",
+  "translation": "Pydantic 计算字段",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Pydantic v2 中的 @computed_field 装饰器，用于定义基于模型其他字段动态计算的属性，该属性会包含在序列化输出中。",
+  "actual_meaning": "将 Python 的 @property 与 Pydantic 模型结合，让计算属性也能参与序列化、JSON Schema 生成等流程。",
+  "when_used": "需要存储冗余数据以提高查询效率，或需要动态计算字段值但又希望它出现在 API 响应中时。",
+  "example": "from pydantic import BaseModel, computed_field\n\nclass Order(BaseModel):\n    price: float\n    quantity: int\n\n    @computed_field\n    @property\n    def total(self) -> float:\n        return self.price * self.quantity",
+  "best_practices": ["计算逻辑应保持幂等和无副作用", "为 computed_field 指定返回类型注解以生成正确的 JSON Schema", "避免在计算字段中执行耗时操作"],
+  "common_mistakes": ["忘记添加 @property 装饰器", "计算字段依赖未定义的外部状态", "在序列化时忽略 computed_field 的存在"],
+  "error_cases": [{"error": "computed_field 输出中缺少预期字段", "solution": "确认同时使用了 @computed_field 和 @property 两个装饰器"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["pydantic-v2", "pydantic-field"], "next_skills": ["pydantic-model-validator", "pydantic-serialization"], "related_skills": ["pydantic-settings"], "scenarios": ["API 响应中包含派生数据", "数据库模型中的冗余计算列"]},
+  "related_terms": ["pydantic-v2", "pydantic-field", "computed-field"],
+  "tags": ["pydantic", "v2", "computed-field", "serialization"],
+  "source": "Pydantic v2 官方文档"
+}

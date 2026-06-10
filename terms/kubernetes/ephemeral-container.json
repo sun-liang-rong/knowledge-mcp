@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_ephemeral_container",
+  "term": "Ephemeral Container",
+  "translation": "临时容器",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "临时容器是一种特殊的容器类型，可以临时添加到正在运行的 Pod 中，用于调试和故障排查，不会自动重启。",
+  "actual_meaning": "当 Pod 中的容器崩溃或缺少调试工具时，可以注入临时容器共享进程和网络命名空间进行诊断。",
+  "when_used": "调试崩溃的容器、检查无 shell 的容器（如 distroless）、诊断网络问题。",
+  "example": "kubectl debug -it pod/my-pod --image=busybox --target=my-container\n# 或使用 ephemeral containers API",
+  "best_practices": ["使用轻量级调试镜像如 busybox 或 nicolaka/netshoot", "调试完成后及时清理", "在安全策略中允许临时容器的使用"],
+  "common_mistakes": ["Pod 未处于 Running 状态无法注入", "忘记指定 --target 导致无法共享进程命名空间", "使用过大的调试镜像浪费资源"],
+  "error_cases": [{"error": "ephemeral containers are disabled", "solution": "确认 Kubernetes 版本 >= 1.23 且 EphemeralContainers feature gate 已启用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["pod"], "next_skills": ["pod-security-standards"], "related_skills": ["sidecar-container", "init-container"], "scenarios": ["Pod 调试", "故障排查", "网络诊断"]},
+  "related_terms": ["init-container", "sidecar-container", "kubectl"],
+  "tags": ["kubernetes", "debugging", "ephemeral"],
+  "source": "https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/"
+}

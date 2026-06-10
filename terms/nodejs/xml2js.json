@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_xml2js",
+  "term": "xml2js",
+  "translation": "xml2js",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "xml2js 是 Node.js 的 XML 到 JavaScript 对象转换库，支持双向转换。",
+  "实际含义": "xml2js.parseStringPromise() 将 XML 字符串解析为 JS 对象，new Builder().buildObject() 将 JS 对象转为 XML。支持丰富的配置选项。",
+  "when_used": "解析 XML API 响应、XML 配置文件处理、SOAP 服务集成时。",
+  "example": "const { parseStringPromise, Builder } = require('xml2js');\n\n// XML 转 JS 对象\nconst xml = '<root><item id=\"1\"><name>Hello</name></item></root>';\nconst result = await parseStringPromise(xml, {\n  explicitArray: false,\n  mergeAttrs: true\n});\nconsole.log(result.root.item); // { id: '1', name: 'Hello' }\n\n// JS 对象转 XML\nconst builder = new Builder({ rootName: 'request' });\nconst xmlStr = builder.buildObject({\n  action: 'login',\n  data: { username: 'user', password: 'pass' }\n});",
+  "best_practices": ["使用 parseStringPromise 处理异步", "配置 explicitArray: false 简化输出", "处理大型 XML 时使用流式解析"],
+  "common_mistakes": ["不理解 explicitArray 默认行为", "XML 命名空间处理不当", "大文件不使用流式解析"],
+  "error_cases": [{"error": "XML 解析结果结构不符合预期", "solution": "调整 explicitArray、mergeAttrs、explicitRoot 等配置选项"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": [], "related_skills": ["csv-parser"], "scenarios": ["XML 解析", "SOAP 集成", "配置文件"]},
+  "related_terms": ["csv-parser"],
+  "tags": ["xml", "parser", "data"],
+  "source": "https://github.com/Leonidas-from-XIV/node-xml2js"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "devops_pulumi-dynamic",
+  "term": "Pulumi Dynamic Provider",
+  "translation": "Pulumi 动态提供者",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "expert",
+  "definition": "Pulumi Dynamic Provider 允许在代码中内联定义自定义资源的 CRUD 逻辑，无需编写完整的 Provider 插件。",
+  "actual_meaning": "Dynamic Provider 是轻量级的自定义资源扩展机制，适合需要调用非标准 API 或执行自定义逻辑的场景。",
+  "when_used": "需要创建自定义资源但不想开发完整的 Pulumi Provider 插件时使用。",
+  "example": "import * as pulumi from \"@pulumi/pulumi\";\n\nclass MyResourceProvider implements pulumi.dynamic.ResourceProvider {\n  async create(inputs: any) {\n    const id = await callExternalAPI(inputs);\n    return { id, outs: { result: \"created\" } };\n  }\n  async update(id: string, olds: any, news: any) {\n    return { outs: { result: \"updated\" } };\n  }\n  async delete(id: string, props: any) {\n    await cleanupResource(id);\n  }\n}\n\nconst resource = new pulumi.dynamic.Resource(\"my-resource\", {\n  input: \"value\",\n}, { provider: new MyResourceProvider() });",
+  "best_practices": ["实现所有 CRUD 方法确保资源完整管理", "在 create 中返回稳定的 id", "处理错误时返回有意义的错误信息", "考虑是否真的需要 Dynamic Provider 还是 Component 就够了"],
+  "common_mistakes": ["未实现 delete 导致资源删除时无法清理", "create 返回的 id 不稳定导致状态混乱", "在 Dynamic Provider 中执行耗时操作导致超时"],
+  "error_cases": [{"error": "dynamic provider create failed", "solution": "检查 create 方法的实现逻辑和外部 API 调用"}, {"error": "resource update is not supported", "solution": "实现 update 方法或使用 deleteBeforeReplace 策略"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["pulumi-component", "pulumi-provider"], "next_skills": [], "related_skills": ["terraform-provider-development"], "scenarios": ["自定义 API 集成", "非标准资源管理", "快速原型开发"]},
+  "related_terms": ["pulumi-component", "pulumi-provider"],
+  "tags": ["pulumi", "dynamic", "custom-resource", "infrastructure-as-code"],
+  "source": "Pulumi Documentation"
+}

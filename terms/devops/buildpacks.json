@@ -1,0 +1,19 @@
+{
+  "id": "devops_buildpacks",
+  "term": "Buildpacks",
+  "translation": "构建包",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "自动检测源代码语言和框架并生成OCI兼容容器镜像的工具，无需编写Dockerfile。",
+  "actual_meaning": "Buildpacks是Cloud Foundry开创的容器镜像构建方案，现由CNCF维护。它自动检测项目语言（Node.js、Java、Go等），执行依赖安装、编译和运行时配置，输出标准OCI镜像。支持多阶段构建（detect和build两个阶段），安全基线镜像自动更新。",
+  "when_used": "1. 团队不熟悉Dockerfile但需要容器化\n2. 需要统一的镜像构建标准\n3. 需要自动的安全基线更新\n4. PaaS平台的应用构建",
+  "example": "```bash\n# 使用pack CLI构建\npack build myapp --builder paketobuildpacks/builder:base\n\n# 指定构建包\npack build myapp \\\n  --builder paketobuildpacks/builder:base \\\n  --buildpack paketo-buildpacks/nodejs\n\n# 使用project.toml配置\n# [[build.buildpacks]]\n# uri = \"gcr.io/paketo-buildpacks/nodejs\"\n\n# 查看检测结果\npack build --detect myapp\n```",
+  "best_practices": ["使用官方Builder镜像确保安全基线", "通过project.toml配置构建行为", "定期更新Builder获取安全补丁"],
+  "common_mistakes": ["Builder版本过旧导致安全漏洞", "未配置BP_NODE_VERSION等环境变量导致版本不匹配", "自定义Buildpack的detect阶段逻辑不正确"],
+  "error_cases": [{"error": "No buildpack passed detection", "solution": "检查项目结构是否符合Buildpack的检测规则"}, {"error": "Build failed at compile step", "solution": "检查依赖配置文件是否正确，查看build日志定位具体错误"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker"], "next_skills": ["cloud-native-buildpacks", "s2i"], "related_skills": ["kaniko"], "scenarios": ["无Dockerfile容器化", "标准化镜像构建"]},
+  "related_terms": ["devops_cloud_native_buildpacks"],
+  "tags": ["devops", "容器", "Buildpacks", "镜像构建", "CNCF"],
+  "source": "开发者知识图谱"
+}

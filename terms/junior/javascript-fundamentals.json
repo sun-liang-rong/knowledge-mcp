@@ -1,0 +1,45 @@
+{
+  "id": "junior_javascript",
+  "term": "JavaScript Fundamentals",
+  "translation": "JavaScript基础",
+  "category": "junior",
+  "sub_category": "编程语言",
+  "difficulty": "beginner",
+  "definition": "JavaScript语言的核心概念和基础知识。",
+  "actual_meaning": "JavaScript是Web开发的核心语言，也是全栈开发的基础。掌握JavaScript基础包括变量、数据类型、函数、对象、数组、异步编程等。这些知识是学习React、Node.js等框架的前提。",
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": [],
+    "next_skills": ["typescript", "react_basics", "nodejs_basics"],
+    "related_skills": ["html_css", "dom_manipulation"],
+    "scenarios": ["实现网页交互", "处理用户输入", "异步数据请求"]
+  },
+  "when_used": "1. 实现网页交互功能时\n2. 处理用户输入和事件时\n3. 发起异步请求获取数据时\n4. 操作DOM元素时\n5. 处理表单验证时",
+  "example": "```javascript\n// 1. 变量和数据类型\nlet name = 'John';           // 字符串\nconst age = 25;              // 数字\nlet isStudent = true;        // 布尔值\nlet hobbies = ['reading', 'coding'];  // 数组\nlet person = { name, age };  // 对象\n\n// 2. 函数\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}\n\nconst add = (a, b) => a + b;\n\n// 3. 数组操作\nconst numbers = [1, 2, 3, 4, 5];\nconst doubled = numbers.map(n => n * 2);\nconst evens = numbers.filter(n => n % 2 === 0);\nconst sum = numbers.reduce((acc, n) => acc + n, 0);\n\n// 4. 异步编程\nasync function fetchUser(id) {\n  try {\n    const response = await fetch(`/api/users/${id}`);\n    const user = await response.json();\n    return user;\n  } catch (error) {\n    console.error('Failed to fetch user:', error);\n  }\n}\n\n// 5. 解构赋值\nconst { name: userName, age: userAge } = person;\nconst [first, second, ...rest] = numbers;\n\n// 6. 模板字符串\nconst message = `Hello, ${name}! You are ${age} years old.`;\n\n// 7. 类\nclass User {\n  constructor(name, email) {\n    this.name = name;\n    this.email = email;\n  }\n  \n  greet() {\n    return `Hi, I'm ${this.name}`;\n  }\n}\n```",
+  "common_misunderstanding": "1. var和let/const一样：var有函数作用域，let/const有块作用域\n2. ==和===一样：==会类型转换，===不会\n3. 回调地狱无法避免：可以使用async/await\n4. JavaScript是面向对象：JavaScript是基于原型的\n5. 不需要学习基础：基础不牢会影响后续学习",
+  "error_cases": [
+    {
+      "error": "变量提升问题",
+      "description": "var声明的变量会被提升",
+      "solution": "使用let/const代替var"
+    },
+    {
+      "error": "this指向问题",
+      "description": "this在不同上下文指向不同",
+      "solution": "使用箭头函数或bind"
+    },
+    {
+      "error": "异步处理错误",
+      "description": "未正确处理异步错误",
+      "solution": "使用try/catch或.catch()"
+    }
+  ],
+  "related_terms": ["typescript", "react_basics", "nodejs_basics", "dom_manipulation"],
+  "upstream_concepts": ["html_css"],
+  "downstream_concepts": ["typescript", "react_basics", "nodejs_basics"],
+  "tags": ["初级", "JavaScript", "编程基础"],
+  "source": "MDN JavaScript文档, JavaScript高级程序设计",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

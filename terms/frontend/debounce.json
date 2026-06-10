@@ -1,0 +1,19 @@
+{
+  "id": "frontend_debounce",
+  "term": "Debounce",
+  "translation": "防抖",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "在事件停止触发一段时间后才执行回调，避免频繁调用。",
+  "actual_meaning": "防抖通过延迟执行函数，在连续触发期间重置计时器，确保只在用户停止操作后才执行。常用于搜索框输入、窗口resize等高频事件。",
+  "when_used": "1. 搜索框输入联想\n2. 窗口resize事件\n3. 按钮防重复点击",
+  "example": "```javascript\nfunction debounce(fn, delay) {\n  let timer = null;\n  return function(...args) {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn.apply(this, args), delay);\n  };\n}\n\nconst search = debounce((query) => {\n  fetch(`/api/search?q=${query}`);\n}, 300);\n\ninput.addEventListener('input', (e) => search(e.target.value));\n```",
+  "best_practices": ["根据场景选择合适的延迟时间", "使用lodash.debounce等成熟库"],
+  "common_mistakes": ["防抖和节流概念混淆", "未在组件卸载时取消防抖"],
+  "error_cases": [{"error": "搜索结果不响应", "solution": "检查延迟时间是否过长，或是否正确绑定this"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_closures"], "next_skills": ["throttle"], "related_skills": ["performance_optimization"], "scenarios": ["搜索优化", "事件处理"]},
+  "related_terms": ["throttle", "request_animation_frame", "event_handling"],
+  "tags": ["performance", "patterns", "javascript"],
+  "source": "开发者知识图谱"
+}

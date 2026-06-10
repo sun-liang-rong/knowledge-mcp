@@ -1,0 +1,19 @@
+{
+  "id": "testing_webdriverio",
+  "term": "WebDriverIO",
+  "translation": "WebDriverIO测试框架",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "基于WebDriver协议的自动化测试框架，支持Web和移动应用测试，提供同步和异步API，插件生态丰富。",
+  "actual_meaning": "WebDriverIO（WDIO）是功能全面的自动化测试框架。支持WebDriver和DevTools两种协议。可测试Web、iOS和Android应用。提供Page Object模式、同步API（通过async/await转换）。插件系统支持截图、报告、云测试平台集成。与Selenium/Appium生态兼容。",
+  "when_used": "1. Web应用E2E测试\n2. 移动应用自动化测试\n3. 跨平台测试\n4. 需要同步API的测试场景",
+  "example": "```javascript\ndescribe('Login Page', () => {\n  it('should login successfully', async () => {\n    await browser.url('/login');\n\n    await $('#username').setValue('user@example.com');\n    await $('#password').setValue('password123');\n    await $('button[type=\"submit\"]').click();\n\n    await expect(browser).toHaveUrl('/dashboard');\n    await expect($('.welcome-message')).toBeDisplayed();\n  });\n\n  it('should handle API mock', async () => {\n    await browser.mock('/api/data')\n      .respond({ data: 'mocked' });\n\n    await browser.url('/page');\n    await expect($('.data')).toHaveText('mocked');\n  });\n});\n\n// wdio.conf.js\n// exports.config = {\n//   runner: 'local',\n//   specs: ['./tests/**/*.test.js'],\n//   capabilities: [{\n//     browserName: 'chrome'\n//   }],\n//   services: ['chromedriver'],\n//   framework: 'mocha'\n// };\n```",
+  "best_practices": ["使用Page Object Model组织测试", "使用browser.mock模拟API", "配置合理的等待策略"],
+  "common_mistakes": ["同步/异步API混用导致错误", "未配置等待导致元素未找到", "选择器过于脆弱导致测试不稳定"],
+  "error_cases": [{"error": "Element not found", "solution": "使用waitForExist或更稳定的选择器"}, {"error": "Session not created", "solution": "检查浏览器驱动版本是否匹配"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["selenium-test"], "next_skills": [], "related_skills": ["testcafe"], "scenarios": ["Web和移动测试", "跨平台自动化"]},
+  "related_terms": [],
+  "tags": ["testing", "WebDriverIO", "WebDriver", "移动测试", "跨平台"],
+  "source": "开发者知识图谱"
+}

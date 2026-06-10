@@ -1,0 +1,28 @@
+{
+  "id": "backend_request_validation",
+  "term": "Request Validation",
+  "translation": "请求验证",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "请求验证是在处理API请求前，对请求参数、请求体和请求头进行合法性校验的过程。",
+  "actual_meaning": "第一道防线，确保进入业务逻辑的数据是合法的，防止脏数据和安全攻击。",
+  "when_used": "所有API入口、用户输入处理、外部数据接收。",
+  "example": "from pydantic import BaseModel, validator\n\nclass CreateUserRequest(BaseModel):\n    name: str\n    email: str\n    age: int\n    \n    @validator('age')\n    def age_must_be_positive(cls, v):\n        if v < 0 or v > 150:\n            raise ValueError('invalid age')\n        return v",
+  "best_practices": [
+    "使用schema验证库（Pydantic, Joi, Zod）",
+    "验证失败返回400和详细的错误信息",
+    "在边界层（中间件/路由）完成验证"
+  ],
+  "common_mistakes": [
+    "信任客户端数据直接用于业务逻辑",
+    "验证规则不一致导致数据不规范"
+  ],
+  "error_cases": [
+    {"error": "ValidationError: field required", "solution": "返回400状态码和具体的字段错误信息"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api", "middleware"], "next_skills": ["response-serialization", "error-handling"], "related_skills": ["validation", "pydantic"], "scenarios": ["API安全", "数据校验"]},
+  "related_terms": ["validation", "response-serialization", "error-handling"],
+  "tags": ["安全", "数据校验", "API设计"],
+  "source": "OWASP API安全指南"
+}

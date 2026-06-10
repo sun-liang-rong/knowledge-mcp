@@ -1,0 +1,19 @@
+{
+  "id": "database_vacuum",
+  "term": "VACUUM",
+  "translation": "清理/空间回收",
+  "layer": "术语层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "PostgreSQL中用于回收被死亡元组(dead tuples)占用空间的维护操作，是MVCC机制的必要维护过程。",
+  "actual_meaning": "PostgreSQL的MVCC不立即删除旧行版本，而是标记为死亡元组。VACUUM清理这些元组以回收空间。AUTOVACUUM自动执行。VACUUM FULL会锁表重建。",
+  "when_used": "表产生大量更新和删除后；表膨胀影响查询性能时；定期自动维护；MVCC版本链过长时。",
+  "example": "-- 手动VACUUM\nVACUUM orders;\n-- 完全清理（会锁表）\nVACUUM FULL orders;\n-- 分析统计信息\nVACUUM ANALYZE orders;\n\n-- 查看膨胀情况\nSELECT schemaname, relname, n_dead_tup, n_live_tup\nFROM pg_stat_user_tables\nWHERE n_dead_tup > 10000;",
+  "best_practices": ["启用AUTOVACUUM并合理配置参数", "针对高更新表调整autovacuum_vacuum_scale_factor", "监控死亡元组数量和表膨胀率", "避免在业务高峰期执行VACUUM FULL"],
+  "common_mistakes": ["禁用AUTOVACUUM导致表无限膨胀", "对大表执行VACUUM FULL导致长时间锁表", "autovacuum配置参数过于保守", "不监控表膨胀导致性能持续下降"],
+  "error_cases": [{"error": "表膨胀到原始大小的数十倍，查询极慢", "solution": "使用pg_repack在线重组表空间，或在维护窗口执行VACUUM FULL，之后调整AUTOVACUUM参数"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_mvcc", "database_wal"], "next_skills": ["database_query-optimization"], "related_skills": ["database_mvcc", "database_postgresql"], "scenarios": ["PostgreSQL日常维护", "表膨胀治理", "MVCC版本清理"]},
+  "related_terms": ["mvcc", "postgresql", "wal", "transaction"],
+  "tags": ["vacuum", "postgresql", "maintenance", "mvcc"],
+  "source": "PostgreSQL官方文档"
+}

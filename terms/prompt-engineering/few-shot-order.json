@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_few_shot_order",
+  "term": "Few-Shot Example Ordering",
+  "translation": "Few-Shot示例排序",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "few-shot示例在prompt中的排列顺序对模型输出质量的影响。",
+  "actual_meaning": "研究表明LLM对few-shot示例的顺序敏感。最后几个示例对输出影响最大(recency bias)。最佳实践是将最相关的示例放在最后，或随机化顺序减少偏差。",
+  "when_used": "设计few-shot prompt时；评估示例顺序对输出的影响；构建稳定的few-shot系统。",
+  "example": "# 示例顺序的影响\n# 方案1: 简单到复杂\nexamples_ordered = [\n    ('简单输入', '简单输出'),\n    ('中等输入', '中等输出'),\n    ('复杂输入', '复杂输出'),  # 最相关的放最后\n]\n\n# 方案2: 随机化减少偏差\nimport random\nrandom.shuffle(examples_ordered)\n\n# 方案3: 语义排序(与输入最相似的放最后)\ndef order_by_similarity(query, examples, embed_fn):\n    query_emb = embed_fn(query)\n    scored = [(cosine_sim(query_emb, embed_fn(ex[0])), ex) for ex in examples]\n    scored.sort(key=lambda x: x[0])\n    return [ex for _, ex in scored]  # 最相似的在最后",
+  "best_practices": ["将最相关的示例放在最后", "或随机化顺序减少顺序偏差", "保持示例格式一致性", "覆盖不同类型的输入"],
+  "common_mistakes": ["所有示例都是同一类型", "示例顺序固定导致系统偏差", "示例质量参差不齐"],
+  "error_cases": [{"error": "输出质量随示例顺序变化大", "solution": "使用语义排序或随机化"}, {"error": "模型只学习了最后几个示例的模式", "solution": "增加示例多样性，覆盖不同模式"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["few-shot-pe"], "next_skills": ["dynamic-few-shot", "example-selection"], "related_skills": ["few-shot-pe", "prompt-optimization"], "scenarios": ["few-shot设计", "稳定性优化"]},
+  "related_terms": ["few-shot-pe", "prompt-optimization", "in-context-learning"],
+  "tags": ["优化", "few-shot", "稳定性"],
+  "source": "Few-Shot Learning研究"
+}

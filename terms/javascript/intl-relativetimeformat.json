@@ -1,0 +1,19 @@
+{
+  "id": "js_intl_relativetimeformat",
+  "term": "Intl.RelativeTimeFormat",
+  "translation": "相对时间格式化",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "ECMAScript Internationalization API 提供的相对时间格式化对象，生成「3 天前」「5 分钟后」等本地化相对时间字符串。",
+  "actual_meaning": "Intl.RelativeTimeFormat 根据 locale 格式化相对时间。支持多种单位（year、month、week、day、hour、minute、second）和样式（long、short、narrow）。自动处理单复数和语法变化。",
+  "when_used": "1. 评论时间显示（3 小时前）\n2. 文章发布时间\n3. 通知时间\n4. 任务截止时间",
+  "example": "```javascript\nconst rtf = new Intl.RelativeTimeFormat('zh-CN', { numeric: 'auto' });\n\nrtf.format(-1, 'day');   // '昨天'\nrtf.format(-2, 'day');   // '前天'\nrtf.format(0, 'day');    // '今天'\nrtf.format(1, 'day');    // '明天'\nrtf.format(3, 'month');  // '3个月后'\nrtf.format(-5, 'minute'); // '5分钟前'\n\n// 英文\nconst rtfEn = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });\nrtfEn.format(-1, 'day');  // 'yesterday'\nrtfEn.format(-3, 'hour'); // '3 hours ago'\n\n// style 选项\nconst rtfShort = new Intl.RelativeTimeFormat('zh-CN', {\n  numeric: 'always',\n  style: 'short'\n});\nrtfShort.format(-1, 'day'); // '1天前'\n\n// 计算相对时间\nfunction getRelativeTime(date) {\n  const now = new Date();\n  const diff = date - now;\n  const units = [\n    { unit: 'year', ms: 365 * 24 * 60 * 60 * 1000 },\n    { unit: 'month', ms: 30 * 24 * 60 * 60 * 1000 },\n    { unit: 'day', ms: 24 * 60 * 60 * 1000 },\n    { unit: 'hour', ms: 60 * 60 * 1000 },\n    { unit: 'minute', ms: 60 * 1000 }\n  ];\n\n  for (const { unit, ms } of units) {\n    if (Math.abs(diff) >= ms) {\n      return rtf.format(Math.round(diff / ms), unit);\n    }\n  }\n  return rtf.format(0, 'second');\n}\n```",
+  "best_practices": ["使用 numeric: 'auto' 显示「昨天」而非「1 天前」", "缓存 RelativeTimeFormat 实例", "结合 Date 计算时间差", "根据场景选择 long/short/narrow 样式"],
+  "common_mistakes": ["数值为正表示未来，负表示过去", "不理解 numeric: 'auto' 和 'always' 的区别", "未缓存实例影响性能", "单位名称拼写错误"],
+  "error_cases": [{"error": "Invalid unit", "solution": "使用正确的单位名称：year/month/week/day/hour/minute/second"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["intl"], "next_skills": [], "related_skills": ["intl-datetimeformat", "intl-listformat"], "scenarios": ["时间显示", "社交功能", "通知系统"]},
+  "related_terms": ["intl-datetimeformat", "intl-numberformat", "intl"],
+  "tags": ["javascript", "Intl", "国际化", "时间"],
+  "source": "开发者知识图谱"
+}

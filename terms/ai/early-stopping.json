@@ -1,0 +1,19 @@
+{
+  "id": "ai_early_stopping",
+  "term": "Early Stopping",
+  "translation": "早停法",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "在模型训练过程中，当验证集性能不再提升时提前终止训练的正则化技术。",
+  "actual_meaning": "在实际开发中，早停法是最常用的正则化手段之一，通过监控验证集损失或准确率，在过拟合发生前停止训练，同时保存最佳模型权重。",
+  "when_used": "训练深度学习模型、防止过拟合、节省训练时间时使用。",
+  "example": "early_stopping = EarlyStopping(monitor='val_loss', patience=10, restore_best_weights=True)\nmodel.fit(X_train, y_train, validation_data=(X_val, y_val), callbacks=[early_stopping])",
+  "best_practices": ["设置合理的patience值", "监控验证集损失而非准确率", "保存最佳模型权重"],
+  "common_mistakes": ["patience设置过小导致欠拟合", "监控训练集而非验证集", "没有恢复最佳权重"],
+  "error_cases": [{"error": "训练过早停止", "solution": "增大patience值或调整学习率"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["machine-learning", "overfitting"], "next_skills": ["learning-rate-scheduler"], "related_skills": ["regularization", "dropout"], "scenarios": ["模型训练", "防止过拟合"]},
+  "related_terms": ["overfitting", "regularization", "learning-curve"],
+  "tags": ["training", "regularization", "stopping"],
+  "source": "深度学习实践"
+}

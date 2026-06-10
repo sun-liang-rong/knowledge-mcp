@@ -1,0 +1,19 @@
+{
+  "id": "devops_dependency_check",
+  "term": "Dependency Check",
+  "translation": "依赖检查",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "自动化分析项目依赖树，检测已知漏洞、过期版本和安全风险的过程。",
+  "actual_meaning": "依赖检查包括多个维度：已知漏洞（CVE）、过期版本、弃用警告、许可证风险和供应链攻击。工具如OWASP Dependency-Check、Snyk、npm audit、pip audit等可自动扫描并报告。在CI/CD中集成依赖检查可在问题依赖被合并前拦截。",
+  "when_used": "1. CI/CD中的依赖安全门禁\n2. 定期扫描项目依赖的已知漏洞\n3. 引入新依赖前的安全评估\n4. 供应链攻击检测",
+  "example": "```bash\n# npm依赖检查\nnpm audit\nnpm audit --audit-level=high\n\n# Python依赖检查\npip-audit\nsafety check\n\n# OWASP Dependency-Check\ndependency-check --project MyApp --scan ./src --out ./report\n\n# Snyk\nsnyk test\nsnyk monitor\n```",
+  "best_practices": ["在CI/CD中配置依赖检查为必须通过的门禁", "使用--fail-on配置失败阈值", "定期更新依赖以获取安全补丁"],
+  "common_mistakes": ["忽略开发依赖的漏洞", "仅检查直接依赖而忽略传递依赖", "漏洞修复后未验证修复是否有效"],
+  "error_cases": [{"error": "Critical vulnerability found", "solution": "更新依赖到修复版本，或查找替代库"}, {"error": "Dependency check timeout", "solution": "配置缓存或使用增量扫描减少扫描时间"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["license-check", "vulnerability-db"], "related_skills": ["sbom-devops"], "scenarios": ["依赖安全扫描", "供应链安全"]},
+  "related_terms": ["devops_license_check"],
+  "tags": ["devops", "安全", "依赖", "漏洞", "供应链"],
+  "source": "开发者知识图谱"
+}

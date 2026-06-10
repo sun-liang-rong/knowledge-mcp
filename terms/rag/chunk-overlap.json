@@ -1,0 +1,19 @@
+{
+  "id": "rag_chunk-overlap",
+  "term": "Chunk Overlap",
+  "translation": "块重叠",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "beginner",
+  "definition": "相邻文本块之间重叠的部分，用于保持上下文连贯性，防止信息在分割边界处丢失。",
+  "actual_meaning": "Chunk Overlap在实际开发中是分割策略的关键参数，适当的重叠确保跨块的信息不会被遗漏。",
+  "when_used": "在配置任何文本分割器时都需要设置chunkOverlap参数。",
+  "example": "// Chunk Overlap效果对比\n// 无重叠:\n// Chunk 1: \"...用户需要登录后才能访问\"\n// Chunk 2: \"个人中心页面显示用户信息...\"\n// -> \"登录后\" 和 \"个人中心\" 的关联丢失\n\n// 有重叠:\n// Chunk 1: \"...用户需要登录后才能访问\"\n// Chunk 2: \"登录后才能访问个人中心页面显示用户信息...\"\n// -> 关联保持\n\nconst splitter = new RecursiveCharacterTextSplitter({\n  chunkSize: 1000,\n  chunkOverlap: 200,  // 20%重叠\n});\n\n// 推荐重叠比例:\n// - 一般文本: 10-20%\n// - 技术文档: 15-25%\n// - 法律合同: 20-30%",
+  "best_practices": ["重叠设为chunkSize的10-20%", "根据文档类型调整重叠比例", "监控重叠带来的token额外消耗", "测试重叠对检索效果的影响"],
+  "common_mistakes": ["不设置overlap导致边界信息丢失", "overlap过大导致存储和token浪费", "所有文档使用相同overlap"],
+  "error_cases": [{"error": "答案跨越两个块无法获取完整信息", "solution": "增加overlap或使用parent-child分割"}, {"error": "存储空间过大", "solution": "降低overlap比例或使用语义分割"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["rag_text-splitter"], "next_skills": ["rag_chunk-metadata"], "related_skills": ["rag_recursive-character-splitter"], "scenarios": ["分割参数调优", "检索质量优化"]},
+  "related_terms": ["text-splitter", "chunking", "chunk-metadata"],
+  "tags": ["splitting", "overlap", "tuning"],
+  "source": "RAG最佳实践"
+}

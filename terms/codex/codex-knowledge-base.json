@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-knowledge-base",
+  "term": "Codex Knowledge Base",
+  "translation": "Codex知识库",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "基于Codex API构建的知识库系统，通过RAG架构将私有文档索引化，使模型能够基于特定领域知识回答问题。",
+  "actual_meaning": "Knowledge Base将企业文档、产品手册、技术文档等私有数据通过embedding索引化，结合向量数据库存储。用户提问时先检索相关文档片段，再作为上下文送给LLM生成回答。是企业AI应用的核心架构。",
+  "when_used": "1. 企业内部知识问答\n2. 产品文档智能客服\n3. 技术支持自动化\n4. 法律/合规文档查询\n5. 学术文献检索",
+  "example": "```python\nfrom openai import OpenAI\nimport chromadb\n\nclient = OpenAI()\nchroma = chromadb.Client()\n\nclass KnowledgeBase:\n    def __init__(self, collection_name: str):\n        self.collection = chroma.create_collection(name=collection_name)\n        self.client = OpenAI()\n\n    def add_documents(self, docs: list[str], metadata: list[dict] = None):\n        \"\"\"添加文档到知识库\"\"\"\n        # 生成embeddings\n        response = self.client.embeddings.create(\n            input=docs, model=\"text-embedding-3-small\"\n        )\n        embeddings = [d.embedding for d in response.data]\n\n        # 存入向量数据库\n        self.collection.add(\n            documents=docs,\n            embeddings=embeddings,\n            ids=[f\"doc_{i}\" for i in range(len(docs))],\n            metadatas=metadata or [{} for _ in docs]\n        )\n\n    def query(self, question: str, top_k: int = 3) -> str:\n        \"\"\"查询知识库并生成回答\"\"\"\n        # 检索相关文档\n        query_embedding = self.client.embeddings.create(\n            input=question, model=\"text-embedding-3-small\"\n        ).data[0].embedding\n\n        results = self.collection.query(\n            query_embeddings=[query_embedding],\n            n_results=top_k\n        )\n\n        # 构建上下文\n        context = \"\\n---\\n\".join(results['documents'][0])\n\n        # 生成回答\n        response = self.client.chat.completions.create(\n            model=\"gpt-4\",\n            messages=[\n                {\"role\": \"system\", \"content\": f\"基于以下知识库内容回答问题。如果知识库中没有相关信息，请说明。\\n\\n知识库内容:\\n{context}\"},\n                {\"role\": \"user\", \"content\": question}\n            ]\n        )\n        return response.choices[0].message.content\n\n# 使用示例\nkb = KnowledgeBase(\"product_docs\")\nkb.add_documents([\n    \"产品A支持Windows和Mac系统\",\n    \"产品B的价格是每年999元\",\n    \"技术支持邮箱: support@example.com\"\n])\nanswer = kb.query(\"产品A支持什么操作系统？\")\n```",
+  "best_practices": ["文档分块（chunking）提高检索精度", "添加元数据便于过滤", "定期更新知识库保持最新"],
+  "common_mistakes": ["文档过大导致embedding质量差", "不处理知识库中找不到答案的情况", "不更新知识库导致信息过时"],
+  "error_cases": [{"error": "检索结果不相关", "solution": "优化chunking策略和embedding模型"}, {"error": "回答幻觉", "solution": "在prompt中明确要求基于知识库内容回答"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-embedding-model", "codex-hybrid-search"], "next_skills": [], "related_skills": ["codex-reranking"], "scenarios": ["企业AI", "智能客服"]},
+  "related_terms": ["codex-embedding-model", "codex-hybrid-search", "codex-reranking", "codex-rag"],
+  "tags": ["codex", "knowledge-base", "rag", "enterprise"],
+  "source": "RAG架构最佳实践"
+}

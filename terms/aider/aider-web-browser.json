@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-web-browser",
+  "term": "Aider Web Browser",
+  "translation": "Aider网页浏览",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider的网页浏览功能，通过Playwright控制浏览器访问网页，将网页内容作为上下文提供给AI。",
+  "actual_meaning": "Web Browser让Aider可以访问在线文档、API参考、Stack Overflow等网页内容。AI可以看到网页内容并基于其进行编码。对于查阅最新文档和示例代码非常有用。",
+  "when_used": "1. 查阅最新API文档\n2. 参考在线代码示例\n3. 查看设计稿\n4. 获取实时信息\n5. 浏览技术博客",
+  "example": "```bash\n# 添加URL作为上下文\n/add https://docs.python.org/3/library/asyncio.html\n\n# 添加多个URL\n/add https://fastapi.tiangolo.com/tutorial/\n/add https://pydantic-docs.helpmanual.io/\n\n# 在会话中添加\n/add https://stackoverflow.com/questions/12345\n\n# 浏览器功能需要安装\npip install playwright\nplaywright install\n```\n\n```bash\n# 使用网页内容\n/add https://react.dev/reference/react/useState\n> 根据这个文档实现一个自定义hook\n\n# 查看设计稿\n/add https://figma.com/file/xxx\n> 根据这个设计稿实现页面\n\n# 参考API文档\n/add https://api.example.com/docs\n> 实现这个API的客户端\n```\n\n```\n# 网页浏览工作流\n# 1. 添加相关文档URL\n/add https://docs.python.org/3/library/json.html\n\n# 2. 描述任务\n> 实现一个JSON序列化工具\n\n# 3. AI参考文档生成代码\n# AI会基于网页内容生成实现\n```",
+  "best_practices": ["添加官方文档作为上下文", "添加API参考确保正确使用", "添加示例代码参考"],
+  "common_mistakes": ["网页内容太长消耗大量token", "添加不相关的网页", "不更新过时的文档链接"],
+  "error_cases": [{"error": "Browser not installed", "solution": "运行playwright install安装浏览器"}, {"error": "URL not accessible", "solution": "检查URL是否需要认证或VPN"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-add-file"], "next_skills": ["aider-url-fetch"], "related_skills": ["aider-context"], "scenarios": ["文档查阅", "在线参考"]},
+  "related_terms": ["aider-url-fetch", "aider-context"],
+  "tags": ["aider", "browser", "web", "documentation"],
+  "source": "Aider文档 Web Browsing"
+}

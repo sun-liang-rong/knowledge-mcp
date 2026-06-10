@@ -1,0 +1,19 @@
+{
+  "id": "cloud_load-balancer-cloud",
+  "term": "Load Balancer",
+  "translation": "负载均衡器",
+  "layer": "概念层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "将入站流量自动分配到多个后端服务器的服务，提高应用的可用性和容错能力。",
+  "actual_meaning": "AWS 提供三种负载均衡器：ALB（应用层，HTTP/HTTPS）、NLB（网络层，TCP/UDP）、CLB（传统，已不推荐）。ALB 是最常用的，支持基于路径/主机的路由、WebSocket、gRPC，配合 Target Group 实现健康检查和流量分配。",
+  "when_used": "Web 应用需要高可用部署时、微服务的流量入口时、需要 SSL 终止时、多后端服务的流量分配时。",
+  "example": "# ALB 创建和配置\naws elbv2 create-load-balancer \\\n  --name my-alb \\\n  --subnets subnet-1a subnet-1b \\\n  --security-groups sg-0123456789\n\n# 创建 Target Group\naws elbv2 create-target-group \\\n  --name my-targets \\\n  --protocol HTTP \\\n  --port 80 \\\n  --vpc-id vpc-0123456789 \\\n  --health-check-path /health\n\n# 创建路由规则\naws elbv2 create-rule \\\n  --listener-arn arn:aws:elasticloadbalancing:... \\\n  --priority 100 \\\n  --conditions Field=path-pattern,Values=\"/api/*\" \\\n  --actions Type=forward,TargetGroupArn=arn:...",
+  "best_practices": ["至少跨两个可用区部署", "配置合理的健康检查间隔和阈值", "使用 SSL/TLS 终止减少后端加密开销", "启用访问日志用于故障排查和安全审计"],
+  "common_mistakes": ["健康检查路径返回非 200 状态码导致实例被移除", "安全组未放行负载均衡器的源 IP", "ALB 跨可用区的流量费用未预估", "未配置粘性会话导致有状态应用异常"],
+  "error_cases": [{"error": "Target Group 中实例健康检查失败", "solution": "检查健康检查路径是否正确返回 200，确认端口和协议配置"}, {"error": "ALB 返回 502 Bad Gateway", "solution": "检查后端实例是否正常运行，确认 Target Group 的端口配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ec2", "vpc", "security-groups"], "next_skills": ["auto-scaling-group", "route53"], "related_skills": ["ec2", "auto-scaling-group", "cloudfront"], "scenarios": ["Web 应用的高可用部署", "微服务的 API 流量入口", "蓝绿部署的流量切换"]},
+  "related_terms": ["auto-scaling-group", "ec2", "cloudfront", "route53"],
+  "tags": ["cloud", "load-balancer", "networking", "aws"],
+  "source": "AWS ELB 文档"
+}

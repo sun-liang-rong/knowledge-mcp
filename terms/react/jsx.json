@@ -1,0 +1,25 @@
+{
+  "id": "react_jsx",
+  "term": "JSX",
+  "translation": "JavaScript XML",
+  "layer": "术语层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "JavaScript的语法扩展，允许在JS中编写类似HTML的代码",
+  "actual_meaning": "JSX是React的核心语法，最终被编译为React.createElement调用。它不是模板语言，而是JavaScript表达式，可以像普通JS一样使用变量、函数、条件等",
+  "when_used": "1. 组件UI描述\n2. 条件渲染\n3. 列表渲染\n4. 事件处理",
+  "example": "```jsx\n// 基础JSX\nconst element = <h1>Hello, {name}!</h1>;\n\n// 条件渲染\nconst Greeting = ({ isLoggedIn }) => (\n  <div>\n    {isLoggedIn ? <h1>Welcome back!</h1> : <h1>Please sign in.</h1>}\n  </div>\n);\n\n// 列表渲染\nconst List = ({ items }) => (\n  <ul>\n    {items.map(item => <li key={item.id}>{item.name}</li>)}\n  </ul>\n);\n\n// 表达式嵌套\nconst Component = () => {\n  const count = 5;\n  return (\n    <div className=\"container\">\n      {count > 0 && <p>Count: {count}</p>}\n    </div>\n  );\n};\n```",
+  "best_practices": ["使用camelCase属性名", "表达式用花括号包裹", "列表必须提供key"],
+  "common_mistakes": ["在JSX中使用class而非className", "忘记return语句", "key使用数组索引"],
+  "error_cases": [{"error": "Adjacent JSX elements must be wrapped", "solution": "使用Fragment或div包裹多个元素"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["javascript-basics", "html-basics"],
+    "next_skills": ["components", "props"],
+    "related_skills": ["react-elements", "virtual-dom"],
+    "scenarios": ["UI开发", "组件编写"]
+  },
+  "related_terms": ["components", "props", "virtual-dom"],
+  "tags": ["JSX", "React", "前端"],
+  "source": "React官方文档"
+}

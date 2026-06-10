@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_initialization",
+  "term": "MCP Initialization",
+  "translation": "MCP初始化",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP连接建立的第一阶段，Client和Server通过initialize请求/响应交换协议版本和各自支持的能力集，完成能力协商后进入正常操作阶段。",
+  "actual_meaning": "初始化阶段的核心任务是能力协商：Client声明自己支持哪些功能（roots、sampling等），Server声明自己提供哪些功能（tools、resources、prompts等）。只有双方都支持的功能才会在后续会话中启用。",
+  "when_used": "MCP连接建立时、排查能力不匹配问题、开发支持多种能力的MCP Server。",
+  "example": "# Client发送初始化请求\n{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"initialize\",\n  \"params\": {\n    \"protocolVersion\": \"2025-03-26\",\n    \"capabilities\": {\n      \"roots\": {\"listChanged\": true},\n      \"sampling\": {}\n    },\n    \"clientInfo\": {\"name\": \"MyApp\", \"version\": \"1.0\"}\n  }\n}\n\n# Server响应\n{\n  \"capabilities\": {\n    \"tools\": {\"listChanged\": true},\n    \"resources\": {\"subscribe\": true}\n  },\n  \"serverInfo\": {\"name\": \"MyServer\", \"version\": \"1.0\"}\n}",
+  "best_practices": ["始终声明protocolVersion确保版本兼容", "准确声明能力避免后续调用失败", "处理初始化超时和失败情况"],
+  "common_mistakes": ["声明了不支持的能力导致后续报错", "忽略Server返回的能力集", "不处理初始化失败直接发送业务请求"],
+  "error_cases": [{"error": "Client请求的protocolVersion Server不支持", "solution": "Client应检查Server响应的版本，不兼容时降级或提示用户升级"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-lifecycle", "mcp-protocol"], "next_skills": ["mcp-discovery", "mcp-auth"], "related_skills": ["mcp-error-handling"], "scenarios": ["MCP连接建立", "能力兼容性排查", "Server开发调试"]},
+  "related_terms": ["mcp-lifecycle", "mcp-discovery", "mcp-error-handling"],
+  "tags": ["mcp", "initialization", "capability", "protocol"],
+  "source": "MCP Specification - Initialization"
+}

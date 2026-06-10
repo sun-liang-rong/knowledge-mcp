@@ -1,0 +1,19 @@
+{
+  "id": "rag_product-quantization",
+  "term": "Product Quantization (PQ)",
+  "translation": "乘积量化",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "expert",
+  "definition": "将高维向量分割为多个低维子空间，在每个子空间内独立进行K-Means聚类量化的技术，实现极高的压缩比。",
+  "actual_meaning": "PQ是大规模向量检索的核心技术，将1536维float向量压缩到16-32字节，使十亿级向量可以在内存中检索。",
+  "when_used": "当需要将千万到十亿级向量压缩到可管理的内存大小时使用PQ。",
+  "example": "// Product Quantization原理\n// 原始向量: [0.1, 0.2, ..., 0.9] (1536维 * 4字节 = 6KB)\n\n// 分割为16个子空间:\n// 子空间1: [0.1, 0.2, ..., 0.5] (96维)\n// 子空间2: [0.3, 0.1, ..., 0.7] (96维)\n// ...\n// 子空间16: [0.2, 0.8, ..., 0.4] (96维)\n\n// 每个子空间256个聚类中心:\n// 子空间1 -> 聚类42 -> 存储42 (1字节)\n// 子空间2 -> 聚类128 -> 存储128 (1字节)\n// ...\n\n// 压缩后: 16字节 (压缩375倍)\n\n// FAISS PQ\nconst index = faiss.IndexPQ(1536, 16, 8);\nindex.train(trainVectors);  // 训练码本\nindex.add(vectors);          // 量化并添加\n\n// OPQ (优化PQ)\nconst index = faiss.IndexOPQ(16, 1536);\nindex.train(trainVectors);",
+  "best_practices": ["m(子空间数)通常设为维度的1/4到1/8", "使用OPQ优化旋转矩阵", "训练数据要足够多(>10万)", "与IVF结合使用"],
+  "common_mistakes": ["训练数据不足", "m值选择不当", "不使用OPQ"],
+  "error_cases": [{"error": "量化误差大", "solution": "增大m或使用OPQ"}, {"error": "训练时间过长", "solution": "使用数据子集训练"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["rag_vector-quantization"], "next_skills": [], "related_skills": ["rag_pq-index"], "scenarios": ["十亿级向量检索", "极致压缩", "大规模推荐"]},
+  "related_terms": ["vector-quantization", "pq-index", "ivf-index"],
+  "tags": ["quantization", "pq", "compression"],
+  "source": "Product Quantization for Nearest Neighbor Search"
+}

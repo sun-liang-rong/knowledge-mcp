@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_process_cpu_usage",
+  "term": "Process CPU Usage",
+  "translation": "进程 CPU 使用率",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 通过 process.cpuUsage() 和 os 模块获取当前进程和系统 CPU 使用情况的 API。",
+  "actual_meaning": "process.cpuUsage() 返回当前进程的用户态和系统态 CPU 时间（微秒）。os.cpus() 返回所有 CPU 核心的信息。通过计算两次 cpuUsage() 的差值可以得到一段时间内的 CPU 使用率。高 CPU 使用率可能导致事件循环阻塞。",
+  "when_used": "1. 监控服务 CPU 使用情况\n2. 定位 CPU 密集型操作\n3. 性能瓶颈分析\n4. 自动扩缩容指标采集",
+  "example": "```javascript\nconst os = require('os');\n\n// 获取进程 CPU 使用\nconst startUsage = process.cpuUsage();\n// 执行一些操作...\nconst endUsage = process.cpuUsage(startUsage);\nconsole.log('用户态:', endUsage.user / 1000, 'ms');\nconsole.log('系统态:', endUsage.system / 1000, 'ms');\n\n// 计算 CPU 使用率百分比\nfunction getCpuPercent() {\n  const cpus = os.cpus();\n  return cpus.map(cpu => {\n    const total = Object.values(cpu.times).reduce((a, b) => a + b);\n    const idle = cpu.times.idle;\n    return ((total - idle) / total * 100).toFixed(1);\n  });\n}\nconsole.log('CPU 使用率:', getCpuPercent());\n\n// 持续监控\nsetInterval(() => {\n  const usage = process.cpuUsage();\n  const memory = process.memoryUsage();\n  console.log({\n    cpu: { user: usage.user, system: usage.system },\n    memory: {\n      rss: (memory.rss / 1024 / 1024).toFixed(1) + 'MB',\n      heapUsed: (memory.heapUsed / 1024 / 1024).toFixed(1) + 'MB'\n    }\n  });\n}, 5000);\n\n// 使用 pidusage 库（跨平台）\n// const pidusage = require('pidusage');\n// const stats = await pidusage(process.pid);\n// console.log(`CPU: ${stats.cpu}%, Memory: ${stats.memory}`);\n```",
+  "best_practices": ["定期采集 CPU 使用率用于监控告警", "CPU 持续 > 80% 时排查原因", "使用 pidusage 等库简化跨平台监控", "结合 event loop delay 综合判断"],
+  "common_mistakes": ["单次 cpuUsage 结果无意义，需要计算差值", "os.cpus() 返回的是快照不是实时数据", "在容器中 os.cpus() 可能返回宿主机的核心数", "混淆进程 CPU 和系统 CPU"],
+  "error_cases": [{"error": "CPU 使用率异常高", "solution": "使用 --prof 或 clinic.js 定位 CPU 密集型代码"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["process"], "next_skills": ["cpu-profile", "heap-snapshot"], "related_skills": ["process-memory-usage", "perf-hooks"], "scenarios": ["性能监控", "扩缩容", "瓶颈定位"]},
+  "related_terms": ["process-memory-usage", "cpu-profile", "perf-hooks"],
+  "tags": ["nodejs", "性能", "CPU", "监控"],
+  "source": "开发者知识图谱"
+}

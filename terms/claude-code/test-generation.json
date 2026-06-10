@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_test-generation",
+  "term": "Test Generation",
+  "translation": "测试生成",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "使用 Claude Code 自动生成单元测试、集成测试等。",
+  "actual_meaning": "Claude 分析代码逻辑后生成覆盖各种场景的测试用例。",
+  "when_used": "需要快速补充测试覆盖、为新功能编写测试时。",
+  "example": "```bash\n# 为现有代码生成测试\nclaude \"为 UserService 生成完整的单元测试，使用 vitest\"\n\n# Claude 会分析代码并生成:\n# - 正常路径测试\n# - 边界条件测试\n# - 错误处理测试\n# - Mock 依赖\n```",
+  "best_practices": ["指定测试框架和风格", "要求覆盖边界条件", "验证生成的测试确实能运行"],
+  "common_mistakes": ["生成的测试未实际运行验证", "测试覆盖不全面"],
+  "error_cases": [{"error": "生成的测试无法通过", "solution": "让 Claude 运行测试并迭代修复"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-code_debug-workflow"], "next_skills": ["claude-code_tdd-workflow"], "related_skills": ["claude-code_debug-workflow"], "scenarios": ["测试补充", "TDD 开发"]},
+  "related_terms": ["claude-code_debug-workflow", "claude-code_tdd-workflow"],
+  "tags": ["testing", "generation", "tdd"],
+  "source": "Claude Code 最佳实践"
+}

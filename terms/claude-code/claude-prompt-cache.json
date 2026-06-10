@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-prompt-cache",
+  "term": "Claude Code Prompt Cache",
+  "translation": "Claude Code提示缓存",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "Claude Code利用Anthropic的提示缓存机制，缓存重复的系统提示和上下文前缀以减少token消耗和延迟",
+  "actual_meaning": "系统提示、CLAUDE.md内容、项目上下文等重复出现的内容会被缓存。后续请求中相同的前缀部分直接使用缓存，只需付费处理新增部分。显著降低长会话的成本",
+  "when_used": "长会话中的成本优化、重复项目上下文的加载、系统提示的高效传递",
+  "example": "// 缓存命中时的token计算\n// 系统提示(缓存): 2000 tokens - 90%折扣\n// 新增用户消息: 200 tokens - 正常计费\n// 总计费: 2000*0.1 + 200 = 400 tokens",
+  "best_practices": ["保持系统提示稳定以提高缓存命中率", "将静态内容放在提示的前面", "避免频繁修改CLAUDE.md"],
+  "common_mistakes": ["频繁修改系统提示导致缓存失效", "不了解缓存折扣导致成本估算错误"],
+  "error_cases": [{"error": "缓存命中率低导致成本高于预期", "solution": "检查系统提示是否频繁变化，保持前缀内容稳定"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["prompt-caching"], "next_skills": ["claude-cache-ttl"], "related_skills": ["cost-optimization", "token-usage"], "scenarios": ["成本优化", "性能提升"]},
+  "related_terms": ["claude-cache-ttl", "prompt-caching", "token-usage"],
+  "tags": ["cache", "prompt", "cost", "performance"],
+  "source": "Claude Code文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "python_django-view",
+  "term": "Django View",
+  "translation": "Django 视图",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "Django View 是处理 HTTP 请求并返回响应的函数或类，支持 FBV（函数视图）和 CBV（类视图）两种形式。",
+  "actual_meaning": "View 是 Django MVC 中的 Controller，接收请求、处理业务逻辑、返回响应。",
+  "when_used": "定义 URL 端点的请求处理逻辑时使用。",
+  "example": "# 函数视图 (FBV)\nfrom django.http import JsonResponse\nfrom django.views.decorators.csrf import csrf_exempt\n\n@csrf_exempt\ndef article_list(request):\n    if request.method == 'GET':\n        articles = Article.objects.all()\n        return JsonResponse(list(articles.values()), safe=False)\n    elif request.method == 'POST':\n        data = json.loads(request.body)\n        article = Article.objects.create(**data)\n        return JsonResponse({'id': article.id}, status=201)\n\n# 类视图 (CBV)\nfrom django.views import View\n\nclass ArticleView(View):\n    def get(self, request, pk):\n        article = get_object_or_404(Article, pk=pk)\n        return JsonResponse({'title': article.title})",
+  "best_practices": ["简单逻辑用 FBV，复杂逻辑用 CBV", "使用 get_object_or_404 处理对象查找", "使用装饰器处理认证和权限", "CBV 使用 mixin 复用逻辑"],
+  "common_mistakes": ["POST 请求未处理 CSRF 保护", "未处理 404 情况", "视图函数中执行耗时操作阻塞请求"],
+  "error_cases": [{"error": "CSRF verification failed", "solution": "使用 @csrf_exempt 装饰器或在请求中包含 CSRF token"}, {"error": "Page not found (404)", "solution": "使用 get_object_or_404 处理对象不存在的情况"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["django"], "next_skills": ["django-template", "django-form"], "related_skills": ["django-middleware", "rest-api"], "scenarios": ["Web 页面渲染", "API 端点", "表单处理"]},
+  "related_terms": ["django-model", "django-template", "django-middleware"],
+  "tags": ["django", "view", "request", "response"],
+  "source": "Django Documentation"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "security_gdpr",
+  "term": "GDPR",
+  "translation": "通用数据保护条例",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "欧盟制定的通用数据保护条例，规定了个人数据的收集、处理、存储和传输的严格要求，是全球最严格的数据保护法规。",
+  "actual_meaning": "GDPR（General Data Protection Regulation）于2018年生效，适用于任何处理欧盟居民数据的组织。核心要求包括：合法基础（同意、合同、法律义务等）、数据最小化、目的限制、存储限制、数据主体权利（访问、删除、可携带性）、数据泄露通知（72小时内）、数据保护影响评估（DPIA）。",
+  "when_used": "1. 处理欧盟用户数据\n2. 面向欧洲市场的应用\n3. 跨境数据传输\n4. 数据泄露事件处理\n5. 隐私政策制定",
+  "example": "```javascript\n// GDPR合规代码实现\n\n// 1. 同意管理\nclass ConsentManager {\n  async recordConsent(userId, purposes, version) {\n    return await Consent.create({\n      userId,\n      purposes,\n      version,\n      timestamp: new Date(),\n      ip: this.getClientIP()\n    });\n  }\n  \n  async withdrawConsent(userId, purpose) {\n    return await Consent.updateOne(\n      { userId, 'purposes.purpose': purpose },\n      { $set: { 'purposes.$.granted': false, 'purposes.$.withdrawnAt': new Date() } }\n    );\n  }\n  \n  async hasConsent(userId, purpose) {\n    const consent = await Consent.findOne({ userId, 'purposes.purpose': purpose });\n    return consent?.purposes?.find(p => p.purpose === purpose)?.granted || false;\n  }\n}\n\n// 2. 数据主体权利\nclass DataSubjectRights {\n  // 访问权 - 获取所有个人数据\n  async exportUserData(userId) {\n    return {\n      profile: await User.findById(userId),\n      orders: await Order.find({ userId }),\n      preferences: await Preference.findOne({ userId }),\n      consents: await Consent.find({ userId }),\n      activityLog: await AuditLog.find({ userId })\n    };\n  }\n  \n  // 删除权 - 删除所有个人数据\n  async deleteUserData(userId) {\n    await User.findByIdAndUpdate(userId, { anonymized: true, deletedAt: new Date() });\n    await Order.updateMany({ userId }, { $unset: { userId: 1 } });\n    await Preference.deleteOne({ userId });\n    await AuditLog.deleteMany({ userId });\n  }\n  \n  // 可携带权 - 导出为机器可读格式\n  async exportPortable(userId) {\n    const data = await this.exportUserData(userId);\n    return JSON.stringify(data, null, 2);\n  }\n}\n\n// 3. 数据泄露通知\nasync function handleDataBreach(incident) {\n  // 记录泄露\n  await BreachLog.create({\n    ...incident,\n    discoveredAt: new Date(),\n    notifiedAt: null\n  });\n  \n  // 72小时内通知监管机构\n  if (incident.affectedEUResidents > 0) {\n    await notifyDPA({\n      description: incident.description,\n      affectedCount: incident.affectedCount,\n      dataTypes: incident.dataTypes,\n      mitigation: incident.mitigation\n    });\n  }\n  \n  // 高风险泄露通知用户\n  if (incident.riskLevel === 'high') {\n    await notifyAffectedUsers(incident.affectedUsers);\n  }\n}\n```",
+  "best_practices": ["实施隐私设计（Privacy by Design）", "记录所有数据处理活动", "定期进行DPIA评估", "培训员工GDPR意识"],
+  "common_mistakes": ["不记录同意证明", "数据保留时间过长", "不处理删除请求", "跨境传输无保障"],
+  "error_cases": [{"error": "未获得有效同意", "solution": "重新设计同意流程，确保明确、自由、可撤回"}, {"error": "数据泄露未通知", "solution": "建立72小时通知流程，自动化通知机制"}, {"error": "跨境传输违规", "solution": "使用标准合同条款(SCC)或充分性认定"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["compliance", "privacy"], "next_skills": ["privacy-engineering", "dpia"], "related_skills": ["compliance", "security-audit", "data-protection"], "scenarios": ["数据保护", "隐私合规", "用户权利"]},
+  "related_terms": ["compliance", "privacy", "data-protection", "dpia"],
+  "tags": ["安全", "合规", "GDPR", "数据保护"],
+  "source": "GDPR官方文本, EDPB指南"
+}

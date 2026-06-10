@@ -1,0 +1,21 @@
+{
+  "id": "decision_tree",
+  "term": "Decision Tree",
+  "translation": "决策树",
+  "layer": "框架层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "intermediate",
+  "definition": "决策树是一种树形结构的监督学习算法，通过递归地将数据按特征条件进行分裂，形成从根节点到叶节点的决策路径，用于分类或回归任务。",
+  "actual_meaning": "在实际开发中，决策树是最直观、可解释性最强的机器学习算法之一。分裂准则包括信息增益（ID3）、信息增益比（C4.5）和基尼系数（CART）。决策树容易过拟合，通常需要通过限制深度、最小叶子样本数等进行剪枝。虽然单棵决策树性能一般，但它是随机森林和梯度提升树等集成方法的基础组件。",
+  "when_used": "1. 需要模型可解释性，如金融风控、医疗诊断\n2. 作为集成方法（随机森林、XGBoost）的基学习器\n3. 特征重要性分析\n4. 数据探索，快速了解特征与目标的关系",
+  "example": "```python\nfrom sklearn.tree import DecisionTreeClassifier, export_text, plot_tree\nfrom sklearn.model_selection import cross_val_score\nimport matplotlib.pyplot as plt\n\n# 训练决策树（限制深度防过拟合）\ndt = DecisionTreeClassifier(\n    max_depth=5,\n    min_samples_leaf=10,\n    random_state=42\n)\ndt.fit(X_train, y_train)\n\n# 文本方式展示决策规则\ntree_rules = export_text(dt, feature_names=feature_names, max_depth=3)\nprint(\"决策规则:\")\nprint(tree_rules)\n\n# 特征重要性\nfor name, imp in sorted(zip(feature_names, dt.feature_importances_), key=lambda x: -x[1])[:5]:\n    print(f\"{name}: {imp:.4f}\")\n```",
+  "common_misunderstanding": "1. 不限制树的深度导致严重过拟合，训练集100%但测试集表现差\n2. 认为决策树能处理所有类型数据而不需预处理，实际上类别特征需要编码",
+  "error_cases": [{"error": "过拟合", "description": "树太深，记住了训练数据的噪声", "solution": "设置max_depth、min_samples_leaf、min_samples_split等剪枝参数"}, {"error": "对数据微小变化敏感", "description": "数据的小扰动可能导致完全不同的树结构", "solution": "使用随机森林等集成方法来稳定结果"}],
+  "related_terms": ["random_forest", "ensemble", "classification", "regression", "gini_index"],
+  "tags": ["ai", "人工智能", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

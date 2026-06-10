@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-branch-logic",
+  "term": "LangGraph Branch Logic",
+  "translation": "LangGraph分支逻辑",
+  "layer": "概念层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中的条件分支机制，根据状态或LLM的决策将执行流导向不同的节点路径，实现复杂的Agent决策逻辑。",
+  "实际_meaning": "在实际开发中用于实现Agent的决策树、路由逻辑、错误处理分支、多路径执行等复杂流程控制。",
+  "实际_meaning": "在实际开发中用于实现Agent的决策树、路由逻辑、错误处理分支、多路径执行等复杂流程控制。",
+  "when_used": "需要根据条件选择不同执行路径、实现路由逻辑、错误处理分支、多策略Agent时使用。",
+  "example": "from langgraph.graph import StateGraph\n\ndef route_by_intent(state):\n    intent = state['intent']\n    if intent == 'search':\n        return 'search_node'\n    elif intent == 'create':\n        return 'create_node'\n    else:\n        return 'default_node'\n\nbuilder = StateGraph(State)\nbuilder.add_conditional_edges(\n  'classifier',\n  route_by_intent,\n  {\n    'search_node': 'search',\n    'create_node': 'create',\n    'default_node': 'default'\n  }\n)",
+  "best_practices": ["使用清晰的路由函数", "为所有可能的分支提供默认路径", "使用add_conditional_edges而非手动if-else"],
+  "common_mistakes": ["路由函数未覆盖所有可能的值", "分支条件过于复杂难以维护", "未提供默认分支导致未处理的情况"],
+  "error_cases": [{"error": "路由函数返回未映射的值导致错误", "solution": "确保路由函数的所有返回值都在edge映射中，提供默认分支"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_conditional-edge", "langgraph_graph-builder"], "next_skills": ["langgraph_subgraph", "langgraph_loop-detection"], "related_skills": ["langgraph_conditional-edge", "langgraph_graph-builder"], "scenarios": ["决策树", "路由逻辑", "错误处理", "多策略"]},
+  "related_terms": ["conditional_edges", "routing", "decision-tree", "edge"],
+  "tags": ["分支", "条件路由", "决策", "流程控制"],
+  "source": "LangGraph官方文档"
+}

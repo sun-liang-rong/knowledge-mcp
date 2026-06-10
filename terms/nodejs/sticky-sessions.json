@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_sticky_sessions",
+  "term": "Sticky Sessions",
+  "translation": "粘性会话",
+  "layer": "架构层",
+  "category": "nodejs",
+  "difficulty": "advanced",
+  "definition": "在集群环境中确保同一客户端的所有请求都被路由到同一个工作进程的机制，解决 WebSocket 和会话状态的进程亲和性问题。",
+  "actual_meaning": "使用 Cluster 模式时，默认负载均衡可能将同一客户端的不同请求分发到不同工作进程。对于 WebSocket 连接或内存中会话状态，需要粘性会话确保请求始终到达同一进程。实现方式包括：基于 IP 哈希、基于 cookie、基于连接 ID。Nginx 的 ip_hash 或 sticky 模块可实现反向代理层的粘性会话。",
+  "when_used": "1. WebSocket 服务的多进程部署\n2. 内存中会话状态的集群部署\n3. Socket.IO 的多节点部署\n4. 需要连接亲和性的长连接场景",
+  "example": "```javascript\n// 基于 IP 哈希的粘性会话\nconst cluster = require('cluster');\nconst net = require('net');\nconst farmhash = require('farmhash');\n\nif (cluster.isPrimary) {\n  const workers = [];\n  for (let i = 0; i < require('os').cpus().length; i++) {\n    workers.push(cluster.fork());\n  }\n\n  const server = net.createServer({ pauseOnConnect: true }, (connection) => {\n    const index = farmhash.hash32(connection.remoteAddress) % workers.length;\n    workers[index].send('sticky:connection', connection);\n  });\n  server.listen(3000);\n} else {\n  process.on('message', (msg, connection) => {\n    if (msg === 'sticky:connection') {\n      // 处理连接\n      handleConnection(connection);\n    }\n  });\n}\n\n// Nginx 配置粘性会话\n// upstream backend {\n//   ip_hash;\n//   server 127.0.0.1:3001;\n//   server 127.0.0.1:3002;\n//   server 127.0.0.1:3003;\n// }\n\n// Socket.IO 配置\n// const io = require('socket.io')(server, {\n//   adapter: require('@socket.io/redis-adapter').createAdapter(pubClient, subClient)\n// });\n```",
+  "best_practices": ["使用 Redis Adapter 替代粘性会话实现 Socket.IO 多节点", "基于 IP 哈希分配工作进程", "使用 Redis 等外部存储替代进程内存会话", "Nginx 反向代理层配置 sticky"],
+  "common_mistakes": ["仅依赖进程内存存储会话状态", "负载均衡策略不均匀导致进程过载", "WebSocket 重连后连接到不同进程丢失状态", "忽略 IPv6 和代理 IP 对哈希的影响"],
+  "error_cases": [{"error": "WebSocket 连接断开后重连失败", "solution": "使用 Redis Adapter 共享 WebSocket 状态，确保任意进程都能处理重连"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["cluster-mode"], "next_skills": [], "related_skills": ["graceful-shutdown-node", "worker-threads"], "scenarios": ["WebSocket 集群", "会话管理", "负载均衡"]},
+  "related_terms": ["cluster-mode", "websocket", "pm2"],
+  "tags": ["nodejs", "集群", "会话", "负载均衡"],
+  "source": "开发者知识图谱"
+}

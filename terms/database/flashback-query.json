@@ -1,0 +1,19 @@
+{
+  "id": "database_flashback-query",
+  "term": "Flashback Query",
+  "translation": "闪回查询",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "查询数据在过去某个时间点的状态，基于Undo日志或MVCC实现",
+  "actual_meaning": "Oracle的特性，PostgreSQL也可通过MVCC实现，用于数据恢复、审计和历史数据分析",
+  "when_used": "误操作数据恢复、数据审计、历史状态查看",
+  "example": "-- Oracle Flashback Query\nSELECT * FROM orders\nAS OF TIMESTAMP SYSTIMESTAMP - INTERVAL '1' HOUR\nWHERE id = 123;\n\n-- PostgreSQL类似的MVCC查询(需要保留历史数据)\nSELECT * FROM orders_at_specific_snapshot;",
+  "best_practices": ["配置足够的Undo/Retention空间", "利用闪回恢复误操作数据"],
+  "common_mistakes": ["Undo空间不足导致闪回失败", "超过保留期限无法闪回"],
+  "error_cases": [{"error": "ORA-01555: snapshot too old", "solution": "增大Undo表空间或调整retention"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["MVCC", "事务"], "next_skills": ["temporal-query", "bi-temporal"], "related_skills": ["temporal-tables"], "scenarios": ["数据恢复", "审计"]},
+  "related_terms": ["temporal-query", "bi-temporal", "temporal-tables"],
+  "tags": ["查询", "恢复", "Oracle"],
+  "source": "数据库功能"
+}

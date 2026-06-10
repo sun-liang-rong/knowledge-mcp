@@ -1,0 +1,19 @@
+{
+  "id": "ai_variational_autoencoder",
+  "term": "Variational Autoencoder",
+  "translation": "变分自编码器",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "基于变分推断的生成模型，编码器输出潜在变量的分布参数而非确定值，通过重参数化技巧实现端到端训练。",
+  "actual_meaning": "在实际开发中，VAE学习数据的潜在分布，可以生成新样本、进行插值和风格迁移。比普通自编码器的潜在空间更连续、更有意义，但生成图像可能较模糊。",
+  "when_used": "数据生成、潜在空间插值、半监督学习、表示学习时使用。",
+  "example": "class VAE(nn.Module):\n    def encode(self, x):\n        h = self.encoder(x)\n        return self.fc_mu(h), self.fc_logvar(h)\n    def reparameterize(self, mu, logvar):\n        std = torch.exp(0.5 * logvar)\n        eps = torch.randn_like(std)\n        return mu + eps * std\n    def loss(self, recon_x, x, mu, logvar):\n        recon_loss = F.mse_loss(recon_x, x, reduction='sum')\n        kl_loss = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp())\n        return recon_loss + kl_loss",
+  "best_practices": ["使用KL退火避免后验坍塌", "调整重建损失和KL损失的权重", "使用感知损失提升生成质量"],
+  "common_mistakes": ["后验坍塌导致忽略潜在变量", "KL损失权重过大导致生成模糊", "不使用重参数化技巧"],
+  "error_cases": [{"error": "后验坍塌，潜在变量被忽略", "solution": "使用KL退火或自由比特方法"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["autoencoder", "probability", "variational-inference"], "next_skills": ["diffusion-model", "gan-training"], "related_skills": ["autoencoder", "gan-training"], "scenarios": ["数据生成", "表示学习"]},
+  "related_terms": ["autoencoder", "gan-training", "diffusion-model"],
+  "tags": ["generative", "variational", "probabilistic"],
+  "source": "Kingma & Welling 2013"
+}

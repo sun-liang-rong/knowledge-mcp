@@ -1,0 +1,24 @@
+{
+  "id": "scikit-learn",
+  "term": "Scikit-learn",
+  "translation": "Scikit-learn（机器学习库）",
+  "layer": "框架层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "intermediate",
+  "definition": "Python中最经典的开源机器学习库，基于NumPy和SciPy构建，提供分类、回归、聚类、降维、模型选择和预处理等统一API。",
+  "actual_meaning": "Scikit-learn是传统机器学习（非深度学习）的事实标准库。它以一致的fit/predict/transform API设计著称，几乎所有算法都遵循相同的接口模式。在实际开发中，Scikit-learn广泛用于数据预处理（标准化、编码、缺失值处理）、特征工程、模型训练与评估，以及构建sklearn Pipeline实现端到端的机器学习工作流。",
+  "when_used": "1. 传统机器学习任务：分类、回归、聚类、异常检测\n2. 数据预处理和特征工程流水线\n3. 模型评估与超参数调优（交叉验证、GridSearch）\n4. 作为基线模型与深度学习模型对比\n5. 结构化/表格数据的快速建模",
+  "example": "```python\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.metrics import classification_report\n\n# 构建Pipeline\npipe = Pipeline([\n    ('scaler', StandardScaler()),\n    ('clf', RandomForestClassifier(n_estimators=100, random_state=42))\n])\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\npipe.fit(X_train, y_train)\nprint(classification_report(y_test, pipe.predict(X_test)))\n```",
+  "common_misunderstanding": "1. 误以为Scikit-learn支持GPU加速或深度学习——它专注于传统机器学习，不支持GPU\n2. 误以为fit和transform必须分开调用——使用Pipeline可以链式组合，自动传递数据",
+  "error_cases": [
+    {"error": "ValueError: Input contains NaN", "description": "数据中包含缺失值，大多数sklearn模型不支持NaN输入", "solution": "使用SimpleImputer填充缺失值，或在Pipeline中加入预处理步骤"},
+    {"error": "ConvergenceWarning: Maximum iterations reached", "description": "优化算法未在默认迭代次数内收敛", "solution": "增大max_iter参数，或对特征进行标准化处理"}
+  ],
+  "related_terms": ["pandas", "numpy", "xgboost", "feature-engineering"],
+  "tags": ["ai", "人工智能", "机器学习", "框架", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

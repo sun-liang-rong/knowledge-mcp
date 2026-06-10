@@ -1,0 +1,19 @@
+{
+  "id": "database_adaptive-query",
+  "term": "Adaptive Query Optimization",
+  "translation": "自适应查询优化",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "expert",
+  "definition": "数据库在查询执行过程中根据实际运行时信息动态调整执行计划的技术",
+  "actual_meaning": "MySQL 8.0和Oracle 12c引入，解决了传统CBO依赖预估统计信息的不足",
+  "when_used": "统计信息不准确、数据分布不均匀、复杂查询优化",
+  "example": "-- MySQL 8.0自适应查询优化\n-- 在执行过程中:\n-- 1. Hash Join自动切换为Block Nested Loop\n-- 2. 自动调整表的连接顺序\n-- 3. 根据实际行数修正估算",
+  "best_practices": ["启用自适应优化特性", "监控优化器的调整行为"],
+  "common_mistakes": ["关闭自适应优化导致执行计划退化", "不理解自适应优化的行为"],
+  "error_cases": [{"error": "自适应优化导致执行计划不稳定", "solution": "使用SQL Plan Baseline固定已知的最优计划"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["查询优化", "执行计划"], "next_skills": ["sql-plan-baseline"], "related_skills": ["cost-based-optimizer", "plan-regression"], "scenarios": ["数据库内核", "高级调优"]},
+  "related_terms": ["cost-based-optimizer", "sql-plan-baseline", "plan-regression"],
+  "tags": ["优化器", "自适应", "高级"],
+  "source": "数据库内部原理"
+}

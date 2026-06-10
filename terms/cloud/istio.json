@@ -1,0 +1,51 @@
+{
+  "id": "cloud_istio",
+  "term": "Istio",
+  "translation": "Istio",
+  "category": "cloud",
+  "sub_category": "服务网格",
+  "difficulty": "expert",
+  "definition": "开源的服务网格平台，提供流量管理、安全和可观测性。",
+  "实际含义": "Istio是最流行的服务网格实现，由Google、IBM和Lyft联合开发。它通过Envoy sidecar代理管理服务间通信，提供流量管理、安全通信、可观测性等功能。Istio是云原生计算基金会（CNCF）的毕业项目。",
+  "skill_tree": {
+    "level": "architect",
+    "prerequisites": ["kubernetes", "service_mesh"],
+    "next_skills": ["observability", "chaos_engineering"],
+    "related_skills": ["kubernetes", "envoy", "service_mesh"],
+    "scenarios": ["微服务治理", "流量管理", "安全通信"]
+  },
+  "when_used": [
+    "管理微服务通信时",
+    "需要金丝雀发布时",
+    "需要服务间安全时",
+    "需要分布式追踪时"
+  ],
+  "example": "```yaml\n# 1. 安装Istio\n# 下载istioctl\n# curl -L https://istio.io/downloadIstio | sh -\n\n# 安装\n# istioctl install --set profile=demo\n\n# 2. 启用自动注入\nkubectl label namespace default istio-injection=enabled\n\n# 3. VirtualService\napiVersion: networking.istio.io/v1alpha3\nkind: VirtualService\nmetadata:\n  name: my-app\nspec:\n  hosts:\n  - my-app\n  http:\n  - match:\n    - headers:\n        x-canary:\n          exact: \"true\"\n    route:\n    - destination:\n        host: my-app\n        subset: v2\n  - route:\n    - destination:\n        host: my-app\n        subset: v1\n      weight: 90\n    - destination:\n        host: my-app\n        subset: v2\n      weight: 10\n    retries:\n      attempts: 3\n      perTryTimeout: 2s\n    timeout: 10s\n\n# 4. DestinationRule\napiVersion: networking.istio.io/v1alpha3\nkind: DestinationRule\nmetadata:\n  name: my-app\nspec:\n  host: my-app\n  subsets:\n  - name: v1\n    labels:\n      version: v1\n  - name: v2\n    labels:\n      version: v2\n  trafficPolicy:\n    connectionPool:\n      tcp:\n        maxConnections: 100\n      http:\n        h2UpgradePolicy: DEFAULT\n        http1MaxPendingRequests: 100\n        http2MaxRequests: 1000\n    outlierDetection:\n      consecutive5xxErrors: 5\n      interval: 30s\n      baseEjectionTime: 30s\n\n# 5. Gateway\napiVersion: networking.istio.io/v1alpha3\nkind: Gateway\nmetadata:\n  name: my-gateway\nspec:\n  selector:\n    istio: ingressgateway\n  servers:\n  - port:\n      number: 80\n      name: http\n      protocol: HTTP\n    hosts:\n    - \"*.example.com\"\n  - port:\n      number: 443\n      name: https\n      protocol: HTTPS\n    tls:\n      mode: SIMPLE\n      credentialName: my-credential\n    hosts:\n    - \"*.example.com\"\n\n# 6. PeerAuthentication\napiVersion: security.istio.io/v1beta1\nkind: PeerAuthentication\nmetadata:\n  name: default\n  namespace: default\nspec:\n  mtls:\n    mode: STRICT\n\n# 7. AuthorizationPolicy\napiVersion: security.istio.io/v1beta1\nkind: AuthorizationPolicy\nmetadata:\n  name: allow-frontend\nspec:\n  selector:\n    matchLabels:\n      app: backend\n  rules:\n  - from:\n    - source:\n        principals: [\"cluster.local/ns/default/sa/frontend\"]\n    to:\n    - operation:\n        methods: [\"GET\", \"POST\"]\n        paths: [\"/api/*\"]\n\n# 8. 故障注入\napiVersion: networking.istio.io/v1alpha3\nkind: VirtualService\nmetadata:\n  name: fault-injection\nspec:\n  hosts:\n  - my-app\n  http:\n  - fault:\n      delay:\n        percentage:\n          value: 10\n        fixedDelay: 5s\n      abort:\n        percentage:\n          value: 5\n        httpStatus: 503\n    route:\n    - destination:\n        host: my-app\n\n# 9. 流量镜像\napiVersion: networking.istio.io/v1alpha3\nkind: VirtualService\nmetadata:\n  name: traffic-mirroring\nspec:\n  hosts:\n  - my-app\n  http:\n  - route:\n    - destination:\n        host: my-app\n        subset: v1\n      weight: 100\n    mirror:\n      host: my-app\n      subset: v2\n    mirrorPercentage:\n      value: 50\n```\n\n```bash\n# 10. Istio命令\n# 查看配置\nistioctl analyze\n\n# 查看代理配置\nistioctl proxy-config routes <pod-name>\n\n# 查看代理状态\nistioctl proxy-status\n\n# 注入sidecar\nistioctl kube-inject -f deployment.yaml\n\n# 卸载Istio\nistioctl uninstall --purge\n\n# 11. 监控\n# Kiali - 服务网格可视化\nkubectl port-forward svc/kiali 20001 -n istio-system\n\n# Prometheus - 指标\nkubectl port-forward svc/prometheus 9090 -n istio-system\n\n# Jaeger - 分布式追踪\nkubectl port-forward svc/tracing 16686 -n istio-system\n\n# Grafana - 监控仪表板\nkubectl port-forward svc/grafana 3000 -n istio-system\n```",
+  "common_misunderstanding": [
+    "Istio总是必要的：小规模系统可能不需要",
+    "Istio没有开销：sidecar代理会增加延迟和资源消耗",
+    "Istio可以解决所有问题：需要配合其他工具使用"
+  ],
+  "error_cases": [
+    {
+      "error": "性能下降",
+      "description": "sidecar代理导致延迟增加",
+      "solution": "优化代理配置，调整资源限制"
+    },
+    {
+      "error": "配置错误",
+      "description": "流量规则配置错误导致服务不可用",
+      "solution": "使用istioctl analyze检查配置"
+    },
+    {
+      "error": "证书问题",
+      "description": "mTLS证书过期或配置错误",
+      "solution": "检查证书状态，重新生成证书"
+    }
+  ],
+  "related_terms": ["service_mesh", "envoy", "kubernetes", "microservices"],
+  "tags": ["云原生", "Istio", "服务网格", "微服务"],
+  "source": "Istio官方文档, Istio最佳实践",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

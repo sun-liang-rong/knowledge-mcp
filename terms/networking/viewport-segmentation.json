@@ -1,0 +1,19 @@
+{
+  "id": "networking_viewport_segmentation",
+  "term": "Viewport Segmentation",
+  "translation": "视口分段",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "Viewport Segmentation 是 CSS Viewport Segments API 和 Client Hints 的组合，用于检测折叠屏、多屏设备的视口分段信息。",
+  "actual_meaning": "随着折叠屏设备和多屏设备的普及，Viewport Segmentation 允许应用感知设备折叠状态和各屏幕段的尺寸，实现自适应布局。",
+  "when_used": "折叠屏设备的响应式设计、多屏应用开发、设备形态适配。",
+  "example": "// CSS 环境变量\n.segment-left {\n  width: env(viewport-segment-left);\n}\n.segment-right {\n  width: env(viewport-segment-right);\n}\n\n// JavaScript API\nconst segments = await navigator.viewportSegments;",
+  "best_practices": ["使用 CSS 环境变量实现渐进增强", "同时考虑横向和纵向折叠", "测试不同折叠角度的布局"],
+  "common_mistakes": ["仅考虑一种折叠方向", "未提供非折叠屏的回退布局", "忽略铰链区域的处理"],
+  "error_cases": [{"error": "viewport-segments 不可用", "solution": "确认浏览器支持 Viewport Segments API，提供传统响应式回退"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["client-hints"], "next_skills": ["device-posture"], "related_skills": ["client-hints", "accept-ch"], "scenarios": ["折叠屏适配", "多屏应用", "响应式设计"]},
+  "related_terms": ["device-posture", "client-hints"],
+  "tags": ["networking", "viewport", "foldable", "responsive"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/env#viewport-segments"
+}

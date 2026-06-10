@@ -1,0 +1,19 @@
+{
+  "id": "agent_auto_gpt",
+  "term": "AutoGPT",
+  "translation": "AutoGPT",
+  "layer": "框架层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "2023年发布的早期自主Agent框架，实现了LLM自主设定子目标、自我提示、自我纠错的自动化循环。是将LLM作为自主Agent运行的标志性项目。",
+  "actual_meaning": "AutoGPT开创了\"给LLM一个目标让它自己干\"的范式：用户给出高层目标→Agent分解为子任务→依次执行→评估结果→调整计划→继续执行。虽然概念先进，但实际使用中常因缺乏聚焦而效率低下。",
+  "when_used": "了解自主Agent的发展历史、参考其架构设计自主Agent、理解自主Agent的局限性。",
+  "example": "# AutoGPT的核心循环（简化）\nclass AutoGPT:\n    def run(self, goal):\n        self.goal = goal\n        while not self.is_complete():\n            # 1. 生成下一步计划\n            plan = self.think(f'目标: {self.goal}\\\n进度: {self.progress}\\\n下一步？')\n            # 2. 执行\n            result = self.execute(plan)\n            # 3. 自我评估\n            self.evaluate(result)\n            # 4. 自我提示优化\n            self.update_context(result)\n        return self.final_result\n\n# 关键特点：\n# - 自主目标分解\n# - 自我提示（self-prompting）\n# - 自我纠错\n# - 长期记忆\n# - 网络搜索和文件操作等工具",
+  "best_practices": ["理解AutoGPT的局限性：自主≠高效", "在实际项目中使用更聚焦的Agent模式", "借鉴其自我反思和记忆管理的设计"],
+  "common_mistakes": ["期望AutoGPT能完全自主完成复杂任务", "不设置约束导致Agent偏离目标", "忽略成本控制导致API费用失控"],
+  "error_cases": [{"error": "AutoGPT在循环中反复生成相同子任务", "solution": "设置最大循环次数，加入重复检测机制，必要时请求人类指导"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-loop", "agent-planning"], "next_skills": ["react-agent", "plan-and-execute"], "related_skills": ["agent-reflection", "agent-memory"], "scenarios": ["自主Agent研究", "Agent架构参考", "历史案例学习"]},
+  "related_terms": ["agent-loop", "agent-planning", "agent-reflection"],
+  "tags": ["agent", "autogpt", "autonomous", "framework"],
+  "source": "Significant Gravitas - AutoGPT (2023)"
+}

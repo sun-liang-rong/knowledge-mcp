@@ -1,0 +1,19 @@
+{
+  "id": "system-design_at-least-once",
+  "term": "At-Least-Once Delivery",
+  "translation": "至少一次交付",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "消息保证至少被投递一次，可能重复但不会丢失",
+  "actual_meaning": "最常见的消息投递语义，消费者需要自行处理重复消息，通常配合幂等机制使用",
+  "when_used": "日志收集、事件通知、大多数消息队列默认语义",
+  "example": "// Kafka消费者 - at-least-once\nwhile (true) {\n  ConsumerRecords records = consumer.poll();\n  processRecords(records);  // 先处理\n  consumer.commitSync();    // 后提交offset\n}",
+  "best_practices": ["消费端实现幂等", "使用唯一消息ID去重"],
+  "common_mistakes": ["不处理重复消息导致数据不一致"],
+  "error_cases": [{"error": "重复消费导致库存多次扣减", "solution": "使用数据库乐观锁或幂等表去重"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["消息队列基础"], "next_skills": ["exactly-once-delivery", "idempotency-sd"], "related_skills": ["at-most-once", "retry-sd"], "scenarios": ["消息系统", "日志收集"]},
+  "related_terms": ["at-most-once", "exactly-once-delivery", "idempotency-sd"],
+  "tags": ["消息", "可靠性"],
+  "source": "分布式系统设计"
+}

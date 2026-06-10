@@ -1,0 +1,19 @@
+{
+  "id": "testing_smoke-test",
+  "term": "Smoke Test",
+  "translation": "冒烟测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "快速验证系统核心功能是否正常工作的基础测试，类似于硬件的\"冒烟测试\"（通电看是否冒烟）。",
+  "actual_meaning": "冒烟测试是最基本的功能验证，通常在部署后立即执行。它不覆盖所有功能，只验证最关键的功能路径（如登录、首页加载、核心API响应）。如果冒烟测试失败，说明部署有严重问题，需要立即回滚。",
+  "when_used": "1. 部署后快速验证\n2. CI/CD管道中的健康检查\n3. 服务重启后验证\n4. 生产环境监控",
+  "example": "```javascript\n// 冒烟测试脚本\nimport { test, expect } from '@playwright/test';\n\ntest.describe('Smoke Tests', () => {\n  test('homepage loads', async ({ page }) => {\n    const response = await page.goto('/');\n    expect(response.status()).toBe(200);\n    await expect(page.locator('h1')).toBeVisible();\n  });\n  \n  test('API health check', async ({ request }) => {\n    const response = await request.get('/api/health');\n    expect(response.status()).toBe(200);\n    const data = await response.json();\n    expect(data.status).toBe('healthy');\n  });\n  \n  test('user can login', async ({ page }) => {\n    await page.goto('/login');\n    await page.fill('[data-testid=email]', process.env.TEST_USER_EMAIL);\n    await page.fill('[data-testid=password]', process.env.TEST_USER_PASSWORD);\n    await page.click('[data-testid=login-button]');\n    await expect(page).toHaveURL('/dashboard');\n  });\n});\n\n// 部署后冒烟测试脚本\ncode\nasync function runSmokeTests(baseUrl) {\n  const tests = [\n    { name: 'Homepage', url: '/', method: 'GET', expectedStatus: 200 },\n    { name: 'Health', url: '/api/health', method: 'GET', expectedStatus: 200 },\n    { name: 'Login Page', url: '/login', method: 'GET', expectedStatus: 200 },\n    { name: 'API Root', url: '/api', method: 'GET', expectedStatus: [200, 401] }\n  ];\n  \n  const results = [];\n  for (const test of tests) {\n    try {\n      const response = await fetch(baseUrl + test.url, { method: test.method });\n      const status = response.status;\n      const passed = Array.isArray(test.expectedStatus) \n        ? test.expectedStatus.includes(status)\n        : status === test.expectedStatus;\n      \n      results.push({ ...test, status, passed });\n    } catch (error) {\n      results.push({ ...test, status: 'error', passed: false, error: error.message });\n    }\n  }\n  \n  return results;\n}\n\n// GitHub Actions部署后冒烟测试\n// - name: Smoke Test\n//   run: |\n//     curl -f http://localhost:3000/ || exit 1\n//     curl -f http://localhost:3000/api/health || exit 1\n```",
+  "best_practices": ["覆盖最关键的3-5个功能路径", "执行时间控制在几分钟内", "部署后自动执行", "失败时自动触发回滚"],
+  "common_mistakes": ["冒烟测试范围过大变成E2E测试", "不自动化冒烟测试", "失败后不回滚", "不监控冒烟测试结果"],
+  "error_cases": [{"error": "冒烟测试失败", "solution": "立即回滚，检查部署日志"}, {"error": "测试不稳定", "solution": "减少测试范围，只验证最核心功能"}, {"error": "超时", "solution": "设置合理的超时时间，检查服务状态"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["testing-basics"], "next_skills": ["e2e-test", "regression-test"], "related_skills": ["e2e-test", "health-check", "ci-cd"], "scenarios": ["部署验证", "健康检查", "回归测试"]},
+  "related_terms": ["e2e-test", "regression-test", "health-check", "ci-cd"],
+  "tags": ["测试", "冒烟测试", "部署验证", "健康检查"],
+  "source": "Continuous Delivery, Smoke Testing Patterns"
+}

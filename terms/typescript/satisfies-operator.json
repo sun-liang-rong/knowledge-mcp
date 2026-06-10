@@ -1,0 +1,19 @@
+{
+  "id": "typescript_satisfies-operator",
+  "term": "satisfies Operator",
+  "translation": "satisfies 运算符",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "使用 satisfies 运算符验证表达式是否匹配某个类型，同时保留更精确的推导类型。",
+  "actual_meaning": "与类型断言 as 不同，satisfies 在检查兼容性的同时不丢失字面量类型信息，兼具类型安全和类型推导的优势。",
+  "when_used": "配置对象需要匹配接口但保留精确类型、映射对象的值类型校验。",
+  "example": "type Colors = Record<string, [number, number, number]>;\nconst palette = {\n  red: [255, 0, 0],\n  green: '#00ff00', // Error: 不满足元组类型\n} satisfies Colors;\n\n// palette.red 的类型是 [number, number, number] 而非 [number, number, number] | string",
+  "best_practices": ["替代 as 进行类型校验（as 不做检查）", "在配置对象和常量映射上使用", "配合 Record 等工具类型使用"],
+  "common_mistakes": ["以为 satisfies 会改变运行时值", "与 as 混淆（as 放弃类型信息，satisfies 保留）", "在需要类型拓宽的场景误用 satisfies"],
+  "error_cases": [{"error": "Type 'x' does not satisfy the expected type", "solution": "检查对象字面量是否完全匹配目标类型的所有约束"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["type-assertion", "type-inference"], "next_skills": ["branded-types"], "related_skills": ["type-assertion", "const-assertions", "readonly"], "scenarios": ["配置对象类型校验", "路由映射定义", "主题变量声明"]},
+  "related_terms": ["satisfies", "as", "type-assertion", "type-inference"],
+  "tags": ["type-system", "operator", "type-checking"],
+  "source": "TypeScript 4.9+"
+}

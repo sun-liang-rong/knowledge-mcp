@@ -1,0 +1,19 @@
+{
+  "id": "llm_rotary-embedding",
+  "term": "Rotary Position Embedding",
+  "translation": "旋转位置编码",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "通过旋转矩阵将位置信息编码到查询和键向量中，使注意力分数自然包含相对位置信息。",
+  "actual_meaning": "RoPE（Rotary Position Embedding）的核心思想是对query和key向量施加依赖于位置的旋转。这种编码方式使得两个token的点积只依赖于它们的相对距离，天然支持相对位置编码。RoPE被LLaMA、Qwen、Mistral等主流LLM广泛采用，并通过NTK-aware插值等方法扩展到超长上下文。",
+  "when_used": "1. 主流LLM的位置编码\n2. 长上下文扩展\n3. 位置外推\n4. 高效相对位置建模",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport math\n\ndef precompute_freqs_cis(dim: int, max_seq_len: int, theta: float = 10000.0):\n    \"\"\"预计算旋转频率\"\"\"\n    freqs = 1.0 / (theta ** (torch.arange(0, dim, 2).float() / dim))\n    t = torch.arange(max_seq_len)\n    freqs = torch.outer(t, freqs)\n    \n    # 转换为复数形式: cos + i*sin\n    freqs_cis = torch.polar(torch.ones_like(freqs), freqs)\n    return freqs_cis\n\ndef apply_rotary_emb(\n    xq: torch.Tensor,\n    xk: torch.Tensor,\n    freqs_cis: torch.Tensor\n):\n    \"\"\"应用旋转位置编码\"\"\"\n    # 将实数向量视为复数对\n    xq_complex = torch.view_as_complex(xq.float().reshape(*xq.shape[:-1], -1, 2))\n    xk_complex = torch.view_as_complex(xk.float().reshape(*xk.shape[:-1], -1, 2))\n    \n    # 扩展频率以匹配形状\n    freqs_cis = freqs_cis.unsqueeze(0).unsqueeze(2)  # [1, seq_len, 1, dim/2]\n    \n    # 旋转\n    xq_out = torch.view_as_real(xq_complex * freqs_cis).flatten(-2)\n    xk_out = torch.view_as_real(xk_complex * freqs_cis).flatten(-2)\n    \n    return xq_out.type_as(xq), xk_out.type_as(xk)\n\n# RoPE的优势:\n# 1. 天然的相对位置编码\n# 2. 对序列长度有良好的外推能力\n# 3. 计算高效\n# 4. 可以通过修改theta扩展上下文长度\n\n# 长度外推: NTK-aware插值\ndef apply_ntk_scaling(theta, dim, original_max_len, new_max_len):\n    \"\"\"NTK-aware RoPE扩展\"\"\"\n    scale = new_max_len / original_max_len\n    beta = math.log(scale) / (dim / 2)\n    new_theta = theta * math.exp(beta)\n    return new_theta\n\n# 使用示例\nfreqs_cis = precompute_freqs_cis(dim=128, max_seq_len=4096)\nxq_out, xk_out = apply_rotary_emb(query, key, freqs_cis[:seq_len])\n```",
+  "best_practices": ["根据目标序列长度设置合适的theta值", "使用NTK-aware插值扩展上下文", "结合YaRN等方法优化长度外推", "在训练时使用足够长的序列"],
+  "common_mistakes": ["theta值设置不当导致位置区分度不足", "长度外推不当导致性能下降", "混淆RoPE和绝对位置编码的实现", "不预计算频率导致推理效率低"],
+  "error_cases": [{"error": "长序列性能下降", "solution": "使用NTK-aware插值或YaRN扩展"}, {"error": "位置编码区分度不够", "solution": "增大theta值或增加编码维度"}, {"error": "推理速度慢", "solution": "预计算频率表并缓存"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["transformer", "attention", "位置编码"], "next_skills": ["long-context", "alibi"], "related_skills": ["alibi", "transformer", "llm"], "scenarios": ["位置编码", "长上下文", "模型训练"]},
+  "related_terms": ["alibi", "attention", "transformer", "long-context"],
+  "tags": ["LLM", "位置编码", "RoPE", "Transformer"],
+  "source": "RoPE(Su et al. 2021), LLaMA, NTK-aware插值"
+}

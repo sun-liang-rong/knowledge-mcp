@@ -1,0 +1,25 @@
+{
+  "id": "frontend_semantic_html",
+  "term": "Semantic HTML",
+  "translation": "语义化HTML",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "beginner",
+  "definition": "使用具有明确含义的HTML标签来描述内容结构",
+  "actual_meaning": "语义化HTML让浏览器和搜索引擎更好地理解页面内容，同时提高可访问性。使用header、nav、main、article、section、footer等标签替代无意义的div",
+  "when_used": "1. 页面结构设计\n2. SEO优化\n3. 无障碍访问\n4. 内容管理系统",
+  "example": "```html\n<!-- 非语义化 -->\n<div class=\"header\">...</div>\n<div class=\"nav\">...</div>\n<div class=\"main\">...</div>\n\n<!-- 语义化 -->\n<header>\n  <nav>...</nav>\n</header>\n<main>\n  <article>\n    <section>...</section>\n  </article>\n</main>\n<footer>...</footer>\n```",
+  "best_practices": ["使用正确的语义标签", "避免过度使用div", "配合ARIA属性增强可访问性"],
+  "common_mistakes": ["所有内容都用div包裹", "忽略文档大纲", "混淆section和article"],
+  "error_cases": [{"error": "div滥用导致屏幕阅读器无法识别内容结构", "solution": "使用语义化标签替代div"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["html-basics"],
+    "next_skills": ["accessibility", "seo"],
+    "related_skills": ["aria", "css-structure"],
+    "scenarios": ["页面布局", "SEO优化"]
+  },
+  "related_terms": ["html", "accessibility", "seo"],
+  "tags": ["HTML", "语义化", "可访问性"],
+  "source": "MDN Web Docs"
+}

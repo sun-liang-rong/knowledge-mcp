@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_rlhf_pe",
+  "term": "RLHF (Reinforcement Learning from Human Feedback)",
+  "translation": "基于人类反馈的强化学习",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "expert",
+  "definition": "使用人类偏好反馈训练奖励模型，再用强化学习优化LLM输出的训练方法。",
+  "actual_meaning": "让LLM输出更符合人类偏好的关键技术。ChatGPT的核心训练方法。流程：SFT -> 训练奖励模型 -> PPO优化。DPO是更简化的替代方案。",
+  "when_used": "训练对话模型；提升模型的安全性和有用性；减少有害输出；对齐模型行为与人类偏好。",
+  "example": "# RLHF流程概览\n# 1. 监督微调(SFT)\nsft_trainer = SFTTrainer(model, sft_dataset)\n\n# 2. 训练奖励模型\n# 人类对同一prompt的多个回复排序\npreference_data = [\n    {'prompt': '...', 'chosen': '更好的回复', 'rejected': '较差的回复'}\n]\nrm_trainer = RewardTrainer(rm_model, preference_data)\n\n# 3. PPO优化\nppo_trainer = PPOTrainer(\n    model=model,\n    reward_model=rm_model,\n    tokenizer=tokenizer\n)\n# DPO - 更简单的替代\ndpo_trainer = DPOTrainer(model, ref_model, dpo_dataset)",
+  "best_practices": ["偏好数据质量比数量重要", "使用DPO替代PPO简化训练流程", "奖励模型需要独立评估", "定期用新偏好数据更新模型"],
+  "common_mistakes": ["偏好标注不一致导致奖励模型偏差", "过度优化奖励模型(奖励黑客)", "忽略安全偏好只关注有用性"],
+  "error_cases": [{"error": "模型学会利用奖励模型漏洞", "solution": "使用KL散度约束防止偏离太远"}, {"error": "训练不稳定", "solution": "调整PPO的clip参数和学习率"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["instruction-tuning", "reinforcement-learning"], "next_skills": ["dpo", "constitutional-ai"], "related_skills": ["constitutional-ai", "instruction-tuning"], "scenarios": ["模型对齐", "安全训练"]},
+  "related_terms": ["constitutional-ai", "instruction-tuning", "dpo"],
+  "tags": ["训练", "对齐", "强化学习"],
+  "source": "InstructGPT / ChatGPT"
+}

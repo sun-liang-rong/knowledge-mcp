@@ -1,0 +1,19 @@
+{
+  "id": "networking_dns-over-tls",
+  "term": "DNS over TLS (DoT)",
+  "translation": "基于 TLS 的 DNS 查询",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "通过 TLS 协议加密 DNS 查询，使用专用端口 853",
+  "actual_meaning": "DoT 使用 TLS 加密 DNS 流量，端口固定为 853，比 DoH 更容易识别和管理，适合企业环境",
+  "when_used": "企业网络 DNS 加密、防止 DNS 窃听、合规要求",
+  "example": "# 使用 stubby 配置 DoT\n# /etc/stubby/stubby.yaml\nresolution_type: GETDNS_RESOLUTION_STUB\ndns_transport_list:\n  - GETDNS_TRANSPORT_TLS\ntls_authentication: GETDNS_AUTHENTICATION_REQUIRED\ntls_query_padding_blocksize: 256\nlisten_addresses:\n  - 127.0.0.1@53\nupstream_recursive_servers:\n  - address_data: 1.1.1.1\n    tls_auth_name: \"cloudflare-dns.com\"\n  - address_data: 8.8.8.8\n    tls_auth_name: \"dns.google\"",
+  "best_practices": ["使用可信的 DNS 提供商", "配置 TLS 认证验证", "设置备用 DNS 服务器"],
+  "common_mistakes": ["防火墙阻止 853 端口", "未配置 TLS 认证导致 MITM", "DoT 和 DoH 混淆使用"],
+  "error_cases": [{"error": "DoT 连接失败", "solution": "检查防火墙是否允许 853 端口，确认 DNS 服务器支持 DoT"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dns", "tls-1-3"], "next_skills": ["dnssec"], "related_skills": ["dns-over-https", "dnssec"], "scenarios": ["DNS 加密", "企业安全"]},
+  "related_terms": ["dns-over-https", "dnssec", "dns"],
+  "tags": ["dns", "tls", "privacy", "encryption"],
+  "source": "RFC 7858"
+}

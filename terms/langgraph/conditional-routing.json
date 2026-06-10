@@ -1,0 +1,21 @@
+{
+  "id": "langgraph_conditional_routing",
+  "term": "Conditional Routing",
+  "translation": "条件路由",
+  "layer": "概念层",
+  "category": "langgraph",
+  "sub_category": "图工作流",
+  "difficulty": "intermediate",
+  "definition": "在LangGraph中根据运行时状态动态选择下一个执行节点的机制。",
+  "actual_meaning": "条件路由是LangGraph实现复杂逻辑的核心能力。通过定义路由函数，根据当前状态决定下一步执行哪个节点。这实现了if-else、switch-case等控制流，让工作流能根据中间结果动态调整。",
+  "when_used": "1. 根据分类结果路由到不同处理器\n2. 实现重试和错误处理逻辑\n3. 人工审批后的分支处理\n4. 多步骤决策流程",
+  "example": "```python\nfrom langgraph.graph import StateGraph, END\n\ndef router(state):\n    if state[\"confidence\"] > 0.8:\n        return \"execute\"\n    elif state[\"needs_review\"]:\n        return \"review\"\n    else:\n        return \"revise\"\n\ngraph = StateGraph(State)\ngraph.add_conditional_edges(\n    \"analyze\",\n    router,\n    {\"execute\": \"execute\", \"review\": \"review\", \"revise\": \"revise\"}\n)\n```",
+  "common_misunderstanding": "1. 路由函数必须返回字符串key\n2. 所有可能的路径都需要在映射中定义\n3. 路由函数应该是纯函数",
+  "error_cases": [{"error": "路由死循环", "description": "条件永远不满足导致无限循环", "solution": "设置默认路径和最大迭代次数"}],
+  "related_terms": ["state_graph", "edge", "node", "conditional_edge"],
+  "tags": ["langgraph", "图工作流", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

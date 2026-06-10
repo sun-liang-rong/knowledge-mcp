@@ -1,0 +1,19 @@
+{
+  "id": "frontend_clipboard_api",
+  "term": "Clipboard API",
+  "translation": "剪贴板 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "beginner",
+  "definition": "Clipboard API 提供了异步读写系统剪贴板的能力，替代了旧的 document.execCommand 方式。",
+  "actual_meaning": "navigator.clipboard.writeText() 和 readText() 提供了安全的剪贴板访问，需要用户授权和安全上下文（HTTPS）。",
+  "when_used": "复制链接、复制代码片段、粘贴图片、实现复制到剪贴板功能时。",
+  "example": "// 复制到剪贴板\nasync function copyText(text) {\n  try {\n    await navigator.clipboard.writeText(text);\n    showToast('已复制到剪贴板');\n  } catch (err) {\n    // 降级方案\n    const input = document.createElement('input');\n    input.value = text;\n    document.body.appendChild(input);\n    input.select();\n    document.execCommand('copy');\n    document.body.removeChild(input);\n  }\n}",
+  "best_practices": ["使用 async Clipboard API 替代 execCommand", "提供降级方案处理不支持的情况", "使用权限 API 检查剪贴板权限"],
+  "common_mistakes": ["在非安全上下文（HTTP）中使用", "未处理权限被拒绝的情况", "直接使用已废弃的 execCommand"],
+  "error_cases": [{"error": "NotAllowedError: Clipboard API", "solution": "确保页面在 HTTPS 环境下运行，且用户已授权剪贴板权限"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["drag-drop-api"], "related_skills": ["notification-api"], "scenarios": ["复制功能", "分享链接", "代码复制"]},
+  "related_terms": ["drag-drop-api"],
+  "tags": ["api", "clipboard", "browser"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API"
+}

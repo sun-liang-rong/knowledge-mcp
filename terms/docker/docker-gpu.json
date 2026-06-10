@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-gpu",
+  "term": "Docker GPU Support",
+  "translation": "Docker GPU 支持",
+  "layer": "最佳实践层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "在 Docker 容器中使用 NVIDIA GPU 进行计算，通过 NVIDIA Container Toolkit 实现",
+  "actual_meaning": "NVIDIA Container Toolkit 提供容器运行时钩子，自动将 GPU 设备和驱动库注入容器，支持 CUDA 和深度学习框架",
+  "when_used": "需要在容器中运行机器学习训练、推理或其他 GPU 密集型任务时",
+  "example": "# 安装 nvidia-container-toolkit 后\ndocker run --gpus all nvidia/cuda:11.8.0-base-ubuntu22.04 nvidia-smi\n# 指定 GPU 数量\ndocker run --gpus 2 my-training-app\n# 指定特定 GPU\ndocker run --gpus '\"device=0,2\"' myapp",
+  "best_practices": ["安装最新的 NVIDIA Container Toolkit", "使用 NVIDIA 官方 CUDA 基础镜像", "指定 GPU 数量避免资源争用"],
+  "common_mistakes": ["未安装 nvidia-container-toolkit", "宿主机 NVIDIA 驱动版本与容器 CUDA 版本不兼容", "未指定 GPU 导致所有容器共享 GPU"],
+  "error_cases": [{"error": "docker: Error response from daemon: could not select device driver", "solution": "安装 nvidia-container-toolkit 并重启 Docker"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["docker-device-mapping"], "next_skills": [], "related_skills": ["docker-device-mapping", "docker-resource-limits"], "scenarios": ["深度学习训练", "GPU 推理服务", "CUDA 开发"]},
+  "related_terms": ["docker-device-mapping", "docker-resource-limits"],
+  "tags": ["gpu", "nvidia", "cuda", "machine-learning"],
+  "source": "NVIDIA Container Toolkit 文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-negotiation",
+  "term": "Agent Negotiation",
+  "translation": "Agent协商",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "多个Agent通过交换提议、让步和达成协议的方式解决冲突或分配资源",
+  "actual_meaning": "当Agent之间存在利益冲突或资源竞争时，通过协商协议达成共识。包括提议(proposal)、反提议(counter-proposal)、接受(accept)、拒绝(reject)等消息类型",
+  "when_used": "资源分配冲突、方案选择分歧、任务优先级协商",
+  "example": "negotiation = {\n  protocol: 'alternating-offers',\n  agents: ['agent_A', 'agent_B'],\n  resource: 'GPU_compute_time',\n  rounds: [\n    { agent: 'A', offer: '需要8小时', demand: '高优先级' },\n    { agent: 'B', counter: '只能给4小时', condition: '共享结果' },\n    { agent: 'A', accept_with_modification: '6小时, 同意共享' }\n  ],\n  outcome: 'agreed: 6小时, 共享结果'\n};",
+  "best_practices": ["设置最大协商轮数避免无限谈判", "定义明确的让步策略", "记录协商过程便于复盘"],
+  "common_mistakes": ["协商协议设计不当导致死锁", "Agent过于固执无法达成一致", "未设置超时机制"],
+  "error_cases": [{"error": "协商陷入无限循环", "solution": "设置最大轮数和时间限制，超时后使用默认分配方案"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["agent-collaboration"], "next_skills": [], "related_skills": ["agent-competition", "agent-swarm"], "scenarios": ["资源分配", "方案决策"]},
+  "related_terms": ["agent-collaboration", "agent-competition", "agent-swarm"],
+  "tags": ["negotiation", "conflict-resolution", "consensus", "protocol"],
+  "source": "Agent架构设计"
+}

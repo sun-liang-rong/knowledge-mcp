@@ -1,0 +1,32 @@
+{
+  "id": "backend_deserialization",
+  "term": "Deserialization",
+  "translation": "反序列化",
+  "layer": "概念层",
+  "category": "backend",
+  "sub_category": "后端开发",
+  "difficulty": "intermediate",
+  "definition": "反序列化是将存储或传输中的格式化数据（如 JSON 字符串、二进制流）还原为内存中可操作的数据结构（如对象、数组）的过程。",
+  "actual_meaning": "在实际开发中，反序列化最常见的场景是后端接收前端发送的 JSON 请求体，将其解析为可用的 JavaScript 对象。此外还包括：从 Redis 缓存中读取 JSON 字符串并还原为对象、从消息队列消费消息后解析为业务对象、从文件中读取配置数据等。反序列化时需要特别注意数据验证和安全问题，因为外部输入的数据不可信。",
+  "when_used": "1. 接收并解析客户端发送的 JSON 请求体\n2. 从缓存系统读取数据并还原为对象\n3. 消费消息队列中的消息\n4. 读取配置文件（JSON、YAML、TOML 等）",
+  "example": "```javascript\n// JSON 反序列化\nconst jsonString = '{\"id\":1,\"name\":\"张三\",\"age\":25}';\nconst user = JSON.parse(jsonString);\nconsole.log(user.name); // 张三\n\n// Express 中解析请求体（自动反序列化）\napp.use(express.json()); // 解析 JSON 请求体\napp.use(express.urlencoded({ extended: true })); // 解析表单数据\n\napp.post('/users', (req, res) => {\n  // req.body 已经是反序列化后的对象\n  const { name, email } = req.body;\n  createUser({ name, email });\n});\n\n// 使用 class-transformer 进行类型安全的反序列化\nconst { plainToInstance } = require('class-transformer');\nconst { validate } = require('class-validator');\n\nclass CreateUserDto {\n  name;\n  email;\n  age;\n}\n\napp.post('/users', async (req, res) => {\n  // 将普通对象转换为类实例（带类型信息）\n  const dto = plainToInstance(CreateUserDto, req.body);\n  const errors = await validate(dto);\n  if (errors.length > 0) {\n    return res.status(400).json({ errors });\n  }\n  // 处理业务逻辑\n});\n```",
+  "common_misunderstanding": "1. 认为 JSON.parse 是安全的 — JSON.parse 对恶意构造的数据不做验证，必须结合数据验证一起使用\n2. 认为反序列化能自动恢复原始类型 — JSON.parse 不会将日期字符串自动转为 Date 对象，需要自定义 reviver 函数",
+  "error_cases": [
+    {
+      "error": "反序列化攻击",
+      "description": "攻击者构造恶意 JSON 数据，导致服务端执行非预期操作或崩溃",
+      "solution": "始终对反序列化的数据进行严格验证，限制请求体大小，使用白名单方式过滤字段"
+    },
+    {
+      "error": "类型丢失",
+      "description": "JSON 反序列化后数字变成字符串，布尔值变成字符串 'true'/'false'",
+      "solution": "使用验证库进行类型转换，或使用 TypeScript + class-transformer 进行类型安全的反序列化"
+    }
+  ],
+  "related_terms": ["serialization", "validation", "json"],
+  "tags": ["backend", "后端", "数据转换", "安全", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

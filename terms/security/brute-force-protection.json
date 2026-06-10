@@ -1,0 +1,19 @@
+{
+  "id": "security_brute-force-protection",
+  "term": "Brute Force Protection",
+  "translation": "暴力破解防护",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "通过多种技术手段防止攻击者通过系统地尝试所有可能的密码或密钥组合来破解认证的综合防护措施。",
+  "actual_meaning": "暴力破解防护需要多层防御：速率限制（限制请求频率）、账户锁定（多次失败后锁定）、CAPTCHA（区分人机）、IP封禁（阻止恶意IP）、多因素认证（增加破解难度）、密码策略（增加密码复杂度）。",
+  "when_used": "1. 登录接口防护\n2. API认证保护\n3. 密码重置保护\n4. 验证码防护\n5. 敏感操作保护",
+  "example": "```javascript\n// 综合暴力破解防护\n\n// 1. 速率限制\nconst rateLimit = require('express-rate-limit');\nconst RedisStore = require('rate-limit-redis');\n\nconst loginLimiter = rateLimit({\n  store: new RedisStore({ client: redisClient }),\n  windowMs: 15 * 60 * 1000, // 15分钟\n  max: 5, // 每个IP最多5次\n  message: { error: 'Too many login attempts, try again later' },\n  standardHeaders: true,\n  legacyHeaders: false\n});\n\n// 2. 渐进式延迟\nconst slowDown = require('express-slow-down');\n\nconst speedLimiter = slowDown({\n  windowMs: 15 * 60 * 1000,\n  delayAfter: 3,\n  delayMs: (hits) => hits * 1000 // 每次请求增加1秒延迟\n});\n\n// 3. CAPTCHA集成\nconst verifyCaptcha = async (req, res, next) => {\n  const { captchaToken } = req.body;\n  \n  if (!captchaToken) {\n    return res.status(400).json({ error: 'CAPTCHA required' });\n  }\n  \n  const response = await fetch('https://www.google.com/recaptcha/api/siteverify', {\n    method: 'POST',\n    body: `secret=${process.env.RECAPTCHA_SECRET}&response=${captchaToken}`\n  });\n  \n  const data = await response.json();\n  if (!data.success) {\n    return res.status(400).json({ error: 'Invalid CAPTCHA' });\n  }\n  \n  next();\n};\n\n// 4. IP信誉检查\nconst checkIPReputation = async (req, res, next) => {\n  const ip = req.ip;\n  \n  // 检查是否在黑名单中\n  const isBlacklisted = await redisClient.sismember('ip:blacklist', ip);\n  if (isBlacklisted) {\n    return res.status(403).json({ error: 'IP blocked' });\n  }\n  \n  // 检查失败次数\n  const failCount = await redisClient.get(`ip:fail:${ip}`);\n  if (failCount > 20) {\n    await redisClient.sadd('ip:blacklist', ip);\n    await redisClient.expire('ip:blacklist', 24 * 60 * 60);\n    return res.status(403).json({ error: 'IP blocked due to suspicious activity' });\n  }\n  \n  next();\n};\n\n// 5. 组合使用\napp.post('/login',\n  loginLimiter,\n  speedLimiter,\n  checkIPReputation,\n  verifyCaptcha,\n  async (req, res) => {\n    // 登录逻辑\n    const { email, password } = req.body;\n    const user = await authenticate(email, password);\n    \n    if (!user) {\n      // 记录失败\n      await redisClient.incr(`ip:fail:${req.ip}`);\n      await redisClient.expire(`ip:fail:${req.ip}`, 3600);\n      \n      // 第3次失败后要求CAPTCHA\n      const failCount = await redisClient.get(`ip:fail:${req.ip}`);\n      if (failCount >= 3) {\n        return res.status(401).json({ error: 'Invalid credentials', captchaRequired: true });\n      }\n      \n      return res.status(401).json({ error: 'Invalid credentials' });\n    }\n    \n    // 登录成功\n    await redisClient.del(`ip:fail:${req.ip}`);\n    res.json({ message: 'Login successful' });\n  }\n);\n```",
+  "best_practices": ["多层防护组合使用", "使用Redis等存储实现分布式防护", "渐进式增加验证难度", "监控和告警异常登录行为"],
+  "common_mistakes": ["只依赖单一防护措施", "速率限制配置过于宽松", "不区分正常用户和攻击者", "CAPTCHA影响用户体验"],
+  "error_cases": [{"error": "分布式暴力破解", "solution": "使用IP信誉库和WAF"}, {"error": "合法用户被误封", "solution": "提供解锁途径，使用更智能的检测"}, {"error": "绕过速率限制", "solution": "使用多维度限制（IP+账户+设备）"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rate-limiting-security", "account-lockout"], "next_skills": ["waf", "ddos-protection"], "related_skills": ["account-lockout", "rate-limiting-security", "captcha"], "scenarios": ["登录防护", "API安全", "认证保护"]},
+  "related_terms": ["account-lockout", "rate-limiting-security", "captcha", "waf"],
+  "tags": ["安全", "暴力破解", "防护", "认证安全"],
+  "source": "OWASP暴力破解防护指南, NIST SP 800-63B"
+}

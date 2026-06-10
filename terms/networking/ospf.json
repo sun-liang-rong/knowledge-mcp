@@ -1,0 +1,19 @@
+{
+  "id": "networking_ospf",
+  "term": "OSPF (Open Shortest Path First)",
+  "translation": "开放最短路径优先协议",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "内部网关协议（IGP），使用链路状态算法在自治系统内部计算最短路径",
+  "actual_meaning": "OSPF 是企业网络中最常用的内部路由协议，通过 Dijkstra 算法计算最短路径树，支持区域划分和快速收敛",
+  "when_used": "企业内部网络路由设计、数据中心网络、多区域网络规划时",
+  "example": "# OSPF 配置示例（Cisco）\nrouter ospf 1\n  network 10.0.0.0 0.0.0.255 area 0\n  network 10.1.0.0 0.0.0.255 area 1\n  router-id 1.1.1.1\n# 查看 OSPF 状态\nshow ip ospf neighbor\nshow ip ospf database",
+  "best_practices": ["合理划分 OSPF 区域减少 LSA 泛洪", "配置被动接口防止路由泄露", "使用 MD5 认证保护 OSPF 邻居"],
+  "common_mistakes": ["所有路由器在同一区域导致 LSA 过多", "MTU 不匹配导致邻居建立失败", "未配置认证导致安全隐患"],
+  "error_cases": [{"error": "OSPF 邻居状态卡在 INIT", "solution": "检查 Hello/Dead 间隔、区域 ID、认证配置是否一致"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["ip-address", "subnet"], "next_skills": ["bgp", "mpls"], "related_skills": ["bgp", "mpls"], "scenarios": ["企业网络路由", "数据中心网络"]},
+  "related_terms": ["bgp", "mpls"],
+  "tags": ["ospf", "routing", "igp"],
+  "source": "RFC 2328"
+}

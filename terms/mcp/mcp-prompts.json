@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_prompts",
+  "term": "MCP Prompts",
+  "translation": "MCP提示词模板",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中Server向Client提供的可复用提示词模板，由Server端定义并在Client端呈现为可选的交互模式，类似于预定义的对话模板或工作流入口。",
+  "actual_meaning": "MCP Prompts是Server提供的\"剧本\"——预定义的提示词模板，可能包含参数占位符。用户在Client端选择一个Prompt后，Server返回填充好的消息序列。适用于构建标准化的工作流程入口。",
+  "when_used": "提供标准化的交互流程（如代码审查模板、调试流程）、封装复杂的提示词工程、构建用户可选择的操作模式。",
+  "example": "from mcp.server import Server\nfrom mcp.types import PromptMessage\n\nserver = Server('my-prompts')\n\n@server.prompt()\ndef code_review(code: str, language: str = 'python') -> list[PromptMessage]:\n    \"\"\"代码审查提示词模板\"\"\"\n    return [\n        PromptMessage(\n            role='user',\n            content=f'请审查以下{language}代码，关注安全性、性能和最佳实践：\\n```{language}\\n{code}\\n```'\n        )\n    ]",
+  "best_practices": ["Prompt模板应覆盖高频使用场景", "参数设计灵活支持个性化定制", "返回的消息序列结构清晰"],
+  "common_mistakes": ["Prompt与Tool职责混淆", "模板过于死板无法适应不同场景", "参数缺少说明导致使用困难"],
+  "error_cases": [{"error": "Prompt返回的消息序列过长导致上下文溢出", "solution": "对输入内容做长度检查和截断，或提供精简版模板"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-protocol", "mcp-tools"], "next_skills": ["mcp-resources", "mcp-sampling"], "related_skills": ["mcp-tools", "mcp-annotations"], "scenarios": ["代码审查流程", "调试引导", "标准化工作流"]},
+  "related_terms": ["mcp-tools", "mcp-resources", "mcp-sampling"],
+  "tags": ["mcp", "prompts", "templates"],
+  "source": "MCP Specification - Prompts"
+}

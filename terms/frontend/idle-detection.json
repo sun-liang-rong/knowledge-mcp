@@ -1,0 +1,19 @@
+{
+  "id": "frontend_idle_detection",
+  "term": "Idle Detection API",
+  "translation": "空闲检测 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "Idle Detection API 允许检测用户是否处于空闲状态（屏幕锁定或无交互），用于优化资源使用。",
+  "actual_meaning": "通过 IdleDetector 监听用户的空闲状态和屏幕锁定状态。需要通知权限，用于在用户不活跃时暂停不必要的操作。",
+  "when_used": "暂停实时更新、优化后台资源、协作工具状态同步时。",
+  "example": "async function startIdleDetection() {\n  const idleDetector = new IdleDetector();\n  \n  idleDetector.addEventListener('change', () => {\n    const { userState, screenState } = idleDetector;\n    console.log(`用户状态: ${userState}`); // active/idle\n    console.log(`屏幕状态: ${screenState}`); // locked/unlocked\n    \n    if (userState === 'idle') {\n      pauseRealTimeUpdates();\n    } else {\n      resumeRealTimeUpdates();\n    }\n  });\n  \n  await idleDetector.start({ threshold: 60000 }); // 60秒\n}",
+  "best_practices": ["设置合理的空闲阈值", "空闲时暂停不必要的网络请求", "活跃时恢复实时功能"],
+  "common_mistakes": ["未请求通知权限", "阈值设置过短导致频繁切换", "不处理 API 不支持的情况"],
+  "error_cases": [{"error": "Idle Detection permission denied", "solution": "需要先获得通知权限 Notification.requestPermission()"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["web-locks"], "next_skills": ["periodic-background-sync"], "related_skills": ["service-worker"], "scenarios": ["资源优化", "协作工具", "实时应用"]},
+  "related_terms": ["periodic-background-sync", "service-worker"],
+  "tags": ["api", "idle", "performance"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Idle_Detection_API"
+}

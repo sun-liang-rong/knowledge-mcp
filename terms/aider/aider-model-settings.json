@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-model-settings",
+  "term": "Aider Model Settings",
+  "translation": "Aider模型设置",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider中针对特定模型的配置参数，包括temperature、top_p、max_tokens等，影响AI的输出质量和风格。",
+  "actual_meaning": "Model Settings允许精细控制AI模型的行为。不同任务可能需要不同的设置：代码生成需要低temperature确保确定性，创意任务需要高temperature增加多样性。",
+  "when_used": "1. 调整输出确定性\n2. 控制输出长度\n3. 优化特定任务\n4. 调试输出问题\n5. 成本控制",
+  "example": "```bash\n# 设置temperature\naider --temperature 0.2\n\n# 设置max_tokens\naider --max-tokens 4096\n\n# 在配置文件中\n# .aider.conf.yml\ntemperature: 0.2\nmax-tokens: 4096\n```\n\n```yaml\n# .aider.conf.yml\nmodel: gpt-4o\ntemperature: 0.2  # 低temperature确保代码确定性\nmax-tokens: 4096\n\n# 不同任务的设置\n# 代码生成: temperature=0.0-0.3\n# 创意任务: temperature=0.7-1.0\n# 调试: temperature=0.0\n```\n\n```python\n# 温度设置指南\nsettings = {\n    \"code_generation\": {\n        \"temperature\": 0.2,\n        \"description\": \"确定性高，代码一致\"\n    },\n    \"bug_fixing\": {\n        \"temperature\": 0.0,\n        \"description\": \"最大确定性\"\n    },\n    \"refactoring\": {\n        \"temperature\": 0.3,\n        \"description\": \"略带创造性\"\n    },\n    \"documentation\": {\n        \"temperature\": 0.5,\n        \"description\": \"平衡创造性\"\n    }\n}\n```",
+  "best_practices": ["代码任务用低temperature", "根据任务类型调整设置", "调试时用temperature=0"],
+  "common_mistakes": ["所有任务用相同设置", "temperature太高导致代码不稳定", "不理解各参数的作用"],
+  "error_cases": [{"error": "Output too random", "solution": "降低temperature值"}, {"error": "Output truncated", "solution": "增加max-tokens"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-main-model"], "next_skills": [], "related_skills": ["aider-cost"], "scenarios": ["输出优化", "任务调优"]},
+  "related_terms": ["aider-main-model", "aider-cost"],
+  "tags": ["aider", "model", "settings", "temperature"],
+  "source": "Aider文档 Model Settings"
+}

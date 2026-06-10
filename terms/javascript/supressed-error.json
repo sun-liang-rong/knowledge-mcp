@@ -1,0 +1,19 @@
+{
+  "id": "javascript_supressed_error",
+  "term": "SuppressedError",
+  "translation": "SuppressedError 被抑制的错误",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "SuppressedError 是 ES2024 引入的错误类型，用于在资源管理（using 声明）场景中，当资源的 dispose 操作抛出错误时，如果已经有一个错误在传播，则 dispose 的错误作为 suppressed 被附加。",
+  "actual_meaning": "配合显式资源管理（Explicit Resource Management）使用，确保清理操作的错误不会覆盖原始错误。错误对象包含 error（原始错误）和 suppressed（被抑制的错误）属性。",
+  "when_used": "使用 using 声明进行资源管理、需要同时处理多个错误、实现 dispose 模式时。",
+  "example": "// SuppressedError 在资源管理中的体现\nclass FileWriter {\n  #handle;\n  constructor(path) {\n    this.#handle = openFile(path);\n  }\n\n  write(data) {\n    this.#handle.write(data);\n  }\n\n  [Symbol.dispose]() {\n    this.#handle.close(); // 清理资源\n  }\n}\n\n// using 声明\n{\n  using file = new FileWriter('output.txt');\n  file.write('hello');\n  throw new Error('Write failed');\n  // file[Symbol.dispose]() 被调用\n  // 如果 dispose 也抛错，会创建 SuppressedError\n}\n\n// SuppressedError 结构\ntry {\n  // 资源管理代码\n} catch (e) {\n  if (e instanceof SuppressedError) {\n    console.log('Original error:', e.error);\n    console.log('Suppressed error:', e.suppressed);\n  }\n}",
+  "best_practices": ["在 using 声明中处理 SuppressedError", "dispose 操作应尽量不抛错", "日志记录时检查 suppressed 错误", "理解错误优先级：原始错误优先于 dispose 错误"],
+  "common_mistakes": ["忽略 SuppressedError 导致丢失错误信息", "dispose 中抛错覆盖了原始错误", "不了解 SuppressedError 的结构"],
+  "error_cases": [{"error": "SuppressedError", "solution": "检查 error.error 和 error.suppressed 获取完整的错误信息"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["javascript_explicit_resource_management", "javascript_error_cause"], "next_skills": [], "related_skills": ["javascript_symbol_dispose", "javascript_aggregate_error"], "scenarios": ["资源管理", "文件操作", "数据库连接清理"]},
+  "related_terms": ["explicit-resource-management", "symbol-dispose", "error-cause"],
+  "tags": ["error", "suppressed", "es2024", "resource-management"],
+  "source": "ECMAScript 2024"
+}

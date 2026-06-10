@@ -1,0 +1,19 @@
+{
+  "id": "cloud_azure_openai",
+  "term": "Azure OpenAI Service",
+  "translation": "Azure OpenAI服务",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "Azure提供的OpenAI模型托管服务，支持GPT-4、GPT-3.5、DALL-E和Embeddings模型，提供企业级安全和合规保障。",
+  "actual_meaning": "Azure OpenAI是Microsoft与OpenAI合作的企业级AI服务。提供与OpenAI API兼容的接口，但运行在Azure的安全边界内。支持数据隐私保障、内容过滤、虚拟网络隔离和企业合规。通过Deployment管理模型实例，支持PTU（Provisioned Throughput Units）保证性能。",
+  "when_used": "1. 企业级大模型应用\n2. 需要数据隐私保障的AI场景\n3. 合规要求严格的行业\n4. RAG和Agent应用",
+  "example": "```python\nfrom openai import AzureOpenAI\n\nclient = AzureOpenAI(\n    api_key=\"your-key\",\n    api_version=\"2024-02-01\",\n    azure_endpoint=\"https://myinstance.openai.azure.com/\"\n)\n\n# GPT-4对话\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",  # deployment name\n    messages=[\n        {\"role\": \"system\", \"content\": \"You are a helpful assistant.\"},\n        {\"role\": \"user\", \"content\": \"Explain quantum computing\"}\n    ],\n    temperature=0.7,\n    max_tokens=1000\n)\n\nprint(response.choices[0].message.content)\n\n# 文本嵌入\nresponse = client.embeddings.create(\n    model=\"text-embedding-ada-002\",\n    input=\"Machine learning basics\"\n)\nembedding = response.data[0].embedding\n```",
+  "best_practices": ["使用Azure AD认证替代API密钥", "配置内容过滤策略", "使用PTU保证生产环境性能"],
+  "common_mistakes": ["Deployment名称与模型名称混淆", "未配置内容过滤导致不安全输出", "区域选择导致模型不可用"],
+  "error_cases": [{"error": "DeploymentNotFound", "solution": "检查Deployment名称是否正确，模型是否已在目标区域部署"}, {"error": "ContentFilterTriggered", "solution": "调整输入内容或修改内容过滤策略"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["azure-ai-services"], "next_skills": [], "related_skills": ["aws-bedrock", "gcp-gemini"], "scenarios": ["企业级AI应用", "RAG知识库"]},
+  "related_terms": ["cloud_azure_ai_services"],
+  "tags": ["cloud", "Azure", "OpenAI", "GPT", "AI"],
+  "source": "开发者知识图谱"
+}

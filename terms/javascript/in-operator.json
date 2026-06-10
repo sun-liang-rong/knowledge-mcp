@@ -1,0 +1,19 @@
+{
+  "id": "javascript_in_operator",
+  "term": "in Operator",
+  "translation": "in 运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "in 运算符检查指定属性是否存在于对象中（包括继承的属性），返回布尔值。也用于检查数组索引是否存在。",
+  "actual_meaning": "in 检查属性是否存在（包括值为 undefined 的属性），与 hasOwnProperty 不同的是它会检查原型链。在 for...in 循环和属性检查中使用。",
+  "when_used": "需要检查对象是否有某个属性、检查数组索引是否存在、在 for...in 循环中使用。",
+  "example": "const obj = { a: 1, b: undefined };\n\n'a' in obj; // true\n'b' in obj; // true（值是 undefined 但属性存在）\n'c' in obj; // false\n'toString' in obj; // true（继承属性）\n\n// 数组索引\nconst arr = [1, 2, 3];\n0 in arr; // true\n3 in arr; // false（索引3不存在）\n'length' in arr; // true\n\n// 与 hasOwnProperty 区别\nobj.hasOwnProperty('toString'); // false\n'toString' in obj; // true（继承的）\n\n// 替代方案\nObject.hasOwn(obj, 'a'); // ES2022 推荐\nobj.a !== undefined; // 值检查（属性存在但值为 undefined 时不同）",
+  "best_practices": ["使用 Object.hasOwn() 替代 hasOwnProperty（ES2022）", "in 检查属性存在性，!== undefined 检查值", "in 会检查原型链，hasOwnProperty 只检查自身", "数组中使用 in 检查稀疏索引"],
+  "common_mistakes": ["混淆 in 和 hasOwnProperty 的行为", "in 对数组检查的是索引而非值", "in 会检查继承属性"],
+  "error_cases": [{"error": "误以为 in 只检查自身属性", "solution": "使用 Object.hasOwn(obj, prop) 或 obj.hasOwnProperty(prop) 只检查自身属性"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_objects"], "next_skills": ["javascript_for_in", "javascript_delete_operator"], "related_skills": ["javascript_prototype", "javascript_object_keys_values_entries"], "scenarios": ["属性存在性检查", "条件判断", "数据验证"]},
+  "related_terms": ["for...in", "hasOwnProperty", "delete-operator"],
+  "tags": ["operator", "in", "property", "check"],
+  "source": "ECMAScript Specification"
+}

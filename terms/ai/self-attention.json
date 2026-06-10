@@ -1,0 +1,19 @@
+{
+  "id": "ai_self_attention",
+  "term": "Self-Attention",
+  "translation": "自注意力",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "序列内部每个位置与所有其他位置计算注意力权重的机制，Q、K、V均来自同一输入序列。",
+  "actual_meaning": "Transformer的核心创新。让序列中的每个token都能直接关注其他所有token，突破了RNN的顺序处理限制，支持并行计算且能捕捉任意距离的依赖关系。",
+  "when_used": "Transformer编码器和解码器的核心层；BERT等双向模型使用全注意力；GPT等生成模型使用带因果mask的自注意力。",
+  "example": "import torch\nimport torch.nn as nn\nclass SelfAttention(nn.Module):\n    def __init__(self, d_model):\n        super().__init__()\n        self.W_q = nn.Linear(d_model, d_model)\n        self.W_k = nn.Linear(d_model, d_model)\n        self.W_v = nn.Linear(d_model, d_model)\n\n    def forward(self, x, mask=None):\n        Q = self.W_q(x)\n        K = self.W_k(x)\n        V = self.W_v(x)\n        scores = torch.matmul(Q, K.transpose(-2, -1)) / (x.size(-1) ** 0.5)\n        if mask is not None:\n            scores = scores.masked_fill(mask == 0, float('-inf'))\n        weights = torch.softmax(scores, dim=-1)\n        return torch.matmul(weights, V)",
+  "best_practices": ["编码任务使用双向自注意力", "生成任务使用因果mask(只看左边)", "使用Flash Attention降低O(n^2)复杂度", "长序列考虑稀疏注意力或线性注意力"],
+  "common_mistakes": ["生成模型中未使用因果mask导致信息泄露", "计算复杂度O(n^2)导致长序列OOM", "位置编码与自注意力配合不当"],
+  "error_cases": [{"error": "生成时模型能'看到'未来token", "solution": "确保使用上三角因果mask"}, {"error": "序列过长导致显存溢出", "solution": "使用Flash Attention或稀疏注意力变体"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["attention-mechanism", "softmax"], "next_skills": ["multi-head-attention", "flash-attention"], "related_skills": ["positional-encoding", "layer-normalization"], "scenarios": ["Transformer架构", "序列建模"]},
+  "related_terms": ["attention-mechanism", "multi-head-attention", "positional-encoding"],
+  "tags": ["Transformer", "核心机制"],
+  "source": "Attention Is All You Need (2017)"
+}

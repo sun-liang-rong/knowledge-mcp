@@ -1,0 +1,19 @@
+{
+  "id": "javascript_logical_operators",
+  "term": "Logical Operators",
+  "translation": "逻辑运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "JavaScript 的逻辑运算符包括 &&（逻辑与）、||（逻辑或）、!（逻辑非）。它们使用短路求值，返回操作数本身而非布尔值。",
+  "actual_meaning": "逻辑运算符不仅用于布尔判断，还广泛用于短路求值模式：|| 设置默认值、&& 条件执行、! 转换布尔值。",
+  "when_used": "条件判断、默认值设置、条件执行、布尔值转换等场景。",
+  "example": "// && 逻辑与（短路）\ntrue && 'hello'; // 'hello'\nfalse && 'hello'; // false\nnull && 'hello'; // null\n\n// || 逻辑或（短路）\nfalse || 'default'; // 'default'\n'' || 'default'; // 'default'\n0 || 'default'; // 'default'\n'hello' || 'default'; // 'hello'\n\n// ! 逻辑非（转布尔）\n!true; // false\n!0; // true\n!'hello'; // false\n!!'hello'; // true（双重否定转布尔）\n\n// 实际应用\nconst name = user.name || 'Anonymous';\nisLoggedIn && showDashboard();\nconst isValid = !!input.trim();",
+  "best_practices": ["使用 ?? 替代 || 设置默认值", "使用 ?. 替代 && 链式空值检查", "!! 用于转换布尔值", "避免在条件中过度使用短路求值"],
+  "common_mistakes": ["|| 对 0、''、false 也会触发默认值", "&& 和 || 返回的不一定是布尔值", "! 优先级高于 && 和 ||"],
+  "error_cases": [{"error": "逻辑运算符返回意外值", "solution": "记住 && 和 || 返回操作数本身，不是布尔值。需要布尔值时用 !! 转换"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_types"], "next_skills": ["javascript_short_circuit", "javascript_ternary"], "related_skills": ["javascript_truthy_falsy", "javascript_equality_comparison"], "scenarios": ["条件判断", "默认值", "条件执行"]},
+  "related_terms": ["short-circuit", "ternary", "nullish-coalescing-js", "truthy-falsy"],
+  "tags": ["operator", "logical", "boolean", "short-circuit"],
+  "source": "ECMAScript Specification"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cloud_cloudtrail",
+  "term": "CloudTrail",
+  "translation": "CloudTrail 审计日志",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS 提供的 API 活动记录服务，记录所有 AWS 账户中的 API 调用用于安全审计和合规。",
+  "actual_meaning": "CloudTrail 是 AWS 的\"黑匣子\"，记录谁在什么时间从哪里对什么资源做了什么操作。对于安全事件调查、合规审计和故障排查至关重要。默认保留 90 天，建议配置 S3 长期存储。",
+  "when_used": "安全事件调查时、合规审计需要操作记录时、排查\"谁改了什么\"的问题时、监控异常 API 调用时。",
+  "example": "# CloudTrail 查询最近的 EC2 操作\naws cloudtrail lookup-events \\\\\n  --lookup-attributes AttributeKey=EventName,AttributeValue=RunInstances \\\\\n  --max-results 10\n\n# 配置 CloudTrail 发送到 S3\naws cloudtrail create-trail \\\\\n  --name my-trail \\\\\n  --s3-bucket-name my-cloudtrail-bucket \\\\\n  --is-multi-region-trail \\\\\n  --enable-log-file-validation",
+  "best_practices": ["启用多区域 Trail 确保全覆盖", "配置 S3 长期存储和生命周期策略", "使用 CloudTrail Insights 检测异常 API 活动", "将 CloudTrail 日志发送到 CloudWatch Logs 实现实时告警"],
+  "common_mistakes": ["未启用多区域 Trail 导致部分区域活动未记录", "CloudTrail 日志未加密存储", "日志量大未做筛选导致分析困难", "未对 CloudTrail 自身的操作进行保护"],
+  "error_cases": [{"error": "CloudTrail 事件查询结果为空", "solution": "检查时间范围、事件名称拼写，确认 CloudTrail 已启用"}, {"error": "CloudTrail S3 存储桶权限错误", "solution": "检查 S3 Bucket Policy 是否允许 CloudTrail 服务写入"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["iam", "s3"], "next_skills": ["kms", "security-groups"], "related_skills": ["iam", "s3", "cloudwatch"], "scenarios": ["安全事件调查", "合规审计报告", "异常操作检测"]},
+  "related_terms": ["iam", "s3", "cloudwatch", "kms"],
+  "tags": ["cloud", "security", "audit", "aws"],
+  "source": "AWS CloudTrail 文档"
+}

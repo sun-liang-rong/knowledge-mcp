@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_annotations",
+  "term": "MCP Annotations",
+  "translation": "MCP注解",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中用于标记工具、资源等内容的元数据属性，包括audience（目标受众：user/assistant）、priority（优先级）、readOnlyHint（只读提示）等，帮助Client更好地理解和使用Server提供的能力。",
+  "actual_meaning": "Annotations为MCP的能力描述提供了额外的元信息。例如标记某个工具的结果应展示给用户(user)还是直接给模型(assistant)，某个操作是否为只读（安全性提示），某个工具的执行优先级等。帮助Client做出更好的展示和调用决策。",
+  "when_used": "需要区分工具输出的展示目标、标记工具的安全属性、优化工具调用优先级。",
+  "example": "# 带注解的工具定义\n{\n  \"name\": \"search_docs\",\n  \"description\": \"搜索文档\",\n  \"annotations\": {\n    \"audience\": [\"assistant\"],\n    \"readOnlyHint\": true,\n    \"priority\": 0.8\n  }\n}\n\n# 带注解的资源内容\n{\n  \"contents\": [{\n    \"uri\": \"file:///log.txt\",\n    \"text\": \"...\",\n    \"annotations\": {\n      \"audience\": [\"user\"],\n      \"priority\": 0.3\n    }\n  }]\n}",
+  "best_practices": ["为所有工具添加readOnlyHint帮助安全评估", "使用audience标记区分面向用户和面向模型的内容", "合理设置priority优化资源加载顺序"],
+  "common_mistakes": ["忽略annotations导致Client无法正确展示", "readOnlyHint标记不准确导致安全风险", "所有内容标记为高优先级导致优先级失效"],
+  "error_cases": [{"error": "用户看到本应只给模型的中间处理结果", "solution": "正确设置audience注解，标记为assistant的内容不应直接展示给用户"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-tools", "mcp-resources"], "next_skills": ["mcp-progress", "mcp-permissions"], "related_skills": ["mcp-security"], "scenarios": ["工具安全标记", "内容展示优化", "优先级管理"]},
+  "related_terms": ["mcp-tools", "mcp-security", "mcp-permissions"],
+  "tags": ["mcp", "annotations", "metadata"],
+  "source": "MCP Specification - Annotations"
+}

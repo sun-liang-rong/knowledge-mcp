@@ -1,0 +1,32 @@
+{
+  "id": "frontend_lighthouse",
+  "term": "Lighthouse",
+  "translation": "Lighthouse 性能审计工具",
+  "layer": "框架层",
+  "category": "frontend",
+  "sub_category": "前端开发",
+  "difficulty": "intermediate",
+  "definition": "Google 开源的自动化网页质量审计工具，从性能、无障碍、最佳实践、SEO 和 PWA 五个维度对网页进行评分和优化建议。",
+  "actual_meaning": "Lighthouse 内置于 Chrome DevTools 的 Audits 面板中，也可通过 CLI 和 CI 集成使用。它通过模拟移动设备的网络和 CPU 条件加载页面，测量 FCP、LCP、CLS 等核心指标，给出 0-100 分的评分及具体的优化建议。它是 Web 性能优化的标准参考工具，其评分常被作为项目质量的量化指标。",
+  "when_used": "1. 评估和优化网站性能、无障碍和 SEO 时\n2. CI/CD 流水线中设置性能预算检查时\n3. 上线前进行网站质量综合审计时\n4. 需要具体的优化建议和最佳实践指导时",
+  "example": "```bash\n# 命令行使用 Lighthouse\nnpx lighthouse https://example.com \\\n  --output=html \\\n  --output-path=./report.html \\\n  --chrome-flags='--headless' \\\n  --only-categories=performance,accessibility\n\n# CI 集成示例\nnpx lighthouse-ci autorun \\\n  --assert.assertions.largest-contentful-paint=['error', {maxNumericValue: 2500}]\n```",
+  "common_misunderstanding": "1. 认为 Lighthouse 分数是绝对标准，实际上同一网站在不同网络环境和设备下分数会有波动\n2. 只关注性能分数而忽略其他维度，实际上无障碍和 SEO 对网站成功同样重要",
+  "error_cases": [
+    {
+      "error": "Lighthouse 评分波动较大",
+      "description": "多次运行同一 URL 得到不同的性能分数",
+      "solution": "在一致的网络环境下多次运行取平均值，使用 Lighthouse CI 的中位数功能"
+    },
+    {
+      "error": "本地开发环境审计不准确",
+      "description": "localhost 上的审计结果无法代表真实生产环境",
+      "solution": "对已部署的线上地址运行 Lighthouse，或使用 Lighthouse CI 配合部署预览"
+    }
+  ],
+  "related_terms": ["core-web-vitals", "performance-optimization", "accessibility"],
+  "tags": ["frontend", "前端", "性能", "审计", "SEO", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

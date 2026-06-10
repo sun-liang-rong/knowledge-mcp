@@ -1,0 +1,19 @@
+{
+  "id": "testing_playwright_component",
+  "term": "Playwright Component Testing",
+  "translation": "Playwright组件测试",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "Playwright的组件测试模式，在真实浏览器中挂载和测试React、Vue等框架组件，利用Playwright的强大API。",
+  "actual_meaning": "Playwright Component Testing在真实浏览器（Chromium、Firefox、WebKit）中渲染组件。支持React、Vue、Svelte等。使用Playwright的定位器和断言API。可在多个浏览器中并行测试组件。与E2E测试共享相同的配置和报告。适合需要跨浏览器组件测试的项目。",
+  "when_used": "1. 跨浏览器组件测试\n2. 需要真实浏览器环境的组件测试\n3. 组件交互和样式验证\n4. 与E2E测试共享Playwright配置",
+  "example": "```javascript\n// Button.spec.jsx\nimport { test, expect } from '@playwright/experimental-ct-react';\nimport { Button } from './Button';\n\ntest('renders correctly', async ({ mount }) => {\n  const component = await mount(<Button label=\"Click me\" />);\n  await expect(component).toContainText('Click me');\n});\n\ntest('handles click', async ({ mount }) => {\n  let clicked = false;\n  const component = await mount(\n    <Button label=\"Click\" onClick={() => { clicked = true; }} />\n  );\n  await component.click();\n  expect(clicked).toBe(true);\n});\n\ntest('applies styles', async ({ mount }) => {\n  const component = await mount(\n    <Button label=\"Primary\" variant=\"primary\" />\n  );\n  await expect(component).toHaveClass(/btn-primary/);\n});\n\n// playwright-ct.config.ts\n// import { defineConfig } from '@playwright/experimental-ct-react';\n// export default defineConfig({\n//   use: {\n//     ctPort: 3100,\n//   },\n// });\n```",
+  "best_practices": ["使用mount()挂载组件", "使用Playwright定位器和断言", "在多个浏览器中运行组件测试"],
+  "common_mistakes": ["未正确配置ctPort导致测试失败", "组件依赖未Mock导致挂载失败", "未使用await导致异步操作不同步"],
+  "error_cases": [{"error": "Component mount failed", "solution": "检查playwright-ct.config.ts配置和组件import"}, {"error": "Test timeout", "solution": "增加超时配置或优化组件渲染"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["playwright-test"], "next_skills": [], "related_skills": ["cypress-component"], "scenarios": ["跨浏览器组件测试", "组件交互验证"]},
+  "related_terms": ["devops_playwright"],
+  "tags": ["testing", "Playwright", "组件测试", "跨浏览器", "Microsoft"],
+  "source": "开发者知识图谱"
+}

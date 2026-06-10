@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-voice",
+  "term": "Aider Voice Input",
+  "translation": "Aider 语音输入",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider 的语音输入功能，通过语音描述编程需求替代键盘输入。",
+  "actual_meaning": "语音输入让开发者可以用自然语言口头描述编程需求，Aider 将语音转换为文本并执行相应的代码修改。",
+  "when_used": "手不方便打字、需要快速描述复杂需求、或偏好语音交互时。",
+  "example": "```bash\n# 启用语音输入模式\n/voice\n\n# 语音输入工作流:\n# 1. 按 Enter 开始录音\n# 2. 说出编程需求\n# 3. Aider 转换为文本\n# 4. AI 执行代码修改\n\n# 语音输入示例:\n# \"为 UserService 添加一个方法来验证用户邮箱\"\n# \"修复 main.py 中的类型错误\"\n# \"将这个循环重构为使用 map 函数\"\n\n# 配置语音输入\naider --voice\n```",
+  "best_practices": ["在安静环境中使用", "说话清晰，使用编程术语", "在语音输入后检查识别结果"],
+  "common_mistakes": ["环境噪音导致识别不准确", "不检查识别结果就执行"],
+  "error_cases": [{"error": "Voice recognition failed", "solution": "检查麦克风权限和网络连接"}, {"error": "Incorrect transcription", "solution": "手动修正识别结果后再执行"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["aider-install"], "next_skills": [], "related_skills": ["aider-chat"], "scenarios": ["无障碍使用", "快速输入"]},
+  "related_terms": ["aider-chat"],
+  "tags": ["voice", "input", "accessibility"],
+  "source": "https://aider.chat/docs/usage/voice.html"
+}

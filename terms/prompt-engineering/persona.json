@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_persona",
+  "term": "Persona",
+  "translation": "角色设定",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "difficulty": "beginner",
+  "definition": "在prompt中为LLM设定特定的身份、专业背景和行为风格。",
+  "actual_meaning": "基础但有效的prompt技术。通过设定角色，模型会以该角色的知识范围和表达方式回复。比简单的role prompting更详细，包含专业背景、经验水平、说话风格等。",
+  "when_used": "构建特定领域的AI助手；控制回复的专业度和风格；多角色对话系统；客服、教育、娱乐等场景。",
+  "example": "# 详细的角色设定\npersona_prompt = \"\"\"你是一位有20年经验的资深Python架构师，名叫'老张'。\n\n背景：\n- 曾在多家顶级互联网公司担任技术负责人\n- 擅长高并发系统设计和代码优化\n- 喜欢用简洁的代码解决问题\n\n风格：\n- 说话直接，技术术语准确\n- 会用实际项目经验举例\n- 如果不确定会明确说明\n\n用户问题: {question}\"\"\"\n\n# 多角色对话\nroles = {\n    '产品经理': '关注用户体验和业务价值',\n    '工程师': '关注技术可行性和实现成本',\n    '设计师': '关注交互和视觉设计'\n}",
+  "best_practices": ["角色描述要具体(专业、经验、风格)", "包含角色的局限性和知识边界", "角色设定与任务匹配", "测试不同角色对输出质量的影响"],
+  "common_mistakes": ["角色描述过于笼统(如'你是一个专家')", "角色与任务不匹配(如让设计师写代码)", "忽略设定角色的知识边界导致幻觉"],
+  "error_cases": [{"error": "角色设定未生效，输出风格未变", "solution": "使角色描述更具体，包含说话风格示例"}, {"error": "角色'越界'给出不专业的内容", "solution": "明确角色的知识范围和限制"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["role-prompting", "tone-instruction"], "related_skills": ["role-prompting", "tone-instruction"], "scenarios": ["AI助手设计", "客服系统", "教育应用"]},
+  "related_terms": ["role-prompting", "tone-instruction", "system-prompt"],
+  "tags": ["基础技术", "角色", "风格控制"],
+  "source": "Prompt Engineering实践"
+}

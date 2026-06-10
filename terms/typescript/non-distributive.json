@@ -1,0 +1,19 @@
+{
+  "id": "typescript_non_distributive",
+  "term": "Non-Distributive Conditional Types",
+  "translation": "非分配条件类型",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "通过将裸类型参数包裹在元组中 [T] extends [U]，禁用条件类型的分配行为，将联合作为整体进行判断。",
+  "actual_meaning": "非分配条件类型将联合类型视为整体而非逐个成员处理。例如 [A | B] extends [string] 整体判断 A | B 是否是 string 的子类型，而不是分别判断 A 和 B。在需要精确匹配类型结构（而非逐成员过滤）时使用。",
+  "when_used": "1. 判断联合类型整体是否匹配某条件\n2. 避免分配导致的意外过滤\n3. 精确类型比较\n4. 类型相等性检查",
+  "example": "```typescript\n// 分配 vs 非分配对比\ntype Distribute<T> = T extends string ? 'yes' : 'no';\ntype NoDistribute<T> = [T] extends [string] ? 'yes' : 'no';\n\ntype D1 = Distribute<string | number>; // 'yes' | 'no'\ntype ND1 = NoDistribute<string | number>; // 'no'\n\n// 类型相等检查（非分配）\ntype IsEqual<A, B> =\n  [A] extends [B]\n    ? [B] extends [A]\n      ? true\n      : false\n    : false;\n\ntype Eq1 = IsEqual<string, string>; // true\ntype Eq2 = IsEqual<string, number>; // false\n\n// 更严格的相等检查\ntype StrictEqual<A, B> =\n  (<T>() => T extends A ? 1 : 2) extends\n  (<T>() => T extends B ? 1 : 2)\n    ? true\n    : false;\n\n// 判断是否为 any\ntype IsAny<T> = 0 extends (1 & T) ? true : false;\ntype A1 = IsAny<any>; // true\ntype A2 = IsAny<string>; // false\n\n// 判断是否为 never\ntype IsNever<T> = [T] extends [never] ? true : false;\ntype N1 = IsNever<never>; // true\ntype N2 = IsNever<string>; // false\n```",
+  "best_practices": ["在类型相等检查中使用非分配条件类型", "需要整体判断时包裹裸参数", "配合 StrictEqual 实现精确类型匹配", "理解何时需要分配、何时不需要"],
+  "common_mistakes": ["忘记分配导致联合类型被逐个处理", "在需要整体判断时使用了分配条件类型", "混淆 T extends U 和 [T] extends [U] 的语义"],
+  "error_cases": [{"error": "类型比较结果不符合预期", "solution": "检查是否启用了分配，用 [T] 包裹裸参数禁用分配"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["distributive-conditional"], "next_skills": ["conditional-types-adv"], "related_skills": ["type-compatibility", "variance"], "scenarios": ["类型相等检查", "精确类型匹配", "类型谓词"]},
+  "related_terms": ["distributive-conditional", "conditional-types", "type-compatibility"],
+  "tags": ["typescript", "类型系统", "条件类型", "非分配"],
+  "source": "开发者知识图谱"
+}

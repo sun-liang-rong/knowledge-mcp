@@ -1,0 +1,19 @@
+{
+  "id": "database_parallel-query",
+  "term": "Parallel Query",
+  "translation": "并行查询",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "数据库将单个查询分解为多个并行工作进程同时执行的能力，通过利用多核CPU加速大表扫描、聚合和连接操作。",
+  "actual_meaning": "并行查询在实际开发中能显著加速数据仓库的分析查询，但需要正确配置并行度参数，对OLTP事务效果有限。",
+  "when_used": "当单个大表查询需要处理大量数据、进行复杂聚合或排序时，启用并行查询以利用多核CPU。",
+  "example": "-- PostgreSQL并行查询配置\nSET max_parallel_workers_per_gather = 4;\nSET parallel_tuple_cost = 0.01;\nSET parallel_setup_cost = 1000;\n\n-- 查看并行执行计划\nEXPLAIN ANALYZE\nSELECT customer_id, SUM(total), COUNT(*)\nFROM orders\nWHERE created_at > '2024-01-01'\nGROUP BY customer_id;\n\n-- 执行计划:\n-- Finalize GroupAggregate\n--   -> Gather Merge (workers: 4)\n--     -> Sort\n--       -> Partial HashAggregate\n--         -> Parallel Seq Scan on orders",
+  "best_practices": ["为分析查询设置合理的并行度", "监控并行查询的实际效果", "避免在OLTP系统过度并行", "使用parallel_workers表级参数精细控制"],
+  "common_mistakes": ["并行度设置过高导致资源竞争", "小查询也并行化导致协调开销过大", "忽略并行查询对其他会话的影响"],
+  "error_cases": [{"error": "并行查询未被使用", "solution": "检查max_parallel_workers_per_gather、表大小和查询复杂度"}, {"error": "并行查询反而更慢", "solution": "降低并行度或禁用小表的并行扫描"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_execution-plan", "database_query-optimizer"], "next_skills": [], "related_skills": ["database_index-only-scan"], "scenarios": ["数据仓库查询", "大表聚合", "报表生成"]},
+  "related_terms": ["execution-plan", "query-optimizer"],
+  "tags": ["performance", "parallel", "optimization"],
+  "source": "PostgreSQL并行查询文档"
+}

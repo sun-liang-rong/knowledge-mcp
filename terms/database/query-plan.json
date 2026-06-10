@@ -1,0 +1,19 @@
+{
+  "id": "database_query-plan",
+  "term": "Query Plan",
+  "translation": "查询计划/执行计划",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "数据库查询优化器为SQL语句生成的执行策略，描述了数据访问路径、连接顺序、算法选择等执行细节。",
+  "actual_meaning": "查询优化器基于统计信息和代价模型选择最优执行方案。理解查询计划是SQL调优的核心技能，通过EXPLAIN命令查看。",
+  "when_used": "SQL查询性能不佳时分析原因；评估索引是否生效；优化多表连接查询；数据库性能调优。",
+  "example": "-- PostgreSQL查看查询计划\nEXPLAIN (ANALYZE, BUFFERS)\nSELECT u.name, o.total\nFROM users u JOIN orders o ON u.id = o.user_id\nWHERE u.created_at > '2024-01-01';\n\n-- 关注指标：Seq Scan vs Index Scan、rows估算、actual time",
+  "best_practices": ["使用EXPLAIN ANALYZE获取实际执行统计", "关注估算行数与实际行数的偏差", "理解不同扫描方式的成本差异", "定期更新统计信息以保证优化器决策准确"],
+  "common_mistakes": ["只看EXPLAIN不看ANALYZE，缺少实际执行数据", "忽略统计信息过期导致的计划偏差", "不了解Nested Loop、Hash Join、Merge Join的适用场景", "盲目使用hint强制指定执行计划"],
+  "error_cases": [{"error": "查询计划选择全表扫描而非索引扫描", "solution": "检查统计信息是否过期，使用ANALYZE TABLE更新统计；检查查询条件是否能有效利用索引"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_b-tree-index", "database_composite-index"], "next_skills": ["database_explain-analyze", "database_query-optimization"], "related_skills": ["database_explain-analyze", "database_index"], "scenarios": ["慢查询诊断", "SQL性能调优", "索引效果评估"]},
+  "related_terms": ["explain-analyze", "query-optimization", "index"],
+  "tags": ["query-plan", "performance", "optimization", "explain"],
+  "source": "数据库查询处理"
+}

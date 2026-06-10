@@ -1,0 +1,19 @@
+{
+  "id": "cloud_ebs",
+  "term": "Elastic Block Store (EBS)",
+  "translation": "弹性块存储",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS 提供的高性能块存储服务，可作为 EC2 实例的持久化磁盘使用。",
+  "actual_meaning": "EBS 是 EC2 实例的\"硬盘\"，数据独立于实例生命周期持久化。提供多种卷类型（gp3/io2/st1/sc1）平衡性能和成本。支持快照备份、跨可用区复制和加密。",
+  "when_used": "EC2 实例需要持久化存储时、数据库需要高性能存储时、需要数据备份和恢复时。",
+  "example": "# 创建并挂载 EBS 卷\naws ec2 create-volume \\\\\n  --availability-zone us-east-1a \\\\\n  --size 100 \\\\\n  --volume-type gp3 \\\\\n  --iops 3000 \\\\\n  --throughput 125\n\naws ec2 attach-volume \\\\\n  --volume-id vol-0123456789abcdef0 \\\\\n  --instance-id i-0123456789abcdef0 \\\\\n  --device /dev/sdf\n\n# 在实例上挂载\nsudo mkfs -t xfs /dev/xvdf\nsudo mount /dev/xvdf /data",
+  "best_practices": ["使用 gp3 替代 gp2 获得更好的性价比", "定期创建快照备份数据", "启用 EBS 加密保护敏感数据", "使用 EBS Multi-Attach 提高可用性（io1/io2）"],
+  "common_mistakes": ["EBS 卷和 EC2 实例不在同一可用区导致无法挂载", "未创建快照导致数据丢失后无法恢复", "选择错误的卷类型导致性能不足或成本过高", "删除实例时未保留 EBS 卷"],
+  "error_cases": [{"error": "EBS 卷无法挂载到实例", "solution": "确认卷和实例在同一可用区，检查设备名是否冲突"}, {"error": "EBS 性能不达标", "solution": "检查 IOPS 和吞吐量配额，考虑升级卷类型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ec2"], "next_skills": ["efs"], "related_skills": ["ec2", "s3", "rds"], "scenarios": ["数据库高性能存储", "应用数据持久化", "数据备份和灾难恢复"]},
+  "related_terms": ["ec2", "s3", "efs", "rds"],
+  "tags": ["cloud", "storage", "block", "aws"],
+  "source": "AWS EBS 文档"
+}

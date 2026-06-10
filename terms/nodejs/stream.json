@@ -1,0 +1,32 @@
+{
+  "id": "nodejs_stream",
+  "term": "Stream",
+  "translation": "流",
+  "layer": "概念层",
+  "category": "nodejs",
+  "sub_category": "IO处理",
+  "difficulty": "intermediate",
+  "definition": "流（Stream）是Node.js中处理读写数据的核心抽象，它允许将大数据分成小块（chunk）逐步处理，而不是一次性加载到内存。Node.js提供四种流类型：Readable、Writable、Duplex和Transform。",
+  "actual_meaning": "流是Node.js处理大文件、网络通信和数据管道的核心机制。HTTP请求和响应、文件读写、标准输入输出在Node.js中都是流。使用流可以高效处理GB级文件而不会耗尽内存。管道（pipe）机制可以将多个流串联成数据处理管道。",
+  "when_used": "1. 处理大文件读写（如视频、日志文件）\n2. HTTP请求和响应的数据传输\n3. 数据压缩和解压缩（gzip）\n4. 实时数据处理和转换管道",
+  "example": "```javascript\nconst fs = require('fs');\nconst zlib = require('zlib');\nconst { Transform } = require('stream');\n\n// 可读流 - 逐块读取大文件\nconst readStream = fs.createReadStream('large-file.log', { encoding: 'utf8' });\nreadStream.on('data', (chunk) => {\n    console.log(`收到 ${chunk.length} 字节数据`);\n});\nreadStream.on('end', () => console.log('读取完成'));\n\n// 管道链 - 读取 -> 压缩 -> 写入\nfs.createReadStream('input.txt')\n  .pipe(zlib.createGzip())              // 压缩\n  .pipe(fs.createWriteStream('input.txt.gz'));\n\n// 自定义Transform流 - 数据转换\nclass UppercaseTransform extends Transform {\n    _transform(chunk, encoding, callback) {\n        this.push(chunk.toString().toUpperCase());\n        callback();\n    }\n}\n\nprocess.stdin\n  .pipe(new UppercaseTransform())\n  .pipe(process.stdout);\n\n// HTTP流式响应\nconst http = require('http');\nhttp.createServer((req, res) => {\n    const readStream = fs.createReadStream('video.mp4');\n    res.writeHead(200, { 'Content-Type': 'video/mp4' });\n    readStream.pipe(res);  // 流式传输视频\n}).listen(8080);\n```",
+  "common_misunderstanding": "1. 用readFile读取大文件——fs.readFile会将整个文件加载到内存，大文件应使用createReadStream\n2. 忽略流的错误事件——流可能出错但未监听error事件会导致进程崩溃\n3. 不理解背压（backpressure）——下游消费速度慢于上游生产速度时需要处理背压",
+  "error_cases": [
+    {
+      "error": "内存溢出",
+      "description": "不使用流直接读写大文件导致内存不足",
+      "solution": "使用createReadStream/createWriteStream进行流式处理"
+    },
+    {
+      "error": "流未正确关闭",
+      "description": "流使用完毕后未关闭，导致文件描述符泄漏",
+      "solution": "监听finish/end事件或使用pipeline函数自动管理流的生命周期"
+    }
+  ],
+  "related_terms": ["nodejs_buffer", "nodejs_event_emitter", "nodejs_pipe", "nodejs_file_system"],
+  "tags": ["nodejs", "IO处理", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

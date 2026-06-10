@@ -1,0 +1,19 @@
+{
+  "id": "javascript_error_cause",
+  "term": "Error Cause",
+  "translation": "Error cause 错误原因链",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "ES2022 引入的 Error cause 特性，通过 new Error(message, { cause }) 语法将原始错误作为新错误的原因链传递，实现错误链追踪。",
+  "actual_meaning": "解决了错误包装时丢失原始错误信息的问题，可以在 catch 中抛出更有意义的错误同时保留原始错误。是错误处理的最佳实践。",
+  "when_used": "需要包装底层错误为更有意义的错误、构建错误链、多层错误处理时使用。",
+  "example": "// 基本用法\ntry {\n  JSON.parse('invalid json');\n} catch (e) {\n  throw new Error('Failed to parse config', { cause: e });\n}\n\n// 实际应用\nasync function fetchUserData(userId) {\n  try {\n    const response = await fetch(`/api/users/${userId}`);\n    if (!response.ok) {\n      throw new Error(`HTTP ${response.status}`);\n    }\n    return await response.json();\n  } catch (e) {\n    throw new Error(`Failed to fetch user ${userId}`, { cause: e });\n  }\n}\n\n// 错误链追踪\ntry {\n  await fetchUserData(123);\n} catch (e) {\n  console.log(e.message); // 'Failed to fetch user 123'\n  console.log(e.cause.message); // 'HTTP 404' 或其他\n  console.log(e.cause.cause); // 更深层的错误\n}",
+  "best_practices": ["使用 cause 包装底层错误为业务错误", "错误消息应该描述操作而非底层原因", "不要过度包装（最多2-3层）", "日志记录时打印整个错误链"],
+  "common_mistakes": ["忘记传递 cause 导致错误信息丢失", "错误包装层数过多", "只记录外层错误忽略 cause"],
+  "error_cases": [{"error": "Error: Failed to parse config", "solution": "检查 e.cause 获取原始错误详情"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_error_handling", "javascript_optional_catch_binding"], "next_skills": ["javascript_aggregate_error"], "related_skills": ["javascript_promise", "javascript_async_await"], "scenarios": ["错误包装", "错误链追踪", "API 错误处理"]},
+  "related_terms": ["error-handling", "aggregate-error", "optional-catch-binding"],
+  "tags": ["error", "cause", "es2022", "error-handling"],
+  "source": "ECMAScript 2022"
+}

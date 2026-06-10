@@ -1,0 +1,19 @@
+{
+  "id": "agent_memory_consolidation",
+  "term": "Agent Memory Consolidation",
+  "translation": "Agent记忆整合",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "将Agent的短期记忆经过筛选、压缩和抽象后，转化为长期记忆的过程",
+  "actual_meaning": "在实际开发中，指定期或触发式地将对话历史、任务执行记录等短期信息提炼为持久化知识，以优化记忆存储和检索效率",
+  "when_used": "当Agent需要在长期交互中保持知识连续性，或短期记忆容量接近上限时",
+  "example": "```python\ndef consolidate_memory(short_term_memories):\n    summary = llm.summarize(short_term_memories)\n    key_facts = extract_entities(short_term_memories)\n    long_term_store.add(summary, key_facts)\n    short_term_memories.clear()\n```",
+  "best_practices": ["设置合理的整合触发阈值", "保留关键信息丢弃冗余", "使用分层压缩策略", "记录整合时间戳便于溯源"],
+  "common_mistakes": ["整合频率过高导致信息丢失", "未区分重要程度盲目压缩", "整合后无法追溯原始记忆"],
+  "error_cases": [{"error": "关键决策信息在整合中被丢弃", "solution": "实现重要性评分机制，高分记忆单独保留"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-memory-short", "agent-memory-long"], "next_skills": ["agent-memory-forgetting"], "related_skills": ["agent-memory-retrieval", "agent-memory-episodic"], "scenarios": ["长期对话系统", "知识管理系统"]},
+  "related_terms": ["memory-system", "agent-memory", "agent-memory-short", "agent-memory-long"],
+  "tags": ["memory", "consolidation", "knowledge-management"],
+  "source": "Cognitive Architecture Theory"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ai_backpropagation",
+  "term": "Backpropagation",
+  "translation": "反向传播",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "训练算法",
+  "difficulty": "advanced",
+  "definition": "通过链式法则从输出层向输入层逐层计算梯度，用于更新神经网络参数的算法。",
+  "actual_meaning": "反向传播是训练神经网络的核心算法。前向传播计算输出和损失后，反向传播利用链式法则计算损失对每个参数的梯度，然后用梯度下降更新参数。现代深度学习框架(PyTorch、TensorFlow)通过自动微分机制自动实现反向传播，开发者无需手动推导。",
+  "when_used": "1. 理解神经网络训练的底层机制\n2. 调试梯度相关问题(梯度消失、梯度爆炸)\n3. 设计自定义损失函数和网络层",
+  "example": "```python\nimport torch\n\n# PyTorch 自动反向传播示例\nx = torch.tensor([2.0], requires_grad=True)\ny = x ** 2 + 3 * x + 1  # 前向传播\n\ny.backward()  # 反向传播，计算梯度\n\n# dy/dx = 2x + 3, 当 x=2 时 dy/dx = 7\nprint(f\"梯度: {x.grad}\")  # 输出: tensor([7.])\n\n# 实际训练中的使用\noptimizer = torch.optim.Adam(model.parameters(), lr=0.001)\nloss = criterion(output, target)\noptimizer.zero_grad()  # 清除旧梯度\nloss.backward()        # 反向传播计算梯度\noptimizer.step()       # 更新参数\n```",
+  "common_misunderstanding": "1. 认为需要手动计算梯度——现代框架自动处理，只需调用 .backward()\n2. 认为反向传播就是梯度下降——反向传播计算梯度，梯度下降用梯度更新参数",
+  "error_cases": [
+    {
+      "error": "梯度爆炸",
+      "description": "梯度值过大导致参数更新幅度过大，训练不稳定",
+      "solution": "使用梯度裁剪(Gradient Clipping)，限制梯度最大值"
+    },
+    {
+      "error": "梯度消失",
+      "description": "梯度值过小导致参数几乎不更新",
+      "solution": "使用残差连接、合适的激活函数(ReLU)、批归一化"
+    }
+  ],
+  "related_terms": ["gradient-descent", "neural-network", "batch-normalization"],
+  "tags": ["ai", "训练算法", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

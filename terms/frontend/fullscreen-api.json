@@ -1,0 +1,19 @@
+{
+  "id": "frontend_fullscreen_api",
+  "term": "Fullscreen API",
+  "translation": "全屏 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "beginner",
+  "definition": "Fullscreen API 允许将页面中的任意元素以全屏模式显示，隐藏浏览器 UI 以提供沉浸式体验。",
+  "actual_meaning": "element.requestFullscreen() 进入全屏，document.exitFullscreen() 退出。配合 :fullscreen CSS 伪类设置全屏样式。需要用户手势触发。",
+  "when_used": "视频播放器全屏、演示文稿、游戏、图片查看器时。",
+  "example": "const player = document.getElementById('video-player');\n\nasync function toggleFullscreen() {\n  if (!document.fullscreenElement) {\n    await player.requestFullscreen();\n  } else {\n    await document.exitFullscreen();\n  }\n}\n\ndocument.addEventListener('fullscreenchange', () => {\n  console.log('全屏状态:', !!document.fullscreenElement);\n});",
+  "best_practices": ["使用 fullscreenchange 事件监听状态变化", "用 :fullscreen 伪类调整布局", "提供退出全屏的 UI 按钮"],
+  "common_mistakes": ["在非用户手势上下文中调用 requestFullscreen", "不处理全屏被浏览器拒绝的情况", "忽略不同浏览器的前缀"],
+  "error_cases": [{"error": "requestFullscreen 被拒绝", "solution": "确保在用户点击等手势事件中调用，而非异步回调中"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["screen-orientation"], "related_skills": ["notification-api"], "scenarios": ["视频播放器", "演示模式", "游戏全屏"]},
+  "related_terms": ["screen-orientation"],
+  "tags": ["api", "fullscreen", "browser"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Fullscreen_API"
+}

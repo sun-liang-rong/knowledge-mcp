@@ -1,0 +1,19 @@
+{
+  "id": "devops_github_actions_artifacts",
+  "term": "GitHub Actions Artifacts",
+  "translation": "GitHub Actions 构建产物",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "beginner",
+  "definition": "在工作流运行中上传、下载和管理构建产物的机制，用于在Job之间传递文件或保留构建输出供后续使用。",
+  "actual_meaning": "Artifacts是GitHub Actions提供的文件存储服务。通过actions/upload-artifact和actions/download-artifact在Job之间共享文件。产物默认保留90天（可配置），支持跨工作流下载。适合传递构建输出、测试报告、编译产物等。",
+  "when_used": "1. 在构建Job和部署Job之间传递编译产物\n2. 上传测试报告和代码覆盖率报告\n3. 保留构建日志和调试文件\n4. 跨工作流共享构建输出",
+  "example": "```yaml\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci && npm run build\n      - uses: actions/upload-artifact@v4\n        with:\n          name: build-output\n          path: dist/\n          retention-days: 7\n\n  deploy:\n    needs: build\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/download-artifact@v4\n        with:\n          name: build-output\n          path: dist/\n      - run: deploy.sh dist/\n```",
+  "best_practices": ["设置合理的retention-days避免存储浪费", "使用有意义的artifact名称", "对大型文件使用compression-level压缩"],
+  "common_mistakes": ["artifact名称重复导致覆盖", "未设置retention-days使用默认90天造成存储浪费", "在download-artifact中path指定错误导致找不到文件"],
+  "error_cases": [{"error": "Artifact not found", "solution": "确保upload和download的name参数一致，且upload步骤成功执行"}, {"error": "Artifact size exceeded", "solution": "单个artifact最大500MB，超出需分割或压缩"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["github-actions"], "next_skills": ["github-actions-cache"], "related_skills": ["gitlab-ci-artifacts"], "scenarios": ["Job间传递构建产物", "保存测试报告"]},
+  "related_terms": ["devops_github_actions", "devops_github_actions_cache"],
+  "tags": ["devops", "CI/CD", "GitHub Actions", "构建产物", "artifacts"],
+  "source": "开发者知识图谱"
+}

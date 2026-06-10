@@ -1,0 +1,32 @@
+{
+  "id": "bff",
+  "term": "BFF (Backend for Frontend)",
+  "translation": "前端专用后端",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "advanced",
+  "definition": "为每种前端客户端（Web、移动端、小程序等）专门构建一个后端服务层，负责聚合下游微服务的数据并按照前端需求的格式返回，避免前端直接对接多个后端服务。",
+  "actual_meaning": "BFF 是连接前端和后端微服务的中间层。在实际开发中，它解决了前端需要调用多个微服务接口、处理大量数据聚合和格式转换的问题。每种客户端可以有自己的 BFF，由对应的前端团队维护，从而实现前后端的高效协作。GraphQL 也可以作为 BFF 的实现方式之一。",
+  "when_used": "1. 微服务架构下前端需要调用大量后端接口进行数据聚合时\n2. Web 端和移动端对同一数据的展示需求差异较大时\n3. 希望前端团队能自主控制数据获取逻辑，减少对后端团队的依赖时",
+  "example": "```\n// Node.js BFF 层示例：聚合用户信息和订单数据\nconst express = require('express');\nconst app = express();\n\napp.get('/api/dashboard/:userId', async (req, res) => {\n  const userId = req.params.userId;\n  \n  // 并行调用多个下游微服务\n  const [user, orders, notifications] = await Promise.all([\n    userService.getUser(userId),\n    orderService.getRecentOrders(userId),\n    notificationService.getUnread(userId)\n  ]);\n  \n  // 按前端需要的格式聚合返回\n  res.json({\n    user: { name: user.name, avatar: user.avatar },\n    orderSummary: { count: orders.length, latest: orders[0] },\n    unreadCount: notifications.length\n  });\n});\n```",
+  "common_misunderstanding": "1. 误认为 BFF 就是 API 网关，实际上 API 网关负责路由、限流、鉴权等通用能力，BFF 负责面向特定客户端的数据聚合和业务逻辑\n2. 误认为每个页面都需要一个 BFF，实际上 BFF 应该按客户端类型（Web/Mobile）划分，而不是按页面划分",
+  "error_cases": [
+    {
+      "error": "BFF 层过于臃肿",
+      "description": "将过多的业务逻辑放在 BFF 层，使其变成了另一个单体应用",
+      "solution": "BFF 应只负责数据聚合和格式转换，核心业务逻辑应保留在下游微服务中"
+    },
+    {
+      "error": "多个 BFF 之间代码大量重复",
+      "description": "Web BFF 和 Mobile BFF 存在大量相同的聚合逻辑",
+      "solution": "将公共的聚合逻辑抽取为共享库，或使用 GraphQL 统一数据查询层"
+    }
+  ],
+  "related_terms": ["api-gateway", "microservice", "graphql"],
+  "tags": ["system-design", "架构", "后端", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

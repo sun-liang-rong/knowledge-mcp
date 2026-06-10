@@ -1,0 +1,21 @@
+{
+  "id": "devops_pagerduty",
+  "term": "PagerDuty",
+  "translation": "PagerDuty（告警管理）",
+  "layer": "框架层",
+  "category": "devops",
+  "sub_category": "DevOps",
+  "difficulty": "intermediate",
+  "definition": "PagerDuty是一个事件管理和告警响应平台，用于将监控系统的告警进行聚合、去重、升级，并通过多渠道通知（电话、短信、推送、Slack）确保正确的人员及时响应。",
+  "actual_meaning": "PagerDuty的核心价值在于On-Call管理和事件响应流程自动化。它支持灵活的排班（Schedule）和升级策略（Escalation Policy），确保告警不会被遗漏。PagerDuty可以集成数百种监控工具（Datadog、Prometheus、Sentry等），将告警统一到一个平台处理。还提供事后复盘（Postmortem）和事件状态页面（Status Page）功能。",
+  "when_used": "1. 团队需要On-Call轮值制度，确保7x24小时有人响应告警\n2. 多个监控系统的告警需要统一管理和升级\n3. 需要灵活的告警升级策略（如15分钟未响应自动升级给上级）\n4. 需要事件响应流程标准化和事后复盘",
+  "example": "```yaml\n# PagerDuty Service配置示例\n# 通过Events API v2发送告警\nimport requests\nimport json\n\ndef trigger_pagerduty_alert(\n    routing_key,\n    summary,\n    severity=\"error\",\n    source=\"my-app\",\n    custom_details=None\n):\n    payload = {\n        \"routing_key\": routing_key,\n        \"event_action\": \"trigger\",\n        \"payload\": {\n            \"summary\": summary,\n            \"severity\": severity,\n            \"source\": source,\n            \"custom_details\": custom_details or {}\n        },\n        \"links\": [{\n            \"href\": \"https://grafana.example.com/dashboard\",\n            \"text\": \"Grafana Dashboard\"\n        }]\n    }\n    resp = requests.post(\n        \"https://events.pagerduty.com/v2/enqueue\",\n        json=payload\n    )\n    return resp.json()\n```",
+  "common_misunderstanding": "1. 认为PagerDuty只是发通知的工具——实际上它是一个完整的事件管理平台，包含排班、升级、复盘等流程管理\n2. 认为PagerDuty只适合大公司——小团队也可以用它建立规范的On-Call制度，避免告警疲劳",
+  "error_cases": [{"error": "告警风暴导致通知过多", "description": "短时间内大量告警涌入，导致On-Call人员被通知轰炸", "solution": "配置告警聚合规则（Alert Grouping），设置静默规则（Maintenance Windows），优化告警阈值减少噪音"}, {"error": "升级策略未生效", "description": "Primary On-Call未响应但没有自动升级到下一级", "solution": "检查Escalation Policy配置的超时时间，确认排班日历中有正确的替补人员"}],
+  "related_terms": ["sentry", "datadog", "prometheus", "opsgenie", "slo"],
+  "tags": ["devops", "DevOps", "alerting", "incident-management", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "system-design_compaction-strategy",
+  "term": "Compaction Strategy",
+  "translation": "压缩策略",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "LSM-Tree中后台合并SSTable文件的策略，通过合并、排序和删除过期数据来优化读取性能和回收空间。",
+  "actual_meaning": "Compaction策略直接影响LSM-Tree的读写性能、空间利用率和写放大系数，是存储引擎调优的核心参数。",
+  "when_used": "当使用LSM-Tree存储引擎(RocksDB、Cassandra、HBase)时需要选择和调优Compaction策略。",
+  "example": "// RocksDB Compaction策略\n// 1. Leveled Compaction (默认)\n//    - 每层大小是上一层的10倍\n//    - 写放大较高但读放大低\n\n// 2. Universal Compaction\n//    - 按大小触发合并\n//    - 写放大低但空间放大高\n\n// 3. FIFO Compaction\n//    - 按时间删除旧文件\n//    - 适合时序数据\n\noptions.setCompactionStyle(CompactionStyle.LEVEL);\noptions.setLevel0FileNumCompactionTrigger(4);\noptions.setTargetFileSizeBase(64 * 1024 * 1024);\noptions.setMaxBytesForLevelBase(256 * 1024 * 1024);\n\n// Cassandra Compaction策略\n// CREATE TABLE ... WITH compaction = {\n//   'class': 'LeveledCompactionStrategy',\n//   'sstable_size_in_mb': '160'\n// };",
+  "best_practices": ["根据工作负载选择策略(读多用Leveled，写多用Universal)", "监控写放大系数", "调整各层大小比例", "在低峰期执行Compaction"],
+  "common_mistakes": ["策略选择与工作负载不匹配", "Compaction速度跟不上写入速度", "不监控Compaction的IO开销"],
+  "error_cases": [{"error": "Compaction堆积导致写入变慢", "solution": "增加Compaction并发数或调整触发阈值"}, {"error": "读放大严重", "solution": "检查L0文件数，降低Compaction触发阈值"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_lsm-tree", "system-design_sstable"], "next_skills": ["system-design_write-amplification"], "related_skills": ["system-design_memtable"], "scenarios": ["存储引擎调优", "写入性能优化", "空间管理"]},
+  "related_terms": ["lsm-tree", "sstable", "write-amplification"],
+  "tags": ["storage", "compaction", "optimization"],
+  "source": "RocksDB/Cassandra文档"
+}

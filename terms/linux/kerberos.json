@@ -1,0 +1,19 @@
+{
+  "id": "linux_kerberos",
+  "term": "Kerberos",
+  "translation": "Kerberos 认证",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "expert",
+  "definition": "Kerberos 是基于票据的网络认证协议，使用第三方可信机构（KDC）进行身份验证，支持单点登录（SSO）。",
+  "actual_meaning": "Kerberos 是企业环境中最安全的认证协议之一，Active Directory 基于 Kerberos 实现域认证。",
+  "when_used": "需要实现企业级单点登录或与 Active Directory 集成时使用。",
+  "example": "# 安装 Kerberos 客户端\nsudo apt install krb5-user\n\n# /etc/krb5.conf\n[libdefaults]\n  default_realm = EXAMPLE.COM\n  dns_lookup_realm = true\n\n[realms]\n  EXAMPLE.COM = {\n    kdc = kdc.example.com\n    admin_server = kdc.example.com\n  }\n\n# 获取票据\nkinit user@EXAMPLE.COM\nklist  # 查看票据\n\n# 使用 keytab 免密认证\nkinit -kt /etc/krb5.keytab host/server.example.com\n\n# 测试 Kerberos 认证\nkvno host/server.example.com",
+  "best_practices": ["使用 keytab 替代密码进行服务认证", "配置合理的票据生命周期", "使用 DNS SRV 记录发现 KDC", "定期轮换 keytab"],
+  "common_mistakes": ["时钟偏差超过 5 分钟导致认证失败", "DNS 配置不正确导致 KDC 发现失败", "keytab 权限过于宽松导致安全风险"],
+  "error_cases": [{"error": "KDC has no support for encryption type", "solution": "检查 Kerberos 加密类型配置"}, {"error": "Clock skew too great", "solution": "使用 NTP 同步时钟"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["ldap-client", "pam-module"], "next_skills": [], "related_skills": ["ldap-client"], "scenarios": ["单点登录", "Active Directory 集成", "企业认证"]},
+  "related_terms": ["ldap-client", "pam-module"],
+  "tags": ["kerberos", "authentication", "sso", "enterprise"],
+  "source": "MIT Kerberos Documentation"
+}

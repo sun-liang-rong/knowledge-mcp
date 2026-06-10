@@ -1,0 +1,32 @@
+{
+  "id": "system_design_cqrs",
+  "term": "CQRS",
+  "translation": "命令查询职责分离",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "架构模式",
+  "difficulty": "expert",
+  "definition": "CQRS（Command Query Responsibility Segregation）是一种架构模式，将系统的写操作（Command）和读操作（Query）分离到不同的模型甚至不同的数据库中。写模型负责业务逻辑和数据一致性，读模型负责高效查询和展示。",
+  "actual_meaning": "CQRS解决了读写模式不一致的问题。写端使用规范化的OLTP模型确保一致性，读端使用反规范化的OLAP模型优化查询性能。它常与Event Sourcing结合使用，通过事件流重建读模型。适合读写比差异大、业务逻辑复杂的场景，如电商、金融系统。",
+  "when_used": "1. 读写负载严重不对称（读远多于写）\n2. 查询模型和写入模型差异大\n3. 需要针对不同查询场景优化不同的读模型\n4. 与Event Sourcing结合实现完整审计追踪",
+  "example": "```\n# CQRS架构\n                    ┌─────────────────────┐\n                    │     API Gateway      │\n                    └──────────┬──────────┘\n                               │\n              ┌────────────────┼────────────────┐\n              ▼                                  ▼\n     ┌──────────────┐                   ┌──────────────┐\n     │   Command端   │                   │    Query端    │\n     │  (写入模型)    │                   │   (读取模型)   │\n     │              │                   │              │\n     │ 领域模型       │     事件同步       │ 查询优化模型   │\n     │ 业务逻辑验证   │ ───────────────>  │ 反规范化数据   │\n     │              │                   │              │\n     └──────┬───────┘                   └──────┬───────┘\n            │                                  │\n            ▼                                  ▼\n     ┌──────────────┐                   ┌──────────────┐\n     │  写数据库      │                   │  读数据库      │\n     │ (PostgreSQL)  │                   │(Elasticsearch)│\n     └──────────────┘                   └──────────────┘\n```\n\n```python\n# Command端 - 处理写操作\nclass CreateOrderCommand:\n    def __init__(self, user_id, items):\n        self.user_id = user_id\n        self.items = items\n\nclass OrderCommandHandler:\n    def handle(self, cmd: CreateOrderCommand):\n        # 业务逻辑验证\n        order = Order.create(cmd.user_id, cmd.items)\n        order.validate_inventory()\n        order.validate_payment()\n        # 保存到写数据库\n        self.repository.save(order)\n        # 发布领域事件\n        self.event_bus.publish(OrderCreatedEvent(order))\n        return order.id\n\n# Query端 - 处理读操作\nclass OrderQueryService:\n    def get_user_orders(self, user_id, page, size):\n        # 从读数据库（反规范化视图）查询\n        return self.read_db.query(\n            \"SELECT * FROM order_read_view WHERE user_id = %s\",\n            user_id, page, size\n        )\n\n    def get_order_detail(self, order_id):\n        return self.read_db.get(f\"order_detail:{order_id}\")\n\n# 事件处理器 - 同步读模型\nclass OrderEventHandler:\n    def on_order_created(self, event: OrderCreatedEvent):\n        # 将写入事件转换为读视图\n        read_view = {\n            'order_id': event.order.id,\n            'user_name': event.user.name,  # 冗余用户信息\n            'total': event.order.total,\n            'items': [item.to_dict() for item in event.order.items]\n        }\n        self.read_db.save(f\"order_detail:{event.order.id}\", read_view)\n```",
+  "common_misunderstanding": "1. 过度设计——简单CRUD应用不需要CQRS，它增加了显著的架构复杂性\n2. 忽视最终一致性——读写模型之间存在延迟，需要处理数据同步问题\n3. 混淆CQRS和读写分离——读写分离只是数据库层面的复制，CQRS是完整的行为和模型分离",
+  "error_cases": [
+    {
+      "error": "读写模型数据不一致",
+      "description": "事件同步失败导致读模型数据过时",
+      "solution": "实现事件重放机制，定期全量同步，监控事件处理延迟"
+    },
+    {
+      "error": "查询复杂度过高",
+      "description": "需要跨多个读模型聚合数据",
+      "solution": "为不同查询场景构建专用的读模型（物化视图），接受数据冗余"
+    }
+  ],
+  "related_terms": ["event_sourcing", "event_driven", "domain_driven_design", "microservices"],
+  "tags": ["system-design", "架构模式", "expert"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

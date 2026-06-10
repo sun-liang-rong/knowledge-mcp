@@ -1,0 +1,32 @@
+{
+  "id": "system_design_database_sharding",
+  "term": "Database Sharding",
+  "translation": "分库分表",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "数据存储扩展",
+  "difficulty": "advanced",
+  "definition": "分库分表是将一个大型数据库拆分为多个较小的数据库（分库）或表（分表）的技术。垂直拆分按业务模块拆分，水平拆分按数据行拆分，用于解决单库单表的性能和容量瓶颈。",
+  "actual_meaning": "当单表数据量超过千万级或单库写入QPS超过万级时，分库分表成为必要的扩展手段。但它也引入了巨大的复杂性：分布式事务、跨分片查询、数据迁移等。实践中应优先考虑读写分离、缓存、归档历史数据等方案，分库分表应作为最后手段。",
+  "when_used": "1. 单表数据量超过1000万行，查询性能下降\n2. 单库写入QPS达到瓶颈\n3. 单库存储容量接近上限\n4. 需要按租户隔离数据（SaaS场景）",
+  "example": "```\n# 分库分表策略\n\n# 垂直拆分 - 按业务模块\n┌──────────────┐\n│  用户服务     │────> 用户库 (user_db)\n├──────────────┤\n│  订单服务     │────> 订单库 (order_db)\n├──────────────┤\n│  商品服务     │────> 商品库 (product_db)\n└──────────────┘\n\n# 水平拆分 - 按分片键\n用户表 (user) 按 user_id % 4 分片:\n├── user_0 (user_id % 4 == 0)\n├── user_1 (user_id % 4 == 1)\n├── user_2 (user_id % 4 == 2)\n└── user_3 (user_id % 4 == 3)\n\n# 常见分片策略\n# 1. Hash取模: shard_id = hash(key) % N\n#    优点: 均匀分布  缺点: 扩容需迁移数据\n# 2. 范围分片: 按时间或ID区间\n#    优点: 扩容方便  缺点: 可能热点\n# 3. 一致性哈希: 扩容时只迁移少量数据\n```\n\n```python\n# ShardingSphere配置示例 (YAML)\n# spring:\n#   shardingsphere:\n#     datasource:\n#       names: ds0, ds1\n#     rules:\n#       sharding:\n#         tables:\n#           orders:\n#             actual-data-nodes: ds$->{0..1}.orders_$->{0..3}\n#             table-strategy:\n#               standard:\n#                 sharding-column: order_id\nn#                 sharding-algorithm-name: orders-inline\n#         sharding-algorithms:\n#           orders-inline:\n#             type: INLINE\nn#             props:\n#               algorithm-expression: orders_$->{order_id % 4}\n```",
+  "common_misunderstanding": "1. 过早分库分表——数据量不到千万级就分表会增加不必要的复杂性\n2. 跨分片Join——分表后无法直接JOIN，需要在应用层聚合或使用宽表冗余\n3. 分布式ID问题——自增ID在分库分表场景不可用，需要使用雪花算法等分布式ID方案",
+  "error_cases": [
+    {
+      "error": "跨分片查询性能差",
+      "description": "查询条件不是分片键时需要广播到所有分片再聚合结果",
+      "solution": "设计分片键时考虑最常用的查询条件，或建立全局索引表"
+    },
+    {
+      "error": "数据迁移困难",
+      "description": "分片数量变化需要大量数据迁移",
+      "solution": "使用一致性哈希减少迁移量，或提前规划足够大的分片数"
+    }
+  ],
+  "related_terms": ["read_write_splitting", "sharding_sphere", "consistent_hashing", "distributed_id"],
+  "tags": ["system-design", "数据存储扩展", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

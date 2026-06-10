@@ -1,0 +1,19 @@
+{
+  "id": "linux_journalctl",
+  "term": "journalctl",
+  "translation": "日志查询工具",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "Linux systemd 日志系统的查询工具，用于查看和过滤系统及服务日志。",
+  "actual_meaning": "journalctl 是 systemd 生态的日志中心。它取代了传统的 /var/log/syslog，提供结构化日志查询。支持按服务、时间、优先级过滤，是排查服务问题的首选工具。",
+  "when_used": "排查服务启动失败、查看系统错误日志、分析服务运行状态、安全审计。",
+  "example": "# 查看所有日志\njournalctl\n\n# 查看特定服务日志\njournalctl -u nginx\njournalctl -u docker.service\n\n# 实时跟踪日志\njournalctl -f\njournalctl -fu nginx\n\n# 按时间过滤\njournalctl --since \"2024-01-15 10:00\"\njournalctl --since \"1 hour ago\"\njournalctl --since today\n\n# 按优先级过滤\njournalctl -p err        # 只显示错误\njournalctl -p warning    # 显示警告及以上\n\n# 查看内核日志\njournalctl -k\n\n# 查看启动日志\njournalctl -b            # 当前启动\njournalctl -b -1         # 上次启动\n\n# 磁盘使用\njournalctl --disk-usage",
+  "best_practices": ["使用 -u 过滤特定服务日志", "使用 -f 实时跟踪日志", "使用 --since 按时间范围查询", "定期清理旧日志释放空间"],
+  "common_mistakes": ["不使用 -u 导致日志太多无法分析", "不知道按优先级过滤（-p err）", "日志占用过多磁盘空间未清理", "混淆 journalctl 和 tail -f /var/log/syslog"],
+  "error_cases": [{"error": "journalctl 日志为空", "solution": "检查 systemd-journald 服务是否运行"}, {"error": "日志占用磁盘空间过大", "solution": "journalctl --vacuum-size=500M 清理旧日志"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["systemctl"], "next_skills": ["strace"], "related_skills": ["systemctl", "grep-linux", "tail"], "scenarios": ["服务故障排查", "系统错误分析", "安全事件审计"]},
+  "related_terms": ["systemctl", "grep-linux", "find"],
+  "tags": ["linux", "commands", "logging", "systemd"],
+  "source": "systemd 文档"
+}

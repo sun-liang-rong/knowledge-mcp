@@ -1,0 +1,19 @@
+{
+  "id": "agent_planning_astar",
+  "term": "A* Search Planning",
+  "translation": "A*搜索规划",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "使用A*算法进行Agent规划，结合实际代价和启发式估计来找到最优行动序列",
+  "actual_meaning": "在实际开发中，Agent使用f(n) = g(n) + h(n)的评估函数，优先扩展最有希望的节点，在保证最优性的同时提高搜索效率",
+  "when_used": "当需要找到最短/最优路径，且有可接受的启发式函数可用时",
+  "example": "```python\ndef astar_plan(start, goal):\n    open_set = PriorityQueue()\n    open_set.put((0, start))\n    came_from = {}\n    g_score = {start: 0}\n    \n    while not open_set.empty():\n        current = open_set.get()[1]\n        if current == goal:\n            return reconstruct_path(came_from, current)\n        for neighbor in current.neighbors():\n            tentative_g = g_score[current] + cost(current, neighbor)\n            if tentative_g < g_score.get(neighbor, float('inf')):\n                came_from[neighbor] = current\n                g_score[neighbor] = tentative_g\n                f = tentative_g + heuristic(neighbor, goal)\n                open_set.put((f, neighbor))\n    return None\n```",
+  "best_practices": ["设计可接受且一致的启发式函数", "使用优先队列优化节点选择", "实现路径重建机制", "处理无解情况"],
+  "common_mistakes": ["启发式函数不可接受导致非最优解", "未处理循环路径", "内存使用未受控"],
+  "error_cases": [{"error": "A*搜索在大空间中内存溢出", "solution": "使用IDA*或SMA*等内存受限变体"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-planning-hierarchical"], "next_skills": ["agent-planning-mcts"], "related_skills": ["agent-planning-beam", "agent-task-decomposition"], "scenarios": ["路径规划", "任务调度", "资源配置"]},
+  "related_terms": ["agent-planning", "agent-planning-beam"],
+  "tags": ["planning", "astar", "search-algorithm", "optimal"],
+  "source": "Graph Search Algorithms"
+}

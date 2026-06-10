@@ -1,0 +1,19 @@
+{
+  "id": "agent_fallback_strategy",
+  "term": "Agent Fallback Strategy",
+  "translation": "Agent回退策略",
+  "layer": "最佳实践层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "当首选方案失败时Agent使用的备选方案策略，确保任务能以降级方式完成",
+  "actual_meaning": "在实际开发中，为每个关键操作预先定义多级回退方案：首选模型降级到备用模型，复杂工具降级到简单工具，自动化降级到人工处理",
+  "when_used": "当主要执行路径失败，需要切换到备选方案时",
+  "example": "```python\nclass FallbackChain:\n    def __init__(self):\n        self.strategies = [\n            PrimaryStrategy(),\n            BackupStrategy(),\n            SimplifiedStrategy(),\n            HumanEscalation()\n        ]\n    \n    def execute(self, task):\n        for strategy in self.strategies:\n            try:\n                result = strategy.execute(task)\n                if result.is_acceptable():\n                    return result\n            except StrategyFailure:\n                continue\n        return FallbackResult(status='all_failed')\n```",
+  "best_practices": ["预先定义完整的回退链", "每个回退级别有明确的降级标准", "记录回退使用情况用于优化", "定期测试回退路径"],
+  "common_mistakes": ["回退方案未预先定义", "回退级别间差距过大", "未监控回退频率和效果"],
+  "error_cases": [{"error": "所有回退策略都失败", "solution": "实现最终安全网，如人工接管或优雅降级输出"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-error-recovery"], "next_skills": [], "related_skills": ["agent-human-feedback", "agent-error-handling"], "scenarios": ["高可用系统", "关键业务流程", "多模型切换"]},
+  "related_terms": ["agent-error-recovery", "agent-human-feedback", "agent-tool-fallback"],
+  "tags": ["fallback", "strategy", "resilience", "degradation"],
+  "source": "Fault Tolerant Design"
+}

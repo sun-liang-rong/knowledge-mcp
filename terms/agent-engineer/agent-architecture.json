@@ -1,0 +1,45 @@
+{
+  "id": "agent_architecture",
+  "term": "Agent Architecture",
+  "translation": "Agent架构",
+  "category": "agent_engineer",
+  "sub_category": "智能体设计",
+  "difficulty": "advanced",
+  "definition": "设计和构建AI智能体系统的架构模式。",
+  "实际含义": "Agent架构是Agent工程师的核心技能。它包括Agent的组件设计、工具调用、记忆系统、规划能力等。掌握Agent架构是构建复杂AI系统的基础。",
+  "skill_tree": {
+    "level": "agent_engineer",
+    "prerequisites": ["ai_application_design"],
+    "next_skills": ["tool_calling", "memory_systems", "multi_agent"],
+    "related_skills": ["distributed_systems"],
+    "scenarios": ["设计Agent系统", "Agent工作流", "任务分解"]
+  },
+  "when_used": "1. 设计Agent系统时\n2. 实现工具调用时\n3. 构建记忆系统时\n4. 设计多Agent协作时\n5. 评估Agent性能时",
+  "example": "```python\n# 1. 基础Agent架构\nfrom abc import ABC, abstractmethod\nfrom typing import List, Dict, Any\n\nclass Agent(ABC):\n    def __init__(self, name: str, llm: Any):\n        self.name = name\n        self.llm = llm\n        self.memory = []\n        self.tools = {}\n    \n    @abstractmethod\n    def think(self, input: str) -> str:\n        \"\"\"思考过程\"\"\"\n        pass\n    \n    @abstractmethod\n    def act(self, action: str) -> str:\n        \"\"\"执行动作\"\"\"\n        pass\n    \n    def add_tool(self, name: str, tool: Any):\n        self.tools[name] = tool\n    \n    def remember(self, observation: str):\n        self.memory.append(observation)\n    \n    def run(self, task: str) -> str:\n        \"\"\"运行Agent\"\"\"\n        while True:\n            # 思考\n            thought = self.think(task)\n            \n            # 决定行动\n            action = self.decide_action(thought)\n            \n            if action == \"finish\":\n                return self.get_result()\n            \n            # 执行行动\n            result = self.act(action)\n            \n            # 记住结果\n            self.remember(result)\n\n# 2. ReAct Agent\nclass ReActAgent(Agent):\n    def think(self, input: str) -> str:\n        # 使用LLM思考\n        prompt = f\"\"\"You are a helpful assistant.\n        \n        Task: {input}\n        Memory: {self.memory}\n        Available tools: {list(self.tools.keys())}\n        \n        Think step by step about what to do next.\"\"\"\n        \n        return self.llm.generate(prompt)\n    \n    def act(self, action: str) -> str:\n        # 解析行动\n        tool_name, params = self.parse_action(action)\n        \n        # 执行工具\n        if tool_name in self.tools:\n            return self.tools[tool_name].execute(params)\n        \n        return \"Tool not found\"\n    \n    def decide_action(self, thought: str) -> str:\n        # 根据思考决定行动\n        prompt = f\"\"\"Based on your thought, decide what action to take.\n        \n        Thought: {thought}\n        \n        Available actions:\n        - Use a tool: tool_name(params)\n        - Finish: finish(result)\n        \n        What action to take?\"\"\"\n        \n        return self.llm.generate(prompt)\n\n# 3. 工具接口\nclass Tool(ABC):\n    @abstractmethod\n    def execute(self, params: Dict) -> str:\n        pass\n    \n    @abstractmethod\n    def description(self) -> str:\n        pass\n\n# 4. 具体工具\nclass SearchTool(Tool):\n    def execute(self, params: Dict) -> str:\n        query = params.get(\"query\", \"\")\n        # 实现搜索\n        return f\"Search results for: {query}\"\n    \n    def description(self) -> str:\n        return \"Search the web for information\"\n\nclass CalculatorTool(Tool):\n    def execute(self, params: Dict) -> str:\n        expression = params.get(\"expression\", \"\")\n        # 安全计算\n        return str(eval(expression))\n    \n    def description(self) -> str:\n        return \"Calculate mathematical expressions\"\n\n# 5. 记忆系统\nclass Memory:\n    def __init__(self):\n        self.short_term = []  # 短期记忆\n        self.long_term = {}   # 长期记忆\n    \n    def add(self, item: str):\n        self.short_term.append(item)\n        \n        # 如果短期记忆满了，转移到长期记忆\n        if len(self.short_term) > 10:\n            self.consolidate()\n    \n    def consolidate(self):\n        # 将短期记忆整合到长期记忆\n        pass\n    \n    def retrieve(self, query: str) -> List[str]:\n        # 检索相关记忆\n        return self.short_term\n\n# 6. 使用LangGraph\nfrom langgraph.graph import Graph, END\n\ndef create_agent_graph():\n    workflow = Graph()\n    \n    workflow.add_node(\"think\", think_node)\n    workflow.add_node(\"act\", act_node)\n    workflow.add_node(\"observe\", observe_node)\n    \n    workflow.add_edge(\"think\", \"act\")\n    workflow.add_edge(\"act\", \"observe\")\n    workflow.add_conditional_edges(\n        \"observe\",\n        should_continue,\n        {\n            \"continue\": \"think\",\n            \"end\": END\n        }\n    )\n    \n    workflow.set_entry_point(\"think\")\n    \n    return workflow.compile()\n```",
+  "common_misunderstanding": "1. Agent就是Chatbot：Agent有行动能力\n2. Agent总是正确的：Agent可能犯错\n3. Agent很复杂：基础Agent很简单\n4. 不需要人类监督：需要人类监督\n5. Agent可以解决所有问题：有其能力边界",
+  "error_cases": [
+    {
+      "error": "无限循环",
+      "description": "Agent陷入重复执行",
+      "solution": "设置最大迭代次数"
+    },
+    {
+      "error": "工具调用失败",
+      "description": "工具执行错误",
+      "solution": "实现错误处理和重试"
+    },
+    {
+      "error": "记忆溢出",
+      "description": "记忆超出限制",
+      "solution": "实现记忆清理机制"
+    }
+  ],
+  "related_terms": ["tool_calling", "memory_systems", "multi_agent", "langchain", "langgraph"],
+  "upstream_concepts": ["ai_application_design"],
+  "downstream_concepts": ["tool_calling", "memory_systems", "multi_agent"],
+  "tags": ["Agent工程师", "Agent架构", "智能体"],
+  "source": "LangChain文档, LangGraph文档, AutoGPT",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

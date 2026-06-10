@@ -1,0 +1,19 @@
+{
+  "id": "devops_cosign",
+  "term": "Cosign",
+  "translation": "Cosign镜像签名工具",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "Sigstore项目的核心工具，用于对容器镜像进行签名和验证，支持密钥签名、无密钥签名（keyless）和OCI附件。",
+  "actual_meaning": "Cosign是容器镜像签名和验证的标准工具。支持三种签名模式：密钥对签名（传统方式）、无密钥签名（通过Fulcio获取临时证书，日志记录在Rekor）、云KMS签名（AWS KMS、GCP KMS等）。签名存储在OCI Registry中作为镜像的附件。是软件供应链安全的核心工具。",
+  "when_used": "1. CI/CD中对构建的镜像进行签名\n2. 部署前验证镜像签名\n3. 配合Admission Controller强制签名验证\n4. 软件供应链安全合规",
+  "example": "```bash\n# 生成密钥对\ncosign generate-key-pair\n\n# 签名镜像\ncosign sign --key cosign.key registry.example.com/myapp:v1.0\n\n# 验证签名\ncosign verify --key cosign.pub registry.example.com/myapp:v1.0\n\n# 无密钥签名（keyless）\nCOSIGN_EXPERIMENTAL=1 cosign sign registry.example.com/myapp:v1.0\n\n# 验证无密钥签名\nCOSIGN_EXPERIMENTAL=1 cosign verify \\\n  --certificate-identity=user@example.com \\\n  --certificate-oidc-issuer=https://accounts.google.com \\\n  registry.example.com/myapp:v1.0\n\n# 附加SBOM\ncosign attach sbom --sbom sbom.json registry.example.com/myapp:v1.0\n```",
+  "best_practices": ["CI/CD中使用keyless签名避免管理密钥", "配合Kyverno/OPA强制签名验证策略", "将SBOM作为附件附加到镜像"],
+  "common_mistakes": ["未设置COSIGN_EXPERIMENTAL=1导致keyless签名失败", "密钥对文件权限不安全", "验证时证书identity不匹配"],
+  "error_cases": [{"error": "Signature verification failed", "solution": "检查签名密钥或证书identity是否正确"}, {"error": "No matching signatures", "solution": "确认镜像已被签名，检查验证参数"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["sigstore"], "next_skills": ["container-signing", "admission-webhook"], "related_skills": ["sbom-devops"], "scenarios": ["镜像签名", "供应链安全验证"]},
+  "related_terms": ["devops_sigstore", "devops_container_signing"],
+  "tags": ["devops", "安全", "Cosign", "Sigstore", "供应链安全"],
+  "source": "开发者知识图谱"
+}

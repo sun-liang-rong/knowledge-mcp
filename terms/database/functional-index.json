@@ -1,0 +1,19 @@
+{
+  "id": "database_functional-index",
+  "term": "Functional Index",
+  "translation": "函数索引",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "使用用户定义函数(UDF)或内置函数的结果创建的索引，允许在函数返回值上进行高效查询。",
+  "actual_meaning": "函数索引在MySQL 8.0+中通过表达式索引实现，在PostgreSQL中是原生支持的特性，允许对函数计算结果建立B-tree索引。",
+  "when_used": "当需要对函数计算结果(如地理距离、格式化字符串、加密哈希)进行索引查询时使用。",
+  "example": "-- MySQL 8.0 函数索引\nCREATE INDEX idx_upper_name ON users((UPPER(name)));\nSELECT * FROM users WHERE UPPER(name) = 'ZHANG SAN';\n\n-- 自定义函数索引\nCREATE FUNCTION normalize_phone(phone VARCHAR(20))\nRETURNS VARCHAR(20) DETERMINISTIC\nRETURN REGEXP_REPLACE(phone, '[^0-9]', '');\n\nCREATE INDEX idx_norm_phone ON customers((normalize_phone(phone)));\nSELECT * FROM customers WHERE normalize_phone(phone) = '13812345678';\n\n-- PostgreSQL哈希函数索引\nCREATE INDEX idx_hash_token ON sessions(MD5(token));",
+  "best_practices": ["函数必须声明为DETERMINISTIC/IMMUTABLE", "确保查询使用与索引相同的函数表达式", "评估函数执行成本", "在MySQL中使用双括号语法"],
+  "common_mistakes": ["函数不是DETERMINISTIC导致索引不可用", "查询中的函数表达式与索引不完全一致", "忽略函数索引对写入性能的影响"],
+  "error_cases": [{"error": "MySQL报错函数不是DETERMINISTIC", "solution": "确保函数声明为DETERMINISTIC且无副作用"}, {"error": "函数索引占用过多空间", "solution": "优化函数返回类型，使用前缀索引"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_expression-index"], "next_skills": [], "related_skills": ["database_expression-index", "database_partial-index-adv"], "scenarios": ["数据格式化查询", "加密数据搜索", "标准化字段索引"]},
+  "related_terms": ["expression-index", "index", "mysql"],
+  "tags": ["index", "function", "mysql", "postgresql"],
+  "source": "MySQL 8.0 / PostgreSQL文档"
+}

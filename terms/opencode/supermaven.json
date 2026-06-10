@@ -1,0 +1,19 @@
+{
+  "id": "opencode_supermaven",
+  "term": "Supermaven",
+  "translation": "Supermaven 代码补全",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "高速 AI 代码补全工具，以极低延迟和长上下文窗口为特色。",
+  "actual_meaning": "Supermaven 专注于代码补全速度，使用自研的低延迟模型，支持 100 万 token 的上下文窗口，适合需要实时补全的场景。",
+  "when_used": "需要极低延迟的代码补全、处理大型代码库、或对补全速度有高要求时。",
+  "example": "```json\n// VS Code 安装\n// 扩展市场搜索 \"Supermaven\"\n\n// 功能特点:\n// - 延迟 < 100ms\n// - 100 万 token 上下文\n// - 支持多种语言\n// - 免费使用基础功能\n\n// VS Code settings.json\n{\n  \"supermaven.enableTab\": true,\n  \"supermaven.useGhostText\": true\n}\n\n// 支持的编辑器:\n// - VS Code\n// - Neovim\n// - JetBrains\n```",
+  "best_practices": ["在大型项目中利用其长上下文优势", "与 Copilot 配合使用不同优势", "配置合适的触发条件"],
+  "common_mistakes": ["不了解其与其他工具的区别", "不配置导致功能冲突"],
+  "error_cases": [{"error": "Supermaven not showing suggestions", "solution": "检查扩展是否启用"}, {"error": "Conflict with other extensions", "solution": "禁用其他补全扩展"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": [], "related_skills": ["tabnine", "codeium", "github-copilot-oc"], "scenarios": ["代码补全", "大型项目", "实时编码"]},
+  "related_terms": ["tabnine", "codeium"],
+  "tags": ["supermaven", "completion", "speed"],
+  "source": "https://supermaven.com"
+}

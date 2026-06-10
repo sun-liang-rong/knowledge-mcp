@@ -1,0 +1,19 @@
+{
+  "id": "frontend_user_timing",
+  "term": "User Timing API",
+  "translation": "用户计时 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "浏览器提供的用于在代码中创建自定义性能标记（mark）和度量（measure）的 API，帮助开发者测量业务代码的执行耗时。",
+  "actual_meaning": "User Timing 提供 performance.mark() 创建时间戳标记、performance.measure() 计算两个标记之间的时间差。标记和度量会自动记录到 Performance Timeline 中，可通过 getEntriesByName() 或 PerformanceObserver 获取。适合测量数据获取、组件渲染、业务流程等自定义时间区间。",
+  "when_used": "1. 测量数据获取耗时\n2. 监控组件渲染性能\n3. 追踪用户操作流程耗时\n4. 为性能监控系统提供自定义指标",
+  "example": "```javascript\n// 测量数据获取耗时\nperformance.mark('api-call-start');\nconst data = await fetch('/api/users').then(r => r.json());\nperformance.mark('api-call-end');\nperformance.measure('api-call', 'api-call-start', 'api-call-end');\n\nconst measure = performance.getEntriesByName('api-call')[0];\nconsole.log(`API 耗时: ${measure.duration.toFixed(1)}ms`);\n\n// 测量组件渲染\nperformance.mark('render-start');\nrenderComponent();\nperformance.mark('render-end');\nperformance.measure('component-render', 'render-start', 'render-end');\n\n// 带详情的标记\nperformance.mark('route-change', {\n  detail: { from: '/home', to: '/dashboard' }\n});\n\n// 自动收集度量\nconst observer = new PerformanceObserver((list) => {\n  for (const entry of list.getEntries()) {\n    if (entry.entryType === 'measure') {\n      sendMetric(entry.name, entry.duration);\n    }\n  }\n});\nobserver.observe({ type: 'measure', buffered: true });\n\n// 清理\nperformance.clearMarks();\nperformance.clearMeasures();\n```",
+  "best_practices": ["使用有意义的标记名称描述业务操作", "及时清理不再需要的标记和度量", "使用 PerformanceObserver 异步收集度量数据", "在标记中使用 detail 属性记录上下文信息"],
+  "common_mistakes": ["不清理标记导致 Performance Timeline 条目过多", "标记名称重复导致数据混乱", "在异步操作中忘记 await 导致度量不准确", "未考虑 performance API 在某些环境不可用"],
+  "error_cases": [{"error": "Failed to execute 'measure' on 'Performance'", "solution": "传入的标记名称不存在，确保 mark() 在 measure() 之前调用"}, {"error": "The mark 'xxx' does not exist", "solution": "检查标记是否被 clearMarks() 清除，确保在有效期内使用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["performance-timeline"], "next_skills": ["performance-observer", "resource-timing"], "related_skills": ["navigation-timing", "long-task-api"], "scenarios": ["自定义性能指标", "业务流程耗时", "渲染性能监控"]},
+  "related_terms": ["performance-timeline", "performance-observer", "navigation-timing"],
+  "tags": ["frontend", "性能", "计时", "API"],
+  "source": "开发者知识图谱"
+}

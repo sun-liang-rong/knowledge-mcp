@@ -1,0 +1,19 @@
+{
+  "id": "cloud_app-engine",
+  "term": "App Engine",
+  "translation": "应用引擎",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Google App Engine 是完全托管的无服务器平台，支持标准环境和灵活环境，自动处理扩缩容、负载均衡和健康检查。",
+  "actual_meaning": "App Engine Standard 适合请求驱动的应用，冷启动快；App Engine Flexible 运行自定义容器，适合需要更多控制的场景。",
+  "when_used": "需要部署 Web 应用且不想管理基础设施时使用，特别是从传统应用迁移到云。",
+  "example": "runtime: python311\ninstance_class: F2\nautomatic_scaling:\n  min_instances: 1\n  max_instances: 10\n  target_cpu_utilization: 0.6\nhandlers:\n  - url: /static\n    static_dir: static/\n  - url: /.*\n    script: auto",
+  "best_practices": ["使用 app.yaml 声明式配置", "Standard 环境优先用于无状态应用", "配置 min_instances 避免冷启动", "使用 memcache 减少数据库调用"],
+  "common_mistakes": ["Standard 环境中使用了不支持的系统调用", "未配置自动缩放导致成本失控", "应用启动时间过长导致健康检查失败"],
+  "error_cases": [{"error": "Instance startup timed out", "solution": "优化应用启动时间或增加 startup_timeout_sec"}, {"error": "Exceeded soft memory limit", "solution": "增加 instance_class 或优化内存使用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["paas"], "next_skills": ["cloud-run"], "related_skills": ["elastic-beanstalk", "heroku"], "scenarios": ["Web 应用部署", "传统应用迁移", "自动扩缩容"]},
+  "related_terms": ["cloud-run", "cloud-sql"],
+  "tags": ["paas", "serverless", "google-cloud", "web-app"],
+  "source": "Google App Engine Documentation"
+}

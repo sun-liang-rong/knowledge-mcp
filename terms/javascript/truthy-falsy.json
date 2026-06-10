@@ -1,0 +1,19 @@
+{
+  "id": "javascript_truthy_falsy",
+  "term": "Truthy and Falsy",
+  "translation": "真值和假值",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "在布尔上下文中，真值（truthy）会被视为 true，假值（falsy）会被视为 false。假值包括：false、0、-0、0n、''、null、undefined、NaN。其他所有值都是真值。",
+  "actual_meaning": "理解真值假值是避免条件判断 bug 的基础。空数组 [] 和空对象 {} 都是真值，这常让人困惑。",
+  "when_used": "条件判断、短路求值、默认值设置、过滤操作等所有涉及布尔转换的场景。",
+  "example": "// 假值（Falsy）\nif (false) {} // 不执行\nif (0) {} // 不执行\nif ('') {} // 不执行\nif (null) {} // 不执行\nif (undefined) {} // 不执行\nif (NaN) {} // 不执行\n\n// 真值（Truthy）- 常见误区\nif ([]) {} // 执行！空数组是真值\nif ({}) {} // 执行！空对象是真值\nif ('0') {} // 执行！非空字符串是真值\nif ('false') {} // 执行！非空字符串是真值\nif ([]) {} // 执行！\n\n// 实际应用\nconst items = [0, 1, '', 'hello', null, undefined, NaN, [], {}];\nconst truthy = items.filter(Boolean); // [1, 'hello', [], {}]",
+  "best_practices": ["使用 Boolean() 或 !! 转换为布尔值", "使用 filter(Boolean) 过滤假值", "不要依赖 [] == false 的结果", "显式检查而非依赖真值假值（如 arr.length > 0）"],
+  "common_mistakes": ["认为空数组 [] 是假值（它是真值）", "认为空对象 {} 是假值（它是真值）", "'0' 和 'false' 是真值不是假值"],
+  "error_cases": [{"error": "条件判断逻辑错误", "solution": "显式检查值而非依赖真值假值：if (arr.length > 0) 而非 if (arr)"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_types"], "next_skills": ["javascript_short_circuit", "javascript_equality_comparison"], "related_skills": ["javascript_type_coercion", "javascript_logical_operators"], "scenarios": ["条件判断", "数据过滤", "默认值设置"]},
+  "related_terms": ["Boolean", "type-coercion", "short-circuit", "logical-operators"],
+  "tags": ["boolean", "truthy", "falsy", "coercion"],
+  "source": "ECMAScript Specification"
+}

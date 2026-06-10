@@ -1,0 +1,19 @@
+{
+  "id": "llm_structured_decoding",
+  "term": "Structured Decoding",
+  "translation": "结构化解码",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "在解码过程中约束输出符合特定结构（如JSON、SQL、正则表达式）的技术，确保LLM输出可被程序解析。",
+  "actual_meaning": "在实际开发中，结构化解码通过在每一步解码时屏蔽不符合结构的token，强制输出符合预定义格式。outlines、lm-format-enforcer等库实现了这一功能。比提示约束更可靠。",
+  "when_used": "需要可靠的JSON输出、SQL生成、函数调用参数、API集成时使用。",
+  "example": "import outlines\n# JSON结构化解码\nschema = '{\"name\": str, \"age\": int, \"city\": str}'\nmodel = outlines.models.transformers('mistralai/Mistral-7B-v0.1')\ngenerator = outlines.generate.json(model, schema)\nresult = generator('Generate a person profile')\n# 正则表达式约束\nregex_generator = outlines.generate.regex(model, r'\\d{4}-\\d{2}-\\d{2}')\ndate = regex_generator('What is today\\'s date?')",
+  "best_practices": ["定义严格的JSON Schema", "使用成熟的结构化库", "处理边界情况和错误"],
+  "common_mistakes": ["Schema定义过于宽松", "不处理生成失败的情况", "忽略性能开销"],
+  "error_cases": [{"error": "结构化解码超时", "solution": "简化Schema或增加超时时间"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["decoding", "json-constrained"], "next_skills": ["guided-generation", "grammar-constrained"], "related_skills": ["guided-generation", "json-constrained"], "scenarios": ["API集成", "结构化输出"]},
+  "related_terms": ["guided-generation", "constrained-decoding", "json-constrained"],
+  "tags": ["decoding", "structured", "constraint"],
+  "source": "outlines / lm-format-enforcer"
+}

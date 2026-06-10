@@ -1,0 +1,19 @@
+{
+  "id": "git_archive",
+  "term": "git archive",
+  "translation": "Git 归档",
+  "layer": "工具层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "Git 命令，将指定提交或分支的文件打包为归档文件（tar/zip），不包含 .git 目录。",
+  "actual_meaning": "git archive 生成不含版本控制历史的源码包，适合发布源码、构建打包。比 clone 后删除 .git 更高效。",
+  "when_used": "源码发布、构建打包、发送源码快照、CI/CD 构建。",
+  "example": "# 打包为 tar.gz\ngit archive --format=tar.gz --prefix=project/ HEAD > project.tar.gz\n# 打包为 zip\ngit archive --format=zip HEAD > project.zip\n# 打包特定标签\ngit archive --format=tar.gz v1.0 > v1.0.tar.gz",
+  "best_practices": ["使用 --prefix 添加目录前缀", "配合 .gitattributes 排除导出文件", "使用标签打包发布版本", "CI 中自动打包发布"],
+  "common_mistakes": ["忘记 --prefix 导致解压后文件散落", "未配置 export-ignore 导致不必要文件被打包", "archive 不包含子模块内容"],
+  "error_cases": [{"error": "fatal: not a valid object name", "solution": "确认引用（分支/标签/commit）存在"}, {"error": "submodule not included", "solution": "使用 --recurse-submodules 或单独处理子模块"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["branch"], "next_skills": ["git-bundle"], "related_skills": ["git-bundle", "git-clean"], "scenarios": ["源码发布", "构建打包", "版本管理"]},
+  "related_terms": ["git-bundle", "git-clean"],
+  "tags": ["git", "archive", "export", "packaging"],
+  "source": "https://git-scm.com/docs/git-archive"
+}

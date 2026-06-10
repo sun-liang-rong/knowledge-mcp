@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-env-vars",
+  "term": "Aider Environment Variables",
+  "translation": "Aider环境变量",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "通过环境变量配置Aider的API密钥、模型选择和其他参数，适合CI/CD和自动化环境。",
+  "actual_meaning": "环境变量是Aider配置的第三种方式（命令行 > 配置文件 > 环境变量）。主要用于设置API密钥和在自动化环境中配置参数。避免在配置文件中硬编码敏感信息。",
+  "when_used": "1. 设置API密钥\n2. CI/CD环境配置\n3. Docker容器配置\n4. 自动化脚本\n5. 多环境切换",
+  "example": "```bash\n# API密钥配置\nexport OPENAI_API_KEY=sk-xxx\nexport ANTHROPIC_API_KEY=sk-ant-xxx\n\n# 模型配置\nexport AIDER_MODEL=gpt-4o\nexport AIDER_WEAK_MODEL=gpt-4o-mini\n\n# 自动化配置\nexport AIDER_AUTO_COMMITS=true\nexport AIDER_AUTO_LINT=true\nexport AIDER_LINT_CMD=\"ruff check .\"\n\n# 在.env文件中\n# .env\nOPENAI_API_KEY=sk-xxx\nAIDER_MODEL=gpt-4o\nAIDER_AUTO_COMMITS=true\n```\n\n```bash\n# CI/CD中的使用\n# GitHub Actions\n- name: Run Aider\n  env:\n    OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}\n  run: |\n    export AIDER_MODEL=gpt-4o\n    export AIDER_AUTO_COMMITS=true\n    aider --message \"Fix the failing test\"\n\n# Docker中的使用\ndocker run -e OPENAI_API_KEY=$OPENAI_API_KEY \\\n           -e AIDER_MODEL=gpt-4o \\\n           aider-image\n```\n\n```bash\n# 环境变量优先级\n# 命令行参数 > 配置文件 > 环境变量\n\n# 查看所有环境变量\naider --show-env\n```",
+  "best_practices": ["API密钥用环境变量而非配置文件", "CI/CD中统一用环境变量", ".env文件加入.gitignore"],
+  "common_mistakes": ["API密钥写在配置文件中提交到git", "环境变量名拼写错误", "不理解优先级"],
+  "error_cases": [{"error": "API key not found", "solution": "检查环境变量名是否正确"}, {"error": "Config not applied", "solution": "检查优先级，命令行参数覆盖环境变量"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider-config-file"], "next_skills": [], "related_skills": ["aider-config-file"], "scenarios": ["CI/CD配置", "安全配置"]},
+  "related_terms": ["aider-config-file"],
+  "tags": ["aider", "env", "environment", "configuration"],
+  "source": "Aider文档 Environment Variables"
+}

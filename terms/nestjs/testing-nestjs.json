@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_testing-nestjs",
+  "term": "NestJS Testing",
+  "translation": "NestJS 测试",
+  "layer": "最佳实践层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS 的测试框架和工具，包括单元测试、集成测试和端到端测试。",
+  "actual_meaning": "NestJS 使用 Jest 作为默认测试框架，提供 TestingModule 简化依赖注入的测试配置，支持 Controller、Service 和完整应用的测试。",
+  "when_used": "编写单元测试、集成测试、或端到端测试验证应用功能时。",
+  "example": "```typescript\nimport { Test, TestingModule } from '@nestjs/testing';\nimport { UsersController } from './users.controller';\nimport { UsersService } from './users.service';\n\n// 单元测试\ndescribe('UsersController', () => {\n  let controller: UsersController;\n  let service: UsersService;\n\n  beforeEach(async () => {\n    const module: TestingModule = await Test.createTestingModule({\n      controllers: [UsersController],\n      providers: [\n        {\n          provide: UsersService,\n          useValue: {\n            findAll: jest.fn().mockResolvedValue([{ id: '1', name: 'John' }]),\n            findById: jest.fn().mockResolvedValue({ id: '1', name: 'John' }),\n          },\n        },\n      ],\n    }).compile();\n\n    controller = module.get<UsersController>(UsersController);\n    service = module.get<UsersService>(UsersService);\n  });\n\n  it('should return all users', async () => {\n    expect(await controller.findAll()).toEqual([{ id: '1', name: 'John' }]);\n    expect(service.findAll).toHaveBeenCalled();\n  });\n});\n\n// E2E 测试\ndescribe('Users (e2e)', () => {\n  let app;\n\n  beforeAll(async () => {\n    const module = await Test.createTestingModule({\n      imports: [AppModule],\n    }).compile();\n    app = module.createNestApplication();\n    await app.init();\n  });\n\n  it('/GET users', () => {\n    return request(app.getHttpServer())\n      .get('/users')\n      .expect(200)\n      .expect(res => Array.isArray(res.body));\n  });\n});\n```",
+  "best_practices": ["使用 mock 隔离被测单元", "编写 E2E 测试验证完整流程", "使用 TestingModule 简化配置"],
+  "common_mistakes": ["不 mock 依赖导致测试不稳定", "只写单元测试不写 E2E 测试"],
+  "error_cases": [{"error": "TestingModule creation failed", "solution": "检查所有依赖是否正确提供"}, {"error": "Test timeout", "solution": "检查异步操作和超时配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["module", "dependency-injection"], "next_skills": [], "related_skills": ["testing-nestjs"], "scenarios": ["单元测试", "集成测试", "E2E 测试"]},
+  "related_terms": ["module", "dependency-injection"],
+  "tags": ["testing", "jest", "unit-test", "e2e"],
+  "source": "https://docs.nestjs.com/fundamentals/testing"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ai_layer_normalization",
+  "term": "Layer Normalization",
+  "translation": "层归一化",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "对单个样本的所有特征维度进行归一化，使其均值为0、方差为1。",
+  "actual_meaning": "Transformer的标配归一化方式，与BatchNorm不同，不依赖batch统计量，适合变长序列和小batch场景。现代LLM普遍使用RMSNorm变体(更简单高效)。",
+  "when_used": "Transformer每一层的标配组件；RNN和序列模型中替代BatchNorm；推理时batch_size=1的场景。",
+  "example": "import torch\nimport torch.nn as nn\n# 标准LayerNorm\nln = nn.LayerNorm(512)\noutput = ln(input)  # 对最后一维归一化\n# RMSNorm - 现代LLM常用\nclass RMSNorm(nn.Module):\n    def __init__(self, dim, eps=1e-6):\n        super().__init__()\n        self.eps = eps\n        self.weight = nn.Parameter(torch.ones(dim))\n\n    def forward(self, x):\n        rms = torch.sqrt(torch.mean(x ** 2, dim=-1, keepdim=True) + self.eps)\n        return x / rms * self.weight",
+  "best_practices": ["Transformer使用Pre-Norm(先LN后Attention)更稳定", "LLM推荐RMSNorm替代标准LayerNorm", "配合残差连接使用: x + LayerNorm(SubLayer(x))", "eps参数通常设为1e-5或1e-6"],
+  "common_mistakes": ["在序列模型中使用BatchNorm(应使用LayerNorm)", "归一化维度设置错误", "Pre-Norm和Post-Norm配置混乱"],
+  "error_cases": [{"error": "训练不稳定，损失突然飙升", "solution": "检查归一化位置，尝试Pre-Norm"}, {"error": "推理和训练行为不一致", "solution": "确认LayerNorm在eval模式下行为正确(不使用batch统计)"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["batch-normalization", "transformer"], "next_skills": ["rmsnorm", "pre-norm-post-norm"], "related_skills": ["batch-normalization", "residual-connection"], "scenarios": ["Transformer架构", "LLM训练"]},
+  "related_terms": ["batch-normalization", "residual-connection", "transformer"],
+  "tags": ["归一化", "Transformer", "架构"],
+  "source": "Layer Normalization (2016)"
+}

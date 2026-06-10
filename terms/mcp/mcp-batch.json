@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_batch",
+  "term": "MCP JSON-RPC Batching",
+  "translation": "MCP批量请求",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP基于JSON-RPC 2.0协议支持的批量请求机制，允许Client将多个请求打包为一个数组发送，Server可以并发处理后返回结果数组，减少通信往返次数。",
+  "actual_meaning": "当需要一次性调用多个工具或获取多个资源时，可以将多个JSON-RPC请求组合为一个数组发送。Server可以并发处理这些请求，提高效率。每个请求独立携带id，响应也按id对应。",
+  "when_used": "需要批量操作多个工具、一次性获取多个资源、减少网络往返优化延迟。",
+  "example": "# 批量请求示例\n[\n  {\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"search\", \"arguments\": {\"query\": \"RAG\"}}},\n  {\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"search\", \"arguments\": {\"query\": \"MCP\"}}},\n  {\"jsonrpc\": \"2.0\", \"id\": 3, \"method\": \"resources/read\", \"params\": {\"uri\": \"file:///config.json\"}}\n]\n\n# 批量响应\n[\n  {\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {...}},\n  {\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {...}},\n  {\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {...}}\n]",
+  "best_practices": ["将相关联的请求组合为一批减少往返", "控制单批请求大小避免消息过大", "处理部分请求失败的情况"],
+  "common_mistakes": ["批量过大导致消息超出传输限制", "假设批量请求按顺序执行", "不处理部分失败导致整个批量被放弃"],
+  "error_cases": [{"error": "批量中某个请求失败导致整个批次处理中断", "solution": "Server应独立处理每个请求，即使某个失败也返回其他请求的结果"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-tools", "mcp-protocol"], "next_skills": ["mcp-pagination"], "related_skills": ["mcp-error-handling"], "scenarios": ["批量工具调用", "多资源获取", "性能优化"]},
+  "related_terms": ["mcp-pagination", "mcp-error-handling", "mcp-tools"],
+  "tags": ["mcp", "batch", "performance", "json-rpc"],
+  "source": "JSON-RPC 2.0 Specification - Batching"
+}

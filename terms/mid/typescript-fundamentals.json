@@ -1,0 +1,45 @@
+{
+  "id": "mid_typescript",
+  "term": "TypeScript Fundamentals",
+  "translation": "TypeScript基础",
+  "category": "mid",
+  "sub_category": "类型系统",
+  "difficulty": "intermediate",
+  "definition": "TypeScript类型系统的核心概念。",
+  "实际含义": "TypeScript是JavaScript的超集，添加了静态类型检查。掌握TypeScript基础包括类型注解、接口、泛型、类型推断等。这些知识是大型项目开发和团队协作的基础。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript"],
+    "next_skills": ["react_advanced", "nestjs", "generics"],
+    "related_skills": ["type_system"],
+    "scenarios": ["类型安全开发", "大型项目开发", "重构代码"]
+  },
+  "when_used": "1. 大型项目开发时\n2. 团队协作时\n3. 重构代码时\n4. 开发库时\n5. 追求代码质量时",
+  "example": "```typescript\n// 1. 基础类型\nlet name: string = 'John';\nlet age: number = 25;\nlet isStudent: boolean = true;\nlet hobbies: string[] = ['reading', 'coding'];\n\n// 2. 接口\ninterface User {\n  id: number;\n  name: string;\n  email: string;\n  age?: number; // 可选\n}\n\nconst user: User = {\n  id: 1,\n  name: 'John',\n  email: 'john@example.com'\n};\n\n// 3. 类型别名\ntype Status = 'active' | 'inactive' | 'banned';\ntype UserRole = 'admin' | 'user' | 'guest';\n\n// 4. 函数类型\nfunction add(a: number, b: number): number {\n  return a + b;\n}\n\nconst subtract = (a: number, b: number): number => a - b;\n\n// 5. 泛型\nfunction identity<T>(arg: T): T {\n  return arg;\n}\n\nconst num = identity<number>(42);\nconst str = identity<string>('hello');\n\n// 6. 泛型接口\ninterface ApiResponse<T> {\n  data: T;\n  status: number;\n  message: string;\n}\n\nconst userResponse: ApiResponse<User> = {\n  data: user,\n  status: 200,\n  message: 'Success'\n};\n\n// 7. 类\nclass Person {\n  constructor(\n    public name: string,\n    private age: number\n  ) {}\n  \n  greet(): string {\n    return `Hello, I'm ${this.name}`;\n  }\n}\n\n// 8. 继承\nclass Student extends Person {\n  constructor(\n    name: string,\n    age: number,\n    public grade: number\n  ) {\n    super(name, age);\n  }\n}\n\n// 9. 类型断言\nconst someValue: any = 'hello';\nconst strLength: number = (someValue as string).length;\n\n// 10. 联合类型\ntype StringOrNumber = string | number;\n\n// 11. 交叉类型\ntype UserWithPosts = User & { posts: Post[] };\n\n// 12. 枚举\nenum Color {\n  Red = 'RED',\n  Green = 'GREEN',\n  Blue = 'BLUE'\n}\n\n// 13. 类型守卫\nfunction isString(value: unknown): value is string {\n  return typeof value === 'string';\n}\n```",
+  "common_misunderstanding": "1. TypeScript很复杂：基础类型系统很简单\n2. 类型注解总是需要：TypeScript可以推断类型\n3. any可以解决一切：any会绕过类型检查\n4. TypeScript很慢：编译后的JavaScript很快\n5. 不需要TypeScript：TypeScript提高代码质量",
+  "error_cases": [
+    {
+      "error": "类型不匹配",
+      "description": "赋值类型与声明类型不一致",
+      "solution": "检查类型定义，使用类型断言"
+    },
+    {
+      "error": "对象可能为undefined",
+      "description": "未检查null/undefined",
+      "solution": "使用可选链或非空断言"
+    },
+    {
+      "error": "泛型约束错误",
+      "description": "泛型类型不满足约束",
+      "solution": "添加泛型约束"
+    }
+  ],
+  "related_terms": ["javascript", "generics", "interfaces", "type_system"],
+  "upstream_concepts": ["javascript"],
+  "downstream_concepts": ["react_advanced", "nestjs", "generics"],
+  "tags": ["中级", "TypeScript", "类型系统"],
+  "source": "TypeScript官方文档, TypeScript Deep Dive",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

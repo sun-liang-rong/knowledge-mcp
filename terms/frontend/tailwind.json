@@ -1,0 +1,21 @@
+{
+  "id": "frontend_tailwind",
+  "term": "Tailwind CSS",
+  "translation": "Tailwind CSS框架",
+  "layer": "框架层",
+  "category": "frontend",
+  "sub_category": "CSS",
+  "difficulty": "beginner",
+  "definition": "一个功能优先的CSS框架，通过预定义的工具类直接在HTML中构建用户界面。",
+  "actual_meaning": "Tailwind CSS采用Utility-First理念，提供大量小粒度的CSS类（如flex、pt-4、text-center）。相比传统CSS框架，它不需要写自定义CSS，直接在HTML中组合类名。配合PurgeCSS可以实现极小的生产包体积。",
+  "when_used": "1. 快速UI原型开发\n2. 组件库开发\n3. 响应式设计\n4. 深色模式实现",
+  "example": "```html\n<!-- Tailwind类名组合 -->\n<div class=\"flex items-center justify-between p-4 bg-white dark:bg-gray-800 rounded-lg shadow-md\">\n  <h1 class=\"text-xl font-bold text-gray-900 dark:text-white\">标题</h1>\n  <button class=\"px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded\">\n    点击\n  </button>\n</div>\n```",
+  "common_misunderstanding": "1. HTML不会变得臃肿（生产会压缩）\n2. 不是所有项目都适合Tailwind\n3. 需要配置主题和设计系统",
+  "error_cases": [{"error": "类名冲突", "description": "多个Tailwind类产生样式冲突", "solution": "使用@apply或自定义组件类"}],
+  "related_terms": ["css", "utility_first", "responsive_design", "shadcn"],
+  "tags": ["frontend", "CSS", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

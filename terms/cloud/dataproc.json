@@ -1,0 +1,19 @@
+{
+  "id": "cloud_dataproc",
+  "term": "Dataproc",
+  "translation": "数据处理",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "Google Cloud Dataproc 是完全托管的 Hadoop 和 Spark 服务，支持快速创建、管理和关闭大数据集群。",
+  "actual_meaning": "Dataproc 让传统的 Hadoop/Spark 工作负载能在云中运行，支持自动扩缩容和与 GCP 存储服务的深度集成。",
+  "when_used": "需要运行 Spark、Hive、Presto 等大数据框架但不想管理集群基础设施时使用。",
+  "example": "# 创建集群\ngcloud dataproc clusters create my-cluster \\\n  --region=us-central1 \\\n  --num-workers=3 \\\n  --worker-machine-type=n1-standard-4 \\\n  --image-version=2.1\n\n# 提交 Spark 作业\ngcloud dataproc jobs submit spark \\\n  --cluster=my-cluster \\\n  --region=us-central1 \\\n  --jars=gs://bucket/my-job.jar \\\n  --class=com.example.Main",
+  "best_practices": ["使用 preemptible worker 节点降低成本", "使用自动扩缩容应对负载波动", "将数据存储在 Cloud Storage 而非 HDFS", "使用 Workflow Templates 自动化集群管理"],
+  "common_mistakes": ["集群长期运行导致成本过高", "使用 HDFS 而非 Cloud Storage 导致数据迁移困难", "worker 节点类型选择不当导致性能问题"],
+  "error_cases": [{"error": "Cluster creation failed: insufficient quota", "solution": "增加项目 CPU 和 IP 配额"}, {"error": "Job failed: out of memory", "solution": "增加 executor 内存或使用更大的 worker 机器类型"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["spark", "hadoop"], "next_skills": ["dataflow"], "related_skills": ["emr", "hdinsight"], "scenarios": ["大数据处理", "数据迁移", "机器学习管道", "日志分析"]},
+  "related_terms": ["bigquery", "dataflow"],
+  "tags": ["bigdata", "spark", "hadoop", "google-cloud"],
+  "source": "Google Cloud Dataproc Documentation"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "vue_scoped-slots",
+  "term": "Scoped Slots",
+  "translation": "作用域插槽",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "允许子组件向插槽传递数据的插槽机制，使父组件能访问子组件的内部状态来定制渲染内容。",
+  "实际_meaning": "在实际开发中用于创建高复用性的组件，如表格列自定义渲染、下拉选项模板、列表项模板等，是Vue组件设计的核心模式之一。",
+  "actual_meaning": "在实际开发中用于创建高复用性的组件，如表格列自定义渲染、下拉选项模板、列表项模板等，是Vue组件设计的核心模式之一。",
+  "when_used": "需要让父组件自定义子组件内部某部分渲染逻辑，同时访问子组件数据时使用。",
+  "example": "<!-- 子组件 -->\n<slot :items=\"items\" :loading=\"loading\"></slot>\n\n<!-- 父组件 -->\n<MyList v-slot=\"{ items, loading }\">\n  <div v-if=\"loading\">加载中...</div>\n  <div v-else v-for=\"item in items\">{{ item.name }}</div>\n</MyList>",
+  "best_practices": ["使用解构语法简化插槽props接收", "为插槽数据提供TypeScript类型", "使用命名插槽区分多个作用域插槽"],
+  "common_mistakes": ["混淆props和slot props的概念", "在作用域插槽中尝试修改子组件传递的数据", "未解构直接使用导致访问undefined"],
+  "error_cases": [{"error": "作用域插槽数据为undefined", "solution": "检查子组件slot标签上是否正确绑定了属性，检查父组件v-slot解构名是否匹配"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_slots", "vue_component"], "next_skills": ["vue_render-function", "vue_component-patterns"], "related_skills": ["vue_slots", "vue_render-function"], "scenarios": ["表格自定义列", "列表模板", "组件库设计"]},
+  "related_terms": ["slots", "v-slot", "slot props", "renderless component"],
+  "tags": ["插槽", "组件设计", "复用", "模式"],
+  "source": "Vue.js官方文档"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "python_pytest",
+  "term": "pytest",
+  "translation": "pytest测试框架",
+  "layer": "框架层",
+  "category": "python",
+  "sub_category": "测试",
+  "difficulty": "beginner",
+  "definition": "pytest是Python中最流行的测试框架，以简洁的语法和强大的插件生态著称。无需编写类，直接用assert语句即可编写测试，支持参数化测试、fixture机制和丰富的插件扩展。",
+  "actual_meaning": "pytest已成为Python项目测试的事实标准，几乎完全替代了标准库的unittest。它通过conftest.py实现测试夹具共享，通过fixture实现依赖注入，通过parametrize实现参数化测试。配合pytest-cov、pytest-mock等插件，能覆盖几乎所有测试场景。",
+  "when_used": "1. 单元测试：测试函数和类的行为\n2. 集成测试：测试模块间的交互\n3. API测试：配合requests/httpx测试接口\n4. TDD开发：先写测试再实现功能",
+  "example": "```python\n# test_calculator.py\nimport pytest\n\ndef add(a, b):\n    return a + b\n\ndef divide(a, b):\n    if b == 0:\n        raise ValueError(\"除数不能为零\")\n    return a / b\n\n# 基础测试\ndef test_add():\n    assert add(1, 2) == 3\n    assert add(-1, 1) == 0\n\n# 测试异常\ndef test_divide_by_zero():\n    with pytest.raises(ValueError, match=\"除数不能为零\"):\n        divide(1, 0)\n\n# 参数化测试\n@pytest.mark.parametrize(\"a, b, expected\", [\n    (1, 2, 3),\n    (0, 0, 0),\n    (-1, -1, -2),\n    (100, 200, 300),\n])\ndef test_add_parametrized(a, b, expected):\n    assert add(a, b) == expected\n\n# Fixture夹具\n@pytest.fixture\ndef sample_data():\n    return {\"users\": [\"Alice\", \"Bob\"], \"count\": 2}\n\ndef test_sample_data(sample_data):\n    assert len(sample_data[\"users\"]) == sample_data[\"count\"]\n\n# conftest.py中定义的fixture对所有测试文件可用\n@pytest.fixture(scope=\"session\")\ndef db_connection():\n    conn = create_connection()\n    yield conn\n    conn.close()\n```",
+  "common_misunderstanding": "1. 将测试函数命名为test_xxx以外的名称——pytest只识别test_开头的函数和Test开头的类\n2. 使用self.assertEqual而不是assert——pytest原生assert更简洁，失败信息更详细\n3. 不理解fixture的scope——scope决定了fixture的创建频率：function/class/module/session",
+  "error_cases": [
+    {
+      "error": "fixture未找到",
+      "description": "使用了未定义或路径不在conftest.py中的fixture",
+      "solution": "确保fixture定义在conftest.py或当前测试文件中，检查fixture名称拼写"
+    },
+    {
+      "error": "测试发现失败",
+      "description": "测试文件或函数命名不符合pytest默认规则",
+      "solution": "文件名以test_开头，函数名以test_开头，类名以Test开头"
+    }
+  ],
+  "related_terms": ["python_unittest", "python_mock", "python_coverage", "python_tdd"],
+  "tags": ["python", "测试", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "react_react-form-action",
+  "term": "Form Actions",
+  "translation": "表单动作",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "React 19特性，允许将action函数直接传递给<form>元素的action属性，自动处理表单提交、状态管理和数据获取。",
+  "实际_meaning": "在实际开发中简化了表单提交的流程，无需手动管理loading状态、错误处理，配合Server Actions可直接调用服务端函数。",
+  "实际_meaning": "在实际开发中简化了表单提交的流程，无需手动管理loading状态、错误处理，配合Server Actions可直接调用服务端函数。",
+  "when_used": "表单提交、搜索框、数据编辑、任何需要将表单数据发送到服务端的场景。",
+  "example": "function AddToCart({ productId }) {\n  async function addToCart(formData) {\n    'use server'\n    const productId = formData.get('productId')\n    await cart.add(productId)\n  }\n  return (\n    <form action={addToCart}>\n      <input type=\"hidden\" name=\"productId\" value={productId} />\n      <button type=\"submit\">加入购物车</button>\n    </form>\n  )\n}",
+  "best_practices": ["配合useFormStatus显示提交状态", "使用Server Actions直接操作数据", "提供渐进增强的体验"],
+  "common_mistakes": ["忘记'use server'标记Server Action", "未处理action中的错误", "在action中直接修改客户端状态"],
+  "error_cases": [{"error": "Form action未触发提交", "solution": "确保action传递的是函数而非URL，检查表单元素是否有正确的name属性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["react_server-actions", "react_forms"], "next_skills": ["react_use-form-status", "react_use-action-state"], "related_skills": ["react_server-actions", "react_use-form-status"], "scenarios": ["表单提交", "Server Actions", "数据创建"]},
+  "related_terms": ["useFormStatus", "useActionState", "Server Actions", "formData"],
+  "tags": ["React 19", "表单", "Server Actions", "表单提交"],
+  "source": "React官方文档"
+}

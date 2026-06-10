@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-copy",
+  "term": "Docker COPY",
+  "translation": "Docker 复制指令",
+  "layer": "术语层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "Dockerfile 中的 COPY 指令，将文件或目录从构建上下文复制到镜像中",
+  "actual_meaning": "COPY 是最常用的文件复制指令，支持多阶段构建中的 --from 参数，行为明确且安全，推荐优先使用",
+  "when_used": "需要将源代码、配置文件、静态资源等复制到镜像中时",
+  "example": "COPY package.json /app/\nCOPY . /app/\nCOPY --from=builder /app/dist /usr/share/nginx/html",
+  "best_practices": ["优先使用 COPY 而非 ADD", "先复制 package.json 再复制源码以利用缓存", "使用 .dockerignore 排除不需要的文件"],
+  "common_mistakes": ["使用 ADD 替代 COPY 导致意外解压", "未使用 .dockerignore 导致复制过多文件", "复制路径末尾缺少 / 导致文件重命名"],
+  "error_cases": [{"error": "COPY failed: file not found", "solution": "检查文件是否在构建上下文中，确认 .dockerignore 未排除该文件"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["dockerfile"], "next_skills": ["docker-add", "docker-cache"], "related_skills": ["docker-add", "dockerignore"], "scenarios": ["源代码复制", "多阶段构建产物传递"]},
+  "related_terms": ["dockerfile", "docker-add"],
+  "tags": ["build", "copy", "filesystem"],
+  "source": "Docker 官方文档"
+}

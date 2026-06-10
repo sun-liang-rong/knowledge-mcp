@@ -1,0 +1,19 @@
+{
+  "id": "rag_markdown-splitter",
+  "term": "Markdown Splitter",
+  "translation": "Markdown分割器",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "按照Markdown文档的结构(标题、段落、代码块等)进行智能分割的策略，保持文档结构的完整性。",
+  "actual_meaning": "Markdown Splitter在实际开发中用于处理技术文档、README、Wiki等Markdown格式内容，按标题层级分割保持语义完整。",
+  "when_used": "当处理Markdown格式文档(技术文档、博客、Wiki)时使用Markdown分割器。",
+  "example": "// Markdown Splitter\nimport { MarkdownTextSplitter } from 'langchain/text_splitter';\n\nconst splitter = new MarkdownTextSplitter({\n  chunkSize: 1000,\n  chunkOverlap: 100\n});\n\nconst chunks = await splitter.splitText(markdownContent);\n\n// 输出示例:\n// Chunk 1: \"# 安装指南\\n## 环境要求\\nNode.js 18+...\"\n// Chunk 2: \"## 安装步骤\\nnpm install...\"\n// Chunk 3: \"## 配置\\n...\"\n\n// 保留标题层级信息\nconst docChunks = chunks.map((chunk, i) => ({\n  content: chunk,\n  metadata: {\n    headings: extractHeadings(chunk),\n    level: getMaxHeadingLevel(chunk),\n    chunkIndex: i\n  }\n}));",
+  "best_practices": ["按标题层级优先分割", "保留标题信息作为元数据", "代码块保持完整", "列表项作为整体处理"],
+  "common_mistakes": ["在代码块中间分割", "丢失标题层级信息", "忽略嵌套列表的处理"],
+  "error_cases": [{"error": "代码块被截断", "solution": "识别代码块边界，保持完整"}, {"error": "标题与内容分离", "solution": "标题作为下一个块的前缀"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag_text-splitter"], "next_skills": ["rag_html-splitter"], "related_skills": ["rag_recursive-character-splitter"], "scenarios": ["技术文档处理", "Wiki导入", "博客索引"]},
+  "related_terms": ["text-splitter", "html-splitter", "recursive-character-splitter"],
+  "tags": ["splitting", "markdown", "structured"],
+  "source": "LangChain文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_supervisor",
+  "term": "Agent Supervisor",
+  "translation": "智能体主管",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "多Agent系统中负责任务分解、分配和协调的管理角色Agent。Supervisor不直接执行任务，而是分析需求、选择合适的Worker Agent、监控执行进度、处理异常情况。",
+  "actual_meaning": "Supervisor Agent是多Agent系统的\"大脑\"：接收用户请求→分析任务→分解为子任务→选择/路由到合适的Worker→监控执行→汇总结果→处理异常。类似团队中的项目经理角色。",
+  "when_used": "构建多Agent协作系统、需要智能任务路由和分配、需要统一的任务管理和异常处理。",
+  "example": "from langgraph.prebuilt import create_react_agent\nfrom langgraph_supervisor import create_supervisor\n\n# 创建Worker Agents\ncoder_agent = create_react_agent(model, [write_code, read_file], name='coder')\nreviewer_agent = create_react_agent(model, [review_code], name='reviewer')\n\n# 创建Supervisor\nsupervisor = create_supervisor(\n    agents=[coder_agent, reviewer_agent],\n    model=model,\n    prompt='你是项目主管，负责分配编程任务给coder，代码审查给reviewer'\n)\n\napp = supervisor.compile()\nresult = app.invoke({'messages': [{'role': 'user', 'content': '实现一个REST API'}]})",
+  "best_practices": ["Supervisor的提示词要明确各Worker的能力边界", "实现Worker执行结果的质量验证", "支持动态添加和移除Worker"],
+  "common_mistakes": ["Supervisor路由决策不准确导致任务分配错误", "缺乏Worker执行监控导致问题发现滞后", "Supervisor过度干预影响Worker自主性"],
+  "error_cases": [{"error": "Supervisor将任务分配给了不合适的Worker", "solution": "为每个Worker定义清晰的能力描述，Supervisor基于能力匹配进行路由"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-delegation", "multi-agent"], "next_skills": ["supervisor-graph", "multi-agent-graph"], "related_skills": ["agent-worker", "agent-planning"], "scenarios": ["多Agent协作平台", "智能任务路由", "团队协作模拟"]},
+  "related_terms": ["agent-worker", "agent-delegation", "supervisor-graph"],
+  "tags": ["agent", "supervisor", "multi-agent", "orchestration"],
+  "source": "LangGraph Supervisor Pattern"
+}

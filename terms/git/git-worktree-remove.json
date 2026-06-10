@@ -1,0 +1,19 @@
+{
+  "id": "git_git-worktree-remove",
+  "term": "git worktree remove",
+  "translation": "Git工作树删除",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "删除一个工作树，清除其目录和内部引用，释放磁盘空间。可选择是否保留分支。",
+  "actual_meaning": "worktree remove清理不再需要的工作树。默认只删除工作目录和Git内部引用，分支本身保留。如果工作树中有未提交的修改，需要--force强制删除。",
+  "when_used": "1. 完成功能开发后清理工作树\n2. 释放磁盘空间\n3. 清理临时工作环境\n4. 团队规范要求的清理\n5. 项目结束后的资源回收",
+  "example": "```bash\n# 删除工作树\ngit worktree remove ../feature-work\n\n# 强制删除（有未提交修改时）\ngit worktree remove --force ../feature-work\n\n# 删除后验证\ngit worktree list\n\n# 删除后分支仍然存在\ngit branch -a\n\n# 如果不再需要分支，手动删除\ngit branch -d feature-branch\n\n# 批量清理所有非主工作树\ngit worktree list | tail -n +2 | awk '{print $1}' | while read wt; do\n  if [ \"$wt\" != \"$(git rev-parse --show-toplevel)\" ]; then\n    git worktree remove --force \"$wt\"\n  fi\n\n# 清理过期的工作树引用\ngit worktree prune\n```",
+  "best_practices": ["先提交或暂存修改再删除", "用prune清理损坏的工作树引用", "删除后检查是否需要清理对应分支"],
+  "common_mistakes": ["有未提交修改时不加--force", "删除主工作树（不被允许）", "不检查list导致删错工作树"],
+  "error_cases": [{"error": "worktree contains modified files", "solution": "先提交修改或用--force强制删除"}, {"error": "cannot remove main worktree", "solution": "主工作树不能被删除，只能删除附加工作树"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["git-worktree-list"], "next_skills": [], "related_skills": ["git-branch"], "scenarios": ["资源清理", "开发流程"]},
+  "related_terms": ["git-worktree-list", "git-worktree-move"],
+  "tags": ["git", "worktree", "remove", "cleanup"],
+  "source": "Git官方文档 git-worktree(1)"
+}

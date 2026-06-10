@@ -1,0 +1,24 @@
+{
+  "id": "nestjs_interceptor",
+  "term": "Interceptor",
+  "translation": "拦截器",
+  "layer": "框架层",
+  "category": "nestjs",
+  "sub_category": "请求处理",
+  "difficulty": "intermediate",
+  "definition": "拦截器是NestJS中基于AOP（面向切面编程）思想的组件，可以在方法执行前后添加额外逻辑，支持转换响应数据、异常处理、日志记录和缓存等横切关注点。",
+  "actual_meaning": "拦截器是NestJS请求处理管道中的重要环节，它可以在控制器方法执行前和执行后插入逻辑。常见用途包括：响应数据转换（统一返回格式）、异常映射（将异常转换为友好的错误响应）、请求日志记录、响应缓存和超时处理。拦截器可以绑定到控制器、方法或全局级别。与中间件不同，拦截器可以访问ExecutionContext，能够获取更丰富的请求和响应信息。",
+  "when_used": "1. 需要统一API响应格式（如包装为{code, data, message}格式）\n2. 实现请求日志记录和性能监控\n3. 添加响应缓存或超时处理逻辑",
+  "example": "```typescript\nimport { Injectable, NestInterceptor, ExecutionContext, CallHandler } from '@nestjs/common';\nimport { Observable, map } from 'rxjs';\n\n// 响应格式化拦截器\n@Injectable()\nexport class TransformInterceptor implements NestInterceptor {\n  intercept(context: ExecutionContext, next: CallHandler): Observable<any> {\n    return next.handle().pipe(\n      map(data => ({\n        code: 200,\n        data,\n        message: 'success',\n        timestamp: new Date().toISOString()\n      }))\n    );\n  }\n}\n\n// 使用方式\n// 1. 方法级别\n@UseInterceptors(TransformInterceptor)\n@Get('users')\nfindAll() { return this.userService.findAll(); }\n\n// 2. 全局级别\napp.useGlobalInterceptors(new TransformInterceptor());\n```",
+  "common_misunderstanding": "1. 以为拦截器和中间件功能完全相同，实际上拦截器可以访问响应数据流，能对返回数据进行转换\n2. 认为拦截器的执行顺序是随机的，实际上多个拦截器按注册顺序依次执行（洋葱模型）",
+  "error_cases": [
+    {"error": "拦截器中未返回Observable", "description": "拦截器的intercept方法必须返回Observable或Promise", "solution": "确保使用next.handle()获取Observable，并通过pipe进行数据处理"},
+    {"error": "全局拦截器执行顺序不符合预期", "description": "多个全局拦截器的执行顺序与注册顺序不一致", "solution": "注意useGlobalInterceptors的调用顺序，或使用模块级别的拦截器"}
+  ],
+  "related_terms": ["pipe", "guard", "middleware", "exception_filter"],
+  "tags": ["nestjs", "请求处理", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

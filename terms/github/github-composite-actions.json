@@ -1,0 +1,19 @@
+{
+  "id": "github_composite_actions",
+  "term": "Composite Actions",
+  "translation": "复合动作",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Actions 中将多个步骤组合为一个可重用动作的功能，使用 composite 运行类型，在 action.yml 中定义。",
+  "actual_meaning": "Composite Actions 将常用的步骤序列封装为一个动作，可跨项目共享。比可重用工作流更轻量，适合封装具体的构建/部署步骤。",
+  "when_used": "封装常用构建步骤、跨项目共享动作逻辑、简化 workflow 配置、标准化部署流程。",
+  "example": "# action.yml\nname: Build and Test\nruns:\n  using: composite\n  steps:\n    - run: npm ci\n      shell: bash\n    - run: npm test\n      shell: bash\n    - run: npm run build\n      shell: bash\n# 调用\n- uses: org/actions/build-test@v1",
+  "best_practices": ["每个步骤指定 shell", "使用 inputs 参数化", "在 marketplace 发布共享", "版本化管理"],
+  "common_mistakes": ["忘记为 run 步骤指定 shell", "composite action 中使用了不支持的功能", "action.yml 格式错误"],
+  "error_cases": [{"error": "composite action requires shell", "solution": "为每个 run 步骤添加 shell: bash"}, {"error": "action.yml not found", "solution": "确认 action.yml 在正确位置且格式正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["actions-workflow"], "next_skills": [], "related_skills": ["github-reusable-workflows", "actions-workflow"], "scenarios": ["步骤封装", "跨项目共享", "动作开发"]},
+  "related_terms": ["github-reusable-workflows", "actions-workflow", "actions"],
+  "tags": ["github", "actions", "composite", "reusable"],
+  "source": "https://docs.github.com/en/actions/creating-actions/creating-a-composite-action"
+}

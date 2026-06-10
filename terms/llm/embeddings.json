@@ -1,0 +1,19 @@
+{
+  "id": "llm_embeddings",
+  "term": "Embeddings",
+  "translation": "嵌入向量",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "将文本映射为固定长度的稠密数值向量，向量之间的距离反映语义相似性。",
+  "actual_meaning": "语义搜索和RAG的核心技术。通过embedding模型将文本转为向量，存入向量数据库，查询时计算相似度检索最相关的文档。不同模型的embedding不能混用。",
+  "when_used": "语义搜索；RAG检索增强生成；文档聚类和分类；推荐系统；去重和相似内容检测。",
+  "example": "from openai import OpenAI\nclient = OpenAI()\n# 获取embedding\nresponse = client.embeddings.create(\n    model='text-embedding-3-small',\n    input='什么是机器学习？'\n)\nvector = response.data[0].embedding  # 1536维向量\n# 语义相似度计算\nimport numpy as np\ndef cosine_sim(a, b):\n    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))\nsimilarity = cosine_sim(vec1, vec2)",
+  "best_practices": ["选择合适的embedding模型(维度vs性能)", "同一批次计算用同一模型的embedding", "使用向量数据库(如Pinecone、Milvus)存储和检索", "归一化向量后使用余弦相似度"],
+  "common_mistakes": ["混用不同模型的embedding向量", "embedding维度与向量数据库配置不匹配", "未对长文本做分块(chunking)就直接embedding"],
+  "error_cases": [{"error": "语义搜索结果不相关", "solution": "检查embedding模型是否适合目标语言/领域"}, {"error": "向量数据库查询慢", "solution": "使用HNSW索引或降低向量维度"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["tokenization"], "next_skills": ["vector-database", "rag"], "related_skills": ["cosine-similarity", "vector-space"], "scenarios": ["RAG系统", "语义搜索", "文档检索"]},
+  "related_terms": ["cosine-similarity", "vector-space", "embedding-model"],
+  "tags": ["向量", "检索", "RAG"],
+  "source": "Word2Vec / Sentence Transformers"
+}

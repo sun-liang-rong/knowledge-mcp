@@ -1,0 +1,19 @@
+{
+  "id": "linux_namespace",
+  "term": "Linux Namespace",
+  "translation": "Linux 命名空间",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "Linux Namespace 是内核级的资源隔离机制，将全局系统资源包装到抽象层，使每个命名空间中的进程看到独立的资源视图。",
+  "actual_meaning": "Namespace 是容器技术的基础之一，与 cgroup 配合实现进程、网络、文件系统等资源的隔离。",
+  "when_used": "理解容器隔离原理或需要手动实现资源隔离时了解。",
+  "example": "# 查看进程的命名空间\nls -la /proc/$$/ns/\n\n# 创建新的 PID 命名空间\nsudo unshare --pid --fork --mount-proc bash\n\n# 创建新的网络命名空间\nsudo ip netns add my-ns\nsudo ip netns exec my-ns bash\n\n# 查看所有命名空间类型\nls /proc/self/ns/\n# cgroup ipc mnt net pid user uts\n\n# 使用 nsenter 进入命名空间\nsudo nsenter --target $PID --pid --net",
+  "best_practices": ["理解每种命名空间的隔离范围", "使用 unshare 快速测试命名空间隔离", "使用 nsenter 调试容器内进程", "命名空间与 cgroup 配合使用实现完整隔离"],
+  "common_mistakes": ["混淆 PID 命名空间和进程 ID", "网络命名空间配置不正确导致网络不通", "未挂载 /proc 导致 ps 命令显示错误"],
+  "error_cases": [{"error": "Operation not permitted", "solution": "使用 root 权限或配置 user namespace"}, {"error": "Network unreachable in namespace", "solution": "配置 veth pair 连接命名空间到主网络"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["linux-processes"], "next_skills": ["cgroup", "container-runtime"], "related_skills": ["cgroup", "seccomp"], "scenarios": ["容器技术原理", "资源隔离", "网络隔离", "安全沙箱"]},
+  "related_terms": ["cgroup", "seccomp"],
+  "tags": ["namespace", "isolation", "containers", "kernel"],
+  "source": "Linux Kernel Documentation - Namespaces"
+}

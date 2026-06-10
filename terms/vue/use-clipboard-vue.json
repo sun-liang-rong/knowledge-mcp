@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_clipboard_vue",
+  "term": "useClipboard",
+  "translation": "useClipboard 剪贴板钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "VueUse 提供的组合式函数，封装 Clipboard API，提供响应式的复制文本到剪贴板功能。",
+  "actual_meaning": "useClipboard 封装了 navigator.clipboard.writeText()，返回 copy 方法和 copied 状态。",
+  "when_used": "复制链接、复制代码、复制邀请码、一键复制功能。",
+  "example": "import { useClipboard } from '@vueuse/core';\n\nconst { text, copy, copied, isSupported } = useClipboard();\n\n// 模板\n// <button @click=\"copy('Hello World')\">\n//   {{ copied ? 'Copied!' : 'Copy' }}\n// </button>\n\n// 带源文本\nconst source = ref('Text to copy');\nconst { copy } = useClipboard({ source });",
+  "best_practices": ["检查 isSupported 兼容性", "显示 copied 状态反馈", "处理复制失败"],
+  "common_mistakes": ["未检查浏览器支持", "未显示复制状态", "HTTPS 要求未满足"],
+  "error_cases": [{"error": "Clipboard API not supported", "solution": "使用 isSupported 检查并提供 fallback 方案"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["use-keyboard"], "next_skills": ["use-battery-vue"], "related_skills": ["use-keyboard"], "scenarios": ["一键复制", "分享链接", "复制代码"]},
+  "related_terms": ["vue", "vueuse", "clipboard", "copy"],
+  "tags": ["vue", "vueuse", "clipboard", "interaction"],
+  "source": "VueUse 官方文档"
+}

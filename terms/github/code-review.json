@@ -1,0 +1,38 @@
+{
+  "id": "github_code_review",
+  "term": "Code Review",
+  "translation": "代码审查",
+  "category": "github",
+  "sub_category": "质量保证",
+  "difficulty": "intermediate",
+  "definition": "团队成员审查代码更改的过程，旨在提高代码质量、发现bug和分享知识。",
+  "实际含义": "代码审查是现代软件开发的核心实践。它不仅能发现代码中的问题，还能促进知识共享、提高团队技能、确保代码一致性。良好的代码审查文化能显著提高软件质量和团队效率。",
+  "when_used": "1. 提交PR时\n2. 合并代码前\n3. 重构代码时\n4. 新成员加入时\n5. 建立团队规范时",
+  "example": "```markdown\n# 1. 代码审查清单\n## 功能性\n- [ ] 代码是否实现了需求？\n- [ ] 边界条件是否处理？\n- [ ] 错误处理是否完善？\n- [ ] 性能是否可接受？\n\n## 代码质量\n- [ ] 代码是否可读？\n- [ ] 命名是否清晰？\n- [ ] 是否有重复代码？\n- [ ] 是否遵循团队规范？\n\n## 安全性\n- [ ] 输入是否验证？\n- [ ] 是否有安全漏洞？\n- [ ] 敏感数据是否处理？\n\n## 测试\n- [ ] 是否有单元测试？\n- [ ] 测试覆盖率是否足够？\n- [ ] 测试是否可读？\n\n# 2. 代码审查最佳实践\n## 作为审查者\n- 及时响应：24小时内完成审查\n- 具体明确：指出具体问题和建议\n- 尊重作者：用建设性的语气\n- 关注重点：不要纠结于小问题\n\n## 作为作者\n- 保持PR小而专注\n- 编写清晰的PR描述\n- 响应审查意见\n- 接受建设性反馈\n\n# 3. 代码审查工具\n## GitHub功能\n- 行内评论\n- 总体评论\n- 批准/请求更改\n- 建议更改\n\n## 自动化工具\n- ESLint：代码风格\n- Prettier：代码格式\n- SonarQube：代码质量\n- CodeQL：安全漏洞\n\n# 4. 代码审查流程\n## 标准流程\n1. 开发者提交PR\n2. 自动化检查运行\n3. 审查者审查代码\n4. 讨论和修改\n5. 批准并合并\n\n## 快速审查\n1. 检查PR描述\n2. 查看更改文件\n3. 关注关键逻辑\n4. 运行本地测试\n5. 提供反馈\n\n# 5. 代码审查文化\n## 建立积极文化\n- 审查是学习机会，不是批评\n- 关注代码，不是个人\n- 庆祝好的代码\n- 分享知识\n\n## 避免负面文化\n- 不要人身攻击\n- 不要过于苛刻\n- 不要拖延审查\n- 不要忽视反馈\n\n# 6. 代码审查指标\n## 跟踪指标\n- 审查响应时间\n- 审查完成时间\n- 发现的问题数\n- 代码质量改进\n\n## 改进指标\n- 减少返工\n- 提高测试覆盖率\n- 减少bug\n- 提高团队技能\n```\n\n```bash\n# 7. GitHub CLI审查命令\n# 查看待审查的PR\ngh pr list --reviewer @me\n\n# 审查PR\ngh pr review 123 --approve\ngh pr review 123 --request-changes --body \"Please fix...\"\ngh pr review 123 --comment --body \"Looks good!\"\n\n# 查看审查状态\ngh pr view 123 --json reviews\n\n# 8. 自动化审查\n# .github/workflows/code-review.yml\nname: Code Review\non:\n  pull_request:\n    types: [opened, synchronize]\n\njobs:\n  review:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n      \n      - name: Run ESLint\n        run: npm run lint\n      \n      - name: Run tests\n        run: npm test\n      \n      - name: Check coverage\n        run: npm run test:coverage\n      \n      - name: SonarQube Scan\n        uses: sonarqube-quality-gate-action@master\n        env:\n          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}\n\n# 9. 代码审查建议\n## 好的审查评论\n\"\"\"这段代码可以简化为：\n```javascript\nconst result = items.filter(item => item.active);\n```\n\"\"\"\n\n\"\"\"这里缺少错误处理，建议添加：\n```javascript\ntry {\n  await api.call();\n} catch (error) {\n  logger.error(error);\n  throw new AppError('Failed to call API');\n}\n```\n\"\"\"\n\n## 不好的审查评论\n\"\"\"这个写法不好\"\"\" （没有具体建议）\n\"\"\"为什么要这样做？\"\"\" （语气不友好）\n```\n\n```typescript\n// 10. 代码审查工具集成\n// .eslintrc.js\nmodule.exports = {\n  extends: ['eslint:recommended', 'plugin:@typescript-eslint/recommended'],\n  rules: {\n    'no-console': 'warn',\n    '@typescript-eslint/no-unused-vars': 'error',\n    'prefer-const': 'error'\n  }\n};\n\n// jest.config.js\nmodule.exports = {\n  collectCoverage: true,\n  coverageThreshold: {\n    global: {\n      branches: 80,\n      functions: 80,\n      lines: 80,\n      statements: 80\n    }\n  }\n};\n```",
+  "common_misunderstanding": "1. 审查只是找bug：审查也是知识分享和学习\n2. 审查应该很快：应该认真审查，不要草率\n3. 只关注代码风格：应该关注逻辑和架构\n4. 忽略测试：测试代码同样需要审查\n5. 不回应反馈：应该积极讨论和改进",
+  "error_cases": [
+    {
+      "error": "审查延迟",
+      "description": "PR长时间无人审查",
+      "solution": "设置审查提醒，建立审查轮换制度"
+    },
+    {
+      "error": "无效审查",
+      "description": "审查意见过于笼统或无关",
+      "solution": "提供具体、可操作的建议"
+    },
+    {
+      "error": "冲突解决",
+      "description": "审查意见与作者观点冲突",
+      "solution": "通过讨论达成共识，或请第三方仲裁"
+    }
+  ],
+  "related_terms": ["pull_request", "github_actions", "lint", "testing", "code_quality", "pair_programming"],
+  "upstream_concepts": ["Git", "GitHub", "团队协作"],
+  "downstream_concepts": ["代码质量", "知识共享", "团队文化"],
+  "tags": ["GitHub", "代码审查", "质量保证", "团队协作"],
+  "source": "Google工程实践, Microsoft代码审查指南, GitHub最佳实践",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

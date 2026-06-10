@@ -1,0 +1,19 @@
+{
+  "id": "testing_fake",
+  "term": "Fake",
+  "translation": "Fake测试替身",
+  "layer": "术语层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "提供简化实现的测试替身，具有真实对象的功能但使用更简单的实现（如内存数据库替代真实数据库）。",
+  "实际_meaning": "Fake是有工作实现的测试替身，但比真实实现更简单。典型例子：内存数据库替代PostgreSQL、Fake邮件服务不真正发送邮件、Fake支付网关总是返回成功。Fake适合需要验证复杂交互但又不想依赖外部系统的测试。",
+  "when_used": "1. 数据库交互测试\n2. 第三方服务集成测试\n3. 复杂依赖的简化\n4. 快速单元测试",
+  "example": "```javascript\n// Fake数据库\nclass FakeUserRepository {\n  constructor() {\n    this.users = new Map();\n    this.nextId = 1;\n  }\n  \n  async findById(id) {\n    return this.users.get(id) || null;\n  }\n  \n  async findByEmail(email) {\n    return Array.from(this.users.values()).find(u => u.email === email);\n  }\n  \n  async save(user) {\n    if (!user.id) {\n      user.id = this.nextId++;\n    }\n    this.users.set(user.id, { ...user });\n    return user;\n  }\n  \n  async delete(id) {\n    this.users.delete(id);\n  }\n  \n  async findAll() {\n    return Array.from(this.users.values());\n  }\n}\n\n// Fake邮件服务\nclass FakeEmailService {\n  constructor() {\n    this.sentEmails = [];\n  }\n  \n  async send(to, subject, body) {\n    this.sentEmails.push({ to, subject, body, sentAt: new Date() });\n    return { success: true, messageId: `fake-${Date.now()}` };\n  }\n  \n  getSentEmails() {\n    return [...this.sentEmails];\n  }\n  \n  clear() {\n    this.sentEmails = [];\n  }\n}\n\n// Fake支付网关\nclass FakePaymentGateway {\n  constructor() {\n    this.charges = [];\n    this.shouldFail = false;\n  }\n  \n  async charge(amount, currency, paymentMethod) {\n    if (this.shouldFail) {\n      throw new Error('Payment declined');\n    }\n    \n    const charge = {\n      id: `charge_${Date.now()}`,\n      amount,\n      currency,\n      status: 'succeeded',\n      createdAt: new Date()\n    };\n    this.charges.push(charge);\n    return charge;\n  }\n  \n  async refund(chargeId) {\n    return { id: `refund_${Date.now()}`, chargeId, status: 'succeeded' };\n  }\n}\n\n// 使用Fake进行测试\ndescribe('UserService', () => {\n  let service;\n  let fakeRepo;\n  let fakeEmail;\n  \n  beforeEach(() => {\n    fakeRepo = new FakeUserRepository();\n    fakeEmail = new FakeEmailService();\n    service = new UserService(fakeRepo, fakeEmail);\n  });\n  \n  it('should create user and send welcome email', async () => {\n    const user = await service.createUser({\n      name: 'John',\n      email: 'john@example.com'\n    });\n    \n    expect(user.id).toBeDefined();\n    expect(fakeEmail.getSentEmails()).toHaveLength(1);\n    expect(fakeEmail.getSentEmails()[0].to).toBe('john@example.com');\n  });\n});\n```",
+  "best_practices": ["Fake应保持与真实实现相同的接口", "Fake应足够简单但能验证逻辑", "在测试间重置Fake状态", "文档化Fake与真实实现的差异"],
+  "common_mistakes": ["Fake实现过于复杂", "Fake行为与真实实现不一致", "不重置Fake状态导致测试间干扰", "Fake返回值不合理"],
+  "error_cases": [{"error": "测试通过但生产失败", "solution": "确保Fake行为与真实实现一致"}, {"error": "测试间状态泄漏", "solution": "在beforeEach中重置Fake"}, {"error": "Fake维护成本高", "solution": "保持Fake简单，只实现必要功能"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["test-double", "unit-test"], "next_skills": ["integration-test", "contract-test"], "related_skills": ["mock", "stub", "spy"], "scenarios": ["依赖隔离", "数据库测试", "服务集成测试"]},
+  "related_terms": ["test-double", "mock", "stub", "spy"],
+  "tags": ["测试", "Fake", "测试替身", "依赖隔离"],
+  "source": "xUnit Test Patterns, Martin Fowler"
+}

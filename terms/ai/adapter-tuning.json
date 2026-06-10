@@ -1,0 +1,19 @@
+{
+  "id": "ai_adapter_tuning",
+  "term": "Adapter Tuning",
+  "translation": "适配器调优",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "在Transformer层之间插入小型适配器模块，冻结原始模型参数，只训练适配器参数的参数高效微调方法。",
+  "actual_meaning": "在实际开发中，适配器通常是瓶颈结构（下投影-非线性-上投影），插入在注意力和FFN之后。可以为不同任务训练不同的适配器，实现模块化的多任务学习。",
+  "when_used": "多任务学习、持续学习、需要模块化适配、资源受限时使用。",
+  "example": "from peft import AdaptionPromptConfig, get_peft_model\n# 或使用adapter-transformers库\nfrom transformers import AdapterConfig\nconfig = AdapterConfig(mh_adapter=True, output_adapter=True, reduction_factor=16, non_linearity='relu')\nmodel.add_adapter('task_adapter', config=model.adapters)\nmodel.train_adapter('task_adapter')\nmodel.set_active_adapters('task_adapter')",
+  "best_practices": ["调整瓶颈维度平衡参数量和效果", "在每个Transformer层后添加适配器", "使用AdapterFusion组合多个适配器"],
+  "common_mistakes": ["适配器位置不当影响效果", "瓶颈维度设置不合理", "不冻结原始参数导致灾难性遗忘"],
+  "error_cases": [{"error": "适配器引入过多延迟", "solution": "减小瓶颈维度或使用并行适配器"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["fine-tuning-adv", "prompt-tuning", "prefix-tuning"], "next_skills": ["lora"], "related_skills": ["lora", "prefix-tuning"], "scenarios": ["多任务学习", "模块化适配"]},
+  "related_terms": ["lora", "prefix-tuning", "fine-tuning-adv"],
+  "tags": ["peft", "adapter", "modular"],
+  "source": "Houlsby et al. 2019"
+}

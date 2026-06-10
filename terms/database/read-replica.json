@@ -1,0 +1,19 @@
+{
+  "id": "database_read-replica",
+  "term": "Read Replica",
+  "translation": "只读副本",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "主数据库的异步只读复制实例，用于分担读请求负载，提升数据库整体读吞吐量。",
+  "actual_meaning": "AWS RDS、Azure Database等云服务原生支持。通常有复制延迟。不能处理写操作。可用于特定场景如报表、分析、备份。",
+  "when_used": "读多写少需要水平扩展读能力；报表和分析查询需要隔离；需要地理就近读取降低延迟；备份操作需要避免影响主库。",
+  "example": "-- AWS RDS创建只读副本\n-- 通过控制台或CLI创建\n-- 应用层路由示例（伪代码）\nclass DatabaseRouter {\n  getReadConnection() {\n    return readReplicaPool.getConnection();\n  }\n  getWriteConnection() {\n    return primaryPool.getConnection();\n  }\n}",
+  "best_practices": ["根据读负载决定副本数量", "监控副本延迟及时调整", "将分析查询路由到专用副本", "合理规划副本的地域分布"],
+  "common_mistakes": ["将所有读都路由到副本导致延迟敏感操作出错", "不监控副本健康状态", "副本数量过多导致主库复制压力", "忽略跨区域副本的网络延迟"],
+  "error_cases": [{"error": "只读副本延迟过高导致业务异常", "solution": "检查副本负载和网络状况，将延迟敏感的读操作路由回主库，考虑升级副本规格"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_replication", "database_read-write-splitting"], "next_skills": ["database_replication-lag", "database_connection-pooling-db"], "related_skills": ["database_replication", "database_replication-lag"], "scenarios": ["读写分离架构", "报表查询隔离", "多地域部署"]},
+  "related_terms": ["replication", "read-write-splitting", "replication-lag"],
+  "tags": ["read-replica", "scaling", "high-availability", "cloud"],
+  "source": "云数据库架构"
+}

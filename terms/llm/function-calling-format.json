@@ -1,0 +1,19 @@
+{
+  "id": "llm_function_calling_format",
+  "term": "Function Calling Format",
+  "translation": "函数调用格式",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "LLM输出结构化函数调用请求的格式规范，包括函数名、参数名和参数值，用于与外部工具和API交互。",
+  "actual_meaning": "在实际开发中，函数调用格式是LLM Agent和工具使用的基础。不同提供商的格式略有不同（OpenAI、Anthropic、Google），但核心思想相同：LLM输出JSON格式的函数调用请求，由系统执行后返回结果。",
+  "when_used": "构建AI Agent、工具调用、API集成、自动化工作流时使用。",
+  "example": "# OpenAI函数调用格式\nfunctions = [{\n    'type': 'function',\n    'function': {\n        'name': 'get_weather',\n        'description': 'Get current weather',\n        'parameters': {\n            'type': 'object',\n            'properties': {\n                'city': {'type': 'string', 'description': 'City name'},\n                'unit': {'type': 'string', 'enum': ['celsius', 'fahrenheit']}\n            },\n            'required': ['city']\n        }\n    }\n}]\nresponse = client.chat.completions.create(\n    model='gpt-4o', messages=messages, tools=functions\n)\n# 响应包含tool_calls字段",
+  "best_practices": ["清晰描述函数功能和参数", "定义必填参数", "处理函数执行错误"],
+  "common_mistakes": ["函数描述不够清晰", "参数类型定义不准确", "不处理函数调用失败"],
+  "error_cases": [{"error": "LLM调用了错误的函数", "solution": "优化函数描述，减少函数数量"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["json-constrained", "structured-output"], "next_skills": ["tool-use-format"], "related_skills": ["tool-use-format", "json-constrained"], "scenarios": ["Agent开发", "API集成"]},
+  "related_terms": ["tool-use-format", "json-constrained", "function-calling-llm"],
+  "tags": ["function-calling", "tools", "format"],
+  "source": "OpenAI / Anthropic"
+}

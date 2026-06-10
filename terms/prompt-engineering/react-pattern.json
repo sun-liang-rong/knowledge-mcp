@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_react_pattern",
+  "term": "ReAct Pattern",
+  "translation": "ReAct模式",
+  "layer": "架构层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "让LLM交替进行推理(Reasoning)和行动(Acting)的Agent设计模式。",
+  "actual_meaning": "最基础的Agent模式。模型先思考(Thought)需要做什么，然后执行动作(Action)，观察结果(Observation)，再思考下一步。LangChain的Agent就基于此模式。",
+  "when_used": "构建AI Agent；需要多步骤推理和工具调用的任务；搜索增强问答；复杂任务分解。",
+  "example": "# ReAct prompt示例\nreact_prompt = \"\"\"回答以下问题，使用以下格式：\nThought: 分析下一步需要做什么\nAction: 选择一个工具\nAction Input: 工具的输入\nObservation: 工具的返回结果\n... (重复直到得到答案)\nFinal Answer: 最终答案\n\n可用工具：\n- search(query): 搜索互联网\n- calculator(expression): 计算数学表达式\n\n问题: {question}\"\"\"\n# LangChain实现\nfrom langchain.agents import create_react_agent\nagent = create_react_agent(llm, tools, prompt)",
+  "best_practices": ["清晰定义可用工具和格式", "限制推理步数防止无限循环", "处理工具调用失败的情况", "在prompt中提供ReAct示例"],
+  "common_mistakes": ["未限制最大步数导致无限循环", "工具描述不清晰导致调用错误", "未处理工具返回异常的情况"],
+  "error_cases": [{"error": "Agent陷入推理循环", "solution": "设置最大步数限制和超时机制"}, {"error": "Agent调用了错误的工具", "solution": "改进工具描述使其更明确区分"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["chain-of-thought-pe", "function-calling-llm"], "next_skills": ["plan-and-execute", "multi-agent"], "related_skills": ["prompt-chaining", "function-calling-llm"], "scenarios": ["Agent开发", "搜索增强问答"]},
+  "related_terms": ["chain-of-thought-pe", "function-calling-llm", "prompt-chaining"],
+  "tags": ["Agent", "推理", "工具使用"],
+  "source": "ReAct: Synergizing Reasoning and Acting (2022)"
+}

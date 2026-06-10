@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-session-state",
+  "term": "Claude Code Session State",
+  "translation": "Claude Code会话状态",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code在一次交互会话中维护的完整状态，包括对话历史、上下文、配置和模式设置",
+  "actual_meaning": "会话状态包含：当前对话消息历史、使用的模型、权限模式（auto-accept/require-approve）、加载的项目上下文（CLAUDE.md）、当前工作目录等。会话结束后状态不保留（除非使用session resume）",
+  "when_used": "理解Claude Code的行为上下文、调试意外行为、恢复中断的会话",
+  "example": "session_state = {\n  model: 'claude-3-5-sonnet',\n  mode: 'auto-accept',\n  working_directory: '/project',\n  messages_count: 47,\n  token_usage: { input: 125000, output: 8000 },\n  loaded_context: ['CLAUDE.md', '.claude/settings.json'],\n  claude_md_instructions: [...] // 系统级指令\n};",
+  "best_practices": ["了解当前会话状态便于调试", "长会话注意token消耗", "使用/compact管理状态大小"],
+  "common_mistakes": ["不关注会话状态导致意外行为", "会话状态过大影响性能"],
+  "error_cases": [{"error": "会话状态异常导致Claude行为不符合预期", "solution": "使用/clear重置会话状态，重新开始"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["claude-code"], "next_skills": ["claude-conversation-id"], "related_skills": ["claude-message-history", "session-handoff"], "scenarios": ["会话管理", "问题调试"]},
+  "related_terms": ["claude-conversation-id", "claude-message-history"],
+  "tags": ["session", "state", "context", "management"],
+  "source": "Claude Code文档"
+}

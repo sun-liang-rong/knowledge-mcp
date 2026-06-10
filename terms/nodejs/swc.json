@@ -1,0 +1,24 @@
+{
+  "id": "nodejs_swc",
+  "term": "SWC",
+  "translation": "SWC编译器",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Node.js",
+  "difficulty": "intermediate",
+  "definition": "一个基于Rust编写的超高速JavaScript/TypeScript编译器和压缩器，比Babel快20-70倍，被Next.js和Parcel等框架用作默认编译器。",
+  "actual_meaning": "SWC的核心价值是编译速度，它用Rust实现了解析、转换和压缩的全链路，支持TypeScript、JSX、装饰器等语法转换。Next.js从12版本开始默认使用SWC替代Babel，显著提升了构建速度。同时SWC也提供了打包功能(swc pack)。",
+  "when_used": "1. 作为Next.js、Parcel等框架的底层编译器\n2. 需要替代Babel获得更快的编译速度\n3. TypeScript/JSX项目的编译转换\n4. 生产环境代码压缩",
+  "example": "```javascript\n// .swcrc\n{\n  \"jsc\": {\n    \"parser\": {\n      \"syntax\": \"typescript\",\n      \"tsx\": true,\n      \"decorators\": true\n    },\n    \"transform\": {\n      \"legacyDecorator\": true\n    },\n    \"target\": \"es2020\"\n  },\n  \"module\": {\n    \"type\": \"commonjs\"\n  },\n  \"minify\": true\n}\n// 编译: swc src -d dist\n// 或在代码中使用:\nimport { transform } from '@swc/core';\nconst output = await transform(code, { jsc: { parser: { syntax: 'typescript' } } });\n```",
+  "common_misunderstanding": "1. 误以为SWC是Babel的完全替代品，实际上部分Babel插件功能SWC尚不支持\n2. 误以为SWC只能编译，实际上它也有打包功能(swc pack)和压缩功能",
+  "error_cases": [
+    {"error": "SWC failed to compile: unknown syntax", "description": "使用了SWC尚未支持的实验性语法", "solution": "检查SWC文档确认语法支持情况，或回退使用Babel处理该部分"},
+    {"error": "Decorator metadata is not supported", "description": "SWC对装饰器元数据的支持有限", "solution": "启用emitDecoratorMetadata选项或使用reflection-js替代"}
+  ],
+  "related_terms": ["esbuild", "babel", "typescript", "nextjs"],
+  "tags": ["nodejs", "Node.js", "compiler", "build-tool", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

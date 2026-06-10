@@ -1,0 +1,19 @@
+{
+  "id": "git_git-diff-color",
+  "term": "git diff --color-words",
+  "translation": "Git彩色逐词差异",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "使用彩色高亮以单词为粒度显示差异，是--word-diff=color的简写形式，提供更直观的差异查看体验。",
+  "actual_meaning": "color-words模式是日常审查中最友好的差异显示方式。红色标记删除，绿色标记新增，且在单词级别高亮，无需逐行对比就能快速定位变更。",
+  "when_used": "1. 日常代码审查\n2. 快速查看工作区变更\n3. 审查文档修改\n4. 对比两个分支的差异\n5. 检查暂存区内容",
+  "example": "```bash\n# 彩色逐词差异\ngit diff --color-words\n\n# 对比暂存区\ngit diff --cached --color-words\n\n# 对比两个提交\ngit diff HEAD~3 HEAD --color-words\n\n# 限制文件类型\ngit diff --color-words -- '*.md' '*.txt'\n\n# 设置默认使用彩色差异\ngit config --global diff.colorWords true\n\n# 结合less分页器\ngit diff --color-words | less -R\n\n# 对比分支\ngit diff main..feature --color-words\n\n# 查看特定文件\ngit diff --color-words -- README.md\n\n# 与--stat结合使用概览\ngit diff --stat HEAD~1\n# 然后查看具体变更\ngit diff --color-words HEAD~1 -- important-file.js\n```",
+  "best_practices": ["设置alias简化命令", "用less -R支持彩色分页", "先用--stat看概览再用--color-words看细节"],
+  "common_mistakes": ["管道输出时丢失颜色（需用less -R）", "对大型差异文件使用导致输出过多", "不理解与--word-diff=color的关系"],
+  "error_cases": [{"error": "颜色不显示", "solution": "检查终端是否支持256色，设置TERM=xterm-256color"}, {"error": "输出被截断", "solution": "使用分页器或重定向到文件"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["git-diff"], "next_skills": ["git-apply", "git-format-patch"], "related_skills": ["git-diff-word"], "scenarios": ["日常开发", "代码审查"]},
+  "related_terms": ["git-diff-word", "git-apply"],
+  "tags": ["git", "diff", "color", "review"],
+  "source": "Git官方文档 git-diff(1)"
+}

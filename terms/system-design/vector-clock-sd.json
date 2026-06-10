@@ -1,0 +1,19 @@
+{
+  "id": "system-design_vector-clock-sd",
+  "term": "Vector Clock",
+  "translation": "向量时钟",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "expert",
+  "definition": "一种逻辑时钟机制，通过向量记录每个节点的事件计数来捕获事件的因果关系",
+  "actual_meaning": "用于检测分布式系统中的并发事件和因果顺序，是解决数据冲突的基础工具",
+  "when_used": "分布式数据库冲突检测、版本控制、因果一致性",
+  "example": "// 向量时钟\nclass VectorClock {\n  constructor() { this.clock = {}; }\n  increment(nodeId) {\n    this.clock[nodeId] = (this.clock[nodeId] || 0) + 1;\n  }\n  merge(other) {\n    for (const [node, ts] of Object.entries(other.clock)) {\n      this.clock[node] = Math.max(this.clock[node] || 0, ts);\n    }\n  }\n  isConcurrent(other) {\n    return !this.happenedBefore(other) && !other.happenedBefore(this);\n  }\n}",
+  "best_practices": ["及时清理不活跃节点的时钟条目", "结合版本向量使用"],
+  "common_mistakes": ["向量维度随节点增加无限增长", "不处理节点退出"],
+  "error_cases": [{"error": "向量时钟维度爆炸导致存储开销过大", "solution": "使用版本向量压缩或引入时间戳裁剪"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["分布式基础", "逻辑时钟"], "next_skills": ["lamport-clock", "hybrid-logical-clock"], "related_skills": ["crdt", "gossip-sd"], "scenarios": ["分布式数据库", "版本控制"]},
+  "related_terms": ["lamport-clock", "hybrid-logical-clock", "crdt"],
+  "tags": ["算法", "时钟", "因果"],
+  "source": "分布式系统设计"
+}

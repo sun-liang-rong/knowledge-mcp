@@ -1,0 +1,19 @@
+{
+  "id": "cloud_cloud-build",
+  "term": "Cloud Build",
+  "translation": "云构建",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Cloud Build 是 Google Cloud 的 CI/CD 平台，支持在云中构建、测试和部署应用，原生集成 Google Cloud 服务。",
+  "actual_meaning": "Cloud Build 使用 cloudbuild.yaml 定义构建步骤，无需管理构建服务器，支持触发器自动执行。",
+  "when_used": "需要在 Google Cloud 中设置 CI/CD 流水线时使用。",
+  "example": "steps:\n  - name: 'gcr.io/cloud-builders/docker'\n    args: ['build', '-t', 'gcr.io/$PROJECT_ID/my-app:$COMMIT_SHA', '.']\n  - name: 'gcr.io/cloud-builders/docker'\n    args: ['push', 'gcr.io/$PROJECT_ID/my-app:$COMMIT_SHA']\n  - name: 'gcr.io/google-containers/kubectl'\n    args:\n      - 'set'\n      - 'image'\n      - 'deployment/my-app'\n      - 'my-app=gcr.io/$PROJECT_ID/my-app:$COMMIT_SHA'\nimages:\n  - 'gcr.io/$PROJECT_ID/my-app:$COMMIT_SHA'",
+  "best_practices": ["使用 substitutions 参数化构建", "使用 waitFor 控制步骤并行", "配置 private pool 提高安全性", "使用 build triggers 自动化"],
+  "common_mistakes": ["步骤执行顺序错误导致依赖问题", "未配置私有构建池导致安全风险", "构建超时时间不足", "未缓存基础镜像导致构建缓慢"],
+  "error_cases": [{"error": "build timeout exceeded", "solution": "增加 timeout 配置或优化构建步骤"}, {"error": "permission denied on resource", "solution": "检查 Cloud Build 服务账号的 IAM 权限"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ci-cd", "docker"], "next_skills": ["artifact-registry"], "related_skills": ["github-actions", "jenkins"], "scenarios": ["CI/CD 流水线", "容器镜像构建", "自动化部署"]},
+  "related_terms": ["artifact-registry", "container-registry", "cloud-run"],
+  "tags": ["ci-cd", "build", "automation", "google-cloud"],
+  "source": "Google Cloud Build Documentation"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-rate-limit",
+  "term": "MCP Rate Limiting",
+  "translation": "MCP速率限制",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP服务器限制客户端请求频率的机制，防止资源滥用和保证服务稳定性。",
+  "actual_meaning": "MCP Rate Limiting在实际开发中是API保护的基本手段，通过限制请求频率防止DoS攻击和资源耗尽。",
+  "when_used": "当MCP服务器需要保护免受过度请求、实现公平使用或控制成本时使用速率限制。",
+  "example": "// MCP速率限制实现\nimport rateLimit from 'express-rate-limit';\n\n// 全局限制\nconst globalLimiter = rateLimit({\n  windowMs: 60 * 1000,  // 1分钟\n  max: 100,              // 每分钟100次\n  message: { error: 'Too many requests' },\n  standardHeaders: true,\n  legacyHeaders: false\n});\n\n// 工具级别的限制\nconst toolLimiters = {\n  'expensive-tool': rateLimit({\n    windowMs: 60 * 1000,\n    max: 10,  // 每分钟10次\n    keyGenerator: (req) => req.headers['x-api-key']\n  })\n};\n\n// 服务端处理\nserver.setRequestHandler(CallToolRequestSchema, async (request) => {\n  const limiter = toolLimiters[request.params.name];\n  if (limiter) {\n    await limiter.check(request);\n  }\n  return executeTool(request);\n});\n\n// 响应头\n// X-RateLimit-Limit: 100\n// X-RateLimit-Remaining: 95\n// X-RateLimit-Reset: 1623456789",
+  "best_practices": ["按API Key或用户限制", "返回标准限流头信息", "不同工具设置不同限制", "实现渐进式限制"],
+  "common_mistakes": ["限制过于严格影响正常使用", "不返回限流头信息", "所有工具使用相同限制"],
+  "error_cases": [{"error": "正常请求被限制", "solution": "调整限制参数或实现白名单"}, {"error": "限制被绕过", "solution": "使用多维度限流(IP+API Key)"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-security"], "next_skills": ["mcp_mcp-quota"], "related_skills": ["mcp_mcp-circuit-breaker"], "scenarios": ["API保护", "资源控制", "公平使用"]},
+  "related_terms": ["mcp-quota", "mcp-security", "throttling"],
+  "tags": ["rate-limit", "security", "protection"],
+  "source": "MCP速率限制最佳实践"
+}

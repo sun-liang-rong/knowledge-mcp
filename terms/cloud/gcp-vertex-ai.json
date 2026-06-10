@@ -1,0 +1,19 @@
+{
+  "id": "cloud_gcp_vertex_ai",
+  "term": "Google Vertex AI",
+  "translation": "Google Vertex AI平台",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "expert",
+  "definition": "Google Cloud的统一AI/ML平台，提供从数据准备到模型部署的端到端MLOps工作流，集成Google的AI基础模型。",
+  "actual_meaning": "Vertex AI整合了Google Cloud的ML服务。Vertex AI Workbench提供Jupyter开发环境。AutoML支持无代码模型训练。Custom Training支持自定义训练代码。Model Registry管理模型版本。Vertex AI Endpoints提供在线和批量推理。Feature Store管理特征数据。Pipelines实现MLOps自动化。",
+  "when_used": "1. 端到端ML项目\n2. Google基础模型（PaLM/Gemini）调用\n3. AutoML无代码建模\n4. MLOps自动化流水线",
+  "example": "```python\nfrom google.cloud import aiplatform\n\n# 初始化\naiplatform.init(project='my-project', location='us-central1')\n\n# AutoML训练\ndataset = aiplatform.ImageDataset.create(\n    display_name='my-dataset',\n    gcs_source='gs://my-bucket/data.csv'\n)\n\njob = aiplatform.AutoMLImageTrainingJob(\n    display_name='my-training-job',\n    model_type='CLOUD'\n)\n\nmodel = job.run(dataset=dataset, budget_milli_node_hours=2000)\n\n# 部署模型\nendpoint = model.deploy(\n    deployed_model_display_name='my-model',\n    machine_type='n1-standard-4',\n    min_replica_count=1,\n    max_replica_count=3\n)\n\n# 预测\nresponse = endpoint.predict(instances=[{\"image_bytes\": image_data}])\n```",
+  "best_practices": ["使用Vertex AI Pipelines实现MLOps", "使用Feature Store统一管理特征", "配置Model Monitoring检测模型漂移"],
+  "common_mistakes": ["数据集格式不正确导致AutoML失败", "模型部署机器类型不匹配导致性能问题", "未配置模型监控导致质量下降"],
+  "error_cases": [{"error": "Training failed", "solution": "检查数据集格式和训练配置"}, {"error": "Endpoint deployment timeout", "solution": "调整机器类型和副本数配置"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["gcs"], "next_skills": ["gcp-gemini", "gcp-palm"], "related_skills": ["aws-sagemaker"], "scenarios": ["ML平台建设", "AI模型管理"]},
+  "related_terms": ["cloud_vertex_ai"],
+  "tags": ["cloud", "GCP", "Vertex AI", "机器学习", "MLOps"],
+  "source": "开发者知识图谱"
+}

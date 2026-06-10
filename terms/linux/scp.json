@@ -1,0 +1,19 @@
+{
+  "id": "linux_scp",
+  "term": "scp",
+  "translation": "安全复制",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "基于 SSH 协议的安全文件传输命令，用于在本地和远程主机之间复制文件。",
+  "actual_meaning": "scp 是最简单的远程文件传输工具，基于 SSH 加密。适合一次性文件传输，大量文件或需要增量同步时应使用 rsync。",
+  "when_used": "上传文件到服务器、从服务器下载文件、在两台服务器间传输文件。",
+  "example": "# 上传文件\nscp file.txt user@server:/home/user/\nscp -r ./project user@server:/home/user/  # 递归复制目录\n\n# 下载文件\nscp user@server:/var/log/app.log ./\n\n# 指定端口\nscp -P 2222 file.txt user@server:/home/user/\n\n# 使用 SSH Config\nscp file.txt production:/home/deploy/\n\n# 两台远程服务器间传输\nscp -3 server1:/file.txt server2:/file.txt",
+  "best_practices": ["大量文件传输使用 rsync 替代 scp", "使用 -r 递归复制目录", "使用 SSH Config 简化命令", "传输前检查目标路径的磁盘空间"],
+  "common_mistakes": ["scp 大量小文件效率低（应使用 rsync）", "忘记 -r 导致目录复制失败", "传输大文件未考虑网络中断（rsync 支持断点续传）", "目标路径权限不足导致写入失败"],
+  "error_cases": [{"error": "scp: Permission denied", "solution": "检查 SSH 认证和目标路径的写权限"}, {"error": "scp: No such file or directory", "solution": "检查本地和远程的文件路径"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["ssh"], "next_skills": ["rsync"], "related_skills": ["ssh", "rsync", "tar"], "scenarios": ["部署应用到服务器", "备份服务器文件到本地", "配置文件的远程传输"]},
+  "related_terms": ["ssh", "rsync", "tar"],
+  "tags": ["linux", "commands", "file-transfer", "ssh"],
+  "source": "Linux 命令手册"
+}

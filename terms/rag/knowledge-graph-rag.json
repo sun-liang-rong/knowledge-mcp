@@ -1,0 +1,19 @@
+{
+  "id": "rag_knowledge_graph_rag",
+  "term": "Knowledge Graph RAG",
+  "translation": "知识图谱增强RAG",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "expert",
+  "definition": "将知识图谱(KG)融入RAG流程，利用图谱中的实体关系结构化知识增强检索和生成，相比纯向量检索能更好地处理多跳推理和关系型查询。",
+  "actual_meaning": "在RAG流程中集成知识图谱查询能力：提取查询中的实体→在图谱中遍历相关关系→结合图谱结构化信息和文档非结构化信息生成回答。能处理\"公司A的CEO毕业于哪所大学\"这类需要多跳推理的问题。",
+  "when_used": "需要多跳推理的复杂查询、实体关系密集的领域知识（医疗、金融、法律）、需要结构化+非结构化信息融合的场景。",
+  "example": "class KnowledgeGraphRAG:\n    def run(self, query):\n        # 1. 实体识别\n        entities = self.entity_extractor.extract(query)\n        # 2. 知识图谱查询\n        kg_context = self.kg.query_subgraph(entities, hops=2)\n        # 3. 向量检索\n        doc_context = self.vectorstore.search(query)\n        # 4. 融合两种上下文\n        combined = self.merge_context(kg_context, doc_context)\n        # 5. 生成回答\n        return self.llm.generate(query, combined)",
+  "best_practices": ["保持知识图谱的及时更新", "合理设计图谱schema覆盖核心实体关系", "平衡图谱查询和向量检索的权重"],
+  "common_mistakes": ["知识图谱构建质量低导致错误信息引入", "图谱查询延迟过高影响响应时间", "实体识别不准确导致图谱查询偏离"],
+  "error_cases": [{"error": "知识图谱中存在过时或错误的关系导致回答错误", "solution": "建立知识图谱的质量监控和定期更新机制，对关键关系做人工审核"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["advanced-rag", "graph-rag"], "next_skills": ["agentic-rag"], "related_skills": ["multi-vector-retrieval", "modular-rag"], "scenarios": ["医疗知识问答", "金融关系分析", "法律条文推理"]},
+  "related_terms": ["graph-rag", "multi-vector-retrieval", "agentic-rag"],
+  "tags": ["rag", "knowledge-graph", "multi-hop", "architecture"],
+  "source": "Graph RAG Research - Microsoft"
+}

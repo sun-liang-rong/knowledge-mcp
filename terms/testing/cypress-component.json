@@ -1,0 +1,19 @@
+{
+  "id": "testing_cypress_component",
+  "term": "Cypress Component Testing",
+  "translation": "Cypress组件测试",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "Cypress的组件测试模式，在浏览器中独立挂载和测试React、Vue等框架组件，无需启动完整的应用。",
+  "actual_meaning": "Cypress Component Testing在浏览器中直接渲染组件，提供真实的DOM环境。支持React、Vue、Angular等框架。与E2E测试共享相同的API（cy.get、cy.click等）。可测试组件的渲染、交互和样式。比Jest+Testing Library更接近真实浏览器环境。",
+  "when_used": "1. 组件级测试\n2. 需要真实浏览器环境的组件测试\n3. 组件交互和样式验证\n4. 与E2E测试共享测试风格",
+  "example": "```javascript\n// Button.cy.jsx\nimport { Button } from './Button';\n\ndescribe('Button Component', () => {\n  it('renders correctly', () => {\n    cy.mount(<Button label=\"Click me\" />);\n    cy.get('button').should('contain', 'Click me');\n  });\n\n  it('handles click event', () => {\n    const onClick = cy.stub().as('onClick');\n    cy.mount(<Button label=\"Click\" onClick={onClick} />);\n    cy.get('button').click();\n    cy.get('@onClick').should('have.been.calledOnce');\n  });\n\n  it('applies variant styles', () => {\n    cy.mount(<Button label=\"Danger\" variant=\"danger\" />);\n    cy.get('button').should('have.class', 'btn-danger');\n  });\n\n  it('is disabled when disabled prop is true', () => {\n    cy.mount(<Button label=\"Disabled\" disabled />);\n    cy.get('button').should('be.disabled');\n  });\n});\n\n// cypress.config.js\n// const { defineConfig } = require('cypress');\n// module.exports = defineConfig({\n//   component: {\n//     devServer: {\n//       framework: 'react',\n//       bundler: 'vite'\n//     }\n//   }\n// });\n```",
+  "best_practices": ["使用cy.stub()模拟回调函数", "测试组件的不同props状态", "使用cy.intercept()模拟组件的API调用"],
+  "common_mistakes": ["未正确配置devServer导致组件无法渲染", "测试依赖父组件导致测试不独立", "未清理组件状态导致测试间污染"],
+  "error_cases": [{"error": "Component failed to mount", "solution": "检查devServer配置和组件import"}, {"error": "Styles not applied", "solution": "确保CSS/样式文件正确引入"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["cypress-test"], "next_skills": [], "related_skills": ["playwright-component"], "scenarios": ["组件测试", "交互验证"]},
+  "related_terms": ["devops_cypress"],
+  "tags": ["testing", "Cypress", "组件测试", "React", "Vue"],
+  "source": "开发者知识图谱"
+}

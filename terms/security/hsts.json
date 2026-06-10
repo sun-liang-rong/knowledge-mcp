@@ -1,0 +1,32 @@
+{
+  "id": "hsts",
+  "term": "HSTS",
+  "translation": "HTTP严格传输安全",
+  "layer": "框架层",
+  "category": "security",
+  "sub_category": "安全",
+  "difficulty": "intermediate",
+  "definition": "HSTS（HTTP Strict Transport Security）是一种Web安全策略机制，通过HTTP响应头通知浏览器在指定时间内只能使用HTTPS与服务器通信，防止协议降级攻击和中间人攻击。",
+  "actual_meaning": "HSTS在实际开发中通过设置Strict-Transport-Security响应头，让浏览器在指定时间内（max-age）强制使用HTTPS访问该域名。首次访问仍然需要HTTP到HTTPS的重定向，但后续访问浏览器会自动使用HTTPS。加入HSTS Preload列表后，浏览器内置该域名的HSTS策略，首次访问也直接使用HTTPS。",
+  "when_used": "1. 网站已部署HTTPS，需要强制所有连接使用加密传输时\n2. 防止SSL剥离（SSL Stripping）中间人攻击\n3. 满足安全合规要求（如PCI DSS支付安全标准）\n4. 需要防止用户通过HTTP明文访问敏感站点",
+  "example": "```javascript\n// Node.js/Express 设置 HSTS\nconst helmet = require('helmet');\napp.use(helmet.hsts({\n  maxAge: 31536000,    // 1年，单位秒\n  includeSubDomains: true,\n  preload: true\n}));\n\n// 手动设置响应头\napp.use((req, res, next) => {\n  res.setHeader(\n    'Strict-Transport-Security',\n    'max-age=31536000; includeSubDomains; preload'\n  );\n  next();\n});\n```",
+  "common_misunderstanding": "1. 认为HSTS能防止所有中间人攻击 — HSTS只能防止协议降级攻击，对于首次访问（未在preload列表）仍需重定向\n2. 认为设置了HSTS就不需要HTTPS — HSTS只是强制使用HTTPS的前提是服务器必须先支持HTTPS",
+  "error_cases": [
+    {
+      "error": "本地开发环境无法用HTTP访问",
+      "description": "设置了HSTS后本地开发也被强制HTTPS，但本地没有配置SSL证书",
+      "solution": "开发环境不要启用HSTS；或使用浏览器的清除HSTS功能（chrome://net-internals/#hsts）"
+    },
+    {
+      "error": "子域名访问异常",
+      "description": "启用了includeSubDomains后，不支持HTTPS的子域名无法访问",
+      "solution": "确保所有子域名都已部署HTTPS后再启用includeSubDomains；或暂时不使用该选项"
+    }
+  ],
+  "related_terms": ["certificate", "tls", "csp", "https"],
+  "tags": ["security", "安全", "intermediate", "http", "防护"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_busboy",
+  "term": "Busboy",
+  "translation": "Busboy",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Busboy 是一个流式 multipart 表单解析库，是 Multer 和 Formidable 底层使用的解析器。",
+  "实际含义": "Busboy 提供底层的流式解析 API，适合需要精细控制解析过程的场景。事件驱动设计，支持文件和字段的流式处理。",
+  "when_used": "需要精细控制上传解析、自定义上传逻辑、流式处理大文件时。",
+  "example": "const Busboy = require('busboy');\nconst fs = require('fs');\nconst http = require('http');\n\nconst server = http.createServer((req, res) => {\n  if (req.method !== 'POST') return res.end();\n  \n  const busboy = new Busboy({ headers: req.headers, limits: { fileSize: 10485760 } });\n  \n  busboy.on('file', (fieldname, file, info) => {\n    const { filename, mimeType } = info;\n    const saveTo = `./uploads/${Date.now()}_${filename}`;\n    const writeStream = fs.createWriteStream(saveTo);\n    file.pipe(writeStream);\n    \n    file.on('limit', () => {\n      fs.unlinkSync(saveTo);\n      res.writeHead(413);\n      res.end('File too large');\n    });\n  });\n  \n  busboy.on('finish', () => {\n    res.writeHead(200);\n    res.end('Upload complete');\n  });\n  \n  req.pipe(busboy);\n});",
+  "best_practices": ["使用流式处理避免内存溢出", "处理文件大小限制事件", "配合 pipeline 处理错误"],
+  "common_mistakes": ["不处理文件流的错误事件", "不设置 limits 导致内存问题", "不销毁超限的文件流"],
+  "error_cases": [{"error": "内存占用过高", "solution": "使用流式处理并设置 limits.fileSize，超限时销毁流"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["formidable"], "next_skills": [], "related_skills": ["multer", "stream"], "scenarios": ["自定义上传", "大文件流式处理", "底层解析"]},
+  "related_terms": ["multer", "formidable", "stream"],
+  "tags": ["upload", "stream", "parser"],
+  "source": "https://github.com/mscdex/busboy"
+}

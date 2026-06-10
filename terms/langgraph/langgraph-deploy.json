@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-deploy",
+  "term": "LangGraph Deploy",
+  "translation": "LangGraph部署",
+  "layer": "架构层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "将LangGraph应用部署到生产环境的过程，支持LangGraph Cloud托管部署、自托管Docker部署和Kubernetes部署。",
+  "实际_meaning": "在实际开发中用于将开发完成的LangGraph Agent部署为可用的生产服务，需要考虑扩展性、监控、安全等因素。",
+  "实际_meaning": "在实际开发中用于将开发完成的LangGraph Agent部署为可用的生产服务，需要考虑扩展性、监控、安全等因素。",
+  "when_used": "Agent开发完成后需要部署到生产环境、需要高可用和可扩展的Agent服务时使用。",
+  "example": "# 部署到LangGraph Cloud\nlanggraph deploy --config langgraph.json\n\n# 或使用Docker自托管\ndocker build -t my-agent .\ndocker run -p 8123:8000 my-agent\n\n# 配置langgraph.json\n{\n  \"dependencies\": [\"./requirements.txt\"],\n  \"graphs\": { \"agent\": \"./agent.py:graph\" },\n  \"env\": \".env\"\n}",
+  "best_practices": ["使用langgraph.json统一配置", "配置健康检查端点", "使用环境变量管理密钥"],
+  "common_mistakes": ["依赖未正确声明导致部署失败", "未配置环境变量导致API密钥泄露", "未考虑并发和扩展性"],
+  "error_cases": [{"error": "部署后Agent无法访问", "solution": "检查端口映射、健康检查配置、环境变量是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_graph-builder", "langgraph_cli"], "next_skills": ["langgraph_cloud", "langgraph_auth"], "related_skills": ["langgraph_cloud", "langgraph_local"], "scenarios": ["生产部署", "Docker部署", "云托管"]},
+  "related_terms": ["langgraph-cloud", "Docker", "Kubernetes", "langgraph.json"],
+  "tags": ["部署", "生产", "Docker", "云"],
+  "source": "LangGraph官方文档"
+}

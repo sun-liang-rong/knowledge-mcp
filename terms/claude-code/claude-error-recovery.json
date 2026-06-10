@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-error-recovery",
+  "term": "Claude Code Error Recovery",
+  "translation": "Claude Code错误恢复",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code在工具执行失败或输出错误时自动尝试恢复的机制",
+  "actual_meaning": "当Bash命令失败、文件操作出错或测试不通过时，Claude会分析错误信息，自动调整策略重试。包括参数修正、替代方案尝试、错误诊断等。是Claude Code自主工作的关键能力",
+  "when_used": "命令执行失败、测试不通过、文件操作错误、依赖安装失败",
+  "example": "// 典型的错误恢复流程\n1. Claude执行: npm test\n2. 结果: 2个测试失败\n3. Claude分析失败原因\n4. Claude修改代码\n5. Claude重新执行: npm test\n6. 结果: 所有测试通过",
+  "best_practices": ["允许Claude自动处理简单的错误恢复", "复杂错误及时介入指导", "查看Claude的错误分析学习调试思路"],
+  "common_mistakes": ["在Claude尝试恢复前就中断", "不提供足够的错误上下文"],
+  "error_cases": [{"error": "Claude陷入错误恢复循环", "solution": "中断Claude并提供更具体的指导或手动修复"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["claude-tool-use-cc"], "next_skills": ["claude-retry-logic"], "related_skills": ["claude-timeout-handling"], "scenarios": ["自动调试", "错误处理"]},
+  "related_terms": ["claude-retry-logic", "claude-timeout-handling"],
+  "tags": ["error", "recovery", "resilience", "auto-fix"],
+  "source": "Claude Code文档"
+}

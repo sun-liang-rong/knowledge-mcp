@@ -1,0 +1,19 @@
+{
+  "id": "js_string_replaceall",
+  "term": "String.prototype.replaceAll",
+  "translation": "字符串全部替换",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "ES2021 引入的字符串方法，替换所有匹配的子串，替代需要正则 /g 标志的 replace。",
+  "actual_meaning": "replaceAll() 替换字符串中所有匹配的子串。第一个参数可以是字符串或正则表达式（必须带 /g 标志）。比 replace(/pattern/g, replacement) 更直观，不会忘记 /g 标志。",
+  "when_used": "1. 批量替换字符串\n2. 模板变量替换\n3. HTML 转义\n4. 文本清理",
+  "example": "```javascript\nconst text = 'hello world hello universe hello';\n\n// 替换所有 'hello'\nconst result = text.replaceAll('hello', 'hi');\nconsole.log(result); // 'hi world hi universe hi'\n\n// 使用正则（必须带 /g 标志）\nconst result2 = text.replaceAll(/hello/g, 'hi');\nconsole.log(result2); // 'hi world hi universe hi'\n\n// 没有 /g 标志会报错\n// text.replaceAll(/hello/, 'hi'); // TypeError\n\n// 模板变量替换\ntemplate = 'Hello {{name}}, welcome to {{place}}!';\nconst data = { name: 'Alice', place: 'Wonderland' };\nconst rendered = template.replaceAll(/\\{\\{(\\w+)\\}\\}/g, (match, key) => {\n  return data[key] ?? match;\n});\nconsole.log(rendered); // 'Hello Alice, welcome to Wonderland!'\n\n// HTML 转义\nfunction escapeHtml(str) {\n  return str\n    .replaceAll('&', '&amp;')\n    .replaceAll('<', '&lt;')\n    .replaceAll('>', '&gt;')\n    .replaceAll('\"', '&quot;')\n    .replaceAll(\"'\", '&#39;');\n}\n\n// 与 replace 对比\n'abc abc'.replace('abc', 'x');   // 'x abc'（只替换第一个）\n'abc abc'.replaceAll('abc', 'x'); // 'x x'（替换所有）\n```",
+  "best_practices": ["使用 replaceAll 替代 replace(/pattern/g, ...)", "字符串参数不需要转义正则特殊字符", "正则参数必须带 /g 标志", "链式调用多个 replaceAll"],
+  "common_mistakes": ["正则参数忘记 /g 标志导致 TypeError", "混淆 replace 和 replaceAll 的行为", "字符串参数中的特殊字符不需要转义", "在旧环境中需要 polyfill"],
+  "error_cases": [{"error": "String.prototype.replaceAll called with a regex without the global flag", "solution": "正则表达式必须带 /g 标志"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["strings"], "next_skills": [], "related_skills": ["intl-segmenter", "array-at"], "scenarios": ["文本替换", "模板渲染", "数据清理"]},
+  "related_terms": ["strings", "regex", "array-at"],
+  "tags": ["javascript", "ES2021", "字符串", "替换"],
+  "source": "开发者知识图谱"
+}

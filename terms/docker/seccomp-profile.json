@@ -1,0 +1,19 @@
+{
+  "id": "docker_seccomp_profile",
+  "term": "Seccomp Profile",
+  "translation": "安全计算配置",
+  "layer": "安全层",
+  "category": "docker",
+  "difficulty": "expert",
+  "definition": "Linux 内核安全机制，通过限制容器进程可调用的系统调用来减少内核攻击面，Docker 默认启用 seccomp 配置。",
+  "actual_meaning": "Seccomp 是容器安全纵深防御的重要层。Docker 默认的 seccomp 配置禁止了约 44 个危险系统调用，可根据应用需求自定义更严格的策略。",
+  "when_used": "高安全要求环境、自定义安全策略、减少内核漏洞利用面、合规性要求。",
+  "example": "docker run --security-opt seccomp=myprofile.json nginx\n# 自定义 profile 中定义允许的系统调用",
+  "best_practices": ["了解默认 seccomp 配置的保护范围", "使用 strace 分析应用实际使用的系统调用", "从严格配置开始逐步放开", "配合 AppArmor 和 SELinux 使用"],
+  "common_mistakes": ["直接使用 --security-opt seccomp=untrusted-profile 禁用保护", "自定义 profile 过于宽松失去保护意义", "未测试 profile 导致应用运行异常"],
+  "error_cases": [{"error": "operation not permitted", "solution": "检查 seccomp profile 是否允许应用需要的系统调用"}, {"error": "seccomp profile not valid", "solution": "验证 JSON 格式和字段正确性"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["docker-security", "non-root-user", "rootless-docker"], "next_skills": [], "related_skills": ["docker-security", "non-root-user"], "scenarios": ["安全加固", "合规审计", "多租户隔离"]},
+  "related_terms": ["docker-security", "non-root-user", "rootless-docker"],
+  "tags": ["docker", "security", "seccomp", "kernel", "hardening"],
+  "source": "https://docs.docker.com/engine/security/seccomp/"
+}

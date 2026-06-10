@@ -1,0 +1,19 @@
+{
+  "id": "devops_pulumi-component",
+  "term": "Pulumi Component Resource",
+  "translation": "Pulumi 组件资源",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "Pulumi Component Resource 是可复用的基础设施抽象，将多个基础资源组合成一个高级组件，支持封装和跨项目共享。",
+  "actual_meaning": "Component Resource 类似于编程中的函数或类，将常用的资源组合模式封装为可复用的模块，减少重复代码。",
+  "when_used": "需要将常用的基础设施模式封装为可复用模块时使用。",
+  "example": "import * as pulumi from \"@pulumi/pulumi\";\nimport * as aws from \"@pulumi/aws\";\n\nclass VpcWithSubnets extends pulumi.ComponentResource {\n  public readonly vpcId: pulumi.Output<string>;\n\n  constructor(name: string, args: VpcArgs, opts?: pulumi.ComponentResourceOptions) {\n    super(\"custom:network:VpcWithSubnets\", name, {}, opts);\n    const vpc = new aws.ec2.Vpc(`${name}-vpc`, {\n      cidrBlock: args.cidrBlock,\n    }, { parent: this });\n    this.vpcId = vpc.id;\n  }\n}",
+  "best_practices": ["使用 parent 选项正确关联子资源", "导出重要的 Output 值供外部使用", "编写 Component 的文档和类型定义", "将通用 Component 发布为 Pulumi Package"],
+  "common_mistakes": ["未设置 parent 导致资源归属混乱", "Component 内部资源命名冲突", "未导出关键 Output 导致外部无法引用"],
+  "error_cases": [{"error": "duplicate resource URN", "solution": "确保 Component 内的资源名称在父级范围内唯一"}, {"error": "component has no outputs", "solution": "在构造函数中导出必要的 Output 属性"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["pulumi-stack", "pulumi-provider"], "next_skills": ["pulumi-dynamic"], "related_skills": ["terraform-module"], "scenarios": ["资源封装", "团队共享", "平台工程"]},
+  "related_terms": ["pulumi-stack", "pulumi-dynamic"],
+  "tags": ["pulumi", "component", "abstraction", "infrastructure-as-code"],
+  "source": "Pulumi Documentation"
+}

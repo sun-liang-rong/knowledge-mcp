@@ -1,0 +1,19 @@
+{
+  "id": "llm_presence_penalty",
+  "term": "Presence Penalty",
+  "translation": "存在惩罚",
+  "layer": "术语层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "只要token在已生成文本中出现过就降低其被选中概率的参数，与出现次数无关。",
+  "actual_meaning": "鼓励模型讨论新话题、使用新词汇。与frequency_penalty的区别：presence_penalty只看是否出现过(二元)，frequency_penalty按出现次数线性增加惩罚。范围-2.0到2.0。",
+  "when_used": "需要多样化内容时；鼓励模型探索新话题；头脑风暴场景；创意写作。",
+  "example": "import openai\nresponse = openai.chat.completions.create(\n    model='gpt-4',\n    messages=[{'role': 'user', 'content': '头脑风暴：如何提高团队效率？'}],\n    presence_penalty=0.6,  # 鼓励提出新观点\n    frequency_penalty=0.3\n)",
+  "best_practices": ["头脑风暴场景设为0.6-1.0", "事实性问答设为0(默认)", "与frequency_penalty配合使用", "过高会导致输出主题分散"],
+  "common_mistakes": ["与frequency_penalty混淆", "在需要聚焦的主题中设太高", "设为负值导致输出过于集中"],
+  "error_cases": [{"error": "输出主题分散不聚焦", "solution": "降低presence_penalty或设为0"}, {"error": "输出总是重复同一点", "solution": "增大presence_penalty鼓励新话题"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["frequency-penalty"], "next_skills": ["advanced-sampling"], "related_skills": ["frequency-penalty", "temperature-sampling"], "scenarios": ["创意生成", "头脑风暴"]},
+  "related_terms": ["frequency-penalty", "temperature-sampling", "top-p"],
+  "tags": ["API参数", "多样性控制", "LLM"],
+  "source": "OpenAI API"
+}

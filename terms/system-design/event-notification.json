@@ -1,0 +1,19 @@
+{
+  "id": "system-design_event-notification",
+  "term": "Event Notification",
+  "translation": "事件通知",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "事件仅包含变更的通知和最小标识信息，消费者需要回调源服务获取详细数据",
+  "actual_meaning": "事件体积小但增加服务间耦合，与Event-Carried State Transfer相反的策略",
+  "when_used": "轻量级事件通知、服务间协作",
+  "example": "// 事件通知 - 只包含ID\nconst orderCreatedEvent = {\n  type: 'ORDER_CREATED',\n  data: {\n    orderId: '123',\n    timestamp: '2024-01-01T00:00:00Z'\n  }\n};\n// 消费者需要调用订单服务获取详情\nconst order = await orderService.getOrder(event.data.orderId);",
+  "best_practices": ["事件只包含必要标识", "源服务保证高可用", "考虑回调失败的重试策略"],
+  "common_mistakes": ["事件通知中不包含足够的上下文", "源服务故障导致消费者无法获取数据"],
+  "error_cases": [{"error": "源服务不可用导致事件处理阻塞", "solution": "使用重试和降级策略，或改用Event-Carried State Transfer"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["事件驱动"], "next_skills": ["event-carried-state"], "related_skills": ["event-stream"], "scenarios": ["服务间通信"]},
+  "related_terms": ["event-carried-state", "event-stream"],
+  "tags": ["事件", "通知", "解耦"],
+  "source": "系统设计"
+}

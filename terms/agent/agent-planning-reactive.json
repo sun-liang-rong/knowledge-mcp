@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-planning-reactive",
+  "term": "Agent Reactive Planning",
+  "translation": "Agent反应式规划",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "Agent不预先制定完整计划，而是根据当前环境状态和事件实时响应和决策",
+  "actual_meaning": "基于事件驱动的模式，Agent持续感知环境变化并做出即时反应。适用于动态环境，不需要预测未来状态。类似ReACT模式中的Act步骤",
+  "when_used": "实时对话处理、事件驱动系统、动态环境中的即时决策",
+  "example": "def reactive_agent(event):\n    state = perceive_environment()\n    if event.type == 'user_message':\n        return generate_response(event.data)\n    elif event.type == 'tool_error':\n        return retry_or_fallback(event.error)\n    elif event.type == 'new_data':\n        return update_knowledge(event.data)",
+  "best_practices": ["事件处理器应快速响应", "避免在反应式逻辑中做复杂计算", "与deliberative规划结合使用"],
+  "common_mistakes": ["反应式处理过于复杂导致响应延迟", "缺乏全局视野导致行为不一致", "未处理未知事件类型"],
+  "error_cases": [{"error": "Agent对事件响应不一致", "solution": "维护全局状态上下文，确保反应式决策考虑历史状态"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["agent-planning"], "next_skills": ["agent-planning-hybrid"], "related_skills": ["react-pattern", "agent-planning-deliberative"], "scenarios": ["实时对话", "事件驱动"]},
+  "related_terms": ["agent-planning-deliberative", "agent-planning-hybrid", "react-pattern"],
+  "tags": ["planning", "reactive", "event-driven", "real-time"],
+  "source": "Agent架构设计"
+}

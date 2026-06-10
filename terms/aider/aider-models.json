@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-models",
+  "term": "Aider Models",
+  "translation": "Aider 模型支持",
+  "layer": "概念层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider 支持的 LLM 模型列表，包括 OpenAI、Anthropic、本地模型等多种选择。",
+  "actual_meaning": "Aider 的核心优势之一是模型无关性，可以使用 GPT-4、Claude、本地 Ollama 模型等。不同模型在代码编辑能力和成本上有显著差异。",
+  "when_used": "选择最适合的模型、在不同模型间切换、或配置本地模型时。",
+  "example": "```bash\n# 使用不同模型\naider --model gpt-4-turbo\naider --model claude-3-opus-20240229\naider --model ollama/codellama\n\n# 使用编辑专用模型\naider --model gpt-4 --editor-model gpt-4-turbo\n\n# 查看支持的模型\naider --list-models openai\naider --list-models anthropic\n\n# Aider 编辑格式:\n# - whole: 重写整个文件\n# - diff: 使用 diff 格式编辑\n# - udiff: 使用 unified diff 格式\n```",
+  "best_practices": ["根据任务复杂度选择模型", "使用编辑专用模型提高准确性", "在本地模型和云端模型间灵活切换"],
+  "common_mistakes": ["使用不支持编辑格式的模型", "不测试模型在项目上的实际效果"],
+  "error_cases": [{"error": "Model not supported", "solution": "使用 aider --list-models 检查支持的模型"}, {"error": "Poor editing quality", "solution": "尝试不同的编辑格式或换用更强的模型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-install", "aider-config"], "next_skills": ["aider-architect", "aider-editor"], "related_skills": ["aider-cost", "aider-tokens"], "scenarios": ["模型选择", "成本优化", "质量调优"]},
+  "related_terms": ["aider-config", "aider-cost", "aider-tokens"],
+  "tags": ["models", "llm", "configuration"],
+  "source": "https://aider.chat/docs/llms.html"
+}

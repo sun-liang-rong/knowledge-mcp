@@ -1,0 +1,19 @@
+{
+  "id": "security_parameterized_queries",
+  "term": "Parameterized Queries",
+  "translation": "参数化查询",
+  "layer": "最佳实践层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "参数化查询是将SQL语句结构与数据分离的查询方式，使用占位符代替直接拼接用户输入，从根本上防止SQL注入攻击。",
+  "actual_meaning": "参数化查询（预编译语句）是防御SQL注入的最有效方法。所有主流数据库驱动和ORM都支持。绝对不应使用字符串拼接构建SQL查询。",
+  "when_used": "所有数据库查询操作、ORM使用、存储过程调用、动态SQL构建。",
+  "example": "# Python - 参数化查询\nimport sqlite3\nconn = sqlite3.connect('db.sqlite')\ncursor = conn.cursor()\n\n# 正确 - 参数化查询\ncursor.execute(\n    'SELECT * FROM users WHERE email = ? AND status = ?',\n    (email, 'active')\n)\n\n# 错误 - 字符串拼接（SQL注入风险）\ncursor.execute(f'SELECT * FROM users WHERE email = \"{email}\"')\n\n# Django ORM（自动参数化）\nUser.objects.filter(email=email, status='active')\n\n# SQLAlchemy ORM\nsession.query(User).filter(User.email == email).first()\n\n# MyBatis（使用#{}而非${}）\n# SELECT * FROM users WHERE email = #{email}",
+  "best_practices": ["始终使用参数化查询或ORM", "禁止字符串拼接SQL", "使用ORM时注意原生SQL方法", "存储过程也使用参数化"],
+  "common_mistakes": ["MyBatis中使用${}而非#{}", "LIKE查询未正确转义通配符", "IN子句未正确使用参数化", "动态表名/列名未白名单验证"],
+  "error_cases": [{"error": "LIKE查询中的SQL注入", "solution": "参数化后在应用层转义%和_字符"}, {"error": "ORDER BY子句注入", "solution": "使用白名单限定可排序字段"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["sql-injection"], "next_skills": ["input-sanitization", "output-encoding"], "related_skills": ["ldap-injection", "command-injection"], "scenarios": ["数据库安全", "API开发", "ORM使用"]},
+  "related_terms": ["sql-injection", "prepared-statement", "orm"],
+  "tags": ["安全", "SQL", "数据库", "防护"],
+  "source": "OWASP"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-reasoning-chain",
+  "term": "Agent Reasoning Chain",
+  "translation": "Agent推理链",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "Agent按照线性步骤依次推理的过程，每一步的结论作为下一步的前提，形成链式逻辑",
+  "actual_meaning": "Chain-of-Thought的体现。将复杂推理分解为一系列简单的逻辑步骤，每步都有明确的输入和输出。便于追踪推理过程和定位错误",
+  "when_used": "数学推理、逻辑推导、多步问题求解、代码调试",
+  "example": "reasoning_chain = [\n  { step: 1, premise: '所有控制器都应该有输入验证', conclusion: '当前控制器缺少验证' },\n  { step: 2, premise: '当前控制器缺少验证', conclusion: '需要添加ValidationPipe' },\n  { step: 3, premise: '需要添加ValidationPipe', conclusion: '创建DTO并使用@Body装饰器' }\n];",
+  "best_practices": ["每步推理应有明确的逻辑依据", "保持推理步骤的原子性", "在关键步骤设置验证检查点"],
+  "common_mistakes": ["推理步骤跳跃导致逻辑不严密", "错误在链中传播未被发现", "链过长导致上下文超出限制"],
+  "error_cases": [{"error": "推理链中间步骤错误导致最终结论错误", "solution": "对每个中间步骤进行验证，使用self-critique机制"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["agent-reasoning"], "next_skills": ["agent-reasoning-tree", "agent-reasoning-graph"], "related_skills": ["react-pattern", "agent-reflection"], "scenarios": ["问题求解", "代码调试"]},
+  "related_terms": ["agent-reasoning-tree", "agent-reasoning-graph", "agent-reasoning"],
+  "tags": ["reasoning", "chain", "cot", "logic"],
+  "source": "Agent架构设计"
+}

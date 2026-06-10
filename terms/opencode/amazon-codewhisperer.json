@@ -1,0 +1,19 @@
+{
+  "id": "opencode_amazon-codewhisperer",
+  "term": "Amazon CodeWhisperer",
+  "translation": "Amazon 代码建议",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "AWS 推出的 AI 代码生成工具，深度集成 AWS 服务，特别适合云原生开发。",
+  "actual_meaning": "CodeWhisperer 对 AWS SDK 和服务有特别优化，能够生成针对 AWS 服务的最佳实践代码，同时提供安全扫描功能。",
+  "when_used": "AWS 云原生开发、需要 AWS 服务集成代码、或需要内置安全扫描时。",
+  "example": "```python\n# CodeWhisperer 功能:\n# - AWS SDK 代码生成\n# - 安全漏洞扫描\n# - 引用跟踪\n# - 免费个人使用\n\n# 使用示例:\n# 注释: 创建一个 S3 存储桶并设置公共访问\n# CodeWhisperer 生成:\nimport boto3\n\ndef create_s3_bucket(bucket_name):\n    s3 = boto3.client('s3')\n    s3.create_bucket(\n        Bucket=bucket_name,\n        CreateBucketConfiguration={\n            'LocationConstraint': 'us-west-2'\n        }\n    )\n    # 设置公共访问阻止\n    s3.put_public_access_block(\n        Bucket=bucket_name,\n        PublicAccessBlockConfiguration={\n            'BlockPublicAcls': True,\n            'IgnorePublicAcls': True,\n            'BlockPublicPolicy': True,\n            'RestrictPublicBuckets': True\n        }\n    )\n```",
+  "best_practices": ["AWS 开发优先使用 CodeWhisperer", "启用安全扫描功能", "检查代码引用和许可"],
+  "common_mistakes": ["不了解 AWS 特定功能", "不启用安全扫描"],
+  "error_cases": [{"error": "CodeWhisperer not available", "solution": "检查 AWS Builder ID 或 IAM 配置"}, {"error": "Security scan failed", "solution": "检查代码权限和网络连接"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aws-basics"], "next_skills": [], "related_skills": ["github-copilot-oc", "code-completion"], "scenarios": ["AWS 开发", "云原生", "安全扫描"]},
+  "related_terms": ["github-copilot-oc"],
+  "tags": ["aws", "codewhisperer", "cloud-native"],
+  "source": "https://aws.amazon.com/codewhisperer/"
+}

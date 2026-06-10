@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-test-cmd",
+  "term": "Aider Test Command",
+  "translation": "Aider测试命令",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "通过--test-cmd参数指定Aider自动运行的测试命令，在每次代码修改后自动执行测试确保质量。",
+  "actual_meaning": "Test Command让Aider在每次代码修改后自动运行测试。如果测试失败，Aider会看到错误输出并尝试修复。这实现了自动化的TDD工作流，显著提高代码质量。",
+  "when_used": "1. TDD开发流程\n2. 确保修改不破坏现有功能\n3. 自动化测试-修复循环\n4. CI/CD前的本地验证\n5. 重构时的安全网",
+  "example": "```bash\n# 指定测试命令\naider --test-cmd 'npm test'\n\n# Python项目\naider --test-cmd 'pytest tests/ -v'\n\n# 特定测试文件\naider --test-cmd 'pytest tests/test_auth.py -v'\n\n# 多个测试命令\naider --test-cmd 'npm run test:unit && npm run test:integration'\n\n# 结合auto-test\naider --auto-test --test-cmd 'pytest'\n\n# 在会话中运行测试\n/test\n\n# 查看测试输出\n# aider会自动运行测试并显示结果\n# 如果失败，描述问题让AI修复\n> 测试失败了，看错误信息修复\n```\n\n```yaml\n# .aider.conf.yml\ntest-cmd: \"pytest tests/ -v --tb=short\"\nauto-test: true\n\n# 运行特定测试\ntest-cmd: \"python -m pytest tests/test_{{file}}.py\"\n```\n\n```\n# 典型TDD工作流\n# 1. 编写测试\n/add tests/test_calculator.py\n> 编写Calculator类的add和subtract方法的测试\n\n# 2. 运行测试（会失败）\n/test\n\n# 3. 实现代码\n/src/calculator.py\n> 实现Calculator类使测试通过\n\n# 4. 自动运行测试\n# aider自动运行 --test-cmd\n```",
+  "best_practices": ["用--test-cmd配合--auto-test", "测试命令应快速执行", "测试失败时让AI自动修复"],
+  "common_mistakes": ["测试命令太慢影响效率", "不看测试输出直接让AI修复", "测试覆盖不全面"],
+  "error_cases": [{"error": "Test command not found", "solution": "确认测试框架已安装，命令路径正确"}, {"error": "Tests keep failing", "solution": "检查测试本身是否正确，可能需要手动干预"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-code-mode"], "next_skills": ["aider-auto-test"], "related_skills": ["aider-lint-cmd"], "scenarios": ["TDD开发", "质量保证"]},
+  "related_terms": ["aider-auto-test", "aider-lint-cmd", "aider-auto-lint"],
+  "tags": ["aider", "test", "tdd", "automation"],
+  "source": "Aider文档 Test Command"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "nodejs_fastify",
+  "term": "Fastify",
+  "translation": "Fastify框架",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Node.js",
+  "difficulty": "intermediate",
+  "definition": "一个高性能的Node.js Web框架，专注于提供最佳的开发体验和低开销，具有强大的插件系统和JSON Schema验证。",
+  "actual_meaning": "Fastify是Express的高性能替代品，通过Schema驱动的序列化和路由优化实现了极高的吞吐量。它内置了JSON Schema验证和序列化，插件系统支持封装和依赖注入，适合构建高性能API服务。",
+  "when_used": "1. 需要构建高性能REST API服务\n2. 需要JSON Schema驱动的请求/响应验证\n3. 需要插件化架构的中大型项目\n4. 对吞吐量和延迟有较高要求的场景",
+  "example": "```javascript\nimport Fastify from 'fastify';\n\nconst fastify = Fastify({ logger: true });\n\nfastify.get('/user/:id', {\n  schema: {\n    params: { type: 'object', properties: { id: { type: 'integer' } } },\n    response: { 200: { type: 'object', properties: { name: { type: 'string' } } } }\n  }\n}, async (request, reply) => {\n  return { name: 'Alice' };\n});\n\nawait fastify.listen({ port: 3000 });\n```",
+  "common_misunderstanding": "1. 误以为Fastify只是Express的轻量替代品，实际上它的插件系统和封装机制完全不同\n2. 误以为Schema验证是可选的装饰功能，实际上它是Fastify性能优化的核心机制",
+  "error_cases": [
+    {"error": "FST_ERR_CTP_EMPTY_JSON_BODY", "description": "请求体为空但Content-Type为application/json", "solution": "检查客户端是否正确发送了请求体，或添加空body处理逻辑"},
+    {"error": "FastifyError: Reply was already sent", "description": "在异步路由中多次调用reply.send()", "solution": "确保每个路由只发送一次响应，使用return代替reply.send()"}
+  ],
+  "related_terms": ["express", "koa", "nestjs"],
+  "tags": ["nodejs", "Node.js", "framework", "web", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_kustomize-patch",
+  "term": "Kustomize Patch",
+  "translation": "Kustomize 补丁",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Kustomize 中用于修改 Base 资源的补丁机制，支持 JSON Patch 和 Strategic Merge Patch",
+  "actual_meaning": "Patch 允许对特定资源字段进行精确修改，无需复制整个资源文件，支持多种补丁格式",
+  "when_used": "需要修改 Base 中特定资源的某些字段，而不复制整个文件时",
+  "example": "# Strategic Merge Patch\npatches:\n  - target:\n      kind: Deployment\n      name: myapp\n    patch: |\n      apiVersion: apps/v1\n      kind: Deployment\n      metadata:\n        name: myapp\n      spec:\n        template:\n          spec:\n            containers:\n              - name: myapp\n                resources:\n                  limits:\n                    memory: 1Gi\n# Inline JSON Patch\npatches:\n  - target:\n      kind: Service\n      name: myapp\n    patch: |\n      - op: replace\n        path: /spec/type\n        value: LoadBalancer",
+  "best_practices": ["优先使用 Strategic Merge Patch", "使用 target 精确选择目标资源", "保持补丁简洁，仅修改必要字段"],
+  "common_mistakes": ["补丁格式与目标资源不匹配", "target 选择器不唯一导致多资源被修改", "JSON Patch 操作路径错误"],
+  "error_cases": [{"error": "patch target matches multiple resources", "solution": "使用更精确的 target 选择器，如同时指定 kind、name 和 namespace"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["kubernetes_kustomize-overlay"], "next_skills": ["kubernetes_kustomize-transformer"], "related_skills": ["kubernetes_kustomize-overlay"], "scenarios": ["精确资源修改", "环境差异化配置"]},
+  "related_terms": ["kustomize", "kustomize-overlay", "kustomize-base"],
+  "tags": ["kustomize", "patch", "customization"],
+  "source": "Kustomize 官方文档"
+}

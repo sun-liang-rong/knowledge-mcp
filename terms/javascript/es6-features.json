@@ -1,0 +1,25 @@
+{
+  "id": "js_es6_features",
+  "term": "ES6 Features",
+  "translation": "ES6特性",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "ECMAScript 2015引入的新特性。",
+  "实际含义": "ES6是JavaScript的重大更新，引入了let/const、箭头函数、模板字符串、解构赋值、展开运算符、Promise、类、模块等特性。现代JavaScript开发都基于ES6+语法。",
+  "when_used": "1. 现代JavaScript开发\n2. React/Vue开发\n3. Node.js开发\n4. 代码简化\n5. 类型安全",
+  "example": "```javascript\n// 1. let/const\nlet name = 'John';\nconst PI = 3.14;\n\n// 2. 箭头函数\nconst add = (a, b) => a + b;\n\n// 3. 模板字符串\nconst greeting = `Hello, ${name}!`;\n\n// 4. 解构赋值\nconst { name, age } = person;\nconst [first, second] = array;\n\n// 5. 展开运算符\nconst newArray = [...array1, ...array2];\nconst newObj = { ...obj1, ...obj2 };\n\n// 6. Promise\nconst promise = new Promise((resolve, reject) => {\n  resolve('success');\n});\n\n// 7. 类\nclass Person {\n  constructor(name) {\n    this.name = name;\n  }\n  greet() {\n    return `Hello, ${this.name}`;\n  }\n}\n\n// 8. 模块\nexport const name = 'John';\nimport { name } from './module';\n\n// 9. 默认参数\nfunction greet(name = 'World') {\n  return `Hello, ${name}`;\n}\n\n// 10. 剩余参数\nfunction sum(...numbers) {\n  return numbers.reduce((a, b) => a + b, 0);\n}\n```",
+  "best_practices": ["使用const优先", "使用箭头函数", "使用模板字符串"],
+  "common_mistakes": ["let/const作用域混淆", "箭头函数this问题", "模块导入错误"],
+  "error_cases": [{"error": "块级作用域问题", "solution": "理解let/const作用域"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript"],
+    "next_skills": ["typescript", "advanced_javascript"],
+    "related_skills": ["arrow_function", "destructuring", "modules"],
+    "scenarios": ["现代开发", "框架使用", "代码简化"]
+  },
+  "related_terms": ["let_const", "arrow_function", "template_literal", "destructuring"],
+  "tags": ["JavaScript", "ES6", "现代语法"],
+  "source": "ECMAScript规范, MDN JavaScript文档"
+}

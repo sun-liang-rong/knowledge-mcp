@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-test-runner",
+  "term": "VS Code Test Runner",
+  "translation": "VS Code测试运行器",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "VS Code的内置测试运行器，支持在编辑器中直接运行和调试测试，显示测试结果、覆盖率和失败信息。",
+  "actual_meaning": "VS Code Test Runner集成了主流测试框架，支持在Testing面板中查看测试树、运行单个测试、调试失败测试。支持Jest、pytest、Mocha等框架。",
+  "when_used": "1. 运行单元测试\n2. 调试失败测试\n3. 查看测试覆盖率\n4. 测试驱动开发\n5. 持续测试",
+  "example": "```json\n// .vscode/settings.json\n{\n  \"jest.autoRun\": \"watch\",\n  \"jest.showCoverageOnLoad\": true,\n  \"python.testing.pytestEnabled\": true,\n  \"python.testing.pytestArgs\": [\"tests\"]\n}\n```\n\n```bash\n# 安装测试扩展\ncode --install-extension orta.vscode-jest\ncode --install-extension ms-python.python\n\n# 在VS Code中\n# 1. 打开Testing面板 (Ctrl+Shift+;)\n# 2. 点击运行按钮\n# 3. 查看结果\n\n# 调试测试\n# 点击测试旁边的调试按钮\n# 或 F5 运行当前测试\n```\n\n```json\n// Jest配置\n// jest.config.js\nmodule.exports = {\n  testMatch: ['**/__tests__/**/*.test.js'],\n  collectCoverage: true,\n  coverageDirectory: 'coverage'\n}\n```\n\n```python\n# pytest配置\n# pytest.ini\n[pytest]\ntestpaths = tests\naddopts = --cov=src --cov-report=html\n```",
+  "best_practices": ["配置autoRun实现持续测试", "启用覆盖率显示", "使用调试按钮排查失败"],
+  "common_mistakes": ["测试框架未配置", "不启用autoRun", "忽略覆盖率报告"],
+  "error_cases": [{"error": "Tests not discovered", "solution": "检查测试配置和文件模式"}, {"error": "Debug not working", "solution": "确认调试配置正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vscode"], "next_skills": [], "related_skills": ["vscode-debug-adapter"], "scenarios": ["TDD开发", "测试管理"]},
+  "related_terms": ["vscode-debug-adapter"],
+  "tags": ["vscode", "testing", "jest", "pytest"],
+  "source": "VS Code文档 Testing"
+}

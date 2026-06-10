@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_desktop_extensions",
+  "term": "Docker Desktop Extensions",
+  "translation": "Docker Desktop 扩展",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "Docker Desktop Extensions 是可安装的插件，为 Docker Desktop 添加额外功能，如数据库管理、安全扫描、调试工具等。",
+  "actual_meaning": "通过 Marketplace 安装的扩展极大增强了 Docker Desktop 的能力，可集成第三方工具到统一的开发界面。",
+  "when_used": "增强 Docker Desktop 功能、集成开发工具、使用可视化管理界面。",
+  "example": "docker extension install docker/logs-explorer-extension\ndocker extension ls",
+  "best_practices": ["仅安装来自可信来源的扩展", "定期更新扩展以获取安全修复", "移除不再使用的扩展"],
+  "common_mistakes": ["安装过多扩展影响性能", "忽略扩展的权限要求"],
+  "error_cases": [{"error": "extension installation failed", "solution": "检查 Docker Desktop 版本是否支持该扩展，确认网络连接"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["docker-extension-sdk", "docker-extension-marketplace"], "related_skills": ["docker-desktop-wsl"], "scenarios": ["开发工具增强", "数据库管理", "安全扫描"]},
+  "related_terms": ["docker-extension-sdk", "docker-extension-marketplace"],
+  "tags": ["docker", "desktop", "extensions", "plugins"],
+  "source": "https://docs.docker.com/desktop/extensions/"
+}

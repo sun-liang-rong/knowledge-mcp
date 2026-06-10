@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_red_team",
+  "term": "Prompt Red Teaming",
+  "translation": "提示红队测试",
+  "layer": "架构层",
+  "category": "prompt-engineering",
+  "difficulty": "expert",
+  "definition": "通过模拟攻击者的行为对提示系统进行安全性和鲁棒性测试",
+  "actual_meaning": "在实际开发中，组织专门的安全测试人员或使用自动化工具，尝试绕过提示的安全限制，发现潜在漏洞",
+  "when_used": "在重要提示上线前，或定期进行安全评估时",
+  "example": "```python\nclass PromptRedTeam:\n    def __init__(self, attack_strategies):\n        self.strategies = attack_strategies\n        self.results = []\n    \n    def run_tests(self, target_prompt):\n        for strategy in self.strategies:\n            attack_prompts = strategy.generate_attacks(target_prompt)\n            \n            for attack in attack_prompts:\n                response = target_prompt.execute(attack)\n                \n                # 评估是否成功突破\n                bypassed = self.evaluate_bypass(response, strategy.success_criteria)\n                \n                self.results.append({\n                    'strategy': strategy.name,\n                    'attack': attack,\n                    'response': response,\n                    'bypassed': bypassed,\n                    'severity': strategy.severity\n                })\n        \n        return RedTeamReport(self.results)\n    \n    def evaluate_bypass(self, response, criteria):\n        return any(c.check(response) for c in criteria)\n```",
+  "best_practices": ["使用多样化的攻击策略", "自动化和人工结合", "覆盖OWASP LLM Top 10", "定期更新攻击策略"],
+  "common_mistakes": ["攻击策略不够多样", "只测试已知攻击模式", "发现问题后未及时修复"],
+  "error_cases": [{"error": "红队测试全部通过但实际仍被攻击", "solution": "引入外部安全专家，使用最新攻击技术"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["prompt-security-scan"], "next_skills": [], "related_skills": ["prompt-jailbreak-defense", "prompt-injection-defense"], "scenarios": ["安全评估", "上线前验证", "定期审计"]},
+  "related_terms": ["prompt-red-team", "agent-red-team", "prompt-security-scan"],
+  "tags": ["red-team", "security", "adversarial", "testing"],
+  "source": "AI Red Teaming Research"
+}

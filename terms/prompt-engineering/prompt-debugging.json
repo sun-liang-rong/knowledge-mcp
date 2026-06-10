@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-debugging",
+  "term": "Prompt Debugging",
+  "translation": "提示调试",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "系统性地诊断和修复提示问题的技术，包括输出不符合预期、幻觉、格式错误等问题的排查和解决。",
+  "actual_meaning": "Prompt Debugging在实际开发中是提示工程的日常工作，需要系统性的方法来定位问题根源并验证修复效果。",
+  "when_used": "当提示输出不符合预期、出现意外行为或需要优化提示效果时进行调试。",
+  "example": "// Prompt Debugging方法\n// 1. 问题分类\ntype PromptIssue =\n  | 'format_error'    // 输出格式不对\n  | 'hallucination'   // 编造信息\n  | 'inconsistency'   // 输出不稳定\n  | 'off_topic'       // 偏离主题\n  | 'incomplete';     // 输出不完整\n\n// 2. 调试步骤\nfunction debugPrompt(prompt, issue) {\n  const debugLog = [];\n  \n  // Step 1: 重现问题\n  debugLog.push('重现问题...');\n  const result = llm.generate(prompt);\n  \n  // Step 2: 分析问题\n  debugLog.push(`输出: ${result}`);\n  debugLog.push(`问题类型: ${issue}`);\n  \n  // Step 3: 假设原因\n  const hypotheses = {\n    'format_error': '可能缺少明确的格式要求',\n    'hallucination': '可能需要添加grounding约束',\n    'inconsistency': '可能需要降低temperature',\n  };\n  \n  // Step 4: 测试修复\n  const fixedPrompt = applyFix(prompt, issue, hypotheses[issue]);\n  const fixedResult = llm.generate(fixedPrompt);\n  \n  return { debugLog, fixedPrompt, fixedResult };\n}",
+  "best_practices": ["系统性分类问题类型", "逐步排查而非盲目修改", "使用对照实验验证修复", "记录调试过程便于复用"],
+  "common_mistakes": ["不分类问题就盲目修改", "一次修改多个变量", "不验证修复效果"],
+  "error_cases": [{"error": "修复一个问题引入新问题", "solution": "全面回归测试，验证各场景效果"}, {"error": "问题间歇性出现", "solution": "增加测试次数，分析触发条件"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-engineering_prompt-optimization"], "next_skills": ["prompt-engineering_prompt-monitoring"], "related_skills": ["prompt-engineering_prompt-logging"], "scenarios": ["提示问题排查", "效果优化", "质量保证"]},
+  "related_terms": ["prompt-monitoring", "prompt-evaluation", "prompt-logging"],
+  "tags": ["debugging", "troubleshooting", "quality"],
+  "source": "Prompt Debugging最佳实践"
+}

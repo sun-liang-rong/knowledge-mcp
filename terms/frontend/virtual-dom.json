@@ -1,0 +1,21 @@
+{
+  "id": "frontend_virtual_dom",
+  "term": "Virtual DOM",
+  "translation": "虚拟DOM",
+  "layer": "概念层",
+  "category": "frontend",
+  "sub_category": "性能优化",
+  "difficulty": "intermediate",
+  "definition": "在内存中维护的DOM树副本，通过diff算法计算最小更新操作来优化DOM性能。",
+  "actual_meaning": "Virtual DOM是React等框架的核心性能优化技术。它将DOM操作抽象为JavaScript对象操作，通过diff比较新旧虚拟DOM树，批量应用最小化的实际DOM更新。虽然有额外的内存开销，但减少了昂贵的直接DOM操作。",
+  "when_used": "1. React/Vue等框架开发\n2. 频繁UI更新的场景\n3. 复杂列表和表格渲染\n4. 需要高性能的交互应用",
+  "example": "```javascript\n// React中的Virtual DOM工作原理\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  \n  // 每次setState，React会：\n  // 1. 创建新的Virtual DOM树\n  // 2. 与旧树diff比较\n  // 3. 计算最小DOM操作\n  // 4. 批量应用更新\n  return <div>{count}</div>;\n}\n```",
+  "common_misunderstanding": "1. Virtual DOM不是总是比直接操作DOM快\n2. Svelte等框架已证明无需Virtual DOM也能高效\n3. diff算法本身也有计算成本",
+  "error_cases": [{"error": "不必要的重渲染", "description": "组件频繁重渲染导致性能下降", "solution": "使用React.memo、useMemo等优化手段"}],
+  "related_terms": ["react", "diff_algorithm", "reconciliation", "fiber"],
+  "tags": ["frontend", "性能优化", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

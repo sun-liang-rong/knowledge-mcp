@@ -1,0 +1,19 @@
+{
+  "id": "networking_zero-trust-network",
+  "term": "Zero Trust Network",
+  "translation": "零信任网络",
+  "layer": "架构层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "不信任任何内部或外部用户、设备和网络的安全架构模型",
+  "actual_meaning": "零信任网络默认不信任任何人和设备，每次访问都需要验证身份、设备状态和授权，遵循最小权限原则",
+  "when_used": "企业安全架构转型、远程办公安全、云原生安全、微服务安全",
+  "example": "# 零信任架构组件\n# 1. 身份认证: SSO + MFA\n# 2. 设备验证: EDR + 设备合规检查\n# 3. 最小权限: RBAC + ABAC\n# 4. 微分段: 网络策略 + 服务网格\n# Nginx 零信任配置示例\n# 验证 JWT Token\nauth_request /auth;\n# 验证设备证书\nssl_verify_client on;\n# 微分段\nallow 10.0.0.0/8;\ndeny all;",
+  "best_practices": ["实施多因素认证", "部署设备合规检查", "网络微分段隔离", "持续监控和验证"],
+  "common_mistakes": ["仅实现部分零信任组件", "忽略设备验证", "过度依赖网络边界安全"],
+  "error_cases": [{"error": "零信任策略过于严格导致业务中断", "solution": "逐步迁移，先从非关键应用开始，渐进式实施零信任策略"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["vpn-net"], "next_skills": ["sase"], "related_skills": ["sdwan", "sase"], "scenarios": ["企业安全架构", "远程办公安全", "云安全"]},
+  "related_terms": ["sdwan", "sase", "vpn-net"],
+  "tags": ["zero-trust", "security", "architecture"],
+  "source": "NIST SP 800-207"
+}

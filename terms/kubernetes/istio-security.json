@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_istio_security",
+  "term": "Istio Security",
+  "translation": "Istio 安全",
+  "layer": "架构层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Istio Security 提供网格内的身份认证（mTLS）、授权策略和证书管理，实现零信任网络的安全通信。",
+  "actual_meaning": "通过 PeerAuthentication、RequestAuthentication 和 AuthorizationPolicy 三个核心资源实现服务间的强身份认证和细粒度授权。",
+  "when_used": "实施零信任网络、服务间 mTLS 加密、JWT 认证集成、细粒度访问控制。",
+  "example": "apiVersion: security.istio.io/v1\nkind: PeerAuthentication\nmetadata:\n  name: default\n  namespace: istio-system\nspec:\n  mtls:\n    mode: STRICT\n---\napiVersion: security.istio.io/v1\nkind: AuthorizationPolicy\nmetadata:\n  name: frontend-to-backend\nspec:\n  selector:\n    matchLabels:\n      app: backend\n  rules:\n    - from:\n        - source:\n            principals: [\"cluster.local/ns/default/sa/frontend\"]",
+  "best_practices": ["逐步从 PERMISSIVE 迁移到 STRICT mTLS", "使用命名空间级别的默认策略", "定期轮换证书"],
+  "common_mistakes": ["直接启用 STRICT 模式导致非网格服务无法通信", "授权策略规则过于复杂难以维护", "忽略证书轮期监控"],
+  "error_cases": [{"error": "upstream connect error: remote connection failure", "solution": "检查 mTLS 模式是否与客户端兼容，使用 PERMISSIVE 模式过渡"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["service-mesh", "istio-peer-authentication"], "next_skills": ["istio-ambient", "istio-wasm"], "related_skills": ["istio-authorization-policy", "rbac"], "scenarios": ["零信任安全", "mTLS 加密", "访问控制"]},
+  "related_terms": ["istio-peer-authentication", "istio-authorization-policy", "zero-trust"],
+  "tags": ["kubernetes", "istio", "security", "mtls"],
+  "source": "https://istio.io/latest/docs/concepts/security/"
+}

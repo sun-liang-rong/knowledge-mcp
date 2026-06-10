@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-tracing-mcp",
+  "term": "MCP Distributed Tracing",
+  "translation": "MCP分布式追踪",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "advanced",
+  "definition": "在MCP请求链路中传播和记录追踪信息的机制，支持跨服务的请求追踪和性能分析。",
+  "actual_meaning": "MCP Distributed Tracing在实际开发中用于追踪MCP请求的完整链路，定位性能瓶颈和错误根源。",
+  "when_used": "当MCP服务涉及多个组件调用、需要定位性能问题或调试复杂错误时使用分布式追踪。",
+  "example": "// MCP分布式追踪\nimport { trace, context, SpanStatusCode } from '@opentelemetry/api';\n\nconst tracer = trace.getTracer('mcp-server');\n\n// 请求处理中间件\nasync function tracingMiddleware(request, handler) {\n  return tracer.startActiveSpan(`mcp.${request.method}`, async (span) => {\n    try {\n      span.setAttributes({\n        'mcp.method': request.method,\n        'mcp.request_id': request.id\n      });\n      \n      const result = await handler(request);\n      \n      span.setStatus({ code: SpanStatusCode.OK });\n      return result;\n    } catch (error) {\n      span.setStatus({ code: SpanStatusCode.ERROR, message: error.message });\n      throw error;\n    } finally {\n      span.end();\n    }\n  });\n}\n\n// 工具调用追踪\nasync function tracedToolCall(toolName, params) {\n  return tracer.startActiveSpan(`tool.${toolName}`, async (span) => {\n    span.setAttributes({\n      'mcp.tool.name': toolName,\n      'mcp.tool.params': JSON.stringify(params)\n    });\n    \n    const result = await executeTool(toolName, params);\n    span.setAttribute('mcp.tool.result_size', result.length);\n    \n    return result;\n  });\n}",
+  "best_practices": ["使用OpenTelemetry标准", "追踪关键的业务操作", "记录请求参数和结果大小", "采样率根据负载调整"],
+  "common_mistakes": ["追踪信息过多影响性能", "不传播追踪上下文", "采样率过高导致存储压力"],
+  "error_cases": [{"error": "追踪链路断裂", "solution": "确保上下文在所有异步操作中传播"}, {"error": "追踪数据过多", "solution": "调整采样率和保留策略"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["mcp_mcp-metrics"], "next_skills": [], "related_skills": ["mcp_mcp-logging"], "scenarios": ["性能分析", "错误定位", "链路追踪"]},
+  "related_terms": ["mcp-metrics", "mcp-logging", "distributed-tracing"],
+  "tags": ["tracing", "opentelemetry", "observability"],
+  "source": "MCP分布式追踪最佳实践"
+}

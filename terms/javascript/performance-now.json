@@ -1,0 +1,19 @@
+{
+  "id": "javascript_performance_now",
+  "term": "performance.now",
+  "translation": "performance.now() 高精度计时",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "performance.now() 返回一个高精度时间戳（DOMHighResTimeStamp），精度可达微秒级别，单调递增不受系统时间调整影响。",
+  "actual_meaning": "比 Date.now() 更精确且单调递增，适合性能测量、动画帧率计算、网络延迟测量等需要高精度计时的场景。",
+  "when_used": "性能基准测试、动画帧率计算、网络延迟测量、代码执行时间分析。",
+  "example": "// 测量代码执行时间\nconst start = performance.now();\n// 执行耗时操作\nfor (let i = 0; i < 1000000; i++) {\n  Math.sqrt(i);\n}\nconst duration = performance.now() - start;\nconsole.log(`耗时: ${duration.toFixed(2)}ms`);\n\n// 与 Date.now() 对比\nconsole.log(performance.now()); // 高精度，如 1234.567890\nconsole.log(Date.now()); // 毫秒精度，如 1717929600000\n\n// 计算帧率\nlet lastFrame = performance.now();\nfunction frame() {\n  const now = performance.now();\n  const fps = 1000 / (now - lastFrame);\n  lastFrame = now;\n  console.log(`FPS: ${fps.toFixed(1)}`);\n  requestAnimationFrame(frame);\n}",
+  "best_practices": ["使用 performance.now() 替代 Date.now() 进行性能测量", "时间差计算使用 performance.now() 的差值", "在 Worker 中也可以使用 performance.now()", "注意 performance.now() 的起点是页面加载时间"],
+  "common_mistakes": ["混淆 performance.now() 和 Date.now() 的精度", "performance.now() 的值不能直接用于 Date 构造函数", "在 Node.js 中需要 perf_hooks 模块"],
+  "error_cases": [{"error": "performance is not defined", "solution": "Node.js 中使用 const { performance } = require('perf_hooks')"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_performance"], "next_skills": ["javascript_request_animation_frame"], "related_skills": ["javascript_queue_microtask", "javascript_math_object"], "scenarios": ["性能测试", "帧率计算", "延迟测量"]},
+  "related_terms": ["performance", "Date.now", "requestAnimationFrame"],
+  "tags": ["performance", "timing", "measurement", "hires"],
+  "source": "High Resolution Time API"
+}

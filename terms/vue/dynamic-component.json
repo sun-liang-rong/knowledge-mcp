@@ -1,0 +1,19 @@
+{
+  "id": "vue_dynamic-component",
+  "term": "Dynamic Component",
+  "translation": "动态组件",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "使用<component :is=\"...\">根据运行时数据动态切换渲染不同组件的技术。",
+  "actual_meaning": "在实际开发中用于标签页切换、动态表单字段渲染、多步骤向导等需要根据条件动态切换组件的场景。",
+  "when_used": "实现标签页组件、动态表单、多步骤向导、插件式UI扩展时使用。",
+  "example": "<component :is=\"currentTab\" />\n\n<script setup>\nimport { ref, shallowRef } from 'vue'\nimport TabA from './TabA.vue'\nimport TabB from './TabB.vue'\nconst currentTab = shallowRef(TabA)\n</script>",
+  "best_practices": ["使用shallowRef存储组件引用避免深度代理", "配合KeepAlive缓存切换的组件状态", "使用v-if/v-else配合异步组件处理加载状态"],
+  "common_mistakes": ["使用ref而非shallowRef存储组件导致性能问题", "动态组件切换时未考虑组件生命周期", "传递不存在的组件名导致渲染空白"],
+  "error_cases": [{"error": "动态组件切换后状态丢失", "solution": "配合KeepAlive组件缓存已切换的组件实例"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_component", "vue_keep-alive"], "next_skills": ["vue_async-component", "vue_component-patterns"], "related_skills": ["vue_keep-alive", "vue_async-component"], "scenarios": ["标签页", "动态表单", "多步骤向导"]},
+  "related_terms": ["component", "is", "KeepAlive", "shallowRef"],
+  "tags": ["动态", "组件切换", "模式"],
+  "source": "Vue.js官方文档"
+}

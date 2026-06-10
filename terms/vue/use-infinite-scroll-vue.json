@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_infinite_scroll_vue",
+  "term": "useInfiniteScroll",
+  "translation": "useInfiniteScroll 无限滚动钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "VueUse 提供的组合式函数，实现无限滚动加载功能，当滚动到底部时自动触发加载更多。",
+  "actual_meaning": "useInfiniteScroll 封装了滚动检测和加载逻辑，自动判断是否到达底部并触发加载回调。",
+  "when_used": "Feed 流、商品列表、评论列表、消息列表等需要无限滚动的场景。",
+  "example": "import { useInfiniteScroll } from '@vueuse/core';\nimport { ref } from 'vue';\n\nconst container = ref(null);\nconst data = ref([]);\nconst page = ref(1);\n\nuseInfiniteScroll(\n  container,\n  async () => {\n    const newData = await fetchPage(page.value);\n    data.value.push(...newData);\n    page.value++;\n  },\n  { distance: 10 }\n);\n\n// 模板\n// <div ref=\"container\" class=\"scroll-container\">\n//   <div v-for=\"item in data\" :key=\"item.id\">{{ item.name }}</div>\n// </div>",
+  "best_practices": ["设置合理的 distance 提前加载", "防止重复加载", "显示加载状态"],
+  "common_mistakes": ["未设置容器高度导致无限触发", "加载状态未锁定导致重复请求", "数据去重处理不当"],
+  "error_cases": [{"error": "无限滚动不触发", "solution": "确保容器有固定高度和 overflow: auto"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["use-scroll"], "next_skills": ["use-virtual-scroll"], "related_skills": ["use-scroll", "use-intersection-observer"], "scenarios": ["Feed 流", "商品列表", "消息列表"]},
+  "related_terms": ["vue", "vueuse", "infinite-scroll", "loading"],
+  "tags": ["vue", "vueuse", "infinite-scroll", "performance"],
+  "source": "VueUse 官方文档"
+}

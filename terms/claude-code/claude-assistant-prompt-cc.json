@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-assistant-prompt-cc",
+  "term": "Claude Code Assistant Prompt",
+  "translation": "Claude Code助手响应",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "Claude Code对用户提示生成的响应内容，包括文本解释、代码生成和工具调用",
+  "actual_meaning": "Claude的响应可能包含：自然语言解释、代码片段、文件修改指令、Bash命令执行请求、工具调用。响应是消息历史的重要组成部分，影响后续对话的上下文",
+  "when_used": "Claude的所有输出都是助手响应",
+  "example": "// 典型的助手响应结构\nassistant_response = {\n  content: '我来为UserService添加日志功能...',\n  tool_calls: [\n    { tool: 'Read', params: { file_path: 'src/user.service.ts' } },\n    { tool: 'Edit', params: { ... } }\n  ]\n};",
+  "best_practices": ["审查Claude的响应是否符合预期", "对不满意的响应提供反馈", "理解响应中工具调用的含义"],
+  "common_mistakes": ["不审查直接接受所有响应", "忽略响应中的警告和建议"],
+  "error_cases": [{"error": "Claude的响应包含错误的代码", "solution": "使用Plan模式先审查，或在执行后通过git diff检查变更"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["claude-user-prompt-cc"], "next_skills": [], "related_skills": ["claude-tool-use-cc"], "scenarios": ["审查输出", "反馈循环"]},
+  "related_terms": ["claude-user-prompt-cc", "claude-system-prompt-cc", "claude-tool-use-cc"],
+  "tags": ["prompt", "assistant", "output", "response"],
+  "source": "Claude Code文档"
+}

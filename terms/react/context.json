@@ -1,0 +1,27 @@
+{
+  "id": "react_context",
+  "term": "Context",
+  "translation": "上下文",
+  "layer": "概念层",
+  "category": "react",
+  "sub_category": "核心概念",
+  "difficulty": "intermediate",
+  "definition": "Context是React内置的跨组件数据传递机制，允许数据通过组件树层层传递而无需在每一层手动通过props传递，主要用于解决prop drilling问题。",
+  "actual_meaning": "Context由Provider和Consumer（或useContext Hook）两部分组成。Provider在上层组件提供数据，下层任意深度的子组件通过useContext消费数据。Context适合传递低频变化的全局数据（如主题、语言、用户信息），但不应用于频繁变化的状态，因为Context值变化会导致所有消费者重渲染。",
+  "when_used": "1. 传递主题、语言等全局配置，避免逐层传递props\n2. 当前用户认证信息的跨组件共享\n3. 简单的全局状态管理替代方案",
+  "example": "```jsx\nimport { createContext, useContext, useState } from 'react';\n\n// 创建Context\nconst ThemeContext = createContext('light');\n\n// Provider组件\nfunction App() {\n  const [theme, setTheme] = useState('light');\n  return (\n    <ThemeContext.Provider value={{ theme, setTheme }}>\n      <Layout />\n    </ThemeContext.Provider>\n  );\n}\n\n// 消费Context\nfunction Header() {\n  const { theme, setTheme } = useContext(ThemeContext);\n  return (\n    <header className={theme}>\n      <button onClick={() => setTheme(t => t === 'light' ? 'dark' : 'light')}>\n        切换主题\n      </button>\n    </header>\n  );\n}\n\n// 自定义Hook封装\nfunction useTheme() {\n  const context = useContext(ThemeContext);\n  if (context === undefined) {\n    throw new Error('useTheme must be used within ThemeProvider');\n  }\n  return context;\n}\n```",
+  "common_misunderstanding": "1. 认为Context可以替代所有状态管理方案，实际上Context值变化会导致所有消费者重渲染，不适合高频更新\n2. 在Provider的value中直接创建新对象（如value={{}}），导致每次渲染都触发消费者重渲染",
+  "error_cases": [
+    {
+      "error": "useContext is null or undefined",
+      "description": "在Provider外部使用useContext，获取到的是defaultValue",
+      "solution": "确保useContext调用位于对应Context.Provider的子组件树中，或使用自定义Hook添加检查"
+    }
+  ],
+  "related_terms": ["react_state-management", "react_redux"],
+  "tags": ["react", "核心概念", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

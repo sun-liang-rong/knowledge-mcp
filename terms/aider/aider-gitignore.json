@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-gitignore",
+  "term": "Aider Gitignore",
+  "translation": "Aider Git忽略规则",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider遵循.gitignore规则，自动排除被忽略的文件，同时生成自己的.aiderignore文件控制AI的访问范围。",
+  "actual_meaning": "Aider尊重项目的.gitignore规则，不会将被忽略的文件添加到编辑会话。此外，.aiderignore文件可以进一步限制AI的访问范围，排除敏感文件或不相关的代码。",
+  "when_used": "1. 排除敏感文件\n2. 限制AI访问范围\n3. 减少token消耗\n4. 遵循项目规范\n5. 安全控制",
+  "example": "```bash\n# .aiderignore 文件\n# 排除敏感文件\n.env\n.env.*\n*.key\n*.pem\n\n# 排除大文件\n*.bin\n*.zip\nnode_modules/\n\n# 排除不相关的代码\nlegacy/\ndeprecated/\n\n# 排除自动生成的文件\ndist/\nbuild/\n*.generated.*\n```\n\n```bash\n# 查看哪些文件被忽略\naider --show-ignored\n\n# Aider会自动排除:\n# 1. .gitignore中的文件\n# 2. .aiderignore中的文件\n# 3. 二进制文件\n# 4. 过大的文件\n```\n\n```yaml\n# .aider.conf.yml\n# 额外排除规则\nignore:\n  - \"*.min.js\"\n  - \"*.map\"\n  - \"coverage/\"\n```\n\n```\n# 安全最佳实践\n# .aiderignore\n.env\n.env.local\nsecrets/\ncredentials/\n*.key\n*.pem\n```",
+  "best_practices": ["始终创建.aiderignore", "排除敏感文件", "排除大文件减少token"],
+  "common_mistakes": ["不创建.aiderignore", "忘记排除敏感文件", "排除规则不完整"],
+  "error_cases": [{"error": "AI accessing ignored files", "solution": "检查.gitignore和.aiderignore规则"}, {"error": "Needed files excluded", "solution": "调整忽略规则"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider-add-file"], "next_skills": [], "related_skills": ["aider-add-file"], "scenarios": ["安全配置", "范围控制"]},
+  "related_terms": ["aider-add-file", "aider-drop-file"],
+  "tags": ["aider", "gitignore", "security", "configuration"],
+  "source": "Aider文档 Gitignore"
+}

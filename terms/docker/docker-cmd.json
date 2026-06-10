@@ -1,0 +1,19 @@
+{
+  "id": "docker_cmd",
+  "term": "CMD",
+  "translation": "默认命令指令",
+  "layer": "术语层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "Dockerfile 中指定容器启动时的默认命令或参数，可被 docker run 的参数覆盖。每个 Dockerfile 只有最后一个 CMD 生效。",
+  "actual_meaning": "CMD 提供容器的默认执行命令或 ENTRYPOINT 的默认参数。与 ENTRYPOINT 配合时，CMD 内容作为参数传给 ENTRYPOINT。",
+  "when_used": "设置容器默认启动命令、为 ENTRYPOINT 提供默认参数、定义可被覆盖的运行配置。",
+  "example": "CMD [\"python\", \"app.py\"]\n# 或配合 ENTRYPOINT\nENTRYPOINT [\"python\"]\nCMD [\"app.py\"]\n# docker run myapp other.py → python other.py",
+  "best_practices": ["使用 exec 格式 [\"cmd\", \"arg\"] 而非 shell 格式", "CMD 放在 Dockerfile 末尾", "需要不可覆盖的命令用 ENTRYPOINT，可覆盖的用 CMD"],
+  "common_mistakes": ["多个 CMD 指令只有最后一个生效", "混淆 CMD 和 ENTRYPOINT 的职责", "shell 格式 CMD 导致进程管理问题"],
+  "error_cases": [{"error": "CMD not found", "solution": "检查命令路径或使用绝对路径"}, {"error": "container starts and stops immediately", "solution": "确认 CMD 命令不会立即退出，如前台运行服务"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["dockerfile"], "next_skills": ["docker-entrypoint", "docker-arg"], "related_skills": ["docker-entrypoint", "docker-arg"], "scenarios": ["Dockerfile 编写", "镜像默认行为定义"]},
+  "related_terms": ["docker-entrypoint", "docker-arg", "dockerfile"],
+  "tags": ["docker", "dockerfile", "cmd", "command"],
+  "source": "https://docs.docker.com/engine/reference/builder/#cmd"
+}

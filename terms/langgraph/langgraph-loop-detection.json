@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-loop-detection",
+  "term": "LangGraph Loop Detection",
+  "translation": "LangGraph循环检测",
+  "layer": "最佳实践层",
+  "category": "langgraph",
+  "difficulty": "advanced",
+  "definition": "LangGraph中检测和防止Agent陷入无限循环的机制，通过递归限制、状态重复检测和超时控制来确保Agent正常终止。",
+  "实际_meaning": "在实际开发中用于防止Agent在某些节点间无限循环、工具反复失败重试、LLM决策摇摆不定等情况。",
+  "实际_meaning": "在实际开发中用于防止Agent在某些节点间无限循环、工具反复失败重试、LLM决策摇摆不定等情况。",
+  "when_used": "生产环境Agent部署、复杂图结构、涉及循环逻辑的Agent设计时使用。",
+  "example": "from langgraph.graph import StateGraph\n\n# 设置递归限制\ngraph = builder.compile()\nresult = graph.invoke(\n  input_data,\n  config={\"recursion_limit\": 25}  # 最多执行25步\n)\n\n# 在节点中检测重复状态\ndef check_loop(state):\n    if 'visited_nodes' not in state:\n        state['visited_nodes'] = set()\n    current = state['current_node']\n    if current in state['visited_nodes']:\n        return {'should_stop': True, 'reason': '检测到循环'}\n    state['visited_nodes'].add(current)\n    return {'should_stop': False}",
+  "best_practices": ["设置合理的recursion_limit", "在关键节点检测重复状态", "使用超时控制总执行时间"],
+  "common_mistakes": ["recursion_limit设置过大导致长时间循环", "未检测状态重复导致死循环", "超时时间不合理"],
+  "error_cases": [{"error": "Agent陷入无限循环", "solution": "设置recursion_limit，添加状态重复检测，检查条件边逻辑"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["langgraph_branch-logic", "langgraph_state"], "next_skills": ["langgraph_finite-state-machine", "langgraph_optimization"], "related_skills": ["langgraph_timeout", "langgraph_branch-logic"], "scenarios": ["循环防护", "稳定性", "生产安全"]},
+  "related_terms": ["recursion-limit", "infinite-loop", "state-detection", "timeout"],
+  "tags": ["循环检测", "安全", "稳定性", "防护"],
+  "source": "LangGraph官方文档"
+}

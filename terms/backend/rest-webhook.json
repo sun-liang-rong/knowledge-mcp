@@ -1,0 +1,19 @@
+{
+  "id": "backend_rest-webhook",
+  "term": "Webhook",
+  "translation": "Webhook",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "Webhook 是用户定义的 HTTP 回调，在特定事件发生时由服务器主动向注册的 URL 发送 POST 请求通知。",
+  "actual_meaning": "Webhook 是事件驱动集成的标准方式，替代轮询实现系统间的实时通知。",
+  "when_used": "需要将系统事件通知给外部服务时使用。",
+  "example": "# Webhook 注册\nPOST /api/webhooks\n{\n  \"url\": \"https://partner.com/webhook\",\n  \"events\": [\"order.created\", \"order.completed\"],\n  \"secret\": \"whsec_abc123\"\n}\n\n# Webhook 事件发送\nPOST https://partner.com/webhook\nX-Webhook-Signature: sha256=abc123\nX-Webhook-Timestamp: 1640000000\n{\n  \"event\": \"order.created\",\n  \"data\": { \"orderId\": 123, \"amount\": 99.99 },\n  \"timestamp\": \"2024-01-01T00:00:00Z\"\n}\n\n# 接收端签名验证\nconst crypto = require('crypto');\nconst signature = crypto.createHmac('sha256', secret)\n  .update(timestamp + rawBody).digest('hex');",
+  "best_practices": ["使用 HMAC 签名验证请求来源", "实现重试机制处理临时失败", "提供事件历史和重发功能", "使用指数退避重试策略"],
+  "common_mistakes": ["未验证签名导致安全漏洞", "未处理重试导致消息丢失", "接收端未返回 2xx 导致发送端持续重试"],
+  "error_cases": [{"error": "Webhook delivery failed: connection refused", "solution": "实现重试机制并记录失败日志"}, {"error": "Invalid webhook signature", "solution": "检查签名算法和密钥是否匹配"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api"], "next_skills": ["rest-callback"], "related_skills": ["event-bus", "message-queue"], "scenarios": ["事件通知", "第三方集成", "实时同步"]},
+  "related_terms": ["rest-callback", "rest-polling", "event-bus"],
+  "tags": ["webhook", "event-driven", "integration", "callback"],
+  "source": "Webhook Design Patterns"
+}

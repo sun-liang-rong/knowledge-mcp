@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-streaming",
+  "term": "Codex Streaming",
+  "translation": "Codex 流式传输",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "Codex API 的流式响应模式，在生成过程中逐步返回结果而非等待完整输出。",
+  "actual_meaning": "流式传输显著改善用户体验，用户可以实时看到代码生成过程，而不是等待长时间的空白后一次性显示全部结果。",
+  "when_used": "构建需要实时反馈的编程助手、IDE 插件或交互式代码生成工具时。",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 流式生成代码\nstream = client.completions.create(\n    model=\"code-davinci-002\",\n    prompt=\"# Python web server\\nfrom http.server import HTTPServer, BaseHTTPRequestHandler\\n\\nclass Handler(BaseHTTPRequestHandler):\",\n    max_tokens=300,\n    stream=True\n)\n\nfor chunk in stream:\n    if chunk.choices[0].text:\n        print(chunk.choices[0].text, end=\"\", flush=True)\n```",
+  "best_practices": ["在用户界面中使用流式传输提升体验", "正确处理流中断和错误", "使用 SSE 或 WebSocket 实现服务端流式转发"],
+  "common_mistakes": ["不处理流中断导致数据丢失", "在不需要实时性的场景使用流式增加复杂度"],
+  "error_cases": [{"error": "Stream interrupted", "solution": "实现重连机制和断点续传"}, {"error": "Partial output incomplete", "solution": "收集所有 chunk 后再处理结果"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": ["codex-chat", "codex-ide"], "related_skills": ["codex-completions", "codex-chat"], "scenarios": ["实时代码生成", "IDE 集成", "交互式工具"]},
+  "related_terms": ["codex-completions", "codex-chat"],
+  "tags": ["streaming", "real-time", "ux"],
+  "source": "https://platform.openai.com/docs/api-reference/streaming"
+}

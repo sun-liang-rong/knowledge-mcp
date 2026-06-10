@@ -1,0 +1,19 @@
+{
+  "id": "database_b-tree-index",
+  "term": "B-Tree Index",
+  "translation": "B树索引",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "一种自平衡的树状数据结构，用于在数据库中高效地进行数据的查找、顺序访问、插入和删除操作。",
+  "actual_meaning": "数据库中最常见的索引类型，PostgreSQL和MySQL的InnoDB默认使用B+树变体。叶子节点形成有序链表，支持范围查询和排序操作。",
+  "when_used": "需要对列进行等值查询、范围查询、排序或分组操作时；作为数据库的默认索引类型被广泛使用。",
+  "example": "CREATE INDEX idx_users_email ON users(email);\n-- B-Tree索引支持以下查询\nSELECT * FROM users WHERE email = 'test@example.com';\nSELECT * FROM users WHERE age BETWEEN 20 AND 30;\nSELECT * FROM users ORDER BY created_at DESC;",
+  "best_practices": ["为经常出现在WHERE、ORDER BY、GROUP BY中的列创建索引", "避免在频繁更新的列上创建过多索引", "考虑索引的选择性，高选择性列更适合建索引", "定期分析索引使用情况，删除无用索引"],
+  "common_mistakes": ["在低选择性列（如性别、状态）上建索引", "创建过多冗余索引", "忽略复合索引的列顺序", "不理解索引只能加速最左前缀匹配"],
+  "error_cases": [{"error": "索引未被使用，查询仍然全表扫描", "solution": "使用EXPLAIN检查查询计划，确认查询条件是否匹配索引的最左前缀，检查是否使用了函数导致索引失效"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_index", "database_query-optimization"], "next_skills": ["database_composite-index", "database_covering-index", "database_query-plan"], "related_skills": ["database_hash-index", "database_partial-index"], "scenarios": ["OLTP系统查询优化", "高频等值和范围查询场景", "大数据量表的检索加速"]},
+  "related_terms": ["index", "query-optimization", "postgresql", "mysql"],
+  "tags": ["index", "b-tree", "database-performance", "query-optimization"],
+  "source": "数据库内核原理"
+}

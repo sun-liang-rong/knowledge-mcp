@@ -1,0 +1,19 @@
+{
+  "id": "linux_lvm-lv",
+  "term": "LVM Logical Volume",
+  "translation": "LVM 逻辑卷",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "LVM Logical Volume (LV) 是从卷组中划分出来的虚拟分区，可以像物理分区一样格式化和挂载，支持动态扩展和缩减。",
+  "actual_meaning": "LV 是 LVM 的最终用户接口，提供比物理分区更灵活的存储管理能力。",
+  "when_used": "使用 LVM 创建可动态调整大小的存储卷时使用。",
+  "example": "# 创建逻辑卷\nsudo lvcreate -L 50G -n lv_data vg_data\nsudo lvcreate -l 100%FREE -n lv_rest vg_data\n\n# 查看逻辑卷\nsudo lvs\nsudo lvdisplay /dev/vg_data/lv_data\n\n# 格式化和挂载\nsudo mkfs.ext4 /dev/vg_data/lv_data\nsudo mount /dev/vg_data/lv_data /data\n\n# 扩展逻辑卷\nsudo lvextend -L +10G /dev/vg_data/lv_data\nsudo resize2fs /dev/vg_data/lv_data\n\n# 缩减逻辑卷\nsudo umount /data\nsudo e2fsck -f /dev/vg_data/lv_data\nsudo resize2fs /dev/vg_data/lv_data 30G\nsudo lvreduce -L 30G /dev/vg_data/lv_data",
+  "best_practices": ["使用有意义的 LV 名称", "扩展 LV 时同步扩展文件系统", "缩减前先执行 e2fsck", "使用快照备份重要数据"],
+  "common_mistakes": ["扩展 LV 后忘记 resize2fs", "缩减前未检查文件系统", "快照空间不足导致快照失效"],
+  "error_cases": [{"error": "Insufficient free space in VG", "solution": "使用 vgextend 添加更多物理卷"}, {"error": "Filesystem resize failed", "solution": "先卸载文件系统并运行 e2fsck"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["lvm-vg"], "next_skills": [], "related_skills": ["lvm-pv", "lvm-vg"], "scenarios": ["动态存储管理", "在线扩展", "快照备份"]},
+  "related_terms": ["lvm-pv", "lvm-vg"],
+  "tags": ["lvm", "logical-volume", "storage", "disk-management"],
+  "source": "LVM Documentation"
+}

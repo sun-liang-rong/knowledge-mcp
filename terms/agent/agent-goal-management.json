@@ -1,0 +1,19 @@
+{
+  "id": "agent_goal_management",
+  "term": "Agent Goal Management",
+  "translation": "Agent目标管理",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent创建、维护、优先排序和追踪目标的系统化管理机制",
+  "actual_meaning": "在实际开发中，Agent维护目标层次结构，处理目标冲突，追踪完成进度，并在环境变化时动态调整目标",
+  "when_used": "当Agent需要处理多个并发目标、目标之间存在依赖或冲突时",
+  "example": "```python\nclass GoalManager:\n    def __init__(self):\n        self.goals = PriorityQueue()\n        self.goal_graph = GoalDependencyGraph()\n    \n    def add_goal(self, goal, priority):\n        dependencies = self.goal_graph.get_dependencies(goal)\n        if all_met(dependencies):\n            self.goals.put((priority, goal))\n        else:\n            self.goal_graph.add_pending(goal)\n    \n    def get_next_action(self):\n        top_goal = self.goals.peek()\n        plan = generate_plan(top_goal)\n        return plan.next_step()\n    \n    def update_progress(self, result):\n        if result.satisfied:\n            self.goals.complete_current()\n            self.check_dependent_goals()\n```",
+  "best_practices": ["使用目标层次结构管理复杂性", "实现目标依赖图", "支持动态目标优先级调整", "追踪目标完成状态"],
+  "common_mistakes": ["目标冲突未及时发现", "目标优先级设置不合理", "未处理目标无法完成的情况"],
+  "error_cases": [{"error": "循环依赖导致所有目标阻塞", "solution": "检测并打破循环依赖，重新评估目标优先级"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-planning-hierarchical"], "next_skills": [], "related_skills": ["agent-task-decomposition", "agent-priority-queue"], "scenarios": ["复杂任务管理", "项目规划", "多目标优化"]},
+  "related_terms": ["agent-planning", "agent-task-decomposition", "agent-priority-queue"],
+  "tags": ["goal", "management", "planning", "priority"],
+  "source": "Goal-driven Agent Research"
+}

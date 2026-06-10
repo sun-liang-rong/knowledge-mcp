@@ -1,0 +1,19 @@
+{
+  "id": "vue_define_props",
+  "term": "defineProps",
+  "translation": "定义Props",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "Vue 3 Composition API中声明组件接收的props的编译器宏。",
+  "actual_meaning": "defineProps是Vue 3 <script setup>中的编译器宏，用于声明组件的输入属性。支持TypeScript类型声明和运行时验证，无需import即可使用。",
+  "when_used": "1. 组件接收父组件数据\n2. 组件库API设计\n3. 类型安全的属性传递",
+  "example": "```vue\n<script setup>\n// 运行时声明\nconst props = defineProps({\n  title: { type: String, required: true },\n  count: { type: Number, default: 0 }\n})\n\n// TypeScript类型声明\ninterface Props {\n  title: string\n  count?: number\n}\nconst props = defineProps<Props>()\n</script>\n```",
+  "best_practices": ["优先使用TypeScript类型声明", "为可选props提供默认值"],
+  "common_mistakes": ["在<script setup>外使用defineProps", "同时使用运行时和类型声明"],
+  "error_cases": [{"error": "defineProps is not defined", "solution": "确保使用<script setup>语法"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["vue_basics"], "next_skills": ["define_emits", "provide_inject"], "related_skills": ["vue_typescript"], "scenarios": ["组件开发", "组件库"]},
+  "related_terms": ["define_emits", "define_expose", "script_setup"],
+  "tags": ["vue", "composition-api", "components"],
+  "source": "开发者知识图谱"
+}

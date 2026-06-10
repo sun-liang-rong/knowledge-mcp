@@ -1,0 +1,19 @@
+{
+  "id": "js_object_fromentries",
+  "term": "Object.fromEntries",
+  "translation": "对象 fromEntries",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "ES2019 引入的静态方法，将键值对列表（如 Map 或数组）转换为普通对象，是 Object.entries 的逆操作。",
+  "actual_meaning": "Object.fromEntries() 接受一个可迭代对象（数组的数组或 Map），返回由键值对组成的新对象。是 Object.entries() 的逆操作，常用于将 Map 转为对象、URLSearchParams 转对象、数组转对象等场景。",
+  "when_used": "1. Map 转普通对象\n2. URLSearchParams 转对象\n3. 数组转对象\n4. 对象属性过滤和转换",
+  "example": "```javascript\n// 从数组的数组创建对象\nconst entries = [['name', 'Alice'], ['age', 30]];\nconst obj = Object.fromEntries(entries);\nconsole.log(obj); // { name: 'Alice', age: 30 }\n\n// Map 转对象\nconst map = new Map([['a', 1], ['b', 2]]);\nconst obj2 = Object.fromEntries(map);\nconsole.log(obj2); // { a: 1, b: 2 }\n\n// URLSearchParams 转对象\nconst params = new URLSearchParams('?name=Alice&age=30');\nconst query = Object.fromEntries(params);\nconsole.log(query); // { name: 'Alice', age: '30' }\n\n// 对象属性过滤\nconst user = { name: 'Alice', age: 30, _id: 1, password: 'secret' };\nconst safeUser = Object.fromEntries(\n  Object.entries(user).filter(([key]) => !key.startsWith('_') && key !== 'password')\n);\nconsole.log(safeUser); // { name: 'Alice', age: 30 }\n\n// 对象属性值转换\nconst scores = { math: 85, english: 92, science: 78 };\nconst grades = Object.fromEntries(\n  Object.entries(scores).map(([k, v]) => [k, v >= 90 ? 'A' : v >= 80 ? 'B' : 'C'])\n);\nconsole.log(grades); // { math: 'B', english: 'A', science: 'C' }\n\n// 逆操作\nconst original = { a: 1, b: 2 };\nconst back = Object.fromEntries(Object.entries(original));\nconsole.log(back); // { a: 1, b: 2 }\n```",
+  "best_practices": ["配合 Object.entries 实现对象转换管道", "使用 filter 过滤对象属性", "Map 转对象使用 fromEntries", "URLSearchParams 转对象使用 fromEntries"],
+  "common_mistakes": ["传入非键值对数组导致结果不符合预期", "键不是字符串时会被转为字符串", "Symbol 键会被忽略", "不处理嵌套对象"],
+  "error_cases": [{"error": "Iterator value a is not an entry", "solution": "确保传入的可迭代对象的每个元素都是 [key, value] 格式"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["objects"], "next_skills": [], "related_skills": ["object-groupby", "map-set"], "scenarios": ["对象转换", "数据处理", "配置处理"]},
+  "related_terms": ["object-groupby", "objects", "map-set"],
+  "tags": ["javascript", "ES2019", "对象", "转换"],
+  "source": "开发者知识图谱"
+}

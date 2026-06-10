@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_pdf_lib",
+  "term": "pdf-lib",
+  "translation": "pdf-lib",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "pdf-lib 是纯 JavaScript 的 PDF 创建和修改库，支持在浏览器和 Node.js 中运行。",
+  "实际含义": "pdf-lib 可以创建新 PDF、修改现有 PDF、添加文本/图片/表单、合并 PDF。纯 JS 实现无需原生依赖。",
+  "when_used": "PDF 生成、PDF 模板填充、PDF 合并、电子签名时。",
+  "example": "const { PDFDocument, rgb } = require('pdf-lib');\n\n// 创建 PDF\nconst doc = await PDFDocument.create();\nconst page = doc.addPage([600, 400]);\n\npage.drawText('Hello PDF', {\n  x: 50,\n  y: 350,\n  size: 30,\n  color: rgb(0, 0.53, 0.71)\n});\n\nconst pdfBytes = await doc.save();\n\n// 修改现有 PDF\nconst existingPdf = await PDFDocument.load(pdfBytes);\nconst [firstPage] = await doc.copyPages(existingPdf, [0]);\nfirstPage.drawText('Added text', { x: 50, y: 50, size: 12 });",
+  "best_practices": ["使用 PDFDocument.create() 创建新文档", "使用 load() 修改现有 PDF", "使用 save() 导出 Uint8Array"],
+  "common_mistakes": ["不处理中文字体嵌入", "修改加密的 PDF 时未解密", "图片格式不支持"],
+  "error_cases": [{"error": "中文显示为空白", "solution": "使用 embedFont 嵌入支持中文的字体文件"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": [], "related_skills": ["exceljs"], "scenarios": ["PDF 生成", "表单填充", "PDF 合并"]},
+  "related_terms": ["exceljs"],
+  "tags": ["pdf", "document", "generation"],
+  "source": "https://pdf-lib.js.org/"
+}

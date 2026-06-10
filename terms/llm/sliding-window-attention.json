@@ -1,0 +1,19 @@
+{
+  "id": "llm_sliding_window_attention",
+  "term": "Sliding Window Attention",
+  "translation": "滑动窗口注意力",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "限制每个token只关注固定窗口大小内的前序token的注意力机制，将计算复杂度从O(n^2)降低到O(n*w)。",
+  "actual_meaning": "在实际开发中，滑动窗口注意力通过限制注意力范围来降低计算和内存开销。Mistral等模型使用此技术，配合多层堆叠可以间接关注更远的token。信息通过多层逐层传播。",
+  "when_used": "处理长序列、降低计算成本、构建高效长上下文模型时使用。",
+  "example": "import torch\ndef sliding_window_attention(Q, K, V, window_size):\n    B, H, T, D = Q.shape\n    # 只计算窗口内的注意力\n    output = torch.zeros_like(Q)\n    for i in range(T):\n        start = max(0, i - window_size)\n        k_window = K[:, :, start:i+1, :]\n        v_window = V[:, :, start:i+1, :]\n        scores = (Q[:, :, i:i+1, :] @ k_window.transpose(-2, -1)) / D**0.5\n        weights = torch.softmax(scores, dim=-1)\n        output[:, :, i:i+1, :] = weights @ v_window\n    return output",
+  "best_practices": ["窗口大小根据任务需求调整", "配合全局注意力层使用", "使用Flash Attention优化实现"],
+  "common_mistakes": ["窗口过小导致长距离依赖丢失", "不配合KV Cache优化", "忽略多层传播的信息延迟"],
+  "error_cases": [{"error": "长距离任务性能下降", "solution": "增加窗口大小或添加全局注意力层"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["attention", "sparse-attention"], "next_skills": ["ring-attention", "flash-attention-v2"], "related_skills": ["sparse-attention", "flash-attention-v2"], "scenarios": ["长上下文处理", "高效推理"]},
+  "related_terms": ["sparse-attention", "flash-attention-v2", "mistral-architecture"],
+  "tags": ["attention", "efficiency", "sliding-window"],
+  "source": "Beltagy et al. 2020 (Longformer)"
+}

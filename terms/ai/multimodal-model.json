@@ -1,0 +1,19 @@
+{
+  "id": "ai_multimodal_model",
+  "term": "Multimodal Model",
+  "translation": "多模态模型",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "能够处理和理解多种模态（文本、图像、音频、视频等）信息的AI模型。",
+  "actual_meaning": "在实际开发中，多模态模型通过统一的表示空间融合不同模态的信息。GPT-4V、Gemini、Claude等模型支持图文混合输入。CLIP通过对比学习建立图文对齐。",
+  "when_used": "图文理解、视觉问答、跨模态检索、内容创作时使用。",
+  "example": "import anthropic\nclient = anthropic.Anthropic()\nmessage = client.messages.create(\n    model='claude-sonnet-4-20250514',\n    max_tokens=1024,\n    messages=[{\n        'role': 'user',\n        'content': [\n            {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': img_b64}},\n            {'type': 'text', 'text': 'Describe this image in detail.'}\n        ]\n    }]\n)",
+  "best_practices": ["理解不同模态的编码方式", "合理设计模态融合策略", "评估跨模态对齐质量"],
+  "common_mistakes": ["模态融合不当导致信息丢失", "忽略不同模态的数据质量差异", "过度依赖单一模态"],
+  "error_cases": [{"error": "多模态理解不一致", "solution": "检查模态对齐质量，使用对比学习改善融合"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["transformer", "image-classification"], "next_skills": ["vision-language-model", "foundation-model"], "related_skills": ["vision-language-model", "image-to-text"], "scenarios": ["图文理解", "跨模态检索"]},
+  "related_terms": ["vision-language-model", "image-to-text", "text-to-image", "foundation-model"],
+  "tags": ["multimodal", "fusion", "cross-modal"],
+  "source": "多模态AI综述"
+}

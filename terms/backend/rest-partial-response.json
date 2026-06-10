@@ -1,0 +1,19 @@
+{
+  "id": "backend_rest_partial_response",
+  "term": "REST Partial Response",
+  "translation": "REST 部分响应",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "REST API 的部分响应机制，允许客户端指定返回资源的部分字段，是字段选择和资源展开的综合应用。",
+  "actual_meaning": "部分响应是 Google API 设计的核心概念，通过 fields 参数实现精确的字段选择。",
+  "when_used": "API 性能优化、移动应用节省带宽、大型对象选择性返回。",
+  "example": "# Google API 风格\nGET https://www.googleapis.com/drive/v2/files?fields=items(id,title,mimeType)\n\n# JSON:API 风格\nGET /api/users?fields[users]=name,email&fields[posts]=title\n\n# 响应\n{\n  \"data\": [{\n    \"type\": \"users\",\n    \"id\": \"1\",\n    \"attributes\": {\"name\": \"Alice\", \"email\": \"alice@example.com\"}\n  }]\n}",
+  "best_practices": ["使用简洁的字段选择语法", "支持嵌套字段选择", "提供默认字段集"],
+  "common_mistakes": ["字段选择语法过于复杂", "未限制字段数量", "敏感字段暴露"],
+  "error_cases": [{"error": "400 Bad Request: invalid field path", "solution": "检查字段路径是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-field-selection", "rest-expand"], "next_skills": [], "related_skills": ["rest-field-selection", "rest-expand"], "scenarios": ["API 优化", "带宽节省", "移动端开发"]},
+  "related_terms": ["rest", "partial-response", "field-selection", "sparse-fieldset"],
+  "tags": ["rest", "partial-response", "optimization", "performance"],
+  "source": "Google API Design Guide"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "system-design_bloom-filter",
+  "term": "Bloom Filter",
+  "translation": "布隆过滤器",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "一种空间效率极高的概率型数据结构，用于判断元素是否存在于集合中，可能产生假阳性但绝不会产生假阴性。",
+  "actual_meaning": "底层是位数组+多个哈希函数。判断存在时可能误报（假阳性），判断不存在时一定不存在。空间效率极高，1%误报率下每个元素只需约10位。Redis通过RedisBloom模块支持。",
+  "when_used": "缓存穿透防护；爬虫URL去重；邮件反垃圾过滤；分布式系统中快速判断数据是否存在。",
+  "example": "// 缓存穿透防护示例\npublic class BloomFilterCache {\n  private final BloomFilter<String> filter;\n  private final Cache<String, Object> cache;\n\n  public Object get(String key) {\n    // 先查布隆过滤器\n    if (!filter.mightContain(key)) {\n      return null; // 一定不存在，直接返回\n    }\n    // 再查缓存\n    Object value = cache.get(key);\n    if (value == null) {\n      // 查数据库并回填\n      value = db.query(key);\n      cache.put(key, value);\n    }\n    return value;\n  }\n}",
+  "best_practices": ["根据预期数据量和误报率计算位数组大小", "选择合适数量的哈希函数（通常ln2*位数/数据量）", "不支持删除操作，需要删除时使用Counting Bloom Filter", "定期重建以应对数据量增长"],
+  "common_mistakes": ["位数组大小设置过小导致误报率过高", "不理解假阳性的含义和影响", "误以为布隆过滤器可以替代数据库查询", "数据量增长后不调整参数"],
+  "error_cases": [{"error": "布隆过滤器误报率过高，大量无效请求穿透到数据库", "solution": "增大位数组大小或减少预期元素数量，重新计算最优参数"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_caching", "system-design_distributed-systems"], "next_skills": ["system-design_chaos-engineering", "system-design_observability"], "related_skills": ["system-design_caching", "system-design_consistent-hashing"], "scenarios": ["缓存穿透防护", "大规模数据去重", "分布式系统快速判断"]},
+  "related_terms": ["caching", "distributed-systems", "redis"],
+  "tags": ["bloom-filter", "probabilistic", "caching", "data-structure"],
+  "source": "分布式系统设计"
+}

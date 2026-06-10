@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_external-exceptions-handler",
+  "term": "External Exceptions Handler",
+  "translation": "外部异常处理器",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "处理NestJS异常过滤器未捕获的异常的机制，作为最后的错误防线",
+  "actual_meaning": "通过app.useGlobalFilters()设置的过滤器无法捕获中间件层或未被NestJS生命周期覆盖的异常。ExternalExceptionFilter处理这些逃逸异常",
+  "when_used": "需要捕获中间件中的异常、未被NestJS管道处理的错误、或作为全局错误兜底",
+  "example": "const app = await NestFactory.create(AppModule);\napp.useGlobalFilters(new ExternalExceptionsFilter());",
+  "best_practices": ["始终设置外部异常处理器作为兜底", "记录所有未捕获异常", "返回通用错误响应避免暴露内部信息"],
+  "common_mistakes": ["忽略中间件层异常", "外部处理器返回过于详细的错误信息"],
+  "error_cases": [{"error": "未处理的异常导致进程崩溃", "solution": "注册ExternalExceptionsFilter并配合process.on('uncaughtException')"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["base-exception-filter"], "next_skills": [], "related_skills": ["custom-exception", "exception-filters"], "scenarios": ["全局错误兜底", "中间件异常处理"]},
+  "related_terms": ["base-exception-filter", "custom-exception"],
+  "tags": ["exception", "external", "error-handling", "fallback"],
+  "source": "NestJS官方文档"
+}

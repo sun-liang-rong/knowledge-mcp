@@ -1,0 +1,19 @@
+{
+  "id": "js_intl_numberformat",
+  "term": "Intl.NumberFormat",
+  "translation": "数字格式化",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "ECMAScript Internationalization API 提供的数字格式化对象，支持货币、百分比、科学计数法等本地化数字显示。",
+  "actual_meaning": "Intl.NumberFormat 根据 locale 和 options 格式化数字。支持货币格式（带符号、小数位）、百分比、科学计数法、单位格式化。比手动 toFixed 更准确，自动处理千分位分隔符和小数点。",
+  "when_used": "1. 金额显示\n2. 百分比格式化\n3. 数字本地化\n4. 单位显示（距离、重量等）",
+  "example": "```javascript\nconst num = 1234567.89;\n\n// 中文格式\nnew Intl.NumberFormat('zh-CN').format(num); // '1,234,567.89'\n\n// 货币格式\nnew Intl.NumberFormat('zh-CN', {\n  style: 'currency', currency: 'CNY'\n}).format(num); // '￥1,234,567.89'\n\nnew Intl.NumberFormat('en-US', {\n  style: 'currency', currency: 'USD'\n}).format(num); // '$1,234,567.89'\n\n// 百分比\nnew Intl.NumberFormat('zh-CN', {\n  style: 'percent', minimumFractionDigits: 1\n}).format(0.856); // '85.6%'\n\n// 单位\nnew Intl.NumberFormat('zh-CN', {\n  style: 'unit', unit: 'kilometer'\n}).format(42.5); // '42.5公里'\n\n// 科学计数法\nnew Intl.NumberFormat('zh-CN', {\n  notation: 'scientific'\n}).format(1234567); // '1.235E6'\n\n// 紧凑格式（大数字缩写）\nnew Intl.NumberFormat('zh-CN', {\n  notation: 'compact', compactDisplay: 'short'\n}).format(1234567); // '123万'\n\n// 格式化为各部分\nconst parts = new Intl.NumberFormat('zh-CN', {\n  style: 'currency', currency: 'CNY'\n}).formatToParts(num);\n// [{ type: 'currency', value: '￥' }, { type: 'integer', value: '1,234,567' }, ...]\n```",
+  "best_practices": ["缓存 NumberFormat 实例", "货币格式使用 ISO 4217 货币代码", "使用 notation: 'compact' 显示大数字", "使用 formatToParts 获取结构化数据"],
+  "common_mistakes": ["货币代码拼写错误", "不缓存实例影响性能", "混淆不同 locale 的千分位和小数点", "百分比格式化传入已乘 100 的值"],
+  "error_cases": [{"error": "Invalid currency code", "solution": "使用 ISO 4217 三位字母货币代码（如 'CNY'、'USD'）"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["intl"], "next_skills": ["intl-relativetimeformat"], "related_skills": ["intl-datetimeformat", "intl-listformat"], "scenarios": ["国际化", "金额显示", "数字格式化"]},
+  "related_terms": ["intl-datetimeformat", "intl-relativetimeformat", "intl"],
+  "tags": ["javascript", "Intl", "国际化", "数字"],
+  "source": "开发者知识图谱"
+}

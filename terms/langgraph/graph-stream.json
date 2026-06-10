@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_graph_stream",
+  "term": "Graph Stream",
+  "translation": "图流式执行",
+  "layer": "术语层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中流式执行编译后图的方法，通过stream/astream在每个节点执行完后逐步输出状态更新，实现执行过程的实时可见。支持多种stream_mode。",
+  "实际_mean义": "app.stream(input)返回一个迭代器，每产出一个事件就yield。stream_mode='updates'输出每个节点的状态更新，stream_mode='values'输出完整状态，stream_mode='messages'输出LLM的逐token生成。",
+  "when_used": "需要实时展示Agent执行过程、构建流式UI、调试Agent中间状态。",
+  "example": "# 更新模式 - 每个节点执行后输出\nfor event in app.stream(input, stream_mode='updates'):\n    for node, update in event.items():\n        print(f'[{node}] {update}')\n\n# 消息模式 - 流式LLM输出\nfor event in app.stream(input, stream_mode='messages'):\n    if event.content:\n        print(event.content, end='', flush=True)\n\n# 异步流式\nasync for event in app.astream(input, stream_mode='updates'):\n    await process_event(event)\n\n# 多模式组合\nasync for event in app.stream(input, stream_mode=['updates', 'messages']):\n    pass",
+  "best_practices": ["根据UI需求选择合适的stream_mode", "异步场景使用astream", "处理流式中断和错误"],
+  "common_mistakes": ["stream_mode选错导致输出不符合预期", "不处理流式迭代中的异常", "在不需要流式时使用stream而非invoke"],
+  "error_cases": [{"error": "流式输出中某个节点执行异常导致迭代中断", "solution": "在流式迭代中捕获异常，实现重连或降级处理"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["graph-invoke", "graph-compile"], "next_skills": ["streaming-lg", "graph-visualize"], "related_skills": ["streaming-lg", "agent-streaming"], "scenarios": ["实时UI更新", "Agent执行监控", "流式对话"]},
+  "related_terms": ["streaming-lg", "graph-invoke", "agent-streaming"],
+  "tags": ["langgraph", "stream", "real-time", "execution"],
+  "source": "LangGraph Documentation - Streaming"
+}

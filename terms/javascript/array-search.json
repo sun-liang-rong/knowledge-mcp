@@ -1,0 +1,19 @@
+{
+  "id": "javascript_array_search",
+  "term": "Array Search Methods",
+  "translation": "数组搜索方法",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "JavaScript 数组上用于查找元素的一组方法，包括 find、findIndex、findLast、findLastIndex、indexOf、lastIndexOf、includes、some 等。",
+  "actual_meaning": "在数组中定位元素的工具集，根据需求返回元素本身、索引或布尔值，是数据查询和条件判断的基础。",
+  "when_used": "需要在数组中查找特定元素、判断元素是否存在、获取元素位置等场景。",
+  "example": "const users = [{id: 1, name: 'Alice'}, {id: 2, name: 'Bob'}, {id: 3, name: 'Charlie'}];\n\n// find 返回元素\nconst bob = users.find(u => u.name === 'Bob');\n\n// findIndex 返回索引\nconst idx = users.findIndex(u => u.id === 2); // 1\n\n// findLast/findLastIndex 从后查找 (ES2023)\nconst last = users.findLast(u => u.id > 1);\n\n// includes 判断存在\n[1, 2, 3].includes(2); // true\n\n// indexOf/lastIndexOf\n['a', 'b', 'a'].indexOf('a'); // 0\n['a', 'b', 'a'].lastIndexOf('a'); // 2",
+  "best_practices": ["对象数组用 find/findIndex 配合回调函数", "基本类型数组用 includes 判断存在性", "需要最后一个匹配项时用 findLast（ES2023）", "indexOf 使用严格相等，不能查找 NaN"],
+  "common_mistakes": ["indexOf 无法找到 NaN，应用 includes 或 find", "find 未找到返回 undefined 而非 null", "includes 使用 SameValueZero 算法，可以找到 NaN 和 -0/+0"],
+  "error_cases": [{"error": "find 返回 undefined 导致后续属性访问报错", "solution": "使用可选链 result?.property 或先判断 result !== undefined"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["javascript_arrays", "javascript_array_iteration"], "next_skills": ["javascript_array_sort"], "related_skills": ["javascript_equality_comparison", "javascript_type_coercion"], "scenarios": ["数据查询", "条件判断", "列表筛选"]},
+  "related_terms": ["Array.prototype.find", "Array.prototype.findIndex", "Array.prototype.includes", "indexOf"],
+  "tags": ["array", "search", "find", "query"],
+  "source": "ECMAScript Specification"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "backend_websocket_auth",
+  "term": "WebSocket Authentication",
+  "translation": "WebSocket 认证",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "WebSocket 连接建立时的身份验证机制，通常在握手阶段通过查询参数、子协议或首条消息传递 Token 进行认证。",
+  "actual_meaning": "WebSocket 不能像 HTTP 那样每个请求携带 Authorization 头，需要在连接握手时完成认证，连接期间保持会话状态。",
+  "when_used": "需要保护 WebSocket 端点的场景，如私聊、实时通知、在线协作等需要识别用户身份的场景。",
+  "example": "// 客户端\nconst ws = new WebSocket('ws://api.com/ws?token=xxx');\n\n// 服务端 (Node.js)\nwss.on('connection', (ws, req) => {\n  const token = new URL(req.url, 'http://localhost').searchParams.get('token');\n  const user = verifyToken(token);\n  if (!user) {\n    ws.close(4001, 'Unauthorized');\n    return;\n  }\n  ws.user = user;\n});",
+  "best_practices": ["使用一次性 Token 而非长期 Token", "连接建立后定期重新验证", "使用 wss:// 加密传输"],
+  "common_mistakes": ["Token 暴露在 URL 中被日志记录", "连接建立后不再验证身份", "未处理认证失败的连接关闭"],
+  "error_cases": [{"error": "WebSocket 连接被拒绝（401）", "solution": "检查 Token 是否有效且未过期，确认认证逻辑正确"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["websocket-server", "authentication"], "next_skills": ["websocket-scaling"], "related_skills": ["authentication"], "scenarios": ["实时聊天认证", "在线游戏身份验证", "推送服务鉴权"]},
+  "related_terms": ["websocket", "authentication", "token", "handshake"],
+  "tags": ["websocket", "auth", "security", "realtime"],
+  "source": "WebSocket 安全最佳实践"
+}

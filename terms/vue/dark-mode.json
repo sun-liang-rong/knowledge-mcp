@@ -1,0 +1,20 @@
+{
+  "id": "vue_dark-mode",
+  "term": "Dark Mode",
+  "translation": "暗黑模式",
+  "layer": "最佳实践层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "为Vue应用提供深色配色方案的功能，通常使用CSS变量、prefers-color-scheme媒体查询和手动切换三种策略。",
+  "实际_meaning": "在实际开发中用于提升用户体验、减少视觉疲劳、节省OLED屏幕电量，已成为现代应用的标准功能。",
+  "实际_meaning": "在实际开发中用于提升用户体验、减少视觉疲劳、节省OLED屏幕电量，已成为现代应用的标准功能。",
+  "when_used": "需要提供暗色界面选项、跟随系统主题、减少夜间使用视觉疲劳时实现。",
+  "example": "const isDark = useDark()\nconst toggleDark = useToggle(isDark)\n// CSS\n// .dark { --bg: #1a1a1a; --text: #e5e5e5; }\n// 或使用 @media (prefers-color-scheme: dark) 自动跟随系统",
+  "best_practices": ["优先跟随系统偏好，同时提供手动切换", "使用CSS变量而非硬编码颜色", "确保图片和图标在暗色背景下的可读性"],
+  "common_mistakes": ["暗色模式下文字对比度不足", "图片在暗色背景下没有适配", "切换时未持久化用户选择"],
+  "error_cases": [{"error": "暗色模式切换后某些组件颜色未变", "solution": "确保所有颜色使用CSS变量，检查组件库是否正确配置暗色主题"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vue_css", "vue_composition-api"], "next_skills": ["vue_theme-switching", "vue_pwa"], "related_skills": ["vue_theme-switching", "vue_css-variables"], "scenarios": ["暗色界面", "系统主题跟随", "护眼模式"]},
+  "related_terms": ["prefers-color-scheme", "useDark", "CSS variables", "theme"],
+  "tags": ["暗黑模式", "用户体验", "CSS", "可访问性"],
+  "source": "VueUse文档"
+}

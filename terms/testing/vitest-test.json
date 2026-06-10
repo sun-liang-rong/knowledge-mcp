@@ -1,0 +1,19 @@
+{
+  "id": "testing_vitest_test",
+  "term": "Vitest",
+  "translation": "Vitest测试框架",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "基于Vite的下一代JavaScript测试框架，兼容Jest API，提供极速的测试执行和原生ESM支持。",
+  "actual_meaning": "Vitest利用Vite的按需转换和ESM原生支持，测试执行速度远超Jest。与Jest API完全兼容（expect、describe、test、mock），迁移成本极低。支持浏览器模式（通过Playwright）、类型测试、覆盖率和快照测试。是Vite项目的首选测试框架。",
+  "when_used": "1. Vite项目的单元测试\n2. 需要极速测试执行的场景\n3. 原生ESM模块测试\n4. Vue/React组件测试",
+  "example": "```javascript\nimport { describe, it, expect, vi } from 'vitest';\n\ndescribe('sum', () => {\n  it('adds 1 + 2 to equal 3', () => {\n    expect(sum(1, 2)).toBe(3);\n  });\n});\n\n// Mock示例\ndescribe('fetchData', () => {\n  it('fetches data from API', async () => {\n    const mockFetch = vi.fn().mockResolvedValue({\n      json: () => ({ data: 'test' })\n    });\n    vi.stubGlobal('fetch', mockFetch);\n\n    const result = await fetchData('/api/data');\n    expect(result).toEqual({ data: 'test' });\n    expect(mockFetch).toHaveBeenCalledWith('/api/data');\n  });\n});\n\n// vitest.config.ts\n// import { defineConfig } from 'vitest/config';\n// export default defineConfig({\n//   test: {\n//     globals: true,\n//     environment: 'jsdom',\n//     coverage: {\n//       provider: 'v8'\n//     }\n//   }\n// });\n```",
+  "best_practices": ["使用vi.fn()和vi.mock()替代jest.fn()和jest.mock()", "配置globals: true避免重复import", "使用v8 coverage provider获得更好性能"],
+  "common_mistakes": ["混用Jest和Vitest的API", "未配置environment导致DOM API不可用", "浏览器模式配置复杂导致无法运行"],
+  "error_cases": [{"error": "vi is not defined", "solution": "确保vitest.config.ts中配置了globals: true或手动import"}, {"error": "ReferenceError: document is not defined", "solution": "配置test.environment为jsdom或happy-dom"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["testing-library"], "related_skills": ["jest-test"], "scenarios": ["Vite项目测试", "快速单元测试"]},
+  "related_terms": ["testing_jest_test"],
+  "tags": ["testing", "Vitest", "Vite", "单元测试", "ESM"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "testing_accessibility-test",
+  "term": "Accessibility Test",
+  "translation": "无障碍测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "验证Web应用是否符合无障碍标准（WCAG），确保残障人士可以正常使用的技术测试方法。",
+  "actual_meaning": "无障碍测试检查WCAG 2.1 AA标准的合规性，包括：可感知（文本替代、颜色对比）、可操作（键盘导航、焦点管理）、可理解（错误提示、一致性）、健壮性（辅助技术兼容）。常用工具包括axe-core、Lighthouse、Pa11y。",
+  "when_used": "1. 合规性要求（ADA、Section 508）\n2. 设计系统组件测试\n3. 公共服务网站\n4. 包容性设计验证",
+  "example": "```javascript\n// axe-core无障碍测试\nimport { describe, it, expect } from 'vitest';\nimport { render } from '@testing-library/react';\nimport axe from 'axe-core';\nimport { Button, Form, Modal } from '../components';\n\ndescribe('Accessibility', () => {\n  it('Button should have no accessibility violations', async () => {\n    const { container } = render(<Button>Click me</Button>);\n    const results = await axe.run(container);\n    expect(results.violations).toHaveLength(0);\n  });\n  \n  it('Form should have proper labels', async () => {\n    const { container } = render(\n      <form>\n        <label htmlFor=\"email\">Email</label>\n        <input id=\"email\" type=\"email\" />\n      </form>\n    );\n    const results = await axe.run(container);\n    expect(results.violations).toHaveLength(0);\n  });\n});\n\n// Playwright无障碍测试\nimport { test, expect } from '@playwright/test';\nimport AxeBuilder from '@axe-core/playwright';\n\ntest('homepage should be accessible', async ({ page }) => {\n  await page.goto('/');\n  \n  const accessibilityScanResults = await new AxeBuilder({ page })\n    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])\n    .analyze();\n  \n  expect(accessibilityScanResults.violations).toEqual([]);\n});\n\n// 键盘导航测试\ntest('should support keyboard navigation', async ({ page }) => {\n  await page.goto('/');\n  \n  // Tab键导航\n  await page.keyboard.press('Tab');\n  const focusedElement = await page.evaluate(() => document.activeElement.tagName);\n  expect(['A', 'BUTTON', 'INPUT']).toContain(focusedElement);\n  \n  // Enter键激活\n  await page.keyboard.press('Enter');\n  \n  // Escape键关闭\n  await page.keyboard.press('Escape');\n});\n\n// Lighthouse无障碍审计\n// lighthouse http://localhost:3000 --only-categories=accessibility --output=json\n```",
+  "best_practices": ["在CI/CD中集成axe-core自动化检查", "测试键盘导航流程", "检查颜色对比度（至少4.5:1）", "测试屏幕阅读器兼容性"],
+  "common_mistakes": ["只做自动化检查忽略手动测试", "忽略颜色对比度", "不测试键盘导航", "忽略ARIA属性的正确使用"],
+  "error_cases": [{"error": "WCAG违规", "solution": "使用axe-core识别违规，按优先级修复"}, {"error": "键盘不可访问", "solution": "确保所有交互元素可聚焦和操作"}, {"error": "屏幕阅读器不兼容", "solution": "添加正确的ARIA标签和角色"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["e2e-test", "html-css"], "next_skills": ["wcag-compliance", "inclusive-design"], "related_skills": ["visual-regression", "e2e-test", "html"], "scenarios": ["合规性测试", "设计系统测试", "公共服务网站"]},
+  "related_terms": ["wcag", "aria", "axe-core", "lighthouse"],
+  "tags": ["测试", "无障碍", "WCAG", "可访问性"],
+  "source": "WCAG 2.1, axe-core, Lighthouse"
+}

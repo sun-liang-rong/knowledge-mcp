@@ -1,0 +1,24 @@
+{
+  "id": "rag_flashrank",
+  "term": "FlashRank",
+  "translation": "快速重排序",
+  "layer": "框架层",
+  "category": "rag",
+  "sub_category": "重排序",
+  "difficulty": "intermediate",
+  "definition": "FlashRank是一个轻量级、超快速的重排序库，使用交叉编码器模型对检索结果进行二次排序，无需GPU即可在CPU上高效运行。",
+  "actual_meaning": "FlashRank的核心优势在于速度——它比传统的交叉编码器重排序器快数倍，非常适合需要低延迟响应的生产环境。它支持多种预训练模型（如ms-marco系列），通过计算查询与每个候选文档的相关性分数来重新排序，将最相关的文档排在前面。对于预算有限或延迟敏感的项目，FlashRank是Cohere Rerank等云端方案的优秀替代品。",
+  "when_used": "1. 需要在RAG管道中添加重排序步骤但对延迟要求严格\n2. 不想依赖外部API服务，需要本地部署的重排序方案\n3. 项目预算有限，无法使用Cohere等付费重排序服务",
+  "example": "```python\nfrom langchain.retrievers import ContextualCompressionRetriever\nfrom langchain_cohere import CohereRerank  # 或使用 FlashRank\nfrom flashrank import Ranker, RerankRequest\n\n# 初始化FlashRank\nranker = Ranker(model_name=\"ms-marco-MiniLM-L-12-v2\")\n\n# 对检索结果重排序\nrequest = RerankRequest(query=\"什么是RAG？\", passages=passages)\nresults = ranker.rerank(request)\n# 返回按相关性重新排序的结果，延迟极低\n```",
+  "common_misunderstanding": "1. 以为FlashRank的效果与大型重排序模型相当，实际上它在速度和效果之间做了取舍，精度可能略低于大模型\n2. 认为重排序可以替代检索阶段的优化，实际上重排序只是对已有结果的二次排序，不能弥补检索阶段的根本缺陷",
+  "error_cases": [
+    {"error": "模型下载失败", "description": "首次使用时模型文件下载超时或网络不通", "solution": "预先下载模型文件到本地，或配置镜像源"},
+    {"error": "重排序后效果反而下降", "description": "小模型对特定领域的语义理解不足", "solution": "尝试不同的预训练模型或在领域数据上微调重排序模型"}
+  ],
+  "related_terms": ["reranking", "cohere_rerank", "cross_encoder", "retrieval_quality"],
+  "tags": ["rag", "重排序", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

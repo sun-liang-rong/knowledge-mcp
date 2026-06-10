@@ -1,0 +1,51 @@
+{
+  "id": "testing_playwright",
+  "term": "Playwright",
+  "translation": "Playwright",
+  "category": "testing",
+  "sub_category": "E2E测试",
+  "difficulty": "intermediate",
+  "definition": "Microsoft开发的端到端测试框架，支持Chromium、Firefox和WebKit。",
+  "actual意义": "Playwright是现代Web应用测试的首选工具。它支持所有主流浏览器，提供了自动等待、网络拦截、多标签页等强大功能。相比Cypress，Playwright支持真正的多浏览器测试，且性能更好。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["unit_testing", "javascript"],
+    "next_skills": ["ci_cd", "visual_testing"],
+    "related_skills": ["testing", "e2e", "cypress"],
+    "scenarios": ["跨浏览器测试", "E2E测试", "回归测试"]
+  },
+  "when_used": [
+    "需要跨浏览器测试时",
+    "测试复杂用户流程时",
+    "需要网络拦截时",
+    "CI/CD集成时"
+  ],
+  "example": "```typescript\n// 1. 基础测试\nimport { test, expect } from '@playwright/test';\n\ntest('homepage has title', async ({ page }) => {\n  await page.goto('https://example.com');\n  await expect(page).toHaveTitle(/Example/);\n});\n\n// 2. 用户登录测试\ntest('user can login', async ({ page }) => {\n  await page.goto('/login');\n  \n  // 填写表单\n  await page.fill('[data-testid=email]', 'user@example.com');\n  await page.fill('[data-testid=password]', 'password123');\n  await page.click('[data-testid=login-button]');\n  \n  // 验证登录成功\n  await expect(page).toHaveURL('/dashboard');\n  await expect(page.locator('[data-testid=welcome]')).toContainText('Welcome');\n});\n\n// 3. 异步操作\ntest('loading data', async ({ page }) => {\n  await page.goto('/data');\n  \n  // 等待元素出现\n  await page.waitForSelector('[data-testid=data-list]');\n  \n  // 等待网络请求\n  await page.waitForResponse(resp => resp.url().includes('/api/data'));\n  \n  // 验证数据\n  const items = page.locator('[data-testid=item]');\n  await expect(items).toHaveCount(10);\n});\n\n// 4. 网络拦截\ntest('mock API response', async ({ page }) => {\n  // 拦截API请求\n  await page.route('/api/users', route => {\n    route.fulfill({\n      status: 200,\n      body: JSON.stringify([\n        { id: 1, name: 'John' },\n        { id: 2, name: 'Jane' }\n      ])\n    });\n  });\n  \n  await page.goto('/users');\n  \n  // 验证mock数据\n  await expect(page.locator('[data-testid=user]')).toHaveCount(2);\n});\n\n// 5. 截图测试\ntest('visual regression', async ({ page }) => {\n  await page.goto('/dashboard');\n  \n  // 等待页面加载\n  await page.waitForLoadState('networkidle');\n  \n  // 截图比较\n  await expect(page).toHaveScreenshot('dashboard.png');\n});\n\n// 6. 多标签页测试\ntest('open in new tab', async ({ page, context }) => {\n  await page.goto('/');\n  \n  // 点击链接打开新标签页\n  const [newPage] = await Promise.all([\n    context.waitForEvent('page'),\n    page.click('[data-testid=external-link]')\n  ]);\n  \n  await newPage.waitForLoadState();\n  await expect(newPage).toHaveURL('https://external.com');\n});\n\n// 7. 文件上传\ntest('file upload', async ({ page }) => {\n  await page.goto('/upload');\n  \n  // 上传文件\n  const fileChooserPromise = page.waitForEvent('filechooser');\n  await page.click('[data-testid=upload-button]');\n  const fileChooser = await fileChooserPromise;\n  await fileChooser.setFiles('test-file.pdf');\n  \n  // 验证上传成功\n  await expect(page.locator('[data-testid=success]')).toBeVisible();\n});\n\n// 8. 自定义配置\n// playwright.config.ts\nimport { defineConfig, devices } from '@playwright/test';\n\nexport default defineConfig({\n  testDir: './tests',\n  fullyParallel: true,\n  forbidOnly: !!process.env.CI,\n  retries: process.env.CI ? 2 : 0,\n  workers: process.env.CI ? 1 : undefined,\n  reporter: 'html',\n  use: {\n    baseURL: 'http://localhost:3000',\n    trace: 'on-first-retry',\n    screenshot: 'only-on-failure'\n  },\n  projects: [\n    {\n      name: 'chromium',\n      use: { ...devices['Desktop Chrome'] }\n    },\n    {\n      name: 'firefox',\n      use: { ...devices['Desktop Firefox'] }\n    },\n    {\n      name: 'webkit',\n      use: { ...devices['Desktop Safari'] }\n    },\n    {\n      name: 'mobile',\n      use: { ...devices['iPhone 13'] }\n    }\n  ],\n  webServer: {\n    command: 'npm run start',\n    url: 'http://localhost:3000'\n  }\n});\n\n// 9. 页面对象模式\nclass LoginPage {\n  constructor(private page) {}\n  \n  async goto() {\n    await this.page.goto('/login');\n  }\n  \n  async login(email: string, password: string) {\n    await this.page.fill('[data-testid=email]', email);\n    await this.page.fill('[data-testid=password]', password);\n    await this.page.click('[data-testid=login-button]');\n  }\n  \n  async getError() {\n    return this.page.locator('[data-testid=error]').textContent();\n  }\n}\n\n// 使用页面对象\ntest('login with page object', async ({ page }) => {\n  const loginPage = new LoginPage(page);\n  \n  await loginPage.goto();\n  await loginPage.login('user@example.com', 'password123');\n  \n  await expect(page).toHaveURL('/dashboard');\n});\n```\n\n```bash\n# 10. 常用命令\n# 安装\nnpm init playwright@latest\n\n# 运行测试\nnpx playwright test\n\n# 运行特定测试\nnpx playwright test login.spec.ts\n\n# 运行特定浏览器\nnpx playwright test --project=chromium\n\n# 查看报告\nnpx playwright show-report\n\n# 录制测试\nnpx playwright codegen\n\n# 调试测试\nnpx playwright test --debug\n```",
+  "common_misunderstanding": [
+    "Playwright比Cypress差：Playwright在很多方面更强大",
+    "Playwright不支持组件测试：Playwright支持组件测试",
+    "Playwright很难学：Playwright的API设计很直观"
+  ],
+  "error_cases": [
+    {
+      "error": "测试不稳定",
+      "description": "测试时而通过时而失败",
+      "solution": "使用自动等待，避免硬编码等待时间"
+    },
+    {
+      "error": "元素找不到",
+      "description": "选择器无法定位元素",
+      "solution": "使用data-testid，避免脆弱的选择器"
+    },
+    {
+      "error": "跨域问题",
+      "description": "测试跨域请求失败",
+      "solution": "配置CORS或使用网络拦截"
+    }
+  ],
+  "related_terms": ["testing", "e2e", "cypress", "selenium"],
+  "tags": ["测试", "Playwright", "E2E", "跨浏览器"],
+  "source": "Playwright官方文档, Playwright最佳实践",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

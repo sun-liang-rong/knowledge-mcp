@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_human_in_the_loop_lg",
+  "term": "Human-in-the-Loop",
+  "translation": "人机协同",
+  "layer": "概念层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中在图执行过程中暂停等待人类输入或审批的机制，通过interrupt实现。Agent在关键决策点暂停，人类审核或提供输入后继续执行。",
+  "actual_meaning": "Human-in-the-Loop让Agent在关键节点\"征求人类意见\"：执行到特定节点时暂停（interrupt_before/interrupt_after），展示当前状态给用户，用户审核、修改或确认后恢复执行。适用于敏感操作审批、结果确认、参数修正等场景。",
+  "when_used": "敏感操作需要人类审批、Agent结果需要人工确认、需要人类提供额外信息。",
+  "example": "from langgraph.graph import StateGraph\n\n# 在特定节点前中断\napp = graph.compile(\n    checkpointer=checkpointer,\n    interrupt_before=['human_review']  # 在此节点前暂停\n)\n\n# 执行到中断点\nconfig = {'configurable': {'thread_id': 'task-1'}}\nresult = app.invoke({'messages': [('user', '发送邮件给客户')]}, config)\n\n# 检查是否在中断点\nstate = app.get_state(config)\nif state.next:  # 还有下一个节点（说明在中断点）\n    print('等待人类审批:', state.values)\n    # 人类审批后继续\n    app.update_state(config, {'approved': True})\n    result = app.invoke(None, config)  # 继续执行",
+  "best_practices": ["在高风险操作前设置中断点", "中断时展示足够的上下文信息", "实现便捷的审批/拒绝界面"],
+  "common_mistakes": ["中断点过多影响自动化效率", "中断时展示的信息不足导致人类无法决策", "不处理人类拒绝的情况"],
+  "error_cases": [{"error": "人类长时间不响应导致任务超时", "solution": "设置中断超时机制，超时后自动取消或升级处理"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["checkpoint-lg", "graph-builder"], "next_skills": ["streaming-lg", "graph-deployment"], "related_skills": ["agent-safety", "agent-guardrails"], "scenarios": ["敏感操作审批", "结果确认", "交互式工作流"]},
+  "related_terms": ["checkpoint-lg", "agent-safety", "streaming-lg"],
+  "tags": ["langgraph", "human-in-the-loop", "approval", "interactive"],
+  "source": "LangGraph Documentation - Human-in-the-Loop"
+}

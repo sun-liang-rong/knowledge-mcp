@@ -1,0 +1,19 @@
+{
+  "id": "javascript_array_buffer_transfer",
+  "term": "ArrayBuffer.transfer",
+  "translation": "ArrayBuffer 转移",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "ArrayBuffer.prototype.transfer() 和 transferToFixedLength() 方法（ES2024）将 ArrayBuffer 的内存所有权转移到新的 ArrayBuffer，原 ArrayBuffer 变为不可用。零拷贝操作，性能极高。",
+  "actual_meaning": "transfer 是零拷贝操作，比 slice 快得多。适合在 Worker 之间传递大数据、处理大型二进制文件等场景。",
+  "when_used": "需要在 Worker 之间传递大型二进制数据、高效处理 ArrayBuffer、调整 ArrayBuffer 大小时使用。",
+  "example": "// transfer 基本用法\nconst buffer = new ArrayBuffer(1024);\nconst view = new Uint8Array(buffer);\nview[0] = 42;\n\n// 转移到新 buffer（零拷贝）\nconst newBuffer = buffer.transfer();\nconsole.log(buffer.detached); // true（原 buffer 不可用）\nconsole.log(new Uint8Array(newBuffer)[0]); // 42\n\n// 调整大小\nconst larger = buffer.transfer(2048); // 扩大到 2048\nconst smaller = buffer.transfer(512); // 缩小到 512\n\n// transferToFixedLength\nconst fixed = buffer.transferToFixedLength(1024);\n\n// 在 Worker 中使用\nconst data = new ArrayBuffer(1024 * 1024);\nworker.postMessage(data, [data]); // 通过 transferable 传递\n// data.byteLength === 0（已转移）",
+  "best_practices": ["使用 transfer 替代 slice 进行 ArrayBuffer 移动", "transfer 后原 buffer 变为 detached，不要再使用", "在 Worker 通信中使用 transferable 避免拷贝", "使用 transferToFixedLength 固定大小"],
+  "common_mistakes": ["transfer 后继续使用原 buffer", "detached 的 buffer 进行读写会报错", "不了解 transfer 是零拷贝的性能优势"],
+  "error_cases": [{"error": "Cannot perform ArrayBuffer.transfer on a detached ArrayBuffer", "solution": "buffer 已经被转移，使用新的 buffer 引用"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["javascript_arraybuffer", "javascript_typed_arrays"], "next_skills": ["javascript_structured_clone_adv"], "related_skills": ["javascript_shared_arraybuffer", "javascript_web_workers"], "scenarios": ["Worker 通信", "大文件处理", "二进制数据处理"]},
+  "related_terms": ["ArrayBuffer", "structured-clone", "SharedArrayBuffer", "Web Workers"],
+  "tags": ["arraybuffer", "transfer", "es2024", "performance"],
+  "source": "ECMAScript 2024"
+}

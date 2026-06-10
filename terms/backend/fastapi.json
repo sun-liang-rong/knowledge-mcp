@@ -1,0 +1,51 @@
+{
+  "id": "backend_fastapi",
+  "term": "FastAPI",
+  "translation": "FastAPI",
+  "category": "backend",
+  "sub_category": "Python框架",
+  "difficulty": "intermediate",
+  "definition": "基于Python类型提示的现代Web框架，用于构建高性能API。",
+  "实际含义": "FastAPI是Python生态中最流行的API框架之一。它基于Starlette和Pydantic，提供自动文档生成、数据验证、类型安全等特性。FastAPI支持异步编程，性能接近Node.js和Go，同时保持Python的简洁性。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["python", "async"],
+    "next_skills": ["microservices", "graphql"],
+    "related_skills": ["pydantic", "async", "api_design"],
+    "scenarios": ["REST API", "微服务", "数据密集型应用"]
+  },
+  "when_used": [
+    "构建REST API时",
+    "开发微服务时",
+    "构建高性能API时",
+    "需要自动API文档时"
+  ],
+  "example": "```python\n# 1. 基础FastAPI应用\nfrom fastapi import FastAPI, HTTPException, Depends, Query, Path\nfrom pydantic import BaseModel, Field\nfrom typing import Optional, List\nfrom datetime import datetime\n\napp = FastAPI(\n    title=\"My API\",\n    description=\"A sample FastAPI application\",\n    version=\"1.0.0\"\n)\n\n# 2. 数据模型\nclass UserBase(BaseModel):\n    username: str = Field(..., min_length=3, max_length=50)\n    email: str = Field(..., pattern=r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+$')\n    full_name: Optional[str] = None\n\nclass UserCreate(UserBase):\n    password: str = Field(..., min_length=8)\n\nclass UserResponse(UserBase):\n    id: int\n    created_at: datetime\n    is_active: bool\n    \n    class Config:\n        from_attributes = True\n\n# 3. 路径操作\n@app.get(\"/\", tags=[\"root\"])\nasync def root():\n    return {\"message\": \"Hello World\"}\n\n# 4. GET请求\n@app.get(\"/users/{user_id}\", response_model=UserResponse, tags=[\"users\"])\nasync def get_user(\n    user_id: int = Path(..., title=\"The user ID\", ge=1),\n    include_posts: bool = Query(False, description=\"Include user posts\")\n):\n    \"\"\"获取用户信息\"\"\"\n    user = await get_user_from_db(user_id)\n    if not user:\n        raise HTTPException(status_code=404, detail=\"User not found\")\n    return user\n\n# 5. POST请求\n@app.post(\"/users\", response_model=UserResponse, status_code=201, tags=[\"users\"])\nasync def create_user(user: UserCreate):\n    \"\"\"创建新用户\"\"\"\n    # 检查用户名是否已存在\n    existing_user = await get_user_by_username(user.username)\n    if existing_user:\n        raise HTTPException(status_code=400, detail=\"Username already registered\")\n    \n    # 创建用户\n    new_user = await create_user_in_db(user)\n    return new_user\n\n# 6. PUT请求\n@app.put(\"/users/{user_id}\", response_model=UserResponse, tags=[\"users\"])\nasync def update_user(\n    user_id: int,\n    user: UserBase\n):\n    \"\"\"更新用户信息\"\"\"\n    existing_user = await get_user_from_db(user_id)\n    if not existing_user:\n        raise HTTPException(status_code=404, detail=\"User not found\")\n    \n    updated_user = await update_user_in_db(user_id, user)\n    return updated_user\n\n# 7. DELETE请求\n@app.delete(\"/users/{user_id}\", status_code=204, tags=[\"users\"])\nasync def delete_user(user_id: int):\n    \"\"\"删除用户\"\"\"\n    existing_user = await get_user_from_db(user_id)\n    if not existing_user:\n        raise HTTPException(status_code=404, detail=\"User not found\")\n    \n    await delete_user_from_db(user_id)\n    return None\n\n# 8. 查询参数\n@app.get(\"/users\", response_model=List[UserResponse], tags=[\"users\"])\nasync def list_users(\n    skip: int = Query(0, ge=0, description=\"Skip items\"),\n    limit: int = Query(10, ge=1, le=100, description=\"Limit items\"),\n    search: Optional[str] = Query(None, description=\"Search by username or email\")\n):\n    \"\"\"获取用户列表\"\"\"\n    users = await get_users_from_db(skip=skip, limit=limit, search=search)\n    return users\n\n# 9. 依赖注入\nclass PaginationParams:\n    def __init__(self, skip: int = 0, limit: int = 100):\n        self.skip = skip\n        self.limit = limit\n\n@app.get(\"/items\", tags=[\"items\"])\nasync def list_items(\n    pagination: PaginationParams = Depends(PaginationParams)\n):\n    \"\"\"获取项目列表（带分页）\"\"\"\n    items = await get_items_from_db(pagination.skip, pagination.limit)\n    return items\n\n# 10. 数据库依赖\nfrom sqlalchemy.ext.asyncio import create_async_engine, AsyncSession\nfrom sqlalchemy.orm import sessionmaker\n\nDATABASE_URL = \"postgresql+asyncpg://user:password@localhost/db\"\nengine = create_async_engine(DATABASE_URL)\nasync_session = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)\n\nasync def get_db():\n    async with async_session() as session:\n        try:\n            yield session\n            await session.commit()\n        except Exception:\n            await session.rollback()\n            raise\n        finally:\n            await session.close()\n\n@app.get(\"/items\", tags=[\"items\"])\nasync def list_items(\n    db: AsyncSession = Depends(get_db),\n    skip: int = 0,\n    limit: int = 100\n):\n    \"\"\"获取项目列表\"\"\"\n    result = await db.execute(select(Item).offset(skip).limit(limit))\n    items = result.scalars().all()\n    return items\n\n# 11. 中间件\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"*\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\n# 12. 后台任务\nfrom fastapi import BackgroundTasks\n\ndef send_email(email: str, message: str):\n    \"\"\"发送邮件（后台任务）\"\"\"\n    print(f\"Sending email to {email}: {message}\")\n\n@app.post(\"/send-notification\", tags=[\"notifications\"])\nasync def send_notification(\n    email: str,\n    message: str,\n    background_tasks: BackgroundTasks\n):\n    \"\"\"发送通知（异步）\"\"\"\n    background_tasks.add_task(send_email, email, message)\n    return {\"message\": \"Notification scheduled\"}\n\n# 13. 文件上传\nfrom fastapi import UploadFile, File\n\n@app.post(\"/upload\", tags=[\"files\"])\nasync def upload_file(\n    file: UploadFile = File(...)\n):\n    \"\"\"上传文件\"\"\"\n    if not file.content_type.startswith(\"image/\"):\n        raise HTTPException(status_code=400, detail=\"File must be an image\")\n    \n    content = await file.read()\n    file_path = f\"uploads/{file.filename}\"\n    with open(file_path, \"wb\") as buffer:\n        buffer.write(content)\n    \n    return {\"filename\": file.filename, \"size\": len(content)}\n\n# 14. WebSocket\nfrom fastapi import WebSocket, WebSocketDisconnect\n\n@app.websocket(\"/ws\")\nasync def websocket_endpoint(websocket: WebSocket):\n    await websocket.accept()\n    try:\n        while True:\n            data = await websocket.receive_text()\n            await websocket.send_text(f\"Message: {data}\")\n    except WebSocketDisconnect:\n        print(\"Client disconnected\")\n\n# 15. 错误处理\nfrom fastapi import Request\nfrom fastapi.responses import JSONResponse\n\n@app.exception_handler(Exception)\nasync def global_exception_handler(request: Request, exc: Exception):\n    return JSONResponse(\n        status_code=500,\n        content={\"detail\": \"Internal server error\"}\n    )\n\n# 16. 测试\nfrom fastapi.testclient import TestClient\nimport pytest\n\nclient = TestClient(app)\n\ndef test_read_main():\n    response = client.get(\"/\")\n    assert response.status_code == 200\n    assert response.json() == {\"message\": \"Hello World\"}\n\ndef test_create_user():\n    response = client.post(\n        \"/users\",\n        json={\n            \"username\": \"testuser\",\n            \"email\": \"test@example.com\",\n            \"password\": \"strongpassword\"\n        }\n    )\n    assert response.status_code == 201\n```\n\n```bash\n# 运行应用\nuvicorn main:app --reload --host 0.0.0.0 --port 8000\n\n# 访问API文档\n# http://localhost:8000/docs      # Swagger UI\n# http://localhost:8000/redoc     # ReDoc\n```",
+  "common_misunderstanding": [
+    "FastAPI只能做API：也可以做Web应用",
+    "忽略数据验证：应该充分利用Pydantic",
+    "不使用异步：应该尽可能使用async/await"
+  ],
+  "error_cases": [
+    {
+      "error": "验证错误",
+      "description": "请求数据不符合模型定义",
+      "solution": "检查Pydantic模型定义，确保数据格式正确"
+    },
+    {
+      "error": "依赖注入失败",
+      "description": "依赖项创建失败",
+      "solution": "检查依赖项的实现，确保正确yield"
+    },
+    {
+      "error": "性能问题",
+      "description": "同步代码阻塞事件循环",
+      "solution": "使用异步操作，或使用run_in_executor"
+    }
+  ],
+  "related_terms": ["python", "pydantic", "starlette", "uvicorn", "openapi"],
+  "tags": ["后端", "FastAPI", "Python", "API"],
+  "source": "FastAPI官方文档, FastAPI最佳实践",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

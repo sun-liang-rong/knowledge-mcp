@@ -1,0 +1,25 @@
+{
+  "id": "typescript_type_predicate",
+  "term": "Type Predicate",
+  "translation": "类型谓词",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "使用'is'关键字定义返回类型为类型守卫的函数",
+  "actual_meaning": "类型谓词是自定义类型守卫的返回类型语法。函数返回boolean，但TypeScript会根据返回true时参数的类型来缩窄类型。格式为parameterName is Type",
+  "when_used": "1. 过滤数组中的特定类型\n2. 验证API响应\n3. 检查DOM元素类型\n4. 类型安全的数据验证",
+  "example": "```typescript\n// 基础类型谓词\nfunction isString(value: unknown): value is string {\n  return typeof value === 'string';\n}\n\n// 过滤null/undefined\nfunction isDefined<T>(value: T | null | undefined): value is T {\n  return value !== null && value !== undefined;\n}\n\nconst items: (string | null)[] = ['a', null, 'b', null];\nconst strings: string[] = items.filter(isDefined);\n\n// 对象类型谓词\ninterface User { name: string; email: string; }\ninterface Admin extends User { role: 'admin'; }\n\nfunction isAdmin(user: User): user is Admin {\n  return 'role' in user && (user as Admin).role === 'admin';\n}\n\n// 数组过滤\nfunction processUsers(users: User[]) {\n  const admins = users.filter(isAdmin);\n  admins.forEach(a => console.log(a.role)); // 类型安全\n}\n```",
+  "best_practices": ["类型谓词函数应保持简单", "使用泛型提高复用性", "在filter中使用类型谓词"],
+  "common_mistakes": ["类型谓词与实际检查不一致", "返回值类型写错", "在复杂条件中类型谓词不生效"],
+  "error_cases": [{"error": "过滤后类型未正确缩窄", "solution": "确保filter回调使用类型谓词函数而非普通boolean"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["typescript-type-guard", "typescript-generics"],
+    "next_skills": ["conditional-types", "branded-types"],
+    "related_skills": ["type-guard", "type-narrowing"],
+    "scenarios": ["数据过滤", "类型验证"]
+  },
+  "related_terms": ["type-guard", "type-narrowing", "generics"],
+  "tags": ["TypeScript", "类型谓词", "类型守卫"],
+  "source": "TypeScript Handbook"
+}

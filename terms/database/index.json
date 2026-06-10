@@ -1,0 +1,38 @@
+{
+  "id": "database_index",
+  "term": "Index",
+  "translation": "索引",
+  "category": "database",
+  "sub_category": "性能优化",
+  "difficulty": "intermediate",
+  "definition": "数据库中用于加速数据检索的数据结构，类似于书籍的目录。",
+  "actual_meaning": "索引是数据库性能优化的核心技术。它通过创建额外的数据结构（如B树、哈希表、位图等）来加速查询。虽然索引能显著提高读取性能，但会增加存储空间并降低写入性能。常见的索引类型包括主键索引、唯一索引、复合索引、全文索引等。",
+  "when_used": "1. 查询速度慢需要优化时\n2. WHERE子句中频繁使用的列\n3. JOIN操作中使用的列\n4. ORDER BY或GROUP BY的列\n5. 需要保证数据唯一性时",
+  "example": "```sql\n-- 1. 创建索引\n-- 单列索引\nCREATE INDEX idx_users_email ON users(email);\n\n-- 唯一索引\nCREATE UNIQUE INDEX idx_users_username ON users(username);\n\n-- 复合索引\nCREATE INDEX idx_orders_user_date ON orders(user_id, created_at);\n\n-- 部分索引（PostgreSQL）\nCREATE INDEX idx_active_users ON users(email) WHERE status = 'active';\n\n-- 全文索引\nCREATE FULLTEXT INDEX idx_posts_content ON posts(title, content);\n\n-- 2. 查看索引\n-- MySQL\nSHOW INDEX FROM users;\n\n-- PostgreSQL\nSELECT * FROM pg_indexes WHERE tablename = 'users';\n\n-- 3. 分析查询性能\nEXPLAIN ANALYZE SELECT * FROM users WHERE email = 'user@example.com';\n\n-- 4. 索引使用示例\n-- 好的查询：使用索引\nSELECT * FROM users WHERE email = 'user@example.com';\n\n-- 差的查询：索引失效\nSELECT * FROM users WHERE YEAR(created_at) = 2023; -- 函数导致索引失效\n\n-- 优化后\nSELECT * FROM users WHERE created_at >= '2023-01-01' \n  AND created_at < '2024-01-01';\n\n-- 5. 复合索引设计原则\n-- 最左前缀原则\n-- 索引：(user_id, status, created_at)\n\n-- 可以使用索引的查询\nSELECT * FROM orders WHERE user_id = 1;\nSELECT * FROM orders WHERE user_id = 1 AND status = 'pending';\nSELECT * FROM orders WHERE user_id = 1 AND status = 'pending' \n  AND created_at > '2023-01-01';\n\n-- 不能使用索引的查询\nSELECT * FROM orders WHERE status = 'pending'; -- 缺少最左列\nSELECT * FROM orders WHERE created_at > '2023-01-01'; -- 缺少最左列\n\n-- 6. 索引维护\n-- 重建索引（PostgreSQL）\nREINDEX INDEX idx_users_email;\n\n-- 删除索引\nDROP INDEX idx_users_email;\n\n-- 7. 监控索引使用情况\n-- PostgreSQL\nSELECT schemaname, tablename, indexname, idx_scan, idx_tup_read\nFROM pg_stat_user_indexes\nWHERE schemaname = 'public'\nORDER BY idx_scan DESC;\n```\n\n```typescript\n// 8. TypeORM中的索引定义\nimport { Entity, Column, Index } from 'typeorm';\n\n@Entity()\n@Index(['email', 'status'])  // 复合索引\nexport class User {\n  @PrimaryGeneratedColumn()\n  id: number;\n  \n  @Column()\n  @Index()  // 单列索引\n  email: string;\n  \n  @Column()\n  username: string;\n  \n  @Column()\n  status: string;\n  \n  @Column()\n  created_at: Date;\n}\n\n// 9. Prisma中的索引定义\n// schema.prisma\n// model User {\n//   id        Int      @id @default(autoincrement())\n//   email     String   @unique\n//   username  String   @unique\n//   status    String\n//   createdAt DateTime @default(now())\n//   \n//   @@index([email, status])\n//   @@index([createdAt])\n// }\n```",
+  "common_misunderstanding": "1. 索引越多越好：过多索引会降低写入性能\n2. 忽略索引维护：索引需要定期重建和优化\n3. 不理解最左前缀：复合索引的列顺序很重要\n4. 在小表上创建索引：小表全表扫描可能更快\n5. 忽略索引选择性：低选择性列（如性别）不适合创建索引",
+  "error_cases": [
+    {
+      "error": "查询仍然慢",
+      "description": "创建索引后查询速度没有明显提升",
+      "solution": "使用EXPLAIN分析查询计划，检查索引是否被使用"
+    },
+    {
+      "error": "写入性能下降",
+      "description": "创建索引后INSERT/UPDATE变慢",
+      "solution": "评估索引必要性，考虑延迟索引创建"
+    },
+    {
+      "error": "索引失效",
+      "description": "查询没有使用预期的索引",
+      "solution": "检查查询条件，避免在索引列上使用函数"
+    }
+  ],
+  "related_terms": ["b_tree", "hash_index", "composite_index", "covering_index", "query_optimization", "explain"],
+  "upstream_concepts": ["数据库原理", "数据结构", "查询优化"],
+  "downstream_concepts": ["查询性能", "数据库调优", "高并发系统"],
+  "tags": ["数据库", "索引", "性能优化", "SQL"],
+  "source": "MySQL官方文档, PostgreSQL官方文档, 高性能MySQL",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

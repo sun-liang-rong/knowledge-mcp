@@ -1,0 +1,19 @@
+{
+  "id": "javascript_promise_finally",
+  "term": "Promise.prototype.finally",
+  "translation": "Promise.prototype.finally",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "Promise.prototype.finally() 注册一个回调函数，在 Promise settled（无论 fulfilled 还是 rejected）后执行，用于清理操作。回调不接收参数，且不会改变 Promise 的结果。",
+  "actual_meaning": "类似 try-catch-finally 中的 finally，用于执行必须的清理操作（关闭加载状态、释放资源、清理定时器等），无论成功失败都会执行。",
+  "when_used": "需要在异步操作完成后执行清理逻辑、关闭 loading 状态、释放资源、记录日志等场景。",
+  "example": "// 基本用法\nfetch('/api/data')\n  .then(res => res.json())\n  .then(data => console.log(data))\n  .catch(err => console.error(err))\n  .finally(() => {\n    hideLoading(); // 无论成功失败都执行\n  });\n\n// async/await 中的等价写法\nasync function loadData() {\n  showLoading();\n  try {\n    const data = await fetch('/api/data').then(r => r.json());\n    console.log(data);\n  } catch (err) {\n    console.error(err);\n  } finally {\n    hideLoading();\n  }\n}\n\n// finally 不改变返回值\nPromise.resolve(42)\n  .finally(() => 'ignored')\n  .then(v => console.log(v)); // 42",
+  "best_practices": ["使用 finally 执行必须的清理操作", "finally 回调不应有返回值或抛出错误", "配合 async/await 的 try-finally 使用"],
+  "common_mistakes": ["在 finally 中返回 Promise 会改变链的等待时间", "finally 中抛出错误会覆盖原始结果", "混淆 finally 和 catch 的用途"],
+  "error_cases": [{"error": "finally callback throws", "solution": "finally 中的错误会覆盖原始的 fulfilled/rejected 值，确保 finally 不抛错"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_promise"], "next_skills": ["javascript_promise_all_settled"], "related_skills": ["javascript_error_handling", "javascript_async_await"], "scenarios": ["loading 状态管理", "资源清理", "日志记录"]},
+  "related_terms": ["Promise.prototype.then", "Promise.prototype.catch", "async-await"],
+  "tags": ["promise", "async", "es2018", "finally"],
+  "source": "ECMAScript 2018"
+}

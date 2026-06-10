@@ -1,0 +1,25 @@
+{
+  "id": "js_async_iterators",
+  "term": "Async Iterators",
+  "translation": "异步迭代器",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "异步遍历数据的迭代器。",
+  "实际含义": "异步迭代器是ES2018引入的特性，用于异步遍历数据。它使用Symbol.asyncIterator和for await...of循环。异步迭代器适用于流式数据、分页API、实时数据等场景。",
+  "when_used": "1. 流式数据\n2. 分页API\n3. 实时数据\n4. 异步生成器\n5. WebSocket",
+  "example": "```javascript\n// 1. 异步迭代器协议\nconst asyncIterator = {\n  next() {\n    return Promise.resolve({ value: 1, done: false });\n  }\n};\n\n// 2. 异步可迭代对象\nconst asyncIterable = {\n  [Symbol.asyncIterator]() {\n    let i = 0;\n    return {\n      next() {\n        return new Promise(resolve => {\n          setTimeout(() => {\n            resolve(i < 3\n              ? { value: i++, done: false }\n              : { done: true });\n          }, 1000);\n        });\n      }\n    };\n  }\n};\n\n// 3. for await...of\nfor await (const value of asyncIterable) {\n  console.log(value); // 0, 1, 2\n}\n\n// 4. 异步生成器\nasync function* asyncGenerator() {\n  let i = 0;\n  while (i < 3) {\n    await new Promise(resolve => setTimeout(resolve, 1000));\n    yield i++;\n  }\n}\n\nfor await (const num of asyncGenerator()) {\n  console.log(num);\n}\n\n// 5. 实际应用\nasync function* paginate(url) {\n  let page = 1;\n  while (true) {\n    const response = await fetch(`${url}?page=${page}`);\n    const data = await response.json();\n    if (data.length === 0) break;\n    yield* data;\n    page++;\n  }\n}\n\nfor await (const item of paginate('/api/items')) {\n  console.log(item);\n}\n\n// 6. 流式数据\nasync function* streamData(stream) {\n  const reader = stream.getReader();\n  try {\n    while (true) {\n      const { done, value } = await reader.read();\n      if (done) break;\n      yield value;\n    }\n  } finally {\n    reader.releaseLock();\n  }\n}\n```",
+  "best_practices": ["使用异步生成器", "使用for await...of", "处理流式数据"],
+  "common_mistakes": ["不理解异步迭代", "不处理错误", "内存泄漏"],
+  "error_cases": [{"error": "异步迭代错误", "solution": "使用try/catch处理"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "iterators", "async"],
+    "next_skills": ["streams", "real_time"],
+    "related_skills": ["async", "generator", "stream"],
+    "scenarios": ["流式数据", "分页API", "实时数据"]
+  },
+  "related_terms": ["async_generator", "for_await", "stream", "symbol_async_iterator"],
+  "tags": ["JavaScript", "异步迭代器", "ES2018"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

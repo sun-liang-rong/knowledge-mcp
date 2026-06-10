@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_child-process",
+  "term": "Child Process",
+  "translation": "子进程",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 的 child_process 模块，用于创建和管理子进程，执行外部命令或运行独立的 Node 脚本。",
+  "actual_meaning": "通过 spawn、exec、execFile、fork 等方法创建操作系统级子进程，实现 CPU 密集型任务卸载和外部命令调用。",
+  "when_used": "执行 shell 命令、调用外部程序、CPU 密集型计算、并行处理任务。",
+  "example": "const { spawn, exec } = require('child_process');\n\n// spawn: 流式处理大量输出\nconst ls = spawn('ls', ['-la']);\nls.stdout.on('data', (data) => console.log(data.toString()));\n\n// exec: 获取完整输出\nexec('node --version', (err, stdout) => {\n  console.log(stdout);\n});\n\n// fork: 创建 Node 子进程\nconst child = fork('./worker.js');\nchild.send({ task: 'compute' });",
+  "best_practices": ["大量输出用 spawn，少量输出用 exec", "始终处理错误和退出事件", "使用 fork 创建 Node 子进程以利用 IPC 通信"],
+  "common_mistakes": ["用 exec 处理大量输出导致缓冲区溢出", "不处理子进程的 error 和 exit 事件", "忘记关闭子进程的 stdin 导致进程挂起"],
+  "error_cases": [{"error": "ERR_CHILD_PROCESS_STDIO_MAXBUFFER: stdout maxBuffer length exceeded", "solution": "改用 spawn 替代 exec，或增大 maxBuffer 选项"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["event-emitter", "streams-readable"], "next_skills": ["worker-threads", "cluster"], "related_skills": ["worker-threads", "process"], "scenarios": ["调用外部 CLI 工具", "并行任务处理", "构建系统集成"]},
+  "related_terms": ["spawn", "exec", "fork", "execFile", "process"],
+  "tags": ["core-module", "process", "parallelism"],
+  "source": "Node.js Documentation"
+}

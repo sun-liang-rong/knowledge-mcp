@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_helm-template",
+  "term": "Helm Template",
+  "translation": "Helm 模板",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Helm Chart 中使用 Go 模板语言编写的 Kubernetes 资源定义文件",
+  "actual_meaning": "Helm 模板通过 {{ }} 语法引用 values.yaml 中的值，支持条件判断、循环、函数调用等，生成最终的 K8s 资源清单",
+  "when_used": "创建或修改 Helm Chart 的模板文件时",
+  "example": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: {{ include \"mychart.fullname\" . }}\n  labels:\n    {{- include \"mychart.labels\" . | nindent 4 }}\nspec:\n  replicas: {{ .Values.replicaCount }}\n  selector:\n    matchLabels:\n      {{- include \"mychart.selectorLabels\" . | nindent 6 }}\n  template:\n    spec:\n      containers:\n        - name: {{ .Chart.Name }}\n          image: \"{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}\"",
+  "best_practices": ["使用 _helpers.tpl 定义可复用的命名模板", "使用 include 替代 template", "使用 nindent 控制缩进"],
+  "common_mistakes": ["模板语法错误导致渲染失败", "未处理 nil 值导致 panic", "缩进错误导致 YAML 格式无效"],
+  "error_cases": [{"error": "template: got undefined function", "solution": "检查函数名拼写，确认已导入需要的函数库"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["kubernetes_helm-chart"], "next_skills": ["kubernetes_helm-values", "kubernetes_helm-hooks"], "related_skills": ["kubernetes_helm-values"], "scenarios": ["Chart 开发", "资源模板化"]},
+  "related_terms": ["helm-chart", "helm-values", "helm-hooks"],
+  "tags": ["helm", "template", "go-template"],
+  "source": "Helm 官方文档"
+}

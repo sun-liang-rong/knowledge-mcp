@@ -1,0 +1,21 @@
+{
+  "id": "nestjs_dependency_injection",
+  "term": "Dependency Injection",
+  "translation": "依赖注入",
+  "layer": "概念层",
+  "category": "nestjs",
+  "sub_category": "NestJS框架",
+  "difficulty": "intermediate",
+  "definition": "一种设计模式，通过外部容器管理对象的创建和依赖关系，而非由对象自己创建依赖。",
+  "actual_meaning": "依赖注入是NestJS的核心机制。通过@Injectable装饰器标记可注入的类，通过constructor声明依赖，NestJS的IoC容器自动创建和注入依赖。这实现了松耦合、可测试和可维护的代码结构。",
+  "when_used": "1. 服务之间共享依赖\n2. 数据库连接注入\n3. 配置服务注入\n4. 测试时Mock依赖",
+  "example": "```typescript\n@Injectable()\nexport class UserService {\n  constructor(\n    @InjectRepository(User)\n    private userRepo: Repository<User>,\n    private emailService: EmailService,\n  ) {}\n\n  async createUser(dto: CreateUserDto) {\n    const user = await this.userRepo.save(dto);\n    await this.emailService.sendWelcome(user.email);\n    return user;\n  }\n}\n```",
+  "common_misunderstanding": "1. DI不是全局变量\n2. 循环依赖需要特殊处理\n3. 不是所有类都需要注入",
+  "error_cases": [{"error": "循环依赖", "description": "两个服务互相注入导致启动失败", "solution": "使用forwardRef()或重构代码结构"}],
+  "related_terms": ["nestjs_module", "nestjs_service", "nestjs_provider", "ioc_container"],
+  "tags": ["nestjs", "NestJS框架", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "frontend_view_transitions",
+  "term": "View Transitions API",
+  "translation": "视图过渡API",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "在不同视图或页面状态之间创建平滑的过渡动画",
+  "actual_meaning": "View Transitions API让页面切换动画变得简单。支持SPA的DOM状态切换动画，也支持MPA的跨页面过渡。通过伪元素控制动画效果",
+  "when_used": "1. 页面切换动画\n2. 路由过渡效果\n3. 列表项增删动画\n4. 主题切换动画",
+  "example": "```javascript\n// SPA视图过渡\ndocument.startViewTransition(() => {\n  mainContent.innerHTML = newContent;\n});\n\n// 自定义动画\n// CSS:\n::view-transition-old(root) {\n  animation: fade-out 0.3s ease-out;\n}\n::view-transition-new(root) {\n  animation: fade-in 0.3s ease-in;\n}\n\n// 特定元素过渡\n::view-transition-old(hero-image) {\n  animation: slide-out 0.3s;\n}\n::view-transition-new(hero-image) {\n  animation: slide-in 0.3s;\n}\n```",
+  "best_practices": ["使用view-transition-name标记需要动画的元素", "提供优雅降级方案", "控制动画时长避免影响用户体验"],
+  "common_mistakes": ["不检查浏览器支持", "对所有元素都添加过渡", "动画时间过长"],
+  "error_cases": [{"error": "视图过渡不生效", "solution": "检查浏览器支持并添加view-transition-name"}],
+  "skill_tree": {
+    "level": "advanced",
+    "prerequisites": ["css-animations", "dom-manipulation"],
+    "next_skills": ["page-transitions", "animation-library"],
+    "related_skills": ["css-animations", "web-animations-api"],
+    "scenarios": ["页面切换", "路由动画"]
+  },
+  "related_terms": ["animations", "spa", "routing"],
+  "tags": ["View Transitions", "页面过渡", "动画"],
+  "source": "MDN Web Docs"
+}

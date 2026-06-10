@@ -1,0 +1,32 @@
+{
+  "id": "python_celery",
+  "term": "Celery",
+  "translation": "Celery异步任务队列",
+  "layer": "框架层",
+  "category": "python",
+  "sub_category": "异步与分布式",
+  "difficulty": "intermediate",
+  "definition": "Celery是Python中最流行的分布式任务队列框架，用于处理异步任务和定时任务。它通过消息中间件（如RabbitMQ、Redis）在多个worker进程间分发任务。",
+  "actual_meaning": "Celery是Python Web应用中处理耗时操作的标准方案。将邮件发送、图片处理、报表生成等耗时任务放到后台异步执行，避免阻塞Web请求。它支持任务重试、结果存储、定时任务（Celery Beat）等企业级功能。",
+  "when_used": "1. 异步发送邮件、短信通知\n2. 图片/视频处理和文件转换\n3. 定时报表生成和数据同步\n4. 耗时的API调用和爬虫任务",
+  "example": "```python\n# celery_app.py - 配置\nfrom celery import Celery\n\napp = Celery('myproject',\n             broker='redis://localhost:6379/0',\n             backend='redis://localhost:6379/1')\n\napp.conf.beat_schedule = {\n    'daily-report': {\n        'task': 'tasks.generate_report',\n        'schedule': 86400.0,  # 每24小时\n    },\n}\n\n# tasks.py - 定义任务\n@app.task(bind=True, max_retries=3, default_retry_delay=60)\ndef send_email(self, to: str, subject: str, body: str):\n    try:\n        # 发送邮件逻辑\n        print(f\"发送邮件到 {to}\")\n        return {\"status\": \"sent\", \"to\": to}\n    except Exception as exc:\n        raise self.retry(exc=exc)\n\n@app.task\ndef generate_report():\n    # 生成报表逻辑\n    return {\"report_id\": 1, \"status\": \"completed\"}\n\n# views.py - 调用任务\nresult = send_email.delay(\"user@example.com\", \"欢迎\", \"注册成功\")\nprint(result.id)  # 任务ID\nprint(result.get(timeout=10))  # 等待结果\n```",
+  "common_misunderstanding": "1. 直接在任务中传递复杂对象——任务参数应为可JSON序列化的基础类型\n2. 忘记启动worker——Celery任务提交后需要有运行中的worker来执行\n3. 过度使用result.get()——同步等待结果会失去异步的意义，应使用回调或状态轮询",
+  "error_cases": [
+    {
+      "error": "任务超时被worker杀死",
+      "description": "任务执行时间超过soft_time_limit时会收到SoftTimeLimitExceeded异常",
+      "solution": "设置合理的soft_time_limit和task_time_limit，或在任务中捕获该异常"
+    },
+    {
+      "error": "消息中间件连接失败",
+      "description": "Redis或RabbitMQ不可用时任务无法发送",
+      "solution": "配置broker连接重试和故障转移，确保中间件高可用"
+    }
+  ],
+  "related_terms": ["python_rabbitmq", "python_redis", "python_asyncio", "python_dramatiq"],
+  "tags": ["python", "异步与分布式", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

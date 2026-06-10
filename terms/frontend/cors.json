@@ -1,0 +1,25 @@
+{
+  "id": "frontend_cors",
+  "term": "CORS",
+  "translation": "跨域资源共享",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "浏览器安全机制，允许网页从不同源的服务器请求资源",
+  "actual_meaning": "CORS是浏览器的同源策略扩展。服务器通过HTTP头告诉浏览器是否允许跨域请求。开发中经常遇到CORS错误，需要在后端配置Access-Control-Allow-Origin等响应头",
+  "when_used": "1. 前后端分离架构\n2. 第三方API调用\n3. CDN资源加载\n4. 微前端通信",
+  "example": "```javascript\n// 后端配置 (Express)\nconst cors = require('cors');\napp.use(cors({\n  origin: 'https://example.com',\n  methods: ['GET', 'POST', 'PUT', 'DELETE'],\n  credentials: true\n}));\n\n// 预检请求\napp.options('*', cors());\n\n// 手动设置响应头\napp.use((req, res, next) => {\n  res.header('Access-Control-Allow-Origin', 'https://example.com');\n  res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');\n  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');\n  next();\n});\n```",
+  "best_practices": ["精确配置允许的域名", "限制允许的HTTP方法", "正确处理预检请求"],
+  "common_mistakes": ["使用通配符 * 允许所有域名", "忽略预检请求", "credentials与通配符冲突"],
+  "error_cases": [{"error": "Access-Control-Allow-Origin: * 与 credentials: true 冲突", "solution": "指定具体域名替代通配符"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["http-protocol", "browser-security"],
+    "next_skills": ["api-security", "oauth"],
+    "related_skills": ["same-origin-policy", "preflight-request"],
+    "scenarios": ["API开发", "前后端分离"]
+  },
+  "related_terms": ["same-origin-policy", "http-headers", "api-security"],
+  "tags": ["CORS", "跨域", "安全"],
+  "source": "MDN Web Docs"
+}

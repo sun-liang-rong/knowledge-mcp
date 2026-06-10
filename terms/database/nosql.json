@@ -1,0 +1,37 @@
+{
+  "id": "database_nosql",
+  "term": "NoSQL",
+  "translation": "非关系型数据库",
+  "layer": "概念层",
+  "category": "database",
+  "sub_category": "数据库类型",
+  "difficulty": "beginner",
+  "definition": "不使用传统关系模型的数据库，提供灵活的数据模型、水平扩展能力和高性能。",
+  "actual_meaning": "NoSQL数据库包括文档型（MongoDB）、键值型（Redis）、列族型（Cassandra）和图数据库（Neo4j）等类型。它们通常牺牲强一致性换取高可用性和分区容错性（CAP理论），适合处理海量数据、高并发和非结构化数据。在现代架构中，NoSQL常与关系型数据库配合使用（多数据库架构）。",
+  "when_used": "1. 数据模型不确定或频繁变化时\n2. 需要处理海量数据和高并发时\n3. 存储非结构化或半结构化数据时\n4. 需要水平扩展时\n5. 特定场景如缓存、搜索、图关系时",
+  "example": "```typescript\n// 键值型 - Redis\nimport Redis from 'ioredis';\nconst redis = new Redis();\nawait redis.set('user:1:name', 'John');\nconst name = await redis.get('user:1:name');\n\n// 文档型 - MongoDB\nimport { MongoClient } from 'mongodb';\nconst client = new MongoClient('mongodb://localhost:27017');\nconst db = client.db('myapp');\nawait db.collection('users').insertOne({\n  name: 'John',\n  email: 'john@example.com',\n  address: { city: 'Beijing', zip: '100000' }\n});\n\n// 列族型 - Cassandra（概念示例）\n// CREATE TABLE users (\n//   user_id UUID PRIMARY KEY,\n//   name TEXT,\n//   email TEXT\n// );\n\n// 图数据库 - Neo4j\n// MATCH (u:User)-[:FOLLOWS]->(f:User)\n// WHERE u.name = 'John'\n// RETURN f.name\n```",
+  "common_misunderstanding": "1. NoSQL不需要设计数据模型：仍然需要根据查询模式设计数据模型\n2. NoSQL比SQL更快：性能取决于具体场景和使用方式\n3. NoSQL完全取代SQL：两者适用场景不同，通常互补使用",
+  "error_cases": [
+    {
+      "error": "数据模型设计不当",
+      "description": "像关系型数据库一样设计NoSQL数据模型",
+      "solution": "根据查询模式反范式化设计，利用嵌套文档和冗余"
+    },
+    {
+      "error": "一致性问题",
+      "description": "误以为NoSQL提供强一致性",
+      "solution": "了解最终一致性模型，关键操作使用读写关注级别"
+    },
+    {
+      "error": "选型错误",
+      "description": "在需要强事务的场景使用NoSQL",
+      "solution": "评估业务需求，必要时使用关系型数据库或多数据库架构"
+    }
+  ],
+  "related_terms": ["mongodb", "redis", "cassandra", "neo4j", "cap-theorem", "base-theory"],
+  "tags": ["数据库", "NoSQL", "非关系型", "入门"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

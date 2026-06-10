@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-web-search",
+  "term": "Claude Code Web Search",
+  "translation": "Claude Code网页搜索",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code通过搜索引擎搜索互联网信息的工具，获取最新的技术文档和解决方案",
+  "actual_meaning": "WebSearch工具允许Claude搜索互联网获取最新信息，突破训练数据的时间限制。搜索结果以markdown格式返回。支持域名过滤。是Claude Code获取实时信息的关键能力",
+  "when_used": "查找最新技术文档、搜索错误解决方案、研究最佳实践、获取最新版本信息",
+  "example": "// Claude自动调用WebSearch\nWebSearch(\n  query: 'NestJS v11 migration guide 2025',\n  allowed_domains: ['docs.nestjs.com', 'github.com']\n)",
+  "best_practices": ["用于获取最新信息", "提供精确的搜索关键词", "结合WebFetch获取详细内容"],
+  "common_mistakes": ["搜索过于宽泛导致结果不相关", "未利用域名过滤缩小范围"],
+  "error_cases": [{"error": "搜索结果不包含所需信息", "solution": "优化搜索关键词，添加更多限定词，或使用不同的搜索角度"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["claude-tool-use-cc"], "next_skills": [], "related_skills": ["claude-web-fetch"], "scenarios": ["信息检索", "问题解决"]},
+  "related_terms": ["claude-web-fetch", "claude-tool-use-cc"],
+  "tags": ["web", "search", "internet", "research"],
+  "source": "Claude Code文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ai_diffusion-model",
+  "term": "Diffusion Model",
+  "translation": "扩散模型",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "通过逐步添加噪声再逐步去噪的过程来生成数据的概率生成模型。",
+  "actual_meaning": "扩散模型包含前向过程（逐步加噪直到纯噪声）和反向过程（学习去噪以生成数据）。通过训练一个噪声预测网络（通常是U-Net或DiT），模型学会在每一步去除少量噪声，最终从纯高斯噪声生成高质量数据。扩散模型已取代GAN成为图像生成的主流方法，代表模型包括DDPM、Stable Diffusion和DALL-E 2。",
+  "when_used": "1. 文本到图像生成\n2. 图像编辑和修复\n3. 视频生成\n4. 音频合成\n5. 分子设计和药物发现",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nclass SimpleDiffusion:\n    def __init__(self, num_timesteps=1000, beta_start=1e-4, beta_end=0.02):\n        self.num_timesteps = num_timesteps\n        # 噪声调度\n        self.betas = torch.linspace(beta_start, beta_end, num_timesteps)\n        self.alphas = 1.0 - self.betas\n        self.alpha_cumprod = torch.cumprod(self.alphas, dim=0)\n    \n    def forward_diffusion(self, x0, t, noise=None):\n        \"\"\"前向过程：给x0添加t步噪声\"\"\"\n        if noise is None:\n            noise = torch.randn_like(x0)\n        alpha_t = self.alpha_cumprod[t].reshape(-1, 1, 1, 1)\n        xt = torch.sqrt(alpha_t) * x0 + torch.sqrt(1 - alpha_t) * noise\n        return xt, noise\n    \n    @torch.no_grad()\n    def sample(self, model, shape, device):\n        \"\"\"反向过程：从噪声生成数据\"\"\"\n        x = torch.randn(shape).to(device)\n        \n        for t in reversed(range(self.num_timesteps)):\n            t_batch = torch.full((shape[0],), t, device=device, dtype=torch.long)\n            predicted_noise = model(x, t_batch)\n            \n            alpha = self.alphas[t]\n            alpha_cumprod = self.alpha_cumprod[t]\n            beta = self.betas[t]\n            \n            # 去噪步骤\n            if t > 0:\n                noise = torch.randn_like(x)\n            else:\n                noise = torch.zeros_like(x)\n            \n            x = (1 / torch.sqrt(alpha)) * (\n                x - (beta / torch.sqrt(1 - alpha_cumprod)) * predicted_noise\n            ) + torch.sqrt(beta) * noise\n        \n        return x\n\n# 条件生成（文本引导）\n# 使用CLIP文本编码器提供条件信号\n# Classifier-Free Guidance: 同时训练有条件和无条件生成\n# eps = (1+w) * eps_cond - w * eps_uncond\n```",
+  "best_practices": ["选择合适的噪声调度策略", "使用Classifier-Free Guidance提升条件生成质量", "合理设置采样步数平衡质量和速度", "使用潜空间扩散降低计算成本"],
+  "common_mistakes": ["采样步数过少导致生成质量低", "训练不充分导致生成结果模糊", "忽略Classifier-Free Guidance的权重调节", "在像素空间直接扩散导致计算量过大"],
+  "error_cases": [{"error": "生成模糊", "solution": "增加训练步数，调整噪声调度，提高模型容量"}, {"error": "模式坍塌", "solution": "调整损失函数权重，增加训练数据多样性"}, {"error": "条件控制失效", "solution": "检查条件注入方式，调整guidance scale"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["概率论", "深度学习", "u-net"], "next_skills": ["stable-diffusion", "dall-e", "video-generation"], "related_skills": ["generative-model", "image-generation", "noise-scheduling"], "scenarios": ["图像生成", "图像编辑", "视频生成"]},
+  "related_terms": ["stable-diffusion", "dall-e", "gan", "vae", "image-generation"],
+  "tags": ["AI", "生成模型", "扩散模型", "图像生成"],
+  "source": "DDPM(Ho et al. 2020), Stable Diffusion(Rombach et al. 2022)"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_websockets-nestjs",
+  "term": "NestJS WebSockets",
+  "translation": "NestJS WebSocket",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "NestJS 的 WebSocket 支持，实现实时双向通信功能。",
+  "actual_meaning": "NestJS 通过 @nestjs/websockets 模块提供 WebSocket 支持，兼容 Socket.IO 和原生 WebSocket。",
+  "when_used": "需要实时通信功能、聊天应用、实时数据推送、或游戏服务器时。",
+  "example": "```typescript\nimport { WebSocketGateway, WebSocketServer, SubscribeMessage, MessageBody, ConnectedSocket } from '@nestjs/websockets';\nimport { Server, Socket } from 'socket.io';\n\n@WebSocketGateway({\n  cors: { origin: '*' },\n})\nexport class ChatGateway {\n  @WebSocketServer()\n  server: Server;\n\n  @SubscribeMessage('message')\n  handleMessage(\n    @ConnectedSocket() client: Socket,\n    @MessageBody() payload: { text: string; room: string }\n  ) {\n    this.server.to(payload.room).emit('message', {\n      text: payload.text,\n      sender: client.id,\n      timestamp: new Date()\n    });\n  }\n\n  @SubscribeMessage('joinRoom')\n  handleJoinRoom(\n    @ConnectedSocket() client: Socket,\n    @MessageBody() room: string\n  ) {\n    client.join(room);\n    client.emit('joinedRoom', room);\n  }\n\n  handleConnection(client: Socket) {\n    console.log(`Client connected: ${client.id}`);\n  }\n\n  handleDisconnect(client: Socket) {\n    console.log(`Client disconnected: ${client.id}`);\n  }\n}\n```",
+  "best_practices": ["使用 @SubscribeMessage 处理消息", "使用 rooms 管理消息广播", "处理连接和断开事件"],
+  "common_mistakes": ["不处理连接认证", "不配置 CORS"],
+  "error_cases": [{"error": "Connection refused", "solution": "检查 WebSocket 服务是否启动"}, {"error": "CORS error", "solution": "配置正确的 CORS 选项"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["module", "dependency-injection"], "next_skills": [], "related_skills": ["microservices-nestjs"], "scenarios": ["实时通信", "聊天应用", "数据推送"]},
+  "related_terms": ["microservices-nestjs"],
+  "tags": ["websocket", "real-time", "socket-io"],
+  "source": "https://docs.nestjs.com/websockets/gateways"
+}

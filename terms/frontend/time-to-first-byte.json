@@ -1,0 +1,19 @@
+{
+  "id": "frontend_time_to_first_byte",
+  "term": "Time to First Byte (TTFB)",
+  "translation": "首字节时间",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "从发起 HTTP 请求到接收到响应第一个字节之间的时间，包含 DNS、TCP、TLS、请求排队和服务器处理等阶段。",
+  "actual_meaning": "TTFB 是衡量服务器响应速度的关键指标，由以下部分组成：重定向时间 + DNS 查询 + TCP 连接 + TLS 握手 + 请求发送 + 服务器处理。TTFB 直接影响 LCP，因为浏览器必须收到第一个字节后才能开始解析和渲染。目标值 <= 800ms。",
+  "when_used": "1. 评估服务端响应性能\n2. 排查 LCP 不佳的原因\n3. 优化 CDN 和缓存策略\n4. 监控服务器健康状况",
+  "example": "```javascript\n// 使用 Navigation Timing API 测量 TTFB\nconst nav = performance.getEntriesByType('navigation')[0];\nconst ttfb = nav.responseStart - nav.startTime;\nconsole.log(`TTFB: ${ttfb.toFixed(1)}ms`);\n\n// 使用 web-vitals\nimport { onTTFB } from 'web-vitals';\nonTTFB(({ value, attribution }) => {\n  console.log(`TTFB: ${value}ms`);\n  console.log('等待时间:', attribution.waitingDuration);\n  console.log('DNS:', attribution.dnsDuration);\n  console.log('连接:', attribution.connectionDuration);\n  console.log('请求:', attribution.requestDuration);\n});\n\n// 分解 TTFB\nconst phases = {\n  dns: nav.domainLookupEnd - nav.domainLookupStart,\n  tcp: nav.connectEnd - nav.connectStart,\n  request: nav.responseStart - nav.requestStart\n};\nconsole.table(phases);\n\n// TTFB 阈值:\n// Good: <= 800ms\n// Needs Improvement: 800ms - 1800ms\n// Poor: > 1800ms\n```",
+  "best_practices": ["使用 CDN 就近服务减少网络延迟", "优化服务端渲染或 API 响应时间", "使用 HTTP/2 或 HTTP/3 减少连接开销", "利用 Service Worker 缓存实现即时 TTFB"],
+  "common_mistakes": ["仅关注 TTFB 忽略了其他阶段的优化", "将 TTFB 高归因于网络延迟而忽略了服务端处理", "TTFB 在不同地理位置差异大但仅测试了一个地点", "混淆 TTFB 和 FCP 的概念"],
+  "error_cases": [{"error": "TTFB > 1800ms", "solution": "检查服务端日志分析处理耗时，使用 CDN 减少网络延迟，启用 HTTP 缓存"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["navigation-timing"], "next_skills": ["largest-contentful-paint", "http-caching"], "related_skills": ["resource-timing", "service-worker-cache"], "scenarios": ["服务端优化", "CDN 配置", "缓存策略"]},
+  "related_terms": ["navigation-timing", "largest-contentful-paint", "http-caching"],
+  "tags": ["frontend", "性能", "网络", "服务器"],
+  "source": "开发者知识图谱"
+}

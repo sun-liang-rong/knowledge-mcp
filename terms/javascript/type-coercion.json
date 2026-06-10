@@ -1,0 +1,25 @@
+{
+  "id": "js_type_coercion",
+  "term": "Type Coercion",
+  "translation": "类型转换",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "JavaScript自动或手动转换值的类型。",
+  "实际含义": "JavaScript是动态类型语言，会进行隐式类型转换。理解类型转换规则对于避免bug非常重要。使用===可以避免隐式转换。",
+  "when_used": "1. 比较操作\n2. 算术操作\n3. 字符串操作\n4. 条件判断\n5. 类型检查",
+  "example": "```javascript\n// 1. 隐式转换\n1 + '2'; // '12'\n1 - '2'; // -1\n!!0; // false\n!!1; // true\n\n// 2. 转换规则\n// 数字 + 字符串 = 字符串\n// 数字 - 字符串 = 数字\n// 布尔值转数字: true=1, false=0\n// null转数字: 0\n// undefined转数字: NaN\n\n// 3. 相等比较\n1 == '1'; // true (隐式转换)\n1 === '1'; // false (严格比较)\n\n// 4. 显式转换\nNumber('42'); // 42\nString(42); // '42'\nBoolean(1); // true\nparseInt('42');\nparseFloat('3.14');\n\n// 5. 对象转换\nconst obj = {\n  valueOf() { return 42; },\n  toString() { return 'hello'; }\n};\n+obj; // 42\nobj + ''; // '42'\n\n// 6. 特殊情况\nNaN === NaN; // false\nNaN == NaN; // false\nnull == undefined; // true\nnull === undefined; // false\n\n// 7. 避免隐式转换\n// 使用===代替==\n// 使用显式转换\n// 使用typeof检查\n```",
+  "best_practices": ["使用===比较", "使用显式转换", "理解转换规则"],
+  "common_mistakes": ["==导致bug", "不理解转换规则", "NaN比较"],
+  "error_cases": [{"error": "类型转换bug", "solution": "使用===和显式转换"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "types"],
+    "next_skills": ["comparison", "operators"],
+    "related_skills": ["types", "operators", "comparison"],
+    "scenarios": ["类型转换", "比较操作", "数据验证"]
+  },
+  "related_terms": ["implicit_conversion", "explicit_conversion", "truthy", "falsy"],
+  "tags": ["JavaScript", "类型转换", "核心概念"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

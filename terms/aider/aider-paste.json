@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-paste",
+  "term": "Aider Paste",
+  "translation": "Aider粘贴",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider的粘贴功能，从剪贴板读取内容并作为输入发送给AI，支持代码、错误信息、URL等。",
+  "actual_meaning": "Paste是Aider的快捷输入方式。它读取剪贴板内容，智能识别类型（代码、错误、URL），并作为用户消息发送给AI。比手动输入更高效。",
+  "when_used": "1. 粘贴错误堆栈\n2. 粘贴代码片段\n3. 粘贴URL引用\n4. 粘贴配置内容\n5. 快速输入长文本",
+  "example": "```bash\n# 粘贴剪贴板内容\n/paste\n\n# 粘贴后描述意图\n/paste\n> 这段代码有什么问题？\n\n# 粘贴错误信息\n# 1. 复制错误日志\n# 2. /paste\n# 3. > 修复这个错误\n\n# 粘贴URL\n/paste\n> 根据这个文档实现功能\n\n# 多行粘贴\n# 复制多行代码后/paste\n# aider会保留格式\n```\n\n```bash\n# 粘贴工作流\n# 1. 在其他地方复制内容\n# 2. 切换到aider终端\n# 3. /paste\n# 4. 添加描述\n# 5. AI处理\n\n# 示例:\n# 复制错误日志\nTraceback:\n  File \"app.py\", line 42\n    user = get_user(id)\nAttributeError: 'NoneType' object...\n\n# 在aider中\n/paste\n> 找出并修复这个bug\n```",
+  "best_practices": ["粘贴后添加清晰的描述", "粘贴错误信息时包含完整堆栈", "粘贴代码时说明修改意图"],
+  "common_mistakes": ["粘贴内容不完整", "不添加描述导致AI理解错误", "粘贴格式混乱"],
+  "error_cases": [{"error": "Paste failed", "solution": "检查剪贴板是否有内容"}, {"error": "Content too long", "solution": "精简粘贴内容或分次粘贴"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider"], "next_skills": [], "related_skills": ["aider-clipboard"], "scenarios": ["快速输入", "错误修复"]},
+  "related_terms": ["aider-clipboard"],
+  "tags": ["aider", "paste", "input", "clipboard"],
+  "source": "Aider文档 Paste"
+}

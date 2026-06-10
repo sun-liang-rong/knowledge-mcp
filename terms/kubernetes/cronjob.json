@@ -1,0 +1,32 @@
+{
+  "id": "kubernetes_cronjob",
+  "term": "CronJob",
+  "translation": "定时任务",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "sub_category": "工作负载",
+  "difficulty": "intermediate",
+  "definition": "CronJob是Kubernetes中用于创建定时任务的资源对象，基于Cron表达式调度Job的执行，类似于Linux的crontab。",
+  "actual_meaning": "CronJob按照指定的时间表（schedule）创建Job对象，每个Job再创建Pod执行实际任务。它继承了Job的所有功能，包括重试策略、并行控制等。CronJob需要关注时区设置（默认UTC）、并发策略（Allow/Forbid/Replace）、历史记录保留数（successfulJobsHistoryLimit/failedJobsHistoryLimit）。适用于定时备份、报表生成、数据清理等场景。",
+  "when_used": "1. 定时执行数据库备份任务\n2. 周期性生成业务报表\n3. 定时清理过期数据或临时文件\n4. 周期性发送通知或同步数据",
+  "example": "```yaml\n# CronJob示例 - 每天凌晨2点执行数据库备份\napiVersion: batch/v1\nkind: CronJob\nmetadata:\n  name: db-backup\nspec:\n  schedule: \"0 2 * * *\"  # 每天凌晨2点\n  timeZone: \"Asia/Shanghai\"  # K8s 1.27+支持时区\n  concurrencyPolicy: Forbid  # 禁止并发执行\n  successfulJobsHistoryLimit: 3\n  failedJobsHistoryLimit: 5\n  startingDeadlineSeconds: 600\n  jobTemplate:\n    spec:\n      backoffLimit: 2\n      activeDeadlineSeconds: 3600\n      template:\n        spec:\n          containers:\n            - name: backup\n              image: mysql:8.0\n              command:\n                - /bin/sh\n                - -c\n                - |\n                  mysqldump -h $DB_HOST -u $DB_USER -p$DB_PASS --all-databases > /backup/dump-$(date +%Y%m%d).sql\n              volumeMounts:\n                - name: backup-storage\n                  mountPath: /backup\n          restartPolicy: OnFailure\n          volumes:\n            - name: backup-storage\n              persistentVolumeClaim:\n                claimName: backup-pvc\n```\n\n```bash\n# 查看CronJob\nkubectl get cronjobs\nkubectl describe cronjob db-backup\n\n# 查看CronJob创建的Job\nkubectl get jobs --selector=job-name\n\n# 手动触发一次CronJob\nkubectl create job db-backup-manual --from=cronjob/db-backup\n\n# 暂停CronJob\nkubectl patch cronjob db-backup -p '{\"spec\":{\"suspend\":true}}'\n```",
+  "common_misunderstanding": "1. 忘记设置时区，导致执行时间与预期不符（默认UTC时间）\n2. 不设置startingDeadlineSeconds，错过调度时间后任务不会补执行\n3. 不限制并发，导致多个Job同时运行产生冲突",
+  "error_cases": [
+    {
+      "error": "CronJob未按时执行",
+      "description": "Job未在预期时间创建",
+      "solution": "检查schedule表达式是否正确，确认时区设置，检查kube-controller-manager是否正常运行"
+    },
+    {
+      "error": "Job持续失败",
+      "description": "CronJob创建的Job反复失败重试",
+      "solution": "检查Pod日志定位错误原因，调整backoffLimit和activeDeadlineSeconds"
+    }
+  ],
+  "related_terms": ["kubernetes_deployment", "kubernetes_pod", "kubernetes_configmap"],
+  "tags": ["kubernetes", "工作负载", "定时任务", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

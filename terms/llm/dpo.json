@@ -1,0 +1,32 @@
+{
+  "id": "llm_dpo",
+  "term": "DPO",
+  "translation": "直接偏好优化",
+  "layer": "概念层",
+  "category": "llm",
+  "sub_category": "训练方法",
+  "difficulty": "advanced",
+  "definition": "一种无需训练奖励模型即可让语言模型学习人类偏好的对齐方法。",
+  "actual_meaning": "DPO(Direct Preference Optimization)是 RLHF 的简化替代方案。传统 RLHF 需要先训练奖励模型再用 PPO 优化，流程复杂且不稳定。DPO 将偏好学习转化为简单的分类损失，直接在偏好数据对(优选/拒选)上微调模型，训练更稳定、实现更简单。",
+  "when_used": "1. 对齐模型输出与人类偏好\n2. 减少模型生成有害或不当内容\n3. 简化 RLHF 训练流程，降低技术门槛",
+  "example": "```\n# DPO 训练数据格式\n{\n  \"prompt\": \"写一首关于春天的诗\",\n  \"chosen\": \"春风拂面花初绽，柳絮轻扬燕归来。万物复苏生机盎，人间四月最美好。\",\n  \"rejected\": \"春天到了，花开了，草绿了，很好。\"\n}\n\n# 使用 TRL 库训练\nfrom trl import DPOTrainer, DPOConfig\n\nconfig = DPOConfig(\n    beta=0.1,  # KL 散度系数\n    learning_rate=5e-7,\n    num_train_epochs=3\n)\ntrainer = DPOTrainer(\n    model=model,\n    config=config,\n    train_dataset=dataset,\n    tokenizer=tokenizer\n)\ntrainer.train()\n```",
+  "common_misunderstanding": "1. 认为 DPO 完全取代了 RLHF——某些场景下 RLHF 仍有优势，DPO 不是万能的\n2. 认为 DPO 不需要偏好数据——DPO 仍需成对的优选/拒选样本",
+  "error_cases": [
+    {
+      "error": "偏好数据质量差",
+      "description": "优选和拒选样本差异不明显，模型难以学习",
+      "solution": "确保偏好对有明显差异，标注质量一致"
+    },
+    {
+      "error": "训练不稳定",
+      "description": "beta 参数设置不当导致模型偏离太远或学习不足",
+      "solution": "调整 beta 值(通常0.1-0.5)，监控 KL 散度变化"
+    }
+  ],
+  "related_terms": ["model-fine-tuning", "rlhf"],
+  "tags": ["llm", "训练方法", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "networking_quic",
+  "term": "QUIC",
+  "translation": "快速UDP互联网连接",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "QUIC是Google开发的基于UDP的传输层协议，集成了TLS 1.3加密、多路复用和拥塞控制，是HTTP/3的底层传输协议。",
+  "actual_meaning": "QUIC将传输层和加密层合并，实现0-RTT快速连接建立，解决TCP的队头阻塞问题，支持连接迁移（Connection ID机制），在移动网络切换时不断连。",
+  "when_used": "构建高性能网络服务、实时通信、视频流传输、移动应用后端。",
+  "example": "# 使用quic-go库（Go语言）\nimport \"github.com/lucas-clemente/quic-go\"\n\nlistener, err := quic.ListenAddr(addr, tlsConfig, &quic.Config{})\nif err != nil {\n    log.Fatal(err)\n}\nconn, err := listener.Accept(context.Background())\nstream, err := conn.OpenStreamSync(context.Background())",
+  "best_practices": ["使用TLS 1.3作为加密层", "合理配置拥塞控制算法", "实现连接迁移支持", "监控0-RTT成功率"],
+  "common_mistakes": ["误认为UDP不可靠无法用于关键业务", "未正确处理0-RTT重放攻击", "防火墙未开放UDP端口", "忽略连接ID长度配置"],
+  "error_cases": [{"error": "QUIC握手超时", "solution": "检查网络是否允许UDP流量，确认MTU设置正确"}, {"error": "0-RTT数据被重放", "solution": "实现幂等性检查，限制0-RTT数据的使用场景"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["udp", "tcp-handshake", "ssl-tls-handshake"], "next_skills": ["http3", "edge-computing-net"], "related_skills": ["network-latency", "packet-loss"], "scenarios": ["协议层开发", "CDN优化", "游戏服务器"]},
+  "related_terms": ["http3", "udp", "tls13", "multiplexing"],
+  "tags": ["协议", "传输层", "UDP", "性能"],
+  "source": "RFC 9000"
+}

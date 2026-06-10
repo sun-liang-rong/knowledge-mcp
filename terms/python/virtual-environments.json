@@ -1,0 +1,28 @@
+{
+  "id": "python_virtual_environments",
+  "term": "Virtual Environments",
+  "translation": "虚拟环境",
+  "layer": "概念层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "Python虚拟环境是一个独立的目录，包含Python解释器和项目所需的第三方包，使不同项目的依赖互不干扰。",
+  "actual_meaning": "每个项目使用独立的依赖环境，避免全局包冲突，确保项目可复现。",
+  "when_used": "开始任何Python项目时，需要隔离不同项目的依赖版本。",
+  "example": "python -m venv myenv && source myenv/bin/activate && pip install requests",
+  "best_practices": [
+    "每个项目创建独立虚拟环境",
+    "将虚拟环境目录加入.gitignore",
+    "使用requirements.txt或pyproject.toml记录依赖"
+  ],
+  "common_mistakes": [
+    "直接使用系统全局Python安装包",
+    "将虚拟环境目录提交到版本控制"
+  ],
+  "error_cases": [
+    {"error": "ModuleNotFoundError: No module named 'xxx'", "solution": "确认已激活正确的虚拟环境并安装了依赖"}
+  ],
+  "skill_tree": {"level": "junior", "prerequisites": ["python_basics"], "next_skills": ["pip", "poetry", "pyproject-toml"], "related_skills": ["docker", "packaging"], "scenarios": ["项目初始化", "依赖隔离"]},
+  "related_terms": ["pip", "poetry", "pyproject-toml"],
+  "tags": ["环境管理", "依赖隔离", "开发工具"],
+  "source": "Python官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "linux_file-permissions",
+  "term": "File Permissions",
+  "translation": "文件权限",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "Linux 中控制文件和目录访问权限的机制，分为读（r）、写（w）、执行（x）三种权限，分别应用于所有者、组和其他用户。",
+  "actual_meaning": "文件权限是 Linux 安全的基础。每个文件有三组权限（owner/group/other），用 rwx 表示或用数字（r=4, w=2, x=1）表示。理解权限是排查\"Permission denied\"错误和正确配置服务的前提。",
+  "when_used": "配置 Web 服务器文件访问时、排查权限拒绝错误时、设置脚本可执行权限时、多用户共享文件时。",
+  "example": "# 查看文件权限\nls -la /var/www/html/\n# -rw-r--r-- 1 root root 1024 Jan 15 10:00 index.html\n# 所有者:rw-  组:r--  其他:r--\n\n# 权限数字表示\n# 644 = rw-r--r-- (文件默认)\n# 755 = rwxr-xr-x (目录默认)\n# 600 = rw------- (私有文件)\n\n# 递归设置目录权限\nchmod -R 755 /var/www/html/\nchmod -R 644 /var/www/html/*.html",
+  "best_practices": ["遵循最小权限原则", "Web 目录 755，文件 644", "敏感文件（密钥、配置）使用 600", "使用 umask 设置默认权限"],
+  "common_mistakes": ["给所有文件 777 权限（安全隐患）", "忽略目录需要 x 权限才能进入", "修改权限后未考虑对其他服务的影响", "不理解 SUID/SGID/Sticky Bit 特殊权限"],
+  "error_cases": [{"error": "Permission denied when accessing file", "solution": "检查文件权限和所属用户/组，使用 ls -la 查看"}, {"error": "Web server returns 403 Forbidden", "solution": "检查 Web 服务器用户（www-data/nginx）对文件的读取权限"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["linux-basics"], "next_skills": ["chown", "chmod"], "related_skills": ["chown", "chmod", "ssh"], "scenarios": ["Web 服务器文件权限配置", "多用户文件共享权限设置", "脚本执行权限管理"]},
+  "related_terms": ["chown", "chmod", "permissions"],
+  "tags": ["linux", "security", "permissions", "file-system"],
+  "source": "Linux 系统管理"
+}

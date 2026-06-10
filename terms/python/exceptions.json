@@ -1,0 +1,28 @@
+{
+  "id": "python_exceptions",
+  "term": "Exceptions",
+  "translation": "异常处理",
+  "layer": "概念层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "Python异常是程序执行过程中发生的错误事件，使用try/except/finally语句捕获和处理。",
+  "actual_meaning": "通过异常机制处理运行时错误，确保程序在遇到意外情况时能够优雅降级或提供有用的错误信息。",
+  "when_used": "处理文件I/O、网络请求、用户输入等可能失败的操作。",
+  "example": "try:\n    result = 1 / 0\nexcept ZeroDivisionError as e:\n    print(f'Error: {e}')\nfinally:\n    print('Cleanup')",
+  "best_practices": [
+    "捕获具体的异常类型而非使用裸except",
+    "自定义异常类继承Exception而非BaseException",
+    "使用finally或上下文管理器确保资源释放"
+  ],
+  "common_mistakes": [
+    "使用except:捕获所有异常（包括KeyboardInterrupt）",
+    "在except中使用空pass语句吞掉异常"
+  ],
+  "error_cases": [
+    {"error": "捕获过于宽泛的异常导致隐藏bug", "solution": "只捕获预期的具体异常类型"}
+  ],
+  "skill_tree": {"level": "junior", "prerequisites": ["python_basics"], "next_skills": ["logging", "context-manager"], "related_skills": ["error-handling"], "scenarios": ["错误处理", "资源管理"]},
+  "related_terms": ["logging", "context-manager"],
+  "tags": ["异常处理", "错误处理", "控制流"],
+  "source": "Python官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "typescript_type_safe_state_machine",
+  "term": "Type-Safe State Machine",
+  "translation": "类型安全的状态机",
+  "layer": "架构层",
+  "category": "typescript",
+  "difficulty": "expert",
+  "definition": "使用 TypeScript 条件类型和映射类型实现的状态机，确保状态转换在编译时合法，非法状态转换会产生类型错误。",
+  "actual_meaning": "状态机在运行时可能出现非法转换（如从 'idle' 直接到 'error'），类型安全版本通过类型约束确保每种状态只能转换到预定义的目标状态。使用映射类型定义状态转换表，泛型参数追踪当前状态。",
+  "when_used": "1. 表单状态管理\n2. 异步操作状态（loading/success/error）\n3. 游戏状态机\n4. 工作流引擎",
+  "example": "```typescript\n// 状态机类型定义\ntype StateTransitions = {\n  idle: ['loading'];\n  loading: ['success', 'error'];\n  success: ['idle'];\n  error: ['idle', 'loading'];\n};\n\ntype State = keyof StateTransitions;\ntype Transition<S extends State> = StateTransitions[S][number];\n\nclass StateMachine<S extends State = 'idle'> {\n  private state: State = 'idle';\n\n  transition<T extends Transition<S>>(target: T):\n    StateMachine<T extends State ? T : never> {\n    console.log(`${this.state} -> ${target}`);\n    this.state = target;\n    return this as any;\n  }\n\n  getState(): S { return this.state as S; }\n}\n\n// 使用\nconst sm = new StateMachine(); // 状态: idle\n\nconst sm2 = sm.transition('loading'); // idle -> loading\nconst sm3 = sm2.transition('success'); // loading -> success\nconst sm4 = sm3.transition('idle'); // success -> idle\n\n// 编译时错误\n// sm.transition('error'); // Error: idle 不能转换到 error\n// sm2.transition('idle'); // Error: loading 不能直接转换到 idle\n\n// 异步操作状态机\ntype AsyncStates = {\n  init: ['pending'];\n  pending: ['fulfilled', 'rejected'];\n  fulfilled: ['init'];\n  rejected: ['init', 'pending'];\n};\n```",
+  "best_practices": ["使用映射类型定义完整的状态转换表", "泛型参数追踪当前状态", "使用 discriminated union 存储不同状态的数据", "为每种状态定义对应的数据类型"],
+  "common_mistakes": ["状态转换表不完整导致运行时错误", "泛型约束过于宽泛允许非法转换", "未考虑并发状态转换", "状态机重置逻辑类型不安全"],
+  "error_cases": [{"error": "非法状态转换", "solution": "检查状态转换表是否覆盖了所有合法转换路径"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["type-safe-event-emitter", "discriminated-union", "conditional-types-adv"], "next_skills": [], "related_skills": ["type-safe-builder", "type-safe-api-client"], "scenarios": ["状态管理", "工作流", "表单控制"]},
+  "related_terms": ["discriminated-union", "mapped-types", "conditional-types"],
+  "tags": ["typescript", "设计模式", "状态机", "类型安全"],
+  "source": "开发者知识图谱"
+}

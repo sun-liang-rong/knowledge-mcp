@@ -1,0 +1,19 @@
+{
+  "id": "system-design_flp-impossibility",
+  "term": "FLP Impossibility",
+  "translation": "FLP不可能定理",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "expert",
+  "definition": "在异步分布式系统中，即使只有一个进程可能崩溃，也不存在一个确定性的共识算法能保证终止",
+  "actual_meaning": "理论上限的证明，实际系统通过随机化、故障检测器或部分同步假设来绕过这个限制",
+  "when_used": "理解共识算法设计的理论基础",
+  "example": "// 实际系统绕过FLP的方式:\n// 1. Paxos/Raft: 使用故障检测器(超时)\n// 2. 随机化共识: 使用随机数打破对称\n// 3. 部分同步: 假设GST后系统同步",
+  "best_practices": ["理解FLP的实际影响而非理论限制", "选择合适的共识算法"],
+  "common_mistakes": ["误解FLP为共识不可能实现"],
+  "error_cases": [{"error": "因FLP定理放弃使用共识算法", "solution": "FLP是理论下界，Paxos/Raft等在实践中已被广泛验证"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["分布式理论", "PACELC"], "next_skills": ["consensus-sd"], "related_skills": ["cap-theorem-adv", "pacelc-theorem"], "scenarios": ["算法研究", "架构理论"]},
+  "related_terms": ["cap-theorem-adv", "consensus-sd", "paxos"],
+  "tags": ["理论", "共识", "不可能性"],
+  "source": "分布式系统理论"
+}

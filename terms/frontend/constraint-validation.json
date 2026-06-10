@@ -1,0 +1,19 @@
+{
+  "id": "frontend_constraint_validation",
+  "term": "Constraint Validation API",
+  "translation": "约束验证 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "Constraint Validation API 提供了对表单元素约束验证的编程接口，包括 validity 状态和自定义错误消息。",
+  "actual_meaning": "通过 ValidityState 对象可以精确判断验证失败的具体原因，支持自定义验证逻辑和错误消息的完全控制。",
+  "when_used": "需要精确控制验证逻辑、自定义错误提示、复杂表单验证规则时。",
+  "example": "const input = document.querySelector('#age');\nconst validity = input.validity;\nif (validity.rangeUnderflow) {\n  console.log(`最小值为 ${input.min}`);\n}\nif (validity.valueMissing) {\n  console.log('此字段为必填项');\n}",
+  "best_practices": ["利用 validityState 精确判断错误类型", "使用 willValidate 检查元素是否参与验证", "配合 setCustomValidity 实现自定义规则"],
+  "common_mistakes": ["只检查 valid 属性而不细分原因", "忘记清除自定义错误消息", "忽略 novalidate 对整个表单的影响"],
+  "error_cases": [{"error": "自定义验证消息一直显示", "solution": "验证通过时必须调用 setCustomValidity('') 清除错误"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["form-validation-api"], "next_skills": ["input-events"], "related_skills": ["form-data"], "scenarios": ["复杂表单验证", "多步骤表单", "国际化错误提示"]},
+  "related_terms": ["form-validation-api", "input-events"],
+  "tags": ["form", "validation", "api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Constraint_validation"
+}

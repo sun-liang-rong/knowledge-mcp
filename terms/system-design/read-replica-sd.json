@@ -1,0 +1,19 @@
+{
+  "id": "system-design_read-replica-sd",
+  "term": "Read Replica",
+  "translation": "读副本",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "主库的只读副本，用于分担读流量，提升系统读吞吐量",
+  "actual_meaning": "读写分离架构的核心组件，通过异步复制保持与主库的数据同步，存在复制延迟",
+  "when_used": "读多写少场景、报表查询、数据分析",
+  "example": "// 读写分离路由\nfunction getDbConnection(isRead) {\n  if (isRead) {\n    return readReplicas[Math.floor(Math.random() * readReplicas.length)];\n  }\n  return masterDb;\n}",
+  "best_practices": ["读操作路由到副本", "写操作走主库", "监控复制延迟"],
+  "common_mistakes": ["刚写入的数据立即从副本读取导致读不到", "不监控副本延迟"],
+  "error_cases": [{"error": "用户写入后立即查询看不到最新数据", "solution": "关键读操作路由到主库，或使用同步复制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["数据库基础", "主从复制"], "next_skills": ["sharding-sd"], "related_skills": ["cache-aside-sd"], "scenarios": ["Web应用", "数据分析"]},
+  "related_terms": ["sharding-sd", "cache-aside-sd"],
+  "tags": ["数据库", "扩展性", "读写分离"],
+  "source": "系统设计"
+}

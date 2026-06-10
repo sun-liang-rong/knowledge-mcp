@@ -1,0 +1,19 @@
+{
+  "id": "database_quorum-reads",
+  "term": "Quorum Reads and Writes",
+  "translation": "法定人数读写",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "通过读写操作的法定人数(NWR模型)来控制一致性级别的机制，满足W+R>N时保证强一致性",
+  "actual_meaning": "Cassandra、DynamoDB等可调一致性数据库的核心机制，在一致性和可用性间灵活权衡",
+  "when_used": "可调一致性系统、分布式数据库、多副本读写",
+  "example": "// Cassandra NWR模型\n// N=3(副本数), W=2(写法定人数), R=2(读法定人数)\n// W+R=4 > N=3, 保证强一致性\n\n// 一致性级别\nQUORUM  // 多数派确认\nONE     // 单节点确认(最终一致)\nALL     // 全部确认(最强一致但可用性最低)\n\n// 使用示例\nSELECT * FROM users WHERE id = 1\nCONSISTENCY QUORUM;",
+  "best_practices": ["根据一致性需求调整W和R", "W+R>N保证强一致性", "生产环境至少使用QUORUM"],
+  "common_mistakes": ["W=1且R=1导致读到旧数据", "ALL级别下一个节点故障就不可用"],
+  "error_cases": [{"error": "读写都用ONE级别导致读到过期数据", "solution": "提高读写一致性级别使W+R>N"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["分布式复制", "CAP理论"], "next_skills": [], "related_skills": ["gossip-replication", "conflict-resolution"], "scenarios": ["Cassandra", "DynamoDB"]},
+  "related_terms": ["gossip-replication", "conflict-resolution", "cap-theorem-adv"],
+  "tags": ["一致性", "法定人数", "分布式"],
+  "source": "数据库架构"
+}

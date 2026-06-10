@@ -1,0 +1,19 @@
+{
+  "id": "git_git-commit-tree",
+  "term": "git commit-tree",
+  "translation": "Git提交对象创建",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "expert",
+  "definition": "从tree对象创建一个commit对象，指定父提交和提交信息。是git commit的最底层实现。",
+  "actual_meaning": "commit-tree是Git创建提交的原始命令。它接受一个tree哈希、可选的父提交哈希和提交信息，生成一个commit对象。通过它可以完全手动构建Git历史，深入理解commit的内部结构。",
+  "when_used": "1. 理解git commit的底层实现\n2. 脚本中自动创建提交\n3. 构建自定义Git历史\n4. 合并工具中的提交创建\n5. 学习Git对象模型",
+  "example": "```bash\n# 创建一个根提交（无父提交）\ntree_hash=$(git write-tree)\ngit commit-tree $tree_hash << 'EOF'\nInitial commit\nEOF\n\n# 创建带父提交的commit\ntree_hash=$(git write-tree)\nparent=$(git rev-parse HEAD)\ngit commit-tree $tree_hash -p $parent << 'EOF'\nAdd new feature\nEOF\n\n# 指定author信息\ngit commit-tree $tree_hash -p $parent \\\n  -m \"Fix bug\" \\\n  GIT_AUTHOR_NAME=\"Dev\" \\\n  GIT_AUTHOR_EMAIL=\"dev@example.com\" \\\n  GIT_AUTHOR_DATE=\"2024-01-01T00:00:00+0800\"\n\n# 创建合并提交（多个父提交）\ngit commit-tree $tree_hash -p parent1 -p parent2 -m \"Merge\"\n\n# 完整手动提交流程\ngit hash-object -w new-file.txt\nblob_hash=$(git hash-object new-file.txt)\ngit update-index --add --cacheinfo 100644 $blob_hash new-file.txt\ntree_hash=$(git write-tree)\ncommit_hash=$(git commit-tree $tree_hash -m \"Manual commit\")\ngit update-ref refs/heads/main $commit_hash\n```",
+  "best_practices": ["用heredoc传递多行提交信息", "通过环境变量控制author和committer信息", "结合write-tree和update-ref完成完整流程"],
+  "common_mistakes": ["忘记指定-p父提交导致孤立提交", "不更新分支引用导致提交不可达", "混淆author和committer的区别"],
+  "error_cases": [{"error": "error: no tree object", "solution": "先执行write-tree创建tree对象"}, {"error": "fatal: corrupt commit", "solution": "检查tree哈希和父提交哈希是否有效"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["git-write-tree", "git-hash-object"], "next_skills": ["git-filter-branch"], "related_skills": ["git-cat-file", "git-update-index"], "scenarios": ["Git内部原理精通", "自定义历史构建"]},
+  "related_terms": ["git-write-tree", "git-update-index", "git-hash-object"],
+  "tags": ["git", "plumbing", "commit", "objects"],
+  "source": "Git官方文档 git-commit-tree(1)"
+}

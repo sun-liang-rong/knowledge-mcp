@@ -1,0 +1,19 @@
+{
+  "id": "devops_github_actions_variables",
+  "term": "GitHub Actions Variables",
+  "translation": "GitHub Actions 变量",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "beginner",
+  "definition": "在仓库、组织或环境级别存储非敏感配置变量的机制，通过${{ vars.XXX }}在工作流中引用，区别于Secrets用于非机密数据。",
+  "actual_meaning": "Variables是GitHub 2022年引入的配置管理功能，用于存储非敏感的配置数据（如环境URL、功能开关、公共配置）。与Secrets不同，Variables的值可以在UI中查看且不会被掩码。分为仓库级、组织级和环境级。",
+  "when_used": "1. 存储不同环境的URL和域名\n2. 存储功能开关和配置标志\n3. 存储公共的构建参数\n4. 存储团队共享的非敏感配置",
+  "example": "```yaml\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: ${{ vars.DEPLOY_ENV }}\n    steps:\n      - name: Configure\n        env:\n          API_URL: ${{ vars.API_BASE_URL }}\n          FEATURE_FLAG: ${{ vars.ENABLE_CACHE }}\n        run: |\n          echo \"Deploying to $API_URL\"\n          echo \"Cache enabled: $FEATURE_FLAG\"\n\n      - name: Build\n        run: |\n          npm run build -- \\\n            --base-url=${{ vars.CDN_URL }} \\\n            --version=${{ github.sha }}\n```",
+  "best_practices": ["敏感数据用Secrets，非敏感配置用Variables", "使用环境级变量区分不同环境的配置", "在组织级变量中统一管理跨仓库共享配置"],
+  "common_mistakes": ["将敏感数据存储在Variables中（值不会被掩码）", "混淆vars和env的作用域", "在workflow层面定义的env优先级高于vars导致覆盖"],
+  "error_cases": [{"error": "Variable not found", "solution": "确认变量名拼写正确且已在对应作用域中创建"}, {"error": "Variable value empty", "solution": "检查变量是否在正确的环境/仓库/组织级别配置"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["github-actions"], "next_skills": ["github-actions-secrets"], "related_skills": ["gitlab-ci-environments"], "scenarios": ["环境配置管理", "构建参数化"]},
+  "related_terms": ["devops_github_actions", "devops_github_actions_secrets"],
+  "tags": ["devops", "CI/CD", "GitHub Actions", "变量", "配置"],
+  "source": "开发者知识图谱"
+}

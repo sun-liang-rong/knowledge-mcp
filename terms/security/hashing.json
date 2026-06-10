@@ -1,0 +1,32 @@
+{
+  "id": "security_hashing",
+  "term": "Hashing (哈希)",
+  "translation": "哈希/散列",
+  "layer": "术语层",
+  "category": "security",
+  "sub_category": "数据安全",
+  "difficulty": "beginner",
+  "definition": "将任意长度的输入数据通过单向哈希函数转换为固定长度的输出值（哈希值/摘要）的过程，该过程不可逆，常用于数据完整性校验和密码存储。",
+  "actual_meaning": "哈希是单向的，无法从哈希值反推出原始数据。开发中最常见的应用是密码存储：将用户密码哈希后存储数据库，验证时比对哈希值而非明文。常用算法有SHA-256（通用场景）和bcrypt/argon2（密码存储，内置盐值和慢哈希机制）。哈希也用于文件校验、数据去重等场景。",
+  "when_used": "1. 用户密码存储时进行哈希处理（必须使用bcrypt或argon2）\n2. 文件完整性校验（MD5/SHA-256校验和）\n3. 数据结构中实现哈希表和布隆过滤器",
+  "example": "```javascript\n// 使用 bcrypt 进行密码哈希\nconst bcrypt = require('bcrypt');\n\n// 注册时哈希密码（自动加盐）\nconst password = 'userPassword123';\nconst saltRounds = 12;\nconst hashedPassword = await bcrypt.hash(password, saltRounds);\n// $2b$12$... 存入数据库\n\n// 登录时验证密码\nconst isMatch = await bcrypt.compare(password, hashedPassword);\nconsole.log(isMatch); // true\n\n// 使用 crypto 计算 SHA-256\nconst crypto = require('crypto');\nconst hash = crypto.createHash('sha256')\n  .update('Hello World')\n  .digest('hex');\nconsole.log(hash); // a591a6d40bf4204...\n```",
+  "common_misunderstanding": "1. 用MD5或SHA-256直接存储密码：这些算法太快，容易被暴力破解，密码存储应使用bcrypt或argon2等慢哈希算法\n2. 混淆哈希和加密：哈希是单向不可逆的，加密是双向可逆的，两者用途完全不同",
+  "error_cases": [
+    {
+      "error": "Password hash mismatch",
+      "description": "验证密码时哈希值不匹配",
+      "solution": "检查哈希算法和saltRounds是否一致，确认数据库中存储的哈希值格式正确"
+    },
+    {
+      "error": "Data length error",
+      "description": "向哈希函数传入了非预期类型的数据",
+      "solution": "确保传入的数据是Buffer或string类型，必要时先进行序列化"
+    }
+  ],
+  "related_terms": ["encryption", "bcrypt", "salt", "md5", "sha256"],
+  "tags": ["security", "数据安全", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

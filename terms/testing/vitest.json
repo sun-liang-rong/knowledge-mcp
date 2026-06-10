@@ -1,0 +1,51 @@
+{
+  "id": "testing_vitest",
+  "term": "Vitest",
+  "translation": "Vitest",
+  "category": "testing",
+  "sub_category": "测试框架",
+  "difficulty": "intermediate",
+  "definition": "基于Vite的下一代JavaScript测试框架。",
+  "实际含义": "Vitest是专为Vite项目设计的测试框架，与Jest API兼容，但速度更快。它支持ESM、TypeScript、智能过滤、快照测试等特性。Vitest利用Vite的即时热重载能力，提供极快的测试执行速度。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "testing"],
+    "next_skills": ["e2e_testing", "tdd"],
+    "related_skills": ["vite", "jest", "testing"],
+    "scenarios": ["Vite项目测试", "组件测试", "单元测试"]
+  },
+  "when_used": [
+    "使用Vite构建项目时",
+    "需要快速测试时",
+    "需要ESM支持时",
+    "需要与Jest兼容时"
+  ],
+  "example": "```typescript\n// 1. 基础测试\nimport { describe, it, expect } from 'vitest';\n\ndescribe('Math', () => {\n  it('adds two numbers', () => {\n    expect(add(1, 2)).toBe(3);\n  });\n  \n  it('subtracts two numbers', () => {\n    expect(subtract(5, 3)).toBe(2);\n  });\n});\n\n// 2. 异步测试\ndescribe('Async', () => {\n  it('fetches data', async () => {\n    const data = await fetchData();\n    expect(data).toBeDefined();\n  });\n  \n  it('rejects on error', async () => {\n    await expect(fetchData('invalid')).rejects.toThrow();\n  });\n});\n\n// 3. Mock\ndescribe('Mock', () => {\n  it('mocks function', () => {\n    const fn = vi.fn();\n    fn('hello');\n    \n    expect(fn).toHaveBeenCalledWith('hello');\n    expect(fn).toHaveBeenCalledTimes(1);\n  });\n  \n  it('mocks implementation', () => {\n    const fn = vi.fn().mockReturnValue(42);\n    expect(fn()).toBe(42);\n  });\n  \n  it('mocks module', async () => {\n    vi.mock('./api', () => ({\n      fetchUser: vi.fn().mockResolvedValue({ id: 1, name: 'John' })\n    }));\n    \n    const { fetchUser } = await import('./api');\n    const user = await fetchUser(1);\n    expect(user.name).toBe('John');\n  });\n});\n\n// 4. 快照测试\ndescribe('Snapshot', () => {\n  it('matches snapshot', () => {\n    const result = renderComponent();\n    expect(result).toMatchSnapshot();\n  });\n  \n  it('matches inline snapshot', () => {\n    const result = formatNumber(1234567);\n    expect(result).toMatchInlineSnapshot(`\"1,234,567\"`);\n  });\n});\n\n// 5. 测试覆盖率\n// vitest.config.ts\nimport { defineConfig } from 'vitest/config';\n\nexport default defineConfig({\n  test: {\n    coverage: {\n      provider: 'v8',\n      reporter: ['text', 'json', 'html'],\n      exclude: [\n        'node_modules/',\n        'test/'\n      ]\n    }\n  }\n});\n\n// 6. 组件测试 (Vue)\nimport { describe, it, expect } from 'vitest';\nimport { mount } from '@vue/test-utils';\nimport Counter from './Counter.vue';\n\ndescribe('Counter', () => {\n  it('renders correctly', () => {\n    const wrapper = mount(Counter);\n    expect(wrapper.text()).toContain('Count: 0');\n  });\n  \n  it('increments on click', async () => {\n    const wrapper = mount(Counter);\n    await wrapper.find('button').trigger('click');\n    expect(wrapper.text()).toContain('Count: 1');\n  });\n});\n\n// 7. 组件测试 (React)\nimport { describe, it, expect } from 'vitest';\nimport { render, screen, fireEvent } from '@testing-library/react';\nimport Counter from './Counter';\n\ndescribe('Counter', () => {\n  it('renders correctly', () => {\n    render(<Counter />);\n    expect(screen.getByText('Count: 0')).toBeInTheDocument();\n  });\n  \n  it('increments on click', () => {\n    render(<Counter />);\n    fireEvent.click(screen.getByRole('button'));\n    expect(screen.getByText('Count: 1')).toBeInTheDocument();\n  });\n});\n\n// 8. 环境变量\n// vitest.config.ts\nexport default defineConfig({\n  test: {\n    environment: 'jsdom',\n    globals: true,\n    environmentOptions: {\n      jsdom: {\n        url: 'http://localhost:3000'\n      }\n    }\n  }\n});\n\n// 9. 测试钩子\ndescribe('Hooks', () => {\n  beforeAll(() => {\n    // 所有测试前执行\n  });\n  \n  afterAll(() => {\n    // 所有测试后执行\n  });\n  \n  beforeEach(() => {\n    // 每个测试前执行\n  });\n  \n  afterEach(() => {\n    // 每个测试后执行\n  });\n});\n\n// 10. 参数化测试\ndescribe('Parameterized', () => {\n  it.each([\n    [1, 1, 2],\n    [2, 2, 4],\n    [3, 3, 6]\n  ])('adds %i + %i to equal %i', (a, b, expected) => {\n    expect(add(a, b)).toBe(expected);\n  });\n});\n```\n\n```bash\n# 11. 配置\n# vitest.config.ts\nimport { defineConfig } from 'vitest/config';\n\nexport default defineConfig({\n  test: {\n    globals: true,\n    environment: 'jsdom',\n    setupFiles: ['./src/test/setup.ts'],\n    include: ['**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],\n    exclude: ['node_modules', 'dist', '.idea'],\n    coverage: {\n      provider: 'v8',\n      reporter: ['text', 'json', 'html']\n    }\n  }\n});\n\n# 12. 常用命令\n# 运行所有测试\nnpx vitest run\n\n# 监听模式\nnpx vitest\n\n# 运行特定测试\nnpx vitest run src/utils.test.ts\n\n# 查看覆盖率\nnpx vitest run --coverage\n\n# UI模式\nnpx vitest --ui\n```",
+  "common_misunderstanding": [
+    "Vitest和Jest一样：Vitest更快，支持ESM更好",
+    "Vitest只用于Vite项目：可以独立使用",
+    "Vitest不稳定：Vitest已经很稳定"
+  ],
+  "error_cases": [
+    {
+      "error": "模块解析失败",
+      "description": "ESM模块无法正确解析",
+      "solution": "配置deps选项，或使用vi.mock"
+    },
+    {
+      "error": "环境问题",
+      "description": "测试环境配置错误",
+      "solution": "配置environment选项"
+    },
+    {
+      "error": "覆盖率不准确",
+      "description": "覆盖率报告不准确",
+      "solution": "配置coverage.exclude"
+    }
+  ],
+  "related_terms": ["vite", "jest", "testing", "coverage"],
+  "tags": ["测试", "Vitest", "Vite", "单元测试"],
+  "source": "Vitest官方文档, Vite文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

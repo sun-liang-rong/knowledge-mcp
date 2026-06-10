@@ -1,0 +1,19 @@
+{
+  "id": "devops_skopeo_devops",
+  "term": "Skopeo",
+  "translation": "Skopeo镜像工具",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "用于在不同容器Registry之间复制、检查和删除OCI/Docker镜像的命令行工具，无需本地Docker daemon。",
+  "actual_meaning": "Skopeo是Red Hat开发的镜像管理工具，支持跨Registry的镜像操作。核心功能包括：copy（复制镜像到不同Registry）、inspect（查看镜像元数据和标签）、delete（删除远程镜像）、list-tags（列出所有标签）。无需拉取到本地即可操作远程镜像。",
+  "when_used": "1. 跨Registry迁移镜像\n2. CI/CD中推送镜像到多个Registry\n3. 检查远程镜像的元数据和安全信息\n4. 清理过期的镜像标签",
+  "example": "```bash\n# 复制镜像到另一个Registry\nskopeo copy docker://docker.io/library/nginx:latest \\\n  docker://registry.example.com/nginx:latest\n\n# 检查远程镜像信息\nskopeo inspect docker://registry.example.com/myapp:v1.0\n\n# 列出所有标签\nskopeo list-tags docker://registry.example.com/myapp\n\n# 删除远程镜像\nskopeo delete docker://registry.example.com/myapp:old-tag\n\n# 复制并保留签名\nskopeo copy --sign-by=key@example.com \\\n  docker://src-registry/myapp:v1 \\\n  docker://dst-registry/myapp:v1\n```",
+  "best_practices": ["使用skopeo copy代替docker pull/push减少资源消耗", "配合cosign进行镜像签名验证", "使用--dest-creds安全传递认证信息"],
+  "common_mistakes": ["目标Registry未配置认证导致推送失败", "镜像标签不存在导致复制失败", "未使用--all复制多架构镜像"],
+  "error_cases": [{"error": "Unauthorized", "solution": "使用--dest-creds或--dest-authfile配置认证"}, {"error": "Image not found", "solution": "检查镜像名称和标签是否正确，使用list-tags确认"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker"], "next_skills": ["cosign", "crane"], "related_skills": ["buildah-devops"], "scenarios": ["跨Registry镜像迁移", "远程镜像管理"]},
+  "related_terms": ["devops_crane"],
+  "tags": ["devops", "容器", "Skopeo", "Registry", "镜像管理"],
+  "source": "开发者知识图谱"
+}

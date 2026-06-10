@@ -1,0 +1,19 @@
+{
+  "id": "github_github-attestation",
+  "term": "GitHub Artifact Attestation",
+  "translation": "GitHub构件证明",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "advanced",
+  "definition": "GitHub的构件证明功能，为构建产物（Docker镜像、npm包等）生成加密签名和来源证明（SLSA provenance），确保供应链安全。",
+  "actual_meaning": "Artifact Attestation实现了软件供应链的端到端可验证性。构建时生成证明（谁构建的、从哪个代码、用什么流程），消费者可以验证构件的真实性和完整性。基于Sigstore标准。",
+  "when_used": "1. 发布Docker镜像时生成证明\n2. npm/pypi发布时签名\n3. 满足SLSA合规要求\n4. 防止供应链攻击\n5. 企业级软件供应链管理",
+  "example": "```yaml\nname: Build and Attest\non:\n  push:\n    tags: ['v*']\n\npermissions:\n  id-token: write\n  contents: read\n  attestations: write\n  packages: write\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Build Docker image\n        run: |\n          docker build -t ghcr.io/${{ github.repository }}:${{ github.ref_name }} .\n\n      - name: Push to GHCR\n        run: |\n          echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin\n          docker push ghcr.io/${{ github.repository }}:${{ github.ref_name }}\n\n      - name: Attest build provenance\n        uses: actions/attest-build-provenance@v2\n        with:\n          subject-name: ghcr.io/${{ github.repository }}\n          subject-digest: ${{ steps.build.outputs.digest }}\n          push-to-registry: true\n\n  verify:\n    needs: build\n    runs-on: ubuntu-latest\n    steps:\n      - name: Verify attestation\n        run: |\n          gh attestation verify \\\n            oci://ghcr.io/${{ github.repository }}:${{ github.ref_name }} \\\n            --owner ${{ github.repository_owner }}\n```",
+  "best_practices": ["为所有发布构件生成证明", "在CI中验证依赖构件的证明", "结合SLSA Level 3要求配置"],
+  "common_mistakes": ["未设置id-token: write权限", "证明生成后未推送到registry", "消费者未验证证明"],
+  "error_cases": [{"error": "Attestation failed", "solution": "确认permissions包含attestations: write"}, {"error": "Verification failed", "solution": "检查签名和provenance是否正确关联"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["github-actions-oidc", "github-token-permissions"], "next_skills": [], "related_skills": ["github-auto-deploy"], "scenarios": ["供应链安全", "合规管理"]},
+  "related_terms": ["github-actions-oidc", "github-token-permissions"],
+  "tags": ["github", "attestation", "supply-chain", "security", "slsa"],
+  "source": "GitHub Artifact Attestation文档"
+}

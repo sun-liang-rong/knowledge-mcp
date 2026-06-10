@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_denylist",
+  "term": "Denylist",
+  "translation": "拒绝列表",
+  "layer": "术语层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "预定义的被禁止执行的操作列表，Claude 无法执行这些操作。",
+  "actual_meaning": "安全防护机制，防止 Claude 执行可能破坏系统的危险命令。",
+  "when_used": "需要防止特定危险操作时配置。",
+  "example": "```json\n{\n  \"permissions\": {\n    \"deny\": [\n      \"Bash(rm -rf /*)\",\n      \"Bash(git push --force)\",\n      \"Bash(curl * | bash)\",\n      \"Write(.env)\"\n    ]\n  }\n}\n```",
+  "best_practices": ["列出所有已知的危险命令模式", "结合 allowlist 实现精细化控制"],
+  "common_mistakes": ["拒绝列表不够全面", "误拒绝正常操作导致效率下降"],
+  "error_cases": [{"error": "Claude 无法执行必要操作", "solution": "检查拒绝列表是否过于严格"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["claude-code_permission-system"], "next_skills": ["claude-code_allowlist"], "related_skills": ["claude-code_settings-json"], "scenarios": ["安全防护", "生产环境保护"]},
+  "related_terms": ["claude-code_allowlist", "claude-code_permission-system"],
+  "tags": ["security", "denylist", "权限"],
+  "source": "Claude Code 官方文档"
+}

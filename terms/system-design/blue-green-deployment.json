@@ -1,0 +1,19 @@
+{
+  "id": "system-design_blue-green-deployment",
+  "term": "Blue-Green Deployment",
+  "translation": "蓝绿部署",
+  "layer": "最佳实践层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "维护两套完全相同的生产环境（蓝色和绿色），通过切换流量路由实现零停机部署，出问题时可快速回滚。",
+  "actual_meaning": "蓝环境运行当前版本，绿环境部署新版本。测试通过后将负载均衡器指向绿环境。回滚只需切回蓝环境。需要双倍资源。",
+  "when_used": "需要零停机部署；需要快速回滚能力；对发布风险敏感的核心业务系统。",
+  "example": "# Kubernetes蓝绿部署\n# Blue环境（当前版本）\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: app-blue\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: myapp\n      version: blue\n---\n# Green环境（新版本）\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: app-green\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: myapp\n      version: green\n---\n# Service切换selector实现流量切换\napiVersion: v1\nkind: Service\nspec:\n  selector:\n    app: myapp\n    version: green  # 从blue改为green",
+  "best_practices": ["自动化蓝绿切换流程", "绿环境部署后执行冒烟测试", "保留蓝环境一段时间以便快速回滚", "数据库兼容性是蓝绿部署的关键"],
+  "common_mistakes": ["数据库schema变更不兼容导致回滚失败", "绿环境未经充分测试就切换流量", "切换过程中有请求丢失", "长期维护两套环境导致成本过高"],
+  "error_cases": [{"error": "蓝绿切换后新版本出现严重bug需要回滚", "solution": "立即将Service selector切回blue版本，检查绿环境的问题日志，修复后重新部署"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_microservices", "system-design_load-balancing"], "next_skills": ["system-design_canary-deployment", "system-design_feature-flags"], "related_skills": ["system-design_canary-deployment", "system-design_feature-flags"], "scenarios": ["零停机发布", "核心业务安全部署", "快速回滚机制"]},
+  "related_terms": ["canary-deployment", "feature-flags", "load-balancing"],
+  "tags": ["deployment", "blue-green", "zero-downtime", "devops"],
+  "source": "持续交付"
+}

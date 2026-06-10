@@ -1,0 +1,21 @@
+{
+  "id": "rag_reranking",
+  "term": "Reranking",
+  "translation": "重排序",
+  "layer": "框架层",
+  "category": "rag",
+  "sub_category": "检索增强生成",
+  "difficulty": "advanced",
+  "definition": "对初步检索结果进行二次排序，使用更精确的相关性评估来提升最终结果质量。",
+  "actual_meaning": "Reranking是RAG系统中提升检索质量的关键步骤。初步向量搜索返回候选文档后，使用Cross-Encoder等模型对query-document对进行精确评分，重新排序。虽然增加延迟，但能显著提升最终结果的相关性。",
+  "when_used": "1. 向量搜索结果不够精确\n2. 需要高质量的上下文\n3. 减少无关文档的干扰\n4. 提升最终答案质量",
+  "example": "```python\nfrom sentence_transformers import CrossEncoder\n\nreranker = CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2')\npairs = [(query, doc) for doc in retrieved_docs]\nscores = reranker.predict(pairs)\nreranked = sorted(zip(retrieved_docs, scores), key=lambda x: x[1], reverse=True)\n```",
+  "common_misunderstanding": "1. Reranking不能替代好的初始检索\n2. Cross-Encoder比Bi-Encoder慢很多\n3. 忽略延迟对用户体验的影响",
+  "error_cases": [{"error": "过度重排", "description": "重排序后丢失了多样化结果", "solution": "保留一定比例的原始排序结果"}],
+  "related_terms": ["vector_search", "cross_encoder", "hybrid_search", "retrieval_quality"],
+  "tags": ["rag", "检索增强生成", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "js_event_loop",
+  "term": "Event Loop",
+  "translation": "事件循环",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "JavaScript运行时处理异步操作的核心机制。",
+  "actual_meaning": "事件循环是JavaScript实现单线程非阻塞的关键。它负责执行代码、处理事件、执行任务队列。理解事件循环对于编写高性能JavaScript代码至关重要，特别是在处理异步操作、Promise、setTimeout等场景。",
+  "when_used": "1. 异步编程\n2. 性能优化\n3. 调试异步问题\n4. 理解执行顺序\n5. Node.js开发",
+  "example": "```javascript\n// 1. 执行顺序示例\nconsole.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');\n// 输出: 1, 4, 3, 2\n\n// 2. 微任务和宏任务\n// 微任务: Promise, MutationObserver, queueMicrotask\n// 宏任务: setTimeout, setInterval, setImmediate\n\n// 3. 任务队列\nasync function async1() {\n  console.log('async1 start');\n  await async2();\n  console.log('async1 end');\n}\n\nasync function async2() {\n  console.log('async2');\n}\n\nconsole.log('script start');\nsetTimeout(() => console.log('setTimeout'), 0);\nasync1();\nnew Promise(resolve => {\n  console.log('promise1');\n  resolve();\n}).then(() => console.log('promise2'));\nconsole.log('script end');\n\n// 4. Node.js事件循环\n// timers -> pending callbacks -> idle/prepare -> poll -> check -> close callbacks\n\n// 5. requestAnimationFrame\nfunction animate() {\n  // 浏览器下一次重绘前执行\n  requestAnimationFrame(animate);\n}\nrequestAnimationFrame(animate);\n```",
+  "best_practices": ["理解微任务和宏任务", "避免阻塞事件循环", "使用requestAnimationFrame处理动画"],
+  "common_mistakes": ["不理解执行顺序", "阻塞事件循环", "滥用setTimeout(0)"],
+  "error_cases": [{"error": "执行顺序错误", "solution": "理解微任务和宏任务的执行时机"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "promise"],
+    "next_skills": ["performance_optimization", "nodejs_advanced"],
+    "related_skills": ["promise", "async_await", "callback"],
+    "scenarios": ["异步编程", "性能优化", "调试"]
+  },
+  "related_terms": ["microtask", "macrotask", "call_stack", "task_queue"],
+  "tags": ["JavaScript", "事件循环", "异步"],
+  "source": "MDN JavaScript文档, Node.js文档"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "backend_load_balancing",
+  "term": "Load Balancing",
+  "translation": "负载均衡",
+  "layer": "架构层",
+  "category": "backend",
+  "sub_category": "系统架构",
+  "difficulty": "intermediate",
+  "definition": "负载均衡是将网络流量分发到多台服务器的技术，通过算法决定请求由哪台服务器处理，以提高系统的可用性、吞吐量和容错能力。",
+  "actual_meaning": "负载均衡是水平扩展的基础。常见算法包括轮询（Round Robin）、加权轮询、最少连接数、IP哈希等。实现方式分为硬件负载均衡（F5）、软件负载均衡（Nginx、HAProxy）和云负载均衡（AWS ALB/NLB）。四层负载均衡（L4）基于IP和端口转发，七层负载均衡（L7）可以基于URL、Header等应用层信息做路由。",
+  "when_used": "1. 应用服务器水平扩展时分发用户请求\n2. 实现高可用架构，单台服务器故障时自动切换\n3. 根据请求特征将流量路由到不同服务集群",
+  "example": "```nginx\n# Nginx负载均衡配置\nupstream backend {\n    # 加权轮询\n    server backend1.example.com weight=3;\n    server backend2.example.com weight=2;\n    server backend3.example.com weight=1;\n\n    # 会话保持\n    ip_hash;\n\n    # 被动健康检查\n    server backend4.example.com max_fails=3 fail_timeout=30s;\n}\n\nserver {\n    listen 80;\n    location / {\n        proxy_pass http://backend;\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n    }\n}\n```",
+  "common_misunderstanding": "1. 负载均衡等同于高可用——负载均衡器本身也可能成为单点故障，需要做主备或集群\n2. 加权轮询适合所有场景——需要根据业务特点选择算法，如需要会话保持时用IP哈希",
+  "error_cases": [{"error": "会话状态丢失", "description": "负载均衡将请求分发到不同服务器导致Session失效", "solution": "使用集中式Session存储（Redis）、客户端Token（JWT）或会话亲和性"}, {"error": "健康检查误判", "description": "健康检查将正常服务器标记为不可用", "solution": "调整检查间隔、超时时间和失败阈值，避免网络抖动影响判断"}],
+  "related_terms": ["reverse-proxy", "nginx", "haproxy", "service-discovery"],
+  "tags": ["backend", "系统架构", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

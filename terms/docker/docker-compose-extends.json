@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_compose_extends",
+  "term": "Docker Compose Extends",
+  "translation": "Docker Compose 服务继承",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "extends 关键字允许在 Compose 文件中继承并覆盖另一个服务的配置，实现配置复用。",
+  "actual_meaning": "用于在不同环境间共享通用服务配置并进行差异化覆盖，是 Compose V2 中替代 extends 的 include 或 profiles 的替代方案。",
+  "when_used": "多环境部署时复用基础配置、相似服务间共享公共配置、减少 Compose 文件中的重复配置。",
+  "example": "services:\n  web:\n    extends:\n      base-web\n    environment:\n      - NODE_ENV=production\n\n  base-web:\n    image: node:18\n    volumes:\n      - .:/app",
+  "best_practices": ["优先使用 include 或 profiles 替代 extends", "保持继承层次简单", "明确记录配置来源"],
+  "common_mistakes": ["过度嵌套 extends 导致难以追踪配置", "混淆 extends 和 depends_on", "未理解配置合并的优先级规则"],
+  "error_cases": [{"error": "services.web.build is not allowed with extends", "solution": "检查 V2 中 extends 的限制，考虑使用 include 替代"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-compose-v2"], "next_skills": ["docker-compose-include", "docker-compose-profiles"], "related_skills": ["kustomize-overlay"], "scenarios": ["多环境配置管理", "配置复用", "环境差异化"]},
+  "related_terms": ["docker-compose-include", "docker-compose-profiles"],
+  "tags": ["docker", "compose", "configuration"],
+  "source": "https://docs.docker.com/compose/extends/"
+}

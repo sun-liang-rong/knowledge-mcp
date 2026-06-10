@@ -1,0 +1,19 @@
+{
+  "id": "opencode_workspace-search",
+  "term": "Workspace Search",
+  "translation": "工作区搜索",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "在整个工作区范围内搜索文本、文件或符号的功能。",
+  "实际_meaning": "工作区搜索是代码库探索的基础功能，支持正则表达式、文件过滤、替换等操作，是理解代码库的重要工具。",
+  "when_used": "查找特定代码片段、搜索配置项、批量替换文本时。",
+  "example": "```typescript\n// VS Code 搜索:\n// Ctrl+Shift+F: 工作区搜索\n// Ctrl+Shift+H: 工作区替换\n// Ctrl+P: 快速打开文件\n\n// 搜索技巧:\n// 1. 使用正则表达式\n//    TODO.*fix.*later\n\n// 2. 文件过滤\n//    include: *.ts\n//    exclude: node_modules/**\n\n// 3. 替换\n//    search: oldFunctionName\n//    replace: newFunctionName\n//    -> Replace All\n\n// Neovim 搜索:\n// :Telescope live_grep        # 实时搜索\n// :Telescope grep_string      # 搜索选中文本\n// :Telescope find_files       # 查找文件\n// :Telescope oldfiles         # 最近文件\n```",
+  "best_practices": ["使用文件过滤缩小搜索范围", "利用正则表达式精确匹配", "替换前预览所有匹配"],
+  "common_mistakes": ["不使用过滤导致搜索结果过多", "替换前不预览导致意外修改"],
+  "error_cases": [{"error": "Search not finding results", "solution": "检查文件过滤和搜索选项"}, {"error": "Replace went wrong", "solution": "使用 Ctrl+Z 撤销替换"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["code-navigation"], "related_skills": ["symbol-search", "code-navigation"], "scenarios": ["代码搜索", "批量替换", "文件查找"]},
+  "related_terms": ["symbol-search", "code-navigation"],
+  "tags": ["search", "workspace", "find-replace"],
+  "source": "https://code.visualstudio.com/docs/editor/codebasics"
+}

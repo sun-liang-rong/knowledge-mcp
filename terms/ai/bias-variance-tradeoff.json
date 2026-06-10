@@ -1,0 +1,19 @@
+{
+  "id": "ai_bias_variance_tradeoff",
+  "term": "Bias-Variance Tradeoff",
+  "translation": "偏差-方差权衡",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "模型泛化误差由偏差（模型假设引起的误差）和方差（数据波动引起的误差）组成，两者需要权衡以达到最优泛化性能。",
+  "actual_meaning": "在实际开发中，高偏差意味着模型过于简单（欠拟合），高方差意味着模型过于复杂（过拟合）。通过正则化、增加数据、调整模型复杂度来平衡两者。",
+  "when_used": "模型选择、调优、诊断泛化问题时需要理解和应用偏差-方差权衡。",
+  "example": "# 高偏差：模型太简单\nsimple_model = LinearRegression()  # 训练和验证误差都高\n# 高方差：模型太复杂\ncomplex_model = DecisionTreeClassifier(max_depth=None)  # 训练误差低，验证误差高",
+  "best_practices": ["从简单模型开始逐步增加复杂度", "使用集成方法降低方差", "通过正则化控制模型复杂度"],
+  "common_mistakes": ["只关注训练误差", "模型复杂度与数据量不匹配", "忽略集成学习的方差降低效果"],
+  "error_cases": [{"error": "模型在训练集表现好但测试集差", "solution": "降低模型复杂度或增加正则化强度"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["machine-learning", "learning-curve"], "next_skills": ["ensemble", "regularization"], "related_skills": ["overfitting", "underfitting", "cross-validation"], "scenarios": ["模型选择", "泛化性能优化"]},
+  "related_terms": ["overfitting", "underfitting", "regularization", "ensemble"],
+  "tags": ["theory", "generalization", "tradeoff"],
+  "source": "统计学习理论"
+}

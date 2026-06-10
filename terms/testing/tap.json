@@ -1,0 +1,37 @@
+{
+  "id": "testing_tap",
+  "term": "TAP",
+  "translation": "测试协议",
+  "layer": "概念层",
+  "category": "testing",
+  "sub_category": "软件测试",
+  "difficulty": "intermediate",
+  "definition": "Test Anything Protocol，一种用于测试结果输出的文本协议，定义了测试结果的标准格式。",
+  "actual_meaning": "TAP（Test Anything Protocol）是一个跨语言的测试结果输出标准，最初为Perl设计，后来被多种语言和测试框架采用。它定义了简单的文本格式（如ok/not ok + 计划数量），使得不同的测试工具可以生成统一格式的输出，并被任何TAP消费者解析和聚合。Node.js中有node-tap和tape等TAP原生框架，Jest和Mocha也可以通过报告器输出TAP格式。",
+  "when_used": "1. 需要统一不同测试框架的输出格式时\n2. CI/CD流水线中聚合测试结果时\n3. 使用node-tap或tape框架时\n4. 需要跨语言的测试结果协议时\n5. 构建自定义测试报告系统时",
+  "example": "```bash\n# TAP输出格式示例\nTAP version 14\n1..4\nok 1 - 加法运算\nok 2 - 减法运算\nnot ok 3 - 乘法运算\n  ---\n  message: 'Expected 6, got 5'\n  severity: fail\n  ...\nok 4 - 除法运算 # SKIP 暂时跳过\n\n# 1..4 表示计划测试4个\n# ok/not ok 表示通过/失败\n# --- 到 ... 之间是诊断信息\n# # SKIP 表示跳过\n```\n\n```javascript\n// 使用tape（TAP原生框架）\nconst test = require('tape');\n\ntest('加法测试', t => {\n  t.equal(1 + 1, 2, '1加1等于2');\n  t.equal(2 + 3, 5, '2加3等于5');\n  t.end();\n});\n\ntest('对象比较', t => {\n  t.deepEqual({ a: 1 }, { a: 1 }, '对象相等');\n  t.notDeepEqual({ a: 1 }, { a: 2 }, '对象不等');\n  t.end();\n});\n\n// 运行输出TAP格式\n// $ node test.js | tap-spec\n// 使用tap-spec美化输出\n```\n\n```javascript\n// 使用node-tap框架\nimport t from 'tap';\n\nt.test('子测试', t => {\n  t.ok(true, '通过');\n  t.match('hello', /hel/, '正则匹配');\n  t.end();\n});\n```",
+  "common_misunderstanding": "1. TAP只是文本输出：TAP是一种协议标准，有完整的规范和解析器生态\n2. TAP已经过时：TAP仍在活跃维护，许多CI工具原生支持TAP解析\n3. 只有Node.js支持TAP：TAP是跨语言的，Python、Ruby、Go等都有TAP实现",
+  "error_cases": [
+    {
+      "error": "TAP输出解析失败",
+      "description": "测试输出中混入了非TAP格式的内容（如console.log）",
+      "solution": "确保测试中不使用console.log，或将输出重定向到stderr"
+    },
+    {
+      "error": "计划数量不匹配",
+      "description": "声明的测试数量与实际执行数量不一致",
+      "solution": "检查t.end()是否正确调用，确认没有遗漏或多余的测试"
+    },
+    {
+      "error": "嵌套TAP输出混乱",
+      "description": "子测试的TAP输出格式不正确",
+      "solution": "使用t.test()正确嵌套，确保缩进一致"
+    }
+  ],
+  "related_terms": ["mocha", "jest", "ava", "integration-testing", "unit-testing"],
+  "tags": ["testing", "软件测试", "协议", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "python_pydantic-v2",
+  "term": "Pydantic V2",
+  "translation": "Pydantic V2",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Pydantic V2 是使用 Rust 重写核心的 Python 数据验证库，比 V1 快 5-50 倍，改进了序列化和验证 API。",
+  "actual_meaning": "V2 重写了底层实现，API 有重大变化，如 validator 装饰器改为 field_validator，Config 类改为 model_config 字典。",
+  "when_used": "新项目应直接使用 Pydantic V2，旧项目从 V1 迁移时需要更新 API。",
+  "example": "from pydantic import BaseModel, field_validator, ConfigDict\n\nclass User(BaseModel):\n    model_config = ConfigDict(str_strip_whitespace=True)\n\n    name: str\n    age: int\n    email: str\n\n    @field_validator('age')\n    @classmethod\n    def validate_age(cls, v: int) -> int:\n        if v < 0 or v > 150:\n            raise ValueError('Invalid age')\n        return v\n\nuser = User(name=' John ', age=25, email='john@example.com')\nprint(user.model_dump())  # V2: model_dump() 替代 dict()",
+  "best_practices": ["使用 model_dump() 替代 dict()", "使用 model_config 替代 Config 内部类", "使用 field_validator 替代 validator", "使用 ConfigDict 进行模型配置"],
+  "common_mistakes": ["混用 V1 和 V2 API", "使用 V1 的 .dict() 而非 V2 的 .model_dump()", "使用 V1 的 @validator 而非 V2 的 @field_validator", "未更新 import 路径"],
+  "error_cases": [{"error": "AttributeError: 'User' object has no attribute 'dict'", "solution": "使用 model_dump() 替代 dict()"}, {"error": "PydanticUserError: `validator` is deprecated", "solution": "使用 @field_validator 替代 @validator"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["pydantic"], "next_skills": ["pydantic-settings", "fastapi"], "related_skills": ["dataclass", "marshmallow"], "scenarios": ["数据验证", "API 模型", "配置管理", "序列化"]},
+  "related_terms": ["pydantic-settings", "pydantic-validator", "pydantic-field"],
+  "tags": ["pydantic", "validation", "serialization", "performance"],
+  "source": "Pydantic V2 Documentation"
+}

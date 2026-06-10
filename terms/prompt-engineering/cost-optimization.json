@@ -1,0 +1,32 @@
+{
+  "id": "prompt-engineering_cost-optimization",
+  "term": "Cost Optimization",
+  "translation": "成本优化",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "sub_category": "工程实践",
+  "difficulty": "intermediate",
+  "definition": "通过优化提示词设计、模型选择和调用策略来降低 LLM API 使用成本的方法集合。",
+  "actual_meaning": "LLM 按 Token 计费，成本优化是生产系统必须考虑的问题。主要策略包括：精简提示词减少输入 Token、选择合适模型避免过度使用高端模型、利用缓存减少重复调用、使用 Batch API 享受折扣等。Prompt Caching 可以将重复前缀的费用降低 90%。",
+  "when_used": "1. 生产环境 API 费用超出预算时\n2. 设计高流量应用需要控制边际成本\n3. 优化 RAG 系统中检索结果的 Token 消耗",
+  "example": "```\n# 成本优化策略示例\n\n1. 模型分级：简单任务用 Haiku，复杂任务用 Sonnet，极复杂用 Opus\n2. Prompt Caching：复用系统提示的缓存前缀\n3. 精简提示：去除冗余说明，压缩上下文\n4. 批量处理：非实时任务使用 Batch API (半价)\n5. 控制输出：设置合理的 max_tokens\n```",
+  "common_misunderstanding": "1. 认为使用最便宜的模型就是成本优化——可能因质量问题导致更高的返工成本\n2. 只关注 API 费用，忽略开发和维护成本",
+  "error_cases": [
+    {
+      "error": "过度压缩提示导致质量下降",
+      "description": "为了省 Token 过度精简提示，模型理解不到位导致输出质量差",
+      "solution": "平衡 Token 消耗和输出质量，通过 A/B 测试找到最优提示长度"
+    },
+    {
+      "error": "缓存失效导致费用突增",
+      "description": "Prompt Caching 前缀变化导致缓存未命中",
+      "solution": "设计稳定的提示结构，将动态内容放在提示末尾"
+    }
+  ],
+  "related_terms": ["batch-api", "rate-limit", "prompt-caching"],
+  "tags": ["prompt-engineering", "工程实践", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

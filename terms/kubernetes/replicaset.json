@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_replicaset",
+  "term": "ReplicaSet",
+  "translation": "副本集",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "beginner",
+  "definition": "Kubernetes 中维护指定数量 Pod 副本的控制器，确保在任何时刻都有期望数量的 Pod 副本在运行。",
+  "actual_meaning": "ReplicaSet 确保 Pod 的可用性，但通常不直接使用，而是通过 Deployment 间接管理。Deployment 使用 ReplicaSet 实现滚动更新和回滚。",
+  "when_used": "直接使用较少，通常由 Deployment 管理。理解 ReplicaSet 有助于理解 Deployment 的工作原理。",
+  "example": "apiVersion: apps/v1\nkind: ReplicaSet\nmetadata:\n  name: myapp-rs\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: myapp\n  template:\n    metadata:\n      labels:\n        app: myapp\n    spec:\n      containers:\n        - name: myapp\n          image: myapp:latest",
+  "best_practices": ["通过 Deployment 管理 ReplicaSet", "不要直接修改 Deployment 管理的 ReplicaSet", "理解 ReplicaSet 与 Deployment 的关系"],
+  "common_mistakes": ["直接创建 ReplicaSet 而不使用 Deployment", "修改 ReplicaSet selector 导致问题", "手动删除 Deployment 管理的 ReplicaSet"],
+  "error_cases": [{"error": "pods already exist that match selector", "solution": "检查是否有同标签的 Pod 已存在"}, {"error": "replicas not reaching desired count", "solution": "检查 Pod 事件和资源配额"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["kubectl", "label"], "next_skills": ["job"], "related_skills": ["deployment", "job"], "scenarios": ["理解 K8s 控制器模型", "Pod 副本管理"]},
+  "related_terms": ["deployment", "job", "label", "selector"],
+  "tags": ["kubernetes", "controller", "replicaset", "scaling"],
+  "source": "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "opencode_neovim-cmp",
+  "term": "Neovim nvim-cmp",
+  "translation": "Neovim自动补全",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "advanced",
+  "definition": "Neovim的自动补全框架插件，支持LSP补全、代码片段、路径补全、缓冲区补全等多种来源。",
+  "actual_meaning": "nvim-cmp是Neovim生态中最流行的补全框架。它聚合多个补全源（LSP、代码片段、路径、缓冲区等），提供智能排序和过滤。配合LuaSnip实现代码片段扩展。",
+  "when_used": "1. 代码自动补全\n2. 代码片段扩展\n3. 路径补全\n4. LSP补全\n5. 自定义补全源",
+  "example": "```lua\n-- init.lua nvim-cmp配置\nlocal cmp = require('cmp')\nlocal luasnip = require('luasnip')\n\ncmp.setup {\n  snippet = {\n    expand = function(args)\n      luasnip.lsp_expand(args.body)\n    end\n  },\n  mapping = cmp.mapping.preset.insert {\n    ['<C-b>'] = cmp.mapping.scroll_docs(-4),\n    ['<C-f>'] = cmp.mapping.scroll_docs(4),\n    ['<C-Space>'] = cmp.mapping.complete(),\n    ['<C-e>'] = cmp.mapping.abort(),\n    ['<CR>'] = cmp.mapping.confirm { select = true },\n    ['<Tab>'] = cmp.mapping(function(fallback)\n      if cmp.visible() then\n        cmp.select_next_item()\n      elseif luasnip.expand_or_jumpable() then\n        luasnip.expand_or_jump()\n      else\n        fallback()\n      end\n    end, { 'i', 's' }),\n  },\n  sources = cmp.config.sources {\n    { name = 'nvim_lsp' },   -- LSP补全\n    { name = 'luasnip' },    -- 代码片段\n    { name = 'path' },       -- 路径补全\n    { name = 'buffer' },     -- 缓冲区补全\n  }\n}\n\n-- 命令行补全\ncmp.setup.cmdline('/', {\n  mapping = cmp.mapping.preset.cmdline(),\n  sources = {{ name = 'buffer' }}\n})\n\ncmp.setup.cmdline(':', {\n  mapping = cmp.mapping.preset.cmdline(),\n  sources = cmp.config.sources(\n    {{ name = 'path' }},\n    {{ name = 'cmdline' }}\n  )\n})\n```",
+  "best_practices": ["配置多个补全源", "使用Tab/S-Tab选择", "配合LSP和代码片段"],
+  "common_mistakes": ["补全源配置错误", "按键映射冲突", "不安装LSP导致无LSP补全"],
+  "error_cases": [{"error": "No completions", "solution": "检查sources配置和LSP状态"}, {"error": "Snippet not expanding", "solution": "确认LuaSnip安装和配置"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["neovim-lspconfig"], "next_skills": [], "related_skills": ["neovim-treesitter"], "scenarios": ["代码补全", "效率提升"]},
+  "related_terms": ["neovim-lspconfig", "neovim-treesitter"],
+  "tags": ["neovim", "cmp", "completion", "autocomplete"],
+  "source": "nvim-cmp文档"
+}

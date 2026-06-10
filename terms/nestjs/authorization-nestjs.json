@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_authorization-nestjs",
+  "term": "NestJS Authorization",
+  "translation": "NestJS 授权",
+  "layer": "架构层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "NestJS 中实现访问控制和权限管理的机制，包括 RBAC、ABAC 等授权模型。",
+  "actual_meaning": "授权在认证之后执行，决定已认证用户可以访问哪些资源和执行哪些操作。",
+  "when_used": "需要实现角色权限控制、资源访问控制、或 API 权限管理时。",
+  "example": "```typescript\nimport { SetMetadata } from '@nestjs/common';\nimport { Reflector } from '@nestjs/core';\n\n// 权限枚举\nexport enum Permission {\n  CREATE_USER = 'create_user',\n  READ_USER = 'read_user',\n  UPDATE_USER = 'update_user',\n  DELETE_USER = 'delete_user',\n}\n\n// 角色定义\nexport const ROLES_KEY = 'roles';\nexport const Roles = (...roles: string[]) => SetMetadata(ROLES_KEY, roles);\n\n// 权限守卫\n@Injectable()\nexport class PermissionsGuard implements CanActivate {\n  constructor(private reflector: Reflector) {}\n\n  canActivate(context: ExecutionContext): boolean {\n    const requiredPermissions = this.reflector.getAllAndOverride<Permission[]>(\n      'permissions',\n      [context.getHandler(), context.getClass()]\n    );\n    \n    if (!requiredPermissions) return true;\n    \n    const { user } = context.switchToHttp().getRequest();\n    return requiredPermissions.every(permission => \n      user.permissions?.includes(permission)\n    );\n  }\n}\n\n// 权限装饰器\nexport const RequirePermissions = (...permissions: Permission[]) => \n  SetMetadata('permissions', permissions);\n\n// 使用\n@UseGuards(AuthGuard, PermissionsGuard)\n@RequirePermissions(Permission.CREATE_USER)\n@Post('users')\ncreateUser(@Body() dto: CreateUserDto) {\n  return this.usersService.create(dto);\n}\n```",
+  "best_practices": ["定义清晰的权限体系", "使用装饰器声明权限要求", "在守卫中统一处理权限检查"],
+  "common_mistakes": ["权限粒度太粗", "不处理权限不足的情况"],
+  "error_cases": [{"error": "Forbidden", "solution": "检查用户角色和权限配置"}, {"error": "Permission check not working", "solution": "确认守卫已正确注册"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["authentication-nestjs", "nestjs-guards-advanced"], "next_skills": [], "related_skills": ["authentication-nestjs", "nestjs-guards-advanced"], "scenarios": ["RBAC", "权限管理", "访问控制"]},
+  "related_terms": ["authentication-nestjs", "nestjs-guards-advanced"],
+  "tags": ["authorization", "rbac", "permissions"],
+  "source": "https://docs.nestjs.com/security/authorization"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_process_memory_usage",
+  "term": "Process Memory Usage",
+  "translation": "进程内存使用",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 通过 process.memoryUsage() 获取进程内存使用详情的 API，包括 RSS、堆内存、外部内存等指标。",
+  "actual_meaning": "process.memoryUsage() 返回：rss（常驻内存集，进程占用的总物理内存）、heapTotal（V8 堆总量）、heapUsed（V8 堆已使用）、external（C++ 对象内存）、arrayBuffers（ArrayBuffer 内存）。heapUsed 接近 heapTotal 时触发 GC，接近 V8 堆限制时可能 OOM。",
+  "when_used": "1. 监控进程内存使用\n2. 排查内存泄漏\n3. 设置内存告警阈值\n4. 优化内存使用",
+  "example": "```javascript\n// 获取内存使用\nconst usage = process.memoryUsage();\nconsole.log({\n  rss: (usage.rss / 1024 / 1024).toFixed(1) + 'MB',\n  heapTotal: (usage.heapTotal / 1024 / 1024).toFixed(1) + 'MB',\n  heapUsed: (usage.heapUsed / 1024 / 1024).toFixed(1) + 'MB',\n  external: (usage.external / 1024 / 1024).toFixed(1) + 'MB',\n  arrayBuffers: (usage.arrayBuffers / 1024 / 1024).toFixed(1) + 'MB'\n});\n\n// 持续监控\nfunction monitorMemory() {\n  const usage = process.memoryUsage();\n  const heapUsedMB = usage.heapUsed / 1024 / 1024;\n  const heapLimitMB = require('v8').getHeapStatistics().heap_size_limit / 1024 / 1024;\n\n  console.log(`堆使用: ${heapUsedMB.toFixed(1)}MB / ${heapLimitMB.toFixed(1)}MB`);\n\n  if (heapUsedMB / heapLimitMB > 0.85) {\n    console.warn('内存使用率过高！');\n    // 触发 GC 或告警\n    global.gc();\n  }\n}\n\nsetInterval(monitorMemory, 10000);\n\n// 调整 V8 堆大小\n// node --max-old-space-size=4096 app.js\n// node --max-semi-space-size=64 app.js\n```",
+  "best_practices": ["定期监控 heapUsed 与堆限制的比例", "使用 --max-old-space-size 调整堆大小", "RSS 超出容器限制时排查内存泄漏", "使用 heapdump 分析内存分布"],
+  "common_mistakes": ["仅关注 heapUsed 忽略了 external 和 arrayBuffers", "不理解 RSS 包含了代码段、栈等非堆内存", "混淆 V8 堆内存和操作系统内存", "未考虑容器内存限制"],
+  "error_cases": [{"error": "JavaScript heap out of memory", "solution": "增加 --max-old-space-size 或排查内存泄漏"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["process"], "next_skills": ["heap-snapshot"], "related_skills": ["process-cpu-usage", "garbage-collection"], "scenarios": ["内存监控", "泄漏排查", "性能优化"]},
+  "related_terms": ["heap-snapshot", "process-cpu-usage", "garbage-collection"],
+  "tags": ["nodejs", "内存", "监控", "性能"],
+  "source": "开发者知识图谱"
+}

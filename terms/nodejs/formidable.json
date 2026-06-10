@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_formidable",
+  "term": "Formidable",
+  "translation": "Formidable",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "Formidable 是一个 Node.js multipart 表单数据解析库，用于处理文件上传。",
+  "实际含义": "Formidable 可以独立于 Express 使用，支持流式处理大文件，内存占用低。提供事件驱动的 API 处理文件和字段。",
+  "when_used": "独立 HTTP 服务器文件上传、需要流式处理大文件、非 Express 框架时。",
+  "example": "const { IncomingForm } = require('formidable');\nconst http = require('http');\n\nconst server = http.createServer((req, res) => {\n  if (req.method === 'POST') {\n    const form = new IncomingForm({\n      uploadDir: './uploads',\n      keepExtensions: true,\n      maxFileSize: 10 * 1024 * 1024\n    });\n    \n    form.parse(req, (err, fields, files) => {\n      if (err) {\n        res.writeHead(400);\n        res.end('Upload error');\n        return;\n      }\n      res.writeHead(200, { 'Content-Type': 'application/json' });\n      res.end(JSON.stringify({ fields, files }));\n    });\n  }\n});",
+  "best_practices": ["配置 uploadDir 避免使用默认临时目录", "使用 keepExtensions 保留文件扩展名", "处理 parse 错误"],
+  "common_mistakes": ["不配置 uploadDir 导致临时文件堆积", "不处理大文件的内存限制", "忘记清理临时文件"],
+  "error_cases": [{"error": "Formidable 文件上传超时", "solution": "增加 maxFileSize 和 timeout 配置"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["multer"], "related_skills": ["busboy"], "scenarios": ["独立服务器上传", "大文件处理", "流式上传"]},
+  "related_terms": ["multer", "busboy"],
+  "tags": ["upload", "multipart", "stream"],
+  "source": "https://github.com/node-formidable/formidable"
+}

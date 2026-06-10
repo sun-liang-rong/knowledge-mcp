@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_prompt_reuse",
+  "term": "Prompt Reuse",
+  "translation": "提示复用",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "beginner",
+  "definition": "将经过验证的prompt模板在不同场景中重复使用，提高开发效率和输出一致性。",
+  "actual_meaning": "prompt工程化的基础实践。好的prompt应该模块化、参数化，可以像函数一样被复用。建立团队的prompt库可以统一质量标准并减少重复工作。",
+  "when_used": "团队共享高质量prompt；相似任务的快速开发；标准化输出格式；降低prompt开发成本。",
+  "example": "# Prompt模板库\nprompt_templates = {\n    'sentiment_analysis': {\n        'template': '分析以下文本的情感倾向。\\n\\n文本: {text}\\n\\n输出JSON: {\"label\": \"正面/负面/中性\", \"score\": 0.0-1.0}',\n        'version': '1.2',\n        'tested_accuracy': 0.92,\n        'use_cases': ['用户反馈分析', '评论分类', '舆情监控']\n    },\n    'code_review': {\n        'template': '审查以下{language}代码。\\n\\n\\n{code}\\n\\n\\n从以下维度评估: {dimensions}',\n        'version': '2.0',\n        'use_cases': ['代码审查', '质量评估']\n    }\n}\n\n# 参数化使用\ndef analyze_sentiment(text):\n    prompt = prompt_templates['sentiment_analysis']['template'].format(text=text)\n    return call_llm(prompt)",
+  "best_practices": ["建立团队共享的prompt模板库", "模板使用变量占位符实现参数化", "记录每个模板的适用场景和效果指标", "定期审查和更新模板库"],
+  "common_mistakes": ["直接复制prompt不做场景适配", "模板版本混乱", "没有记录模板的适用范围和限制"],
+  "error_cases": [{"error": "复用的prompt在新场景效果差", "solution": "针对新场景做适配和测试"}, {"error": "团队成员使用不同版本的prompt", "solution": "统一prompt管理，使用版本控制"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["prompt-template-pe", "prompt-versioning"], "related_skills": ["prompt-template-pe", "prompt-versioning"], "scenarios": ["团队协作", "效率提升"]},
+  "related_terms": ["prompt-template-pe", "prompt-versioning", "prompt-optimization"],
+  "tags": ["工程化", "复用", "效率"],
+  "source": "Prompt Engineering最佳实践"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_graceful_shutdown",
+  "term": "Graceful Shutdown",
+  "translation": "优雅关闭",
+  "layer": "架构层",
+  "category": "nodejs",
+  "difficulty": "advanced",
+  "definition": "Node.js 应用在收到终止信号后，完成进行中的请求、关闭数据库连接、清理资源后再退出的机制。",
+  "actual_meaning": "粗暴关闭进程会导致请求中断、数据丢失、连接泄漏。优雅关闭流程：1) 收到 SIGTERM/SIGINT 信号；2) 停止接受新连接；3) 等待进行中的请求完成；4) 关闭数据库和 Redis 连接；5) 清理临时文件；6) 退出进程。超时后强制退出。",
+  "when_used": "1. 生产环境部署更新\n2. Kubernetes Pod 终止\n3. PM2 进程重启\n4. Docker 容器停止",
+  "example": "```javascript\nconst express = require('express');\nconst app = express();\n\nconst server = app.listen(3000, () => {\n  console.log('服务启动');\n});\n\n// 优雅关闭\nlet isShuttingDown = false;\n\nfunction gracefulShutdown(signal) {\n  if (isShuttingDown) return;\n  isShuttingDown = true;\n  console.log(`收到 ${signal}，开始优雅关闭...`);\n\n  // 1. 停止接受新连接\n  server.close(() => {\n    console.log('HTTP 服务器已关闭');\n\n    // 2. 关闭数据库连接\n    Promise.all([\n      db.close(),\n      redis.quit(),\n      mq.close()\n    ]).then(() => {\n      console.log('所有连接已关闭');\n      process.exit(0);\n    }).catch((err) => {\n      console.error('关闭连接失败:', err);\n      process.exit(1);\n    });\n  });\n\n  // 3. 超时强制退出\n  setTimeout(() => {\n    console.error('优雅关闭超时，强制退出');\n    process.exit(1);\n  }, 30000);\n}\n\nprocess.on('SIGTERM', () => gracefulShutdown('SIGTERM'));\nprocess.on('SIGINT', () => gracefulShutdown('SIGINT'));\n\n// 拒绝新的请求\napp.use((req, res, next) => {\n  if (isShuttingDown) {\n    res.set('Connection', 'close');\n    return res.status(503).send('服务正在关闭');\n  }\n  next();\n});\n```",
+  "best_practices": ["监听 SIGTERM 和 SIGINT 信号", "停止接受新连接后等待进行中请求完成", "设置超时强制退出（通常 30 秒）", "关闭所有外部连接（数据库、Redis、消息队列）"],
+  "common_mistakes": ["未处理 SIGTERM 信号导致 K8s 强制 kill", "关闭过程中仍在接受新请求", "未设置超时导致进程挂起", "忽略异步操作（定时器、Promise）的清理"],
+  "error_cases": [{"error": "进程被 SIGKILL 终止", "solution": "设置合理的 terminationGracePeriodSeconds（K8s），确保优雅关闭在超时前完成"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["signal-handling", "cluster-mode"], "next_skills": [], "related_skills": ["uncaught-exception", "unhandled-rejection"], "scenarios": ["部署更新", "容器编排", "进程管理"]},
+  "related_terms": ["signal-handling", "uncaught-exception", "process"],
+  "tags": ["nodejs", "运维", "部署", "进程管理"],
+  "source": "开发者知识图谱"
+}

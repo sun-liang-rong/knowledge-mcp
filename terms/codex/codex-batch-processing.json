@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-batch-processing",
+  "term": "Codex Batch Processing",
+  "translation": "Codex批处理",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "使用Codex Batch API批量处理多个请求，享受50%成本折扣，适合非实时的大量数据处理场景。",
+  "actual_meaning": "Batch API允许在24小时内处理大量请求，成本降低50%。适合数据标注、内容分类、批量翻译等不需要即时响应的场景。支持异步提交和结果查询。",
+  "when_used": "1. 批量数据标注和分类\n2. 大规模文本翻译\n3. 文档摘要生成\n4. 数据清洗和转换\n5. 离线内容处理",
+  "example": "```python\nimport json\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 准备批处理请求\nrequests = []\ntexts = [\"Text 1 to classify\", \"Text 2 to classify\", ...]\n\nfor i, text in enumerate(texts):\n    requests.append({\n        \"custom_id\": f\"task-{i}\",\n        \"method\": \"POST\",\n        \"url\": \"/v1/chat/completions\",\n        \"body\": {\n            \"model\": \"gpt-3.5-turbo\",\n            \"messages\": [\n                {\"role\": \"system\", \"content\": \"Classify sentiment: positive/negative/neutral\"},\n                {\"role\": \"user\", \"content\": text}\n            ],\n            \"max_tokens\": 10\n        }\n    })\n\n# 写入JSONL文件\nwith open(\"batch_input.jsonl\", \"w\") as f:\n    for req in requests:\n        f.write(json.dumps(req) + \"\\n\")\n\n# 上传文件\ninput_file = client.files.create(\n    file=open(\"batch_input.jsonl\", \"rb\"),\n    purpose=\"batch\"\n)\n\n# 创建批处理任务\nbatch = client.batches.create(\n    input_file_id=input_file.id,\n    endpoint=\"/v1/chat/completions\",\n    completion_window=\"24h\"\n)\n\n# 查询状态\nbatch = client.batches.retrieve(batch.id)\nprint(f\"Status: {batch.status}\")\nprint(f\"Progress: {batch.request_counts}\")\n\n# 获取结果\nif batch.status == \"completed\":\n    result_file = client.files.content(batch.output_file_id)\n    results = [json.loads(line) for line in result_file.text.splitlines()]\n    for result in results:\n        print(f\"{result['custom_id']}: {result['response']}\")\n```",
+  "best_practices": ["非实时任务优先使用Batch API", "合理分批避免单次过大", "实现断点续传处理失败的批次"],
+  "common_mistakes": ["实时需求使用Batch API（延迟可达24小时）", "不处理部分失败的情况", "单批次请求过多导致超时"],
+  "error_cases": [{"error": "Batch validation failed", "solution": "检查JSONL格式和必填字段"}, {"error": "Partial batch failure", "solution": "检查failed_request_counts，重试失败的请求"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-api", "codex-cost-calculation"], "next_skills": [], "related_skills": ["codex-streaming-response"], "scenarios": ["数据处理", "批量任务"]},
+  "related_terms": ["codex-cost-calculation", "codex-streaming-response", "codex-api"],
+  "tags": ["codex", "batch", "bulk-processing", "cost-optimization"],
+  "source": "OpenAI Batch API文档"
+}

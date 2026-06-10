@@ -1,0 +1,19 @@
+{
+  "id": "devops_feature_flag",
+  "term": "Feature Flag",
+  "translation": "特性开关",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "一种软件开发技术，通过运行时配置控制功能的开启或关闭，无需重新部署代码。",
+  "actual_meaning": "特性开关允许将代码部署与功能发布解耦。代码可以提前部署到生产环境但功能默认关闭，通过配置中心在运行时开启。支持A/B测试、灰度发布、紧急功能回滚。主流工具有LaunchDarkly、Unleash、Flagsmith等。",
+  "when_used": "1. 需要将部署和发布解耦时\n2. 进行A/B测试时\n3. 需要紧急关闭某个功能时\n4. 主干开发模式下功能未完成但需合并代码时",
+  "example": "```javascript\nconst unleash = require('unleash-client');\nconst client = unleash.initialize({\n  url: 'https://unleash.example.com/api',\n  appName: 'myapp',\n});\nfunction processPayment(order) {\n  if (client.isEnabled('new-payment-gateway')) {\n    return newGateway.process(order);\n  }\n  return legacyGateway.process(order);\n}\n```",
+  "best_practices": ["给每个特性开关设置过期日期", "使用有意义的开关名称", "将开关配置外部化", "记录开关状态变更的审计日志"],
+  "common_mistakes": ["开关数量膨胀未清理", "开关逻辑散落代码各处", "生产环境开关变更没有审批"],
+  "error_cases": [{"error": "开关服务不可用导致功能全部关闭", "solution": "使用本地缓存，在开关服务不可用时使用缓存配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ci-cd", "configuration-management"], "next_skills": ["canary-deployment", "progressive-delivery"], "related_skills": ["blue-green-deployment", "release-management"], "scenarios": ["A/B测试", "灰度发布", "紧急功能回滚"]},
+  "related_terms": ["devops_canary_deployment", "devops_release_management"],
+  "tags": ["devops", "feature-flag", "deployment"],
+  "source": "开发者知识图谱"
+}

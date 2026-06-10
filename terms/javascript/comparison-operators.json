@@ -1,0 +1,19 @@
+{
+  "id": "javascript_comparison_operators",
+  "term": "Comparison Operators",
+  "translation": "比较运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "比较运算符用于比较两个值，返回布尔值。包括大于(>)、小于(<)、大于等于(>=)、小于等于(<=)、严格相等(===)、严格不等(!==)、宽松相等(==)、宽松不等(!=)。",
+  "actual_meaning": "比较运算符是条件判断的基础。字符串比较基于 Unicode 码点，数字比较是数值比较。混合类型比较时宽松相等会进行隐式转换。",
+  "when_used": "条件判断、排序比较函数、范围检查、数据验证等场景。",
+  "example": "// 数字比较\n5 > 3; // true\n5 < 3; // false\n5 >= 5; // true\n\n// 字符串比较（Unicode）\n'a' < 'b'; // true\n'apple' < 'banana'; // true\n'10' < '2'; // true（字符串比较！'1' < '2'）\n\n// 严格相等\n5 === 5; // true\n5 === '5'; // false\n\n// 宽松相等（不推荐）\n5 == '5'; // true\nnull == undefined; // true\n\n// NaN 比较\nNaN === NaN; // false\nNaN > 0; // false\nNaN < 0; // false",
+  "best_practices": ["始终使用 === 和 !== 进行相等比较", "数字排序时确保操作数是数字类型", "NaN 不等于任何值包括自身，使用 Number.isNaN() 判断", "字符串比较基于 Unicode，可能不符合自然排序"],
+  "common_mistakes": ["'10' < '2' 为 true（字符串比较）", "NaN 的所有比较都返回 false（除了 !=）", "使用 == 导致隐式类型转换"],
+  "error_cases": [{"error": "排序结果不符合预期", "solution": "sort() 中使用比较函数 (a, b) => a - b 而非默认的字符串比较"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_types"], "next_skills": ["javascript_equality_comparison", "javascript_type_coercion"], "related_skills": ["javascript_logical_operators", "javascript_truthy_falsy"], "scenarios": ["条件判断", "排序", "范围检查"]},
+  "related_terms": ["equality-comparison", "type-coercion", "sort"],
+  "tags": ["comparison", "operator", "boolean"],
+  "source": "ECMAScript Specification"
+}

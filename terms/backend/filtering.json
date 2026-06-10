@@ -1,0 +1,28 @@
+{
+  "id": "backend_filtering",
+  "term": "Filtering",
+  "translation": "过滤",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "API过滤允许客户端通过查询参数指定返回数据的筛选条件，只返回满足条件的记录。",
+  "actual_meaning": "让客户端精确获取所需数据，减少不必要的数据传输和处理。",
+  "when_used": "搜索接口、列表筛选、报表查询。",
+  "example": "GET /api/users?status=active&role=admin&created_after=2024-01-01",
+  "best_practices": [
+    "使用一致的过滤参数命名规范",
+    "支持多种过滤操作符（eq, gt, lt, in）",
+    "过滤参数需做白名单校验防止注入"
+  ],
+  "common_mistakes": [
+    "过滤参数未校验导致SQL注入",
+    "未索引过滤字段导致全表扫描"
+  ],
+  "error_cases": [
+    {"error": "过滤后查询变慢", "solution": "为常用过滤字段添加数据库索引"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api", "pagination"], "next_skills": ["sorting", "request-validation"], "related_skills": ["orm", "database-connection"], "scenarios": ["搜索接口", "数据查询"]},
+  "related_terms": ["pagination", "sorting", "request-validation"],
+  "tags": ["API设计", "过滤", "查询"],
+  "source": "REST API设计最佳实践"
+}

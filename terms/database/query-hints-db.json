@@ -1,0 +1,19 @@
+{
+  "id": "database_query-hints-db",
+  "term": "Query Hint",
+  "translation": "查询提示",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "开发者在SQL中嵌入的指令，告诉优化器选择特定的执行策略",
+  "actual_meaning": "当优化器选择次优计划时的应急手段，过度使用会降低系统对数据变化的适应能力",
+  "when_used": "优化器选错计划、紧急性能修复、特殊业务场景",
+  "example": "-- MySQL查询提示\nSELECT /*+ INDEX(orders idx_customer) */ *\nFROM orders WHERE customer_id = 123;\n\n-- SQL Server\nSELECT * FROM orders WITH (INDEX(idx_customer))\nWHERE customer_id = 123;\n\n-- Oracle\nSELECT /*+ INDEX(orders idx_customer) */ *\nFROM orders WHERE customer_id = 123;",
+  "best_practices": ["尽量让优化器自动选择", "作为临时修复手段", "定期审查hint的必要性"],
+  "common_mistakes": ["到处使用hint导致维护困难", "hint硬编码后数据分布变化仍不调整"],
+  "error_cases": [{"error": "hint导致优化器无法选择更优计划", "solution": "定期评估hint是否仍然必要"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["查询优化", "执行计划"], "next_skills": ["sql-plan-baseline", "outline-hint"], "related_skills": ["plan-stability"], "scenarios": ["SQL调优", "紧急修复"]},
+  "related_terms": ["sql-plan-baseline", "outline-hint", "plan-stability"],
+  "tags": ["查询优化", "提示", "SQL"],
+  "source": "数据库调优"
+}

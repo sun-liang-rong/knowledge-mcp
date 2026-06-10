@@ -1,0 +1,20 @@
+{
+  "id": "react_use-id",
+  "term": "useId",
+  "translation": "唯一ID钩子",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "React 18提供的钩子，生成在服务端和客户端一致的唯一ID，用于无障碍属性（aria-*）和表单关联。",
+  "实际_meaning": "在实际开发中用于生成label的htmlFor属性、aria-labelledby等无障碍属性的唯一ID，确保SSR时不会产生hydration mismatch。",
+  "实际_meaning": "在实际开发中用于生成label的htmlFor属性、aria-labelledby等无障碍属性的唯一ID，确保SSR时不会产生hydration mismatch。",
+  "when_used": "需要为表单元素生成唯一ID、实现无障碍标签关联、SSR场景需要一致性ID时使用。",
+  "example": "function TextField({ label }) {\n  const id = useId()\n  return (\n    <div>\n      <label htmlFor={id}>{label}</label>\n      <input id={id} type=\"text\" />\n    </div>\n  )\n}",
+  "best_practices": ["在组件内部使用useId而非外部生成", "一个组件中复用同一个useId生成的ID", "使用\"-\"分隔符生成多个相关ID"],
+  "common_mistakes": ["在循环中调用useId（应在组件顶层调用）", "用useId生成key（key应该是数据驱动的）", "手动拼接ID字符串而非使用useId"],
+  "error_cases": [{"error": "SSR时ID不一致导致hydration warning", "solution": "使用useId替代Math.random()或自增计数器生成ID"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["react_hooks"], "next_skills": ["react_accessibility", "react_ssr"], "related_skills": ["react_accessibility", "react_ssr"], "scenarios": ["表单无障碍", "SSR一致性", "标签关联"]},
+  "related_terms": ["htmlFor", "aria-labelledby", "SSR", "hydration"],
+  "tags": ["React 18", "无障碍", "唯一ID", "SSR"],
+  "source": "React官方文档"
+}

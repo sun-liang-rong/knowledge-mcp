@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_istio-gateway",
+  "term": "Istio Gateway",
+  "translation": "Istio 网关",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Istio 中配置负载均衡器在网格边缘运行的资源，控制进入网格的流量",
+  "actual_meaning": "Istio Gateway 配置边缘代理（Envoy）的端口、协议和 TLS 设置，与 VirtualService 配合控制流量路由",
+  "when_used": "需要在 Istio 服务网格边缘配置入口或出口流量控制时",
+  "example": "apiVersion: networking.istio.io/v1beta1\nc kind: Gateway\nmetadata:\n  name: my-gateway\n  namespace: istio-system\nspec:\n  selector:\n    istio: ingressgateway\n  servers:\n    - port:\n        number: 443\n        name: https\n        protocol: HTTPS\n      tls:\n        mode: SIMPLE\n        credentialName: my-tls-cert\n      hosts:\n        - \"api.example.com\"\n        - \"web.example.com\"",
+  "best_practices": ["在 istio-system 命名空间创建共享网关", "使用 SIMPLE 或 MUTUAL TLS 模式", "限制 hosts 避免通配符路由"],
+  "common_mistakes": ["Gateway 和 VirtualService 的 hosts 不匹配", "TLS credentialName 引用错误", "selector 与实际 ingress gateway pod 不匹配"],
+  "error_cases": [{"error": "流量未到达预期服务", "solution": "检查 Gateway hosts 和 VirtualService hosts 是否匹配，确认 Gateway 已正确关联"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kubernetes_service-mesh", "kubernetes_envoy-proxy"], "next_skills": ["kubernetes_istio-virtual-service"], "related_skills": ["kubernetes_istio-virtual-service", "kubernetes_istio-destination-rule"], "scenarios": ["网格入口流量控制", "TLS 终止"]},
+  "related_terms": ["istio-virtual-service", "istio-destination-rule", "envoy-proxy"],
+  "tags": ["istio", "gateway", "traffic-management"],
+  "source": "Istio 官方文档"
+}

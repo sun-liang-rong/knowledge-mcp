@@ -1,0 +1,19 @@
+{
+  "id": "javascript_promise_any",
+  "term": "Promise.any",
+  "translation": "Promise.any",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "Promise.any() 接收一组 Promise，返回第一个成功 fulfilled 的 Promise 的值。如果所有 Promise 都 reject，则抛出 AggregateError。",
+  "actual_meaning": "「竞速成功」模式，适合有多个备选方案、任一成功即可的场景，与 Promise.race 不同的是它会忽略 reject 的 Promise。",
+  "when_used": "需要从多个源获取数据、任一成功即可、CDN 回退、多镜像下载等场景。",
+  "example": "// 从多个 CDN 获取资源\nconst cdnUrls = [\n  'https://cdn1.example.com/lib.js',\n  'https://cdn2.example.com/lib.js',\n  'https://cdn3.example.com/lib.js'\n];\n\ntry {\n  const response = await Promise.any(\n    cdnUrls.map(url => fetch(url))\n  );\n  console.log('First successful response:', response);\n} catch (error) {\n  // 所有 CDN 都失败\n  console.log('All CDNs failed:', error.errors);\n}\n\n// 竞速示例\nconst fastest = await Promise.any([\n  fetch('/api/slow'),\n  fetch('/api/fast'),\n  fetch('/api/medium')\n]);",
+  "best_practices": ["使用 any 替代 race 需要第一个成功结果的场景", "捕获 AggregateError 获取所有失败原因", "配合 AbortController 取消剩余请求"],
+  "common_mistakes": ["混淆 any 和 race：race 返回第一个 settled（无论成功失败）", "all 都失败时抛出 AggregateError 而非普通 Error", "需要 ES2021 环境"],
+  "error_cases": [{"error": "AggregateError: All promises were rejected", "solution": "所有 Promise 都失败了，通过 error.errors 获取所有错误原因"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_promise", "javascript_promise_all_settled"], "next_skills": ["javascript_promise_race"], "related_skills": ["javascript_async_await", "javascript_abort_controller"], "scenarios": ["CDN 回退", "多源竞速", "容错请求"]},
+  "related_terms": ["Promise.all", "Promise.race", "Promise.allSettled", "AggregateError"],
+  "tags": ["promise", "async", "es2021", "race"],
+  "source": "ECMAScript 2021"
+}

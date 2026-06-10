@@ -1,0 +1,19 @@
+{
+  "id": "security_zero-trust",
+  "term": "Zero Trust",
+  "translation": "零信任安全",
+  "layer": "架构层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "永不信任、始终验证的安全架构模型，假设网络内外都存在威胁，对每次访问都进行严格的身份验证和授权。",
+  "actual_meaning": "零信任架构（ZTA）打破了传统的\"内网可信、外网不可信\"假设。核心原则包括：1.验证所有请求（不因位置而信任）、2.最小权限访问、3.微分段（网络隔离）、4.持续监控和验证。实施技术包括身份感知代理（IAP）、SDP（软件定义边界）、mTLS等。",
+  "when_used": "1. 企业安全架构转型\n2. 云原生安全设计\n3. 远程办公安全\n4. 微服务安全\n5. 多云环境安全",
+  "example": "```javascript\n// 零信任架构实施\n\n// 1. 身份验证 - 每次请求都验证\nconst authenticate = async (req, res, next) => {\n  const token = req.headers.authorization?.split(' ')[1];\n  if (!token) return res.status(401).json({ error: 'No token' });\n  \n  try {\n    // 验证token有效性\n    const decoded = jwt.verify(token, process.env.JWT_SECRET);\n    \n    // 验证用户状态（是否被禁用）\n    const user = await User.findById(decoded.id);\n    if (!user || user.disabled) {\n      return res.status(401).json({ error: 'User disabled' });\n    }\n    \n    // 验证设备信任状态\n    const deviceTrust = await verifyDeviceTrust(req.headers['x-device-id']);\n    if (!deviceTrust.trusted) {\n      return res.status(401).json({ error: 'Untrusted device' });\n    }\n    \n    req.user = user;\n    req.device = deviceTrust;\n    next();\n  } catch (err) {\n    res.status(401).json({ error: 'Invalid token' });\n  }\n};\n\n// 2. 微分段 - 服务间认证\nconst serviceAuth = async (req, res, next) => {\n  const serviceToken = req.headers['x-service-token'];\n  const serviceId = req.headers['x-service-id'];\n  \n  // 验证服务身份\n  if (!await verifyServiceIdentity(serviceId, serviceToken)) {\n    return res.status(403).json({ error: 'Service not authorized' });\n  }\n  \n  // 验证服务权限\n  if (!await checkServicePermission(serviceId, req.path, req.method)) {\n    return res.status(403).json({ error: 'Service permission denied' });\n  }\n  \n  next();\n};\n\n// 3. 持续验证 - 动态风险评估\nconst riskAssessment = async (req, res, next) => {\n  const riskFactors = {\n    ipReputation: await checkIPReputation(req.ip),\n    geoLocation: await getGeoLocation(req.ip),\n    behaviorPattern: await analyzeBehavior(req.user.id),\n    timeOfDay: new Date().getHours()\n  };\n  \n  const riskScore = calculateRiskScore(riskFactors);\n  \n  if (riskScore > 0.8) {\n    // 高风险：要求额外验证\n    return res.status(403).json({ \n      error: 'Additional verification required',\n      mfaRequired: true \n    });\n  }\n  \n  req.riskScore = riskScore;\n  next();\n};\n\n// 4. mTLS - 服务间双向认证\n// Nginx配置:\n// ssl_client_certificate /etc/ssl/ca.crt;\n// ssl_verify_client on;\n// ssl_verify_depth 2;\n```",
+  "best_practices": ["从身份开始构建零信任", "实施微分段隔离工作负载", "持续监控和风险评估", "渐进式迁移不中断业务"],
+  "common_mistakes": ["一次性全面改造导致业务中断", "只做网络分段忽略身份验证", "不持续监控信任状态", "忽略内部横向移动防护"],
+  "error_cases": [{"error": "过度验证影响体验", "solution": "使用风险自适应认证，低风险场景简化验证"}, {"error": "服务间通信复杂", "solution": "使用服务网格（Istio）自动化mTLS"}, {"error": "迁移成本高", "solution": "分阶段实施，优先保护关键资产"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["defense-in-depth", "identity-management"], "next_skills": ["service-mesh", "sdn-security"], "related_skills": ["defense-in-depth", "least-privilege", "rbac"], "scenarios": ["企业安全架构", "云原生安全", "远程办公"]},
+  "related_terms": ["defense-in-depth", "least-privilege", "rbac", "mtls"],
+  "tags": ["安全", "零信任", "安全架构", "云安全"],
+  "source": "NIST SP 800-207, Google BeyondCorp"
+}

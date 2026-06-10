@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-auto-accept",
+  "term": "Claude Code Auto Accept",
+  "translation": "Claude Code自动接受",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code自动批准所有工具调用而无需用户逐次确认的模式",
+  "actual_meaning": "通过Shift+Tab或配置启用auto-accept模式后，Claude的所有工具调用（包括Bash命令）都会自动执行，不再弹出确认提示。大大提高效率但降低了安全保障",
+  "when_used": "信任Claude的操作时、需要高效率的连续工作时、已配置了blockedTools保护时",
+  "example": "// 启用auto-accept\nShift+Tab  # 切换模式\n\n// 或在settings.json中配置\n{\n  \"autoAccept\": true\n}",
+  "best_practices": ["配合blockedTools使用确保安全", "仅在明确信任的操作中使用", "定期检查Claude的操作日志"],
+  "common_mistakes": ["在没有安全防护的情况下启用", "忘记关闭导致意外操作被执行"],
+  "error_cases": [{"error": "auto-accept模式下执行了意外的破坏性操作", "solution": "配合blockedTools禁止危险命令，或使用git进行版本控制便于回滚"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["claude-tool-approve"], "next_skills": ["claude-require-approve"], "related_skills": ["claude-blocked-tools", "permission-system"], "scenarios": ["高效开发", "自动化工作流"]},
+  "related_terms": ["claude-require-approve", "claude-blocked-tools"],
+  "tags": ["mode", "auto-accept", "efficiency", "automation"],
+  "source": "Claude Code文档"
+}

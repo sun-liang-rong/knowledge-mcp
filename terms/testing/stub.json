@@ -1,0 +1,37 @@
+{
+  "id": "testing_stub",
+  "term": "Stub",
+  "translation": "桩对象",
+  "layer": "概念层",
+  "category": "testing",
+  "sub_category": "测试技术",
+  "difficulty": "intermediate",
+  "definition": "提供预设固定返回值的测试替身对象，用于替代真实依赖以隔离被测代码。",
+  "actual_meaning": "Stub是测试替身（Test Double）的一种，其核心作用是为被测代码提供可控的固定响应。与Mock不同，Stub不关心是否被调用，只负责返回预设数据。Stub常用于替代数据库查询、API调用、文件读取等外部依赖，让测试专注于被测逻辑本身。",
+  "when_used": "1. 需要隔离外部依赖时\n2. 测试需要固定的返回数据时\n3. 模拟特定的返回状态时\n4. 测试错误处理路径时\n5. 替代耗时的IO操作时",
+  "example": "```typescript\n// Jest中的Stub\nconst stubUserRepository = {\n  findById: jest.fn().mockReturnValue({ id: 1, name: 'John', email: 'john@example.com' }),\n  findByEmail: jest.fn().mockReturnValue(null),\n  save: jest.fn().mockImplementation((user) => Promise.resolve({ id: 2, ...user }))\n};\n\n// 使用Stub测试UserService\nclass UserService {\n  constructor(private userRepository: typeof stubUserRepository) {}\n\n  async getUser(id: number) {\n    return this.userRepository.findById(id);\n  }\n\n  async createUser(data: { name: string; email: string }) {\n    const existing = this.userRepository.findByEmail(data.email);\n    if (existing) throw new Error('Email exists');\n    return this.userRepository.save(data);\n  }\n}\n\ndescribe('UserService', () => {\n  let service: UserService;\n\n  beforeEach(() => {\n    // 每次测试重置Stub\n    stubUserRepository.findById.mockReturnValue({ id: 1, name: 'John' });\n    stubUserRepository.findByEmail.mockReturnValue(null);\n    service = new UserService(stubUserRepository);\n  });\n\n  test('returns user by id', async () => {\n    const user = await service.getUser(1);\n    expect(user).toEqual({ id: 1, name: 'John' });\n  });\n\n  test('throws if email exists', async () => {\n    stubUserRepository.findByEmail.mockReturnValue({ id: 1, email: 'john@example.com' });\n    await expect(service.createUser({ name: 'Jane', email: 'john@example.com' }))\n      .rejects.toThrow('Email exists');\n  });\n});\n```\n\n```python\n# Python中的Stub\nclass StubUserRepository:\n    def __init__(self):\n        self.users = {1: {'id': 1, 'name': 'John'}}\n\n    def find_by_id(self, user_id):\n        return self.users.get(user_id)\n\n    def save(self, user_data):\n        new_id = max(self.users.keys()) + 1\n        user = {'id': new_id, **user_data}\n        self.users[new_id] = user\n        return user\n\ndef test_get_user():\n    stub_repo = StubUserRepository()\n    service = UserService(stub_repo)\n    user = service.get_user(1)\n    assert user['name'] == 'John'\n```\n\n```typescript\n// Stub vs Mock vs Spy的区别\n// Stub：提供固定返回值，不关心调用情况\nconst stub = jest.fn().mockReturnValue('fixed');\n\n// Mock：验证是否被正确调用\nconst mock = jest.fn();\nexpect(mock).toHaveBeenCalledWith('expected');\n\n// Spy：监控真实对象的调用\nconst spy = jest.spyOn(object, 'method');\n```",
+  "common_misunderstanding": "1. Stub和Mock是同一个东西：Stub提供固定数据，Mock验证调用行为\n2. Stub应该验证调用次数：Stub只负责返回数据，验证交互是Mock的职责\n3. Stub不需要重置：每次测试前应重置Stub状态以保证测试独立性",
+  "error_cases": [
+    {
+      "error": "Stub返回值不匹配",
+      "description": "Stub返回的数据格式与真实依赖不一致",
+      "solution": "确保Stub的返回值与真实接口的返回格式保持一致"
+    },
+    {
+      "error": "测试依赖Stub实现细节",
+      "description": "测试过于关注Stub的内部实现",
+      "solution": "测试应关注行为而非实现，Stub应尽量简单"
+    },
+    {
+      "error": "Stub状态污染",
+      "description": "Stub的状态在测试间互相影响",
+      "solution": "在beforeEach中重置Stub"
+    }
+  ],
+  "related_terms": ["mock", "spy", "fake", "test-double", "dependency-injection"],
+  "tags": ["测试", "Stub", "测试替身", "单元测试"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

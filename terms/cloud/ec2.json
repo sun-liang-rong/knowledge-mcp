@@ -1,0 +1,32 @@
+{
+  "id": "cloud_ec2",
+  "term": "EC2",
+  "translation": "弹性计算云",
+  "layer": "框架层",
+  "category": "cloud",
+  "sub_category": "云计算",
+  "difficulty": "beginner",
+  "definition": "Amazon Elastic Compute Cloud，是AWS提供的可调整计算容量的Web服务，用户可以快速启动和管理虚拟服务器实例。",
+  "actual_meaning": "EC2是AWS最核心的计算服务，提供按需分配的虚拟机实例。开发者可以根据业务需求选择不同规格的实例类型（CPU、内存、存储组合），支持按需、预留和竞价等多种计费模式。在实际开发中，EC2通常作为应用服务器、API服务器或批处理计算节点使用。",
+  "when_used": "1. 需要部署Web应用、API服务等后端服务时\n2. 需要运行自定义软件环境，且容器化方案不适合时\n3. 需要突发性的大规模计算资源（如数据分析、渲染）时\n4. 需要完全控制操作系统和底层配置时",
+  "example": "```\n# 使用AWS CLI启动EC2实例\naws ec2 run-instances \\\n  --image-id ami-0abcdef1234567890 \\\n  --instance-type t3.micro \\\n  --key-name my-key-pair \\\n  --security-group-ids sg-0123456789abcdef0 \\\n  --subnet-id subnet-0123456789abcdef0\n\n# Terraform配置示例\nresource \"aws_instance\" \"web\" {\n  ami           = \"ami-0abcdef1234567890\"\n  instance_type = \"t3.micro\"\n  tags = {\n    Name = \"WebServer\"\n  }\n}\n```",
+  "common_misunderstanding": "1. 认为EC2实例停止后不收费：实例停止后不收计算费用，但关联的EBS存储仍会产生费用\n2. 认为实例类型越大越好：应根据实际负载选择合适规格，过大造成浪费，过小影响性能",
+  "error_cases": [
+    {
+      "error": "InstanceLimitExceeded",
+      "description": "超出账户的EC2实例数量限制",
+      "solution": "在AWS控制台提交限制提升请求，或删除不用的实例释放配额"
+    },
+    {
+      "error": "InsufficientInstanceCapacity",
+      "description": "所选可用区中没有足够的实例容量",
+      "solution": "更换实例类型或选择其他可用区重试"
+    }
+  ],
+  "related_terms": ["cloud_ami", "cloud_ebs", "cloud_vpc", "cloud_iam", "cloud_ecs"],
+  "tags": ["cloud", "云计算", "beginner", "计算", "虚拟机"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

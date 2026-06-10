@@ -1,0 +1,24 @@
+{
+  "id": "rag_cohere_rerank",
+  "term": "Cohere Rerank",
+  "translation": "Cohere重排序",
+  "layer": "框架层",
+  "category": "rag",
+  "sub_category": "重排序",
+  "difficulty": "intermediate",
+  "definition": "Cohere Rerank是Cohere公司提供的云端重排序API服务，使用先进的交叉编码器模型对检索结果进行语义相关性重排序，以提升RAG系统的检索质量。",
+  "actual_meaning": "Cohere Rerank通过API调用方式提供高质量的重排序能力，无需自行部署模型。它支持多语言（包括中文），能理解查询与文档之间的深层语义关系。在RAG管道中，它通常作为检索后的第二阶段，对向量检索返回的Top-K结果进行精排，将最相关的结果排到前面。虽然需要API调用费用，但其开箱即用的便利性和高质量的排序效果使其成为许多RAG项目的首选。",
+  "when_used": "1. 需要高质量重排序能力且不想自行部署和维护模型\n2. RAG系统需要支持多语言内容的重排序\n3. 向量检索返回的结果相关性排序不够准确，需要二次精排提升效果",
+  "example": "```python\nfrom langchain.retrievers import ContextualCompressionRetriever\nfrom langchain_cohere import CohereRerank\n\n# 初始化Cohere Rerank\ncohere_rerank = CohereRerank(\n    cohere_api_key=\"your-api-key\",\n    model=\"rerank-v3.5\",\n    top_n=3\n)\n\n# 将重排序器与检索器组合\ncompression_retriever = ContextualCompressionRetriever(\n    base_compressor=cohere_rerank,\n    base_retriever=vectorstore.as_retriever(search_kwargs={\"k\": 20})\n)\n\n# 先检索20条，再重排序取前3条\ndocs = compression_retriever.invoke(\"如何配置RAG系统？\")\n```",
+  "common_misunderstanding": "1. 以为Cohere Rerank需要GPU才能运行，实际上它是云端API服务，本地无需GPU\n2. 认为重排序可以替代嵌入模型的选择，实际上两者是互补关系：嵌入模型用于初筛，重排序用于精排",
+  "error_cases": [
+    {"error": "API调用延迟过高", "description": "网络不稳定或候选文档过多导致重排序响应慢", "solution": "减少送入重排序的候选文档数量，或在网络条件好时使用"},
+    {"error": "API费用超出预算", "description": "大量查询调用产生高额API费用", "solution": "使用缓存机制减少重复调用，或考虑切换到FlashRank等本地方案"}
+  ],
+  "related_terms": ["flashrank", "reranking", "cross_encoder", "contextual_compression"],
+  "tags": ["rag", "重排序", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "javascript_module_pattern",
+  "term": "Module Pattern",
+  "translation": "模块模式",
+  "layer": "架构层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "模块模式使用闭包封装私有状态，通过返回一个对象暴露公共接口。在 ES Module 出现之前是 JavaScript 实现封装的主要方式。",
+  "actual_meaning": "模块模式利用 IIFE 和闭包实现私有作用域，暴露公共 API。ES Module 已成为标准，但模块模式的思想仍然有价值。",
+  "when_used": "需要封装私有状态、创建独立模块、在不支持 ES Module 的环境中使用时。",
+  "example": "// IIFE 模块模式\nconst Counter = (function() {\n  let count = 0; // 私有变量\n\n  function validate(n) { // 私有函数\n    return typeof n === 'number' && n >= 0;\n  }\n\n  return {\n    increment() { count++; },\n    decrement() { count--; },\n    getCount() { return count; },\n    reset(n = 0) {\n      if (validate(n)) count = n;\n    }\n  };\n})();\n\nCounter.increment();\nCounter.getCount(); // 1\nCounter.count; // undefined（私有）\n\n// 揭示模块模式（Revealing Module）\nconst UserModule = (function() {\n  let users = [];\n\n  function add(user) { users.push(user); }\n  function getAll() { return [...users]; }\n  function count() { return users.length; }\n\n  return { add, getAll, count }; // 暴露接口\n})();",
+  "best_practices": ["现代项目优先使用 ES Module", "使用揭示模块模式提高可读性", "模块应该有单一职责", "导出接口应该最小化"],
+  "common_mistakes": ["模块模式无法被静态分析（tree-shaking）", "IIFE 中的 this 指向问题", "循环依赖处理困难"],
+  "error_cases": [{"error": "模块内部状态无法重置", "solution": "暴露 reset 方法或使用 ES Module"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_closure", "javascript_scope"], "next_skills": ["javascript_revealing_module", "javascript_es_modules"], "related_skills": ["javascript_singleton_pattern", "javascript_revealing_module"], "scenarios": ["封装私有状态", "创建独立模块", "旧项目维护"]},
+  "related_terms": ["revealing-module", "es-modules", "IIFE", "closure"],
+  "tags": ["pattern", "module", "encapsulation", "iife"],
+  "source": "Design Patterns"
+}

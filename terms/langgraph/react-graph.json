@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_react_graph",
+  "term": "ReAct Graph",
+  "translation": "ReAct图",
+  "layer": "架构层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "在LangGraph中实现的ReAct（Reasoning + Acting）模式图，Agent节点负责推理和决策，ToolNode负责执行工具，通过条件边形成Thought-Action-Observation循环。",
+  "实际_mean义": "ReAct Graph是LangGraph中最经典的Agent实现：Agent节点调用LLM进行推理→检查是否有tool_calls→有则路由到ToolNode执行→结果返回Agent→继续推理→直到Agent直接回复用户。create_react_agent就是这个模式的快捷实现。",
+  "when_used": "构建标准的ReAct Agent、需要推理和工具调用交替执行的场景。",
+  "example": "from langgraph.prebuilt import create_react_agent\nfrom langgraph.checkpoint.memory import MemorySaver\n\n# ReAct Agent (LangGraph)\napp = create_react_agent(\n    model=ChatAnthropic(model='claude-sonnet-4-20250514'),\n    tools=[search, calculator, code_runner],\n    prompt='你是一个有用的助手，先推理再行动。',\n    checkpointer=MemorySaver()\n)\n\n# 执行\nconfig = {'configurable': {'thread_id': '1'}}\nresult = app.invoke(\n    {'messages': [('user', '北京天气如何？适合跑步吗？')]},\n    config\n)\n\n# ReAct执行过程：\n# 1. Agent: Thought -> Action: get_weather('北京')\n# 2. Tool: 晴天, 25度\n# 3. Agent: Thought -> Action: check_running_conditions(weather)\n# 4. Tool: 适合跑步\n# 5. Agent: Final Answer: 北京今天晴天25度，适合跑步",
+  "best_practices": ["使用create_react_agent快速搭建", "结合Checkpoint实现会话持久化", "自定义prompt引导推理风格"],
+  "common_mistakes": ["不使用LangGraph原生实现而是用纯文本格式的ReAct", "工具定义不完整导致Agent能力受限", "不设置recursion_limit"],
+  "error_cases": [{"error": "Agent反复调用同一工具但得不到有用结果", "solution": "在prompt中指导Agent在工具返回无用结果时改变策略"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-graph", "tool-node"], "next_skills": ["multi-agent-graph", "supervisor-graph"], "related_skills": ["react-agent", "agent-reasoning"], "scenarios": ["标准Agent构建", "推理型Agent", "工具使用Agent"]},
+  "related_terms": ["react-agent", "agent-graph", "tool-node"],
+  "tags": ["langgraph", "react", "agent", "architecture"],
+  "source": "LangGraph Documentation - ReAct Agent"
+}

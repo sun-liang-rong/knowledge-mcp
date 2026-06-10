@@ -1,0 +1,19 @@
+{
+  "id": "system-design_canary-deployment",
+  "term": "Canary Deployment",
+  "translation": "金丝雀部署",
+  "layer": "最佳实践层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "将新版本逐步部署到一小部分用户或服务器，观察指标正常后再逐步扩大范围，直到全量发布。",
+  "actual_meaning": "名字来源于矿井中用金丝雀检测毒气。先将1%-5%流量导到新版本，监控错误率、延迟等指标，逐步扩大到100%。Istio、Argo Rollouts等支持。",
+  "when_used": "需要降低发布风险；无法在测试环境完全模拟生产流量；需要基于真实用户反馈决定是否继续发布。",
+  "example": "# Istio Canary部署 - 90/10流量分配\napiVersion: networking.istio.io/v1beta1\nkind: VirtualService\nspec:\n  hosts:\n    - myapp\n  http:\n    - route:\n        - destination:\n            host: myapp\n            subset: stable\n          weight: 90\n        - destination:\n            host: myapp\n            subset: canary\n          weight: 10\n---\n# Argo Rollouts Canary策略\napiVersion: argoproj.io/v1alpha1\nkind: Rollout\nspec:\n  strategy:\n    canary:\n      steps:\n        - setWeight: 10\n        - pause: {duration: 5m}\n        - setWeight: 30\n        - pause: {duration: 5m}\n        - setWeight: 60\n        - pause: {duration: 5m}",
+  "best_practices": ["定义明确的推进和回滚指标", "自动化金丝雀分析和决策", "逐步增加流量比例而非一步到位", "金丝雀阶段密切监控业务指标"],
+  "common_mistakes": ["金丝雀比例太小无法暴露问题", "没有定义量化的回滚标准", "金丝雀持续时间过短", "忽略金丝雀环境与正式环境的差异"],
+  "error_cases": [{"error": "金丝雀版本错误率上升但未及时回滚", "solution": "设置自动回滚规则：错误率超过阈值自动回滚，使用Argo Rollouts等工具实现自动化"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_blue-green-deployment", "system-design_load-balancing"], "next_skills": ["system-design_feature-flags", "system-design_chaos-engineering"], "related_skills": ["system-design_blue-green-deployment", "system-design_feature-flags"], "scenarios": ["风险控制发布", "A/B测试", "渐进式发布"]},
+  "related_terms": ["blue-green-deployment", "feature-flags", "load-balancing"],
+  "tags": ["deployment", "canary", "progressive-delivery", "devops"],
+  "source": "持续交付"
+}

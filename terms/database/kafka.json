@@ -1,0 +1,51 @@
+{
+  "id": "database_kafka",
+  "term": "Kafka",
+  "translation": "Kafka",
+  "category": "database",
+  "sub_category": "消息队列",
+  "difficulty": "advanced",
+  "definition": "分布式流处理平台，用于构建实时数据管道和流应用。",
+  "实际含义": "Apache Kafka是LinkedIn开发的分布式流处理平台，现为Apache顶级项目。它以高吞吐量、低延迟、高可用性著称，广泛用于日志收集、事件驱动架构、实时数据处理等场景。Kafka的核心概念包括Topic、Partition、Consumer Group等。",
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["distributed_systems", "message_queue"],
+    "next_skills": ["stream_processing", "event_sourcing"],
+    "related_skills": ["distributed_systems", "event_driven", "streaming"],
+    "scenarios": ["事件驱动架构", "日志收集", "实时数据处理"]
+  },
+  "when_used": [
+    "构建事件驱动架构时",
+    "处理高吞吐量数据时",
+    "实现实时数据管道时",
+    "需要消息持久化时"
+  ],
+  "example": "```typescript\n// 1. Node.js Kafka (kafkajs)\nimport { Kafka } from 'kafkajs';\n\nconst kafka = new Kafka({\n  clientId: 'my-app',\n  brokers: ['localhost:9092']\n});\n\n// 生产者\nasync function produce() {\n  const producer = kafka.producer();\n  await producer.connect();\n  \n  await producer.send({\n    topic: 'user-events',\n    messages: [\n      { key: 'user-1', value: JSON.stringify({ type: 'login', userId: 1 }) },\n      { key: 'user-2', value: JSON.stringify({ type: 'signup', userId: 2 }) }\n    ]\n  });\n  \n  await producer.disconnect();\n}\n\n// 消费者\nasync function consume() {\n  const consumer = kafka.consumer({ groupId: 'my-group' });\n  await consumer.connect();\n  \n  await consumer.subscribe({ topic: 'user-events', fromBeginning: true });\n  \n  await consumer.run({\n    eachMessage: async ({ topic, partition, message }) => {\n      console.log({\n        topic,\n        partition,\n        key: message.key?.toString(),\n        value: message.value?.toString()\n      });\n    }\n  });\n}\n\n// 2. 生产者配置\nconst producer = kafka.producer({\n  maxInFlightRequests: 1,\n  idempotent: true,\n  transactionalId: 'my-transactional-id',\n  retry: {\n    initialRetryTime: 100,\n    retries: 8\n  }\n});\n\n// 3. 消费者配置\nconst consumer = kafka.consumer({\n  groupId: 'my-group',\n  sessionTimeout: 30000,\n  heartbeatInterval: 3000,\n  maxWaitTimeInMs: 5000\n});\n\n// 4. 事务\nasync function transactionalProduce() {\n  const producer = kafka.producer();\n  const transaction = await producer.transaction();\n  \n  try {\n    await transaction.send({\n      topic: 'orders',\n      messages: [{ value: JSON.stringify({ orderId: 1 }) }]\n    });\n    \n    await transaction.send({\n      topic: 'inventory',\n      messages: [{ value: JSON.stringify({ productId: 1, quantity: -1 }) }]\n    });\n    \n    await transaction.commit();\n  } catch (error) {\n    await transaction.abort();\n    throw error;\n  }\n}\n\n// 5. 消费者组\nasync function consumeWithGroup() {\n  const consumer = kafka.consumer({ groupId: 'order-processing' });\n  \n  await consumer.subscribe({ topic: 'orders' });\n  \n  await consumer.run({\n    eachMessage: async ({ topic, partition, message }) => {\n      const order = JSON.parse(message.value.toString());\n      await processOrder(order);\n    }\n  });\n}\n\n// 6. 分区\nasync function produceToPartition() {\n  const producer = kafka.producer();\n  \n  await producer.send({\n    topic: 'user-events',\n    messages: [\n      { key: 'user-1', value: '...', partition: 0 },\n      { key: 'user-2', value: '...', partition: 1 }\n    ]\n  });\n}\n\n// 7. Schema Registry\nimport { SchemaRegistry } from '@kafkajs/confluent-schema-registry';\n\nconst registry = new SchemaRegistry({ host: 'http://localhost:8081' });\n\n// 注册Schema\nconst schema = {\n  type: 'record',\n  name: 'User',\n  fields: [\n    { name: 'id', type: 'int' },\n    { name: 'name', type: 'string' },\n    { name: 'email', type: 'string' }\n  ]\n};\n\nconst { id } = await registry.register(schema);\n\n// 编码消息\nconst encoded = await registry.encode(id, { id: 1, name: 'John', email: 'john@example.com' });\n\n// 解码消息\nconst decoded = await registry.decode(encoded);\n```\n\n```yaml\n# 8. Kafka配置\n# server.properties\nbroker.id=0\nlisteners=PLAINTEXT://:9092\nnum.partitions=3\ndefault.replication.factor=3\nlog.retention.hours=168\nlog.retention.bytes=1073741824\n```\n\n```bash\n# 9. Kafka命令\n# 创建Topic\nkafka-topics.sh --create --topic my-topic --bootstrap-server localhost:9092 --partitions 3 --replication-factor 3\n\n# 列出Topic\nkafka-topics.sh --list --bootstrap-server localhost:9092\n\n# 生产消息\nkafka-console-producer.sh --topic my-topic --bootstrap-server localhost:9092\n\n# 消费消息\nkafka-console-consumer.sh --topic my-topic --bootstrap-server localhost:9092 --from-beginning\n\n# 查看消费者组\nkafka-consumer-groups.sh --list --bootstrap-server localhost:9092\n\n# 10. Docker Compose\nversion: '3'\nservices:\n  zookeeper:\n    image: confluentinc/cp-zookeeper:7.3.0\n    environment:\n      ZOOKEEPER_CLIENT_PORT: 2181\n  \n  kafka:\n    image: confluentinc/cp-kafka:7.3.0\n    depends_on:\n      - zookeeper\n    ports:\n      - \"9092:9092\"\n    environment:\n      KAFKA_BROKER_ID: 1\n      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181\n      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092\n      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1\n```",
+  "common_misunderstanding": [
+    "Kafka只是消息队列：Kafka是流处理平台",
+    "Kafka总是很快：性能取决于配置和使用方式",
+    "Kafka不需要运维：需要监控和调优"
+  ],
+  "error_cases": [
+    {
+      "error": "消息丢失",
+      "description": "消息在传输过程中丢失",
+      "solution": "配置acks=all，使用事务"
+    },
+    {
+      "error": "消费者延迟",
+      "description": "消费者处理速度跟不上生产速度",
+      "solution": "增加消费者数量，优化处理逻辑"
+    },
+    {
+      "error": "分区不均",
+      "description": "消息分布不均匀",
+      "solution": "使用合理的分区键，重新分区"
+    }
+  ],
+  "related_terms": ["message_queue", "stream_processing", "event_driven", "distributed_systems"],
+  "tags": ["数据库", "Kafka", "消息队列", "流处理"],
+  "source": "Apache Kafka文档, Confluent文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

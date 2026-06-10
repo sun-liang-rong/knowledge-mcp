@@ -1,0 +1,19 @@
+{
+  "id": "database_mvcc",
+  "term": "Multi-Version Concurrency Control (MVCC)",
+  "translation": "多版本并发控制",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "通过为每行数据维护多个版本来实现并发控制的机制，读操作不需要获取锁，从而实现读写不阻塞。",
+  "actual_meaning": "PostgreSQL和MySQL InnoDB的核心并发控制机制。每次更新创建新版本，读操作看到的是事务开始时的快照。需要定期清理旧版本（VACUUM/Purge）。",
+  "when_used": "需要高并发读写的OLTP系统；读多写少的场景；避免读操作被写操作阻塞。",
+  "example": "-- PostgreSQL MVCC相关\nSELECT * FROM pg_class WHERE relname = 'orders';\n-- 查看行版本信息\nSELECT xmin, xmax, * FROM orders WHERE id = 1;\n\n-- 事务隔离级别影响MVCC的可见性\nSET TRANSACTION ISOLATION LEVEL REPEATABLE READ;\nBEGIN;\nSELECT * FROM orders WHERE id = 1; -- 快照读",
+  "best_practices": ["合理选择事务隔离级别", "避免长事务导致版本链过长", "定期维护清理旧版本数据", "监控膨胀率及时VACUUM"],
+  "common_mistakes": ["长事务不提交导致表膨胀", "不了解快照读和当前读的区别", "误以为MVCC完全不需要锁", "忽略版本清理导致的性能退化"],
+  "error_cases": [{"error": "表膨胀严重，查询性能下降", "solution": "检查是否有长事务未结束，手动执行VACUUM FULL或pg_repack清理膨胀"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_transaction", "database_acid"], "next_skills": ["database_vacuum", "database_wal"], "related_skills": ["database_deadlocks", "database_vacuum"], "scenarios": ["高并发OLTP系统", "读写分离架构", "长事务优化"]},
+  "related_terms": ["transaction", "vacuum", "wal", "acid", "isolation"],
+  "tags": ["mvcc", "concurrency", "transaction", "isolation"],
+  "source": "数据库事务处理"
+}

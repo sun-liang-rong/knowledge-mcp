@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_jsonwebtoken_node",
+  "term": "jsonwebtoken",
+  "translation": "jsonwebtoken",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "jsonwebtoken 是 Node.js 中创建和验证 JWT (JSON Web Token) 的标准库。",
+  "实际含义": "jwt.sign() 创建 token，jwt.verify() 验证 token。支持 HS256/RS256 等算法，可设置过期时间、签发者等声明。",
+  "when_used": "API 认证、无状态会话、单点登录、微服务间认证时。",
+  "example": "const jwt = require('jsonwebtoken');\n\nconst secret = process.env.JWT_SECRET;\n\n// 创建 token\nconst token = jwt.sign(\n  { userId: 123, role: 'admin' },\n  secret,\n  { expiresIn: '24h', issuer: 'myapp' }\n);\n\n// 验证 token\ntry {\n  const payload = jwt.verify(token, secret);\n  console.log(payload.userId); // 123\n} catch (err) {\n  if (err.name === 'TokenExpiredError') {\n    console.log('Token 已过期');\n  }\n}\n\n// Express 中间件\nfunction authMiddleware(req, res, next) {\n  const token = req.headers.authorization?.split(' ')[1];\n  try {\n    req.user = jwt.verify(token, secret);\n    next();\n  } catch {\n    res.status(401).json({ error: 'Invalid token' });\n  }\n}",
+  "best_practices": ["使用环境变量存储密钥", "设置合理的过期时间", "使用 RS256 算法实现公私钥分离"],
+  "common_mistakes": ["密钥硬编码在代码中", "不设置过期时间", "将敏感数据放在 payload 中（JWT 不加密）"],
+  "error_cases": [{"error": "JsonWebTokenError: invalid token", "solution": "检查 token 格式和密钥是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["passport"], "next_skills": [], "related_skills": ["passport", "bcrypt-node"], "scenarios": ["API 认证", "SSO", "微服务认证"]},
+  "related_terms": ["passport", "bcrypt-node"],
+  "tags": ["authentication", "jwt", "security"],
+  "source": "https://github.com/auth0/node-jsonwebtoken"
+}

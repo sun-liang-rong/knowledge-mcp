@@ -1,0 +1,19 @@
+{
+  "id": "testing_msw_test",
+  "term": "Mock Service Worker (MSW)",
+  "translation": "Mock Service Worker",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "通过Service Worker拦截网络请求实现API Mock的库，支持浏览器和Node.js环境，无需修改应用代码。",
+  "actual_meaning": "MSW使用Service Worker在浏览器端拦截请求，在Node.js中使用http/http拦截。最大特点是Mock层在网络层面而非应用层面，无需修改fetch/axios等代码。支持REST和GraphQL API Mock。可在开发环境和测试环境共用Mock定义。",
+  "when_used": "1. 前端测试中Mock API\n2. 开发环境模拟后端\n3. 演示和原型开发\n4. 离线开发",
+  "example": "```javascript\nimport { setupServer } from 'msw/node';\nimport { http, HttpResponse } from 'msw';\nimport { render, screen, waitFor } from '@testing-library/react';\nimport { UserProfile } from './UserProfile';\n\nconst server = setupServer(\n  http.get('/api/users/:id', ({ params }) => {\n    return HttpResponse.json({\n      id: params.id,\n      name: 'Alice',\n      email: 'alice@example.com'\n    });\n  }),\n\n  http.post('/api/users', async ({ request }) => {\n    const body = await request.json();\n    return HttpResponse.json({ id: 2, ...body }, { status: 201 });\n  })\n);\n\nbeforeAll(() => server.listen());\nafterEach(() => server.resetHandlers());\nafterAll(() => server.close());\n\ntest('displays user profile', async () => {\n  render(<UserProfile userId=\"1\" />);\n\n  await waitFor(() => {\n    expect(screen.getByText('Alice')).toBeInTheDocument();\n  });\n});\n\ntest('handles error response', async () => {\n  server.use(\n    http.get('/api/users/:id', () => {\n      return new HttpResponse(null, { status: 404 });\n    })\n  );\n\n  render(<UserProfile userId=\"999\" />);\n\n  await waitFor(() => {\n    expect(screen.getByText('User not found')).toBeInTheDocument();\n  });\n});\n```",
+  "best_practices": ["使用server.resetHandlers()重置Mock", "使用server.use()覆盖特定测试的Mock", "共享Mock定义用于开发和测试"],
+  "common_mistakes": ["未调用server.close()导致测试进程挂起", "Mock响应格式与实际API不一致", "未处理请求参数导致Mock不匹配"],
+  "error_cases": [{"error": "Request not intercepted", "solution": "检查Service Worker是否正确注册或MSW是否正确配置"}, {"error": "Mock handler not matching", "solution": "检查请求URL和方法是否与handler定义匹配"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["testing-library"], "next_skills": [], "related_skills": ["nock-test", "sinon-test"], "scenarios": ["API Mock", "前端测试"]},
+  "related_terms": ["testing_nock_test"],
+  "tags": ["testing", "MSW", "Mock", "API", "Service Worker"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "backend_grpc_reflection",
+  "term": "gRPC Reflection",
+  "translation": "gRPC 反射",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "gRPC 反射服务，允许客户端在运行时查询服务的 Proto 定义，用于动态调用和调试工具。",
+  "actual_meaning": "反射服务暴露 gRPC 服务的元数据，工具如 grpcurl、Postman 可以动态发现和调用服务。",
+  "when_used": "API 调试、动态客户端生成、API 文档自动生成、grpcurl 工具使用。",
+  "example": "import \"google.golang.org/grpc/reflection\"\n\n// 注册反射服务\nreflection.Register(server)\n\n// 使用 grpcurl 调用\n// grpcurl -plaintext localhost:50051 list\n// grpcurl -plaintext localhost:50051 describe my.service.MyService",
+  "best_practices": ["开发环境启用反射", "生产环境谨慎使用", "配合 grpcurl 进行调试"],
+  "common_mistakes": ["生产环境暴露反射服务", "未注册反射服务", "反射服务性能开销"],
+  "error_cases": [{"error": "reflection service not registered", "solution": "确保调用 reflection.Register(server)"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["grpc", "grpc-health-check"], "next_skills": ["grpc-web", "grpc-interceptor-adv"], "related_skills": ["grpc-health-check"], "scenarios": ["API 调试", "动态调用", "文档生成"]},
+  "related_terms": ["grpc", "reflection", "grpcurl", "api-discovery"],
+  "tags": ["grpc", "reflection", "debugging", "tooling"],
+  "source": "gRPC Reflection Documentation"
+}

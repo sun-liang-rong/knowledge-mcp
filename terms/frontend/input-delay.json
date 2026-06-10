@@ -1,0 +1,19 @@
+{
+  "id": "frontend_input_delay",
+  "term": "Input Delay",
+  "translation": "输入延迟",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "用户输入事件（点击、按键等）发生到浏览器主线程开始处理该事件之间的时间间隔，是 INP 指标的重要组成部分。",
+  "actual_meaning": "输入延迟反映了主线程被其他任务占用的程度。当主线程忙于执行长任务时，用户的输入事件需要排队等待，导致输入延迟增加。高输入延迟意味着用户的点击、按键等操作没有得到即时响应，直接影响交互体验。使用 Event Timing API 可以精确测量输入延迟。",
+  "when_used": "1. 分析 INP 指标不佳的原因\n2. 检测点击按钮后的响应卡顿\n3. 排查输入框打字延迟问题\n4. 优化交互响应速度",
+  "example": "```javascript\n// 使用 Event Timing API 测量输入延迟\nconst observer = new PerformanceObserver((list) => {\n  for (const entry of list.getEntries()) {\n    const inputDelay = entry.processingStart - entry.startTime;\n    const processingTime = entry.processingEnd - entry.processingStart;\n    const presentationDelay = entry.startTime + entry.duration - entry.processingEnd;\n    console.log(`${entry.name}: inputDelay=${inputDelay.toFixed(1)}ms, processing=${processingTime.toFixed(1)}ms`);\n    if (inputDelay > 100) {\n      console.warn(`高输入延迟: ${entry.target}`);\n    }\n  }\n});\ntry {\n  observer.observe({ type: 'event', buffered: true, durationThreshold: 40 });\n} catch (e) { /* 不支持 */ }\n\n// 减少输入延迟的策略\n// 1. 使用 scheduler.yield() 让出主线程\nasync function handleClick() {\n  await scheduler.yield(); // 让出主线程处理输入\n  heavyComputation();\n}\n\n// 2. 使用 requestIdleCallback 延迟非关键任务\nrequestIdleCallback(() => trackAnalytics());\n```",
+  "best_practices": ["使用 Event Timing API 精确测量输入延迟", "将长任务拆分为 < 50ms 的小段", "使用 scheduler.yield() 在长任务中让出主线程", "优先处理用户输入事件，延迟非关键计算"],
+  "common_mistakes": ["仅测量了处理时间而忽略了排队等待时间", "在事件处理函数中同步执行大量计算", "第三方脚本阻塞主线程导致输入延迟", "混淆输入延迟和总交互时间"],
+  "error_cases": [{"error": "输入延迟 > 200ms 导致用户感知卡顿", "solution": "分析主线程长任务，使用 scheduler.yield() 或 requestIdleCallback 拆分任务"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["long-task-api", "performance-observer"], "next_skills": ["interaction-to-paint", "time-to-interactive"], "related_skills": ["first-input-delay", "speed-index"], "scenarios": ["INP 优化", "交互响应", "主线程分析"]},
+  "related_terms": ["interaction-to-paint", "first-input-delay", "long-task-api"],
+  "tags": ["frontend", "性能", "交互", "延迟"],
+  "source": "开发者知识图谱"
+}

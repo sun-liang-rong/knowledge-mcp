@@ -1,0 +1,19 @@
+{
+  "id": "agent_action_shell",
+  "term": "Agent Shell Action",
+  "translation": "Agent Shell命令执行",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "Agent通过执行Shell命令与操作系统交互来完成任务的能力",
+  "actual_meaning": "在实际开发中，Agent生成和执行命令行指令，进行文件管理、系统操作、软件安装等底层操作",
+  "when_used": "当任务需要系统级操作、环境配置、文件管理或调用命令行工具时",
+  "example": "```python\ndef execute_shell_action(command):\n    # 安全检查\n    if not is_safe_command(command):\n        return Error('Command not allowed')\n    # 执行命令\n    result = subprocess.run(\n        command, shell=True,\n        capture_output=True, timeout=30,\n        cwd='/workspace'\n    )\n    return {'stdout': result.stdout, 'stderr': result.stderr, 'rc': result.returncode}\n```",
+  "best_practices": ["实现命令白名单和黑名单", "限制执行目录和权限", "捕获stdout和stderr", "设置执行超时"],
+  "common_mistakes": ["未过滤危险命令如rm -rf", "未限制执行权限", "命令注入漏洞"],
+  "error_cases": [{"error": "Agent执行了删除关键文件的命令", "solution": "实现命令白名单和危险操作确认机制"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["agent-action-code"], "related_skills": ["agent-action-file", "agent-action-api"], "scenarios": ["环境配置", "文件操作", "系统管理"]},
+  "related_terms": ["agent-action-code", "agent-action-file"],
+  "tags": ["action", "shell", "system", "command"],
+  "source": "DevOps + Agent Automation"
+}

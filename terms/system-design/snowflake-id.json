@@ -1,0 +1,19 @@
+{
+  "id": "system-design_snowflake-id",
+  "term": "Snowflake ID",
+  "translation": "雪花ID",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "Twitter开源的分布式ID生成算法，64位ID由时间戳、数据中心、机器ID和序列号组成",
+  "actual_meaning": "趋势递增、高性能、不依赖外部存储的ID方案，但依赖系统时钟的准确性",
+  "when_used": "订单ID、消息ID、分布式主键",
+  "example": "// Snowflake ID结构:\n// 0 | 41位时间戳 | 5位数据中心 | 5位机器ID | 12位序列号\n// 单机每毫秒可生成4096个ID",
+  "best_practices": ["自定义纪元起始时间", "应对时钟回拨", "合理分配机器ID"],
+  "common_mistakes": ["直接暴露雪花ID暴露了生成时间", "不处理时钟回拨"],
+  "error_cases": [{"error": "NTP同步导致时钟回拨生成重复ID", "solution": "追加时钟回拨检测，回拨超过阈值则等待或拒绝生成"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["分布式ID"], "next_skills": ["ulid-sd", "uuid-sd"], "related_skills": ["distributed-id"], "scenarios": ["电商系统", "消息队列"]},
+  "related_terms": ["distributed-id", "uuid-sd", "ulid-sd"],
+  "tags": ["ID", "算法", "Twitter"],
+  "source": "系统设计"
+}

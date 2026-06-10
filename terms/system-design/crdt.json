@@ -1,0 +1,19 @@
+{
+  "id": "system-design_crdt",
+  "term": "Conflict-free Replicated Data Type",
+  "translation": "无冲突复制数据类型",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "expert",
+  "definition": "一种特殊的数据结构，允许多个副本独立更新且无需协调即可自动合并",
+  "actual_meaning": "通过数学上可交换、结合的操作确保并发更新最终一致，用于协同编辑、分布式计数器等",
+  "when_used": "协同编辑、分布式计数器、购物车、离线优先应用",
+  "example": "// G-Counter CRDT\nclass GCounter {\n  constructor(nodeId) {\n    this.nodeId = nodeId;\n    this.counts = {};\n  }\n  increment() {\n    this.counts[this.nodeId] = (this.counts[this.nodeId] || 0) + 1;\n  }\n  merge(other) {\n    for (const [node, count] of Object.entries(other.counts)) {\n      this.counts[node] = Math.max(this.counts[node] || 0, count);\n    }\n  }\n  value() {\n    return Object.values(this.counts).reduce((a, b) => a + b, 0);\n  }\n}",
+  "best_practices": ["选择合适的CRDT类型", "注意垃圾回收", "了解不同类型CRDT的适用场景"],
+  "common_mistakes": ["在需要强一致性的场景使用CRDT", "不处理已删除节点的数据"],
+  "error_cases": [{"error": "PN-Counter的并发增减导致计数不准", "solution": "使用正确的G-Counter和PN-Counter组合实现"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["分布式一致性", "数据结构"], "next_skills": ["event-sourcing"], "related_skills": ["vector-clock-sd", "gossip-sd"], "scenarios": ["协同编辑", "离线应用"]},
+  "related_terms": ["vector-clock-sd", "gossip-sd", "eventual-consistency"],
+  "tags": ["数据结构", "分布式", "一致性"],
+  "source": "分布式系统设计"
+}

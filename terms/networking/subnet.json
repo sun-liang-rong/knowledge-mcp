@@ -1,0 +1,19 @@
+{
+  "id": "networking_subnet",
+  "term": "Subnet",
+  "translation": "子网",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "子网是将大型IP网络划分为较小的逻辑网络段的技术，通过子网掩码确定网络部分和主机部分，提高网络管理效率和安全性。",
+  "actual_meaning": "子网划分是网络架构设计的基础，用于隔离不同环境（生产/测试/DMZ）、优化广播域、配置安全组规则和VPC网络。",
+  "when_used": "VPC网络规划、云服务部署、网络安全隔离、Kubernetes网络配置、数据中心网络设计。",
+  "example": "# CIDR子网计算\n# 10.0.0.0/24 -> 256个IP地址（10.0.0.0 - 10.0.0.255）\n# 10.0.0.0/16 -> 65536个IP地址\n\n# AWS VPC子网配置\n# 公网子网: 10.0.1.0/24 (有Internet Gateway)\n# 私网子网: 10.0.2.0/24 (无Internet Gateway)\n# 数据库子网: 10.0.3.0/24\n\n# Linux查看子网\nip route show\nip addr show",
+  "best_practices": ["合理规划子网大小预留扩展空间", "使用私有地址段（10.x, 172.16-31.x, 192.168.x）", "按功能划分子网（Web/App/DB）", "记录子网分配避免地址冲突"],
+  "common_mistakes": ["子网划分过大浪费地址空间", "子网划分过小导致地址不足", "忽略广播地址和网络地址的保留", "跨子网通信未配置路由"],
+  "error_cases": [{"error": "两台服务器无法通信", "solution": "检查是否在同一子网，不同子网需配置路由"}, {"error": "子网地址耗尽", "solution": "重新规划子网或使用更大的CIDR块"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ip-address"], "next_skills": ["vlan", "vpn-net", "load-balancer-net"], "related_skills": ["dns-resolution"], "scenarios": ["VPC网络规划", "安全组配置", "Kubernetes网络"]},
+  "related_terms": ["ip-address", "cidr", "vlan", "nat"],
+  "tags": ["网络层", "网络规划", "CIDR", "VPC"],
+  "source": "RFC 950"
+}

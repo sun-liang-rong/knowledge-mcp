@@ -1,0 +1,19 @@
+{
+  "id": "testing_cypress_test",
+  "term": "Cypress",
+  "translation": "Cypress测试框架",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "面向现代Web应用的端到端测试框架，在浏览器内运行，提供时间旅行调试、自动等待和实时重载。",
+  "actual_meaning": "Cypress在浏览器进程内运行测试，直接访问DOM和网络。提供时间旅行调试（查看每一步的快照）。支持E2E测试和组件测试。内置网络拦截（cy.intercept）和时钟控制（cy.clock）。Dashboard服务提供测试录屏和并行执行。社区插件生态丰富。",
+  "when_used": "1. Web应用E2E测试\n2. 组件测试\n3. API测试\n4. 回归测试",
+  "example": "```javascript\ndescribe('Todo App', () => {\n  beforeEach(() => {\n    cy.visit('/todos');\n  });\n\n  it('should add a new todo', () => {\n    cy.get('[data-testid=\"todo-input\"]')\n      .type('Buy groceries{enter}');\n    cy.get('[data-testid=\"todo-list\"]')\n      .should('contain', 'Buy groceries');\n  });\n\n  it('should mark todo as complete', () => {\n    cy.get('[data-testid=\"todo-checkbox\"]')\n      .first()\n      .click();\n    cy.get('[data-testid=\"todo-item\"]')\n      .first()\n      .should('have.class', 'completed');\n  });\n\n  it('should intercept API call', () => {\n    cy.intercept('GET', '/api/todos', {\n      fixture: 'todos.json'\n    }).as('getTodos');\n    cy.visit('/todos');\n    cy.wait('@getTodos');\n  });\n});\n```",
+  "best_practices": ["使用data-testid选择器提高稳定性", "使用cy.intercept模拟API响应", "使用Cypress Testing Library提升查询可读性"],
+  "common_mistakes": ["使用脆弱的CSS选择器导致测试频繁失败", "未处理异步操作导致断言失败", "测试间共享状态导致依赖"],
+  "error_cases": [{"error": "Element not found", "solution": "使用更稳定的选择器或等待元素出现"}, {"error": "Test timeout", "solution": "增加defaultCommandTimeout或优化页面加载"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["e2e-testing"], "next_skills": ["cypress-component"], "related_skills": ["playwright-test"], "scenarios": ["E2E测试", "组件测试"]},
+  "related_terms": ["devops_cypress"],
+  "tags": ["testing", "Cypress", "E2E", "组件测试", "时间旅行"],
+  "source": "开发者知识图谱"
+}

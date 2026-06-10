@@ -1,0 +1,19 @@
+{
+  "id": "backend_graphql-persisted-query",
+  "term": "GraphQL Persisted Query",
+  "translation": "GraphQL 持久化查询",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "GraphQL Persisted Query 是将客户端查询预先注册到服务器，客户端只需发送查询 ID 而非完整查询字符串，减少网络传输和提升安全性。",
+  "actual_meaning": "Persisted Query 解决了 GraphQL 查询字符串过大的问题，同时通过白名单机制防止恶意查询。",
+  "when_used": "需要优化 GraphQL 请求大小或提升安全性时使用。",
+  "example": "# 注册查询\nmutation {\n  registerPersistedQuery(\n    hash: \"abc123\"\n    query: \"query GetUser($id: ID!) { user(id: $id) { name email } }\"\n  )\n}\n\n# 客户端发送 (APQ)\nPOST /graphql\n{\n  \"id\": \"abc123\",\n  \"variables\": { \"id\": \"1\" }\n}\n\n# Apollo Client 配置\nimport { createPersistedQueryLink } from '@apollo/client/link/persisted-queries';\nimport { sha256 } from 'crypto-hash';\n\nconst link = createPersistedQueryLink({ sha256 });",
+  "best_practices": ["使用 APQ (Automatic Persisted Queries) 自动注册", "在 CI/CD 中预注册查询", "使用 CDN 缓存 persisted queries", "监控未注册的查询"],
+  "common_mistakes": ["未处理查询未注册的情况（需回退到完整查询）", "查询变更后未更新 hash", "未使用 CDN 导致性能提升有限"],
+  "error_cases": [{"error": "PersistedQueryNotFound", "solution": "确认查询已注册或实现 APQ 自动注册回退"}, {"error": "Hash mismatch", "solution": "确保客户端和服务端使用相同的 hash 算法"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["graphql"], "next_skills": ["graphql-batching"], "related_skills": ["graphql-caching"], "scenarios": ["性能优化", "安全防护", "CDN 缓存"]},
+  "related_terms": ["graphql-batching", "graphql-caching"],
+  "tags": ["graphql", "performance", "security", "caching"],
+  "source": "Apollo GraphQL Documentation"
+}

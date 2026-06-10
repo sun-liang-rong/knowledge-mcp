@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_annotation",
+  "term": "Annotation",
+  "translation": "注解",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "beginner",
+  "definition": "附加到 Kubernetes 资源对象上的非标识性键值对元数据，用于存储工具信息、构建信息等附加数据，不用于资源选择。",
+  "actual_meaning": "注解存储不用于选择的附加信息，如构建版本、Git commit、维护者联系方式、监控配置等。相比标签，注解可以存储更大和更复杂的值。",
+  "when_used": "存储构建信息、CI/CD 元数据、监控配置、Ingress 路由规则、工具集成配置。",
+  "example": "metadata:\n  annotations:\n    build-version: \"1.2.3\"\n    git-commit: \"abc123\"\n    prometheus.io/scrape: \"true\"\n    prometheus.io/port: \"8080\"",
+  "best_practices": ["使用域名前缀避免冲突", "存储非标识性的附加信息", "使用注解记录部署信息", "配合工具自动化注入注解"],
+  "common_mistakes": ["用注解替代标签做资源选择", "注解值过大影响 etcd 性能", "注解键名未使用域名前缀导致冲突"],
+  "error_cases": [{"error": "annotation value too large", "solution": "单个注解值不超过 256KB"}, {"error": "annotation key invalid", "solution": "注解键名格式：[prefix/]name，name 部分不超过 63 字符"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["label"], "next_skills": ["selector"], "related_skills": ["label", "selector"], "scenarios": ["CI/CD 集成", "监控配置", "工具集成"]},
+  "related_terms": ["label", "selector", "configmap"],
+  "tags": ["kubernetes", "metadata", "annotation", "configuration"],
+  "source": "https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/"
+}

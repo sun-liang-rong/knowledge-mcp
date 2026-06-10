@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_init_container",
+  "term": "Init Container",
+  "translation": "初始化容器",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "在主容器启动之前按顺序运行的容器，用于执行初始化任务，所有 init 容器成功完成后主容器才会启动。",
+  "actual_meaning": "Init 容器适用于等待依赖服务就绪、配置初始化、数据库迁移、权限设置等场景。它们与主容器隔离，可以使用不同的镜像和权限。",
+  "when_used": "等待依赖服务就绪、初始化配置、数据库 schema 迁移、下载初始化数据、设置文件权限。",
+  "example": "spec:\n  initContainers:\n    - name: wait-for-db\n      image: busybox\n      command: ['sh', '-c', 'until nc -z db:5432; do sleep 2; done']\n    - name: init-schema\n      image: myapp:latest\n      command: ['python', 'init_db.py']\n  containers:\n    - name: app\n      image: myapp:latest",
+  "best_practices": ["使用 init 容器等待依赖就绪", "init 容器失败时检查日志排查问题", "保持 init 容器轻量快速", "利用 init 容器隔离初始化逻辑"],
+  "common_mistakes": ["init 容器失败导致主容器无法启动", "init 容器中使用主容器不需要的权限", "init 容器执行时间过长影响启动速度"],
+  "error_cases": [{"error": "init container error", "solution": "kubectl describe pod 查看 init 容器事件和日志"}, {"error": "init container timeout", "solution": "检查依赖服务是否可用，优化等待逻辑"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["pod"], "next_skills": ["sidecar-container"], "related_skills": ["sidecar-container", "job"], "scenarios": ["服务依赖等待", "数据初始化", "环境准备"]},
+  "related_terms": ["sidecar-container", "pod", "job"],
+  "tags": ["kubernetes", "pod", "init", "container"],
+  "source": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/"
+}

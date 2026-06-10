@@ -1,0 +1,19 @@
+{
+  "id": "python_pydantic_field_validator",
+  "term": "Pydantic Field Validator",
+  "translation": "Pydantic 字段验证器",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Pydantic v2 中用于对单个字段进行自定义验证和转换的装饰器，替代 v1 中的 @validator。",
+  "actual_meaning": "对特定字段定义验证规则，支持在验证前（before）或验证后（after）介入，可用于数据清洗和格式转换。",
+  "when_used": "需要对单个字段做格式校验（邮箱、手机号）、数据清洗（去空格、转大小写）或自定义验证逻辑时。",
+  "example": "from pydantic import BaseModel, field_validator\n\nclass User(BaseModel):\n    email: str\n\n    @field_validator('email')\n    @classmethod\n    def validate_email(cls, v: str) -> str:\n        if '@' not in v:\n            raise ValueError('Invalid email')\n        return v.lower().strip()",
+  "best_practices": ["使用 @classmethod 装饰器配合 field_validator", "在验证器中做数据清洗转换", "使用 mode='before' 处理原始输入"],
+  "common_mistakes": ["忘记添加 @classmethod", "在 v2 中继续使用 v1 的 @validator 语法", "验证器方法签名不正确"],
+  "error_cases": [{"error": "DeprecationWarning: @validator is deprecated", "solution": "迁移到 @field_validator 并添加 @classmethod 装饰器"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["pydantic-v2", "pydantic-field"], "next_skills": ["pydantic-model-validator", "pydantic-serialization"], "related_skills": ["pydantic-model-validator"], "scenarios": ["输入数据清洗", "格式校验", "类型转换"]},
+  "related_terms": ["pydantic-v2", "pydantic-model-validator", "validator"],
+  "tags": ["pydantic", "v2", "validation", "field"],
+  "source": "Pydantic v2 官方文档"
+}

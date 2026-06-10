@@ -1,0 +1,21 @@
+{
+  "id": "llm_rlhf",
+  "term": "RLHF",
+  "translation": "人类反馈强化学习",
+  "layer": "框架层",
+  "category": "llm",
+  "sub_category": "大语言模型",
+  "difficulty": "advanced",
+  "definition": "使用人类偏好数据训练奖励模型，再通过强化学习优化LLM输出的对齐技术。",
+  "actual_meaning": "RLHF是让LLM输出更符合人类期望的关键技术。首先收集人类对不同输出的偏好排序，训练奖励模型，然后使用PPO等算法优化LLM。ChatGPT的成功很大程度上归功于RLHF。DPO等新方法正在替代传统RLHF。",
+  "when_used": "1. LLM对齐训练\n2. 减少有害输出\n3. 提升回答质量\n4. 定制化模型行为",
+  "example": "```python\n# RLHF流程示意\n# 1. 收集偏好数据\npreference_data = [\n    {\"prompt\": \"...\", \"chosen\": \"好的回答\", \"rejected\": \"差的回答\"}\n]\n\n# 2. 训练奖励模型\nreward_model = train_reward_model(preference_data)\n\n# 3. PPO优化\nppo_trainer = PPOTrainer(model, reward_model)\nfor batch in dataloader:\n    rewards = reward_model(batch)\n    ppo_trainer.step(batch, rewards)\n```",
+  "common_misunderstanding": "1. RLHF不能解决所有问题\n2. 奖励模型可能被hack\n3. DPO等新方法可能更简单有效",
+  "error_cases": [{"error": "奖励黑客", "description": "模型学会讨好奖励模型而非真正提升质量", "solution": "使用多个奖励模型和人工评估"}],
+  "related_terms": ["dpo", "reward_model", "ppo", "alignment"],
+  "tags": ["llm", "大语言模型", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

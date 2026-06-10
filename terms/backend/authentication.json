@@ -1,0 +1,21 @@
+{
+  "id": "backend_authentication",
+  "term": "Authentication",
+  "translation": "身份认证",
+  "layer": "概念层",
+  "category": "backend",
+  "sub_category": "安全",
+  "difficulty": "intermediate",
+  "definition": "身份认证是验证用户身份的过程，确认'你是谁'，是系统安全的第一道防线。常见方式包括密码认证、Token认证（JWT）、OAuth2.0和多因素认证（MFA）。",
+  "actual_meaning": "身份认证解决的是'用户是谁'的问题，与授权（Authorization，'用户能做什么'）不同。现代Web应用通常采用JWT（JSON Web Token）做无状态认证，或OAuth2.0做第三方登录。密码必须使用bcrypt等算法加盐哈希存储，绝不能明文保存。Token通常存放在HttpOnly Cookie中以防XSS攻击。",
+  "when_used": "1. 用户登录和注册功能\n2. API接口的身份验证\n3. 第三方登录（微信、GitHub、Google）",
+  "example": "```javascript\nconst bcrypt = require('bcrypt');\nconst jwt = require('jsonwebtoken');\n\n// 注册：密码哈希存储\nasync function register(username, password) {\n  const hash = await bcrypt.hash(password, 12);\n  await db.users.create({ username, password: hash });\n}\n\n// 登录：验证密码并签发JWT\nasync function login(username, password) {\n  const user = await db.users.findOne({ username });\n  if (!user || !await bcrypt.compare(password, user.password)) {\n    throw new Error('用户名或密码错误');\n  }\n  const token = jwt.sign(\n    { id: user.id, role: user.role },\n    process.env.JWT_SECRET,\n    { expiresIn: '24h' }\n  );\n  return { token };\n}\n\n// 验证中间件\nfunction authMiddleware(req, res, next) {\n  const token = req.cookies.token;\n  try {\n    req.user = jwt.verify(token, process.env.JWT_SECRET);\n    next();\n  } catch {\n    res.status(401).json({ error: '认证失败' });\n  }\n}\n```",
+  "common_misunderstanding": "1. JWT存localStorage是安全的——localStorage容易被XSS攻击窃取，HttpOnly Cookie更安全\n2. 认证和授权是同一件事——认证（Authentication）确认身份，授权（Authorization）检查权限，两者职责不同",
+  "error_cases": [{"error": "Token过期处理不当", "description": "JWT过期后用户被迫重新登录", "solution": "实现Refresh Token机制，Access Token短期有效，用Refresh Token无感续期"}, {"error": "密码明文存储", "description": "数据库泄露后用户密码全部暴露", "solution": "使用bcrypt/scrypt/argon2等算法对密码加盐哈希存储"}],
+  "related_terms": ["authorization", "jwt", "oauth2", "session"],
+  "tags": ["backend", "安全", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

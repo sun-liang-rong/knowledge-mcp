@@ -1,0 +1,19 @@
+{
+  "id": "github_codeowners",
+  "term": "CODEOWNERS",
+  "translation": "代码所有者",
+  "layer": "最佳实践层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub 中定义代码文件所有权的配置文件，自动为匹配的文件变更请求指定的审查者，实现代码审查责任分配。",
+  "actual_meaning": "CODEOWNERS 文件自动为 PR 添加审查者，确保代码变更由对应的负责人审查。支持基于路径、扩展名、目录的匹配规则。",
+  "when_used": "团队代码审查分配、模块负责人管理、关键文件保护、自动化审查流程。",
+  "example": "# .github/CODEOWNERS\n# 全局所有者\n* @team-lead\n# 前端代码\n/src/frontend/ @frontend-team\n# 数据库迁移\n/db/migrations/ @dba-team\n# 配置文件\n*.yml @devops-team\n# 安全相关\n/src/auth/ @security-team",
+  "best_practices": ["放在 .github/ 或仓库根目录", "使用团队而非个人作为审查者", "覆盖所有重要目录", "配合分支保护规则强制审查"],
+  "common_mistakes": ["CODEOWNERS 文件位置错误", "使用个人而非团队作为审查者", "规则冲突导致审查者不正确"],
+  "error_cases": [{"error": "no code owners found", "solution": "检查 CODEOWNERS 文件路径和内容"}, {"error": "code owner not a collaborator", "solution": "确认 CODEOWNERS 中的用户/团队有仓库访问权限"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["code-review", "pull-request"], "next_skills": [], "related_skills": ["code-review", "github-branch-protection"], "scenarios": ["代码审查管理", "团队协作", "模块化管理"]},
+  "related_terms": ["code-review", "pull-request", "github-branch-protection"],
+  "tags": ["github", "codeowners", "review", "ownership"],
+  "source": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+}

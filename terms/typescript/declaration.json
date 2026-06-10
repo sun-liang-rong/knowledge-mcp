@@ -1,0 +1,24 @@
+{
+  "id": "ts_declaration",
+  "term": "Declaration",
+  "translation": "声明文件",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "TypeScript",
+  "difficulty": "intermediate",
+  "definition": "声明文件（.d.ts）是只包含类型声明而不包含实现代码的 TypeScript 文件，用于描述 JavaScript 代码的类型信息，供 TypeScript 编译器进行类型检查。",
+  "actual_meaning": "声明文件是 TypeScript 类型系统与 JavaScript 生态的桥梁。当使用没有自带类型的第三方 JS 库时，需要声明文件来获得类型提示和检查。DefinitelyTyped 仓库（@types/*）维护了大量常用库的声明文件。自定义声明文件还可用于声明全局变量、模块扩展等场景。",
+  "when_used": "1. 为没有类型的 JavaScript 库提供类型定义\n2. 声明全局变量或全局类型（如 process.env）\n3. 扩展已有模块的类型（模块增强）\n4. 描述非 JavaScript 资源的类型（如 .css, .png）",
+  "example": "```typescript\n// custom.d.ts\n declare module '*.css' {\n  const classes: { readonly [key: string]: string };\n  export default classes;\n}\n\n// globals.d.ts\ndeclare const API_URL: string;\ndeclare function fetchData(url: string): Promise<Response>;\n\n// 扩展已有模块\ndeclare module 'express' {\n  interface Request {\n    user?: { id: string; name: string };\n  }\n}\n```",
+  "common_misunderstanding": "1. 以为声明文件会影响运行时——声明文件只在编译时起作用，不会生成任何 JS 代码\n2. 以为所有类型都需要声明文件——TypeScript 文件中的类型声明不需要额外的声明文件\n3. 以为 @types 包是库作者维护的——大部分 @types 包由社区在 DefinitelyTyped 中维护",
+  "error_cases": [
+    {"error": "Could not find a declaration file for module 'xxx'", "description": "导入的 JS 库没有对应的类型声明文件", "solution": "安装 @types/xxx 或创建自定义声明文件 declare module 'xxx'"},
+    {"error": "File is not a module", "description": "声明文件中没有导出任何内容，TypeScript 将其视为全局脚本", "solution": "至少添加一个 export 语句使其成为模块声明"}
+  ],
+  "related_terms": ["module", "namespace", "type-alias", "interface"],
+  "tags": ["typescript", "类型系统", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

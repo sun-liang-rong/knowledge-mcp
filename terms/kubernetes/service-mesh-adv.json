@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_service_mesh_adv",
+  "term": "Service Mesh Advanced",
+  "translation": "服务网格高级用法",
+  "layer": "架构层",
+  "category": "kubernetes",
+  "difficulty": "expert",
+  "definition": "服务网格高级用法包括多集群服务网格、网格联邦、Canary 发布策略、故障注入测试和可观测性集成。",
+  "actual_meaning": "在基础服务网格能力（mTLS、流量管理）之上，利用高级特性实现跨集群通信、混沌工程和精细化流量治理。",
+  "when_used": "多集群/多云部署架构、高级流量管理需求、混沌工程和可靠性测试。",
+  "example": "apiVersion: networking.istio.io/v1beta1\nkind: VirtualService\nmetadata:\n  name: reviews-canary\nspec:\n  hosts:\n    - reviews\n  http:\n    - match:\n        - headers:\n            x-canary:\n              exact: \"true\"\n      route:\n        - destination:\n            host: reviews\n            subset: v2\n    - route:\n        - destination:\n            host: reviews\n            subset: v1\n          weight: 95",
+  "best_practices": ["渐进式启用网格功能", "使用故障注入验证弹性", "监控网格控制面资源使用"],
+  "common_mistakes": ["sidecar 资源配置不足导致延迟", "多集群网络配置错误", "忽略网格升级的影响"],
+  "error_cases": [{"error": "cross-cluster service discovery failed", "solution": "检查多集群信任根配置和网络连通性"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["service-mesh", "istio-gateway"], "next_skills": [], "related_skills": ["istio-virtual-service", "istio-destination-rule"], "scenarios": ["多集群架构", "Canary 发布", "混沌工程"]},
+  "related_terms": ["service-mesh", "istio-gateway", "istio-virtual-service"],
+  "tags": ["kubernetes", "service-mesh", "advanced", "multi-cluster"],
+  "source": "https://istio.io/latest/docs/ops/deployment/deployment-models/"
+}

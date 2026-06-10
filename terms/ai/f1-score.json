@@ -1,0 +1,19 @@
+{
+  "id": "ai_f1_score",
+  "term": "F1 Score",
+  "translation": "F1分数",
+  "layer": "术语层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "精确率和召回率的调和平均数，F1 = 2 * (Precision * Recall) / (Precision + Recall)，是综合评估分类模型的指标。",
+  "actual_meaning": "在实际开发中，F1分数在精确率和召回率之间取得平衡，特别适用于类别不平衡的场景。F2分数更重视召回率，F0.5分数更重视精确率。",
+  "when_used": "类别不平衡的分类任务、需要综合评估精确率和召回率、模型选择时使用。",
+  "example": "from sklearn.metrics import f1_score, classification_report\nf1 = f1_score(y_test, y_pred, average='weighted')\nprint(classification_report(y_test, y_pred))\n# 包含每个类别的precision, recall, f1",
+  "best_practices": ["多分类任务使用weighted或macro平均", "结合业务需求选择平均方式", "不要只依赖F1分数，需查看完整的分类报告"],
+  "common_mistakes": ["不理解macro和weighted平均的区别", "忽略类别不平衡对F1的影响", "将F1分数作为唯一评估指标"],
+  "error_cases": [{"error": "F1分数高但某些类别表现差", "solution": "查看每个类别的F1分数，使用macro平均"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["precision-recall", "confusion-matrix"], "next_skills": ["roc-auc", "pr-curve"], "related_skills": ["precision-recall", "roc-auc"], "scenarios": ["模型评估", "类别不平衡评估"]},
+  "related_terms": ["precision-recall", "confusion-matrix", "roc-auc"],
+  "tags": ["metrics", "evaluation", "harmonic-mean"],
+  "source": "统计学习方法"
+}

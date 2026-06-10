@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_uncaught_exception",
+  "term": "Uncaught Exception",
+  "translation": "未捕获异常",
+  "layer": "概念层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 中未被 try/catch 捕获的同步异常，会导致进程退出并返回非零退出码。",
+  "actual_meaning": "Node.js 遇到未捕获异常时，默认打印错误堆栈并以退出码 1 退出。可通过 process.on('uncaughtException') 监听，但 Node.js 官方不建议在 uncaughtException 处理器中继续运行，因为程序状态可能已损坏。正确做法是记录错误、执行清理后退出，由进程管理器重启。",
+  "when_used": "1. 全局错误监控和日志记录\n2. 进程崩溃前的资源清理\n3. 错误上报系统集成\n4. 开发环境调试未处理错误",
+  "example": "```javascript\n// 监听未捕获异常\nprocess.on('uncaughtException', (error, origin) => {\n  console.error('未捕获异常:', error);\n  console.error('来源:', origin);\n\n  // 记录错误\n  logger.error({ error, origin });\n\n  // 尝试清理资源\n  cleanup().finally(() => {\n    process.exit(1); // 必须退出，程序状态可能已损坏\n  });\n});\n\n// 超时强制退出\nsetTimeout(() => {\n  process.exit(1);\n}, 5000);\n\n// 不推荐的做法：继续运行\n// process.on('uncaughtException', (error) => {\n//   console.error(error);\n//   // 不要这样做！程序状态可能已损坏\n// });\n\n// 推荐：使用 try/catch 和 async/await\ntry {\n  riskyOperation();\n} catch (error) {\n  logger.error(error);\n  // 处理错误\n}\n\n// PM2 自动重启\n// pm2 start app.js --max-restarts 10\n```",
+  "best_practices": ["在 uncaughtException 处理器中记录错误后退出", "使用 try/catch 处理预期异常", "PM2 等进程管理器自动重启崩溃进程", "配合 @opentelemetry 上报错误到监控系统"],
+  "common_mistakes": ["在 uncaughtException 处理器中继续运行程序", "将 uncaughtException 当作正常的错误处理机制", "忽略异步代码中的未捕获异常", "未设置进程退出码导致监控系统误判"],
+  "error_cases": [{"error": "进程频繁崩溃重启", "solution": "检查 uncaughtException 日志定位根因，修复代码中的未处理异常"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["process"], "next_skills": ["unhandled-rejection", "graceful-shutdown-node"], "related_skills": ["signal-handling", "diagnostics-channel"], "scenarios": ["错误监控", "进程稳定性", "日志记录"]},
+  "related_terms": ["unhandled-rejection", "graceful-shutdown-node", "process"],
+  "tags": ["nodejs", "错误处理", "异常", "稳定性"],
+  "source": "开发者知识图谱"
+}

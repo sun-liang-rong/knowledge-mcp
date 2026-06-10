@@ -1,0 +1,19 @@
+{
+  "id": "database_cypher-query",
+  "term": "Cypher Query Language",
+  "translation": "Cypher查询语言",
+  "layer": "术语层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "Neo4j图数据库使用的声明式查询语言，通过ASCII艺术风格的模式匹配语法来表达图的节点和关系。",
+  "actual_meaning": "Cypher使用圆括号表示节点、方括号表示关系、箭头表示方向，让开发者能直观地用图形模式描述查询意图。",
+  "when_used": "在Neo4j图数据库中进行节点查找、关系遍历、路径分析和图算法调用时使用Cypher。",
+  "example": "// 创建关系\nCREATE (a:Person {name: '李四', age: 28})\n-[:WORKS_AT {since: 2020}]->\n(c:Company {name: '科技公司'})\n\n// 聚合查询\nMATCH (p:Person)-[:WORKS_AT]->(c:Company)\nRETURN c.name, COLLECT(p.name) AS employees, COUNT(p) AS size\nORDER BY size DESC;",
+  "best_practices": ["使用MERGE代替CREATE避免重复", "为常用查询属性创建索引", "使用PROFILE/EXPLAIN优化查询", "利用UNWIND批量处理数据"],
+  "common_mistakes": ["忘记指定关系方向导致全扫描", "在大图上使用无索引的属性查找", "MERGE不当导致锁竞争"],
+  "error_cases": [{"error": "MERGE死锁", "solution": "使用CREATE UNIQUE或在应用层控制并发"}, {"error": "路径遍历爆炸", "solution": "使用变量长度路径的上限限制如 -[:KNOWS*1..5]-"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_graph-query"], "next_skills": ["database_sparql"], "related_skills": ["database_gremlin-query"], "scenarios": ["社交网络查询", "知识图谱推理", "路径规划"]},
+  "related_terms": ["graph-query", "graph-database", "neo4j"],
+  "tags": ["graph", "cypher", "query-language"],
+  "source": "Neo4j Cypher手册"
+}

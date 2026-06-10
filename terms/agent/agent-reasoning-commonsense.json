@@ -1,0 +1,19 @@
+{
+  "id": "agent_reasoning_commonsense",
+  "term": "Commonsense Reasoning",
+  "translation": "常识推理",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent利用人类日常知识和常识进行推理的能力，理解隐含的、未明确陈述的信息",
+  "actual_meaning": "在实际开发中，Agent需要理解物理世界规律、社会常识、因果关系等未明确陈述的知识，以做出合理的判断和决策",
+  "when_used": "当任务涉及日常场景理解、隐含信息推断或需要非文本知识时",
+  "example": "```python\ndef commonsense_reasoning(context, query):\n    implicit_knowledge = retrieve_commonsense(query)\n    enriched_context = context + implicit_knowledge\n    inferences = llm.infer(enriched_context, query)\n    filtered = [i for i in inferences if is_physically_possible(i)]\n    return filtered\n```",
+  "best_practices": ["集成常识知识库如ConceptNet", "使用常识过滤不合理推断", "结合多源常识验证", "处理文化和地域差异"],
+  "common_mistakes": ["忽略文化差异的常识", "过度依赖LLM的隐含常识", "未验证常识推断的合理性"],
+  "error_cases": [{"error": "Agent做出违反物理常识的推断", "solution": "集成物理常识检查器，过滤不可能的结果"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-reasoning-chain", "agent-reasoning-deductive"], "next_skills": [], "related_skills": ["agent-perception-multimodal", "agent-reasoning-abductive"], "scenarios": ["对话系统", "场景理解", "智能助手"]},
+  "related_terms": ["agent-reasoning", "agent-perception-text"],
+  "tags": ["reasoning", "commonsense", "world-knowledge"],
+  "source": "Commonsense AI Research"
+}

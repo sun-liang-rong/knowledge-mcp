@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-discovery-mdns",
+  "term": "MCP mDNS Discovery",
+  "translation": "MCP mDNS发现",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "使用多播DNS(mDNS)在局域网内自动发现MCP服务器的机制，无需配置中心或DNS服务器。",
+  "actual_meaning": "MCP mDNS Discovery在实际开发中用于本地开发环境和局域网内的服务发现，支持即插即用。",
+  "when_used": "当在局域网内需要零配置的服务发现、本地开发环境或IoT场景时使用mDNS发现。",
+  "example": "// mDNS服务广播\nimport mdns from 'mdns';\n\n// 服务端广播\nconst ad = mdns.createAdvertisement(\n  mdns.tcp('mcp'),\n  3000,\n  {\n    name: 'my-mcp-server',\n    txtRecord: {\n      version: '1.0.0',\n      capabilities: 'filesystem,github'\n    }\n  }\n);\nad.start();\n\n// 客户端发现\nconst browser = mdns.createBrowser(mdns.tcp('mcp'));\n\nbrowser.on('serviceUp', (service) => {\n  console.log(`发现MCP服务: ${service.name}`);\n  console.log(`地址: ${service.host}:${service.port}`);\n  console.log(`能力: ${service.txtRecord.capabilities}`);\n  \n  // 自动连接\n  connectToServer(service);\n});\n\nbrowser.on('serviceDown', (service) => {\n  console.log(`服务下线: ${service.name}`);\n  disconnectFromServer(service);\n});\n\nbrowser.start();",
+  "best_practices": ["使用有意义的服务名", "在txtRecord中广播能力信息", "处理服务上下线事件", "实现自动重连"],
+  "common_mistakes": ["不处理服务下线", "txtRecord信息不完整", "防火墙阻止mDNS"],
+  "error_cases": [{"error": "mDNS发现失败", "solution": "检查网络和防火墙配置"}, {"error": "发现的服务连接失败", "solution": "实现连接重试和健康检查"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-discovery"], "next_skills": [], "related_skills": ["mcp_mcp-discovery-dns"], "scenarios": ["本地开发", "局域网发现", "IoT设备"]},
+  "related_terms": ["mcp-discovery", "mcp-registry", "mdns"],
+  "tags": ["discovery", "mdns", "local-network"],
+  "source": "mDNS/Bonjour文档"
+}

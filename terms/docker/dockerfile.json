@@ -1,0 +1,51 @@
+{
+  "id": "docker_dockerfile",
+  "term": "Dockerfile",
+  "translation": "Dockerfile",
+  "category": "docker",
+  "sub_category": "容器化",
+  "difficulty": "intermediate",
+  "definition": "定义Docker镜像构建过程的文本文件。",
+  "actual含义": "Dockerfile是构建Docker镜像的蓝图，它定义了从基础镜像到最终镜像的所有步骤。良好的Dockerfile可以减小镜像体积、提高构建速度、增强安全性。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["docker_basics"],
+    "next_skills": ["docker_compose", "multi_stage_build"],
+    "related_skills": ["docker", "containerization", "ci_cd"],
+    "scenarios": ["应用容器化", "CI/CD集成", "部署自动化"]
+  },
+  "when_used": [
+    "容器化应用时",
+    "构建CI/CD流水线时",
+    "优化镜像体积时",
+    "标准化开发环境时"
+  ],
+  "example": "```dockerfile\n# 1. Node.js应用Dockerfile\nFROM node:18-alpine\n\n# 设置工作目录\nWORKDIR /app\n\n# 复制依赖文件\ncopy package*.json ./\n\n# 安装依赖\nRUN npm ci --only=production\n\n# 复制应用代码\ncopy . .\n\n# 暴露端口\nEXPOSE 3000\n\n# 启动应用\nCMD [\"node\", \"server.js\"]\n\n# 2. 多阶段构建（推荐）\n# 阶段1：构建\nFROM node:18-alpine AS builder\nWORKDIR /app\ncopy package*.json ./\nRUN npm ci\ncopy . .\nRUN npm run build\n\n# 阶段2：生产\nFROM node:18-alpine\nWORKDIR /app\ncopy --from=builder /app/dist ./dist\ncopy --from=builder /app/node_modules ./node_modules\ncopy package*.json ./\nEXPOSE 3000\nCMD [\"node\", \"dist/server.js\"]\n\n# 3. Python应用Dockerfile\nFROM python:3.11-slim\n\n# 安装系统依赖\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n    gcc \\\n    && rm -rf /var/lib/apt/lists/*\n\nWORKDIR /app\n\n# 复制依赖文件\ncopy requirements.txt .\n\n# 安装Python依赖\nRUN pip install --no-cache-dir -r requirements.txt\n\n# 复制应用代码\ncopy . .\n\n# 创建非root用户\nRUN useradd --create-home appuser\nUSER appuser\n\nEXPOSE 8000\nCMD [\"python\", \"app.py\"]\n\n# 4. 安全最佳实践\nFROM node:18-alpine\n\n# 使用非root用户\nRUN addgroup -g 1001 -S nodejs\nRUN adduser -S nodejs -u 1001\n\nWORKDIR /app\ncopy --chown=nodejs:nodejs package*.json ./\nRUN npm ci --only=production\ncopy --chown=nodejs:nodejs . .\n\nUSER nodejs\n\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]\n\n# 5. 健康检查\nFROM node:18-alpine\n\nHEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \\\n  CMD curl -f http://localhost:3000/health || exit 1\n\n# 6. .dockerignore\n# node_modules\n# npm-debug.log\n# .git\n# .gitignore\n# .env\n# README.md\n# docker-compose.yml\n# .dockerignore\n```",
+  "common_misunderstanding": [
+    "Dockerfile指令顺序不重要：指令顺序影响构建缓存",
+    "镜像越大越好：应该最小化镜像体积",
+    "忽略安全：应该使用非root用户"
+  ],
+  "error_cases": [
+    {
+      "error": "镜像过大",
+      "description": "构建的镜像体积过大",
+      "solution": "使用多阶段构建，选择Alpine基础镜像"
+    },
+    {
+      "error": "构建缓存失效",
+      "description": "每次构建都重新安装依赖",
+      "solution": "优化指令顺序，先复制依赖文件"
+    },
+    {
+      "error": "安全漏洞",
+      "description": "使用root用户运行应用",
+      "solution": "创建非root用户，使用USER指令"
+    }
+  ],
+  "related_terms": ["docker", "docker_compose", "container", "image"],
+  "tags": ["Docker", "容器化", "部署", "最佳实践"],
+  "source": "Docker官方文档, Dockerfile最佳实践",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

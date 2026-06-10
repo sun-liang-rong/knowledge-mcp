@@ -1,0 +1,25 @@
+{
+  "id": "vue_macros",
+  "term": "Vue Macros",
+  "translation": "Vue宏",
+  "layer": "工具层",
+  "category": "vue",
+  "difficulty": "advanced",
+  "definition": "Vue的实验性编译时特性集合",
+  "actual_meaning": "Vue Macros提供官方尚未正式发布的实验性特性，如define-render、short-vmodel等。需要额外安装和配置",
+  "when_used": "1. 简化模板编写\n2. 实验性API探索\n3. 开发效率提升",
+  "example": "```javascript\n// vite.config.js\nimport VueMacros from 'unplugin-vue-macros/vite';\n\nexport default defineConfig({\n  plugins: [\n    VueMacros({\n      plugins: { vue: Vue(), vueJsx: VueJsx() },\n      shortVmodel: true,\n      defineRender: true\n    })\n  ]\n});\n\n// define-render 渲染函数\n<script setup>\ndefineRender(\n  <div class=\"container\"><slot /></div>\n);\n</script>\n```",
+  "best_practices": ["仅在实验项目中使用", "关注Vue Macros更新", "准备好回退方案"],
+  "common_mistakes": ["在生产环境使用实验特性", "不关注废弃通知", "过度依赖宏"],
+  "error_cases": [{"error": "Vue Macros插件报错", "solution": "检查Vite配置和Vue Macros版本兼容性"}],
+  "skill_tree": {
+    "level": "expert",
+    "prerequisites": ["vue-composition-api", "vite"],
+    "next_skills": ["vue-compiler", "vue-internals"],
+    "related_skills": ["vite", "vue-compiler"],
+    "scenarios": ["实验性开发", "开发效率"]
+  },
+  "related_terms": ["vue", "tools", "experimental"],
+  "tags": ["Vue Macros", "实验性", "Vue"],
+  "source": "Vue Macros文档"
+}

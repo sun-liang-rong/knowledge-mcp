@@ -1,0 +1,25 @@
+{
+  "id": "ai_active_learning",
+  "term": "Active Learning",
+  "translation": "主动学习",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "模型主动选择最有价值的样本进行标注的机器学习策略",
+  "actual_meaning": "通过选择信息量最大的样本标注，用更少的标注数据达到更好的模型性能",
+  "when_used": "标注成本高、数据量大、需要快速迭代模型",
+  "example": "```python\nimport numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\nclass ActiveLearner:\n    def __init__(self, model, X_pool, y_pool, X_labeled, y_labeled):\n        self.model = model\n        self.X_pool = X_pool\n        self.y_pool = y_pool\n        self.X_labeled = X_labeled\n        self.y_labeled = y_labeled\n    \n    def select_samples(self, n_samples=10, strategy='uncertainty'):\n        \"\"\"选择最有价值的样本\"\"\"\n        if strategy == 'uncertainty':\n            # 不确定性采样\n            probs = self.model.predict_proba(self.X_pool)\n            uncertainties = -np.max(probs, axis=1)\n            indices = np.argsort(uncertainties)[-n_samples:]\n        elif strategy == 'diversity':\n            # 多样性采样\n            from sklearn.cluster import KMeans\n            kmeans = KMeans(n_clusters=n_samples)\n            kmeans.fit(self.X_pool)\n            indices = []\n            for center in kmeans.cluster_centers_:\n                distances = np.linalg.norm(self.X_pool - center, axis=1)\n                indices.append(np.argmin(distances))\n        elif strategy == 'margin':\n            # 间隔采样\n            probs = self.model.predict_proba(self.X_pool)\n            sorted_probs = np.sort(probs, axis=1)\n            margins = sorted_probs[:, -1] - sorted_probs[:, -2]\n            indices = np.argsort(margins)[:n_samples]\n        \n        return indices\n    \n    def query(self, n_samples=10, strategy='uncertainty'):\n        \"\"\"查询新样本进行标注\"\"\"\n        indices = self.select_samples(n_samples, strategy)\n        \n        # 获取选中的样本\n        X_new = self.X_pool[indices]\n        y_new = self.y_pool[indices]  # 假设有标签，实际需要人工标注\n        \n        # 添加到已标注数据集\n        self.X_labeled = np.vstack([self.X_labeled, X_new])\n        self.y_labeled = np.concatenate([self.y_labeled, y_new])\n        \n        # 从未标注池中移除\n        self.X_pool = np.delete(self.X_pool, indices, axis=0)\n        self.y_pool = np.delete(self.y_pool, indices, axis=0)\n        \n        return X_new, y_new\n    \n    def train(self):\n        \"\"\"训练模型\"\"\"\n        self.model.fit(self.X_labeled, self.y_labeled)\n        return self.model\n\n# 使用示例\nmodel = RandomForestClassifier(n_estimators=100)\nlearner = ActiveLearner(model, X_pool, y_pool, X_labeled, y_labeled)\n\nfor i in range(5):\n    # 选择样本进行标注\n    X_new, y_new = learner.query(n_samples=10, strategy='uncertainty')\n    print(f'轮次 {i+1}: 选择了 {len(X_new)} 个样本')\n    \n    # 重新训练模型\n    learner.train()\n    accuracy = accuracy_score(X_test, model.predict(X_test))\n    print(f'准确率: {accuracy:.4f}')\n```",
+  "best_practices": ["结合多种选择策略", "设置合理的批次大小", "监控标注质量"],
+  "common_mistakes": ["选择策略不当", "批次大小不合适", "忽略标注质量"],
+  "error_cases": [{"error": "主动学习效果不明显", "solution": "尝试不同的选择策略，调整批次大小"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["机器学习", "不确定性估计", "优化策略"],
+    "next_skills": ["半监督学习", "自监督学习", "少样本学习"],
+    "related_skills": ["标注策略", "数据效率", "模型评估"],
+    "scenarios": ["标注成本高", "数据量大", "快速迭代"]
+  },
+  "related_terms": ["ai_label_annotation", "ai_data_labeling", "ai_semi_supervised_learning"],
+  "tags": ["主动学习", "数据效率", "标注策略", "高级技术"],
+  "source": "机器学习高级方法"
+}

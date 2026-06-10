@@ -1,0 +1,19 @@
+{
+  "id": "database_data-types-db",
+  "term": "Data Types",
+  "translation": "数据类型",
+  "layer": "术语层",
+  "category": "database",
+  "difficulty": "beginner",
+  "definition": "数据库中用于定义列、变量和参数所能存储数据种类的分类系统，决定了数据的存储方式、取值范围和可用操作。",
+  "actual_meaning": "选择正确的数据类型直接影响存储效率、查询性能和数据准确性。常见类型包括数值型、字符型、日期时间型、二进制型和特殊类型(JSON、数组等)。",
+  "when_used": "表结构设计时选择列类型；数据迁移时类型映射；性能优化时类型调整。",
+  "example": "-- PostgreSQL常用数据类型\nCREATE TABLE example (\n  id BIGSERIAL PRIMARY KEY,          -- 大整数自增\n  name VARCHAR(100) NOT NULL,         -- 变长字符串\n  email TEXT UNIQUE,                   -- 文本\n  age SMALLINT CHECK (age > 0),       -- 小整数\n  salary NUMERIC(12,2),               -- 精确数值\n  is_active BOOLEAN DEFAULT true,     -- 布尔\n  created_at TIMESTAMPTZ DEFAULT NOW(),-- 带时区时间戳\n  metadata JSONB,                      -- JSON二进制\n  tags TEXT[]                          -- 数组\n);",
+  "best_practices": ["选择最小够用的数据类型节省存储", "金额使用DECIMAL/NUMERIC而非FLOAT", "时间存储使用TIMESTAMP WITH TIME ZONE", "UUID作为分布式系统的主键选择"],
+  "common_mistakes": ["金额用FLOAT导致精度丢失", "VARCHAR(255)滥用不考虑实际长度", "不考虑时区导致时间数据混乱", "自增ID在分布式场景下冲突"],
+  "error_cases": [{"error": "FLOAT类型存储金额出现精度问题（如0.1+0.2!=0.3）", "solution": "改用DECIMAL/NUMERIC类型，或在应用层以分为单位用整数存储"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["database_index", "database_normalization", "database_foreign-keys"], "related_skills": ["database_normalization", "database_index"], "scenarios": ["表结构设计", "数据迁移", "性能优化"]},
+  "related_terms": ["normalization", "index", "migration"],
+  "tags": ["data-types", "schema-design", "sql", "database-design"],
+  "source": "SQL基础"
+}

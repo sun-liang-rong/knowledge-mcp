@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-memory",
+  "term": "LangGraph Memory",
+  "translation": "LangGraph记忆系统",
+  "layer": "概念层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中的持久化记忆机制，通过检查点（checkpoint）保存图的状态快照，支持会话历史、时间旅行和长期记忆。",
+  "实际_meaning": "在实际开发中用于实现多轮对话记忆、会话恢复、历史回溯、用户偏好存储等需要跨请求保持状态的功能。",
+  "实际_meaning": "在实际开发中用于实现多轮对话记忆、会话恢复、历史回溯、用户偏好存储等需要跨请求保持状态的功能。",
+  "when_used": "多轮对话Agent、需要会话历史、需要恢复中断的执行、长期用户记忆等场景。",
+  "example": "from langgraph.checkpoint.postgres import PostgresSaver\ncheckpointer = PostgresSaver.from_conn_string(DB_URL)\ngraph = builder.compile(checkpointer=checkpointer)\n# 使用thread_id管理会话\nconfig = {\"configurable\": {\"thread_id\": \"user-123\"}}\nresult = graph.invoke(input_data, config=config)",
+  "best_practices": ["使用Postgres作为生产环境检查点存储", "使用thread_id隔离不同会话", "定期清理过期的检查点数据"],
+  "common_mistakes": ["未正确配置检查点导致状态丢失", "thread_id管理不当导致会话混乱", "检查点数据膨胀导致性能下降"],
+  "error_cases": [{"error": "会话历史丢失", "solution": "检查检查点存储是否正确配置，确保thread_id在请求间保持一致"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_checkpoint", "langgraph_state"], "next_skills": ["langgraph_long-term-memory", "langgraph_rag"], "related_skills": ["langgraph_checkpoint", "langgraph_persistence"], "scenarios": ["多轮对话", "会话恢复", "长期记忆"]},
+  "related_terms": ["checkpoint", "thread_id", "state-persistence", "time-travel"],
+  "tags": ["记忆", "持久化", "检查点", "会话"],
+  "source": "LangGraph官方文档"
+}

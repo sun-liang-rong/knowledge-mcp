@@ -1,0 +1,21 @@
+{
+  "id": "frontend_css_flexbox",
+  "term": "CSS Flexbox",
+  "translation": "CSS弹性盒布局",
+  "layer": "概念层",
+  "category": "frontend",
+  "sub_category": "CSS",
+  "difficulty": "beginner",
+  "definition": "CSS的一维布局模型，擅长在单行或单列中对齐和分配空间。",
+  "actual_meaning": "Flexbox是现代CSS布局的核心。它在一个维度（行或列）上控制子元素的对齐、分布和排序。justify-content控制主轴对齐，align-items控制交叉轴对齐。Flexbox和Grid配合使用可以实现几乎所有布局需求。",
+  "when_used": "1. 导航栏布局\n2. 卡片列表\n3. 居中对齐\n4. 等高列布局",
+  "example": "```css\n.navbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 20px;\n}\n\n.card-list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n\n.card {\n  flex: 1 1 300px;  /* 可伸缩，最小300px */\n}\n```",
+  "common_misunderstanding": "1. Flexbox不适合二维布局\n2. flex: 1不等于width: 100%\n3. gap属性比margin更好用",
+  "error_cases": [{"error": "内容溢出", "description": "Flex子元素内容超出容器", "solution": "使用min-width: 0或overflow处理"}],
+  "related_terms": ["css_grid", "flex_grow", "flex_shrink", "flex_basis"],
+  "tags": ["frontend", "CSS", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

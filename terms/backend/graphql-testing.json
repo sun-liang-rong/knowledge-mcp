@@ -1,0 +1,19 @@
+{
+  "id": "backend_graphql_testing",
+  "term": "GraphQL Testing",
+  "translation": "GraphQL 测试策略",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "对 GraphQL API 进行单元测试、集成测试和端到端测试的方法，包括 Resolver 测试、Schema 测试和查询测试。",
+  "actual_meaning": "GraphQL 测试需要考虑 Resolver 逻辑、数据加载器、权限控制、Schema 合规性等多个维度。",
+  "when_used": "开发 GraphQL API 时的测试驱动开发、回归测试、CI/CD 质量保证。",
+  "example": "import { graphql } from 'graphql';\nimport { makeExecutableSchema } from '@graphql-tools/schema';\n\ntest('getUser returns user by id', async () => {\n  const result = await graphql({\n    schema,\n    source: `{ getUser(id: \"1\") { id name email } }`,\n    contextValue: { userLoader: mockLoader }\n  });\n  expect(result.data.getUser.name).toBe('John');\n});",
+  "best_practices": ["使用 graphql() 函数直接测试", "Mock DataLoader 避免数据库依赖", "测试 Schema 变更的向后兼容性"],
+  "common_mistakes": ["未测试错误路径", "测试中使用真实数据库", "未测试权限控制"],
+  "error_cases": [{"error": "Schema validation failed", "solution": "检查 Schema 定义是否有语法错误或类型不匹配"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["graphql", "graphql-mocking"], "next_skills": ["graphql-federation"], "related_skills": ["graphql-mocking"], "scenarios": ["Resolver 测试", "集成测试", "CI/CD 流水线"]},
+  "related_terms": ["graphql", "testing", "resolver", "schema"],
+  "tags": ["graphql", "testing", "tdd", "quality"],
+  "source": "GraphQL Testing Best Practices"
+}

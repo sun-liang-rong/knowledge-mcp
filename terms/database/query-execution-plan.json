@@ -1,0 +1,19 @@
+{
+  "id": "database_query-execution-plan",
+  "term": "Query Execution Plan",
+  "translation": "查询执行计划",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "数据库优化器为SQL查询生成的执行步骤和访问路径的详细描述",
+  "actual_meaning": "通过EXPLAIN查看执行计划是SQL调优的基础，需要关注访问类型、索引使用、行数估算等关键信息",
+  "when_used": "SQL性能调优、慢查询分析、索引优化",
+  "example": "-- 查看执行计划\nEXPLAIN ANALYZE\nSELECT o.id, c.name\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nWHERE o.created_at > '2024-01-01';",
+  "best_practices": ["使用EXPLAIN ANALYZE而非EXPLAIN", "关注rows和cost估算", "比较优化前后的执行计划"],
+  "common_mistakes": ["只看EXPLAIN不看实际执行", "不理解执行计划中的术语"],
+  "error_cases": [{"error": "执行计划显示全表扫描", "solution": "分析WHERE和JOIN条件，添加合适的索引"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["SQL基础", "索引基础"], "next_skills": ["cost-based-optimizer", "query-hints-db"], "related_skills": ["index-scan", "table-scan"], "scenarios": ["SQL调优", "性能优化"]},
+  "related_terms": ["cost-based-optimizer", "index-scan", "table-scan"],
+  "tags": ["查询优化", "性能", "SQL"],
+  "source": "数据库调优"
+}

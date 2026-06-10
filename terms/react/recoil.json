@@ -1,0 +1,27 @@
+{
+  "id": "react_recoil",
+  "term": "Recoil",
+  "translation": "Recoil 状态管理",
+  "layer": "框架层",
+  "category": "react",
+  "sub_category": "状态管理",
+  "difficulty": "intermediate",
+  "definition": "Recoil是Facebook推出的React状态管理库，引入了原子（Atom）和选择器（Selector）的概念，通过有向无环图（DAG）管理状态依赖关系，支持并发模式和代码分割。",
+  "actual_meaning": "Recoil的核心概念是atom（独立状态单元）和selector（派生状态）。atom可以被多个组件订阅，selector可以根据atom的值计算派生状态，形成依赖图。Recoil通过RecoilRoot提供状态上下文，组件通过useRecoilState、useRecoilValue、useSetRecoilState访问状态。Recoil曾是React团队推荐的状态方案，但后来React团队转向推荐其他方案，Recoil目前维护较少。",
+  "when_used": "1. 需要原子化的全局状态管理，状态之间存在复杂的派生关系\n2. 项目需要与React并发模式深度集成\n3. 历史项目已使用Recoil，需要维护现有代码（新项目建议使用Jotai或Zustand）",
+  "example": "```jsx\nimport { atom, selector, useRecoilState, useRecoilValue, RecoilRoot } from 'recoil';\n\n// 定义Atom\nconst countState = atom({\n  key: 'countState',\n  default: 0,\n});\n\n// 定义Selector（派生状态）\nconst doubledState = selector({\n  key: 'doubledState',\n  get: ({ get }) => get(countState) * 2,\n});\n\n// 异步Selector\nconst asyncDataState = selector({\n  key: 'asyncDataState',\n  get: async ({ get }) => {\n    const count = get(countState);\n    const res = await fetch(`/api/data?count=${count}`);\n    return res.json();\n  },\n});\n\nfunction Counter() {\n  const [count, setCount] = useRecoilState(countState);\n  const doubled = useRecoilValue(doubledState);\n\n  return (\n    <div>\n      <p>计数: {count}, 双倍: {doubled}</p>\n      <button onClick={() => setCount(c => c + 1)}>增加</button>\n    </div>\n  );\n}\n\nfunction App() {\n  return (\n    <RecoilRoot>\n      <Counter />\n    </RecoilRoot>\n  );\n}\n```",
+  "common_misunderstanding": "1. 认为Recoil是React官方推荐的状态方案，实际上React团队已转向推荐其他方案\n2. 混淆atom和selector的使用场景，atom用于可写状态，selector用于派生状态（只读或有条件可写）",
+  "error_cases": [
+    {
+      "error": "RecoilRoot not found",
+      "description": "在RecoilRoot外部使用了useRecoilState等Hook",
+      "solution": "确保在组件树的顶层包裹RecoilRoot，所有使用Recoil的组件必须在其子树中"
+    }
+  ],
+  "related_terms": ["react_jotai", "react_zustand", "react_state-management"],
+  "tags": ["react", "状态管理", "原子模型", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

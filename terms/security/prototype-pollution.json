@@ -1,0 +1,19 @@
+{
+  "id": "security_prototype_pollution",
+  "term": "Prototype Pollution",
+  "translation": "原型链污染",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "原型链污染是JavaScript特有的漏洞，通过操纵对象的__proto__属性向Object.prototype注入恶意属性，影响应用中所有对象的行为。",
+  "actual_meaning": "原型链污染常出现在对象深合并、lodash.merge等操作中。攻击者可修改应用默认行为、绕过安全检查甚至实现RCE（在Node.js中结合模板引擎）。",
+  "when_used": "对象合并操作、JSON解析处理、Express中间件配置、模板引擎渲染。",
+  "example": "# 攻击示例\nconst payload = JSON.parse('{\"__proto__\":{\"isAdmin\":true}}');\n\n// 使用Object.assign或lodash.merge\n_.merge({}, payload);\n\n// 所有新对象都会受影响\nconst user = {};\nconsole.log(user.isAdmin); // true\n\n# 防御代码\nfunction safeMerge(target, source) {\n    for (const key in source) {\n        if (key === '__proto__' || key === 'constructor' || key === 'prototype') {\n            continue;\n        }\n        if (typeof source[key] === 'object' && source[key] !== null) {\n            target[key] = safeMerge(target[key] || {}, source[key]);\n        } else {\n            target[key] = source[key];\n        }\n    }\n    return target;\n}",
+  "best_practices": ["使用Object.create(null)创建无原型对象", "过滤__proto__和constructor属性", "使用Map替代普通对象存储用户数据", "冻结Object.prototype"],
+  "common_mistakes": ["使用lodash.merge/_.merge未做防护", "JSON.parse后直接Object.assign", "未过滤嵌套对象中的__proto__", "忽略constructor.prototype污染"],
+  "error_cases": [{"error": "通过原型链污染绕过isAdmin检查", "solution": "使用hasOwnProperty检查或Object.create(null)"}, {"error": "原型链污染导致RCE（结合Pug/EJS）", "solution": "升级模板引擎，过滤__proto__属性"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["javascript"], "next_skills": ["insecure-deserialization"], "related_skills": ["mass-assignment", "input-sanitization"], "scenarios": ["Node.js安全", "Web应用防护", "安全审计"]},
+  "related_terms": ["javascript", "prototype", "rce", "lodash"],
+  "tags": ["安全", "漏洞", "JavaScript", "Node.js"],
+  "source": "OWASP / HackerOne"
+}

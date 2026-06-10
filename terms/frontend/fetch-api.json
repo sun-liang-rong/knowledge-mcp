@@ -1,0 +1,19 @@
+{
+  "id": "frontend_fetch_api",
+  "term": "Fetch API",
+  "translation": "Fetch API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "beginner",
+  "definition": "浏览器内置的用于发起 HTTP 请求的现代 API，基于 Promise 设计，替代传统的 XMLHttpRequest。",
+  "actual_meaning": "Fetch API 提供了 fetch() 函数发起网络请求，返回 Promise<Response> 对象。相比 XMLHttpRequest，Fetch API 语法更简洁、支持 Stream 读取、与 Service Worker 深度集成。但 Fetch 默认不 reject HTTP 错误状态码（如 404、500），需要手动检查 response.ok。也不支持请求超时和进度监控，需要配合 AbortController 实现。",
+  "when_used": "1. 发起 AJAX 请求获取数据\n2. 上传文件或表单数据\n3. 与 REST API 交互\n4. 替代 XMLHttpRequest 进行网络通信",
+  "example": "```javascript\n// 基础 GET 请求\nconst response = await fetch('/api/data');\nif (!response.ok) {\n  throw new Error(`HTTP ${response.status}`);\n}\nconst data = await response.json();\n\n// POST 请求\nconst res = await fetch('/api/users', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ name: 'Alice' })\n});\n\n// 配合 AbortController 实现超时\nconst controller = new AbortController();\nsetTimeout(() => controller.abort(), 5000);\ntry {\n  const res = await fetch('/api/slow', { signal: controller.signal });\n} catch (e) {\n  if (e.name === 'AbortError') console.log('请求超时');\n}\n```",
+  "best_practices": ["始终检查 response.ok 或 response.status", "配合 AbortController 实现超时控制", "使用 try/catch 处理网络错误", "对大型响应使用 response.body Stream 读取"],
+  "common_mistakes": ["忘记 Fetch 不会 reject HTTP 错误状态码", "不设置 Content-Type 导致后端解析失败", "未处理网络断开等异常情况", "在循环中并发大量请求未做限制"],
+  "error_cases": [{"error": "Fetch failed / NetworkError", "solution": "检查网络连接和 CORS 配置，确保服务端设置了正确的 Access-Control 头"}, {"error": "Unexpected token < in JSON", "solution": "服务端返回了 HTML 错误页面而非 JSON，检查请求 URL 和后端路由"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["promise", "json"], "next_skills": ["abort-controller", "service-worker-cache", "http-caching"], "related_skills": ["websocket", "beacon-api"], "scenarios": ["API 数据获取", "表单提交", "文件上传"]},
+  "related_terms": ["abort-controller", "cors", "http-caching", "websocket"],
+  "tags": ["frontend", "网络", "API", "Promise"],
+  "source": "开发者知识图谱"
+}

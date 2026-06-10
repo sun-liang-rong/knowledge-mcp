@@ -1,0 +1,32 @@
+{
+  "id": "frontend_prettier",
+  "term": "Prettier",
+  "translation": "Prettier 代码格式化工具",
+  "layer": "框架层",
+  "category": "frontend",
+  "sub_category": "前端开发",
+  "difficulty": "beginner",
+  "definition": "一个有主见的代码格式化工具，支持 JavaScript、TypeScript、CSS、HTML、Markdown 等多种语言，自动统一代码风格。",
+  "actual_meaning": "Prettier 的核心理念是减少关于代码格式的争论，它通过解析代码后重新打印的方式强制统一格式，开发者几乎不需要配置。通常与 EditorConfig 和编辑器保存自动格式化结合使用，再配合 Git 的 pre-commit Hook 确保提交的代码都经过格式化。Prettier 只关心格式不关心逻辑，因此通常与 ESLint 搭配使用。",
+  "when_used": "1. 团队项目需要统一代码格式风格时\n2. 希望保存文件时自动格式化代码时\n3. 开源项目希望贡献者提交的代码格式一致时\n4. 与 ESLint 搭配形成完整的代码规范体系时",
+  "example": "```javascript\n// .prettierrc.json\n{\n  \"semi\": true,\n  \"singleQuote\": true,\n  \"tabWidth\": 2,\n  \"trailingComma\": \"all\",\n  \"printWidth\": 100,\n  \"bracketSpacing\": true,\n  \"arrowParens\": \"always\"\n}\n\n// .prettierignore\n// dist\n// node_modules\n// coverage\n```",
+  "common_misunderstanding": "1. 认为 Prettier 可以替代 ESLint，实际上 Prettier 只处理格式，不检查代码质量\n2. 认为 Prettier 的格式化结果一定最优，某些场景下需要通过 prettier-ignore 注释保留手动格式",
+  "error_cases": [
+    {
+      "error": "格式化后代码报错",
+      "description": "极少数情况下 Prettier 格式化可能破坏某些边缘语法",
+      "solution": "在对应代码上方添加 // prettier-ignore 注释跳过格式化"
+    },
+    {
+      "error": "保存时未自动格式化",
+      "description": "编辑器未配置保存时自动调用 Prettier",
+      "solution": "在 VS Code 设置中启用 'editor.formatOnSave'，并确保安装了 Prettier 扩展"
+    }
+  ],
+  "related_terms": ["eslint"],
+  "tags": ["frontend", "前端", "代码质量", "格式化", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

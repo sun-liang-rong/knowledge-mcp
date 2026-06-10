@@ -1,0 +1,19 @@
+{
+  "id": "networking_sdp",
+  "term": "SDP (Session Description Protocol)",
+  "translation": "会话描述协议",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "描述多媒体会话参数的文本协议，用于 WebRTC 会话协商",
+  "actual_meaning": "SDP 描述了媒体类型、编解码器、传输地址等会话参数，WebRTC 通过 Offer/Answer 模式交换 SDP 完成能力协商",
+  "when_used": "WebRTC 会话建立过程中描述和协商媒体能力时",
+  "example": "# SDP 示例（简化）\nv=0\no=- 4611731400430051336 2 IN IP4 127.0.0.1\ns=-\nt=0 0\nm=video 9 UDP/TLS/RTP/SAVPF 96\nc=IN IP4 0.0.0.0\na=rtcp:9 IN IP4 0.0.0.0\na=ice-ufrag:abc123\na=ice-pwd:def456\na=fingerprint:sha-256 AA:BB:CC\na=rtpmap:96 VP8/90000\na=sendrecv\na=mid:0",
+  "best_practices": ["了解 SDP 各字段含义", "使用信令服务器安全交换 SDP", "处理 SDP 协商失败情况"],
+  "common_mistakes": ["直接修改 SDP 字符串而非使用 API", "SDP 交换顺序错误", "不理解 SDP 导致调试困难"],
+  "error_cases": [{"error": "SDP 协商失败: incompatible", "solution": "检查双方支持的编解码器，确认 SDP Offer/Answer 交换正确"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["webrtc"], "next_skills": ["ice-candidate"], "related_skills": ["webrtc", "ice-candidate"], "scenarios": ["WebRTC 会话协商", "媒体能力交换"]},
+  "related_terms": ["webrtc", "ice-candidate", "srtp"],
+  "tags": ["sdp", "webrtc", "session", "negotiation"],
+  "source": "RFC 4566"
+}

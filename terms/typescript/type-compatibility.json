@@ -1,0 +1,19 @@
+{
+  "id": "typescript_type-compatibility",
+  "term": "Type Compatibility",
+  "translation": "类型兼容性",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "TypeScript 基于结构化类型系统判断一个类型是否可以赋值给另一个类型的规则。",
+  "actual_meaning": "与 Java/C# 的名义类型不同，TypeScript 只关心类型的结构（属性和方法），不关心类型名称。只要有相同结构就兼容。",
+  "when_used": "当需要理解为什么某些赋值合法、某些不合法时；设计库的类型系统时。",
+  "example": "interface Cat { name: string; purr(): void; }\ninterface Dog { name: string; purr(): void; bark(): void; }\n\nlet cat: Cat;\nlet dog: Dog = { name: 'Rex', purr() {}, bark() {} };\ncat = dog; // OK: Dog 有 Cat 的所有成员\n// dog = cat; // Error: Cat 缺少 bark 方法",
+  "best_practices": ["理解结构化类型系统的规则", "利用兼容性设计灵活的接口", "使用品牌类型在需要时打破结构兼容性"],
+  "common_mistakes": ["以为不同名的类型一定不兼容", "不理解函数参数的逆变规则", "将对象字面量直接赋值时触发多余属性检查"],
+  "error_cases": [{"error": "TS2322: Type 'X' is not assignable to type 'Y'", "solution": "检查源类型是否包含目标类型的所有必需成员"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["strict-null-checks"], "next_skills": ["variance", "branded-types"], "related_skills": ["variance", "intersection-types", "type-assertion"], "scenarios": ["接口设计", "库类型系统设计", "类型错误排查"]},
+  "related_terms": ["structural-typing", "nominal-typing", "assignability", "variance"],
+  "tags": ["type-system", "compatibility", "structural-typing"],
+  "source": "TypeScript Handbook"
+}

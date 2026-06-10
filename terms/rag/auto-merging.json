@@ -1,0 +1,19 @@
+{
+  "id": "rag_auto_merging",
+  "term": "Auto-Merging Retrieval",
+  "translation": "自动合并检索",
+  "layer": "框架层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "当检索到多个小chunk属于同一父节点时，自动合并为更大的chunk返回",
+  "actual_meaning": "在实际开发中，建立层级chunk索引，当检索结果中多个小片段属于同一父节点时，自动替换为父节点的完整内容",
+  "when_used": "当细粒度检索命中多个相关片段，需要自动组合为完整上下文时",
+  "example": "```python\nclass AutoMergingRetriever:\n    def __init__(self, hierarchy, threshold=0.5):\n        self.hierarchy = hierarchy  # parent-child关系\n        self.threshold = threshold\n    \n    def retrieve(self, query, top_k=10):\n        # 细粒度检索\n        child_results = self.child_index.search(query, top_k * 2)\n        \n        # 按父节点分组\n        parent_groups = group_by_parent(child_results)\n        \n        merged_results = []\n        for parent_id, children in parent_groups.items():\n            ratio = len(children) / self.hierarchy.children_count(parent_id)\n            if ratio >= self.threshold:\n                # 足够多的子节点被命中，返回父节点\n                merged_results.append(self.hierarchy.get_parent(parent_id))\n            else:\n                # 否则返回命中的子节点\n                merged_results.extend(children)\n        \n        return merged_results[:top_k]\n```",
+  "best_practices": ["建立清晰的文档层级结构", "设置合理的合并阈值", "保留子节点级别的检索精度", "监控合并比例优化阈值"],
+  "common_mistakes": ["合并阈值设置不合理", "层级关系定义不清晰", "合并后内容过长影响LLM处理"],
+  "error_cases": [{"error": "合并后返回过多不相关内容", "solution": "降低合并阈值或对合并后内容做二次过滤"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["sentence-window", "parent-child-chunking"], "next_skills": ["chunk-hierarchical"], "related_skills": ["small-to-big", "parent-document"], "scenarios": ["层级文档检索", "长文档问答", "知识库搜索"]},
+  "related_terms": ["sentence-window", "parent-child-chunking", "chunk-hierarchical"],
+  "tags": ["retrieval", "merging", "hierarchy", "adaptive"],
+  "source": "LlamaIndex Auto-Merging"
+}

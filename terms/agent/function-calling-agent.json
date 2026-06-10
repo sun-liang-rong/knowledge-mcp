@@ -1,0 +1,19 @@
+{
+  "id": "agent_function_calling_agent",
+  "term": "Function Calling Agent",
+  "translation": "函数调用智能体",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "利用LLM原生的Function Calling能力（如OpenAI的tool_choice、Anthropic的tool_use）来实现工具调用的Agent，相比提示词方式更可靠和结构化。",
+  "实际_mean义": "现代LLM（GPT-4、Claude等）内置了函数调用能力：将工具定义为JSON Schema格式的函数描述，LLM输出结构化的函数调用请求（函数名+参数JSON），由代码解析执行后将结果返回LLM。比纯提示词方式更准确可靠。",
+  "when_used": "使用支持Function Calling的LLM构建Agent、需要可靠的工具调用机制、生产环境的Agent系统。",
+  "example": "import anthropic\n\nclient = anthropic.Anthropic()\ntools = [{\n    'name': 'get_stock_price',\n    'description': '获取股票实时价格',\n    'input_schema': {\n        'type': 'object',\n        'properties': {\n            'symbol': {'type': 'string', 'description': '股票代码'}\n        },\n        'required': ['symbol']\n    }\n}]\n\nresponse = client.messages.create(\n    model='claude-sonnet-4-20250514',\n    messages=[{'role': 'user', 'content': '苹果股价多少？'}],\n    tools=tools\n)\n# response包含tool_use块，指定要调用的函数和参数",
+  "best_practices": ["使用严格的JSON Schema定义函数参数", "处理parallel tool calls（多个工具同时调用）", "对LLM返回的参数做服务端校验"],
+  "common_mistakes": ["函数描述不够详细导致LLM误用", "不处理LLM返回的参数类型错误", "忽略parallel function calling的并发问题"],
+  "error_cases": [{"error": "LLM调用了不存在的函数名", "solution": "在系统提示词中明确列出可用函数，或在代码层做函数名校验"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["tool-use-agent", "agent-loop"], "next_skills": ["react-agent", "agent-planning"], "related_skills": ["tool-calling", "tool-selection"], "scenarios": ["生产级Agent系统", "API集成Agent", "数据分析Agent"]},
+  "related_terms": ["tool-use-agent", "tool-calling", "react-agent"],
+  "tags": ["agent", "function-calling", "tool-use", "llm-native"],
+  "source": "OpenAI Function Calling / Anthropic Tool Use"
+}

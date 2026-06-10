@@ -1,0 +1,19 @@
+{
+  "id": "javascript_array_sort",
+  "term": "Array Sort",
+  "translation": "数组排序",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "Array.prototype.sort() 方法用于对数组元素进行排序，默认按 Unicode 码点排序，可传入比较函数自定义排序规则。ES2023 新增 toSorted() 非变异版本。",
+  "actual_meaning": "数组排序是常见需求，但 sort() 的默认行为（按字符串排序）常导致数字排序错误，且会直接修改原数组。toSorted() 提供了不可变的替代方案。",
+  "when_used": "需要对列表排序、实现自定义排序规则、数据可视化中的排名、表格列排序等场景。",
+  "example": "const nums = [10, 1, 21, 2];\n\n// 默认排序（按字符串）\nconsole.log([...nums].sort()); // [1, 10, 2, 21] 错误！\n\n// 数字排序\nconsole.log(nums.toSorted((a, b) => a - b)); // [1, 2, 10, 21]\nconsole.log(nums.toSorted((a, b) => b - a)); // [21, 10, 2, 1]\n\n// 对象排序\nconst items = [{name: 'b', val: 2}, {name: 'a', val: 1}];\nitems.toSorted((a, b) => a.name.localeCompare(b.name));\n\n// 多条件排序\nitems.toSorted((a, b) => a.val - b.val || a.name.localeCompare(b.name));",
+  "best_practices": ["使用 toSorted() 替代 sort() 避免原数组被修改", "数字排序始终提供比较函数 (a, b) => a - b", "字符串排序使用 localeCompare 支持国际化", "多条件排序用 || 连接多个比较条件"],
+  "common_mistakes": ["不传比较函数导致数字按字符串排序", "比较函数返回值写反导致排序方向错误", "sort() 是原地排序，直接修改原数组"],
+  "error_cases": [{"error": "排序结果不稳定", "solution": "现代引擎已使用 TimSort 保证稳定性，如需兼容旧环境可用库"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["javascript_arrays", "javascript_array_mutation"], "next_skills": ["javascript_memoize"], "related_skills": ["javascript_comparison_operators", "javascript_equality_comparison"], "scenarios": ["列表排序", "表格列排序", "数据排名"]},
+  "related_terms": ["Array.prototype.sort", "Array.prototype.toSorted", "localeCompare"],
+  "tags": ["array", "sort", "order", "comparison"],
+  "source": "ECMAScript Specification"
+}

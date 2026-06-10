@@ -1,0 +1,51 @@
+{
+  "id": "devops_prometheus",
+  "term": "Prometheus",
+  "translation": "Prometheus",
+  "category": "devops",
+  "sub_category": "监控工具",
+  "difficulty": "intermediate",
+  "definition": "开源的系统监控和警报工具包，特别适合微服务架构。",
+  "实际含义": "Prometheus是云原生计算基金会（CNCF）的项目，是现代监控的事实标准。它采用拉取模式收集指标，支持强大的查询语言PromQL，内置警报管理器。Prometheus与Grafana配合使用，可以创建丰富的监控仪表板。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["monitoring", "devops"],
+    "next_skills": ["grafana", "alerting"],
+    "related_skills": ["monitoring", "grafana", "kubernetes"],
+    "scenarios": ["系统监控", "性能分析", "告警管理"]
+  },
+  "when_used": [
+    "监控微服务应用时",
+    "收集系统指标时",
+    "设置告警规则时",
+    "分析性能瓶颈时"
+  ],
+  "example": "```yaml\n# 1. Prometheus配置\n# prometheus.yml\nglobal:\n  scrape_interval: 15s\n  evaluation_interval: 15s\n\nrule_files:\n  - \"alert_rules.yml\"\n\nalerting:\n  alertmanagers:\n    - static_configs:\n        - targets:\n          - alertmanager:9093\n\nscrape_configs:\n  # Node.js应用\n  - job_name: 'node-app'\n    static_configs:\n      - targets: ['localhost:3000']\n    metrics_path: '/metrics'\n    \n  # Node Exporter（系统指标）\n  - job_name: 'node-exporter'\n    static_configs:\n      - targets: ['localhost:9100']\n    \n  # Kubernetes Pods\n  - job_name: 'kubernetes-pods'\n    kubernetes_sd_configs:\n      - role: pod\n    relabel_configs:\n      - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]\n        action: keep\n        regex: true\n```\n\n```typescript\n// 2. Node.js指标\nimport { Registry, Counter, Histogram, Gauge, collectDefaultMetrics } from 'prom-client';\n\nconst register = new Registry();\n\n// 收集默认指标（CPU、内存等）\ncollectDefaultMetrics({ register });\n\n// 自定义指标\nconst httpRequestCounter = new Counter({\n  name: 'http_requests_total',\n  help: 'Total HTTP requests',\n  labelNames: ['method', 'path', 'status'],\n  registers: [register]\n});\n\nconst httpRequestDuration = new Histogram({\n  name: 'http_request_duration_seconds',\n  help: 'HTTP request duration in seconds',\n  labelNames: ['method', 'path'],\n  buckets: [0.1, 0.5, 1, 2, 5],\n  registers: [register]\n});\n\nconst activeConnections = new Gauge({\n  name: 'active_connections',\n  help: 'Number of active connections',\n  registers: [register]\n});\n\n// 业务指标\nconst ordersTotal = new Counter({\n  name: 'orders_total',\n  help: 'Total orders',\n  labelNames: ['status', 'payment_method'],\n  registers: [register]\n});\n\nconst orderAmount = new Histogram({\n  name: 'order_amount_dollars',\n  help: 'Order amount in dollars',\n  labelNames: ['product_category'],\n  buckets: [10, 50, 100, 500, 1000],\n  registers: [register]\n});\n\n// 中间件\nfunction metricsMiddleware(req, res, next) {\n  const start = Date.now();\n  \n  res.on('finish', () => {\n    const duration = (Date.now() - start) / 1000;\n    \n    httpRequestCounter.inc({\n      method: req.method,\n      path: req.route?.path || req.path,\n      status: res.statusCode\n    });\n    \n    httpRequestDuration.observe(\n      { method: req.method, path: req.route?.path || req.path },\n      duration\n    );\n  });\n  \n  next();\n}\n\n// 指标端点\napp.get('/metrics', async (req, res) => {\n  res.set('Content-Type', register.contentType);\n  res.send(await register.metrics());\n});\n\n// 使用业务指标\napp.post('/orders', async (req, res) => {\n  const order = await createOrder(req.body);\n  \n  ordersTotal.inc({\n    status: 'created',\n    payment_method: order.paymentMethod\n  });\n  \n  orderAmount.observe(\n    { product_category: order.category },\n    order.amount\n  );\n  \n  res.json(order);\n});\n```\n\n```yaml\n# 3. 告警规则\n# alert_rules.yml\ngroups:\n  - name: app_alerts\n    rules:\n      - alert: HighErrorRate\n        expr: rate(http_requests_total{status=~\"5..\"}[5m]) / rate(http_requests_total[5m]) > 0.1\n        for: 5m\n        labels:\n          severity: critical\n        annotations:\n          summary: \"High error rate detected\"\n          description: \"Error rate is above 10% for 5 minutes\"\n      \n      - alert: HighLatency\n        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 2\n        for: 5m\n        labels:\n          severity: warning\n        annotations:\n          summary: \"High latency detected\"\n          description: \"95th percentile latency is above 2 seconds\"\n      \n      - alert: HighMemoryUsage\n        expr: process_resident_memory_bytes / 1024 / 1024 > 512\n        for: 5m\n        labels:\n          severity: warning\n        annotations:\n          summary: \"High memory usage\"\n          description: \"Memory usage is above 512MB\"\n      \n      - alert: ServiceDown\n        expr: up == 0\n        for: 1m\n        labels:\n          severity: critical\n        annotations:\n          summary: \"Service down\"\n          description: \"Service has been down for 1 minute\"\n```\n\n```yaml\n# 4. Alertmanager配置\n# alertmanager.yml\nglobal:\n  smtp_smarthost: 'smtp.gmail.com:587'\n  smtp_from: 'alerts@example.com'\n  smtp_auth_username: 'alerts@example.com'\n  smtp_auth_password: 'password'\n\nroute:\n  group_by: ['alertname']\n  group_wait: 10s\n  group_interval: 10s\n  repeat_interval: 1h\n  receiver: 'slack'\n  routes:\n    - match:\n        severity: critical\n      receiver: 'pagerduty'\n\nreceivers:\n  - name: 'slack'\n    slack_configs:\n      - api_url: 'https://hooks.slack.com/services/xxx'\n        channel: '#alerts'\n        title: '{{ .GroupLabels.alertname }}'\n        text: '{{ range .Alerts }}{{ .Annotations.description }}{{ end }}'\n  \n  - name: 'pagerduty'\n    pagerduty_configs:\n      - service_key: 'xxx'\n        description: '{{ .GroupLabels.alertname }}'\n```\n\n```bash\n# 5. PromQL查询示例\n# 请求速率\nrate(http_requests_total[5m])\n\n# 错误率\nrate(http_requests_total{status=~\"5..\"}[5m]) / rate(http_requests_total[5m])\n\n# 95分位延迟\nhistogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))\n\n# 内存使用\nprocess_resident_memory_bytes / 1024 / 1024\n\n# CPU使用率\nrate(process_cpu_seconds_total[5m]) * 100\n\n# 6. 常用命令\n# 查看Prometheus\n# http://localhost:9090\n\n# 查看告警\n# http://localhost:9093\n\n# 测试PromQL\n# http://localhost:9090/graph\n```",
+  "common_misunderstanding": [
+    "Prometheus只是监控：Prometheus也提供告警功能",
+    "Prometheus适合所有场景：不适合需要精确计数的场景",
+    "Prometheus不需要维护：需要定期清理过期数据"
+  ],
+  "error_cases": [
+    {
+      "error": "指标丢失",
+      "description": "某些指标没有被收集",
+      "solution": "检查scrape配置，确保指标路径正确"
+    },
+    {
+      "error": "告警误报",
+      "description": "告警规则触发过于频繁",
+      "solution": "调整告警阈值和持续时间"
+    },
+    {
+      "error": "性能问题",
+      "description": "Prometheus占用过多资源",
+      "solution": "调整采集频率，配置数据保留策略"
+    }
+  ],
+  "related_terms": ["monitoring", "grafana", "alertmanager", "promql", "metrics"],
+  "tags": ["DevOps", "Prometheus", "监控", "告警"],
+  "source": "Prometheus官方文档, Prometheus最佳实践",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

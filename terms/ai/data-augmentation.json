@@ -1,0 +1,19 @@
+{
+  "id": "ai_data_augmentation",
+  "term": "Data Augmentation",
+  "translation": "数据增强",
+  "layer": "最佳实践层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "通过对训练数据施加变换来人工扩充数据集的技术，提高模型泛化能力。",
+  "actual_meaning": "应对数据不足和过拟合的核心手段。图像领域技术成熟(翻转、旋转、裁剪等)，NLP领域可通过同义词替换、回译、LLM生成等方式实现。",
+  "when_used": "训练数据不足时；过拟合严重时；图像分类、目标检测等视觉任务标配；NLP小样本场景。",
+  "example": "# 图像增强\nimport torchvision.transforms as T\ntransform = T.Compose([\n    T.RandomHorizontalFlip(),\n    T.RandomRotation(15),\n    T.ColorJitter(brightness=0.2, contrast=0.2),\n    T.RandomResizedCrop(224, scale=(0.8, 1.0)),\n    T.Normalize(mean=[0.485, 0.456, 0.406],\n                std=[0.229, 0.224, 0.225])\n])\n# NLP增强\n# 回译: 中->英->中\n# 同义词替换: 使用词典替换关键词\n# LLM生成: 使用GPT生成同类数据",
+  "best_practices": ["增强操作应保持标签不变", "只在训练集上增强，验证/测试集不做", "根据任务选择合理的增强策略", "使用Albumentations等高效增强库"],
+  "common_mistakes": ["增强过度导致训练数据分布偏移", "分类任务中增强改变了语义(如翻转数字6变成9)", "在验证集/测试集上也应用了增强"],
+  "error_cases": [{"error": "增强后模型准确率反而下降", "solution": "检查增强操作是否改变了数据语义"}, {"error": "增强后训练变慢", "solution": "使用GPU加速的增强库如Albumentations"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["overfitting", "data-pipeline"], "next_skills": ["mixup", "cutmix"], "related_skills": ["regularization", "dropout"], "scenarios": ["数据不足场景", "过拟合处理"]},
+  "related_terms": ["overfitting", "regularization", "data-pipeline"],
+  "tags": ["数据处理", "正则化", "最佳实践"],
+  "source": "计算机视觉实践"
+}

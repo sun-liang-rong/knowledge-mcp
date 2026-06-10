@@ -1,0 +1,32 @@
+{
+  "id": "frontend_sass",
+  "term": "Sass",
+  "translation": "Sass CSS 预处理器",
+  "layer": "框架层",
+  "category": "frontend",
+  "sub_category": "前端开发",
+  "difficulty": "beginner",
+  "definition": "最流行的 CSS 预处理器，为 CSS 增加了变量、嵌套、混入、函数等编程特性，使样式编写更高效和可维护。",
+  "actual_meaning": "Sass 有两种语法格式：缩进格式（.sass）和 SCSS（.scss），SCSS 与 CSS 语法完全兼容因此更常用。Sass 代码在构建时被编译为标准 CSS。现代 CSS 已原生支持变量（custom properties）和嵌套（nesting），但 Sass 的 mixin、函数、循环、模块系统等功能仍不可替代，在大型项目中广泛使用。",
+  "when_used": "1. 项目需要复用样式代码（变量、mixin）时\n2. 需要嵌套选择器减少重复编写时\n3. 需要条件判断和循环生成样式时\n4. 需要将样式拆分为多个文件并统一管理时",
+  "example": "```scss\n// variables.scss\n$primary-color: #1890ff;\n$border-radius: 4px;\n$breakpoint-md: 768px;\n\n// mixin\n@mixin flex-center {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n// 使用\n.card {\n  @include flex-center;\n  background: $primary-color;\n  border-radius: $border-radius;\n\n  &__title {\n    font-size: 18px;\n  }\n\n  @media (min-width: $breakpoint-md) {\n    padding: 24px;\n  }\n}\n```",
+  "common_misunderstanding": "1. 认为现代 CSS 已完全取代 Sass，实际上 Sass 的 mixin、函数、循环等功能 CSS 仍不具备\n2. 认为 .sass 和 .scss 是两种不同的工具，实际上它们只是同一工具的两种语法格式",
+  "error_cases": [
+    {
+      "error": "变量作用域混乱",
+      "description": "在嵌套规则中修改变量会影响外层作用域",
+      "solution": "使用 @use 和 @forward 替代已废弃的 @import，利用模块系统管理变量作用域"
+    },
+    {
+      "error": "深度嵌套导致选择器过长",
+      "description": "过度嵌套生成的选择器特异性过高，难以覆盖",
+      "solution": "遵循不超过 3 层嵌套的最佳实践，使用 mixin 提取公共样式"
+    }
+  ],
+  "related_terms": ["postcss", "css-variables", "css-modules"],
+  "tags": ["frontend", "前端", "CSS", "预处理器", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

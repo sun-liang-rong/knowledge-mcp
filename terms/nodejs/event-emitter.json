@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_event-emitter",
+  "term": "EventEmitter",
+  "translation": "事件发射器",
+  "layer": "概念层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "Node.js 的事件驱动架构核心类，基于发布-订阅模式实现对象间的解耦通信。",
+  "实际含义": "几乎所有 Node.js 核心模块（Stream、HTTP Server、Process）都继承自 EventEmitter。它是 Node.js 异步事件驱动模型的基石。",
+  "when_used": "自定义事件系统、对象间通信、插件系统设计、HTTP 服务器事件处理。",
+  "example": "const EventEmitter = require('events');\n\nclass OrderService extends EventEmitter {\n  createOrder(data) {\n    // 业务逻辑...\n    this.emit('orderCreated', data);\n  }\n}\n\nconst service = new OrderService();\nservice.on('orderCreated', (order) => {\n  console.log('Send email:', order.id);\n});\nservice.on('orderCreated', (order) => {\n  console.log('Update inventory:', order.id);\n});",
+  "best_practices": ["始终监听 error 事件避免未捕获异常", "使用 once() 处理只需执行一次的事件", "及时 removeListener 避免内存泄漏"],
+  "common_mistakes": ["不监听 error 事件导致进程崩溃", "添加过多监听器导致内存泄漏警告", "在同步 emit 后异步回调中出错难以调试"],
+  "error_cases": [{"error": "MaxListenersExceededWarning: Possible EventEmitter memory leak", "solution": "检查是否有未移除的监听器，或使用 setMaxListeners() 提高上限"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["streams-readable", "child-process"], "related_skills": ["streams-readable", "process"], "scenarios": ["事件驱动架构", "插件系统", "解耦通信"]},
+  "related_terms": ["on", "emit", "once", "removeListener", "EventTarget"],
+  "tags": ["design-pattern", "event-driven", "core"],
+  "source": "Node.js Documentation"
+}

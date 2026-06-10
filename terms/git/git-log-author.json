@@ -1,0 +1,19 @@
+{
+  "id": "git_git-log-author",
+  "term": "git log --author",
+  "translation": "Git日志作者过滤",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "使用--author参数按作者名或邮箱过滤git log输出，支持正则表达式匹配。",
+  "actual_meaning": "作者过滤是代码归属分析和贡献统计的基础工具。支持部分匹配和正则表达式，可以灵活查找特定开发者的提交记录。",
+  "when_used": "1. 查看某开发者的提交历史\n2. 统计团队成员贡献\n3. 代码审查时追踪变更作者\n4. 生成开发者工作周报\n5. 排查问题时定位责任人",
+  "example": "```bash\n# 按作者名过滤\ngit log --author=\"张三\"\n\n# 部分匹配\ngit log --author=\"zhang\"\n\n# 按邮箱过滤\ngit log --author=\"@example.com\"\n\n# 正则表达式\ngit log --author=\"张三\\|李四\"\n\n# 结合格式化\ngit log --author=\"张三\" --format='%h %ai %s'\n\n# 统计提交数量\ngit shortlog -sn --author=\"张三\"\n\n# 结合时间范围\ngit log --author=\"张三\" --since=\"2024-01-01\" --oneline\n\n# 按committer过滤（区分author和committer）\ngit log --committer=\"CI Bot\"\n\n# 排除某作者\ngit log --author=\"^((?!bot).)*$\" --perl-regexp\n\n# 统计团队成员\ngit shortlog -sn --all\n```",
+  "best_practices": ["用git shortlog统计更直观", "结合--since限制范围避免大量输出", "区分--author和--committer的用途"],
+  "common_mistakes": ["混淆author（编写者）和committer（提交者）", "大小写不匹配导致无结果", "正则语法错误"],
+  "error_cases": [{"error": "无匹配结果", "solution": "用git log查看实际的作者名格式，注意大小写"}, {"error": "正则表达式不生效", "solution": "确认使用的是正则而非glob匹配"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["git-log"], "next_skills": ["git-log-format", "git-shortlog"], "related_skills": ["git-log-since"], "scenarios": ["团队管理", "贡献统计"]},
+  "related_terms": ["git-log-format", "git-log-since", "git-shortlog"],
+  "tags": ["git", "log", "author", "filter"],
+  "source": "Git官方文档 git-log(1)"
+}

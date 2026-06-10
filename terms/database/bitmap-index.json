@@ -1,0 +1,19 @@
+{
+  "id": "database_bitmap-index",
+  "term": "Bitmap Index",
+  "translation": "位图索引",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "使用位向量(Bitmap)为每个索引键值创建一个二进制位图的索引类型，每一位对应表中的一行，适合低基数列的多条件AND/OR查询。",
+  "actual_meaning": "位图索引在数据仓库和OLAP场景中非常有效，能通过位运算(AND/OR/NOT)快速合并多个过滤条件，但在OLTP高并发写入场景中性能差。",
+  "when_used": "当列的基数很低(如性别、状态)且查询经常涉及多个AND/OR组合条件时使用位图索引。",
+  "example": "-- Oracle位图索引\nCREATE BITMAP INDEX idx_gender ON employees(gender);\nCREATE BITMAP INDEX idx_status ON orders(status);\n\n-- 多条件查询自动使用位图AND运算\nSELECT * FROM employees e\nJOIN orders o ON e.id = o.employee_id\nWHERE e.gender = 'F' AND o.status = 'completed';\n-- 位图索引通过 AND(gender_bitmap, status_bitmap) 快速定位\n\n-- PostgreSQL使用扩展实现\n-- pg_bitmapscan",
+  "best_practices": ["仅在低基数列上创建位图索引", "适合数据仓库和OLAP查询", "避免在频繁DML的OLTP表上使用", "利用位图AND/OR加速多维筛选"],
+  "common_mistakes": ["在高并发写入的OLTP系统中使用位图索引", "在高基数列(如用户ID)上创建位图索引", "不理解位图索引的锁粒度问题"],
+  "error_cases": [{"error": "位图索引导致DML操作严重锁等待", "solution": "在OLTP场景改用B-tree索引"}, {"error": "位图索引占用过多空间", "solution": "高基数列不适合位图索引，改用B-tree"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_index", "database_b-tree-index"], "next_skills": ["database_bloom-index"], "related_skills": ["database_gin-index"], "scenarios": ["数据仓库查询", "报表系统", "多维分析"]},
+  "related_terms": ["index", "b-tree-index", "gin-index"],
+  "tags": ["index", "bitmap", "data-warehouse"],
+  "source": "Oracle文档"
+}

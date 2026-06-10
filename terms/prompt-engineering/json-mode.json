@@ -1,0 +1,21 @@
+{
+  "id": "pe_json_mode",
+  "term": "JSON Mode",
+  "translation": "JSON模式",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "sub_category": "输出格式",
+  "difficulty": "intermediate",
+  "definition": "LLM的一种输出模式，强制模型返回有效的JSON格式输出。",
+  "actual_meaning": "JSON Mode确保LLM输出可以被程序直接解析。OpenAI和Anthropic等都支持此功能。相比手动提示\"返回JSON\"，API级别的JSON Mode更可靠，因为它在底层约束了输出格式。",
+  "when_used": "1. API集成需要结构化数据\n2. 数据提取和分类\n3. 与后端系统对接\n4. 批量处理任务",
+  "example": "```python\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    response_format={\"type\": \"json_object\"},\n    messages=[{\"role\": \"user\", \"content\": \"分析这段代码的复杂度，返回JSON\"}]\n)\n# 输出保证是有效JSON\n```",
+  "common_misunderstanding": "1. JSON Mode不保证内容准确性\n2. 仍需验证JSON Schema\n3. 不是所有模型都支持",
+  "error_cases": [{"error": "格式正确但内容错误", "description": "JSON格式有效但数据不准确", "solution": "添加Schema验证和业务逻辑校验"}],
+  "related_terms": ["output_format", "structured_output", "function_calling"],
+  "tags": ["prompt-engineering", "输出格式", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

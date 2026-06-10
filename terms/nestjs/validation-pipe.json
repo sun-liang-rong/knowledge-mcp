@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_validation-pipe",
+  "term": "Validation Pipe",
+  "translation": "验证管道",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "使用class-validator和class-transformer自动验证和转换传入请求数据的内置管道",
+  "actual_meaning": "ValidationPipe根据DTO类上的装饰器（如@IsString、@IsNumber）自动验证请求body/query/params，不通过时抛出400错误。支持自动类型转换和白名单过滤",
+  "when_used": "所有接收外部输入的控制器方法，确保请求数据符合预期格式和类型",
+  "example": "@Post()\ncreateUser(@Body(ValidationPipe) createUserDto: CreateUserDto) {\n  return this.userService.create(createUserDto);\n}",
+  "best_practices": ["全局注册ValidationPipe", "使用whitelist:true过滤多余字段", "使用forbidNonWhitelisted:true拒绝非法字段", "每个DTO都加上验证装饰器"],
+  "common_mistakes": ["忘记在DTO上加验证装饰器导致验证不生效", "未安装class-validator依赖", "transform配置导致意外类型转换"],
+  "error_cases": [{"error": "Validation failed but no error details returned", "solution": "设置exceptionFactory返回详细验证错误信息"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["pipe"], "next_skills": ["parse-int-pipe", "parse-uuid-pipe"], "related_skills": ["validation-nestjs", "custom-exception"], "scenarios": ["输入验证", "DTO转换", "API安全"]},
+  "related_terms": ["pipe", "parse-int-pipe", "validation-nestjs"],
+  "tags": ["pipe", "validation", "dto", "transform"],
+  "source": "NestJS官方文档"
+}

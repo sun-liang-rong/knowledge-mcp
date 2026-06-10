@@ -1,0 +1,19 @@
+{
+  "id": "typescript_incremental_compilation",
+  "term": "Incremental Compilation",
+  "translation": "增量编译",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "增量编译允许 TypeScript 只重新编译发生变化的文件，通过 .tsbuildinfo 文件记录编译状态。",
+  "实际含义": "incremental: true 启用后，TypeScript 生成 .tsbuildinfo 文件记录文件依赖和编译哈希，下次编译时跳过未变化的文件。配合 composite 效果最佳。",
+  "when_used": "大型项目编译优化、CI/CD 构建加速、开发时热更新时。",
+  "example": "// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"incremental\": true,\n    \"tsBuildInfoFile\": \"./.tsbuildinfo\"\n  }\n}\n\n// 或使用 --incremental 标志\ntsc --incremental\n\n// 使用 --build 模式自动增量\ntsc --build",
+  "best_practices": ["将 .tsbuildinfo 加入 .gitignore", "CI 环境中缓存 .tsbuildinfo", "配合 composite 选项使用"],
+  "common_mistakes": ["未将 .tsbuildinfo 加入 gitignore", "修改 tsconfig 后未清理缓存", "不理解增量编译的触发条件"],
+  "error_cases": [{"error": "增量编译后类型错误未被检测到", "solution": "删除 .tsbuildinfo 文件重新全量编译"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["tsconfig"], "next_skills": ["tsconfig-references"], "related_skills": ["composite-project"], "scenarios": ["编译优化", "CI 加速", "开发体验"]},
+  "related_terms": ["composite-project", "tsconfig-references"],
+  "tags": ["tsconfig", "build", "performance"],
+  "source": "https://www.typescriptlang.org/tsconfig#incremental"
+}

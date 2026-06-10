@@ -1,0 +1,37 @@
+{
+  "id": "cloud_vpc",
+  "term": "VPC",
+  "translation": "VPC（虚拟私有云）",
+  "layer": "概念层",
+  "category": "cloud",
+  "sub_category": "网络",
+  "difficulty": "intermediate",
+  "definition": "Virtual Private Cloud，云服务提供商在公有云中为用户隔离出的私有网络空间，用户可以完全控制网络配置，包括IP地址范围、子网、路由表和网关。",
+  "actual_meaning": "VPC是云基础设施的网络基础。它在公有云中创建一个逻辑隔离的虚拟网络，类似于传统数据中心的私有网络。用户在VPC内可以定义子网（公有子网、私有子网）、配置路由表、设置安全组和网络ACL来控制流量。VPC是AWS中几乎所有服务运行的网络基础。典型的VPC架构包含公有子网（放置Web服务器、负载均衡器）、私有子网（放置应用服务器、数据库）和NAT网关（允许私有子网访问互联网）。",
+  "when_used": "1. 在云上部署任何应用时，VPC是网络基础\n2. 需要网络隔离和安全控制时（如多环境、多租户）\n3. 需要混合云架构，将云上VPC与本地数据中心通过VPN连接时\n4. 需要控制子网、路由、防火墙规则等网络细节时",
+  "example": "```hcl\n# Terraform定义VPC架构\n# 1. VPC\nresource \"aws_vpc\" \"main\" {\n  cidr_block           = \"10.0.0.0/16\"\n  enable_dns_hostnames = true\n  enable_dns_support   = true\n\n  tags = {\n    Name = \"production-vpc\"\n  }\n}\n\n# 2. 公有子网\nresource \"aws_subnet\" \"public_az1\" {\n  vpc_id                  = aws_vpc.main.id\n  cidr_block              = \"10.0.1.0/24\"\n  availability_zone       = \"ap-northeast-1a\"\n  map_public_ip_on_launch = true\n\n  tags = { Name = \"public-1a\" }\n}\n\nresource \"aws_subnet\" \"public_az2\" {\n  vpc_id                  = aws_vpc.main.id\n  cidr_block              = \"10.0.2.0/24\"\n  availability_zone       = \"ap-northeast-1c\"\n  map_public_ip_on_launch = true\n\n  tags = { Name = \"public-1c\" }\n}\n\n# 3. 私有子网\nresource \"aws_subnet\" \"private_az1\" {\n  vpc_id            = aws_vpc.main.id\n  cidr_block        = \"10.0.10.0/24\"\n  availability_zone = \"ap-northeast-1a\"\n\n  tags = { Name = \"private-1a\" }\n}\n\nresource \"aws_subnet\" \"private_az2\" {\n  vpc_id            = aws_vpc.main.id\n  cidr_block        = \"10.0.11.0/24\"\n  availability_zone = \"ap-northeast-1c\"\n\n  tags = { Name = \"private-1c\" }\n}\n\n# 4. Internet网关（公有子网访问互联网）\nresource \"aws_internet_gateway\" \"main\" {\n  vpc_id = aws_vpc.main.id\n  tags   = { Name = \"main-igw\" }\n}\n\n# 5. NAT网关（私有子网访问互联网）\nresource \"aws_eip\" \"nat\" {\n  domain = \"vpc\"\n}\n\nresource \"aws_nat_gateway\" \"main\" {\n  allocation_id = aws_eip.nat.id\n  subnet_id     = aws_subnet.public_az1.id\n  tags          = { Name = \"main-nat\" }\n}\n\n# 6. 路由表\nresource \"aws_route_table\" \"public\" {\n  vpc_id = aws_vpc.main.id\n\n  route {\n    cidr_block = \"0.0.0.0/0\"\n    gateway_id = aws_internet_gateway.main.id\n  }\n\n  tags = { Name = \"public-rt\" }\n}\n\nresource \"aws_route_table\" \"private\" {\n  vpc_id = aws_vpc.main.id\n\n  route {\n    cidr_block     = \"0.0.0.0/0\"\n    nat_gateway_id = aws_nat_gateway.main.id\n  }\n\n  tags = { Name = \"private-rt\" }\n}\n\nresource \"aws_route_table_association\" \"public_az1\" {\n  subnet_id      = aws_subnet.public_az1.id\n  route_table_id = aws_route_table.public.id\n}\n\nresource \"aws_route_table_association\" \"private_az1\" {\n  subnet_id      = aws_subnet.private_az1.id\n  route_table_id = aws_route_table.private.id\n}\n\n# 7. 安全组\nresource \"aws_security_group\" \"web\" {\n  name_prefix = \"web-sg\"\n  vpc_id      = aws_vpc.main.id\n\n  ingress {\n    from_port   = 80\n    to_port     = 80\n    protocol    = \"tcp\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n\n  ingress {\n    from_port   = 443\n    to_port     = 443\n    protocol    = \"tcp\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n\n  egress {\n    from_port   = 0\n    to_port     = 0\n    protocol    = \"-1\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n}\n\n# 8. 输出\noutput \"vpc_id\" {\n  value = aws_vpc.main.id\n}\n\noutput \"public_subnet_ids\" {\n  value = [aws_subnet.public_az1.id, aws_subnet.public_az2.id]\n}\n\noutput \"private_subnet_ids\" {\n  value = [aws_subnet.private_az1.id, aws_subnet.private_az2.id]\n}\n```\n\n```bash\n# AWS CLI操作\n# 查看VPC列表\naws ec2 describe-vpcs\n\n# 查看子网\naws ec2 describe-subnets --filters \"Name=vpc-id,Values=vpc-xxxxxxxx\"\n\n# 查看安全组\naws ec2 describe-security-groups --filters \"Name=vpc-id,Values=vpc-xxxxxxxx\"\n\n# 查看路由表\naws ec2 describe-route-tables --filters \"Name=vpc-id,Values=vpc-xxxxxxxx\"\n```",
+  "common_misunderstanding": "1. 把所有资源放在公有子网中，应将数据库等内部服务放在私有子网\n2. 忽略安全组和网络ACL的区别，安全组是有状态的实例级别防火墙，ACL是无状态的子网级别防火墙\n3. VPC CIDR规划不合理，后期无法扩展，应预留足够的地址空间",
+  "error_cases": [
+    {
+      "error": "实例无法访问互联网",
+      "description": "EC2实例可以SSH但无法访问外部网站",
+      "solution": "确认子网关联了正确的路由表，公有子网需要Internet Gateway，私有子网需要NAT Gateway"
+    },
+    {
+      "error": "跨可用区通信失败",
+      "description": "不同AZ的实例无法互相访问",
+      "solution": "确认路由表配置正确，安全组允许来自对方子网CIDR的流量"
+    },
+    {
+      "error": "CIDR冲突",
+      "description": "VPC Peering或VPN连接时报CIDR重叠",
+      "solution": "在规划VPC CIDR时确保不同VPC之间地址不重叠"
+    }
+  ],
+  "related_terms": ["cloud_lambda", "cloud_s3", "cloud_cloudfront"],
+  "tags": ["cloud", "AWS", "VPC", "网络", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

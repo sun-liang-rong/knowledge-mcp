@@ -1,0 +1,19 @@
+{
+  "id": "networking_dns-over-https",
+  "term": "DNS over HTTPS (DoH)",
+  "translation": "基于 HTTPS 的 DNS 查询",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "通过 HTTPS 协议加密 DNS 查询，防止 DNS 查询被窃听或篡改",
+  "actual_meaning": "DoH 将 DNS 查询封装在 HTTPS 请求中，使用 443 端口，与普通 HTTPS 流量混合，难以被中间人识别和阻止",
+  "when_used": "保护 DNS 查询隐私、绕过 DNS 劫持、企业安全合规",
+  "example": "# 浏览器配置 DoH（Firefox）\n# 设置 -> 常规 -> 网络设置 -> 启用 DNS over HTTPS\n# 使用 curl 测试 DoH\ncurl -s -H 'accept: application/dns-json' 'https://dns.google/resolve?name=example.com&type=A'\n# 系统级 DoH 配置\n# 使用 cloudflared\ncloudflared proxy-dns --port 5053 --upstream https://1.1.1.1/dns-query",
+  "best_practices": ["使用可信的 DoH 提供商", "配置备用 DNS 服务器", "监控 DoH 查询日志"],
+  "common_mistakes": ["DoH 服务器不可达导致 DNS 解析失败", "企业网络阻止 DoH 流量", "未配置备用 DNS"],
+  "error_cases": [{"error": "DoH 配置后无法解析域名", "solution": "检查 DoH 服务器 URL 是否正确，确认网络允许 HTTPS 443 端口"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dns", "https"], "next_skills": ["dns-over-tls", "dnssec"], "related_skills": ["dns-over-tls", "dnssec"], "scenarios": ["DNS 隐私保护", "防止 DNS 劫持"]},
+  "related_terms": ["dns-over-tls", "dnssec", "dns"],
+  "tags": ["dns", "https", "privacy", "encryption"],
+  "source": "RFC 8484"
+}

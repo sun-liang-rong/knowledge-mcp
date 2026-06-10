@@ -1,0 +1,19 @@
+{
+  "id": "rag_flat-index",
+  "term": "Flat Index (Brute Force)",
+  "translation": "平坦索引(暴力搜索)",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "beginner",
+  "definition": "最简单的向量索引类型，不建立任何辅助结构，查询时遍历所有向量计算距离，保证100%召回率。",
+  "actual_meaning": "Flat Index在实际开发中用于小规模数据集(万级)或作为精确搜索的baseline，不适合大规模数据。",
+  "when_used": "当数据量小(万级以下)、需要100%精确结果或作为其他索引的基准时使用。",
+  "example": "// FAISS Flat索引\nconst index = new faiss.IndexFlatIP(1536);  // 内积度量\n// 或\nconst index = new faiss.IndexFlatL2(1536);  // L2距离\n\nindex.add(vectors);\nconst { distances, indices } = index.search(queryVector, 10);\n\n// NumPy暴力搜索\nfunction bruteForceSearch(query, vectors, k = 10) {\n  const distances = vectors.map((v, i) => ({\n    index: i,\n    distance: cosineSimilarity(query, v)\n  }));\n  \n  return distances\n    .sort((a, b) => b.distance - a.distance)\n    .slice(0, k);\n}",
+  "best_practices": ["小数据集直接使用", "作为精确结果的baseline", "大数据集使用ANN索引替代", "使用SIMD加速计算"],
+  "common_mistakes": ["在大数据集上使用导致查询超时", "不理解暴力搜索的O(n)复杂度"],
+  "error_cases": [{"error": "查询超时", "solution": "切换到ANN索引(HNSW/IVF)"}, {"error": "内存不足", "solution": "使用PQ压缩或分批检索"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["rag_vector-index"], "next_skills": ["rag_hnsw-index", "rag_ivf-index"], "related_skills": ["rag_cosine-similarity"], "scenarios": ["小数据集", "精确搜索", "baseline测试"]},
+  "related_terms": ["vector-index", "cosine-similarity", "faiss-index"],
+  "tags": ["index", "flat", "brute-force"],
+  "source": "FAISS文档"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "networking_websocket_protocol",
+  "term": "WebSocket Protocol",
+  "translation": "WebSocket协议",
+  "layer": "概念层",
+  "category": "networking",
+  "sub_category": "网络",
+  "difficulty": "intermediate",
+  "definition": "WebSocket是一种在单个TCP连接上进行全双工通信的网络协议，允许客户端和服务器之间建立持久连接并实时双向传输数据，是HTTP协议的补充。",
+  "actual_meaning": "WebSocket通过HTTP Upgrade握手建立连接后，客户端和服务器可以在同一连接上随时互相发送数据，无需反复建立连接。相比HTTP轮询，WebSocket大幅减少了延迟和带宽开销。在实际开发中，WebSocket是实时应用的首选方案，广泛用于聊天应用、实时协作编辑、在线游戏、股票行情推送、实时监控仪表板等场景。常见实现包括原生WebSocket API、Socket.IO（提供自动重连、房间等高级功能）和各语言的WebSocket库。",
+  "when_used": "1. 聊天应用需要实时消息推送时\n2. 在线游戏需要低延迟的双向通信时\n3. 股票行情、实时数据仪表板需要实时数据更新时\n4. 多人协作编辑文档需要同步操作时",
+  "example": "```\n// JavaScript客户端示例\nconst ws = new WebSocket('wss://api.example.com/ws');\n\nws.onopen = () => {\n  console.log('连接已建立');\n  ws.send(JSON.stringify({ type: 'subscribe', channel: 'orders' }));\n};\n\nws.onmessage = (event) => {\n  const data = JSON.parse(event.data);\n  console.log('收到消息:', data);\n};\n\nws.onclose = () => {\n  console.log('连接已关闭');\n};\n\n// Node.js 服务端示例（ws库）\nconst WebSocket = require('ws');\nconst wss = new WebSocket.Server({ port: 8080 });\n\nwss.on('connection', (ws) => {\n  ws.on('message', (message) => {\n    console.log('收到:', message);\n    // 广播给所有客户端\n    wss.clients.forEach(client => {\n      if (client.readyState === WebSocket.OPEN) {\n        client.send(message);\n      }\n    });\n  });\n});\n```",
+  "common_misunderstanding": "1. 认为WebSocket完全替代了HTTP：WebSocket适合实时双向通信场景，对于普通的请求/响应模式（如API调用），HTTP/REST更合适\n2. 认为WebSocket连接不会断开：网络波动、服务器重启、负载均衡器超时等都会导致连接断开，必须实现重连机制",
+  "error_cases": [
+    {
+      "error": "WebSocket连接失败（1006异常关闭）",
+      "description": "连接在握手后非正常关闭",
+      "solution": "检查代理服务器（如Nginx）是否正确配置WebSocket代理，确认proxy_read_timeout设置足够长"
+    },
+    {
+      "error": "Too many connections",
+      "description": "服务器连接数达到上限",
+      "solution": "优化连接管理，实现心跳检测清理死连接，考虑使用消息中间件（如Redis Pub/Sub）支持集群扩展"
+    }
+  ],
+  "related_terms": ["networking_http", "networking_rest", "networking_grpc_protocol"],
+  "tags": ["networking", "网络", "intermediate", "WebSocket", "实时通信", "全双工"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

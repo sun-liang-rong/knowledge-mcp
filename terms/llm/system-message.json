@@ -1,0 +1,27 @@
+{
+  "id": "llm_system_message",
+  "term": "System Message",
+  "translation": "系统消息",
+  "layer": "概念层",
+  "category": "llm",
+  "sub_category": "大语言模型",
+  "difficulty": "beginner",
+  "definition": "系统消息是对话模型中用于设定AI助手角色、行为规范和输出格式的特殊消息，通常在对话开始时提供。",
+  "actual_meaning": "系统消息通过role为system的消息传递，用于指导模型的整体行为。它影响模型的回复风格、知识范围和限制条件。好的系统消息能显著提升模型输出质量，是Prompt Engineering的核心技巧之一。",
+  "when_used": "1. 设定AI助手的角色和性格\n2. 定义输出格式和约束\n3. 注入领域知识和背景信息\n4. 限制模型行为边界",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[\n        {\n            \"role\": \"system\",\n            \"content\": \"你是一名资深Python开发专家，只回答Python相关问题，回答简洁且附带代码示例。\"\n        },\n        {\"role\": \"user\", \"content\": \"如何读取JSON文件？\"}\n    ]\n)\n\nprint(response.choices[0].message.content)\n```",
+  "common_misunderstanding": "1. 系统消息不是万能的，模型可能不完全遵守\n2. 系统消息的优先级不一定高于用户消息",
+  "error_cases": [
+    {
+      "error": "系统消息过长",
+      "description": "系统消息占用过多上下文窗口，导致实际对话空间不足",
+      "solution": "精简系统消息，只保留关键指令和约束"
+    }
+  ],
+  "related_terms": ["chat_model", "prompt_engineering", "few_shot"],
+  "tags": ["llm", "大语言模型", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

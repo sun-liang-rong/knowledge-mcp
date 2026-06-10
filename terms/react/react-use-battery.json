@@ -1,0 +1,19 @@
+{
+  "id": "react_use_battery",
+  "term": "useBattery",
+  "translation": "useBattery 电池状态钩子",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "自定义 Hook，使用 Battery Status API 获取设备电池状态，包括电量、充电状态和充电时间。",
+  "actual_meaning": "useBattery 封装了 navigator.getBattery() API，返回电量百分比和是否正在充电，用于低电量模式优化。",
+  "when_used": "PWA 应用低电量优化、减少动画/后台任务、显示电量信息等场景。",
+  "example": "import { useState, useEffect } from 'react';\n\nfunction useBattery() {\n  const [battery, setBattery] = useState({ level: 1, charging: true });\n\n  useEffect(() => {\n    let batteryObj;\n    navigator.getBattery().then((b) => {\n      batteryObj = b;\n      const update = () => setBattery({\n        level: b.level,\n        charging: b.charging\n      });\n      update();\n      b.addEventListener('levelchange', update);\n      b.addEventListener('chargingchange', update);\n    });\n    return () => {\n      if (batteryObj) {\n        batteryObj.removeEventListener('levelchange', () => {});\n      }\n    };\n  }, []);\n\n  return battery;\n}",
+  "best_practices": ["处理 API 不支持的情况", "低电量时减少动画和后台任务", "提供默认值"],
+  "common_mistakes": ["API 不支持时未处理", "未清理事件监听器", "在非 PWA 环境中使用"],
+  "error_cases": [{"error": "navigator.getBattery is not a function", "solution": "检查浏览器支持情况，提供降级方案"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["react-use-geolocation"], "next_skills": ["react-use-clipboard"], "related_skills": ["react-use-geolocation"], "scenarios": ["PWA 优化", "低电量模式", "设备信息展示"]},
+  "related_terms": ["react", "battery", "pwa", "custom-hook"],
+  "tags": ["react", "battery", "pwa", "hook"],
+  "source": "自定义 Hook 实践"
+}

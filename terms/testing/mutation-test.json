@@ -1,0 +1,19 @@
+{
+  "id": "testing_mutation-test",
+  "term": "Mutation Test",
+  "translation": "变异测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "advanced",
+  "definition": "通过自动修改源代码（注入变异）来评估测试套件质量的测试方法，检查测试能否发现这些人为引入的bug。",
+  "actual_mean义": "变异测试是衡量测试质量的高级指标。工具（Stryker、PIT）自动对源代码进行小修改（变异），如将>改为>=、将+改为-、删除语句等。如果测试套件能检测到这些变异（测试失败），说明变异被\"杀死\"。变异分数=被杀死的变异/总变异数。",
+  "when_used": "1. 评估测试套件质量\n2. 识别测试盲区\n3. 指导测试补充\n4. 测试驱动开发质量验证",
+  "example": "```javascript\n// Stryker变异测试\n// stryker.config.json\n// {\n//   \"mutate\": [\"src/**/*.js\", \"!src/**/*.test.js\"],\n//   \"testRunner\": \"vitest\",\n//   \"reporters\": [\"html\", \"clear-text\", \"progress\"],\n//   \"coverageAnalysis\": \"perTest\",\n//   \"thresholds\": {\n//     \"high\": 80,\n//     \"low\": 60,\n//     \"break\": 70\n//   }\n// }\n\n// 运行: npx stryker run\n\n// 变异类型示例:\n// 原始代码: if (age > 18) { ... }\n// 变异1:   if (age >= 18) { ... }  // 边界条件变异\n// 变异2:   if (age < 18) { ... }   // 条件反转变异\n// 变异3:   if (age > 19) { ... }   // 常量变异\n\n// 原始代码: return a + b;\n// 变异1:   return a - b;  // 算术运算变异\n// 变异2:   return a;      // 返回值变异\n\n// 评估测试质量\nfunction evaluateTestQuality(mutationResults) {\n  const killed = mutationResults.filter(r => r.status === 'Killed');\n  const survived = mutationResults.filter(r => r.status === 'Survived');\n  const noCoverage = mutationResults.filter(r => r.status === 'NoCoverage');\n  \n  const mutationScore = (killed.length / mutationResults.length) * 100;\n  \n  return {\n    total: mutationResults.length,\n    killed: killed.length,\n    survived: survived.length,\n    noCoverage: noCoverage.length,\n    score: mutationScore.toFixed(2),\n    // 存活的变异表示测试盲区\n    gaps: survived.map(r => ({\n      file: r.original.filename,\n      line: r.original.location.start.line,\n      mutation: r.mutatorName,\n      description: r.original.originalLines\n    }))\n  };\n}\n\n// Python变异测试 - mutmut\n// pip install mutmut\n// mutmut run\n// mutmut results\n// mutmut show 1  # 查看具体变异\n```",
+  "best_practices": ["变异分数80%以上为良好", "优先关注存活的变异", "结合代码覆盖率分析", "在CI/CD中定期运行"],
+  "common_mistakes": ["运行时间太长不优化", "不分析存活的变异", "变异分数虚高（等价变异）", "忽略无覆盖的变异"],
+  "error_cases": [{"error": "运行时间过长", "solution": "只对变更的文件运行，使用增量变异"}, {"error": "等价变异干扰", "solution": "标记等价变异，调整变异策略"}, {"error": "变异分数低", "solution": "分析存活变异，补充测试用例"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["unit-test", "test-coverage"], "next_skills": ["property-based-test", "fuzz-test"], "related_skills": ["test-coverage", "tdd", "unit-test"], "scenarios": ["测试质量评估", "测试补充", "TDD验证"]},
+  "related_terms": ["test-coverage", "tdd", "property-based-test", "stryker"],
+  "tags": ["测试", "变异测试", "测试质量", "Stryker"],
+  "source": "Stryker, PIT(Java), mutmut(Python)"
+}

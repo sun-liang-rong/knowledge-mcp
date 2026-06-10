@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_tools",
+  "term": "MCP Tools",
+  "translation": "MCP工具",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中Server向Client暴露的可执行功能，由模型自主决定是否调用。工具定义包含名称、描述和输入参数的JSON Schema，类似于函数调用接口。",
+  "actual_meaning": "MCP Tools是Server提供的\"动词\"——执行具体操作的能力。例如查询数据库、发送邮件、调用API等。Client通过tools/list发现可用工具，通过tools/call执行工具。工具的执行由LLM根据上下文自主决策。",
+  "when_used": "需要让AI执行具体操作（查询、写入、计算等）、构建可被AI调用的后端服务、扩展LLM的能力边界。",
+  "example": "from mcp.server import Server\n\nserver = Server('my-tools')\n\n@server.tool()\ndef search_database(query: str, limit: int = 10) -> list:\n    \"\"\"搜索数据库中的记录\"\"\"\n    results = db.search(query, limit=limit)\n    return [{'id': r.id, 'title': r.title} for r in results]\n\n@server.tool()\ndef create_ticket(title: str, description: str) -> dict:\n    \"\"\"创建工单\"\"\"\n    return ticket_api.create(title=title, desc=description)",
+  "best_practices": ["工具描述要清晰准确帮助LLM正确选择", "输入参数使用严格的JSON Schema定义", "工具返回结构化数据便于LLM理解"],
+  "common_mistakes": ["工具描述模糊导致LLM误选", "参数定义缺少类型约束", "单个工具功能过大或过小"],
+  "error_cases": [{"error": "LLM选错工具因为多个工具描述相似", "solution": "优化工具描述使其互相区分，添加明确的使用场景说明"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-protocol"], "next_skills": ["mcp-resources", "mcp-prompts"], "related_skills": ["function-calling-agent", "tool-use-agent"], "scenarios": ["数据库查询工具", "API调用工具", "文件操作工具"]},
+  "related_terms": ["mcp-resources", "mcp-prompts", "function-calling-agent"],
+  "tags": ["mcp", "tools", "function-calling"],
+  "source": "MCP Specification - Tools"
+}

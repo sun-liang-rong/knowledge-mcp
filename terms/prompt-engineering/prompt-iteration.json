@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_prompt_iteration",
+  "term": "Prompt Iteration",
+  "translation": "提示迭代",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "beginner",
+  "definition": "通过反复修改、测试和改进prompt来逐步提升输出质量的方法论。",
+  "actual_meaning": "prompt engineering的核心方法。没有人能一次写出完美prompt，需要通过迭代逐步优化。建立\"假设->修改->测试->分析\"的循环是关键。",
+  "when_used": "任何需要优化prompt的场景；新功能上线前的调优；生产环境中持续改进；团队协作中的prompt开发。",
+  "example": "# Prompt迭代流程\niteration_log = [\n    {\n        'version': 'v1',\n        'hypothesis': '添加角色设定会提高专业度',\n        'change': '增加system prompt角色描述',\n        'result': '专业度+15%，但长度+30%',\n        'action': '保留角色，压缩描述'\n    },\n    {\n        'version': 'v2',\n        'hypothesis': 'few-shot示例会提高格式符合率',\n        'change': '添加3个输出示例',\n        'result': '格式符合率从70%提升到95%',\n        'action': '保留'\n    },\n    {\n        'version': 'v3',\n        'hypothesis': '约束条件会减少幻觉',\n        'change': '添加\"只使用提供的上下文回答\"',\n        'result': '幻觉率从20%降到5%',\n        'action': '保留'\n    }\n]",
+  "best_practices": ["每次只改一个变量", "记录每次变更和效果", "用测试集评估而非主观感受", "设定明确的优化目标和停止条件"],
+  "common_mistakes": ["一次改太多无法归因", "不做量化评估凭感觉判断", "没有记录导致重复踩坑"],
+  "error_cases": [{"error": "迭代多次效果不再提升", "solution": "可能已达当前方法的上限，尝试不同策略"}, {"error": "A指标提升但B指标下降", "solution": "明确优先级，或寻找平衡方案"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["prompt-scoring", "prompt-optimization"], "related_skills": ["prompt-scoring", "ab-testing-prompts"], "scenarios": ["prompt开发", "持续优化"]},
+  "related_terms": ["prompt-optimization", "prompt-scoring", "ab-testing-prompts"],
+  "tags": ["方法论", "迭代", "最佳实践"],
+  "source": "Prompt Engineering最佳实践"
+}

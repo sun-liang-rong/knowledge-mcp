@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_request-scoped",
+  "term": "Request Scoped",
+  "translation": "请求作用域",
+  "layer": "概念层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "每次HTTP请求都创建一个新的提供者实例，请求结束后实例被销毁",
+  "actual_meaning": "适用于需要访问当前请求上下文（如请求头、用户信息、请求ID）的服务。每个请求拥有独立实例，避免了请求间的状态污染",
+  "when_used": "需要在服务中访问当前请求的headers、cookies、用户身份信息，或需要请求级别的数据隔离时",
+  "example": "@Injectable({ scope: Scope.REQUEST })\nexport class AuditService {\n  constructor(@Inject(REQUEST) private request: Request) {\n    console.log(request.headers['x-request-id']);\n  }\n}",
+  "best_practices": ["仅在真正需要请求上下文时使用", "注意性能开销，每个请求都会实例化", "REQUEST作用域的服务不应缓存在单例中"],
+  "common_mistakes": ["不必要地将服务设为REQUEST作用域造成性能损失", "在非HTTP上下文（如WebSocket、微服务）中使用REQUEST导致错误"],
+  "error_cases": [{"error": "Cannot read property of undefined: REQUEST为null", "solution": "确保在HTTP上下文中使用，微服务场景需使用对应的作用域"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["inject-scope"], "next_skills": ["execution-context"], "related_skills": ["transient-scoped", "default-scoped"], "scenarios": ["用户身份追踪", "请求级审计日志", "多租户数据隔离"]},
+  "related_terms": ["inject-scope", "transient-scoped", "default-scoped", "execution-context"],
+  "tags": ["scope", "request", "lifecycle", "http"],
+  "source": "NestJS官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_table-scan",
+  "term": "Table Scan / Full Table Scan",
+  "translation": "全表扫描",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "beginner",
+  "definition": "数据库从头到尾读取整张表的所有数据页来查找满足条件的行",
+  "actual_meaning": "通常是最慢的访问方式，但数据量小时或需要大部分数据时可能是最优选择",
+  "when_used": "无合适索引、小表查询、需要大部分数据时",
+  "example": "-- 全表扫描场景\nSELECT * FROM users WHERE status = 'active';\n-- 当status列无索引时，必须全表扫描\n-- EXPLAIN显示: Seq Scan on users",
+  "best_practices": ["避免在OLTP中频繁全表扫描", "对选择性高的列创建索引", "小表全表扫描可能比索引扫描更快"],
+  "common_mistakes": ["所有查询都走全表扫描", "对小表也强制使用索引"],
+  "error_cases": [{"error": "大表全表扫描导致查询超时", "solution": "创建合适的索引并确保统计信息准确"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["SQL基础"], "next_skills": ["index-scan", "query-execution-plan"], "related_skills": ["index-scan", "bitmap-scan"], "scenarios": ["SQL调优", "索引优化"]},
+  "related_terms": ["index-scan", "bitmap-scan", "query-execution-plan"],
+  "tags": ["查询优化", "扫描", "基础"],
+  "source": "数据库调优"
+}

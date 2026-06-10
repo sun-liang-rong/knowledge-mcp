@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-resource-limits",
+  "term": "Docker Resource Limits",
+  "translation": "Docker 资源限制",
+  "layer": "最佳实践层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "通过 Docker 限制容器可使用的 CPU、内存等系统资源",
+  "actual_meaning": "使用 --memory、--cpus 等参数限制容器资源使用，防止单个容器耗尽主机资源，是生产部署的基本要求",
+  "when_used": "生产环境部署容器，需要防止资源争用和 OOM 时",
+  "example": "docker run -d --memory=512m --memory-swap=1g --cpus=1.5 --cpu-shares=512 myapp\n# docker-compose\nservices:\n  app:\n    deploy:\n      resources:\n        limits:\n          cpus: '1.5'\n          memory: 512M",
+  "best_practices": ["始终为生产容器设置资源限制", "区分 limits 和 reservations", "根据应用实际需求设置合理值"],
+  "common_mistakes": ["未设置内存限制导致 OOM 影响其他容器", "限制过严导致应用性能下降", "混淆 --memory 和 --memory-swap 的关系"],
+  "error_cases": [{"error": "容器被 OOM Killer 终止", "solution": "增加 --memory 限制，或优化应用内存使用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-container"], "next_skills": ["docker-cgroup"], "related_skills": ["docker-cgroup", "docker-resource-limits"], "scenarios": ["生产资源管理", "多租户隔离"]},
+  "related_terms": ["docker-cgroup", "docker-namespace"],
+  "tags": ["resource", "limit", "cpu", "memory"],
+  "source": "Docker 官方文档"
+}

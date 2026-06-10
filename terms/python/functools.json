@@ -1,0 +1,32 @@
+{
+  "id": "python_functools",
+  "term": "functools",
+  "translation": "函数工具",
+  "layer": "框架层",
+  "category": "python",
+  "sub_category": "Python",
+  "difficulty": "intermediate",
+  "definition": "functools是Python标准库中提供高阶函数和可调用对象操作工具的模块，包含缓存、偏函数、装饰器工具、排序等常用功能。",
+  "actual_meaning": "functools模块是函数式编程和性能优化的重要工具集。核心函数包括：lru_cache（LRU缓存，自动缓存函数结果）、partial（偏函数，固定部分参数）、reduce（累积计算）、wraps（保留被装饰函数的元信息）、total_ordering（自动生成比较方法）、cached_property（缓存属性，Python 3.8+）。这些工具广泛用于Web框架、数据处理和性能优化中。",
+  "when_used": "1. 缓存重复计算结果以提升性能（lru_cache）\n2. 创建偏函数简化调用（partial）\n3. 编写装饰器时保留原函数信息（wraps）\n4. 累积归约操作（reduce）\n5. 简化类的比较方法定义（total_ordering）",
+  "example": "```python\nimport functools\n\n# lru_cache: 缓存计算结果\n@functools.lru_cache(maxsize=128)\ndef fibonacci(n):\n    if n < 2:\n        return n\n    return fibonacci(n-1) + fibonacci(n-2)\nprint(fibonacci(50))  # 快速计算\nprint(fibonacci.cache_info())  # 查看缓存命中率\n\n# partial: 偏函数\nint2 = functools.partial(int, base=2)\nprint(int2('1010'))  # 10\n\n# reduce: 累积计算\nfrom operator import add\nresult = functools.reduce(add, [1, 2, 3, 4, 5])\nprint(result)  # 15\n\n# wraps: 装饰器中保留原函数信息\ndef my_decorator(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        return func(*args, **kwargs)\n    return wrapper\n\n@my_decorator\ndef greet():\n    \"\"\"问候函数\"\"\"\n    pass\nprint(greet.__name__)  # greet（而非wrapper）\nprint(greet.__doc__)    # 问候函数\n```",
+  "common_misunderstanding": "1. lru_cache不支持可变参数（如list、dict），需要先转换为元组或冻结集合\n2. 编写装饰器时不使用wraps，导致被装饰函数丢失__name__和__doc__\n3. reduce不指定初始值时空列表会抛异常",
+  "error_cases": [
+    {
+      "error": "TypeError: unhashable type: 'list'",
+      "description": "lru_cache的参数包含不可哈希类型（如list）",
+      "solution": "将list转为tuple后再作为参数传递"
+    },
+    {
+      "error": "TypeError: reduce() of empty iterable with no initial value",
+      "description": "对空列表使用reduce且未指定初始值",
+      "solution": "使用initial参数：functools.reduce(func, [], initial=0)"
+    }
+  ],
+  "related_terms": ["python_itertools", "python_decorator", "python_lambda", "python_collections"],
+  "tags": ["python", "Python", "intermediate", "函数式", "标准库", "性能优化"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

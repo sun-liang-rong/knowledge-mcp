@@ -1,0 +1,19 @@
+{
+  "id": "cloud_cloudwatch",
+  "term": "CloudWatch",
+  "translation": "CloudWatch 监控服务",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS 提供的可观测性服务，用于收集和跟踪指标、监控日志、设置告警和自动化响应。",
+  "actual_meaning": "CloudWatch 是 AWS 生态的监控中枢，集成了指标（Metrics）、日志（Logs）、告警（Alarms）、事件（Events）和仪表盘（Dashboards）。几乎所有 AWS 服务都会自动向 CloudWatch 发送指标数据。",
+  "when_used": "监控 AWS 资源和应用性能时、设置自动告警和通知时、集中管理应用日志时、基于指标触发自动操作时。",
+  "example": "# CloudWatch 告警配置\naws cloudwatch put-metric-alarm \\\n  --alarm-name high-cpu \\\n  --alarm-description \"CPU utilization exceeds 80%\" \\\n  --metric-name CPUUtilization \\\n  --namespace AWS/EC2 \\\n  --statistic Average \\\n  --period 300 \\\n  --threshold 80 \\\n  --comparison-operator GreaterThanThreshold \\\n  --evaluation-periods 2 \\\n  --dimensions Name=InstanceId,Value=i-0123456789 \\\n  --alarm-actions arn:aws:sns:us-east-1:123456789:alerts",
+  "best_practices": ["自定义指标补充 AWS 默认指标", "使用 Metric Math 创建复合指标", "日志保留策略平衡成本和需求", "使用 CloudWatch Agent 采集 EC2 内部指标"],
+  "common_mistakes": ["告警阈值设置不合理导致频繁误报", "日志未设置保留策略导致成本持续增长", "只监控 CPU 忽略内存、磁盘等指标", "CloudWatch Agent 配置不当导致指标缺失"],
+  "error_cases": [{"error": "CloudWatch 告警一直处于 INSUFFICIENT_DATA 状态", "solution": "检查指标名称和维度是否正确，确认数据正在发布到 CloudWatch"}, {"error": "日志查询速度慢", "solution": "使用 CloudWatch Logs Insights 的查询语法优化，添加过滤条件缩小范围"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aws-basics"], "next_skills": ["x-ray", "auto-scaling-group"], "related_skills": ["x-ray", "auto-scaling-group", "cloudtrail"], "scenarios": ["EC2 实例性能监控", "Lambda 函数执行监控", "多服务统一监控仪表盘"]},
+  "related_terms": ["x-ray", "auto-scaling-group", "cloudtrail", "ec2"],
+  "tags": ["cloud", "monitoring", "observability", "aws"],
+  "source": "AWS CloudWatch 文档"
+}

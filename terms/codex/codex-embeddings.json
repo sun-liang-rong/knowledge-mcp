@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-embeddings",
+  "term": "Codex Embeddings",
+  "translation": "Codex 嵌入向量",
+  "layer": "框架层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "将代码片段转换为高维向量表示，用于代码相似性搜索、语义理解和聚类分析。",
+  "actual_meaning": "代码嵌入是构建代码搜索引擎、智能补全和代码推荐系统的基础技术，能够捕捉代码的语义信息而非仅匹配文本。",
+  "when_used": "构建代码搜索功能、实现语义级别的代码推荐、或进行代码库分析时。",
+  "example": "```python\nfrom openai import OpenAI\nimport numpy as np\n\nclient = OpenAI()\n\ndef get_embedding(code: str) -> list[float]:\n    response = client.embeddings.create(\n        model=\"text-embedding-ada-002\",\n        input=code\n    )\n    return response.data[0].embedding\n\ndef cosine_similarity(a, b):\n    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))\n\n# 代码相似性搜索\nquery_embedding = get_embedding(\"fetch user data from API\")\ncode_embeddings = [(file, get_embedding(code)) for file, code in codebase]\n\n# 按相似度排序\nresults = sorted(\n    [(file, cosine_similarity(query_embedding, emb)) for file, emb in code_embeddings],\n    key=lambda x: x[1],\n    reverse=True\n)\n```",
+  "best_practices": ["使用专门的代码嵌入模型", "对嵌入向量建立索引加速搜索", "结合关键词搜索和语义搜索"],
+  "common_mistakes": ["使用通用文本嵌入模型处理代码效果不佳", "不建立索引导致搜索性能差"],
+  "error_cases": [{"error": "Embedding dimension mismatch", "solution": "确保使用同一模型生成所有嵌入"}, {"error": "Slow embedding generation", "solution": "批量处理嵌入请求"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-api"], "next_skills": ["codex-rag", "codex-fine-tuning"], "related_skills": ["codex-rag"], "scenarios": ["代码搜索", "语义分析", "代码推荐"]},
+  "related_terms": ["codex-rag", "codex-fine-tuning"],
+  "tags": ["embeddings", "vector", "search", "semantic"],
+  "source": "https://platform.openai.com/docs/guides/embeddings"
+}

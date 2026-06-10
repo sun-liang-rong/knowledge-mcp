@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-expose",
+  "term": "Docker EXPOSE",
+  "translation": "Docker 端口声明",
+  "layer": "术语层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "Dockerfile 中的 EXPOSE 指令，声明容器运行时监听的网络端口",
+  "actual_meaning": "EXPOSE 仅是文档性质的声明，不会实际发布端口。实际端口映射需要在 docker run 时使用 -p 参数",
+  "when_used": "需要记录容器使用的端口，为使用者提供文档说明时",
+  "example": "EXPOSE 80\nEXPOSE 443\nEXPOSE 8080/tcp\n# 实际映射: docker run -p 8080:80 myapp",
+  "best_practices": ["使用 EXPOSE 记录应用端口作为文档", "指定协议（tcp/udp）", "配合 -p 参数实际发布端口"],
+  "common_mistakes": ["误以为 EXPOSE 会自动发布端口", "忘记在 docker run 时用 -p 映射端口", "EXPOSE 声明与实际监听端口不一致"],
+  "error_cases": [{"error": "容器端口无法访问", "solution": "EXPOSE 不会发布端口，需要使用 docker run -p 或 compose ports 配置实际映射"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["dockerfile"], "next_skills": ["docker-cmd", "docker-entrypoint"], "related_skills": ["docker-cmd"], "scenarios": ["端口文档声明", "镜像端口规范"]},
+  "related_terms": ["dockerfile"],
+  "tags": ["build", "port", "networking"],
+  "source": "Docker 官方文档"
+}

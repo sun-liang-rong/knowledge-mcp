@@ -1,0 +1,37 @@
+{
+  "id": "kubernetes_configmap",
+  "term": "ConfigMap",
+  "translation": "ConfigMap（配置映射）",
+  "layer": "术语层",
+  "category": "kubernetes",
+  "sub_category": "配置管理",
+  "difficulty": "beginner",
+  "definition": "Kubernetes中用于存储非敏感配置数据的API对象，以键值对形式存储，可被Pod以环境变量或文件挂载的方式使用。",
+  "actual_meaning": "ConfigMap实现了配置与代码的分离。它将应用的配置信息（如数据库地址、功能开关、配置文件内容等）从容器镜像中解耦出来，使得同一镜像可以在不同环境（开发、测试、生产）中使用不同的配置。ConfigMap存储的是非敏感数据，敏感数据（如密码、密钥）应使用Secret。",
+  "when_used": "1. 不同环境（dev/staging/prod）需要使用不同配置时\n2. 配置文件需要频繁修改但不想重新构建镜像时\n3. 多个Pod/Deployment需要共享同一份配置时\n4. 存储应用程序的环境变量时",
+  "example": "```yaml\n# 1. 创建ConfigMap\napiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: app-config\n  namespace: default\ndata:\n  # 简单键值对\n  APP_ENV: production\n  LOG_LEVEL: info\n  DB_HOST: postgres-service\n  DB_PORT: \"5432\"\n  # 配置文件\n  nginx.conf: |\n    server {\n      listen 80;\n      server_name localhost;\n      location / {\n        proxy_pass http://localhost:3000;\n      }\n    }\n  app.properties: |\n    max_connections=100\n    timeout=30\n\n---\n# 2. 在Pod中使用ConfigMap\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: my-app\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: my-app\n  template:\n    metadata:\n      labels:\n        app: my-app\n    spec:\n      containers:\n      - name: my-app\n        image: my-app:1.0.0\n        # 方式1：作为环境变量（全部）\n        envFrom:\n        - configMapRef:\n            name: app-config\n        # 方式2：选择特定键作为环境变量\n        env:\n        - name: DATABASE_HOST\n          valueFrom:\n            configMapKeyRef:\n              name: app-config\n              key: DB_HOST\n        # 方式3：挂载为文件\n        volumeMounts:\n        - name: nginx-config\n          mountPath: /etc/nginx/conf.d\n        - name: app-config-vol\n          mountPath: /app/config\n      volumes:\n      - name: nginx-config\n        configMap:\n          name: app-config\n          items:\n          - key: nginx.conf\n            path: default.conf\n      - name: app-config-vol\n        configMap:\n          name: app-config\n```\n\n```bash\n# 命令行操作\n# 从字面值创建\nkubectl create configmap app-config \\\n  --from-literal=APP_ENV=production \\\n  --from-literal=LOG_LEVEL=info\n\n# 从文件创建\nkubectl create configmap nginx-config --from-file=nginx.conf\n\n# 查看ConfigMap\nkubectl get configmap app-config -o yaml\nkubectl describe configmap app-config\n\n# 热更新ConfigMap（挂载为卷的配置会自动更新）\nkubectl edit configmap app-config\n\n# 删除ConfigMap\nkubectl delete configmap app-config\n```",
+  "common_misunderstanding": "1. 把敏感数据（密码、密钥）放在ConfigMap中，应使用Secret\n2. 修改ConfigMap后以为Pod立即生效，环境变量方式需要重启Pod，卷挂载方式有一定延迟\n3. ConfigMap有大小限制（1MB），过大的配置应考虑使用其他方案",
+  "error_cases": [
+    {
+      "error": "ConfigMap不存在",
+      "description": "Pod启动失败，提示引用的ConfigMap不存在",
+      "solution": "确保ConfigMap在Pod所在的同一命名空间中，并且名称拼写正确"
+    },
+    {
+      "error": "配置更新后应用未生效",
+      "description": "修改了ConfigMap但应用仍使用旧配置",
+      "solution": "环境变量方式需重启Pod；卷挂载方式会自动更新但有延迟，应用需支持配置热加载"
+    },
+    {
+      "error": "键名不合法",
+      "description": "ConfigMap的data中包含不合法的键名",
+      "solution": "键名只能包含字母、数字、连字符、下划线和点号，且不能以点号开头"
+    }
+  ],
+  "related_terms": ["kubernetes_secret", "kubernetes_deployment", "kubernetes_service"],
+  "tags": ["kubernetes", "配置管理", "ConfigMap", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-file-edit",
+  "term": "Claude Code File Edit",
+  "translation": "Claude Code文件编辑",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "Claude Code对现有文件进行精确的局部修改的工具，通过字符串匹配替换实现",
+  "actual_meaning": "Edit工具通过指定old_string（要替换的原文）和new_string（替换后的内容）进行精确编辑。相比Write不会覆盖整个文件，只修改指定部分。支持replace_all批量替换。是Claude修改代码的主要工具",
+  "when_used": "修改现有代码、重构函数、更新配置、修复bug",
+  "example": "Edit(\n  file_path: '/project/src/main.ts',\n  old_string: 'const port = 3000;',\n  new_string: 'const port = process.env.PORT || 3000;',\n  replace_all: false\n)",
+  "best_practices": ["精确指定old_string确保唯一匹配", "使用replace_all批量替换变量名", "Edit前先Read确认文件内容"],
+  "common_mistakes": ["old_string不唯一导致替换位置错误", "old_string与文件实际内容不匹配（空格/缩进）", "对需要大幅重写的文件使用Edit而非Write"],
+  "error_cases": [{"error": "Edit failed: old_string not found in file", "solution": "Read文件确认当前内容，调整old_string匹配实际内容"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["claude-file-read", "claude-file-write"], "next_skills": [], "related_skills": ["multi-file-editing"], "scenarios": ["代码修改", "bug修复", "重构"]},
+  "related_terms": ["claude-file-read", "claude-file-write", "multi-file-editing"],
+  "tags": ["file", "edit", "modify", "tool"],
+  "source": "Claude Code文档"
+}

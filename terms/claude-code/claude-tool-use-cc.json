@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-tool-use-cc",
+  "term": "Claude Code Tool Use",
+  "translation": "Claude Code工具使用",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code通过调用各种工具（Read、Write、Edit、Bash、Glob、Grep等）来与文件系统和外部环境交互的能力",
+  "actual_meaning": "工具使用是Claude Code区别于普通对话的核心能力。Claude可以读取文件、编辑代码、执行命令、搜索代码库。每个工具调用都需要经过权限系统审批",
+  "when_used": "所有需要与文件系统、代码库、命令行交互的任务",
+  "example": "// Claude的工具调用序列\n1. Glob('**/*.ts') - 搜索TypeScript文件\n2. Read('src/main.ts') - 读取文件内容\n3. Edit('src/main.ts', ...) - 修改文件\n4. Bash('npm test') - 运行测试\n5. Grep('TODO', 'src/') - 搜索待办项",
+  "best_practices": ["理解每个工具的能力和限制", "合理配置工具权限", "关注工具执行结果"],
+  "common_mistakes": ["不了解工具能力导致提示不精确", "权限配置不当导致工具无法使用"],
+  "error_cases": [{"error": "Claude选择的工具不适合当前任务", "solution": "在提示中明确指定希望使用的工具或操作方式"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["claude-code"], "next_skills": ["claude-tool-result"], "related_skills": ["claude-allowed-tools", "permission-system"], "scenarios": ["代码编辑", "项目操作"]},
+  "related_terms": ["claude-tool-result", "claude-allowed-tools", "claude-tool-approve"],
+  "tags": ["tool", "use", "interaction", "capability"],
+  "source": "Claude Code文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "github_reusable_workflows",
+  "term": "Reusable Workflows",
+  "translation": "可重用工作流",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Actions 中可被多个工作流调用的共享工作流模板，通过 workflow_call 事件触发，支持参数输入和密钥传递。",
+  "actual_meaning": "可重用工作流实现 CI/CD 配置的 DRY 原则，跨仓库或跨项目共享标准化的构建、测试、部署流程。",
+  "when_used": "跨项目共享 CI/CD 流程、标准化构建部署、组织级流水线模板、减少重复配置。",
+  "example": "# 可重用工作流 (reusable.yml)\non:\n  workflow_call:\n    inputs:\n      node-version:\n        type: string\n    secrets:\n      deploy-key:\n        required: true\n# 调用方\njobs:\n  build:\n    uses: org/.github/workflows/build.yml@main\n    with:\n      node-version: 20\n    secrets:\n      deploy-key: ${{ secrets.DEPLOY_KEY }}",
+  "best_practices": ["将通用流程抽取为可重用工作流", "使用 inputs 定义灵活参数", "组织级可重用工作流放 .github 仓库", "版本化管理可重用工作流"],
+  "common_mistakes": ["可重用工作流调用层级超过 4 层", "secrets 传递配置错误", "inputs 类型不匹配"],
+  "error_cases": [{"error": "workflow_call not allowed", "solution": "确认被调用工作流已定义 workflow_call 触发器"}, {"error": "nested workflow too deep", "solution": "GitHub 限制最多 4 层嵌套调用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["actions-workflow"], "next_skills": ["github-composite-actions"], "related_skills": ["github-composite-actions", "actions-workflow"], "scenarios": ["组织级 CI/CD", "流程标准化", "跨项目共享"]},
+  "related_terms": ["github-composite-actions", "actions-workflow", "actions"],
+  "tags": ["github", "actions", "reusable", "workflow"],
+  "source": "https://docs.github.com/en/actions/using-workflows/reusing-workflows"
+}

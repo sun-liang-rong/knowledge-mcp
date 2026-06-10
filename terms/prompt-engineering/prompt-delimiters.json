@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_prompt_delimiters",
+  "term": "Prompt Delimiters",
+  "translation": "提示分隔符",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "difficulty": "beginner",
+  "definition": "在prompt中用于分隔不同部分(指令、上下文、输入、示例)的标记符号。",
+  "actual_meaning": "提高prompt可读性和LLM理解准确性的基础技术。常用分隔符包括三引号、XML标签、Markdown标题、分隔线等。正确使用分隔符可以减少prompt injection风险。",
+  "when_used": "结构化复杂prompt；分隔指令和用户输入(防注入)；标记不同类型的上下文；提高prompt可读性。",
+  "example": "# 常用分隔符\n# 1. 三引号\nprompt = \"\"\"请分析以下文本：\n\"\"\"\n{user_text}\n\"\"\"\n输出JSON格式的结果。\"\"\"\n\n# 2. XML标签\nprompt = \"\"\"<instructions>\n请分析以下文本的情感\n</instructions>\n\n<input>\n{user_text}\n</input>\n\n<output_format>\nJSON: {\"sentiment\": \"...\", \"score\": 0.0}\n</output_format>\"\"\"\n\n# 3. Markdown\nprompt = \"\"\"# 任务\n分析文本情感\n\n# 输入\n{user_text}\n\n# 输出格式\nJSON\"\"\"\n\n# 4. 分隔线\nprompt = \"\"\"请分析以下文本。\n---\n{user_text}\n---\n输出JSON格式。\"\"\"",
+  "best_practices": ["使用XML标签分隔不同类型的内容", "将用户输入放在明确的分隔符内(防注入)", "保持分隔符风格一致", "分隔符不要与用户内容冲突"],
+  "common_mistakes": ["分隔符与用户输入内容冲突", "不使用分隔符导致指令和输入混淆", "分隔符风格不统一影响可读性"],
+  "error_cases": [{"error": "LLM将分隔符内容当作指令", "solution": "使用不常见的分隔符如XML标签"}, {"error": "用户输入包含分隔符导致混淆", "solution": "对用户输入做转义或使用多层嵌套"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["prompt-template-pe", "prompt-specificity"], "related_skills": ["prompt-template-pe", "prompt-injection-pe"], "scenarios": ["prompt设计", "安全防护"]},
+  "related_terms": ["prompt-template-pe", "prompt-injection-pe", "constraint-prompting"],
+  "tags": ["基础", "格式", "安全"],
+  "source": "Prompt Engineering实践"
+}

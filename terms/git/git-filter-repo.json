@@ -1,0 +1,19 @@
+{
+  "id": "git_git-filter-repo",
+  "term": "git filter-repo",
+  "translation": "Git历史重写（filter-repo）",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "expert",
+  "definition": "第三方工具，用于高效重写Git历史，是git filter-branch的现代替代品。速度更快、更安全、API更友好。",
+  "actual_meaning": "filter-repo是Git官方推荐的历史重写工具，比filter-branch快10-100倍。它提供更安全的默认行为（要求在新clone中操作）、更丰富的过滤选项和更好的路径重写支持。",
+  "when_used": "1. 删除历史中的敏感数据\n2. 减小仓库体积（删除大文件）\n3. 重命名路径/目录\n4. 提取子目录为独立仓库\n5. 合并多个仓库",
+  "example": "```bash\n# 安装\npip install git-filter-repo\n\n# 删除特定文件的所有历史\ngit filter-repo --path secrets.env --invert-paths\n\n# 删除大文件\ngit filter-repo --strip-blobs-bigger-than 10M\n\n# 提取子目录为独立仓库\ngit filter-repo --subdirectory-filter src/module-a\n\n# 重命名路径\ngit filter-repo --path-rename old-name/:new-name/\n\n# 替换敏感文本\ngit filter-repo --replace-text expressions.txt\n# expressions.txt格式:\n# password123==>***REMOVED***\nregex:api_key=.*==>api_key=***REMOVED***\n\n# 合并仓库（保留历史）\ngit filter-repo --to-subdirectory-filter project-a\n# 然后在目标仓库中添加remote并merge\n\n# 限制提交范围\ngit filter-repo --commit-graft 'abc1234:parent1,parent2'\n\n# 强制在非fresh clone中运行\ngit filter-repo --force\n```",
+  "best_practices": ["始终在新clone中操作以确保安全", "先用--analyze分析仓库结构", "提交前检查filter-repo的输出"],
+  "common_mistakes": ["在有未推送提交的仓库中操作", "不备份直接运行", "忽略--path和--path-rename的区别"],
+  "error_cases": [{"error": "refusing to destructively overwrite repo", "solution": "在新clone中操作，或用--force（谨慎）"}, {"error": "file not found in history", "solution": "用--analyze检查文件是否在历史中存在"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["git-filter-branch", "git-cat-file"], "next_skills": [], "related_skills": ["git-gc", "git-prune"], "scenarios": ["安全清理", "仓库拆分/合并"]},
+  "related_terms": ["git-filter-branch", "git-gc", "git-prune"],
+  "tags": ["git", "filter-repo", "rewrite", "security"],
+  "source": "git-filter-repo文档 https://github.com/newren/git-filter-repo"
+}

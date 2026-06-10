@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_kustomize-overlay",
+  "term": "Kustomize Overlay",
+  "translation": "Kustomize 覆盖层",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Kustomize 中对 Base 进行定制化修改的层，用于生成不同环境的配置",
+  "actual_meaning": "Overlay 通过 patches、namespace、namePrefix 等修改 Base 中的资源，实现一套基础配置适配多环境",
+  "when_used": "需要为不同环境（开发、测试、生产）定制化 Kubernetes 部署配置时",
+  "example": "# overlay/production/kustomization.yaml\napiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\nresources:\n  - ../../base\nnamespace: production\nnamePrefix: prod-\ncommonLabels:\n  env: production\nreplicas:\n  - name: myapp\n    count: 5\npatches:\n  - target:\n      kind: Deployment\n      name: myapp\n    patch: |\n      - op: replace\n        path: /spec/template/spec/containers/0/resources/limits/memory\n        value: 1Gi",
+  "best_practices": ["每个环境一个 Overlay 目录", "仅覆盖需要差异化的配置", "使用变体（variant）组织不同环境"],
+  "common_mistakes": ["Overlay 中重复定义 Base 已有的配置", "patches 路径错误", "namePrefix 导致引用断裂"],
+  "error_cases": [{"error": "patch 应用失败", "solution": "检查 patch 的 target 选择器和 op 路径是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["kubernetes_kustomize-base"], "next_skills": ["kubernetes_kustomize-patch", "kubernetes_kustomize-transformer"], "related_skills": ["kubernetes_kustomize-base", "kubernetes_kustomize-patch"], "scenarios": ["多环境差异化部署", "配置覆盖管理"]},
+  "related_terms": ["kustomize", "kustomize-base", "kustomize-patch"],
+  "tags": ["kustomize", "overlay", "multi-environment"],
+  "source": "Kustomize 官方文档"
+}

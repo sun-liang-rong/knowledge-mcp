@@ -1,0 +1,19 @@
+{
+  "id": "linux_gzip",
+  "term": "gzip",
+  "translation": "GNU 压缩工具",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "Linux 中使用 DEFLATE 算法进行文件压缩和解压的工具，生成 .gz 格式的压缩文件。",
+  "actual_meaning": "gzip 是 Linux 默认的压缩工具，压缩率好、速度快。它会替换原文件（压缩后原文件消失），使用 -k 保留原文件。通常与 tar 配合使用（.tar.gz）。",
+  "when_used": "压缩日志文件节省空间、配合 tar 打包压缩、Web 服务器响应压缩。",
+  "example": "# 压缩文件\ngzip file.txt              # 生成 file.txt.gz（原文件消失）\ngzip -k file.txt           # 保留原文件\ngzip -9 file.txt           # 最大压缩率\n\n# 解压文件\ngunzip file.txt.gz\ngzip -d file.txt.gz\n\n# 查看压缩信息\ngzip -l file.txt.gz\n\n# 压缩多个文件\ngzip *.log\n\n# 配合 tar 使用\ntar -czvf archive.tar.gz /path/to/dir\ntar -xzvf archive.tar.gz",
+  "best_practices": ["使用 -k 保留原文件", "日志文件使用 gzip 压缩节省空间", "配合 tar 使用实现打包压缩", "使用 -l 查看压缩率"],
+  "common_mistakes": ["gzip 默认删除原文件", "对已压缩文件再次压缩（无效果）", "混淆 gzip 和 gunzip 的用法", "未使用 -k 导致原文件丢失"],
+  "error_cases": [{"error": "gzip: file.txt already exists", "solution": "使用 -f 强制覆盖，或先删除已有的 .gz 文件"}, {"error": "gunzip: not in gzip format", "solution": "检查文件是否是 gzip 格式，使用 file 命令确认"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["tar"], "next_skills": ["rsync"], "related_skills": ["tar", "rsync", "find"], "scenarios": ["日志文件压缩归档", "备份数据压缩", "配合 tar 打包分发"]},
+  "related_terms": ["tar", "rsync", "find"],
+  "tags": ["linux", "commands", "compression", "archive"],
+  "source": "Linux 命令手册"
+}

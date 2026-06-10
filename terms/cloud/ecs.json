@@ -1,0 +1,32 @@
+{
+  "id": "cloud_ecs",
+  "term": "ECS",
+  "translation": "容器服务",
+  "layer": "框架层",
+  "category": "cloud",
+  "sub_category": "云计算",
+  "difficulty": "intermediate",
+  "definition": "Amazon Elastic Container Service，是AWS提供的高性能容器编排服务，支持在EC2实例或Fargate无服务器模式下运行和管理Docker容器化应用。",
+  "actual_meaning": "ECS是AWS原生的容器编排平台，核心概念包括集群(Cluster)、任务定义(Task Definition)、服务(Service)和任务(Task)。任务定义描述容器镜像、CPU/内存需求、网络配置等；服务负责维持指定数量的任务运行并支持负载均衡。ECS支持两种计算模式：EC2启动类型（用户管理底层实例）和Fargate启动类型（无需管理服务器）。在实际开发中，ECS是AWS环境中部署容器化应用的首选方案，与AWS生态深度集成。",
+  "when_used": "1. 已有Docker化的应用，需要在AWS上部署和管理时\n2. 希望免去管理底层服务器（选择Fargate模式）时\n3. 需要微服务架构，多个服务独立部署和扩展时\n4. 需要与ALB、CloudWatch等AWS服务深度集成时",
+  "example": "```\n// ECS任务定义示例（JSON）\n{\n  \"family\": \"web-app\",\n  \"networkMode\": \"awsvpc\",\n  \"requiresCompatibilities\": [\"FARGATE\"],\n  \"cpu\": \"256\",\n  \"memory\": \"512\",\n  \"containerDefinitions\": [\n    {\n      \"name\": \"web\",\n      \"image\": \"123456789.dkr.ecr.us-east-1.amazonaws.com/my-app:latest\",\n      \"portMappings\": [\n        {\n          \"containerPort\": 8080,\n          \"protocol\": \"tcp\"\n        }\n      ],\n      \"logConfiguration\": {\n        \"logDriver\": \"awslogs\",\n        \"options\": {\n          \"awslogs-group\": \"/ecs/web-app\",\n          \"awslogs-region\": \"us-east-1\",\n          \"awslogs-stream-prefix\": \"ecs\"\n        }\n      }\n    }\n  ]\n}\n\n# 创建服务\naws ecs create-service \\\n  --cluster my-cluster \\\n  --service-name web-service \\\n  --task-definition web-app:1 \\\n  --desired-count 2 \\\n  --launch-type FARGATE\n```",
+  "common_misunderstanding": "1. 混淆ECS和ECR：ECS是容器编排服务，ECR(Elastic Container Registry)是容器镜像仓库，两者配合使用但功能不同\n2. 认为Fargate模式下不需要关注资源限制：Fargate需要在任务定义中明确指定CPU和内存，配置不当会导致任务无法启动",
+  "error_cases": [
+    {
+      "error": "TASK_FAILED_TO_START",
+      "description": "任务启动失败，通常与网络配置或资源不足有关",
+      "solution": "检查子网是否有可用IP、安全组是否放行所需端口、任务定义的CPU/内存是否满足Fargate最低要求"
+    },
+    {
+      "error": "CannotPullContainerError",
+      "description": "无法拉取容器镜像",
+      "solution": "检查ECR仓库权限（需要ecr:GetAuthorizationToken和ecr:BatchGetImage），确认VPC有NAT网关或VPC端点访问ECR"
+    }
+  ],
+  "related_terms": ["cloud_eks", "cloud_ec2", "cloud_ecr", "cloud_cloudformation", "cloud_iam"],
+  "tags": ["cloud", "云计算", "intermediate", "容器", "Docker", "编排"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

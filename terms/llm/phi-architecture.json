@@ -1,0 +1,19 @@
+{
+  "id": "llm_phi_architecture",
+  "term": "Phi Architecture",
+  "translation": "Phi架构",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "Microsoft开发的小型高效语言模型架构，强调数据质量和训练效率，在小参数量下实现出色性能。",
+  "actual_meaning": "在实际开发中，Phi系列（Phi-1/2/3/3.5）证明了高质量数据可以让小模型达到大模型的效果。Phi-3 Mini（3.8B）在多个基准上匹配更大的模型。适合边缘部署和资源受限场景。",
+  "when_used": "边缘设备部署、资源受限场景、需要小但高性能模型时使用。",
+  "example": "from transformers import AutoModelForCausalLM, AutoTokenizer\nmodel = AutoModelForCausalLM.from_pretrained(\n    'microsoft/Phi-3-mini-4k-instruct',\n    device_map='auto',\n    torch_dtype=torch.float16,\n    trust_remote_code=True\n)\ntokenizer = AutoTokenizer.from_pretrained('microsoft/Phi-3-mini-4k-instruct')\nmessages = [{'role': 'user', 'content': 'What is deep learning?'}]",
+  "best_practices": ["利用小模型的部署优势", "使用量化进一步减小模型", "评估在目标任务上的实际表现"],
+  "common_mistakes": ["小看小模型的能力", "不使用量化导致部署困难", "忽略数据质量对小模型的重要性"],
+  "error_cases": [{"error": "小模型在复杂任务上表现差", "solution": "使用更大的Phi版本或结合RAG增强"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["transformer", "quantization"], "next_skills": ["mistral-architecture"], "related_skills": ["mistral-architecture", "llama-architecture"], "scenarios": ["边缘部署", "资源受限应用"]},
+  "related_terms": ["mistral-architecture", "quantization"],
+  "tags": ["architecture", "phi", "small-model"],
+  "source": "Microsoft 2023-2024"
+}

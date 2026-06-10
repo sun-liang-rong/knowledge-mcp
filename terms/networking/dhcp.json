@@ -1,0 +1,19 @@
+{
+  "id": "networking_dhcp",
+  "term": "DHCP (Dynamic Host Configuration Protocol)",
+  "translation": "动态主机配置协议",
+  "layer": "术语层",
+  "category": "networking",
+  "difficulty": "beginner",
+  "definition": "自动为网络设备分配 IP 地址和其他网络配置参数的协议",
+  "actual_meaning": "DHCP 服务器自动为客户端分配 IP 地址、子网掩码、网关、DNS 等配置，简化网络管理",
+  "when_used": "局域网设备自动获取 IP、云环境实例 IP 分配、IoT 设备网络配置",
+  "example": "# DHCP 四步交互（DORA）\n# 1. Discover: 客户端广播发现\n# 2. Offer: 服务器提供 IP\n# 3. Request: 客户端请求 IP\n# 4. Acknowledge: 服务器确认\n# Linux dhclient\ndhclient eth0\n# 查看租约\ncat /var/lib/dhcp/dhclient.leases\n# 配置 DHCP 服务器（dnsmasq）\n# /etc/dnsmasq.conf\ndhcp-range=192.168.1.100,192.168.1.200,255.255.255.0,24h\ndhcp-option=3,192.168.1.1\ndhcp-option=6,8.8.8.8,8.8.4.4",
+  "best_practices": ["保留静态 IP 给服务器", "合理设置租约时间", "配置 DHCP 备份服务器"],
+  "common_mistakes": ["DHCP 范围与静态 IP 冲突", "租约时间过长导致 IP 浪费", "未配置 DHCP 备份导致单点故障"],
+  "error_cases": [{"error": "DHCP 获取 IP 失败", "solution": "检查 DHCP 服务器状态，确认网络连通性，检查 IP 地址池是否耗尽"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["ip-address"], "next_skills": ["arp"], "related_skills": ["arp", "dns"], "scenarios": ["局域网 IP 管理", "云环境网络配置"]},
+  "related_terms": ["ip-address", "arp", "dns"],
+  "tags": ["dhcp", "ip", "auto-configuration"],
+  "source": "RFC 2131"
+}

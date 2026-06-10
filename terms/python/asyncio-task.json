@@ -1,0 +1,28 @@
+{
+  "id": "python_asyncio_task",
+  "term": "asyncio.Task",
+  "translation": "异步任务",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "asyncio.Task是对协程的封装，将其调度到事件循环中并发执行，支持取消、超时和状态查询。",
+  "actual_meaning": "asyncio并发执行的基本单位，一个Task代表一个正在运行的协程，可以与其他Task并发。",
+  "when_used": "需要并发执行多个协程、需要取消正在运行的操作、需要超时控制。",
+  "example": "import asyncio\nasync def fetch(url):\n    await asyncio.sleep(1)\n    return f'{url} done'\n\nasync def main():\n    task = asyncio.create_task(fetch('http://example.com'))\n    result = await task",
+  "best_practices": [
+    "使用asyncio.create_task()创建任务",
+    "长时间运行的任务设置超时",
+    "不再需要的任务及时取消"
+  ],
+  "common_mistakes": [
+    "忘记await导致协程未执行",
+    "创建任务后不持有引用导致任务被垃圾回收"
+  ],
+  "error_cases": [
+    {"error": "Task was destroyed but it is pending!", "solution": "保持对Task的引用直到完成"}
+  ],
+  "skill_tree": {"level": "senior", "prerequisites": ["asyncio"], "next_skills": ["asyncio-gather", "asyncio-semaphore"], "related_skills": ["async-programming", "event-loop"], "scenarios": ["并发请求", "异步IO"]},
+  "related_terms": ["asyncio-gather", "asyncio-semaphore", "asyncio"],
+  "tags": ["异步编程", "协程", "并发"],
+  "source": "Python标准库asyncio模块"
+}

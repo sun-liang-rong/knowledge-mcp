@@ -1,0 +1,19 @@
+{
+  "id": "typescript_enums-vs-const-enum",
+  "term": "Enums vs const enum",
+  "translation": "枚举与常量枚举对比",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "普通 enum 编译为 JavaScript 对象，const enum 在编译时内联值，不生成运行时代码。",
+  "实际含义": "普通 enum 有运行时存在，支持反向映射；const enum 完全内联，不支持反向映射，但有 tree-shaking 优势。",
+  "when_used": "需要枚举的运行时行为时用 enum；追求零运行时开销时用 const enum 或 as const 替代。",
+  "example": "enum Direction { Up, Down, Left, Right } // 编译为对象\nconst enum Color { Red, Green, Blue } // 编译时内联\nconst dir = Direction.Up; // 运行时访问对象\nconst color = Color.Red; // 编译为 0\n\n// 现代替代方案\nconst STATUS = ['active', 'inactive', 'pending'] as const;\ntype Status = typeof STATUS[number];",
+  "best_practices": ["优先使用 as const + 联合类型替代 enum", "如必须用 enum，避免 const enum（调试困难）", "数字枚举有反向映射，字符串枚举没有"],
+  "common_mistakes": ["const enum 不能被动态访问（如 obj[key]）", "数字枚举允许赋任意数字值（类型不安全）", "const enum 在 isolatedModules 模式下受限"],
+  "error_cases": [{"error": "TS2474: const enum member can only use constant expressions", "solution": "const enum 成员必须是编译时可计算的常量表达式"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["enum"], "next_skills": ["discriminated-union"], "related_skills": ["enum", "as-const", "union-types"], "scenarios": ["状态机设计", "常量集合定义", "协议类型定义"]},
+  "related_terms": ["enum", "as-const", "union-types", "discriminated-union"],
+  "tags": ["type-system", "enum", "comparison"],
+  "source": "TypeScript Handbook"
+}

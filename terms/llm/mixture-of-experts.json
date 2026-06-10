@@ -1,0 +1,19 @@
+{
+  "id": "llm_mixture-of-experts",
+  "term": "Mixture of Experts",
+  "translation": "混合专家模型",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "通过多个专家网络和路由器组成的稀疏激活架构，让模型在不同输入上激活不同的专家子网络。",
+  "actual_meaning": "MoE的核心思想是将大模型分解为多个专家子网络，每个token只激活其中少数几个（通常top-2）。这使得模型总参数量很大但每次推理的计算量较小。Mixtral 8x7B有47B参数但每个token只使用约13B参数的计算。关键挑战包括路由器设计、负载均衡和专家利用率。",
+  "when_used": "1. 构建大规模但高效的LLM\n2. 多语言模型训练\n3. 需要大容量但低延迟的场景\n4. 多任务学习\n5. 条件计算和自适应推理",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nclass Expert(nn.Module):\n    def __init__(self, d_model, d_ff):\n        super().__init__()\n        self.w1 = nn.Linear(d_model, d_ff)\n        self.w2 = nn.Linear(d_ff, d_model)\n        self.w3 = nn.Linear(d_model, d_ff)  # SwiGLU\n    \n    def forward(self, x):\n        return self.w2(F.silu(self.w1(x)) * self.w3(x))\n\nclass MoELayer(nn.Module):\n    def __init__(self, d_model, d_ff, num_experts=8, top_k=2):\n        super().__init__()\n        self.num_experts = num_experts\n        self.top_k = top_k\n        self.experts = nn.ModuleList([Expert(d_model, d_ff) for _ in range(num_experts)])\n        self.router = nn.Linear(d_model, num_experts, bias=False)\n    \n    def forward(self, x):\n        # x: [batch, seq_len, d_model]\n        B, T, D = x.shape\n        x_flat = x.view(-1, D)  # [B*T, D]\n        \n        # 路由器计算\n        router_logits = self.router(x_flat)  # [B*T, num_experts]\n        routing_weights = F.softmax(router_logits, dim=-1)\n        \n        # 选择top-k专家\n        topk_weights, topk_indices = torch.topk(routing_weights, self.top_k, dim=-1)\n        topk_weights = topk_weights / topk_weights.sum(dim=-1, keepdim=True)  # 归一化\n        \n        # 稀疏计算\n        output = torch.zeros_like(x_flat)\n        for i in range(self.top_k):\n            expert_idx = topk_indices[:, i]  # [B*T]\n            weight = topk_weights[:, i].unsqueeze(-1)  # [B*T, 1]\n            \n            for e in range(self.num_experts):\n                mask = (expert_idx == e)\n                if mask.any():\n                    expert_input = x_flat[mask]\n                    expert_output = self.experts[e](expert_input)\n                    output[mask] += weight[mask] * expert_output\n        \n        return output.view(B, T, D)\n\n# 辅助损失：负载均衡\ndef load_balancing_loss(routing_weights, topk_indices, num_experts):\n    \"\"\"确保专家被均匀使用\"\"\"\n    # f_i: 分配给专家i的token比例\n    # P_i: 路由到专家i的平均概率\n    one_hot = F.one_hot(topk_indices, num_experts).float()\n    f = one_hot.mean(dim=0).mean(dim=0)  # 专家使用频率\n    P = routing_weights.mean(dim=0)  # 平均路由概率\n    \n    return num_experts * (f * P).sum()  # 辅助损失\n```",
+  "best_practices": ["使用辅助损失保证负载均衡", "选择合适的专家数量和top-k值", "使用容量因子控制每个专家的token数量", "训练时监控专家利用率"],
+  "common_mistakes": ["负载不均衡导致部分专家未被使用", "top-k选择不当影响性能", "辅助损失权重过大影响主任务", "不监控路由器的熵导致模式坍塌"],
+  "error_cases": [{"error": "专家负载不均", "solution": "增加辅助损失权重，使用容量限制"}, {"error": "路由器坍塌", "solution": "添加噪声到路由器logits，使用探索策略"}, {"error": "显存占用大", "solution": "使用专家并行，按需加载专家"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["transformer", "deep-learning", "distributed-training"], "next_skills": ["moe-training", "expert-parallelism"], "related_skills": ["transformer", "llm", "distributed-training"], "scenarios": ["大规模模型", "高效推理", "多语言模型"]},
+  "related_terms": ["mixtral", "expert-routing", "load-balancing", "sparse-activation"],
+  "tags": ["LLM", "MoE", "稀疏模型", "高效架构"],
+  "source": "Switch MoE(Fedus et al. 2021), Mixtral(Jiang et al. 2024)"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_compose_scale",
+  "term": "Docker Compose Scale",
+  "translation": "Docker Compose 服务扩展",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "docker compose up --scale 命令用于指定服务的容器实例数量，实现简单的水平扩展。",
+  "actual_meaning": "在开发和测试环境中快速扩展服务副本数量，需要注意端口冲突和有状态服务的限制。",
+  "when_used": "本地测试负载均衡效果、开发环境模拟多实例场景、简单场景下的服务扩展。",
+  "example": "docker compose up -d --scale web=3 --scale worker=2",
+  "best_practices": ["配合负载均衡器使用", "确保服务是无状态的", "使用动态端口分配避免冲突"],
+  "common_mistakes": ["固定端口映射导致扩展失败", "未处理有状态服务的数据一致性", "忽略资源限制导致主机过载"],
+  "error_cases": [{"error": "Bind for 0.0.0.0:8080 failed: port is already allocated", "solution": "使用动态端口映射 'ports: - 8080' 而非 '8080:8080'"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-compose-v2"], "next_skills": ["docker-swarm-service", "kubernetes-hpa"], "related_skills": ["load-balancer-net"], "scenarios": ["本地负载测试", "开发环境多实例", "简单扩展场景"]},
+  "related_terms": ["docker-swarm-service", "docker-compose-depends-on"],
+  "tags": ["docker", "compose", "scaling"],
+  "source": "https://docs.docker.com/compose/reference/up/"
+}

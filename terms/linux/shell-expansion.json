@@ -1,0 +1,20 @@
+{
+  "id": "linux_shell-expansion",
+  "term": "Shell Expansion",
+  "翻译": "Shell 展开",
+  "translation": "Shell 扩展",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "Shell 在执行命令前对特殊字符和模式进行替换和展开的机制，包括通配符展开、变量展开、命令替换等。",
+  "actual_meaning": "Shell 展开是 Bash 处理命令行的底层机制。理解展开顺序（花括号 → 波浪号 → 变量 → 命令替换 → 通配符 → 分词）能避免很多诡异的 Bug。引号（单引号/双引号）控制展开行为。",
+  "when_used": "编写 Shell 脚本时、理解命令行参数处理时、排查变量展开导致的意外行为时。",
+  "example": "# 通配符展开（Globbing）\nls *.txt              # 匹配所有 .txt 文件\nrm file{1,2,3}.txt    # 花括号展开：file1.txt file2.txt file3.txt\n\n# 变量展开\necho ${HOME}/logs     # 波浪号和变量展开\necho ${var:-default}  # 默认值\necho ${#var}          # 变量长度\n\n# 命令替换\ntoday=$(date +%Y-%m-%d)\nfiles=$(ls *.txt)\n\n# 算术展开\necho $((2 + 3))       # 结果：5\n\n# 引号的区别\necho \"$HOME\"          # 双引号：展开变量 → /home/user\necho '$HOME'          # 单引号：不展开 → $HOME\n\n# 防止展开\nrm -i *.txt           # 通配符在 rm 执行前展开\nrm -i \"*.txt\"         # 引号阻止展开，尝试删除名为 *.txt 的文件",
+  "best_practices": ["变量引用使用双引号防止分词和通配符展开", "文件路径中包含空格时必须加引号", "使用 $() 而非反引号进行命令替换", "理解单引号和双引号的区别"],
+  "common_mistakes": ["变量未加引号导致空值时命令出错", "混淆单引号和双引号的展开行为", "文件名含空格时未加引号", "不了解展开顺序导致意外结果"],
+  "error_cases": [{"error": "rm: cannot remove '*.txt': No such file or directory", "solution": "文件名被引号包裹阻止了通配符展开，去掉引号"}, {"error": "变量值含空格导致命令参数错误", "solution": "使用双引号包裹变量：\"$variable\""}],
+  "skill_tree": {"level": "mid", "prerequisites": ["environment-variables-linux", "bashrc"], "next_skills": ["shell-scripting"], "related_skills": ["bashrc", "profile", "environment-variables-linux"], "scenarios": ["编写健壮的 Shell 脚本", "理解命令行参数处理", "排查变量展开相关 Bug"]},
+  "related_terms": ["environment-variables-linux", "bashrc", "profile"],
+  "tags": ["linux", "shell", "expansion", "bash"],
+  "source": "Bash 参考手册"
+}

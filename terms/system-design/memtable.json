@@ -1,0 +1,19 @@
+{
+  "id": "system-design_memtable",
+  "term": "MemTable",
+  "translation": "内存表",
+  "layer": "术语层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "LSM-Tree中接收写入的内存有序数据结构，通常使用跳表(Skip List)或红黑树实现，满后刷盘成为SSTable。",
+  "actual_meaning": "MemTable是LSM-Tree写入路径的第一站，提供高速的内存写入和有序遍历能力，同时配合WAL保证数据持久性。",
+  "when_used": "当理解LSM-Tree的写入流程或配置存储引擎的内存使用时需要了解MemTable。",
+  "example": "// MemTable实现 (跳表)\npublic class MemTable {\n  private final SkipList<String, byte[]> skipList = new SkipList<>();\n  private long size = 0;\n  private final long maxSize;\n  \n  public void put(String key, byte[] value) {\n    skipList.put(key, value);\n    size += key.length() + value.length;\n  }\n  \n  public boolean isFull() {\n    return size >= maxSize;\n  }\n  \n  // 转换为SSTable写入磁盘\n  public SSTable flushToDisk(String filePath) {\n    SSTableWriter writer = new SSTableWriter(filePath);\n    for (var entry : skipList) {\n      writer.append(entry.getKey(), entry.getValue());\n    }\n    return writer.finish();\n  }\n}\n\n// RocksDB MemTable配置\noptions.setWriteBufferSize(64 << 20);  // 64MB\noptions.setMaxWriteBufferNumber(4);     // 最大MemTable数\noptions.setMinWriteBufferNumberToMerge(1); // flush前合并数",
+  "best_practices": ["合理设置MemTable大小(通常64MB-256MB)", "使用跳表实现保证有序性", "配合WAL保证持久性", "监控MemTable数量避免内存溢出"],
+  "common_mistakes": ["MemTable设置过大导致内存压力", "不配合WAL使用导致数据丢失", "忽略Immutable MemTable对写入的影响"],
+  "error_cases": [{"error": "写入被阻塞(MemTable满)", "solution": "增加maxWriteBufferNumber或writeBufferSize"}, {"error": "内存使用过高", "solution": "减小writeBufferSize或增加flush频率"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_lsm-tree"], "next_skills": ["system-design_sstable"], "related_skills": ["system-design_skip-list"], "scenarios": ["存储引擎配置", "写入性能优化", "内存管理"]},
+  "related_terms": ["lsm-tree", "sstable", "skip-list"],
+  "tags": ["storage", "memory", "lsm-tree"],
+  "source": "LevelDB/RocksDB文档"
+}

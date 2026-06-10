@@ -1,0 +1,19 @@
+{
+  "id": "frontend_cumulative_layout_shift",
+  "term": "Cumulative Layout Shift (CLS)",
+  "translation": "累积布局偏移",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "Core Web Vitals 指标之一，衡量页面整个生命周期中所有意外布局偏移的累积值，反映页面视觉稳定性。",
+  "actual_meaning": "CLS 通过「影响分数」x「距离分数」计算每次布局偏移的严重程度，并累加形成会话窗口中的总分。使用最大会话窗口（5 秒内、最多 5 个会话窗口）取最大值。CLS 排除用户主动交互（hadRecentInput=true）引起的偏移。目标值 <= 0.1。",
+  "when_used": "1. 衡量页面视觉稳定性\n2. 优化 SEO 排名的 Core Web Vitals\n3. 排查页面元素跳动问题\n4. 优化图片和字体加载体验",
+  "example": "```javascript\n// 使用 web-vitals 监控 CLS\nimport { onCLS } from 'web-vitals';\nonCLS(({ name, value, entries }) => {\n  console.log(`CLS: ${value.toFixed(4)}`);\n  entries.forEach(entry => {\n    entry.sources?.forEach(source => {\n      console.log('偏移元素:', source.node);\n      console.log('前矩形:', source.previousRect);\n      console.log('当前矩形:', source.currentRect);\n    });\n  });\n});\n\n// 手动监控\nlet sessionValue = 0;\nlet sessionEntries = [];\nconst observer = new PerformanceObserver((list) => {\n  for (const entry of list.getEntries()) {\n    if (!entry.hadRecentInput) {\n      sessionEntries.push(entry);\n      sessionValue += entry.value;\n    }\n  }\n  console.log('当前会话 CLS:', sessionValue.toFixed(4));\n});\nobserver.observe({ type: 'layout-shift', buffered: true });\n\n// CLS 阈值:\n// Good: <= 0.1\n// Needs Improvement: 0.1 - 0.25\n// Poor: > 0.25\n```",
+  "best_practices": ["为图片和视频预设宽高比（aspect-ratio）", "使用 CSS contain 或 content-visibility 隔离动态区域", "使用骨架屏为异步加载内容预留空间", "Web 字体使用 font-display: optional 或尺寸调整"],
+  "common_mistakes": ["将 transform 动画误算入 CLS（transform 不触发布局偏移）", "忽略第三方广告和嵌入引起的 CLS", "CLS 计算方式随规范更新而变化，未跟进最新算法", "仅测量首次加载 CLS 而非完整会话"],
+  "error_cases": [{"error": "CLS 持续 > 0.25", "solution": "使用 onCLS 的 entries 定位具体偏移源：检查未设尺寸的媒体、动态插入的元素、字体加载"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["layout-shift", "performance-observer"], "next_skills": ["speed-index"], "related_skills": ["largest-contentful-paint", "render-blocking"], "scenarios": ["视觉稳定性", "Core Web Vitals", "SEO 优化"]},
+  "related_terms": ["layout-shift", "largest-contentful-paint", "speed-index"],
+  "tags": ["frontend", "性能", "Core Web Vitals", "布局"],
+  "source": "开发者知识图谱"
+}

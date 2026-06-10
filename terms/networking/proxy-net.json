@@ -1,0 +1,19 @@
+{
+  "id": "networking_proxy_net",
+  "term": "Proxy Server",
+  "translation": "代理服务器",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "代理服务器是客户端和目标服务器之间的中间层，转发客户端请求并返回响应，可用于缓存、过滤、匿名访问和负载均衡。",
+  "actual_meaning": "代理在开发中广泛用于反向代理（Nginx）、API网关、正向代理（访问控制）、CDN、Web应用防火墙等场景。理解正向代理和反向代理的区别是基础。",
+  "when_used": "Web服务器部署、API网关、访问控制、内容缓存、安全防护。",
+  "example": "# Nginx反向代理配置\nserver {\n    listen 80;\n    server_name api.example.com;\n    location / {\n        proxy_pass http://backend:3000;\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n}",
+  "best_practices": ["正确传递客户端真实IP", "配置代理超时时间", "启用访问日志记录", "使用健康检查确保后端可用"],
+  "common_mistakes": ["未正确设置X-Forwarded-For导致IP获取错误", "代理超时设置不当", "忽略WebSocket的代理配置", "代理层丢失原始请求头"],
+  "error_cases": [{"error": "502 Bad Gateway", "solution": "检查后端服务是否正常运行，确认proxy_pass地址正确"}, {"error": "代理层循环重定向", "solution": "检查代理和应用的重定向逻辑，避免无限循环"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["http", "ip-address"], "next_skills": ["reverse-proxy-net", "load-balancer-net", "cdn-net"], "related_skills": ["ssl-tls-handshake", "dns-resolution"], "scenarios": ["Web部署", "API网关", "安全防护"]},
+  "related_terms": ["reverse-proxy-net", "forward-proxy", "load-balancer-net", "nginx"],
+  "tags": ["架构", "中间层", "转发", "缓存"],
+  "source": "RFC 7230"
+}

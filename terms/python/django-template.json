@@ -1,0 +1,19 @@
+{
+  "id": "python_django-template",
+  "term": "Django Template",
+  "translation": "Django 模板",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "Django Template 是 Django 的模板引擎，使用 {{ 变量 }} 和 {% 标签 %} 语法将数据渲染为 HTML，支持模板继承和包含。",
+  "actual_meaning": "Template 实现了视图逻辑与表现层的分离，支持模板继承减少重复代码。",
+  "when_used": "需要渲染 HTML 页面时使用。",
+  "example": "## base.html\n<!DOCTYPE html>\n<html>\n<head><title>{% block title %}My Site{% endblock %}</title></head>\n<body>\n  {% block content %}{% endblock %}\n  {% include 'footer.html' %}\n</body>\n</html>\n\n## article_list.html\n{% extends 'base.html' %}\n{% block title %}Articles{% endblock %}\n{% block content %}\n<h1>Articles</h1>\n{% for article in articles %}\n  <article>\n    <h2>{{ article.title }}</h2>\n    <p>{{ article.content|truncatewords:50 }}</p>\n    <span>By {{ article.author.get_full_name }}</span>\n  </article>\n{% empty %}\n  <p>No articles yet.</p>\n{% endfor %}\n{% endblock %}",
+  "best_practices": ["使用模板继承减少重复", "使用 include 复用组件", "使用自定义过滤器处理复杂逻辑", "模板中避免复杂业务逻辑"],
+  "common_mistakes": ["模板路径配置错误导致 TemplateDoesNotExist", "变量名拼写错误导致静默失败", "在模板中执行复杂查询导致 N+1 问题"],
+  "error_cases": [{"error": "TemplateDoesNotExist", "solution": "检查 TEMPLATES 配置中的 DIRS 设置"}, {"error": "TemplateSyntaxError", "solution": "检查模板标签语法是否正确"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["django"], "next_skills": ["django-form"], "related_skills": ["jinja2", "mako"], "scenarios": ["页面渲染", "邮件模板", "报告生成"]},
+  "related_terms": ["django-view", "django-form"],
+  "tags": ["django", "template", "html", "rendering"],
+  "source": "Django Documentation"
+}

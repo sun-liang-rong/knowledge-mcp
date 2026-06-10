@@ -1,0 +1,19 @@
+{
+  "id": "testing_test-diamond",
+  "term": "Test Diamond",
+  "translation": "测试钻石",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "对测试金字塔的现代演进，强调中间层集成测试的重要性，形成底部和顶部较少、中间最多的钻石形状。",
+  "实际_meaning": "测试钻石模型认为，在微服务和现代Web应用中，集成测试（特别是契约测试和API测试）的价值最高。它建议减少顶层E2E测试和底层细粒度单元测试，增加中间层的集成测试和组件测试。这与Spotify等公司的实践一致。",
+  "when_used": "1. 微服务架构测试策略\n2. 现代Web应用测试\n3. 契约测试驱动的开发\n4. 组件化开发测试",
+  "example": "```\n测试钻石结构:\n\n        /\\\n       /  \\        E2E测试 (少量)\n      / E2E\\       - 关键用户旅程\n     /------\\      \n    /        \\     \n   /Integration\\   集成/契约测试 (最多)\n  /   & Contract \\  - API测试，契约测试\n /     Tests      \\ - 组件集成测试\n/------------------\\\n\\                  /\n \\   Unit Tests   /  单元测试 (适量)\n  \\              /   - 核心业务逻辑\n   \\            /    - 纯函数测试\n    \\----------/\n\n// 测试钻石实践\ncode\n// 重点投资集成测试\nconst testStrategy = {\n  unit: {\n    focus: 'Pure business logic',\n    examples: ['计算函数', '数据转换', '验证规则'],\n    tools: ['vitest', 'jest']\n  },\n  integration: {\n    focus: 'Component interaction',\n    examples: ['API端点', '数据库操作', '服务间通信', '契约测试'],\n    tools: ['supertest', 'pact', 'testcontainers'],\n    coverage: 'HIGH'  // 重点投资\n  },\n  e2e: {\n    focus: 'Critical user journeys only',\n    examples: ['登录流程', '支付流程'],\n    tools: ['playwright', 'cypress']\n  }\n};\n\n// 契约测试驱动的微服务测试\ndescribe('User Service Contract', () => {\n  it('should provide user data matching contract', async () => {\n    const response = await request(app).get('/api/users/1');\n    \n    // 验证响应符合契约\n    expect(response.status).toBe(200);\n    expect(response.body).toMatchSchema(userSchema);\n  });\n});\n\n// 组件测试（React Testing Library）\ndescribe('UserCard Component', () => {\n  it('should render user info correctly', () => {\n    render(<UserCard user={{ name: 'John', email: 'john@example.com' }} />);\n    \n    expect(screen.getByText('John')).toBeInTheDocument();\n    expect(screen.getByText('john@example.com')).toBeInTheDocument();\n  });\n});\n```",
+  "best_practices": ["投资集成测试获得最大回报", "使用契约测试替代部分E2E", "组件测试覆盖UI逻辑", "E2E只测关键路径"],
+  "common_mistakes": ["不理解钻石模型的适用场景", "盲目减少单元测试", "忽略契约测试的价值", "E2E测试仍然过多"],
+  "error_cases": [{"error": "集成测试成本高", "solution": "使用TestContainers简化环境"}, {"error": "契约测试复杂", "solution": "从关键接口开始，逐步扩展"}, {"error": "单元测试不足", "solution": "核心逻辑仍需充分的单元测试"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["test-pyramid", "integration-test"], "next_skills": ["contract-test", "component-testing"], "related_skills": ["contract-test", "test-pyramid", "integration-test"], "scenarios": ["微服务测试", "现代Web应用", "组件化开发"]},
+  "related_terms": ["test-pyramid", "contract-test", "integration-test", "component-testing"],
+  "tags": ["测试", "测试策略", "测试钻石", "微服务"],
+  "source": "Spotify工程博客, 测试策略演进"
+}

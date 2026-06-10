@@ -1,0 +1,19 @@
+{
+  "id": "python_asyncio-runner",
+  "term": "asyncio.Runner",
+  "translation": "asyncio 运行器",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "asyncio.Runner 是 Python 3.11+ 引入的异步入口管理器，提供比 asyncio.run() 更灵活的事件循环生命周期管理，支持自定义 loop_factory。",
+  "actual_meaning": "Runner 解决了 asyncio.run() 无法自定义事件循环实现的问题，适合需要使用 uvloop 等替代事件循环的场景。",
+  "when_used": "需要自定义事件循环工厂或在多处复用同一事件循环配置时使用。",
+  "example": "import asyncio\n\nasync def main():\n    print('Hello')\n    await asyncio.sleep(1)\n    print('World')\n\n# Python 3.11+\nasync with asyncio.Runner() as runner:\n    runner.run(main())\n    runner.run(another_coro())\n\n# 使用 uvloop\nasync with asyncio.Runner(loop_factory=uvloop.new_event_loop) as runner:\n    runner.run(main())",
+  "best_practices": ["Python 3.11+ 优先使用 Runner 替代 run()", "需要自定义事件循环时使用 loop_factory 参数", "使用 async with 确保事件循环正确清理"],
+  "common_mistakes": ["在 Python 3.10 及以下版本使用 Runner", "未使用 async with 导致事件循环未正确关闭", "与 asyncio.run() 混用导致嵌套事件循环"],
+  "error_cases": [{"error": "AttributeError: module 'asyncio' has no attribute 'Runner'", "solution": "升级到 Python 3.11 或使用 asyncio.run() 替代"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["asyncio"], "next_skills": ["asyncio-task", "asyncio-gather"], "related_skills": ["uvloop"], "scenarios": ["自定义事件循环", "异步应用入口", "uvloop 集成"]},
+  "related_terms": ["asyncio-task", "asyncio-gather"],
+  "tags": ["asyncio", "event-loop", "python3.11"],
+  "source": "Python asyncio Documentation"
+}

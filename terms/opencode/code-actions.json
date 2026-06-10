@@ -1,0 +1,19 @@
+{
+  "id": "opencode_code-actions",
+  "term": "Code Actions",
+  "translation": "代码操作",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "编辑器基于当前代码上下文提供的快速修复和重构建议，通过灯泡图标或快捷键触发。",
+  "actual_meaning": "代码操作是 LSP 提供的上下文感知功能，包括自动导入、快速修复错误、重构建议等，是高效编程的重要工具。",
+  "when_used": "代码有错误或警告需要修复、需要自动导入模块、或执行上下文相关的重构时。",
+  "example": "```typescript\n// VS Code 代码操作:\n// Ctrl+. 或点击灯泡图标触发\n\n// 1. 自动导入\nfunction useUser() {\n  return new UserService();  // Ctrl+. -> Import 'UserService' from './user.service'\n}\n\n// 2. 快速修复\nconst user: User = null;  // Error -> Ctrl+. -> Add ! assertion or check null\n\n// 3. 实现接口\ninterface Repository<T> {\n  findById(id: string): Promise<T>;\n  save(entity: T): Promise<T>;\n}\nclass UserRepo implements Repository<User> {\n  // Ctrl+. -> Implement interface methods\n}\n\n// 4. 添加缺失的属性\nconst config: Config = {};  // Ctrl+. -> Add missing properties\n```",
+  "best_practices": ["使用 Ctrl+. 快速访问代码操作", "利用自动导入减少手动操作", "在错误处使用快速修复"],
+  "common_mistakes": ["不使用代码操作手动处理", "忽略可用的快速修复"],
+  "error_cases": [{"error": "No code actions available", "solution": "检查语言服务器是否正常运行"}, {"error": "Wrong action suggested", "solution": "提供更多上下文或手动处理"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["code-navigation"], "next_skills": ["code-refactoring-oc"], "related_skills": ["code-completion", "inline-chat"], "scenarios": ["快速修复", "自动导入", "代码生成"]},
+  "related_terms": ["code-completion", "code-refactoring-oc", "inline-chat"],
+  "tags": ["quick-fix", "code-actions", "lsp"],
+  "source": "https://code.visualstudio.com/docs/editor/editingevolved"
+}

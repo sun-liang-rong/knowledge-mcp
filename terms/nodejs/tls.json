@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_tls",
+  "term": "tls",
+  "translation": "TLS/SSL 模块",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "advanced",
+  "definition": "Node.js 内置的 TLS/SSL 模块，基于 OpenSSL 实现加密通信，是 HTTPS 的底层基础。",
+  "实际含义": "在 TCP 连接之上添加 TLS 加密层，支持证书验证、SNI、ALPN 协议协商等安全通信特性。",
+  "when_used": "创建 HTTPS 服务、实现加密 TCP 通信、双向 TLS 认证（mTLS）。",
+  "example": "const tls = require('tls');\nconst fs = require('fs');\n\n// TLS 服务器\nconst server = tls.createServer({\n  key: fs.readFileSync('server-key.pem'),\n  cert: fs.readFileSync('server-cert.pem'),\n  ca: fs.readFileSync('ca-cert.pem')\n}, (socket) => {\n  socket.write('Welcome to TLS server\\n');\n  socket.pipe(socket);\n});\n\n// TLS 客户端\nconst client = tls.connect(8443, 'localhost', {\n  ca: fs.readFileSync('ca-cert.pem')\n}, () => {\n  console.log('Connected securely');\n});",
+  "best_practices": ["生产环境始终使用有效的 SSL 证书", "定期轮换证书和密钥", "使用 TLS 1.2+ 版本，禁用不安全的加密套件"],
+  "common_mistakes": ["使用自签名证书时忘记配置 CA", "证书过期导致连接失败", "在生产环境禁用证书验证"],
+  "error_cases": [{"error": "UNABLE_TO_VERIFY_LEAF_SIGNATURE", "solution": "提供正确的 CA 证书或配置 rejectUnauthorized: false（仅限开发）"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["crypto", "net"], "next_skills": [], "related_skills": ["crypto", "dns", "net"], "scenarios": ["HTTPS 服务搭建", "微服务 mTLS", "安全通信"]},
+  "related_terms": ["SSL", "HTTPS", "certificate", "OpenSSL", "mTLS"],
+  "tags": ["core-module", "security", "encryption"],
+  "source": "Node.js Documentation"
+}

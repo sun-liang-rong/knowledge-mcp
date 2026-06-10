@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_unhandled_rejection",
+  "term": "Unhandled Promise Rejection",
+  "translation": "未处理的 Promise 拒绝",
+  "layer": "概念层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Promise 被 reject 后没有 .catch() 或 try/catch 处理的情况，Node.js 15+ 默认会导致进程退出。",
+  "actual_meaning": "Node.js 14 及以下仅警告未处理的 Promise 拒绝，Node.js 15+ 默认以非零退出码退出。可通过 process.on('unhandledRejection') 监听。与 uncaughtException 类似，不建议在处理器中继续运行。最佳实践是始终为 Promise 添加错误处理。",
+  "when_used": "1. Promise 错误的全局监控\n2. 异步代码的安全网\n3. 第三方库 Promise 错误捕获\n4. 开发环境调试未处理的 rejection",
+  "example": "```javascript\n// 监听未处理的 Promise 拒绝\nprocess.on('unhandledRejection', (reason, promise) => {\n  console.error('未处理的 rejection:', reason);\n  console.error('Promise:', promise);\n\n  // 记录错误后退出\n  logger.error({ reason, promise });\n  process.exit(1);\n});\n\n// 正确的 Promise 错误处理\n// 方法 1: try/catch\nasync function fetchData() {\n  try {\n    const data = await apiCall();\n    return data;\n  } catch (error) {\n    logger.error(error);\n    return null;\n  }\n}\n\n// 方法 2: .catch()\nfetch('/api/data')\n  .then(res => res.json())\n  .catch(error => {\n    logger.error(error);\n    return null;\n  });\n\n// 方法 3: 全局 handler 辅助函数\nfunction safeAsync(fn) {\n  return (...args) => fn(...args).catch((error) => {\n    logger.error(error);\n  });\n}\n\napp.get('/api/users', safeAsync(async (req, res) => {\n  const users = await db.findUsers();\n  res.json(users);\n}));\n```",
+  "best_practices": ["始终为 async 函数添加 try/catch", "使用 .catch() 处理 Promise 链", "Express 中使用 async 错误处理中间件", "在 unhandledRejection 中记录错误后退出"],
+  "common_mistakes": ["忘记 await 导致 Promise rejection 未被 catch", "async 函数作为回调未包装错误处理", "依赖 unhandledRejection 作为正常的错误处理", "在 unhandledRejection 中继续运行程序"],
+  "error_cases": [{"error": "UnhandledPromiseRejectionWarning", "solution": "找到对应的 Promise 链添加 .catch() 或在 async 函数中添加 try/catch"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["uncaught-exception", "promise"], "next_skills": ["graceful-shutdown-node"], "related_skills": ["signal-handling", "async-local-storage"], "scenarios": ["错误处理", "异步安全", "进程稳定性"]},
+  "related_terms": ["uncaught-exception", "promise", "graceful-shutdown-node"],
+  "tags": ["nodejs", "Promise", "错误处理", "异步"],
+  "source": "开发者知识图谱"
+}

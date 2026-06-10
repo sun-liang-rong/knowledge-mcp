@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-user-prompt-cc",
+  "term": "Claude Code User Prompt",
+  "translation": "Claude Code用户提示",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "用户在Claude Code中输入的自然语言指令和问题",
+  "actual_meaning": "用户提示是驱动Claude Code工作的核心输入。可以是简单的代码问题、复杂的任务描述、或对之前输出的反馈。提示质量直接影响Claude的输出质量",
+  "when_used": "所有与Claude Code的交互都通过用户提示进行",
+  "example": "// 简单提示\n请帮我给UserService添加日志功能\n\n// 复杂提示\n请分析这个文件的性能问题，找出瓶颈并提供优化方案。注意保持API兼容性。\n\n// 上下文引用\n@src/auth/login.ts 请检查这个文件的安全漏洞",
+  "best_practices": ["提供清晰具体的任务描述", "引用相关文件路径", "说明约束条件和期望", "分步骤描述复杂任务"],
+  "common_mistakes": ["提示过于模糊导致输出不相关", "一次提出过多不相关任务", "未提供足够的上下文信息"],
+  "error_cases": [{"error": "Claude的输出与期望不符", "solution": "提供更具体的描述，引用相关文件，明确约束条件"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["claude-code"], "next_skills": ["claude-assistant-prompt-cc"], "related_skills": ["claude-system-prompt-cc"], "scenarios": ["日常开发", "任务描述"]},
+  "related_terms": ["claude-system-prompt-cc", "claude-assistant-prompt-cc"],
+  "tags": ["prompt", "user", "input", "instruction"],
+  "source": "Claude Code文档"
+}

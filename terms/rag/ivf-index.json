@@ -1,0 +1,19 @@
+{
+  "id": "rag_ivf-index",
+  "term": "IVF Index (Inverted File Index)",
+  "translation": "倒排文件索引",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "通过K-Means聚类将向量空间划分为多个区域，查询时只搜索最近的几个聚类中心，减少搜索范围。",
+  "actual_meaning": "IVF在实际开发中适合大规模向量检索，通过调整nlist(聚类数)和nprobe(搜索聚类数)平衡速度和精度。",
+  "when_used": "当向量规模大、内存有限且可以接受一定精度损失时使用IVF索引。",
+  "example": "// IVF索引参数\n// nlist: 聚类中心数量 (通常sqrt(n))\n// nprobe: 查询时搜索的聚类数 (越大越精确)\n\n// FAISS IVF\nconst quantizer = new faiss.IndexFlatIP(1536);\nconst index = new faiss.IndexIVFFlat(quantizer, 1536, 1000);  // 1000个聚类\nindex.nprobe = 50;  // 搜索50个最近聚类\nindex.train(vectors);  // 需要训练\nindex.add(vectors);\n\n// IVF+PQ组合\nconst index = new faiss.IndexIVFPQ(\n  quantizer, 1536, 1000,  // nlist\n  16,   // 子量化器数\n  8     // 每个子量化器的比特数\n);\n\n// 配置示例\nconst config = {\n  nlist: 1000,      // 聚类数\n  nprobe: 50,       // 搜索聚类数\n  metric: 'L2' | 'IP'  // 距离度量\n};",
+  "best_practices": ["nlist设为sqrt(数据量)", "nprobe根据精度需求调整", "大数据集先训练再添加", "与PQ结合降低内存"],
+  "common_mistakes": ["不训练直接添加数据", "nprobe过小导致召回率低", "nlist与数据量不匹配"],
+  "error_cases": [{"error": "召回率低", "solution": "增大nprobe或增加nlist"}, {"error": "训练时间过长", "solution": "使用数据子集训练或减少nlist"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["rag_vector-index"], "next_skills": ["rag_pq-index"], "related_skills": ["rag_hnsw-index"], "scenarios": ["大规模向量检索", "内存受限场景", "批量搜索"]},
+  "related_terms": ["vector-index", "pq-index", "faiss-index"],
+  "tags": ["index", "ivf", "clustering"],
+  "source": "FAISS文档"
+}

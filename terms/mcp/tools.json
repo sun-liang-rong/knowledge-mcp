@@ -1,0 +1,19 @@
+{
+  "id": "mcp_tools",
+  "term": "MCP Tools",
+  "translation": "MCP工具",
+  "layer": "Agent层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中服务器暴露给客户端调用的可执行功能。",
+  "actual_meaning": "MCP Tools是服务器提供的可调用函数，客户端（如AI Agent）可以通过标准协议调用这些工具来执行操作。每个工具有名称、描述和参数schema。",
+  "when_used": "1. AI Agent调用外部服务\n2. IDE集成开发工具\n3. 自动化工作流",
+  "example": "```javascript\n// MCP服务器定义工具\nconst server = new McpServer({ name: 'weather-server' });\n\nserver.tool(\n  'get_weather',\n  '获取指定城市的天气',\n  { city: z.string().describe('城市名称') },\n  async ({ city }) => {\n    const weather = await fetchWeather(city);\n    return { content: [{ type: 'text', text: JSON.stringify(weather) }] };\n  }\n);\n```",
+  "best_practices": ["为工具提供清晰的描述", "使用JSON Schema定义参数"],
+  "common_mistakes": ["工具描述不够详细导致模型选错", "未处理工具执行异常"],
+  "error_cases": [{"error": "工具调用参数类型错误", "solution": "使用zod等库进行参数验证"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_basics"], "next_skills": ["mcp_resources", "mcp_prompts"], "related_skills": ["tool_calling"], "scenarios": ["AI工具集成", "IDE插件"]},
+  "related_terms": ["mcp_resources", "mcp_prompts", "tool_calling"],
+  "tags": ["mcp", "agent", "tools"],
+  "source": "开发者知识图谱"
+}

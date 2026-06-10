@@ -1,0 +1,38 @@
+{
+  "id": "devops_cypress",
+  "term": "Cypress",
+  "translation": "Cypress端到端测试框架",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "面向现代Web应用的开源端到端测试框架，支持在浏览器中实时调试，提供时间旅行、自动等待等特性。",
+  "actual_meaning": "Cypress是前端E2E测试的主流选择。与Selenium不同，Cypress运行在浏览器内部，可以访问应用的每一个层级。它提供自动等待（不需要手动sleep）、时间旅行（查看每一步的快照）、实时重载、网络请求拦截等特性。Cypress使用Mocha作为测试框架，Chai作为断言库。",
+  "when_used": "1. Web应用需要端到端测试时\n2. 前端团队需要编写E2E测试时\n3. 需要在CI/CD中运行自动化UI测试时\n4. 需要调试复杂的用户交互流程时",
+  "example": "```javascript\n// cypress/e2e/login.cy.js\ndescribe('用户登录', () => {\n  beforeEach(() => {\n    cy.visit('/login');\n  });\n\n  it('使用正确的凭据登录成功', () => {\n    cy.get('[data-testid=email]').type('user@example.com');\n    cy.get('[data-testid=password]').type('password123');\n    cy.get('[data-testid=submit]').click();\n    \n    cy.url().should('include', '/dashboard');\n    cy.get('[data-testid=welcome]').should('contain', '欢迎');\n  });\n\n  it('使用错误密码登录失败', () => {\n    cy.get('[data-testid=email]').type('user@example.com');\n    cy.get('[data-testid=password]').type('wrongpassword');\n    cy.get('[data-testid=submit]').click();\n    \n    cy.get('[data-testid=error]')\n      .should('be.visible')\n      .and('contain', '用户名或密码错误');\n  });\n\n  it('模拟API响应', () => {\n    cy.intercept('POST', '/api/login', {\n      statusCode: 200,\n      body: { token: 'fake-token', user: { name: 'Test User' } }\n    }).as('login');\n    \n    cy.get('[data-testid=email]').type('user@example.com');\n    cy.get('[data-testid=password]').type('password123');\n    cy.get('[data-testid=submit]').click();\n    \n    cy.wait('@login');\n    cy.url().should('include', '/dashboard');\n  });\n});\n```\n\n```yaml\n# GitHub Actions运行Cypress\ncypress-run:\n  runs-on: ubuntu-latest\n  steps:\n    - uses: actions/checkout@v4\n    - uses: cypress-io/github-action@v6\n      with:\n        build: npm run build\n        start: npm start\n        wait-on: http://localhost:3000\n```",
+  "best_practices": [
+    "使用data-testid选择器而非CSS选择器",
+    "拦截网络请求以隔离测试",
+    "将测试数据与测试逻辑分离",
+    "在CI/CD中并行运行Cypress测试",
+    "使用Cypress Dashboard查看测试结果和视频"
+  ],
+  "common_mistakes": [
+    "使用脆弱的选择器（CSS class）导致测试频繁失败",
+    "测试之间有依赖，前面的测试失败影响后面的",
+    "没有处理异步操作导致测试不稳定"
+  ],
+  "error_cases": [
+    {"error": "Cypress测试超时", "solution": "增加默认超时时间，检查元素选择器是否正确"},
+    {"error": "CI中Cypress测试随机失败", "solution": "使用cy.intercept隔离API依赖，增加重试机制"}
+  ],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "testing-basics"],
+    "next_skills": ["playwright", "visual-testing", "accessibility-testing"],
+    "related_skills": ["playwright", "selenium", "e2e-testing"],
+    "scenarios": ["Web应用E2E测试", "CI/CD集成测试", "回归测试"]
+  },
+  "related_terms": ["devops_playwright", "devops_e2e_testing"],
+  "tags": ["devops", "testing", "e2e", "cypress"],
+  "source": "开发者知识图谱"
+}

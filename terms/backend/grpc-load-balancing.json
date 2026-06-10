@@ -1,0 +1,19 @@
+{
+  "id": "backend_grpc-load-balancing",
+  "term": "gRPC Load Balancing",
+  "translation": "gRPC 负载均衡",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "gRPC 负载均衡分为客户端负载均衡和服务端负载均衡，客户端通过 Name Resolver 和 Balancer 选择后端，服务端通过代理实现。",
+  "actual_meaning": "gRPC 使用 HTTP/2 长连接，传统 L4 负载均衡效果差，需要 L7 负载均衡或客户端负载均衡。",
+  "when_used": "需要在多个 gRPC 服务实例间分配请求时使用。",
+  "example": "# 客户端负载均衡 (Go)\nconn, err := grpc.Dial(\n    \"dns:///my-service:8080\",\n    grpc.WithDefaultServiceConfig(`{\"loadBalancingPolicy\":\"round_robin\"}`),\n    grpc.WithTransportCredentials(insecure.NewCredentials()),\n)\n\n# Envoy 代理配置 (服务端负载均衡)\nclusters:\n  - name: grpc_service\n    type: STRICT_DNS\n    lb_policy: ROUND_ROBIN\n    http2_protocol_options: {}\n    load_assignment:\n      cluster_name: grpc_service\n      endpoints:\n        - lb_endpoints:\n            - endpoint:\n                address:\n                  socket_address:\n                    address: grpc-service-1\n                    port_value: 8080",
+  "best_practices": ["使用 DNS 解析实现服务发现", "使用 Envoy/Nginx 作为 L7 代理", "客户端负载均衡减少网络跳数", "配置健康检查排除不健康实例"],
+  "common_mistakes": ["使用 L4 负载均衡导致连接不均衡", "未配置健康检查导致请求发到不可用实例", "客户端缓存后端列表未更新"],
+  "error_cases": [{"error": "connection refused", "solution": "检查后端实例是否健康，配置健康检查"}, {"error": "all backends are unavailable", "solution": "检查服务发现配置和后端实例状态"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["grpc", "load-balancing"], "next_skills": [], "related_skills": ["envoy", "service-mesh"], "scenarios": ["微服务负载均衡", "多实例部署", "灰度发布"]},
+  "related_terms": ["grpc-interceptor", "load-balancing"],
+  "tags": ["grpc", "load-balancing", "microservices", "proxy"],
+  "source": "gRPC Load Balancing Documentation"
+}

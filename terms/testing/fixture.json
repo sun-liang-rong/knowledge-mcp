@@ -1,0 +1,37 @@
+{
+  "id": "testing_fixture",
+  "term": "Fixture",
+  "translation": "测试夹具",
+  "layer": "概念层",
+  "category": "testing",
+  "sub_category": "测试技术",
+  "difficulty": "intermediate",
+  "definition": "为测试提供固定数据和环境准备的机制，确保每个测试在一致的初始状态下运行。",
+  "actual_meaning": "Fixture是测试中用于准备和清理测试环境的机制。它负责创建测试所需的数据、初始化数据库状态、配置测试环境等。良好的Fixture设计能保证测试的可重复性和独立性。不同框架提供了不同的Fixture机制，如Jest的beforeEach/afterEach、pytest的fixture装饰器等。",
+  "when_used": "1. 需要为测试准备数据时\n2. 需要初始化测试环境时\n3. 需要清理测试数据时\n4. 多个测试共享相同的初始状态时\n5. 需要管理测试资源生命周期时",
+  "example": "```typescript\n// Jest中的Fixture\ndescribe('User Service', () => {\n  // Fixture: 准备测试数据\n  const validUser = { name: 'John', email: 'john@example.com', age: 30 };\n  const invalidUser = { name: '', email: 'invalid' };\n\n  beforeEach(async () => {\n    // Fixture: 清理并准备数据库\n    await db('users').truncate();\n    await db('users').insert([\n      { name: 'Alice', email: 'alice@example.com' },\n      { name: 'Bob', email: 'bob@example.com' }\n    ]);\n  });\n\n  afterEach(async () => {\n    // Fixture: 清理\n    await db('users').truncate();\n  });\n\n  test('creates user with valid data', async () => {\n    const user = await userService.create(validUser);\n    expect(user.name).toBe('John');\n  });\n\n  test('rejects invalid data', async () => {\n    await expect(userService.create(invalidUser)).rejects.toThrow();\n  });\n\n  test('finds all users', async () => {\n    const users = await userService.findAll();\n    expect(users).toHaveLength(2);\n  });\n});\n```\n\n```python\n# pytest中的Fixture\nimport pytest\n\n@pytest.fixture\ndef sample_user():\n    return {'name': 'John', 'email': 'john@example.com', 'age': 30}\n\n@pytest.fixture\ndef sample_users():\n    return [\n        {'name': 'Alice', 'email': 'alice@example.com'},\n        {'name': 'Bob', 'email': 'bob@example.com'}\n    ]\n\n@pytest.fixture\nasync def db_session():\n    session = create_test_session()\n    await setup_database(session)\n    yield session\n    await cleanup_database(session)\n    await session.close()\n\n@pytest.fixture\ndef authenticated_client(sample_user, db_session):\n    client = TestClient(app)\n    client.post('/register', json=sample_user)\n    response = client.post('/login', json={\n        'email': sample_user['email'],\n        'password': 'password123'\n    })\n    token = response.json()['token']\n    client.headers['Authorization'] = f'Bearer {token}'\n    return client\n\n# 使用Fixture\ndef test_create_user(authenticated_client, sample_user):\n    response = authenticated_client.post('/users', json=sample_user)\n    assert response.status_code == 201\n\ndef test_get_users(authenticated_client, sample_users, db_session):\n    for user in sample_users:\n        db_session.insert_user(user)\n    response = authenticated_client.get('/users')\n    assert len(response.json()) == len(sample_users)\n\n# Fixture作用域\n@pytest.fixture(scope='session')  # 整个测试会话共享\ndef database():\n    db = create_database()\n    yield db\n    db.drop_all()\n\n@pytest.fixture(scope='function')  # 每个函数重新创建\ndef clean_db(database):\n    database.clear()\n    return database\n```\n\n```typescript\n// 工厂模式的Fixture\nfunction createTestUser(overrides = {}) {\n  return {\n    id: Math.floor(Math.random() * 10000),\n    name: 'Test User',\n    email: `test${Date.now()}@example.com`,\n    age: 25,\n    isActive: true,\n    createdAt: new Date(),\n    ...overrides\n  };\n}\n\nfunction createTestPost(authorId: number, overrides = {}) {\n  return {\n    id: Math.floor(Math.random() * 10000),\n    title: 'Test Post',\n    content: 'Test content',\n    authorId,\n    published: false,\n    ...overrides\n  };\n}\n\ndescribe('Posts', () => {\n  test('creates post for user', async () => {\n    const user = createTestUser({ name: 'Alice' });\n    const post = createTestPost(user.id, { title: 'My Post' });\n\n    await userService.create(user);\n    const result = await postService.create(post);\n\n    expect(result.title).toBe('My Post');\n    expect(result.authorId).toBe(user.id);\n  });\n});\n```",
+  "common_misunderstanding": "1. Fixture和setup/teardown相同：Fixture概念更广，包括数据工厂、环境配置等\n2. Fixture应该很复杂：Fixture应尽量简单，复杂逻辑应封装为辅助函数\n3. 不同测试可以共享Fixture状态：每个测试应使用独立的Fixture以保证隔离性",
+  "error_cases": [
+    {
+      "error": "Fixture数据污染",
+      "description": "测试修改了Fixture中的共享数据",
+      "solution": "每次测试创建新的数据副本，或使用工厂函数"
+    },
+    {
+      "error": "Fixture清理失败",
+      "description": "测试异常后Fixture未正确清理",
+      "solution": "使用try-finally确保清理，或使用框架提供的teardown机制"
+    },
+    {
+      "error": "Fixture依赖过深",
+      "description": "Fixture之间形成复杂的依赖链",
+      "solution": "简化Fixture依赖，使用组合而非嵌套"
+    }
+  ],
+  "related_terms": ["setup", "teardown", "factory", "test-data", "before-each"],
+  "tags": ["测试", "Fixture", "测试数据", "测试环境"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

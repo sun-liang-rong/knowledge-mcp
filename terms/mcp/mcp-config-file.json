@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-config-file",
+  "term": "MCP Config File",
+  "translation": "MCP配置文件",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "beginner",
+  "definition": "MCP客户端和服务器使用的JSON配置文件，定义MCP服务器的连接信息、传输方式和启动参数。",
+  "actual_meaning": "MCP Config File在实际开发中是配置MCP服务器的标准方式，Claude Desktop等客户端通过此文件发现和连接MCP服务器。",
+  "when_used": "当需要配置MCP服务器连接、设置传输参数或定义服务器列表时使用配置文件。",
+  "example": "// Claude Desktop配置文件\n// ~/.claude/claude_desktop_config.json\n{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/path/to/dir\"]\n    },\n    \"github\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-github\"],\n      \"env\": {\n        \"GITHUB_TOKEN\": \"ghp_xxx\"\n      }\n    },\n    \"custom-server\": {\n      \"url\": \"http://localhost:3000/mcp\",\n      \"transport\": \"http\"\n    }\n  }\n}\n\n// Claude Code配置\n// .mcp.json\n{\n  \"mcpServers\": {\n    \"my-server\": {\n      \"command\": \"node\",\n      \"args\": [\"dist/server.js\"],\n      \"env\": {\n        \"API_KEY\": \"${API_KEY}\"\n      }\n    }\n  }\n}",
+  "best_practices": ["使用环境变量存储敏感信息", "为每个服务器添加描述", "定期审查和清理配置", "使用版本控制管理配置"],
+  "common_mistakes": ["在配置文件中硬编码密钥", "不验证配置文件格式", "配置文件路径错误"],
+  "error_cases": [{"error": "服务器启动失败", "solution": "检查command和args是否正确"}, {"error": "连接超时", "solution": "检查服务器地址和网络连通性"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["mcp_mcp-server"], "next_skills": ["mcp_mcp-config-env"], "related_skills": ["mcp_mcp-config-dynamic"], "scenarios": ["MCP服务器配置", "开发环境设置", "部署配置"]},
+  "related_terms": ["mcp-server", "mcp-config-env", "stdio-transport"],
+  "tags": ["config", "setup", "claude-desktop"],
+  "source": "MCP规范 - Configuration"
+}

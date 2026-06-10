@@ -1,0 +1,28 @@
+{
+  "id": "python_typing_overload",
+  "term": "@typing.overload",
+  "translation": "类型重载装饰器",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "@overload装饰器用于为函数定义多个类型签名，使类型检查器能根据输入类型推断正确的返回类型。",
+  "actual_meaning": "解决同一个函数根据参数类型返回不同类型结果的类型标注问题，本身不创建实际函数。",
+  "when_used": "函数根据输入类型返回不同类型时（如parse(str)->str, parse(int)->int）。",
+  "example": "from typing import overload\n@overload\ndef parse(val: str) -> str: ...\n@overload\ndef parse(val: int) -> int: ...\ndef parse(val):\n    return val",
+  "best_practices": [
+    "最后一个非overload定义是实际实现",
+    "overload签名只声明类型不写实现体",
+    "保持重载签名数量合理"
+  ],
+  "common_mistakes": [
+    "只写了@overload没有写实际实现",
+    "在运行时依赖overload的类型行为"
+  ],
+  "error_cases": [
+    {"error": "类型检查器无法推断返回类型", "solution": "确保所有可能的输入类型都有对应的overload签名"}
+  ],
+  "skill_tree": {"level": "senior", "prerequisites": ["type-hints", "typing-protocol"], "next_skills": ["type-guards", "advanced-typing"], "related_skills": ["type-narrowing", "generic"], "scenarios": ["API类型安全", "库开发"]},
+  "related_terms": ["type-hints", "typing-protocol", "typing-literal"],
+  "tags": ["类型系统", "重载", "静态检查"],
+  "source": "typing模块"
+}

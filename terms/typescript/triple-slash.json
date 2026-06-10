@@ -1,0 +1,19 @@
+{
+  "id": "typescript_triple_slash",
+  "term": "Triple-Slash Directives",
+  "translation": "三斜线指令",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "三斜线指令是 TypeScript 文件中的特殊注释（以 /// 开头），用于声明文件依赖和类型引用。",
+  "实际含义": "/// <reference types=\"...\" /> 引用类型包，/// <reference path=\"...\" /> 引用文件。现代项目中已被 import 类型和 tsconfig references 取代。",
+  "when_used": "声明全局类型依赖、.d.ts 文件中引用其他类型、遗留项目维护时。",
+  "example": "// types/global.d.ts\n/// <reference types=\"node\" />\n/// <reference types=\"jest\" />\n/// <reference path=\"./custom-types.d.ts\" />\n\ndeclare global {\n  namespace NodeJS {\n    interface ProcessEnv {\n      NODE_ENV: 'development' | 'production' | 'test';\n    }\n  }\n}\n\nexport {};",
+  "best_practices": ["优先使用 import 类型替代", "仅在 .d.ts 文件中使用", "使用 types 属性而非 path"],
+  "common_mistakes": ["在 .ts 文件中使用三斜线指令", "path 引用的路径不正确", "与 tsconfig 的 types 选项混淆"],
+  "error_cases": [{"error": "三斜线指令引用的类型未找到", "solution": "检查引用路径是否正确，确认类型包已安装"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ambient-declarations"], "next_skills": ["module-augmentation"], "related_skills": ["@types"], "scenarios": ["全局类型声明", "类型依赖", "遗留代码"]},
+  "related_terms": ["ambient-declarations", "@types"],
+  "tags": ["types", "directive", "declaration"],
+  "source": "https://www.typescriptlang.org/docs/handbook/triple-slash-directives.html"
+}

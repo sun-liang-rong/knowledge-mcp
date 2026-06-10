@@ -1,0 +1,19 @@
+{
+  "id": "ai_neural_architecture_search",
+  "term": "Neural Architecture Search",
+  "translation": "神经架构搜索",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "自动化搜索最优神经网络架构的技术，通过算法在预定义的搜索空间中寻找最佳网络结构。",
+  "actual_meaning": "在实际开发中，NAS用于替代人工设计网络结构，通过强化学习、进化算法或梯度方法自动发现高性能架构，常用于资源受限场景下的模型设计。",
+  "when_used": "需要自动化模型设计、探索新架构、优化特定硬件上的模型性能时使用。",
+  "example": "from nni.nas import DartsTrainer\ntrainer = DartsTrainer(model=search_space, loss=criterion, optimizer=optimizer, metrics=accuracy)\ntrainer.fit()",
+  "best_practices": ["明确定义搜索空间和约束条件", "使用代理任务加速搜索", "结合硬件感知进行搜索"],
+  "common_mistakes": ["搜索空间过大导致搜索效率低", "忽略计算资源限制", "直接在大数据集上搜索"],
+  "error_cases": [{"error": "搜索过程内存溢出", "solution": "减小批大小或使用梯度检查点"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["deep-learning", "optimization"], "next_skills": ["automl-ai"], "related_skills": ["transfer-learning", "model-compression"], "scenarios": ["自动模型设计", "硬件感知优化"]},
+  "related_terms": ["automl-ai", "hyperparameter-tuning", "transfer-learning"],
+  "tags": ["automl", "architecture", "search"],
+  "source": "NAS综述论文"
+}

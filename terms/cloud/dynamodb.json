@@ -1,0 +1,19 @@
+{
+  "id": "cloud_dynamodb",
+  "term": "DynamoDB",
+  "translation": "DynamoDB 数据库",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS 提供的全托管 NoSQL 键值和文档数据库服务，提供个位数毫秒级延迟和自动扩展能力。",
+  "actual_meaning": "DynamoDB 是 Serverless 架构的首选数据库，按需付费、自动扩缩。核心概念包括表、主键（分区键+排序键）、GSI/LSI 二级索引。设计时需要根据访问模式反范式化设计表结构，这与关系型数据库的设计思路完全不同。",
+  "when_used": "需要低延迟的键值查询、Serverless 应用的数据存储、IoT 数据存储、用户会话管理、游戏排行榜等场景。",
+  "example": "# DynamoDB 表设计\nimport boto3\n\ndynamodb = boto3.resource('dynamodb')\ntable = dynamodb.Table('Users')\n\n# 写入数据\ntable.put_item(Item={\n    'PK': 'USER#123',\n    'SK': 'PROFILE',\n    'name': '张三',\n    'email': 'zhangsan@example.com'\n})\n\n# 查询数据\nresponse = table.query(\n    KeyConditionExpression=Key('PK').eq('USER#123')\n)",
+  "best_practices": ["根据访问模式设计表结构（单表设计）", "合理选择分区键避免热分区", "使用 GSI 支持多种查询模式", "利用 DAX 缓存加速高频读取"],
+  "common_mistakes": ["像关系型数据库一样设计 DynamoDB 表", "分区键选择不当导致热分区", "扫描全表而非使用查询", "未考虑容量模式（按需 vs 预置）的成本差异"],
+  "error_cases": [{"error": "ProvisionedThroughputExceededException", "solution": "增加预置容量或切换到按需模式，优化分区键分布"}, {"error": "Item 大小超过 400KB 限制", "solution": "将大对象存储到 S3，DynamoDB 中只存引用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aws-basics"], "next_skills": ["step-functions", "eventbridge"], "related_skills": ["lambda", "s3", "iam"], "scenarios": ["Serverless 应用的数据层", "用户会话和偏好存储", "IoT 设备数据存储"]},
+  "related_terms": ["lambda", "s3", "serverless-cloud", "iam"],
+  "tags": ["cloud", "database", "nosql", "aws"],
+  "source": "AWS DynamoDB 文档"
+}

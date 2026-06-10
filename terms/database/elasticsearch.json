@@ -1,0 +1,37 @@
+{
+  "id": "database_elasticsearch",
+  "term": "Elasticsearch",
+  "translation": "Elasticsearch搜索引擎",
+  "layer": "概念层",
+  "category": "database",
+  "sub_category": "搜索引擎",
+  "difficulty": "intermediate",
+  "definition": "基于Apache Lucene的分布式搜索和分析引擎，支持全文搜索、结构化查询和数据分析。",
+  "actual_meaning": "Elasticsearch是Elastic Stack（ELK）的核心组件，擅长全文搜索、日志分析和实时数据分析。它使用倒排索引实现快速搜索，支持分布式部署和水平扩展。在实际开发中，ES常作为辅助搜索引擎，配合关系型数据库使用，处理复杂搜索和聚合需求。",
+  "when_used": "1. 需要全文搜索功能时\n2. 需要日志收集和分析时\n3. 需要复杂聚合查询时\n4. 数据库LIKE查询无法满足需求时\n5. 需要实时数据分析仪表板时",
+  "example": "```typescript\nimport { Client } from '@elastic/elasticsearch';\n\nconst client = new Client({ node: 'http://localhost:9200' });\n\n// 创建索引\nawait client.indices.create({\n  index: 'products',\n  body: {\n    settings: {\n      analysis: {\n        analyzer: {\n          ik_smart: { type: 'custom', tokenizer: 'ik_smart' }\n        }\n      }\n    },\n    mappings: {\n      properties: {\n        name: { type: 'text', analyzer: 'ik_smart' },\n        description: { type: 'text', analyzer: 'ik_smart' },\n        price: { type: 'float' },\n        category: { type: 'keyword' },\n        createdAt: { type: 'date' }\n      }\n    }\n  }\n});\n\n// 索引文档\nawait client.index({\n  index: 'products',\n  body: {\n    name: 'iPhone 15 Pro',\n    description: '苹果最新旗舰手机',\n    price: 8999,\n    category: '手机',\n    createdAt: new Date()\n  }\n});\n\n// 全文搜索\nconst searchResult = await client.search({\n  index: 'products',\n  body: {\n    query: {\n      multi_match: {\n        query: '苹果手机',\n        fields: ['name^2', 'description']\n      }\n    },\n    highlight: {\n      fields: { name: {}, description: {} }\n    },\n    from: 0,\n    size: 10\n  }\n});\n\n// 聚合查询\nconst aggResult = await client.search({\n  index: 'products',\n  body: {\n    size: 0,\n    aggs: {\n      categories: {\n        terms: { field: 'category' },\n        aggs: {\n          avg_price: { avg: { field: 'price' } }\n        }\n      }\n    }\n  }\n});\n```",
+  "common_misunderstanding": "1. ES可以替代数据库：ES不适合作为主数据存储，应配合数据库使用\n2. ES搜索永远很快：数据量小或查询简单时，数据库可能更快\n3. ES不需要维护：需要定期管理索引生命周期、清理旧数据",
+  "error_cases": [
+    {
+      "error": "搜索结果不准确",
+      "description": "分词器配置不当导致搜索结果不符合预期",
+      "solution": "使用合适的分词器（如IK分词器），调整相关性评分"
+    },
+    {
+      "error": "集群状态为黄色或红色",
+      "description": "分片未正常分配",
+      "solution": "检查磁盘空间、节点状态，修复或重新分配分片"
+    },
+    {
+      "error": "写入性能下降",
+      "description": "大量写入导致搜索性能下降",
+      "solution": "调整refresh_interval，使用bulk API批量写入"
+    }
+  ],
+  "related_terms": ["lucene", "kibana", "logstash", "full-text-search", "inverted-index"],
+  "tags": ["数据库", "Elasticsearch", "搜索引擎", "ELK"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

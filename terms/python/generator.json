@@ -1,0 +1,32 @@
+{
+  "id": "python_generator",
+  "term": "Generator",
+  "translation": "生成器",
+  "layer": "概念层",
+  "category": "python",
+  "sub_category": "迭代与生成",
+  "difficulty": "intermediate",
+  "definition": "生成器是一种特殊的迭代器，使用yield关键字逐步生成值，而不是一次性返回所有结果。每次调用next()时执行到下一个yield语句，实现惰性求值。",
+  "actual_meaning": "生成器在处理大数据集时非常重要，因为它不需要将所有数据加载到内存中。常见于数据管道、日志文件逐行读取、数据库分页查询等场景。Python 3中的range、map、filter等都采用了惰性求值的思想。",
+  "when_used": "1. 处理大型文件或数据流，避免内存溢出\n2. 实现自定义的迭代模式（如无限序列、斐波那契数列）\n3. 构建数据处理管道，链式处理多个转换步骤\n4. 实现协程和异步编程的基础",
+  "example": "```python\ndef fibonacci():\n    \"\"\"无限斐波那契生成器\"\"\"\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\n\n# 使用生成器\nfib = fibonacci()\nfirst_10 = [next(fib) for _ in range(10)]\nprint(first_10)  # [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\n\n# 生成器表达式（惰性列表推导式）\nsquares = (x**2 for x in range(1000000))  # 不占内存\nprint(sum(squares))  # 按需计算\n```",
+  "common_misunderstanding": "1. 认为生成器和列表一样可以多次遍历——生成器只能遍历一次，耗尽后需要重新创建\n2. 混淆生成器表达式()和列表推导式[]，前者惰性求值，后者立即求值\n3. 忽视生成器的状态保存特性，不清楚yield暂停和恢复的机制",
+  "error_cases": [
+    {
+      "error": "StopIteration异常",
+      "description": "对已耗尽的生成器继续调用next()会触发StopIteration",
+      "solution": "使用for循环自动处理StopIteration，或使用try/except捕获"
+    },
+    {
+      "error": "生成器只能遍历一次",
+      "description": "遍历完生成器后再次遍历不会产生任何值",
+      "solution": "如需多次遍历，将生成器结果转为list保存，或重新创建生成器"
+    }
+  ],
+  "related_terms": ["python_iterator", "python_yield", "python_lazy_evaluation"],
+  "tags": ["python", "迭代与生成", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

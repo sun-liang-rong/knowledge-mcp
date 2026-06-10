@@ -1,0 +1,24 @@
+{
+  "id": "nestjs_pipe",
+  "term": "Pipe",
+  "translation": "管道",
+  "layer": "框架层",
+  "category": "nestjs",
+  "sub_category": "数据验证",
+  "difficulty": "intermediate",
+  "definition": "管道是NestJS中用于数据转换和验证的组件，它在请求数据到达控制器之前对其进行清洗、类型转换和校验，确保数据的有效性和安全性。",
+  "actual_meaning": "管道在NestJS的请求处理管道中负责两个核心职责：数据转换（将输入数据从一种格式转换为另一种）和数据验证（检查数据是否符合预期规则）。NestJS内置了ParseIntPipe、ParseBoolPipe、ParseArrayPipe等转换管道，以及ValidationPipe等验证管道。ValidationPipe通常配合class-validator和class-transformer库使用，通过DTO类上的装饰器声明式地定义验证规则。管道在拦截器之前执行，是请求数据进入业务逻辑前的最后一道防线。",
+  "when_used": "1. 需要将路径参数或查询参数转换为正确的数据类型\n2. 对请求体进行结构化验证（如验证必填字段、格式、范围等）\n3. 清洗和标准化输入数据，防止恶意数据进入业务层",
+  "example": "```typescript\nimport { PipeTransform, Injectable, BadRequestException } from '@nestjs/common';\nimport { IsString, IsInt, Min, Max } from 'class-validator';\n\n// DTO定义验证规则\nclass CreateUserDto {\n  @IsString()\n  name: string;\n\n  @IsInt()\n  @Min(0)\n  @Max(150)\n  age: number;\n}\n\n// 全局启用ValidationPipe\n// main.ts\napp.useGlobalPipes(new ValidationPipe({\n  whitelist: true,        // 自动移除未定义的属性\n  forbidNonWhitelisted: true,  // 有未定义属性时抛出错误\n  transform: true          // 自动类型转换\n}));\n\n// 控制器中使用\nclass UserController {\n  @Post()\n  create(@Body() createUserDto: CreateUserDto) {\n    // 数据已通过验证，可安全使用\n    return this.userService.create(createUserDto);\n  }\n\n  @Get(':id')\n  findOne(@Param('id', ParseIntPipe) id: number) {\n    // id已被转换为number类型\n    return this.userService.findOne(id);\n  }\n}\n```",
+  "common_misunderstanding": "1. 以为管道只能用于请求体验证，实际上它也适用于路径参数、查询参数和请求头\n2. 认为ValidationPipe会自动处理所有验证错误，实际上需要配合exceptionFactory自定义错误响应格式",
+  "error_cases": [
+    {"error": "验证失败返回500而非400", "description": "未正确配置ValidationPipe的异常处理", "solution": "确保ValidationPipe正确配置，NestJS默认会将验证错误转为400响应"},
+    {"error": "DTO属性未被验证", "description": "忘记在DTO类上添加class-validator装饰器", "solution": "为每个需要验证的属性添加相应的验证装饰器（@IsString、@IsOptional等）"}
+  ],
+  "related_terms": ["interceptor", "guard", "dto", "validation"],
+  "tags": ["nestjs", "数据验证", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

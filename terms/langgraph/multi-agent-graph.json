@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_multi_agent_graph",
+  "term": "Multi-Agent Graph",
+  "translation": "多智能体图",
+  "layer": "架构层",
+  "category": "langgraph",
+  "difficulty": "advanced",
+  "definition": "在LangGraph中构建的多个Agent协作的图架构，通过Supervisor路由、并行执行、子图封装等机制实现多Agent的组织和协调。",
+  "实际_mean义": "Multi-Agent Graph用LangGraph的图结构组织多个Agent：可以是Supervisor模式（一个主管Agent路由任务给多个Worker Agent）、并行模式（多个Agent同时执行独立任务）、或层级模式（Agent嵌套Agent）。",
+  "when_used": "需要多个专业Agent协作完成复杂任务、需要任务并行处理、需要层级化的Agent组织结构。",
+  "example": "from langgraph_supervisor import create_supervisor\nfrom langgraph.prebuilt import create_react_agent\n\n# 创建专业Agent\ncoder = create_react_agent(model, [write_code, read_file], name='coder')\ntester = create_react_agent(model, [run_tests], name='tester')\nreviewer = create_react_agent(model, [review_code], name='reviewer')\n\n# 创建Supervisor图\nsupervisor = create_supervisor(\n    agents=[coder, tester, reviewer],\n    model=model,\n    prompt='你是开发主管，将编程任务分配给coder，测试给tester，审查给reviewer'\n)\n\napp = supervisor.compile()\nresult = app.invoke({'messages': [('user', '实现并测试一个排序算法')]})",
+  "best_practices": ["每个Agent的职责边界要清晰", "Supervisor的路由逻辑要明确", "使用子图封装每个Agent便于独立测试"],
+  "common_mistakes": ["Agent职责重叠导致路由混乱", "缺乏结果汇总导致多Agent输出无法整合", "不设置超时导致某个Agent阻塞整体"],
+  "error_cases": [{"error": "Supervisor将任务分配给了不合适的Agent", "solution": "为每个Agent定义清晰的能力描述，优化Supervisor的路由提示词"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-graph", "subgraph"], "next_skills": ["supervisor-graph", "workflow-graph"], "related_skills": ["agent-supervisor", "agent-delegation"], "scenarios": ["多Agent协作系统", "团队协作模拟", "复杂任务分解"]},
+  "related_terms": ["supervisor-graph", "agent-supervisor", "subgraph"],
+  "tags": ["langgraph", "multi-agent", "collaboration", "architecture"],
+  "source": "LangGraph Multi-Agent Documentation"
+}

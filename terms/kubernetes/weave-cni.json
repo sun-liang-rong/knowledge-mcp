@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_weave_cni",
+  "term": "Weave Net CNI",
+  "translation": "Weave Net 容器网络接口",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Weave Net 是支持加密通信的 CNI 插件，提供 Pod 网络连接和基础网络策略，支持 mesh 组网模式。",
+  "actual_meaning": "Weave Net 的特色是内置的加密通信（IPSec）和去中心化的 mesh 架构，但性能和社区活跃度已不如 Cilium 和 Calico。",
+  "when_used": "需要开箱即用加密网络的场景、小型集群的简单网络方案。",
+  "example": "kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml",
+  "best_practices": ["启用加密前评估性能影响", "监控 Weave Pod 的资源使用", "考虑迁移到更活跃的 CNI 方案"],
+  "common_mistakes": ["加密模式下性能下降明显", "mesh 模式在大规模集群中扩展性不足"],
+  "error_cases": [{"error": "Weave Pod 启动失败", "solution": "检查内核模块是否加载，确认 CNI 配置目录正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["flannel-cni"], "next_skills": ["calico-cni", "cilium-cni"], "related_skills": ["flannel-cni"], "scenarios": ["加密网络", "简单集群", "遗留系统"]},
+  "related_terms": ["flannel-cni", "calico-cni"],
+  "tags": ["kubernetes", "cni", "weave", "networking"],
+  "source": "https://www.weave.works/docs/net/latest/overview/"
+}

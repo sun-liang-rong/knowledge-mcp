@@ -1,0 +1,19 @@
+{
+  "id": "devops_deployment-strategy",
+  "term": "Deployment Strategy",
+  "translation": "部署策略",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "将新版本软件发布到生产环境的方法论，决定了新旧版本如何切换以及如何控制发布风险。",
+  "actual_meaning": "部署策略直接影响发布风险和用户体验。常见策略包括蓝绿部署、金丝雀发布、滚动更新和 A/B 测试，选择取决于业务对停机时间的容忍度和回滚速度要求。",
+  "when_used": "生产环境发布新版本时，需要根据业务场景选择合适的部署策略来平衡风险和效率。",
+  "example": "# Kubernetes 滚动更新策略\napiVersion: apps/v1\nkind: Deployment\nspec:\n  strategy:\n    type: RollingUpdate\n    rollingUpdate:\n      maxSurge: 25%\n      maxUnavailable: 25%",
+  "best_practices": ["根据业务风险容忍度选择合适的策略", "始终保留快速回滚能力", "在预发布环境验证后再推生产", "结合监控指标自动判断是否继续发布"],
+  "common_mistakes": ["所有服务使用同一种部署策略", "没有设置回滚条件导致问题扩大", "金丝雀发布比例过高失去渐进意义", "忽略数据库 schema 变更的兼容性"],
+  "error_cases": [{"error": "滚动更新导致服务短暂不可用", "solution": "配置 readinessProbe 确保新 Pod 就绪后再接收流量"}, {"error": "蓝绿部署切换后旧环境资源浪费", "solution": "设置合理的旧环境保留时间，确认无问题后及时释放"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ci-cd", "docker", "kubernetes"], "next_skills": ["progressive-delivery", "gitops", "chaos-engineering"], "related_skills": ["blue-green-deployment", "canary-deployment", "rolling-deployment"], "scenarios": ["Web 应用零停机部署", "数据库 schema 迁移与应用发布协调", "高流量服务的灰度发布"]},
+  "related_terms": ["blue-green-deployment", "canary-deployment", "rolling-deployment", "progressive-delivery", "rollback"],
+  "tags": ["devops", "deployment", "strategy", "release"],
+  "source": "部署策略最佳实践"
+}

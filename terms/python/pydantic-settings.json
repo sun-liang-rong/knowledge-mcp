@@ -1,0 +1,19 @@
+{
+  "id": "python_pydantic-settings",
+  "term": "Pydantic Settings",
+  "translation": "Pydantic 设置管理",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Pydantic Settings 是 Pydantic 的扩展库，提供从环境变量、.env 文件和其他来源加载和验证应用配置的能力。",
+  "actual_meaning": "pydantic-settings 是管理应用配置的最佳实践，自动从环境变量读取配置并进行类型验证。",
+  "when_used": "需要从环境变量和 .env 文件管理应用配置时使用。",
+  "example": "from pydantic_settings import BaseSettings, SettingsConfigDict\n\nclass AppSettings(BaseSettings):\n    model_config = SettingsConfigDict(\n        env_file='.env',\n        env_file_encoding='utf-8',\n        case_sensitive=False,\n    )\n\n    app_name: str = 'MyApp'\n    debug: bool = False\n    database_url: str\n    api_key: str\n    max_connections: int = 10\n\n# 从环境变量或 .env 加载\nsettings = AppSettings()\nprint(settings.database_url)",
+  "best_practices": ["使用 SettingsConfigDict 配置行为", "为每个环境使用不同的 .env 文件", "敏感配置通过环境变量而非文件传递", "使用嵌套 Settings 管理复杂配置"],
+  "common_mistakes": [".env 文件未被正确加载", "环境变量名与字段名不匹配", "未设置默认值导致缺少环境变量时报错", ".env 文件被提交到 Git"],
+  "error_cases": [{"error": "ValidationError: field required", "solution": "检查环境变量是否设置或在 .env 文件中定义"}, {"error": ".env file not found", "solution": "确认 .env 文件路径正确或使用绝对路径"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["pydantic"], "next_skills": ["fastapi"], "related_skills": ["python-dotenv", "dynaconf"], "scenarios": ["应用配置管理", "多环境配置", "12-Factor App"]},
+  "related_terms": ["pydantic-v2", "pydantic-field"],
+  "tags": ["pydantic", "configuration", "environment-variables", "settings"],
+  "source": "Pydantic Settings Documentation"
+}

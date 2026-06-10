@@ -1,0 +1,19 @@
+{
+  "id": "javascript_nullish_coalescing_js",
+  "term": "Nullish Coalescing Operator",
+  "translation": "空值合并运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "?? 运算符，当左侧操作数为 null 或 undefined 时返回右侧操作数，否则返回左侧操作数。比 || 更精确地处理假值。",
+  "actual_meaning": "专门用于处理 null/undefined 的默认值运算符，不会被 0、''、false 等假值触发，是设置默认值的首选方式。",
+  "when_used": "需要为可能为 null/undefined 的值设置默认值时使用，特别是 0 和 '' 是有效值的场景。",
+  "example": "const value = null ?? 'default'; // 'default'\nconst value2 = 0 ?? 'default'; // 0（不同于 || ）\nconst value3 = '' ?? 'default'; // ''（不同于 || ）\nconst value4 = false ?? 'default'; // false（不同于 || ）\nconst value5 = undefined ?? 'default'; // 'default'\n\n// 实际应用\nfunction getConfig(options) {\n  return {\n    host: options.host ?? 'localhost',\n    port: options.port ?? 3000,\n    debug: options.debug ?? false,\n    name: options.name ?? ''\n  };\n}\n\n// 与可选链配合\nconst city = user?.address?.city ?? 'Unknown';",
+  "best_practices": ["使用 ?? 替代 || 设置默认值", "?? 只检查 null/undefined，保留 0、''、false", "与可选链 ?. 配合使用", "不能与 && 或 || 直接混合使用（需要括号）"],
+  "common_mistakes": ["与 && 或 || 混合使用不加括号导致语法错误", "误以为 ?? 会检查所有假值", "?? 不能用在 ??= 中的左侧表达式"],
+  "error_cases": [{"error": "Unexpected token '??'", "solution": "检查环境是否支持 ES2020，使用 Babel 转译"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_truthy_falsy", "javascript_logical_operators"], "next_skills": ["javascript_nullish_coalescing_assign", "javascript_optional_chaining_js"], "related_skills": ["javascript_ternary", "javascript_short_circuit"], "scenarios": ["默认值设置", "配置处理", "API 响应处理"]},
+  "related_terms": ["nullish-coalescing-assign", "optional-chaining-js", "logical-operators"],
+  "tags": ["operator", "es2020", "nullish", "default"],
+  "source": "ECMAScript 2020"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "python_pydantic-validator",
+  "term": "Pydantic Field Validator",
+  "translation": "Pydantic 字段验证器",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Pydantic field_validator 是 V2 中用于自定义字段验证逻辑的装饰器，替代 V1 的 @validator，支持 before/after 模式和类方法语法。",
+  "actual_meaning": "field_validator 允许在数据验证阶段对单个字段执行自定义逻辑，如格式检查、范围校验、数据转换等。",
+  "when_used": "需要对模型字段执行自定义验证逻辑时使用。",
+  "example": "from pydantic import BaseModel, field_validator\n\nclass User(BaseModel):\n    email: str\n    age: int\n    username: str\n\n    @field_validator('email')\n    @classmethod\n    def validate_email(cls, v: str) -> str:\n        if '@' not in v:\n            raise ValueError('Invalid email format')\n        return v.lower()\n\n    @field_validator('age', mode='before')\n    @classmethod\n    def parse_age(cls, v):\n        if isinstance(v, str):\n            return int(v)\n        return v\n\n    @field_validator('username')\n    @classmethod\n    def validate_username(cls, v: str) -> str:\n        if len(v) < 3:\n            raise ValueError('Username too short')\n        return v",
+  "best_practices": ["使用 mode='before' 在类型转换前验证", "验证器中返回转换后的值", "使用 @classmethod 装饰器", "一个验证器可以验证多个字段"],
+  "common_mistakes": ["忘记 @classmethod 装饰器", "V2 中仍使用 @validator", "验证器中未返回值导致字段变为 None", "before 模式中未处理原始类型"],
+  "error_cases": [{"error": "PydanticUserError: field_validator should be a classmethod", "solution": "添加 @classmethod 装饰器"}, {"error": "Validator raises error for valid input", "solution": "检查验证逻辑和 mode 设置是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["pydantic"], "next_skills": ["pydantic-settings"], "related_skills": ["pydantic-field", "pydantic-v2"], "scenarios": ["数据格式验证", "输入转换", "业务规则校验"]},
+  "related_terms": ["pydantic-v2", "pydantic-field"],
+  "tags": ["pydantic", "validation", "decorator"],
+  "source": "Pydantic V2 Documentation"
+}

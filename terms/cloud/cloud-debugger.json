@@ -1,0 +1,20 @@
+{
+  "id": "cloud_cloud-debugger",
+  "term": "Cloud Debugger",
+  "翻译": "云调试器",
+  "translation": "云调试器",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "Cloud Debugger 是 Google Cloud 的生产调试工具（已停用），允许在不暂停应用的情况下检查生产代码的状态。",
+  "actual_meaning": "Cloud Debugger 曾允许在生产环境中设置断点和查看变量，无需重现问题或部署调试版本。新项目应使用替代方案。",
+  "when_used": "注意：此服务已于 2023 年停用。需要类似功能时考虑使用日志追踪或第三方调试工具。",
+  "example": "# 历史用法参考\n# 在代码中设置断点位置\ngcloud debug snapshots create \\\n  --source-location=app.py:42 \\\n  --condition='user_id == \"test\"'\n\n# 查看断点快照\ngcloud debug snapshots list\n\n# 替代方案：使用 Cloud Logging\nfrom google.cloud import logging_v2\nclient = logging_v2.LoggingServiceV2Client()\nlogger = client.logger('debug-logs')\nlogger.log_struct({'user_id': user_id, 'state': vars(obj)}, severity='DEBUG')",
+  "best_practices": ["迁移到 Cloud Logging 结构化日志", "使用 OpenTelemetry 替代调试功能", "在开发环境使用 IDE 远程调试", "使用 Feature Flag 控制调试代码的输出"],
+  "common_mistakes": ["继续引用已停用的 Cloud Debugger API", "未迁移到替代方案导致调试能力缺失", "生产环境输出过多调试日志影响性能"],
+  "error_cases": [{"error": "Cloud Debugger API has been disabled", "solution": "迁移到 Cloud Logging 或第三方调试工具"}, {"error": "Service unavailable", "solution": "确认使用的服务已停用，采用替代方案"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["cloud-logging"], "next_skills": ["cloud-profiler"], "related_skills": ["cloud-trace", "cloud-logging"], "scenarios": ["生产调试（已停用，迁移参考）"]},
+  "related_terms": ["cloud-logging", "cloud-trace"],
+  "tags": ["debugging", "deprecated", "google-cloud"],
+  "source": "Google Cloud Debugger (Deprecated)"
+}

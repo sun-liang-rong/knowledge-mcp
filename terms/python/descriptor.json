@@ -1,0 +1,32 @@
+{
+  "id": "python_descriptor",
+  "term": "Descriptor",
+  "translation": "描述符",
+  "layer": "概念层",
+  "category": "python",
+  "sub_category": "Python",
+  "difficulty": "advanced",
+  "definition": "描述符是实现了__get__、__set__或__delete__方法的对象，可以自定义属性访问的行为。描述符协议是Python属性访问机制的核心。",
+  "actual_meaning": "描述符是Python中控制属性访问的底层机制。property、classmethod、staticmethod等内置功能都是基于描述符实现的。描述符分为数据描述符（同时定义了__get__和__set__）和非数据描述符（只定义了__get__），二者在属性查找优先级上有重要区别：数据描述符优先于实例字典，非数据描述符则低于实例字典。",
+  "when_used": "1. 实现property类似的属性访问控制\n2. 类型校验和值验证（如只读属性、范围检查）\n3. 延迟计算和缓存（惰性属性）\n4. 框架中实现字段映射和ORM功能\n5. 实现类方法和静态方法等高级功能",
+  "example": "```python\n# 数据描述符：类型校验\nclass Typed:\n    def __init__(self, name, expected_type):\n        self.name = name\n        self.expected_type = expected_type\n\n    def __set_name__(self, owner, name):\n        self.name = name\n\n    def __get__(self, obj, objtype=None):\n        if obj is None:\n            return self\n        return obj.__dict__.get(self.name)\n\n    def __set__(self, obj, value):\n        if not isinstance(value, self.expected_type):\n            raise TypeError(f'{self.name} 必须是 {self.expected_type}')\n        obj.__dict__[self.name] = value\n\nclass User:\n    name = Typed('name', str)\n    age = Typed('age', int)\n\nuser = User()\nuser.name = 'Alice'  # 正常\nuser.age = 'thirty'  # TypeError: age 必须是 <class 'int'>\n```",
+  "common_misunderstanding": "1. 混淆数据描述符和非数据描述符的优先级，导致属性访问结果不符合预期\n2. 忘记在__get__中处理obj为None的情况（类属性访问时obj为None）\n3. 认为描述符必须定义在类级别才能工作，实际上它就是一个普通的协议",
+  "error_cases": [
+    {
+      "error": "AttributeError: __set__",
+      "description": "非数据描述符尝试设置值，但只定义了__get__",
+      "solution": "添加__set__方法使其成为数据描述符"
+    },
+    {
+      "error": "描述符对象和实例属性名冲突",
+      "description": "数据描述符覆盖了实例字典中的同名属性",
+      "solution": "理解优先级：数据描述符 > 实例字典 > 非数据描述符"
+    }
+  ],
+  "related_terms": ["python_metaclass", "python_property", "python_magic_methods", "python_class"],
+  "tags": ["python", "Python", "advanced", "描述符", "面向对象"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

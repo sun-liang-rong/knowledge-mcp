@@ -1,0 +1,19 @@
+{
+  "id": "llm_knowledge-distillation",
+  "term": "Knowledge Distillation",
+  "translation": "知识蒸馏",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "将教师模型学到的知识（包括输出分布、中间表示、特征关系等）系统地迁移到更小的学生模型中。",
+  "actual_meaning": "知识蒸馏不仅限于输出层的软标签，还包括：响应蒸馏（学习教师的输出文本）、特征蒸馏（对齐中间层表示）、关系蒸馏（学习样本间的关系）。对于LLM，常用方法是用大模型生成高质量训练数据来微调小模型，这种方式简单有效且不需要访问教师模型的内部状态。",
+  "when_used": "1. 从GPT-4蒸馏到更小模型\n2. 构建领域专用小模型\n3. 降低推理成本\n4. 移动端部署\n5. 替代昂贵的标注",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\nfrom transformers import AutoModel, AutoTokenizer\n\n# 特征蒸馏\nclass FeatureDistillation:\n    def __init__(self, teacher, student, teacher_dim, student_dim):\n        self.teacher = teacher\n        self.student = student\n        \n        # 维度对齐投影层\n        self.projection = nn.Linear(student_dim, teacher_dim)\n    \n    def feature_loss(self, student_features, teacher_features):\n        \"\"\"特征对齐损失\"\"\"\n        projected = self.projection(student_features)\n        return F.mse_loss(projected, teacher_features)\n\n# 响应蒸馏（最常用的LLM蒸馏方法）\ndef generate_distillation_data(teacher_client, questions, system_prompt):\n    \"\"\"使用教师模型生成蒸馏数据\"\"\"\n    distillation_data = []\n    \n    for question in questions:\n        response = teacher_client.chat.completions.create(\n            model=\"gpt-4\",\n            messages=[\n                {\"role\": \"system\", \"content\": system_prompt},\n                {\"role\": \"user\", \"content\": question}\n            ],\n            temperature=0.7\n        )\n        \n        distillation_data.append({\n            \"instruction\": question,\n            \"response\": response.choices[0].message.content\n        })\n    \n    return distillation_data\n\n# 使用蒸馏数据微调小模型\nfrom trl import SFTTrainer\n\ndef distill_to_student(distillation_data, student_model_name):\n    \"\"\"使用蒸馏数据训练学生模型\"\"\"\n    trainer = SFTTrainer(\n        model=student_model_name,\n        train_dataset=distillation_data,\n        max_seq_length=2048\n    )\n    trainer.train()\n    return trainer.model\n\n# 多教师蒸馏\n# 从多个专业教师蒸馏到一个通用学生\n# 数学教师 -> 学生\n# 代码教师 -> 学生\n# 对话教师 -> 学生\n```",
+  "best_practices": ["使用多种类型的问题覆盖教师能力", "控制蒸馏数据质量过滤低质量输出", "混合蒸馏数据和真实标注数据", "逐步蒸馏处理大模型到小模型的差距"],
+  "common_mistakes": ["蒸馏数据量不足导致能力迁移不完全", "只使用简单问题导致学生缺乏复杂推理能力", "不验证蒸馏效果直接部署", "忽略教师模型的偏见和错误传播"],
+  "error_cases": [{"error": "学生能力差距大", "solution": "增加蒸馏数据多样性，使用中间模型渐进蒸馏"}, {"error": "特定领域能力丢失", "solution": "增加该领域的蒸馏数据比例"}, {"error": "推理风格不一致", "solution": "统一system prompt和输出格式"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["llm", "fine-tuning", "model-distillation"], "next_skills": ["model-merging", "pruned-model"], "related_skills": ["model-distillation", "fine-tuning", "data-generation"], "scenarios": ["模型压缩", "领域迁移", "成本优化"]},
+  "related_terms": ["model-distillation", "fine-tuning", "sft", "data-generation"],
+  "tags": ["LLM", "知识蒸馏", "模型压缩", "迁移学习"],
+  "source": "Knowledge Distillation(Hinton et al. 2015), Alpaca蒸馏"
+}

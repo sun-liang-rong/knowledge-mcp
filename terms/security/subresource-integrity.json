@@ -1,0 +1,19 @@
+{
+  "id": "security_subresource_integrity",
+  "term": "Subresource Integrity",
+  "translation": "子资源完整性",
+  "layer": "最佳实践层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "SRI是通过在script和link标签中添加integrity属性，验证从CDN加载的资源未被篡改的安全机制，使用加密哈希值校验文件完整性。",
+  "actual_meaning": "SRI确保从第三方CDN加载的JavaScript和CSS文件未被篡改。即使CDN被攻破，浏览器也会拒绝执行哈希不匹配的资源。配合CSP的require-sri-for指令强制使用。",
+  "when_used": "从CDN加载第三方库、安全敏感的资源加载、合规要求。",
+  "example": "# SRI标签\n<script src=\"https://cdn.example.com/jquery-3.6.0.min.js\"\n        integrity=\"sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK\"\n        crossorigin=\"anonymous\"></script>\n\n<link rel=\"stylesheet\"\n      href=\"https://cdn.example.com/bootstrap-5.1.0.min.css\"\n      integrity=\"sha384-...\"\n      crossorigin=\"anonymous\">\n\n# 生成SRI哈希\n# 方法1: 使用在线工具 srihash.org\n# 方法2: 命令行\nopenssl dgst -sha384 -binary file.js | openssl base64 -A\n# 或\nshasum -b -a 384 file.js | awk '{print $1}' | xxd -r -p | base64\n\n# CSP强制SRI\nContent-Security-Policy: require-sri-for script style;",
+  "best_practices": ["对所有CDN资源添加SRI", "使用sha384或sha512算法", "版本更新时同步更新SRI哈希", "配合CSP require-sri-for使用"],
+  "common_mistakes": ["SRI哈希未随版本更新而更新", "对频繁变化的资源使用SRI", "使用sha256而非更安全的sha384", "忽略crossorigin属性"],
+  "error_cases": [{"error": "SRI校验失败导致资源加载被阻止", "solution": "确认SRI哈希与当前版本资源匹配"}, {"error": "CDN小版本更新导致SRI不匹配", "solution": "使用精确版本号，自动化SRI哈希更新"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["content-security-policy"], "next_skills": ["http-strict-transport"], "related_skills": ["cdn-net", "certificate-chain"], "scenarios": ["CDN安全", "第三方脚本防护", "合规要求"]},
+  "related_terms": ["csp", "sri", "cdn-net", "integrity"],
+  "tags": ["安全", "完整性", "CDN", "SRI"],
+  "source": "W3C SRI"
+}

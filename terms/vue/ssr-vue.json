@@ -1,0 +1,20 @@
+{
+  "id": "vue_ssr-vue",
+  "term": "SSR in Vue",
+  "translation": "Vue服务端渲染",
+  "layer": "架构层",
+  "category": "vue",
+  "difficulty": "expert",
+  "definition": "在服务端将Vue组件渲染为HTML字符串发送给客户端，客户端再进行激活（hydration）使其可交互。",
+  "实际_meaning": "在实际开发中用于提升首屏加载速度、SEO优化、社交分享预览等场景。Nuxt是Vue SSR的主流框架，提供开箱即用的SSR支持。",
+  "实际_meaning": "在实际开发中用于提升首屏加载速度、SEO优化、社交分享预览等场景。Nuxt是Vue SSR的主流框架，提供开箱即用的SSR支持。",
+  "when_used": "需要SEO的面向用户页面、追求首屏性能、社交分享需要预渲染内容时使用。",
+  "example": "// server.js\nimport { createSSRApp } from 'vue'\nimport { renderToString } from 'vue/server-renderer'\nconst app = createSSRApp(App)\nconst html = await renderToString(app)\n// 将html嵌入HTML模板返回给客户端",
+  "best_practices": ["使用Nuxt而非手动搭建SSR", "避免在setup顶层使用浏览器API", "使用useAsyncData在服务端预取数据"],
+  "common_mistakes": ["在服务端代码中访问window/document", "SSR数据序列化导致XSS", "hydration mismatch导致激活失败"],
+  "error_cases": [{"error": "Hydration mismatch警告", "solution": "确保服务端和客户端渲染结果一致，避免使用随机数、时间戳等不确定值"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["vue_composition-api", "nodejs_basics"], "next_skills": ["vue_ssg", "vue_edge-rendering"], "related_skills": ["vue_ssg", "vue_nuxt"], "scenarios": ["SEO优化", "首屏性能", "社交分享"]},
+  "related_terms": ["SSG", "hydration", "Nuxt", "renderToString"],
+  "tags": ["SSR", "服务端渲染", "SEO", "性能"],
+  "source": "Vue.js官方文档"
+}

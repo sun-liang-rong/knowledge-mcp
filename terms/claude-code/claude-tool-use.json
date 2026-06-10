@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-tool-use",
+  "term": "Claude Code Tool Use",
+  "translation": "Claude Code 工具使用",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code 的内置工具系统，包括文件读写、代码搜索、终端执行等核心操作能力。",
+  "actual_meaning": "Claude 通过工具与开发环境交互：Read/Write 操作文件，Glob/Grep 搜索代码，Bash 执行命令，还有 MCP 扩展工具。理解工具系统是高效使用 Claude Code 的基础。",
+  "when_used": "每次与 Claude Code 交互时都会涉及工具使用，理解工具能力有助于写出更好的提示。",
+  "example": "```bash\n# Claude 使用的典型工具链\n# 1. Glob 搜索文件\n# 2. Read 读取源码\n# 3. Grep 搜索引用\n# 4. Write 修改文件\n# 5. Bash 运行测试\n\n# 限制可用工具\nclaude --allowedTools Read,Glob,Grep \"分析项目结构\"\n```",
+  "best_practices": ["在提示中明确期望的操作类型", "使用 allowedTools 限制工具范围提高安全性", "了解每个工具的能力边界"],
+  "common_mistakes": ["不了解 Claude 可以使用的工具导致提示不精确", "过度限制工具导致 Claude 无法完成任务"],
+  "error_cases": [{"error": "Tool execution failed", "solution": "检查工具权限和文件权限"}, {"error": "Claude using wrong tool", "solution": "在提示中明确指定期望的操作方式"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-cli"], "next_skills": ["claude-mcp-protocol", "claude-permissions-scope"], "related_skills": ["mcp-integration", "claude-code-review"], "scenarios": ["代码操作", "文件管理", "项目分析"]},
+  "related_terms": ["mcp-integration", "permission-system", "claude-code-review"],
+  "tags": ["tools", "capabilities", "operations"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/overview"
+}

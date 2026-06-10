@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_graph_compile",
+  "term": "Graph Compile",
+  "translation": "图编译",
+  "layer": "术语层",
+  "category": "langgraph",
+  "difficulty": "beginner",
+  "definition": "LangGraph中将图定义（节点和边的声明）编译为可执行的CompiledGraph对象的过程。编译时会验证图的连通性、检查State类型一致性、注入Checkpointer等配置。",
+  "实际_mean义": "graph.compile()是图构建的最后一步：验证所有节点和边的正确性，检查从START到END的路径完整性，注入运行时配置（Checkpointer、中断点等），返回可以invoke/stream的可执行对象。",
+  "when_used": "图定义完成后准备执行时、需要注入运行时配置（持久化、中断等）。",
+  "example": "from langgraph.graph import StateGraph\n\ngraph = StateGraph(AgentState)\n# ... 添加节点和边 ...\n\n# 编译 - 注入配置\napp = graph.compile(\n    checkpointer=MemorySaver(),\n    interrupt_before=['human_review'],\n    interrupt_after=['sensitive_action']\n)\n\n# 编译后可以执行\nresult = app.invoke(input)\n# 或流式\nasync for event in app.astream(input):\n    print(event)",
+  "best_practices": ["编译前确保图结构完整（有START入口和END出口）", "在编译时注入所有运行时配置", "编译后可复用，不需要重复编译"],
+  "common_mistakes": ["图结构不完整就编译导致运行时报错", "每次执行都重新编译浪费资源", "编译后修改了图定义但忘记重新编译"],
+  "error_cases": [{"error": "编译时报错图不连通或缺少路径", "solution": "检查所有节点是否通过边连接，确保有从START到END的完整路径"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["graph-builder"], "next_skills": ["graph-invoke", "graph-stream"], "related_skills": ["checkpoint-lg", "graph-visualize"], "scenarios": ["图执行准备", "配置注入", "图验证"]},
+  "related_terms": ["graph-invoke", "graph-builder", "checkpoint-lg"],
+  "tags": ["langgraph", "compile", "execution", "core"],
+  "source": "LangGraph Documentation - Compilation"
+}

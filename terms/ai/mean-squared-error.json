@@ -1,0 +1,19 @@
+{
+  "id": "ai_mean_squared_error",
+  "term": "Mean Squared Error",
+  "translation": "均方误差",
+  "layer": "术语层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "回归任务的损失函数，计算预测值与真实值之差的平方的平均值，MSE = mean((y_true - y_pred)^2)。",
+  "actual_meaning": "在实际开发中，MSE是最常用的回归损失函数，对大误差惩罚更重（平方效应）。RMSE（均方根误差）与原始数据同量纲，更易解释。",
+  "when_used": "回归模型训练、评估回归性能、需要对大误差敏感时使用。",
+  "example": "from sklearn.metrics import mean_squared_error\nimport numpy as np\nmse = mean_squared_error(y_test, y_pred)\nrmse = np.sqrt(mse)\n# PyTorch\ncriterion = nn.MSELoss()\nloss = criterion(predictions, targets)",
+  "best_practices": ["使用RMSE使误差与原始数据同量纲", "对异常值敏感时考虑MAE", "归一化后比较不同数据集的MSE"],
+  "common_mistakes": ["忽略MSE对异常值的敏感性", "不理解MSE和RMSE的量纲差异", "在分类问题上使用MSE"],
+  "error_cases": [{"error": "MSE值异常大", "solution": "检查数据预处理和异常值，确认预测范围合理"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["regression"], "next_skills": ["mean-absolute-error", "r-squared"], "related_skills": ["mean-absolute-error", "r-squared"], "scenarios": ["回归模型评估", "损失函数选择"]},
+  "related_terms": ["mean-absolute-error", "r-squared", "regression"],
+  "tags": ["metrics", "loss", "regression"],
+  "source": "统计学"
+}

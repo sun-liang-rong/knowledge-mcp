@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-device-mapping",
+  "term": "Docker Device Mapping",
+  "translation": "Docker 设备映射",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "将宿主机的设备文件映射到容器中，允许容器直接访问硬件设备",
+  "actual_meaning": "通过 --device 参数将宿主机的设备（如 GPU、串口、USB）传递给容器，使容器可以直接与硬件交互",
+  "when_used": "容器需要直接访问 GPU、USB 设备、串口等硬件设备时",
+  "example": "# 映射 GPU\ndocker run --gpus all nvidia/cuda:11.0-base nvidia-smi\n# 映射 USB 设备\ndocker run --device=/dev/ttyUSB0:/dev/ttyUSB0 myapp\n# 映射视频设备\ndocker run --device=/dev/video0:/dev/video0 myapp",
+  "best_practices": ["仅映射必要的设备", "使用 --device 而非 --privileged", "配合 NVIDIA Container Toolkit 使用 GPU"],
+  "common_mistakes": ["使用 --privileged 暴露所有设备", "设备权限不足导致容器无法访问", "未安装设备驱动导致映射失败"],
+  "error_cases": [{"error": "Cannot open device: Permission denied", "solution": "检查设备文件权限，可能需要在宿主机上添加设备访问权限或使用 --device-cgroup-rule"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["docker-container"], "next_skills": ["docker-gpu"], "related_skills": ["docker-gpu", "docker-capabilities"], "scenarios": ["GPU 计算", "IoT 设备接入", "硬件测试"]},
+  "related_terms": ["docker-gpu", "docker-container"],
+  "tags": ["device", "hardware", "gpu", "iot"],
+  "source": "Docker 官方文档"
+}

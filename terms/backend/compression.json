@@ -1,0 +1,28 @@
+{
+  "id": "backend_compression",
+  "term": "Compression",
+  "translation": "响应压缩",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "响应压缩是通过gzip/brotli等算法减小HTTP响应体大小的技术，减少带宽消耗和传输时间。",
+  "actual_meaning": "对文本类响应（JSON、HTML、CSS）压缩效果显著，通常可减少60-80%的传输大小。",
+  "when_used": "所有返回文本内容的API、静态资源服务。",
+  "example": "Accept-Encoding: gzip, br\nContent-Encoding: gzip\n\n# Nginx配置\ngzip on;\ngzip_types application/json text/html text/css;",
+  "best_practices": [
+    "优先使用Brotli（比gzip压缩率更高）",
+    "只压缩文本类型，不压缩已压缩格式（图片、视频）",
+    "设置合理的压缩级别平衡CPU和压缩率"
+  ],
+  "common_mistakes": [
+    "对所有响应都压缩包括已压缩的图片",
+    "压缩级别过高导致CPU负载过重"
+  ],
+  "error_cases": [
+    {"error": "压缩后响应乱码", "solution": "确认客户端支持对应的Content-Encoding"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["middleware", "reverse-proxy"], "next_skills": ["cdn", "performance-optimization"], "related_skills": ["caching", "load-balancing"], "scenarios": ["API优化", "静态资源服务"]},
+  "related_terms": ["reverse-proxy", "caching"],
+  "tags": ["性能优化", "压缩", "带宽"],
+  "source": "HTTP协议最佳实践"
+}

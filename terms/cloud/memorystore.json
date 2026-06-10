@@ -1,0 +1,19 @@
+{
+  "id": "cloud_memorystore",
+  "term": "Memorystore",
+  "translation": "Memorystore",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Memorystore 是 Google Cloud 托管的 Redis 和 Memcached 服务，提供高可用、低延迟的内存缓存，无需管理集群。",
+  "actual_meaning": "Memorystore 是 Google Cloud 的缓存即服务，用于加速应用响应和减少数据库压力。",
+  "when_used": "需要为应用添加缓存层或使用 Redis 作为会话存储时使用。",
+  "example": "# 创建 Redis 实例\ngcloud redis instances create my-cache \\\n  --size=1 \\\n  --region=us-central1 \\\n  --tier=standard \\\n  --redis-version=redis_7_0\n\n# 连接 (Python)\nimport redis\nr = redis.Redis(host='10.0.0.1', port=6379, db=0)\nr.set('key', 'value')\nprint(r.get('key'))",
+  "best_practices": ["使用 Standard HA 级别用于生产环境", "配置合理的 maxmemory-policy", "使用 VPC Peering 确保网络安全", "监控内存使用率避免 OOM"],
+  "common_mistakes": ["使用 Basic 级别导致单点故障", "未配置 maxmemory-policy 导致内存满时写入失败", "Redis 版本与客户端 SDK 不兼容"],
+  "error_cases": [{"error": "OOM command not allowed when used memory > maxmemory", "solution": "设置 maxmemory-policy 为 allkeys-lru 淘汰旧数据"}, {"error": "Connection refused", "solution": "检查 VPC 网络配置和防火墙规则"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["caching", "redis"], "next_skills": ["cloud-sql"], "related_skills": ["elasticache", "redis"], "scenarios": ["应用缓存", "会话存储", "排行榜", "实时计数"]},
+  "related_terms": ["cloud-sql", "firestore"],
+  "tags": ["cache", "redis", "in-memory", "google-cloud"],
+  "source": "Google Cloud Memorystore Documentation"
+}

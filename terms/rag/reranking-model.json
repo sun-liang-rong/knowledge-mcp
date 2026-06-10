@@ -1,0 +1,19 @@
+{
+  "id": "rag_reranking_model",
+  "term": "Reranking Model",
+  "translation": "重排序模型",
+  "layer": "框架层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "在初始检索后使用更精确的模型对候选结果进行重新排序的二阶段检索组件",
+  "actual_meaning": "在实际开发中，第一阶段用向量检索快速召回大量候选，第二阶段用交叉编码器等模型精确评估相关性并重排序",
+  "when_used": "当需要提高检索精度，或初始检索结果排序不够准确时",
+  "example": "```python\nclass RerankingRetriever:\n    def __init__(self, retriever, reranker, top_k_recall=50, top_k_final=10):\n        self.retriever = retriever\n        self.reranker = reranker\n        self.top_k_recall = top_k_recall\n        self.top_k_final = top_k_final\n    \n    def retrieve(self, query):\n        # 第一阶段：召回\n        candidates = self.retriever.search(query, top_k=self.top_k_recall)\n        \n        # 第二阶段：重排序\n        pairs = [(query, doc.text) for doc in candidates]\n        scores = self.reranker.predict(pairs)\n        \n        # 按重排序分数排序\n        reranked = sorted(zip(candidates, scores), key=lambda x: x[1], reverse=True)\n        return [doc for doc, score in reranked[:self.top_k_final]]\n```",
+  "best_practices": ["召回数量远大于最终返回数量", "选择合适的重排序模型", "重排序模型与检索模型互补", "缓存重排序结果减少计算"],
+  "common_mistakes": ["召回数量太少丢失候选", "重排序模型与检索模型同质化", "重排序延迟过大影响体验"],
+  "error_cases": [{"error": "重排序模型对特定领域查询效果差", "solution": "对重排序模型进行领域微调或多模型融合"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["relevance-scoring"], "next_skills": ["cross-encoder"], "related_skills": ["cohere-rerank", "flashrank"], "scenarios": ["高精度检索", "搜索质量优化", "RAG管道优化"]},
+  "related_terms": ["reranking", "cross-encoder", "cohere-rerank", "flashrank"],
+  "tags": ["reranking", "model", "precision", "two-stage"],
+  "source": "Reranking Research"
+}

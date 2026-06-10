@@ -1,0 +1,19 @@
+{
+  "id": "testing_contract-test",
+  "term": "Contract Test",
+  "translation": "契约测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "验证服务提供者和消费者之间的接口契约是否一致的测试方法，确保API变更不会破坏消费者。",
+  "actual_meaning": "契约测试在微服务架构中尤为重要。消费者驱动的契约测试（CDCT）由消费者定义期望的接口格式，提供者验证其API满足这些契约。常用工具包括Pact、Spring Cloud Contract。契约测试比集成测试更轻量，比单元测试更能保证接口兼容性。",
+  "when_used": "1. 微服务API兼容性验证\n2. 前后端接口契约\n3. 第三方API集成\n4. API版本管理",
+  "example": "```javascript\n// Pact契约测试\nimport { describe, it, expect } from 'vitest';\nimport { Pact } from '@pact-foundation/pact';\nimport path from 'path';\nimport { getUserById } from '../api';\n\nconst provider = new Pact({\n  consumer: 'FrontendApp',\n  provider: 'UserAPI',\n  port: 1234,\n  log: path.resolve(process.cwd(), 'logs', 'pact.log'),\n  dir: path.resolve(process.cwd(), 'pacts')\n});\n\ndescribe('User API', () => {\n  beforeAll(() => provider.setup());\n  afterAll(() => provider.finalize());\n  \n  it('should return user by ID', async () => {\n    // 定义期望的交互\n    await provider.addInteraction({\n      state: 'user 1 exists',\n      uponReceiving: 'a request for user 1',\n      withRequest: {\n        method: 'GET',\n        path: '/api/users/1',\n        headers: { Accept: 'application/json' }\n      },\n      willRespondWith: {\n        status: 200,\n        headers: { 'Content-Type': 'application/json' },\n        body: {\n          id: 1,\n          name: 'John Doe',\n          email: 'john@example.com'\n        }\n      }\n    });\n    \n    // 执行请求\n    const user = await getUserById(1, provider.mockService.baseUrl);\n    \n    expect(user.id).toBe(1);\n    expect(user.name).toBe('John Doe');\n    expect(user.email).toBe('john@example.com');\n  });\n});\n\n// 提供者验证\n// pact-provider-verifier --provider-base-url=http://localhost:3000 --pact-url=./pacts/frontendapp-userapi.json\n\n// Spring Cloud Contract (Java)\n// @Contract()\n// Contract userContract = Contract.make {\n//   request {\n//     method 'GET'\n//     url '/api/users/1'\n//   }\n//   response {\n//     status 200\n//     body([\n//       id: 1,\n//       name: 'John Doe',\n//       email: 'john@example.com'\n//     ])\n//   }\n// }\n```",
+  "best_practices": ["消费者驱动契约", "契约版本化管理", "CI/CD中自动验证契约", "契约测试覆盖关键接口"],
+  "common_mistakes": ["提供者单方面修改API", "不版本化契约", "契约过于严格导致频繁失败", "忽略契约测试的维护"],
+  "error_cases": [{"error": "契约验证失败", "solution": "检查API变更是否兼容，更新契约"}, {"error": "契约过时", "solution": "定期审查和更新契约"}, {"error": "版本不兼容", "solution": "使用语义化版本，契约版本化"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["integration-test", "api-design"], "next_skills": ["api-testing", "microservices-testing"], "related_skills": ["integration-test", "api-design", "pact"], "scenarios": ["微服务测试", "API兼容性", "前后端协作"]},
+  "related_terms": ["integration-test", "pact", "api-design", "microservices"],
+  "tags": ["测试", "契约测试", "微服务", "API"],
+  "source": "Pact文档, Spring Cloud Contract"
+}

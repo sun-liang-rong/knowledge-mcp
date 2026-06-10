@@ -1,0 +1,19 @@
+{
+  "id": "devops_sbom_devops",
+  "term": "Software Bill of Materials (SBOM)",
+  "translation": "软件物料清单",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "软件组件及其依赖关系的正式记录，用于追踪供应链中的所有组件、版本和许可证信息。",
+  "actual_meaning": "SBOM是软件供应链安全的基础文档，记录了软件中包含的所有组件、库、框架及其版本和来源。主流格式包括SPDX（Linux Foundation）和CycloneDX（OWASP）。SBOM帮助识别已知漏洞、满足合规要求（如美国行政令14028）和管理许可证风险。",
+  "when_used": "1. CI/CD中自动生成SBOM并附加到镜像\n2. 安全审计中追踪依赖漏洞\n3. 合规要求（如政府、金融行业）\n4. 许可证合规检查",
+  "example": "```bash\n# 使用Syft生成SBOM\nsyft registry.example.com/myapp:v1.0 -o spdx-json > sbom.json\n\n# 使用Trivy生成SBOM\ntrivy image --format spdx-json --output sbom.json registry.example.com/myapp:v1.0\n\n# 将SBOM附加到镜像\ncosign attach sbom --sbom sbom.json registry.example.com/myapp:v1.0\n\n# 使用Grype分析SBOM中的漏洞\ngrype sbom:./sbom.json\n```",
+  "best_practices": ["在CI/CD中自动生成SBOM", "使用标准格式（SPDX或CycloneDX）", "将SBOM与镜像一起存储和分发"],
+  "common_mistakes": ["SBOM生成后未更新导致过期", "使用非标准格式导致工具不兼容", "未包含运行时依赖导致不完整"],
+  "error_cases": [{"error": "SBOM generation failed", "solution": "检查镜像是否可访问，确认工具支持的镜像格式"}, {"error": "Vulnerability scan incomplete", "solution": "确保SBOM包含完整的依赖树，使用grype/snyk验证"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["cosign", "sigstore"], "next_skills": ["compliance-scan", "vulnerability-db"], "related_skills": ["dependency-check"], "scenarios": ["供应链安全审计", "合规报告生成"]},
+  "related_terms": ["devops_cosign", "devops_sigstore"],
+  "tags": ["devops", "安全", "SBOM", "供应链安全", "合规"],
+  "source": "开发者知识图谱"
+}

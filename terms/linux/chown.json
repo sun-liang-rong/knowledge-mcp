@@ -1,0 +1,19 @@
+{
+  "id": "linux_chown",
+  "term": "chown",
+  "translation": "修改文件所有者",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "Linux 命令，用于修改文件或目录的所有者和所属组。",
+  "actual_meaning": "chown 是权限管理的核心命令。部署应用时经常需要将文件所有权转移给运行服务的用户（如 www-data、nginx）。理解 owner:group 的关系是正确配置文件权限的关键。",
+  "when_used": "部署应用时修改文件所有者、修复权限问题时、多用户环境的文件所有权管理。",
+  "example": "# 修改文件所有者\nchown www-data:www-data /var/www/html/index.html\n\n# 递归修改目录所有者\nchown -R nginx:nginx /var/www/html/\n\n# 只修改所有者\nchown root file.txt\n\n# 只修改组\nchown :developers file.txt\n\n# 引用另一个文件的所有者\nchown --reference=file1.txt file2.txt",
+  "best_practices": ["部署时将文件所有权设为运行服务的用户", "使用 -R 递归修改时要谨慎", "配合 chmod 一起使用确保权限正确", "重要操作前先备份"],
+  "common_mistakes": ["误将系统文件所有者改为普通用户", "递归修改 / 目录的所有者（系统崩溃）", "混淆 owner 和 group 的设置", "修改所有者后忘记调整权限"],
+  "error_cases": [{"error": "chown: Operation not permitted", "solution": "需要 root 权限，使用 sudo chown"}, {"error": "修改所有者后服务仍无法访问文件", "solution": "检查文件权限是否允许新所有者读取"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["file-permissions"], "next_skills": ["chmod"], "related_skills": ["chmod", "file-permissions", "ssh"], "scenarios": ["Web 应用部署后的权限设置", "修复误操作的文件所有权", "多用户项目的文件共享"]},
+  "related_terms": ["chmod", "file-permissions", "permissions"],
+  "tags": ["linux", "commands", "permissions", "administration"],
+  "source": "Linux 命令手册"
+}

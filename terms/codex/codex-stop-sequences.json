@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-stop-sequences",
+  "term": "Codex Stop Sequences",
+  "translation": "Codex停止序列",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "指定Codex API在生成到特定字符串时自动停止输出的机制，用于精确控制生成内容的边界。",
+  "actual_meaning": "Stop Sequences让模型在输出包含指定字符串时立即停止，且该字符串不会包含在输出中。适合控制输出格式（如在JSON的}处停止）、限制对话轮次、生成特定结构的内容。",
+  "when_used": "1. 生成结构化数据时控制边界\n2. 对话中限制单次回复长度\n3. 代码生成中在特定符号处停止\n4. 模板填充场景\n5. 批量生成格式化内容",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 在特定字符处停止\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"List 3 colors:\"}],\n    stop=[\"4.\"]  # 到第4项时停止\n)\nprint(response.choices[0].message.content)\n# 1. Red\n# 2. Blue\n# 3. Green\n\n# 在特定标记处停止\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"Write Python code:\"}],\n    stop=[\"```\", \"\\n\\n\"]  # 代码块结束或空行时停止\n)\n\n# 多个停止序列\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"Generate JSON:\"}],\n    stop=[\"}\", \"\\n\\n\", \"---\"]\n)\n\n# 对话场景中的停止\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"You are a chatbot. End each turn with [END]\"},\n        {\"role\": \"user\", \"content\": \"Hello!\"}\n    ],\n    stop=[\"[END]\"]\n)\n\n# 检查停止原因\nif response.choices[0].finish_reason == \"stop\":\n    print(\"Stopped due to stop sequence\")\nelif response.choices[0].finish_reason == \"length\":\n    print(\"Stopped due to max_tokens\")\n```",
+  "best_practices": ["用stop精确控制输出边界", "多个stop序列覆盖不同场景", "检查finish_reason确认停止原因"],
+  "common_mistakes": ["stop序列与输出内容冲突", "忘记stop序列不包含在输出中", "stop序列过短导致过早停止"],
+  "error_cases": [{"error": "Output too short", "solution": "检查stop序列是否过早匹配"}, {"error": "Stop sequence not triggered", "solution": "确认stop字符串与实际输出完全匹配"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": [], "related_skills": ["codex-structured-output"], "scenarios": ["格式控制", "批量生成"]},
+  "related_terms": ["codex-structured-output", "codex-streaming-response"],
+  "tags": ["codex", "stop-sequences", "generation-control"],
+  "source": "OpenAI API文档 Chat Completions"
+}

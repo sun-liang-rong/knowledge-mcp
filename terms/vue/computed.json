@@ -1,0 +1,19 @@
+{
+  "id": "vue_computed",
+  "term": "computed",
+  "translation": "计算属性",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "基于响应式依赖自动计算并缓存的属性值。",
+  "actual_meaning": "computed是Vue的核心响应式API，它追踪依赖的响应式数据变化，只在依赖改变时重新计算，否则返回缓存结果。相比methods有性能优势。",
+  "when_used": "1. 派生状态计算\n2. 模板中的复杂逻辑\n3. 数据过滤和排序",
+  "example": "```vue\n<script setup>\nimport { ref, computed } from 'vue'\n\nconst firstName = ref('张')\nconst lastName = ref('三')\n\n// 只读计算属性\nconst fullName = computed(() => firstName.value + lastName.value)\n\n// 可写计算属性\nconst fullNameWritable = computed({\n  get: () => firstName.value + lastName.value,\n  set: (val) => {\n    firstName.value = val[0]\n    lastName.value = val.slice(1)\n  }\n})\n</script>\n```",
+  "best_practices": ["computed应是纯函数无副作用", "避免在computed中进行异步操作"],
+  "common_mistakes": ["修改computed的值（只读时）", "computed中产生副作用"],
+  "error_cases": [{"error": "computed不更新", "solution": "检查依赖是否是响应式数据"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["vue_reactivity"], "next_skills": ["watch", "watch_effect"], "related_skills": ["ref", "reactive"], "scenarios": ["状态管理", "数据处理"]},
+  "related_terms": ["ref", "reactive", "watch", "watchEffect"],
+  "tags": ["vue", "reactivity", "composition-api"],
+  "source": "开发者知识图谱"
+}

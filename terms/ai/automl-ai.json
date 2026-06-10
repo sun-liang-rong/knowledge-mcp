@@ -1,0 +1,19 @@
+{
+  "id": "ai_automl_ai",
+  "term": "AutoML",
+  "translation": "自动化机器学习",
+  "layer": "框架层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "自动化机器学习流程的技术，包括数据预处理、特征工程、模型选择、超参数调优等步骤的自动化。",
+  "actual_meaning": "在实际开发中，AutoML工具（如Auto-sklearn、H2O、Google AutoML）可以自动完成从数据到模型的全流程，降低机器学习的使用门槛。",
+  "when_used": "缺乏专业ML工程师、需要快速建立基线模型、探索大量模型组合时使用。",
+  "example": "from autosklearn.classification import AutoSklearnClassifier\nautoml = AutoSklearnClassifier(time_left_for_this_task=3600)\nautoml.fit(X_train, y_train)\npredictions = automl.predict(X_test)",
+  "best_practices": ["设置合理的时间预算", "先用AutoML建立基线再手动优化", "检查AutoML选择的特征和模型"],
+  "common_mistakes": ["过度依赖AutoML忽略领域知识", "不检查最终模型的可解释性", "时间预算设置过短"],
+  "error_cases": [{"error": "AutoML训练超时", "solution": "增加时间预算或减少搜索空间"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["machine-learning", "feature-engineering"], "next_skills": ["neural-architecture-search"], "related_skills": ["hyperparameter-tuning", "model-selection"], "scenarios": ["快速原型开发", "基线模型建立"]},
+  "related_terms": ["neural-architecture-search", "hyperparameter-tuning", "feature-engineering"],
+  "tags": ["automl", "automation", "pipeline"],
+  "source": "AutoML实践"
+}

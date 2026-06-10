@@ -1,0 +1,19 @@
+{
+  "id": "llm_flash-attention",
+  "term": "Flash Attention",
+  "translation": "Flash Attention",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "通过IO感知的算法设计优化注意力计算的内存访问模式，在不牺牲精度的情况下大幅提升速度并减少内存使用。",
+  "actual_meaning": "Flash Attention的核心洞察是：标准注意力的瓶颈不在计算而在内存读写（HBM访问）。它通过分块（tiling）技术将注意力计算分解为小块，在SRAM中完成计算，大幅减少HBM读写次数。Flash Attention v2进一步优化了并行性和工作分配，实现了接近硬件理论峰值的性能。",
+  "when_used": "1. 训练和推理大语言模型\n2. 处理长上下文序列\n3. 降低GPU显存占用\n4. 加速Transformer模型\n5. 支持更大的batch size",
+  "example": "```python\nimport torch\nfrom flash_attn import flash_attn_func, flash_attn_varlen_func\n\n# 基础使用\n# pip install flash-attn --no-build-isolation\n\n# Flash Attention API\n# q, k, v: [batch, seq_len, n_heads, d_head]\nbatch_size, seq_len, n_heads, d_head = 2, 1024, 32, 128\n\nq = torch.randn(batch_size, seq_len, n_heads, d_head, device=\"cuda\", dtype=torch.float16)\nk = torch.randn(batch_size, seq_len, n_heads, d_head, device=\"cuda\", dtype=torch.float16)\nv = torch.randn(batch_size, seq_len, n_heads, d_head, device=\"cuda\", dtype=torch.float16)\n\n# 标准Flash Attention\noutput = flash_attn_func(q, k, v, causal=True)\nprint(f\"输出形状: {output.shape}\")  # [batch, seq_len, n_heads, d_head]\n\n# 变长序列（不同长度的序列打包在一起）\n# cu_seqlens: 累积序列长度\ncu_seqlens_q = torch.tensor([0, 512, 1024], device=\"cuda\", dtype=torch.int32)\ncu_seqlens_k = torch.tensor([0, 512, 1024], device=\"cuda\", dtype=torch.int32)\n\noutput = flash_attn_varlen_func(\n    q.squeeze(0), k.squeeze(0), v.squeeze(0),\n    cu_seqlens_q, cu_seqlens_k,\n    max_seqlen=512,\n    causal=True\n)\n\n# 在Hugging Face Transformers中使用\nfrom transformers import AutoModelForCausalLM\n\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"meta-llama/Llama-2-7b-hf\",\n    torch_dtype=torch.float16,\n    attn_implementation=\"flash_attention_2\"  # 启用Flash Attention 2\n)\n\n# 在PyTorch 2.0+中使用SDPA（内置Flash Attention）\nimport torch.nn.functional as F\n\n# scaled_dot_product_attention会自动选择最优实现\n# 包括Flash Attention、内存高效注意力或数学实现\noutput = F.scaled_dot_product_attention(\n    q.transpose(1, 2),  # [batch, n_heads, seq_len, d_head]\n    k.transpose(1, 2),\n    v.transpose(1, 2),\n    is_causal=True\n)\n```",
+  "best_practices": ["使用Flash Attention 2获得最佳性能", "确保输入为半精度（float16/bfloat16）", "PyTorch 2.0+优先使用SDPA接口", "处理变长序列时使用varlen版本"],
+  "common_mistakes": ["使用float32导致无法利用Flash Attention", "不检查GPU是否支持（需要Ampere或更新架构）", "手动实现注意力而不使用优化版本", "忽略cu_seqlens格式导致变长处理错误"],
+  "error_cases": [{"error": "不支持的GPU", "solution": "使用Ampere或更新的GPU，或回退到xformers"}, {"error": "精度问题", "solution": "使用bfloat16代替float16，或使用累积精度"}, {"error": "编译失败", "solution": "检查CUDA版本兼容性，使用预编译wheel"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["attention", "transformer", "cuda"], "next_skills": ["triton-server", "tensorrt-llm"], "related_skills": ["attention", "quantization", "distributed-training"], "scenarios": ["模型训练", "长序列推理", "显存优化"]},
+  "related_terms": ["attention", "sparse-attention", "transformer", "quantization"],
+  "tags": ["LLM", "注意力优化", "GPU加速", "Flash Attention"],
+  "source": "Flash Attention(Dao et al. 2022), Flash Attention 2(Dao 2023)"
+}

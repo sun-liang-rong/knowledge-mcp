@@ -1,0 +1,19 @@
+{
+  "id": "ai_r_squared",
+  "term": "R-squared",
+  "translation": "决定系数",
+  "layer": "术语层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "衡量回归模型拟合优度的指标，R^2 = 1 - SS_res/SS_tot，表示模型解释了因变量方差的比例，取值通常在0-1之间。",
+  "actual_meaning": "在实际开发中，R^2越接近1表示模型拟合越好。R^2=0.8意味着模型解释了80%的方差。负R^2表示模型比简单取均值还差。调整R^2考虑了特征数量的影响。",
+  "when_used": "评估回归模型拟合质量、比较不同回归模型、报告模型解释力时使用。",
+  "example": "from sklearn.metrics import r2_score\nr2 = r2_score(y_test, y_pred)\n# 调整R^2\nn, p = X_test.shape\nadj_r2 = 1 - (1 - r2) * (n - 1) / (n - p - 1)",
+  "best_practices": ["结合调整R^2评估多特征模型", "R^2低不一定模型差，可能数据本身噪声大", "不要仅依赖R^2评估模型"],
+  "common_mistakes": ["增加特征必然提高R^2但不一定改善模型", "将R^2等同于模型准确率", "在非线性关系中错误解读R^2"],
+  "error_cases": [{"error": "R^2为负值", "solution": "模型拟合极差，检查数据和模型选择"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["regression", "mean-squared-error"], "next_skills": ["feature-importance"], "related_skills": ["mean-squared-error", "mean-absolute-error"], "scenarios": ["回归评估", "模型解释"]},
+  "related_terms": ["mean-squared-error", "mean-absolute-error", "regression"],
+  "tags": ["metrics", "evaluation", "regression"],
+  "source": "统计学"
+}

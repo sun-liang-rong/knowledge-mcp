@@ -1,0 +1,19 @@
+{
+  "id": "system-design_patricia-trie",
+  "term": "Patricia Trie (Radix Tree)",
+  "translation": "Patricia树/基数树",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "一种压缩前缀树，将只有一个子节点的节点与其父节点合并，减少节点数量，常用于IP路由表、URL路由和自动补全。",
+  "actual_meaning": "Patricia树在实际开发中用于高效前缀匹配，如Linux内核的路由表、Web框架的URL路由器(Router)和Redis的压缩列表。",
+  "when_used": "当需要高效的前缀查找、最长前缀匹配或字符串自动补全时使用Patricia树。",
+  "example": "// URL路由器中的Patricia树\npublic class Router {\n  TrieNode root = new TrieNode();\n  \n  void addRoute(String path, Handler handler) {\n    String[] parts = path.split(\"/\");\n    TrieNode current = root;\n    for (String part : parts) {\n      current = current.children.computeIfAbsent(part, k -> new TrieNode());\n    }\n    current.handler = handler;\n  }\n  \n  Handler match(String path) {\n    String[] parts = path.split(\"/\");\n    TrieNode current = root;\n    for (String part : parts) {\n      current = current.children.get(part);\n      if (current == null) return null;\n    }\n    return current.handler;\n  }\n}\n\n// 压缩示例:\n// /api/v1/users -> /api/v1/users/1\n// 共享前缀 /api/v1/users 合并为一个节点",
+  "best_practices": ["压缩共同前缀减少节点数", "结合通配符支持动态路由", "使用数组代替HashMap优化内存", "实现LCP(Longest Common Prefix)查找"],
+  "common_mistakes": ["未压缩导致退化为普通Trie", "不处理通配符和参数路由", "内存占用过大"],
+  "error_cases": [{"error": "路由冲突导致匹配错误", "solution": "使用精确优先于通配的匹配策略"}, {"error": "内存占用过大", "solution": "使用压缩Trie或ART(Adaptive Radix Tree)"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_skip-list"], "next_skills": [], "related_skills": ["system-design_lsm-tree"], "scenarios": ["URL路由", "IP路由表", "自动补全", "字典索引"]},
+  "related_terms": ["trie", "radix-tree", "skip-list"],
+  "tags": ["data-structure", "tree", "routing"],
+  "source": "算法导论"
+}

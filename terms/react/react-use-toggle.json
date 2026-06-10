@@ -1,0 +1,19 @@
+{
+  "id": "react_use_toggle",
+  "term": "useToggle",
+  "translation": "useToggle 布尔切换钩子",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "自定义 Hook，封装布尔状态的切换逻辑，提供 toggle、setTrue、setFalse 方法。",
+  "actual_meaning": "useToggle 是最简单的自定义 Hook 之一，减少了手动编写 setState(!state) 的样板代码。",
+  "when_used": "Modal 开关、侧边栏开关、Dark Mode 切换、加载状态等布尔状态场景。",
+  "example": "import { useState, useCallback } from 'react';\n\nfunction useToggle(initialValue = false) {\n  const [value, setValue] = useState(initialValue);\n\n  const toggle = useCallback(() => setValue((v) => !v), []);\n  const setTrue = useCallback(() => setValue(true), []);\n  const setFalse = useCallback(() => setValue(false), []);\n\n  return [value, { toggle, setTrue, setFalse }];\n}\n\n// 使用\nfunction Modal() {\n  const [isOpen, { toggle, setFalse }] = useToggle();\n  return (\n    <>\n      <button onClick={toggle}>Open Modal</button>\n      {isOpen && (\n        <div className='modal'>\n          <button onClick={setFalse}>Close</button>\n        </div>\n      )}\n    </>\n  );\n}",
+  "best_practices": ["使用 useCallback 避免不必要的渲染", "提供 setTrue/setFalse 便捷方法", "初始值支持函数"],
+  "common_mistakes": ["每次渲染都创建新的 toggle 函数", "未使用 useCallback 优化", "初始值类型不一致"],
+  "error_cases": [{"error": "toggle 导致意外的重新渲染", "solution": "使用 useCallback 包裹 toggle 函数"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["react-use-previous"], "next_skills": ["react-use-counter"], "related_skills": ["react-use-boolean"], "scenarios": ["Modal 开关", "侧边栏", "Dark Mode"]},
+  "related_terms": ["react", "toggle", "boolean", "custom-hook"],
+  "tags": ["react", "toggle", "boolean", "hook"],
+  "source": "自定义 Hook 实践"
+}

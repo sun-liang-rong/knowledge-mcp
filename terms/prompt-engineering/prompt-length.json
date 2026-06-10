@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_prompt_length",
+  "term": "Prompt Length",
+  "translation": "提示长度",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "difficulty": "beginner",
+  "definition": "prompt的token数量，直接影响API成本、响应延迟和context window利用。",
+  "actual_meaning": "prompt设计需要平衡的信息密度和长度。太短信息不足，太长浪费token且可能被忽略(lost in the middle)。RAG场景中需要控制检索内容的长度。",
+  "when_used": "控制API成本；优化响应速度；管理context window空间；RAG系统的内容截断。",
+  "example": "# 长度优化策略\n# 1. 压缩system prompt\n# 差: 500字的详细说明\n# 好: 100字的精炼指令\n\n# 2. 历史消息管理\nfrom collections import deque\nmax_history = 10  # 只保留最近10轮\nhistory = deque(maxlen=max_history * 2)\n\n# 3. RAG内容截断\nmax_context_tokens = 3000\nif len(retrieved_docs) > max_context_tokens:\n    retrieved_docs = retrieved_docs[:max_context_tokens]  # 截断\n\n# 4. token计算\nimport tiktoken\nenc = tiktoken.encoding_for_model('gpt-4')\ntoken_count = len(enc.encode(prompt))",
+  "best_practices": ["监控prompt的token使用量", "精简system prompt只保留必要信息", "RAG检索结果做长度截断", "定期审查和压缩历史消息"],
+  "common_mistakes": ["system prompt过长浪费context window", "历史消息无限增长", "RAG检索内容太多导致关键信息被淹没"],
+  "error_cases": [{"error": "超出context window限制", "solution": "精简prompt或使用prompt caching"}, {"error": "关键信息被长prompt稀释", "solution": "将重要信息放在prompt开头或结尾"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["tokenization"], "next_skills": ["prompt-optimization", "cost-optimization"], "related_skills": ["prompt-specificity", "constraint-prompting"], "scenarios": ["成本优化", "性能优化"]},
+  "related_terms": ["tokenization", "context-window", "prompt-optimization"],
+  "tags": ["成本", "优化", "基础"],
+  "source": "Prompt Engineering实践"
+}

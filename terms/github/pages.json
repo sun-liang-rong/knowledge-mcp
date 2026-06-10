@@ -1,0 +1,32 @@
+{
+  "id": "github_pages",
+  "term": "Pages (静态网站托管)",
+  "translation": "Pages静态网站托管",
+  "layer": "术语层",
+  "category": "github",
+  "sub_category": "部署托管",
+  "difficulty": "beginner",
+  "definition": "GitHub提供的免费静态网站托管服务，可以直接从仓库的特定分支或构建输出目录部署静态网站，支持自定义域名和HTTPS。",
+  "actual_meaning": "GitHub Pages是零成本部署静态网站的理想选择。支持两种模式：从main分支根目录或docs目录直接部署，或通过GitHub Actions构建后部署（支持Jekyll、Hugo、Next.js等静态站点生成器）。常用于项目文档、个人博客、作品集展示和开源项目主页。每个GitHub用户或组织可以有一个xxx.github.io的主页站点。",
+  "when_used": "1. 部署开源项目的文档网站\n2. 搭建个人博客或作品集\n3. 部署静态单页应用（SPA）的演示站点",
+  "example": "```yaml\n# .github/workflows/pages.yml 使用GitHub Actions部署\nname: Deploy to GitHub Pages\n\non:\n  push:\n    branches: [ main ]\n\npermissions:\n  contents: read\n  pages: write\n  id-token: write\n\njobs:\n  build-and-deploy:\n    runs-on: ubuntu-latest\n    environment:\n      name: github-pages\n      url: ${{ steps.deployment.outputs.page_url }}\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: 18\n          cache: npm\n\n      - name: Install dependencies\n        run: npm ci\n\n      - name: Build\n        run: npm run build\n\n      - name: Upload artifact\n        uses: actions/upload-pages-artifact@v3\n        with:\n          path: dist\n\n      - name: Deploy to GitHub Pages\n        id: deployment\n        uses: actions/deploy-pages@v4\n\n# 在仓库Settings > Pages中配置\n# Source: GitHub Actions\n# 自定义域名: example.com\n# 勾选 Enforce HTTPS\n```",
+  "common_misunderstanding": "1. 认为Pages可以托管后端服务：GitHub Pages只能托管静态内容，不支持服务端代码\n2. 认为Pages有流量限制不适合正式使用：对于文档和博客类网站，Pages的带宽完全够用",
+  "error_cases": [
+    {
+      "error": "404 - Page not found",
+      "description": "部署后访问返回404",
+      "solution": "检查Settings中Pages是否已启用，确认部署分支和目录配置正确"
+    },
+    {
+      "error": "CSS/JS资源加载失败",
+      "description": "页面加载了但样式和脚本不生效",
+      "solution": "检查资源路径是否使用了相对路径，对于子路径站点需配置base路径"
+    }
+  ],
+  "related_terms": ["github-actions", "static-site", "jekyll", "vercel"],
+  "tags": ["github", "部署托管", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

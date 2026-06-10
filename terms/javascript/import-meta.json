@@ -1,0 +1,19 @@
+{
+  "id": "javascript_import_meta",
+  "term": "import.meta",
+  "translation": "import.meta 元信息",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "import.meta 是一个宿主环境提供的元数据对象，包含当前模块的信息。在浏览器中 import.meta.url 是模块的 URL，在 Node.js 中也支持。",
+  "actual_meaning": "import.meta 是获取当前模块元信息的标准方式，替代了 CommonJS 的 __filename 和 __dirname。不同运行时提供的属性不同。",
+  "when_used": "需要获取当前模块 URL、构建相对路径、配合 URL 构造函数加载资源时使用。",
+  "example": "// 获取当前模块 URL\nconsole.log(import.meta.url);\n// 'file:///path/to/module.js' 或 'https://example.com/module.js'\n\n// 构建相对路径\nconst configUrl = new URL('./config.json', import.meta.url);\n\n// 动态导入相对模块\nconst module = await import(new URL('./utils.js', import.meta.url));\n\n// Vite 特有的 meta 属性\nif (import.meta.env.DEV) {\n  console.log('Development mode');\n}\nif (import.meta.hot) {\n  import.meta.hot.accept(); // HMR\n}\n\n// Node.js 中的 import.meta\nimport { fileURLToPath } from 'url';\nimport { dirname } from 'path';\nconst __filename = fileURLToPath(import.meta.url);\nconst __dirname = dirname(__filename);",
+  "best_practices": ["使用 import.meta.url 替代 __filename/__dirname", "使用 URL 构造函数处理相对路径", "了解不同运行时提供的 meta 属性", "Vite 项目中使用 import.meta.env"],
+  "common_mistakes": ["在 CommonJS 模块中使用 import.meta", "不同打包工具对 import.meta 的处理不同", "import.meta.url 在打包后可能不是预期值"],
+  "error_cases": [{"error": "import.meta is only available in ES modules", "solution": "确保使用 ES Module 格式（type: 'module' 或 .mjs 文件）"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_es_modules"], "next_skills": ["javascript_top_level_await"], "related_skills": ["javascript_globalThis", "javascript_es_modules"], "scenarios": ["模块路径解析", "资源加载", "环境检测"]},
+  "related_terms": ["import", "es-modules", "URL", "globalThis"],
+  "tags": ["import-meta", "es-modules", "url", "module"],
+  "source": "ECMAScript 2020"
+}

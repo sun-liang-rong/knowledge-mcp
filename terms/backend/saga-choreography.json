@@ -1,0 +1,19 @@
+{
+  "id": "backend_saga-choreography",
+  "term": "Saga Choreography",
+  "translation": "Saga 编舞",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "expert",
+  "definition": "Saga Choreography 是分布式事务模式，各参与服务通过事件自主协调，没有中央协调器，每个服务监听事件并执行自己的操作。",
+  "actual_meaning": "Choreography 模式去中心化，各服务独立响应事件，适合简单的事务流程，避免了单点故障。",
+  "when_used": "分布式事务流程简单、参与服务较少时使用。",
+  "example": "# 订单服务发布事件\nawait eventBus.publish('order.created', { orderId, items });\n\n# 库存服务监听并响应\neventBus.on('order.created', async (event) => {\n  try {\n    await reserveInventory(event.items);\n    await eventBus.publish('inventory.reserved', { orderId: event.orderId });\n  } catch (error) {\n    await eventBus.publish('inventory.reservation.failed', { orderId: event.orderId, reason: error.message });\n  }\n});\n\n# 支付服务监听\neventBus.on('inventory.reserved', async (event) => {\n  try {\n    await processPayment(event.orderId);\n    await eventBus.publish('payment.processed', { orderId: event.orderId });\n  } catch (error) {\n    await eventBus.publish('payment.failed', { orderId: event.orderId });\n    // 触发补偿\n    await eventBus.publish('order.cancelled', { orderId: event.orderId });\n  }\n});",
+  "best_practices": ["每个服务只关心自己需要的事件", "事件包含足够的上下文避免服务间调用", "每个失败事件都有对应的补偿事件", "使用事件版本支持演进"],
+  "common_mistakes": ["事件链过长导致调试困难", "循环事件依赖导致死锁", "未处理所有失败场景导致事务卡住"],
+  "error_cases": [{"error": "Event loop detected", "solution": "检查事件链是否有循环依赖"}, {"error": "Saga stuck without compensation", "solution": "确保所有失败事件都有对应的补偿处理"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["event-bus", "saga-orchestrator"], "next_skills": [], "related_skills": ["saga-orchestrator", "event-sourcing"], "scenarios": ["简单跨服务事务", "事件驱动流程", "去中心化协调"]},
+  "related_terms": ["saga-orchestrator", "event-bus"],
+  "tags": ["saga", "distributed-transactions", "choreography", "event-driven"],
+  "source": "Microservices Patterns - Chris Richardson"
+}

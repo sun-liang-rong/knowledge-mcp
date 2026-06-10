@@ -1,0 +1,19 @@
+{
+  "id": "devops_fluxcd-source",
+  "term": "FluxCD Source",
+  "translation": "FluxCD 源",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "FluxCD Source Controller 负责从外部源（Git 仓库、Helm 仓库、S3 存储桶等）获取和管理制品，供其他 Flux 组件使用。",
+  "actual_meaning": "Source 定义了 FluxCD 从哪里获取 Kubernetes 清单和 Helm Chart，是整个 GitOps 流水线的数据入口。",
+  "when_used": "需要配置 FluxCD 从 Git 仓库或 Helm 仓库拉取配置时使用。",
+  "example": "apiVersion: source.toolkit.fluxcd.io/v1\nkind: GitRepository\nmetadata:\n  name: my-app\n  namespace: flux-system\nspec:\n  interval: 1m\n  url: https://github.com/org/repo.git\n  ref:\n    branch: main\n  secretRef:\n    name: git-credentials",
+  "best_practices": ["设置合理的 interval 避免过于频繁的拉取", "使用 secretRef 管理私有仓库凭证", "使用 tag 或 commit SHA 锁定版本而非 branch", "配置 include/exclude 过滤无关路径"],
+  "common_mistakes": ["interval 设置过短导致 Git 服务器压力过大", "使用 branch 引用导致不可预测的部署", "忘记配置 secretRef 访问私有仓库"],
+  "error_cases": [{"error": "failed to checkout and determine revision: unable to clone", "solution": "检查仓库 URL 和认证凭证是否正确"}, {"error": "no artifact available for this source", "solution": "检查源是否成功拉取，查看 source-controller 日志"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["gitops", "kubernetes"], "next_skills": ["fluxcd-kustomization", "fluxcd-helm"], "related_skills": ["argocd-repo", "helm"], "scenarios": ["Git 仓库配置", "Helm 仓库集成", "OCI 仓库集成"]},
+  "related_terms": ["fluxcd-kustomization", "fluxcd-helm", "fluxcd-notification"],
+  "tags": ["gitops", "fluxcd", "source", "kubernetes"],
+  "source": "FluxCD Official Documentation"
+}

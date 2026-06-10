@@ -1,0 +1,19 @@
+{
+  "id": "database_hash-join",
+  "term": "Hash Join",
+  "translation": "哈希连接",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "使用哈希表来执行等值连接的算法，对一个表构建哈希表，另一个表进行探测匹配",
+  "actual_meaning": "适合大表与大表的等值连接，无需排序，内存足够时性能优异，内存不足时需要分区溢写",
+  "when_used": "等值连接、大表连接、OLAP查询",
+  "example": "-- 哈希连接示意\n-- Build阶段: 对小表orders构建哈希表\n-- Probe阶段: 遍历大表customers，用哈希查找匹配\nSELECT * FROM orders o\nJOIN customers c ON o.customer_id = c.id;\n-- 当两表无合适索引时优化器选择Hash Join",
+  "best_practices": ["确保work_mem足够容纳哈希表", "小表作为Build端"],
+  "common_mistakes": ["内存不足导致溢写到磁盘", "不等值条件误用Hash Join"],
+  "error_cases": [{"error": "哈希表溢写导致性能下降", "solution": "增大work_mem或优化查询减少Build端数据量"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["SQL连接", "哈希表"], "next_skills": ["merge-join", "nested-loop-join"], "related_skills": ["query-execution-plan"], "scenarios": ["SQL优化", "OLAP"]},
+  "related_terms": ["merge-join", "nested-loop-join", "sort-merge-join"],
+  "tags": ["连接", "算法", "查询优化"],
+  "source": "数据库内部原理"
+}

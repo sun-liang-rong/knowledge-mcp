@@ -1,0 +1,19 @@
+{
+  "id": "devops_argocd-rollback",
+  "term": "ArgoCD Rollback",
+  "translation": "ArgoCD 回滚",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "ArgoCD Rollback 是将应用回退到之前某个成功同步的 Git 修订版本的过程。",
+  "actual_meaning": "在 GitOps 模式下，回滚本质上是将 Git 仓库中的清单恢复到之前的状态，然后重新同步到集群。",
+  "when_used": "新版本部署出现问题需要快速恢复时使用。",
+  "example": "# CLI 回滚到上一个版本\nargocd app rollback my-app\n\n# 查看历史记录\nargocd app history my-app\n\n# 回滚到特定历史 ID\nargocd app rollback my-app --to-revision 3",
+  "best_practices": ["回滚前先查看 History 确认目标版本", "回滚后同步 Git 仓库保持声明一致", "使用自动同步时回滚会自动触发重新同步，需谨慎", "建立回滚演练流程"],
+  "common_mistakes": ["仅在集群层面回滚但未同步 Git 导致状态不一致", "自动同步模式下回滚后被重新同步回新版本", "未测试回滚流程导致紧急时操作失败"],
+  "error_cases": [{"error": "rollback fails because no history available", "solution": "确保应用至少成功同步过一次"}, {"error": "auto-sync overrides rollback", "solution": "先禁用自动同步，执行回滚后再重新启用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["argocd-sync"], "next_skills": ["progressive-delivery"], "related_skills": ["rollback", "canary-deployment"], "scenarios": ["版本回退", "故障恢复", "发布失败处理"]},
+  "related_terms": ["argocd-sync", "rollback"],
+  "tags": ["gitops", "rollback", "recovery", "argocd"],
+  "source": "ArgoCD Official Documentation"
+}

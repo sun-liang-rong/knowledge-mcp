@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-streaming-response",
+  "term": "Codex Streaming Response",
+  "translation": "Codex流式响应",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "Codex API的流式输出模式，模型生成token时实时返回，无需等待完整响应，显著改善用户体验。",
+  "actual_meaning": "Streaming通过Server-Sent Events（SSE）逐token返回结果，用户可以立即看到输出开始生成。对于长响应（代码生成、长文写作）尤其重要，可将感知延迟从数十秒降到毫秒级。",
+  "when_used": "1. 聊天界面实时显示回复\n2. 长代码生成的渐进显示\n3. 改善用户感知延迟\n4. 实时翻译\n5. 前端应用的交互体验",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 流式调用\nstream = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"Write a Python web server\"}],\n    stream=True\n)\n\n# 逐chunk处理\nfor chunk in stream:\n    if chunk.choices[0].delta.content is not None:\n        print(chunk.choices[0].delta.content, end=\"\", flush=True)\n\n# 带错误处理的流式\ndef stream_with_handling(messages):\n    try:\n        stream = client.chat.completions.create(\n            model=\"gpt-4\",\n            messages=messages,\n            stream=True,\n            stream_options={\"include_usage\": True}  # 包含token使用统计\n        )\n\n        full_response = \"\"\n        for chunk in stream:\n            if chunk.choices and chunk.choices[0].delta.content:\n                content = chunk.choices[0].delta.content\n                full_response += content\n                yield content  # 向调用方yield\n\n            # 最后一个chunk包含usage信息\n            if chunk.usage:\n                print(f\"\\nTokens: {chunk.usage.total_tokens}\")\n\n    except Exception as e:\n        yield f\"Error: {e}\"\n```\n\n```javascript\n// Node.js 流式处理\nconst stream = await openai.chat.completions.create({\n  model: 'gpt-4',\n  messages: [{ role: 'user', content: 'Write code' }],\n  stream: true\n});\n\nfor await (const chunk of stream) {\n  const content = chunk.choices[0]?.delta?.content || '';\n  process.stdout.write(content);\n}\n```",
+  "best_practices": ["前端应用始终使用streaming", "使用flush=True确保实时输出", "处理stream中的异常和中断"],
+  "common_mistakes": ["不处理delta.content为None的情况", "忘记flush导致输出缓冲", "流式中断后不清理资源"],
+  "error_cases": [{"error": "Stream interrupted", "solution": "实现重连和断点续传逻辑"}, {"error": "Chunk parsing error", "solution": "添加异常处理，跳过损坏的chunk"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": [], "related_skills": ["codex-timeout-config"], "scenarios": ["聊天应用", "实时交互"]},
+  "related_terms": ["codex-timeout-config", "codex-api", "codex-context-window"],
+  "tags": ["codex", "streaming", "sse", "real-time"],
+  "source": "OpenAI API文档 Streaming"
+}

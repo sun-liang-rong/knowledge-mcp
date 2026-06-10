@@ -1,0 +1,19 @@
+{
+  "id": "linux_apparmor-profile",
+  "term": "AppArmor Profile",
+  "translation": "AppArmor 配置文件",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "AppArmor Profile 是应用程序的访问控制配置文件，定义程序可以访问哪些文件、网络资源和 Linux 能力，实现基于路径的强制访问控制。",
+  "actual_meaning": "AppArmor 是 Ubuntu/Debian 默认的安全模块，比 SELinux 更易配置，Docker/Kubernetes 支持使用 AppArmor 限制容器行为。",
+  "when_used": "需要限制应用程序的文件和网络访问权限时使用。",
+  "example": "# AppArmor 配置文件示例\n#include <tunables/global>\n\n/usr/sbin/nginx {\n  #include <abstractions/base>\n  #include <abstractions/nameservice>\n\n  capability net_bind_service,\n  capability setgid,\n  capability setuid,\n\n  /var/log/nginx/** rw,\n  /var/www/html/** r,\n  /etc/nginx/** r,\n  /run/nginx.pid rw,\n\n  deny /etc/shadow r,\n  deny /root/** rwx,\n}\n\n# 加载配置文件\nsudo apparmor_parser -r /etc/apparmor.d/nginx\n\n# 查看状态\nsudo aa-status\n\n# Docker 中使用\ndocker run --security-opt apparmor=my-profile my-image",
+  "best_practices": ["使用 aa-genprof 自动生成配置文件基础", "使用 aa-logprof 从日志中学习访问模式", "先使用 complain 模式测试再切换到 enforce", "为每个服务创建专用配置文件"],
+  "common_mistakes": ["配置文件过于宽松失去安全意义", "未测试直接切换到 enforce 模式", "路径通配符使用不正确"],
+  "error_cases": [{"error": "AppArmor DENIED", "solution": "查看 /var/log/syslog 中的 AppArmor 日志并更新配置文件"}, {"error": "Profile not found", "solution": "使用 apparmor_parser 加载配置文件"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["linux-security"], "next_skills": ["seccomp"], "related_skills": ["selinux-context"], "scenarios": ["应用沙箱", "容器安全", "服务加固"]},
+  "related_terms": ["selinux-context", "seccomp"],
+  "tags": ["apparmor", "security", "mac", "ubuntu"],
+  "source": "AppArmor Documentation"
+}

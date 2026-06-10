@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-max-chat-history",
+  "term": "Aider Max Chat History",
+  "translation": "Aider最大聊天历史",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "配置Aider保留的最大聊天历史条数，控制发送给AI的上下文长度和token消耗。",
+  "actual_meaning": "Max Chat History限制了Aider发送给模型的历史对话轮数。过多的历史会消耗token并可能干扰AI，过少会丢失重要上下文。需要根据任务复杂度调整。",
+  "when_used": "1. 控制token消耗\n2. 长对话管理\n3. 优化AI注意力\n4. 成本控制\n5. 性能优化",
+  "example": "```bash\n# 设置最大历史条数\naider --max-chat-history 20\n\n# 限制历史大小\naider --max-chat-history-tokens 4000\n\n# 在配置文件中\n# .aider.conf.yml\nmax-chat-history: 20\nmax-chat-history-tokens: 4000\n```\n\n```yaml\n# .aider.conf.yml\nmax-chat-history: 20\nmax-chat-history-tokens: 4000\n\n# 不同场景的设置\n# 简单任务: max-chat-history: 10\n# 复杂任务: max-chat-history: 30\n# 长对话: max-chat-history: 50\n```\n\n```python\n# 历史管理策略\nstrategies = {\n    \"sliding_window\": \"保留最近N条\",\n    \"summary\": \"压缩旧历史为摘要\",\n    \"important_only\": \"只保留重要历史\"\n}\n\n# 建议设置\nsettings = {\n    \"short_task\": 10,\n    \"medium_task\": 20,\n    \"long_task\": 30,\n    \"complex_refactor\": 50\n}\n```\n\n```bash\n# 清理历史\n/clear\n\n# 查看历史大小\ntokens\n```",
+  "best_practices": ["简单任务用少历史", "复杂任务用多历史", "定期/clear清理"],
+  "common_mistakes": ["历史太多浪费token", "历史太少丢失上下文", "不/clear导致累积过多"],
+  "error_cases": [{"error": "Context window exceeded", "solution": "减少max-chat-history或/clear"}, {"error": "Lost context", "solution": "增加max-chat-history"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-tokens"], "next_skills": [], "related_skills": ["aider-cost"], "scenarios": ["性能优化", "成本控制"]},
+  "related_terms": ["aider-tokens", "aider-cost"],
+  "tags": ["aider", "history", "tokens", "optimization"],
+  "source": "Aider文档 Chat History"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-cost-calculation",
+  "term": "Codex Cost Calculation",
+  "translation": "Codex成本计算",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "计算Codex API调用费用的方法，基于输入token和输出token的单价，以及不同模型的定价差异。",
+  "actual_meaning": "Codex API按token计费，输入和输出价格不同。GPT-4比GPT-3.5贵约20-30倍。理解成本结构有助于选择合适的模型和优化策略。实际使用中需要考虑prompt缓存、批处理等优化手段。",
+  "when_used": "1. 估算项目AI调用预算\n2. 选择性价比最优的模型\n3. 监控API使用成本\n4. 优化prompt降低消耗\n5. 向管理层汇报AI支出",
+  "example": "```python\n# 成本计算函数\nPRICING = {\n    \"gpt-4-turbo\": {\"input\": 0.01, \"output\": 0.03},    # per 1K tokens\n    \"gpt-4\": {\"input\": 0.03, \"output\": 0.06},\n    \"gpt-3.5-turbo\": {\"input\": 0.0005, \"output\": 0.0015},\n    \"claude-sonnet-4-20250514\": {\"input\": 0.003, \"output\": 0.015}\n}\n\ndef calculate_cost(model: str, input_tokens: int, output_tokens: int) -> float:\n    pricing = PRICING.get(model, PRICING[\"gpt-4-turbo\"])\n    input_cost = (input_tokens / 1000) * pricing[\"input\"]\n    output_cost = (output_tokens / 1000) * pricing[\"output\"]\n    return input_cost + output_cost\n\n# 使用示例\ncost = calculate_cost(\"gpt-4-turbo\", input_tokens=2000, output_tokens=500)\nprint(f\"Cost: ${cost:.4f}\")  # Cost: $0.0350\n\n# 月度预算估算\ndef estimate_monthly_cost(\n    requests_per_day: int,\n    avg_input_tokens: int,\n    avg_output_tokens: int,\n    model: str\n) -> float:\n    daily_cost = calculate_cost(model, avg_input_tokens, avg_output_tokens) * requests_per_day\n    return daily_cost * 30\n\n# 优化建议\nprint(\"Cost optimization tips:\")\nprint(\"1. Use GPT-3.5 for simple tasks\")\nprint(\"2. Enable prompt caching\")\nprint(\"3. Batch similar requests\")\nprint(\"4. Optimize prompt length\")\nprint(\"5. Use streaming to reduce output tokens\")\n```",
+  "best_practices": ["简单任务用GPT-3.5节省成本", "启用prompt缓存减少重复消耗", "设置月度预算告警"],
+  "common_mistakes": ["不区分输入输出价格", "忽略不同模型的巨大价差", "不监控使用量导致意外账单"],
+  "error_cases": [{"error": "Unexpected high cost", "solution": "检查是否有大量长输入或异常的输出token"}, {"error": "Budget exceeded", "solution": "实现token预算限制和自动降级策略"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-token-counting"], "next_skills": ["codex-retry-logic"], "related_skills": ["codex-context-window"], "scenarios": ["成本管理", "预算规划"]},
+  "related_terms": ["codex-token-counting", "codex-context-window", "codex-pricing"],
+  "tags": ["codex", "cost", "pricing", "budget"],
+  "source": "OpenAI Pricing页面"
+}

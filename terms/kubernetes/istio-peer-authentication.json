@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_istio-peer-authentication",
+  "term": "Istio PeerAuthentication",
+  "translation": "Istio 对等认证",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Istio 中控制服务间 mTLS（双向 TLS）认证行为的资源",
+  "actual_meaning": "PeerAuthentication 定义网格中服务间的 TLS 认证策略，包括 STRICT（强制 mTLS）、PERMISSIVE（允许明文和 mTLS）和 DISABLE 模式",
+  "when_used": "需要启用或配置服务网格中的 mTLS 通信时",
+  "example": "# 全局启用 mTLS\napiVersion: security.istio.io/v1beta1\nkind: PeerAuthentication\nmetadata:\n  name: default\n  namespace: istio-system\nspec:\n  mtls:\n    mode: STRICT\n# 命名空间级别\napiVersion: security.istio.io/v1beta1\nkind: PeerAuthentication\nmetadata:\n  name: default\n  namespace: my-namespace\nspec:\n  mtls:\n    mode: PERMISSIVE",
+  "best_practices": ["生产环境使用 STRICT 模式", "迁移到 mTLS 时先用 PERMISSIVE", "在 istio-system 设置全局策略"],
+  "common_mistakes": ["直接启用 STRICT 导致非 sidecar 服务通信失败", "未考虑外部服务兼容性", "命名空间策略覆盖全局策略"],
+  "error_cases": [{"error": "服务间通信返回 503", "solution": "检查 mTLS 模式，如果存在非 sidecar 服务，先使用 PERMISSIVE 模式过渡"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kubernetes_istio-gateway", "kubernetes_service-mesh"], "next_skills": ["kubernetes_istio-authorization-policy"], "related_skills": ["kubernetes_istio-authorization-policy"], "scenarios": ["mTLS 配置", "服务间安全通信"]},
+  "related_terms": ["istio-authorization-policy", "service-mesh"],
+  "tags": ["istio", "security", "mtls", "authentication"],
+  "source": "Istio 官方文档"
+}

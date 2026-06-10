@@ -1,0 +1,19 @@
+{
+  "id": "github_github-concurrency",
+  "term": "GitHub concurrency",
+  "translation": "GitHub Actions并发控制",
+  "layer": "术语层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Actions的并发组设置，确保同一时间只有一个工作流实例在指定并发组中运行，防止重复部署和资源浪费。",
+  "actual_meaning": "concurrency将工作流运行分组，同组中新的运行可以取消旧的运行（cancel-in-progress: true）或排队等待。常用于部署场景，确保同一环境不会同时部署多次。",
+  "when_used": "1. 防止同一PR重复触发CI\n2. 部署环境的互斥控制\n3. 节省runner资源\n4. 避免竞争条件\n5. 快速迭代时取消过时的运行",
+  "example": "```yaml\n# 按分支分组，新提交取消旧运行\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: true\n\n# 部署环境互斥\nconcurrency:\n  group: deploy-production\n  cancel-in-progress: false\n\n# 按PR编号分组\nconcurrency:\n  group: pr-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\n\n# 完整示例\nname: CI\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n\nconcurrency:\n  group: ci-${{ github.ref }}\n  cancel-in-progress: true\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm test\n\n  deploy:\n    if: github.ref == 'refs/heads/main'\n    concurrency:\n      group: deploy-production\n      cancel-in-progress: false  # 不取消正在部署的运行\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo Deploying...\n```",
+  "best_practices": ["CI用cancel-in-progress:true节省资源", "部署用cancel-in-progress:false避免中断", "用workflow+ref作为组名确保唯一性"],
+  "common_mistakes": ["cancel-in-progress:true用于部署导致部署中断", "并发组名过于宽泛导致意外取消", "不在workflow级别设置导致各job行为不一致"],
+  "error_cases": [{"error": "Previous run not cancelled", "solution": "确认cancel-in-progress设置为true"}, {"error": "Deployment blocked by concurrency", "solution": "等待当前部署完成或调整concurrency group"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["actions-workflow"], "next_skills": ["github-token-permissions"], "related_skills": ["github-if-condition"], "scenarios": ["CI优化", "部署控制"]},
+  "related_terms": ["github-token-permissions", "github-if-condition"],
+  "tags": ["github", "actions", "concurrency", "ci-cd"],
+  "source": "GitHub Actions文档 concurrency"
+}

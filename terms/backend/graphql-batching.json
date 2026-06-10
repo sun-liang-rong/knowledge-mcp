@@ -1,0 +1,19 @@
+{
+  "id": "backend_graphql-batching",
+  "term": "GraphQL Batching",
+  "translation": "GraphQL 批处理",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "GraphQL Batching 允许将多个 GraphQL 操作合并到一个 HTTP 请求中发送，减少 HTTP 请求数量。",
+  "actual_meaning": "Batching 通过减少网络往返次数提升性能，特别适合需要同时执行多个查询的页面。",
+  "when_used": "页面需要同时执行多个独立的 GraphQL 查询时使用。",
+  "example": "# 批量请求\nPOST /graphql\n[\n  { \"query\": \"query { currentUser { name } }\" },\n  { \"query\": \"query { notifications { id message } }\" },\n  { \"query\": \"query { dashboard { stats } }\" }\n]\n\n# Apollo Client 配置\nimport { BatchHttpLink } from '@apollo/client/link/batch-http';\n\nconst link = new BatchHttpLink({\n  uri: '/graphql',\n  batchMax: 10, // 最大批量数\n  batchInterval: 20, // 等待时间 ms\n});",
+  "best_practices": ["设置合理的 batchMax 和 batchInterval", "仅对独立查询使用 batching", "监控批量请求的响应时间", "使用 Data Loader 模式优化服务端解析"],
+  "common_mistakes": ["batchInterval 过长导致请求延迟", "对有依赖关系的查询使用 batching", "未限制批量大小导致服务器处理时间过长"],
+  "error_cases": [{"error": "Batch size limit exceeded", "solution": "减少单次批量请求数量或增加服务器限制"}, {"error": "Partial batch failure", "solution": "确保每个操作独立处理错误，不影响其他操作"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["graphql"], "next_skills": ["graphql-caching"], "related_skills": ["graphql-persisted-query"], "scenarios": ["页面加载优化", "减少网络请求", "批量数据获取"]},
+  "related_terms": ["graphql-persisted-query", "graphql-caching"],
+  "tags": ["graphql", "batching", "performance", "optimization"],
+  "source": "Apollo GraphQL Documentation"
+}

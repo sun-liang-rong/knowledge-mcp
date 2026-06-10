@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_package_exports",
+  "term": "Package Exports",
+  "translation": "包导出字段",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "package.json 中的 exports 字段，精确定义包的公共入口点，替代 main 和 module，支持条件导出和子路径限制。",
+  "actual_meaning": "exports 字段定义了包的「公共 API」，未列出的子路径无法被导入（封装内部实现）。支持条件导出（import/require/node/browser）为不同环境提供不同入口。是现代 npm 包的推荐配置方式。",
+  "when_used": "1. 定义 npm 包的公共 API\n2. 为 CJS/ESM 提供不同入口\n3. 封装包的内部实现\n4. 支持浏览器/Node.js 不同环境",
+  "example": "```json\n{\n  \"name\": \"my-package\",\n  \"exports\": {\n    \".\": {\n      \"import\": \"./dist/index.mjs\",\n      \"require\": \"./dist/index.cjs\",\n      \"types\": \"./dist/index.d.ts\"\n    },\n    \"./utils\": {\n      \"import\": \"./dist/utils.mjs\",\n      \"require\": \"./dist/utils.cjs\"\n    },\n    \"./package.json\": \"./package.json\"\n  }\n}\n```\n```javascript\n// 使用\nimport { helper } from 'my-package';         // -> ./dist/index.mjs\nimport { util } from 'my-package/utils';      // -> ./dist/utils.mjs\nconst { helper } = require('my-package');      // -> ./dist/index.cjs\n\n// 封装内部实现\n// import internal from 'my-package/internal'; // Error!\n\n// 带优先级的条件导出\n{\n  \"exports\": {\n    \".\": [\n      { \"import\": \"./dist/index.mjs\" },\n      \"./dist/index.cjs\"\n    ]\n  }\n}\n```",
+  "best_practices": ["总是导出 package.json 本身（./package.json）", "使用 types 条件为 TypeScript 提供类型", "使用条件导出为 CJS/ESM 提供不同入口", "未列出的子路径自动被限制访问"],
+  "common_mistakes": ["忘记导出 ./package.json 导致无法读取包版本", "exports 和 main 同时存在时 exports 优先", "条件导出顺序影响解析结果", "子路径导出不支持通配符"],
+  "error_cases": [{"error": "Package subpath './xxx' is not defined by \"exports\"", "solution": "在 exports 中添加对应子路径或使用通配符"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["module-resolution", "package-json"], "next_skills": ["package-imports"], "related_skills": ["esm-export", "npm-workspaces"], "scenarios": ["包设计", "双格式发布", "API 封装"]},
+  "related_terms": ["package-imports", "module-resolution", "esm-export"],
+  "tags": ["nodejs", "npm", "包设计", "模块"],
+  "source": "开发者知识图谱"
+}

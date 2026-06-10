@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-weak-model",
+  "term": "Aider Weak Model",
+  "translation": "Aider弱模型",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider中用于执行简单任务的低成本模型，如GPT-4o-mini、Claude Haiku等，用于摘要、提交信息生成等非核心任务。",
+  "actual_meaning": "Weak Model在Aider中处理不需要强推理能力的任务：生成提交信息、代码摘要、聊天历史压缩等。使用弱模型可以显著降低成本，同时保持核心编辑使用强模型。",
+  "when_used": "1. 生成提交信息\n2. 代码变更摘要\n3. 聊天历史压缩\n4. 简单的代码解释\n5. 成本优化",
+  "example": "```bash\n# 指定弱模型\naider --weak-model gpt-4o-mini\n\n# 使用Claude Haiku作为弱模型\naider --weak-model claude-3-haiku\n\n# 在architect模式中使用\naider --architect --model gpt-4o --weak-model gpt-4o-mini\n```\n\n```yaml\n# .aider.conf.yml\nweak-model: gpt-4o-mini\nmodel: gpt-4o\n\n# 不同任务使用不同模型\n# 核心编辑: gpt-4o (强模型)\n# 提交信息: gpt-4o-mini (弱模型)\n# 摘要: gpt-4o-mini (弱模型)\n```\n\n```python\n# 弱模型的典型用途\n# 1. 生成提交信息\ndef generate_commit_message(changes):\n    # 使用弱模型\n    return weak_model.chat(f\"Generate commit message for: {changes}\")\n\n# 2. 代码摘要\ndef summarize_code(file_content):\n    # 使用弱模型\n    return weak_model.chat(f\"Summarize this code: {file_content}\")\n\n# 3. 聊天压缩\ndef compress_history(messages):\n    # 使用弱模型压缩历史\n    return weak_model.chat(f\"Compress: {messages}\")\n```",
+  "best_practices": ["弱模型处理简单任务节省成本", "核心编辑始终使用强模型", "根据任务复杂度动态选择"],
+  "common_mistakes": ["用弱模型处理复杂编辑", "不区分任务类型统一使用", "弱模型能力不足影响质量"],
+  "error_cases": [{"error": "Weak model output quality low", "solution": "升级到更强的弱模型"}, {"error": "Cost still high", "solution": "进一步降低弱模型等级"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-models"], "next_skills": ["aider-main-model"], "related_skills": ["aider-cost"], "scenarios": ["成本优化", "模型选择"]},
+  "related_terms": ["aider-main-model", "aider-models", "aider-cost"],
+  "tags": ["aider", "model", "cost", "optimization"],
+  "source": "Aider文档 Models"
+}

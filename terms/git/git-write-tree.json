@@ -1,0 +1,19 @@
+{
+  "id": "git_git-write-tree",
+  "term": "git write-tree",
+  "translation": "Git树对象写入",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "expert",
+  "definition": "将当前暂存区（index）的内容写入一个tree对象，返回该tree对象的SHA-1哈希。是创建提交前的关键步骤。",
+  "actual_meaning": "write-tree将暂存区中的所有文件和目录信息序列化为Git的tree对象。tree对象是Git存储目录结构的方式，每个tree包含blob（文件）和子tree（子目录）的引用。此命令是理解git commit内部流程的核心。",
+  "when_used": "1. 理解git commit的内部实现\n2. 手动构建提交对象\n3. 脚本中从暂存区创建tree\n4. 理解Git的Merkle Tree结构\n5. 调试提交相关问题",
+  "example": "```bash\n# 将暂存区写入tree对象\ngit write-tree\n# 输出: abc1234def5678...\n\n# 完整的提交创建流程（模拟git commit）\n# 1. 准备暂存区\ngit update-index --add file.txt\n\n# 2. 写入tree\ntree_hash=$(git write-tree)\necho \"Tree: $tree_hash\"\n\n# 3. 创建commit\ngit commit-tree $tree_hash -m \"Manual commit\"\n# 输出commit哈希\n\n# 4. 更新分支引用\ngit update-ref refs/heads/main $(git commit-tree $tree_hash -m \"msg\")\n\n# 创建带父提交的commit\ntree_hash=$(git write-tree)\nparent_hash=$(git rev-parse HEAD)\ngit commit-tree $tree_hash -p $parent_hash -m \"Second commit\"\n\n# 创建空tree\ngit write-tree --prefix=nonexistent/\n# 输出空tree的哈希: 4b825dc642cb6eb9a060e54bf899d15\n```",
+  "best_practices": ["理解write-tree只创建tree不创建commit", "结合commit-tree构建完整提交", "用--prefix创建子树"],
+  "common_mistakes": ["忘记先添加文件到暂存区", "混淆tree对象和commit对象", "不理解write-tree不更新HEAD"],
+  "error_cases": [{"error": "error: Invalid path", "solution": "检查暂存区中是否有非法路径"}, {"error": "fatal: cannot write tree", "solution": "确保.git目录存在且有写权限"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["git-hash-object", "git-update-index"], "next_skills": ["git-commit-tree"], "related_skills": ["git-cat-file"], "scenarios": ["Git内部原理深入学习", "自定义Git工具"]},
+  "related_terms": ["git-commit-tree", "git-update-index", "git-hash-object", "git-cat-file"],
+  "tags": ["git", "plumbing", "tree", "objects"],
+  "source": "Git官方文档 git-write-tree(1)"
+}

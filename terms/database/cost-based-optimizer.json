@@ -1,0 +1,19 @@
+{
+  "id": "database_cost-based-optimizer",
+  "term": "Cost-Based Optimizer",
+  "translation": "基于代价的优化器",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "通过估算不同执行计划的代价（CPU、IO、内存）来选择最优执行方案的查询优化器",
+  "actual_meaning": "现代数据库的默认优化器类型，依赖统计信息进行代价估算，统计信息不准确会导致选择错误的执行计划",
+  "when_used": "SQL查询优化、索引选择、连接顺序优化",
+  "example": "-- 更新统计信息帮助优化器做出正确决策\nANALYZE TABLE orders;\n-- PostgreSQL\nANALYZE orders;",
+  "best_practices": ["定期更新统计信息", "监控执行计划变化", "使用直方图提升估算精度"],
+  "common_mistakes": ["统计信息过期导致优化器选择错误计划", "不理解代价模型的假设"],
+  "error_cases": [{"error": "优化器错误选择全表扫描而非索引扫描", "solution": "更新统计信息或使用查询提示强制使用索引"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["查询执行计划", "索引"], "next_skills": ["query-hints-db", "plan-stability"], "related_skills": ["rule-based-optimizer"], "scenarios": ["SQL调优", "数据库管理"]},
+  "related_terms": ["rule-based-optimizer", "query-hints-db", "plan-stability"],
+  "tags": ["优化器", "查询优化", "统计"],
+  "source": "数据库内部原理"
+}

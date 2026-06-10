@@ -1,0 +1,19 @@
+{
+  "id": "security_penetration-testing-methodology",
+  "term": "Penetration Testing Methodology",
+  "translation": "渗透测试方法论",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "系统化地模拟攻击者行为来评估系统安全性的标准化流程和方法体系。",
+  "actual_meaning": "渗透测试遵循标准方法论，通常包括：1.规划阶段（确定范围和规则）、2.侦察阶段（信息收集）、3.扫描阶段（漏洞发现）、4.利用阶段（漏洞验证）、5.后渗透阶段（权限提升和横向移动）、6.报告阶段（发现和建议）。常用框架包括OWASP Testing Guide、PTES、NIST SP 800-115。",
+  "when_used": "1. 系统上线前安全评估\n2. 定期安全审计\n3. 合规性要求\n4. 安全事件后评估\n5. 红蓝对抗演练",
+  "example": "```javascript\n// 渗透测试工具链示例\n\n// 1. 信息收集\n// nmap -sV -sC target.com\n// subfinder -d target.com\n// theHarvester -d target.com -b google,linkedin\n\n// 2. 漏洞扫描\n// nikto -h http://target.com\n// nuclei -u http://target.com -t cves/\n// sqlmap -u \"http://target.com?id=1\" --batch\n\n// 3. Web应用测试\n// 测试XSS\n// <script>alert(document.cookie)</script>\n// \"><img src=x onerror=alert(1)>\n\n// 测试SQL注入\n// ' OR '1'='1\n// ' UNION SELECT null,table_name FROM information_schema.tables--\n\n// 测试SSRF\n// http://localhost:8080/admin\n// http://169.254.169.254/latest/meta-data/\n\n// 4. API安全测试\n// 使用Burp Suite拦截和修改请求\n// 测试越权访问\n// GET /api/users/1 -> GET /api/users/2\n\n// 测试速率限制\n// for i in {1..1000}; do curl http://target.com/api/login; done\n\n// 5. 自动化渗透测试脚本\nasync function basicPentest(baseUrl) {\n  const findings = [];\n  \n  // 检查常见路径\n  const commonPaths = ['/admin', '/.env', '/debug', '/api-docs'];\n  for (const path of commonPaths) {\n    const response = await fetch(baseUrl + path);\n    if (response.status === 200) {\n      findings.push({ type: 'exposed-path', path, status: response.status });\n    }\n  }\n  \n  // 检查安全头\n  const response = await fetch(baseUrl);\n  const headers = response.headers;\n  const requiredHeaders = ['x-frame-options', 'x-content-type-options', 'strict-transport-security'];\n  for (const header of requiredHeaders) {\n    if (!headers.get(header)) {\n      findings.push({ type: 'missing-header', header });\n    }\n  }\n  \n  return findings;\n}\n```",
+  "best_practices": ["遵循标准方法论（OWASP/PTES）", "测试前获得正式授权", "在隔离环境中进行测试", "详细记录所有发现和步骤"],
+  "common_mistakes": ["未经授权进行测试", "测试范围不明确", "不记录测试过程", "忽略业务逻辑漏洞"],
+  "error_cases": [{"error": "测试影响生产环境", "solution": "在独立环境测试，使用白名单限制范围"}, {"error": "遗漏关键漏洞", "solution": "结合自动化和手动测试，使用多种工具"}, {"error": "报告不清晰", "solution": "按风险等级分类，提供复现步骤和修复建议"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["security-basics", "networking", "web-security"], "next_skills": ["red-teaming", "bug-bounty"], "related_skills": ["vulnerability-scanning", "threat-modeling", "security-audit"], "scenarios": ["安全评估", "合规审计", "红蓝对抗"]},
+  "related_terms": ["vulnerability-scanning", "threat-modeling", "owasp-top10", "security-audit"],
+  "tags": ["安全", "渗透测试", "安全评估", "红队"],
+  "source": "OWASP Testing Guide, PTES, NIST SP 800-115"
+}

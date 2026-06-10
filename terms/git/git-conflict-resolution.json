@@ -1,0 +1,19 @@
+{
+  "id": "git_conflict_resolution",
+  "term": "Git Conflict Resolution",
+  "translation": "Git 冲突解决",
+  "layer": "概念层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "Git 合并或变基时两个分支修改了同一区域，Git 无法自动合并，需要手动解决冲突的过程。",
+  "actual_meaning": "冲突标记（<<<<<<<、=======、>>>>>>>）标识冲突区域。理解冲突解决流程是 Git 协作的基本技能。",
+  "when_used": "分支合并冲突、rebase 冲突、cherry-pick 冲突、多分支协作。",
+  "example": "# 冲突文件中的标记\n<<<<<<< HEAD\nyour changes\n=======\ntheir changes\n>>>>>>> feature-branch\n# 解决后\ngit add .\ngit merge continue  # 或 git rebase --continue",
+  "best_practices": ["使用 IDE 工具可视化解决冲突", "频繁同步减少冲突范围", "大型冲突使用 mergetool", "解决后运行测试验证"],
+  "common_mistakes": ["保留冲突标记提交代码", "只解决一个冲突就 continue", "不运行测试就提交解决结果"],
+  "error_cases": [{"error": "CONFLICT (content)", "solution": "手动编辑冲突文件，删除冲突标记后 git add"}, {"error": "merge: not possible", "solution": "检查工作区是否有未提交的更改"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["merge", "rebase"], "next_skills": ["git-merge-strategy", "git-rerere"], "related_skills": ["git-merge-strategy", "git-rerere"], "scenarios": ["分支合并", "代码协作", "冲突处理"]},
+  "related_terms": ["git-merge-strategy", "git-rerere", "merge", "rebase"],
+  "tags": ["git", "conflict", "merge", "collaboration"],
+  "source": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+}

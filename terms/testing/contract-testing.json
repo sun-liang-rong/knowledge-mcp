@@ -1,0 +1,37 @@
+{
+  "id": "testing_contract_testing",
+  "term": "Contract Testing",
+  "translation": "契约测试",
+  "layer": "概念层",
+  "category": "testing",
+  "sub_category": "测试方法",
+  "difficulty": "advanced",
+  "definition": "验证服务提供者和消费者之间的接口约定（契约）是否一致的测试方法。",
+  "actual_meaning": "契约测试在微服务架构中尤为重要。消费者端定义期望的请求和响应格式（契约），提供者端验证自己是否满足所有消费者的契约。与集成测试不同，契约测试不需要实际启动服务，速度快且可靠。常用工具包括Pact、Spring Cloud Contract等。契约测试确保API变更不会破坏消费者。",
+  "when_used": "1. 微服务架构中验证API兼容性时\n2. 前后端分离开发约定接口时\n3. 第三方API集成前验证接口时\n4. API变更需要确保向后兼容时\n5. 团队间协作定义接口规范时",
+  "example": "```typescript\n// 使用Pact进行契约测试\n// 消费者端测试\nimport { Pact } from '@pact-foundation/pact';\nimport { apiClient } from './api-client';\n\nconst provider = new Pact({\n  consumer: 'UserService',\n  provider: 'UserAPI',\n  port: 1234\n});\n\ndescribe('User API Contract', () => {\n  beforeAll(() => provider.setup());\n  afterAll(() => provider.finalize());\n\n  describe('GET /users/:id', () => {\n    beforeEach(async () => {\n      await provider.addInteraction({\n        state: 'user with id 1 exists',\n        uponReceiving: 'a request for user 1',\n        withRequest: {\n          method: 'GET',\n          path: '/users/1',\n          headers: { Accept: 'application/json' }\n        },\n        willRespondWith: {\n          status: 200,\n          headers: { 'Content-Type': 'application/json; charset=utf-8' },\n          body: {\n            id: 1,\n            name: 'John',\n            email: 'john@example.com'\n          }\n        }\n      });\n    });\n\n    it('returns the user', async () => {\n      const user = await apiClient.getUser(1);\n      expect(user).toEqual({\n        id: 1,\n        name: 'John',\n        email: 'john@example.com'\n      });\n    });\n  });\n\n  describe('GET /users/:id - not found', () => {\n    beforeEach(async () => {\n      await provider.addInteraction({\n        state: 'user with id 999 does not exist',\n        uponReceiving: 'a request for non-existent user',\n        withRequest: {\n          method: 'GET',\n          path: '/users/999'\n        },\n        willRespondWith: {\n          status: 404,\n          body: { error: 'User not found' }\n        }\n      });\n    });\n\n    it('throws for non-existent user', async () => {\n      await expect(apiClient.getUser(999)).rejects.toThrow();\n    });\n  });\n});\n\n// 提供者端验证\nimport { Verifier } from '@pact-foundation/pact';\n\ndescribe('User API Pact Verification', () => {\n  it('validates the expectations of UserService', async () => {\n    await new Verifier({\n      providerBaseUrl: 'http://localhost:3000',\n      pactUrls: ['./pacts/UserService-UserAPI.json'],\n      stateHandlers: {\n        'user with id 1 exists': async () => {\n          await db.users.create({ id: 1, name: 'John', email: 'john@example.com' });\n        },\n        'user with id 999 does not exist': async () => {\n          await db.users.delete(999);\n        }\n      }\n    }).verifyProvider();\n  });\n});\n```\n\n```java\n// Spring Cloud Contract\n// 契约定义 (Groovy DSL)\n// contracts/userApi.groovy\nContract.make {\n  request {\n    method 'GET'\n    url '/users/1'\n    headers {\n      accept('application/json')\n    }\n  }\n  response {\n    status 200\n    headers {\n      contentType('application/json')\n    }\n    body([\n      id: 1,\n      name: 'John',\n      email: 'john@example.com'\n    ])\n  }\n}\n```",
+  "common_misunderstanding": "1. 契约测试替代集成测试：契约测试验证接口约定，集成测试验证实际集成行为\n2. 契约由提供者定义：契约应由消费者定义，体现消费者的需求\n3. 契约测试很复杂：Pact等工具已大幅简化了契约测试的流程",
+  "error_cases": [
+    {
+      "error": "契约与实际API不一致",
+      "description": "提供者更新了API但未更新契约",
+      "solution": "在CI中运行提供者端契约验证，确保API满足所有契约"
+    },
+    {
+      "error": "契约过于严格",
+      "description": "契约限制了提供者的合法变更",
+      "solution": "只断言消费者关心的字段，使用匹配器而非精确值"
+    },
+    {
+      "error": "消费者定义了不合理的契约",
+      "description": "消费者期望的接口在技术上难以实现",
+      "solution": "提供者和消费者团队共同审查和讨论契约"
+    }
+  ],
+  "related_terms": ["microservices", "api-testing", "pact", "spring-cloud-contract", "consumer-driven"],
+  "tags": ["测试", "契约测试", "微服务", "API测试"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

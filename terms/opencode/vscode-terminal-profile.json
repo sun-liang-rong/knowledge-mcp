@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-terminal-profile",
+  "term": "VS Code Terminal Profile",
+  "translation": "VS Code终端配置",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "VS Code的终端配置文件系统，支持自定义终端类型（bash、zsh、PowerShell）、环境变量和启动参数。",
+  "actual_meaning": "Terminal Profile让开发者可以配置多个终端配置，快速切换不同的shell环境。支持设置默认终端、自定义图标、环境变量等。",
+  "when_used": "1. 配置默认终端\n2. 多shell环境切换\n3. 自定义终端环境\n4. 远程终端配置\n5. 任务运行器配置",
+  "example": "```json\n// .vscode/settings.json\n{\n  \"terminal.integrated.defaultProfile.windows\": \"Git Bash\",\n  \"terminal.integrated.profiles.windows\": {\n    \"Git Bash\": {\n      \"path\": \"C:\\\\Program Files\\\\Git\\\\bin\\\\bash.exe\",\n      \"icon\": \"terminal-bash\"\n    },\n    \"PowerShell\": {\n      \"source\": \"PowerShell\",\n      \"icon\": \"terminal-powershell\"\n    },\n    \"WSL\": {\n      \"path\": \"C:\\\\WINDOWS\\\\System32\\\\wsl.exe\",\n      \"icon\": \"terminal-ubuntu\"\n    }\n  },\n  \"terminal.integrated.defaultProfile.linux\": \"zsh\",\n  \"terminal.integrated.profiles.linux\": {\n    \"zsh\": {\n      \"path\": \"/usr/bin/zsh\"\n    },\n    \"bash\": {\n      \"path\": \"/usr/bin/bash\"\n    }\n  },\n  \"terminal.integrated.env.windows\": {\n    \"NODE_ENV\": \"development\"\n  }\n}\n```\n\n```bash\n# 终端快捷键\n# Ctrl+`: 打开/关闭终端\n# Ctrl+Shift+`: 新建终端\n# Ctrl+Tab: 切换终端\n\n# 终端操作\n# 分屏: Ctrl+Shift+5\n# 关闭: Ctrl+Shift+W\n# 清除: Ctrl+K\n```",
+  "best_practices": ["配置常用的默认终端", "设置环境变量", "使用分屏并行操作"],
+  "common_mistakes": ["路径配置错误", "不区分Windows/Linux配置", "环境变量未生效"],
+  "error_cases": [{"error": "Terminal not found", "solution": "检查path配置和软件安装"}, {"error": "Profile not switching", "solution": "检查defaultProfile配置"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vscode"], "next_skills": [], "related_skills": ["vscode-task-runner"], "scenarios": ["终端配置", "多环境开发"]},
+  "related_terms": ["vscode-task-runner", "terminal-integration"],
+  "tags": ["vscode", "terminal", "shell", "profile"],
+  "source": "VS Code文档 Terminal Profiles"
+}

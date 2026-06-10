@@ -1,0 +1,19 @@
+{
+  "id": "python_django-form",
+  "term": "Django Form",
+  "translation": "Django 表单",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "Django Form 是 Django 的表单处理系统，提供表单渲染、数据验证和错误处理，支持与模型绑定的 ModelForm。",
+  "actual_meaning": "Form 自动处理表单验证和错误显示，ModelForm 还能自动从模型生成表单字段并保存数据。",
+  "when_used": "需要处理 HTML 表单提交和验证时使用。",
+  "example": "from django import forms\nfrom django.shortcuts import render, redirect\n\nclass ArticleForm(forms.ModelForm):\n    class Meta:\n        model = Article\n        fields = ['title', 'content', 'category']\n        widgets = {\n            'title': forms.TextInput(attrs={'class': 'form-control'}),\n            'content': forms.Textarea(attrs={'rows': 10}),\n        }\n\ndef create_article(request):\n    if request.method == 'POST':\n        form = ArticleForm(request.POST)\n        if form.is_valid():\n            article = form.save(commit=False)\n            article.author = request.user\n            article.save()\n            return redirect('article_detail', pk=article.pk)\n    else:\n        form = ArticleForm()\n    return render(request, 'create_article.html', {'form': form})",
+  "best_practices": ["使用 ModelForm 减少重复代码", "使用 commit=False 延迟保存", "自定义 clean 方法验证跨字段逻辑", "使用 widgets 自定义渲染"],
+  "common_mistakes": ["忘记 form.is_valid() 检查", "POST 请求中未传递 request.POST", "ModelForm 的 fields 设置不当暴露敏感字段"],
+  "error_cases": [{"error": "ManagementForm data is missing", "solution": "确保表单中包含 {% csrf_token %}"}, {"error": "Form validation failed silently", "solution": "检查 form.errors 查看具体错误信息"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["django-model"], "next_skills": ["django-admin"], "related_skills": ["wtforms", "django-template"], "scenarios": ["数据录入", "表单验证", "数据编辑"]},
+  "related_terms": ["django-model", "django-view", "django-template"],
+  "tags": ["django", "form", "validation", "html"],
+  "source": "Django Documentation"
+}

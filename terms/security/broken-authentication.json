@@ -1,0 +1,19 @@
+{
+  "id": "security_broken_authentication",
+  "term": "Broken Authentication",
+  "translation": "身份认证缺陷",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "身份认证缺陷是指登录、会话管理、密码策略等认证机制中存在的安全漏洞，包括弱密码策略、会话固定、凭证填充、暴力破解等。",
+  "actual_meaning": "认证缺陷是OWASP Top 10之一，实际开发中涉及密码存储、登录限流、会话管理、多因素认证等多个方面。常见的导致账户被接管的根因。",
+  "when_used": "用户登录系统设计、密码策略制定、会话管理、MFA实现、API认证。",
+  "example": "# 安全认证实践示例\n# 1. 密码存储\nimport bcrypt\nhashed = bcrypt.hashpw(password.encode(), bcrypt.gensalt(rounds=12))\n\n# 2. 登录限流\nfrom flask_limiter import Limiter\nlimiter = Limiter(app, key_func=get_remote_address)\n@app.route('/login', methods=['POST'])\n@limiter.limit('5 per minute')\ndef login(): ...\n\n# 3. 会话安全配置\napp.config['SESSION_COOKIE_SECURE'] = True\napp.config['SESSION_COOKIE_HTTPONLY'] = True\napp.config['SESSION_COOKIE_SAMESITE'] = 'Lax'\napp.config['PERMANENT_SESSION_LIFETIME'] = timedelta(hours=1)",
+  "best_practices": ["使用bcrypt/argon2存储密码", "实现登录失败限流和账户锁定", "强制多因素认证", "会话ID在登录后重新生成", "密码策略要求最小长度和复杂度"],
+  "common_mistakes": ["密码使用MD5/SHA256存储", "登录失败不限流可暴力破解", "Session固定攻击未防护", "记住我功能使用永久token"],
+  "error_cases": [{"error": "凭证填充攻击导致大量账户被接管", "solution": "实现登录限流、验证码、MFA"}, {"error": "会话固定攻击", "solution": "登录成功后重新生成Session ID"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["jwt", "bcrypt"], "next_skills": ["broken-authorization", "rate-limiting-security"], "related_skills": ["sensitive-data-exposure", "insufficient-logging"], "scenarios": ["用户系统设计", "API认证", "安全审计"]},
+  "related_terms": ["jwt", "oauth2", "session", "mfa"],
+  "tags": ["安全", "认证", "OWASP", "身份验证"],
+  "source": "OWASP Top 10"
+}

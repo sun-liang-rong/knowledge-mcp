@@ -1,0 +1,19 @@
+{
+  "id": "javascript_factory_pattern",
+  "term": "Factory Pattern",
+  "translation": "工厂模式",
+  "layer": "架构层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "工厂模式通过一个函数或方法创建对象，而不是直接使用 new 调用构造函数。封装了对象创建逻辑，客户端不需要知道具体的类。",
+  "actual_meaning": "工厂模式在 JavaScript 中非常常见，如 React.createElement、document.createElement 等。适合需要根据不同条件创建不同类型对象的场景。",
+  "when_used": "需要根据参数创建不同类型的对象、隐藏创建复杂度、实现解耦时使用。",
+  "example": "// 简单工厂\nfunction createVehicle(type) {\n  switch (type) {\n    case 'car':\n      return { wheels: 4, drive() { return 'Driving car'; } };\n    case 'bike':\n      return { wheels: 2, drive() { return 'Riding bike'; } };\n    case 'boat':\n      return { wheels: 0, drive() { return 'Sailing boat'; } };\n    default:\n      throw new Error(`Unknown vehicle: ${type}`);\n  }\n}\n\nconst car = createVehicle('car');\ncar.drive(); // 'Driving car'\n\n// 工厂方法（类）\nclass NotificationFactory {\n  static create(type, message) {\n    switch (type) {\n      case 'email': return new EmailNotification(message);\n      case 'sms': return new SmsNotification(message);\n      case 'push': return new PushNotification(message);\n    }\n  }\n}",
+  "best_practices": ["使用工厂函数替代复杂的 new 调用", "工厂方法可以是静态方法或独立函数", "配合接口/类型约束确保一致性", "JavaScript 中工厂函数比类更灵活"],
+  "common_mistakes": ["工厂函数返回类型不一致", "忘记处理未知类型", "过度使用工厂模式增加不必要的复杂度"],
+  "error_cases": [{"error": "Unknown type error", "solution": "在工厂中添加默认分支或抛出有意义的错误"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_objects", "javascript_class"], "next_skills": ["javascript_singleton_pattern", "javascript_abstract_factory"], "related_skills": ["javascript_class_static", "javascript_new_operator"], "scenarios": ["对象创建", "插件系统", "组件工厂"]},
+  "related_terms": ["singleton-pattern", "new-operator", "class-static"],
+  "tags": ["pattern", "factory", "creation", "design-pattern"],
+  "source": "Design Patterns"
+}

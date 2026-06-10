@@ -1,0 +1,32 @@
+{
+  "id": "vue_lifecycle",
+  "term": "Lifecycle Hooks",
+  "translation": "生命周期钩子",
+  "layer": "术语层",
+  "category": "vue",
+  "sub_category": "核心机制",
+  "difficulty": "beginner",
+  "definition": "生命周期钩子是Vue组件在不同阶段（创建、挂载、更新、销毁）自动执行的回调函数，允许开发者在组件的特定时机插入自定义逻辑。",
+  "actual_meaning": "Vue组件的生命周期分为四个阶段：创建阶段（beforeCreate/created，在Vue 3的Composition API中对应setup）、挂载阶段（beforeMount/mounted，对应onBeforeMount/onMounted）、更新阶段（beforeUpdate/updated，对应onBeforeUpdate/onUpdated）、卸载阶段（beforeUnmount/unmounted，对应onBeforeUnmount/onUnmounted）。在Composition API中，生命周期钩子以on前缀的函数形式使用，且必须在setup中同步调用。",
+  "when_used": "1. mounted中进行DOM操作、第三方库初始化、API请求\n2. unmounted中清理定时器、事件监听器、WebSocket连接\n3. updated中在DOM更新后执行副作用操作",
+  "example": "```vue\n<script setup>\nimport {\n  onBeforeMount, onMounted,\n  onBeforeUpdate, onUpdated,\n  onBeforeUnmount, onUnmounted\n} from 'vue';\n\n// 挂载前\nonBeforeMount(() => {\n  console.log('组件即将挂载，DOM尚未创建');\n});\n\n// 挂载后 - 最常用\nonMounted(() => {\n  console.log('组件已挂载，可以操作DOM');\n  // 初始化第三方库、发起API请求\n  const timer = setInterval(() => {}, 1000);\n\n  // 在卸载时清理\n  onUnmounted(() => {\n    clearInterval(timer);\n  });\n});\n\n// 更新前/后\nonBeforeUpdate(() => {\n  console.log('数据变化，DOM即将更新');\n});\nonUpdated(() => {\n  console.log('DOM已更新');\n});\n\n// 卸载前/后\nonBeforeUnmount(() => {\n  console.log('组件即将卸载，清理资源');\n});\nonUnmounted(() => {\n  console.log('组件已卸载');\n});\n</script>\n```\n\n```vue\n<!-- Options API中的生命周期 -->\n<script>\nexport default {\n  created() { console.log('组件创建完成'); },\n  mounted() { console.log('组件挂载完成'); },\n  updated() { console.log('组件更新完成'); },\n  unmounted() { console.log('组件已卸载'); }\n};\n</script>\n```",
+  "common_misunderstanding": "1. 在Composition API中不在setup内同步调用生命周期钩子（如放在异步函数或条件语句中），会导致注册失败\n2. 混淆created和mounted，created时DOM尚未渲染，mounted时DOM已可用",
+  "error_cases": [
+    {
+      "error": "onMounted is called when there is no active component instance",
+      "description": "生命周期钩子在setup之外或异步回调中调用",
+      "solution": "确保所有生命周期钩子在<script setup>中或setup()函数内同步调用"
+    },
+    {
+      "error": "Memory leak warning",
+      "description": "组件卸载后仍存在未清理的定时器或事件监听器",
+      "solution": "在onUnmounted中清理所有定时器、事件监听器和订阅"
+    }
+  ],
+  "related_terms": ["vue_composition-api", "vue_reactivity", "vue_options-api"],
+  "tags": ["vue", "核心机制", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

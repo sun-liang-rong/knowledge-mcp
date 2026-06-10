@@ -1,0 +1,19 @@
+{
+  "id": "js_iterator_helpers",
+  "term": "Iterator Helpers",
+  "translation": "迭代器辅助方法",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "ES2025 引入的迭代器原型方法（map、filter、take、drop、flatMap、reduce 等），为迭代器提供类似数组的链式操作。",
+  "actual_meaning": "Iterator Helpers 为 Iterator.prototype 添加了实用方法，使迭代器支持惰性链式操作。与数组方法不同，迭代器方法是惰性的——只在消费时才计算。支持 map、filter、take、drop、flatMap、reduce、toArray、forEach、some、every、find。",
+  "when_used": "1. 惰性数据处理\n2. 大数据集的链式操作\n3. Generator 产出的数据处理\n4. 无限序列的操作",
+  "example": "```javascript\n// 基础链式操作\nfunction* range(start, end) {\n  for (let i = start; i <= end; i++) yield i;\n}\n\nconst result = range(1, 100)\n  .filter(n => n % 2 === 0)  // 偶数\n  .map(n => n * n)            // 平方\n  .take(5)                     // 取前 5 个\n  .toArray();                  // 转为数组\nconsole.log(result); // [4, 16, 36, 64, 100]\n\n// 惰性计算（只计算需要的元素）\nconst first3 = range(1, Infinity)  // 无限序列\n  .filter(n => n % 3 === 0)\n  .map(n => n * 2)\n  .take(3)\n  .toArray();\nconsole.log(first3); // [6, 12, 18]\n\n// 与 Generator 配合\nfunction* fibonacci() {\n  let [a, b] = [0, 1];\n  while (true) {\n    yield a;\n    [a, b] = [b, a + b];\n  }\n}\n\nconst fibSum = fibonacci()\n  .take(10)\n  .reduce((sum, n) => sum + n, 0);\nconsole.log(fibSum); // 88\n\n// flatMap\nconst nested = [1, 2, 3].values();\nconst flat = nested.flatMap(n => [n, n * 10]).toArray();\nconsole.log(flat); // [1, 10, 2, 20, 3, 30]\n```",
+  "best_practices": ["使用 Iterator Helpers 替代手动实现迭代器操作", "惰性操作避免不必要的计算", "大数据集优先使用迭代器而非数组", "使用 toArray() 在需要时物化结果"],
+  "common_mistakes": ["迭代器是惰性的，不消费就不计算", "迭代器是一次性的，消费后不能重复使用", "需要多次消费时先 toArray()", "不支持旧环境需要 polyfill"],
+  "error_cases": [{"error": "iterator.map is not a function", "solution": "需要 polyfill 或使用 Array.from 先转换"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["symbol-iterator", "generators"], "next_skills": [], "related_skills": ["symbol-async-iterator", "streaming"], "scenarios": ["数据处理", "惰性计算", "流式操作"]},
+  "related_terms": ["symbol-iterator", "generators", "symbol-async-iterator"],
+  "tags": ["javascript", "ES2025", "迭代器", "惰性计算"],
+  "source": "开发者知识图谱"
+}

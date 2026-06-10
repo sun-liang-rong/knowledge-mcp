@@ -1,0 +1,19 @@
+{
+  "id": "security_command_injection",
+  "term": "Command Injection",
+  "translation": "命令注入",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "命令注入是通过在应用输入中注入操作系统命令，利用应用执行系统命令的功能来在服务器上执行任意命令的漏洞。",
+  "actual_meaning": "命令注入常出现在文件处理、系统管理工具、Ping工具等功能中。攻击者可通过管道符、分号、反引号等注入任意系统命令。",
+  "when_used": "文件处理功能、系统命令调用、Ping/Traceroute工具、图像处理、PDF生成。",
+  "example": "# 漏洞代码（Python）\nimport os\ndef ping(host):\n    os.system(f'ping -c 1 {host}')  # 危险！\n\n# 攻击示例\ncurl https://app.com/ping?host=127.0.0.1;cat /etc/passwd\n\n# 防御代码\nimport subprocess\ndef safe_ping(host):\n    if not re.match(r'^[a-zA-Z0-9.-]+$', host):\n        raise ValueError('Invalid hostname')\n    result = subprocess.run(\n        ['ping', '-c', '1', host],\n        capture_output=True, text=True, timeout=10\n    )\n    return result.stdout",
+  "best_practices": ["使用安全API替代shell执行", "参数化命令调用避免拼接", "输入白名单验证", "最小权限运行应用进程"],
+  "common_mistakes": ["使用os.system或exec拼接命令", "仅过滤空格可被制表符绕过", "使用反引号或$()执行命令", "未限制命令执行超时"],
+  "error_cases": [{"error": "通过换行符%0a绕过输入验证", "solution": "严格白名单验证，使用subprocess参数列表"}, {"error": "通过base64编码绕过命令检测", "solution": "禁止执行不必要的系统命令，使用库函数替代"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["path-traversal"], "next_skills": ["ldap-injection", "security-misconfiguration"], "related_skills": ["input-sanitization", "parameterized-queries"], "scenarios": ["系统管理工具安全", "Web应用防护", "安全审计"]},
+  "related_terms": ["path-traversal", "shell-injection", "rce"],
+  "tags": ["安全", "漏洞", "命令执行", "高危"],
+  "source": "OWASP Top 10"
+}

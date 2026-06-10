@@ -1,0 +1,28 @@
+{
+  "id": "backend_tracing",
+  "term": "Distributed Tracing",
+  "translation": "分布式链路追踪",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "分布式链路追踪记录一个请求在多个服务间的完整调用路径和耗时，帮助定位跨服务性能瓶颈。",
+  "actual_meaning": "微服务架构中排查问题的核心工具，通过trace_id串联跨服务请求，可视化调用链路。",
+  "when_used": "微服务架构性能分析、跨服务问题排查、依赖关系梳理。",
+  "example": "from opentelemetry import trace\ntracer = trace.get_tracer(__name__)\n\nwith tracer.start_as_current_span('process_order') as span:\n    span.set_attribute('order.id', order_id)\n    result = process_order(order_id)\n    span.set_attribute('order.status', result.status)",
+  "best_practices": [
+    "使用OpenTelemetry作为标准",
+    "在网关层生成trace_id并透传",
+    "采样率根据流量动态调整"
+  ],
+  "common_mistakes": [
+    "trace_id未正确透传导致链路断裂",
+    "全量采样导致存储成本过高"
+  ],
+  "error_cases": [
+    {"error": "链路不完整", "solution": "检查服务间是否正确传递trace上下文"}
+  ],
+  "skill_tree": {"level": "senior", "prerequisites": ["monitoring", "logging-backend"], "next_skills": ["distributed-systems"], "related_skills": ["jaeger", "zipkin", "opentelemetry"], "scenarios": ["微服务调试", "性能优化"]},
+  "related_terms": ["monitoring", "logging-backend", "api-gateway"],
+  "tags": ["可观测性", "分布式系统", "性能分析"],
+  "source": "OpenTelemetry文档"
+}

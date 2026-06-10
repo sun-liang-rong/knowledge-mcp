@@ -1,0 +1,27 @@
+{
+  "id": "llm_chat_model",
+  "term": "Chat Model",
+  "translation": "对话模型",
+  "layer": "框架层",
+  "category": "llm",
+  "sub_category": "大语言模型",
+  "difficulty": "beginner",
+  "definition": "对话模型是专门设计用于多轮对话交互的大语言模型，接受结构化的消息列表作为输入，支持角色区分和上下文记忆。",
+  "actual_meaning": "对话模型通过messages数组接收输入，每条消息包含role（system/user/assistant）和content。相比补全模型，对话模型更适合多轮交互，能理解上下文关系。典型代表有GPT-4、Claude、Qwen等。",
+  "when_used": "1. 构建聊天机器人和客服系统\n2. 多轮对话场景\n3. 需要角色设定的AI助手\n4. 工具调用和函数调用场景",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"你是一个友好的助手\"},\n        {\"role\": \"user\", \"content\": \"什么是机器学习？\"}\n    ]\n)\n\nprint(response.choices[0].message.content)\n```",
+  "common_misunderstanding": "1. 对话模型和补全模型的API接口不同，不能混用\n2. 对话模型的记忆仅限于单次会话的上下文窗口，不会跨会话记忆",
+  "error_cases": [
+    {
+      "error": "消息格式错误",
+      "description": "messages数组中role字段值不正确",
+      "solution": "role只能是system、user、assistant之一"
+    }
+  ],
+  "related_terms": ["completion_model", "system_message", "context_window"],
+  "tags": ["llm", "大语言模型", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

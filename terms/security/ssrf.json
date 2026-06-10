@@ -1,0 +1,19 @@
+{
+  "id": "security_ssrf",
+  "term": "SSRF",
+  "translation": "服务器端请求伪造",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "SSRF是攻击者利用服务器端应用发起任意HTTP请求的漏洞，通过操控请求目标访问内网资源、云元数据服务或其他受保护的系统。",
+  "actual_meaning": "SSRF常出现在URL预览、网页截图、文件导入等功能中。攻击者可访问AWS元数据服务（169.254.169.254）获取凭证、扫描内网端口、读取内部服务数据。",
+  "when_used": "处理用户提供的URL、网页截图服务、URL预览功能、文件导入、Webhook回调。",
+  "example": "# 漏洞代码\nimport requests\ndef fetch_url(url):\n    return requests.get(url).text  # 未验证URL\n\n# 攻击示例\ncurl https://app.com/fetch?url=http://169.254.169.254/latest/meta-data/iam/security-credentials/\n\n# 防御代码\ndef safe_fetch(url):\n    parsed = urllib.parse.urlparse(url)\n    ip = socket.gethostbyname(parsed.hostname)\n    if ipaddress.ip_address(ip).is_private:\n        raise ValueError('Private IP not allowed')\n    if parsed.hostname in BLOCKLIST:\n        raise ValueError('Host not allowed')\n    return requests.get(url, timeout=5)",
+  "best_practices": ["URL白名单验证", "解析并校验目标IP不是内网地址", "禁用不必要的URL协议（file://, gopher://）", "使用网络层隔离限制服务端出站访问"],
+  "common_mistakes": ["仅做域名黑名单校验可被绕过", "未解析DNS直接判断IP", "允许重定向未验证跳转目标", "未限制请求超时导致DoS"],
+  "error_cases": [{"error": "通过DNS重绑定绕过IP校验", "solution": "在DNS解析后立即校验IP，使用DNS pinning"}, {"error": "通过302重定向绕过URL校验", "solution": "禁止自动跟随重定向或校验所有重定向目标"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["http", "proxy-net"], "next_skills": ["security-misconfiguration"], "related_skills": ["input-sanitization", "network-latency"], "scenarios": ["安全审计", "Web应用防护", "云安全"]},
+  "related_terms": ["csrf", "xxe", "open-redirect"],
+  "tags": ["安全", "漏洞", "请求伪造", "内网穿透"],
+  "source": "OWASP Top 10"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_task-decomposition",
+  "term": "Task Decomposition",
+  "translation": "任务分解",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "将复杂编程任务拆分为可管理的子任务的过程。",
+  "actual_meaning": "Claude Code 将大任务分解为小步骤依次执行，每步都有明确的目标和验证。",
+  "when_used": "处理复杂功能开发、大规模重构、系统设计时。",
+  "example": "```bash\n# 复杂任务示例\nclaude \"为项目添加用户认证系统\"\n\n# Claude 会分解为:\n# 1. 分析现有项目结构\n# 2. 设计认证架构\n# 3. 创建用户模型\n# 4. 实现注册/登录 API\n# 5. 添加 JWT 中间件\n# 6. 编写测试\n```",
+  "best_practices": ["每个子任务应可独立验证", "子任务间有明确依赖关系", "优先处理核心路径"],
+  "common_mistakes": ["子任务粒度太粗无法有效执行", "忽略子任务间的依赖"],
+  "error_cases": [{"error": "子任务执行顺序错误", "solution": "明确子任务依赖关系和执行顺序"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-code_project-context"], "next_skills": ["claude-code_subagent"], "related_skills": ["claude-code_plan-mode"], "scenarios": ["功能开发", "系统重构"]},
+  "related_terms": ["claude-code_subagent", "claude-code_plan-mode"],
+  "tags": ["planning", "decomposition", "任务"],
+  "source": "Claude Code 最佳实践"
+}

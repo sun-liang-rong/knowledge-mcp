@@ -1,0 +1,32 @@
+{
+  "id": "frontend_core_web_vitals",
+  "term": "Core Web Vitals",
+  "translation": "核心网页指标",
+  "layer": "概念层",
+  "category": "frontend",
+  "sub_category": "前端开发",
+  "difficulty": "intermediate",
+  "definition": "Google 定义的衡量网页用户体验的核心指标集合，包括 LCP（加载性能）、INP（交互响应）和 CLS（视觉稳定性），是 SEO 排名的参考因素。",
+  "actual_meaning": "Core Web Vitals 是 Google 用于量化真实用户体验的三个关键指标：LCP（Largest Contentful Paint，最大内容绘制）衡量加载速度，INP（Interaction to Next Paint，交互到下次绘制）衡量交互响应速度（2024年替代了 FID），CLS（Cumulative Layout Shift，累积布局偏移）衡量视觉稳定性。这三项指标通过 Chrome 用户体验报告（CrUX）收集真实用户数据，达到「良好」阈值的网站在搜索排名中可能获得加成。",
+  "when_used": "1. 优化网站以提升 Google 搜索排名时\n2. 监控和改善用户真实体验时\n3. 设定性能预算和质量基线时\n4. 排查用户反馈的卡顿、跳动等体验问题时",
+  "example": "```javascript\n// 使用 web-vitals 库监控 Core Web Vitals\nimport { onLCP, onINP, onCLS } from 'web-vitals';\n\nfunction sendToAnalytics({ name, value, rating }) {\n  console.log(`${name}: ${value} (${rating})`);\n  // 发送到分析平台\n  analytics.send({ metric: name, value, rating });\n}\n\nonLCP(sendToAnalytics);\nonINP(sendToAnalytics);\nonCLS(sendToAnalytics);\n\n// 各指标的良好阈值：\n// LCP: <= 2.5s\n// INP: <= 200ms\n// CLS: <= 0.1\n```",
+  "common_misunderstanding": "1. 认为 Core Web Vitals 只在实验室环境中测量，实际上 Google 使用的是真实用户数据（Field Data），Lab Data 仅用于开发调试\n2. 认为 INP 等同于 FID，实际上 INP 衡量所有交互的响应速度，而非仅首次交互",
+  "error_cases": [
+    {
+      "error": "LCP 元素识别错误",
+      "description": "Lighthouse 识别的 LCP 元素不是预期的主要内容",
+      "solution": "检查页面加载顺序，确保主要内容元素尽早渲染，避免隐藏后显示的大元素"
+    },
+    {
+      "error": "CLS 分数持续偏高",
+      "description": "页面加载过程中元素位置频繁跳动",
+      "solution": "为图片和视频预设尺寸、避免在已有内容上方动态插入元素、使用 CSS contain 属性"
+    }
+  ],
+  "related_terms": ["lighthouse", "performance-optimization", "ssr"],
+  "tags": ["frontend", "前端", "性能", "SEO", "用户体验", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

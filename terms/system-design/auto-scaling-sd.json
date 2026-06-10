@@ -1,0 +1,19 @@
+{
+  "id": "system-design_auto-scaling-sd",
+  "term": "Auto Scaling",
+  "translation": "自动扩缩容",
+  "layer": "最佳实践层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "根据预定义的指标和策略，自动增加或减少系统资源实例，以应对流量变化并优化成本。",
+  "actual_meaning": "Kubernetes HPA/VPA、AWS Auto Scaling Group、阿里云ESS都支持。基于CPU、内存、自定义指标或预测性策略进行扩缩容。",
+  "when_used": "流量波动明显的业务系统；需要自动应对突发流量；需要优化闲置资源成本；大促等周期性流量高峰。",
+  "example": "# Kubernetes HPA配置\napiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: my-app-hpa\nspec:\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: my-app\n  minReplicas: 2\n  maxReplicas: 50\n  metrics:\n    - type: Resource\n      resource:\n        name: cpu\n        target:\n          type: Utilization\n          averageUtilization: 70\n    - type: Pods\n      pods:\n        metric:\n          name: requests_per_second\n        target:\n          type: AverageValue\n          averageValue: 1000\n  behavior:\n    scaleUp:\n      stabilizationWindowSeconds: 60\n    scaleDown:\n      stabilizationWindowSeconds: 300",
+  "best_practices": ["设置合理的扩缩容阈值和冷却时间", "使用预测性扩缩容应对可预见的流量高峰", "缩容速度应慢于扩容速度", "确保依赖服务（数据库、缓存）也能扩展"],
+  "common_mistakes": ["扩缩容阈值设置不当导致频繁抖动", "缩容太快导致正在处理的请求被中断", "只扩计算层不扩数据库层", "不设置最大实例数导致成本失控"],
+  "error_cases": [{"error": "自动扩容启动太慢，流量高峰时已经来不及", "solution": "降低扩容触发阈值，缩短扩容冷却时间，使用预测性扩缩容提前扩容"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_load-balancing", "system-design_metrics-collection"], "next_skills": ["system-design_capacity-planning", "system-design_cost-optimization"], "related_skills": ["system-design_capacity-planning", "system-design_load-balancing"], "scenarios": ["流量波动应对", "成本优化", "大促弹性伸缩"]},
+  "related_terms": ["load-balancing", "capacity-planning", "metrics-collection"],
+  "tags": ["auto-scaling", "kubernetes", "cloud", "cost-optimization"],
+  "source": "云原生架构"
+}

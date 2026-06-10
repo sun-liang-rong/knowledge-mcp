@@ -1,0 +1,28 @@
+{
+  "id": "backend_configuration_management",
+  "term": "Configuration Management",
+  "translation": "配置管理",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "配置管理是将应用配置（数据库连接、功能开关、环境参数）从代码中分离并统一管理的实践。",
+  "actual_meaning": "遵循12-Factor App原则，通过环境变量或配置中心管理不同环境的配置差异。",
+  "when_used": "多环境部署（开发/测试/生产）、动态配置、功能开关。",
+  "example": "# 环境变量方式\nDATABASE_URL=postgresql://user:pass@localhost:5432/mydb\n\n# 配置中心方式（Apollo/Nacos）\nconfig.get('feature.new_checkout', default=False)",
+  "best_practices": [
+    "敏感配置通过环境变量或Secret管理",
+    "配置变更无需重新部署",
+    "配置有版本管理和回滚能力"
+  ],
+  "common_mistakes": [
+    "数据库密码硬编码在代码中",
+    "配置散落在多个文件中难以管理"
+  ],
+  "error_cases": [
+    {"error": "环境变量未设置导致启动失败", "solution": "添加配置校验，启动时检查必要配置是否存在"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api"], "next_skills": ["secrets-management", "feature-flags"], "related_skills": ["docker", "kubernetes", "dotenv"], "scenarios": ["多环境部署", "动态配置"]},
+  "related_terms": ["secrets-management"],
+  "tags": ["运维", "配置", "12-Factor"],
+  "source": "12-Factor App"
+}

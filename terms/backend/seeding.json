@@ -1,0 +1,32 @@
+{
+  "id": "backend_seeding",
+  "term": "Seeding",
+  "translation": "数据填充",
+  "layer": "框架层",
+  "category": "backend",
+  "sub_category": "后端开发",
+  "difficulty": "beginner",
+  "definition": "数据填充（Seeding）是向数据库中预置初始数据或测试数据的过程，通常在数据库迁移完成后执行，用于初始化应用所需的基准数据。",
+  "actual_meaning": "在实际开发中，Seeding 用于两类场景：一是填充系统运行必需的初始数据（如管理员账号、默认配置、权限角色等）；二是生成大量测试数据用于开发和性能测试。种子文件通常和迁移文件配合使用，确保新搭建的环境能快速获得完整的数据状态。一些工具如 Faker 库可以自动生成逼真的假数据。",
+  "when_used": "1. 新项目初始化时填充管理员账号和基础配置数据\n2. 开发环境中生成测试用户和业务数据\n3. 演示环境准备展示用的示例数据\n4. 性能测试时生成大量模拟数据",
+  "example": "```javascript\n// Knex.js 种子文件示例\n// 创建种子文件: knex seed:make initial_data\n\n// seeds/initial_data.js\nconst bcrypt = require('bcrypt');\nconst faker = require('faker');\n\nexports.seed = async function(knex) {\n  // 清空表（可选）\n  await knex('users').del();\n\n  // 插入管理员账号\n  const hashedPassword = await bcrypt.hash('admin123', 10);\n  await knex('users').insert([\n    { name: '管理员', email: 'admin@example.com', password: hashedPassword, role: 'admin' }\n  ]);\n\n  // 生成 100 个测试用户\n  const fakeUsers = Array.from({ length: 100 }, () => ({\n    name: faker.name.findName(),\n    email: faker.internet.email(),\n    password: hashedPassword,\n    role: 'user'\n  }));\n  await knex('users').insert(fakeUsers);\n};\n\n// 执行种子\n// npx knex seed:run\n```",
+  "common_misunderstanding": "1. 认为种子数据只用于测试 — 种子数据也用于生产环境的初始数据，如默认角色、系统配置等\n2. 认为每次运行种子都会追加数据 — 大多数种子文件开头会先清空表，需要注意不要在生产环境误执行",
+  "error_cases": [
+    {
+      "error": "种子数据与迁移不匹配",
+      "description": "种子文件引用了已删除或重命名的表或字段",
+      "solution": "迁移文件变更后同步更新种子文件，将种子文件纳入代码审查流程"
+    },
+    {
+      "error": "生产环境误执行种子",
+      "description": "在生产环境运行种子脚本导致数据被清空或覆盖",
+      "solution": "在种子脚本中添加环境检查，生产环境执行前需确认，使用 --env=production 显式指定"
+    }
+  ],
+  "related_terms": ["migration", "orm", "factory"],
+  "tags": ["backend", "后端", "数据库", "测试", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

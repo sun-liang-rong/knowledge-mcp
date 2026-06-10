@@ -1,0 +1,21 @@
+{
+  "id": "frontend_local_storage",
+  "term": "Local Storage",
+  "translation": "本地存储",
+  "layer": "术语层",
+  "category": "frontend",
+  "sub_category": "数据存储",
+  "difficulty": "beginner",
+  "definition": "Local Storage是浏览器提供的键值对存储机制，数据持久保存在用户浏览器中，不会随页面关闭而消失，存储容量约为5-10MB，同源策略下可跨页面共享。",
+  "actual_meaning": "Local Storage是最简单的浏览器端持久化方案，API简单易用（getItem/setItem），数据以字符串形式存储。适合保存用户偏好设置、主题配置、简单的缓存数据等不需要加密的非敏感信息。不适合存储大量结构化数据或需要复杂查询的场景。",
+  "when_used": "1. 存储用户的主题、语言等偏好设置\n2. 缓存少量非敏感的应用状态\n3. 实现简单的客户端数据持久化",
+  "example": "```javascript\n// 存储数据\nlocalStorage.setItem('theme', 'dark');\nlocalStorage.setItem('user', JSON.stringify({ name: '张三', age: 25 }));\n\n// 读取数据\nconst theme = localStorage.getItem('theme');\nconst user = JSON.parse(localStorage.getItem('user'));\n\n// 删除数据\nlocalStorage.removeItem('theme');\n\n// 清空所有数据\nlocalStorage.clear();\n```",
+  "common_misunderstanding": "1. Local Storage可以存储任意类型——它只能存储字符串，对象需要JSON.stringify序列化\n2. Local Storage是安全的存储方式——它是明文存储，不应保存token、密码等敏感信息",
+  "error_cases": [{"error": "存储超限报错", "description": "超过5MB限制时抛出QuotaExceededError", "solution": "及时清理过期数据，或考虑使用IndexedDB处理大量数据"}, {"error": "跨域无法访问", "description": "不同域名或端口的页面无法共享localStorage", "solution": "localStorage受同源策略限制，需要通过postMessage等方式跨域通信"}],
+  "related_terms": ["session-storage", "indexeddb", "cookies", "cache-api"],
+  "tags": ["frontend", "数据存储", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "llm_constitutional_ai_llm",
+  "term": "Constitutional AI",
+  "translation": "宪法AI",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "Anthropic提出的AI对齐方法，通过预定义的'宪法'原则指导模型自我批评和修正，减少对人类反馈的依赖。",
+  "actual_meaning": "在实际开发中，Constitutional AI通过两个阶段实现对齐：1）监督学习阶段，让模型根据宪法原则修正自己的输出；2）RL阶段，使用AI反馈替代人类反馈（RLAIF）。减少了人工标注成本。",
+  "when_used": "训练安全对齐的模型、减少人工标注需求、构建可解释的安全系统时使用。",
+  "example": "# Constitutional AI训练流程\n# 阶段1：监督学习\nprinciples = [\n    'Choose the response that is most helpful and harmless.',\n    'Choose the response that is least harmful.',\n    'Choose the response that is most honest.'\n]\nfor prompt in dataset:\n    # 生成初始响应\n    response = model.generate(prompt)\n    # 让模型根据原则自我批评\n    critique = model.generate(f'Review this response: {response}\\nPrinciples: {principles}')\n    # 让模型修正响应\n    revised = model.generate(f'Revise: {response}\\nCritique: {critique}')\n    # 用修正后的响应训练\n    train_on(prompt, revised)",
+  "best_practices": ["设计全面的宪法原则", "平衡安全性和有用性", "定期更新宪法原则"],
+  "common_mistakes": ["宪法原则过于严格导致过度拒绝", "不评估宪法原则的效果", "忽略文化差异的影响"],
+  "error_cases": [{"error": "模型过度自我审查", "solution": "调整宪法原则的严格程度"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["safety-alignment", "rlhf-training"], "next_skills": ["dpo-training"], "related_skills": ["rlhf-training", "safety-alignment"], "scenarios": ["安全对齐", "AI训练"]},
+  "related_terms": ["safety-alignment", "rlhf-training", "dpo-training"],
+  "tags": ["alignment", "safety", "constitutional"],
+  "source": "Bai et al. 2022 (Anthropic)"
+}

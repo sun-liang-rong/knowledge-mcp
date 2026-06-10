@@ -1,0 +1,19 @@
+{
+  "id": "github_github-dependabot-security",
+  "term": "Dependabot security updates",
+  "translation": "Dependabot安全更新",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Dependabot的安全更新功能，自动检测项目依赖中的已知安全漏洞，并创建PR将依赖升级到修复版本。",
+  "actual_meaning": "Dependabot Security Updates与GitHub Advisory Database联动，当检测到项目使用的依赖有CVE漏洞时，自动创建PR修复。支持npm、pip、maven、cargo等主流包管理器。",
+  "when_used": "1. 自动修复依赖安全漏洞\n2. 保持依赖版本安全\n3. 合规要求的安全更新\n4. 开源项目的安全维护\n5. 企业级安全管理",
+  "example": "```yaml\n# dependabot.yml 配置\nversion: 2\nupdates:\n  # npm依赖\n  - package-ecosystem: \"npm\"\n    directory: \"/\"\n    schedule:\n      interval: \"weekly\"\n      day: \"monday\"\n    open-pull-requests-limit: 10\n    reviewers:\n      - \"security-team\"\n    labels:\n      - \"dependencies\"\n      - \"security\"\n    commit-message:\n      prefix: \"deps\"\n\n  # Python依赖\n  - package-ecosystem: \"pip\"\n    directory: \"/\"\n    schedule:\n      interval: \"daily\"\n\n  # GitHub Actions\n  - package-ecosystem: \"github-actions\"\n    directory: \"/\"\n    schedule:\n      interval: \"weekly\"\n\n  # Docker\n  - package-ecosystem: \"docker\"\n    directory: \"/\"\n    schedule:\n      interval: \"weekly\"\n```\n\n```yaml\n# 在仓库Settings中启用:\n# Security > Dependabot alerts: Enabled\n# Security > Dependabot security updates: Enabled\n# Security > Code scanning: Enabled\n```",
+  "best_practices": ["配置自动合并minor/patch更新", "为安全PR设置专门的审查者", "结合GitHub Actions自动测试Dependabot PR"],
+  "common_mistakes": ["未启用security updates只开了alerts", "忽略Dependabot PR导致漏洞长期存在", "未配置自动测试导致安全更新引入回归"],
+  "error_cases": [{"error": "Dependabot PR creation failed", "solution": "检查仓库是否允许Dependabot创建PR"}, {"error": "Version conflict", "solution": "手动解决依赖冲突或调整版本约束"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dependabot"], "next_skills": [], "related_skills": ["secret-scanning"], "scenarios": ["安全管理", "依赖维护"]},
+  "related_terms": ["dependabot", "secret-scanning", "dependency-graph"],
+  "tags": ["github", "dependabot", "security", "dependencies"],
+  "source": "GitHub Dependabot文档"
+}

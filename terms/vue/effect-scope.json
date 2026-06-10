@@ -1,0 +1,20 @@
+{
+  "id": "vue_effect-scope",
+  "term": "effectScope",
+  "translation": "副作用作用域",
+  "layer": "概念层",
+  "category": "vue",
+  "difficulty": "advanced",
+  "definition": "Vue 3.2+ API，用于创建一个作用域来收集其中产生的响应式副作用（computed、watch等），支持统一停止。",
+  "实际_meaning": "在实际开发中用于管理composable函数中的副作用生命周期，确保在组件卸载或特定时机统一清理所有watch/computed副作用，避免内存泄漏。",
+  "actual_meaning": "在实际开发中用于管理composable函数中的副作用生命周期，确保在组件卸载或特定时机统一清理所有watch/computed副作用，避免内存泄漏。",
+  "when_used": "编写composable函数、需要批量管理副作用、在组件外创建响应式逻辑时使用。",
+  "example": "import { effectScope, watch, computed } from 'vue'\nconst scope = effectScope()\nscope.run(() => {\n  const doubled = computed(() => count.value * 2)\n  watch(count, () => console.log('changed'))\n})\n// 统一停止所有副作用\nscope.stop()",
+  "best_practices": ["在composable中使用effectScope管理副作用", "使用getCurrentScope()获取当前作用域", "配合onScopeDispose清理副作用"],
+  "common_mistakes": ["忘记调用scope.stop()导致内存泄漏", "在已停止的scope中创建新的副作用", "嵌套scope的停止逻辑理解错误"],
+  "error_cases": [{"error": "effectScope内的watch在组件卸载后仍在运行", "solution": "在onUnmounted中调用scope.stop()，或使用onScopeDispose注册清理函数"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["vue_composition-api", "vue_watch"], "next_skills": ["vue_composable-pattern", "vue_state-management"], "related_skills": ["vue_composable", "vue_watch"], "scenarios": ["composable开发", "副作用管理", "内存泄漏防范"]},
+  "related_terms": ["onScopeDispose", "getCurrentScope", "watch", "computed"],
+  "tags": ["副作用", "作用域", "高级API", "内存管理"],
+  "source": "Vue.js官方文档"
+}

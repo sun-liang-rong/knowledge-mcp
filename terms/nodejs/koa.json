@@ -1,0 +1,24 @@
+{
+  "id": "nodejs_koa",
+  "term": "Koa",
+  "translation": "Koa框架",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Node.js",
+  "difficulty": "intermediate",
+  "definition": "由Express原班团队打造的轻量级Web框架，使用async/await作为中间件机制，核心非常精简，不捆绑任何中间件。",
+  "actual_meaning": "Koa采用了洋葱模型的中间件机制，通过async/await实现了优雅的异步流程控制。它本身只提供基础的HTTP处理能力，路由、Body解析等功能需要通过第三方中间件实现，给了开发者最大的灵活性。",
+  "when_used": "1. 需要高度定制化Web框架的项目\n2. 熟悉洋葱模型中间件机制的团队\n3. 构建轻量级API或微服务\n4. 需要完全控制中间件加载顺序的场景",
+  "example": "```javascript\nimport Koa from 'koa';\nimport Router from 'koa-router';\n\nconst app = new Koa();\nconst router = new Router();\n\napp.use(async (ctx, next) => {\n  const start = Date.now();\n  await next();\n  const ms = Date.now() - start;\n  ctx.set('X-Response-Time', `${ms}ms`);\n});\n\nrouter.get('/hello', (ctx) => {\n  ctx.body = { message: 'Hello Koa' };\n});\n\napp.use(router.routes());\napp.listen(3000);\n```",
+  "common_misunderstanding": "1. 误以为Koa是Express的升级版，实际上它是全新的设计，不兼容Express中间件\n2. 误以为Koa过于简单不适用于生产环境，实际上其洋葱模型在复杂请求处理中非常强大",
+  "error_cases": [
+    {"error": "TypeError: ctx.req.on is not a function", "description": "错误地使用了原生req对象而非Koa封装的ctx", "solution": "使用ctx.request代替ctx.req，使用Koa提供的上下文API"},
+    {"error": "Middleware not awaiting next()", "description": "中间件忘记调用await next()导致洋葱模型中断", "solution": "确保中间件中需要后续执行时调用await next()"}
+  ],
+  "related_terms": ["express", "fastify", "nestjs"],
+  "tags": ["nodejs", "Node.js", "framework", "web", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

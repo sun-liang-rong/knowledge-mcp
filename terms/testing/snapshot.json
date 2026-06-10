@@ -1,0 +1,37 @@
+{
+  "id": "testing_snapshot",
+  "term": "Snapshot Testing",
+  "translation": "快照测试",
+  "layer": "概念层",
+  "category": "testing",
+  "sub_category": "测试技术",
+  "difficulty": "intermediate",
+  "definition": "将代码输出的快照保存为参考文件，后续测试时对比实际输出与快照是否一致的测试方法。",
+  "actual_meaning": "快照测试通过将输出序列化为文本文件来检测意外变化。首次运行时生成快照文件，后续运行时自动对比。如果输出变化，测试失败，开发者需要审查变化并更新快照。快照测试适合测试UI组件渲染、配置输出、API响应格式等难以手动断言的复杂结构。",
+  "when_used": "1. 测试React/Vue组件渲染输出时\n2. 验证API响应格式不变时\n3. 测试复杂数据结构的序列化结果时\n4. 回归测试确保输出未意外变化时\n5. 测试配置文件生成时",
+  "example": "```typescript\n// Jest快照测试\n// 组件快照\nimport { render } from '@testing-library/react';\nimport UserProfile from './UserProfile';\n\ndescribe('UserProfile', () => {\n  test('renders user profile correctly', () => {\n    const user = { name: 'John', email: 'john@example.com', role: 'admin' };\n    const { container } = render(<UserProfile user={user} />);\n    expect(container).toMatchSnapshot();\n  });\n\n  test('renders with different props', () => {\n    const user = { name: 'Jane', email: 'jane@example.com', role: 'user' };\n    const { container } = render(<UserProfile user={user} />);\n    expect(container).toMatchSnapshot();\n  });\n});\n\n// 内联快照\nimport { formatPrice } from './utils';\n\ndescribe('formatPrice', () => {\n  test('formats price correctly', () => {\n    expect(formatPrice(1234.56)).toMatchInlineSnapshot(`\"$1,234.56\"`);\n  });\n});\n\n// 对象快照\nimport { getConfig } from './config';\n\ndescribe('Config', () => {\n  test('default config', () => {\n    expect(getConfig()).toMatchSnapshot();\n  });\n\n  test('production config', () => {\n    expect(getConfig('production')).toMatchSnapshot();\n  });\n});\n\n// 非UI快照\nimport { buildQuery } from './query-builder';\n\ndescribe('Query Builder', () => {\n  test('builds select query', () => {\n    const query = buildQuery({\n      table: 'users',\n      where: { status: 'active' },\n      orderBy: 'name',\n      limit: 10\n    });\n    expect(query).toMatchSnapshot();\n  });\n\n  test('builds join query', () => {\n    const query = buildQuery({\n      table: 'users',\n      join: { posts: 'users.id = posts.user_id' },\n      where: { 'posts.published': true }\n    });\n    expect(query).toMatchSnapshot();\n  });\n});\n```\n\n```bash\n# 更新快照\nnpx jest --updateSnapshot\nnpx jest -u\n\n# 交互式更新\nnpx jest --watch\n# 按 'u' 更新失败的快照\n\n# 仅运行快照测试\nnpx jest --testNamePattern='snapshot'\n```\n\n```javascript\n// jest.config.js - 快照配置\nmodule.exports = {\n  // 快照序列化器\n  snapshotSerializers: [\n    'jest-serializer-html'\n  ],\n  // 快照解析器\n  snapshotResolver: './custom-snapshot-resolver.js'\n};\n\n// 自定义快照序列化器\nclass CustomSerializer {\n  test(value) {\n    return value && value._isCustomType;\n  }\n\n  serialize(value) {\n    return JSON.stringify(value, null, 2);\n  }\n}\n```",
+  "common_misunderstanding": "1. 快照测试能替代所有断言：快照测试适合整体结构，具体逻辑仍需显式断言\n2. 快照应该总是更新：更新快照前应仔细审查变化是否符合预期\n3. 快照测试很可靠：快照文件可能很大，变化难以审查，容易变成形式主义",
+  "error_cases": [
+    {
+      "error": "快照过于庞大",
+      "description": "快照文件太大，难以审查变化",
+      "solution": "拆分组件，对关键部分使用内联快照或显式断言"
+    },
+    {
+      "error": "快照总是被更新",
+      "description": "开发者习惯性更新快照而不审查",
+      "solution": "在CI中禁止自动更新快照，强制代码审查"
+    },
+    {
+      "error": "快照包含动态数据",
+      "description": "快照中包含时间戳、ID等动态数据导致每次不同",
+      "solution": "使用自定义序列化器排除动态字段，或mock动态值"
+    }
+  ],
+  "related_terms": ["jest", "visual-regression", "component-testing", "screenshot-testing"],
+  "tags": ["测试", "快照测试", "回归测试", "Jest"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

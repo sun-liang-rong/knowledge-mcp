@@ -1,0 +1,25 @@
+{
+  "id": "js_spread_operator",
+  "term": "Spread Operator",
+  "translation": "展开运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "用...语法展开数组或对象的运算符。",
+  "actual_meaning": "展开运算符是ES6引入的简洁语法，可以展开数组、对象、字符串等。它简化了数组合并、对象复制、函数调用等操作。在React、Redux、函数式编程中广泛使用。",
+  "when_used": "1. 数组合并\n2. 对象复制\n3. 函数调用\n4. 状态更新\n5. 浅拷贝",
+  "example": "```javascript\n// 1. 数组展开\nconst arr1 = [1, 2];\nconst arr2 = [...arr1, 3, 4]; // [1, 2, 3, 4]\n\n// 2. 对象展开\nconst obj1 = { a: 1, b: 2 };\nconst obj2 = { ...obj1, c: 3 }; // { a: 1, b: 2, c: 3 }\n\n// 3. 函数调用\nfunction sum(a, b, c) {\n  return a + b + c;\n}\nconst nums = [1, 2, 3];\nsum(...nums); // 6\n\n// 4. 复制数组\nconst original = [1, 2, 3];\nconst copy = [...original];\n\n// 5. 复制对象\nconst original = { a: 1, b: 2 };\nconst copy = { ...original };\n\n// 6. React状态更新\nsetState(prev => ({ ...prev, key: value }));\n\n// 7. 剩余参数\nfunction first(first, ...rest) {\n  console.log(first, rest);\n}\nfirst(1, 2, 3); // 1, [2, 3]\n```",
+  "best_practices": ["用于浅拷贝", "合并对象时注意顺序", "避免深拷贝场景"],
+  "common_mistakes": ["以为是深拷贝", "展开undefined", "对象合并顺序错误"],
+  "error_cases": [{"error": "展开非可迭代对象", "solution": "检查对象类型"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["javascript"],
+    "next_skills": ["destructuring", "modules"],
+    "related_skills": ["destructuring", "rest_parameters", "array_methods"],
+    "scenarios": ["数组操作", "对象操作", "状态管理"]
+  },
+  "related_terms": ["rest_parameters", "destructuring", "shallow_copy", "iterable"],
+  "tags": ["JavaScript", "ES6", "展开运算符"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "react_swr",
+  "term": "SWR",
+  "translation": "SWR 数据获取策略",
+  "layer": "框架层",
+  "category": "react",
+  "sub_category": "数据获取",
+  "difficulty": "intermediate",
+  "definition": "SWR是Vercel团队开发的React数据获取库，名称来源于Stale-While-Revalidate缓存策略，即先返回缓存数据（stale），同时在后台重新验证（revalidate）并更新缓存，确保数据始终新鲜。",
+  "actual_meaning": "SWR通过useSWR Hook实现数据获取，核心策略是先展示缓存数据再后台刷新。它支持自动重新验证、焦点检测、网络恢复时重新获取、轮询、分页、依赖请求等功能。相比React Query，SWR的API更简洁，配置更少，适合中小型项目。v2版本支持React 18的并发特性，引入了useSWRInfinite用于无限加载。",
+  "when_used": "1. 中小型应用需要轻量的数据获取和缓存方案\n2. 需要实时性较高的数据展示（如聊天、仪表盘），依赖SWR的自动重新验证\n3. 使用Next.js等Vercel生态的项目，集成更自然",
+  "example": "```jsx\nimport useSWR from 'swr';\n\nconst fetcher = (url) => fetch(url).then(res => res.json());\n\nfunction UserProfile({ userId }) {\n  const { data, error, isLoading, mutate } = useSWR(\n    `/api/users/${userId}`,\n    fetcher,\n    {\n      revalidateOnFocus: true,\n      dedupingInterval: 2000,\n    }\n  );\n\n  if (isLoading) return <div>加载中...</div>;\n  if (error) return <div>出错了</div>;\n\n  return (\n    <div>\n      <h1>{data.name}</h1>\n      <button onClick={() => mutate()}>刷新</button>\n    </div>\n  );\n}\n\n// 依赖请求\nfunction UserPosts({ userId }) {\n  const { data: user } = useSWR(`/api/users/${userId}`, fetcher);\n  const { data: posts } = useSWR(\n    user ? `/api/users/${userId}/posts` : null,\n    fetcher\n  );\n\n  if (!posts) return <div>加载中...</div>;\n  return posts.map(post => <div key={post.id}>{post.title}</div>);\n}\n```",
+  "common_misunderstanding": "1. 将SWR与React Query视为完全可互换的方案，实际上SWR更轻量但功能也更少，复杂场景（如乐观更新、mutation管理）React Query更强大\n2. 忽略Stale-While-Revalidate策略的含义，认为数据一定是最新才返回",
+  "error_cases": [
+    {
+      "error": "Key duplication causing unexpected re-renders",
+      "description": "在render中动态构造SWR key导致每次渲染都产生新的key，触发重复请求",
+      "solution": "确保SWR key在组件生命周期内稳定，使用useMemo缓存key或使用对象key时保持引用稳定"
+    }
+  ],
+  "related_terms": ["react_react-query", "react_react-router"],
+  "tags": ["react", "数据获取", "缓存", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

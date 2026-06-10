@@ -1,0 +1,19 @@
+{
+  "id": "javascript_globalThis",
+  "term": "globalThis",
+  "translation": "globalThis 全局对象",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "globalThis（ES2020）提供了一种标准化的方式获取全局对象，在浏览器中是 window，在 Node.js 中是 global，在 Web Worker 中是 self。",
+  "actual_meaning": "解决了不同 JavaScript 运行环境全局对象名称不同的问题，编写跨平台代码时不再需要判断环境。",
+  "when_used": "需要访问全局对象、编写跨平台库、存储全局状态时使用。",
+  "example": "// 不同环境的全局对象\n// 浏览器: window\n// Node.js: global / globalThis\n// Web Worker: self\n// Deno: globalThis\n\n// ES2020 之前需要判断\nconst getGlobal = () => {\n  if (typeof window !== 'undefined') return window;\n  if (typeof global !== 'undefined') return global;\n  if (typeof self !== 'undefined') return self;\n  throw new Error('No global object');\n};\n\n// ES2020 之后直接使用\nglobalThis.myLib = { version: '1.0.0' };\nconsole.log(globalThis.myLib.version);\n\n// 存储全局单例\nif (!globalThis.__MY_APP_STATE__) {\n  globalThis.__MY_APP_STATE__ = {};\n}",
+  "best_practices": ["使用 globalThis 替代 window/global/self", "避免在 globalThis 上挂载过多全局变量", "用于跨模块共享单例", "polyfill 可能不完全等价"],
+  "common_mistakes": ["在不支持 ES2020 的环境中直接使用", "在 globalThis 上存储过多数据", "不同模块可能有不同的 globalThis 引用"],
+  "error_cases": [{"error": "globalThis is not defined", "solution": "使用 polyfill: const g = typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : global"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_scope"], "next_skills": ["javascript_import_meta"], "related_skills": ["javascript_es_modules", "javascript_web_workers"], "scenarios": ["跨平台库开发", "全局状态管理", "polyfill"]},
+  "related_terms": ["window", "global", "self", "import-meta"],
+  "tags": ["global", "es2020", "cross-platform", "runtime"],
+  "source": "ECMAScript 2020"
+}

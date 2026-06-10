@@ -1,0 +1,21 @@
+{
+  "id": "rag_context_window",
+  "term": "Context Window",
+  "translation": "上下文窗口",
+  "layer": "术语层",
+  "category": "rag",
+  "sub_category": "检索增强生成",
+  "difficulty": "beginner",
+  "definition": "LLM一次处理的最大token数量，决定了模型能接收多少输入信息。",
+  "actual_meaning": "上下文窗口大小直接影响RAG系统的设计。窗口越大，能放入的检索文档越多，但成本也越高。需要在信息量和成本之间权衡。Claude支持200K tokens，GPT-4支持128K tokens。",
+  "when_used": "1. 设计RAG系统的检索策略\n2. 估算API调用成本\n3. 处理长文档\n4. 多轮对话管理",
+  "example": "```\nClaude: 200K tokens ≈ 15万字\nGPT-4: 128K tokens ≈ 10万字\n\nRAG策略：\n- 小窗口：检索top-3，每段500 tokens\n- 大窗口：检索top-10，每段1000 tokens\n```",
+  "common_misunderstanding": "1. 更大的窗口不一定更好\n2. 上下文越长推理越慢\n3. 模型对长上下文中间部分的关注度较低（Lost in the Middle）",
+  "error_cases": [{"error": "上下文溢出", "description": "输入超过上下文窗口导致截断", "solution": "使用token计数和智能截断策略"}],
+  "related_terms": ["token", "chunking", "rag", "cost_optimization"],
+  "tags": ["rag", "检索增强生成", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

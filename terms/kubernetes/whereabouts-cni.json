@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_whereabouts_cni",
+  "term": "Whereabouts CNI",
+  "translation": "Whereabouts IP 地址管理插件",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Whereabouts 是 Kubernetes CNI 的 IPAM（IP 地址管理）插件，使用 IP 地址范围为多网卡 Pod 分配 IP，无需 DHCP 服务器。",
+  "actual_meaning": "配合 Multus 使用，提供跨节点的 IP 地址自动分配，支持 IPv4 和 IPv6 双栈，使用 etcd 或 Kubernetes CRD 存储分配状态。",
+  "when_used": "Multus 多网卡场景的 IP 管理、无 DHCP 环境的 IP 分配、NFV 网络的 IPAM。",
+  "example": "apiVersion: k8s.cni.cncf.io/v1\nkind: NetworkAttachmentDefinition\nmetadata:\n  name: net1\nspec:\n  config: '{\"cniVersion\":\"0.3.1\",\"type\":\"macvlan\",\"master\":\"eth0\",\"ipam\":{\"type\":\"whereabouts\",\"range\":\"192.168.1.0/24\",\"exclude\":[\"192.168.1.0/28\",\"192.168.1.16/28\"]}}'",
+  "best_practices": ["合理规划 IP 地址范围", "使用 exclude 排除保留地址", "监控 IP 使用率"],
+  "common_mistakes": ["IP 范围规划不当导致地址耗尽", "多集群 IP 范围重叠导致冲突"],
+  "error_cases": [{"error": "IP address exhausted in range", "solution": "扩大 IP 范围或清理未使用的 IP 分配"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["multus-cni"], "next_skills": ["sr-iov-cni"], "related_skills": ["multus-cni", "host-device-cni"], "scenarios": ["多网卡 IP 管理", "NFV 网络", "IP 地址规划"]},
+  "related_terms": ["multus-cni", "macvlan-cni", "sr-iov-cni"],
+  "tags": ["kubernetes", "cni", "ipam", "whereabouts"],
+  "source": "https://github.com/k8snetworkplumbingwg/whereabouts"
+}

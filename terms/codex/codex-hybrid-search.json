@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-hybrid-search",
+  "term": "Codex Hybrid Search",
+  "translation": "Codex混合搜索",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "结合向量语义搜索和关键词搜索的混合检索策略，融合两种方法的优势以提高检索的准确性和召回率。",
+  "actual_meaning": "纯向量搜索擅长语义匹配但可能遗漏精确关键词，纯关键词搜索（BM25）擅长精确匹配但缺乏语义理解。混合搜索通过RRF（Reciprocal Rank Fusion）等算法融合两种结果，取长补短。",
+  "when_used": "1. RAG系统的检索优化\n2. 技术文档搜索\n3. 代码搜索\n4. 多语言搜索\n5. 对检索质量要求高的场景",
+  "example": "```python\nfrom openai import OpenAI\nimport numpy as np\nfrom collections import defaultdict\n\nclient = OpenAI()\n\nclass HybridSearch:\n    def __init__(self):\n        self.documents = []\n        self.embeddings = []\n\n    def index(self, docs: list[str]):\n        self.documents = docs\n        response = client.embeddings.create(\n            input=docs, model=\"text-embedding-3-small\"\n        )\n        self.embeddings = [d.embedding for d in response.data]\n\n    def vector_search(self, query: str, top_k: int = 10) -> list[tuple[int, float]]:\n        \"\"\"语义搜索\"\"\"\n        query_emb = client.embeddings.create(\n            input=query, model=\"text-embedding-3-small\"\n        ).data[0].embedding\n\n        scores = []\n        for i, doc_emb in enumerate(self.embeddings):\n            score = np.dot(query_emb, doc_emb) / (np.linalg.norm(query_emb) * np.linalg.norm(doc_emb))\n            scores.append((i, score))\n\n        return sorted(scores, key=lambda x: x[1], reverse=True)[:top_k]\n\n    def keyword_search(self, query: str, top_k: int = 10) -> list[tuple[int, float]]:\n        \"\"\"关键词搜索（简化BM25）\"\"\"\n        query_terms = query.lower().split()\n        scores = []\n        for i, doc in enumerate(self.documents):\n            doc_lower = doc.lower()\n            score = sum(1 for term in query_terms if term in doc_lower)\n            scores.append((i, score / len(query_terms)))\n\n        return sorted(scores, key=lambda x: x[1], reverse=True)[:top_k]\n\n    def hybrid_search(self, query: str, top_k: int = 5, alpha: float = 0.7) -> list:\n        \"\"\"混合搜索 - RRF融合\"\"\"\n        vector_results = self.vector_search(query, top_k=20)\n        keyword_results = self.keyword_search(query, top_k=20)\n\n        # Reciprocal Rank Fusion\n        rrf_scores = defaultdict(float)\n        k = 60  # RRF常数\n\n        for rank, (idx, _) in enumerate(vector_results):\n            rrf_scores[idx] += alpha / (k + rank + 1)\n\n        for rank, (idx, _) in enumerate(keyword_results):\n            rrf_scores[idx] += (1 - alpha) / (k + rank + 1)\n\n        sorted_results = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)\n        return [(self.documents[idx], score) for idx, score in sorted_results[:top_k]]\n```",
+  "best_practices": ["alpha参数控制语义/关键词权重", "技术文档搜索增大关键词权重", "自然语言查询增大语义权重"],
+  "common_mistakes": ["只用一种搜索方式", "不调优alpha参数", "关键词搜索不处理同义词"],
+  "error_cases": [{"error": "检索结果不相关", "solution": "调整alpha参数或改进分词策略"}, {"error": "召回率低", "solution": "增大top_k或优化索引"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-embedding-model"], "next_skills": ["codex-reranking"], "related_skills": ["codex-knowledge-base"], "scenarios": ["RAG系统", "文档搜索"]},
+  "related_terms": ["codex-embedding-model", "codex-reranking", "codex-knowledge-base"],
+  "tags": ["codex", "hybrid-search", "rag", "retrieval"],
+  "source": "RAG检索最佳实践"
+}

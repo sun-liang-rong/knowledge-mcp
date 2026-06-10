@@ -1,0 +1,19 @@
+{
+  "id": "rag_chunk-metadata",
+  "term": "Chunk Metadata",
+  "translation": "块元数据",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "附加在每个文本块上的结构化信息，包括来源、页码、标题、作者等，用于过滤、排序和引用。",
+  "actual_meaning": "Chunk Metadata在实际开发中是RAG质量的关键因素，丰富的元数据支持更精确的检索和更好的结果引用。",
+  "when_used": "在文档分割时附加元数据、检索时使用元数据过滤或生成引用时需要。",
+  "example": "// Chunk Metadata结构\nconst chunkWithMetadata = {\n  content: '向量数据库是专门用于存储和检索向量嵌入的数据库...',\n  metadata: {\n    // 来源信息\n    source: 'vector-db-guide.pdf',\n    sourceType: 'pdf',\n    page: 15,\n    \n    // 结构信息\n    title: '向量数据库概述',\n    heading: '第一章 基础概念',\n    section: '1.2 什么是向量数据库',\n    \n    // 时间信息\n    createdAt: '2024-01-15',\n    updatedAt: '2024-06-01',\n    \n    // 自定义标签\n    tags: ['vector-db', 'introduction', 'basics'],\n    category: 'technology',\n    language: 'zh-CN',\n    \n    // 分块信息\n    chunkIndex: 5,\n    totalChunks: 42,\n    chunkSize: 1000\n  }\n};\n\n// 使用元数据过滤检索\nconst results = await vectorStore.similaritySearch(query, {\n  filter: {\n    source: 'vector-db-guide.pdf',\n    page: { $gte: 10, $lte: 20 }\n  }\n});",
+  "best_practices": ["保留来源信息用于引用", "添加结构信息支持过滤", "包含时间信息用于时效性判断", "使用标签支持分类检索"],
+  "common_mistakes": ["元数据信息太少", "元数据格式不统一", "不利用元数据进行过滤"],
+  "error_cases": [{"error": "检索结果无法溯源", "solution": "确保每个chunk都有source和page元数据"}, {"error": "过期信息被检索到", "solution": "添加时间元数据并使用时间过滤"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag_chunk-overlap"], "next_skills": ["rag_chunk-deduplication"], "related_skills": ["rag_metadata-filtering"], "scenarios": ["结果溯源", "精确检索", "内容管理"]},
+  "related_terms": ["chunk-overlap", "metadata-filtering", "citation-generation"],
+  "tags": ["metadata", "management", "quality"],
+  "source": "RAG元数据最佳实践"
+}

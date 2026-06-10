@@ -1,0 +1,19 @@
+{
+  "id": "agent_self_awareness",
+  "term": "Agent Self-Awareness",
+  "translation": "Agent自我意识",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "Agent对自身身份、能力、限制和当前状态的认知能力",
+  "actual_meaning": "在实际开发中，Agent维护自身能力描述、资源状态、权限边界等信息，并在决策时参考这些自我模型",
+  "when_used": "当Agent需要判断自身是否能完成某任务，或在多Agent系统中确定自身角色时",
+  "example": "```python\nclass SelfAwareAgent:\n    def __init__(self):\n        self.capabilities = load_capability_descriptions()\n        self.resource_limits = load_resource_config()\n        self.current_state = AgentState()\n    \n    def can_handle(self, task):\n        required = extract_required_capabilities(task)\n        available = self.capabilities\n        overlap = required & available\n        return len(overlap) / len(required) > 0.8\n    \n    def get_status(self):\n        return {\n            'current_tasks': self.current_state.active_tasks,\n            'resource_usage': self.current_state.resources,\n            'capability_gaps': self.identify_gaps()\n        }\n```",
+  "best_practices": ["维护准确的能力描述", "实时监控资源使用", "识别能力边界和知识空白", "向用户透明展示自身状态"],
+  "common_mistakes": ["能力描述与实际不符", "忽略资源限制导致超限", "未及时更新自身状态"],
+  "error_cases": [{"error": "Agent接收到无法处理的任务但未拒绝", "solution": "实现能力匹配检查，不匹配时及时拒绝或委托"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["agent-metacognition"], "next_skills": [], "related_skills": ["agent-goal-management", "agent-evaluation-adv"], "scenarios": ["自主系统", "多Agent协作", "安全关键应用"]},
+  "related_terms": ["agent-metacognition", "agent-state"],
+  "tags": ["self-awareness", "identity", "meta"],
+  "source": "Self-aware Computing + AI Safety"
+}

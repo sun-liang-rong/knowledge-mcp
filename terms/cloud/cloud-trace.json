@@ -1,0 +1,19 @@
+{
+  "id": "cloud_cloud-trace",
+  "term": "Cloud Trace",
+  "translation": "云追踪",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "Cloud Trace 是 Google Cloud 的分布式追踪服务，收集应用延迟数据并生成延迟图，帮助识别性能瓶颈。",
+  "actual_meaning": "Cloud Trace 可视化请求在多个服务间的传播路径和耗时，帮助定位微服务架构中的延迟问题。",
+  "when_used": "需要分析微服务间的请求延迟和性能瓶颈时使用。",
+  "example": "# Python 追踪集成\nfrom google.cloud import trace_v2\nclient = trace_v2.TraceServiceClient()\n\n# 使用 OpenTelemetry 集成\nfrom opentelemetry import trace\nfrom opentelemetry.exporter.cloud_trace import CloudTraceSpanExporter\nfrom opentelemetry.sdk.trace import TracerProvider\n\nprovider = TracerProvider()\nprovider.add_span_processor(BatchSpanProcessor(CloudTraceSpanExporter()))\ntrace.set_tracer_provider(provider)",
+  "best_practices": ["使用 OpenTelemetry SDK 实现跨平台追踪", "配置采样率平衡性能和数据量", "使用 Trace 分析识别慢请求", "与 Cloud Logging 关联查看详细日志"],
+  "common_mistakes": ["未配置采样率导致追踪数据量过大影响性能", "追踪上下文未正确传播导致链路断裂", "只追踪外部请求忽略内部服务调用"],
+  "error_cases": [{"error": "Trace spans not appearing", "solution": "检查追踪配置和采样率，确认 span 已正确导出"}, {"error": "Traces are incomplete", "solution": "确认追踪上下文在服务间正确传播"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["cloud-monitoring", "microservices"], "next_skills": ["cloud-profiler"], "related_skills": ["jaeger", "zipkin", "opentelemetry"], "scenarios": ["微服务性能分析", "延迟优化", "错误追踪"]},
+  "related_terms": ["cloud-monitoring", "cloud-logging", "cloud-profiler"],
+  "tags": ["tracing", "observability", "performance", "google-cloud"],
+  "source": "Google Cloud Trace Documentation"
+}

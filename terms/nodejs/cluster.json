@@ -1,0 +1,32 @@
+{
+  "id": "nodejs_cluster",
+  "term": "Cluster",
+  "translation": "集群",
+  "layer": "架构层",
+  "category": "nodejs",
+  "sub_category": "并发与性能",
+  "difficulty": "advanced",
+  "definition": "Cluster模块允许Node.js创建多个工作进程来充分利用多核CPU。主进程（Master）负责监听端口和分发请求，工作进程（Worker）负责处理实际请求。所有进程共享同一个服务器端口。",
+  "actual_meaning": "Node.js是单线程的，无法直接利用多核CPU。Cluster模块通过fork子进程来实现多进程并行处理，是Node.js应用提升吞吐量的标准方案。在生产环境中，通常使用PM2等进程管理工具来管理Cluster，而非直接使用Cluster模块。",
+  "when_used": "1. 生产环境中充分利用多核CPU\n2. 提升HTTP服务器的并发处理能力\n3. 实现进程级别的故障隔离\n4. 配合PM2进行进程管理和自动重启",
+  "example": "```javascript\nconst cluster = require('cluster');\nconst http = require('http');\nconst numCPUs = require('os').cpus().length;\n\nif (cluster.isPrimary) {\n    console.log(`主进程 ${process.pid} 正在运行`);\n    console.log(`CPU核心数: ${numCPUs}`);\n\n    // Fork工作进程\n    for (let i = 0; i < numCPUs; i++) {\n        cluster.fork();\n    }\n\n    // 监听工作进程退出\n    cluster.on('exit', (worker, code, signal) => {\n        console.log(`工作进程 ${worker.process.pid} 已退出，重新启动...`);\n        cluster.fork(); // 自动重启\n    });\n\n} else {\n    // 工作进程创建HTTP服务器\n    http.createServer((req, res) => {\n        res.writeHead(200);\n        res.end(`来自进程 ${process.pid} 的响应\\n`);\n    }).listen(8000);\n\n    console.log(`工作进程 ${process.pid} 已启动`);\n}\n```\n\n```bash\n# 使用PM2管理（推荐生产环境使用）\nnpm install -g pm2\npm2 start app.js -i max    # 根据CPU核心数自动fork\npm2 monit                  # 监控面板\npm2 reload app             # 零停机重启\n```",
+  "common_misunderstanding": "1. 认为Cluster能解决CPU密集型任务——Cluster适合IO密集型，CPU密集型应使用Worker Threads\n2. 工作进程间直接共享内存——各进程内存独立，需要通过IPC消息或Redis等外部存储共享数据\n3. 不处理进程退出——工作进程崩溃后应自动重启，否则服务能力逐渐下降",
+  "error_cases": [
+    {
+      "error": "端口冲突",
+      "description": "多个进程监听同一端口导致EADDRINUSE错误",
+      "solution": "使用Cluster模式时主进程监听端口，工作进程不需要调用listen()"
+    },
+    {
+      "error": "进程间通信丢失",
+      "description": "工作进程重启后状态丢失",
+      "solution": "使用Redis等外部存储保存共享状态，不要依赖进程内存"
+    }
+  ],
+  "related_terms": ["nodejs_worker_threads", "nodejs_child_process", "nodejs_pm2", "nodejs_event_loop"],
+  "tags": ["nodejs", "并发与性能", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

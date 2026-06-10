@@ -1,0 +1,19 @@
+{
+  "id": "system-design_inbox-pattern",
+  "term": "Inbox Pattern",
+  "translation": "收件箱模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "消费者将接收到的消息先写入inbox表，再在同一事务中处理业务逻辑，保证消息处理的幂等性",
+  "actual_meaning": "与Outbox模式配对使用，解决消息重复消费问题，是可靠消息处理的标准方案",
+  "when_used": "消息幂等消费、事件驱动架构、微服务通信",
+  "example": "// Inbox模式\nasync function handleOrderEvent(event) {\n  await db.transaction(async (tx) => {\n    // 检查是否已处理\n    const existing = await tx.query('SELECT * FROM inbox WHERE message_id = ?', [event.id]);\n    if (existing) return; // 已处理，跳过\n    // 写入inbox并处理\n    await tx.insert('inbox', { message_id: event.id, processed_at: new Date() });\n    await processOrderEvent(event, tx);\n  });\n}",
+  "best_practices": ["inbox表与业务处理在同一事务", "定期清理旧记录", "message_id做唯一约束"],
+  "common_mistakes": ["不在同一事务中写入inbox和业务数据", "不清理inbox表"],
+  "error_cases": [{"error": "inbox表不断膨胀影响性能", "solution": "定期归档和清理已处理的消息"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["消息队列", "幂等性"], "next_skills": ["change-data-capture"], "related_skills": ["outbox-pattern", "idempotency-sd"], "scenarios": ["消息消费", "事件处理"]},
+  "related_terms": ["outbox-pattern", "idempotency-sd", "change-data-capture"],
+  "tags": ["消息", "幂等", "可靠"],
+  "source": "系统设计"
+}

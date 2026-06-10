@@ -1,0 +1,32 @@
+{
+  "id": "backend_cqrs",
+  "term": "CQRS",
+  "translation": "命令查询分离",
+  "layer": "概念层",
+  "category": "backend",
+  "sub_category": "后端开发",
+  "difficulty": "advanced",
+  "definition": "CQRS（Command Query Responsibility Segregation）是一种架构模式，将系统的读操作（查询）和写操作（命令）分离到不同的模型和处理路径中，各自独立优化。",
+  "actual_meaning": "在实际开发中，CQRS 将数据操作分为两类：Command（命令）负责创建、更新、删除等写操作，改变系统状态但不返回数据；Query（查询）负责读取数据但不修改状态。写模型和读模型可以使用不同的数据结构甚至不同的数据库。写操作通常通过事件（Event Sourcing）同步到读模型。这种分离让读写可以独立扩展——读模型可以高度反范式化以优化查询性能，写模型可以严格遵循业务规则。",
+  "when_used": "1. 读写比例严重不均衡的系统（如新闻网站读多写少）\n2. 复杂业务逻辑需要与查询优化解耦\n3. 需要独立扩展读写能力的高并发系统\n4. 配合事件溯源（Event Sourcing）实现完整的审计追踪",
+  "example": "```javascript\n// CQRS 基本实现\n\n// 命令端（写操作）\nclass CreateUserCommand {\n  constructor(name, email) {\n    this.name = name;\n    this.email = email;\n  }\n}\n\nclass CreateUserHandler {\n  constructor(userWriteRepo, eventBus) {\n    this.userWriteRepo = userWriteRepo;\n    this.eventBus = eventBus;\n  }\n\n  async handle(command) {\n    // 业务验证和写入\n    const user = await this.userWriteRepo.create({\n      name: command.name,\n      email: command.email\n    });\n    // 发布事件同步到读模型\n    this.eventBus.publish(new UserCreatedEvent(user));\n    return user;\n  }\n}\n\n// 查询端（读操作）\nclass GetUserQuery {\n  constructor(userId) { this.userId = userId; }\n}\n\nclass GetUserHandler {\n  constructor(userReadRepo) {\n    this.userReadRepo = userReadRepo;\n  }\n\n  async handle(query) {\n    // 从读优化的存储中查询\n    return this.userReadRepo.findById(query.userId);\n  }\n}\n\n// 读模型可以是反范式化的视图\n// userReadRepo 查询的是专门的用户概览表，\n// 包含了关联数据的冗余字段，避免 JOIN 查询\n\n// 事件处理器同步读模型\neventBus.on('UserCreated', async (event) => {\n  await userReadRepo.create({\n    id: event.user.id,\n    name: event.user.name,\n    email: event.user.email,\n    orderCount: 0, // 冗余字段\n    lastActive: new Date()\n  });\n});\n```",
+  "common_misunderstanding": "1. 认为 CQRS 必须配合事件溯源 — CQRS 可以独立使用，事件溯源是可选的增强，两者经常搭配但不是必须的\n2. 认为简单 CRUD 系统也需要 CQRS — CQRS 增加了架构复杂性，只有在读写需求差异显著、需要独立扩展时才值得引入",
+  "error_cases": [
+    {
+      "error": "读写数据不一致",
+      "description": "写操作完成后，读模型尚未同步更新，用户看到的是旧数据",
+      "solution": "使用最终一致性策略，写操作后返回确认提示，读模型通过事件异步更新，对实时性要求高的场景可以同步更新读模型"
+    },
+    {
+      "error": "架构过度复杂",
+      "description": "简单的业务系统引入了完整的 CQRS + Event Sourcing，导致开发和维护成本远超收益",
+      "solution": "评估业务复杂度，简单系统使用传统 CRUD 即可，只在确实需要时引入 CQRS，可以先从部分模块开始试点"
+    }
+  ],
+  "related_terms": ["event-sourcing", "domain-driven-design", "repository-pattern", "unit-of-work"],
+  "tags": ["backend", "后端", "架构模式", "DDD", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

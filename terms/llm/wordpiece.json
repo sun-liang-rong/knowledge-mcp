@@ -1,0 +1,19 @@
+{
+  "id": "llm_wordpiece",
+  "term": "WordPiece",
+  "translation": "WordPiece分词",
+  "layer": "术语层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "Google开发的子词分词算法，通过最大化语言模型似然来选择合并的字节对，是BERT使用的分词方法。",
+  "actual_meaning": "在实际开发中，WordPiece使用##前缀标记子词的非首部分（如playing -> play ##ing）。与BPE类似但合并准则不同。BERT、DistilBERT等模型使用WordPiece分词器。",
+  "when_used": "使用BERT系列模型、理解子词分词原理、训练BERT风格模型时使用。",
+  "example": "from transformers import BertTokenizer\ntokenizer = BertTokenizer.from_pretrained('bert-base-uncased')\ntokens = tokenizer.tokenize('unbelievable')  # ['un', '##believ', '##able']\nids = tokenizer.encode('unbelievable')  # [101, 4895, 23632, 3085, 102]\n# 训练自定义WordPiece\nfrom tokenizers import Tokenizer, models, trainers\ntokenizer = Tokenizer(models.WordPiece(unk_token='[UNK]'))\ntrainer = trainers.WordPieceTrainer(vocab_size=30000, special_tokens=['[UNK]', '[CLS]', '[SEP]'])\ntokenizer.train(['data.txt'], trainer)",
+  "best_practices": ["理解##前缀的含义", "选择合适的词表大小", "处理好特殊token"],
+  "common_mistakes": ["不理解##前缀的含义", "混淆WordPiece和BPE", "忽略UNK token的处理"],
+  "error_cases": [{"error": "分词结果包含大量[UNK]", "solution": "增大词表或使用字符级回退"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["tokenization", "byte-pair-encoding"], "next_skills": ["unigram-tokenizer"], "related_skills": ["byte-pair-encoding", "sentencepiece"], "scenarios": ["BERT模型使用", "分词研究"]},
+  "related_terms": ["byte-pair-encoding", "sentencepiece", "unigram-tokenizer"],
+  "tags": ["tokenization", "wordpiece", "bert"],
+  "source": "Google / BERT"
+}

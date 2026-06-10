@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_compose_external",
+  "term": "Docker Compose External Resources",
+  "translation": "Docker Compose 外部资源",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "external: true 标记告诉 Compose 引用已存在的外部资源（网络、卷、密钥等），而非由 Compose 自动创建。",
+  "actual_meaning": "用于共享跨多个 Compose 项目的基础资源，如共享数据库卷、统一的代理网络等，避免资源冲突。",
+  "when_used": "多项目共享同一数据库卷、使用预创建的网络基础设施、集成外部 Docker 资源。",
+  "example": "services:\n  app:\n    volumes:\n      - db-data:/data\n\nvolumes:\n  db-data:\n    external: true\n\nnetworks:\n  proxy:\n    external: true",
+  "best_practices": ["使用有意义的外部资源命名", "记录外部资源的创建方式", "在部署前确保外部资源存在"],
+  "common_mistakes": ["外部资源不存在导致启动失败", "忘记在文档中记录外部依赖", "external 和 name 混淆使用"],
+  "error_cases": [{"error": "volume 'db-data' not found", "solution": "先创建外部卷: docker volume create db-data"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-compose-networks", "docker-compose-volumes"], "next_skills": ["docker-compose-include"], "related_skills": ["named-volume", "docker-network"], "scenarios": ["多项目资源共享", "基础设施集成", "生产环境配置"]},
+  "related_terms": ["docker-compose-networks", "docker-compose-volumes"],
+  "tags": ["docker", "compose", "infrastructure"],
+  "source": "https://docs.docker.com/compose/compose-file/07-volumes/#external"
+}

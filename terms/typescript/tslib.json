@@ -1,0 +1,19 @@
+{
+  "id": "typescript_tslib",
+  "term": "tslib",
+  "translation": "tslib",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "tslib 是 TypeScript 的运行时辅助函数库，包含 __extends、__awaiter、__decorate 等降级编译所需的辅助代码。",
+  "实际含义": "配合 importHelpers: true 使用，将辅助函数从内联改为从 tslib 导入。tslib 是 TypeScript 官方维护的包，每个 TypeScript 版本都有对应版本。",
+  "when_used": "优化 TypeScript 编译产物体积、库开发、配合 importHelpers 使用时。",
+  "example": "# 安装 tslib\nnpm install tslib\n\n# tsconfig.json\n{\n  \"compilerOptions\": {\n    \"importHelpers\": true\n  }\n}\n\n# tslib 包含的主要辅助函数:\n# __extends - 类继承\n# __awaiter - async/await\n# __decorate - 装饰器\n# __generator - 生成器\n# __spread - 展开运算符\n# __rest - 对象解构",
+  "best_practices": ["库项目将 tslib 放在 dependencies", "保持 tslib 版本与 TypeScript 版本匹配", "使用 importHelpers 启用"],
+  "common_mistakes": ["将 tslib 放在 devDependencies", "未使用 importHelpers 就安装 tslib", "版本不匹配导致辅助函数不兼容"],
+  "error_cases": [{"error": "辅助函数重复导致打包体积大", "solution": "启用 importHelpers: true 并安装 tslib"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["emit-helper"], "next_skills": ["import-helpers"], "related_skills": ["source-map-ts"], "scenarios": ["打包优化", "库开发"]},
+  "related_terms": ["import-helpers", "emit-helper"],
+  "tags": ["tsconfig", "runtime", "library"],
+  "source": "https://github.com/microsoft/tslib"
+}

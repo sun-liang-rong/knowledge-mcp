@@ -1,0 +1,25 @@
+{
+  "id": "js_prototype",
+  "term": "Prototype",
+  "translation": "原型",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "JavaScript对象继承的基础机制。",
+  "actual_meaning": "JavaScript使用原型链实现继承。每个对象都有一个__proto__属性指向其构造函数的prototype对象。当访问对象的属性时，如果对象本身没有，会沿着原型链向上查找。理解原型是掌握JavaScript面向对象编程的关键。",
+  "when_used": "1. 面向对象编程\n2. 继承实现\n3. 原型链理解\n4. 性能优化\n5. 框架开发",
+  "example": "```javascript\n// 1. 原型基础\nfunction Person(name) {\n  this.name = name;\n}\nPerson.prototype.greet = function() {\n  return `Hello, I'm ${this.name}`;\n};\n\nconst john = new Person('John');\njohn.greet(); // Hello, I'm John\n\n// 2. 原型链\nconsole.log(john.__proto__ === Person.prototype); // true\nconsole.log(Person.prototype.__proto__ === Object.prototype); // true\n\n// 3. ES6 Class\nclass Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  speak() {\n    return `${this.name} makes a sound`;\n  }\n}\n\nclass Dog extends Animal {\n  speak() {\n    return `${this.name} barks`;\n  }\n}\n\n// 4. 原型继承\nfunction Shape(color) {\n  this.color = color;\n}\nShape.prototype.getColor = function() {\n  return this.color;\n};\n\nfunction Circle(color, radius) {\n  Shape.call(this, color);\n  this.radius = radius;\n}\nCircle.prototype = Object.create(Shape.prototype);\nCircle.prototype.constructor = Circle;\n\n// 5. Object.create\nconst proto = {\n  greet() {\n    return `Hello, I'm ${this.name}`;\n  }\n};\nconst person = Object.create(proto);\nperson.name = 'John';\nperson.greet(); // Hello, I'm John\n```",
+  "best_practices": ["使用ES6 Class语法", "避免直接修改__proto__", "理解原型链查找机制"],
+  "common_mistakes": ["混淆prototype和__proto__", "忘记设置constructor", "过度使用继承"],
+  "error_cases": [{"error": "原型污染", "solution": "使用Object.freeze或Map"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "closure"],
+    "next_skills": ["design_patterns", "frameworks"],
+    "related_skills": ["inheritance", "class", "object"],
+    "scenarios": ["面向对象编程", "框架开发", "性能优化"]
+  },
+  "related_terms": ["prototype_chain", "inheritance", "class", "object_create"],
+  "tags": ["JavaScript", "原型", "面向对象"],
+  "source": "MDN JavaScript文档, JavaScript高级程序设计"
+}

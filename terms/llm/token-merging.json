@@ -1,0 +1,19 @@
+{
+  "id": "llm_token_merging",
+  "term": "Token Merging",
+  "translation": "Token合并",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "通过合并相似的token来减少序列长度的技术，降低注意力计算量和内存占用。",
+  "actual_meaning": "在实际开发中，Token Merging（ToMe）通过计算token相似度，将相似的token合并为一个代表token。在视觉Transformer中效果显著，也可用于LLM的长序列处理。",
+  "when_used": "处理长序列、降低计算成本、视觉Transformer加速时使用。",
+  "example": "def token_merging(tokens, ratio=0.5):\n    B, T, D = tokens.shape\n    # 计算token相似度\n    similarity = cosine_similarity(tokens, tokens)  # [B, T, T]\n    # 选择要合并的token对\n    n_merge = int(T * ratio)\n    merge_indices = torch.topk(similarity.triu(diagonal=1), n_merge).indices\n    # 合并相似token\n    merged = tokens.clone()\n    for i, j in merge_indices:\n        merged[:, i] = (tokens[:, i] + tokens[:, j]) / 2\n        merged = torch.cat([merged[:, :j], merged[:, j+1:]], dim=1)\n    return merged",
+  "best_practices": ["控制合并比例平衡效率和质量", "在注意力计算前进行合并", "在关键层保持完整序列"],
+  "common_mistakes": ["合并比例过大丢失信息", "不考虑合并对位置编码的影响", "在所有层都进行合并"],
+  "error_cases": [{"error": "合并后生成质量下降", "solution": "降低合并比例或只在中间层合并"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["attention", "transformer"], "next_skills": ["byte-pair-encoding"], "related_skills": ["sparse-attention", "sliding-window-attention"], "scenarios": ["序列压缩", "推理加速"]},
+  "related_terms": ["sparse-attention", "sliding-window-attention"],
+  "tags": ["efficiency", "token", "compression"],
+  "source": "Bolya et al. 2023"
+}

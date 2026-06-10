@@ -1,0 +1,19 @@
+{
+  "id": "opencode_cline",
+  "term": "Cline",
+  "translation": "Cline AI 助手",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "VS Code 扩展形式的 AI 编程代理，能够自主执行文件编辑、命令运行等操作。",
+  "actual_meaning": "Cline 是一个自主 AI 代理，可以读写文件、运行终端命令、浏览网页，通过审批机制确保安全。支持多种 LLM 提供商。",
+  "when_used": "需要自主 AI 代理处理复杂编程任务、偏好 VS Code 扩展形式、或需要多步骤自动化时。",
+  "example": "```json\n// Cline 功能特点:\n\n// 1. 自主文件操作\n// AI 可以读取、创建和修改文件\n\n// 2. 终端命令执行\n// AI 可以运行命令并查看输出\n\n// 3. 浏览器操作\n// AI 可以打开网页获取信息\n\n// 4. 审批机制\n// 每个操作前请求用户确认\n\n// VS Code settings.json\n{\n  \"cline.apiProvider\": \"anthropic\",\n  \"cline.model\": \"claude-3-5-sonnet-20241022\",\n  \"cline.autoApprovalEnabled\": false\n}\n```",
+  "best_practices": ["保持审批机制启用", "在操作前查看 AI 的计划", "使用项目 CLAUDE.md 或类似文件提供上下文"],
+  "common_mistakes": ["关闭审批导致意外操作", "不提供足够的项目上下文"],
+  "error_cases": [{"error": "Cline making unexpected changes", "solution": "启用审批机制并在确认前仔细检查"}, {"error": "API key not configured", "solution": "在 VS Code 设置中配置 API key"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vscode-basics"], "next_skills": [], "related_skills": ["continue-dev", "github-copilot-oc"], "scenarios": ["自主代理", "多步骤任务", "文件操作"]},
+  "related_terms": ["continue-dev", "github-copilot-oc"],
+  "tags": ["cline", "agent", "vscode-extension"],
+  "source": "https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev"
+}

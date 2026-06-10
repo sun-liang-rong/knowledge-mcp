@@ -1,0 +1,19 @@
+{
+  "id": "typescript_strict-mode",
+  "term": "Strict Mode",
+  "translation": "严格模式",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "tsconfig.json 中 strict: true 的简称，开启所有严格类型检查选项的超集。",
+  "actual_meaning": "一组类型检查标志的总开关，包括 strictNullChecks、strictFunctionTypes、noImplicitAny 等，提供最高级别的类型安全。",
+  "when_used": "新项目应默认开启；老项目迁移时逐步开启各子选项。",
+  "example": "// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"strict\": true\n    // 等同于同时开启：\n    // strictNullChecks\n    // strictFunctionTypes\n    // strictBindCallApply\n    // strictPropertyInitialization\n    // noImplicitAny\n    // noImplicitThis\n    // alwaysStrict\n    // useUnknownInCatchVariables\n  }\n}",
+  "best_practices": ["新项目必须开启 strict", "旧项目通过逐步开启子选项迁移", "不要用 // @ts-ignore 绕过严格检查"],
+  "common_mistakes": ["误以为 strict 会增加运行时开销（仅编译时）", "在旧项目中一次性开启导致大量错误", "不理解 strict 包含哪些子选项"],
+  "error_cases": [{"error": "大量 TS 报错同时出现", "solution": "逐个开启 strict 子选项，逐一修复，最后启用 strict"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["tsconfig"], "next_skills": ["strict-null-checks", "no-implicit-any", "type-compatibility"], "related_skills": ["tsconfig", "strict-null-checks"], "scenarios": ["新项目配置", "类型安全加固", "代码质量提升"]},
+  "related_terms": ["tsconfig", "strictNullChecks", "noImplicitAny", "strictFunctionTypes"],
+  "tags": ["configuration", "type-safety", "compiler"],
+  "source": "TypeScript Handbook"
+}

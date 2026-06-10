@@ -1,0 +1,28 @@
+{
+  "id": "python_dataclasses_field",
+  "term": "dataclasses.field()",
+  "translation": "dataclass字段配置",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "field()函数用于精细控制dataclass中每个字段的行为，包括默认值、比较、序列化等。",
+  "actual_meaning": "当默认行为不满足需求时，使用field()自定义字段的初始化、表示、比较和哈希行为。",
+  "when_used": "需要可变默认值、排除字段参与比较、隐藏敏感字段时。",
+  "example": "@dataclass\nclass User:\n    name: str\n    password: str = field(repr=False, compare=False)\n    tags: list = field(default_factory=list)",
+  "best_practices": [
+    "可变默认值必须使用default_factory",
+    "敏感字段设置repr=False和compare=False",
+    "使用field(metadata={})存储额外信息"
+  ],
+  "common_mistakes": [
+    "直接使用可变对象作为默认值（如list, dict）",
+    "忘记field()必须在有类型注解的字段上使用"
+  ],
+  "error_cases": [
+    {"error": "ValueError: mutable default", "solution": "使用field(default_factory=list)替代default=[]"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["dataclass", "type-hints"], "next_skills": ["pydantic", "attrs"], "related_skills": ["slots", "magic-methods"], "scenarios": ["数据建模", "API响应定义"]},
+  "related_terms": ["dataclass", "pydantic"],
+  "tags": ["dataclass", "字段配置", "数据建模"],
+  "source": "Python标准库dataclasses模块"
+}

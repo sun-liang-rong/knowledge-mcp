@@ -1,0 +1,19 @@
+{
+  "id": "security_security_chaos",
+  "term": "Security Chaos Engineering",
+  "translation": "安全混沌工程",
+  "layer": "最佳实践层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "安全混沌工程通过在受控环境中主动注入安全故障和攻击场景，验证安全防御体系的有效性和响应能力。",
+  "actual_meaning": "将混沌工程理念应用于安全领域，通过模拟安全事件发现防御体系的薄弱环节，在真正的攻击发生前改进安全措施。",
+  "when_used": "安全防御验证、事件响应演练、安全团队能力建设、安全架构评估。",
+  "example": "# 安全混沌实验示例\n1. 模拟凭据泄露 → 检测 IAM 告警响应\n2. 注入恶意 DNS 请求 → 验证 DNS 监控\n3. 模拟横向移动 → 测试网络分段效果\n4. 模拟数据外泄 → 验证 DLP 规则",
+  "best_practices": ["在生产环境的影子系统中实验", "从小规模实验开始逐步扩大", "建立安全的实验回滚机制"],
+  "common_mistakes": ["实验超出预期范围影响生产", "未充分评估实验风险", "实验后未总结改进"],
+  "error_cases": [{"error": "安全实验导致误报风暴", "solution": "预先通知 SOC 团队，设置实验白名单和告警静默规则"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["red-team-ops", "blue-team-ops"], "next_skills": [], "related_skills": ["red-team-ops", "blue-team-ops"], "scenarios": ["防御验证", "响应演练", "架构评估"]},
+  "related_terms": ["red-team-ops", "blue-team-ops", "purple-team"],
+  "tags": ["security", "chaos-engineering", "resilience"],
+  "source": "https://www.gremlin.com/community/tutorials/chaos-engineering-for-security/"
+}

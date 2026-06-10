@@ -1,0 +1,19 @@
+{
+  "id": "rag_chroma-index",
+  "term": "Chroma Index",
+  "translation": "Chroma向量索引",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "beginner",
+  "definition": "Chroma开源向量数据库的索引系统，以极简API和嵌入式部署著称，适合快速原型和小规模应用。",
+  "actual_meaning": "Chroma在实际开发中以最低的入门门槛著称，几行代码即可搭建完整的RAG管道，适合原型验证和学习。",
+  "when_used": "当需要快速搭建RAG原型、本地开发测试或小规模应用时使用Chroma。",
+  "example": "// Chroma使用 (嵌入式模式)\nimport { ChromaClient } from 'chromadb';\n\nconst client = new ChromaClient();\n\n// 创建集合\nconst collection = await client.createCollection({\n  name: 'documents',\n  embeddingFunction: new OpenAIEmbeddingFunction({\n    openai_api_key: 'YOUR_KEY'\n  })\n});\n\n// 添加文档\nawait collection.add({\n  ids: ['doc1', 'doc2'],\n  documents: ['向量数据库是...', 'RAG系统由...'],\n  metadatas: [\n    { source: 'guide.pdf', page: 1 },\n    { source: 'tutorial.pdf', page: 5 }\n  ]\n});\n\n// 查询\nconst results = await collection.query({\n  queryTexts: ['什么是向量数据库？'],\n  nResults: 10,\n  where: { source: 'guide.pdf' }\n});",
+  "best_practices": ["使用嵌入式模式简化部署", "利用内置embedding函数", "适合原型和学习", "生产环境考虑更专业的向量数据库"],
+  "common_mistakes": ["在大规模数据上使用导致性能差", "不理解Chroma的定位", "忽略持久化配置"],
+  "error_cases": [{"error": "查询性能差", "solution": "数据量大时切换到专业向量数据库"}, {"error": "数据丢失", "solution": "配置持久化路径"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["rag_vector-index"], "next_skills": ["rag_pinecone-index"], "related_skills": ["rag_faiss-index"], "scenarios": ["RAG原型", "学习实验", "小规模应用"]},
+  "related_terms": ["vector-index", "vector-database", "embedding"],
+  "tags": ["index", "chroma", "beginner-friendly"],
+  "source": "Chroma文档"
+}

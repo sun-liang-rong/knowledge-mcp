@@ -1,0 +1,19 @@
+{
+  "id": "llm_async-api",
+  "term": "Async API",
+  "translation": "异步API",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "使用异步编程模式调用LLM API，避免阻塞主线程，提高并发处理能力和系统吞吐量。",
+  "actual_meaning": "同步API调用会阻塞当前线程直到响应返回，在高并发场景下效率低下。异步API通过非阻塞I/O允许程序在等待LLM响应时处理其他任务。Python中使用asyncio和aiohttp，JavaScript中使用Promise和async/await实现异步调用。",
+  "when_used": "1. 高并发Web服务\n2. 批量并行处理\n3. 流式用户界面\n4. 多Agent系统\n5. 实时对话应用",
+  "example": "```python\nimport asyncio\nfrom anthropic import AsyncAnthropic\n\nclient = AsyncAnthropic()\n\n# 异步单次调用\nasync def call_llm(prompt: str) -> str:\n    response = await client.messages.create(\n        model=\"claude-sonnet-4-20250514\",\n        max_tokens=1024,\n        messages=[{\"role\": \"user\", \"content\": prompt}]\n    )\n    return response.content[0].text\n\n# 并行处理多个请求\nasync def process_batch(prompts: list[str]) -> list[str]:\n    tasks = [call_llm(prompt) for prompt in prompts]\n    results = await asyncio.gather(*tasks, return_exceptions=True)\n    \n    # 处理结果和异常\n    processed = []\n    for i, result in enumerate(results):\n        if isinstance(result, Exception):\n            print(f\"请求 {i} 失败: {result}\")\n            processed.append(None)\n        else:\n            processed.append(result)\n    \n    return processed\n\n# 使用信号量限制并发数\nasync def process_with_limit(prompts: list[str], max_concurrent: int = 10):\n    semaphore = asyncio.Semaphore(max_concurrent)\n    \n    async def limited_call(prompt: str):\n        async with semaphore:\n            return await call_llm(prompt)\n    \n    tasks = [limited_call(p) for p in prompts]\n    return await asyncio.gather(*tasks)\n\n# 异步流式输出\nasync def stream_llm(prompt: str):\n    async with client.messages.stream(\n        model=\"claude-sonnet-4-20250514\",\n        max_tokens=1024,\n        messages=[{\"role\": \"user\", \"content\": prompt}]\n    ) as stream:\n        async for text in stream.text_stream:\n            print(text, end=\"\", flush=True)\n    print()\n\n# 带重试的异步调用\nasync def call_with_retry(prompt: str, max_retries: int = 3):\n    for attempt in range(max_retries):\n        try:\n            return await call_llm(prompt)\n        except Exception as e:\n            if attempt == max_retries - 1:\n                raise\n            await asyncio.sleep(2 ** attempt)  # 指数退避\n\n# 运行\nasync def main():\n    prompts = [\"问题1\", \"问题2\", \"问题3\"]\n    results = await process_with_limit(prompts, max_concurrent=5)\n    for prompt, result in zip(prompts, results):\n        print(f\"Q: {prompt}\\nA: {result}\\n\")\n\nasyncio.run(main())\n```",
+  "best_practices": ["使用信号量控制并发数避免API限流", "实现指数退避重试机制", "使用asyncio.gather并行处理", "合理设置超时时间"],
+  "common_mistakes": ["并发数过高触发API限流", "不处理异步异常导致程序崩溃", "在异步函数中使用同步阻塞调用", "不设置超时导致长时间等待"],
+  "error_cases": [{"error": "API限流", "solution": "降低并发数，增加重试间隔"}, {"error": "超时错误", "solution": "设置合理的请求超时，增加重试次数"}, {"error": "内存泄漏", "solution": "确保异步资源正确关闭"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["llm-api", "asyncio"], "next_skills": ["batch-api", "streaming"], "related_skills": ["streaming", "batch-api", "rate-limiting"], "scenarios": ["高并发服务", "批量处理", "实时应用"]},
+  "related_terms": ["batch-api", "streaming", "rate-limiting"],
+  "tags": ["LLM", "API", "异步编程", "并发"],
+  "source": "Anthropic SDK, OpenAI SDK, Python asyncio"
+}

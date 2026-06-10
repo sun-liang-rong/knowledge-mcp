@@ -1,0 +1,19 @@
+{
+  "id": "cloud_elastic-ip",
+  "term": "Elastic IP",
+  "translation": "弹性 IP 地址",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "beginner",
+  "definition": "AWS 提供的静态公网 IPv4 地址，可以动态分配给和释放自 EC2 实例。",
+  "actual_meaning": "弹性 IP 解决的是 EC2 实例重启后公网 IP 变化的问题。将弹性 IP 关联到实例后，即使实例停止重启，IP 地址保持不变。适用于需要固定 IP 的场景如 DNS 记录、白名单配置。",
+  "when_used": "需要固定公网 IP 的 Web 服务器、灾备切换时快速转移 IP、需要 IP 白名单的第三方服务集成。",
+  "example": "# 分配并关联弹性 IP\naws ec2 allocate-address --domain vpc\n# 返回 AllocationId: eipalloc-0123456789abcdef0\n\naws ec2 associate-address \\\n  --instance-id i-0123456789abcdef0 \\\n  --allocation-id eipalloc-0123456789abcdef0",
+  "best_practices": ["不使用的弹性 IP 及时释放避免收费", "使用弹性 IP 配合健康检查实现故障转移", "考虑使用 Application Load Balancer 替代直接绑定弹性 IP"],
+  "common_mistakes": ["关联但未使用的弹性 IP 产生费用", "实例释放后忘记释放弹性 IP", "每个账户弹性 IP 数量有软限制", "在 Auto Scaling 场景中使用弹性 IP（应使用 NAT Gateway）"],
+  "error_cases": [{"error": "弹性 IP 关联失败", "solution": "检查实例是否在 VPC 中，确认弹性 IP 的域（vpc）与实例匹配"}, {"error": "意外收到弹性 IP 费用", "solution": "释放未关联实例的弹性 IP，每个账户默认 5 个"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["ec2"], "next_skills": ["route53", "nat-gateway"], "related_skills": ["ec2", "route53", "nat-gateway"], "scenarios": ["Web 服务器固定 IP 配置", "灾备切换的 IP 迁移", "第三方 API 的 IP 白名单"]},
+  "related_terms": ["ec2", "route53", "nat-gateway", "load-balancer-cloud"],
+  "tags": ["cloud", "networking", "ip", "aws"],
+  "source": "AWS EC2 文档"
+}

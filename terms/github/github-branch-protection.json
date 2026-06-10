@@ -1,0 +1,19 @@
+{
+  "id": "github_branch_protection",
+  "term": "Branch Protection Rules",
+  "translation": "分支保护规则",
+  "layer": "最佳实践层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub 中限制分支直接推送和合并条件的规则集，保护关键分支（如 main）不被意外修改。",
+  "actual_meaning": "分支保护是代码质量的门禁，强制 PR 审查、CI 通过、签名提交等条件。是团队协作和代码质量保障的基础机制。",
+  "when_used": "保护 main/master 分支、强制代码审查、要求 CI 通过、防止强制推送。",
+  "example": "# 在 Settings > Branches > Branch protection rules\n# 配置:\n# - Require a pull request before merging\n# - Require status checks to pass\n# - Require signed commits\n# - Include administrators\n# - Do not allow force pushes",
+  "best_practices": ["main 分支必须启用保护", "要求至少 1 个审查者", "要求 CI 状态检查通过", "保护规则适用于管理员"],
+  "common_mistakes": ["main 分支未启用保护", "保护规则未包含管理员", "未配置 required status checks"],
+  "error_cases": [{"error": "protected branch force push denied", "solution": "通过 PR 合并而非直接推送"}, {"error": "required status checks not passing", "solution": "修复 CI 使其通过后再合并"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["pull-request"], "next_skills": ["github-merge-queue"], "related_skills": ["github-merge-queue", "github-auto-merge"], "scenarios": ["代码质量保障", "分支管理", "团队协作"]},
+  "related_terms": ["github-merge-queue", "github-auto-merge", "pull-request"],
+  "tags": ["github", "branch", "protection", "security"],
+  "source": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches"
+}

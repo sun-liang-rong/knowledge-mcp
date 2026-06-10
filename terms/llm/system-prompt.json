@@ -1,0 +1,19 @@
+{
+  "id": "llm_system_prompt",
+  "term": "System Prompt",
+  "translation": "系统提示",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "在聊天API中设定模型行为、角色和约束的指令，对整个对话生效。",
+  "actual_meaning": "控制LLM行为的最重要手段。设定角色、输出格式、安全边界、知识范围等。在Claude API中是独立参数，在OpenAI API中是role='system'的消息。",
+  "when_used": "定义AI助手的角色和能力边界；控制输出格式和风格；设定安全约束；RAG中注入检索到的上下文。",
+  "example": "# Anthropic Claude - system是独立参数\nimport anthropic\nclient = anthropic.Anthropic()\nresponse = client.messages.create(\n    model='claude-sonnet-4-20250514',\n    system='你是一个资深Python开发者。只回答Python相关问题。用中文回复。代码示例使用Python 3.10+',\n    messages=[{'role': 'user', 'content': '什么是装饰器？'}],\n    max_tokens=1024\n)\n# OpenAI - system是message role\nfrom openai import OpenAI\nresponse = OpenAI().chat.completions.create(\n    model='gpt-4o',\n    messages=[\n        {'role': 'system', 'content': '你是一个Python专家'},\n        {'role': 'user', 'content': '什么是装饰器？'}\n    ]\n)",
+  "best_practices": ["system prompt要具体明确", "包含输出格式要求", "设定安全边界和拒绝条件", "RAG场景中将检索结果放在system prompt中"],
+  "common_mistakes": ["system prompt过于笼统导致输出不稳定", "将用户输入直接拼接到system prompt中(注入风险)", "system prompt过长浪费context window"],
+  "error_cases": [{"error": "模型不遵循system prompt指令", "solution": "使指令更具体，减少歧义"}, {"error": "system prompt被用户输入覆盖", "solution": "使用分隔符区分系统指令和用户输入"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["prompt-engineering", "function-calling-llm"], "related_skills": ["user-prompt", "assistant-message"], "scenarios": ["应用开发", "AI助手设计", "RAG"]},
+  "related_terms": ["user-prompt", "prompt-engineering", "system-prompt"],
+  "tags": ["核心概念", "API", "提示工程"],
+  "source": "LLM API"
+}

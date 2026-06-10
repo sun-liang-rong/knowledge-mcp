@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_ab_testing_prompts",
+  "term": "A/B Testing Prompts",
+  "translation": "提示A/B测试",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "通过对比两个或多个prompt版本在真实用户上的表现来选择最优版本。",
+  "actual_meaning": "prompt优化的金标准方法。将用户流量分配到不同prompt版本，用统计方法判断哪个版本效果更好。比离线评估更可靠，因为反映了真实使用场景。",
+  "when_used": "上线新prompt前验证效果；优化关键业务指标(转化率、满意度)；对比不同的prompt策略；数据驱动的prompt优化。",
+  "example": "# A/B测试框架\nimport random\n\ndef get_prompt_version(user_id):\n    # 基于用户ID确定性分流\n    if hash(user_id) % 100 < 10:  # 10%流量\n        return 'prompt_v2'  # 实验组\n    return 'prompt_v1'  # 对照组\n\n# 记录结果\ndef log_result(user_id, version, response, metrics):\n    log_entry = {\n        'user_id': user_id,\n        'version': version,\n        'response_length': len(response),\n        'user_satisfaction': metrics.get('thumbs_up'),\n        'latency_ms': metrics.get('latency')\n    }\n    save_to_db(log_entry)\n\n# 统计显著性检验\nfrom scipy import stats\ndef is_significant(control_data, experiment_data):\n    t_stat, p_value = stats.ttest_ind(control_data, experiment_data)\n    return p_value < 0.05",
+  "best_practices": ["每次只测一个变量", "确保样本量足够(通常1000+)", "使用统计显著性检验", "关注业务指标而非仅技术指标"],
+  "common_mistakes": ["样本量不足就下结论", "同时测试多个变量无法归因", "只看平均值不看分布"],
+  "error_cases": [{"error": "实验结果不显著", "solution": "增加样本量或检查效果量是否足够大"}, {"error": "实验组效果好但上线后变差", "solution": "检查实验是否有选择偏差"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-scoring", "prompt-versioning"], "next_skills": ["multi-armed-bandit", "prompt-optimization"], "related_skills": ["prompt-scoring", "prompt-versioning"], "scenarios": ["prompt优化", "产品迭代"]},
+  "related_terms": ["prompt-scoring", "prompt-versioning", "prompt-optimization"],
+  "tags": ["实验", "优化", "数据驱动"],
+  "source": "A/B测试实践"
+}

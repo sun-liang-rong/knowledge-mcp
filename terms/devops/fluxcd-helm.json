@@ -1,0 +1,19 @@
+{
+  "id": "devops_fluxcd-helm",
+  "term": "FluxCD HelmRelease",
+  "translation": "FluxCD Helm 发布",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "FluxCD HelmRelease 是一个自定义资源，定义如何从 Helm 仓库安装和管理 Helm Chart，支持 values 覆盖和版本管理。",
+  "actual_meaning": "将 Helm Chart 的安装和升级过程声明式管理，实现 Helm 部署的 GitOps 化。",
+  "when_used": "需要通过 GitOps 方式管理 Helm Chart 部署时使用。",
+  "example": "apiVersion: helm.toolkit.fluxcd.io/v2\nkind: HelmRelease\nmetadata:\n  name: nginx-ingress\n  namespace: ingress-system\nspec:\n  interval: 10m\n  chart:\n    spec:\n      chart: nginx-ingress\n      sourceRef:\n        kind: HelmRepository\n        name: ingress-nginx\n      version: 9.x\n  values:\n    controller:\n      replicaCount: 3",
+  "best_practices": ["使用 version 范围锁定主版本号", "通过 valuesFrom 引用 ConfigMap 管理配置", "配置 test 属性启用安装后测试", "使用 uninstall 定义卸载行为"],
+  "common_mistakes": ["未锁定版本导致不可预期的升级", "values 格式错误导致渲染失败", "未配置 targetNamespace 导致安装到错误命名空间"],
+  "error_cases": [{"error": "chart pull failed: not found", "solution": "检查 HelmRepository 配置和 chart 名称是否正确"}, {"error": "rendered manifests contain a resource that already exists", "solution": "清理已有资源或使用 createNamespace 和 replace 策略"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["fluxcd-source", "helm"], "next_skills": ["fluxcd-notification"], "related_skills": ["argocd-sync", "helm"], "scenarios": ["Helm Chart 自动化", "第三方组件管理", "Chart 版本管理"]},
+  "related_terms": ["fluxcd-source", "fluxcd-kustomization"],
+  "tags": ["gitops", "fluxcd", "helm", "kubernetes"],
+  "source": "FluxCD Official Documentation"
+}

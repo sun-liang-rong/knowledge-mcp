@@ -1,0 +1,19 @@
+{
+  "id": "devops_kaniko",
+  "term": "Kaniko",
+  "translation": "Kaniko容器构建工具",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "Google开发的在Kubernetes集群内构建容器镜像的工具，无需Docker daemon，适合CI/CD流水线中的无特权构建。",
+  "actual_meaning": "Kaniko在用户空间执行Dockerfile的每条指令，模拟Docker构建但不需要root权限或Docker daemon。特别适合在Kubernetes Pod中运行构建任务。支持多阶段构建、缓存和多种Registry推送。是Tekton和GitLab Runner Kubernetes executor的常用构建工具。",
+  "when_used": "1. Kubernetes集群内构建镜像（无Docker daemon）\n2. CI/CD流水线中的无特权构建\n3. 需要安全隔离的镜像构建\n4. Tekton Pipeline中构建镜像",
+  "example": "```yaml\n# Kubernetes Job中使用Kaniko\napiVersion: batch/v1\nkind: Job\nmetadata:\n  name: kaniko-build\nspec:\n  template:\n    spec:\n      containers:\n        - name: kaniko\n          image: gcr.io/kaniko-project/executor:latest\n          args:\n            - --dockerfile=Dockerfile\n            - --context=git://github.com/myorg/myapp.git\n            - --destination=registry.example.com/myapp:latest\n            - --cache=true\n          volumeMounts:\n            - name: docker-config\n              mountPath: /kaniko/.docker\n      volumes:\n        - name: docker-config\n          secret:\n            secretName: registry-credentials\n      restartPolicy: Never\n```",
+  "best_practices": ["使用--cache=true启用构建缓存", "通过Secret管理Registry认证", "使用--snapshot-mode=redo减少镜像层大小"],
+  "common_mistakes": ["未配置Registry认证导致推送失败", "构建上下文URL格式不正确", "未使用缓存导致每次全量构建"],
+  "error_cases": [{"error": "Unauthorized", "solution": "配置/docker/config.json的Registry认证Secret"}, {"error": "Build context not found", "solution": "检查--context参数的URL格式和访问权限"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker", "kubernetes"], "next_skills": ["buildah-devops", "skopeo-devops"], "related_skills": ["tekton-task"], "scenarios": ["K8s内构建镜像", "无特权CI构建"]},
+  "related_terms": ["devops_buildah_devops"],
+  "tags": ["devops", "容器", "Kaniko", "Kubernetes", "无Docker构建"],
+  "source": "开发者知识图谱"
+}

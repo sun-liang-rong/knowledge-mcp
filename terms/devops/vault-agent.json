@@ -1,0 +1,19 @@
+{
+  "id": "devops_vault-agent",
+  "term": "Vault Agent",
+  "translation": "Vault 代理",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "Vault Agent 是 HashiCorp Vault 的客户端守护进程，负责自动认证、获取密钥和渲染模板，将 Vault 中的密钥注入到应用的文件或环境变量中。",
+  "actual_meaning": "Vault Agent 作为 Sidecar 或独立进程运行，处理 Vault 认证和密钥获取的复杂性，应用只需读取本地文件即可获取密钥。",
+  "when_used": "需要从 Vault 自动获取和刷新密钥，但不想在应用中集成 Vault SDK 时使用。",
+  "example": "vault {\n  address = \"http://vault:8200\"\n}\nauto_auth {\n  method \"kubernetes\" {\n    config = {\n      role = \"my-app\"\n    }\n  }\n  sink \"file\" {\n    config = {\n      path = \"/home/vault/.vault-token\"\n    }\n  }\n}\ntemplate {\n  source      = \"/etc/vault/agent/config.hcl\"\n  destination = \"/etc/secrets/config\"\n}",
+  "best_practices": ["使用 Kubernetes 认证方法", "配置模板渲染而非直接暴露 token", "设置合理的 lease 续期策略", "使用 ExitAfterAuth 用于 init container 场景"],
+  "common_mistakes": ["未配置 auto_auth 导致需要手动认证", "模板渲染的目标路径权限不正确", "token 过期后未自动续期导致密钥获取失败"],
+  "error_cases": [{"error": "permission denied: path is not allowed", "solution": "检查 Vault 策略是否允许该 role 访问指定路径"}, {"error": "template server failed to render", "solution": "检查模板语法和 Vault 中的数据结构是否匹配"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["vault", "kubernetes"], "next_skills": ["vault-injector"], "related_skills": ["consul-template", "external-secrets"], "scenarios": ["应用密钥注入", "证书自动续期", "配置模板渲染"]},
+  "related_terms": ["vault-injector", "consul-template"],
+  "tags": ["vault", "secrets", "sidecar", "kubernetes"],
+  "source": "HashiCorp Vault Documentation"
+}

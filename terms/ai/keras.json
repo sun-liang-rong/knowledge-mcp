@@ -1,0 +1,24 @@
+{
+  "id": "keras",
+  "term": "Keras",
+  "translation": "Keras（深度学习API）",
+  "layer": "框架层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "intermediate",
+  "definition": "一个高层深度学习API，设计原则是用户友好、模块化和易扩展。Keras 3支持多后端（TensorFlow、PyTorch、JAX），TF2中以tf.keras形式集成。",
+  "actual_meaning": "Keras最初是独立的高层API，可运行在TensorFlow、Theano、CNTK等后端之上。TF2时代它成为TensorFlow的官方高级API（tf.keras）。Keras 3重新独立，支持TensorFlow、PyTorch和JAX三大后端。在实际开发中，Keras以极简的Sequential和Functional API大幅降低了深度学习的入门门槛，适合快速原型开发。",
+  "when_used": "1. 快速搭建和实验深度学习模型原型\n2. 教学和学习深度学习基础知识\n3. 需要跨框架兼容性的项目（Keras 3多后端）\n4. 标准的图像分类、文本分类等常见任务",
+  "example": "```python\nfrom keras import layers, models\n\n# Functional API 构建模型\ninputs = layers.Input(shape=(224, 224, 3))\nx = layers.Conv2D(32, 3, activation='relu')(inputs)\nx = layers.MaxPooling2D(2)(x)\nx = layers.Flatten()(x)\nx = layers.Dense(64, activation='relu')(x)\noutputs = layers.Dense(10, activation='softmax')(x)\n\nmodel = models.Model(inputs, outputs)\nmodel.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])\nmodel.summary()\n```",
+  "common_misunderstanding": "1. 误以为Keras是一个独立的深度学习框架——Keras是API层，需要后端引擎（TF/PyTorch/JAX）来执行计算\n2. 误以为Keras只能做简单模型——Functional API和自定义训练循环支持任意复杂的模型架构",
+  "error_cases": [
+    {"error": "AttributeError: module 'keras' has no attribute 'xxx'", "description": "Keras版本迁移导致API路径变化", "solution": "检查Keras版本，Keras 3的API路径与tf.keras有差异，参考官方迁移指南"},
+    {"error": "ValueError: Layer model expects X input(s), but received Y", "description": "模型定义的输入数量与实际传入数据不匹配", "solution": "检查model.fit()传入的数据格式是否与Input层定义一致"}
+  ],
+  "related_terms": ["tensorflow", "pytorch", "jax"],
+  "tags": ["ai", "人工智能", "深度学习", "API", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

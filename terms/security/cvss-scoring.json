@@ -1,0 +1,19 @@
+{
+  "id": "security_cvss_scoring",
+  "term": "CVSS Scoring",
+  "translation": "CVSS 评分",
+  "layer": "框架层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "CVSS（Common Vulnerability Scoring System）是评估安全漏洞严重程度的开放标准，提供 0-10 的数值评分和向量字符串。",
+  "actual_meaning": "CVSS 评分帮助组织优先处理漏洞修复，CVSS 3.1 包含基础度量、时间度量和环境度量三个维度。",
+  "when_used": "漏洞优先级排序、安全风险评估、合规性报告、安全公告。",
+  "example": "# CVSS 3.1 向量示例\nCVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\n# 评分: 9.8 (Critical)\n# AV:N - 网络攻击向量\n# AC:L - 低攻击复杂度\n# C:H/I:H/A:H - 高影响",
+  "best_practices": ["使用环境度量调整通用评分", "结合业务上下文评估实际风险", "定期更新漏洞的 CVSS 评分"],
+  "common_mistakes": ["仅依赖基础评分忽略环境因素", "CVSS 向量填写不准确", "混淆 CVSS 3.0 和 3.1 的评分差异"],
+  "error_cases": [{"error": "CVSS 评分与实际风险不匹配", "solution": "使用环境度量根据组织具体情况调整评分"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["cve-process"], "next_skills": ["cwe-mapping"], "related_skills": ["cve-process", "owasp-asvs"], "scenarios": ["漏洞评估", "风险排序", "安全报告"]},
+  "related_terms": ["cve-process", "cwe-mapping", "vulnerability-scanning"],
+  "tags": ["security", "cvss", "scoring", "vulnerability"],
+  "source": "https://www.first.org/cvss/"
+}

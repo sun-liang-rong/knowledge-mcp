@@ -1,0 +1,19 @@
+{
+  "id": "system-design_backpressure",
+  "term": "Backpressure",
+  "translation": "背压",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "当下游处理速度跟不上上游生产速度时，向上游传递压力的机制",
+  "actual_meaning": "通过限流、缓冲、丢弃等策略防止系统过载，是流式处理和响应式编程的核心概念",
+  "when_used": "消息队列、流处理、响应式编程、API网关",
+  "example": "// RxJS背压处理\nsource$.pipe(\n  buffer(debounceTime(100)),\n  filter(batch => batch.length > 0),\n  concatMap(batch => processBatch(batch))\n)",
+  "best_practices": ["在系统边界处实施背压", "使用有界队列"],
+  "common_mistakes": ["使用无界缓冲区导致OOM", "只在应用层做背压而不在基础设施层"],
+  "error_cases": [{"error": "消费者处理不过来导致内存溢出", "solution": "使用有界队列配合背压策略"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["流处理", "并发编程"], "next_skills": ["circuit-breaker-sd", "rate-limiting-sd"], "related_skills": ["throttling"], "scenarios": ["流处理系统", "高并发服务"]},
+  "related_terms": ["circuit-breaker-sd", "throttling", "rate-limiting-sd"],
+  "tags": ["流控", "稳定性", "响应式"],
+  "source": "分布式系统设计"
+}

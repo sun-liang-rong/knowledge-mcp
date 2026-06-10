@@ -1,0 +1,19 @@
+{
+  "id": "ai_face-recognition",
+  "term": "Face Recognition",
+  "translation": "人脸识别",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "通过分析人脸图像的生物特征来验证或辨识个体身份的计算机视觉技术。",
+  "actual_meaning": "人脸识别系统通常包括人脸检测、特征提取和匹配三个阶段。深度学习方法（如FaceNet、ArcFace）通过将人脸映射到高维嵌入空间，使用余弦相似度或欧氏距离进行比对。现代系统在受控环境下识别率超过99%，但对光照、角度和遮挡仍存在挑战。",
+  "when_used": "1. 身份验证和门禁系统\n2. 移动设备人脸解锁\n3. 安防监控中的人物识别\n4. 考勤打卡系统\n5. 金融支付的身份认证",
+  "example": "```python\nimport face_recognition\nimport cv2\nimport numpy as np\n\n# 加载已知人脸\nknown_image = face_recognition.load_image_file(\"known_person.jpg\")\nown_encoding = face_recognition.face_encodings(known_image)[0]\nown_name = \"John Doe\"\n\n# 摄像头实时识别\nvideo_capture = cv2.VideoCapture(0)\n\nwhile True:\n    ret, frame = video_capture.read()\n    \n    # 缩小图像加速处理\n    small_frame = cv2.resize(frame, (0, 0), fx=0.25, fy=0.25)\n    rgb_small = cv2.cvtColor(small_frame, cv2.COLOR_BGR2RGB)\n    \n    # 检测人脸并提取特征\n    face_locations = face_recognition.face_locations(rgb_small)\n    face_encodings = face_recognition.face_encodings(rgb_small, face_locations)\n    \n    for face_encoding, face_location in zip(face_encodings, face_locations):\n        # 比较人脸\n        matches = face_recognition.compare_faces([own_encoding], face_encoding, tolerance=0.6)\n        face_distances = face_recognition.face_distance([own_encoding], face_encoding)\n        \n        if matches[0]:\n            name = f\"{own_name} ({1 - face_distances[0]:.2f})\"\n        else:\n            name = \"Unknown\"\n        \n        # 绘制边框\n        top, right, bottom, left = [v * 4 for v in face_location]\n        cv2.rectangle(frame, (left, top), (right, bottom), (0, 255, 0), 2)\n        cv2.putText(frame, name, (left, top - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (0, 255, 0), 2)\n    \n    cv2.imshow(\"Face Recognition\", frame)\n    if cv2.waitKey(1) & 0xFF == ord(\"q\"):\n        break\n\n# 使用ArcFace进行高精度识别\n# pip install insightface\nimport insightface\nmodel = insightface.app.FaceAnalysis()\nmodel.prepare(ctx_id=0)  # GPU\nfaces = model.get(frame)\n```",
+  "best_practices": ["使用活体检测防止照片攻击", "在多种光照条件下采集训练数据", "设定合理的相似度阈值平衡误识率和拒识率", "保护人脸数据隐私，遵守相关法规"],
+  "common_mistakes": ["忽略活体检测导致安全漏洞", "相似度阈值设置不当", "训练数据缺乏多样性导致偏见", "不考虑隐私保护合规要求"],
+  "error_cases": [{"error": "误识别", "solution": "提高相似度阈值，增加人脸特征维度"}, {"error": "活体攻击", "solution": "加入红外摄像头或多角度活体检测"}, {"error": "光照影响大", "solution": "进行光照归一化预处理"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["卷积神经网络", "图像分类", "embedding"], "next_skills": ["face-anti-spoofing", "face-generation"], "related_skills": ["object-detection", "image-classification", "embedding"], "scenarios": ["身份认证", "安防监控", "智能门禁"]},
+  "related_terms": ["object-detection", "embedding", "siamese-network", "triplet-loss"],
+  "tags": ["AI", "计算机视觉", "人脸识别", "生物识别"],
+  "source": "FaceNet(Schroff et al. 2015), ArcFace(Deng et al. 2019)"
+}

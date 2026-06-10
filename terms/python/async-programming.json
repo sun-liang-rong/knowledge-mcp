@@ -1,0 +1,38 @@
+{
+  "id": "python_async_programming",
+  "term": "Async Programming",
+  "translation": "异步编程",
+  "category": "python",
+  "sub_category": "并发编程",
+  "difficulty": "advanced",
+  "definition": "使用asyncio库实现单线程并发，通过协程处理I/O密集型任务。",
+  "实际含义": "Python的异步编程基于asyncio库，使用async/await语法。它通过事件循环在单线程中处理多个并发任务，特别适合I/O密集型应用（如网络请求、文件操作）。与多线程相比，异步编程避免了线程切换开销和锁竞争，代码更简洁。",
+  "when_used": "1. 处理大量网络请求时\n2. 构建高并发Web应用时\n3. 实现实时通信时\n4. 处理文件I/O时\n5. 构建爬虫或数据采集器时",
+  "example": "```python\n# 1. 基础异步编程\nimport asyncio\nimport aiohttp\nimport time\n\nasync def fetch_url(session, url):\n    \"\"\"异步获取URL内容\"\"\"\n    async with session.get(url) as response:\n        return await response.text()\n\nasync def main():\n    urls = [\n        'https://api.github.com',\n        'https://api.github.com/events',\n        'https://api.github.com/users'\n    ]\n    \n    async with aiohttp.ClientSession() as session:\n        # 并发获取所有URL\n        tasks = [fetch_url(session, url) for url in urls]\n        results = await asyncio.gather(*tasks)\n        \n        for url, result in zip(urls, results):\n            print(f'{url}: {len(result)} characters')\n\n# 运行异步函数\nasyncio.run(main())\n\n# 2. 异步上下文管理器\nimport asyncio\nimport aiofiles\n\nasync def read_file_async(file_path):\n    \"\"\"异步读取文件\"\"\"\n    async with aiofiles.open(file_path, 'r') as f:\n        content = await f.read()\n        return content\n\nasync def write_file_async(file_path, content):\n    \"\"\"异步写入文件\"\"\"\n    async with aiofiles.open(file_path, 'w') as f:\n        await f.write(content)\n\n# 3. 异步生成器\nasync def async_range(n):\n    \"\"\"异步生成器\"\"\"\n    for i in range(n):\n        await asyncio.sleep(0.1)  # 模拟异步操作\n        yield i\n\nasync def main():\n    async for i in async_range(10):\n        print(i)\n\n# 4. 异步队列\nimport asyncio\nfrom asyncio import Queue\n\nasync def producer(queue, id):\n    \"\"\"生产者\"\"\"\n    for i in range(5):\n        item = f\"item-{id}-{i}\"\n        await queue.put(item)\n        print(f\"Producer {id} produced: {item}\")\n        await asyncio.sleep(0.5)\n\nasync def consumer(queue, id):\n    \"\"\"消费者\"\"\"\n    while True:\n        item = await queue.get()\n        print(f\"Consumer {id} consumed: {item}\")\n        queue.task_done()\n        await asyncio.sleep(1)\n\nasync def main():\n    queue = Queue()\n    \n    # 创建生产者和消费者\n    producers = [asyncio.create_task(producer(queue, i)) for i in range(2)]\n    consumers = [asyncio.create_task(consumer(queue, i)) for i in range(3)]\n    \n    # 等待所有生产者完成\n    await asyncio.gather(*producers)\n    \n    # 等待队列处理完成\n    await queue.join()\n    \n    # 取消消费者\n    for c in consumers:\n        c.cancel()\n\n# 5. 异步锁和同步原语\nimport asyncio\n\nasync def worker(lock, id):\n    \"\"\"使用锁的工作函数\"\"\"\n    print(f\"Worker {id} waiting for lock\")\n    async with lock:\n        print(f\"Worker {id} acquired lock\")\n        await asyncio.sleep(1)\n        print(f\"Worker {id} releasing lock\")\n\nasync def main():\n    lock = asyncio.Lock()\n    tasks = [asyncio.create_task(worker(lock, i)) for i in range(5)]\n    await asyncio.gather(*tasks)\n\n# 6. 异步超时处理\nimport asyncio\n\nasync def slow_operation():\n    await asyncio.sleep(10)\n    return \"done\"\n\nasync def main():\n    try:\n        # 设置超时时间\n        result = await asyncio.wait_for(slow_operation(), timeout=2.0)\n        print(result)\n    except asyncio.TimeoutError:\n        print(\"Operation timed out\")\n\n# 7. 异步Web服务器（FastAPI）\nfrom fastapi import FastAPI\nimport asyncio\nimport httpx\n\napp = FastAPI()\n\nasync def fetch_external_data(url: str):\n    \"\"\"异步获取外部数据\"\"\"\n    async with httpx.AsyncClient() as client:\n        response = await client.get(url)\n        return response.json()\n\n@app.get(\"/data\")\nasync def get_data():\n    \"\"\"异步处理请求\"\"\"\n    # 并发获取多个数据源\n    tasks = [\n        fetch_external_data(\"https://api.example.com/data1\"),\n        fetch_external_data(\"https://api.example.com/data2\"),\n        fetch_external_data(\"https://api.example.com/data3\")\n    ]\n    \n    results = await asyncio.gather(*tasks)\n    \n    return {\n        \"data1\": results[0],\n        \"data2\": results[1],\n        \"data3\": results[2]\n    }\n\n@app.get(\"/stream\")\nasync def stream_data():\n    \"\"\"异步流式响应\"\"\"\n    async def generate():\n        for i in range(10):\n            await asyncio.sleep(0.5)\n            yield f\"data: {i}\\n\\n\"\n    \n    return StreamingResponse(generate(), media_type=\"text/event-stream\")\n\n# 8. 异步数据库操作（SQLAlchemy）\nfrom sqlalchemy.ext.asyncio import create_async_engine, AsyncSession\nfrom sqlalchemy.orm import sessionmaker\nfrom sqlalchemy import select\n\n# 创建异步引擎\nengine = create_async_engine(\"postgresql+asyncpg://user:pass@localhost/db\")\n\n# 创建异步会话工厂\nasync_session = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)\n\nasync def get_user(user_id: int):\n    \"\"\"异步查询用户\"\"\"\n    async with async_session() as session:\n        result = await session.execute(select(User).where(User.id == user_id))\n        return result.scalar_one_or_none()\n\nasync def create_user(name: str, email: str):\n    \"\"\"异步创建用户\"\"\"\n    async with async_session() as session:\n        user = User(name=name, email=email)\n        session.add(user)\n        await session.commit()\n        return user\n\n# 9. 异步任务和后台任务\nimport asyncio\nfrom asyncio import Task\n\nasync def background_task():\n    \"\"\"后台任务\"\"\"\n    while True:\n        print(\"Background task running\")\n        await asyncio.sleep(60)\n\nasync def main():\n    # 创建后台任务\n    task: Task = asyncio.create_task(background_task())\n    \n    # 主逻辑\n    await asyncio.sleep(10)\n    \n    # 取消后台任务\n    task.cancel()\n    try:\n        await task\n    except asyncio.CancelledError:\n        print(\"Task cancelled\")\n\n# 10. 性能对比\nimport asyncio\nimport time\nimport requests\n\nasync def fetch_async(urls):\n    \"\"\"异步获取\"\"\"\n    async with aiohttp.ClientSession() as session:\n        tasks = [fetch_url(session, url) for url in urls]\n        return await asyncio.gather(*tasks)\n\ndef fetch_sync(urls):\n    \"\"\"同步获取\"\"\"\n    return [requests.get(url).text for url in urls]\n\nurls = [\"https://api.github.com\"] * 10\n\n# 异步\nstart = time.time()\nasyncio.run(fetch_async(urls))\nprint(f\"Async: {time.time() - start:.2f}s\")\n\n# 同步\nstart = time.time()\nfetch_sync(urls)\nprint(f\"Sync: {time.time() - start:.2f}s\")\n```",
+  "common_misunderstanding": "1. 异步等于多线程：异步是单线程并发，多线程是并行\n2. 所有代码都能异步：CPU密集型任务不适合异步\n3. 忘记await：忘记await会导致协程未执行\n4. 混用同步和异步：在异步代码中调用同步阻塞函数会阻塞事件循环\n5. 不处理异常：异步任务的异常需要正确处理",
+  "error_cases": [
+    {
+      "error": "事件循环阻塞",
+      "description": "在异步代码中调用同步阻塞函数",
+      "solution": "使用asyncio.to_thread()或run_in_executor()"
+    },
+    {
+      "error": "协程未执行",
+      "description": "忘记await导致协程未执行",
+      "solution": "确保所有协程都被await或通过gather执行"
+    },
+    {
+      "error": "资源泄漏",
+      "description": "未正确关闭异步资源",
+      "solution": "使用async with上下文管理器"
+    }
+  ],
+  "related_terms": ["asyncio", "await", "coroutine", "event_loop", "aiohttp", "fastapi", "asyncpg"],
+  "upstream_concepts": ["Python基础", "并发编程", "I/O模型"],
+  "downstream_concepts": ["高并发Web", "实时应用", "爬虫", "微服务"],
+  "tags": ["Python", "异步编程", "asyncio", "并发", "性能优化"],
+  "source": "Python官方文档, aiohttp文档, FastAPI文档",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

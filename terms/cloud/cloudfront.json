@@ -1,0 +1,37 @@
+{
+  "id": "cloud_cloudfront",
+  "term": "CloudFront",
+  "translation": "CloudFront（AWS CDN服务）",
+  "layer": "术语层",
+  "category": "cloud",
+  "sub_category": "内容分发",
+  "difficulty": "intermediate",
+  "definition": "AWS提供的全球内容分发网络（CDN）服务，通过分布在全球的边缘节点缓存和分发内容，降低延迟并提高访问速度。",
+  "actual_meaning": "CloudFront是AWS的CDN服务，它在全球拥有400+个边缘节点（Edge Location）。用户请求会被路由到最近的边缘节点，如果内容已缓存则直接返回，否则从源站（Origin，如S3、ALB、EC2等）获取并缓存。CloudFront支持HTTP/HTTPS加速、静态资源分发、视频流媒体、API加速等场景。配合S3使用时可以实现低成本的全球静态网站托管。CloudFront还支持Lambda@Edge，允许在边缘节点运行自定义逻辑。",
+  "when_used": "1. 静态网站（SPA/SSR）需要全球加速时\n2. 图片、视频等大文件需要全球分发时\n3. API需要降低全球用户访问延迟时\n4. 需要DDoS防护和WAF安全防护时\n5. 需要实现蓝绿部署或A/B测试时",
+  "example": "```typescript\n// CloudFront + S3静态网站架构\n// 1. CDK定义（TypeScript）\nimport * as cdk from 'aws-cdk-lib';\nimport * as s3 from 'aws-cdk-lib/aws-s3';\nimport * as cloudfront from 'aws-cdk-lib/aws-cloudfront';\nimport * as origins from 'aws-cdk-lib/aws-cloudfront-origins';\nimport * as s3deploy from 'aws-cdk-lib/aws-s3-deployment';\n\nexport class StaticSiteStack extends cdk.Stack {\n  constructor(scope: cdk.App, id: string) {\n    super(scope, id);\n\n    // 创建S3存储桶\n    const bucket = new s3.Bucket(this, 'SiteBucket', {\n      blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,\n      encryption: s3.BucketEncryption.S3_MANAGED,\n    });\n\n    // 创建CloudFront分发\n    const distribution = new cloudfront.Distribution(this, 'Distribution', {\n      defaultBehavior: {\n        origin: new origins.S3Origin(bucket),\n        viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,\n        cachePolicy: cloudfront.CachePolicy.CACHING_OPTIMIZED,\n      },\n      defaultRootObject: 'index.html',\n      errorResponses: [\n        {\n          httpStatus: 404,\n          responseHttpStatus: 200,\n          responsePagePath: '/index.html',\n          ttl: cdk.Duration.minutes(5),\n        },\n      ],\n      // 自定义域名和证书\nn      // domainNames: ['www.example.com'],\n      // certificate: myCertificate,\n    });\n\n    // 部署静态文件到S3\n    new s3deploy.BucketDeployment(this, 'DeploySite', {\n      sources: [s3deploy.Source.asset('./dist')],\n      destinationBucket: bucket,\n      distribution,\n      distributionPaths: ['/*'],\n    });\n\n    // 输出CloudFront域名\n    new cdk.CfnOutput(this, 'DistributionDomain', {\n      value: distribution.distributionDomainName\n    });\n  }\n}\n```\n\n```typescript\n// 2. 缓存失效（部署后清除CDN缓存）\nimport { CloudFrontClient, CreateInvalidationCommand } from '@aws-sdk/client-cloudfront';\n\nconst cloudfront = new CloudFrontClient({ region: 'us-east-1' });\n\nasync function invalidateCache(distributionId: string, paths: string[]) {\n  const command = new CreateInvalidationCommand({\n    DistributionId: distributionId,\n    InvalidationBatch: {\n      CallerReference: Date.now().toString(),\n      Paths: {\n        Quantity: paths.length,\n        Items: paths\n      }\n    }\n  });\n  return await cloudfront.send(command);\n}\n\n// 部署后清除所有缓存\nawait invalidateCache('EXXXXXXXXX', ['/*']);\n```\n\n```bash\n# AWS CLI操作\n# 创建CloudFront分发（通过配置文件）\naws cloudfront create-distribution --distribution-config file://config.json\n\n# 查看分发列表\naws cloudfront list-distributions\n\n# 创建缓存失效\naws cloudfront create-invalidation \\\n  --distribution-id EXXXXXXXXX \\\n  --paths \"/index.html\" \"/assets/*\"\n\n# 查看失效状态\naws cloudfront get-invalidation \\\n  --distribution-id EXXXXXXXXX \\\n  --id IXXXXXXXXXXXXXX\n\n# 更新分发配置\naws cloudfront update-distribution \\\n  --id EXXXXXXXXX \\\n  --if-match ETAGVALUE \\\n  --distribution-config file://config.json\n```\n\n```json\n// CloudFront缓存策略示例\n// 静态资源（JS/CSS/图片）- 长时间缓存\n{\n  \"CachePolicyConfig\": {\n    \"Name\": \"StaticAssets\",\n    \"DefaultTTL\": 86400,\n    \"MaxTTL\": 31536000,\n    \"MinTTL\": 0,\n    \"ParametersInCacheKeyAndForwardedToOrigin\": {\n      \"EnableAcceptEncodingGzip\": true,\n      \"EnableAcceptEncodingBrotli\": true,\n      \"HeadersConfig\": {\n        \"HeaderBehavior\": \"none\"\n      },\n      \"QueryStringsConfig\": {\n        \"QueryStringBehavior\": \"none\"\n      }\n    }\n  }\n}\n```",
+  "common_misunderstanding": "1. 忘记部署后清除CDN缓存，导致用户看到旧版本内容\n2. 不区分静态资源和动态API的缓存策略，API通常不应缓存或只缓存很短时间\n3. 忽略HTTPS配置，生产环境应强制HTTPS并配置合适的TLS版本",
+  "error_cases": [
+    {
+      "error": "缓存不生效",
+      "description": "修改了源站文件但CDN仍返回旧内容",
+      "solution": "创建Invalidation清除缓存，或在文件名中加入哈希值实现缓存破坏"
+    },
+    {
+      "error": "循环重定向",
+      "description": "配置HTTPS重定向后出现301循环",
+      "solution": "检查Viewer Protocol Policy和Origin Protocol Policy配置是否一致"
+    },
+    {
+      "error": "403 Forbidden",
+      "description": "CloudFront返回403错误",
+      "solution": "检查S3 Bucket Policy是否允许CloudFront访问，确认OAC/OAI配置正确"
+    }
+  ],
+  "related_terms": ["cloud_s3", "cloud_lambda", "cloud_vpc"],
+  "tags": ["cloud", "AWS", "CDN", "CloudFront", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

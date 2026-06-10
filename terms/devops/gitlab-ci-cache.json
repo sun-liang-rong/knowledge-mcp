@@ -1,0 +1,19 @@
+{
+  "id": "devops_gitlab_ci_cache",
+  "term": "GitLab CI Cache",
+  "translation": "GitLab CI 缓存",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "beginner",
+  "definition": "GitLab CI中缓存依赖和构建中间产物的机制，通过cache关键字配置，加速Job执行。",
+  "actual_meaning": "GitLab CI Cache将node_modules等依赖目录存储在分布式缓存中，后续Job可直接使用。缓存基于key匹配，支持fallback_keys回退。与artifacts不同，cache是跨Pipeline的持久缓存。缓存存储在Runner配置的缓存后端（S3、GCS等）。",
+  "when_used": "1. 缓存npm/yarn/pnpm的node_modules\n2. 缓存Maven/Gradle的依赖目录\n3. 缓存pip的虚拟环境\n4. 缓存构建工具的中间产物",
+  "example": "```yaml\ndefault:\n  cache:\n    key:\n      files:\n        - package-lock.json\n    paths:\n      - node_modules/\n    policy: pull-push\n\ninstall:\n  stage: install\n  script:\n    - npm ci\n  cache:\n    key:\n      files:\n        - package-lock.json\n    paths:\n      - node_modules/\n    policy: push\n\ntest:\n  stage: test\n  script:\n    - npm test\n  cache:\n    key:\n      files:\n        - package-lock.json\n    paths:\n      - node_modules/\n    policy: pull\n```",
+  "best_practices": ["使用lock文件hash作为cache key", "只读Job使用policy: pull减少上传", "在default中统一cache配置"],
+  "common_mistakes": ["cache key不精确导致缓存污染", "在不需要写入的Job中使用pull-push浪费时间", "缓存路径不正确导致未命中"],
+  "error_cases": [{"error": "Cache not restored", "solution": "检查cache key是否匹配，或配置fallback_keys"}, {"error": "Cache upload slow", "solution": "使用policy: pull减少不必要的上传，压缩缓存目录"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["gitlab-ci"], "next_skills": ["gitlab-ci-artifacts", "gitlab-ci-templates"], "related_skills": ["github-actions-cache"], "scenarios": ["依赖缓存加速", "构建优化"]},
+  "related_terms": ["devops_gitlab_ci"],
+  "tags": ["devops", "CI/CD", "GitLab", "缓存", "性能优化"],
+  "source": "开发者知识图谱"
+}

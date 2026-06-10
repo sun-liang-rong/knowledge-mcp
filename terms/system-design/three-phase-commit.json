@@ -1,0 +1,19 @@
+{
+  "id": "system-design_three-phase-commit",
+  "term": "Three-Phase Commit (3PC)",
+  "translation": "三阶段提交",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "expert",
+  "definition": "两阶段提交的改进协议，在Prepare和Commit之间增加PreCommit阶段，减少阻塞风险，但增加了通信开销和复杂度。",
+  "actual_meaning": "3PC通过引入超时机制和中间状态解决了2PC的阻塞问题，但由于网络分区下可能出现不一致，在实际系统中使用较少。",
+  "when_used": "当需要比2PC更好的容错性且能接受额外通信开销时考虑3PC，但实际系统更常用Paxos/Raft等共识算法。",
+  "example": "// 三阶段提交流程\n// Phase 1: CanCommit (询问)\ncoordinator -> participants: CanCommit?\nparticipants -> coordinator: Yes/No\n\n// Phase 2: PreCommit (预提交)\ncoordinator -> participants: PreCommit\nparticipants -> coordinator: ACK\n\n// Phase 3: DoCommit (正式提交)\ncoordinator -> participants: DoCommit\nparticipants -> coordinator: Done\n\n// 超时处理: 如果coordinator超时，\n// 参与者可以自行决定提交或回滚",
+  "best_practices": ["理解3PC的理论优势和实际限制", "在网络分区场景下验证一致性", "考虑使用共识算法替代", "记录所有阶段的状态用于恢复"],
+  "common_mistakes": ["认为3PC完全解决了2PC的阻塞问题", "忽略网络分区下的不一致风险", "在实际系统中过度理论化"],
+  "error_cases": [{"error": "网络分区导致部分提交", "solution": "3PC不能完全避免此问题，需要应用层补偿"}, {"error": "通信开销过大", "solution": "评估是否可以接受最终一致性方案"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["system-design_two-phase-commit"], "next_skills": ["system-design_paxos", "system-design_raft-consensus"], "related_skills": ["system-design_saga-pattern"], "scenarios": ["分布式事务理论研究", "高可用事务系统设计"]},
+  "related_terms": ["two-phase-commit", "distributed-transactions", "consensus"],
+  "tags": ["distributed", "transaction", "consensus"],
+  "source": "Distributed Systems学术文献"
+}

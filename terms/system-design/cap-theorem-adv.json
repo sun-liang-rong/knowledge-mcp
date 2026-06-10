@@ -1,0 +1,19 @@
+{
+  "id": "system-design_cap-theorem-adv",
+  "term": "CAP Theorem Advanced",
+  "translation": "CAP定理进阶",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "expert",
+  "definition": "CAP定理的深入理解：在网络分区发生时，系统必须在一致性和可用性之间选择，且CA系统在分布式环境中不存在",
+  "actual_meaning": "实际系统多处于CP和AP之间，通过PACELC定理进一步细化，现代系统追求的是延迟和一致性的精细权衡",
+  "when_used": "分布式数据库选型、系统架构设计、一致性方案选择",
+  "example": "// CP系统: ZooKeeper - 分区时牺牲可用性\n// AP系统: Cassandra - 分区时牺牲强一致性\n// 实际: 大多数系统提供可调一致性\nconst consistencyLevel = isStrongRequired ? 'QUORUM' : 'ONE';",
+  "best_practices": ["根据业务场景选择CP或AP", "不同数据使用不同一致性级别", "理解最终一致性的实际含义"],
+  "common_mistakes": ["误解CAP为三选二", "忽视网络延迟的影响"],
+  "error_cases": [{"error": "过度追求强一致性导致系统不可用", "solution": "按业务重要性分级，核心数据用强一致，非核心用最终一致"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["CAP基础", "分布式事务"], "next_skills": ["pacelc-theorem", "flp-impossibility"], "related_skills": ["eventual-consistency", "consensus-sd"], "scenarios": ["架构选型", "数据库设计"]},
+  "related_terms": ["pacelc-theorem", "eventual-consistency", "consensus-sd"],
+  "tags": ["理论", "架构", "权衡"],
+  "source": "分布式系统理论"
+}

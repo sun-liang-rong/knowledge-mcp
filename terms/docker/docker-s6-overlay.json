@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-s6-overlay",
+  "term": "s6-overlay",
+  "translation": "s6 进程管理覆盖层",
+  "layer": "最佳实践层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "基于 s6 进程管理器的容器初始化系统，支持多进程容器的服务编排",
+  "actual_meaning": "s6-overlay 提供完整的 init 系统功能，包括进程启动顺序、健康检查、日志管理和优雅关闭，适合需要运行多个服务的容器",
+  "when_used": "容器需要运行多个相互依赖的服务进程，且需要进程监控和自动重启时",
+  "example": "FROM alpine:3.18\nADD https://github.com/just-containers/s6-overlay/releases/download/v3.1.5.0/s6-overlay-noarch.tar.xz /tmp\nRUN tar -C / -Jxpf /tmp/s6-overlay-noarch.tar.xz\nENTRYPOINT [\"/init\"]\n# 在 /etc/s6-overlay/s6-rc.d/ 中定义服务",
+  "best_practices": ["仅在确实需要多进程时使用", "正确配置服务依赖关系", "使用 s6 的日志管道功能"],
+  "common_mistakes": ["单进程容器使用 s6-overlay 造成不必要的开销", "服务配置文件权限错误", "未正确设置服务启动顺序"],
+  "error_cases": [{"error": "s6-overlay 服务启动失败无日志输出", "solution": "检查 /etc/s6-overlay/s6-rc.d/ 中的服务配置文件格式和权限"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["docker-init-process", "docker-tini"], "next_skills": [], "related_skills": ["docker-supervisord", "docker-tini"], "scenarios": ["多进程容器管理", "复杂应用容器化"]},
+  "related_terms": ["docker-supervisord", "docker-init-process"],
+  "tags": ["process", "init", "multi-process", "supervision"],
+  "source": "https://github.com/just-containers/s6-overlay"
+}

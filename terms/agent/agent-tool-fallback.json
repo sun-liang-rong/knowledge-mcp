@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-tool-fallback",
+  "term": "Agent Tool Fallback",
+  "translation": "Agent工具回退",
+  "layer": "框架层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "当主要工具执行失败时，自动切换到备用工具或降级方案的机制",
+  "actual_meaning": "为每个工具配置备用方案链。当主工具失败（超时、错误、不可用），自动尝试替代工具。确保Agent在部分工具不可用时仍能完成任务",
+  "when_used": "API不稳定时的自动降级、多数据源切换、服务故障恢复",
+  "example": "tool_config = {\n  primary: { tool: 'search_google', timeout: 5000 },\n  fallbacks: [\n    { tool: 'search_bing', condition: 'primary.timeout' },\n    { tool: 'search_local_cache', condition: 'all_external_failed' }\n  ]\n};",
+  "best_practices": ["为关键工具配置至少一个备用方案", "备用工具应有相同的能力范围", "设置合理的超时和重试策略", "记录回退使用情况便于优化"],
+  "common_mistakes": ["备用工具与主工具差异过大", "无限重试导致卡死", "未记录回退导致问题难以排查"],
+  "error_cases": [{"error": "所有备用工具都失败", "solution": "设置最终降级方案（如返回缓存结果或请求用户协助）"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-tool-creation"], "next_skills": ["agent-tool-retry"], "related_skills": ["agent-error-handling", "agent-tool-validation"], "scenarios": ["服务降级", "故障恢复"]},
+  "related_terms": ["agent-tool-retry", "agent-error-handling"],
+  "tags": ["tool", "fallback", "resilience", "degradation"],
+  "source": "Agent架构设计"
+}

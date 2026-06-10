@@ -1,0 +1,19 @@
+{
+  "id": "system-design_shared-database",
+  "term": "Shared Database",
+  "translation": "共享数据库",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "多个服务或模块共用同一个数据库实例，各自使用不同的表或Schema，通过数据库实现数据共享。",
+  "actual_meaning": "是单体架构到微服务架构过渡期的常见模式。优点是数据一致性容易保证、支持跨表查询。缺点是服务间耦合度高、数据库成为瓶颈和单点故障。",
+  "when_used": "从单体拆分微服务的过渡阶段；数据一致性要求极高且跨服务查询频繁；团队规模较小不值得维护多个数据库。",
+  "example": "# 共享数据库架构\n# 多个服务连接同一个PostgreSQL实例\n# 使用不同的Schema隔离\n\nCREATE SCHEMA user_service;\nCREATE SCHEMA order_service;\nCREATE SCHEMA inventory_service;\n\n# 各服务通过Schema访问自己的表\n# 但可以跨Schema进行必要的一致性查询\n\n# Kubernetes配置\nenv:\n  - name: DB_URL\n    value: postgres://shared-db:5432/appdb?currentSchema=user_service",
+  "best_practices": ["使用Schema隔离不同服务的数据", "制定严格的表访问规范", "监控数据库连接数和负载", "制定迁移计划逐步过渡到独立数据库"],
+  "common_mistakes": ["服务间直接访问其他服务的表", "数据库成为性能瓶颈影响所有服务", "Schema变更需要协调多个服务团队", "共享数据库成为单点故障"],
+  "error_cases": [{"error": "一个服务的慢查询导致整个数据库变慢，影响所有服务", "solution": "设置查询超时限制，使用资源隔离（如PostgreSQL的资源组），逐步迁移到独立数据库"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_microservices", "system-design_load-balancing"], "next_skills": ["system-design_database-per-service", "system-design_cqrs-es"], "related_skills": ["system-design_database-per-service", "system-design_monolith"], "scenarios": ["单体到微服务过渡", "小团队微服务起步", "数据一致性要求高的场景"]},
+  "related_terms": ["database-per-service", "microservices", "monolith"],
+  "tags": ["shared-database", "microservices", "migration", "architecture"],
+  "source": "微服务架构演进"
+}

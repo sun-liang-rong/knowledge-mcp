@@ -1,0 +1,38 @@
+{
+  "id": "devops_semantic_versioning",
+  "term": "Semantic Versioning",
+  "translation": "语义化版本",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "beginner",
+  "definition": "一种版本号命名规范，格式为MAJOR.MINOR.PATCH，分别表示不兼容的API修改、向下兼容的功能新增、向下兼容的问题修正。",
+  "actual_meaning": "语义化版本（SemVer）是软件版本管理的事实标准。版本格式：主版本号.次版本号.修订号（如2.1.3）。主版本号：做了不兼容的API修改；次版本号：做了向下兼容的功能性新增；修订号：做了向下兼容的问题修正。还有预发布版本（如2.0.0-beta.1）和构建元数据（如2.0.0+build.123）。",
+  "when_used": "1. 发布软件库或SDK时\n2. 管理依赖版本时\n3. 发布API服务时\n4. 团队需要统一版本规范时",
+  "example": "```bash\n# 语义化版本示例\n# 1.0.0 -> 初始版本\n# 1.0.1 -> 修复了一个Bug\n# 1.1.0 -> 添加了新功能\n# 2.0.0 -> 不兼容的API变更\n\n# npm版本管理\nnpm version patch   # 1.0.0 -> 1.0.1\nnpm version minor   # 1.0.0 -> 1.1.0\nnpm version major   # 1.0.0 -> 2.0.0\n\n# 预发布版本\nnpm version prepatch --preid=beta   # 1.0.0 -> 1.0.1-beta.0\nnpm version preminor --preid=alpha   # 1.0.0 -> 1.1.0-alpha.0\nnpm version premajor --preid=rc      # 1.0.0 -> 2.0.0-rc.0\n\n# package.json中的版本范围\n{\n  \"dependencies\": {\n    \"express\": \"^4.18.0\",    // >=4.18.0 <5.0.0\n    \"lodash\": \"~4.17.21\",     // >=4.17.21 <4.18.0\n    \"react\": \"18.2.0\"         // 精确版本\n  }\n}\n\n# Go模块版本\ngo get github.com/gin-gonic/gin@v1.9.1\n\n# Python包版本\npip install requests==2.31.0\npip install \"requests>=2.31.0,<3.0.0\"\n```\n\n```yaml\n# semantic-release自动化版本管理\n# .releaserc.json\n{\n  \"branches\": [\"main\"],\n  \"plugins\": [\n    \"@semantic-release/commit-analyzer\",\n    \"@semantic-release/release-notes-generator\",\n    \"@semantic-release/changelog\",\n    \"@semantic-release/npm\",\n    \"@semantic-release/github\"\n  ]\n}\n```\n\n```bash\n# conventional-commits格式\n# feat: 新功能 -> MINOR版本\n# fix: Bug修复 -> PATCH版本\n# feat!: 不兼容变更 -> MAJOR版本\n# BREAKING CHANGE: -> MAJOR版本\ngit commit -m \"feat: 添加用户登录功能\"\ngit commit -m \"fix: 修复密码验证逻辑\"\ngit commit -m \"feat!: 重构API接口\" -m \"BREAKING CHANGE: 删除旧版API\"\n```",
+  "best_practices": [
+    "使用conventional-commits规范提交信息",
+    "使用semantic-release自动化版本发布",
+    "在CHANGELOG中记录每个版本的变更",
+    "预发布版本用于内部测试",
+    "Lock文件（package-lock.json）锁定依赖版本"
+  ],
+  "common_mistakes": [
+    "随意修改版本号，不遵循SemVer规范",
+    "使用0.x.x版本但做了不兼容变更却没有升主版本号",
+    "依赖范围过于宽泛导致不同环境安装不同版本"
+  ],
+  "error_cases": [
+    {"error": "依赖版本冲突导致安装失败", "solution": "使用npm ls查看依赖树，使用resolutions字段解决冲突"},
+    {"error": "自动版本发布失败", "solution": "检查提交信息格式是否符合conventional-commits规范"}
+  ],
+  "skill_tree": {
+    "level": "beginner",
+    "prerequisites": ["git-basics"],
+    "next_skills": ["release-management", "changelog-generation"],
+    "related_skills": ["release-management", "changelog", "npm"],
+    "scenarios": ["库发布", "API版本管理", "依赖管理"]
+  },
+  "related_terms": ["devops_release_management"],
+  "tags": ["devops", "versioning", "semver", "packaging"],
+  "source": "开发者知识图谱"
+}

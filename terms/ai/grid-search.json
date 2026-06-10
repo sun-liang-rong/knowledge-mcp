@@ -1,0 +1,19 @@
+{
+  "id": "ai_grid_search",
+  "term": "Grid Search",
+  "translation": "网格搜索",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "穷举搜索所有超参数组合的方法，遍历预定义的参数网格中每一种可能的组合。",
+  "actual_meaning": "在实际开发中，网格搜索是最直观的超参数调优方法，适用于参数空间较小的情况，但随着参数增多会面临维度灾难。",
+  "when_used": "参数空间较小、需要全面评估参数组合、建立调优基线时使用。",
+  "example": "from sklearn.model_selection import GridSearchCV\nparam_grid = {'C': [0.1, 1, 10], 'kernel': ['rbf', 'linear']}\ngrid = GridSearchCV(svm, param_grid, cv=5)\ngrid.fit(X_train, y_train)",
+  "best_practices": ["先粗搜索再细搜索", "并行化加速搜索", "使用对数尺度搜索学习率等参数"],
+  "common_mistakes": ["搜索空间过大导致计算量爆炸", "参数步长设置不合理", "忽略参数间的交互作用"],
+  "error_cases": [{"error": "搜索时间过长", "solution": "减小搜索范围或使用随机搜索替代"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["machine-learning"], "next_skills": ["random-search", "bayesian-optimization"], "related_skills": ["hyperparameter-tuning", "cross-validation"], "scenarios": ["小规模参数调优", "教学演示"]},
+  "related_terms": ["random-search", "bayesian-optimization", "hyperparameter-tuning"],
+  "tags": ["search", "tuning", "exhaustive"],
+  "source": "scikit-learn文档"
+}

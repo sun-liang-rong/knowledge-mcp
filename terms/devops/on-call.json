@@ -1,0 +1,19 @@
+{
+  "id": "devops_on-call",
+  "term": "On-Call",
+  "translation": "值班待命",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "工程师在指定时间段内随时待命，负责响应和处理生产环境告警与故障的轮值制度。",
+  "actual_meaning": "On-Call 不是简单的\"手机不能关机\"，而是一套包含轮值排班、告警升级、响应时间要求和补偿机制的完整体系。合理的 On-Call 制度是保障服务可靠性的关键。",
+  "when_used": "需要 7x24 小时保障服务可用性时、建立 SRE 团队运维体系时、处理生产环境紧急事件时。",
+  "example": "# PagerDuty On-Call 排班示例\n周一张三（主）/ 李四（副）\n周二王五（主）/ 赵六（副）\n...\n\n# 响应要求\n- P0 告警：5分钟内响应\n- P1 告警：15分钟内响应\n- P2 告警：工作时间响应",
+  "best_practices": ["主副值班制度确保连续性", "合理的轮值频率避免疲劳", "提供 On-Call 补偿（调休或津贴）", "确保值班人员有清晰的 Runbook 参考"],
+  "common_mistakes": ["On-Call 负担集中在少数人身上", "告警噪音太大导致值班人员疲劳麻木", "没有明确的升级路径和响应时间要求", "值班人员缺少足够的权限和工具"],
+  "error_cases": [{"error": "值班人员未收到告警通知", "solution": "配置多渠道通知（电话+短信+即时通讯），确保通知渠道冗余"}, {"error": "值班人员无法处理超出能力范围的问题", "solution": "建立清晰的升级路径，明确各层级的联系人"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["incident-management", "monitoring-stack"], "next_skills": ["sre", "sli-slo-sla"], "related_skills": ["pagerduty", "incident-management", "runbook"], "scenarios": ["建立团队 On-Call 轮值制度", "优化告警减少 On-Call 打扰", "On-Call 交接流程规范化"]},
+  "related_terms": ["incident-management", "pagerduty", "sre", "runbook"],
+  "tags": ["devops", "on-call", "operations", "reliability"],
+  "source": "SRE 实践"
+}

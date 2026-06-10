@@ -1,0 +1,51 @@
+{
+  "id": "devops_jenkins",
+  "term": "Jenkins",
+  "translation": "Jenkins",
+  "category": "devops",
+  "sub_category": "CI/CD",
+  "difficulty": "intermediate",
+  "definition": "开源的自动化服务器，用于构建、测试和部署软件。",
+  "实际含义": "Jenkins是最流行的CI/CD工具之一，拥有丰富的插件生态系统。它支持各种版本控制系统、构建工具、部署目标。Jenkins Pipeline使用Jenkinsfile定义流水线，支持声明式和脚本式语法。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["ci_cd", "devops"],
+    "next_skills": ["github_actions", "gitlab_ci"],
+    "related_skills": ["ci_cd", "automation", "deployment"],
+    "scenarios": ["持续集成", "持续部署", "自动化构建"]
+  },
+  "when_used": [
+    "构建CI/CD流水线时",
+    "自动化构建和测试时",
+    "需要丰富的插件支持时",
+    "企业内部部署时"
+  ],
+  "example": "```groovy\n// 1. 声明式Pipeline\n// Jenkinsfile\npipeline {\n    agent any\n    \n    environment {\n        NODE_ENV = 'production'\n        DOCKER_REGISTRY = 'registry.example.com'\n    }\n    \n    stages {\n        stage('Checkout') {\n            steps {\n                checkout scm\n            }\n        }\n        \n        stage('Install') {\n            steps {\n                sh 'npm ci'\n            }\n        }\n        \n        stage('Test') {\n            steps {\n                sh 'npm test'\n            }\n            post {\n                always {\n                    junit 'test-results/*.xml'\n                }\n            }\n        }\n        \n        stage('Build') {\n            steps {\n                sh 'npm run build'\n            }\n        }\n        \n        stage('Docker Build') {\n            steps {\n                script {\n                    def image = docker.build(\"${DOCKER_REGISTRY}/myapp:${BUILD_NUMBER}\")\n                    docker.withRegistry(\"https://${DOCKER_REGISTRY}\", 'docker-credentials') {\n                        image.push()\n                        image.push('latest')\n                    }\n                }\n            }\n        }\n        \n        stage('Deploy to Staging') {\n            when {\n                branch 'develop'\n            }\n            steps {\n                sh 'kubectl apply -f k8s/staging/'\n            }\n        }\n        \n        stage('Deploy to Production') {\n            when {\n                branch 'main'\n            }\n            input {\n                message \"Deploy to production?\"\n                ok \"Yes, deploy!\"\n            }\n            steps {\n                sh 'kubectl apply -f k8s/production/'\n            }\n        }\n    }\n    \n    post {\n        success {\n            slackSend(\n                channel: '#deployments',\n                message: \"Build ${BUILD_NUMBER} succeeded\"\n            )\n        }\n        failure {\n            slackSend(\n                channel: '#deployments',\n                message: \"Build ${BUILD_NUMBER} failed\"\n            )\n        }\n    }\n}\n\n// 2. 脚本式Pipeline\nnode {\n    stage('Checkout') {\n        checkout scm\n    }\n    \n    stage('Build') {\n        sh 'npm ci'\n        sh 'npm run build'\n    }\n    \n    stage('Test') {\n        sh 'npm test'\n    }\n    \n    stage('Deploy') {\n        if (env.BRANCH_NAME == 'main') {\n            sh './deploy.sh'\n        }\n    }\n}\n\n// 3. 共享库\n// vars/deploy.groovy\ndef call(Map config) {\n    stage(\"Deploy to ${config.environment}\") {\n        sh \"\"\"\n            kubectl config use-context ${config.context}\n            kubectl apply -f k8s/${config.environment}/\n        \"\"\"\n    }\n}\n\n// 使用共享库\ndeploy(environment: 'staging', context: 'staging-cluster')\n\n// 4. 参数化构建\npipeline {\n    agent any\n    \n    parameters {\n        string(name: 'BRANCH', defaultValue: 'main', description: 'Branch to build')\n        choice(name: 'ENVIRONMENT', choices: ['staging', 'production'], description: 'Deploy environment')\n        booleanParam(name: 'SKIP_TESTS', defaultValue: false, description: 'Skip tests')\n    }\n    \n    stages {\n        stage('Build') {\n            steps {\n                sh \"git checkout ${params.BRANCH}\"\n                sh 'npm ci'\n            }\n        }\n        \n        stage('Test') {\n            when {\n                expression { !params.SKIP_TESTS }\n            }\n            steps {\n                sh 'npm test'\n            }\n        }\n    }\n}\n\n// 5. 并行执行\npipeline {\n    agent any\n    \n    stages {\n        stage('Test') {\n            parallel {\n                stage('Unit Tests') {\n                    steps {\n                        sh 'npm run test:unit'\n                    }\n                }\n                stage('Integration Tests') {\n                    steps {\n                        sh 'npm run test:integration'\n                    }\n                }\n                stage('E2E Tests') {\n                    steps {\n                        sh 'npm run test:e2e'\n                    }\n                }\n            }\n        }\n    }\n}\n\n// 6. Docker Pipeline\npipeline {\n    agent {\n        docker {\n            image 'node:18'\n            args '-v $HOME/.npm:/root/.npm'\n        }\n    }\n    \n    stages {\n        stage('Build') {\n            steps {\n                sh 'npm ci'\n                sh 'npm run build'\n            }\n        }\n    }\n}\n```\n\n```bash\n# 7. Jenkins CLI\n# 获取构建日志\njava -jar jenkins-cli.jar -s http://localhost:8080 console-job my-job\n\n# 触发构建\njava -jar jenkins-cli.jar -s http://localhost:8080 build my-job\n\n# 8. 常用插件\n# Blue Ocean - 现代UI\n# Pipeline - 流水线支持\n# Docker - Docker集成\n# Kubernetes - K8s集成\n# Slack - Slack通知\n# GitHub - GitHub集成\n# Git - Git集成\n# Credentials - 凭证管理\n```",
+  "common_misunderstanding": [
+    "Jenkins已过时：Jenkins仍然广泛使用",
+    "Jenkins很难维护：现代Jenkins有很多简化方案",
+    "Jenkins不适合云原生：Jenkins支持Kubernetes部署"
+  ],
+  "error_cases": [
+    {
+      "error": "构建失败",
+      "description": "Jenkins构建失败",
+      "solution": "检查构建日志，修复代码问题"
+    },
+    {
+      "error": "插件冲突",
+      "description": "Jenkins插件版本冲突",
+      "solution": "更新插件，检查兼容性"
+    },
+    {
+      "error": "权限问题",
+      "description": "Jenkins权限配置错误",
+      "solution": "检查用户权限，配置角色策略"
+    }
+  ],
+  "related_terms": ["ci_cd", "pipeline", "automation", "deployment"],
+  "tags": ["DevOps", "Jenkins", "CI/CD", "自动化"],
+  "source": "Jenkins官方文档, Jenkins Pipeline文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

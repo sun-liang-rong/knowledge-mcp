@@ -1,0 +1,19 @@
+{
+  "id": "database_multi-master",
+  "term": "Multi-Master Replication",
+  "translation": "多主复制",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "expert",
+  "definition": "多个节点都可以接受写入并相互同步的复制拓扑",
+  "actual_meaning": "提供高写入可用性但引入冲突处理的复杂性，适用于多数据中心、地理分布式场景",
+  "when_used": "多数据中心、全球化应用、写入高可用",
+  "example": "-- MySQL Group Replication (多主模式)\nSET GLOBAL group_replication_single_primary_mode = OFF;\nSET GLOBAL group_replication_enforce_update_everywhere_checks = ON;\n\n-- Galera Cluster\n-- 三个节点都可写入\n-- 自动处理冲突",
+  "best_practices": ["尽量使用单主模式", "多主模式下做好冲突检测", "分片写入减少冲突"],
+  "common_mistakes": ["同一行在不同节点同时修改导致冲突", "不处理自增ID冲突"],
+  "error_cases": [{"error": "两个节点同时更新同一行导致数据不一致", "solution": "使用冲突检测和解决机制，如certification-based conflict detection"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["复制", "分布式一致性"], "next_skills": ["conflict-resolution"], "related_skills": ["cascading-replication", "merge-replication"], "scenarios": ["全球化", "多数据中心"]},
+  "related_terms": ["conflict-resolution", "merge-replication", "last-write-wins"],
+  "tags": ["复制", "多主", "分布式"],
+  "source": "数据库架构"
+}

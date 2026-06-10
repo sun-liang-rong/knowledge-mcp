@@ -1,0 +1,38 @@
+{
+  "id": "nestjs_http-exception",
+  "term": "HttpException",
+  "translation": "HTTP 异常",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "beginner",
+  "definition": "HttpException 是 NestJS 内置的异常基类，用于在控制器中抛出带有 HTTP 状态码的错误。NestJS 提供了许多开箱即用的异常子类如 NotFoundException、BadRequestException 等。",
+  "actual_meaning": "抛出 HttpException 后，NestJS 的异常过滤器会捕获它并返回标准的错误响应。内置异常子类覆盖了常见的 HTTP 错误场景，开发者也可以通过继承 HttpException 创建自定义异常。",
+  "when_used": "资源不存在时抛出 NotFoundException、参数错误时抛出 BadRequestException、权限不足时抛出 ForbiddenException。",
+  "example": "```typescript\nimport { NotFoundException, BadRequestException, HttpException, HttpStatus } from '@nestjs/common';\n\n@Injectable()\nexport class CatsService {\n  async findOne(id: number): Promise<Cat> {\n    const cat = await this.catsRepository.findOneBy({ id });\n    if (!cat) {\n      throw new NotFoundException(`Cat with id ${id} not found`);\n    }\n    return cat;\n  }\n\n  async create(dto: CreateCatDto): Promise<Cat> {\n    if (dto.age < 0) {\n      throw new BadRequestException('Age must be non-negative');\n    }\n    return this.catsRepository.save(dto);\n  }\n}\n```",
+  "best_practices": [
+    "优先使用内置异常类（NotFoundException、BadRequestException 等）",
+    "异常消息应清晰描述错误原因，便于前端展示",
+    "避免在生产环境中暴露敏感的错误细节"
+  ],
+  "common_mistakes": [
+    "直接抛出 Error 而非 HttpException 导致返回 500 而非预期状态码",
+    "异常消息中包含敏感信息如数据库查询细节",
+    "过度使用异常处理正常业务逻辑（如空列表应返回 [] 而非 404）"
+  ],
+  "error_cases": [
+    {
+      "error": "500 Internal Server Error 而非预期状态码",
+      "solution": "确保抛出的是 HttpException 或其子类，而非原生 Error"
+    }
+  ],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["HTTP 状态码", "TypeScript 异常处理"],
+    "next_skills": ["custom-exception", "exception-filter", "global-exception"],
+    "related_skills": ["exception-filter", "controller", "service"],
+    "scenarios": ["API 错误响应", "资源未找到处理", "参数验证失败"]
+  },
+  "related_terms": ["nestjs_exception-filter", "nestjs_custom-exception", "nestjs_validation"],
+  "tags": ["exception", "error-handling", "http", "core"],
+  "source": "https://docs.nestjs.com/exception-filters"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "javascript_call_apply_bind",
+  "term": "call, apply, bind",
+  "translation": "call、apply、bind 方法",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "Function.prototype.call() 和 apply() 显式设置 this 并立即调用函数，区别在于参数传递方式。bind() 返回一个新函数，永久绑定 this 值。",
+  "actual_meaning": "这三个方法用于控制函数执行时的 this 指向。call/apply 用于立即调用，bind 用于创建绑定函数。在回调、方法借用、构造函数继承等场景中使用。",
+  "when_used": "需要显式指定 this、方法借用、函数柯里化、事件处理器绑定、构造函数继承等场景。",
+  "example": "function greet(greeting) {\n  return `${greeting}, ${this.name}`;\n}\nconst user = { name: 'Alice' };\n\n// call - 参数逐个传递\ngreet.call(user, 'Hello'); // 'Hello, Alice'\n\n// apply - 参数数组传递\ngreet.apply(user, ['Hi']); // 'Hi, Alice'\n\n// bind - 返回新函数\nconst boundGreet = greet.bind(user);\nboundGreet('Hey'); // 'Hey, Alice'\n\n// 实际应用：方法借用\nconst arrayLike = { 0: 'a', 1: 'b', length: 2 };\nconst arr = Array.prototype.slice.call(arrayLike);\n\n// 偏函数\nfunction multiply(a, b) { return a * b; }\nconst double = multiply.bind(null, 2);\ndouble(5); // 10",
+  "best_practices": ["使用 bind 绑定事件处理器中的 this", "使用 call/apply 借用数组方法处理类数组", "bind 是永久绑定，后续 call/apply 无法覆盖", "箭头函数的 this 无法被 bind 改变"],
+  "common_mistakes": ["忘记 bind 返回新函数而非修改原函数", "箭头函数不能用 bind 改变 this", "bind 绑定后无法再改变 this"],
+  "error_cases": [{"error": "bind 后的函数 this 无法更改", "solution": "bind 是永久绑定，设计时需要考虑这一点"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_this_keyword", "javascript_functions"], "next_skills": ["javascript_new_operator", "javascript_class_inheritance"], "related_skills": ["javascript_closure", "javascript_functional_programming"], "scenarios": ["this 绑定", "方法借用", "偏函数", "事件处理"]},
+  "related_terms": ["this-keyword", "new-operator", "class", "Function.prototype"],
+  "tags": ["function", "this", "bind", "call", "apply"],
+  "source": "ECMAScript Specification"
+}

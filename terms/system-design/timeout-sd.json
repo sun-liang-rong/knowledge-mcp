@@ -1,0 +1,19 @@
+{
+  "id": "system-design_timeout-sd",
+  "term": "Timeout Pattern",
+  "translation": "超时模式",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "beginner",
+  "definition": "为操作设定最大等待时间，超时后自动终止并返回错误",
+  "actual_meaning": "防止无限等待消耗资源，是容错体系的基础，需要根据场景设置连接超时和读取超时",
+  "when_used": "RPC调用、数据库查询、HTTP请求、分布式锁",
+  "example": "// 设置超时\nconst controller = new AbortController();\nsetTimeout(() => controller.abort(), 5000);\nfetch(url, { signal: controller.signal });",
+  "best_practices": ["区分连接超时和读取超时", "超时时间应小于调用方超时", "使用分级超时策略"],
+  "common_mistakes": ["超时时间设置过长导致资源堆积", "所有服务使用相同的超时配置"],
+  "error_cases": [{"error": "超时后服务端仍在执行导致资源浪费", "solution": "使用请求取消机制，如gRPC的deadline传播"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["网络基础"], "next_skills": ["retry-sd", "circuit-breaker-sd"], "related_skills": ["fallback-sd"], "scenarios": ["所有网络调用"]},
+  "related_terms": ["retry-sd", "circuit-breaker-sd", "fallback-sd"],
+  "tags": ["容错", "基础"],
+  "source": "分布式系统设计"
+}

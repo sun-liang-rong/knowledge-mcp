@@ -1,0 +1,19 @@
+{
+  "id": "docker_scratch_image",
+  "term": "scratch Image",
+  "translation": "空基础镜像",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "expert",
+  "definition": "Docker 内置的空基础镜像，不包含任何文件系统内容，用于构建静态编译语言的最小容器镜像。",
+  "actual_meaning": "scratch 镜像仅是一个空的文件系统层，适合 Go、Rust 等静态编译语言。最终镜像仅包含应用二进制文件，体积可小至几 MB。",
+  "when_used": "Go 静态编译二进制、Rust 静态链接、需要绝对最小镜像体积、自定义基础镜像构建。",
+  "example": "FROM golang:1.21 AS builder\nRUN go build -ldflags='-s -w' -o /app .\nFROM scratch\nCOPY --from=builder /app /app\nCMD [\"/app\"]",
+  "best_practices": ["确保二进制文件是静态链接的", "添加 CA 证书以支持 HTTPS", "使用 CGO_ENABLED=0 编译 Go 程序", "考虑使用 UPX 进一步压缩"],
+  "common_mistakes": ["动态链接的二进制在 scratch 中无法运行", "忘记复制 CA 证书导致 HTTPS 失败", "scratch 镜像无时区数据和用户信息"],
+  "error_cases": [{"error": "exec format error", "solution": "确认二进制文件为静态编译且架构匹配"}, {"error": "x509: certificate signed by unknown authority", "solution": "COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["docker-alpine", "docker-distroless", "multi-stage-build"], "next_skills": [], "related_skills": ["docker-distroless", "non-root-user", "oci-image"], "scenarios": ["Go 微服务部署", "最小镜像构建", "边缘计算"]},
+  "related_terms": ["docker-distroless", "docker-alpine", "multi-stage-build", "oci-image"],
+  "tags": ["docker", "image", "minimal", "golang", "security"],
+  "source": "https://docs.docker.com/build/building/base-images/#scratch"
+}

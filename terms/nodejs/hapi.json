@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_hapi",
+  "term": "hapi",
+  "translation": "hapi",
+  "layer": "框架层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "hapi 是一个企业级 Node.js Web 框架，以配置驱动和内置安全功能著称，适合大型应用。",
+  "实际含义": "hapi 使用配置对象定义路由和行为，内置输入验证（Joi）、认证、缓存等功能。相比 Express 更重但更规范。",
+  "when_used": "企业级 API 开发、需要严格输入验证、大型团队协作时。",
+  "example": "const Hapi = require('@hapi/hapi');\nconst Joi = require('joi');\n\nconst server = Hapi.server({ port: 3000, host: 'localhost' });\n\nserver.route({\n  method: 'GET',\n  path: '/api/users/{id}',\n  handler: (request, h) => {\n    return { id: request.params.id, name: 'John' };\n  },\n  options: {\n    validate: {\n      params: Joi.object({ id: Joi.number().required() })\n    }\n  }\n});\n\nawait server.start();",
+  "best_practices": ["使用 Joi 进行输入验证", "利用 hapi 的插件系统组织代码", "配置 CORS 和安全头"],
+  "common_mistakes": ["与 Express 的中间件模式混淆", "不使用内置验证功能", "过度使用导致项目过于复杂"],
+  "error_cases": [{"error": "hapi 路由不匹配", "solution": "检查路径参数语法是否使用 {param} 格式"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["express"], "next_skills": ["nestjs"], "related_skills": ["fastify"], "scenarios": ["企业 API", "输入验证", "大型应用"]},
+  "related_terms": ["express", "fastify"],
+  "tags": ["framework", "enterprise", "validation"],
+  "source": "https://hapi.dev/"
+}

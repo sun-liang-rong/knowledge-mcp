@@ -1,0 +1,19 @@
+{
+  "id": "system-design_database-per-service",
+  "term": "Database per Service",
+  "translation": "每服务独立数据库",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "微服务架构中每个服务拥有自己独立的数据库实例，其他服务不能直接访问该数据库，只能通过服务API进行数据交互。",
+  "actual_meaning": "是微服务数据隔离的核心原则。实现服务间的松耦合和独立部署。但带来了跨服务数据一致性、数据查询和报表的复杂性。",
+  "when_used": "微服务架构的数据库设计；需要服务间数据强隔离；需要独立的技术栈选择自由度；需要独立的扩展和发布周期。",
+  "example": "# 微服务数据库架构\n# 用户服务 - PostgreSQL\n# 订单服务 - MongoDB\n# 搜索服务 - Elasticsearch\n# 缓存服务 - Redis\n\n# 服务间数据同步通过事件驱动\n# 用户服务发布事件 -> 订单服务消费更新本地数据\n\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: user-service\nspec:\n  template:\n    spec:\n      containers:\n        - name: user-service\n          env:\n            - name: DB_URL\n              value: postgres://user-db:5432/users\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: order-service\nspec:\n  template:\n    spec:\n      containers:\n        - name: order-service\n          env:\n            - name: DB_URL\n              value: mongodb://order-db:27017/orders",
+  "best_practices": ["通过事件驱动实现服务间数据同步", "每个服务的数据只能通过该服务的API访问", "根据服务特点选择最适合的数据库类型", "使用Saga模式处理跨服务事务"],
+  "common_mistakes": ["多个服务直接访问同一个数据库", "跨服务JOIN查询导致紧耦合", "忽略跨服务数据一致性的复杂度", "不考虑数据同步的最终一致性延迟"],
+  "error_cases": [{"error": "跨服务查询需要多次API调用，性能差", "solution": "使用CQRS模式，维护专门的查询视图，或使用GraphQL聚合多个服务的数据"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_microservices", "system-design_distributed-transactions"], "next_skills": ["system-design_cqrs-es", "system-design_event-sourcing"], "related_skills": ["system-design_shared-database", "system-design_cqrs-es"], "scenarios": ["微服务数据库设计", "服务数据隔离", "跨服务数据同步"]},
+  "related_terms": ["microservices", "cqrs-es", "event-sourcing", "shared-database"],
+  "tags": ["microservices", "database", "data-isolation", "architecture"],
+  "source": "微服务架构设计"
+}

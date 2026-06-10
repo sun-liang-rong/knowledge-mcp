@@ -1,0 +1,51 @@
+{
+  "id": "git_cherry_pick",
+  "term": "Cherry-pick",
+  "translation": "摘取",
+  "category": "git",
+  "sub_category": "高级操作",
+  "difficulty": "intermediate",
+  "definition": "从一个分支选择特定的提交，将其应用到当前分支。",
+  "实际含义": "Cherry-pick是Git中用于选择性合并提交的工具。当需要将某个分支的特定修复或功能应用到另一个分支时，cherry-pick非常有用。常见场景包括：将修复应用到生产分支、从开发分支选择特定功能、修复错误合并等。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["git_basics"],
+    "next_skills": ["git_workflow", "release_management"],
+    "related_skills": ["merge", "rebase", "branching"],
+    "scenarios": ["热修复", "版本管理", "代码迁移"]
+  },
+  "when_used": [
+    "将修复应用到多个分支时",
+    "从开发分支选择特定功能时",
+    "修复错误合并时",
+    "从历史提交中恢复代码时"
+  ],
+  "example": "```bash\n# 1. 基础cherry-pick\n# 将特定提交应用到当前分支\ngit cherry-pick abc1234\n\n# 2. cherry-pick多个提交\ngit cherry-pick abc1234 def5678 ghi9012\n\n# 3. cherry-pick范围\ngit cherry-pick abc1234..def5678  # 不包含abc1234\ngit cherry-pick abc1234^..def5678 # 包含abc1234\n\n# 4. 只应用更改，不自动提交\ngit cherry-pick --no-commit abc1234\n\n# 5. cherry-pick后修改提交信息\ngit cherry-pick --edit abc1234\n\n# 6. cherry-pick合并提交\ngit cherry-pick -m 1 abc1234  # 保留主分支的更改\ngit cherry-pick -m 2 abc1234  # 保留被合并分支的更改\n\n# 7. 解决冲突\n# 如果cherry-pick有冲突\ngit cherry-pick abc1234\n# 解决冲突后\ngit add .\ngit cherry-pick --continue\n\n# 或者放弃cherry-pick\ngit cherry-pick --abort\n\n# 8. cherry-pick到新分支\n# 创建新分支并cherry-pick\ngit checkout -b hotfix-branch main\ngit cherry-pick abc1234\n\n# 9. 查看cherry-pick历史\ngit log --oneline --cherry-mark\n\n# 10. 批量cherry-pick脚本\n#!/bin/bash\n\n# 从develop分支cherry-pick特定提交到main\ncOMMITS=(\n  \"abc1234\"  # 修复bug1\n  \"def5678\"  # 修复bug2\n  \"ghi9012\"  # 修复bug3\n)\n\nfor commit in \"${COMMITS[@]}\"; do\n  echo \"Cherry-picking $commit...\"\n  git cherry-pick $commit\n  \n  if [ $? -ne 0 ]; then\n    echo \"Conflict detected. Please resolve and run:\"\n    echo \"git cherry-pick --continue\"\n    exit 1\n  fi\ndone\necho \"All commits cherry-picked successfully!\"\n\n# 11. cherry-pick与rebase结合\n# 将feature分支的特定提交rebase到main\ngit checkout feature\ngit rebase -i main\n# 在编辑器中选择要保留的提交\n\n# 12. 从stash中cherry-pick\n# 先查看stash\ngit stash list\n\n# 应用特定stash\ngit stash apply stash@{0}\n\n# 或者cherry-pick stash中的特定更改\ngit stash show -p stash@{0} | git apply\n\n# 13. cherry-pick外部仓库的提交\n# 添加远程仓库\ngit remote add other-repo https://github.com/other/repo.git\ngit fetch other-repo\n\n# cherry-pick外部提交\ngit cherry-pick abc1234\n\n# 14. cherry-pick最佳实践\n# 1. 记录cherry-pick操作\ngit cherry-pick -x abc1234  # 添加来源信息\n\n# 2. 避免cherry-pick合并提交\n# 3. 测试cherry-pick后的代码\n# 4. 使用--no-commit进行批量操作\n```",
+  "common_misunderstanding": [
+    "cherry-pick会移动提交：实际上会创建新提交",
+    "忽略冲突：cherry-pick可能产生冲突",
+    "cherry-pick合并提交：需要指定-m参数"
+  ],
+  "error_cases": [
+    {
+      "error": "cherry-pick冲突",
+      "description": "cherry-pick时遇到冲突",
+      "solution": "解决冲突后执行git cherry-pick --continue"
+    },
+    {
+      "error": "提交丢失",
+      "description": "cherry-pick后某些更改丢失",
+      "solution": "检查提交内容，确保完整应用"
+    },
+    {
+      "error": "重复提交",
+      "description": "cherry-pick导致提交重复",
+      "solution": "使用git log检查，避免重复cherry-pick"
+    }
+  ],
+  "related_terms": ["merge", "rebase", "conflict_resolution", "branch_management"],
+  "tags": ["Git", "cherry-pick", "版本控制", "高级操作"],
+  "source": "Git官方文档, Pro Git书籍, Atlassian Git教程",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

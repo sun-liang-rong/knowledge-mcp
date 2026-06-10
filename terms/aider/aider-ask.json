@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-ask",
+  "term": "Aider Ask Mode",
+  "translation": "Aider 询问模式",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider 的只读询问模式，可以提问和讨论代码但不进行文件修改。",
+  "actual_meaning": "询问模式用于代码理解、架构讨论和方案设计，不会触发文件编辑和 Git 提交，适合在动手前先分析和规划。",
+  "when_used": "需要理解代码逻辑、讨论设计方案、或在修改前进行分析时。",
+  "example": "```bash\n# 进入询问模式\naider --ask main.py\n\n# 或在会话中切换\n/ask\n\n# 询问模式的典型问题:\n> 这个函数的作用是什么？\n> 有哪些潜在的性能问题？\n> 如何重构这段代码更符合 SOLID 原则？\n> 这个模块的依赖关系是怎样的？\n\n# 切换回编辑模式\n/code\n```",
+  "best_practices": ["在大修改前先用询问模式分析", "使用询问模式理解陌生代码", "架构讨论使用询问模式避免意外修改"],
+  "common_mistakes": ["在询问模式下期望 AI 修改文件", "不在分析前切换到询问模式导致意外修改"],
+  "error_cases": [{"error": "AI not modifying files", "solution": "确认是否在询问模式，切换到 /code 模式"}, {"error": "Need to discuss before editing", "solution": "使用 /ask 切换到询问模式"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["aider-install"], "next_skills": ["aider-architect", "aider-editor"], "related_skills": ["aider-chat", "aider-architect"], "scenarios": ["代码理解", "方案讨论", "分析规划"]},
+  "related_terms": ["aider-chat", "aider-architect", "aider-editor"],
+  "tags": ["ask", "read-only", "discussion"],
+  "source": "https://aider.chat/docs/usage.html"
+}

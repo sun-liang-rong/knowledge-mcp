@@ -1,0 +1,32 @@
+{
+  "id": "backend_serialization",
+  "term": "Serialization",
+  "translation": "序列化",
+  "layer": "概念层",
+  "category": "backend",
+  "sub_category": "后端开发",
+  "difficulty": "intermediate",
+  "definition": "序列化是将内存中的数据结构（如对象、数组）转换为可存储或可传输的格式（如 JSON 字符串、二进制流）的过程。",
+  "actual_meaning": "在实际开发中，序列化是数据交换的基础。最常见的场景是将后端的对象序列化为 JSON 字符串通过 API 返回给前端。其他场景包括：将对象存入缓存（Redis）、将消息序列化后发送到消息队列、将对象转换为二进制格式进行网络传输（如 gRPC 使用 Protocol Buffers）。序列化时需要注意数据类型的转换，如 Date 对象在 JSON 中会变成字符串。",
+  "when_used": "1. API 响应将业务对象转为 JSON 返回给客户端\n2. 将对象存入 Redis 等缓存系统\n3. 消息队列中发送和接收消息\n4. RPC 远程调用中传输参数和返回值",
+  "example": "```javascript\n// JSON 序列化\nconst user = {\n  id: 1,\n  name: '张三',\n  email: 'zhangsan@example.com',\n  createdAt: new Date(),\n  password: 'secret123' // 敏感字段\n};\n\n// 基本序列化\nconst jsonString = JSON.stringify(user);\n// '{\"id\":1,\"name\":\"张三\",...}'\n\n// 自定义序列化（排除敏感字段、格式化日期）\nconst safeUser = {\n  ...user,\n  password: undefined, // 排除密码\n  createdAt: user.createdAt.toISOString() // 格式化日期\n};\n\n// 在 Express 中自动序列化响应\napp.get('/users/:id', (req, res) => {\n  const user = getUserById(req.params.id);\n  // res.json() 自动调用 JSON.stringify 并设置 Content-Type\n  res.json({\n    id: user.id,\n    name: user.name,\n    createdAt: user.createdAt.toISOString()\n  });\n});\n\n// 使用 class-transformer 进行对象序列化\nconst { Exclude, Expose, Transform } = require('class-transformer');\n\nclass UserDto {\n  id;\n  name;\n  @Exclude() password;\n  @Transform(({ value }) => value.toISOString()) createdAt;\n}\nconst result = plainToInstance(UserDto, user);\nconst serialized = instanceToPlain(result);\n```",
+  "common_misunderstanding": "1. 认为 JSON.stringify 能处理所有数据类型 — JSON.stringify 无法正确处理 undefined、函数、Symbol、循环引用和 Map/Set 等类型\n2. 认为序列化只发生在 API 响应时 — 序列化贯穿整个数据流转过程，包括缓存存储、消息传递、日志记录等场景",
+  "error_cases": [
+    {
+      "error": "循环引用导致序列化失败",
+      "description": "对象之间存在循环引用，JSON.stringify 抛出 TypeError",
+      "solution": "使用第三方库如 flatted 处理循环引用，或在序列化前移除循环引用的属性"
+    },
+    {
+      "error": "Date 对象序列化后丢失类型",
+      "description": "Date 对象序列化为字符串后，反序列化时仍然是字符串而非 Date 对象",
+      "solution": "使用自定义 reviver 函数在反序列化时恢复 Date 类型，或使用 JSON Schema 定义类型映射"
+    }
+  ],
+  "related_terms": ["deserialization", "json", "protobuf"],
+  "tags": ["backend", "后端", "数据转换", "API", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

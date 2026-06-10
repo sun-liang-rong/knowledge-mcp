@@ -1,0 +1,19 @@
+{
+  "id": "docker_runc",
+  "term": "runc",
+  "translation": "OCI 运行时",
+  "layer": "架构层",
+  "category": "docker",
+  "difficulty": "expert",
+  "definition": "OCI 运行时规范的参考实现，负责实际创建和运行容器进程，是容器技术栈的最底层组件。",
+  "actual_meaning": "runc 是 containerd 调用的底层工具，直接与 Linux 内核交互（namespace、cgroup、seccomp），完成容器进程的创建和隔离。所有高级容器工具最终都通过 runc 创建容器。",
+  "when_used": "理解容器底层实现、安全漏洞分析（如 CVE-2019-5736）、自定义容器运行时、低级别容器调试。",
+  "example": "# 直接使用 runc 运行容器\nrunc spec\ncd /tmp/mycontainer && runc run mycontainer\n# 查看运行中的容器\nrunc list",
+  "best_practices": ["及时更新 runc 修复安全漏洞", "了解 OCI runtime-spec 规范", "使用 crun 等替代运行时可能获得更好性能", "关注 runc 安全公告"],
+  "common_mistakes": ["混淆 runc 和 containerd 的职责", "直接操作 runc 而不通过上层工具", "忽视 runc 安全更新"],
+  "error_cases": [{"error": "runc: exec failed: unable to start container process", "solution": "检查 OCI spec 配置和文件系统"}, {"error": "container_linux.go: start request", "solution": "检查内核版本和 namespace/cgroup 支持"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["oci-image", "containerd"], "next_skills": [], "related_skills": ["containerd", "oci-image", "seccomp-profile"], "scenarios": ["容器底层开发", "安全研究", "运行时定制"]},
+  "related_terms": ["containerd", "oci-image", "seccomp-profile"],
+  "tags": ["docker", "runc", "runtime", "oci", "low-level"],
+  "source": "https://github.com/opencontainers/runc"
+}

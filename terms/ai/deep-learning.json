@@ -1,0 +1,21 @@
+{
+  "id": "deep_learning",
+  "term": "Deep Learning",
+  "translation": "深度学习",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "intermediate",
+  "definition": "深度学习是机器学习的子领域，使用多层神经网络自动学习数据的层次化特征表示，在图像识别、自然语言处理等领域取得突破性成果。",
+  "actual_meaning": "在实际开发中，深度学习通过构建多层神经网络（通常3层以上）来自动提取数据特征，避免了手工特征工程。常用框架包括PyTorch和TensorFlow。深度学习模型需要大量数据和GPU算力，适合处理非结构化数据如图像、文本和语音。",
+  "when_used": "1. 图像分类、目标检测、图像生成等计算机视觉任务\n2. 自然语言处理如机器翻译、文本生成、情感分析\n3. 语音识别与合成\n4. 需要自动提取复杂特征的场景",
+  "example": "```python\nimport torch\nimport torch.nn as nn\n\n# 定义简单的深度神经网络\nclass DeepNet(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.layers = nn.Sequential(\n            nn.Linear(784, 256),\n            nn.ReLU(),\n            nn.Linear(256, 128),\n            nn.ReLU(),\n            nn.Linear(128, 10)\n        )\n\n    def forward(self, x):\n        return self.layers(x)\n\nmodel = DeepNet()\nprint(f\"模型参数量: {sum(p.numel() for p in model.parameters())}\")\n```",
+  "common_misunderstanding": "1. 认为深度学习在所有场景都优于传统机器学习，实际上小数据集上传统方法可能更好\n2. 认为网络越深效果一定越好，实际上会出现梯度消失/爆炸问题",
+  "error_cases": [{"error": "梯度消失", "description": "深层网络中梯度在反向传播时逐渐变小，导致浅层参数无法更新", "solution": "使用ReLU激活函数、残差连接、批归一化等技术"}, {"error": "GPU显存溢出", "description": "模型或数据太大超出GPU显存", "solution": "减小batch size、使用梯度累积、混合精度训练或模型并行"}],
+  "related_terms": ["machine_learning", "neural_network", "cnn", "rnn", "transformer"],
+  "tags": ["ai", "人工智能", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

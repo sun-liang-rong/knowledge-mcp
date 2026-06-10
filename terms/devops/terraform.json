@@ -1,0 +1,51 @@
+{
+  "id": "devops_terraform",
+  "term": "Terraform",
+  "translation": "Terraform",
+  "category": "devops",
+  "sub_category": "基础设施即代码",
+  "difficulty": "advanced",
+  "definition": "HashiCorp开发的基础设施即代码工具，用于定义和管理云资源。",
+  "实际含义": "Terraform是基础设施即代码（IaC）的领导者。它使用HCL（HashiCorp Configuration Language）定义基础设施，支持多云环境（AWS、Azure、GCP等）。Terraform的主要优势包括声明式配置、版本控制、自动化部署、状态管理等。",
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["cloud", "devops"],
+    "next_skills": ["aws", "gcp", "azure"],
+    "related_skills": ["infrastructure_as_code", "cloud", "automation"],
+    "scenarios": ["云基础设施管理", "多云环境", "自动化部署"]
+  },
+  "when_used": [
+    "管理云基础设施时",
+    "需要多云环境时",
+    "自动化部署时",
+    "版本控制基础设施时"
+  ],
+  "example": "```hcl\n# 1. 基础配置\n# main.tf\nterraform {\n  required_version = \">= 1.0\"\n  \n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 5.0\"\n    }\n  }\n  \n  # 远程状态存储\n  backend \"s3\" {\n    bucket = \"my-terraform-state\"\n    key    = \"prod/terraform.tfstate\"\n    region = \"us-east-1\"\n  }\n}\n\nprovider \"aws\" {\n  region = var.aws_region\n}\n\n# 2. 变量\n# variables.tf\nvariable \"aws_region\" {\n  description = \"AWS region\"\n  type        = string\n  default     = \"us-east-1\"\n}\n\nvariable \"environment\" {\n  description = \"Environment name\"\n  type        = string\n  default     = \"production\"\n}\n\nvariable \"vpc_cidr\" {\n  description = \"VPC CIDR block\"\n  type        = string\n  default     = \"10.0.0.0/16\"\n}\n\n# 3. VPC\nresource \"aws_vpc\" \"main\" {\n  cidr_block           = var.vpc_cidr\n  enable_dns_hostnames = true\n  enable_dns_support   = true\n  \n  tags = {\n    Name        = \"${var.environment}-vpc\"\n    Environment = var.environment\n  }\n}\n\n# 4. 子网\nresource \"aws_subnet\" \"public\" {\n  count             = 2\n  vpc_id            = aws_vpc.main.id\n  cidr_block        = \"10.0.${count.index + 1}.0/24\"\n  availability_zone = \"${var.aws_region}${count.index == 0 ? \"a\" : \"b\"}\"\n  \n  map_public_ip_on_launch = true\n  \n  tags = {\n    Name = \"${var.environment}-public-${count.index + 1}\"\n  }\n}\n\n# 5. EC2实例\nresource \"aws_instance\" \"web\" {\n  count         = var.instance_count\n  ami           = data.aws_ami.ubuntu.id\n  instance_type = var.instance_type\n  \n  subnet_id                   = aws_subnet.public[count.index % 2].id\n  vpc_security_group_ids      = [aws_security_group.web.id]\n  associate_public_ip_address = true\n  \n  user_data = <<-EOF\n    #!/bin/bash\n    apt-get update\n    apt-get install -y nginx\n    systemctl start nginx\n  EOF\n  \n  tags = {\n    Name = \"${var.environment}-web-${count.index + 1}\"\n  }\n}\n\n# 6. 安全组\nresource \"aws_security_group\" \"web\" {\n  name_prefix = \"${var.environment}-web-\"\n  vpc_id      = aws_vpc.main.id\n  \n  ingress {\n    from_port   = 80\n    to_port     = 80\n    protocol    = \"tcp\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n  \n  ingress {\n    from_port   = 443\n    to_port     = 443\n    protocol    = \"tcp\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n  \n  egress {\n    from_port   = 0\n    to_port     = 0\n    protocol    = \"-1\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n}\n\n# 7. RDS数据库\nresource \"aws_db_instance\" \"main\" {\n  identifier     = \"${var.environment}-db\"\n  engine         = \"postgres\"\n  engine_version = \"15\"\n  instance_class = \"db.t3.micro\"\n  \n  allocated_storage     = 20\n  max_allocated_storage = 100\n  \n  db_name  = \"mydb\"\n  username = var.db_username\n  password = var.db_password\n  \n  multi_az            = true\n  publicly_accessible = false\n  \n  backup_retention_period = 7\n  backup_window          = \"03:00-04:00\"\n  \n  tags = {\n    Name = \"${var.environment}-db\"\n  }\n}\n\n# 8. 输出\n# outputs.tf\noutput \"vpc_id\" {\n  description = \"VPC ID\"\n  value       = aws_vpc.main.id\n}\n\noutput \"public_ips\" {\n  description = \"Public IPs of web instances\"\n  value       = aws_instance.web[*].public_ip\n}\n\noutput \"db_endpoint\" {\n  description = \"Database endpoint\"\n  value       = aws_db_instance.main.endpoint\n}\n\n# 9. 模块\n# modules/vpc/main.tf\nresource \"aws_vpc\" \"this\" {\n  cidr_block = var.cidr_block\n  \n  tags = {\n    Name = var.name\n  }\n}\n\n# modules/vpc/variables.tf\nvariable \"cidr_block\" {\n  type = string\n}\n\nvariable \"name\" {\n  type = string\n}\n\n# 使用模块\nmodule \"vpc\" {\n  source = \"./modules/vpc\"\n  \n  cidr_block = \"10.0.0.0/16\"\n  name       = \"my-vpc\"\n}\n```\n\n```bash\n# 10. 常用命令\n# 初始化\nterraform init\n\n# 格式化\nterraform fmt\n\n# 验证\nterraform validate\n\n# 计划\nterraform plan\n\n# 应用\nterraform apply\n\n# 销毁\nterraform destroy\n\n# 查看状态\nterraform show\n\n# 列出资源\nterraform state list\n\n# 导入现有资源\nterraform import aws_instance.web i-1234567890abcdef0\n\n# 11. 工作空间\nterraform workspace new staging\nterraform workspace select staging\nterraform workspace list\n```",
+  "common_misunderstanding": [
+    "Terraform只是脚本：Terraform是状态管理工具",
+    "Terraform适合所有场景：有些场景用Ansible更好",
+    "Terraform状态不重要：状态文件非常重要，需要备份"
+  ],
+  "error_cases": [
+    {
+      "error": "状态锁冲突",
+      "description": "多人同时操作导致状态锁",
+      "solution": "使用远程状态存储，配置状态锁"
+    },
+    {
+      "error": "资源漂移",
+      "description": "手动修改导致与Terraform不一致",
+      "solution": "运行terraform plan检查差异"
+    },
+    {
+      "error": "销毁重要资源",
+      "description": "误删重要资源",
+      "solution": "使用prevent_destroy标志，启用删除保护"
+    }
+  ],
+  "related_terms": ["infrastructure_as_code", "aws", "cloud", "automation", "hcl"],
+  "tags": ["DevOps", "Terraform", "IaC", "云基础设施"],
+  "source": "Terraform官方文档, HashiCorp Learn",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

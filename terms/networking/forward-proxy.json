@@ -1,0 +1,19 @@
+{
+  "id": "networking_forward_proxy",
+  "term": "Forward Proxy",
+  "translation": "正向代理",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "正向代理是客户端侧的代理服务器，代表客户端向目标服务器发起请求，隐藏客户端真实身份，常用于访问控制、内容过滤和匿名访问。",
+  "actual_meaning": "正向代理在企业环境中用于员工上网管控、访问外网资源、缓存加速。开发中SOCKS代理、HTTP代理都是正向代理。与反向代理的关键区别是代理的对象不同。",
+  "when_used": "企业网络管控、科学上网、缓存加速、访问日志记录、绕过IP限制。",
+  "example": "# Squid正向代理配置\n# /etc/squid/squid.conf\nacl localnet src 10.0.0.0/8\nhttp_access allow localnet\nhttp_access deny all\nhttp_port 3128\n\n# 客户端使用代理\ncurl -x http://proxy:3128 https://example.com\n\n# 环境变量设置代理\nexport http_proxy=http://proxy:3128\nexport https_proxy=http://proxy:3128",
+  "best_practices": ["配置认证机制限制使用", "记录访问日志进行审计", "设置带宽限制避免滥用", "使用加密连接保护代理流量"],
+  "common_mistakes": ["正向代理和反向代理概念混淆", "未配置认证导致开放代理被滥用", "忽略HTTPS代理的CONNECT方法", "代理凭证硬编码在代码中"],
+  "error_cases": [{"error": "通过代理访问HTTPS证书错误", "solution": "正确配置CONNECT方法或使用企业CA证书"}, {"error": "代理连接被拒绝", "solution": "检查ACL规则和客户端IP白名单"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["proxy-net", "http"], "next_skills": ["vpn-net", "load-balancer-net"], "related_skills": ["dns-resolution", "ssl-tls-handshake"], "scenarios": ["企业网络管控", "开发环境配置", "安全审计"]},
+  "related_terms": ["proxy-net", "reverse-proxy-net", "socks", "squid"],
+  "tags": ["代理", "访问控制", "企业网络"],
+  "source": "Squid文档"
+}

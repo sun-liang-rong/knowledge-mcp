@@ -1,0 +1,21 @@
+{
+  "id": "frontend_accessibility",
+  "term": "Web Accessibility",
+  "translation": "网页可访问性",
+  "layer": "概念层",
+  "category": "frontend",
+  "sub_category": "HTML",
+  "difficulty": "intermediate",
+  "definition": "确保网页内容能被所有人（包括残障人士）访问和使用的设计原则和技术。",
+  "actual_meaning": "Web Accessibility (a11y) 是现代Web开发的重要组成部分。通过语义化HTML、ARIA属性、键盘导航、色彩对比等技术，确保视障、听障、运动障碍等用户都能使用网站。许多国家已将可访问性纳入法律要求。",
+  "when_used": "1. 面向公众的网站开发\n2. 政府和公共服务网站\n3. 企业合规要求\n4. 提升所有用户的体验",
+  "example": "```html\n<!-- 语义化HTML -->\n<nav aria-label=\"主导航\">\n  <ul>\n    <li><a href=\"/\" aria-current=\"page\">首页</a></li>\n    <li><a href=\"/about\">关于</a></li>\n  </ul>\n</nav>\n\n<!-- 表单可访问性 -->\n<label for=\"email\">邮箱地址</label>\n<input type=\"email\" id=\"email\" aria-describedby=\"email-help\" required>\n<span id=\"email-help\">请输入有效的邮箱地址</span>\n\n<!-- 图片替代文本 -->\n<img src=\"chart.png\" alt=\"2024年销售趋势图，Q4增长30%\">\n```",
+  "common_misunderstanding": "1. 可访问性不只是给盲人用的\n2. 添加ARIA不一定提升可访问性\n3. 自动化工具不能完全替代人工测试",
+  "error_cases": [{"error": "ARIA滥用", "description": "错误使用ARIA角色导致屏幕阅读器混乱", "solution": "优先使用语义化HTML，仅在必要时添加ARIA"}],
+  "related_terms": ["aria", "semantic_html", "screen_reader", "wcag"],
+  "tags": ["frontend", "HTML", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

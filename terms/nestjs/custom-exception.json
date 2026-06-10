@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_custom-exception",
+  "term": "Custom Exception",
+  "translation": "自定义异常",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "继承HttpException创建具有特定状态码和错误消息的业务异常类",
+  "actual_meaning": "通过继承HttpException，可以定义具有业务语义的异常类（如UserNotFoundException、InsufficientBalanceException），统一错误码和消息格式",
+  "when_used": "需要定义业务特定的错误类型、统一API错误码、或区分不同类型的错误时",
+  "example": "export class InsufficientBalanceException extends HttpException {\n  constructor(required: number, available: number) {\n    super({ error: 'INSUFFICIENT_BALANCE', required, available }, HttpStatus.PAYMENT_REQUIRED);\n  }\n}",
+  "best_practices": ["为每个业务异常定义唯一错误码", "包含足够的调试信息", "避免暴露内部实现细节"],
+  "common_mistakes": ["直接使用HttpException而不用自定义异常", "错误消息包含敏感信息"],
+  "error_cases": [{"error": "自定义异常未被全局过滤器捕获", "solution": "确保异常继承自HttpException或注册了对应的Catch过滤器"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["http-exception"], "next_skills": ["base-exception-filter", "external-exceptions-handler"], "related_skills": ["validation-pipe", "exception-filters"], "scenarios": ["业务异常定义", "API错误码管理"]},
+  "related_terms": ["http-exception", "base-exception-filter", "exception-filters"],
+  "tags": ["exception", "custom", "error", "business-logic"],
+  "source": "NestJS官方文档"
+}

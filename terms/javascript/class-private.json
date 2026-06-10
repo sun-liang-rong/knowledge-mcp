@@ -1,0 +1,19 @@
+{
+  "id": "javascript_class_private",
+  "term": "Private Class Members",
+  "translation": "类私有成员",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "使用 # 前缀声明的类字段和方法是私有的，只能在类内部访问，外部无法访问。这是 JavaScript 原生的私有性支持（ES2022）。",
+  "actual_meaning": "私有成员提供了真正的封装性，与下划线约定（_name）不同，# 私有成员在语言层面强制不可访问。",
+  "when_used": "需要封装内部实现细节、防止外部直接修改状态、隐藏辅助方法时使用。",
+  "example": "class BankAccount {\n  #balance = 0; // 私有字段\n  #transactions = [];\n\n  constructor(owner) {\n    this.owner = owner; // 公有字段\n  }\n\n  // 私有方法\n  #recordTransaction(type, amount) {\n    this.#transactions.push({ type, amount, date: new Date() });\n  }\n\n  deposit(amount) {\n    this.#balance += amount;\n    this.#recordTransaction('deposit', amount);\n  }\n\n  getBalance() {\n    return this.#balance;\n  }\n}\n\nconst account = new BankAccount('Alice');\naccount.deposit(100);\nconsole.log(account.getBalance()); // 100\nconsole.log(account.#balance); // SyntaxError!\nconsole.log(account['#balance']); // undefined",
+  "best_practices": ["使用 # 前缀替代下划线约定实现真正的私有", "私有字段不能在子类中访问", "配合 getter/setter 控制访问", "TypeScript 的 private 是编译时检查，# 是运行时私有"],
+  "common_mistakes": ["忘记 # 前缀导致创建公有属性", "私有字段不能通过 this['#name'] 访问", "子类不能访问父类的私有字段"],
+  "error_cases": [{"error": "SyntaxError: Private field '#xxx' must be declared in an enclosing class", "solution": "私有字段必须在类中声明后才能使用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_class", "javascript_class_fields"], "next_skills": ["javascript_class_accessors"], "related_skills": ["javascript_class_static", "javascript_proxy_pattern"], "scenarios": ["封装内部状态", "防止外部修改", "API 设计"]},
+  "related_terms": ["class-fields", "class-static", "class-accessors", "proxy-pattern"],
+  "tags": ["class", "private", "encapsulation", "es2022"],
+  "source": "ECMAScript 2022"
+}

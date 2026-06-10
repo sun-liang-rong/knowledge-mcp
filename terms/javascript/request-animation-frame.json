@@ -1,0 +1,32 @@
+{
+  "id": "js_request_animation_frame",
+  "term": "requestAnimationFrame",
+  "translation": "动画帧",
+  "layer": "概念层",
+  "category": "javascript",
+  "sub_category": "JavaScript核心",
+  "difficulty": "intermediate",
+  "definition": "requestAnimationFrame（rAF）方法告诉浏览器在下一次重绘之前调用指定的回调函数，通常用于创建流畅的动画效果。回调的频率通常与屏幕刷新率一致（如60fps对应约16.7ms一帧）。",
+  "actual_meaning": "在实际开发中，requestAnimationFrame 是实现 JavaScript 动画的首选方案，相比 setInterval/setTimeout 有三大优势：与浏览器刷新率同步保证流畅性、页面不可见时自动暂停节省资源、浏览器可优化批量处理多动画。常用于 Canvas/WebGL 动画、DOM 动画、滚动动画、平滑过渡等场景。",
+  "when_used": "1. 创建 Canvas 或 WebGL 动画循环\n2. 实现自定义平滑过渡动画\n3. 平滑滚动效果\n4. 与滚动事件配合实现视差效果\n5. 读取需要在下一帧才能获取的布局信息",
+  "example": "```javascript\n// 基本动画循环\nfunction animate(timestamp) {\n  // timestamp 是当前时间戳\n  const progress = timestamp - startTime;\n  const ratio = Math.min(progress / duration, 1);\n\n  element.style.transform = `translateX(${ratio * distance}px)`;\n\n  if (ratio < 1) {\n    requestAnimationFrame(animate);\n  }\n}\n\nconst startTime = performance.now();\nrequestAnimationFrame(animate);\n\n// 取消动画帧\nconst frameId = requestAnimationFrame(animate);\ncancelAnimationFrame(frameId);\n\n// 帧率限制（如限制为30fps）\nlet lastTime = 0;\nfunction limitedLoop(timestamp) {\n  if (timestamp - lastTime >= 33.33) { // ~30fps\n    update();\n    lastTime = timestamp;\n  }\n  requestAnimationFrame(limitedLoop);\n}\n```",
+  "common_misunderstanding": "1. 认为 rAF 回调一定会以 60fps 执行，实际上在低性能设备或页面不可见时频率会降低甚至停止\n2. 在 rAF 回调中执行大量计算导致掉帧，rAF 不能保证不阻塞主线程，复杂计算应使用 Web Worker",
+  "error_cases": [
+    {
+      "error": "动画卡顿",
+      "description": "在 rAF 回调中执行大量 DOM 操作或计算，导致单帧耗时过长",
+      "solution": "将耗时计算移到 Web Worker，减少单帧 DOM 操作量，使用 transform/opacity 代替 top/left 实现动画"
+    },
+    {
+      "error": "页面后台时回调堆积",
+      "description": "页面切到后台后浏览器停止 rAF，恢复时可能出现大量回调",
+      "solution": "使用 timestamp 参数判断时间差，在时间差过大时重置动画状态"
+    }
+  ],
+  "related_terms": ["request-idle-callback", "queue-microtask", "event-loop", "performance"],
+  "tags": ["javascript", "核心", "动画", "dom-api", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "python_threading",
+  "term": "Threading",
+  "translation": "多线程",
+  "layer": "框架层",
+  "category": "python",
+  "sub_category": "Python",
+  "difficulty": "intermediate",
+  "definition": "threading是Python标准库模块，提供基于线程的并发执行能力。线程共享同一进程的内存空间，适合IO密集型任务，但由于GIL限制不适合CPU密集型任务。",
+  "actual_meaning": "threading模块适用于IO密集型场景，如网络请求、文件读写、数据库查询等。线程之间共享内存，因此需要使用Lock、Semaphore、Event、Condition等同步原语来保证线程安全。Python中的线程在IO等待时会释放GIL，所以多个IO操作可以并发执行，显著提升程序效率。",
+  "when_used": "1. IO密集型任务并发处理（如并发爬虫、批量API请求）\n2. GUI程序中保持界面响应（后台线程处理耗时操作）\n3. 定时任务和后台守护线程\n4. 需要共享内存的并发场景",
+  "example": "```python\nimport threading\nimport time\n\n# 使用Lock保证线程安全\nclass Counter:\n    def __init__(self):\n        self.value = 0\n        self.lock = threading.Lock()\n\n    def increment(self):\n        with self.lock:\n            self.value += 1\n\ndef worker(counter, n):\n    for _ in range(n):\n        counter.increment()\n\n# 启动多个线程\ncounter = Counter()\nthreads = [threading.Thread(target=worker, args=(counter, 10000)) for _ in range(5)]\nfor t in threads: t.start()\nfor t in threads: t.join()\nprint(f'最终值: {counter.value}')  # 50000\n```",
+  "common_misunderstanding": "1. 认为多线程可以加速CPU密集型任务，实际上是GIL限制导致无法并行\n2. 不使用锁保护共享数据，导致竞态条件（race condition）\n3. 混淆daemon线程和普通线程的区别，daemon线程在主程序退出时会被强制终止",
+  "error_cases": [
+    {
+      "error": "竞态条件导致数据不一致",
+      "description": "多个线程同时修改共享变量（如a += 1不是原子操作）",
+      "solution": "使用threading.Lock()或threading.RLock()保护临界区"
+    },
+    {
+      "error": "死锁（Deadlock）",
+      "description": "多个线程互相等待对方释放锁",
+      "solution": "按固定顺序获取锁，或使用with语句自动释放锁，设置超时"
+    }
+  ],
+  "related_terms": ["python_multiprocessing", "python_gil", "python_async", "python_concurrent"],
+  "tags": ["python", "Python", "intermediate", "多线程", "并发", "IO"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

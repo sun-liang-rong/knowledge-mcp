@@ -1,0 +1,19 @@
+{
+  "id": "security_iso27001",
+  "term": "ISO 27001",
+  "translation": "ISO 27001信息安全管理体系",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "国际标准化组织发布的信息安全管理体系（ISMS）标准，提供了建立、实施、维护和持续改进信息安全的系统化方法。",
+  "actual_meaning": "ISO 27001定义了信息安全管理体系的要求，包括风险评估、安全控制选择、实施和持续改进。附录A包含93个安全控制措施（2022版），涵盖组织、人员、物理和技术四个方面。认证需要通过第三方审核机构的审核，证书有效期3年，每年监督审核。",
+  "when_used": "1. 企业信息安全管理体系建设\n2. 国际业务安全认证\n3. 客户安全要求\n4. 供应链安全管理\n5. 云服务安全认证",
+  "example": "```javascript\n// ISO 27001实施框架\n\n// 1. 风险评估\nconst riskAssessment = {\n  // 资产识别\n  assets: [\n    { name: 'customer-data', type: 'information', value: 'high' },\n    { name: 'source-code', type: 'information', value: 'high' },\n    { name: 'production-server', type: 'system', value: 'critical' }\n  ],\n  \n  // 威胁识别\n  threats: [\n    { name: 'data-breach', likelihood: 'medium', impact: 'high' },\n    { name: 'ransomware', likelihood: 'low', impact: 'critical' },\n    { name: 'insider-threat', likelihood: 'low', impact: 'high' }\n  ],\n  \n  // 风险计算\n  calculateRisk(threat, vulnerability) {\n    return threat.likelihood * threat.impact;\n  }\n};\n\n// 2. 安全控制实施（附录A示例）\nconst securityControls = {\n  // A.5 组织控制\n  'A.5.1': '信息安全策略',\n  'A.5.2': '信息安全角色和职责',\n  'A.5.7': '威胁情报',\n  \n  // A.6 人员控制\n  'A.6.1': '入职筛查',\n  'A.6.2': '雇佣条款和条件',\n  'A.6.3': '信息安全意识、教育和培训',\n  \n  // A.7 物理控制\n  'A.7.1': '物理安全边界',\n  'A.7.2': '物理入口控制',\n  \n  // A.8 技术控制\n  'A.8.1': '用户终端设备',\n  'A.8.2': '特权访问权限',\n  'A.8.3': '信息访问限制',\n  'A.8.5': '安全认证',\n  'A.8.9': '配置管理',\n  'A.8.12': '数据泄露防护',\n  'A.8.13': '信息备份',\n  'A.8.16': '监控活动',\n  'A.8.24': '密码学使用'\n};\n\n// 3. 文档管理\nconst ismsDocuments = {\n  policies: ['info-security-policy', 'acceptable-use-policy', 'access-control-policy'],\n  procedures: ['incident-response', 'change-management', 'backup-recovery'],\n  records: ['risk-register', 'audit-logs', 'training-records'],\n  reviewCycle: 'annually'\n};\n\n// 4. 内部审核\nasync function conductInternalAudit() {\n  const auditChecklist = [\n    { control: 'A.8.2', check: '特权账户是否定期审查', status: null },\n    { control: 'A.8.5', check: '是否实施多因素认证', status: null },\n    { control: 'A.8.13', check: '备份是否定期测试恢复', status: null }\n  ];\n  \n  // 执行审核\n  for (const item of auditChecklist) {\n    item.status = await verifyControl(item.control);\n    item.findings = await collectEvidence(item.control);\n  }\n  \n  return auditChecklist;\n}\n```",
+  "best_practices": ["从风险评估开始", "高层管理者承诺和支持", "持续改进循环（PDCA）", "全员参与安全意识培训"],
+  "common_mistakes": ["只追求认证不注重实效", "风险评估不充分", "文档与实际脱节", "不持续改进"],
+  "error_cases": [{"error": "审核不通过", "solution": "识别不符合项，制定纠正措施"}, {"error": "安全事件", "solution": "启动事件响应，更新风险评估"}, {"error": "控制失效", "solution": "加强监控，定期测试控制有效性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["compliance", "security-basics"], "next_skills": ["security-audit", "risk-management"], "related_skills": ["compliance", "security-audit", "risk-management"], "scenarios": ["ISMS建设", "安全认证", "企业安全"]},
+  "related_terms": ["compliance", "security-audit", "risk-management", "soc2"],
+  "tags": ["安全", "合规", "ISO27001", "ISMS"],
+  "source": "ISO/IEC 27001:2022, ISO 27002:2022"
+}

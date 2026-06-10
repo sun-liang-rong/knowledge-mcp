@@ -1,0 +1,19 @@
+{
+  "id": "agent_reflexion_agent",
+  "term": "Reflexion Agent",
+  "translation": "反思型智能体",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "基于Reflexion框架的Agent架构，通过语言化的自我反思来从失败中学习。Agent执行后评估结果，如果失败则生成反思总结，将反思加入记忆后重新尝试，不断迭代改进。",
+  "actual_meaning": "Reflexion Agent的独特之处在于用自然语言反思替代梯度更新：执行失败→评估→生成文字反思（\"我上次失败是因为...\"）→将反思存入记忆→重新尝试。反思记忆在后续尝试中提供指导，类似人类的\"经验教训\"。",
+  "when_used": "代码生成和调试（反复尝试直到通过测试）、需要从失败中学习的任务、迭代改进型任务。",
+  "example": "class ReflexionAgent:\n    def __init__(self):\n        self.memory = ReflexionMemory()\n    \n    def run(self, task, max_trials=3):\n        for trial in range(max_trials):\n            # 执行任务（带反思记忆）\n            result = self.actor.act(task, self.memory.get_reflections())\n            # 评估结果\n            evaluation = self.evaluator.evaluate(task, result)\n            if evaluation.success:\n                return result\n            # 生成反思\n            reflection = self.reflector.reflect(\n                task=task, result=result,\n                feedback=evaluation.feedback\n            )\n            self.memory.add(reflection)  # 存储反思\n        return result",
+  "best_practices": ["反思要具体指出失败原因和改进方向", "限制最大尝试次数避免无限循环", "反思记忆要在多次尝试间保持和积累"],
+  "common_mistakes": ["反思过于笼统没有指导意义", "不积累反思导致每次尝试从零开始", "评估标准不明确导致反思方向偏差"],
+  "error_cases": [{"error": "多次反思后仍无法找到正确方向", "solution": "设置最大尝试次数，超过后升级为人类协助或切换策略"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["agent-reflection", "plan-and-execute"], "next_skills": [], "related_skills": ["agent-evaluation", "agent-reasoning"], "scenarios": ["代码生成调试", "写作迭代改进", "策略优化"]},
+  "related_terms": ["agent-reflection", "agent-planning", "agent-evaluation"],
+  "tags": ["agent", "reflexion", "self-improvement", "architecture"],
+  "source": "Shinn et al., 2023 - Reflexion: Language Agents with Verbal Reinforcement Learning"
+}

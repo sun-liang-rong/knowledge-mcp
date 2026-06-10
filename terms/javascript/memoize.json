@@ -1,0 +1,19 @@
+{
+  "id": "javascript_memoize",
+  "term": "Memoization",
+  "translation": "记忆化",
+  "layer": "最佳实践层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "记忆化是一种优化技术，通过缓存函数的计算结果，当使用相同参数再次调用时直接返回缓存值，避免重复计算。",
+  "actual_meaning": "记忆化是用空间换时间的优化策略，适合纯函数和计算密集型操作。React 的 useMemo、Vue 的 computed 都是记忆化的应用。",
+  "when_used": "需要优化递归函数、缓存计算结果、避免重复的昂贵计算时使用。",
+  "example": "// 基本记忆化函数\nfunction memoize(fn) {\n  const cache = new Map();\n  return function(...args) {\n    const key = JSON.stringify(args);\n    if (cache.has(key)) return cache.get(key);\n    const result = fn.apply(this, args);\n    cache.set(key, result);\n    return result;\n  };\n}\n\n// 斐波那契（优化前 O(2^n)，优化后 O(n)）\nconst fibonacci = memoize(function(n) {\n  if (n <= 1) return n;\n  return fibonacci(n - 1) + fibonacci(n - 2);\n});\n\nfibonacci(50); // 快速返回 12586269025\n\n// 带缓存失效的记忆化\nfunction memoizeWithExpiry(fn, ttl = 60000) {\n  const cache = new Map();\n  return function(...args) {\n    const key = JSON.stringify(args);\n    const cached = cache.get(key);\n    if (cached && Date.now() - cached.time < ttl) {\n      return cached.value;\n    }\n    const result = fn.apply(this, args);\n    cache.set(key, { value: result, time: Date.now() });\n    return result;\n  };\n}",
+  "best_practices": ["只对纯函数使用记忆化", "注意缓存的内存占用", "提供缓存清除机制", "考虑使用 WeakMap 避免内存泄漏"],
+  "common_mistakes": ["对非纯函数使用记忆化导致错误", "缓存键生成不当导致缓存命中率低", "缓存无限增长导致内存泄漏"],
+  "error_cases": [{"error": "缓存导致返回过期数据", "solution": "实现缓存失效机制（TTL 或手动清除）"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_closure", "javascript_functional_programming"], "next_skills": ["javascript_debounce", "javascript_throttle"], "related_skills": ["javascript_performance", "javascript_proxy_pattern"], "scenarios": ["递归优化", "计算缓存", "API 响应缓存"]},
+  "related_terms": ["debounce", "throttle", "cache", "performance"],
+  "tags": ["optimization", "cache", "memoization", "performance"],
+  "source": "Functional Programming"
+}

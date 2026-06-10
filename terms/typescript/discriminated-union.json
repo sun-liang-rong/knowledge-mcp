@@ -1,0 +1,25 @@
+{
+  "id": "typescript_discriminated_union",
+  "term": "Discriminated Union",
+  "translation": "可辨识联合类型",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "使用共同的字面量属性区分联合类型中的不同成员",
+  "actual_meaning": "可辨识联合是TypeScript中处理代数数据类型的模式。通过一个共同的discriminant属性（通常是字面量类型），TypeScript能在条件分支中自动缩窄类型",
+  "when_used": "1. 处理多种状态的数据\n2. Redux action类型\n3. API响应类型\n4. 事件处理",
+  "example": "```typescript\n// 状态模式\ntype Success = { status: 'success'; data: string[] };\ntype Error = { status: 'error'; message: string };\ntype Loading = { status: 'loading' };\ntype ApiResponse = Success | Error | Loading;\n\nfunction handleResponse(res: ApiResponse) {\n  switch (res.status) {\n    case 'success':\n      return res.data.map(item => item.toUpperCase());\n    case 'error':\n      return res.message;\n    case 'loading':\n      return 'Loading...';\n  }\n}\n\n// Redux Action\ntype Action =\n  | { type: 'INCREMENT'; payload: number }\n  | { type: 'DECREMENT'; payload: number }\n  | { type: 'RESET' };\n\nfunction reducer(state: number, action: Action): number {\n  switch (action.type) {\n    case 'INCREMENT': return state + action.payload;\n    case 'DECREMENT': return state - action.payload;\n    case 'RESET': return 0;\n  }\n}\n```",
+  "best_practices": ["使用never类型检查穷尽性", "discriminant使用字面量类型", "配合switch语句使用"],
+  "common_mistakes": ["不处理所有分支", "discriminant属性名不一致", "忘记在switch中缩窄类型"],
+  "error_cases": [{"error": "类型未正确缩窄", "solution": "确保switch语句覆盖所有discriminant值"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["typescript-union", "typescript-type-guard"],
+    "next_skills": ["conditional-types", "exhaustive-check"],
+    "related_skills": ["type-guard", "never"],
+    "scenarios": ["状态机", "Redux", "API处理"]
+  },
+  "related_terms": ["type-guard", "never", "conditional-types"],
+  "tags": ["TypeScript", "联合类型", "类型缩窄"],
+  "source": "TypeScript Handbook"
+}

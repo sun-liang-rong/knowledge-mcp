@@ -1,0 +1,19 @@
+{
+  "id": "opencode_neovim-lsp",
+  "term": "Neovim LSP",
+  "translation": "Neovim 语言服务器协议",
+  "layer": "框架层",
+  "category": "opencode",
+  "difficulty": "advanced",
+  "definition": "Neovim 内置的 LSP 客户端支持，通过语言服务器协议提供代码补全、跳转、诊断等功能。",
+  "actual_meaning": "Neovim 0.5+ 原生支持 LSP，无需外部插件即可获得现代 IDE 的代码智能功能，配合 nvim-lspconfig 可快速配置多种语言。",
+  "when_used": "在 Neovim 中进行开发、需要配置语言智能功能、或构建高效的终端开发环境时。",
+  "example": "```lua\n-- init.lua 中配置 LSP\nlocal lspconfig = require('lspconfig')\n\n-- 配置 TypeScript LSP\nlspconfig.tsserver.setup{\n  on_attach = function(client, bufnr)\n    local bufopts = { noremap=true, silent=true, buffer=bufnr }\n    vim.keymap.set('n', 'gd', vim.lsp.buf.definition, bufopts)\n    vim.keymap.set('n', 'K', vim.lsp.buf.hover, bufopts)\n    vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename, bufopts)\n    vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action, bufopts)\n  end\n}\n\n-- 配置 Python LSP\nlspconfig.pyright.setup{}\n\n-- 使用 mason.nvim 管理 LSP 服务器\nrequire('mason').setup()\nrequire('mason-lspconfig').setup()\n```",
+  "best_practices": ["使用 mason.nvim 管理 LSP 服务器安装", "配置 on_attach 设置按键映射", "使用 cmp-nvim-lsp 增强补全"],
+  "common_mistakes": ["LSP 服务器未安装导致功能不可用", "按键映射冲突", "不配置 on_attach 导致功能不完整"],
+  "error_cases": [{"error": "LSP server not starting", "solution": "检查 LSP 服务器是否安装并可用"}, {"error": "No completions showing", "solution": "配置 nvim-cmp 或其他补全插件"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["neovim-basics", "language-server"], "next_skills": ["tree-sitter"], "related_skills": ["language-server", "code-completion"], "scenarios": ["Neovim 配置", "终端开发", "高效编辑"]},
+  "related_terms": ["language-server", "code-completion", "tree-sitter"],
+  "tags": ["neovim", "lsp", "terminal", "configuration"],
+  "source": "https://neovim.io/doc/user/lsp.html"
+}

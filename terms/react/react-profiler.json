@@ -1,0 +1,21 @@
+{
+  "id": "react_react-profiler",
+  "term": "React Profiler",
+  "翻译": "React性能分析器",
+  "translation": "React性能分析器",
+  "layer": "最佳实践层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "React DevTools中的性能分析工具，用于测量组件树的渲染性能，包括渲染次数、渲染耗时和原因。",
+  "实际_meaning": "在实际开发中用于发现性能瓶颈、识别不必要的重渲染、优化渲染性能。可通过DevTools UI或<Profiler>组件编程使用。",
+  "实际_meaning": "在实际开发中用于发现性能瓶颈、识别不必要的重渲染、优化渲染性能。可通过DevTools UI或<Profiler>组件编程使用。",
+  "when_used": "页面卡顿需要排查、优化渲染性能、监控生产环境渲染指标时使用。",
+  "example": "import { Profiler } from 'react'\nfunction onRenderCallback(id, phase, actualDuration) {\n  console.log(`${id} ${phase}: ${actualDuration}ms`)\n}\n<Profiler id=\"App\" onRender={onRenderCallback}>\n  <App />\n</Profiler>",
+  "best_practices": ["在开发环境使用DevTools Profiler分析", "记录production build的渲染数据", "使用why-did-you-render辅助定位"],
+  "common_mistakes": ["在生产环境使用Profiler增加开销", "只看总耗时忽略单次渲染", "未录制就分析导致数据不完整"],
+  "error_cases": [{"error": "Profiler显示组件频繁重渲染", "solution": "检查父组件是否传递了新的引用值，使用memo/useMemo/useCallback优化"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["react_component", "react_performance"], "next_skills": ["react_optimization", "react_monitoring"], "related_skills": ["react_performance", "react_react-devtools-inspect"], "scenarios": ["性能分析", "渲染优化", "瓶颈定位"]},
+  "related_terms": ["React DevTools", "memo", "useMemo", "why-did-you-render"],
+  "tags": ["性能", "分析", "DevTools", "优化"],
+  "source": "React官方文档"
+}

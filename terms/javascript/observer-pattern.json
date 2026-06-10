@@ -1,0 +1,19 @@
+{
+  "id": "javascript_observer_pattern",
+  "term": "Observer Pattern",
+  "translation": "观察者模式",
+  "layer": "架构层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "观察者模式定义了一种一对多的依赖关系，当一个对象（Subject）状态变化时，所有依赖它的对象（Observers）都会被通知并自动更新。",
+  "actual_meaning": "观察者模式是事件系统、响应式编程、状态管理的基础。DOM 事件、Node.js EventEmitter、Vue 的响应式系统都基于此模式。",
+  "when_used": "需要实现事件系统、状态变化通知、组件间通信、响应式数据绑定时使用。",
+  "example": "class EventEmitter {\n  #listeners = new Map();\n\n  on(event, callback) {\n    if (!this.#listeners.has(event)) {\n      this.#listeners.set(event, new Set());\n    }\n    this.#listeners.get(event).add(callback);\n    return () => this.off(event, callback); // 返回取消函数\n  }\n\n  off(event, callback) {\n    this.#listeners.get(event)?.delete(callback);\n  }\n\n  emit(event, ...args) {\n    this.#listeners.get(event)?.forEach(cb => cb(...args));\n  }\n}\n\n// 使用\nconst emitter = new EventEmitter();\nconst unsubscribe = emitter.on('data', (data) => {\n  console.log('Received:', data);\n});\n\nemitter.emit('data', { id: 1 }); // 'Received: { id: 1 }'\nunsubscribe(); // 取消订阅\nemitter.emit('data', { id: 2 }); // 无输出",
+  "best_practices": ["提供取消订阅机制防止内存泄漏", "事件名称使用常量定义", "考虑异步事件处理", "在组件卸载时清理订阅"],
+  "common_mistakes": ["忘记取消订阅导致内存泄漏", "事件回调中抛错影响其他观察者", "循环触发事件"],
+  "error_cases": [{"error": "内存泄漏：事件监听器未清理", "solution": "在组件卸载时调用 unsubscribe 或 removeAllListeners"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_class", "javascript_closure"], "next_skills": ["javascript_pub_sub", "javascript_strategy_pattern"], "related_skills": ["javascript_events", "javascript_proxy_pattern"], "scenarios": ["事件系统", "状态管理", "组件通信", "响应式编程"]},
+  "related_terms": ["EventEmitter", "pub-sub", "events", "signals"],
+  "tags": ["pattern", "observer", "event", "reactive"],
+  "source": "Design Patterns"
+}

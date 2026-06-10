@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_selection",
+  "term": "Prompt Selection",
+  "translation": "提示选择",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "从预定义的提示库中为当前任务自动选择最佳提示模板的方法",
+  "actual_meaning": "在实际开发中，维护一个提示模板库，通过任务描述匹配、历史效果评估等方式选择最优提示",
+  "when_used": "当有多个可用提示模板，需要为特定任务选择最合适的一个时",
+  "example": "```python\nclass PromptSelector:\n    def __init__(self, prompt_library):\n        self.library = prompt_library\n        self.performance_log = {}\n    \n    def select(self, task):\n        # 基于任务特征匹配\n        candidates = []\n        for prompt in self.library:\n            relevance = compute_relevance(task, prompt.description)\n            historical = self.get_historical_performance(prompt.id)\n            score = relevance * 0.6 + historical * 0.4\n            candidates.append((prompt, score))\n        \n        best = max(candidates, key=lambda x: x[1])\n        return best[0]\n```",
+  "best_practices": ["维护结构化的提示库", "记录每个提示的使用效果", "支持基于反馈的自动优化", "定期评估和更新提示库"],
+  "common_mistakes": ["提示库缺乏组织和分类", "选择算法过于简单", "未记录选择效果无法优化"],
+  "error_cases": [{"error": "选择的提示与任务不匹配", "solution": "增加人工审核机制和自动回退"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["prompt-routing-pe"], "related_skills": ["prompt-ensemble-pe", "prompt-calibration-pe"], "scenarios": ["提示管理", "任务适配", "自动化部署"]},
+  "related_terms": ["prompt-selection", "prompt-routing-pe", "prompt-ensemble-pe"],
+  "tags": ["selection", "library", "optimization", "matching"],
+  "source": "Prompt Selection Research"
+}

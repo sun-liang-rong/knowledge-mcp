@@ -1,0 +1,19 @@
+{
+  "id": "database_index-fragmentation",
+  "term": "Index Fragmentation",
+  "translation": "索引碎片",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "由于频繁的插入、更新和删除操作，索引页中出现大量空闲空间或逻辑顺序与物理存储顺序不一致的现象。",
+  "actual_meaning": "内部碎片导致每个索引页存储的数据减少，增加I/O次数。外部碎片导致逻辑连续的数据在磁盘上不连续，降低顺序扫描效率。",
+  "when_used": "索引查询性能逐渐下降时；大量DML操作后的定期维护；数据库性能基线评估。",
+  "example": "-- SQL Server检查索引碎片\nSELECT\n  OBJECT_NAME(ips.object_id) AS table_name,\n  i.name AS index_name,\n  ips.avg_fragmentation_in_percent\nFROM sys.dm_db_index_physical_stats(DB_ID(), NULL, NULL, NULL, 'LIMITED') ips\nJOIN sys.indexes i ON ips.object_id = i.object_id AND ips.index_id = i.index_id\nWHERE ips.avg_fragmentation_in_percent > 10;\n\n-- PostgreSQL REINDEX\nREINDEX INDEX idx_users_email;",
+  "best_practices": ["定期监控索引碎片率", "碎片率30%以上考虑重建索引", "在业务低峰期执行索引维护", "使用ONLINE选项减少维护对业务的影响"],
+  "common_mistakes": ["忽略索引碎片导致查询性能持续下降", "频繁重建索引浪费资源", "重建索引时锁表影响业务", "不区分内部碎片和外部碎片的处理策略"],
+  "error_cases": [{"error": "索引碎片率超过50%，范围查询性能下降明显", "solution": "执行索引重建（REBUILD），使用ONLINE选项避免锁表，之后设置定期维护计划"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_b-tree-index", "database_query-optimization"], "next_skills": ["database_query-plan", "database_partitioning"], "related_skills": ["database_b-tree-index", "database_vacuum"], "scenarios": ["索引性能维护", "数据库定期优化", "大表索引管理"]},
+  "related_terms": ["b-tree-index", "vacuum", "query-optimization"],
+  "tags": ["index", "fragmentation", "maintenance", "performance"],
+  "source": "数据库性能调优"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rag_code-splitter",
+  "term": "Code Splitter",
+  "translation": "代码分割器",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "按照代码的语法结构(函数、类、模块等)进行智能分割的策略，使用AST(抽象语法树)保持代码语义完整性。",
+  "actual_meaning": "Code Splitter在实际开发中用于构建代码库的RAG系统(如代码助手、文档生成)，确保每个块包含完整的代码单元。",
+  "when_used": "当需要对源代码进行向量化索引、构建代码搜索或代码助手时使用代码分割器。",
+  "example": "// Code Splitter (基于AST)\nimport { CodeTextSplitter } from 'langchain/text_splitter';\n\nconst splitter = new CodeTextSplitter({\n  language: 'typescript',\n  chunkSize: 2000,\n  chunkOverlap: 200\n});\n\nconst chunks = await splitter.splitText(sourceCode);\n\n// 输出示例:\n// Chunk 1: \"class UserService {\\n  async findUser(id) { ... }\\n}\"\n// Chunk 2: \"class OrderService {\\n  async createOrder(data) { ... }\\n}\"\n\n// Tree-sitter AST分割\nfunction codeSplit(code, language) {\n  const parser = new Parser();\n  parser.setLanguage(treeSitterLanguages[language]);\n  const tree = parser.parse(code);\n  \n  const chunks = [];\n  function walk(node) {\n    if (['function_declaration', 'class_declaration', 'method_definition']\n        .includes(node.type)) {\n      chunks.push({\n        code: code.slice(node.startIndex, node.endIndex),\n        type: node.type,\n        name: node.childForFieldName('name')?.text\n      });\n    }\n    for (const child of node.namedChildren) {\n      walk(child);\n    }\n  }\n  walk(tree.rootNode);\n  return chunks;\n}",
+  "best_practices": ["使用AST保证代码单元完整", "保留函数/类名作为元数据", "包含必要的import和依赖", "按语言选择合适的解析器"],
+  "common_mistakes": ["在函数中间截断", "丢失import语句", "不保留函数签名"],
+  "error_cases": [{"error": "代码块缺少依赖", "solution": "将import/include语句作为公共前缀"}, {"error": "AST解析失败", "solution": "回退到基于换行符的简单分割"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag_json-splitter"], "next_skills": ["rag_recursive-character-splitter"], "related_skills": ["rag_semantic-splitter"], "scenarios": ["代码搜索", "代码助手", "文档生成"]},
+  "related_terms": ["text-splitter", "ast", "code-search"],
+  "tags": ["splitting", "code", "ast"],
+  "source": "LangChain CodeTextSplitter"
+}

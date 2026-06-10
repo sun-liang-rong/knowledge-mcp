@@ -1,0 +1,19 @@
+{
+  "id": "rag_chunk_hierarchical",
+  "term": "Hierarchical Chunking",
+  "translation": "层级分块",
+  "layer": "框架层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "将文档按层级结构进行分块，建立父子关系和兄弟关系的多级索引",
+  "actual_meaning": "在实际开发中，将文档分割为文档>章节>段落>句子等多级结构，每级都有独立索引，支持不同粒度的检索和导航",
+  "when_used": "当文档结构层次分明，需要支持多粒度检索时",
+  "example": "```python\nclass HierarchicalChunker:\n    def chunk(self, document):\n        hierarchy = {\n            'level_0': [document],  # 文档级\n            'level_1': split_by_chapter(document),  # 章节级\n            'level_2': split_by_paragraph(document),  # 段落级\n            'level_3': split_by_sentence(document)   # 句子级\n        }\n        \n        # 建立父子关系\n        for level in range(len(hierarchy) - 1):\n            for parent in hierarchy[f'level_{level}']:\n                children = find_children(parent, hierarchy[f'level_{level+1}'])\n                parent.children = children\n                for child in children:\n                    child.parent = parent\n        \n        return hierarchy\n```",
+  "best_practices": ["根据文档结构设计层级", "每层级独立索引", "维护父子关系一致性", "支持跨层级检索"],
+  "common_mistakes": ["层级划分不符合文档实际结构", "层级过深增加管理复杂度", "未维护层级关系导致导航失败"],
+  "error_cases": [{"error": "层级关系断裂导致无法从子节点找到父节点", "solution": "建立双向引用并定期验证关系完整性"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["auto-merging", "parent-child-chunking"], "next_skills": [], "related_skills": ["multi-index-retrieval", "small-to-big"], "scenarios": ["结构化文档", "法律/学术文档", "技术手册"]},
+  "related_terms": ["auto-merging", "parent-child-chunking", "chunk-metadata"],
+  "tags": ["chunking", "hierarchy", "structure", "multi-granularity"],
+  "source": "Hierarchical Document Processing"
+}

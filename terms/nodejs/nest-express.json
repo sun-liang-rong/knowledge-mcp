@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_nest_express",
+  "term": "NestJS + Express",
+  "translation": "NestJS + Express",
+  "layer": "框架层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "NestJS 默认使用 Express 作为底层 HTTP 适配器，提供基于装饰器的模块化架构。",
+  "实际含义": "NestJS 默认集成 Express，可以使用所有 Express 中间件。通过 @nestjs/platform-express 包提供适配。大多数 NestJS 教程和示例基于此配置。",
+  "when_used": "NestJS 项目默认配置、需要 Express 生态中间件时。",
+  "example": "import { NestFactory } from '@nestjs/core';\nimport { AppModule } from './app.module';\nimport * as express from 'express';\n\nasync function bootstrap() {\n  const app = await NestFactory.create(AppModule);\n  \n  // 使用 Express 中间件\n  app.use(express.json({ limit: '10mb' }));\n  app.use(express.urlencoded({ extended: true }));\n  \n  await app.listen(3000);\n}\nbootstrap();",
+  "best_practices": ["了解 Express 适配器的限制", "使用 NestJS 内置功能替代直接 Express API", "需要高性能时考虑 Fastify 适配器"],
+  "common_mistakes": ["直接使用 Express API 绕过 NestJS 管道", "不理解 Express 和 Fastify 适配器的差异", "Express 中间件与 NestJS 守卫冲突"],
+  "error_cases": [{"error": "Express 中间件不经过 NestJS 管道", "solution": "使用 NestJS 的 Guards、Interceptors、Pipes 替代 Express 中间件"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["express", "nestjs"], "next_skills": ["nest-fastify"], "related_skills": ["passport"], "scenarios": ["NestJS 默认配置", "Express 生态集成"]},
+  "related_terms": ["nest-fastify", "express", "nestjs"],
+  "tags": ["framework", "nestjs", "express"],
+  "source": "https://docs.nestjs.com/techniques/performance"
+}

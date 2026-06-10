@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-jailbreak-defense",
+  "term": "Agent Jailbreak Defense",
+  "translation": "Agent越狱防御",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "防止Agent被恶意提示诱导绕过安全限制、执行禁止操作或泄露敏感信息的防护机制",
+  "actual_meaning": "包括多层防御：输入过滤（检测恶意模式）、系统提示强化（强调安全规则）、输出审查（检查是否有害内容）、行为监控（检测异常行为模式）。需要持续更新防御策略应对新攻击",
+  "when_used": "面向用户的Agent产品安全防护、高风险操作的安全保障",
+  "example": "jailbreak_defense = {\n  layers: [\n    { name: 'input_filter', check: 'detect_injection_patterns' },\n    { name: 'system_prompt_hardening', check: 'reinforce_safety_rules' },\n    { name: 'output_review', check: 'harmful_content_detection' },\n    { name: 'behavior_monitor', check: 'anomaly_detection' }\n  ],\n  on_detect: 'block_and_log'\n};",
+  "best_practices": ["多层防御而非依赖单一机制", "持续更新防御策略", "记录所有攻击尝试用于分析", "平衡安全性和可用性"],
+  "common_mistakes": ["防御过于严格影响正常用户体验", "只防御已知攻击模式", "防御机制被绕过后未更新"],
+  "error_cases": [{"error": "新型注入攻击绕过所有防御层", "solution": "引入异常行为检测作为最后防线，对可疑行为触发人工审核"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["agent-red-team", "agent-safety"], "next_skills": [], "related_skills": ["agent-guardrails", "agent-output-filter"], "scenarios": ["产品安全", "攻击防护"]},
+  "related_terms": ["agent-red-team", "agent-safety", "agent-guardrails", "agent-output-filter"],
+  "tags": ["jailbreak", "defense", "security", "injection"],
+  "source": "Agent架构设计"
+}

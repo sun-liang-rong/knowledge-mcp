@@ -1,0 +1,19 @@
+{
+  "id": "agent_reasoning_abductive",
+  "term": "Abductive Reasoning",
+  "translation": "溯因推理",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "从观察到的结果出发，推断最可能的解释或原因的推理方式，即'最佳解释推理'",
+  "actual_meaning": "在实际开发中，Agent根据观察到的现象或错误症状，推断最可能的原因，常用于故障诊断、异常分析等场景",
+  "when_used": "当需要从结果推断原因，如调试错误、诊断问题、分析用户行为时",
+  "example": "```python\ndef abductive_reasoning(observations, hypotheses):\n    scored_hypotheses = []\n    for h in hypotheses:\n        explanation_power = evaluate_explanation(h, observations)\n        simplicity = ocams_razor(h)\n        prior_probability = get_prior(h)\n        score = explanation_power * simplicity * prior_probability\n        scored_hypotheses.append((h, score))\n    return max(scored_hypotheses, key=lambda x: x[1])\n```",
+  "best_practices": ["维护候选假设库", "使用奥卡姆剃刀原则简化", "结合先验知识评估假设", "验证最佳假设的一致性"],
+  "common_mistakes": ["忽略不常见但正确的解释", "过度依赖先验偏见", "未排除已知不可能的原因"],
+  "error_cases": [{"error": "最可能的解释实际上不正确", "solution": "保留多个候选假设并设计验证实验"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-reasoning-chain"], "next_skills": [], "related_skills": ["agent-reasoning-deductive", "agent-reasoning-inductive"], "scenarios": ["故障诊断", "异常检测", "医疗推理"]},
+  "related_terms": ["agent-reasoning", "agent-reasoning-chain"],
+  "tags": ["reasoning", "abductive", "diagnosis"],
+  "source": "Philosophy of Science + AI Reasoning"
+}

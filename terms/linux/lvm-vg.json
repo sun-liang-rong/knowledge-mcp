@@ -1,0 +1,19 @@
+{
+  "id": "linux_lvm-vg",
+  "term": "LVM Volume Group",
+  "translation": "LVM 卷组",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "LVM Volume Group (VG) 是由一个或多个物理卷组成的存储池，从中可以创建逻辑卷。",
+  "actual_meaning": "VG 将多个物理磁盘聚合为一个统一的存储池，实现灵活的存储分配。",
+  "when_used": "使用 LVM 管理存储时创建卷组作为存储池。",
+  "example": "# 创建卷组\nsudo vgcreate vg_data /dev/sdb /dev/sdc\n\n# 查看卷组\nsudo vgs\nsudo vgdisplay vg_data\n\n# 扩展卷组\nsudo vgextend vg_data /dev/sdd\n\n# 缩减卷组\nsudo pvmove /dev/sdb\nsudo vgreduce vg_data /dev/sdb\n\n# 重命名卷组\nsudo vgrename vg_data vg_new\n\n# 激活/停用卷组\nsudo vgchange -a y vg_data\nsudo vgchange -a n vg_data",
+  "best_practices": ["为 VG 使用有意义的名称", "监控 VG 的空间使用", "扩展 VG 前先创建 PV", "备份 VG 配置 vgcfgbackup"],
+  "common_mistakes": ["VG 空间不足未及时扩展", "VG 名称冲突", "未备份 VG 配置导致灾难恢复困难"],
+  "error_cases": [{"error": "Volume group not found", "solution": "使用 vgscan 扫描或检查 VG 名称"}, {"error": "Insufficient free space", "solution": "使用 vgextend 添加更多 PV"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["lvm-pv"], "next_skills": ["lvm-lv"], "related_skills": ["lvm-pv"], "scenarios": ["存储池管理", "动态扩展", "存储迁移"]},
+  "related_terms": ["lvm-pv", "lvm-lv"],
+  "tags": ["lvm", "volume-group", "storage", "disk-management"],
+  "source": "LVM Documentation"
+}

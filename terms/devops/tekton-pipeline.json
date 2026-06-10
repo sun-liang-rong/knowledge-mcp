@@ -1,0 +1,19 @@
+{
+  "id": "devops_tekton_pipeline",
+  "term": "Tekton Pipeline",
+  "translation": "Tekton 流水线",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "Tekton中定义CI/CD流水线的Kubernetes原生资源，由多个Task组成，支持参数化、条件执行和结果传递。",
+  "actual_meaning": "Tekton Pipeline是Kubernetes CRD资源，定义了Task的执行顺序和依赖关系。每个Pipeline通过PipelineSpec声明参数、资源、Tasks和结果。Task之间通过Results和Workspaces共享数据。完全运行在Kubernetes上，是云原生CI/CD的标准方案。",
+  "when_used": "1. Kubernetes原生的CI/CD流水线\n2. 需要跨集群的构建和部署\n3. 需要与Kubernetes资源深度集成\n4. 构建云原生应用的标准流水线",
+  "example": "```yaml\napiVersion: tekton.dev/v1\nkind: Pipeline\nmetadata:\n  name: build-and-deploy\nspec:\n  params:\n    - name: repo-url\n      type: string\n    - name: image-name\n      type: string\n  workspaces:\n    - name: shared-workspace\n  tasks:\n    - name: clone\n      taskRef:\n        name: git-clone\n      params:\n        - name: url\n          value: $(params.repo-url)\n      workspaces:\n        - name: output\n          workspace: shared-workspace\n    - name: build\n      taskRef:\n        name: kaniko\n      runAfter: [clone]\n      params:\n        - name: IMAGE\n          value: $(params.image-name)\n      workspaces:\n        - name: source\n          workspace: shared-workspace\n```",
+  "best_practices": ["使用Workspaces在Task间共享数据", "通过Results传递Task输出", "使用when表达式实现条件执行"],
+  "common_mistakes": ["Task间依赖未通过runAfter声明导致并行执行", "Workspace未正确绑定导致Task失败", "参数类型不匹配导致运行错误"],
+  "error_cases": [{"error": "PipelineRun failed", "solution": "使用tkn pipelinerun logs查看具体失败的Task日志"}, {"error": "Workspace not bound", "solution": "在PipelineRun中正确绑定PersistentVolumeClaim或ConfigMap"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["tekton"], "next_skills": ["tekton-trigger", "tekton-dashboard"], "related_skills": ["jenkins-pipeline"], "scenarios": ["云原生CI/CD", "Kubernetes构建流水线"]},
+  "related_terms": ["devops_tekton", "devops_tekton_task"],
+  "tags": ["devops", "CI/CD", "Tekton", "Kubernetes", "云原生"],
+  "source": "开发者知识图谱"
+}

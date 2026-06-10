@@ -1,0 +1,19 @@
+{
+  "id": "devops_gitlab_ci_templates",
+  "term": "GitLab CI Templates",
+  "translation": "GitLab CI 模板",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "GitLab CI中通过include和extends关键字引用预定义的Job模板，实现CI/CD配置的复用和标准化。",
+  "actual_meaning": "GitLab CI提供多层模板机制：项目内模板通过extends继承，跨项目模板通过include:file引入，官方模板通过include:template引入。支持多级继承和anchor（&/*）重用。是GitLab CI标准化的核心机制。",
+  "when_used": "1. 统一团队的Job定义规范\n2. 跨项目共享CI/CD配置\n3. 使用GitLab官方提供的语言模板\n4. 组织级别的CI标准化",
+  "example": "```yaml\n# 官方模板引入\ninclude:\n  - template: Security/SAST.gitlab-ci.yml\n  - project: 'devops/ci-templates'\n    file: '/templates/deploy.yml'\n\n# 基础模板\n.build_template:\n  image: node:18\n  cache:\n    key: ${CI_COMMIT_REF_SLUG}\n    paths:\n      - node_modules/\n  before_script:\n    - npm ci\n\n# Job继承\ntest:\n  extends: .build_template\n  script:\n    - npm test\n\nlint:\n  extends: .build_template\n  script:\n    - npm run lint\n```",
+  "best_practices": ["使用.前缀定义隐藏Job作为模板", "优先使用include:template引入官方模板", "使用extends而非anchor实现模板继承"],
+  "common_mistakes": ["过度嵌套extends导致调试困难", "include的文件不存在导致流水线报错", "混淆extends和anchor的合并规则"],
+  "error_cases": [{"error": "Included file not found", "solution": "检查include的项目路径、文件路径和ref是否正确"}, {"error": "Template merge conflict", "solution": "使用!reference标签或调整继承顺序解决合并冲突"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["gitlab-ci"], "next_skills": ["gitlab-ci-services", "gitlab-ci-environments"], "related_skills": ["github-actions-reusable"], "scenarios": ["团队CI标准化", "跨项目配置共享"]},
+  "related_terms": ["devops_gitlab_ci"],
+  "tags": ["devops", "CI/CD", "GitLab", "模板", "复用"],
+  "source": "开发者知识图谱"
+}

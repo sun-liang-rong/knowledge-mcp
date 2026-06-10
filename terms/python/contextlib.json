@@ -1,0 +1,28 @@
+{
+  "id": "python_contextlib",
+  "term": "contextlib",
+  "translation": "上下文管理器工具库",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "contextlib提供创建和使用上下文管理器的工具函数，最常用的是@contextmanager装饰器。",
+  "actual_meaning": "简化上下文管理器的编写，避免实现__enter__和__exit__方法，用生成器风格写资源管理逻辑。",
+  "when_used": "管理数据库连接、文件句柄、锁、临时状态修改等需要配对获取/释放的资源。",
+  "example": "from contextlib import contextmanager\n\n@contextmanager\ndef timer():\n    import time\n    start = time.time()\n    yield\n    print(f'Elapsed: {time.time() - start:.2f}s')\n\nwith timer():\n    do_something()",
+  "best_practices": [
+    "使用@contextmanager简化简单上下文管理器",
+    "使用suppress()替代try/except忽略特定异常",
+    "使用closing()管理不支持with的对象"
+  ],
+  "common_mistakes": [
+    "yield前后的代码分别对应__enter__和__exit__",
+    "忘记yield导致上下文管理器不工作"
+  ],
+  "error_cases": [
+    {"error": "@contextmanager中yield后发生异常", "solution": "在yield处用try/except处理异常或让它传播"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["context-manager", "exceptions"], "next_skills": ["resource-management", "async-context"], "related_skills": ["context-manager", "magic-methods"], "scenarios": ["资源管理", "性能监控"]},
+  "related_terms": ["context-manager", "exceptions"],
+  "tags": ["上下文管理", "资源管理", "工具库"],
+  "source": "Python标准库contextlib模块"
+}

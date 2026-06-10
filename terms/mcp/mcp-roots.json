@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_roots",
+  "term": "MCP Roots",
+  "translation": "MCP根路径",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中Client告知Server可访问的文件系统根路径或URI列表，让Server知道可以操作哪些范围的资源，实现文件访问范围的声明式控制。",
+  "actual_mean义": "Client通过roots/list告诉Server用户授权访问的文件系统路径或URI。Server据此限制文件操作范围，避免越权访问。例如IDE告诉MCP Server只能访问当前项目目录。支持listChanged通知动态更新。",
+  "when_used": "文件系统操作需要范围限制、IDE集成需要限定工作目录、安全场景需要声明可访问范围。",
+  "example": "# Client声明根路径\nawait client.set_roots([\n    {\n        'uri': 'file:///home/user/projects/my-app',\n        'name': '我的项目'\n    },\n    {\n        'uri': 'file:///home/user/documents',\n        'name': '文档目录'\n    }\n])\n\n# Server获取根路径\nroots = await server.list_roots()\n# Server只能在这些路径下进行文件操作\n\n# Client通知根路径变更\nawait client.notify_roots_changed()",
+  "best_practices": ["始终设置roots限制Server的文件访问范围", "根路径变更时通知Server更新", "Server端校验操作路径是否在roots范围内"],
+  "common_mistakes": ["不设置roots导致Server可以访问任意路径", "根路径设置过于宽泛失去安全意义", "变更roots后不通知Server"],
+  "error_cases": [{"error": "Server尝试访问roots范围外的文件被拒绝", "solution": "检查roots配置是否包含需要的路径，必要时更新roots列表"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-resources", "mcp-lifecycle"], "next_skills": ["mcp-security", "mcp-permissions"], "related_skills": ["mcp-auth", "mcp-discovery"], "scenarios": ["IDE文件操作限制", "工作目录声明", "文件访问安全控制"]},
+  "related_terms": ["mcp-resources", "mcp-security", "mcp-permissions"],
+  "tags": ["mcp", "roots", "filesystem", "security"],
+  "source": "MCP Specification - Roots"
+}

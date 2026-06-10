@@ -1,0 +1,51 @@
+{
+  "id": "api_graphql",
+  "term": "GraphQL",
+  "translation": "GraphQL",
+  "category": "api",
+  "sub_category": "API设计",
+  "difficulty": "advanced",
+  "definition": "一种用于API的查询语言，允许客户端精确指定需要的数据。",
+  "实际含义": "GraphQL是Facebook开发的API查询语言。与REST不同，GraphQL允许客户端在单个请求中获取多个资源的数据，并且只返回请求的字段。这减少了过度获取和不足获取的问题，特别适合复杂的数据需求。",
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["rest_api", "typescript"],
+    "next_skills": ["apollo", "graphql_federation"],
+    "related_skills": ["api_design", "schema_design", "type_system"],
+    "scenarios": ["复杂数据查询", "移动端API", "微服务聚合"]
+  },
+  "when_used": [
+    "前端需要灵活的数据查询时",
+    "移动端需要优化数据传输时",
+    "多个客户端需要不同数据时",
+    "复杂数据关系时"
+  ],
+  "example": "```typescript\n// 1. Apollo Server\nimport { ApolloServer, gql } from 'apollo-server';\n\n// 定义Schema\nconst typeDefs = gql`\n  type User {\n    id: ID!\n    name: String!\n    email: String!\n    posts: [Post!]\n  }\n  \n  type Post {\n    id: ID!\n    title: String!\n    content: String!\n    author: User!\n  }\n  \n  type Query {\n    users: [User!]\n    user(id: ID!): User\n    posts: [Post!]\n    post(id: ID!): Post\n  }\n  \n  type Mutation {\n    createUser(name: String!, email: String!): User!\n    createPost(title: String!, content: String!, authorId: ID!): Post!\n  }\n`;\n\n// 定义Resolvers\nconst resolvers = {\n  Query: {\n    users: () => getUsers(),\n    user: (_, { id }) => getUserById(id),\n    posts: () => getPosts(),\n    post: (_, { id }) => getPostById(id)\n  },\n  \n  Mutation: {\n    createUser: (_, { name, email }) => createUser({ name, email }),\n    createPost: (_, { title, content, authorId }) => createPost({ title, content, authorId })\n  },\n  \n  User: {\n    posts: (user) => getPostsByUserId(user.id)\n  },\n  \n  Post: {\n    author: (post) => getUserById(post.authorId)\n  }\n};\n\n// 创建服务器\nconst server = new ApolloServer({ typeDefs, resolvers });\n\nserver.listen().then(({ url }) => {\n  console.log(`Server ready at ${url}`);\n});\n\n// 2. 客户端查询\nimport { ApolloClient, InMemoryCache, gql } from '@apollo/client';\n\nconst client = new ApolloClient({\n  uri: 'http://localhost:4000',\n  cache: new InMemoryCache()\n});\n\n// 查询\nconst GET_USERS = gql`\n  query GetUsers {\n    users {\n      id\n      name\n      email\n    }\n  }\n`;\n\nconst { data } = await client.query({ query: GET_USERS });\nconsole.log(data.users);\n\n// 3. 变更\nconst CREATE_USER = gql`\n  mutation CreateUser($name: String!, $email: String!) {\n    createUser(name: $name, email: $email) {\n      id\n      name\n    }\n  }\n`;\n\nawait client.mutate({\n  mutation: CREATE_USER,\n  variables: { name: 'John', email: 'john@example.com' }\n});\n\n// 4. React Apollo\nimport { useQuery, useMutation } from '@apollo/client';\n\nfunction UsersList() {\n  const { loading, error, data } = useQuery(GET_USERS);\n  \n  if (loading) return <p>Loading...</p>;\n  if (error) return <p>Error: {error.message}</p>;\n  \n  return (\n    <ul>\n      {data.users.map(user => (\n        <li key={user.id}>{user.name}</li>\n      ))}\n    </ul>\n  );\n}\n\n// 5. TypeGraphQL (TypeScript装饰器)\nimport { ObjectType, Field, ID, Resolver, Query, Mutation, Arg } from 'type-graphql';\n\n@ObjectType()\nclass User {\n  @Field(() => ID)\n  id: string;\n  \n  @Field()\n  name: string;\n  \n  @Field()\n  email: string;\n  \n  @Field(() => [Post])\n  posts: Post[];\n}\n\n@Resolver()\nclass UserResolver {\n  @Query(() => [User])\n  async users(): Promise<User[]> {\n    return await getUsers();\n  }\n  \n  @Mutation(() => User)\n  async createUser(\n    @Arg('name') name: string,\n    @Arg('email') email: string\n  ): Promise<User> {\n    return await createUser({ name, email });\n  }\n}\n```\n\n```graphql\n# 6. 查询示例\nquery {\n  users {\n    id\n    name\n    posts {\n      title\n    }\n  }\n}\n\n# 7. 变更示例\nmutation {\n  createUser(name: \"John\", email: \"john@example.com\") {\n    id\n    name\n  }\n}\n```\n\n```python\n# 8. Python GraphQL (Strawberry)\nimport strawberry\nfrom strawberry.fastapi import GraphQLRouter\n\n@strawberry.type\nclass User:\n    id: int\n    name: str\n    email: str\n\n@strawberry.type\nclass Query:\n    @strawberry.field\n    def users(self) -> list[User]:\n        return get_users()\n    \n    @strawberry.field\n    def user(self, id: int) -> User:\n        return get_user_by_id(id)\n\nschema = strawberry.Schema(query=Query)\ngraphql_app = GraphQLRouter(schema)\n\napp.include_router(graphql_app, prefix=\"/graphql\")\n```",
+  "common_misunderstanding": [
+    "GraphQL总是比REST好：取决于使用场景",
+    "GraphQL不需要后端：仍然需要后端实现",
+    "GraphQL很简单：学习曲线较陡"
+  ],
+  "error_cases": [
+    {
+      "error": "N+1查询问题",
+      "description": "嵌套查询导致大量数据库查询",
+      "solution": "使用DataLoader批量加载"
+    },
+    {
+      "error": "查询过深",
+      "description": "客户端发送过深的嵌套查询",
+      "solution": "限制查询深度和复杂度"
+    },
+    {
+      "error": "安全漏洞",
+      "description": "恶意查询消耗服务器资源",
+      "solution": "实现查询限制和认证授权"
+    }
+  ],
+  "related_terms": ["apollo", "schema", "resolver", "query", "mutation"],
+  "tags": ["API", "GraphQL", "查询语言", "Apollo"],
+  "source": "GraphQL官方文档, Apollo文档, TypeGraphQL文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

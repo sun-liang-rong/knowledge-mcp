@@ -1,0 +1,19 @@
+{
+  "id": "linux_systemctl",
+  "term": "systemctl",
+  "translation": "系统服务控制",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "Linux systemd 系统和服务管理器的命令行工具，用于管理系统服务的启动、停止、重启和状态查询。",
+  "actual_meaning": "systemctl 是现代 Linux（systemd）的服务管理核心。它替代了旧的 service 和 init.d 命令。掌握 systemctl 是 Linux 运维的必备技能，几乎所有服务（nginx、mysql、docker）都通过它管理。",
+  "when_used": "启停系统服务、查看服务状态、设置服务开机自启、排查服务启动失败。",
+  "example": "# 服务管理\nsystemctl start nginx\nsystemctl stop nginx\nsystemctl restart nginx\nsystemctl reload nginx    # 重新加载配置（不中断服务）\n\n# 查看服务状态\nsystemctl status nginx\n\n# 开机自启\nsystemctl enable nginx\nsystemctl disable nginx\n\n# 查看所有服务\nsystemctl list-units --type=service\nsystemctl list-unit-files --type=service\n\n# 查看服务日志\njournalctl -u nginx\n\n# 重新加载 systemd 配置\nsystemctl daemon-reload\n\n# 查看服务依赖\nsystemctl list-dependencies nginx",
+  "best_practices": ["使用 status 查看服务详细状态和最近日志", "使用 reload 替代 restart 加载配置变更", "使用 enable 设置开机自启", "修改 unit 文件后执行 daemon-reload"],
+  "common_mistakes": ["修改 unit 文件后忘记 daemon-reload", "使用 restart 而非 reload 导致服务中断", "未 enable 服务导致重启后不自动启动", "不查看 status 中的错误信息"],
+  "error_cases": [{"error": "Failed to start nginx.service", "solution": "systemctl status nginx 查看错误详情，journalctl -u nginx 查看日志"}, {"error": "Unit not found", "solution": "检查服务名称是否正确，systemctl daemon-reload 重新加载"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["kill", "ps"], "next_skills": ["journalctl"], "related_skills": ["journalctl", "kill", "ps"], "scenarios": ["Web 服务管理", "数据库服务运维", "自定义服务配置"]},
+  "related_terms": ["journalctl", "kill", "ps"],
+  "tags": ["linux", "commands", "systemd", "services"],
+  "source": "systemd 文档"
+}

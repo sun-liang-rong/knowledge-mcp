@@ -1,0 +1,19 @@
+{
+  "id": "javascript_symbol_dispose",
+  "term": "Symbol.dispose",
+  "translation": "Symbol.dispose 同步释放",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "Symbol.dispose（ES2024）是一个 well-known Symbol，用于定义对象的同步清理方法。配合 using 声明使用，在作用域结束时自动调用。",
+  "actual_meaning": "实现了类似 C# using、Python with 的资源管理模式，确保文件句柄、数据库连接、定时器等资源在使用后被正确释放。",
+  "when_used": "需要自动清理资源（文件句柄、定时器、连接）时使用。",
+  "example": "// 定义可释放资源\nclass Timer {\n  #timerId;\n  constructor(callback, delay) {\n    this.#timerId = setInterval(callback, delay);\n  }\n\n  [Symbol.dispose]() {\n    clearInterval(this.#timerId);\n    console.log('Timer disposed');\n  }\n}\n\n// 使用 using 声明\n{\n  using timer = new Timer(() => console.log('tick'), 1000);\n  // timer 在这里工作\n  doSomething();\n} // 离开作用域时自动调用 timer[Symbol.dispose]()\n\n// 文件句柄\nclass FileHandle {\n  #fd;\n  constructor(path) { this.#fd = openSync(path, 'r'); }\n\n  read() { return readSync(this.#fd); }\n\n  [Symbol.dispose]() {\n    closeSync(this.#fd);\n  }\n}\n\n{\n  using file = new FileHandle('/tmp/data.txt');\n  const data = file.read();\n} // 文件自动关闭",
+  "best_practices": ["实现 Symbol.dispose 的对象应该是可释放的", "dispose 方法不应抛错（或尽量捕获）", "配合 using 声明使用", "同时实现 Symbol.asyncDispose 处理异步清理"],
+  "common_mistakes": ["忘记实现 Symbol.dispose 导致 using 不生效", "dispose 中抛错导致 SuppressedError", "混淆同步 dispose 和异步 dispose"],
+  "error_cases": [{"error": "using 声明的对象没有 Symbol.dispose", "solution": "确保对象实现了 Symbol.dispose 方法"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["javascript_symbols", "javascript_class"], "next_skills": ["javascript_symbol_async_dispose", "javascript_explicit_resource_management"], "related_skills": ["javascript_class_accessors", "javascript_proxy_pattern"], "scenarios": ["资源清理", "文件操作", "连接管理"]},
+  "related_terms": ["symbol-async-dispose", "explicit-resource-management", "using"],
+  "tags": ["symbol", "dispose", "es2024", "resource"],
+  "source": "ECMAScript 2024"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "git_grep",
+  "term": "git grep",
+  "translation": "Git 搜索",
+  "layer": "工具层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "Git 内置的代码搜索命令，在 Git 跟踪的文件中搜索匹配的文本，速度比通用 grep 快得多。",
+  "actual_meaning": "git grep 利用 Git 的索引进行搜索，只搜索被跟踪的文件，自动忽略 .gitignore 中的文件。在大型仓库中比 ripgrep 还快。",
+  "when_used": "代码搜索、查找函数定义、搜索特定字符串、批量替换前定位文件。",
+  "example": "# 搜索字符串\ngit grep \"TODO\"\n# 搜索并显示行号\ngit grep -n \"function_name\"\n# 只显示文件名\ngit grep -l \"pattern\"\n# 在特定提交中搜索\ngit grep \"old_api\" v1.0\n# 使用正则\ngit grep -e \"pattern.*regex\"",
+  "best_practices": ["大型仓库优先使用 git grep", "使用 -n 显示行号方便定位", "配合 -l 只显示文件名", "在特定提交或分支中搜索"],
+  "common_mistakes": ["在 .gitignore 的文件中搜索无效", "忘记 git grep 只搜索跟踪文件", "正则表达式语法错误"],
+  "error_cases": [{"error": "no match found", "solution": "确认文件被 Git 跟踪且搜索模式正确"}, {"error": "bad regex", "solution": "检查正则表达式语法"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["git-blame"], "related_skills": ["git-blame", "git-shortlog"], "scenarios": ["代码搜索", "代码审查", "重构定位"]},
+  "related_terms": ["git-shortlog", "git-blame"],
+  "tags": ["git", "grep", "search", "utility"],
+  "source": "https://git-scm.com/docs/git-grep"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cloud_aws_glue",
+  "term": "AWS Glue",
+  "translation": "AWS Glue数据集成服务",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "AWS的无服务器数据集成服务，提供ETL（提取、转换、加载）、数据目录和数据准备功能，支持Spark和Python脚本。",
+  "actual_meaning": "Glue是AWS数据湖和分析生态的核心组件。Glue Data Catalog提供统一的元数据存储。Glue ETL Jobs基于Apache Spark，支持Python和Scala。Glue Crawlers自动发现和分类数据源。Glue Studio提供可视化ETL编排。适合数据湖ETL、数据仓库加载和数据准备。",
+  "when_used": "1. 数据湖的ETL处理\n2. 将原始数据转换为分析格式\n3. 数据目录和元数据管理\n4. 跨数据源的数据集成",
+  "example": "```python\n# Glue ETL Job脚本\nimport sys\nfrom awsglue.transforms import *\nfrom awsglue.utils import getResolvedOptions\nfrom awsglue.context import GlueContext\nfrom awsglue.job import Job\nfrom pyspark.context import SparkContext\n\nargs = getResolvedOptions(sys.argv, ['JOB_NAME'])\nsc = SparkContext()\nglueContext = GlueContext(sc)\nspark = glueContext.spark_session\njob = Job(glueContext)\njob.init(args['JOB_NAME'], args)\n\n# 读取S3数据\ndatasource = glueContext.create_dynamic_frame.from_catalog(\n    database=\"my_database\",\n    table_name=\"raw_events\"\n)\n\n# 转换\nmapped = ApplyMapping.apply(\n    frame=datasource,\n    mappings=[\n        (\"event_id\", \"string\", \"event_id\", \"string\"),\n        (\"timestamp\", \"string\", \"event_time\", \"timestamp\")\n    ]\n)\n\n# 写入S3（Parquet格式）\nglueContext.write_dynamic_frame.from_options(\n    frame=mapped,\n    connection_type=\"s3\",\n    connection_options={\"path\": \"s3://data-lake/processed/\"},\n    format=\"parquet\"\n)\n\njob.commit()\n```",
+  "best_practices": ["使用Glue Crawler自动发现数据结构", "使用DynamicFrame处理半结构化数据", "配置Job Bookmark实现增量处理"],
+  "common_mistakes": ["未配置Job Bookmark导致全量处理", "Spark配置不当导致内存溢出", "IAM权限不足导致无法访问数据源"],
+  "error_cases": [{"error": "Glue Job timeout", "solution": "增加Worker数量或调整超时配置"}, {"error": "Schema mismatch", "solution": "使用ResolveChoice转换处理schema冲突"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["s3"], "next_skills": ["aws-athena", "aws-emr"], "related_skills": ["aws-kinesis"], "scenarios": ["数据湖ETL", "数据集成"]},
+  "related_terms": ["cloud_s3"],
+  "tags": ["cloud", "AWS", "Glue", "ETL", "数据集成"],
+  "source": "开发者知识图谱"
+}

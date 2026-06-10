@@ -1,0 +1,19 @@
+{
+  "id": "linux_pam-module",
+  "term": "PAM Module",
+  "translation": "PAM 模块",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "PAM (Pluggable Authentication Module) 是 Linux 的可插拔认证框架，通过模块化方式配置认证策略，支持密码、指纹、LDAP 等多种认证方式。",
+  "actual_meaning": "PAM 是 Linux 认证的统一接口，所有需要用户认证的服务（SSH、sudo、login）都通过 PAM 进行。",
+  "when_used": "需要配置自定义认证策略或多因素认证时使用。",
+  "example": "# /etc/pam.d/sshd\n# 认证堆栈\nauth    required   pam_env.so\nauth    required   pam_google_authenticator.so\nauth    required   pam_unix.so try_first_pass\n\n# 账户检查\naccount required   pam_unix.so\naccount required   pam_access.so\n\n# 密码策略\npassword required   pam_cracklib.so retry=3 minlen=12\npassword required   pam_unix.so use_authtok sha512 shadow\n\n# 会话管理\nsession  required   pam_limits.so\nsession  required   pam_unix.so\n\n# /etc/pam.d/sudo - 限制 sudo 用户\nauth    required   pam_listfile.so item=user sense=allow file=/etc/sudoers_list",
+  "best_practices": ["使用 include 方式复用配置", "密码策略使用 pam_pwquality", "限制 sudo 访问使用 pam_listfile", "配置会话限制使用 pam_limits"],
+  "common_mistakes": ["PAM 配置顺序错误导致认证失败", "修改 PAM 配置未测试导致锁定自己", "模块路径不正确导致加载失败"],
+  "error_cases": [{"error": "Authentication failure", "solution": "检查 PAM 配置文件中的模块和参数"}, {"error": "Account locked out", "solution": "使用单用户模式或 Live CD 修复 PAM 配置"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["linux-security"], "next_skills": ["kerberos"], "related_skills": ["ldap-client"], "scenarios": ["认证策略", "多因素认证", "密码策略", "访问控制"]},
+  "related_terms": ["ldap-client", "kerberos"],
+  "tags": ["pam", "authentication", "security", "pluggable"],
+  "source": "Linux-PAM Documentation"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "retry_pattern",
+  "term": "Retry Pattern",
+  "translation": "重试模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "intermediate",
+  "definition": "重试模式是一种弹性策略，当操作因临时性故障失败时，自动重新执行该操作。通过合理的重试策略（次数、间隔、退避算法）来应对瞬时故障。",
+  "actual_meaning": "在实际开发中，重试模式常用于网络调用、数据库操作等可能因临时故障失败的场景。关键策略包括：固定间隔重试、指数退避（Exponential Backoff）、抖动（Jitter）防止重试风暴。重试必须配合幂等性设计，避免重复执行造成数据不一致。只对临时性错误重试，对确定性错误（如404、参数错误）不重试。",
+  "when_used": "1. 调用第三方API时应对网络抖动和服务暂时不可用\n2. 数据库连接超时后重新建立连接\n3. 消息队列消费失败后重新消费",
+  "example": "```\n重试策略对比:\n\n固定间隔: 1s → 1s → 1s → 1s (易引发重试风暴)\n指数退避: 1s → 2s → 4s → 8s\n指数退避+抖动: 1s → 2.3s → 3.7s → 8.1s (推荐)\n\n伪代码:\nfor attempt in 1..maxRetries:\n    try:\n        return callService()\n    except TemporaryError:\n        wait(baseDelay * 2^attempt + random_jitter)\n    except PermanentError:\n        throw  // 不重试确定性错误\n```",
+  "common_misunderstanding": "1. 认为所有失败都应该重试——只对临时性/瞬时性错误重试，确定性错误重试无意义\n2. 忽略幂等性——非幂等操作重试可能导致重复创建订单、重复扣款等严重问题",
+  "error_cases": [
+    {
+      "error": "重试风暴导致下游服务雪崩",
+      "description": "大量客户端同时重试，瞬间将刚恢复的服务再次压垮",
+      "solution": "使用指数退避+随机抖动，限制最大重试次数，配合断路器使用"
+    },
+    {
+      "error": "非幂等操作重试导致数据重复",
+      "description": "支付接口重试导致多次扣款",
+      "solution": "确保操作幂等性，使用唯一请求ID去重，或先查询状态再决定是否重试"
+    }
+  ],
+  "related_terms": ["circuit-breaker", "idempotency", "timeout-pattern", "backoff"],
+  "tags": ["system-design", "架构", "弹性", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

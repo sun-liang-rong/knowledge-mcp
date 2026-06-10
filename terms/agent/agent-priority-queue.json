@@ -1,0 +1,19 @@
+{
+  "id": "agent_priority_queue",
+  "term": "Agent Priority Queue",
+  "translation": "Agent优先级队列",
+  "layer": "术语层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "Agent中用于按优先级排列和管理待处理任务、目标或动作的数据结构",
+  "actual_meaning": "在实际开发中，优先级队列用于任务调度、目标排序和行动选择，支持动态优先级调整和紧急任务插入",
+  "when_used": "当Agent需要同时处理多个任务并按重要性/紧急性排序时",
+  "example": "```python\nclass AgentPriorityQueue:\n    def __init__(self):\n        self.queue = []\n        self.task_scores = {}\n    \n    def enqueue(self, task, priority):\n        heapq.heappush(self.queue, (-priority, task.id, task))\n        self.task_scores[task.id] = priority\n    \n    def dequeue(self):\n        _, _, task = heapq.heappop(self.queue)\n        return task\n    \n    def reprioritize(self, task_id, new_priority):\n        old_priority = self.task_scores[task_id]\n        self.task_scores[task_id] = new_priority\n        self._rebuild_queue()\n```",
+  "best_practices": ["使用堆实现高效优先级队列", "支持动态优先级调整", "实现优先级衰减机制", "处理队列满的情况"],
+  "common_mistakes": ["优先级定义不清晰", "低优先级任务被无限延迟", "未处理相同优先级的顺序"],
+  "error_cases": [{"error": "紧急任务因低优先级被延迟处理", "solution": "实现紧急任务插队机制和优先级提升策略"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-goal-management"], "next_skills": [], "related_skills": ["agent-task-scheduling", "agent-goal-management"], "scenarios": ["任务调度", "请求处理", "工作流管理"]},
+  "related_terms": ["agent-goal-management", "agent-task-scheduling"],
+  "tags": ["priority", "queue", "scheduling", "data-structure"],
+  "source": "Data Structures + Agent Systems"
+}

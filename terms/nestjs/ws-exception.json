@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_ws-exception",
+  "term": "WebSocket Exception",
+  "translation": "WebSocket异常",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS WebSocket网关中专用的异常类型，用于在WebSocket通信中抛出错误",
+  "actual_meaning": "WsException在WebSocket处理器中抛出后，会被WebSocket异常过滤器捕获，通过WebSocket连接发送错误消息给客户端",
+  "when_used": "WebSocket消息验证失败、权限不足、连接状态异常时",
+  "example": "@SubscribeMessage('join_room')\nhandleJoinRoom(@MessageBody() roomId: string) {\n  if (!this.isValidRoom(roomId)) {\n    throw new WsException('Invalid room ID');\n  }\n  return { event: 'joined', data: roomId };\n}",
+  "best_practices": ["返回结构化的错误对象而非纯字符串", "结合WebSocket异常过滤器使用", "记录WS异常用于调试"],
+  "common_mistakes": ["在WebSocket中使用HttpException", "未向客户端发送友好的错误消息"],
+  "error_cases": [{"error": "WsException被吞没，客户端未收到错误通知", "solution": "注册WebSocket异常过滤器捕获并转发错误"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["websockets-nestjs"], "next_skills": [], "related_skills": ["http-exception", "rpc-exception", "switch-to-ws"], "scenarios": ["WebSocket错误处理", "实时通信异常"]},
+  "related_terms": ["http-exception", "rpc-exception", "switch-to-ws"],
+  "tags": ["exception", "websocket", "ws", "error"],
+  "source": "NestJS官方文档"
+}

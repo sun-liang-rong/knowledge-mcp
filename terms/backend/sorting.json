@@ -1,0 +1,28 @@
+{
+  "id": "backend_sorting",
+  "term": "Sorting",
+  "translation": "排序",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "API排序允许客户端通过查询参数指定返回数据的排列顺序，支持单字段或多字段排序。",
+  "actual_meaning": "让客户端控制数据展示顺序，提升数据可用性。",
+  "when_used": "列表接口、报表导出、管理后台排序。",
+  "example": "GET /api/users?sort=-created_at,name\nGET /api/users?sort_by=created_at&sort_order=desc",
+  "best_practices": [
+    "使用-前缀表示降序（如GitHub API风格）",
+    "限制可排序字段为白名单",
+    "设置合理的默认排序"
+  ],
+  "common_mistakes": [
+    "排序字段未校验导致SQL注入",
+    "未为排序字段建索引导致性能问题"
+  ],
+  "error_cases": [
+    {"error": "排序字段不存在导致500错误", "solution": "校验排序字段是否在允许列表中"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api", "pagination"], "next_skills": ["filtering", "performance-optimization"], "related_skills": ["orm", "indexing"], "scenarios": ["列表API", "数据展示"]},
+  "related_terms": ["pagination", "filtering"],
+  "tags": ["API设计", "排序", "查询优化"],
+  "source": "REST API设计最佳实践"
+}

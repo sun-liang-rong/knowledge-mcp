@@ -1,0 +1,25 @@
+{
+  "id": "js_composition",
+  "term": "Function Composition",
+  "translation": "函数组合",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "将多个函数组合成一个函数的技术。",
+  "实际含义": "函数组合是函数式编程的核心概念。它将多个简单函数组合成复杂函数，提高了代码的可读性和可维护性。compose和pipe是常用的组合函数。",
+  "when_used": "1. 函数式编程\n2. 数据转换\n3. 中间件\n4. 管道操作\n5. 代码复用",
+  "example": "```javascript\n// 1. 基础组合\nconst add1 = x => x + 1;\nconst multiply2 = x => x * 2;\n\nconst add1ThenMultiply2 = x => multiply2(add1(x));\nadd1ThenMultiply2(5); // 12\n\n// 2. compose函数\nconst compose = (...fns) => x => fns.reduceRight((v, f) => f(v), x);\n\nconst transform = compose(multiply2, add1);\ntransform(5); // 12\n\n// 3. pipe函数\nconst pipe = (...fns) => x => fns.reduce((v, f) => f(v), x);\n\nconst transform = pipe(add1, multiply2);\ntransform(5); // 12\n\n// 4. 实际应用\nconst trim = s => s.trim();\nconst toLowerCase = s => s.toLowerCase();\nconst split = s => s.split(' ');\nconst join = arr => arr.join('-');\n\nconst slugify = pipe(trim, toLowerCase, split, join);\nslugify('  Hello World  '); // 'hello-world'\n\n// 5. 中间件组合\nconst middleware1 = next => action => {\n  console.log('middleware1');\n  return next(action);\n};\n\nconst middleware2 = next => action => {\n  console.log('middleware2');\n  return next(action);\n};\n\nconst applyMiddleware = (...middlewares) => {\n  return middlewares.reduce((a, b) => next => a(b(next)));\n};\n\n// 6. React高阶组件\nconst withAuth = Component => props => {\n  return isAuthenticated ? <Component {...props} /> : <Login />;\n};\n\nconst withLogging = Component => props => {\n  console.log('Rendering', Component.name);\n  return <Component {...props} />;\n};\n\nconst EnhancedComponent = compose(withLogging, withAuth)(Component);\n```",
+  "best_practices": ["使用pipe代替compose", "保持函数简单", "组合小函数"],
+  "common_mistakes": ["compose顺序错误", "函数参数不匹配", "过度组合"],
+  "error_cases": [{"error": "组合顺序错误", "solution": "使用pipe或检查compose顺序"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "currying"],
+    "next_skills": ["functional_programming", "middleware"],
+    "related_skills": ["currying", "higher_order_function", "pipe"],
+    "scenarios": ["函数式编程", "数据转换", "中间件"]
+  },
+  "related_terms": ["pipe", "compose", "higher_order_function", "currying"],
+  "tags": ["JavaScript", "函数组合", "函数式编程"],
+  "source": "Mostly Adequate Guide, Functional Light JS"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "kubernetes_ingress",
+  "term": "Ingress",
+  "translation": "Ingress（入口控制器）",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "sub_category": "网络",
+  "difficulty": "intermediate",
+  "definition": "Kubernetes中管理外部HTTP/HTTPS访问集群内部Service的API对象，提供基于域名和路径的路由、SSL终止和负载均衡能力。",
+  "actual_meaning": "Ingress是Kubernetes的七层（HTTP/HTTPS）流量入口。它将外部请求根据域名和URL路径路由到集群内部不同的Service。Ingress本身只是一组路由规则的定义，实际的流量转发由Ingress Controller（如Nginx Ingress、Traefik、AWS ALB Ingress等）实现。Ingress还支持TLS/SSL终止、限流、认证等高级功能。",
+  "when_used": "1. 需要通过域名和路径将外部流量路由到不同服务时\n2. 需要为集群内的服务提供HTTPS访问时\n3. 需要统一管理多个服务的入口流量时\n4. 需要实现基于URL路径的灰度发布或A/B测试时",
+  "example": "```yaml\n# 1. 基础Ingress\napiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: my-ingress\n  annotations:\n    nginx.ingress.kubernetes.io/rewrite-target: /\nspec:\n  ingressClassName: nginx\n  rules:\n  - host: myapp.example.com\n    http:\n      paths:\n      - path: /\n        pathType: Prefix\n        backend:\n          service:\n            name: frontend-svc\n            port:\n              number: 80\n      - path: /api\n        pathType: Prefix\n        backend:\n          service:\n            name: api-svc\n            port:\n              number: 8080\n\n---\n# 2. 带TLS的Ingress\napiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: tls-ingress\n  annotations:\n    nginx.ingress.kubernetes.io/ssl-redirect: \"true\"\nspec:\n  ingressClassName: nginx\n  tls:\n  - hosts:\n    - myapp.example.com\n    - api.example.com\n    secretName: myapp-tls-secret\n  rules:\n  - host: myapp.example.com\n    http:\n      paths:\n      - path: /\n        pathType: Prefix\n        backend:\n          service:\n            name: frontend-svc\n            port:\n              number: 80\n  - host: api.example.com\n    http:\n      paths:\n      - path: /\n        pathType: Prefix\n        backend:\n          service:\n            name: api-svc\n            port:\n              number: 8080\n\n---\n# 3. TLS Secret创建\n# kubectl create secret tls myapp-tls-secret \\\n#   --cert=tls.crt --key=tls.key\n```\n\n```bash\n# 查看Ingress\nkubectl get ingress\nkubectl describe ingress my-ingress\n\n# 查看Ingress地址\nkubectl get ingress my-ingress -o wide\n\n# 查看Ingress Controller日志\nkubectl logs -n ingress-nginx -l app.kubernetes.io/name=ingress-nginx\n```",
+  "common_misunderstanding": "1. 混淆Ingress和Ingress Controller，Ingress只是规则定义，实际转发由Controller完成\n2. 以为所有Ingress Controller功能相同，不同Controller（Nginx、Traefik、Envoy）支持的annotations不同\n3. 忘记安装Ingress Controller，创建Ingress资源后如果没有对应的Controller，规则不会生效",
+  "error_cases": [
+    {
+      "error": "404 Not Found",
+      "description": "Ingress规则已创建但访问返回404",
+      "solution": "检查Ingress Controller是否运行正常，确认Service的selector和端口配置正确"
+    },
+    {
+      "error": "TLS证书不生效",
+      "description": "配置了TLS但浏览器仍提示不安全",
+      "solution": "检查TLS Secret是否正确创建，确认证书域名与访问域名匹配"
+    },
+    {
+      "error": "路径路由不生效",
+      "description": "配置了路径路由但请求被转发到错误的Service",
+      "solution": "检查pathType设置（Exact/Prefix/ImplementationSpecific），确认rewrite-target注解"
+    }
+  ],
+  "related_terms": ["kubernetes_service", "kubernetes_deployment", "docker_docker_network"],
+  "tags": ["kubernetes", "网络", "路由", "HTTPS", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

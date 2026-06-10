@@ -1,0 +1,19 @@
+{
+  "id": "system-design_bulkhead-sd",
+  "term": "Bulkhead Pattern",
+  "translation": "舱壁隔离模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "将系统资源隔离成独立的舱室，防止单点故障扩散到整个系统",
+  "actual_meaning": "通过线程池隔离、信号量隔离、进程隔离等方式，确保一个依赖的故障不会耗尽所有资源",
+  "when_used": "微服务资源隔离、多租户系统、数据库连接池",
+  "example": "// Hystrix线程池隔离\n@HystrixCommand(\n  threadPoolKey = \"orderPool\",\n  threadPoolProperties = {\n    @HystrixProperty(name=\"coreSize\", value=\"20\"),\n    @HystrixProperty(name=\"maxQueueSize\", value=\"10\")\n  }\n)\npublic Order getOrder(Long id) { ... }",
+  "best_practices": ["按服务或功能划分线程池", "设置合理的队列大小", "配合监控各舱室使用率"],
+  "common_mistakes": ["所有调用共用一个线程池", "不设置队列上限"],
+  "error_cases": [{"error": "慢查询耗尽线程池导致其他服务也无法调用", "solution": "为不同服务配置独立线程池"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["并发编程", "资源管理"], "next_skills": ["circuit-breaker-sd", "fallback-sd"], "related_skills": ["timeout-sd"], "scenarios": ["微服务隔离", "多租户"]},
+  "related_terms": ["circuit-breaker-sd", "timeout-sd", "fallback-sd"],
+  "tags": ["容错", "隔离", "资源管理"],
+  "source": "微服务架构设计"
+}

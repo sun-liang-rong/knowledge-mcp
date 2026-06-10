@@ -1,0 +1,19 @@
+{
+  "id": "database_physical-replication",
+  "term": "Physical Replication",
+  "translation": "物理复制",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "在数据页级别复制整个数据库集群的状态，从库是主库的字节级副本",
+  "actual_meaning": "PostgreSQL流复制、MySQL基于binlog的物理复制，从库不能独立写入，版本必须一致",
+  "when_used": "高可用主从、读写分离、灾备",
+  "example": "-- PostgreSQL物理复制配置\n-- 主库 postgresql.conf\nwal_level = replica\nmax_wal_senders = 10\n\n-- 从库 recovery.conf\nstandby_mode = 'on'\nprimary_conninfo = 'host=master port=5432'\n\n-- MySQL\nCHANGE MASTER TO\n  MASTER_HOST='master',\n  MASTER_LOG_FILE='binlog.000001',\n  MASTER_LOG_POS=154;",
+  "best_practices": ["监控复制延迟", "配置合适的WAL保留策略", "从库配置hot_standby"],
+  "common_mistakes": ["从库版本与主库不一致", "WAL清理导致从库无法追赶"],
+  "error_cases": [{"error": "从库落后太多需要重新初始化", "solution": "使用pg_basebackup重新搭建从库"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["WAL", "数据库架构"], "next_skills": ["streaming-replication", "synchronous-replication"], "related_skills": ["logical-replication"], "scenarios": ["高可用", "读写分离"]},
+  "related_terms": ["logical-replication", "streaming-replication", "synchronous-replication"],
+  "tags": ["复制", "高可用", "灾备"],
+  "source": "数据库运维"
+}

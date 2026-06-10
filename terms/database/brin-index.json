@@ -1,0 +1,19 @@
+{
+  "id": "database_brin-index",
+  "term": "BRIN Index (Block Range Index)",
+  "translation": "块范围索引",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "PostgreSQL中的块范围索引，为每个数据块范围存储汇总信息(最小值/最大值)，索引体积极小，适合物理有序的大表。",
+  "actual_meaning": "BRIN索引在实际开发中用于时间序列数据等自然有序的大表，以极小的存储代价提供有效的范围过滤。",
+  "when_used": "当表数据按某列自然排序(如时间戳自增)、数据量巨大且存储空间敏感时使用BRIN索引。",
+  "example": "-- 时间序列表的BRIN索引\nCREATE TABLE sensor_data (\n  id BIGSERIAL,\n  sensor_id INT,\n  reading FLOAT,\n  recorded_at TIMESTAMPTZ DEFAULT NOW()\n) PARTITION BY RANGE (recorded_at);\n\nCREATE INDEX idx_brin_time ON sensor_data USING BRIN(recorded_at)\n  WITH (pages_per_range = 32);\n\n-- 范围查询利用BRIN快速跳过不相关块\nSELECT * FROM sensor_data\nWHERE recorded_at BETWEEN '2024-01-01' AND '2024-01-31'\nAND sensor_id = 42;",
+  "best_practices": ["在自然有序的列上创建BRIN索引", "调整pages_per_range平衡精度和索引大小", "在分区表上使用BRIN索引", "定期VACUUM保持汇总信息准确"],
+  "common_mistakes": ["在随机分布的数据上使用BRIN索引", "不理解BRIN的近似性质", "pages_per_range设置不当"],
+  "error_cases": [{"error": "BRIN索引查询扫描过多块", "solution": "减小pages_per_range提高精度"}, {"error": "BRIN索引未被使用", "solution": "检查数据是否按索引列物理有序"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_index", "database_partitioning"], "next_skills": [], "related_skills": ["database_bloom-index"], "scenarios": ["时序数据库", "日志表", "物联网数据"]},
+  "related_terms": ["index", "partitioning", "bloom-index"],
+  "tags": ["index", "brin", "timeseries", "postgresql"],
+  "source": "PostgreSQL BRIN文档"
+}

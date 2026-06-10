@@ -1,0 +1,19 @@
+{
+  "id": "git_worktree",
+  "term": "Git Worktree",
+  "translation": "Git工作树",
+  "layer": "概念层",
+  "category": "git",
+  "difficulty": "advanced",
+  "definition": "允许在同一仓库中同时检出多个分支到不同目录的功能。",
+  "actual_meaning": "Worktree让开发者无需stash或commit就能在不同分支间切换工作，每个工作树有独立的工作目录，共享同一个.git仓库，适合并行开发和代码审查。",
+  "when_used": "1. 同时开发多个分支\n2. 代码审查时查看PR\n3. 修复紧急bug不停止当前工作",
+  "example": "```bash\n# 创建新的工作树\ngit worktree add ../hotfix-branch hotfix/urgent-fix\n\n# 列出所有工作树\ngit worktree list\n\n# 在工作树中工作\ncd ../hotfix-branch\n# 正常的git操作...\n\n# 删除工作树\ngit worktree remove ../hotfix-branch\n```",
+  "best_practices": ["为工作树使用有意义的目录名", "定期清理不用的工作树"],
+  "common_mistakes": ["在同一分支创建多个工作树", "忘记删除已完成的工作树"],
+  "error_cases": [{"error": "worktree add失败", "solution": "检查分支是否已被其他工作树检出"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["git_branching"], "next_skills": ["git_advanced"], "related_skills": ["git_stash", "git_cherry_pick"], "scenarios": ["并行开发", "代码审查"]},
+  "related_terms": ["git_stash", "git_branch", "git_checkout"],
+  "tags": ["git", "workflow", "productivity"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "frontend_css_animations",
+  "term": "CSS Animations",
+  "translation": "CSS动画",
+  "layer": "术语层",
+  "category": "frontend",
+  "sub_category": "CSS动画",
+  "difficulty": "intermediate",
+  "definition": "CSS Animations是通过@keyframes和animation属性实现的声明式动画方案，可以在不使用JavaScript的情况下定义复杂的多关键帧动画效果。",
+  "actual_meaning": "CSS动画通过@keyframes定义动画的关键帧序列，通过animation属性控制动画的持续时间、延迟、缓动函数、重复次数等。它可以独立触发和控制，适合实现页面加载动画、循环播放的效果和UI元素的入场/退场动画。与transition相比，CSS动画可以定义多个中间状态。",
+  "when_used": "1. 实现页面元素的入场/退场动画\n2. 创建循环播放的加载动画和装饰效果\n3. 多步骤的复杂动画序列",
+  "example": "```css\n/* 定义关键帧 */\n@keyframes fadeInUp {\n  from {\n    opacity: 0;\n    transform: translateY(20px);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n\n@keyframes pulse {\n  0%, 100% { transform: scale(1); }\n  50% { transform: scale(1.05); }\n}\n\n/* 应用动画 */\n.card {\n  animation: fadeInUp 0.5s ease-out both;\n}\n\n.loading-spinner {\n  animation: pulse 1.5s ease-in-out infinite;\n}\n\n/* 交错动画 */\n.item:nth-child(1) { animation-delay: 0.1s; }\n.item:nth-child(2) { animation-delay: 0.2s; }\n.item:nth-child(3) { animation-delay: 0.3s; }\n```",
+  "common_misunderstanding": "1. CSS动画和transition可以互换——transition用于状态变化间的过渡，animation用于定义完整的动画序列\n2. CSS动画性能一定比JS动画好——CSS动画只在transform和opacity上能保证GPU加速，其他属性可能触发重排",
+  "error_cases": [{"error": "动画不播放", "description": "设置了animation但元素没有动画效果", "solution": "检查@keyframes名称是否匹配、animation属性语法是否正确"}, {"error": "动画闪烁或跳动", "description": "animation-fill-mode设置不当导致动画结束后回到初始状态", "solution": "使用animation-fill-mode: both保持动画结束状态"}],
+  "related_terms": ["css-transitions", "css-transform", "requestanimationframe", "will-change"],
+  "tags": ["frontend", "css动画", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

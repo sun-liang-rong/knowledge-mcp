@@ -1,0 +1,32 @@
+{
+  "id": "llm_gguf",
+  "term": "GGUF",
+  "translation": "GGUF格式",
+  "layer": "术语层",
+  "category": "llm",
+  "sub_category": "模型格式",
+  "difficulty": "intermediate",
+  "definition": "一种用于存储量化后大语言模型的文件格式，由 llama.cpp 项目定义，支持在 CPU 和 GPU 上高效推理。",
+  "actual_meaning": "GGUF(GPT-Generated Unified Format)是当前本地运行 LLM 最流行的格式。它是 GGML 格式的继任者，改进了元数据存储和扩展性。Hugging Face 上大量开源模型都提供 GGUF 版本，配合 Ollama 或 llama.cpp 可以在消费级硬件上运行。",
+  "when_used": "1. 本地部署开源 LLM 模型时选择模型格式\n2. 使用 Ollama、LM Studio 等工具运行模型\n3. 在 CPU 或低显存 GPU 上运行量化模型",
+  "example": "```\n# GGUF 文件命名规则示例\n# 模型名-量化级别.gguf\n\nMeta-Llama-3-8B-Q4_K_M.gguf\n  |         |    |      |\n  |         |    |      +-- 量化方法(K=K-quant, M=Medium)\n  |         |    +--------- 4-bit 量化\n  |         +-------------- 8B 参数量\n  +------------------------ 模型名称\n\n# 使用 Ollama 运行 GGUF\nollama run llama3:8b\n```",
+  "common_misunderstanding": "1. 认为 GGUF 只能在 CPU 上运行——实际上也支持 GPU 加速\n2. 认为 GGUF 是一种量化方法——GGUF 是文件格式，量化是预处理步骤",
+  "error_cases": [
+    {
+      "error": "GGUF 文件版本不兼容",
+      "description": "旧版 llama.cpp 不支持新版 GGUF 格式",
+      "solution": "更新 llama.cpp 或 Ollama 到最新版本"
+    },
+    {
+      "error": "内存不足无法加载模型",
+      "description": "模型参数量超过可用内存/显存",
+      "solution": "选择更小的量化级别(如 Q4_K_M)或更小的模型(如 7B 替代 70B)"
+    }
+  ],
+  "related_terms": ["quantization", "ollama", "vllm"],
+  "tags": ["llm", "模型格式", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

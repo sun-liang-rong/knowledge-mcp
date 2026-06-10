@@ -1,0 +1,19 @@
+{
+  "id": "database_blue-green-schema",
+  "term": "Blue-Green Schema Migration",
+  "translation": "蓝绿Schema迁移",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "expert",
+  "definition": "通过维护两套完整的数据库schema(蓝/绿)实现零停机Schema变更的策略",
+  "actual_meaning": "应用切换时同步切换数据库schema，旧schema作为回滚方案，适合大规模Schema变更",
+  "when_used": "大规模Schema重构、零停机部署、高风险Schema变更",
+  "example": "// 蓝绿Schema迁移步骤\n// 1. 创建新schema(绿)\nawait db.cloneSchema('blue', 'green');\n// 2. 应用schema变更到绿schema\nawait db.alterSchema('green', migration);\n// 3. 同步数据\nawait db.syncData('blue', 'green');\n// 4. 切换应用到绿schema\nawait app.switchSchema('green');\n// 5. 验证后清理蓝schema",
+  "best_practices": ["数据同步期间保持双写", "准备快速回滚方案", "充分测试切换流程"],
+  "common_mistakes": ["数据同步不完整", "切换过程中数据丢失"],
+  "error_cases": [{"error": "切换后发现新schema有问题需要回滚", "solution": "保持蓝schema可用，快速切换回去"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["Schema迁移", "零停机"], "next_skills": ["expand-contract"], "related_skills": ["zero-downtime-migration"], "scenarios": ["大规模变更", "零停机"]},
+  "related_terms": ["expand-contract", "zero-downtime-migration"],
+  "tags": ["Schema", "零停机", "部署"],
+  "source": "数据库运维"
+}

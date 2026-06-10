@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_enterprise-deployment",
+  "term": "Enterprise Deployment",
+  "translation": "企业部署",
+  "layer": "架构层",
+  "category": "claude-code",
+  "difficulty": "expert",
+  "definition": "在企业环境中大规模部署和管理 Claude Code 的方案。",
+  "actual_meaning": "涉及安全合规、权限管理、成本控制、团队协作等企业级需求。",
+  "when_used": "企业团队需要标准化使用 Claude Code 时。",
+  "example": "```json\n// 企业级 settings.json 示例\n{\n  \"organization\": \"my-company\",\n  \"permissions\": {\n    \"default\": \"ask\",\n    \"team_overrides\": {\n      \"backend\": {\"allow\": [\"Read\", \"Bash(npm test)\"]},\n      \"frontend\": {\"allow\": [\"Read\", \"Bash(npm run build)\"]}\n    }\n  },\n  \"audit_log\": true,\n  \"max_tokens_per_session\": 100000\n}\n```",
+  "best_practices": ["统一配置管理", "权限最小化原则", "审计日志记录", "成本监控和预算"],
+  "common_mistakes": ["缺乏统一管理导致配置混乱", "安全审查不充分"],
+  "error_cases": [{"error": "团队成员使用不一致的配置", "solution": "使用共享的项目配置文件并纳入版本控制"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["claude-code_cost-optimization", "claude-code_permission-system"], "next_skills": [], "related_skills": ["claude-code_ci-integration"], "scenarios": ["企业标准化", "大规模团队使用"]},
+  "related_terms": ["claude-code_permission-system", "claude-code_cost-optimization"],
+  "tags": ["enterprise", "deployment", "企业"],
+  "source": "Claude Code 企业文档"
+}

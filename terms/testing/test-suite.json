@@ -1,0 +1,19 @@
+{
+  "id": "testing_test-suite",
+  "term": "Test Suite",
+  "translation": "测试套件",
+  "layer": "术语层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "一组相关的测试用例的集合，通常按功能模块或测试类型组织，用于系统化地验证软件的特定方面。",
+  "实际_mean义": "测试套件是测试的组织单位。在Jest/Vitest中使用describe块，在pytest中使用class或module组织。好的测试套件结构清晰、命名规范、易于维护。套件可以嵌套，形成层次化的测试结构。",
+  "when_used": "1. 组织测试代码\n2. 按模块运行测试\n3. CI/CD中选择性执行\n4. 测试报告生成",
+  "example": "```javascript\n// Vitest测试套件组织\ndescribe('UserService', () => {\n  describe('createUser', () => {\n    it('should create user with valid data', () => {});\n    it('should throw error for duplicate email', () => {});\n    it('should hash password before saving', () => {});\n  });\n  \n  describe('getUser', () => {\n    it('should return user by id', () => {});\n    it('should return null for non-existent user', () => {});\n  });\n  \n  describe('updateUser', () => {\n    it('should update user fields', () => {});\n    it('should not update email to existing one', () => {});\n  });\n});\n\n// pytest测试套件组织\ncode\nclass TestUserService:\n    class TestCreateUser:\n        def test_create_with_valid_data(self):\n            pass\n        \n        def test_throw_error_for_duplicate_email(self):\n            pass\n    \n    class TestGetUser:\n        def test_return_user_by_id(self):\n            pass\n        \n        def test_return_none_for_nonexistent(self):\n            pass\n\n// 测试套件配置\n// vitest.config.ts\n// export default defineConfig({\n//   test: {\n//     include: ['**/*.test.ts'],\n//     exclude: ['**/node_modules/**'],\n//     globals: true,\n//     coverage: {\n//       reporter: ['text', 'json', 'html']\n//     }\n//   }\n// })\n\n// 运行特定套件\n// npx vitest run src/services/user.test.ts\n// npx vitest run --grep \"UserService\"\n```",
+  "best_practices": ["按功能模块组织测试套件", "使用描述性的套件名称", "合理嵌套但不过深", "每个套件有清晰的职责"],
+  "common_mistakes": ["套件名称不清晰", "嵌套过深难以维护", "套件过大应拆分", "不清理无用的测试套件"],
+  "error_cases": [{"error": "测试组织混乱", "solution": "重构测试结构，按功能模块组织"}, {"error": "运行时间长", "solution": "拆分套件，支持并行执行"}, {"error": "维护困难", "solution": "提取公共fixture，减少重复"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["unit-test"], "next_skills": ["test-runner", "test-ci"], "related_skills": ["test-runner", "test-fixture", "test-coverage"], "scenarios": ["测试组织", "CI/CD集成", "测试报告"]},
+  "related_terms": ["test-runner", "test-fixture", "describe"],
+  "tags": ["测试", "测试套件", "测试组织", "自动化测试"],
+  "source": "Jest文档, Vitest文档, pytest文档"
+}

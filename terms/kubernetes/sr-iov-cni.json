@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_sr_iov_cni",
+  "term": "SR-IOV CNI",
+  "translation": "SR-IOV 容器网络接口",
+  "layer": "架构层",
+  "category": "kubernetes",
+  "difficulty": "expert",
+  "definition": "SR-IOV（Single Root I/O Virtualization）CNI 允许 Pod 直接使用物理网卡的虚拟功能（VF），实现接近硬件级别的网络性能。",
+  "actual_meaning": "通过 SR-IOV 技术将物理网卡虚拟化为多个 VF，Pod 直接绑定 VF 获得高性能网络，绕过内核网络栈，适合延迟敏感场景。",
+  "when_used": "NFV/电信工作负载、高频交易、AI/ML 集群网络、任何需要极致网络性能的场景。",
+  "example": "apiVersion: sriovnetwork.openshift.io/v1\nkind: SriovNetworkNodePolicy\nmetadata:\n  name: policy\n  namespace: sriov-network-operator\nspec:\n  resourceName: intelnics\n  nodeSelector:\n    feature.node.kubernetes.io/network-sriov.capable: \"true\"\n  numVfs: 8\n  nicSelector:\n    vendor: \"8086\"\n    pfNames: [\"ens1f0\"]",
+  "best_practices": ["确保硬件和驱动支持 SR-IOV", "合理规划 VF 数量", "使用 Device Plugin 管理 VF 分配"],
+  "common_mistakes": ["VF 数量超出硬件限制", "驱动版本不兼容", "未正确配置 IOMMU"],
+  "error_cases": [{"error": "SR-IOV device plugin failed", "solution": "检查网卡是否支持 SR-IOV，确认 BIOS 中 VT-d/IOMMU 已启用"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["multus-cni", "whereabouts-cni"], "next_skills": [], "related_skills": ["macvlan-cni", "ipvlan-cni"], "scenarios": ["NFV", "高性能网络", "电信基础设施"]},
+  "related_terms": ["multus-cni", "macvlan-cni", "host-device-cni"],
+  "tags": ["kubernetes", "cni", "sriov", "high-performance"],
+  "source": "https://github.com/k8snetworkplumbingwg/sriov-cni"
+}

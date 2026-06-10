@@ -1,0 +1,21 @@
+{
+  "id": "pe_few_shot",
+  "term": "Few-shot",
+  "translation": "少样本",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "sub_category": "提示词设计",
+  "difficulty": "beginner",
+  "definition": "在提示中提供少量输入输出示例，引导模型理解任务模式的提示方式。",
+  "actual_meaning": "Few-shot通过提供2-5个示例来帮助模型理解任务格式和期望输出。示例的质量和代表性直接影响模型表现。在实际应用中，选择多样化的示例能显著提高模型的泛化能力。",
+  "when_used": "1. 需要特定输出格式时\n2. 任务有特定模式需要遵循\n3. Zero-shot效果不佳时\n4. 处理分类、抽取等结构化任务",
+  "example": "```\n判断情感：\n输入：这部电影太棒了！ -> 正面\n输入：服务态度很差 -> 负面\n输入：今天天气不错 ->\n```",
+  "common_misunderstanding": "1. 示例数量越多不一定越好\n2. 忽略示例的多样性和代表性\n3. 示例格式不一致导致模型混淆",
+  "error_cases": [{"error": "示例偏差", "description": "示例不具代表性导致模型输出偏差", "solution": "选择多样化且均衡的示例"}],
+  "related_terms": ["zero_shot", "one_shot", "in_context_learning", "prompt_template"],
+  "tags": ["prompt-engineering", "提示词设计", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

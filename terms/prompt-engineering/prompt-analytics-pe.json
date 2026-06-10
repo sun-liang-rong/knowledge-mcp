@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_analytics",
+  "term": "Prompt Analytics",
+  "translation": "提示分析",
+  "layer": "架构层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "对提示使用数据进行统计分析，发现模式、趋势和优化机会",
+  "actual_meaning": "在实际开发中，通过数据分析发现提示的质量趋势、用户行为模式、成本分布和优化空间",
+  "when_used": "当需要基于数据驱动优化提示策略时",
+  "example": "```python\nclass PromptAnalytics:\n    def analyze(self, logs):\n        report = {\n            'quality_trend': self.compute_quality_trend(logs),\n            'cost_distribution': self.analyze_costs(logs),\n            'error_patterns': self.find_error_patterns(logs),\n            'user_satisfaction': self.compute_satisfaction(logs),\n            'top_issues': self.identify_top_issues(logs),\n            'optimization_opportunities': self.find_optimizations(logs)\n        }\n        return report\n    \n    def find_error_patterns(self, logs):\n        error_logs = [l for l in logs if l.get('quality_score', 1) < 0.5]\n        patterns = cluster_errors(error_logs)\n        return patterns\n```",
+  "best_practices": ["定期生成分析报告", "识别质量趋势和异常", "分析成本效益", "发现可优化的模式"],
+  "common_mistakes": ["分析维度不够全面", "未将分析结果转化为行动", "数据量不足导致分析不可靠"],
+  "error_cases": [{"error": "分析发现质量问题但无法定位根因", "solution": "结合日志详情进行深层分析"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-logging-pe"], "next_skills": ["prompt-ab-test-pe"], "related_skills": ["prompt-monitoring-pe", "prompt-evaluation"], "scenarios": ["数据驱动优化", "效果评估", "战略决策"]},
+  "related_terms": ["prompt-analytics", "prompt-monitoring-pe", "prompt-evaluation"],
+  "tags": ["analytics", "data-driven", "insights", "optimization"],
+  "source": "LLMOps Analytics"
+}

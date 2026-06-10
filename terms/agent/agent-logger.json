@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-logger",
+  "term": "Agent Logger",
+  "translation": "Agent日志系统",
+  "layer": "框架层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "记录Agent运行过程中所有关键事件的系统，包括输入输出、工具调用、错误、决策过程等",
+  "actual_meaning": "结构化记录Agent的每一步操作：接收的输入、生成的输出、调用的工具及结果、推理过程、错误和异常。是调试、审计和优化的基础。支持不同日志级别和采样策略",
+  "when_used": "问题调试和排查、行为审计和合规、性能分析和优化、用户行为分析",
+  "example": "agent_logger = {\n  levels: ['DEBUG', 'INFO', 'WARN', 'ERROR'],\n  fields: {\n    request_id: 'uuid',\n    user_id: 'string',\n    timestamp: 'iso8601',\n    event_type: 'input|output|tool_call|error|decision',\n    content: 'object',\n    metadata: { tokens_used: 'number', latency_ms: 'number' }\n  },\n  destinations: ['stdout', 'file', 'elasticsearch'],\n  sampling: { debug: 0.1, info: 1.0, error: 1.0 }\n};",
+  "best_practices": ["使用结构化日志格式", "不同级别设置不同采样率", "敏感信息脱敏后再记录", "设置日志保留策略"],
+  "common_mistakes": ["日志过多导致存储成本高", "未脱敏记录敏感信息", "日志格式不统一导致分析困难"],
+  "error_cases": [{"error": "日志量过大导致存储费用飙升", "solution": "对DEBUG级别日志设置采样率，定期清理过期日志"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["agent-observability"], "next_skills": [], "related_skills": ["agent-cost-tracker", "agent-observability"], "scenarios": ["调试排查", "审计合规"]},
+  "related_terms": ["agent-cost-tracker", "agent-observability"],
+  "tags": ["logging", "observability", "debugging", "audit"],
+  "source": "Agent架构设计"
+}

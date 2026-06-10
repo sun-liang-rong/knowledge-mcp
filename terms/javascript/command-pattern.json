@@ -1,0 +1,19 @@
+{
+  "id": "javascript_command_pattern",
+  "term": "Command Pattern",
+  "translation": "命令模式",
+  "layer": "架构层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "命令模式将请求封装为对象，使得可以用不同的请求参数化其他对象，支持排队、记录日志、撤销操作等功能。",
+  "actual_meaning": "命令模式将操作封装为对象，在 JavaScript 中函数就是一等公民，可以简化为函数数组。常用于撤销/重做、宏命令、任务队列等。",
+  "when_used": "需要实现撤销/重做、宏命令、任务队列、操作日志时使用。",
+  "example": "// 命令对象\nclass Command {\n  constructor(execute, undo) {\n    this.execute = execute;\n    this.undo = undo;\n  }\n}\n\n// 文本编辑器命令\nclass TextEditor {\n  #content = '';\n  #history = [];\n  #redoStack = [];\n\n  execute(command) {\n    command.execute(this);\n    this.#history.push(command);\n    this.#redoStack = [];\n  }\n\n  undo() {\n    const command = this.#history.pop();\n    if (command) {\n      command.undo(this);\n      this.#redoStack.push(command);\n    }\n  }\n\n  redo() {\n    const command = this.#redoStack.pop();\n    if (command) {\n      command.execute(this);\n      this.#history.push(command);\n    }\n  }\n\n  get content() { return this.#content; }\n  set content(val) { this.#content = val; }\n}\n\nfunction insertCommand(text, position) {\n  return new Command(\n    (editor) => {\n      editor.content = editor.content.slice(0, position) + text + editor.content.slice(position);\n    },\n    (editor) => {\n      editor.content = editor.content.slice(0, position) + editor.content.slice(position + text.length);\n    }\n  );\n}",
+  "best_practices": ["每个命令应该是可逆的", "命令对象应包含执行和撤销逻辑", "使用命令队列实现批量操作", "JavaScript 中可以简化为函数对"],
+  "common_mistakes": ["撤销操作的顺序错误", "命令状态不完整导致撤销失败", "内存中保存过多历史命令"],
+  "error_cases": [{"error": "撤销失败：命令状态丢失", "solution": "确保命令对象保存了足够的信息来撤销操作"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_class", "javascript_closure"], "next_skills": ["javascript_strategy_pattern"], "related_skills": ["javascript_observer_pattern", "javascript_memoize"], "scenarios": ["撤销/重做", "宏命令", "任务队列", "操作日志"]},
+  "related_terms": ["strategy-pattern", "observer-pattern", "undo-redo"],
+  "tags": ["pattern", "command", "behavioral", "undo"],
+  "source": "Design Patterns"
+}

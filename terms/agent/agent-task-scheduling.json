@@ -1,0 +1,19 @@
+{
+  "id": "agent_task_scheduling",
+  "term": "Agent Task Scheduling",
+  "translation": "Agent任务调度",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent安排子任务执行顺序、时间分配和资源协调的管理机制",
+  "actual_meaning": "在实际开发中，考虑任务依赖、资源约束、截止时间和并行可能性，优化任务执行的总体效率",
+  "when_used": "当存在多个相互依赖的任务需要合理安排执行顺序和资源时",
+  "example": "```python\nclass TaskScheduler:\n    def schedule(self, tasks, resources):\n        # 构建依赖图\n        dag = build_dag(tasks)\n        # 关键路径分析\n        critical_path = find_critical_path(dag)\n        # 贪心调度\n        schedule = {}\n        for task in topological_sort(dag):\n            earliest = max([schedule[dep].end for dep in task.deps], default=0)\n            resource = allocate_resource(task, resources, earliest)\n            schedule[task] = ScheduledTask(earliest, resource)\n        return schedule\n```",
+  "best_practices": ["使用关键路径分析优化调度", "支持任务并行执行", "实现资源感知调度", "处理调度冲突和抢占"],
+  "common_mistakes": ["未考虑资源约束导致冲突", "忽略任务间的时序依赖", "调度策略过于简单化"],
+  "error_cases": [{"error": "资源竞争导致死锁", "solution": "实现资源锁管理和死锁检测机制"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-task-decomposition", "agent-priority-queue"], "next_skills": [], "related_skills": ["agent-goal-management", "agent-planning-hierarchical"], "scenarios": ["工作流编排", "批量任务处理", "资源调度"]},
+  "related_terms": ["agent-task-decomposition", "agent-priority-queue", "agent-goal-management"],
+  "tags": ["task", "scheduling", "resource", "optimization"],
+  "source": "Operations Research + Agent Systems"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_supervisor_graph",
+  "term": "Supervisor Graph",
+  "翻译": "主管图",
+  "layer": "架构层",
+  "category": "langgraph",
+  "difficulty": "advanced",
+  "definition": "LangGraph中实现Supervisor模式的图架构，由一个Supervisor Agent作为中央路由器，根据任务需求将请求分配给不同的Worker Agent，汇总结果后返回给用户。",
+  "实际_mean义": "Supervisor Graph的核心是一个路由节点(Supervisor)和多个Worker节点：Supervisor接收用户请求→分析应该由哪个Worker处理→路由到对应Worker→Worker执行后返回→Supervisor决定是继续路由还是返回最终结果。",
+  "when_used": "需要智能任务路由的多Agent系统、不同任务需要不同专业能力的场景。",
+  "example": "from langgraph_supervisor import create_supervisor\n\n# 定义Worker Agent\nresearch_agent = create_react_agent(\n    model, [web_search, read_paper], name='researcher'\n)\ncoding_agent = create_react_agent(\n    model, [write_code, run_code], name='coder'\n)\n\n# 创建Supervisor\nsupervisor = create_supervisor(\n    agents=[research_agent, coding_agent],\n    model=model,\n    prompt='你是主管，研究任务交给researcher，编程任务交给coder'\n)\napp = supervisor.compile()\n\n# Supervisor自动路由\nresult = app.invoke({'messages': [('user', '研究最新的RAG技术并实现一个原型')]})",
+  "best_practices": ["Supervisor的prompt要清晰描述每个Worker的能力", "设置最大路由次数防止循环", "支持Supervisor汇总多个Worker的结果"],
+  "common_mistakes": ["Worker能力描述不清晰导致路由错误", "不设置路由次数上限", "Supervisor不汇总结果直接转发Worker输出"],
+  "error_cases": [{"error": "任务需要多个Worker协作但Supervisor只路由到一个", "solution": "在Supervisor提示词中明确支持多步路由，允许任务在多个Worker间传递"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["multi-agent-graph", "agent-supervisor"], "next_skills": ["workflow-graph", "graph-deployment"], "related_skills": ["agent-supervisor", "agent-delegation"], "scenarios": ["智能任务路由", "多Agent协作平台", "项目管理Agent"]},
+  "related_terms": ["multi-agent-graph", "agent-supervisor", "agent-delegation"],
+  "tags": ["langgraph", "supervisor", "multi-agent", "routing"],
+  "source": "LangGraph Supervisor Documentation"
+}

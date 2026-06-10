@@ -1,0 +1,32 @@
+{
+  "id": "python_collections",
+  "term": "collections",
+  "translation": "容器数据类型",
+  "layer": "框架层",
+  "category": "python",
+  "sub_category": "Python",
+  "difficulty": "intermediate",
+  "definition": "collections是Python标准库中提供专门容器数据类型的模块，包含Counter、defaultdict、OrderedDict、deque、namedtuple等高效的数据结构。",
+  "actual_meaning": "collections模块提供了Python内置容器（dict、list、set、tuple）的增强版本。Counter用于计数统计，defaultdict避免KeyError，deque提供高效的双端队列操作，namedtuple创建具名元组增强可读性，ChainMap合并多个字典。这些数据结构在日常开发中使用频率极高，能显著简化代码并提升性能。",
+  "when_used": "1. 统计元素出现次数（Counter）\n2. 自动初始化字典默认值（defaultdict）\n3. 高效的双端插入和删除（deque）\n4. 创建可读性更强的元组（namedtuple）\n5. 合并多个字典进行查找（ChainMap）",
+  "example": "```python\nfrom collections import Counter, defaultdict, deque, namedtuple\n\n# Counter: 计数器\nwords = 'the cat sat on the mat the cat'.split()\ncount = Counter(words)\nprint(count.most_common(2))  # [('the', 3), ('cat', 2)]\n\n# defaultdict: 默认字典\ndd = defaultdict(list)\nfor k, v in [('a', 1), ('b', 2), ('a', 3)]:\n    dd[k].append(v)\nprint(dict(dd))  # {'a': [1, 3], 'b': [2]}\n\n# deque: 双端队列\ndq = deque([1, 2, 3], maxlen=5)\ndq.appendleft(0)   # 左端插入\ndq.append(4)        # 右端插入\nprint(dq)  # deque([0, 1, 2, 3, 4], maxlen=5)\n\n# namedtuple: 具名元组\nPoint = namedtuple('Point', ['x', 'y'])\np = Point(1, 2)\nprint(p.x, p.y)  # 1 2（可以用属性名访问）\nprint(p[0], p[1])  # 1 2（也可以用索引访问）\n```",
+  "common_misunderstanding": "1. 认为defaultdict的默认值在访问时会出现在字典中，实际上只有通过键访问时才会创建\n2. 使用Counter时误解most_common返回排序后的结果，它只返回前N个\n3. 认为namedtuple可以修改字段值，实际上它是不可变的（要修改需用_replace方法创建新实例）",
+  "error_cases": [
+    {
+      "error": "AttributeError: 'Point' object has no attribute 'z'",
+      "description": "尝试访问namedtuple中不存在的字段",
+      "solution": "检查字段名是否正确，或使用_fields查看所有字段名"
+    },
+    {
+      "error": "deque maxlen过小导致数据丢失",
+      "description": "设置了maxlen后，新添加的元素会从另一端移除旧元素",
+      "solution": "根据需求设置合适的maxlen，或不设置maxlen"
+    }
+  ],
+  "related_terms": ["python_itertools", "python_functools", "python_dict", "python_tuple"],
+  "tags": ["python", "Python", "intermediate", "数据结构", "标准库"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

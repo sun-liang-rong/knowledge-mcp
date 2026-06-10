@@ -1,0 +1,19 @@
+{
+  "id": "backend_grpc_error_handling",
+  "term": "gRPC Error Handling",
+  "translation": "gRPC 错误处理",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "gRPC 的错误处理机制，包括标准状态码、错误详情、错误传播和客户端错误处理模式。",
+  "actual_meaning": "gRPC 使用标准状态码（如 UNAVAILABLE、INVALID_ARGUMENT），支持通过 Status 对象传递丰富的错误信息。",
+  "when_used": "API 错误处理、服务间错误传播、客户端错误恢复、错误监控告警。",
+  "example": "// 服务端返回错误\nfunc (s *server) GetUser(ctx context.Context, req *pb.Request) (*pb.User, error) {\n  user, err := db.FindUser(req.Id)\n  if err != nil {\n    return nil, status.Errorf(codes.NotFound, \"user %s not found\", req.Id)\n  }\n  return user, nil\n}\n\n// 客户端处理错误\nif err != nil {\n  st, ok := status.FromError(err)\n  if ok {\n    switch st.Code() {\n    case codes.NotFound:\n      // 处理未找到\n    case codes.InvalidArgument:\n      // 处理参数错误\n    }\n  }\n}",
+  "best_practices": ["使用合适的 gRPC 状态码", "通过 Error Details 传递结构化错误", "客户端实现错误恢复策略"],
+  "common_mistakes": ["所有错误都返回 UNKNOWN", "错误信息暴露内部实现", "未处理网络错误"],
+  "error_cases": [{"error": "UNAVAILABLE: connection refused", "solution": "检查服务是否运行，实现重试机制"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["grpc-interceptor-adv"], "next_skills": ["grpc-health-check", "grpc-reflection"], "related_skills": ["error-handling"], "scenarios": ["API 错误标准化", "服务间错误传播", "客户端错误恢复"]},
+  "related_terms": ["grpc", "error-handling", "status-codes", "recovery"],
+  "tags": ["grpc", "error-handling", "reliability", "api"],
+  "source": "gRPC Error Handling Guide"
+}

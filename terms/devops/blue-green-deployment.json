@@ -1,0 +1,19 @@
+{
+  "id": "devops_blue_green_deployment",
+  "term": "Blue-Green Deployment",
+  "translation": "蓝绿部署",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "一种部署策略，维护两个完全相同的生产环境（蓝和绿），通过切换流量实现零停机部署和快速回滚。",
+  "actual_meaning": "蓝绿部署通过维护两套完全相同的环境来实现零停机发布。蓝色环境是当前生产环境，绿色环境部署新版本。测试通过后，将负载均衡器的流量从蓝色切换到绿色。回滚只需将流量切回蓝色。这种方式回滚极快，但需要双倍服务器资源。",
+  "when_used": "1. 需要零停机发布时\n2. 对回滚速度要求极高时\n3. 系统不能承受发布中断时",
+  "example": "```bash\n# Kubernetes蓝绿部署\n# 部署绿色版本\nkubectl apply -f app-green.yaml\n# 切换Service到绿色\nkubectl patch service myapp -p '{\"spec\":{\"selector\":{\"version\":\"green\"}}}'\n# 回滚到蓝色\nkubectl patch service myapp -p '{\"spec\":{\"selector\":{\"version\":\"blue\"}}}'\n```",
+  "best_practices": ["确保两个环境配置完全一致", "数据库变更向后兼容", "切换前运行冒烟测试", "保持旧环境运行以便回滚"],
+  "common_mistakes": ["两个环境共享数据库导致兼容性问题", "切换后立即销毁旧环境无法回滚"],
+  "error_cases": [{"error": "切换后数据库连接失败", "solution": "确保数据库schema变更向后兼容，使用expand-contract模式"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["load-balancer", "container-orchestration"], "next_skills": ["canary-deployment", "feature-flag"], "related_skills": ["rolling-deployment", "deployment-strategy"], "scenarios": ["Web应用发布", "API服务升级"]},
+  "related_terms": ["devops_rolling_deployment", "devops_canary_deployment"],
+  "tags": ["devops", "deployment", "zero-downtime"],
+  "source": "开发者知识图谱"
+}

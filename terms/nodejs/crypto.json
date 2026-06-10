@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_crypto",
+  "term": "crypto",
+  "translation": "加密模块",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 内置的加密模块，提供哈希、HMAC、加密、解密、签名和随机数生成等密码学功能。",
+  "actual_meaning": "封装了 OpenSSL 库，提供生产级的密码学 API。常见的 hash、createCipheriv、randomBytes 等均来自此模块。",
+  "when_used": "密码哈希存储、数据加密传输、生成随机 token、JWT 签名验证。",
+  "example": "const crypto = require('crypto');\n\n// 哈希\nconst hash = crypto.createHash('sha256').update('password').digest('hex');\n\n// 随机字节\nconst token = crypto.randomBytes(32).toString('hex');\n\n// AES 加密\nconst key = crypto.randomBytes(32);\nconst iv = crypto.randomBytes(16);\nconst cipher = crypto.createCipheriv('aes-256-cbc', key, iv);\nlet encrypted = cipher.update('hello', 'utf8', 'hex');\nencrypted += cipher.final('hex');",
+  "best_practices": ["密码哈希使用 bcrypt 或 argon2 而非原生 crypto", "使用 crypto.randomBytes 生成安全随机数（不要用 Math.random）", "加密使用 authenticated encryption（如 aes-256-gcm）"],
+  "common_mistakes": ["用 MD5/SHA1 做密码哈希（不安全）", "使用 Math.random 生成安全令牌", "硬编码密钥在源码中"],
+  "error_cases": [{"error": "ERR_OSSL_EVP_WRONG_FINAL_BLOCK_LENGTH", "solution": "解密时 IV 或密钥不正确，或加密数据被截断"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["buffer"], "next_skills": ["tls"], "related_skills": ["tls", "net"], "scenarios": ["用户密码处理", "API 签名验证", "数据加密存储"]},
+  "related_terms": ["bcrypt", "hash", "HMAC", "OpenSSL", "JWT"],
+  "tags": ["core-module", "security", "cryptography"],
+  "source": "Node.js Documentation"
+}

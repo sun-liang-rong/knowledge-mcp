@@ -1,0 +1,19 @@
+{
+  "id": "frontend_virtual_scrolling",
+  "term": "Virtual Scrolling",
+  "translation": "虚拟滚动",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "只渲染可视区域内可见的列表项，大幅优化大数据量列表的渲染性能。",
+  "actual_meaning": "虚拟滚动通过计算滚动位置，只渲染当前可见区域的DOM元素，将数千条数据的列表渲染性能提升到毫秒级。是处理大数据量列表的标准方案。",
+  "when_used": "1. 大数据量列表展示\n2. 日志查看器\n3. 聊天记录\n4. 表格数据",
+  "example": "```javascript\n// React虚拟滚动示例\nimport { useVirtualizer } from '@tanstack/react-virtual';\n\nfunction VirtualList({ items }) {\n  const parentRef = useRef(null);\n  const virtualizer = useVirtualizer({\n    count: items.length,\n    getScrollElement: () => parentRef.current,\n    estimateSize: () => 50,\n  });\n  return (\n    <div ref={parentRef} style={{ height: '400px', overflow: 'auto' }}>\n      <div style={{ height: virtualizer.getTotalSize() }}>\n        {virtualizer.getVirtualItems().map(vItem => (\n          <div key={vItem.key}>{items[vItem.index]}</div>\n        ))}\n      </div>\n    </div>\n  );\n}\n```",
+  "best_practices": ["准确估算每项高度", "使用防抖优化滚动事件"],
+  "common_mistakes": ["高度估算不准导致滚动条跳动", "未处理动态高度的场景"],
+  "error_cases": [{"error": "滚动时出现白屏闪烁", "solution": "调整overscan参数增加预渲染数量"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["dom_manipulation", "react_basics"], "next_skills": ["performance_optimization"], "related_skills": ["lazy_loading"], "scenarios": ["大数据列表", "性能优化"]},
+  "related_terms": ["intersection_observer", "lazy_loading", "react_virtual"],
+  "tags": ["performance", "ui", "optimization"],
+  "source": "开发者知识图谱"
+}

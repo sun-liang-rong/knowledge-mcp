@@ -1,0 +1,19 @@
+{
+  "id": "database_stored-procedures",
+  "term": "Stored Procedures",
+  "translation": "存储过程",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "在数据库中预编译并存储的一组SQL语句和控制流逻辑，可以通过名称调用执行，支持参数传递和返回结果。",
+  "actual_meaning": "将业务逻辑下沉到数据库层执行。减少网络往返次数，但增加了应用和数据库的耦合。MySQL、SQL Server、Oracle广泛使用，PostgreSQL使用PL/pgSQL。",
+  "when_used": "需要减少网络往返的批量操作；复杂的数据库端数据处理；需要封装数据库操作逻辑；遗留系统的数据访问层。",
+  "example": "-- PostgreSQL存储过程\nCREATE OR REPLACE PROCEDURE transfer_funds(\n  from_account INT,\n  to_account INT,\n  amount DECIMAL\n)\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  UPDATE accounts SET balance = balance - amount WHERE id = from_account;\n  UPDATE accounts SET balance = balance + amount WHERE id = to_account;\n  COMMIT;\nEND;\n$$;\n\nCALL transfer_funds(1, 2, 100.00);",
+  "best_practices": ["仅在性能确实需要时使用", "编写完善的错误处理逻辑", "做好版本管理和变更记录", "避免存储过程中包含复杂的业务逻辑"],
+  "common_mistakes": ["将复杂业务逻辑放入存储过程导致难以维护", "存储过程不可测试、难以版本控制", "不同数据库的存储过程语法不兼容", "调试困难，错误排查复杂"],
+  "error_cases": [{"error": "存储过程中隐式提交导致事务控制异常", "solution": "了解数据库对存储过程中事务的处理方式，MySQL默认每条语句自动提交，需要显式控制事务边界"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_prepared-statements", "database_transaction"], "next_skills": ["database_triggers", "database_views"], "related_skills": ["database_triggers", "database_views"], "scenarios": ["批量数据处理", "数据库端业务逻辑封装", "遗留系统维护"]},
+  "related_terms": ["triggers", "views", "prepared-statements"],
+  "tags": ["stored-procedure", "database-logic", "plpgsql"],
+  "source": "数据库编程"
+}

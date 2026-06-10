@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-formatter",
+  "term": "VS Code Formatter",
+  "translation": "VS Code代码格式化",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "VS Code的代码格式化系统，支持自动格式化、保存时格式化和手动格式化，集成Prettier、Black等格式化工具。",
+  "actual_meaning": "Formatter确保代码风格一致性。VS Code支持每个语言使用不同的格式化器，配置formatOnSave实现自动格式化。Prettier是最流行的通用格式化器。",
+  "when_used": "1. 保持代码风格一致\n2. 自动格式化\n3. 团队代码规范\n4. 代码审查前格式化\n5. 多语言项目",
+  "example": "```json\n// .vscode/settings.json\n{\n  \"editor.formatOnSave\": true,\n  \"editor.formatOnPaste\": true,\n  \"editor.defaultFormatter\": \"esbenp.prettier-vscode\",\n  \"[python]\": {\n    \"editor.defaultFormatter\": \"charliermarsh.ruff\"\n  },\n  \"[java]\": {\n    \"editor.defaultFormatter\": \"redhat.java\"\n  },\n  \"editor.formatOnSaveMode\": \"file\"\n}\n```\n\n```json\n// .prettierrc\n{\n  \"semi\": true,\n  \"singleQuote\": true,\n  \"tabWidth\": 2,\n  \"trailingComma\": \"es5\",\n  \"printWidth\": 100\n}\n```\n\n```bash\n# 手动格式化\n# Shift+Alt+F (Windows/Linux)\n# Shift+Option+F (Mac)\n\n# 格式化选中代码\n# Ctrl+K Ctrl+F\n\n# 格式化整个文件\n# Shift+Alt+F\n```",
+  "best_practices": ["配置formatOnSave", "团队统一格式化器", "提交.prettierrc到git"],
+  "common_mistakes": ["不同成员使用不同格式化器", "不配置格式化器导致默认行为", "格式化规则冲突"],
+  "error_cases": [{"error": "Format on save not working", "solution": "检查settings.json配置"}, {"error": "Wrong formatter used", "solution": "在[language]中指定默认格式化器"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vscode"], "next_skills": [], "related_skills": ["vscode-linter"], "scenarios": ["代码规范", "团队协作"]},
+  "related_terms": ["vscode-linter"],
+  "tags": ["vscode", "formatter", "prettier", "code-style"],
+  "source": "VS Code文档 Formatting"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "frontend_web_workers",
+  "term": "Web Workers",
+  "translation": "Web工作者",
+  "layer": "概念层",
+  "category": "frontend",
+  "sub_category": "多线程",
+  "difficulty": "intermediate",
+  "definition": "Web Workers是浏览器提供的多线程解决方案，允许在后台线程中运行JavaScript代码，不阻塞主线程（UI线程），通过消息传递与主线程通信。",
+  "actual_meaning": "Web Workers让JavaScript实现了真正的多线程能力。Worker运行在独立线程中，无法直接访问DOM，但可以执行计算密集型任务（如数据处理、图像计算、加密运算）而不影响页面响应。主线程和Worker之间通过postMessage进行异步消息传递。",
+  "when_used": "1. 处理大量数据计算（如排序、搜索、解析大型JSON）\n2. 图像处理和Canvas像素级操作\n3. 加密解密、压缩解压等CPU密集型任务",
+  "example": "```javascript\n// 主线程\nconst worker = new Worker('worker.js');\nworker.postMessage({ data: largeArray });\nworker.onmessage = (e) => {\n  console.log('计算结果:', e.data.result);\n};\n\n// worker.js - 工作者线程\nself.onmessage = (e) => {\n  const { data } = e.data;\n  const result = data.reduce((sum, v) => sum + v, 0);\n  self.postMessage({ result });\n};\n```",
+  "common_misunderstanding": "1. Web Workers可以操作DOM——Worker线程无法访问window、document、DOM元素\n2. Shared Worker和普通Worker是同一回事——SharedWorker可以在多个页面间共享，普通Worker是页面私有的",
+  "error_cases": [{"error": "Worker文件路径错误", "description": "创建Worker时因路径不正确导致加载失败", "solution": "确保Worker脚本路径相对于HTML页面或使用绝对URL"}, {"error": "传递不可序列化数据", "description": "postMessage传递函数或DOM元素时报错", "solution": "只传递可序列化的数据，或使用Transferable对象（如ArrayBuffer）进行零拷贝传输"}],
+  "related_terms": ["shared-worker", "service-worker", "transferable-objects", "structured-clone"],
+  "tags": ["frontend", "多线程", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "linux_cgroup",
+  "term": "cgroup",
+  "translation": "控制组",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "cgroup (Control Group) 是 Linux 内核功能，用于限制、记录和隔离进程组的资源使用（CPU、内存、I/O、网络等）。",
+  "actual_meaning": "cgroup 是容器资源限制的基础，Docker 和 Kubernetes 通过 cgroup 控制容器的资源配额。",
+  "when_used": "需要限制进程的资源使用或理解容器资源限制原理时使用。",
+  "example": "# cgroup v2 查看层级\ncat /sys/fs/cgroup/cgroup.controllers\n\n# 创建 cgroup\nsudo mkdir /sys/fs/cgroup/my-group\n\n# 限制 CPU (cgroup v2)\necho '100000 1000000' | sudo tee /sys/fs/cgroup/my-group/cpu.max\n\n# 限制内存\necho '536870912' | sudo tee /sys/fs/cgroup/my-group/memory.max\n\n# 将进程加入 cgroup\necho $PID | sudo tee /sys/fs/cgroup/my-group/cgroup.procs\n\n# 查看 cgroup 资源使用\ncat /sys/fs/cgroup/my-group/memory.current\ncat /sys/fs/cgroup/my-group/cpu.stat",
+  "best_practices": ["使用 cgroup v2 获得更好的功能", "为每个服务创建独立 cgroup", "监控 cgroup 资源使用情况", "合理设置资源限制避免 OOM"],
+  "common_mistakes": ["cgroup v1 和 v2 混用导致功能异常", "资源限制设置过低导致进程被 OOM kill", "未清理已停止容器的 cgroup"],
+  "error_cases": [{"error": "Memory cgroup out of memory", "solution": "增加内存限制或优化应用内存使用"}, {"error": "Device or resource busy", "solution": "确保 cgroup 内没有运行中的进程再删除"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["linux-processes"], "next_skills": ["cgroup-cpu", "cgroup-memory"], "related_skills": ["namespace"], "scenarios": ["容器资源限制", "资源隔离", "性能监控"]},
+  "related_terms": ["namespace", "cgroup-cpu", "cgroup-memory"],
+  "tags": ["cgroup", "resource-management", "containers", "kernel"],
+  "source": "Linux Kernel Documentation - cgroups"
+}

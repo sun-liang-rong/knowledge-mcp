@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_augmentation",
+  "term": "Prompt Augmentation",
+  "translation": "提示增强",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "通过添加额外上下文、示例或约束来增强提示效果的技术",
+  "actual_meaning": "在实际开发中，通过注入领域知识、添加相关示例、补充约束条件等方式增强提示的信息量和指导性",
+  "when_used": "当基础提示效果不足，需要补充更多信息来引导模型时",
+  "example": "```python\ndef augment_prompt(base_prompt, context):\n    augmented = base_prompt\n    \n    # 添加领域知识\n    if context.domain_knowledge:\n        augmented += f\"\\n\\n领域背景知识:\\n{context.domain_knowledge}\"\n    \n    # 添加相关示例\n    if context.examples:\n        examples_text = format_examples(context.examples)\n        augmented += f\"\\n\\n参考示例:\\n{examples_text}\"\n    \n    # 添加约束\n    if context.constraints:\n        augmented += f\"\\n\\n约束条件:\\n{context.constraints}\"\n    \n    return augmented\n```",
+  "best_practices": ["根据任务需求选择增强策略", "控制增强信息的相关性", "避免信息过载", "动态选择最相关的增强内容"],
+  "common_mistakes": ["增强信息与任务无关", "增强内容过多稀释核心指令", "未评估增强效果"],
+  "error_cases": [{"error": "增强的示例引导模型偏离正确方向", "solution": "验证增强内容的质量和相关性"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["prompt-grounding-pe"], "related_skills": ["prompt-calibration-pe", "few-shot"], "scenarios": ["领域适配", "质量提升", "知识注入"]},
+  "related_terms": ["prompt-augmentation", "few-shot", "in-context-learning"],
+  "tags": ["augmentation", "enhancement", "context", "enrichment"],
+  "source": "Prompt Augmentation Research"
+}

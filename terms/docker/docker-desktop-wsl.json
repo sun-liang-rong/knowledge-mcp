@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_desktop_wsl",
+  "term": "Docker Desktop WSL2 Backend",
+  "translation": "Docker Desktop WSL2 后端",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "Docker Desktop 使用 WSL2（Windows Subsystem for Linux 2）作为后端引擎，在 Windows 上提供原生 Linux 容器性能。",
+  "actual_meaning": "WSL2 后端比 Hyper-V 后端性能更好，支持更好的文件系统集成和资源利用率，是 Windows 开发的推荐配置。",
+  "when_used": "Windows 环境下的容器开发、需要 Linux 原生性能的场景、跨平台开发。",
+  "example": "# 启用 WSL2 后端\nwsl --set-default-version 2\n# 在 Docker Desktop Settings > General > Use WSL 2 based engine",
+  "best_practices": ["确保 Windows 版本支持 WSL2", "将项目文件放在 WSL2 文件系统中以获得最佳 I/O 性能", "合理分配 WSL2 内存限制"],
+  "common_mistakes": ["在 Windows 文件系统中开发导致性能差", "未正确配置 WSL2 内存限制", "忽略 WSL2 发行版的更新"],
+  "error_cases": [{"error": "WSL2 kernel not installed", "solution": "运行 wsl --update 或手动安装 WSL2 Linux 内核更新包"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["docker-desktop-hyperv"], "related_skills": ["container"], "scenarios": ["Windows 开发环境", "跨平台开发", "容器性能优化"]},
+  "related_terms": ["docker-desktop-hyperv"],
+  "tags": ["docker", "desktop", "wsl", "windows"],
+  "source": "https://docs.docker.com/desktop/wsl/"
+}

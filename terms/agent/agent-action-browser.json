@@ -1,0 +1,19 @@
+{
+  "id": "agent_action_browser",
+  "term": "Agent Browser Action",
+  "translation": "Agent浏览器操作",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent通过控制浏览器进行网页交互来完成任务的能力",
+  "actual_meaning": "在实际开发中，Agent使用Playwright、Selenium等工具自动导航网页、填写表单、点击按钮和提取信息",
+  "when_used": "当任务需要访问Web应用、爬取网页数据或自动化Web操作时",
+  "example": "```python\ndef execute_browser_action(url, actions):\n    async with playwright.chromium.launch() as browser:\n        page = await browser.new_page()\n        await page.goto(url)\n        for action in actions:\n            if action.type == 'click':\n                await page.click(action.selector)\n            elif action.type == 'fill':\n                await page.fill(action.selector, action.value)\n            elif action.type == 'extract':\n                data = await page.query_selector(action.selector)\n                return await data.text_content()\n```",
+  "best_practices": ["使用无头浏览器提高效率", "实现页面加载等待机制", "处理弹窗和验证码", "限制浏览器资源使用"],
+  "common_mistakes": ["未等待页面加载完成", "选择器不够健壮", "未处理反爬虫机制"],
+  "error_cases": [{"error": "页面元素变化导致选择器失效", "solution": "使用多策略选择器和容错机制"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-action-api"], "next_skills": [], "related_skills": ["agent-perception-vision", "agent-action-file"], "scenarios": ["Web自动化", "数据爬取", "UI测试"]},
+  "related_terms": ["agent-action-api", "agent-perception-vision"],
+  "tags": ["action", "browser", "web", "automation"],
+  "source": "Web Automation + Browser Agents"
+}

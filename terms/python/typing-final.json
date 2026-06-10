@@ -1,0 +1,28 @@
+{
+  "id": "python_typing_final",
+  "term": "typing.Final",
+  "translation": "最终类型",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "Final标注变量、属性或方法不可被重新赋值、覆盖或重写，是编译时常量声明。",
+  "actual_meaning": "声明不可变的常量和不可覆盖的方法，让类型检查器在编译期捕获意外修改。",
+  "when_used": "定义常量、防止子类覆盖关键方法、配置不可变值。",
+  "example": "from typing import Final\nMAX_RETRIES: Final = 3\n# MAX_RETRIES = 5  # Type error!\n\nclass Base:\n    @final\n    def core_method(self): pass",
+  "best_practices": [
+    "模块级常量使用Final标注",
+    "关键方法使用@final防止覆盖",
+    "配合枚举类型使用"
+  ],
+  "common_mistakes": [
+    "误以为Final在运行时会阻止赋值",
+    "Final变量命名建议全大写但不是强制"
+  ],
+  "error_cases": [
+    {"error": "类型检查器报告Final变量被重新赋值", "solution": "将重新赋值改为在定义时完成初始化"}
+  ],
+  "skill_tree": {"level": "senior", "prerequisites": ["type-hints", "typing-literal"], "next_skills": ["advanced-typing"], "related_skills": ["enum", "const"], "scenarios": ["常量定义", "API稳定性"]},
+  "related_terms": ["typing-literal", "type-hints"],
+  "tags": ["类型系统", "常量", "不可变"],
+  "source": "PEP 591"
+}

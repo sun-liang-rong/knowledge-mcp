@@ -1,0 +1,21 @@
+{
+  "id": "frontend_container_queries",
+  "term": "Container Queries",
+  "translation": "容器查询",
+  "layer": "术语层",
+  "category": "frontend",
+  "sub_category": "CSS布局",
+  "difficulty": "intermediate",
+  "definition": "容器查询是CSS的新特性，允许根据父容器的尺寸（而非视口尺寸）来应用样式规则，使组件能够真正响应其所处容器的大小变化。",
+  "actual_meaning": "传统媒体查询基于视口宽度，但同一组件可能出现在侧边栏（窄）和主内容区（宽），媒体查询无法区分。容器查询通过@container规则让组件根据自身所在容器的尺寸自适应，实现了真正的组件级响应式设计，让可复用组件在任何布局中都能正确展示。",
+  "when_used": "1. 构建可复用的响应式UI组件（卡片、列表项等）\n2. 组件需要在不同宽度的容器中自适应布局\n3. 设计系统中的组件需要适配多种布局场景",
+  "example": "```css\n/* 声明容器 */\n.card-wrapper {\n  container-type: inline-size;\n  container-name: card;\n}\n\n/* 默认窄容器样式 */\n.card {\n  display: flex;\n  flex-direction: column;\n}\n\n/* 容器宽度大于400px时切换为水平布局 */\n@container card (min-width: 400px) {\n  .card {\n    flex-direction: row;\n  }\n  .card-image {\n    width: 200px;\n  }\n}\n\n/* 容器宽度大于600px时增大字号 */\n@container card (min-width: 600px) {\n  .card-title {\n    font-size: 1.5rem;\n  }\n}\n```",
+  "common_misunderstanding": "1. 容器查询会替代媒体查询——两者互补：媒体查询用于页面级布局，容器查询用于组件级适配\n2. 容器查询支持所有CSS属性——目前container-type: inline-size只查询宽度，不能查询高度",
+  "error_cases": [{"error": "容器查询不生效", "description": "设置了@container规则但样式未被应用", "solution": "确保父元素设置了container-type属性，且查询的是正确的容器"}, {"error": "循环依赖", "description": "容器查询导致布局循环计算", "solution": "避免在容器元素上同时使用容器查询和尺寸依赖的属性"}],
+  "related_terms": ["media-queries", "responsive-design", "css-containment", "design-system"],
+  "tags": ["frontend", "css布局", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

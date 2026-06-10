@@ -1,0 +1,19 @@
+{
+  "id": "docker_overlay_network",
+  "term": "Overlay Network",
+  "translation": "覆盖网络",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "Docker 跨主机容器网络驱动，通过 VXLAN 隧道技术实现不同主机上容器之间的直接通信。",
+  "actual_meaning": "overlay 网络是 Docker Swarm 和多主机容器编排的基础网络，通过封装技术在主机间创建虚拟二层网络，支持服务发现和负载均衡。",
+  "when_used": "Docker Swarm 集群、跨主机容器通信、微服务架构中的服务发现。",
+  "example": "docker network create -d overlay --attachable myoverlay\ndocker service create --name web --network myoverlay nginx\n# 不同主机上的容器可通过 overlay 网络直接通信",
+  "best_practices": ["Swarm 模式下自动创建 overlay 网络", "使用 --attachable 允许独立容器加入", "注意 VXLAN 的 MTU 问题", "监控 overlay 网络性能"],
+  "common_mistakes": ["忽略 VXLAN 封装的 MTU 开销", "未初始化 Swarm 就创建 overlay 网络", "跨云环境网络延迟问题"],
+  "error_cases": [{"error": "overlay network not found", "solution": "确认 Swarm 已初始化：docker swarm init"}, {"error": "container cannot reach other host", "solution": "检查防火墙规则是否放行 VXLAN 端口 4789/udp"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["bridge-network", "host-network"], "next_skills": ["docker-swarm"], "related_skills": ["docker-swarm", "docker-network"], "scenarios": ["Swarm 集群部署", "跨主机微服务", "服务发现"]},
+  "related_terms": ["bridge-network", "host-network", "docker-swarm", "docker-network"],
+  "tags": ["docker", "network", "overlay", "swarm", "multi-host"],
+  "source": "https://docs.docker.com/network/overlay/"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "github_github-workflow-call",
+  "term": "workflow_call",
+  "translation": "GitHub工作流可复用调用",
+  "layer": "术语层",
+  "category": "github",
+  "difficulty": "advanced",
+  "definition": "GitHub Actions的可复用工作流触发器，允许一个工作流被其他工作流调用，实现跨仓库和跨项目的CI/CD复用。",
+  "actual_meaning": "workflow_call使工作流成为可复用的构建块。被调用的工作流通过on.workflow_call定义输入参数和secrets，调用方通过uses引用。支持跨仓库调用，是构建组织级CI/CD平台的关键能力。",
+  "when_used": "1. 统一组织的CI/CD标准\n2. 共享构建/部署流程\n3. 跨项目复用测试配置\n4. 多仓库统一发布流程\n5. 平台工程中的标准化流水线",
+  "example": "```yaml\n# 可复用工作流: .github/workflows/reusable-deploy.yml\nname: Reusable Deploy\non:\n  workflow_call:\n    inputs:\n      environment:\n        required: true\n        type: string\n      version:\n        required: true\n        type: string\n    secrets:\n      DEPLOY_TOKEN:\n        required: true\n    outputs:\n      deploy_url:\n        description: \"Deployed URL\"\n        value: ${{ jobs.deploy.outputs.url }}\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: ${{ inputs.environment }}\n    outputs:\n      url: ${{ steps.deploy.outputs.url }}\n    steps:\n      - uses: actions/checkout@v4\n      - id: deploy\n        run: |\n          echo \"Deploying ${{ inputs.version }}\"\n          echo \"url=https://${{ inputs.environment }}.example.com\" >> $GITHUB_OUTPUT\n```\n\n```yaml\n# 调用方工作流\nname: CI\non: push\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo Building...\n  deploy:\n    needs: build\n    uses: org/repo/.github/workflows/reusable-deploy.yml@main\n    with:\n      environment: staging\n      version: ${{ github.sha }}\n    secrets:\n      DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}\n```",
+  "best_practices": ["定义清晰的输入输出接口", "使用版本标签引用工作流", "用secrets传递敏感信息而非inputs"],
+  "common_mistakes": ["引用的工作流版本不存在", "secrets未正确传递", "循环调用导致死锁"],
+  "error_cases": [{"error": "workflow not found", "solution": "确认仓库名、路径和分支/标签正确"}, {"error": "secrets not available", "solution": "确认调用方显式传递了所需的secrets"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["github-workflow-dispatch", "actions-workflow"], "next_skills": [], "related_skills": ["github-reusable-workflows"], "scenarios": ["平台工程", "组织级CI/CD"]},
+  "related_terms": ["github-reusable-workflows", "github-workflow-dispatch", "github-workflow-inputs"],
+  "tags": ["github", "actions", "reusable", "workflow", "platform"],
+  "source": "GitHub Actions文档 reusable workflows"
+}

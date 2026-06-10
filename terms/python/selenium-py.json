@@ -1,0 +1,19 @@
+{
+  "id": "python_selenium_py",
+  "term": "Selenium Python",
+  "translation": "Selenium 浏览器自动化",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Python 中使用 Selenium WebDriver 控制浏览器进行自动化操作的工具，支持模拟用户交互、页面截图和动态内容抓取。",
+  "actual_meaning": "Selenium 通过 WebDriver 协议驱动真实浏览器，可以执行点击、输入、滚动等操作，适合需要 JavaScript 渲染的页面。",
+  "when_used": "动态网页爬取、自动化测试、表单自动填写、网页截图、竞品监控等场景。",
+  "example": "from selenium import webdriver\nfrom selenium.webdriver.common.by import By\nfrom selenium.webdriver.support.ui import WebDriverWait\nfrom selenium.webdriver.support import expected_conditions as EC\n\ndriver = webdriver.Chrome()\ndriver.get('https://example.com')\n\n# 等待元素出现\nwait = WebDriverWait(driver, 10)\nelement = wait.until(EC.presence_of_element_located((By.ID, 'content')))\nprint(element.text)\ndriver.quit()",
+  "best_practices": ["使用 WebDriverWait 替代 time.sleep", "使用 Page Object 模式组织测试代码", "使用无头模式（headless）提高效率"],
+  "common_mistakes": ["使用固定 sleep 等待导致不稳定", "未正确关闭浏览器进程导致资源泄漏", "选择器不健壮导致测试频繁失败"],
+  "error_cases": [{"error": "TimeoutException: 元素未在指定时间内出现", "solution": "增加等待时间或检查选择器是否正确，确认页面已完全加载"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["beautifulsoup"], "next_skills": ["scrapy-framework"], "related_skills": ["beautifulsoup"], "scenarios": ["动态页面爬取", "自动化测试", "网页截图"]},
+  "related_terms": ["selenium", "webdriver", "browser-automation", "e2e-testing"],
+  "tags": ["selenium", "browser", "automation", "testing"],
+  "source": "Selenium 官方文档"
+}

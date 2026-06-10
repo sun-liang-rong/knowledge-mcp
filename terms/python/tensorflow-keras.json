@@ -1,0 +1,19 @@
+{
+  "id": "python_tensorflow_keras",
+  "term": "TensorFlow Keras",
+  "translation": "TensorFlow Keras 深度学习",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "expert",
+  "definition": "TensorFlow 的高级 API（tf.keras），提供简洁的接口构建和训练深度学习模型，支持顺序模型、函数式模型和自定义训练循环。",
+  "actual_meaning": "Keras 作为 TensorFlow 的官方高层 API，简化了模型构建、训练和部署流程，支持 GPU/TPU 加速和分布式训练。",
+  "when_used": "图像分类、自然语言处理、推荐系统、时间序列预测等深度学习应用场景。",
+  "example": "import tensorflow as tf\nfrom tensorflow import keras\n\n# 顺序模型\nmodel = keras.Sequential([\n    keras.layers.Dense(128, activation='relu', input_shape=(784,)),\n    keras.layers.Dropout(0.2),\n    keras.layers.Dense(10, activation='softmax')\n])\n\nmodel.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])\nmodel.fit(x_train, y_train, epochs=5, validation_split=0.1)",
+  "best_practices": ["使用 tf.data API 高效加载数据", "使用 EarlyStopping 回调防止过拟合", "使用 TensorBoard 监控训练过程"],
+  "common_mistakes": ["数据未归一化导致训练不收敛", "batch_size 过大导致 GPU 显存不足", "未设置随机种子导致结果不可复现"],
+  "error_cases": [{"error": "ResourceExhaustedError: OOM when allocating tensor", "solution": "减小 batch_size 或使用混合精度训练节省显存"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["opencv-python", "numpy", "pandas"], "next_skills": [], "related_skills": ["opencv-python"], "scenarios": ["图像识别", "NLP", "推荐系统"]},
+  "related_terms": ["tensorflow", "keras", "deep-learning", "neural-network"],
+  "tags": ["tensorflow", "keras", "deep-learning", "ai"],
+  "source": "TensorFlow 官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "linux_sed",
+  "term": "sed",
+  "translation": "流编辑器",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "Linux 中的流编辑器，用于对文本进行查找替换、删除、插入等非交互式编辑操作。",
+  "actual_meaning": "sed 是自动化文本处理的核心工具。最常用的功能是查找替换（s/old/new/g），但也支持删除行、插入文本、多命令组合等。它是脚本中修改配置文件的首选工具。",
+  "when_used": "批量替换文件中的文本、自动修改配置文件、删除特定行、脚本中的文本处理。",
+  "example": "# 查找替换\nsed 's/old/new/g' file.txt          # 替换每行的 old 为 new\nsed -i 's/old/new/g' file.txt       # 直接修改文件\n\n# 删除行\nd sed '/^#/d' config.txt            # 删除注释行\nsed '/^$/d' file.txt                # 删除空行\nsed '1,5d' file.txt                 # 删除前5行\n\n# 插入和追加\nsed '3a\\新插入的行' file.txt         # 第3行后追加\nsed '1i\\文件头' file.txt             # 第1行前插入\n\n# 多命令\nsed -e 's/foo/bar/g' -e 's/baz/qux/g' file.txt\n\n# 使用正则\nsed -E 's/([0-9]+)/\\1 items/g' file.txt",
+  "best_practices": ["使用 -i.bak 修改文件前自动备份", "使用 -E 支持扩展正则表达式", "先不加 -i 测试结果再修改", "复杂替换考虑使用 awk 或 Python"],
+  "common_mistakes": ["忘记 g 标志导致每行只替换第一个匹配", "sed -i 在 macOS 和 Linux 语法不同", "正则中忘记转义特殊字符", "sed 多行处理能力有限时仍强行使用"],
+  "error_cases": [{"error": "sed: -i requires an argument on macOS", "solution": "macOS 使用 sed -i '' 's/old/new/g' file"}, {"error": "sed 替换结果不符合预期", "solution": "先不加 -i 测试，使用 /p 标志打印匹配行"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["grep-linux"], "next_skills": ["awk", "xargs"], "related_skills": ["awk", "grep-linux", "find"], "scenarios": ["批量修改配置文件", "自动化部署脚本中的文本处理", "日志格式转换"]},
+  "related_terms": ["awk", "grep-linux", "xargs"],
+  "tags": ["linux", "commands", "text-processing", "automation"],
+  "source": "Linux 命令手册"
+}

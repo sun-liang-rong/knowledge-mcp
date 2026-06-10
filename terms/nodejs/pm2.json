@@ -1,0 +1,24 @@
+{
+  "id": "nodejs_pm2",
+  "term": "PM2",
+  "translation": "PM2进程管理",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Node.js",
+  "difficulty": "intermediate",
+  "definition": "一个Node.js进程管理器，支持应用的负载均衡、日志管理、自动重启、零停机重载等功能，是Node.js生产环境部署的事实标准。",
+  "actual_meaning": "PM2可以将Node.js应用作为守护进程运行在后台，支持cluster模式利用多核CPU实现负载均衡。它提供了进程监控、日志聚合、启动脚本生成等生产级功能，通过ecosystem配置文件管理多应用部署。",
+  "when_used": "1. Node.js应用生产环境部署\n2. 需要多进程负载均衡\n3. 需要应用崩溃后自动重启\n4. 需要零停机时间的应用更新",
+  "example": "```javascript\n// ecosystem.config.js\nmodule.exports = {\n  apps: [{\n    name: 'my-app',\n    script: './dist/server.js',\n    instances: 'max',\n    exec_mode: 'cluster',\n    env: {\n      NODE_ENV: 'production',\n      PORT: 3000,\n    },\n    max_memory_restart: '1G',\n    log_date_format: 'YYYY-MM-DD HH:mm:ss',\n  }],\n};\n// pm2 start ecosystem.config.js\n// pm2 reload all (零停机重载)\n// pm2 monit (监控面板)\n```",
+  "common_misunderstanding": "1. 误以为PM2只适用于简单场景，实际上它支持cluster模式、多应用管理等企业级功能\n2. 误以为pm2 start就完成了部署，实际上还需要pm2 save和pm2 startup确保开机自启",
+  "error_cases": [
+    {"error": "PM2 Daemon not running", "description": "PM2守护进程未启动", "solution": "运行pm2 kill清理后重新启动应用"},
+    {"error": "App [name] has too many restart", "description": "应用频繁崩溃触发PM2重启限制", "solution": "检查应用错误日志，增加max_restarts配置或修复根本问题"}
+  ],
+  "related_terms": ["docker", "systemd", "cluster"],
+  "tags": ["nodejs", "Node.js", "devops", "process-management", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

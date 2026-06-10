@@ -1,0 +1,19 @@
+{
+  "id": "frontend_speed_index",
+  "term": "Speed Index",
+  "translation": "速度指数",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "Lighthouse 实验室指标，衡量页面内容在加载过程中的视觉呈现速度，通过视频帧分析计算页面可见区域从空白到完成渲染的平均时间。",
+  "actual_meaning": "Speed Index 通过对页面加载过程录屏，每 100ms 截取一帧，计算每帧的视觉完成度百分比，最终得出视口内容完整呈现的加权平均时间。Speed Index 越低表示页面内容越快可见。与 TTI 不同，Speed Index 关注视觉呈现速度而非 JS 就绪状态。目标值 <= 3.4s（Lighthouse 评分标准）。",
+  "when_used": "1. Lighthouse 性能评分\n2. 评估页面视觉加载体验\n3. 对比不同渲染策略的效果\n4. 优化首屏内容呈现速度",
+  "example": "```javascript\n// Speed Index 通过 Lighthouse 实验室工具测量\n// npx lighthouse https://example.com --output json\n// 结果中 audits['speed-index'] 即为 Speed Index\n\n// 优化 Speed Index 的策略\n// 1. 内联关键 CSS\n<style>\n  /* 首屏关键样式 */\n  .hero { ... }\n  .header { ... }\n</style>\n\n// 2. 预加载关键资源\n<link rel='preload' href='/hero.jpg' as='image'>\n<link rel='preload' href='/critical.css' as='style'>\n\n// 3. 服务端渲染关键内容\n// SSR 输出首屏 HTML，避免空白等待\n\n// 4. 使用 content-visibility: auto 跳过屏幕外内容渲染\n.below-fold { content-visibility: auto; }\n\n// 5. 骨架屏提升视觉感知\n<div class='skeleton'>\n  <div class='skeleton-line'></div>\n  <div class='skeleton-line short'></div>\n</div>\n```",
+  "best_practices": ["内联首屏关键 CSS 减少渲染阻塞", "使用骨架屏让用户感知更快加载", "预加载首屏关键资源", "使用 SSR/SSG 确保首屏有内容可展示"],
+  "common_mistakes": ["混淆 Speed Index 和 TTI（一个关注视觉，一个关注可交互）", "Speed Index 仅在实验室环境测量，不代表真实用户数据", "过度优化 Speed Index 导致 JS 加载被延迟影响交互", "忽略骨架屏对用户感知的影响"],
+  "error_cases": [{"error": "Speed Index > 5s", "solution": "内联关键 CSS、预加载 LCP 资源、使用 SSR/SSG、添加骨架屏"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["largest-contentful-paint", "render-blocking"], "next_skills": ["time-to-interactive"], "related_skills": ["cumulative-layout-shift", "navigation-timing"], "scenarios": ["视觉加载优化", "Lighthouse 评分", "渲染策略对比"]},
+  "related_terms": ["largest-contentful-paint", "render-blocking", "time-to-interactive"],
+  "tags": ["frontend", "性能", "Lighthouse", "视觉"],
+  "source": "开发者知识图谱"
+}

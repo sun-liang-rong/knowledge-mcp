@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_context-management",
+  "term": "Context Management",
+  "translation": "上下文管理",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "管理 Claude Code 会话中上下文信息的策略和技术。",
+  "actual_meaning": "有效管理上下文可以让 Claude 更准确地理解需求并生成高质量代码。",
+  "when_used": "长会话中需要保持上下文一致性、处理复杂项目时。",
+  "example": "```bash\n# 上下文管理技巧\n# 1. 使用 CLAUDE.md 提供持久上下文\n# 2. 分解任务避免上下文溢出\n# 3. 使用 /clear 重置上下文\n\n/clear  # 清除当前上下文\n\n# 4. 使用 compact 压缩历史\n/compact  # 压缩会话历史\n```",
+  "best_practices": ["长会话定期压缩上下文", "使用 CLAUDE.md 提供持久信息", "避免在单次会话中处理过多任务"],
+  "common_mistakes": ["上下文过长导致响应质量下降", "清除上下文后丢失重要信息"],
+  "error_cases": [{"error": "Claude 忘记之前的讨论内容", "solution": "使用 /compact 压缩历史或在提示中重述关键信息"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-code_project-context"], "next_skills": ["claude-code_cost-optimization"], "related_skills": ["claude-code_memory"], "scenarios": ["长会话管理", "复杂项目开发"]},
+  "related_terms": ["claude-code_memory", "claude-code_project-context"],
+  "tags": ["context", "management", "优化"],
+  "source": "Claude Code 官方文档"
+}

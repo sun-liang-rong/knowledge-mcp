@@ -1,0 +1,19 @@
+{
+  "id": "ai_fine_tuning_adv",
+  "term": "Fine-tuning (Advanced)",
+  "translation": "微调（进阶）",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "在预训练模型基础上使用特定任务数据进行进一步训练的进阶技术，包括全参数微调、参数高效微调（PEFT）等方法。",
+  "actual_meaning": "在实际开发中，进阶微调技术包括LoRA、QLoRA、Adapter、Prefix-tuning等参数高效方法，以及指令微调、RLHF等对齐技术。目标是在有限资源下最大化模型在特定任务上的表现。",
+  "when_used": "适配特定任务、领域专业化、对齐模型行为、资源受限时使用。",
+  "example": "from peft import LoraConfig, get_peft_model\nlora_config = LoraConfig(\n    r=16, lora_alpha=32, target_modules=['q_proj', 'v_proj'],\n    lora_dropout=0.05, bias='none', task_type='CAUSAL_LM'\n)\nmodel = get_peft_model(base_model, lora_config)\nmodel.print_trainable_parameters()\n# 只训练0.1%的参数",
+  "best_practices": ["根据任务选择合适的微调方法", "使用学习率warmup和余弦退火", "监控过拟合使用早停"],
+  "common_mistakes": ["学习率过大导致灾难性遗忘", "微调数据量不足导致过拟合", "不评估微调后的通用能力"],
+  "error_cases": [{"error": "微调后模型在通用任务上退化", "solution": "降低学习率、使用混合数据训练、保留部分通用能力"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["pre-training", "transfer-learning"], "next_skills": ["prompt-tuning", "adapter-tuning"], "related_skills": ["lora", "prefix-tuning"], "scenarios": ["领域适配", "任务专业化"]},
+  "related_terms": ["lora", "prompt-tuning", "prefix-tuning", "adapter-tuning"],
+  "tags": ["fine-tuning", "peft", "adaptation"],
+  "source": "参数高效微调综述"
+}

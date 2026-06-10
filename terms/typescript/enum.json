@@ -1,0 +1,32 @@
+{
+  "id": "typescript_enum",
+  "term": "Enum",
+  "translation": "枚举",
+  "layer": "术语层",
+  "category": "typescript",
+  "sub_category": "基础类型",
+  "difficulty": "beginner",
+  "definition": "枚举是一种用于定义一组命名常量的特殊类型，可以是数字枚举或字符串枚举，用于表示一组固定的可选值，增强代码的可读性和类型安全性。",
+  "actual_meaning": "枚举在TypeScript中用于将一组相关的常量组织在一起，使代码更具语义化。数字枚举默认从0开始自增，字符串枚举需要为每个成员手动赋值。在实际开发中，枚举常用于定义状态码、操作类型、权限级别等固定选项集。不过社区中也存在使用as const对象替代枚举的趋势。",
+  "when_used": "1. 定义有限的状态集合，如订单状态（待支付、已支付、已发货）\n2. 定义操作类型或权限级别\n3. 定义API的错误码或响应状态",
+  "example": "```typescript\n// 数字枚举\nenum Direction {\n  Up,    // 0\n  Down,  // 1\n  Left,  // 2\n  Right  // 3\n}\n\n// 字符串枚举\nenum Status {\n  Pending = 'PENDING',\n  Active = 'ACTIVE',\n  Disabled = 'DISABLED'\n}\n\n// const枚举（编译时内联）\nconst enum Color {\n  Red = '#FF0000',\n  Green = '#00FF00',\n  Blue = '#0000FF'\n}\n\n// 使用\nfunction move(direction: Direction) {\n  console.log(direction);\n}\nmove(Direction.Up);\n\n// 替代方案：as const\nconst StatusMap = {\n  Pending: 'PENDING',\n  Active: 'ACTIVE',\n  Disabled: 'DISABLED'\n} as const;\ntype StatusType = typeof StatusMap[keyof typeof StatusMap];\n```",
+  "common_misunderstanding": "1. 认为const enum和普通enum完全一样，实际上const enum在编译时会被内联，不能进行反向映射\n2. 不了解数字枚举的反向映射特性，可能会导致意外的运行时行为",
+  "error_cases": [
+    {
+      "error": "const enum member can only be accessed using a string literal",
+      "description": "const enum成员不能通过变量动态访问",
+      "solution": "改用普通enum或使用as const对象替代"
+    },
+    {
+      "error": "Enum type is not assignable to type",
+      "description": "不同枚举类型之间不能互相赋值，即使值相同",
+      "solution": "使用类型断言或将枚举值定义为字符串字面量联合类型"
+    }
+  ],
+  "related_terms": ["typescript_type-alias", "typescript_interface"],
+  "tags": ["typescript", "基础类型", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

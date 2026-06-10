@@ -1,0 +1,20 @@
+{
+  "id": "vue_file-upload-vue",
+  "term": "File Upload in Vue",
+  "translation": "Vue文件上传",
+  "layer": "最佳实践层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "在Vue中实现文件上传的技术方案，包括拖拽上传、分片上传、上传进度显示、图片预览等功能。",
+  "实际_meaning": "在实际开发中用于头像上传、文档上传、图片批量上传等场景，需要处理文件大小限制、格式校验、上传进度、断点续传等需求。",
+  "实际_meaning": "在实际开发中用于头像上传、文档上传、图片批量上传等场景，需要处理文件大小限制、格式校验、上传进度、断点续传等需求。",
+  "when_used": "用户头像上传、图片/视频上传、文档/附件上传、批量文件上传等场景。",
+  "example": "<template>\n  <div @drop.prevent=\"onDrop\" @dragover.prevent>\n    <input type=\"file\" @change=\"onFileChange\" multiple accept=\"image/*\" />\n    <div v-for=\"file in files\" :key=\"file.name\">\n      {{ file.name }} - {{ file.progress }}%\n    </div>\n  </div>\n</template>",
+  "best_practices": ["使用FormData配合axios上传", "显示上传进度提升用户体验", "前端校验文件大小和格式"],
+  "common_mistakes": ["未限制文件大小导致服务器超时", "未处理上传失败的重试逻辑", "大文件未分片导致上传失败"],
+  "error_cases": [{"error": "大文件上传超时", "solution": "实现分片上传，使用file.slice()将大文件切片并逐片上传"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_events", "vue_forms"], "next_skills": ["vue_image-processing", "vue_cloud-storage"], "related_skills": ["vue_drag-and-drop", "vue_forms"], "scenarios": ["头像上传", "图片上传", "文档管理", "批量上传"]},
+  "related_terms": ["FormData", "FileReader", "dropzone", "chunk-upload"],
+  "tags": ["文件上传", "交互", "FormData", "拖拽"],
+  "source": "Vue社区最佳实践"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_error_handling",
+  "term": "Agent Error Handling",
+  "translation": "智能体错误处理",
+  "layer": "最佳实践层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "Agent系统中处理各类错误和异常的机制，包括LLM调用失败、工具执行异常、超时、上下文溢出等情况的检测、恢复和降级策略。",
+  "实际_mean义": "Agent运行中会遇到多种错误：LLM API超时/限流、工具执行异常、参数格式错误、上下文窗口溢出等。健壮的Agent需要分类处理这些错误：可重试的自动重试，不可重试的降级处理，严重的及时终止并报告。",
+  "when_used": "Agent系统健壮性建设、生产环境错误恢复、用户体验保障。",
+  "example": "class RobustAgent:\n    def safe_tool_call(self, tool_name, args):\n        for attempt in range(3):  # 最多重试3次\n            try:\n                return self.tools[tool_name].invoke(args)\n            except RateLimitError:\n                time.sleep(2 ** attempt)  # 指数退避\n            except ToolExecutionError as e:\n                return f'工具执行失败: {e.message}'  # 返回错误信息给LLM\n            except Exception as e:\n                self.log_error(e)\n                return '工具暂时不可用'\n        return '工具调用失败，请尝试其他方法'\n    \n    def handle_context_overflow(self, messages):\n        # 上下文溢出时压缩历史\n        return self.summarize_history(messages[-10:])",
+  "best_practices": ["区分可重试和不可重试错误", "实现指数退避重试策略", "将错误信息反馈给LLM帮助其调整策略"],
+  "common_mistakes": ["所有错误都重试导致无效循环", "错误信息不传递给LLM导致重复犯错", "不设置重试上限"],
+  "error_cases": [{"error": "LLM API持续返回500错误导致Agent阻塞", "solution": "实现断路器模式，连续失败后切换到备用模型或返回缓存结果"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-loop", "function-calling-agent"], "next_skills": ["agent-safety", "agent-observability"], "related_skills": ["mcp-error-handling", "agent-guardrails"], "scenarios": ["生产环境Agent", "高可用Agent系统", "错误恢复机制"]},
+  "related_terms": ["mcp-error-handling", "agent-safety", "agent-observability"],
+  "tags": ["agent", "error-handling", "robustness", "production"],
+  "source": "Agent Error Handling Best Practices"
+}

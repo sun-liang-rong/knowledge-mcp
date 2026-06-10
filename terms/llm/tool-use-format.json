@@ -1,0 +1,19 @@
+{
+  "id": "llm_tool_use_format",
+  "term": "Tool Use Format",
+  "translation": "工具使用格式",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "LLM与外部工具交互的标准化格式，包括工具定义、调用请求、执行结果的序列化规范。",
+  "actual_meaning": "在实际开发中，工具使用格式比函数调用更广泛，支持搜索、代码执行、文件操作等。Anthropic的tool_use和OpenAI的function calling是主要实现。格式需要支持多轮工具调用和结果注入。",
+  "when_used": "构建AI Agent、多工具协作、自动化任务执行时使用。",
+  "example": "# Anthropic工具使用格式\ntools = [{\n    'name': 'calculator',\n    'description': 'Perform calculations',\n    'input_schema': {\n        'type': 'object',\n        'properties': {'expression': {'type': 'string'}},\n        'required': ['expression']\n    }\n}]\nresponse = client.messages.create(\n    model='claude-sonnet-4-20250514',\n    max_tokens=1024,\n    tools=tools,\n    messages=[{'role': 'user', 'content': 'What is 123 * 456?'}]\n)\n# 检查是否使用了工具\nif response.stop_reason == 'tool_use':\n    tool_use = response.content[-1]\n    result = execute_tool(tool_use.name, tool_use.input)",
+  "best_practices": ["标准化工具定义格式", "处理工具执行超时", "实现工具结果的错误处理"],
+  "common_mistakes": ["不处理工具执行失败", "工具定义格式不兼容", "忽略多轮工具调用的上下文管理"],
+  "error_cases": [{"error": "工具调用循环不终止", "solution": "设置最大工具调用次数"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["function-calling-format", "json-constrained"], "next_skills": ["multi-turn-format"], "related_skills": ["function-calling-format", "multi-turn-format"], "scenarios": ["Agent开发", "自动化"]},
+  "related_terms": ["function-calling-format", "multi-turn-format"],
+  "tags": ["tools", "agent", "format"],
+  "source": "Anthropic / OpenAI"
+}

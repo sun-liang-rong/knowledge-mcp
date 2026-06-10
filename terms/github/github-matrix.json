@@ -1,0 +1,19 @@
+{
+  "id": "github_matrix",
+  "term": "GitHub Actions Matrix",
+  "translation": "GitHub 矩阵构建",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Actions 中使用矩阵策略并行运行多个作业组合的功能，自动为不同的操作系统、语言版本等组合创建作业。",
+  "actual_meaning": "Matrix 大幅简化多环境测试配置。一个 strategy.matrix 定义即可生成 N 个并行作业，覆盖所有组合。支持 include/exclude 控制。",
+  "when_used": "多操作系统测试、多语言版本测试、多浏览器测试、多数据库兼容性测试。",
+  "example": "jobs:\n  test:\n    runs-on: ${{ matrix.os }}\n    strategy:\n      matrix:\n        os: [ubuntu-latest, windows-latest]\n        node: [18, 20, 22]\n        exclude:\n          - os: windows-latest\n            node: 18\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node }}",
+  "best_practices": ["使用 exclude 排除不需要的组合", "使用 include 添加额外组合", "设置 fail-fast: false 避免一个失败全部取消", "合理控制矩阵大小避免资源浪费"],
+  "common_mistakes": ["矩阵组合过多导致构建时间过长", "未设置 fail-fast 导致错误信息不完整", "矩阵变量名拼写错误"],
+  "error_cases": [{"error": "matrix include/exclude conflict", "solution": "检查 include/exclude 配置是否有冲突"}, {"error": "matrix too large", "solution": "减少矩阵维度或使用 include 精确控制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["actions"], "next_skills": ["github-reusable-workflows"], "related_skills": ["actions-workflow", "github-artifacts"], "scenarios": ["多平台测试", "兼容性测试", "并行构建"]},
+  "related_terms": ["actions", "actions-workflow", "github-artifacts"],
+  "tags": ["github", "actions", "matrix", "testing"],
+  "source": "https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs"
+}

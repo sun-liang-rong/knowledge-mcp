@@ -1,0 +1,27 @@
+{
+  "id": "llm_max_tokens",
+  "term": "Max Tokens",
+  "translation": "最大Token数",
+  "layer": "概念层",
+  "category": "llm",
+  "sub_category": "大语言模型",
+  "difficulty": "beginner",
+  "definition": "最大Token数是API参数，用于限制模型生成响应的最大长度，以Token为单位。",
+  "actual_meaning": "max_tokens参数控制模型输出的Token数量上限，不包括输入Token。设置过小会导致回答被截断，设置过大可能浪费Token费用。需要注意的是，max_tokens加上输入Token总数不能超过模型的上下文窗口大小。",
+  "when_used": "1. 控制API调用成本\n2. 防止模型生成过长回复\n3. 限制特定场景的输出长度",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"简要介绍一下Python\"}],\n    max_tokens=150  # 限制输出最多150个Token\n)\n\nprint(response.choices[0].message.content)\nprint(f\"使用Token数: {response.usage.completion_tokens}\")\n```",
+  "common_misunderstanding": "1. max_tokens限制的是输出Token，不是输入Token\n2. Token数不等于字数，中文通常1个字约1-2个Token",
+  "error_cases": [
+    {
+      "error": "回答被截断",
+      "description": "max_tokens设置太小，模型回答不完整",
+      "solution": "增大max_tokens值，或检查finish_reason是否为length"
+    }
+  ],
+  "related_terms": ["token", "context_window", "stop_sequences"],
+  "tags": ["llm", "大语言模型", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

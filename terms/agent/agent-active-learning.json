@@ -1,0 +1,19 @@
+{
+  "id": "agent_active_learning",
+  "term": "Agent Active Learning",
+  "translation": "Agent主动学习",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent主动识别知识空白并向人类或外部资源请求信息以扩展能力的学习方式",
+  "actual_meaning": "在实际开发中，Agent通过识别不确定性和知识边界，有针对性地提问、查阅资料或实验验证来获取新知识",
+  "when_used": "当Agent遇到不确定的情况、需要学习新领域知识或优化自身能力时",
+  "example": "```python\ndef active_learning_cycle(task):\n    # 识别知识空白\n    uncertainty = assess_uncertainty(task)\n    \n    if uncertainty > threshold:\n        # 生成有针对性的问题\n        questions = generate_clarifying_questions(task, uncertainty)\n        \n        # 向人类或知识源获取答案\n        answers = query_knowledge_source(questions)\n        \n        # 整合新知识\n        integrate_new_knowledge(questions, answers)\n    \n    return proceed_with_task(task)\n```",
+  "best_practices": ["准确识别不确定性来源", "生成高质量的提问", "有效整合新获取的知识", "平衡学习和执行的时间分配"],
+  "common_mistakes": ["过度学习导致任务延迟", "提问不够具体导致信息价值低", "未将学到的知识持久化"],
+  "error_cases": [{"error": "Agent反复询问已知信息", "solution": "维护已学习知识索引，避免重复查询"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-human-feedback"], "next_skills": ["agent-continual-learning"], "related_skills": ["agent-transfer-learning", "agent-meta-learning"], "scenarios": ["知识获取", "能力扩展", "领域适应"]},
+  "related_terms": ["agent-human-feedback", "agent-continual-learning", "agent-transfer-learning"],
+  "tags": ["learning", "active", "knowledge-acquisition"],
+  "source": "Active Learning + Agent Research"
+}

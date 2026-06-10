@@ -1,0 +1,51 @@
+{
+  "id": "testing_cypress",
+  "term": "Cypress",
+  "translation": "Cypress",
+  "category": "testing",
+  "sub_category": "E2E测试",
+  "difficulty": "intermediate",
+  "definition": "面向现代Web应用的端到端测试框架。",
+  "actual含义": "Cypress是专为Web应用设计的E2E测试框架。它运行在浏览器中，提供了自动等待、时间旅行调试、网络拦截等强大功能。与Selenium不同，Cypress不需要WebDriver，直接在浏览器中执行测试。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "testing"],
+    "next_skills": ["playwright", "ci_cd"],
+    "related_skills": ["testing", "e2e", "javascript"],
+    "scenarios": ["Web应用测试", "回归测试", "组件测试"]
+  },
+  "when_used": [
+    "测试Web应用时",
+    "需要自动等待时",
+    "需要时间旅行调试时",
+    "CI/CD集成时"
+  ],
+  "example": "```javascript\n// 1. 基础测试\ndescribe('My First Test', () => {\n  it('visits the kitchen sink', () => {\n    cy.visit('https://example.cypress.io');\n    cy.contains('type').click();\n    cy.url().should('include', '/commands/actions');\n    cy.get('.action-email').type('test@test.com');\n    cy.get('.action-email').should('have.value', 'test@test.com');\n  });\n});\n\n// 2. 登录测试\ndescribe('Login', () => {\n  beforeEach(() => {\n    cy.visit('/login');\n  });\n  \n  it('should login successfully', () => {\n    cy.get('[data-testid=email]').type('user@example.com');\n    cy.get('[data-testid=password]').type('password123');\n    cy.get('[data-testid=login-button]').click();\n    \n    cy.url().should('include', '/dashboard');\n    cy.get('[data-testid=welcome]').should('contain', 'Welcome');\n  });\n  \n  it('should show error for invalid credentials', () => {\n    cy.get('[data-testid=email]').type('wrong@example.com');\n    cy.get('[data-testid=password]').type('wrongpassword');\n    cy.get('[data-testid=login-button]').click();\n    \n    cy.get('[data-testid=error]').should('be.visible');\n    cy.get('[data-testid=error]').should('contain', 'Invalid credentials');\n  });\n});\n\n// 3. 自定义命令\n// cypress/support/commands.js\nCypress.Commands.add('login', (email, password) => {\n  cy.session([email, password], () => {\n    cy.visit('/login');\n    cy.get('[data-testid=email]').type(email);\n    cy.get('[data-testid=password]').type(password);\n    cy.get('[data-testid=login-button]').click();\n    cy.url().should('include', '/dashboard');\n  });\n});\n\n// 使用\ndescribe('Dashboard', () => {\n  beforeEach(() => {\n    cy.login('user@example.com', 'password123');\n  });\n  \n  it('should display user info', () => {\n    cy.visit('/dashboard');\n    cy.get('[data-testid=user-name]').should('contain', 'John');\n  });\n});\n\n// 4. 网络拦截\ndescribe('API Tests', () => {\n  it('should mock API response', () => {\n    cy.intercept('GET', '/api/users', {\n      statusCode: 200,\n      body: [\n        { id: 1, name: 'John' },\n        { id: 2, name: 'Jane' }\n      ]\n    }).as('getUsers');\n    \n    cy.visit('/users');\n    cy.wait('@getUsers');\n    \n    cy.get('[data-testid=user]').should('have.length', 2);\n  });\n  \n  it('should intercept and modify request', () => {\n    cy.intercept('POST', '/api/login', (req) => {\n      req.body.password = 'modified';\n    }).as('login');\n    \n    cy.get('[data-testid=login-button]').click();\n    cy.wait('@login');\n  });\n});\n\n// 5. 页面对象模式\nclass LoginPage {\n  visit() {\n    cy.visit('/login');\n  }\n  \n  fillEmail(email) {\n    cy.get('[data-testid=email]').type(email);\n  }\n  \n  fillPassword(password) {\n    cy.get('[data-testid=password]').type(password);\n  }\n  \n  submit() {\n    cy.get('[data-testid=login-button]').click();\n  }\n  \n  login(email, password) {\n    this.visit();\n    this.fillEmail(email);\n    this.fillPassword(password);\n    this.submit();\n  }\n}\n\nconst loginPage = new LoginPage();\n\ntest('should login', () => {\n  loginPage.login('user@example.com', 'password123');\n  cy.url().should('include', '/dashboard');\n});\n\n// 6. 快照测试\ndescribe('Visual Tests', () => {\n  it('should match snapshot', () => {\n    cy.visit('/dashboard');\n    cy.percySnapshot('Dashboard');\n  });\n});\n\n// 7. 组件测试\n// cypress/component/Counter.cy.tsx\nimport Counter from './Counter';\n\ndescribe('Counter', () => {\n  it('should increment', () => {\n    cy.mount(<Counter />);\n    cy.get('[data-testid=count]').should('contain', '0');\n    cy.get('[data-testid=increment]').click();\n    cy.get('[data-testid=count]').should('contain', '1');\n  });\n});\n```\n\n```javascript\n// 8. 配置\ncypress.config.js\nconst { defineConfig } = require('cypress');\n\nmodule.exports = defineConfig({\n  e2e: {\n    baseUrl: 'http://localhost:3000',\n    viewportWidth: 1280,\n    viewportHeight: 720,\n    video: true,\n    screenshotOnRunFailure: true,\n    defaultCommandTimeout: 10000,\n    retries: {\n      runMode: 2,\n      openMode: 0\n    }\n  },\n  component: {\n    devServer: {\n      framework: 'react',\n      bundler: 'vite'\n    }\n  }\n});\n```\n\n```bash\n# 9. 常用命令\n# 打开Cypress\nnpx cypress open\n\n# 运行测试\nnpx cypress run\n\n# 运行特定测试\nnpx cypress run --spec cypress/e2e/login.cy.js\n\n# 运行特定浏览器\nnpx cypress run --browser chrome\n\n# 录制测试\nnpx cypress run --record\n```",
+  "common_misunderstanding": [
+    "Cypress比Playwright差：两者各有优势",
+    "Cypress只适合E2E：Cypress也支持组件测试",
+    "Cypress很难学：Cypress的API设计很直观"
+  ],
+  "error_cases": [
+    {
+      "error": "测试不稳定",
+      "description": "测试时而通过时而失败",
+      "solution": "使用自动等待，避免硬编码等待时间"
+    },
+    {
+      "error": "元素找不到",
+      "description": "选择器无法定位元素",
+      "solution": "使用data-testid，避免脆弱的选择器"
+    },
+    {
+      "error": "跨域问题",
+      "description": "测试跨域请求失败",
+      "solution": "配置cypress.json的baseUrl"
+    }
+  ],
+  "related_terms": ["testing", "e2e", "playwright", "selenium"],
+  "tags": ["测试", "Cypress", "E2E", "Web应用"],
+  "source": "Cypress官方文档, Cypress最佳实践",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_views",
+  "term": "Views",
+  "translation": "视图",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "beginner",
+  "definition": "基于SELECT查询定义的虚拟表，不存储实际数据，每次访问时动态执行底层查询返回结果。",
+  "actual_meaning": "用于简化复杂查询、提供数据访问抽象层、实现列级权限控制。普通视图不物化数据，每次查询都执行底层SQL。",
+  "when_used": "简化复杂的多表连接查询；为不同用户提供不同的数据视图；封装常用查询逻辑；实现权限隔离。",
+  "example": "-- 创建视图\nCREATE VIEW active_user_orders AS\nSELECT u.name, u.email, o.id AS order_id, o.total, o.created_at\nFROM users u\nJOIN orders o ON u.id = o.user_id\nWHERE u.is_active = true;\n\n-- 使用视图\nSELECT * FROM active_user_orders WHERE total > 100;",
+  "best_practices": ["将常用复杂查询封装为视图", "为视图添加适当的注释说明用途", "注意视图的性能影响，避免套娃视图", "使用WITH CHECK OPTION防止通过视图插入不符合条件的数据"],
+  "common_mistakes": ["视图嵌套导致查询性能极差", "误以为视图会缓存数据", "通过视图更新数据时不清楚限制", "视图定义引用的表结构变更导致视图失效"],
+  "error_cases": [{"error": "多层嵌套视图查询超时", "solution": "将嵌套视图展开为单个优化查询，或使用物化视图缓存中间结果"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["database_index"], "next_skills": ["database_materialized-views", "database_stored-procedures"], "related_skills": ["database_materialized-views", "database_stored-procedures"], "scenarios": ["简化复杂查询", "数据权限控制", "报表查询封装"]},
+  "related_terms": ["materialized-views", "stored-procedures", "query-optimization"],
+  "tags": ["view", "abstraction", "query", "security"],
+  "source": "SQL基础"
+}

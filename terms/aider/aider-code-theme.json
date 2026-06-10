@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-code-theme",
+  "term": "Aider Code Theme",
+  "translation": "Aider代码主题",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider的代码高亮主题配置，控制代码差异、文件内容等的语法高亮颜色方案。",
+  "actual_meaning": "Code Theme影响Aider终端中代码的显示效果。支持多种语法高亮主题，可以根据个人偏好和终端背景选择合适的主题。",
+  "when_used": "1. 自定义代码显示风格\n2. 适配不同终端主题\n3. 提高代码可读性\n4. 个人偏好设置\n5. 演示优化",
+  "example": "```bash\n# 设置代码主题\naider --code-theme monokai\n\n# 常用主题\naider --code-theme solarized-dark\naider --code-theme dracula\naider --code-theme github-dark\n\n# 查看可用主题\naider --list-themes\n\n# 在配置文件中设置\n# .aider.conf.yml\ncode-theme: monokai\n```\n\n```yaml\n# .aider.conf.yml\npretty: true\ndark-mode: true\ncode-theme: monokai\n\n# 主题选择建议\n# 深色终端: monokai, dracula, github-dark\n# 浅色终端: solarized-light, github\n# 高对比: high-contrast\n```\n\n```\n# 主题效果示例\n# monokai主题:\n<<<<<<< SEARCH\ndef calculate(a, b):    # 关键字紫色\n    return a + b         # 函数名绿色\n\n=======\ndef calculate(           # 关键字紫色\n    a: int, b: int       # 类型注解黄色\n) -> int:               # 返回类型黄色\n    return a + b         # 函数名绿色\n>>>>>>> REPLACE\n```",
+  "best_practices": ["选择与终端背景匹配的主题", "深色终端用深色主题", "保持一致性"],
+  "common_mistakes": ["主题与终端背景冲突", "不调整主题导致看不清", "频繁切换主题"],
+  "error_cases": [{"error": "Theme not found", "solution": "用--list-themes查看可用主题"}, {"error": "Colors not showing", "solution": "确认终端支持256色"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider-pretty-format"], "next_skills": [], "related_skills": ["aider-pretty-format"], "scenarios": ["显示优化", "个人配置"]},
+  "related_terms": ["aider-pretty-format", "aider-diff-context"],
+  "tags": ["aider", "theme", "display", "syntax"],
+  "source": "Aider文档 Themes"
+}

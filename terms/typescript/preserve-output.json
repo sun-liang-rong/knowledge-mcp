@@ -1,0 +1,19 @@
+{
+  "id": "typescript_preserve_output",
+  "term": "preserveOutput",
+  "translation": "保留输出",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "preserveOutput 选项在 --build 模式下保留未过期的输出文件，避免不必要的重新编译。",
+  "实际含义": "默认情况下 --build 模式会在源文件变化时重新生成所有输出。preserveOutput: true 只更新变化的文件输出，保留未变化的输出。",
+  "when_used": "monorepo 增量构建、CI 缓存优化时。",
+  "example": "// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"composite\": true,\n    \"preserveOutput\": true,\n    \"outDir\": \"./dist\"\n  }\n}\n\n// 使用 --build 模式\ntsc --build",
+  "best_practices": ["配合增量编译使用", "在 CI 中结合缓存策略", "理解与增量编译的关系"],
+  "common_mistakes": ["不理解 preserveOutput 的生效条件", "与 clean: true 混淆", "在不需要时开启增加复杂度"],
+  "error_cases": [{"error": "构建产物包含过时文件", "solution": "定期执行 tsc --build --clean 清理后重新构建"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["incremental-compilation"], "next_skills": [], "related_skills": ["composite-project"], "scenarios": ["构建优化", "CI 缓存"]},
+  "related_terms": ["incremental-compilation", "composite-project"],
+  "tags": ["tsconfig", "build", "optimization"],
+  "source": "https://www.typescriptlang.org/tsconfig#preserveOutput"
+}

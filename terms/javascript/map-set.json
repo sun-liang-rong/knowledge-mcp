@@ -1,0 +1,25 @@
+{
+  "id": "js_map_set",
+  "term": "Map/Set",
+  "translation": "Map/Set",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "ES6引入的新的数据结构。",
+  "actual_meaning": "Map是键值对集合，键可以是任何类型。Set是唯一值集合。它们提供了比Object和Array更高效的数据操作。Map保持插入顺序，Set自动去重。",
+  "when_used": "1. 键值对存储\n2. 去重\n3. 缓存\n4. 集合运算\n5. 频率统计",
+  "example": "```javascript\n// 1. Map\nconst map = new Map();\nmap.set('key1', 'value1');\nmap.set(42, 'number key');\nmap.set(true, 'boolean key');\n\nconsole.log(map.get('key1')); // value1\nconsole.log(map.size); // 3\nconsole.log(map.has('key1')); // true\n\n// 2. Map遍历\nfor (const [key, value] of map) {\n  console.log(key, value);\n}\n\n// 3. Set\nconst set = new Set([1, 2, 3, 2, 1]);\nconsole.log(set); // Set {1, 2, 3}\nconsole.log(set.size); // 3\n\n// 4. Set去重\nconst arr = [1, 2, 2, 3, 3, 3];\nconst unique = [...new Set(arr)]; // [1, 2, 3]\n\n// 5. Set运算\nconst setA = new Set([1, 2, 3]);\nconst setB = new Set([2, 3, 4]);\nconst union = new Set([...setA, ...setB]); // {1, 2, 3, 4}\nconst intersection = new Set([...setA].filter(x => setB.has(x))); // {2, 3}\n\n// 6. WeakMap/WeakSet\nconst weakMap = new WeakMap();\nlet obj = {};\nweakMap.set(obj, 'value');\nobj = null; // 自动垃圾回收\n```",
+  "best_practices": ["Map用于复杂键", "Set用于去重", "WeakMap用于私有数据"],
+  "common_mistakes": ["混淆Map和Object", "不理解引用相等", "忘记WeakMap限制"],
+  "error_cases": [{"error": "Map键比较错误", "solution": "理解引用相等"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "array"],
+    "next_skills": ["data_structures", "algorithms"],
+    "related_skills": ["array", "object", "weakmap"],
+    "scenarios": ["数据存储", "去重", "缓存"]
+  },
+  "related_terms": ["weakmap", "weakset", "iterator", "hash_table"],
+  "tags": ["JavaScript", "ES6", "数据结构"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

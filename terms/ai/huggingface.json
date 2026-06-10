@@ -1,0 +1,24 @@
+{
+  "id": "huggingface",
+  "term": "Hugging Face",
+  "translation": "Hugging Face（AI平台）",
+  "layer": "框架层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "intermediate",
+  "definition": "一个AI社区和平台，提供Transformers库、Model Hub（模型仓库）、Datasets库和推理API，是NLP和大模型生态的核心基础设施。",
+  "actual_meaning": "Hugging Face是当前AI领域最重要的开源平台之一。Transformers库提供了数万个预训练模型（BERT、GPT、LLaMA等）的统一接口，支持PyTorch/TensorFlow/JAX。Model Hub是模型的GitHub，开发者可以上传、下载和分享模型。在实际开发中，开发者通过from_pretrained一行代码加载预训练模型，通过pipeline API快速使用模型，极大降低了NLP和大模型应用的门槛。",
+  "when_used": "1. 使用预训练NLP模型：文本分类、命名实体识别、问答、翻译、摘要\n2. 微调（Fine-tune）大语言模型适配特定任务\n3. 使用和分享开源AI模型与数据集\n4. 快速搭建AI应用原型（pipeline API）\n5. 使用PEFT/LoRA等技术进行大模型高效微调",
+  "example": "```python\nfrom transformers import pipeline\n\n# 一行代码使用预训练模型\nclassifier = pipeline('sentiment-analysis', model='bert-base-chinese')\nresult = classifier('今天天气真不错！')\nprint(result)  # [{'label': 'POSITIVE', 'score': 0.998}]\n\n# 加载模型和分词器\nfrom transformers import AutoModelForSequenceClassification, AutoTokenizer\nmodel = AutoModelForSequenceClassification.from_pretrained('bert-base-chinese')\ntokenizer = AutoTokenizer.from_pretrained('bert-base-chinese')\n```",
+  "common_misunderstanding": "1. 误以为Hugging Face只做NLP——它已扩展到CV、音频、多模态等多个领域\n2. 误以为必须联网才能使用——模型下载后可以本地加载，支持离线使用",
+  "error_cases": [
+    {"error": "OSError: Can't load tokenizer for 'xxx'", "description": "模型名称错误或网络问题导致无法从Hub下载模型", "solution": "检查模型名称拼写，确认网络连通，或使用本地缓存路径"},
+    {"error": "RuntimeError: CUDA out of memory when loading model", "description": "大模型加载时GPU显存不足", "solution": "使用device_map='auto'配合accelerate库实现多GPU分片，或使用量化模型（bitsandbytes）"}
+  ],
+  "related_terms": ["transformers", "langchain", "openai-api", "lora"],
+  "tags": ["ai", "人工智能", "NLP", "大模型", "平台", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

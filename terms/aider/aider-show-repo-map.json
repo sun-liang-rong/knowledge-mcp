@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-show-repo-map",
+  "term": "Aider Show Repo Map",
+  "translation": "Aider仓库地图",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider的仓库地图功能，展示项目的文件结构、类/函数定义和它们之间的调用关系，帮助AI理解代码库全貌。",
+  "actual_meaning": "Repo Map是Aider理解代码库的关键技术。它使用tree-sitter解析代码，提取类、函数、方法的定义和调用关系，生成精简的仓库结构摘要。这让AI无需阅读所有文件就能理解项目架构。",
+  "when_used": "1. AI理解项目结构\n2. 跨文件修改的上下文\n3. 大型项目的导航\n4. 新成员了解代码库\n5. 重构前的架构分析",
+  "example": "```bash\n# 显示仓库地图\n/show-repo-map\n\n# 在启动时显示\naider --show-repo-map\n\n# 仓库地图输出示例:\n# src/\n#   main.py:\n#     class App\n#       def __init__\n#       def run\n#       def configure\n#   models/\n#     user.py:\n#       class User\n#         def authenticate\n#         def save\n#     product.py:\n#       class Product\n#   utils/\n#     helpers.py:\n#       def format_date\n#       def validate_email\n```\n\n```yaml\n# .aider.conf.yml\nshow-repo-map: true\n\n# 仓库地图配置\nmap-tokens: 2048  # 地图占用的token预算\n```\n\n```\n# 仓库地图帮助AI理解\n# 1. 项目结构\n# 2. 类和函数的位置\n# 3. 模块间的依赖关系\n# 4. 关键入口点\n\n# AI基于repo-map决定:\n# - 需要查看哪些文件\n# - 修改会影响哪些模块\n# - 需要更新哪些测试\n```",
+  "best_practices": ["大型项目始终启用repo-map", "用--map-tokens控制token预算", "定期更新repo-map反映最新结构"],
+  "common_mistakes": ["不启用repo-map导致AI理解不全面", "map-tokens太小信息不足", "不更新repo-map导致过时信息"],
+  "error_cases": [{"error": "Repo map too large", "solution": "减少map-tokens或排除不必要的目录"}, {"error": "Missing files in map", "solution": "检查.gitignore和排除规则"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-code-mode"], "next_skills": [], "related_skills": ["aider-show-prompts"], "scenarios": ["项目理解", "架构分析"]},
+  "related_terms": ["aider-show-prompts", "aider-context"],
+  "tags": ["aider", "repo-map", "navigation", "architecture"],
+  "source": "Aider文档 Repo Map"
+}

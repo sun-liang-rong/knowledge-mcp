@@ -1,0 +1,21 @@
+{
+  "id": "devops_sentry",
+  "term": "Sentry",
+  "translation": "Sentry（错误追踪）",
+  "layer": "框架层",
+  "category": "devops",
+  "sub_category": "DevOps",
+  "difficulty": "intermediate",
+  "definition": "Sentry是一个开源的应用错误监控和追踪平台，专注于实时捕获、聚合和报告应用程序中的异常和性能问题，支持前后端全栈。",
+  "actual_meaning": "Sentry的核心能力是错误聚合和上下文收集。它不仅捕获异常堆栈，还自动收集用户信息、请求参数、环境变量、面包屑（Breadcrumbs）轨迹等上下文数据，帮助开发者快速复现和定位问题。Sentry支持Performance Monitoring（性能监控），可以追踪慢事务和Web Vitals。支持Release关联，可以看到哪个版本引入了新错误。",
+  "when_used": "1. 需要实时监控前后端应用的错误和异常\n2. 需要错误聚合、分组和告警通知\n3. 需要将错误关联到具体的代码版本和部署\n4. 需要前端性能监控（Web Vitals、慢页面加载）",
+  "example": "```yaml\n# Sentry配置示例（Node.js）\nconst Sentry = require('@sentry/node');\n\nSentry.init({\n  dsn: 'https://xxx@xxx.ingest.sentry.io/xxx',\n  environment: process.env.NODE_ENV,\n  release: process.env.APP_VERSION,\n  tracesSampleRate: 0.2,\n  profilesSampleRate: 0.1,\n  integrations: [\n    Sentry.expressIntegration(),\n    Sentry.mongoIntegration(),\n  ],\n});\n\n# Sourcemap上传（构建后）\n# npx sentry-upload-sourcemaps --org myorg --project myproject\n# 或使用Webpack Plugin自动上传\n\n# Sentry告警规则示例\n# When: error count > 100 in 1 hour\n# Then: send notification to Slack #alerts channel\n```",
+  "common_misunderstanding": "1. 认为Sentry只做后端错误监控——实际上Sentry对前端JavaScript错误、移动端Crash的监控同样强大\n2. 认为Sentry只能捕获未处理异常——通过手动调用Sentry.captureException()可以捕获任何已处理的错误",
+  "error_cases": [{"error": "Sourcemap未上传导致堆栈不可读", "description": "压缩后的JavaScript代码无法映射回源码位置", "solution": "在CI/CD流程中添加Sourcemap上传步骤，确保release版本一致"}, {"error": "事件配额超限", "description": "错误量超出Sentry计划的事件配额，后续事件被丢弃", "solution": "配置合理的采样率（tracesSampleRate），使用beforeSend过滤低价值事件，或升级Sentry计划"}],
+  "related_terms": ["datadog", "new_relic", "pagerduty", "opentelemetry", "bugsnag"],
+  "tags": ["devops", "DevOps", "error-tracking", "monitoring", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

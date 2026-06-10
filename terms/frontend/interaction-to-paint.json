@@ -1,0 +1,19 @@
+{
+  "id": "frontend_interaction_to_paint",
+  "term": "Interaction to Next Paint (INP)",
+  "translation": "交互到下次绘制",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "Core Web Vitals 指标之一，衡量页面对用户交互的整体响应速度，取所有交互中延迟最长的交互的端到端延迟（输入延迟+处理时间+渲染延迟）。",
+  "actual_meaning": "INP 于 2024 年 3 月正式替代 FID 成为 Core Web Vitals 指标。与 FID 仅测量首次输入延迟不同，INP 测量页面整个生命周期中所有交互的响应速度，取第 98 百分位值（排除异常值）。INP 包含三个阶段：输入延迟（主线程排队）、事件处理、渲染。目标值 <= 200ms。",
+  "when_used": "1. 衡量页面交互响应质量\n2. 定位交互卡顿的具体原因\n3. 优化影响 SEO 排名的 Core Web Vitals\n4. 对比 FID 更全面地评估交互体验",
+  "example": "```javascript\n// 使用 web-vitals 库监控 INP\nimport { onINP } from 'web-vitals';\nonINP(({ name, value, attribution, entries }) => {\n  console.log(`INP: ${value}ms`);\n  const worstEntry = entries[0];\n  console.log('交互类型:', worstEntry.name);\n  console.log('目标元素:', worstEntry.target);\n  console.log('输入延迟:', attribution.inputDelay);\n  console.log('处理时间:', attribution.processingDuration);\n  console.log('呈现延迟:', attribution.presentationDelay);\n});\n\n// 手动使用 Event Timing API\nlet worstINP = 0;\nconst observer = new PerformanceObserver((list) => {\n  for (const entry of list.getEntries()) {\n    if (entry.duration > worstINP) {\n      worstINP = entry.duration;\n      console.log(`新 INP 候选: ${worstINP}ms (${entry.name})`);\n    }\n  }\n});\ntry {\n  observer.observe({ type: 'event', buffered: true, durationThreshold: 40 });\n} catch (e) {}\n\n// INP 阈值:\n// Good: <= 200ms\n// Needs Improvement: 200ms - 500ms\n// Poor: > 500ms\n```",
+  "best_practices": ["使用 web-vitals 库获取准确的 INP 值和归因数据", "关注最差交互而非平均值", "分析 attribution 数据定位延迟来源", "使用 scheduler.yield() 在长任务中让出主线程"],
+  "common_mistakes": ["混淆 INP 和 FID，FID 仅测量首次输入延迟", "仅在实验室测试 INP 而忽略真实用户数据", "仅关注输入延迟忽略了处理和渲染阶段", "使用 throttle/debounce 处理 INP 而非真正优化性能"],
+  "error_cases": [{"error": "INP 值 > 500ms", "solution": "通过 attribution 定位交互类型和目标元素，分析主线程长任务并拆分"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["performance-observer", "long-task-api"], "next_skills": ["time-to-interactive"], "related_skills": ["first-input-delay", "input-delay"], "scenarios": ["Core Web Vitals", "交互优化", "SEO"]},
+  "related_terms": ["first-input-delay", "input-delay", "long-task-api"],
+  "tags": ["frontend", "性能", "Core Web Vitals", "交互"],
+  "source": "开发者知识图谱"
+}

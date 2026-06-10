@@ -1,0 +1,24 @@
+{
+  "id": "nodejs_esbuild",
+  "term": "esbuild",
+  "translation": "esbuild构建工具",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Node.js",
+  "difficulty": "intermediate",
+  "definition": "一个用Go语言编写的极速JavaScript/TypeScript打包器和压缩器，比传统工具快10-100倍，是Vite等现代工具的底层依赖。",
+  "actual_meaning": "esbuild通过Go语言实现和高度优化的并行处理架构，实现了远超Webpack和Rollup的构建速度。它支持Tree Shaking、代码分割、TypeScript和JSX原生转换。虽然插件生态不如Webpack丰富，但作为底层构建引擎被Vite、tsup等广泛使用。",
+  "when_used": "1. 需要极速构建的开发环境\n2. 库和工具的打包发布\n3. 作为其他构建工具的底层引擎\n4. 简单项目的快速打包需求",
+  "example": "```javascript\nimport * as esbuild from 'esbuild';\n\nawait esbuild.build({\n  entryPoints: ['src/index.ts'],\n  bundle: true,\n  outfile: 'dist/index.js',\n  minify: true,\n  sourcemap: true,\n  platform: 'node',\n  target: 'node18',\n  format: 'esm',\n  external: ['express'],\n});\n\n// 也可以使用esbuild的API进行Transform\nconst result = await esbuild.transform('const x: number = 1', {\n  loader: 'ts',\n});\n```",
+  "common_misunderstanding": "1. 误以为esbuild可以完全替代Webpack，实际上esbuild的代码分割和CSS处理能力有限\n2. 误以为esbuild只支持ESM输出，实际上它支持cjs、esm和iife三种格式",
+  "error_cases": [
+    {"error": "Could not resolve 'xxx'", "description": "模块解析失败", "solution": "检查模块是否在node_modules中，或配置external/existing标记"},
+    {"error": "Top-level await is not available", "description": "目标环境不支持top-level await", "solution": "将format设置为esm，或将代码包裹在async函数中"}
+  ],
+  "related_terms": ["swc", "tsup", "webpack", "vite", "rollup"],
+  "tags": ["nodejs", "Node.js", "bundler", "build-tool", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

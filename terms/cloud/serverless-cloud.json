@@ -1,0 +1,19 @@
+{
+  "id": "cloud_serverless-cloud",
+  "term": "Serverless",
+  "translation": "无服务器架构",
+  "layer": "架构层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "一种云计算执行模型，云提供商动态管理服务器资源的分配和扩缩，开发者只需关注代码逻辑而无需管理底层基础设施。",
+  "actual_meaning": "Serverless 不是真的没有服务器，而是开发者不需要关心服务器。函数按调用次数和执行时间计费，自动从零扩展到峰值。典型代表是 AWS Lambda、Azure Functions。适合事件驱动、间歇性工作负载。",
+  "when_used": "事件处理（文件上传触发处理）、API 后端、定时任务、Webhook 处理、IoT 数据处理。",
+  "example": "# AWS Lambda Serverless 函数\nimport json\n\ndef lambda_handler(event, context):\n    # 处理 API Gateway 请求\n    name = event.get('queryStringParameters', {}).get('name', 'World')\n    return {\n        'statusCode': 200,\n        'body': json.dumps({'message': f'Hello, {name}!'})\n    }\n\n# serverless.yml 配置\n# functions:\n#   hello:\n#     handler: handler.lambda_handler\n#     events:\n#       - httpApi:\n#           path: /hello\n#           method: get",
+  "best_practices": ["保持函数职责单一，避免大函数", "利用连接池复用数据库连接", "注意冷启动问题，合理设置预置并发", "使用环境变量管理配置而非硬编码"],
+  "common_mistakes": ["将长时间运行的任务放在 Lambda 中", "忽略冷启动对延迟的影响", "函数中包含过多依赖导致包体积过大", "未考虑并发限制导致被限流"],
+  "error_cases": [{"error": "Lambda 冷启动导致首次请求超时", "solution": "配置 Provisioned Concurrency 预热，或使用轻量运行时减少启动时间"}, {"error": "Lambda 超时未返回结果", "solution": "检查函数逻辑是否有阻塞操作，调整超时设置，考虑异步处理"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["cloud-basics", "api-gateway-cloud"], "next_skills": ["step-functions", "eventbridge"], "related_skills": ["lambda", "api-gateway-cloud", "dynamodb"], "scenarios": ["构建 REST API 后端", "S3 文件上传后自动处理", "定时清理过期数据"]},
+  "related_terms": ["lambda", "api-gateway-cloud", "fargate", "step-functions"],
+  "tags": ["cloud", "serverless", "lambda", "architecture"],
+  "source": "AWS 无服务器实践"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "github_actions_cache",
+  "term": "GitHub Actions Cache",
+  "translation": "GitHub Actions 缓存",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Actions 提供的依赖缓存功能，通过 actions/cache 或 setup-* actions 缓存构建依赖，加速工作流执行。",
+  "actual_meaning": "Actions Cache 将 node_modules、pip packages、Maven 依赖等缓存在 GitHub 云端，避免每次构建都重新下载。缓存按 key 匹配，支持恢复键回退。",
+  "when_used": "加速 CI 构建、缓存依赖包、减少网络带宽消耗、大型项目构建优化。",
+  "example": "# 使用 actions/cache\n- uses: actions/cache@v4\n  with:\n    path: ~/.npm\n    key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}\n    restore-keys: |\n      ${{ runner.os }}-node-\n# 使用 setup-node 内置缓存\n- uses: actions/setup-node@v4\n  with:\n    node-version: 20\n    cache: 'npm'",
+  "best_practices": ["使用 hashFiles 生成精确缓存键", "设置 restore-keys 作为回退", "缓存大小不超过 10GB 限制", "定期清理过期缓存"],
+  "common_mistakes": ["缓存键不精确导致使用过期缓存", "缓存过大超出限制", "未设置 restore-keys 导致缓存未命中"],
+  "error_cases": [{"error": "cache limit exceeded", "solution": "清理不需要的缓存或优化缓存策略"}, {"error": "cache miss", "solution": "检查缓存键是否匹配，确认 restore-keys 设置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["actions"], "next_skills": ["actions-workflow"], "related_skills": ["actions-workflow", "github-artifacts"], "scenarios": ["CI 加速", "依赖缓存", "构建优化"]},
+  "related_terms": ["actions", "actions-workflow", "github-artifacts"],
+  "tags": ["github", "actions", "cache", "performance"],
+  "source": "https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows"
+}

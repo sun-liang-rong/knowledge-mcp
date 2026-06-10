@@ -1,0 +1,25 @@
+{
+  "id": "js_typed_arrays",
+  "term": "Typed Arrays",
+  "translation": "类型化数组",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "处理二进制数据的数组类型。",
+  "实际含义": "类型化数组用于处理二进制数据，如图像处理、音频处理、WebSocket二进制数据等。它提供了Int8Array、Uint8Array、Float32Array等类型。类型化数组比普通数组更高效。",
+  "when_used": "1. 图像处理\n2. 音频处理\n3. WebSocket二进制\n4. 文件操作\n5. 性能优化",
+  "example": "```javascript\n// 1. ArrayBuffer\nconst buffer = new ArrayBuffer(8);\nbuffer.byteLength; // 8\n\n// 2. DataView\nconst view = new DataView(buffer);\nview.setInt8(0, 42);\nview.getInt8(0); // 42\n\n// 3. TypedArray\nconst int8 = new Int8Array(4);\nconst uint8 = new Uint8Array(4);\nconst float32 = new Float32Array(4);\n\n// 4. 从数组创建\nconst arr = new Uint8Array([1, 2, 3, 4]);\n\n// 5. 从buffer创建\nconst buffer = new ArrayBuffer(4);\nconst view = new Uint8Array(buffer);\nview[0] = 1;\n\n// 6. 共享buffer\nconst buffer = new ArrayBuffer(4);\nconst view1 = new Uint8Array(buffer);\nconst view2 = new Uint8Array(buffer);\nview1[0] = 1;\nconsole.log(view2[0]); // 1\n\n// 7. 字节序\nconst buffer = new ArrayBuffer(2);\nconst view = new DataView(buffer);\nview.setInt16(0, 256, true); // 小端序\nview.setInt16(0, 256, false); // 大端序\n\n// 8. 实际应用\n// 图像处理\nconst canvas = document.createElement('canvas');\nconst ctx = canvas.getContext('2d');\nconst imageData = ctx.getImageData(0, 0, 100, 100);\nconst data = imageData.data; // Uint8ClampedArray\n\n// WebSocket二进制\nconst ws = new WebSocket('ws://example.com');\nws.binaryType = 'arraybuffer';\nws.onmessage = (e) => {\n  const data = new Uint8Array(e.data);\n};\n```",
+  "best_practices": ["使用TypedArray处理二进制", "理解字节序", "使用DataView"],
+  "common_mistakes": ["不理解字节序", "不理解TypedArray限制", "性能问题"],
+  "error_cases": [{"error": "TypedArray类型错误", "solution": "使用正确的TypedArray类型"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "arrays"],
+    "next_skills": ["binary_data", "webgl"],
+    "related_skills": ["arraybuffer", "dataview", "binary"],
+    "scenarios": ["图像处理", "音频处理", "WebSocket"]
+  },
+  "related_terms": ["arraybuffer", "dataview", "int8array", "uint8array"],
+  "tags": ["JavaScript", "类型化数组", "二进制"],
+  "source": "MDN JavaScript文档, TypedArray规范"
+}

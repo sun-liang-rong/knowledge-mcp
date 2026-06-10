@@ -1,0 +1,19 @@
+{
+  "id": "security_owasp_mastg",
+  "term": "OWASP MASVS/MASTG",
+  "translation": "OWASP 移动应用安全测试指南",
+  "layer": "框架层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "OWASP MASTG（Mobile Application Security Testing Guide）是移动应用安全测试的综合指南，MASVS 是对应的验证标准。",
+  "actual_meaning": "MASTG 覆盖 Android 和 iOS 平台的安全测试方法，包括数据存储、网络通信、身份认证、代码质量等方面的测试用例。",
+  "when_used": "移动应用安全评估、移动应用渗透测试、移动安全开发规范。",
+  "example": "# MASTG 测试类别\n- MAS-STORAGE: 数据存储安全\n- MAS-CRYPTO: 密码学使用\n- MAS-AUTH: 身份认证\n- MAS-NETWORK: 网络通信\n- MAS-PLATFORM: 平台交互",
+  "best_practices": ["在移动应用 SDLC 中集成 MASTG", "使用 MASVS 定义安全需求", "结合自动化工具和手动测试"],
+  "common_mistakes": ["仅关注 OWASP Mobile Top 10 忽略全面测试", "忽略平台特定的安全特性", "未测试越狱/root 设备的安全影响"],
+  "error_cases": [{"error": "移动应用安全评估不完整", "solution": "使用 MASTG 检查表确保所有测试用例都被覆盖"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["owasp-asvs"], "next_skills": ["owasp-crs"], "related_skills": ["owasp-asvs", "penetration-testing"], "scenarios": ["移动安全测试", "移动应用评估", "安全开发规范"]},
+  "related_terms": ["owasp-asvs", "owasp-crs", "penetration-testing"],
+  "tags": ["security", "owasp", "mobile", "testing"],
+  "source": "https://mas.owasp.org/"
+}

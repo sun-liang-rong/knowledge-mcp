@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_path",
+  "term": "path",
+  "translation": "路径处理模块",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "Node.js 内置模块，提供文件路径的解析、拼接和转换功能，自动处理不同操作系统的路径分隔符。",
+  "实际含义": "跨平台文件路径处理的核心工具。path.join 和 path.resolve 是最常用的方法，前者拼接路径，后者解析为绝对路径。",
+  "when_used": "拼接文件路径、解析绝对路径、获取文件名/扩展名、处理跨平台路径差异。",
+  "example": "const path = require('path');\n\npath.join('/home', 'user', 'docs'); // '/home/user/docs'\npath.resolve('src', 'index.ts');    // 绝对路径\npath.extname('file.tar.gz');        // '.gz'\npath.basename('/a/b/c.txt');        // 'c.txt'\npath.dirname('/a/b/c.txt');         // '/a/b'\npath.parse('/a/b/c.txt');           // { root: '/', dir: '/a/b', base: 'c.txt', ext: '.txt', name: 'c' }",
+  "best_practices": ["始终使用 path.join 而非字符串拼接处理路径", "使用 path.resolve 获取绝对路径", "使用 path.sep 代替硬编码的 '/' 或 '\\\\'"],
+  "common_mistakes": ["用字符串拼接路径导致跨平台问题", "混淆 path.join 和 path.resolve 的行为", "不处理 Windows 的反斜杠路径"],
+  "error_cases": [{"error": "路径中出现 undefined 或 NaN", "solution": "确保传入 path 方法的参数是有效的字符串"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["fs"], "related_skills": ["fs", "os"], "scenarios": ["文件路径操作", "构建工具配置", "跨平台兼容"]},
+  "related_terms": ["path.join", "path.resolve", "__dirname", "fs"],
+  "tags": ["core-module", "filesystem", "path"],
+  "source": "Node.js Documentation"
+}

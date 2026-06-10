@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_role",
+  "term": "Role",
+  "translation": "角色",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Kubernetes 命名空间级别的权限集合，定义在特定命名空间内可以对哪些资源执行哪些操作。",
+  "actual_meaning": "Role 定义命名空间级别的细粒度权限。与 RoleBinding 配合将权限授予用户或 ServiceAccount。遵循最小权限原则是 K8s 安全的基础。",
+  "when_used": "限制应用的 API 访问范围、团队权限管理、CI/CD 权限控制、ServiceAccount 权限绑定。",
+  "example": "apiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  name: pod-reader\n  namespace: default\nrules:\n  - apiGroups: [\"\"]\n    resources: [\"pods\", \"pods/log\"]\n    verbs: [\"get\", \"list\", \"watch\"]",
+  "best_practices": ["遵循最小权限原则", "使用 ClusterRole 做模板复用权限", "定期审计 Role 权限", "避免使用通配符权限"],
+  "common_mistakes": ["Role 权限过大超过实际需要", "忘记 Role 只在创建的命名空间内有效", "未绑定 RoleBinding 导致权限不生效"],
+  "error_cases": [{"error": "cannot list resource pods", "solution": "检查 Role 是否包含正确的 verbs 和 resources"}, {"error": "role not found", "solution": "确认 Role 在正确的命名空间中"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rbac", "service-account"], "next_skills": ["cluster-role"], "related_skills": ["cluster-role", "rbac", "service-account"], "scenarios": ["权限管理", "API 访问控制", "团队协作"]},
+  "related_terms": ["cluster-role", "rbac", "service-account"],
+  "tags": ["kubernetes", "rbac", "role", "security", "authorization"],
+  "source": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+}

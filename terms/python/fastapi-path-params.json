@@ -1,0 +1,19 @@
+{
+  "id": "python_fastapi_path_params",
+  "term": "FastAPI Path Parameters",
+  "translation": "FastAPI 路径参数",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "FastAPI 中从 URL 路径中提取的参数，通过在路径字符串中使用花括号 {} 定义，支持类型声明和自动验证。",
+  "actual_meaning": "路径参数会被 FastAPI 自动解析并转换为函数参数的声明类型，同时生成 OpenAPI 文档中的参数说明。",
+  "when_used": "RESTful API 中标识资源的场景，如获取特定用户 /users/{user_id}、文章详情 /posts/{post_id} 等。",
+  "example": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get('/users/{user_id}')\ndef get_user(user_id: int):\n    return {'user_id': user_id}",
+  "best_practices": ["使用类型注解声明路径参数类型", "使用枚举类限制参数可选值", "路径参数命名使用 snake_case"],
+  "common_mistakes": ["路径参数顺序错误导致路由匹配失败", "未声明类型导致参数始终为字符串", "路径参数与函数参数名不一致"],
+  "error_cases": [{"error": "422 Validation Error: field required", "solution": "检查路径参数名称是否与函数参数名完全一致"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["fastapi"], "next_skills": ["fastapi-query-params", "fastapi-body-params"], "related_skills": ["fastapi-query-params"], "scenarios": ["RESTful 资源标识", "嵌套路由", "版本化 API"]},
+  "related_terms": ["fastapi", "rest-api", "url-routing"],
+  "tags": ["fastapi", "path-params", "routing", "api"],
+  "source": "FastAPI 官方文档"
+}

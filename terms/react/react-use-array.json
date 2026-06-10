@@ -1,0 +1,19 @@
+{
+  "id": "react_use_array",
+  "term": "useArray",
+  "translation": "useArray 数组操作钩子",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "自定义 Hook，封装数组的常用操作，提供 push、remove、update、clear、filter 等方法。",
+  "actual_meaning": "useArray 封装了数组状态的不可变更新操作，避免手动编写 spread 操作符的样板代码。",
+  "when_used": "列表管理、标签输入、待办事项、表单动态字段等需要数组操作的场景。",
+  "example": "import { useState, useCallback } from 'react';\n\nfunction useArray(initialValue = []) {\n  const [array, setArray] = useState(initialValue);\n\n  const push = useCallback((item) => {\n    setArray((arr) => [...arr, item]);\n  }, []);\n\n  const remove = useCallback((index) => {\n    setArray((arr) => arr.filter((_, i) => i !== index));\n  }, []);\n\n  const update = useCallback((index, item) => {\n    setArray((arr) => arr.map((el, i) => (i === index ? item : el)));\n  }, []);\n\n  const clear = useCallback(() => setArray([]), []);\n\n  return { array, push, remove, update, clear, set: setArray };\n}\n\n// 使用\nfunction TagInput() {\n  const { array: tags, push, remove } = useArray();\n  return (\n    <div>\n      {tags.map((tag, i) => (\n        <span key={i}>{tag} <button onClick={() => remove(i)}>x</button></span>\n      ))}\n      <button onClick={() => push('new tag')}>Add Tag</button>\n    </div>\n  );\n}",
+  "best_practices": ["使用不可变更新方式", "提供 set 方法用于完全替换", "使用 useCallback 优化"],
+  "common_mistakes": ["直接修改原数组（mutate）", "未使用 useCallback 导致重新渲染", "初始值引用变化导致问题"],
+  "error_cases": [{"error": "数组更新后组件未重新渲染", "solution": "使用不可变更新方式（spread 操作符或 map/filter）"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["react-use-counter"], "next_skills": ["react-use-boolean"], "related_skills": ["react-use-counter"], "scenarios": ["列表管理", "标签输入", "待办事项"]},
+  "related_terms": ["react", "array", "state", "custom-hook"],
+  "tags": ["react", "array", "state", "hook"],
+  "source": "自定义 Hook 实践"
+}

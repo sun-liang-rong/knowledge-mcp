@@ -1,0 +1,37 @@
+{
+  "id": "testing_istanbul",
+  "term": "Istanbul",
+  "translation": "覆盖率工具",
+  "layer": "框架层",
+  "category": "testing",
+  "sub_category": "软件测试",
+  "difficulty": "intermediate",
+  "definition": "JavaScript代码覆盖率检测工具，通过代码插桩收集行、分支、函数和语句覆盖率数据。",
+  "actual_meaning": "Istanbul是JavaScript生态中使用最广泛的代码覆盖率工具。它通过在代码中插入计数器（instrumentation）来追踪哪些代码被执行过。Istanbul有三个主要包：istanbul-lib系列是核心库，nyc是命令行工具（用于Node.js），istanbul-reports负责生成报告。Jest和Karma等测试框架内置了Istanbul进行覆盖率收集。它支持生成HTML、LCOV、text等多种格式的报告。",
+  "when_used": "1. 需要收集JavaScript项目的代码覆盖率时\n2. 配置Jest/Karma的覆盖率报告时\n3. CI/CD中生成LCOV格式报告用于Codecov等平台时\n4. 需要排除特定文件的覆盖率统计时\n5. 需要设置覆盖率阈值作为质量门禁时",
+  "example": "```bash\n# 使用nyc命令行工具\nnpm install -D nyc\n\n# 运行测试并收集覆盖率\nnyc mocha test/**/*.test.js\n\n# 生成HTML报告\nnyc report --reporter=html\n\n# 生成多种格式\nnyc report --reporter=lcov --reporter=text\n```\n\n```json\n// .nycrc 配置文件\n{\n  \"all\": true,\n  \"include\": [\"src/**/*.js\"],\n  \"exclude\": [\"src/**/*.test.js\", \"src/config/**\"],\n  \"reporter\": [\"text\", \"html\", \"lcov\"],\n  \"check-coverage\": true,\n  \"branches\": 80,\n  \"lines\": 80,\n  \"functions\": 80,\n  \"statements\": 80\n}\n```\n\n```javascript\n// 在代码中排除特定行\n/* istanbul ignore next */\nif (process.env.NODE_ENV === 'production') {\n  // 不需要测试覆盖的代码\n}\n\n/* istanbul ignore file */\n// 整个文件排除覆盖率\n```\n\n```javascript\n// Jest中配置Istanbul（Jest内置使用）\n// jest.config.js\nmodule.exports = {\n  collectCoverage: true,\n  coverageDirectory: 'coverage',\n  coverageReporters: ['text', 'lcov', 'html'],\n  collectCoverageFrom: [\n    'src/**/*.js',\n    '!src/**/*.test.js',\n    '!src/index.js'\n  ],\n  coverageThreshold: {\n    global: {\n      branches: 80,\n      functions: 80,\n      lines: 80,\n      statements: 80\n    }\n  }\n};\n```",
+  "common_misunderstanding": "1. Istanbul和nyc是同一个东西：Istanbul是核心库，nyc是其命令行工具\n2. 代码插桩会影响运行速度：确实有性能开销，但通常可以接受\n3. Istanbul只支持CommonJS：新版Istanbul支持ESM，但需要正确配置",
+  "error_cases": [
+    {
+      "error": "Coverage not collected for ESM modules",
+      "description": "Istanbul对ESM模块的插桩支持有限",
+      "solution": "使用c8替代nyc，或配置正确的loader/transform"
+    },
+    {
+      "error": "Source map not found",
+      "description": "TypeScript等编译语言的source map未正确关联",
+      "solution": "确保source map文件生成并在nyc配置中设置sourceMap: true"
+    },
+    {
+      "error": "exclude配置不生效",
+      "description": "glob模式不匹配或配置优先级问题",
+      "solution": "检查exclude模式是否正确，确认.nycrc在项目根目录"
+    }
+  ],
+  "related_terms": ["c8", "code-coverage", "jest", "mocha", "karma"],
+  "tags": ["testing", "软件测试", "覆盖率", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

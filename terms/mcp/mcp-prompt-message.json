@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-prompt-message",
+  "term": "MCP Prompt Message",
+  "translation": "MCP提示消息",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中提示模板返回的消息列表，每个消息包含角色(user/assistant)和内容(文本/图片/资源引用)。",
+  "actual_meaning": "MCP Prompt Message在实际开发中定义了提示模板的输出格式，客户端将这些消息注入到对话上下文中。",
+  "when_used": "当MCP提示模板需要返回多轮对话或混合内容时使用提示消息格式。",
+  "example": "// MCP Prompt Message格式\nconst promptResult = {\n  description: '代码审查结果',\n  messages: [\n    {\n      role: 'user',\n      content: {\n        type: 'text',\n        text: '请审查以下代码:'\n      }\n    },\n    {\n      role: 'user',\n      content: {\n        type: 'resource',\n        resource: {\n          uri: 'file:///src/main.ts',\n          text: 'const x: any = 1;  // 类型不安全',\n          mimeType: 'text/typescript'\n        }\n      }\n    },\n    {\n      role: 'assistant',\n      content: {\n        type: 'text',\n        text: '以下是我的审查意见:\\n1. 使用any类型不安全...'\n      }\n    }\n  ]\n};\n\n// 服务端构造消息\nasync function buildPromptMessages(args) {\n  const code = await readFile(args.filePath);\n  return {\n    messages: [\n      { role: 'user', content: { type: 'text', text: `审查${args.language}代码` } },\n      { role: 'user', content: { type: 'resource', resource: { uri: args.filePath, text: code } } }\n    ]\n  };\n}",
+  "best_practices": ["使用正确的角色和内容类型", "资源引用包含完整URI", "消息顺序符合对话逻辑", "控制消息总大小"],
+  "common_mistakes": ["消息角色设置错误", "资源引用缺少必要字段", "消息过多导致上下文溢出"],
+  "error_cases": [{"error": "消息格式解析失败", "solution": "严格遵循MCP规范的消息格式"}, {"error": "消息内容过大", "solution": "使用资源引用代替内联内容"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-prompt-argument"], "next_skills": [], "related_skills": ["mcp_mcp-content-types"], "scenarios": ["多轮对话", "混合内容提示", "代码审查"]},
+  "related_terms": ["mcp-prompt", "mcp-prompt-argument", "mcp-content-types"],
+  "tags": ["prompt", "message", "conversation"],
+  "source": "MCP规范 - Prompt Messages"
+}

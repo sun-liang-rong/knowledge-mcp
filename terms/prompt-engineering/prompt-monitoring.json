@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-monitoring",
+  "term": "Prompt Monitoring",
+  "translation": "提示监控",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "对提示在生产环境中的性能、质量和成本进行持续监控的技术，包括延迟、准确性、token使用量和用户满意度等指标。",
+  "actual_meaning": "Prompt Monitoring在实际开发中用于及时发现提示效果退化、成本异常或质量问题，是生产级AI应用的必备能力。",
+  "when_used": "当提示部署到生产环境后需要持续监控其表现、及时发现问题时使用。",
+  "example": "// Prompt Monitoring实现\nconst metrics = {\n  // 性能指标\n  latency: new Histogram('prompt_latency_ms'),\n  tokenUsage: new Counter('prompt_tokens_total'),\n  cost: new Counter('prompt_cost_usd'),\n  \n  // 质量指标\n  successRate: new Gauge('prompt_success_rate'),\n  hallucinationRate: new Gauge('prompt_hallucination_rate'),\n  formatErrorRate: new Gauge('prompt_format_error_rate'),\n  \n  // 用户指标\n  userSatisfaction: new Gauge('prompt_user_satisfaction')\n};\n\n// 监控中间件\nfunction promptMonitor(prompt, result, metadata) {\n  metrics.latency.observe(metadata.duration);\n  metrics.tokenUsage.inc(metadata.tokens);\n  metrics.cost.inc(metadata.cost);\n  \n  // 质量检查\n  if (isHallucination(result, metadata.context)) {\n    metrics.hallucinationRate.inc();\n    alert('Hallucination detected');\n  }\n  \n  // 格式检查\n  if (!isValidFormat(result, expectedFormat)) {\n    metrics.formatErrorRate.inc();\n  }\n}\n\n// 告警规则\nalerts:\n  - name: 'High Hallucination Rate'\n    condition: 'hallucination_rate > 0.05'\n    action: 'notify_team'\n  - name: 'Cost Spike'\n    condition: 'hourly_cost > 50'\n    action: 'throttle_requests'",
+  "best_practices": ["监控性能、质量和成本三类指标", "设置合理的告警阈值", "定期审查监控数据", "建立质量基准线"],
+  "common_mistakes": ["只监控成本不监控质量", "告警阈值设置不合理", "不分析监控数据趋势"],
+  "error_cases": [{"error": "提示效果突然下降", "solution": "检查是否有模型更新或输入分布变化"}, {"error": "成本异常增长", "solution": "分析token使用量，检查是否有异常输入"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-engineering_prompt-debugging"], "next_skills": ["prompt-engineering_prompt-analytics"], "related_skills": ["prompt-engineering_prompt-logging"], "scenarios": ["生产监控", "质量保证", "成本控制"]},
+  "related_terms": ["prompt-logging", "prompt-analytics", "prompt-ab-test"],
+  "tags": ["monitoring", "observability", "production"],
+  "source": "LLM Observability最佳实践"
+}

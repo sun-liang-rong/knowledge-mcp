@@ -1,0 +1,37 @@
+{
+  "id": "testing_chai",
+  "term": "Chai",
+  "translation": "断言库",
+  "layer": "框架层",
+  "category": "testing",
+  "sub_category": "软件测试",
+  "difficulty": "beginner",
+  "definition": "JavaScript断言库，支持BDD（expect/should）和TDD（assert）两种风格的断言API。",
+  "actual_meaning": "Chai是Node.js生态中最流行的断言库，通常配合Mocha使用。它提供三种断言风格：BDD风格的expect和should（链式语法，可读性好），以及TDD风格的assert（函数调用风格）。Chai支持深比较、类型检查、异常断言等，还可以通过插件扩展（如chai-as-promised处理Promise断言）。Jest内置了自己的expect，所以Chai主要用于Mocha项目。",
+  "when_used": "1. 使用Mocha编写测试时\n2. 需要链式可读性强的断言语法时\n3. 需要丰富的类型和深度比较时\n4. 配合Sinon进行mock断言时\n5. TDD风格项目中使用assert API时",
+  "example": "```javascript\nconst { expect, assert } = require('chai');\n\n// BDD expect风格\ndescribe('Chai断言示例', () => {\n  test('基础断言', () => {\n    expect(1 + 1).to.equal(2);\n    expect('hello').to.be.a('string');\n    expect([1, 2, 3]).to.have.lengthOf(3);\n    expect({ a: 1, b: 2 }).to.have.property('a', 1);\n  });\n\n  test('深比较', () => {\n    const obj = { a: { b: 1 } };\n    expect(obj).to.deep.equal({ a: { b: 1 } });\n    expect(obj).to.deep.include({ a: { b: 1 } });\n  });\n\n  test('异常断言', () => {\n    expect(() => { throw new Error('出错了'); })\n      .to.throw(Error, '出错了');\n  });\n\n  test('Promise断言', async () => {\n    const chaiAsPromised = require('chai-as-promised');\n    chai.use(chaiAsPromised);\n\n    await expect(Promise.resolve('成功')).to.eventually.equal('成功');\n    await expect(Promise.reject(new Error('失败'))).to.be.rejectedWith('失败');\n  });\n\n  test('包含断言', () => {\n    expect('hello world').to.include('world');\n    expect([1, 2, 3]).to.include.members([1, 2]);\n    expect({ a: 1, b: 2, c: 3 }).to.include({ a: 1, b: 2 });\n  });\n});\n\n// TDD assert风格\ntest('assert风格', () => {\n  assert.equal(1 + 1, 2);\n  assert.isOk(true);\n  assert.isArray([1, 2]);\n  assert.deepEqual({ a: 1 }, { a: 1 });\n  assert.throws(() => { throw new Error(); });\n});\n```",
+  "common_misunderstanding": "1. Chai是测试框架：Chai只是断言库，需要配合Mocha等测试框架使用\n2. expect和assert功能不同：只是风格不同，功能等价\n3. Jest项目也需要Chai：Jest自带expect，不需要额外引入Chai",
+  "error_cases": [
+    {
+      "error": "expect(...).to.be is not a function",
+      "description": "Chai未正确引入或版本冲突",
+      "solution": "检查require('chai')是否正确，确认chai版本"
+    },
+    {
+      "error": "expected { a: 1 } to deeply equal { a: 1 }",
+      "description": "对象引用不同导致比较失败",
+      "solution": "使用deep.equal进行深比较，或检查对象来源"
+    },
+    {
+      "error": "eventually未定义",
+      "description": "未安装chai-as-promised插件",
+      "solution": "安装chai-as-promised并执行chai.use(require('chai-as-promised'))"
+    }
+  ],
+  "related_terms": ["mocha", "assert", "expect", "sinon", "bdd"],
+  "tags": ["testing", "软件测试", "断言", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

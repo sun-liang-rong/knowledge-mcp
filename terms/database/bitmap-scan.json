@@ -1,0 +1,19 @@
+{
+  "id": "database_bitmap-scan",
+  "term": "Bitmap Scan",
+  "translation": "位图扫描",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "使用位图来标记满足条件的数据页，然后一次性读取所有需要的数据页的扫描方式",
+  "actual_meaning": "结合了索引扫描和全表扫描的优点，适合多条件OR查询，减少随机IO",
+  "when_used": "多条件OR查询、低选择性索引、中等数据量查询",
+  "example": "-- Bitmap Scan\nSELECT * FROM orders\nWHERE status = 'pending' OR status = 'processing';\n-- 1. 为每个条件创建位图\n-- 2. 合并位图(OR=并集)\n-- 3. 按位图顺序读取数据页\n-- EXPLAIN: Bitmap Heap Scan using idx_status",
+  "best_practices": ["对多条件OR查询特别有效", "配合GIN索引使用"],
+  "common_mistakes": ["高选择性条件下不如普通索引扫描"],
+  "error_cases": [{"error": "位图过大导致内存不足", "solution": "优化查询条件减少位图范围"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["索引扫描", "位图索引"], "next_skills": ["parallel-scan"], "related_skills": ["index-scan", "table-scan"], "scenarios": ["复杂查询", "OLAP"]},
+  "related_terms": ["index-scan", "bitmap-index", "parallel-scan"],
+  "tags": ["扫描", "位图", "查询优化"],
+  "source": "数据库内部原理"
+}

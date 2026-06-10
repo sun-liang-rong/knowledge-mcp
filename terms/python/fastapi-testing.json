@@ -1,0 +1,19 @@
+{
+  "id": "python_fastapi_testing",
+  "term": "FastAPI Testing",
+  "translation": "FastAPI 测试",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "使用 FastAPI 内置的 TestClient（基于 httpx）或 pytest-asyncio 对 FastAPI 应用进行单元测试和集成测试的方法。",
+  "actual_meaning": "TestClient 同步调用 ASGI 应用，无需启动真实服务器；AsyncClient 提供异步测试支持。两者都能模拟完整的 HTTP 请求。",
+  "when_used": "API 接口的单元测试、集成测试、依赖覆盖测试、错误处理验证等场景。",
+  "example": "from fastapi.testclient import TestClient\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get('/health')\ndef health():\n    return {'status': 'ok'}\n\ndef test_health():\n    client = TestClient(app)\n    response = client.get('/health')\n    assert response.status_code == 200\n    assert response.json() == {'status': 'ok'}",
+  "best_practices": ["使用 TestClient 进行同步测试", "使用 app.dependency_overrides 覆盖依赖", "为每个测试创建独立的测试数据"],
+  "common_mistakes": ["异步测试使用同步 TestClient", "未清理依赖覆盖影响其他测试", "测试数据之间存在耦合"],
+  "error_cases": [{"error": "RuntimeError: no running event loop", "solution": "使用 AsyncClient 和 pytest-asyncio 进行异步测试"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["fastapi-dependency-injection", "pytest"], "next_skills": ["django-testing"], "related_skills": ["fastapi-dependency-injection"], "scenarios": ["API 接口测试", "依赖模拟", "端到端测试"]},
+  "related_terms": ["fastapi", "testclient", "pytest"],
+  "tags": ["fastapi", "testing", "pytest", "api"],
+  "source": "FastAPI 官方文档"
+}

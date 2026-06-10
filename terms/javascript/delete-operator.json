@@ -1,0 +1,19 @@
+{
+  "id": "javascript_delete_operator",
+  "term": "delete Operator",
+  "translation": "delete 运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "delete 运算符删除对象的属性或数组元素。删除成功返回 true，删除不存在的属性也返回 true，不能删除变量声明和不可配置的属性。",
+  "actual_meaning": "delete 操作对象属性，不操作变量。对于数组，delete 删除元素但不改变长度（留下空洞）。实际开发中更多使用解构赋值替代。",
+  "when_used": "需要动态删除对象属性、清理不需要的数据、重置对象状态时使用。",
+  "example": "const obj = { a: 1, b: 2, c: 3 };\ndelete obj.b; // true\nconsole.log(obj); // { a: 1, c: 3 }\nconsole.log('b' in obj); // false\n\n// 数组 delete（不推荐）\nconst arr = [1, 2, 3, 4];\ndelete arr[1]; // true\nconsole.log(arr); // [1, empty, 3, 4]\nconsole.log(arr.length); // 4（长度不变！）\n\n// 不能删除的\ndelete Object.prototype; // false（不可配置）\nconst x = 1;\ndelete x; // false（严格模式报错）\n\n// 替代方案\nconst { b, ...rest } = obj; // 解构替代 delete",
+  "best_practices": ["使用解构赋值替代 delete 创建新对象", "数组中使用 splice 或 filter 替代 delete", "delete 不会改变数组长度", "delete 返回 true 不代表删除成功（对不可配置属性返回 false）"],
+  "common_mistakes": ["对数组使用 delete 导致稀疏数组", "delete 不会释放内存（如果有其他引用）", "严格模式下 delete 变量会报错"],
+  "error_cases": [{"error": "Delete of an unqualified identifier in strict mode", "solution": "严格模式不能 delete 变量，使用 null 赋值或解构替代"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_objects"], "next_skills": ["javascript_in_operator", "javascript_void_operator"], "related_skills": ["javascript_object_freeze_seal", "javascript_spread_rest"], "scenarios": ["属性清理", "API 数据清洗", "对象重置"]},
+  "related_terms": ["in-operator", "Object.freeze", "destructuring"],
+  "tags": ["operator", "delete", "object", "property"],
+  "source": "ECMAScript Specification"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pe_structured_output",
+  "term": "Structured Output",
+  "translation": "结构化输出",
+  "layer": "框架层",
+  "category": "prompt-engineering",
+  "sub_category": "输出格式",
+  "difficulty": "intermediate",
+  "definition": "让LLM按照预定义的JSON Schema返回结构化数据的技术。",
+  "actual_meaning": "Structured Output通过API级别的约束确保输出符合指定的Schema。相比提示词级别的格式要求，API级别的约束更可靠。OpenAI的response_format和Anthropic的tool_use都支持结构化输出。",
+  "when_used": "1. 数据提取和分类\n2. 表单填写自动化\n3. API响应格式化\n4. 批量数据处理",
+  "example": "```python\nschema = {\n    \"type\": \"object\",\n    \"properties\": {\n        \"name\": {\"type\": \"string\"},\n        \"age\": {\"type\": \"integer\"},\n        \"skills\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}\n    },\n    \"required\": [\"name\", \"age\"]\n}\n\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    response_format={\"type\": \"json_schema\", \"json_schema\": {\"name\": \"person\", \"schema\": schema}},\n    messages=[{\"role\": \"user\", \"content\": \"提取简历信息\"}]\n)\n```",
+  "common_misunderstanding": "1. Schema定义要尽量严格\n2. 不是所有字段都需要required\n3. 需要处理模型可能返回null的情况",
+  "error_cases": [{"error": "Schema不兼容", "description": "模型无法生成符合复杂Schema的输出", "solution": "简化Schema结构，使用默认值"}],
+  "related_terms": ["json_mode", "function_calling", "output_format"],
+  "tags": ["prompt-engineering", "输出格式", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

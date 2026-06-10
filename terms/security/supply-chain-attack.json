@@ -1,0 +1,19 @@
+{
+  "id": "security_supply-chain-attack",
+  "term": "Supply Chain Attack",
+  "translation": "供应链攻击",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "通过攻击软件供应链中的薄弱环节（如第三方库、包管理器、构建工具）来间接入侵目标系统的攻击方式。",
+  "actual_meaning": "供应链攻击是近年来增长最快的安全威胁之一。攻击者通过污染开源包（如npm、PyPI）、入侵CI/CD管道、篡改构建工具或攻击第三方服务来传播恶意代码。典型案例包括SolarWinds事件、Log4Shell漏洞、event-stream npm包投毒等。防御需要全链路安全管控。",
+  "when_used": "1. 开源依赖安全管理\n2. CI/CD管道安全\n3. 容器镜像安全\n4. 第三方服务集成安全评估\n5. 企业安全架构设计",
+  "example": "```javascript\n// 1. 依赖安全检查\n// package.json中的依赖可能包含恶意代码\n\n// 使用npm audit检查已知漏洞\n// npm audit\n// npm audit fix\n\n// 使用lockfile确保依赖一致性\n// package-lock.json / yarn.lock / pnpm-lock.yaml\n\n// 2. 依赖版本锁定\n// package.json\n{\n  \"dependencies\": {\n    \"express\": \"4.18.2\"  // 锁定精确版本，不用 ^ 或 ~\n  }\n}\n\n// 3. 使用npm-shrinkwrap.json锁定所有依赖\n// npm shrinkwrap\n\n// 4. CI/CD中的安全检查\n// .github/workflows/security.yml\n// - name: Run Snyk\n//   uses: snyk/actions/node@master\n//   with:\n//     args: --severity-threshold=high\n\n// 5. 容器镜像签名验证\n// 使用cosign签名\n// cosign sign --key cosign.key myregistry.io/myimage:tag\n// cosign verify --key cosign.pub myregistry.io/myimage:tag\n\n// 6. Subresource Integrity (SRI)\n// <script src=\"https://cdn.example.com/lib.js\"\n//         integrity=\"sha384-...\"\n//         crossorigin=\"anonymous\"></script>\n\n// 7. 依赖审查脚本\nconst { execSync } = require('child_process');\n\nfunction checkDependencies() {\n  // 检查新增依赖\n  const lockfile = require('./package-lock.json');\n  \n  // 验证包完整性\n  const checksums = {};\n  for (const [name, pkg] of Object.entries(lockfile.dependencies || {})) {\n    if (pkg.resolved) {\n      console.log(`${name}@${pkg.version}: ${pkg.resolved}`);\n    }\n  }\n  \n  // 检查已知漏洞\n  try {\n    execSync('npm audit --audit-level=high', { stdio: 'inherit' });\n  } catch (e) {\n    console.error('发现安全漏洞！');\n    process.exit(1);\n  }\n}\n```",
+  "best_practices": ["使用lockfile锁定依赖版本", "定期运行依赖安全扫描（npm audit, Snyk）", "使用SBOM（软件物料清单）追踪依赖", "对关键依赖进行代码审查"],
+  "common_mistakes": ["不使用lockfile导致依赖不一致", "忽略依赖漏洞警告", "盲目信任流行包不做审查", "不监控依赖的安全公告"],
+  "error_cases": [{"error": "恶意包安装", "solution": "使用包完整性校验，定期审查依赖"}, {"error": "已知漏洞利用", "solution": "自动化漏洞扫描，及时更新依赖"}, {"error": "构建过程篡改", "solution": "使用可重现构建，验证构建产物签名"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["devops", "security-basics"], "next_skills": ["threat-modeling", "security-audit"], "related_skills": ["dependency-confusion", "typosquatting", "vulnerability-scanning"], "scenarios": ["依赖安全管理", "CI/CD安全", "容器安全"]},
+  "related_terms": ["dependency-confusion", "typosquatting", "vulnerability-scanning", "sbom"],
+  "tags": ["安全", "供应链", "依赖安全", "DevSecOps"],
+  "source": "NIST供应链安全指南, SolarWinds事件分析"
+}

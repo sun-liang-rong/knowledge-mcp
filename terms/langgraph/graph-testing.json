@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_graph_testing",
+  "term": "Graph Testing",
+  "translation": "图测试",
+  "layer": "最佳实践层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "对LangGraph图进行系统性测试的方法论，包括单元测试（单个节点）、集成测试（节点组合）、端到端测试（完整图执行），确保图的行为符合预期。",
+  "实际_mean义": "Graph Testing分层进行：节点级测试验证每个节点函数的输入输出正确性；子图测试验证节点间的集成；端到端测试验证完整图的执行流程和最终结果。LangGraph提供了TestClient等工具简化测试。",
+  "when_used": "图开发过程中的质量保证、CI/CD集成测试、回归测试。",
+  "example": "import pytest\n\n# 节点级测试\ndef test_agent_node():\n    state = {'messages': [HumanMessage(content='你好')]}\n    result = agent_node(state)\n    assert 'messages' in result\n    assert isinstance(result['messages'][0], AIMessage)\n\n# 端到端测试\ndef test_full_agent_graph():\n    app = build_agent_graph()\n    result = app.invoke({'messages': [('user', '1+1等于几？')]})\n    assert '2' in result['messages'][-1].content\n\n# 带Mock的测试\ndef test_agent_with_mock_tools():\n    mock_search = Mock(return_value='mock结果')\n    tools = [Tool(name='search', func=mock_search)]\n    app = build_agent_graph(tools=tools)\n    result = app.invoke({'messages': [('user', '搜索RAG')]})\n    mock_search.assert_called_once()",
+  "best_practices": ["每层测试独立：单元/集成/端到端", "使用Mock隔离外部依赖", "测试覆盖正常路径和错误路径"],
+  "common_mistakes": ["只做端到端测试不做单元测试", "不Mock外部依赖导致测试不稳定", "忽略错误路径的测试"],
+  "error_cases": [{"error": "测试通过但生产环境表现不同", "solution": "确保测试使用的模型和工具与生产环境一致，或使用录制回放机制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["graph-compile", "graph-builder"], "next_skills": ["graph-deployment"], "related_skills": ["graph-visualize", "graph-error-handling"], "scenarios": ["CI/CD集成", "质量保证", "回归测试"]},
+  "related_terms": ["graph-deployment", "graph-visualize", "graph-error-handling"],
+  "tags": ["langgraph", "testing", "quality", "best-practice"],
+  "source": "LangGraph Documentation - Testing"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ts_any",
+  "term": "any",
+  "translation": "任意类型",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "TypeScript",
+  "difficulty": "beginner",
+  "definition": "any 是 TypeScript 中的顶级类型，表示任意类型的值。它会绕过 TypeScript 的类型检查，允许对值进行任何操作而不报错。",
+  "actual_meaning": "any 是 TypeScript 的逃生舱，用于在类型系统和 JavaScript 之间过渡。使用 any 意味着放弃该值的类型安全，TypeScript 不会对其进行任何类型检查。它适用于渐进式迁移 JavaScript 项目、处理极其复杂的第三方库类型、或在原型开发阶段快速编写代码。但过度使用 any 会使 TypeScript 的类型保护形同虚设。",
+  "when_used": "1. 渐进式迁移 JavaScript 项目到 TypeScript\n2. 处理第三方库没有类型定义的情况\n3. 原型开发阶段快速实现功能\n4. 处理类型系统无法表达的复杂动态逻辑",
+  "example": "```typescript\n// any 可以赋值给任何类型\nlet anything: any = 42;\nanything = 'hello';\nanything = { name: 'Alice' };\n\n// any 可以赋值给任何类型的变量\nlet num: number = anything; // 不报错\nlet str: string = anything; // 不报错\n\n// any 可以调用任何方法\nanything.nonExistentMethod(); // 不报错\n\n// 对比 unknown（推荐）\nlet safe: unknown = 42;\n// let n: number = safe; // 错误！需要类型检查\nif (typeof safe === 'number') {\n  let n: number = safe; // 正确\n}\n```",
+  "common_misunderstanding": "1. 以为 any 和 unknown 是等价的——any 跳过类型检查，unknown 强制类型检查\n2. 以为 any 只用于变量声明——any 可以用于函数参数、返回值、泛型等任何类型位置\n3. 以为使用 any 就不需要 TypeScript——any 的存在是为了过渡，应逐步替换为具体类型",
+  "error_cases": [
+    {"error": "No implicit any", "description": "启用了 noImplicitAny 选项，隐式推断出 any 类型", "solution": "显式标注类型或为变量提供初始值，让 TypeScript 能够推断类型"},
+    {"error": "Unexpected any, use a specific type instead", "description": "ESLint 规则禁止使用 any", "solution": "使用 unknown 替代，或使用更具体的类型"}
+  ],
+  "related_terms": ["unknown", "never", "void", "type-assertion"],
+  "tags": ["typescript", "类型系统", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

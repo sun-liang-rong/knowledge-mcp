@@ -1,0 +1,28 @@
+{
+  "id": "backend_response_serialization",
+  "term": "Response Serialization",
+  "translation": "响应序列化",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "响应序列化是将内部数据对象转换为API响应格式（通常是JSON）的过程，控制返回给客户端的数据结构。",
+  "actual_meaning": "统一API输出格式，隐藏内部实现细节，确保返回数据的一致性和安全性。",
+  "when_used": "API返回数据时、需要隐藏敏感字段、统一响应格式。",
+  "example": "from pydantic import BaseModel\n\nclass UserResponse(BaseModel):\n    id: int\n    name: str\n    email: str\n    \n    class Config:\n        orm_mode = True\n\n@app.get('/users/{id}', response_model=UserResponse)\ndef get_user(id: int):\n    return db.get_user(id)",
+  "best_practices": [
+    "使用response_model定义输出格式",
+    "敏感字段（密码、token）不出现在响应中",
+    "空值使用null而非省略字段"
+  ],
+  "common_mistakes": [
+    "返回了数据库内部字段（如密码哈希）",
+    "序列化失败导致500错误"
+  ],
+  "error_cases": [
+    {"error": "序列化时字段类型不匹配", "solution": "检查response_model的类型定义与实际数据"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api", "request-validation"], "next_skills": ["error-handling", "api-design"], "related_skills": ["serialization", "pydantic"], "scenarios": ["API开发", "数据输出"]},
+  "related_terms": ["serialization", "request-validation", "error-handling"],
+  "tags": ["API设计", "序列化", "数据格式"],
+  "source": "REST API设计最佳实践"
+}

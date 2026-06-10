@@ -1,0 +1,19 @@
+{
+  "id": "devops_cert-manager-cluster-issuer",
+  "term": "cert-manager ClusterIssuer",
+  "translation": "cert-manager 集群级签发者",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "cert-manager ClusterIssuer 是集群级别的证书签发者，可以被所有命名空间中的 Certificate 资源引用。",
+  "actual_meaning": "与 Issuer 不同，ClusterIssuer 不受命名空间限制，适合全集群共享的 CA 配置如 Let's Encrypt。",
+  "when_used": "多个命名空间需要使用同一个 CA 签发证书时使用。",
+  "example": "apiVersion: cert-manager.io/v1\nkind: ClusterIssuer\nmetadata:\n  name: letsencrypt-prod\nspec:\n  acme:\n    server: https://acme-v2.api.letsencrypt.org/directory\n    email: admin@example.com\n    privateKeySecretRef:\n      name: letsencrypt-prod-key\n    solvers:\n      - http01:\n          ingress:\n            class: nginx\n      - dns01:\n          cloudDNS:\n            project: my-gcp-project",
+  "best_practices": ["生产环境使用 ClusterIssuer 统一管理", "配合 RBAC 限制谁可以引用 ClusterIssuer", "为不同验证方式配置多个 solver", "使用 privateKeySecretRef 的 Secret 放在 cert-manager 命名空间"],
+  "common_mistakes": ["Certificate 引用 ClusterIssuer 时 kind 未设置为 ClusterIssuer", "privateKeySecretRef 的 Secret 不存在", "多个 solver 的 selector 优先级混淆"],
+  "error_cases": [{"error": "clusterissuer not found", "solution": "确认 ClusterIssuer 名称拼写正确，且 Certificate 的 issuerRef.kind 设置为 ClusterIssuer"}, {"error": "no configured challenge solver for this domain", "solution": "检查 solver 配置是否匹配该域名的验证方式"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["cert-manager-issuer"], "next_skills": ["policy-as-code"], "related_skills": ["rbac", "ingress"], "scenarios": ["集群级证书管理", "多命名空间共享 CA", "多验证方式配置"]},
+  "related_terms": ["cert-manager-issuer", "cert-manager-certificate"],
+  "tags": ["tls", "certificates", "cluster", "kubernetes"],
+  "source": "cert-manager Official Documentation"
+}

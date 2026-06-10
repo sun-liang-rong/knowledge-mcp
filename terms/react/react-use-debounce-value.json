@@ -1,0 +1,19 @@
+{
+  "id": "react_use_debounce_value",
+  "term": "useDebounceValue",
+  "translation": "useDebounceValue 防抖值钩子",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "自定义 Hook，对值进行防抖处理，延迟更新直到值停止变化一段时间后，常用于搜索输入等场景。",
+  "actual_meaning": "useDebounceValue 在值变化后等待指定时间才更新返回值，期间如果有新变化则重新计时，减少不必要的更新。",
+  "when_used": "搜索框输入、窗口大小调整、表单自动保存、API 请求防抖等场景。",
+  "example": "import { useState, useEffect } from 'react';\n\nfunction useDebounceValue(value, delay = 300) {\n  const [debouncedValue, setDebouncedValue] = useState(value);\n\n  useEffect(() => {\n    const timer = setTimeout(() => setDebouncedValue(value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n\n  return debouncedValue;\n}\n\n// 使用\nfunction SearchBox() {\n  const [query, setQuery] = useState('');\n  const debouncedQuery = useDebounceValue(query, 500);\n\n  useEffect(() => {\n    if (debouncedQuery) fetchResults(debouncedQuery);\n  }, [debouncedQuery]);\n}",
+  "best_practices": ["根据场景设置合理的延迟时间", "在 useEffect 中使用防抖值触发请求", "使用 use-debounce 等成熟库"],
+  "common_mistakes": ["延迟时间过长导致用户体验差", "未清理 setTimeout 导致内存泄漏", "在防抖期间显示过时的数据"],
+  "error_cases": [{"error": "组件卸载后仍触发状态更新", "solution": "在 useEffect 返回的清理函数中清除定时器"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["use-effect"], "next_skills": ["react-use-throttle-value"], "related_skills": ["react-use-throttle-value"], "scenarios": ["搜索防抖", "输入优化", "API 请求优化"]},
+  "related_terms": ["react", "debounce", "custom-hook", "performance"],
+  "tags": ["react", "debounce", "hook", "performance"],
+  "source": "自定义 Hook 实践"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_compression",
+  "term": "Compression Middleware",
+  "translation": "压缩中间件",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js HTTP 服务端压缩响应体的中间件，根据客户端 Accept-Encoding 头自动选择 gzip/deflate/Brotli 压缩。",
+  "actual_meaning": "compression 中间件自动压缩 HTTP 响应体，减少传输大小。根据客户端支持自动协商压缩算法（gzip/deflate）。生产环境通常在 Nginx/CDN 层处理压缩，应用层压缩作为补充。Brotli 压缩率更高但 CPU 开销更大。",
+  "when_used": "1. API 响应压缩\n2. 减少带宽消耗\n3. 加速页面加载\n4. 没有反向代理时的应用层压缩",
+  "example": "```javascript\n// Express compression 中间件\nconst compression = require('compression');\n\napp.use(compression({\n  level: 6,           // 压缩级别 1-9\n  threshold: 1024,    // 1KB 以下不压缩\n  filter: (req, res) => {\n    // 不压缩已压缩的资源\n    if (req.headers['x-no-compression']) return false;\n    return compression.filter(req, res);\n  }\n}));\n\n// Brotli 压缩（Node.js 10.16+）\nconst zlib = require('zlib');\napp.use((req, res, next) => {\n  const acceptEncoding = req.headers['accept-encoding'] || '';\n  if (acceptEncoding.includes('br')) {\n    res.setHeader('Content-Encoding', 'br');\n    const brotli = zlib.createBrotliCompress({ quality: 4 });\n    brotli.pipe(res);\n    res.write = (data) => brotli.write(data);\n    res.end = (data) => brotli.end(data);\n  }\n  next();\n});\n\n// Nginx 代理压缩（推荐）\n// gzip on;\n// gzip_vary on;\n// gzip_comp_level 6;\n// gzip_types text/plain application/json application/javascript text/css;\n// brotli on;\n// brotli_comp_level 6;\n// brotli_types text/plain application/json application/javascript;\n```",
+  "best_practices": ["生产环境使用 Nginx/CDN 处理压缩", "设置 threshold 避免压缩小文件", "动态内容使用较低压缩级别减少 CPU", "静态资源构建时预压缩"],
+  "common_mistakes": ["压缩已压缩资源（图片、视频）浪费 CPU", "压缩级别过高（9）导致响应延迟", "未设置 Vary: Accept-Encoding 头", "流式响应未正确 pipe 到压缩流"],
+  "error_cases": [{"error": "ERR_CONTENT_DECODING_FAILED", "solution": "检查 Content-Encoding 头与实际压缩算法是否匹配"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["express", "http"], "next_skills": [], "related_skills": ["brotli", "asset-compression"], "scenarios": ["API 优化", "带宽节省", "响应压缩"]},
+  "related_terms": ["brotli", "express", "http"],
+  "tags": ["nodejs", "性能", "压缩", "中间件"],
+  "source": "开发者知识图谱"
+}

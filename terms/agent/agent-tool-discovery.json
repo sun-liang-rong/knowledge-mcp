@@ -1,0 +1,19 @@
+{
+  "id": "agent_tool_discovery",
+  "term": "Agent Tool Discovery",
+  "translation": "Agent工具发现",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "Agent自动搜索、评估和选择可用工具的能力，无需预先硬编码工具列表",
+  "actual_meaning": "在实际开发中，指Agent通过工具注册表、API目录或语义搜索等方式动态发现适合当前任务的工具",
+  "when_used": "当系统需要支持动态工具扩展，或Agent需要在开放环境中自主寻找解决方案时",
+  "example": "```python\ndef discover_tools(task_description):\n    tool_embeddings = tool_registry.get_all_embeddings()\n    task_embedding = encode(task_description)\n    candidates = cosine_similarity(task_embedding, tool_embeddings)\n    return [t for t in candidates if t.score > 0.7]\n```",
+  "best_practices": ["维护结构化的工具注册表", "为工具添加语义描述和标签", "实现工具能力匹配评分", "支持工具组合推荐"],
+  "common_mistakes": ["工具描述不够详细导致匹配失败", "未验证发现工具的可用性", "忽略工具权限和安全性检查"],
+  "error_cases": [{"error": "Agent发现工具但无法正确调用", "solution": "在发现后进行工具验证测试，确认输入输出格式和权限"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["tool-selection"], "next_skills": ["agent-tool-creation-adv"], "related_skills": ["tool-calling", "agent-tool-validation"], "scenarios": ["插件化Agent系统", "多工具协作平台"]},
+  "related_terms": ["tool-selection", "tool-calling", "agent-tool-creation"],
+  "tags": ["tool", "discovery", "dynamic"],
+  "source": "AutoGPT + Tool-augmented LLM Research"
+}

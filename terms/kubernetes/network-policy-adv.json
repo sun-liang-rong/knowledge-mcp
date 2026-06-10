@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_network_policy_adv",
+  "term": "Network Policy Advanced",
+  "translation": "Kubernetes 网络策略高级用法",
+  "layer": "架构层",
+  "category": "kubernetes",
+  "difficulty": "expert",
+  "definition": "Network Policy 高级用法包括 egress 策略、DNS 策略、基于 CIDR 的规则和日志记录，实现精细化的网络流量控制。",
+  "actual_meaning": "在基础 ingress/egress 控制之上，结合 DNS 策略、外部 CIDR 控制和日志审计，构建全面的网络安全防线。",
+  "when_used": "零信任网络架构实施、合规性网络隔离要求、安全事件调查和审计。",
+  "example": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-dns-and-api\nspec:\n  podSelector: {}\n  policyTypes:\n    - Egress\n  egress:\n    - to:\n        - namespaceSelector: {}\n      ports:\n        - protocol: UDP\n          port: 53\n    - to:\n        - ipBlock:\n            cidr: 10.0.0.0/8\n      ports:\n        - protocol: TCP\n          port: 443",
+  "best_practices": ["默认拒绝所有流量后按需放行", "使用 DNS 策略控制外部访问", "配合 CNI 插件的日志功能审计流量"],
+  "common_mistakes": ["忘记允许 DNS 流量导致服务发现失败", "egress 策略过于宽松失去隔离效果", "未测试策略对现有服务的影响"],
+  "error_cases": [{"error": "服务间无法通信", "solution": "检查 NetworkPolicy 是否阻断了必要的 ingress/egress 流量，特别注意 DNS (53 端口)"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["network-policy", "cilium-cni"], "next_skills": [], "related_skills": ["service-mesh-adv", "zero-trust"], "scenarios": ["零信任网络", "安全审计", "合规隔离"]},
+  "related_terms": ["network-policy", "cilium-cni", "calico-cni"],
+  "tags": ["kubernetes", "networking", "security", "policy"],
+  "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+}

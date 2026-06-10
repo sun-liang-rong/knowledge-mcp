@@ -1,0 +1,19 @@
+{
+  "id": "database_lock-escalation",
+  "term": "Lock Escalation",
+  "translation": "锁升级",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "数据库将大量细粒度的行锁升级为更粗粒度的表锁或页锁，以减少锁管理的内存开销。",
+  "actual_meaning": "SQL Server默认在单个事务获取超过5000个行锁时触发锁升级。MySQL InnoDB通过意向锁机制实现类似效果。锁升级可能导致并发性能急剧下降。",
+  "when_used": "大批量数据更新操作；单事务影响大量行时；数据库锁内存压力较大时。",
+  "example": "-- SQL Server查看锁升级\nSELECT * FROM sys.dm_tran_locks;\n\n-- 避免锁升级的批处理模式\nWHILE EXISTS (SELECT 1 FROM orders WHERE status = 'old')\nBEGIN\n  UPDATE TOP (1000) orders\n  SET status = 'archived'\n  WHERE status = 'old';\nEND",
+  "best_practices": ["大批量操作分批执行，每批控制在锁升级阈值以下", "减少单个事务影响的行数", "监控锁升级事件并设置告警", "使用较低隔离级别减少锁需求"],
+  "common_mistakes": ["单个UPDATE影响数万行触发锁升级", "不知道数据库的锁升级阈值", "锁升级后影响其他并发事务", "不监控锁升级导致的性能问题"],
+  "error_cases": [{"error": "批量更新导致整个表被锁定，并发查询阻塞", "solution": "将大批量操作拆分为小批次执行，每批处理固定行数，批次间提交事务释放锁"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_deadlocks", "database_transaction"], "next_skills": ["database_mvcc", "database_partitioning"], "related_skills": ["database_deadlocks", "database_wal"], "scenarios": ["大批量数据更新", "历史数据归档", "高并发环境下的锁管理"]},
+  "related_terms": ["deadlocks", "transaction", "mvcc", "locking"],
+  "tags": ["lock", "escalation", "concurrency", "performance"],
+  "source": "SQL Server/MySQL锁机制"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "git_git-log-since",
+  "term": "git log --since/--until",
+  "translation": "Git日志时间过滤",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "使用--since（--after）和--until（--before）参数按时间范围过滤git log的输出。",
+  "actual_meaning": "时间过滤是日常Git使用中最常用的日志筛选方式。支持多种日期格式，包括相对日期（如\"2 weeks ago\"）和绝对日期，便于快速定位特定时间段的提交。",
+  "when_used": "1. 查看最近一周的提交\n2. 查找特定日期的变更\n3. 生成周报/月报\n4. 排查特定时间段引入的bug\n5. 统计开发周期内的工作量",
+  "example": "```bash\n# 最近7天的提交\ngit log --since=\"7 days ago\"\n\n# 最近2周\ngit log --since=\"2 weeks ago\"\n\n# 特定日期之后\ngit log --since=\"2024-01-01\"\n\n# 特定日期之前\ngit log --before=\"2024-06-30\"\n\n# 日期范围\ngit log --since=\"2024-01-01\" --until=\"2024-01-31\"\n\n# 昨天的提交\ngit log --since=\"yesterday\"\n\n# 今天的提交\ngit log --since=\"today\"\n\n# 上个月\ngit log --since=\"1 month ago\" --until=\"1 week ago\"\n\n# 结合其他过滤器\ngit log --since=\"2024-01-01\" --author=\"张三\" --oneline\n\n# 相对日期语法\ngit log --since=\"2.days\"\ngit log --since=\"last friday\"\ngit log --since=\"2024-01-01 12:00:00\"\n```",
+  "best_practices": ["使用相对日期提高可读性", "结合--author过滤特定开发者", "用--format定制输出用于报告"],
+  "common_mistakes": ["混淆--since和--after（它们是同义词）", "日期格式不正确导致无结果", "忘记时区差异导致结果偏差"],
+  "error_cases": [{"error": "无输出但确认有提交", "solution": "检查日期格式和时区设置"}, {"error": "结果与预期不符", "solution": "确认是author date还是commit date"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["git-log"], "next_skills": ["git-log-author", "git-log-format"], "related_skills": ["git-log-path"], "scenarios": ["日常开发", "工作报告"]},
+  "related_terms": ["git-log-format", "git-log-author", "git-log-path"],
+  "tags": ["git", "log", "date", "filter"],
+  "source": "Git官方文档 git-log(1) COMMIT LIMITING"
+}

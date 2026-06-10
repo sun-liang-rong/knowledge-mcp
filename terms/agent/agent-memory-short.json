@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-memory-short",
+  "term": "Agent Short-Term Memory",
+  "translation": "Agent短期记忆",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "Agent在单次会话或任务执行过程中维护的临时记忆，用于存储当前对话上下文和即时信息",
+  "actual_meaning": "对应LLM的上下文窗口中的消息历史。容量有限（受token限制），随对话推进可能需要截断或压缩。是Agent维持连贯对话的基础",
+  "when_used": "多轮对话中追踪上下文、任务执行中记住中间结果、工具调用间保持状态一致性",
+  "example": "short_term_memory = [\n  {'role': 'user', 'content': '查询今天的销售额'},\n  {'role': 'assistant', 'content': '今天销售额为50000元'},\n  {'role': 'user', 'content': '比昨天增长了多少'}\n]",
+  "best_practices": ["合理管理上下文长度", "使用滑动窗口或摘要压缩旧消息", "区分系统消息和用户消息的重要性"],
+  "common_mistakes": ["不管理上下文导致超出token限制", "丢失关键的系统提示信息", "未清理不相关的中间消息"],
+  "error_cases": [{"error": "Context window exceeded: 上下文超出限制", "solution": "使用摘要压缩或滑动窗口策略管理短期记忆"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-memory"], "next_skills": ["agent-memory-long", "agent-context"], "related_skills": ["agent-memory-episodic", "token-usage"], "scenarios": ["多轮对话", "任务执行"]},
+  "related_terms": ["agent-memory-long", "agent-memory-episodic", "context-window"],
+  "tags": ["memory", "short-term", "context", "conversation"],
+  "source": "Agent架构设计"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "git_gpg",
+  "term": "Git GPG Signing",
+  "translation": "Git GPG 签名",
+  "layer": "安全层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "使用 GPG 密钥对 Git 提交和标签进行数字签名，证明提交的真实性和完整性。",
+  "actual_meaning": "GPG 签名让提交可验证，防止冒名提交。GitHub 显示 \"Verified\" 标签。企业环境和开源项目中越来越受重视。",
+  "when_used": "安全敏感项目、企业合规要求、开源贡献认证、代码来源验证。",
+  "example": "# 生成 GPG 密钥\ngpg --full-generate-key\n# 配置 Git 使用 GPG\ngit config --global user.signingkey KEY_ID\ngit config --global commit.gpgsign true\n# 签名提交\ngit commit -S -m \"signed commit\"\n# 签名标签\ngit tag -s v1.0 -m \"signed tag\"",
+  "best_practices": ["所有提交使用 GPG 签名", "妥善保管 GPG 私钥", "在 GitHub 添加 GPG 公钥", "使用子密钥签名而非主密钥"],
+  "common_mistakes": ["忘记在 GitHub 添加 GPG 公钥", "GPG 密钥过期未更新", "签名时未指定正确密钥"],
+  "error_cases": [{"error": "gpg failed to sign the data", "solution": "检查 GPG 密钥配置和 GPG Agent 状态"}, {"error": "unverified commit", "solution": "确认 GPG 公钥已添加到 GitHub 账户"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["git-ssh"], "next_skills": [], "related_skills": ["git-credential", "git-ssh"], "scenarios": ["安全提交", "合规要求", "开源认证"]},
+  "related_terms": ["git-credential", "git-ssh", "signed-commits"],
+  "tags": ["git", "gpg", "signing", "security"],
+  "source": "https://docs.github.com/en/authentication/managing-commit-signature-verification"
+}

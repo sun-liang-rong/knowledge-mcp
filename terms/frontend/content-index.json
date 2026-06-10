@@ -1,0 +1,19 @@
+{
+  "id": "frontend_content_index",
+  "term": "Content Index API",
+  "translation": "内容索引 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "advanced",
+  "definition": "Content Index API 允许 PWA 向浏览器注册可离线访问的内容，让用户在浏览器的下载页面中发现这些内容。",
+  "actual_meaning": "通过 ContentIndex 对象添加/删除/列出已索引的内容条目。仅在 PWA 的 Service Worker 上下文中可用，用于提升离线内容的可发现性。",
+  "when_used": "PWA 离线内容管理、文章缓存索引、离线资源展示时。",
+  "example": "// 在 Service Worker 中\nself.addEventListener('activate', async (event) => {\n  const index = self.registration.index;\n  \n  await index.add({\n    id: 'article-1',\n    title: '离线文章标题',\n    description: '文章描述',\n    category: 'article',\n    icons: [{ src: '/icon-192.png', sizes: '192x192' }],\n    url: '/articles/1'\n  });\n});\n\n// 列出所有索引内容\nconst entries = await self.registration.index.getAll();\nconsole.log('已索引内容:', entries);\n\n// 删除索引\nawait self.registration.index.delete('article-1');",
+  "best_practices": ["内容更新时同步更新索引", "提供有意义的描述和图标", "清理不再需要的索引条目"],
+  "common_mistakes": ["在非 PWA 环境中使用", "索引内容过多影响性能", "不清理已过期的索引"],
+  "error_cases": [{"error": "ContentIndex is not available", "solution": "确保在 Service Worker 上下文中调用，且 PWA 已正确安装"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["periodic-background-sync", "service-worker"], "next_skills": ["payment-request"], "related_skills": ["progressive-web-app"], "scenarios": ["PWA 离线内容", "内容缓存管理"]},
+  "related_terms": ["service-worker", "progressive-web-app"],
+  "tags": ["api", "pwa", "content"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Content_Index_API"
+}

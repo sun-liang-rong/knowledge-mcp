@@ -1,0 +1,19 @@
+{
+  "id": "agent_perception_multimodal",
+  "term": "Agent Multimodal Perception",
+  "translation": "Agent多模态感知",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent同时处理和融合文本、图像、音频等多种模态信息的综合感知能力",
+  "actual_meaning": "在实际开发中，通过统一的多模态模型或多模型协作，将不同来源的信息融合为一致的内部表示",
+  "when_used": "当任务需要综合多种信息来源，如处理包含图片和文字的文档、分析视频内容时",
+  "example": "```python\ndef multimodal_perception(inputs):\n    modalities = {}\n    if 'text' in inputs:\n        modalities['text'] = text_encoder(inputs['text'])\n    if 'image' in inputs:\n        modalities['image'] = vision_encoder(inputs['image'])\n    if 'audio' in inputs:\n        modalities['audio'] = audio_encoder(inputs['audio'])\n    # 跨模态融合\n    fused = cross_attention_fusion(modalities)\n    return fused\n```",
+  "best_practices": ["使用统一的嵌入空间表示多模态", "实现跨模态注意力机制", "处理模态缺失情况", "优化多模态推理性能"],
+  "common_mistakes": ["模态间信息不一致未处理", "计算资源估算不足", "未处理模态输入的质量差异"],
+  "error_cases": [{"error": "图像和文本信息冲突导致推理矛盾", "solution": "实现冲突检测和解决机制，优先级策略处理矛盾信息"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-perception-text", "agent-perception-vision"], "next_skills": [], "related_skills": ["agent-perception-audio", "agent-reasoning-commonsense"], "scenarios": ["多模态对话", "文档智能", "视频理解"]},
+  "related_terms": ["agent-perception-vision", "agent-perception-audio", "agent-perception-text"],
+  "tags": ["perception", "multimodal", "fusion"],
+  "source": "Multimodal AI Research"
+}

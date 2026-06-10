@@ -1,0 +1,19 @@
+{
+  "id": "ai_hyperparameter_tuning",
+  "term": "Hyperparameter Tuning",
+  "translation": "超参数调优",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "通过系统化方法寻找模型最佳超参数配置的过程，超参数是训练前设定的参数，如学习率、批大小、层数等。",
+  "actual_meaning": "在实际开发中，超参数调优是提升模型性能的关键步骤，常用方法包括网格搜索、随机搜索、贝叶斯优化等，需平衡调优时间和性能提升。",
+  "when_used": "模型性能未达预期、需要优化训练过程、部署新模型前的调优阶段。",
+  "example": "from optuna import create_study\nstudy = create_study(direction='maximize')\nstudy.optimize(objective, n_trials=100)\nprint(study.best_params)",
+  "best_practices": ["使用贝叶斯优化替代网格搜索", "记录每次实验的参数和结果", "使用早停避免无效训练"],
+  "common_mistakes": ["搜索空间设置不合理", "没有固定随机种子", "评估指标选择不当"],
+  "error_cases": [{"error": "调优后模型过拟合验证集", "solution": "使用嵌套交叉验证评估泛化性能"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["machine-learning", "cross-validation"], "next_skills": ["neural-architecture-search", "automl-ai"], "related_skills": ["grid-search", "random-search", "bayesian-optimization"], "scenarios": ["模型性能优化", "训练流程调优"]},
+  "related_terms": ["grid-search", "random-search", "bayesian-optimization", "early-stopping"],
+  "tags": ["tuning", "optimization", "hyperparameter"],
+  "source": "机器学习实践"
+}

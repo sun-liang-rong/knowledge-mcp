@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-augmentation",
+  "term": "Prompt Augmentation",
+  "translation": "提示增强",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "通过添加额外的上下文、示例、约束或格式指令来增强提示效果的技术，类似数据增强在机器学习中的作用。",
+  "actual_meaning": "Prompt Augmentation在实际开发中通过丰富提示内容来引导模型输出更准确、更符合预期的结果。",
+  "when_used": "当提示效果不理想需要增强、或需要处理更多边界情况时使用提示增强。",
+  "example": "// Prompt Augmentation技术\n// 1. 添加上下文增强\nconst augmented = `${systemContext}\n\n${userQuery}`;\n\n// 2. 添加示例增强\nconst withExamples = `${instruction}\n\n示例1:\n输入: ${example1Input}\n输出: ${example1Output}\n\n示例2:\n输入: ${example2Input}\n输出: ${example2Output}\n\n现在请处理:\n输入: ${actualInput}`;\n\n// 3. 添加约束增强\nconst withConstraints = `${query}\n\n注意:\n- 输出必须是JSON格式\n- 包含confidence字段\n- 不超过200字`;\n\n// 4. 添加元数据增强\nconst withMetadata = `用户画像: ${userProfile}\n对话历史: ${history}\n当前任务: ${query}`;",
+  "best_practices": ["选择相关的示例和上下文", "约束要明确可验证", "避免过度增强导致信息过载", "测试增强后的效果提升"],
+  "common_mistakes": ["添加不相关的上下文", "示例与实际输入差异过大", "约束过多限制模型能力"],
+  "error_cases": [{"error": "增强后效果反而下降", "solution": "检查增强内容的相关性和质量"}, {"error": "增强内容占用过多上下文", "solution": "优先级排序，保留最重要的增强内容"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-engineering_few-shot"], "next_skills": ["prompt-engineering_prompt-calibration"], "related_skills": ["prompt-engineering_prompt-fusion"], "scenarios": ["效果优化", "边界处理", "个性化输出"]},
+  "related_terms": ["few-shot", "prompt-fusion", "in-context-learning"],
+  "tags": ["augmentation", "enhancement", "quality"],
+  "source": "Prompt增强技术"
+}

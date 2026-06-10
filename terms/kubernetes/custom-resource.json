@@ -1,0 +1,32 @@
+{
+  "id": "kubernetes_custom_resource",
+  "term": "Custom Resource",
+  "translation": "自定义资源",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "sub_category": "扩展",
+  "difficulty": "advanced",
+  "definition": "Custom Resource（CR）是通过CRD扩展Kubernetes API定义的新资源类型，允许用户像使用内置资源（如Pod、Service）一样管理自定义对象。",
+  "actual_meaning": "Custom Resource Definition（CRD）是Kubernetes API扩展机制的核心。通过CRD，用户可以定义新的资源类型（如Database、Certificate、Backup），这些资源与内置资源一样存储在etcd中，支持kubectl操作、RBAC控制、Webhook验证等。CRD本身只是数据定义，需要配合控制器（Controller/Operator）才能实现自动化管理。常见的CRD包括：Prometheus Operator的ServiceMonitor、cert-manager的Certificate、Istio的VirtualService等。",
+  "when_used": "1. 为应用定义Kubernetes原生的配置接口\n2. Operator模式中定义应用的期望状态\n3. 扩展Kubernetes API以支持特定业务场景\n4. 封装复杂的配置为简单的资源声明",
+  "example": "```yaml\n# CRD完整示例 - 定义WebApp资源\napiVersion: apiextensions.k8s.io/v1\nkind: CustomResourceDefinition\nmetadata:\n  name: webapps.app.example.com\nspec:\n  group: app.example.com\n  versions:\n    - name: v1\n      served: true\n      storage: true\n      schema:\n        openAPIV3Schema:\n          type: object\n          properties:\n            spec:\n              type: object\n              required: [\"image\", \"port\"]\n              properties:\n                image:\n                  type: string\n                port:\n                  type: integer\n                  minimum: 1\n                  maximum: 65535\n                replicas:\n                  type: integer\n                  default: 1\n            status:\n              type: object\n              properties:\n                availableReplicas:\n                  type: integer\n      subresources:\n        status: {}  # 启用/status子资源\n      additionalPrinterColumns:\n        - name: Replicas\n          type: integer\n          jsonPath: .spec.replicas\n  scope: Namespaced\n  names:\n    plural: webapps\n    singular: webapp\n    kind: WebApp\n    shortNames:\n      - wa\n```\n\n```yaml\n# 使用CR创建WebApp实例\napiVersion: app.example.com/v1\nkind: WebApp\nmetadata:\n  name: my-webapp\n  namespace: default\nspec:\n  image: nginx:1.25\n  port: 80\n  replicas: 3\n```\n\n```bash\n# 查看CRD和CR\ncubectl get crd webapps.app.example.com\nkubectl get webapps\nkubectl describe webapp my-webapp\n\n# 使用kubectl操作CR\nkubectl scale webapp my-webapp --replicas=5\nkubectl delete webapp my-webapp\n```",
+  "common_misunderstanding": "1. 创建CRD但不开发控制器，CR只是一段存储在etcd中的数据，不会产生任何实际效果\n2. CRD的schema定义过于宽松，导致无效配置无法被拦截\n3. 使用cluster-scoped的CRD但期望按命名空间隔离",
+  "error_cases": [
+    {
+      "error": "The CustomResourceDefinition is invalid",
+      "description": "CRD的OpenAPI schema定义有语法错误",
+      "solution": "使用kubectl apply --dry-run=server验证CRD定义，检查schema语法"
+    },
+    {
+      "error": "无法创建CR实例",
+      "description": "CRD安装后API Server尚未就绪",
+      "solution": "等待几秒钟让API Server发现新的CRD，或重启kube-apiserver"
+    }
+  ],
+  "related_terms": ["kubernetes_operator", "kubernetes_rbac", "kubernetes_admission_webhook"],
+  "tags": ["kubernetes", "扩展", "API", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

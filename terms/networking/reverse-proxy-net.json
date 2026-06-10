@@ -1,0 +1,19 @@
+{
+  "id": "networking_reverse_proxy_net",
+  "term": "Reverse Proxy",
+  "translation": "反向代理",
+  "layer": "架构层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "反向代理是位于服务器前面的代理层，接收客户端请求并转发给后端服务器，对外隐藏后端服务器的真实信息，提供负载均衡、缓存和安全防护。",
+  "actual_meaning": "反向代理是现代Web架构的标配组件，Nginx、HAProxy、Traefik等都充当反向代理角色。它提供SSL终结、请求路由、静态资源缓存、WAF等功能。",
+  "when_used": "生产环境Web服务部署、微服务API网关、SSL终结、安全防护层。",
+  "example": "# Nginx反向代理 + 负载均衡\nupstream backend {\n    least_conn;\n    server 10.0.0.1:3000 weight=3;\n    server 10.0.0.2:3000 weight=2;\n    server 10.0.0.3:3000 backup;\n}\n\nserver {\n    listen 443 ssl;\n    server_name app.example.com;\n    ssl_certificate /etc/ssl/cert.pem;\n    ssl_certificate_key /etc/ssl/key.pem;\n    location /api/ {\n        proxy_pass http://backend;\n    }\n    location /static/ {\n        root /var/www;\n        expires 30d;\n    }\n}",
+  "best_practices": ["配置健康检查自动摘除故障节点", "使用连接池减少后端连接开销", "设置合理的缓冲策略", "记录访问日志用于分析"],
+  "common_mistakes": ["未正确传递原始请求信息", "忽略长连接（WebSocket）的特殊配置", "代理缓冲导致流式响应延迟", "单点故障未做高可用"],
+  "error_cases": [{"error": "504 Gateway Timeout", "solution": "增大proxy_read_timeout，检查后端处理时间"}, {"error": "大文件上传失败", "solution": "调整client_max_body_size和proxy_buffering配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["proxy-net", "http", "load-balancer-net"], "next_skills": ["cdn-net", "edge-computing-net"], "related_skills": ["ssl-tls-handshake", "dns-resolution"], "scenarios": ["Web服务部署", "API网关", "SSL终结"]},
+  "related_terms": ["proxy-net", "load-balancer-net", "nginx", "api-gateway"],
+  "tags": ["架构", "代理", "负载均衡", "安全"],
+  "source": "Nginx / HAProxy文档"
+}

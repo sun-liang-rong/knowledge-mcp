@@ -1,0 +1,24 @@
+{
+  "id": "rag_multi_query",
+  "term": "Multi-Query Retrieval",
+  "translation": "多查询检索",
+  "layer": "概念层",
+  "category": "rag",
+  "sub_category": "检索策略",
+  "difficulty": "advanced",
+  "definition": "多查询检索是一种通过将用户原始查询改写为多个不同角度的查询，分别执行检索后合并去重结果的策略，以提高检索的召回率。",
+  "actual_meaning": "用户的原始查询往往表述模糊或不够全面，多查询检索利用大模型将同一问题从不同角度重新表述，从而捕获更多相关文档。例如用户问'如何优化性能'，可能改写为'如何减少延迟'、'如何提高吞吐量'、'如何优化数据库查询'等多个子查询。这种方法能显著提升召回率，但会增加检索延迟和成本。",
+  "when_used": "1. 用户查询模糊或多义，单次检索无法覆盖所有相关文档\n2. 知识库中文档表述方式多样，同一概念有多种描述方式\n3. 需要提高RAG系统的召回率，愿意以一定的延迟和成本换取更好的检索效果",
+  "example": "```python\nfrom langchain.retrievers import MultiQueryRetriever\nfrom langchain_openai import ChatOpenAI\n\nllm = ChatOpenAI(temperature=0)\nretriever = vectorstore.as_retriever(search_kwargs={\"k\": 5})\n\n# 创建多查询检索器\nmulti_query_retriever = MultiQueryRetriever.from_llm(\n    retriever=retriever,\n    llm=llm\n)\n\n# 自动生成多个查询并合并结果\ndocs = multi_query_retriever.invoke(\"如何优化RAG系统性能？\")\n```",
+  "common_misunderstanding": "1. 以为多查询只是简单地对查询做同义词替换，实际上它需要理解查询语义并从不同角度重新表述\n2. 认为查询数量越多效果越好，但过多的查询会引入噪声并显著增加延迟和API调用成本",
+  "error_cases": [
+    {"error": "改写后的查询偏离原始意图", "description": "LLM生成的查询与用户原始问题不相关，导致检索到无关文档", "solution": "优化改写的提示词模板，明确要求保持原始查询的核心意图"},
+    {"error": "合并结果后信息冗余", "description": "多个查询返回了大量重复文档，浪费token", "solution": "在合并阶段增加去重逻辑，根据文档ID或内容相似度进行去重"}
+  ],
+  "related_terms": ["query_rewriting", "retrieval_quality", "hybrid_search", "rag_fusion"],
+  "tags": ["rag", "检索策略", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

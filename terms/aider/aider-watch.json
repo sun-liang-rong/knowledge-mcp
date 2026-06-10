@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-watch",
+  "term": "Aider Watch Mode",
+  "translation": "Aider 监视模式",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider 监视文件变更并自动触发 AI 处理的功能。",
+  "actual_meaning": "Watch 模式让 Aider 持续监控指定文件或目录的变更，当文件被修改时自动触发 AI 分析和处理，适合持续集成的工作流。",
+  "when_used": "需要持续监控代码变更、自动化代码审查、或实现文件变更的自动处理时。",
+  "example": "```bash\n# 启用 watch 模式\naider --watch-files src/\n\n# 监视特定文件类型\naider --watch-files \"src/**/*.ts\"\n\n# Watch 模式的工作流:\n# 1. 编辑器中修改文件\n# 2. Aider 检测到变更\n# 3. 自动分析变更内容\n# 4. 提供修复建议或自动修复\n\n# 结合测试的 watch 模式\naider --watch-files src/ --test-cmd \"npm test\"\n```",
+  "best_practices": ["限制监视范围避免过多噪音", "结合测试命令实现自动化验证", "在 CI 环境中使用 watch 模式"],
+  "common_mistakes": ["监视范围过大导致频繁触发", "不理解 watch 模式的触发条件"],
+  "error_cases": [{"error": "Watch mode not triggering", "solution": "检查文件路径和权限"}, {"error": "Too many file change events", "solution": "使用 .gitignore 排除不必要的文件"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-install", "aider-git"], "next_skills": ["aider-benchmark"], "related_skills": ["aider-test", "aider-lint"], "scenarios": ["持续监控", "自动化审查"]},
+  "related_terms": ["aider-test", "aider-lint"],
+  "tags": ["watch", "monitoring", "automation"],
+  "source": "https://aider.chat/docs/usage.html"
+}

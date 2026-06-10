@@ -1,0 +1,19 @@
+{
+  "id": "typescript_branded-types",
+  "term": "Branded Types",
+  "translation": "品牌类型",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "通过添加独特的私有属性标记，使结构相同的类型在语义上不兼容，实现名义类型系统的效果。",
+  "actual_meaning": "TypeScript 使用结构化类型系统，品牌类型利用编译时独特的 symbol 或属性来模拟名义类型，防止类型混淆。",
+  "when_used": "区分语义不同但结构相同的值，如 UserId vs OrderId、Celsius vs Fahrenheit。",
+  "example": "type USD = number & { readonly __brand: 'USD' };\ntype EUR = number & { readonly __brand: 'EUR' };\nfunction pay(amount: USD) { /* ... */ }\nconst euros = 100 as EUR;\n// pay(euros); // Error: EUR is not assignable to USD",
+  "best_practices": ["使用 unique symbol 作为品牌标记避免冲突", "配合 Zod 等库在运行时也做验证", "为品牌类型提供构造函数简化创建"],
+  "common_mistakes": ["忘记品牌类型在运行时仍是原始类型", "过度使用导致类型系统过于复杂", "不提供安全的构造函数导致需要频繁 as 断言"],
+  "error_cases": [{"error": "Type 'number' is not assignable to type 'USD'", "solution": "使用品牌类型的构造函数或 as 断言来创建值"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["intersection-types", "type-assertion"], "next_skills": ["variance"], "related_skills": ["discriminated-union", "type-predicate"], "scenarios": ["货币类型区分", "ID 类型安全", "单位转换系统"]},
+  "related_terms": ["nominal-typing", "opaque-types", "intersection-types", "unique-symbol"],
+  "tags": ["type-system", "design-pattern", "type-safety"],
+  "source": "TypeScript 社区最佳实践"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-agent-loop",
+  "term": "Codex Agent Loop",
+  "translation": "Codex Agent循环",
+  "layer": "Agent层",
+  "category": "codex",
+  "difficulty": "expert",
+  "definition": "基于Codex API的Agent执行循环，模型根据任务自主决定调用哪些工具、执行什么操作，直到任务完成。",
+  "actual_meaning": "Agent Loop是自主AI系统的核心模式。模型接收任务描述，分析当前状态，决定下一步行动（调用工具、生成代码、查询信息等），执行后将结果反馈给模型，循环直到任务完成或达到限制。",
+  "when_used": "1. 自主编程助手\n2. 数据分析Agent\n3. 自动化运维Agent\n4. 多步骤任务执行\n5. 智能客服系统",
+  "example": "```python\nimport json\nfrom openai import OpenAI\n\nclient = OpenAI()\n\nclass Agent:\n    def __init__(self, system_prompt: str, tools: list, max_iterations: int = 10):\n        self.system_prompt = system_prompt\n        self.tools = tools\n        self.max_iterations = max_iterations\n        self.messages = [{\"role\": \"system\", \"content\": system_prompt}]\n\n    def run(self, task: str) -> str:\n        \"\"\"执行Agent循环\"\"\"\n        self.messages.append({\"role\": \"user\", \"content\": task})\n\n        for i in range(self.max_iterations):\n            # 调用模型\n            response = client.chat.completions.create(\n                model=\"gpt-4\",\n                messages=self.messages,\n                tools=self.tools,\n                tool_choice=\"auto\"\n            )\n\n            message = response.choices[0].message\n            self.messages.append(message)\n\n            # 检查是否完成（无工具调用）\n            if not message.tool_calls:\n                return message.content\n\n            # 执行工具调用\n            for tool_call in message.tool_calls:\n                result = self.execute_tool(tool_call)\n                self.messages.append({\n                    \"role\": \"tool\",\n                    \"tool_call_id\": tool_call.id,\n                    \"content\": json.dumps(result)\n                })\n\n        return \"达到最大迭代次数，任务未完成\"\n\n    def execute_tool(self, tool_call) -> dict:\n        \"\"\"执行具体的工具调用\"\"\"\n        func_name = tool_call.function.name\n        args = json.loads(tool_call.function.arguments)\n\n        # 注册的工具函数\n        tool_map = {\n            \"read_file\": lambda **kw: {\"content\": open(kw['path']).read()},\n            \"write_file\": lambda **kw: open(kw['path'], 'w').write(kw['content']),\n            \"run_command\": lambda **kw: {\"output\": subprocess.check_output(kw['cmd'], shell=True).decode()},\n            \"search_files\": lambda **kw: {\"results\": glob.glob(kw['pattern'])}\n        }\n\n        if func_name in tool_map:\n            try:\n                return tool_map[func_name](**args)\n            except Exception as e:\n                return {\"error\": str(e)}\n        return {\"error\": f\"Unknown tool: {func_name}\"}\n\n# 使用示例\nagent = Agent(\n    system_prompt=\"You are a coding assistant. Use tools to complete tasks.\",\n    tools=[...],  # 工具定义\n    max_iterations=15\n)\nresult = agent.run(\"创建一个Python Web API，包含用户CRUD接口\")\n```",
+  "best_practices": ["设置最大迭代次数避免无限循环", "记录每步操作便于调试", "实现工具执行的错误恢复"],
+  "common_mistakes": ["无迭代限制导致无限循环", "工具执行失败不反馈给模型", "不记录中间状态导致无法调试"],
+  "error_cases": [{"error": "Agent stuck in loop", "solution": "设置max_iterations和超时机制"}, {"error": "Tool execution failed", "solution": "将错误信息返回给模型让其调整策略"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["codex-tool-definition", "codex-tool-execution", "codex-memory-management"], "next_skills": ["codex-planning"], "related_skills": ["codex-agents"], "scenarios": ["AI Agent开发", "自动化系统"]},
+  "related_terms": ["codex-tool-definition", "codex-tool-execution", "codex-planning"],
+  "tags": ["codex", "agent", "loop", "autonomous"],
+  "source": "Agent架构设计模式"
+}

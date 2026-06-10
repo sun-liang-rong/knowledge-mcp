@@ -1,0 +1,19 @@
+{
+  "id": "javascript_template_literals",
+  "term": "Template Literals",
+  "translation": "模板字符串",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "使用反引号 `` 包裹的字符串字面量，支持嵌入表达式 ${expr}、多行字符串和标签模板。",
+  "actual_meaning": "替代传统字符串拼接的现代方式，支持内嵌变量和表达式、保留换行和缩进，是构建动态字符串的首选方式。",
+  "when_used": "需要字符串插值、多行文本、HTML 模板构建、动态 SQL 查询等场景。",
+  "example": "const name = 'Alice';\nconst age = 25;\n\n// 基本插值\nconst greeting = `Hello, ${name}! You are ${age} years old.`;\n\n// 表达式\nconst price = `Total: $${(99.99 * 1.08).toFixed(2)}`;\n\n// 多行\nconst html = `\n  <div class=\"card\">\n    <h2>${name}</h2>\n    <p>Age: ${age}</p>\n  </div>\n`;\n\n// 嵌套模板\nconst msg = `${name} is ${age >= 18 ? 'adult' : 'minor'}`;",
+  "best_practices": ["使用模板字符串替代字符串拼接", "复杂逻辑不要内嵌在模板中，先赋值给变量", "HTML 模板注意转义用户输入防止 XSS", "标签模板用于安全的 HTML 转义和 i18n"],
+  "common_mistakes": ["使用单引号而非反引号", "忘记 $ 符号导致表达式不被解析", "模板字符串中的换行会被保留，注意格式"],
+  "error_cases": [{"error": "Unexpected template literal", "solution": "确保使用反引号 `` 而非单引号 '' 或双引号 \"\""}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_strings"], "next_skills": ["javascript_tagged_templates"], "related_skills": ["javascript_string_methods", "javascript_html_escape"], "scenarios": ["动态文本生成", "HTML 模板", "日志消息", "URL 构建"]},
+  "related_terms": ["tagged-templates", "String.raw", "es6-features"],
+  "tags": ["string", "template", "es6", "interpolation"],
+  "source": "ECMAScript Specification"
+}

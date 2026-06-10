@@ -1,0 +1,19 @@
+{
+  "id": "cloud_azure_cosmos_db",
+  "term": "Azure Cosmos DB",
+  "translation": "Azure Cosmos DB全球分布式数据库",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "Azure的全球分布式多模型数据库服务，支持文档、键值、图、列族和时间序列数据模型，提供个位数毫秒延迟。",
+  "actual_meaning": "Cosmos DB是Azure的旗舰NoSQL数据库。支持多种API：SQL（Core）、MongoDB、Cassandra、Gremlin（图）和Table。提供全球分布、多区域写入和五种一致性级别。通过Request Units（RU）计量吞吐量。支持变更源（Change Feed）实现实时数据处理。",
+  "when_used": "1. 全球分布的低延迟应用\n2. 多模型数据存储需求\n3. 实时数据同步和处理\n4. IoT和游戏后端",
+  "example": "```csharp\n// Cosmos DB SDK\nusing Microsoft.Azure.Cosmos;\n\nvar client = new CosmosClient(endpoint, key);\nvar container = client.GetContainer(\"mydb\", \"mycontainer\");\n\n// 创建文档\nvar item = new { id = \"1\", name = \"Alice\", city = \"Beijing\" };\nawait container.CreateItemAsync(item, new PartitionKey(\"Beijing\"));\n\n// 查询\nvar query = new QueryDefinition(\n    \"SELECT * FROM c WHERE c.city = @city\"\n).WithParameter(\"@city\", \"Beijing\");\n\nvar iterator = container.GetItemQueryIterator<dynamic>(query);\nwhile (iterator.HasMoreResults)\n{\n    var response = await iterator.ReadNextAsync();\n    foreach (var item in response)\n    {\n        Console.WriteLine(item);\n    }\n}\n\n// Change Feed处理\nvar changeFeedIterator = container.GetChangeFeedIterator<dynamic>(\n    ChangeFeedStartFrom.Beginning(),\n    ChangeFeedMode.LatestVersion\n);\n```",
+  "best_practices": ["合理选择分区键避免热分区", "使用适当的RU/s配置避免节流", "利用Change Feed实现实时数据处理"],
+  "common_mistakes": ["分区键选择不当导致热点", "RU配置过低导致请求被节流", "未使用批量操作导致RU浪费"],
+  "error_cases": [{"error": "RequestRateTooLarge (429)", "solution": "增加RU/s配置或优化查询减少RU消耗"}, {"error": "Partition key mismatch", "solution": "确保查询包含正确的分区键值"}],
+  "skill_tree": {"level": "senior", "prerequisites": [], "next_skills": ["azure-ai-services"], "related_skills": ["dynamodb"], "scenarios": ["全球分布式应用", "多模型数据存储"]},
+  "related_terms": ["cloud_dynamodb"],
+  "tags": ["cloud", "Azure", "Cosmos DB", "NoSQL", "全球分布"],
+  "source": "开发者知识图谱"
+}

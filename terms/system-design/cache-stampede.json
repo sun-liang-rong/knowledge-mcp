@@ -1,0 +1,19 @@
+{
+  "id": "system-design_cache-stampede",
+  "term": "Cache Stampede",
+  "translation": "缓存击穿/缓存风暴",
+  "layer": "错误案例层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "大量并发请求同时发现缓存失效，全部穿透到数据库造成瞬间压力剧增",
+  "actual_meaning": "热点key过期时的典型故障，可能导致数据库被打垮，需要分布式锁或singleflight机制保护",
+  "when_used": "热点数据缓存、秒杀场景、首页缓存",
+  "example": "// singleflight防击穿\nconst inflight = new Map();\nasync function getWithSingleflight(key) {\n  let cached = await cache.get(key);\n  if (cached) return cached;\n  if (!inflight.has(key)) {\n    inflight.set(key, (async () => {\n      const val = await db.query(key);\n      await cache.set(key, val, 3600);\n      inflight.delete(key);\n      return val;\n    })());\n  }\n  return inflight.get(key);\n}",
+  "best_practices": ["使用分布式锁或singleflight", "热点数据不过期或提前刷新", "逻辑过期代替物理过期"],
+  "common_mistakes": ["不处理缓存失效时的并发", "热点数据设置相同的TTL"],
+  "error_cases": [{"error": "缓存过期瞬间大量请求击穿到数据库", "solution": "使用互斥锁确保只有一个请求回源"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["缓存", "并发控制"], "next_skills": ["cache-invalidation"], "related_skills": ["cache-aside-sd"], "scenarios": ["秒杀", "热点数据"]},
+  "related_terms": ["cache-invalidation", "cache-aside-sd"],
+  "tags": ["缓存", "故障", "高并发"],
+  "source": "系统设计"
+}

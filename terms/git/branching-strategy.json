@@ -1,0 +1,38 @@
+{
+  "id": "git_branching_strategy",
+  "term": "Branching Strategy",
+  "translation": "分支策略",
+  "category": "git",
+  "sub_category": "工作流程",
+  "difficulty": "intermediate",
+  "definition": "团队在Git中管理代码分支的规范和流程，决定如何创建、合并和管理分支。",
+  "actual_meaning": "分支策略是团队协作开发的核心规范。常见的策略包括Git Flow（适合发布周期明确的项目）、GitHub Flow（适合持续部署的项目）、GitLab Flow（介于两者之间）和Trunk Based Development（适合高频发布）。选择合适的策略能提高开发效率和代码质量。",
+  "when_used": "1. 团队开始新项目时制定规范\n2. 多人协作开发时\n3. 需要管理多个版本时\n4. 实现CI/CD流水线时\n5. 处理热修复和紧急发布时",
+  "example": "```bash\n# Git Flow示例\n# 初始化Git Flow\ngit flow init\n\n# 功能开发\ngit flow feature start new-feature\n# 开发完成后\ngit flow feature finish new-feature\n\n# 发布准备\ngit flow release start v1.2.0\n# 修复问题后\ngit flow release finish v1.2.0\n\n# 热修复\ngit flow hotfix start critical-bug\n# 修复后\ngit flow hotfix finish critical-bug\n\n# GitHub Flow示例\n# 1. 从main创建分支\ngit checkout -b feature/new-feature main\n\n# 2. 开发并提交\ngit add .\ngit commit -m \"feat: add new feature\"\n\n# 3. 推送并创建PR\ngit push origin feature/new-feature\n# 在GitHub上创建Pull Request\n\n# 4. Code Review后合并\n# 通过GitHub界面合并PR\n\n# 5. 删除分支\ngit branch -d feature/new-feature\ngit push origin --delete feature/new-feature\n```\n\n```yaml\n# GitHub Actions中的分支策略\nname: CI/CD Pipeline\non:\n  push:\n    branches: [ main, develop ]\n  pull_request:\n    branches: [ main, develop ]\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n      - name: Run tests\n        run: npm test\n      \n  deploy-staging:\n    needs: test\n    if: github.ref == 'refs/heads/develop'\n    runs-on: ubuntu-latest\n    steps:\n      - name: Deploy to staging\n        run: echo \"Deploying to staging\"\n        \n  deploy-production:\n    needs: test\n    if: github.ref == 'refs/heads/main'\n    runs-on: ubuntu-latest\n    steps:\n      - name: Deploy to production\n        run: echo \"Deploying to production\"\n```",
+  "common_misunderstanding": "1. 选择过于复杂的策略：小团队不需要完整的Git Flow\n2. 分支命名不规范：导致混乱和难以管理\n3. 长期分支不合并：导致合并冲突和代码腐化\n4. 忽略分支保护：直接在主分支上提交未经审查的代码\n5. 不删除已合并分支：导致分支列表混乱",
+  "error_cases": [
+    {
+      "error": "合并冲突",
+      "description": "多人修改同一文件导致合并冲突",
+      "solution": "频繁拉取主分支变更，小批量提交，使用冲突解决工具"
+    },
+    {
+      "error": "分支混乱",
+      "description": "分支命名不规范，难以理解用途",
+      "solution": "建立分支命名规范：feature/、bugfix/、hotfix/、release/"
+    },
+    {
+      "error": "发布混乱",
+      "description": "不清楚哪个分支包含已发布的代码",
+      "solution": "使用标签(tag)标记发布版本，建立清晰的发布流程"
+    }
+  ],
+  "related_terms": ["git_flow", "github_flow", "gitlab_flow", "trunk_based_development", "pull_request", "code_review"],
+  "upstream_concepts": ["Git基础", "版本控制", "协作开发"],
+  "downstream_concepts": ["CI/CD", "代码审查", "发布管理", "DevOps"],
+  "tags": ["Git", "工作流程", "团队协作", "DevOps", "最佳实践"],
+  "source": "Git官方文档, GitHub Flow, GitLab Flow, Atlassian Git教程",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

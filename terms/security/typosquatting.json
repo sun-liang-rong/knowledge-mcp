@@ -1,0 +1,19 @@
+{
+  "id": "security_typosquatting",
+  "term": "Typosquatting",
+  "translation": "仿冒包攻击",
+  "layer": "概念层",
+  "category": "security",
+  "intermediate": true,
+  "definition": "通过发布与流行包名称相似（拼写错误、大小写差异等）的恶意包来诱骗开发者安装的攻击方式。",
+  "actual_meaning": "仿冒包攻击利用开发者的拼写错误或疏忽。攻击者在npm、PyPI等仓库发布如colorsl（仿冒colors）、python-dateutil（仿冒dateutil）等恶意包。一旦安装，可能窃取环境变量（包括密钥）、植入后门或进行挖矿。npm和PyPI都曾发现大量仿冒包。",
+  "when_used": "1. 包管理器安全审查\n2. 开发者安全意识培训\n3. 企业依赖白名单管理\n4. 包仓库安全监控",
+  "example": "```python\n# 常见仿冒手法:\n# 1. 拼写错误: reqeusts -> requests\n# 2. 大小写: Requests -> requests\n# 3. 连字符: python-dateutil -> python.dateutil\n# 4. 数字替换: colorsl -> colors\n# 5. 前缀后缀: requests2, requests-plus\n\n# 检测仿冒包的脚本\nimport json\nimport subprocess\n\ndef check_package_legitimacy(package_name):\n    \"\"\"检查包是否可能是仿冒包\"\"\"\n    # 检查下载量\n    result = subprocess.run(\n        ['npm', 'view', package_name, 'json'],\n        capture_output=True, text=True\n    )\n    \n    if result.returncode != 0:\n        return None\n    \n    info = json.loads(result.stdout)\n    \n    red_flags = []\n    \n    # 下载量异常低\n    if info.get('downloads', 0) < 100:\n        red_flags.append('下载量过低')\n    \n    # 创建时间异常新\n    if 'time' in info and 'created' in info['time']:\n        created = info['time']['created']\n        # 检查是否是最近创建的\n        red_flags.append(f'创建时间: {created}')\n    \n    # 描述为空\n    if not info.get('description'):\n        red_flags.append('缺少描述')\n    \n    # 作者信息可疑\n    if not info.get('author'):\n        red_flags.append('缺少作者信息')\n    \n    return {\n        'package': package_name,\n        'version': info.get('version'),\n        'red_flags': red_flags\n    }\n\n# npm安全最佳实践\n# package-lock.json中检查resolved URL\n# 确保包来自正确的registry\n\n# 使用工具检测\n# npm install -g lockfile-lint\n# lockfile-lint --path package-lock.json --type npm --allowed-hosts npm\n\n# 使用Socket.dev检测恶意包\n# https://socket.dev/\n```",
+  "best_practices": ["安装前检查包的下载量和创建时间", "使用lockfile-lint验证依赖来源", "配置包白名单", "使用安全工具（Socket.dev, Snyk）扫描"],
+  "common_mistakes": ["不检查包名拼写就安装", "忽略npm/pip的安全警告", "不验证包的发布者", "盲目信任新发布的包"],
+  "error_cases": [{"error": "安装了仿冒包", "solution": "立即删除，检查是否有敏感信息泄露"}, {"error": "环境变量被窃取", "solution": "轮换所有密钥和token"}, {"error": "代码被篡改", "solution": "从可信源重新安装，检查代码差异"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["supply-chain-attack", "package-management"], "next_skills": ["dependency-confusion", "security-audit"], "related_skills": ["supply-chain-attack", "dependency-confusion", "npm-security"], "scenarios": ["依赖安全", "包审查", "安全培训"]},
+  "related_terms": ["supply-chain-attack", "dependency-confusion", "npm", "pypi"],
+  "tags": ["安全", "供应链", "仿冒包", "依赖安全"],
+  "source": "npm安全博客, PyPI安全报告"
+}

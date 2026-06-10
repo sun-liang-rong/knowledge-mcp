@@ -1,0 +1,19 @@
+{
+  "id": "devops_compliance_scan",
+  "term": "Compliance Scan",
+  "translation": "合规扫描",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "自动化检查软件和基础设施是否符合安全标准、法规要求和组织策略的过程。",
+  "actual_meaning": "合规扫描涵盖多个维度：CIS Benchmark（操作系统和容器安全基线）、PCI DSS（支付卡行业标准）、SOC 2（服务组织控制报告）、HIPAA（医疗行业隐私保护）等。工具包括OpenSCAP、kube-bench、Prowler等。在DevSecOps中，合规扫描集成到CI/CD流水线中自动执行。",
+  "when_used": "1. CI/CD中的安全合规门禁\n2. 定期安全审计\n3. 上线前的合规检查\n4. 满足行业法规要求",
+  "example": "```bash\n# CIS Benchmark扫描（Docker）\ndocker run --rm -v /var/run/docker.sock:/var/run/docker.sock \\\n  docker/docker-bench-security\n\n# Kubernetes CIS扫描\nkube-bench run --targets master,node\n\n# AWS合规扫描\nprowler aws --compliance cis_2.0\n\n# OpenSCAP扫描\noscap xccdf eval --profile cis --results results.xml \\\n  /usr/share/xml/scap/ssg/content/ssg-centos7-ds.xml\n```",
+  "best_practices": ["在CI/CD中集成合规门禁", "使用自动化工具替代手动审计", "生成合规报告供审计人员审查"],
+  "common_mistakes": ["合规扫描配置过于宽松导致遗漏问题", "扫描结果未及时修复导致持续不合规", "仅在上线前扫描而非持续监控"],
+  "error_cases": [{"error": "Compliance check failed", "solution": "查看具体失败项，按修复建议逐项整改"}, {"error": "Scan tool not configured", "solution": "检查扫描工具的配置文件和策略规则"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["vulnerability-db"], "next_skills": ["policy-engine"], "related_skills": ["license-check"], "scenarios": ["安全合规审计", "CI/CD合规门禁"]},
+  "related_terms": ["devops_sbom_devops"],
+  "tags": ["devops", "安全", "合规", "审计", "DevSecOps"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "linux_ldap-client",
+  "term": "LDAP Client Configuration",
+  "translation": "LDAP 客户端配置",
+  "layer": "框架层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "LDAP 客户端配置使 Linux 系统能够使用 LDAP 目录服务进行用户认证和信息查询，常见方案包括 SSSD、nslcd 和 OpenLDAP 客户端。",
+  "actual_meaning": "LDAP 集中管理用户账号，所有服务器共享同一套用户数据库，适合企业环境的统一身份管理。",
+  "when_used": "需要将 Linux 服务器接入企业目录服务时使用。",
+  "example": "# SSSD 配置 (/etc/sssd/sssd.conf)\n[sssd]\nservices = nss, pam\ndomains = example.com\n\n[domain/example.com]\nid_provider = ldap\nauth_provider = ldap\nldap_uri = ldap://ldap.example.com\nldap_search_base = dc=example,dc=com\nldap_default_bind_dn = cn=admin,dc=example,dc=com\nldap_default_authtok = secretpassword\ncache_credentials = True\n\n# 测试 LDAP 连接\nldapsearch -x -H ldap://ldap.example.com -b dc=example,dc=com\n\n# 使 SSSD 生效\nsudo systemctl restart sssd\nid ldapuser",
+  "best_practices": ["使用 SSSD 替代 nslcd 获得更好的缓存和离线支持", "配置 TLS 加密 LDAP 连接", "使用 LDAP 过滤器限制同步用户", "配置 sudo 通过 LDAP 集中管理"],
+  "common_mistakes": ["LDAP 连接未加密导致密码泄露", "NSS 配置不正确导致用户查询失败", "缓存未清理导致用户信息不更新"],
+  "error_cases": [{"error": "LDAP connection failed", "solution": "检查 LDAP 服务器地址和端口，确认网络连通性"}, {"error": "User not found after LDAP config", "solution": "检查 nsswitch.conf 是否添加了 sss 或 ldap"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["linux-authentication"], "next_skills": ["kerberos"], "related_skills": ["pam-module", "kerberos"], "scenarios": ["统一身份管理", "企业目录集成", "集中认证"]},
+  "related_terms": ["pam-module", "kerberos"],
+  "tags": ["ldap", "authentication", "directory", "enterprise"],
+  "source": "SSSD Documentation"
+}

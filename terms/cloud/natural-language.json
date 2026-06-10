@@ -1,0 +1,19 @@
+{
+  "id": "cloud_natural-language",
+  "term": "Natural Language AI",
+  "translation": "自然语言 AI",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Natural Language AI 是 Google Cloud 的文本分析服务，提供情感分析、实体识别、语法分析和内容分类等 NLP 功能。",
+  "actual_meaning": "Natural Language AI 让应用能够理解和分析文本内容，支持多种语言的预训练模型。",
+  "when_used": "需要分析文本情感、提取关键实体或对文本进行分类时使用。",
+  "example": "from google.cloud import language_v1\n\nclient = language_v1.LanguageServiceClient()\ndocument = language_v1.Document(\n    content='Google Cloud is amazing!',\n    type_=language_v1.Document.Type.PLAIN_TEXT\n)\n\n# 情感分析\nsentiment = client.analyze_sentiment(document=document).document_sentiment\nprint(f'Sentiment: {sentiment.score}, magnitude: {sentiment.magnitude}')\n\n# 实体分析\nentities = client.analyze_entities(document=document).entities\nfor entity in entities:\n    print(f'{entity.name}: {language_v1.Entity.Type(entity.type_).name}')",
+  "best_practices": ["使用 AutoML NL 训练自定义分类模型", "结合 Translation API 处理多语言文本", "批量处理使用异步 API", "使用内容分类自动归类文档"],
+  "common_mistakes": ["文本语言未正确指定导致分析结果不准确", "文本过长超过 API 限制", "未处理多语言混合文本"],
+  "error_cases": [{"error": "Document text is empty", "solution": "确保文档内容不为空"}, {"error": "Invalid document type", "solution": "检查 Document.Type 是否正确设置"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": [], "next_skills": ["automl"], "related_skills": ["vision-ai", "translate"], "scenarios": ["情感分析", "实体提取", "文本分类", "内容审核"]},
+  "related_terms": ["vision-ai", "translate", "document-ai"],
+  "tags": ["nlp", "ai", "text-analysis", "google-cloud"],
+  "source": "Google Cloud Natural Language Documentation"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-marketplace",
+  "term": "VS Code Marketplace",
+  "translation": "VS Code扩展市场",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "VS Code的官方扩展市场，提供数万个扩展，涵盖语言支持、主题、调试器、工具链等各类功能。",
+  "actual_meaning": "Marketplace是VS Code生态系统的核心。通过marketplace.visualstudio.com浏览和安装扩展。支持评分、下载统计、版本管理。是发现和分发VS Code扩展的主要渠道。",
+  "when_used": "1. 安装语言支持\n2. 安装主题和图标\n3. 安装调试工具\n4. 安装代码质量工具\n5. 发布自己的扩展",
+  "example": "```bash\n# 在VS Code中安装扩展\n# 1. Ctrl+Shift+X 打开扩展面板\n# 2. 搜索扩展名\n# 3. 点击Install\n\n# 命令行安装\ncode --install-extension dbaeumer.vscode-eslint\ncode --install-extension esbenp.prettier-vscode\n\n# 列出已安装扩展\ncode --list-extensions\n\n# 卸载扩展\ncode --uninstall-extension dbaeumer.vscode-eslint\n\n# 推荐扩展列表\n# .vscode/extensions.json\n{\n  \"recommendations\": [\n    \"dbaeumer.vscode-eslint\",\n    \"esbenp.prettier-vscode\",\n    \"ms-python.python\",\n    \"ms-vscode.vscode-typescript-next\",\n    \"bradlc.vscode-tailwindcss\"\n  ]\n}\n```\n\n```json\n// 扩展安装脚本\n#!/bin/bash\nextensions=(\n  \"dbaeumer.vscode-eslint\"\n  \"esbenp.prettier-vscode\"\n  \"ms-python.python\"\n  \"ms-vscode.vscode-typescript-next\"\n)\n\nfor ext in \"${extensions[@]}\"; do\n  code --install-extension \"$ext\"\ndone\n```\n\n```bash\n# 发布扩展\nvsce package\nvsce publish\n```",
+  "best_practices": ["团队共享推荐扩展列表", "定期审查已安装扩展", "使用命令行批量安装"],
+  "common_mistakes": ["安装过多扩展影响性能", "不审查扩展权限", "扩展版本冲突"],
+  "error_cases": [{"error": "Extension not found", "solution": "检查扩展ID是否正确"}, {"error": "Install failed", "solution": "检查网络连接和权限"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vscode"], "next_skills": ["vscode-extensions"], "related_skills": [], "scenarios": ["扩展管理", "环境配置"]},
+  "related_terms": ["vscode-extensions"],
+  "tags": ["vscode", "marketplace", "extensions", "plugins"],
+  "source": "VS Code Marketplace"
+}

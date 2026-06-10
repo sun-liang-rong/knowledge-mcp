@@ -1,0 +1,19 @@
+{
+  "id": "security_threat_intelligence",
+  "term": "Threat Intelligence",
+  "translation": "威胁情报",
+  "layer": "架构层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "威胁情报是关于现有和新兴网络威胁的证据和分析，包括攻击者的 TTP（战术、技术和过程）、IOC（入侵指标）和漏洞信息。",
+  "actual_meaning": "威胁情报帮助组织理解攻击者的能力和意图，主动防御威胁而非被动响应，分为战略、战术和运营三个层次。",
+  "when_used": "安全防御体系建设、安全事件调查、威胁狩猎、安全投资决策。",
+  "example": "# IOC 示例（入侵指标）\n- 恶意 IP: 185.220.101.xxx\n- 恶意域名: evil-domain.example\n- 文件哈希: sha256:a1b2c3...\n- YARA 规则匹配",
+  "best_practices": ["订阅多个威胁情报源", "将 IOC 集成到 SIEM 和防火墙", "定期评估情报质量和相关性"],
+  "common_mistakes": ["仅收集情报而不分析和应用", "情报过期未及时更新", "忽略本地化威胁情报"],
+  "error_cases": [{"error": "情报源不可靠导致误报", "solution": "评估情报源的信誉度，建立情报交叉验证机制"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["incident-response"], "next_skills": ["red-team-ops"], "related_skills": ["siem-integration", "soar-integration"], "scenarios": ["主动防御", "事件调查", "威胁狩猎"]},
+  "related_terms": ["siem-integration", "incident-response", "red-team-ops"],
+  "tags": ["security", "threat-intelligence", "defense"],
+  "source": "https://attack.mitre.org/"
+}

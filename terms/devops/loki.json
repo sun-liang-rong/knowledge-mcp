@@ -1,0 +1,21 @@
+{
+  "id": "devops_loki",
+  "term": "Loki",
+  "translation": "Loki（日志系统）",
+  "layer": "框架层",
+  "category": "devops",
+  "sub_category": "DevOps",
+  "difficulty": "intermediate",
+  "definition": "Loki是Grafana Labs开发的日志聚合系统，设计灵感来自Prometheus，采用仅索引标签（labels）而非全文索引的方式，实现低成本、高性能的日志收集和查询。",
+  "actual_meaning": "Loki的核心设计理念是Like Prometheus, but for logs。它不对日志内容做全文索引，只索引标签（如应用名、命名空间、Pod名等），大幅降低存储成本和索引开销。Loki与Grafana深度集成，使用LogQL查询语言，通过Promtail或Alloy Agent采集日志。它是Grafana可观测性栈（Grafana + Prometheus + Loki + Tempo）的关键组件。",
+  "when_used": "1. 已使用Grafana+Prometheus技术栈，需要配套的日志方案\n2. 日志量大但预算有限，需要低成本的日志存储方案\n3. Kubernetes环境下的日志收集\n4. 需要将日志与Metrics、Traces关联分析",
+  "example": "```yaml\n# Promtail配置采集Kubernetes日志示例\nserver:\n  http_listen_port: 9080\n\npositions:\n  filename: /tmp/positions.yaml\n\nclients:\n  - url: http://loki:3100/loki/api/v1/push\n\nscrape_configs:\n  - job_name: kubernetes-pods\n    kubernetes_sd_configs:\n      - role: pod\n    relabel_configs:\n      - source_labels: [__meta_kubernetes_pod_label_app]\n        target_label: app\n      - source_labels: [__meta_kubernetes_namespace]\n        target_label: namespace\n      - source_labels: [__meta_kubernetes_pod_name]\n        target_label: pod\n\n# LogQL查询示例\n# {namespace=\"production\", app=\"my-app\"} |= \"error\" | logfmt | status >= 500\n```",
+  "common_misunderstanding": "1. 认为Loki可以替代Elasticsearch做全文搜索——Loki的设计目标是低成本日志聚合，全文搜索能力不如ELK\n2. 认为Loki只支持Kubernetes——Loki可以通过各种Agent采集任意来源的日志",
+  "error_cases": [{"error": "查询超时或响应慢", "description": "日志量过大或标签基数太高导致查询效率低下", "solution": "优化标签设计，避免使用高基数标签（如request_id），使用时间范围限制查询"}, {"error": "日志采集延迟", "description": "Promtail采集跟不上日志生成速度或网络带宽不足", "solution": "调整Promtail的batchsize和timeout参数，考虑增加采集器实例"}],
+  "related_terms": ["elk", "grafana", "prometheus", "tempo", "opentelemetry"],
+  "tags": ["devops", "DevOps", "logging", "Grafana", "observability", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

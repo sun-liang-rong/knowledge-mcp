@@ -1,0 +1,19 @@
+{
+  "id": "cloud_efs",
+  "term": "Elastic File System (EFS)",
+  "translation": "弹性文件系统",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS 提供的全托管 NFS 文件系统服务，支持多个 EC2 实例同时挂载访问的共享存储。",
+  "actual_meaning": "EFS 是云上的 NAS，多个实例可以同时挂载同一个文件系统，适合需要共享文件存储的场景。与 EBS 不同，EFS 是网络文件系统，自动扩展无需预置容量，但延迟比 EBS 高。",
+  "when_used": "多个实例需要共享文件存储时、CMS 内容管理系统的文件存储、容器化应用的持久化共享存储。",
+  "example": "# 创建并挂载 EFS\naws efs create-file-system \\\n  --performance-mode generalPurpose \\\n  --throughput-mode bursting \\\n  --encrypted\n\n# 在 EC2 上挂载\nsudo yum install -y amazon-efs-utils\nsudo mount -t efs fs-0123456789:/ /mnt/efs\n\n# /etc/fstab 持久挂载\nfs-0123456789:/ /mnt/efs efs defaults,_netdev 0 0",
+  "best_practices": ["使用 EFS Access Points 管理不同应用的访问", "选择合适的性能模式（General Purpose vs Max I/O）", "启用传输加密和静态加密", "使用 EFS 生命周期管理自动迁移冷数据"],
+  "common_mistakes": ["EFS 挂载点未在安全组中放行 NFS 端口（2049）", "EFS 性能模式选择不当", "未配置 EFS 挂载点导致跨可用区延迟", "大量小文件导致 EFS 性能下降"],
+  "error_cases": [{"error": "EFS 挂载超时", "solution": "检查安全组是否允许 NFS 端口（2049），确认挂载目标存在"}, {"error": "EFS 读写性能不达标", "solution": "检查性能模式和吞吐量模式，考虑使用 Provisioned Throughput"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ec2", "ebs"], "next_skills": ["s3"], "related_skills": ["ebs", "ec2", "s3"], "scenarios": ["Web 服务器的共享文件存储", "容器化应用的持久化存储", "开发环境的共享代码目录"]},
+  "related_terms": ["ebs", "s3", "ec2", "fargate"],
+  "tags": ["cloud", "storage", "file-system", "aws"],
+  "source": "AWS EFS 文档"
+}

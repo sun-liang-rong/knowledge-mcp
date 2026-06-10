@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-self-critique",
+  "term": "Agent Self-Critique",
+  "translation": "Agent自我批评",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent对自身输出进行批判性评估，识别潜在错误、偏见和改进空间的机制",
+  "actual_meaning": "生成输出后，Agent扮演'批评者'角色审视自己的回答。检查逻辑一致性、事实准确性、完整性。如果发现问题则重新生成或修正。是提升输出质量的关键机制",
+  "when_used": "代码生成后的质量检查、回答准确性验证、方案可行性评估",
+  "example": "output = agent.generate('设计一个缓存策略');\ncritique = agent.critique(output, criteria: [\n  '是否考虑了缓存失效策略',\n  '是否有并发安全问题',\n  '是否有内存溢出风险'\n]);\nif critique.has_issues:\n  output = agent.regenerate(output, critique.feedback);",
+  "best_practices": ["使用明确的评估标准", "批评应具体且可操作", "设置合理的批评深度避免无限循环"],
+  "common_mistakes": ["批评过于笼统无法指导改进", "自我批评能力不足导致遗漏问题", "批评-修正循环不收敛"],
+  "error_cases": [{"error": "自我批评陷入无限修正循环", "solution": "设置最大修正次数，达到上限后使用当前最佳版本"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-reflection"], "next_skills": ["agent-self-correction", "agent-evaluation-adv"], "related_skills": ["agent-reflection-adv"], "scenarios": ["代码审查", "回答质量提升"]},
+  "related_terms": ["agent-self-correction", "agent-reflection-adv", "agent-evaluation-adv"],
+  "tags": ["self-critique", "quality", "review", "improvement"],
+  "source": "Agent架构设计"
+}

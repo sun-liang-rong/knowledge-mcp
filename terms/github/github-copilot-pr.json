@@ -1,0 +1,19 @@
+{
+  "id": "github_github-copilot-pr",
+  "term": "GitHub Copilot for PR",
+  "translation": "GitHub Copilot PR助手",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Copilot在Pull Request中提供的AI辅助功能，包括自动总结PR变更、生成PR描述、审查代码建议等。",
+  "actual_meaning": "Copilot for PR能自动生成PR的变更摘要、提供代码审查意见、识别潜在问题。它分析整个diff上下文，帮助作者写出更好的PR描述，帮助审查者快速理解变更。",
+  "when_used": "1. 创建PR时自动生成描述\n2. 代码审查时获取AI建议\n3. 理解大型PR的变更概要\n4. 识别潜在的安全和性能问题\n5. 自动生成PR的变更日志",
+  "example": "```yaml\n# GitHub Actions中启用Copilot PR总结\n# 在仓库设置中启用 \"Pull request summaries\"\n\n# PR描述会自动生成类似：\n# ## Summary\n# - Added user authentication module with JWT\n# - Updated database schema for user table\n# - Added unit tests for auth endpoints\n# \n# ## Changes\n# | File | Change |\n# |------|--------|\n# | src/auth.ts | New authentication logic |\n# | db/schema.sql | Added users table |\n# | tests/auth.test.ts | New test file |\n\n# Copilot代码审查会标注：\n# - \"This SQL query might be vulnerable to injection\"\n# - \"Consider adding error handling here\"\n# - \"This function could benefit from caching\"\n```\n\n```bash\n# 使用GitHub CLI查看Copilot建议\ngh pr view 123 --comments\n```",
+  "best_practices": ["将Copilot总结作为PR描述的起点而非最终版本", "结合人工审查而非完全依赖AI", "利用Copilot识别遗漏的变更说明"],
+  "common_mistakes": ["完全依赖AI总结忽略手动补充", "忽略Copilot的审查建议", "未在仓库设置中启用相关功能"],
+  "error_cases": [{"error": "Copilot总结未生成", "solution": "检查仓库是否启用Copilot功能，确认diff有实质变更"}, {"error": "总结不准确", "solution": "手动编辑PR描述，Copilot总结只是参考"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["github-copilot-inline"], "next_skills": ["github-copilot-docs"], "related_skills": ["code-review"], "scenarios": ["代码审查", "PR管理"]},
+  "related_terms": ["github-copilot-inline", "pull-request", "code-review"],
+  "tags": ["github", "copilot", "pr", "review", "ai"],
+  "source": "GitHub Copilot文档"
+}

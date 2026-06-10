@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-checkpoint-redis",
+  "term": "LangGraph Checkpoint Redis",
+  "translation": "LangGraph Redis检查点",
+  "layer": "框架层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "使用Redis作为LangGraph检查点存储的实现，提供高性能的内存存储，适合需要快速读写的场景和临时会话状态。",
+  "实际_meaning": "在实际开发中用于需要低延迟访问检查点的场景，如实时对话Agent、高频交互应用。适合短期会话，长期数据应配合Postgres。",
+  "实际_meaning": "在实际开发中用于需要低延迟访问检查点的场景，如实时对话Agent、高频交互应用。适合短期会话，长期数据应配合Postgres。",
+  "when_used": "需要低延迟检查点访问、实时对话应用、临时会话状态、高频交互场景。",
+  "example": "from langgraph.checkpoint.redis import RedisSaver\nimport os\nREDIS_URL = os.environ.get('REDIS_URL', 'redis://localhost:6379')\ncheckpointer = RedisSaver.from_conn_string(REDIS_URL)\ngraph = builder.compile(checkpointer=checkpointer)\n# 设置TTL自动过期\ncheckpointer = RedisSaver.from_conn_string(REDIS_URL, ttl=3600)",
+  "best_practices": ["设置TTL自动清理过期检查点", "使用Redis集群提高可用性", "配合Postgres实现冷热数据分离"],
+  "common_mistakes": ["未设置TTL导致内存持续增长", "Redis连接配置不当导致超时", "在Redis中存储过大的检查点数据"],
+  "error_cases": [{"error": "Redis内存使用持续增长", "solution": "配置TTL过期策略，定期清理过期数据，监控Redis内存使用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_checkpoint", "langgraph_deploy"], "next_skills": ["langgraph_streaming", "langgraph_scale"], "related_skills": ["langgraph_checkpoint-postgres", "langgraph_streaming"], "scenarios": ["实时对话", "低延迟", "高频交互", "临时会话"]},
+  "related_terms": ["RedisSaver", "Redis", "TTL", "in-memory"],
+  "tags": ["Redis", "检查点", "低延迟", "内存存储"],
+  "source": "LangGraph官方文档"
+}

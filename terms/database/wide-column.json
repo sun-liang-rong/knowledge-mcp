@@ -1,0 +1,19 @@
+{
+  "id": "database_wide-column",
+  "term": "Wide-Column Store",
+  "translation": "宽列存储",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "以列族(Column Family)为单位组织数据的NoSQL数据库，每行可以有不同的列，适合大规模分布式数据存储。",
+  "actual_meaning": "宽列存储在实际开发中用于处理海量稀疏数据，如Apache Cassandra、HBase，支持动态列和高性能范围查询。",
+  "when_used": "当需要处理PB级数据、高写入吞吐量或稀疏矩阵型数据时使用宽列存储。",
+  "example": "// Cassandra CQL\nCREATE TABLE user_events (\n  user_id UUID,\n  event_time TIMESTAMP,\n  event_type TEXT,\n  properties MAP<TEXT, TEXT>,\n  PRIMARY KEY (user_id, event_time)\n) WITH CLUSTERING ORDER BY (event_time DESC);\n\nINSERT INTO user_events (user_id, event_time, event_type, properties)\nVALUES (uuid(), '2024-01-01 10:00:00', 'click', {'page': 'home', 'button': 'login'});",
+  "best_practices": ["根据查询模式设计分区键和聚类键", "避免大分区导致性能下降", "利用TTL自动过期时序数据", "使用物化视图优化多维查询"],
+  "common_mistakes": ["使用不当的分区键导致热点", "频繁更新删除导致墓碑积累", "过度依赖二级索引"],
+  "error_cases": [{"error": "分区大小超过100MB导致读写变慢", "solution": "重新设计分区键，使用时间分片或哈希分桶"}, {"error": "墓碑过多导致查询超时", "solution": "调整gc_grace_seconds，定期运行compaction"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_nosql", "database_sharding"], "next_skills": ["database_partitioning"], "related_skills": ["database_key-value-store", "database_nosql-patterns"], "scenarios": ["IoT时序数据", "用户行为日志", "消息存储"]},
+  "related_terms": ["cassandra", "hbase", "nosql", "partitioning"],
+  "tags": ["nosql", "wide-column", "distributed"],
+  "source": "Apache Cassandra文档"
+}

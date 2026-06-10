@@ -1,0 +1,19 @@
+{
+  "id": "javascript_for_of",
+  "term": "for...of Loop",
+  "translation": "for...of 循环",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "for...of 语句遍历可迭代对象（Array、String、Map、Set、TypedArray、arguments、NodeList 等）的值，是 ES6 引入的现代迭代语法。",
+  "actual_meaning": "替代传统 for 循环和 forEach 的现代方式，支持 break/continue/return，可以遍历任何实现了 Symbol.iterator 的对象。",
+  "when_used": "需要遍历数组元素、字符串字符、Map/Set 条目、DOM NodeList 等可迭代对象时使用。",
+  "example": "// 遍历数组\nconst arr = [1, 2, 3];\nfor (const item of arr) {\n  console.log(item);\n}\n\n// 遍历字符串\nfor (const char of 'hello') {\n  console.log(char); // 'h', 'e', 'l', 'l', 'o'\n}\n\n// 遍历 Map\nconst map = new Map([['a', 1], ['b', 2]]);\nfor (const [key, val] of map) {\n  console.log(key, val);\n}\n\n// 遍历 Set\nfor (const val of new Set([1, 2, 3])) {\n  console.log(val);\n}\n\n// 支持 break\nfor (const item of arr) {\n  if (item === 2) break;\n}",
+  "best_practices": ["使用 for...of 替代 for 循环遍历可迭代对象", "需要索引时使用 arr.entries() 或传统 for 循环", "需要 break/continue 时用 for...of 替代 forEach", "遍历对象属性用 for...in 或 Object.entries()"],
+  "common_mistakes": ["for...of 不能遍历普通对象（不是可迭代的）", "混淆 for...of（值）和 for...in（键）", "for...of 不能直接获取索引"],
+  "error_cases": [{"error": "XXX is not iterable", "solution": "被遍历的对象未实现 Symbol.iterator，普通对象使用 Object.entries() 转换"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_iterators"], "next_skills": ["javascript_for_in", "javascript_async_iteration"], "related_skills": ["javascript_array_iteration", "javascript_map_set"], "scenarios": ["数组遍历", "Map/Set 遍历", "DOM 集合遍历"]},
+  "related_terms": ["for...in", "Symbol.iterator", "iterators", "generators"],
+  "tags": ["loop", "iteration", "es6", "syntax"],
+  "source": "ECMAScript 2015"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-remote",
+  "term": "VS Code Remote Development",
+  "translation": "VS Code远程开发",
+  "layer": "概念层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "VS Code的远程开发功能，通过SSH、WSL、容器或隧道连接到远程环境，在本地编辑器中编辑远程代码。",
+  "actual_meaning": "Remote Development让开发者可以在本地VS Code中操作远程服务器、WSL或容器中的代码。扩展在远程端运行，文件编辑通过协议传输。适合远程服务器开发、容器化开发和WSL开发。",
+  "when_used": "1. 远程服务器开发\n2. WSL开发\n3. 容器开发\n4. 云端开发环境\n5. 资源密集型项目",
+  "example": "```json\n// SSH远程连接\n// .ssh/config\nHost dev-server\n  HostName 192.168.1.100\n  User developer\n  IdentityFile ~/.ssh/id_rsa\n\n// VS Code连接\n// Remote-SSH: Connect to Host\n// 选择 dev-server\n```\n\n```json\n// Dev Container配置\n// .devcontainer/devcontainer.json\n{\n  \"name\": \"Node.js Dev\",\n  \"image\": \"mcr.microsoft.com/devcontainers/javascript-node:18\",\n  \"features\": {\n    \"ghcr.io/devcontainers/features/docker-in-docker:2\": {}\n  },\n  \"forwardPorts\": [3000],\n  \"postCreateCommand\": \"npm install\",\n  \"customizations\": {\n    \"vscode\": {\n      \"extensions\": [\n        \"dbaeumer.vscode-eslint\",\n        \"esbenp.prettier-vscode\"\n      ]\n    }\n  }\n}\n```\n\n```json\n// WSL连接\n// 在WSL中打开项目\ncode .\n# 自动连接到WSL\n```",
+  "best_practices": ["使用Dev Container标准化开发环境", "SSH配置保存在.ssh/config", "端口转发配置在devcontainer.json"],
+  "common_mistakes": ["SSH密钥未配置", "端口未转发", "扩展未安装在远程端"],
+  "error_cases": [{"error": "SSH connection failed", "solution": "检查SSH密钥和服务器配置"}, {"error": "Extensions not working", "solution": "在远程端安装扩展"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vscode-workspace"], "next_skills": ["vscode-devcontainer"], "related_skills": ["vscode-multi-root"], "scenarios": ["远程开发", "容器开发"]},
+  "related_terms": ["vscode-devcontainer", "vscode-multi-root"],
+  "tags": ["vscode", "remote", "ssh", "wsl", "container"],
+  "source": "VS Code文档 Remote Development"
+}

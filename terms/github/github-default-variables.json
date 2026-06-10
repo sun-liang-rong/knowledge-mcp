@@ -1,0 +1,19 @@
+{
+  "id": "github_github-default-variables",
+  "term": "GitHub default environment variables",
+  "translation": "GitHub Actions默认环境变量",
+  "layer": "术语层",
+  "category": "github",
+  "difficulty": "beginner",
+  "definition": "GitHub Actions自动注入到每个运行器的环境变量，包括GITHUB_REPOSITORY、GITHUB_REF、GITHUB_SHA、GITHUB_WORKSPACE等。",
+  "actual_meaning": "默认环境变量无需声明即可在所有步骤中使用，提供了运行环境的基本信息。它们以GITHUB_为前缀，区分大小写。通过$GITHUB_ENV可以设置自定义环境变量。",
+  "when_used": "1. 获取仓库名和分支信息\n2. 构建脚本中引用运行路径\n3. 日志输出中记录运行信息\n4. 上传产物时指定路径\n5. 条件判断中使用",
+  "example": "```yaml\nsteps:\n  - name: Show all default vars\n    run: |\n      echo \"Repository: $GITHUB_REPOSITORY\"\n      echo \"Ref: $GITHUB_REF\"\n      echo \"Ref name: $GITHUB_REF_NAME\"\n      echo \"SHA: $GITHUB_SHA\"\n      echo \"Workspace: $GITHUB_WORKSPACE\"\n      echo \"Workflow: $GITHUB_WORKFLOW\"\n      echo \"Run ID: $GITHUB_RUN_ID\"\n      echo \"Run number: $GITHUB_RUN_NUMBER\"\n      echo \"Actor: $GITHUB_ACTOR\"\n      echo \"Event name: $GITHUB_EVENT_NAME\"\n      echo \"Event path: $GITHUB_EVENT_PATH\"\n      echo \"Job: $GITHUB_JOB\"\n      echo \"Action: $GITHUB_ACTION\"\n      echo \"Server URL: $GITHUB_SERVER_URL\"\n      echo \"API URL: $GITHUB_API_URL\"\n\n  # 设置自定义环境变量\n  - name: Set custom env\n    run: |\n      echo \"MY_VAR=hello\" >> $GITHUB_ENV\n      echo \"VERSION=1.0.$GITHUB_RUN_NUMBER\" >> $GITHUB_ENV\n\n  - name: Use custom env\n    run: echo \"$MY_VAR - $VERSION\"\n\n  # 多行环境变量\n  - name: Multiline env\n    run: |\n      echo \"MULTILINE<<EOF\" >> $GITHUB_ENV\n      echo \"line1\" >> $GITHUB_ENV\n      echo \"line2\" >> $GITHUB_ENV\n      echo \"EOF\" >> $GITHUB_ENV\n```",
+  "best_practices": ["在日志中输出关键变量便于调试", "用GITHUB_REF_NAME获取简洁分支名", "自定义变量通过$GITHUB_ENV设置"],
+  "common_mistakes": ["混淆表达式${{ }}和shell变量$VAR", "在不同步骤间不理解env的作用域", "GITHUB_REF包含完整路径（refs/heads/xxx）"],
+  "error_cases": [{"error": "变量为空", "solution": "确认在正确的事件类型中使用，某些变量仅在特定事件中存在"}, {"error": "env变量未传递到下一步", "solution": "确认使用>> $GITHUB_ENV而非shell export"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["actions-workflow"], "next_skills": ["github-context"], "related_skills": ["github-expression"], "scenarios": ["CI/CD脚本", "构建配置"]},
+  "related_terms": ["github-context", "github-expression", "github-step-output"],
+  "tags": ["github", "actions", "env", "variables"],
+  "source": "GitHub Actions文档 environment variables"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "react_controlled-vs-uncontrolled",
+  "term": "Controlled vs Uncontrolled Components",
+  "translation": "受控与非受控组件",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "受控组件的表单值由React状态管理（通过value+onChange），非受控组件由DOM自身管理（通过ref获取值）。",
+  "实际_meaning": "受控组件适合需要实时验证、动态控制的场景；非受控组件适合简单表单、与非React代码集成。React推荐优先使用受控组件。",
+  "实际_meaning": "受控组件适合需要实时验证、动态控制的场景；非受控组件适合简单表单、与非React代码集成。React推荐优先使用受控组件。",
+  "when_used": "受控组件用于需要验证、格式化、条件禁用的表单；非受控组件用于简单提交、文件上传、与第三方库集成。",
+  "example": "// 受控组件\nfunction Controlled() {\n  const [value, setValue] = useState('')\n  return <input value={value} onChange={e => setValue(e.target.value)} />\n}\n// 非受控组件\nfunction Uncontrolled() {\n  const ref = useRef()\n  const handleSubmit = () => console.log(ref.current.value)\n  return <input defaultValue=\"初始值\" ref={ref} />\n}",
+  "best_practices": ["优先使用受控组件", "文件上传使用非受控组件", "不要混合使用受控和非受控"],
+  "common_mistakes": ["将value和defaultValue同时设置", "受控组件忘记onChange导致只读", "非受控组件使用value而非defaultValue"],
+  "error_cases": [{"error": "受控组件变成只读无法输入", "solution": "确保同时设置value和onChange处理函数"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["react_hooks", "react_state-management"], "next_skills": ["react_form-patterns", "react_form-validation"], "related_skills": ["react_form-patterns", "react_refs-pattern"], "scenarios": ["表单处理", "输入验证", "数据录入"]},
+  "related_terms": ["useState", "useRef", "defaultValue", "onChange"],
+  "tags": ["表单", "受控", "非受控", "基础"],
+  "source": "React官方文档"
+}

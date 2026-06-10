@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-manifest-list",
+  "term": "Docker Manifest List",
+  "translation": "Docker 清单列表",
+  "layer": "架构层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "包含多个平台特定镜像引用的元数据列表，使单一标签可自动匹配不同架构",
+  "actual_meaning": "当用户 pull 一个镜像时，Docker 根据当前架构自动选择对应的镜像层，实现一个 tag 适配多架构",
+  "when_used": "发布需要支持多种 CPU 架构的公共镜像时",
+  "example": "# 创建清单列表\ndocker manifest create myapp:latest myapp:latest-amd64 myapp:latest-arm64\n# 为每个镜像标注平台\ndocker manifest annotate myapp:latest myapp:latest-arm64 --os linux --arch arm64\n# 推送清单\ndocker manifest push myapp:latest",
+  "best_practices": ["在 CI/CD 中自动化 manifest 创建", "使用 buildx 自动管理 manifest", "验证所有平台镜像可正常运行"],
+  "common_mistakes": ["手动创建 manifest 时遗漏平台标注", "推送子镜像前就推送 manifest", "未清理过期的 manifest 列表"],
+  "error_cases": [{"error": "manifest 列表中引用的镜像不存在", "solution": "确保所有子镜像已推送到 registry 后再创建和推送 manifest"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["docker-multi-platform", "oci-image"], "next_skills": ["docker-swarm-service"], "related_skills": ["docker-multi-platform", "docker-registry"], "scenarios": ["多架构镜像发布", "公共镜像维护"]},
+  "related_terms": ["docker-multi-platform", "oci-image"],
+  "tags": ["manifest", "multi-arch", "registry"],
+  "source": "Docker 官方文档"
+}

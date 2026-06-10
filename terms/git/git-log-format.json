@@ -1,0 +1,19 @@
+{
+  "id": "git_git-log-format",
+  "term": "git log format",
+  "translation": "Git日志格式化",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "使用--format或--pretty参数自定义git log的输出格式，支持预定义格式和自定义占位符。",
+  "actual_meaning": "Git log格式化允许精确控制提交历史的显示方式。通过%H、%h、%an、%s等占位符可以提取特定字段，结合脚本实现自动化报告生成、变更日志创建等功能。",
+  "when_used": "1. 生成changelog\n2. 脚本中提取提交信息\n3. 统计开发者贡献\n4. 自定义终端显示\n5. CI/CD中生成版本报告",
+  "example": "```bash\n# 预定义格式\ngit log --oneline            # 一行格式\ngit log --format=medium      # 中等详细\ngit log --format=full        # 完整信息\ngit log --format=email       # 邮件格式\n\n# 自定义格式\ngit log --format='%h %an: %s'\n# abc1234 张三: 修复登录bug\n\n# 常用占位符\ngit log --format='%H'  # 完整哈希\ngit log --format='%h'  # 短哈希\ngit log --format='%an' # 作者名\ngit log --format='%ae' # 作者邮箱\ngit log --format='%cn' # 提交者名\ngit log --format='%s'  # 提交信息标题\ngit log --format='%b'  # 提交信息正文\ngit log --format='%ai' # 作者日期\ngit log --format='%ci' # 提交日期\ngit log --format='%D'  # 引用名\n\n# 生成changelog\ngit log --format='- %s (%an, %ai)' v1.0..v2.0\n\n# CSV格式导出\ngit log --format='%h,%an,%ai,%s'\n\n# 带换行的格式\ngit log --format='%h %s%n  Author: %an <%ae>%n  Date: %ai%n'\n\n# 使用tformat实现对齐\ngit log --format=tformat:'%h | %<(20)%an | %s'\n```",
+  "best_practices": ["用tformat实现列对齐", "结合--since/--until限制日期范围", "将常用格式保存为alias"],
+  "common_mistakes": ["混淆%an（作者）和%cn（提交者）", "忘记引号导致shell解析错误", "在Windows中使用单引号而非双引号"],
+  "error_cases": [{"error": "unknown pretty format", "solution": "检查格式字符串中是否有非法占位符"}, {"error": "输出乱码", "solution": "设置LC_ALL=en_US.UTF-8或检查编码设置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["git-log"], "next_skills": ["git-log-since", "git-log-author"], "related_skills": ["git-shortlog"], "scenarios": ["自动化报告", "changelog生成"]},
+  "related_terms": ["git-log-since", "git-log-author", "git-log-path"],
+  "tags": ["git", "log", "format", "scripting"],
+  "source": "Git官方文档 git-log(1) PRETTY FORMATS"
+}

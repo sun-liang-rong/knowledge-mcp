@@ -1,0 +1,24 @@
+{
+  "id": "mcp_mcp_authentication",
+  "term": "MCP Authentication",
+  "translation": "MCP认证",
+  "layer": "概念层",
+  "category": "mcp",
+  "sub_category": "安全",
+  "difficulty": "intermediate",
+  "definition": "MCP认证是Model Context Protocol中用于验证MCP客户端身份的机制，确保只有合法的客户端可以连接和调用MCP服务器提供的工具与资源。",
+  "actual_meaning": "MCP规范在2025年更新中引入了基于OAuth 2.0的认证框架。对于本地MCP服务（stdio传输），认证通常由操作系统级别的进程隔离和用户权限来保障。但对于远程MCP服务（SSE/HTTP传输），必须实现显式的认证机制来防止未授权访问。常见的实现方式包括OAuth 2.0、API密钥和JWT令牌。认证是MCP安全体系的第一道防线，配合授权机制共同保障服务安全。",
+  "when_used": "1. 部署远程MCP服务器时需要验证客户端身份\n2. MCP服务暴露敏感数据或执行危险操作时需要访问控制\n3. 多租户场景下需要区分不同客户端的权限",
+  "example": "```python\nfrom mcp.server import Server\nfrom starlette.middleware import Middleware\nfrom starlette.requests import Request\n\napp = Server(\"authenticated-server\")\n\n# 基于OAuth 2.0的认证中间件\nclass AuthMiddleware:\n    async def __call__(self, request: Request, call_next):\n        token = request.headers.get(\"Authorization\", \"\").replace(\"Bearer \", \"\")\n        if not await validate_token(token):\n            return JSONResponse(\n                status_code=401,\n                content={\"error\": \"Unauthorized\"}\n            )\n        return await call_next(request)\n```",
+  "common_misunderstanding": "1. 以为本地MCP服务不需要任何认证，实际上在多用户环境下本地服务也需要进程级隔离\n2. 认为认证等同于授权，实际上认证只验证'你是谁'，授权才决定'你能做什么'",
+  "error_cases": [
+    {"error": "认证令牌泄露", "description": "API密钥或JWT令牌被意外暴露在日志或代码仓库中", "solution": "使用环境变量存储凭证，避免硬编码，定期轮换密钥"},
+    {"error": "认证绕过", "description": "SSE连接建立阶段未验证身份就暴露了服务器功能", "solution": "确保在SSE握手阶段就进行认证验证，而非仅在工具调用时验证"}
+  ],
+  "related_terms": ["mcp_security", "mcp_gateway", "oauth2", "jwt"],
+  "tags": ["mcp", "安全", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

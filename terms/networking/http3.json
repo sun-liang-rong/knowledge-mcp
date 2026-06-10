@@ -1,0 +1,19 @@
+{
+  "id": "networking_http3",
+  "term": "HTTP/3",
+  "translation": "超文本传输协议第3版",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "HTTP/3是HTTP协议的第三个主要版本，基于QUIC协议而非TCP，解决了TCP层面的队头阻塞问题，提供更快的连接建立和更好的移动网络支持。",
+  "actual_meaning": "HTTP/3使用UDP作为传输层协议，通过QUIC实现可靠传输，在网络切换（如WiFi到移动网络）时保持连接，显著改善弱网环境下的性能。",
+  "when_used": "对延迟敏感的实时应用、移动端应用、弱网环境下、需要快速连接建立的场景。",
+  "example": "# Cloudflare启用HTTP/3\n# 在Cloudflare控制面板中启用HTTP/3支持\n\n# Nginx配置（实验性）\nserver {\n    listen 443 quic reuseport;\n    listen 443 ssl;\n    add_header Alt-Svc 'h3=\":443\"; ma=86400';\n}\n\n# 验证HTTP/3\n# curl --http3 https://example.com",
+  "best_practices": ["逐步迁移，保持HTTP/2回退支持", "监控QUIC连接成功率", "配置合适的Alt-Svc头部", "测试不同客户端兼容性"],
+  "common_mistakes": ["未正确配置Alt-Svc头部导致客户端无法升级", "防火墙阻止UDP流量", "忽略旧客户端的HTTP/2回退", "未更新TLS证书配置"],
+  "error_cases": [{"error": "客户端无法建立HTTP/3连接", "solution": "检查防火墙是否允许UDP 443端口，确认Alt-Svc头部配置正确"}, {"error": "中间代理不支持QUIC", "solution": "确保回退到HTTP/2正常工作"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["http2", "quic", "udp"], "next_skills": ["edge-computing-net", "cdn-net"], "related_skills": ["network-latency", "bandwidth"], "scenarios": ["高性能Web服务", "全球分布式应用", "移动端优化"]},
+  "related_terms": ["http2", "quic", "udp", "tls13"],
+  "tags": ["协议", "性能", "QUIC", "下一代HTTP"],
+  "source": "RFC 9114"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-tool-use-loop",
+  "term": "Codex Tool Use Loop",
+  "translation": "Codex工具使用循环",
+  "layer": "Agent层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "Codex API中模型自主决定是否调用工具、执行工具后将结果反馈给模型的循环过程，是Function Calling的完整执行模式。",
+  "actual_meaning": "Tool Use Loop是Function Calling的运行时机制。模型根据用户请求判断是否需要工具，生成tool_calls，开发者执行工具后将结果作为tool消息返回，模型基于结果继续推理或生成最终回复。",
+  "when_used": "1. 构建需要外部能力的AI应用\n2. 实时数据查询\n3. 计算密集型任务\n4. 多工具协同\n5. Agent系统的核心循环",
+  "example": "```python\nimport json\nfrom openai import OpenAI\n\nclient = OpenAI()\n\ndef tool_use_loop(messages, tools, max_rounds=5):\n    \"\"\"完整的工具使用循环\"\"\"\n    for round_num in range(max_rounds):\n        response = client.chat.completions.create(\n            model=\"gpt-4\",\n            messages=messages,\n            tools=tools,\n            tool_choice=\"auto\"\n        )\n\n        message = response.choices[0].message\n        messages.append(message)\n\n        # 无工具调用 = 最终回复\n        if not message.tool_calls:\n            return message.content\n\n        # 处理工具调用\n        for tool_call in message.tool_calls:\n            func_name = tool_call.function.name\n            args = json.loads(tool_call.function.arguments)\n\n            print(f\"Round {round_num + 1}: Calling {func_name}({args})\")\n\n            # 执行工具\n            result = execute_tool(func_name, args)\n\n            messages.append({\n                \"role\": \"tool\",\n                \"tool_call_id\": tool_call.id,\n                \"content\": json.dumps(result)\n            })\n\n    return \"Max rounds reached\"\n\n# 并行工具调用\n# 模型可能在一次响应中请求多个工具调用\nresponse = client.chat.completions.create(\n    model=\"gpt-4-turbo\",\n    messages=[{\"role\": \"user\", \"content\": \"查询北京和上海的天气\"}],\n    tools=weather_tools\n)\n# response可能包含多个tool_calls\nfor tc in response.choices[0].message.tool_calls:\n    print(f\"Call: {tc.function.name}({tc.function.arguments})\")\n```",
+  "best_practices": ["限制循环轮数避免无限调用", "并行执行无依赖的工具调用", "记录每轮调用便于调试"],
+  "common_mistakes": ["不限制轮数导致无限循环", "串行执行可并行的工具调用", "不处理工具返回的错误"],
+  "error_cases": [{"error": "Infinite tool loop", "solution": "设置max_rounds限制"}, {"error": "Tool result not understood", "solution": "优化工具返回格式，添加明确的状态信息"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-tool-definition", "codex-tool-execution"], "next_skills": ["codex-agent-loop"], "related_skills": ["codex-error-handling"], "scenarios": ["Agent开发", "工具集成"]},
+  "related_terms": ["codex-tool-definition", "codex-tool-execution", "codex-agent-loop"],
+  "tags": ["codex", "tool-use", "function-calling", "loop"],
+  "source": "OpenAI API文档 Function Calling"
+}

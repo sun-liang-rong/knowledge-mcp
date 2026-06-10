@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_graph_builder",
+  "term": "Graph Builder",
+  "translation": "图构建器",
+  "layer": "术语层",
+  "category": "langgraph",
+  "difficulty": "beginner",
+  "definition": "LangGraph中用于构建状态图(StateGraph)的API，通过add_node添加节点、add_edge/add_conditional_edges添加边、compile编译为可执行图的链式调用接口。",
+  "实际_mean义": "Graph Builder是LangGraph的图定义API：创建StateGraph→定义State类型→add_node添加处理函数→add_edge连接节点→compile编译。最终得到一个CompiledGraph对象，可以invoke/stream执行。",
+  "when_used": "所有LangGraph项目的图构建阶段。",
+  "example": "from langgraph.graph import StateGraph, START, END\n\n# 1. 创建图构建器\ngraph = StateGraph(AgentState)\n\n# 2. 添加节点\ngraph.add_node('agent', agent_node)\ngraph.add_node('tools', tool_node)\n\n# 3. 添加边\ngraph.add_edge(START, 'agent')\ngraph.add_conditional_edges('agent', route_agent)\ngraph.add_edge('tools', 'agent')\n\n# 4. 编译\napp = graph.compile()\n\n# 5. 执行\nresult = app.invoke({'messages': [('user', '你好')]})",
+  "best_practices": ["先定义State类型再构建图", "节点和边的命名要有意义", "编译前检查图的连通性"],
+  "common_mistakes": ["忘记添加START入口边", "节点名称拼写错误导致引用失败", "State定义不完整导致节点间数据传递失败"],
+  "error_cases": [{"error": "编译时报错图不连通", "solution": "检查所有节点是否通过边连接，确保从START到END有完整路径"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["node-lg", "edge-lg"], "next_skills": ["graph-compile", "conditional-edge"], "related_skills": ["state-graph", "graph-invoke"], "scenarios": ["LangGraph入门", "图结构设计", "工作流定义"]},
+  "related_terms": ["graph-compile", "state-graph", "node-lg"],
+  "tags": ["langgraph", "graph-builder", "api", "core"],
+  "source": "LangGraph Documentation - Graph Builder"
+}

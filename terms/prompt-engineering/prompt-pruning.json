@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-pruning",
+  "term": "Prompt Pruning",
+  "translation": "提示剪枝",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "系统性地移除提示中对输出质量影响最小的组件(如冗余指令、低价值示例)以精简提示的技术。",
+  "actual_meaning": "Prompt Pruning在实际开发中通过移除冗余内容降低token成本，同时通过A/B测试确保移除的内容确实不影响效果。",
+  "when_used": "当提示包含大量内容但不确定哪些是必要的时使用提示剪枝来优化。",
+  "example": "// 提示剪枝实现\nasync function prunePrompt(prompt, testCases) {\n  const components = decomposePrompt(prompt);\n  // components = [\n  //   {type: 'system', content: '你是...'},\n  //   {type: 'instruction', content: '请分析...'},\n  //   {type: 'example', content: '示例1...'},\n  //   {type: 'constraint', content: '注意...'}\n  // ]\n  \n  let currentPrompt = prompt;\n  const results = [];\n  \n  // 逐个移除组件测试影响\n  for (const component of components) {\n    const pruned = removeComponent(currentPrompt, component);\n    const score = await evaluate(pruned, testCases);\n    \n    results.push({\n      component: component.content.substring(0, 50),\n      impact: baseScore - score,\n      removable: score >= baseScore * 0.95\n    });\n  }\n  \n  // 移除影响最小的组件\n  return results\n    .filter(r => r.removable)\n    .reduce((p, r) => removeComponent(p, r.component), prompt);\n}",
+  "best_practices": ["逐个组件测试影响", "设置合理的质量容忍度", "保留核心指令不剪枝", "定期重新评估剪枝结果"],
+  "common_mistakes": ["一次性移除过多组件", "不考虑组件间的依赖关系", "剪枝后不验证效果"],
+  "error_cases": [{"error": "剪枝后效果大幅下降", "solution": "降低容忍度或恢复被剪枝的组件"}, {"error": "组件间有依赖导致剪枝错误", "solution": "分析组件依赖关系后再剪枝"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-engineering_prompt-optimization"], "next_skills": ["prompt-engineering_prompt-compression"], "related_skills": ["prompt-engineering_prompt-distillation"], "scenarios": ["提示优化", "成本控制", "提示精简"]},
+  "related_terms": ["prompt-distillation", "prompt-compression", "prompt-optimization"],
+  "tags": ["optimization", "pruning", "efficiency"],
+  "source": "Prompt优化最佳实践"
+}

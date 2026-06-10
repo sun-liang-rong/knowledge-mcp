@@ -1,0 +1,32 @@
+{
+  "id": "cloud_sns",
+  "term": "SNS",
+  "translation": "通知服务",
+  "layer": "框架层",
+  "category": "cloud",
+  "sub_category": "云计算",
+  "difficulty": "intermediate",
+  "definition": "Amazon Simple Notification Service，是AWS提供的完全托管的发布/订阅(Pub/Sub)消息服务，支持将消息推送到多种订阅端点，如SQS、Lambda、HTTP/S、Email、SMS等。",
+  "actual_meaning": "SNS采用发布/订阅模式，生产者向主题(Topic)发布消息，所有订阅该主题的订阅者(Subscription)都会收到消息副本。支持消息过滤策略(Filter Policy)，允许订阅者只接收感兴趣的消息。在实际开发中，SNS常用于系统告警通知、事件广播、与SQS组合构建可靠的消息管道等场景。SNS和SQS的组合（SNS扇出模式）是实现一对多消息分发的经典架构。",
+  "when_used": "1. 需要向多个服务同时发送同一事件通知时（扇出模式）\n2. 需要通过邮件、短信等方式通知运维人员系统告警时\n3. 作为微服务间的事件总线，广播业务事件时\n4. 需要将CloudWatch告警发送到多个渠道时",
+  "example": "```\n# Python boto3 SNS示例\nimport boto3\n\nsns = boto3.client('sns')\n\n# 创建主题\nresponse = sns.create_topic(Name='order-events')\ntopic_arn = response['TopicArn']\n\n# 添加SQS订阅\nsns.subscribe(\n    TopicArn=topic_arn,\n    Protocol='sqs',\n    Endpoint='arn:aws:sqs:us-east-1:123456789:order-processor'\n)\n\n# 添加邮件订阅\nsns.subscribe(\n    TopicArn=topic_arn,\n    Protocol='email',\n    Endpoint='admin@example.com'\n)\n\n# 发布消息\nsns.publish(\n    TopicArn=topic_arn,\n    Message='{\"orderId\": \"12345\", \"status\": \"completed\"}',\n    Subject='订单完成通知'\n)\n```",
+  "common_misunderstanding": "1. 认为SNS可以替代消息队列：SNS是通知服务，不提供消息持久化和重试机制，需要可靠消息传递应结合SQS使用\n2. 认为SNS订阅立即生效：部分订阅（如邮件、HTTP/S）需要确认订阅后才会开始接收消息",
+  "error_cases": [
+    {
+      "error": "InvalidParameter",
+      "description": "订阅协议与端点格式不匹配",
+      "solution": "检查协议类型（如email需要有效的邮箱地址，sqs需要有效的队列ARN）"
+    },
+    {
+      "error": "AuthorizationError",
+      "description": "没有向该主题发布消息的权限",
+      "solution": "检查IAM策略是否允许sns:Publish操作，以及主题的访问策略是否允许当前身份发布"
+    }
+  ],
+  "related_terms": ["cloud_sqs", "cloud_lambda", "cloud_cloudwatch", "cloud_ec2"],
+  "tags": ["cloud", "云计算", "intermediate", "消息通知", "Pub/Sub", "事件驱动"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

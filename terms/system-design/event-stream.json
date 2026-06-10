@@ -1,0 +1,19 @@
+{
+  "id": "system-design_event-stream",
+  "term": "Event Stream",
+  "translation": "事件流",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "按时间顺序排列的不可变事件序列，是事件驱动架构的数据传输方式",
+  "actual_meaning": "通过Kafka等消息系统实现，支持实时处理和回溯，是流式计算和事件溯源的基础",
+  "when_used": "实时数据处理、事件驱动架构、数据集成",
+  "example": "// 事件流处理\nconst eventStream = kafka.consumer({ topic: 'orders' });\nfor await (const event of eventStream) {\n  switch (event.type) {\n    case 'ORDER_CREATED': await handleOrderCreated(event); break;\n    case 'ORDER_PAID': await handleOrderPaid(event); break;\n  }\n}",
+  "best_practices": ["事件设计为不可变", "使用schema管理事件格式", "保留事件用于审计和回溯"],
+  "common_mistakes": ["事件中包含过多数据", "不管理事件schema导致兼容性问题"],
+  "error_cases": [{"error": "消费者处理速度跟不上事件产生速度", "solution": "使用背压机制和消费者组水平扩展"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["消息队列", "事件驱动"], "next_skills": ["event-store", "event-schema"], "related_skills": ["event-sourcing", "cqrs"], "scenarios": ["实时处理", "数据集成"]},
+  "related_terms": ["event-store", "event-sourcing", "event-schema"],
+  "tags": ["事件", "流处理", "实时"],
+  "source": "系统设计"
+}

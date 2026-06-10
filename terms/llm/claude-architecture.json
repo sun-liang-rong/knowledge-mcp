@@ -1,0 +1,19 @@
+{
+  "id": "llm_claude_architecture",
+  "term": "Claude Architecture",
+  "translation": "Claude架构",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "Anthropic开发的大语言模型架构，注重安全性和有用性，通过Constitutional AI等技术实现对齐。",
+  "actual_meaning": "在实际开发中，Claude系列（Haiku/Sonnet/Opus）在安全性和指令遵循方面表现突出。支持超长上下文（200K tokens）、工具使用、多模态输入。使用Anthropic SDK进行API调用。",
+  "when_used": "需要高安全性AI应用、长文档处理、工具调用、多模态理解时使用。",
+  "example": "import anthropic\nclient = anthropic.Anthropic()\n# 基本对话\nmessage = client.messages.create(\n    model='claude-sonnet-4-20250514',\n    max_tokens=1024,\n    messages=[{'role': 'user', 'content': 'Hello'}]\n)\n# 工具使用\ntools = [{'name': 'get_weather', 'description': 'Get weather', 'input_schema': {'type': 'object', 'properties': {'city': {'type': 'string'}}}}]\nmessage = client.messages.create(model='claude-sonnet-4-20250514', max_tokens=1024, tools=tools, messages=[...])",
+  "best_practices": ["使用system prompt设置行为边界", "利用extended thinking处理复杂推理", "合理设置max_tokens"],
+  "common_mistakes": ["不使用system prompt", "忽略安全设置的重要性", "不理解不同模型层级的能力差异"],
+  "error_cases": [{"error": "Claude拒绝合理请求", "solution": "优化提示词，提供更多上下文"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["transformer", "safety-alignment"], "next_skills": ["gpt-architecture"], "related_skills": ["gpt-architecture", "gemini-architecture"], "scenarios": ["安全AI应用", "长文档处理"]},
+  "related_terms": ["gpt-architecture", "gemini-architecture", "constitutional-ai-llm"],
+  "tags": ["architecture", "claude", "safety"],
+  "source": "Anthropic 2023"
+}

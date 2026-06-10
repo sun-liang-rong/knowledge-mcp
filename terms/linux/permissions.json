@@ -1,0 +1,37 @@
+{
+  "id": "linux_permissions",
+  "term": "Permissions",
+  "translation": "Linux权限管理",
+  "layer": "术语层",
+  "category": "linux",
+  "sub_category": "系统安全",
+  "difficulty": "beginner",
+  "definition": "Linux中控制用户和进程对文件、目录等资源访问权限的机制，包括读（r）、写（w）、执行（x）三种基本权限。",
+  "actual_meaning": "Linux权限系统基于用户（Owner）、组（Group）、其他用户（Others）三个维度，每个维度有读（r=4）、写（w=2）、执行（x=1）三种权限。ls -l显示的drwxrwxrwx中，第一组rwx是文件所有者权限，第二组是同组用户权限，第三组是其他用户权限。此外还有特殊权限位：SUID（以文件所有者身份执行）、SGID（继承目录的组）、Sticky Bit（只有所有者能删除文件）。理解权限管理是Linux系统安全的基础。",
+  "when_used": "1. 部署应用时设置文件和目录的正确权限\n2. 配置Web服务器访问静态文件时\n3. 设置脚本的执行权限时\n4. 管理多用户共享目录时\n5. Docker容器中处理挂载卷的权限问题时",
+  "example": "```bash\n# 1. 查看权限\nls -la\n# -rwxr-xr-x 1 user group 4096 Jun 8 10:00 script.sh\n# │└┬┘└┬┘└┬┘\n# │ │  │  └── 其他用户权限\n# │ │  └───── 同组用户权限\n# │ └──────── 文件所有者权限\n# └────────── 文件类型（-文件 d目录 l链接）\n\n# 2. 数字权限表示\n# r=4 w=2 x=1\n# 755 = rwxr-xr-x（所有者全权限，组和其他只读+执行）\n# 644 = rw-r--r--（所有者读写，组和其他只读）\n# 700 = rwx------（只有所有者有权限）\n# 600 = rw-------（只有所有者读写）\n\n# 3. 修改权限（chmod）\nchmod 755 script.sh          # 数字模式\nchmod u+x script.sh          # 给所有者添加执行权限\nchmod go-w file.txt           # 移除组和其他用户的写权限\nchmod a+r file.txt            # 给所有人添加读权限\nchmod -R 755 /var/www/html    # 递归修改目录权限\n\n# 4. 修改所有者（chown）\nchown user:group file.txt     # 修改所有者和组\nchown -R www-data:www-data /var/www  # 递归修改\nchown :developers project/    # 只修改组\n\n# 5. 修改组（chgrp）\nchgrp developers project/\n\n# 6. 特殊权限\n# SUID (4000) - 以文件所有者身份执行\nchmod u+s /usr/bin/passwd     # 数字：chmod 4755\nls -l /usr/bin/passwd         # -rwsr-xr-x\n\n# SGID (2000) - 继承目录的组\nchmod g+s /shared/            # 数字：chmod 2775\n# 新建文件自动继承目录的组\n\n# Sticky Bit (1000) - 只有所有者能删除\nchmod +t /tmp/                # 数字：chmod 1777\nls -ld /tmp/                  # drwxrwxrwt\n\n# 7. umask（默认权限掩码）\numask                       # 查看当前umask\numask 022                   # 设置umask\n# 文件默认权限 = 666 - umask\n# 目录默认权限 = 777 - umask\n\n# 8. ACL（访问控制列表）- 更细粒度的权限\n# 查看ACL\ngetfacl file.txt\n\n# 设置ACL\nsetfacl -m u:alice:rw file.txt      # 给alice用户读写权限\nsetfacl -m g:devs:r file.txt        # 给devs组读权限\nsetfacl -R -m u:www-data:rwx /var/www  # 递归设置\nsetfacl -m d:u:alice:rw /shared/    # 设置默认ACL\n\n# 移除ACL\nsetfacl -x u:alice file.txt\nsetfacl -b file.txt                  # 移除所有ACL\n\n# 9. 实际场景：Web应用部署权限\n# Nginx/Apache通常以www-data用户运行\nchown -R www-data:www-data /var/www/html\nfind /var/www/html -type d -exec chmod 755 {} \\;\nfind /var/www/html -type f -exec chmod 644 {} \\;\n\n# 上传目录需要写权限\nchmod 755 /var/www/html/uploads\nchown www-data:www-data /var/www/html/uploads\n\n# 日志目录\nchown -R www-data:adm /var/log/myapp\nchmod 750 /var/log/myapp\n\n# 10. 安全最佳实践\n# 敏感配置文件\nchmod 600 /etc/myapp/config.yml\nchmod 600 ~/.ssh/id_rsa\nchmod 644 ~/.ssh/id_rsa.pub\nchmod 700 ~/.ssh/\n\n# 脚本文件\nchmod 755 deploy.sh\n```",
+  "common_misunderstanding": "1. 给所有文件设置777权限，这会导致严重的安全隐患\n2. 混淆chown和chmod，chown修改文件所有者，chmod修改访问权限\n3. 忽略目录的执行权限，没有x权限就无法进入目录或访问其中的文件",
+  "error_cases": [
+    {
+      "error": "Permission denied",
+      "description": "执行脚本或访问文件时提示权限不足",
+      "solution": "检查文件权限（ls -la），使用chmod添加执行权限，或使用sudo提升权限"
+    },
+    {
+      "error": "Docker卷权限问题",
+      "description": "容器内进程无法读写挂载的宿主机目录",
+      "solution": "在Dockerfile中使用RUN useradd创建用户，或在docker-compose中指定user参数"
+    },
+    {
+      "error": "SSH密钥权限过宽",
+      "description": "SSH连接报Permissions are too open错误",
+      "solution": "chmod 600 ~/.ssh/id_rsa（私钥），chmod 644 ~/.ssh/id_rsa.pub（公钥）"
+    }
+  ],
+  "related_terms": ["linux_file_system", "linux_shell_scripting", "linux_process_management"],
+  "tags": ["linux", "权限", "安全", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

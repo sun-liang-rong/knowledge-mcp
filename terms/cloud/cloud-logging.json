@@ -1,0 +1,19 @@
+{
+  "id": "cloud_cloud-logging",
+  "term": "Cloud Logging",
+  "translation": "云日志",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Cloud Logging (原 Stackdriver Logging) 是 Google Cloud 的集中式日志管理服务，自动收集 GCP 服务日志，支持实时查询和分析。",
+  "actual_meaning": "Cloud Logging 提供统一的日志收集和查询界面，支持日志路由、保留策略和与 Pub/Sub 的集成。",
+  "when_used": "需要集中管理、查询和分析 Google Cloud 环境中的日志时使用。",
+  "example": "# 查询日志\ngcloud logging read 'resource.type=gce_instance AND severity>=ERROR' \\\n  --limit=50 --format=json\n\n# 写入自定义日志\nfrom google.cloud import logging_v2\nclient = logging_v2.LoggingServiceV2Client()\nlogger = client.logger('projects/my-project/logs/my-log')\nlogger.log_text('Application started', severity='INFO')\n\n# 日志排除\ngcloud logging sinks create my-sink \\\n  destination=storage.googleapis.com/my-log-bucket \\\n  log_filter='resource.type=gce_instance'",
+  "best_practices": ["配置日志路由将日志发送到长期存储", "使用日志排除规则减少不必要日志存储成本", "使用结构化日志便于查询和分析", "配置日志保留策略"],
+  "common_mistakes": ["未配置日志排除导致日志存储费用过高", "日志查询语法错误导致查不到数据", "未使用结构化日志导致难以分析"],
+  "error_cases": [{"error": "Log entry exceeds size limit", "solution": "减少单条日志大小或拆分为多条日志"}, {"error": "Permission denied on log sink destination", "solution": "检查日志接收器的服务账号是否有写入目标的权限"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["logging"], "next_skills": ["cloud-trace", "cloud-monitoring"], "related_skills": ["elk", "loki", "cloudwatch"], "scenarios": ["日志集中管理", "审计日志", "日志分析", "合规性"]},
+  "related_terms": ["cloud-monitoring", "cloud-trace"],
+  "tags": ["logging", "observability", "analysis", "google-cloud"],
+  "source": "Google Cloud Logging Documentation"
+}

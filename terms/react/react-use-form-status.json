@@ -1,0 +1,20 @@
+{
+  "id": "react_react-use-form-status",
+  "term": "useFormStatus",
+  "translation": "表单状态钩子",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "React DOM提供的钩子，用于读取父级<form>的提交状态，包括pending（是否正在提交）、data（提交的FormData）等信息。",
+  "实际_meaning": "在实际开发中用于在表单提交期间显示加载状态、禁用提交按钮、显示提交中的提示，是React 19表单生态的核心钩子。",
+  "实际_meaning": "在实际开发中用于在表单提交期间显示加载状态、禁用提交按钮、显示提交中的提示，是React 19表单生态的核心钩子。",
+  "when_used": "表单提交时需要显示loading状态、禁用按钮、跟踪提交进度时使用。",
+  "example": "function SubmitButton() {\n  const { pending, data } = useFormStatus()\n  return (\n    <button disabled={pending}>\n      {pending ? `提交中 ${data.get('name')}...` : '提交'}\n    </button>\n  )\n}\n// 必须在<form>的子组件中使用",
+  "best_practices": ["将SubmitButton抽取为独立组件使用useFormStatus", "使用pending状态禁用交互", "使用data获取提交的表单数据"],
+  "common_mistakes": ["在<form>组件本身中使用（必须在子组件中）", "误以为useFormStatus可以监听任意表单", "未处理action失败的情况"],
+  "error_cases": [{"error": "useFormStatus返回的pending始终为false", "solution": "确保在<form>的子组件中使用，且form的action属性传递了Server Action函数"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["react_form-action", "react_server-actions"], "next_skills": ["react_use-action-state", "react_use-optimistic"], "related_skills": ["react_form-action", "react_use-action-state"], "scenarios": ["表单提交状态", "按钮禁用", "进度提示"]},
+  "related_terms": ["form-actions", "useActionState", "pending", "FormData"],
+  "tags": ["React 19", "表单", "状态管理", "Server Actions"],
+  "source": "React官方文档"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "backend_service_discovery",
+  "term": "Service Discovery",
+  "translation": "服务发现",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "服务发现是微服务架构中自动检测和定位服务实例的机制，包括客户端发现和服务端发现两种模式。",
+  "actual_meaning": "在动态伸缩的微服务环境中，服务实例IP和端口随时变化，服务发现解决'如何找到目标服务'的问题。",
+  "when_used": "微服务间通信、服务注册与发现、动态负载均衡。",
+  "example": "# Consul注册\nconsul agent -server -bootstrap-expect=1 -data-dir=/tmp/consul\n\n# 服务注册\nPUT /v1/agent/service/register\n{\"Name\": \"user-service\", \"Port\": 8001, \"Check\": {\"HTTP\": \"/health\"}}",
+  "best_practices": [
+    "使用健康检查自动剔除不健康实例",
+    "客户端缓存服务列表减少查询压力",
+    "使用DNS或HTTP接口两种发现方式"
+  ],
+  "common_mistakes": [
+    "服务下线后注册中心未及时更新",
+    "客户端未做缓存频繁查询注册中心"
+  ],
+  "error_cases": [
+    {"error": "请求发送到已下线的服务实例", "solution": "配置健康检查间隔和剔除策略"}
+  ],
+  "skill_tree": {"level": "senior", "prerequisites": ["api-gateway", "load-balancing"], "next_skills": ["service-mesh", "distributed-systems"], "related_skills": ["consul", "etcd", "kubernetes"], "scenarios": ["微服务架构", "容器编排"]},
+  "related_terms": ["api-gateway", "load-balancing", "health-check"],
+  "tags": ["微服务", "服务治理", "架构"],
+  "source": "微服务架构设计"
+}

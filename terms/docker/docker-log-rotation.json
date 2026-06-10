@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-log-rotation",
+  "term": "Docker Log Rotation",
+  "translation": "Docker 日志轮转",
+  "layer": "最佳实践层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "配置 Docker 容器日志的大小限制和文件数量限制，防止日志无限增长",
+  "actual_meaning": "通过 max-size 和 max-file 参数控制单个日志文件大小和保留的日志文件数量，是生产环境的必备配置",
+  "when_used": "生产环境中需要防止容器日志占满磁盘空间时",
+  "example": "# daemon.json 全局配置\n{\n  \"log-driver\": \"json-file\",\n  \"log-opts\": {\n    \"max-size\": \"10m\",\n    \"max-file\": \"3\"\n  }\n}\n# 或单容器: docker run --log-opt max-size=10m --log-opt max-file=3 myapp",
+  "best_practices": ["在 daemon.json 中全局配置日志轮转", "根据磁盘容量合理设置 max-size", "配合集中式日志系统使用"],
+  "common_mistakes": ["未配置日志轮转导致磁盘占满", "max-file 设置过小导致日志丢失", "修改 daemon.json 后未重启 Docker"],
+  "error_cases": [{"error": "磁盘空间被容器日志占满", "solution": "配置 log-opts 的 max-size 和 max-file，或使用 logrotate 管理"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["docker-log-driver"], "next_skills": ["docker-logging", "docker-monitoring"], "related_skills": ["docker-log-driver", "docker-logging"], "scenarios": ["生产环境日志管理", "磁盘空间管理"]},
+  "related_terms": ["docker-log-driver", "docker-logging"],
+  "tags": ["logging", "rotation", "disk"],
+  "source": "Docker 官方文档"
+}

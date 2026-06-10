@@ -1,0 +1,19 @@
+{
+  "id": "python_asyncio-condition",
+  "term": "asyncio.Condition",
+  "translation": "asyncio 条件",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "asyncio.Condition 是异步版本的条件变量，允许协程等待特定条件变为真，并在条件满足时被通知。",
+  "actual_meaning": "Condition 结合了锁和事件的功能，适合复杂的生产者-消费者场景，如缓冲区有数据时才唤醒消费者。",
+  "when_used": "需要基于条件进行协程间的复杂协调时使用。",
+  "example": "import asyncio\n\nbuffer = []\n\nasync def producer(condition):\n    for i in range(5):\n        async with condition:\n            buffer.append(i)\n            print(f'Produced: {i}')\n            condition.notify()\n        await asyncio.sleep(0.5)\n\nasync def consumer(condition, id):\n    while True:\n        async with condition:\n            await condition.wait_for(lambda: len(buffer) > 0)\n            item = buffer.pop(0)\n            print(f'Consumer {id}: got {item}')\n\nasync def main():\n    condition = asyncio.Condition()\n    await asyncio.gather(\n        producer(condition),\n        consumer(condition, 1),\n        consumer(condition, 2),\n    )",
+  "best_practices": ["始终使用 async with 获取锁", "使用 wait_for() 等待特定条件", "notify_all() 唤醒所有等待者", "避免虚假唤醒使用 wait_for 循环"],
+  "common_mistakes": ["忘记获取锁就调用 wait/notify", "使用 notify() 而非 notify_all() 导致部分协程未被唤醒", "条件检查和等待之间存在竞态"],
+  "error_cases": [{"error": "RuntimeError: cannot wait on un-acquired lock", "solution": "使用 async with condition: 包装 wait 调用"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["asyncio-event"], "next_skills": ["asyncio-barrier"], "related_skills": ["threading.Condition"], "scenarios": ["生产者-消费者", "缓冲区管理", "复杂协调"]},
+  "related_terms": ["asyncio-event", "asyncio-barrier"],
+  "tags": ["asyncio", "condition", "synchronization"],
+  "source": "Python asyncio Documentation"
+}

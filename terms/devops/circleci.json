@@ -1,0 +1,21 @@
+{
+  "id": "devops_circleci",
+  "term": "CircleCI",
+  "translation": "CircleCI（持续集成）",
+  "layer": "框架层",
+  "category": "devops",
+  "sub_category": "DevOps",
+  "difficulty": "intermediate",
+  "definition": "CircleCI是一个云端优先的持续集成和持续交付平台，以快速构建、灵活配置和优秀的缓存机制著称，支持GitHub和Bitbucket集成。",
+  "actual_meaning": "CircleCI的核心优势在于构建速度和开发体验。它提供智能缓存（依赖缓存、Docker层缓存）、并行任务执行、SSH调试构建环境等特性。支持Cloud和Self-hosted两种部署模式，通过config.yml定义工作流，可以实现复杂的多分支、多环境部署策略。",
+  "when_used": "1. 团队使用GitHub托管代码，需要快速可靠的CI/CD服务\n2. 需要极致的构建速度和智能缓存优化\n3. 中小团队希望免维护的CI/CD基础设施\n4. 需要SSH进入构建环境进行调试",
+  "example": "```yaml\n# .circleci/config.yml 示例\nversion: 2.1\norbs:\n  node: circleci/node@5.1\n  docker: circleci/docker@2.2\n\njobs:\n  build-and-test:\n    executor:\n      name: node/default\n      tag: '18.17'\n    steps:\n      - checkout\n      - node/install-packages:\n          pkg-manager: npm\n      - run:\n          name: Run tests\n          command: npm test\n      - run:\n          name: Build\n          command: npm run build\n      - persist_to_workspace:\n          root: .\n          paths: [dist]\n\nworkflows:\n  build-test-deploy:\n    jobs:\n      - build-and-test\n      - docker/publish:\n          requires: [build-and-test]\n          filters:\n            branches:\n              only: main\n```",
+  "common_misunderstanding": "1. 认为CircleCI只能在云端使用——实际上也支持Self-hosted Runner在自有基础设施上运行\n2. 认为CircleCI的免费额度不够用——对于中小型项目，免费计划通常足够",
+  "error_cases": [{"error": "缓存未生效导致构建缓慢", "description": "缓存Key配置不当导致每次都重新下载依赖", "solution": "使用精确的缓存Key（如package-lock.json的checksum），并设置合适的缓存过期策略"}, {"error": "配置文件语法错误", "description": "YAML格式错误或Orb版本不兼容", "solution": "使用circleci config validate命令验证配置，确保Orb版本兼容"}],
+  "related_terms": ["jenkins", "gitlab_ci", "ci_cd", "github_actions"],
+  "tags": ["devops", "DevOps", "CI/CD", "cloud", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "devops_fluxcd-notification",
+  "term": "FluxCD Notification",
+  "translation": "FluxCD 通知",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "FluxCD Notification Controller 将 Flux 资源的状态变更事件发送到外部系统（Slack、Teams、Webhook 等），并接收外部事件触发源的更新。",
+  "actual_meaning": "实现 GitOps 流程中的事件通知和外部触发，让团队了解部署状态并在必要时触发自动操作。",
+  "when_used": "需要将部署状态通知到 Slack 等渠道，或需要外部事件触发 Git 仓库更新时使用。",
+  "example": "apiVersion: notification.toolkit.fluxcd.io/v1beta3\nkind: Alert\nmetadata:\n  name: deployment-alert\n  namespace: flux-system\nspec:\n  providerRef:\n    name: slack\n  eventSeverity: info\n  eventSources:\n    - kind: Kustomization\n      name: '*'\n    - kind: HelmRelease\n      name: '*'",
+  "best_practices": ["为不同环境配置不同的通知渠道", "使用 eventSeverity 过滤不重要的事件", "配置 Provider 的 secretRef 保护 Webhook 凭证", "使用 summary 模板自定义通知内容"],
+  "common_mistakes": ["eventSources 未正确配置导致收不到通知", "Provider 的 URL 配置错误", "未区分环境导致开发环境的通知干扰生产告警"],
+  "error_cases": [{"error": "failed to send notification: provider not ready", "solution": "检查 Provider 资源是否正确定义且 secret 存在"}, {"error": "no matching event sources found", "solution": "确认 eventSources 中的 kind 和 name 与实际资源匹配"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["fluxcd-source"], "next_skills": ["incident-management"], "related_skills": ["pagerduty", "sentry"], "scenarios": ["部署通知", "告警集成", "自动化触发"]},
+  "related_terms": ["fluxcd-source", "fluxcd-kustomization"],
+  "tags": ["gitops", "fluxcd", "notification", "alerting"],
+  "source": "FluxCD Official Documentation"
+}

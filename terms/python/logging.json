@@ -1,0 +1,28 @@
+{
+  "id": "python_logging",
+  "term": "logging",
+  "translation": "日志记录",
+  "layer": "概念层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Python logging模块提供灵活的日志记录框架，支持不同级别（DEBUG/INFO/WARNING/ERROR/CRITICAL）的日志输出。",
+  "actual_meaning": "替代print语句进行调试和监控，支持日志格式化、过滤、输出到不同目标（文件、控制台、远程服务）。",
+  "when_used": "生产环境调试、运行监控、问题排查、审计记录。",
+  "example": "import logging\nlogging.basicConfig(level=logging.INFO)\nlogger = logging.getLogger(__name__)\nlogger.info('Server started')",
+  "best_practices": [
+    "使用__name__作为logger名称便于追踪",
+    "在库代码中只添加handler不配置basicConfig",
+    "使用不同的日志级别区分信息重要性"
+  ],
+  "common_mistakes": [
+    "在库代码中调用basicConfig影响使用者的日志配置",
+    "日志消息中直接拼接字符串而非使用格式化参数"
+  ],
+  "error_cases": [
+    {"error": "日志不输出", "solution": "检查日志级别设置和handler配置"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["exceptions"], "next_skills": ["logging-backend", "monitoring"], "related_skills": ["traceback", "sentry"], "scenarios": ["生产调试", "运行监控"]},
+  "related_terms": ["exceptions", "logging-backend"],
+  "tags": ["日志", "调试", "监控"],
+  "source": "Python标准库"
+}

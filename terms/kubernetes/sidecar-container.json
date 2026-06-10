@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_sidecar_container",
+  "term": "Sidecar Container",
+  "translation": "边车容器",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "与主容器共享同一 Pod 网络和存储的辅助容器，用于扩展主容器功能如日志收集、代理、监控等。",
+  "actual_meaning": "Sidecar 是微服务架构中的重要模式。在 K8s 中，sidecar 容器与主容器共享 localhost 网络和卷，常用于 service mesh 代理（Envoy）、日志收集（Fluentd）、监控 agent 等。",
+  "when_used": "Service Mesh 代理注入、日志收集、监控 agent、配置热更新、安全代理。",
+  "example": "spec:\n  containers:\n    - name: app\n      image: myapp:latest\n    - name: log-collector\n      image: fluentd:latest\n      volumeMounts:\n        - name: logs\n          mountPath: /var/log/app\n    - name: envoy-proxy\n      image: envoyproxy/envoy:latest",
+  "best_practices": ["sidecar 容器资源限制要合理", "利用共享卷进行容器间通信", "注意 sidecar 对启动顺序的影响", "K8s 1.28+ 使用 native sidecar 支持"],
+  "common_mistakes": ["sidecar 容器未正确处理生命周期", "忽略 sidecar 的资源消耗", "sidecar 与主容器启动顺序问题"],
+  "error_cases": [{"error": "sidecar container not ready", "solution": "检查 sidecar 容器健康检查和依赖"}, {"error": "port conflict between containers", "solution": "确认容器使用的端口不冲突"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["init-container", "pod"], "next_skills": ["service-mesh"], "related_skills": ["init-container", "service-mesh"], "scenarios": ["Service Mesh", "可观测性", "安全代理"]},
+  "related_terms": ["init-container", "pod", "service-mesh"],
+  "tags": ["kubernetes", "pod", "sidecar", "pattern", "microservice"],
+  "source": "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/"
+}

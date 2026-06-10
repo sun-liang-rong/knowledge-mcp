@@ -1,0 +1,21 @@
+{
+  "id": "python_asyncio",
+  "term": "asyncio",
+  "translation": "异步IO库",
+  "layer": "概念层",
+  "category": "python",
+  "sub_category": "异步编程",
+  "difficulty": "intermediate",
+  "definition": "Python标准库中的异步编程框架，使用async/await语法实现并发IO操作。",
+  "actual_meaning": "asyncio是Python处理高并发IO的首选方案。它基于事件循环，使用协程实现非阻塞IO。相比多线程，asyncio更轻量，适合网络请求、文件IO等场景。FastAPI、aiohttp等框架都基于asyncio。",
+  "when_used": "1. 高并发网络服务\n2. 异步HTTP请求\n3. 数据库异步操作\n4. WebSocket服务",
+  "example": "```python\nimport asyncio\nimport aiohttp\n\nasync def fetch(session, url):\n    async with session.get(url) as response:\n        return await response.text()\n\nasync def main():\n    async with aiohttp.ClientSession() as session:\n        urls = ['http://example.com', 'http://example.org']\n        tasks = [fetch(session, url) for url in urls]\n        results = await asyncio.gather(*tasks)\n        return results\n\nasyncio.run(main())\n```",
+  "common_misunderstanding": "1. asyncio不是多线程\n2. CPU密集型任务不适合asyncio\n3. 需要使用异步版本的库",
+  "error_cases": [{"error": "阻塞事件循环", "description": "在协程中使用同步阻塞调用", "solution": "使用run_in_executor执行阻塞代码"}],
+  "related_terms": ["async_await", "aiohttp", "fastapi", "event_loop"],
+  "tags": ["python", "异步编程", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

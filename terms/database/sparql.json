@@ -1,0 +1,19 @@
+{
+  "id": "database_sparql",
+  "term": "SPARQL",
+  "translation": "SPARQL查询语言",
+  "layer": "术语层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "用于查询RDF(Resource Description Framework)图数据的W3C标准查询语言，支持复杂的语义网和知识图谱查询。",
+  "actual_meaning": "SPARQL在实际开发中主要用于知识图谱、语义网和关联数据的查询，通过三元组模式匹配实现灵活的语义推理。",
+  "when_used": "当需要查询知识图谱、语义网数据或进行本体推理时使用SPARQL。",
+  "example": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\n\nSELECT ?name ?email\nWHERE {\n  ?person rdf:type foaf:Person ;\n          foaf:name ?name ;\n          foaf:mbox ?email .\n  FILTER(CONTAINS(?name, \"张\"))\n}\nORDER BY ?name\nLIMIT 10",
+  "best_practices": ["使用PREFIX简化URI引用", "利用FILTER尽早减少结果集", "使用OPTIONAL处理可选模式", "利用子查询构建复杂查询"],
+  "common_mistakes": ["忽略RDF数据的语义层次", "在大规模RDF上使用无索引查询", "混淆不同RDF存储的SPARQL方言"],
+  "error_cases": [{"error": "SPARQL查询超时", "solution": "优化三元组模式顺序，将高选择性模式放在前面"}, {"error": "推理结果不正确", "solution": "检查本体定义和推理规则配置"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_graph-query", "database_cypher-query"], "next_skills": [], "related_skills": ["database_gremlin-query"], "scenarios": ["知识图谱查询", "语义网应用", "关联数据发布"]},
+  "related_terms": ["graph-query", "knowledge-graph"],
+  "tags": ["graph", "sparql", "semantic-web", "rdf"],
+  "source": "W3C SPARQL规范"
+}

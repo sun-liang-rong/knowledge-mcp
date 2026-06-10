@@ -1,0 +1,19 @@
+{
+  "id": "backend_rest_filtering_adv",
+  "term": "REST Advanced Filtering",
+  "translation": "REST 高级过滤",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "REST API 的高级过滤机制，包括简单过滤、嵌套过滤、范围过滤、逻辑组合和全文搜索的实现。",
+  "actual_meaning": "过滤是 REST API 查询的核心能力，需要平衡灵活性和复杂度，避免过度设计。",
+  "when_used": "列表查询、数据筛选、搜索功能、报表生成等场景。",
+  "example": "# 简单过滤\nGET /api/users?status=active&role=admin\n\n# 范围过滤\nGET /api/products?price_min=10&price_max=100\n\n# 嵌套过滤\nGET /api/orders?customer.country=CN\n\n# 逻辑组合\nGET /api/users?filter=age gt 18 and status eq 'active'",
+  "best_practices": ["使用简洁的过滤语法", "支持常用过滤操作符", "限制过滤深度防止性能问题"],
+  "common_mistakes": ["过滤语法过于复杂", "未限制过滤条件数量", "SQL 注入风险"],
+  "error_cases": [{"error": "400 Bad Request: invalid filter", "solution": "检查过滤语法是否正确，确认支持的操作符"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["rest-api-design", "filtering"], "next_skills": ["rest-sorting-adv", "rest-field-selection"], "related_skills": ["filtering"], "scenarios": ["列表查询", "数据筛选", "搜索功能"]},
+  "related_terms": ["rest", "filtering", "query", "search"],
+  "tags": ["rest", "filtering", "query", "search"],
+  "source": "REST API Filtering Patterns"
+}

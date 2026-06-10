@@ -1,0 +1,19 @@
+{
+  "id": "llm_code_format",
+  "term": "Code Format",
+  "translation": "代码格式",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "用于代码生成和代码相关任务的提示和输出格式，包括代码块标记、语言指定、上下文信息等。",
+  "actual_meaning": "在实际开发中，代码格式提示需要明确编程语言、代码风格、输入输出示例。使用markdown代码块标记输出，提供上下文代码作为参考。代码模型（如CodeLlama、DeepSeek-Coder）对代码格式敏感。",
+  "when_used": "代码生成、代码补全、代码解释、代码重构时使用。",
+  "example": "messages = [\n    {'role': 'system', 'content': 'You are an expert Python developer. Write clean, efficient code with type hints.'},\n    {'role': 'user', 'content': '''Write a function that implements binary search.\n\nRequirements:\n- Input: sorted list and target value\n- Output: index of target, or -1 if not found\n- Include type hints and docstring\n- Use iterative approach'''}\n]\n# 输出格式\n# ```python\ndef binary_search(arr: list[int], target: int) -> int:\n#     \"\"\"Binary search implementation.\"\"\"\n#     ...\n# ```",
+  "best_practices": ["明确指定编程语言和版本", "提供代码风格要求", "包含输入输出示例"],
+  "common_mistakes": ["不指定语言导致代码风格不一致", "缺少上下文代码", "不验证生成代码的正确性"],
+  "error_cases": [{"error": "生成的代码有语法错误", "solution": "要求代码可运行，添加测试用例验证"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["few-shot-format"], "next_skills": ["math-format"], "related_skills": ["reasoning-format", "math-format"], "scenarios": ["代码生成", "代码补全"]},
+  "related_terms": ["math-format", "reasoning-format"],
+  "tags": ["code", "programming", "format"],
+  "source": "代码生成实践"
+}

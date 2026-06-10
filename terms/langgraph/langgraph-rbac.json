@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-rbac",
+  "term": "LangGraph RBAC",
+  "translation": "LangGraph基于角色的访问控制",
+  "layer": "架构层",
+  "category": "langgraph",
+  "difficulty": "advanced",
+  "definition": "LangGraph中的基于角色的访问控制机制，定义不同用户角色对图、线程和助手的访问权限，实现细粒度的权限管理。",
+  "实际_meaning": "在实际开发中用于多租户系统、团队协作平台、企业内部Agent平台，确保不同用户只能访问自己有权限的资源。",
+  "实际_meaning": "在实际开发中用于多租户系统、团队协作平台、企业内部Agent平台，确保不同用户只能访问自己有权限的资源。",
+  "when_used": "多租户Agent平台、企业内部协作、需要细粒度权限控制时使用。",
+  "example": "# 定义角色和权限\nroles = {\n  'admin': ['read', 'write', 'delete', 'manage_users'],\n  'developer': ['read', 'write'],\n  'viewer': ['read']\n}\n\n# 在API中间件中检查权限\ndef check_permission(user_role, required_permission):\n  if required_permission not in roles.get(user_role, []):\n    raise PermissionDenied('权限不足')",
+  "best_practices": ["使用最小权限原则", "角色和权限分离管理", "审计日志记录权限变更"],
+  "common_mistakes": ["权限粒度太粗无法满足需求", "未考虑跨租户数据隔离", "权限检查遗漏某些端点"],
+  "error_cases": [{"error": "用户越权访问其他租户的数据", "solution": "在每个请求中验证租户ID，确保数据隔离"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["langgraph_auth", "langgraph_deploy"], "next_skills": ["langgraph_multi-tenant", "langgraph_security"], "related_skills": ["langgraph_auth", "langgraph_deploy"], "scenarios": ["多租户", "团队协作", "企业平台"]},
+  "related_terms": ["RBAC", "permission", "role", "multi-tenant"],
+  "tags": ["权限", "角色", "访问控制", "安全"],
+  "source": "LangGraph官方文档"
+}

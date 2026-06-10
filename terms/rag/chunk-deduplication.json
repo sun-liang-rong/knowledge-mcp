@@ -1,0 +1,19 @@
+{
+  "id": "rag_chunk-deduplication",
+  "term": "Chunk Deduplication",
+  "translation": "块去重",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "识别和移除重复或高度相似的文本块的技术，减少存储浪费和检索结果冗余。",
+  "actual_meaning": "Chunk Deduplication在实际开发中用于处理来自多个来源的重叠内容，确保检索结果的多样性和效率。",
+  "when_used": "当多个文档有重叠内容、chunkOverlap产生重复块或需要优化存储空间时使用。",
+  "example": "// Chunk Deduplication实现\nasync function deduplicateChunks(chunks, threshold = 0.95) {\n  // 方法1: 精确去重 (哈希)\n  const seen = new Set();\n  const exactDeduped = chunks.filter(chunk => {\n    const hash = md5(chunk.content);\n    if (seen.has(hash)) return false;\n    seen.add(hash);\n    return true;\n  });\n  \n  // 方法2: 语义去重 (嵌入相似度)\n  const embeddings = await embedDocuments(exactDeduped.map(c => c.content));\n  const semanticDeduped = [];\n  \n  for (let i = 0; i < exactDeduped.length; i++) {\n    let isDuplicate = false;\n    for (let j = 0; j < semanticDeduped.length; j++) {\n      const sim = cosineSimilarity(embeddings[i], semanticEmbeddings[j]);\n      if (sim > threshold) {\n        isDuplicate = true;\n        break;\n      }\n    }\n    if (!isDuplicate) {\n      semanticDeduped.push(exactDeduped[i]);\n      semanticEmbeddings.push(embeddings[i]);\n    }\n  }\n  \n  return semanticDeduped;\n}",
+  "best_practices": ["先精确去重再语义去重", "使用MinHash加速大规模去重", "保留质量更高的版本", "监控去重率"],
+  "common_mistakes": ["去重阈值过高保留太多重复", "去重阈值过低丢失有价值变体", "不保留任何版本导致信息丢失"],
+  "error_cases": [{"error": "去重后丢失重要变体信息", "solution": "降低阈值或保留每个变体的代表"}, {"error": "去重计算成本过高", "solution": "使用MinHash或LSH近似去重"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag_chunk-metadata"], "next_skills": ["rag_vector-index"], "related_skills": ["rag_chunk-metadata"], "scenarios": ["多源数据整合", "存储优化", "检索质量提升"]},
+  "related_terms": ["chunk-metadata", "embedding", "cosine-similarity"],
+  "tags": ["deduplication", "quality", "optimization"],
+  "source": "RAG去重最佳实践"
+}

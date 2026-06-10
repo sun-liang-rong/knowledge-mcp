@@ -1,0 +1,19 @@
+{
+  "id": "python_django_testing",
+  "term": "Django Testing",
+  "translation": "Django 测试",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Django 内置的测试框架，基于 unittest 扩展，提供 TestCase（含数据库事务回滚）、Client（模拟 HTTP 请求）、测试数据库管理等。",
+  "actual_meaning": "Django TestCase 自动创建测试数据库并在每个测试后回滚事务，Client 可以模拟完整的 HTTP 请求-响应周期。",
+  "when_used": "模型逻辑测试、视图测试、API 测试、表单验证测试、管理命令测试等场景。",
+  "example": "from django.test import TestCase, Client\nfrom .models import Book\n\nclass BookTestCase(TestCase):\n    def setUp(self):\n        Book.objects.create(title='Test Book', price=9.99)\n\n    def test_book_creation(self):\n        book = Book.objects.get(title='Test Book')\n        self.assertEqual(book.price, 9.99)\n\n    def test_book_list_api(self):\n        client = Client()\n        response = client.get('/api/books/')\n        self.assertEqual(response.status_code, 200)",
+  "best_practices": ["使用 TestCase 而非 SimpleTestCase 以获得事务回滚", "使用 factory_boy 创建测试数据", "测试中使用 setUpTestData 创建类级别数据"],
+  "common_mistakes": ["测试间共享数据导致测试不可重复", "未使用 TestCase 导致测试数据污染", "过度 mock 忽略集成测试"],
+  "error_cases": [{"error": "测试数据库创建失败", "solution": "确保测试用户有创建数据库的权限，或使用 --keepdb 参数"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["django-view", "pytest"], "next_skills": ["fastapi-testing"], "related_skills": ["django-rest-framework"], "scenarios": ["模型测试", "视图测试", "API 测试"]},
+  "related_terms": ["django", "testing", "testcase", "client"],
+  "tags": ["django", "testing", "unittest", "tdd"],
+  "source": "Django 官方文档"
+}

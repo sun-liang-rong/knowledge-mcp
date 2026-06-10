@@ -1,0 +1,19 @@
+{
+  "id": "testing_artillery_test",
+  "term": "Artillery",
+  "translation": "Artillery性能测试工具",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "现代的端到端性能测试平台，支持HTTP、WebSocket、Socket.io和gRPC，使用YAML或JavaScript定义测试场景。",
+  "actual_meaning": "Artillery使用Node.js开发，通过YAML配置文件定义测试场景，降低了性能测试的门槛。支持分布式测试、云运行和与AWS Lambda集成。内置指标收集和报告。插件系统支持扩展（如Fargate、Kinesis）。适合团队协作的性能测试。",
+  "when_used": "1. API性能测试\n2. WebSocket负载测试\n3. 团队协作的性能测试\n4. CI/CD集成",
+  "example": "```yaml\n# artillery-config.yml\nconfig:\n  target: \"https://api.example.com\"\n  phases:\n    - duration: 60\n      arrivalRate: 10\n    - duration: 120\n      arrivalRate: 20\n  defaults:\n    headers:\n      Content-Type: \"application/json\"\n  ensure:\n    p95: 500\n    maxErrorRate: 5\n\nscenarios:\n  - name: \"User flow\"\n    flow:\n      - get:\n          url: \"/users\"\n          capture:\n            - json: \"$.data[0].id\"\n              as: \"userId\"\n      - get:\n          url: \"/users/{{ userId }}\"\n      - post:\n          url: \"/orders\"\n          json:\n            userId: \"{{ userId }}\"\n            product: \"widget\"\n```\n\n```bash\n# 运行测试\nartillery run artillery-config.yml\n\n# 生成报告\nartillery report --output report.html\n\n# 云运行\nartillery run --cloud artillery-config.yml\n```",
+  "best_practices": ["使用YAML配置文件定义测试场景", "使用capture提取响应数据用于后续请求", "配置ensure定义性能基线"],
+  "common_mistakes": ["arrivalRate过高导致目标服务被压垮", "未配置thinkTime导致请求过于密集", "capture表达式错误导致数据提取失败"],
+  "error_cases": [{"error": "Connection timeout", "solution": "检查目标服务是否可用，调整timeout配置"}, {"error": "High error rate", "solution": "检查API错误日志，降低arrivalRate"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["performance-testing"], "next_skills": ["locust-test"], "related_skills": ["k6-test"], "scenarios": ["API负载测试", "WebSocket测试"]},
+  "related_terms": ["devops_load_testing"],
+  "tags": ["testing", "Artillery", "性能测试", "负载测试", "YAML"],
+  "source": "开发者知识图谱"
+}

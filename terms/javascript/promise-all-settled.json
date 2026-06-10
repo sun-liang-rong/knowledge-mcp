@@ -1,0 +1,19 @@
+{
+  "id": "javascript_promise_all_settled",
+  "term": "Promise.allSettled",
+  "translation": "Promise.allSettled",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "Promise.allSettled() 接收一组 Promise，当所有 Promise 都已 settled（无论 fulfilled 还是 rejected）时返回结果数组，每个元素包含 status 和 value/reason。",
+  "actual_meaning": "与 Promise.all 不同，allSettled 不会在某个 Promise 失败时立即 reject，而是等待所有 Promise 完成后返回完整结果，适合需要知道每个请求结果的场景。",
+  "when_used": "需要同时执行多个异步操作并获取所有结果（无论成功失败）、批量 API 请求、多数据源聚合时使用。",
+  "example": "const promises = [\n  fetch('/api/user'),\n  fetch('/api/posts'),\n  fetch('/api/invalid') // 这个会失败\n];\n\nconst results = await Promise.allSettled(promises);\n// [\n//   { status: 'fulfilled', value: Response },\n//   { status: 'fulfilled', value: Response },\n//   { status: 'rejected', reason: Error }\n// ]\n\n// 过滤成功的结果\nconst successes = results\n  .filter(r => r.status === 'fulfilled')\n  .map(r => r.value);\n\n// 处理失败的结果\nconst failures = results\n  .filter(r => r.status === 'rejected')\n  .map(r => r.reason);",
+  "best_practices": ["当需要所有结果而非「全有或全无」时使用 allSettled", "使用 status 字段区分成功和失败结果", "配合 Promise.all 使用：allSettled 收集结果，all 用于必须全部成功的场景"],
+  "common_mistakes": ["混淆 allSettled 和 all 的行为差异", "allSettled 的结果需要通过 status 字段判断", "allSettled 本身永远不会 reject"],
+  "error_cases": [{"error": "Promise.allSettled is not a function", "solution": "需要 ES2020 环境或 polyfill"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_promise"], "next_skills": ["javascript_promise_any", "javascript_promise_race"], "related_skills": ["javascript_async_await", "javascript_async_iteration"], "scenarios": ["批量 API 请求", "多数据源聚合", "并行任务执行"]},
+  "related_terms": ["Promise.all", "Promise.any", "Promise.race", "async-await"],
+  "tags": ["promise", "async", "es2020", "parallel"],
+  "source": "ECMAScript 2020"
+}

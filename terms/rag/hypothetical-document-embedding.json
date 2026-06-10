@@ -1,0 +1,19 @@
+{
+  "id": "rag_hypothetical_document_embedding",
+  "term": "Hypothetical Document Embedding (HyDE)",
+  "translation": "假设性文档嵌入",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "一种检索策略：先用LLM根据查询生成一个假设性的回答文档，再用该文档的embedding去检索真实文档，利用文档间语义相似性提高检索效果。",
+  "actual_meaning": "不直接用用户查询去检索，而是让LLM先生成一个\"理想答案\"，用这个假想答案的向量去匹配知识库。因为答案与文档的语义空间比查询与文档更接近，往往能提高检索质量。",
+  "when_used": "查询和文档之间存在语义鸿沟（query-document gap）、短查询难以匹配长文档、需要提高首次检索质量的场景。",
+  "example": "from langchain.chains import HypotheticalDocumentEmbedder\n\n# 使用LLM生成假设文档，然后用其embedding检索\nhyde = HypotheticalDocumentEmbedder.from_llm(\n    llm=llm,\n    base_embeddings=embeddings,\n    prompt_key='web_search'  # 预定义的HyDE提示词\n)\n# hyde.embed_query 会先生成假设文档再返回其embedding\nresults = vectorstore.similarity_search_by_vector(\n    hyde.embed_query(user_query)\n)",
+  "best_practices": ["根据领域定制HyDE的提示词模板", "结合原始查询和HyDE查询做混合检索", "对LLM生成的假设文档质量做监控"],
+  "common_mistakes": ["LLM生成的假设文档包含错误信息导致检索偏差", "在简单查询场景中使用HyDE增加不必要的延迟", "忽略HyDE对不同领域效果差异的评估"],
+  "error_cases": [{"error": "假设文档与知识库风格不匹配导致检索效果下降", "solution": "在提示词中提供知识库文档的示例风格，引导LLM生成匹配的假设文档"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["query-rewriting", "embedding", "cosine-similarity"], "next_skills": ["advanced-rag", "self-rag"], "related_skills": ["query-expansion", "multi-query"], "scenarios": ["学术文献检索", "技术文档搜索", "跨域检索优化"]},
+  "related_terms": ["query-rewriting", "query-expansion", "embedding"],
+  "tags": ["rag", "retrieval", "embedding", "advanced-technique"],
+  "source": "Gao et al., 2023 - Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE paper)"
+}

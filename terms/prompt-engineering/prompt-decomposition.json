@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-decomposition",
+  "term": "Prompt Decomposition",
+  "translation": "提示分解",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "将复杂任务分解为多个简单子任务的提示技术，每个子任务使用专门的提示处理，最后组合结果。",
+  "actual_meaning": "Prompt Decomposition在实际开发中用于处理复杂任务，通过分而治之的策略提高每个子任务的准确性和可调试性。",
+  "when_used": "当任务过于复杂、单一提示难以处理或需要提高结果质量时使用提示分解。",
+  "example": "// Prompt Decomposition示例\n// 复杂任务: 分析一篇论文并写综述\n\n// 分解为子任务:\nconst subtasks = [\n  {\n    name: '提取关键信息',\n    prompt: '从论文中提取: 研究问题、方法、结果、结论',\n  },\n  {\n    name: '评估论文质量',\n    prompt: '评估论文的方法论严谨性、创新性和局限性',\n  },\n  {\n    name: '写综述',\n    prompt: '基于以下分析写一篇500字的综述: {analysis}'\n  }\n];\n\n// 顺序执行\nlet result = paper;\nfor (const task of subtasks) {\n  result = await llm.generate(task.prompt + result);\n}\n\n// 最终综述\nreturn result;",
+  "best_practices": ["按逻辑顺序分解子任务", "每个子任务有明确的输入输出", "使用中间结果验证", "保持子任务间的上下文传递"],
+  "common_mistakes": ["子任务划分不合理", "中间结果丢失上下文", "不处理子任务间的依赖"],
+  "error_cases": [{"error": "子任务结果无法组合", "solution": "定义清晰的中间格式和组合规则"}, {"error": "中间步骤错误累积", "solution": "添加验证步骤检查中间结果"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-engineering_chain-of-thought"], "next_skills": ["prompt-engineering_prompt-fusion"], "related_skills": ["prompt-engineering_prompt-routing"], "scenarios": ["复杂任务处理", "论文分析", "代码审查"]},
+  "related_terms": ["chain-of-thought", "prompt-fusion", "prompt-chaining"],
+  "tags": ["decomposition", "task-planning", "complex-tasks"],
+  "source": "Prompt Decomposition研究"
+}

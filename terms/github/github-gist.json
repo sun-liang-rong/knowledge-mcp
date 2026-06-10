@@ -1,0 +1,19 @@
+{
+  "id": "github_gist",
+  "term": "GitHub Gist",
+  "translation": "GitHub 代码片段",
+  "layer": "工具层",
+  "category": "github",
+  "difficulty": "beginner",
+  "definition": "GitHub 提供的代码片段分享服务，支持单文件或多文件的代码片段，可公开或私密分享。",
+  "actual_meaning": "Gist 是轻量级的代码分享工具，每个 Gist 是一个 Git 仓库。公开 Gist 可被搜索引擎索引，私密 Gist 仅通过 URL 访问。",
+  "when_used": "分享代码片段、技术演示、配置文件模板、快速原型验证。",
+  "example": "# 创建 Gist\n# 访问 gist.github.com\n# 或使用 gh CLI\ngh gist create file.py --desc \"My snippet\"\n# 克隆 Gist\ngit clone https://gist.github.com/username/gist_id",
+  "best_practices": ["私密信息使用 secret Gist", "使用有意义的文件名和描述", "Gist 可嵌入博客和文档", "定期清理不再需要的 Gist"],
+  "common_mistakes": ["公开 Gist 中包含敏感信息", "误以为 secret Gist 完全私密", "Gist 不适合存储大型项目"],
+  "error_cases": [{"error": "gist not found", "solution": "检查 Gist URL 和访问权限"}, {"error": "cannot create gist", "solution": "确认 GitHub 登录状态和 API 权限"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["github-api"], "related_skills": ["github-api", "gh-cli"], "scenarios": ["代码分享", "技术演示", "配置模板"]},
+  "related_terms": ["github-api", "gh-cli"],
+  "tags": ["github", "gist", "sharing", "snippet"],
+  "source": "https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists"
+}

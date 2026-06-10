@@ -1,0 +1,19 @@
+{
+  "id": "security_security_orchestration",
+  "term": "Security Orchestration",
+  "translation": "安全编排",
+  "layer": "架构层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "安全编排是将多个安全工具和流程通过自动化工作流连接起来，实现安全事件的自动分类、富化、响应和报告。",
+  "actual_meaning": "安全编排通过标准化的 Playbook 将安全工具（SIEM、EDR、防火墙、威胁情报）串联，减少人工操作，提高事件响应效率和一致性。",
+  "when_used": "SOC 自动化、事件响应自动化、安全运营效率提升。",
+  "example": "# 安全编排 Playbook 示例\n触发: SIEM 检测到可疑登录\n1. 查询威胁情报平台获取 IP 信誉\n2. 查询 AD 获取用户信息\n3. 查询 EDR 检查终端状态\n4. 如果确认恶意 → 自动阻断 IP + 锁定账户\n5. 创建工单通知安全团队",
+  "best_practices": ["从高频低复杂度事件开始自动化", "保留人工审核环节处理复杂事件", "持续优化 Playbook 减少误报"],
+  "common_mistakes": ["过度自动化导致误操作", "Playbook 维护不及时", "未考虑工具集成的兼容性"],
+  "error_cases": [{"error": "自动化响应误阻断正常用户", "solution": "在 Playbook 中增加验证步骤和人工审批环节"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["incident-response", "siem-integration"], "next_skills": ["soar-integration"], "related_skills": ["siem-integration", "soar-integration"], "scenarios": ["SOC 自动化", "事件响应", "安全运营"]},
+  "related_terms": ["soar-integration", "siem-integration", "incident-response"],
+  "tags": ["security", "orchestration", "automation", "soc"],
+  "source": "https://www.paloaltonetworks.com/cortex/xsoar"
+}

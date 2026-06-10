@@ -1,0 +1,19 @@
+{
+  "id": "agent_reasoning_analogical",
+  "term": "Analogical Reasoning",
+  "translation": "类比推理",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent通过识别不同领域间的结构相似性，将已知领域的解决方案迁移到新问题领域的推理方式",
+  "actual_meaning": "在实际开发中，Agent通过比较源域和目标域的结构映射关系，将成功经验应用到类似但不同的新场景中",
+  "when_used": "当面对新领域问题但存在结构相似的已解决案例时",
+  "example": "```python\ndef analogical_reasoning(source_domain, target_problem):\n    mappings = find_structural_mappings(source_domain, target_problem)\n    source_solution = source_domain.known_solution()\n    adapted_solution = transfer_solution(source_solution, mappings)\n    confidence = evaluate_mapping_quality(mappings)\n    return adapted_solution, confidence\n```",
+  "best_practices": ["维护领域知识库支持类比检索", "评估映射质量后再迁移", "验证迁移后的方案适用性", "记录类比推理过程"],
+  "common_mistakes": ["表面相似性误导深层结构映射", "忽略领域差异直接套用", "未验证迁移方案的有效性"],
+  "error_cases": [{"error": "类比映射不完整导致方案遗漏关键步骤", "solution": "使用多维度映射验证，确保关键要素完整迁移"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-reasoning-chain"], "next_skills": [], "related_skills": ["agent-reasoning-inductive", "agent-transfer-learning"], "scenarios": ["跨领域问题解决", "经验复用", "创意设计"]},
+  "related_terms": ["agent-reasoning", "agent-reasoning-chain"],
+  "tags": ["reasoning", "analogical", "transfer"],
+  "source": "Cognitive Science + AI Reasoning"
+}

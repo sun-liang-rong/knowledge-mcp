@@ -1,0 +1,20 @@
+{
+  "id": "react_react-query-patterns",
+  "term": "React Query Patterns",
+  "translation": "React Query模式",
+  "layer": "最佳实践层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "使用TanStack Query（原React Query）进行服务端状态管理的模式，包括数据获取、缓存、同步、更新和错误处理。",
+  "实际_meaning": "在实际开发中用于管理所有服务端状态（API数据），自动处理缓存、后台刷新、乐观更新、分页、无限滚动等。",
+  "实际_meaning": "在实际开发中用于管理所有服务端状态（API数据），自动处理缓存、后台刷新、乐观更新、分页、无限滚动等。",
+  "when_used": "需要从API获取数据、需要数据缓存、需要后台自动刷新、需要乐观更新的场景。",
+  "example": "import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'\nfunction Todos() {\n  const { data, isLoading, error } = useQuery({ queryKey: ['todos'], queryFn: fetchTodos })\n  const mutation = useMutation({\n    mutationFn: addTodo,\n    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['todos'] })\n  })\n}",
+  "best_practices": ["为queryKey设计一致的结构", "使用staleTime控制缓存新鲜度", "使用乐观更新提升体验"],
+  "common_mistakes": ["queryKey不一致导致缓存失效", "未处理错误状态", "在mutation后忘记invalidateQueries"],
+  "error_cases": [{"error": "数据更新后页面未刷新", "solution": "在mutation的onSuccess中invalidateQueries或setQueryData"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["react_hooks", "react_async"], "next_skills": ["react_infinite-scroll", "react_optimistic-update"], "related_skills": ["react_swr", "react_state-management"], "scenarios": ["数据获取", "缓存管理", "API集成"]},
+  "related_terms": ["useQuery", "useMutation", "queryClient", "SWR"],
+  "tags": ["数据获取", "缓存", "TanStack Query", "服务端状态"],
+  "source": "TanStack Query文档"
+}

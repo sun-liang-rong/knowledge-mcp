@@ -1,0 +1,19 @@
+{
+  "id": "ai_softmax",
+  "term": "Softmax",
+  "translation": "Softmax函数",
+  "layer": "术语层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "将实数向量转换为概率分布的激活函数，输出值在(0,1)之间且总和为1。",
+  "actual_meaning": "多分类任务的标准输出层。LLM中将logits转换为token概率分布。数值稳定性需要注意，通常减去最大值防止溢出。",
+  "when_used": "多分类任务的输出层；LLM生成时将logits转为token概率；注意力权重计算。",
+  "example": "import torch\nimport torch.nn.functional as F\n# 基本softmax\nlogits = torch.tensor([2.0, 1.0, 0.1])\nprobs = F.softmax(logits, dim=-1)  # [0.659, 0.242, 0.099]\n# 数值稳定版本(内部已实现)\nlog_probs = F.log_softmax(logits, dim=-1)  # 配合NLLLoss使用",
+  "best_practices": ["使用PyTorch内置实现避免数值问题", "配合温度参数控制分布的尖锐程度", "推理时可使用log_softmax避免精度损失", "多标签分类不使用softmax，应使用sigmoid"],
+  "common_mistakes": ["在多标签分类中误用softmax", "忽略数值稳定性自行实现", "混淆softmax输入(logits)和输出(probabilities)"],
+  "error_cases": [{"error": "softmax输出全为0或Inf", "solution": "输入logits数值过大，先减去最大值"}, {"error": "梯度消失导致训练困难", "solution": "检查是否softmax后接了不合适的损失函数"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["activation-function"], "next_skills": ["cross-entropy", "temperature-sampling"], "related_skills": ["sigmoid", "relu"], "scenarios": ["分类任务", "LLM推理采样"]},
+  "related_terms": ["cross-entropy", "sigmoid", "relu"],
+  "tags": ["激活函数", "概率", "基础"],
+  "source": "深度学习基础"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "backend_graphql-directive",
+  "term": "GraphQL Directive",
+  "translation": "GraphQL 指令",
+  "layer": "术语层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "GraphQL Directive 是附加到字段或类型上的指令，用于修改执行行为或添加元数据，如 @deprecated、@skip、@include 和自定义指令。",
+  "actual_meaning": "Directive 是 GraphQL 的扩展机制，可以在不修改 schema 结构的情况下修改行为，如权限控制、格式化、缓存策略等。",
+  "when_used": "需要在 schema 层面添加行为修饰或元数据时使用。",
+  "example": "# 内置指令\nquery GetUser($includeEmail: Boolean!) {\n  user {\n    name\n    email @include(if: $includeEmail)\n    oldField @deprecated(reason: \"Use newField instead\")\n  }\n}\n\n# 自定义指令\ndirective @auth(requires: Role = ADMIN) on FIELD_DEFINITION\n\ntype Query {\n  publicData: String\n  secretData: String @auth(requires: ADMIN)\n}\n\n# Schema 指令\ndirective @cacheControl(maxAge: Int!) on FIELD_DEFINITION | OBJECT",
+  "best_practices": ["使用 @deprecated 标记废弃字段并提供替代方案", "自定义指令用于横切关注点", "文档化自定义指令的行为", "限制指令参数类型保持简单"],
+  "common_mistakes": ["自定义指令未实现导致执行时无效果", "指令位置不正确导致 schema 验证失败", "过度使用自定义指令增加复杂性"],
+  "error_cases": [{"error": "Unknown directive @auth", "solution": "在 schema 中定义 directive 或检查拼写"}, {"error": "Directive cannot be applied to this location", "solution": "检查 directive 的位置限制（on 后面的值）"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["graphql"], "next_skills": ["graphql-persisted-query"], "related_skills": ["graphql-fragments"], "scenarios": ["权限控制", "缓存策略", "废弃管理", "格式化"]},
+  "related_terms": ["graphql-fragments", "graphql-persisted-query"],
+  "tags": ["graphql", "directive", "schema", "extension"],
+  "source": "GraphQL Specification"
+}

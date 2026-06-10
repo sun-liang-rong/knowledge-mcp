@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-completions",
+  "term": "Codex Completions API",
+  "translation": "Codex 补全 API",
+  "layer": "框架层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "Codex 的核心代码补全接口，接收代码前缀并生成后续代码，是代码自动补全的基础。",
+  "actual_meaning": "Completions API 是 Codex 最基础的接口，适用于单次代码生成场景，如补全函数体、生成代码片段等。",
+  "when_used": "实现代码自动补全、生成代码片段、或需要单次代码生成时。",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 基础代码补全\ndef complete_code(prefix: str, suffix: str = \"\") -> str:\n    response = client.completions.create(\n        model=\"code-davinci-002\",\n        prompt=prefix,\n        suffix=suffix,\n        max_tokens=300,\n        temperature=0.2,\n        stop=[\"\\n\\n\"]\n    )\n    return response.choices[0].text\n\n# 使用示例\nresult = complete_code(\n    prefix=\"\"\"# Function to merge two sorted lists\ndef merge_sorted(list1, list2):\n    \"\"\",\n    suffix=\"\"\"\\n    return result\"\"\"\n)\n```",
+  "best_practices": ["使用 suffix 参数提高补全准确性", "设置合适的 stop sequences", "使用低 temperature 获得确定性输出"],
+  "common_mistakes": ["不使用 suffix 导致补全质量下降", "temperature 过高导致输出不稳定"],
+  "error_cases": [{"error": "Completion cut off", "solution": "增加 max_tokens 或检查 stop sequences"}, {"error": "Irrelevant completion", "solution": "提供更多上下文或使用更好的模型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": ["codex-streaming", "codex-chat"], "related_skills": ["codex-chat", "codex-ide"], "scenarios": ["代码补全", "片段生成", "IDE 集成"]},
+  "related_terms": ["codex-chat", "codex-streaming", "codex-ide"],
+  "tags": ["completions", "api", "code-generation"],
+  "source": "https://platform.openai.com/docs/api-reference/completions"
+}

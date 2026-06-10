@@ -1,0 +1,19 @@
+{
+  "id": "networking_udp",
+  "term": "UDP",
+  "translation": "用户数据报协议",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "UDP是无连接的传输层协议，提供简单的数据报传输服务，不保证可靠性、顺序和去重，但具有低延迟和低开销的优势。",
+  "actual_meaning": "UDP适用于对实时性要求高于可靠性的场景。开发中常用于DNS查询、视频/音频流、在线游戏、IoT设备通信。QUIC协议基于UDP构建可靠传输。",
+  "when_used": "DNS解析、实时音视频、在线游戏、物联网通信、广播/组播。",
+  "example": "// Go UDP服务器\nconn, _ := net.ListenPacket(\"udp\", \":8080\")\nbuf := make([]byte, 1024)\nfor {\n    n, addr, _ := conn.ReadFrom(buf)\n    conn.WriteToTo(buf[:n], addr)\n}\n\n// Node.js UDP客户端\nconst dgram = require('dgram');\nconst client = dgram.createSocket('udp4');\nclient.send('Hello', 8080, 'localhost');",
+  "best_practices": ["应用层实现必要的可靠性保证", "控制数据报大小避免分片", "实现应用层校验和验证", "合理使用UDP广播和组播"],
+  "common_mistakes": ["盲目用UDP传输需要可靠性的数据", "数据报过大导致IP分片降低性能", "忽略UDP无连接导致无法检测对端状态", "未实现应用层的去重和排序"],
+  "error_cases": [{"error": "UDP数据包丢失导致应用异常", "solution": "在应用层实现ACK确认和重传机制"}, {"error": "UDP数据报超过MTU导致分片", "solution": "控制单次发送数据大小在1400字节以内"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["tcp-ip"], "next_skills": ["quic", "network-latency"], "related_skills": ["tcp-handshake", "packet-loss"], "scenarios": ["DNS服务", "实时通信", "游戏开发"]},
+  "related_terms": ["tcp-ip", "quic", "datagram", "dns-resolution"],
+  "tags": ["协议", "传输层", "无连接", "实时"],
+  "source": "RFC 768"
+}

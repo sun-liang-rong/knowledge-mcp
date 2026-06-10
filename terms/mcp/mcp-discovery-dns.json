@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-discovery-dns",
+  "term": "MCP DNS Discovery",
+  "translation": "MCP DNS发现",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "advanced",
+  "definition": "使用DNS SRV记录发现MCP服务器的机制，客户端通过查询DNS记录获取服务器地址和端口。",
+  "actual_meaning": "MCP DNS Discovery在实际开发中用于在已有DNS基础设施中发现MCP服务器，无需额外的注册中心。",
+  "when_used": "当已有DNS基础设施、需要简单的服务发现或不想引入额外组件时使用DNS发现。",
+  "example": "// DNS SRV记录配置\n// _mcp._tcp.example.com. IN SRV 0 5 3000 mcp1.example.com.\n// _mcp._tcp.example.com. IN SRV 0 5 3001 mcp2.example.com.\n\n// 客户端DNS发现\nimport dns from 'dns/promises';\n\nasync function discoverMcpServers(domain) {\n  const records = await dns.resolveSrv(`_mcp._tcp.${domain}`);\n  \n  return records.map(record => ({\n    host: record.name,\n    port: record.port,\n    priority: record.priority,\n    weight: record.weight,\n    url: `http://${record.name}:${record.port}/mcp`\n  }));\n}\n\n// 使用\nconst servers = await discoverMcpServers('example.com');\nconst client = new McpClient();\nawait client.connect(new HttpTransport(servers[0].url));",
+  "best_practices": ["使用标准的SRV记录格式", "配置优先级和权重", "TTL设置合理", "结合健康检查"],
+  "common_mistakes": ["DNS缓存导致发现延迟", "SRV记录格式错误", "不处理DNS解析失败"],
+  "error_cases": [{"error": "DNS解析失败", "solution": "实现降级策略，使用备用地址"}, {"error": "发现的服务已下线", "solution": "结合健康检查过滤不可用服务"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["mcp_mcp-discovery"], "next_skills": ["mcp_mcp-discovery-mdns"], "related_skills": ["mcp_mcp-registry"], "scenarios": ["DNS基础设施集成", "简单服务发现"]},
+  "related_terms": ["mcp-discovery", "mcp-registry", "dns-srv"],
+  "tags": ["discovery", "dns", "infrastructure"],
+  "source": "MCP DNS Discovery"
+}

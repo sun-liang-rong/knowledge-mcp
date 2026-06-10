@@ -1,0 +1,37 @@
+{
+  "id": "cloud_lambda",
+  "term": "Lambda",
+  "translation": "AWS Lambda（无服务器计算服务）",
+  "layer": "术语层",
+  "category": "cloud",
+  "sub_category": "无服务器",
+  "difficulty": "intermediate",
+  "definition": "AWS提供的无服务器计算服务，允许开发者运行代码而无需管理服务器，按实际执行次数和时长付费。",
+  "actual_meaning": "AWS Lambda是FaaS（函数即服务）的代表产品。开发者只需编写函数代码，Lambda负责基础设施管理、自动扩缩容、高可用等。Lambda函数可由多种事件触发：API Gateway（HTTP请求）、S3（文件上传）、SQS（消息队列）、CloudWatch Events（定时任务）等。Lambda有冷启动问题（首次调用或长时间未调用时会有额外延迟），支持最多15分钟的执行时间和10GB内存。适合事件驱动、微服务、数据处理等场景。",
+  "when_used": "1. 构建REST API后端（配合API Gateway）时\n2. 处理S3上传的文件（如图片压缩、视频转码）时\n3. 响应消息队列事件处理异步任务时\n4. 定时执行数据清理、报告生成等任务时\n5. IoT设备数据处理和物联网场景",
+  "example": "```typescript\n// 1. API Lambda函数\nimport { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';\nimport { DynamoDB } from '@aws-sdk/client-dynamodb';\nimport { DynamoDBDocument } from '@aws-sdk/lib-dynamodb';\n\nconst client = new DynamoDB({});\nconst dynamodb = DynamoDBDocument.from(client);\n\nexport const handler = async (\n  event: APIGatewayProxyEvent\n): Promise<APIGatewayProxyResult> => {\n  const { httpMethod, path, body, pathParameters } = event;\n\n  try {\n    switch (httpMethod) {\n      case 'GET':\n        if (pathParameters?.id) {\n          const result = await dynamodb.get({\n            TableName: 'Users',\n            Key: { id: pathParameters.id }\n          });\n          return {\n            statusCode: 200,\n            headers: { 'Content-Type': 'application/json' },\n            body: JSON.stringify(result.Item)\n          };\n        }\n        const scanResult = await dynamodb.scan({ TableName: 'Users' });\n        return {\n          statusCode: 200,\n          headers: { 'Content-Type': 'application/json' },\n          body: JSON.stringify(scanResult.Items)\n        };\n\n      case 'POST':\n        const userData = JSON.parse(body || '{}');\n        await dynamodb.put({\n          TableName: 'Users',\n          Item: { id: crypto.randomUUID(), ...userData, createdAt: new Date().toISOString() }\n        });\n        return { statusCode: 201, body: JSON.stringify({ message: 'Created' }) };\n\n      default:\n        return { statusCode: 405, body: JSON.stringify({ error: 'Method not allowed' }) };\n    }\n  } catch (error) {\n    console.error('Error:', error);\n    return { statusCode: 500, body: JSON.stringify({ error: 'Internal server error' }) };\n  }\n};\n```\n\n```typescript\n// 2. S3事件触发Lambda\nimport { S3Event } from 'aws-lambda';\nimport { S3Client, GetObjectCommand } from '@aws-sdk/client-s3';\n\nconst s3 = new S3Client({});\n\nexport const processUpload = async (event: S3Event): Promise<void> => {\n  for (const record of event.Records) {\n    const bucket = record.s3.bucket.name;\n    const key = decodeURIComponent(record.s3.object.key.replace(/\\+/g, ' '));\n\n    console.log(`Processing file: ${key} from bucket: ${bucket}`);\n\n    // 获取文件\n    const response = await s3.send(new GetObjectCommand({ Bucket: bucket, Key: key }));\n    const content = await response.Body?.transformToString();\n\n    // 处理逻辑...\n    console.log(`File processed successfully: ${key}`);\n  }\n};\n```\n\n```yaml\n# 3. serverless.yml配置\nservice: my-api\nframeworkVersion: '3'\n\nprovider:\n  name: aws\n  runtime: nodejs18.x\n  region: ap-northeast-1\n  memorySize: 256\n  timeout: 30\n  environment:\n    TABLE_NAME: ${self:service}-users\n  iam:\n    role:\n      statements:\n        - Effect: Allow\n          Action:\n            - dynamodb:Scan\n            - dynamodb:GetItem\n            - dynamodb:PutItem\n          Resource: !GetAtt UsersTable.Arn\n\nfunctions:\n  api:\n    handler: src/handler.handler\n    events:\n      - httpApi:\n          path: /users\n          method: GET\n      - httpApi:\n          path: /users/{id}\n          method: GET\n      - httpApi:\n          path: /users\n          method: POST\n    provisionedConcurrency: 2  # 预置并发，减少冷启动\n\n  processUpload:\n    handler: src/processor.processUpload\n    memorySize: 512\n    timeout: 60\n    events:\n      - s3:\n          bucket: uploads\n          event: s3:ObjectCreated:*\n          rules:\n            - suffix: .jpg\n\nresources:\n  Resources:\n    UsersTable:\n      Type: AWS::DynamoDB::Table\n      Properties:\n        TableName: ${self:service}-users\n        BillingMode: PAY_PER_REQUEST\n        AttributeDefinitions:\n          - AttributeName: id\n            AttributeType: S\n        KeySchema:\n          - AttributeName: id\n            KeyType: HASH\n```",
+  "common_misunderstanding": "1. 以为Lambda总是更便宜，高并发长时间运行场景可能比EC2更贵\n2. 忽略冷启动问题，对延迟敏感的场景应配置预置并发（Provisioned Concurrency）\n3. 在函数中保存状态到本地，Lambda是无状态的，状态应存储在DynamoDB、S3等外部服务",
+  "error_cases": [
+    {
+      "error": "冷启动超时",
+      "description": "函数首次调用响应慢或超时",
+      "solution": "配置Provisioned Concurrency保持函数预热，减小部署包体积，使用轻量运行时"
+    },
+    {
+      "error": "内存不足",
+      "description": "函数执行报内存超限错误",
+      "solution": "在Lambda配置中增加memorySize，注意CPU能力与内存成正比"
+    },
+    {
+      "error": "执行超时",
+      "description": "函数执行超过timeout限制",
+      "solution": "优化代码逻辑，使用异步处理，将长时间任务拆分到Step Functions中"
+    }
+  ],
+  "related_terms": ["cloud_serverless", "cloud_s3", "cloud_vpc"],
+  "tags": ["cloud", "AWS", "Lambda", "无服务器", "FaaS", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "js_strict_mode",
+  "term": "Strict Mode",
+  "translation": "严格模式",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "JavaScript的严格执行模式。",
+  "实际含义": "严格模式禁用了一些容易出错的特性，提供了更好的错误检查。现代JavaScript开发推荐使用严格模式。ES6模块默认使用严格模式。",
+  "when_used": "1. 代码质量\n2. 错误检查\n3. 安全性\n4. 性能优化\n5. 现代开发",
+  "example": "```javascript\n// 1. 启用严格模式\n'use strict';\n\n// 函数内启用\nfunction foo() {\n  'use strict';\n}\n\n// 2. 严格模式限制\n// 未声明变量\n// strictVar = 1; // ReferenceError\n\n// 只读属性\n// NaN = 1; // TypeError\n\n// 删除不可删除的属性\n// delete Object.prototype; // TypeError\n\n// 重复参数\n// function foo(a, a) {} // SyntaxError\n\n// 八进制语法\n// 0123; // SyntaxError\n\n// 3. 严格模式行为\n// this默认为undefined\nfunction foo() {\n  console.log(this); // undefined\n}\n\n// arguments不会同步\nfunction bar(a) {\n  'use strict';\n  a = 2;\n  console.log(arguments[0]); // 1\n}\n\n// 4. ES6模块\n// export/import默认严格模式\n\n// 5. 类\n// class默认严格模式\n```",
+  "best_practices": ["总是使用严格模式", "使用ES6模块", "使用class"],
+  "common_mistakes": ["忘记启用严格模式", "不理解严格模式限制", "混合使用"],
+  "error_cases": [{"error": "严格模式错误", "solution": "修复代码以符合严格模式"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript"],
+    "next_skills": ["es6_modules", "typescript"],
+    "related_skills": ["modules", "class", "typescript"],
+    "scenarios": ["代码质量", "错误检查", "现代开发"]
+  },
+  "related_terms": ["modules", "class", "typescript", "linting"],
+  "tags": ["JavaScript", "严格模式", "最佳实践"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

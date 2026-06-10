@@ -1,0 +1,19 @@
+{
+  "id": "database_schema-versioning",
+  "term": "Schema Versioning",
+  "translation": "Schema版本管理",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "对数据库Schema进行版本控制和管理，追踪每次结构变更的版本号和变更内容",
+  "actual_meaning": "将数据库schema纳入版本控制，与应用代码同步演进，确保schema和代码的兼容性",
+  "when_used": "持续部署、多环境管理、数据库变更追踪",
+  "example": "-- 版本化管理示例\n-- schema_version表\nCREATE TABLE schema_version (\n  version VARCHAR(20) PRIMARY KEY,\n  description VARCHAR(200),\n  applied_at TIMESTAMP,\n  checksum VARCHAR(64)\n);\n\n-- 版本记录\n-- v1.0.0: 初始schema\n-- v1.1.0: 添加用户邮箱\n-- v1.2.0: 添加订单索引",
+  "best_practices": ["使用语义化版本号", "迁移脚本和代码一起review", "自动化验证schema版本"],
+  "common_mistakes": ["手动修改数据库绕过版本管理", "迁移脚本丢失"],
+  "error_cases": [{"error": "部署时发现schema版本不匹配", "solution": "使用迁移工具自动检测和应用schema变更"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["Schema迁移", "版本控制"], "next_skills": ["blue-green-schema"], "related_skills": ["schema-migration", "schema-evolution"], "scenarios": ["CI/CD", "数据库管理"]},
+  "related_terms": ["schema-migration", "schema-evolution", "blue-green-schema"],
+  "tags": ["版本", "Schema", "DevOps"],
+  "source": "数据库运维"
+}

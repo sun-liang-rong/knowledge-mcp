@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-main-model",
+  "term": "Aider Main Model",
+  "translation": "Aider主模型",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider用于核心代码编辑的主要模型，通常是能力最强的模型如GPT-4o、Claude Sonnet等。",
+  "actual_meaning": "Main Model决定了Aider的代码编辑质量。它负责理解需求、生成SEARCH/REPLACE修改、处理复杂的代码逻辑。选择合适的主模型是平衡质量和成本的关键。",
+  "when_used": "1. 核心代码编辑\n2. 复杂逻辑实现\n3. 架构级修改\n4. 需要高质量输出的任务\n5. 日常编码的主要交互",
+  "example": "```bash\n# 使用GPT-4o作为主模型\naider --model gpt-4o\n\n# 使用Claude Sonnet\naider --model claude-3.5-sonnet\n\n# 使用本地模型\naider --model ollama/codellama\n\n# 使用Azure OpenAI\naider --model azure/gpt-4o\n\n# 在会话中切换模型\n/model gpt-4o\n/model claude-3.5-sonnet\n```\n\n```yaml\n# .aider.conf.yml\nmodel: gpt-4o\n\n# 不同项目使用不同模型\n# Python: claude-3.5-sonnet\n# JavaScript: gpt-4o\n# Rust: gpt-4o\n```\n\n```python\n# 模型选择指南\nMODELS = {\n    \"gpt-4o\": \"最佳代码理解和生成\",\n    \"claude-3.5-sonnet\": \"优秀的长上下文处理\",\n    \"gpt-4o-mini\": \"性价比高，适合简单任务\",\n    \"ollama/codellama\": \"本地运行，无API费用\"\n}\n\n# 选择建议\n# 复杂项目: gpt-4o 或 claude-3.5-sonnet\n# 简单脚本: gpt-4o-mini\n# 隐私敏感: ollama本地模型\n```",
+  "best_practices": ["根据项目复杂度选择模型", "Python项目推荐Claude", "JavaScript/TypeScript推荐GPT-4o"],
+  "common_mistakes": ["所有项目用同一模型", "不考虑成本效益", "忽略本地模型选项"],
+  "error_cases": [{"error": "Model not available", "solution": "检查API密钥和模型访问权限"}, {"error": "Quality insufficient", "solution": "升级到更强的模型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-models"], "next_skills": ["aider-weak-model"], "related_skills": ["aider-cost"], "scenarios": ["模型选择", "质量优化"]},
+  "related_terms": ["aider-weak-model", "aider-models", "aider-cost"],
+  "tags": ["aider", "model", "main", "selection"],
+  "source": "Aider文档 Models"
+}

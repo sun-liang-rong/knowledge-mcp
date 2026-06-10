@@ -1,0 +1,21 @@
+{
+  "id": "codex_github_copilot",
+  "term": "GitHub Copilot",
+  "translation": "GitHub Copilot助手",
+  "layer": "术语层",
+  "category": "codex",
+  "sub_category": "Codex模型",
+  "difficulty": "beginner",
+  "definition": "GitHub和OpenAI合作开发的AI编程助手，基于Codex模型提供代码补全和生成功能。",
+  "actual_meaning": "GitHub Copilot是目前最流行的AI编程工具。它在VS Code等编辑器中实时提供代码建议，支持多行补全、函数生成、注释转代码等功能。Copilot Chat支持对话式编程。个人版免费，企业版按月收费。",
+  "when_used": "1. 日常代码编写\n2. 快速原型开发\n3. 学习新语言和框架\n4. 代码补全和建议",
+  "example": "```javascript\n// 输入注释，Copilot自动生成代码\n// 计算数组中所有偶数的和\nfunction sumEvenNumbers(arr) {\n  // Copilot建议:\n  return arr.filter(n => n % 2 === 0).reduce((sum, n) => sum + n, 0);\n}\n```",
+  "common_misunderstanding": "1. Copilot生成的代码需要审查\n2. 不是所有建议都是正确的\n3. 可能生成有版权争议的代码",
+  "error_cases": [{"error": "代码幻觉", "description": "生成看似正确但有隐藏bug的代码", "solution": "始终进行代码审查和测试"}],
+  "related_terms": ["codex", "ai_assistant", "code_completion", "vscode"],
+  "tags": ["codex", "Codex模型", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

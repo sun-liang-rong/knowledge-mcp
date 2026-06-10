@@ -1,0 +1,19 @@
+{
+  "id": "system-design_eventual-consistency",
+  "term": "Eventual Consistency",
+  "translation": "最终一致性",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "分布式系统中的一致性模型，保证如果没有新的写入操作，所有副本最终会收敛到相同的状态，但不保证实时一致。",
+  "actual_meaning": "是CAP定理中AP系统的典型选择。DNS、Amazon DynamoDB、Cassandra等采用此模型。需要在应用层处理读到旧数据的情况。",
+  "when_used": "对实时一致性要求不高的分布式系统；需要高可用性和分区容错性；跨地域数据复制；事件驱动架构。",
+  "example": "// 最终一致性场景处理\n// 用户下单后立即查询可能看不到订单\n// 解决方案1：写后读一致性\npublic Order createOrder(OrderRequest req) {\n  Order order = orderService.create(req);\n  // 将订单ID缓存，后续查询绑定到主库\n  routingContext.bindToWrite(order.getId());\n  return order;\n}\n\n// 解决方案2：客户端轮询\npublic Order pollOrder(String orderId) {\n  return RetryTemplate.of(3, Duration.ofMillis(500))\n    .execute(() -> orderService.findById(orderId)\n      .orElseThrow(() -> new RetryException()));\n}",
+  "best_practices": ["明确业务对一致性的实际需求", "在UI层处理数据可能不一致的情况（如loading状态）", "使用版本号或时间戳检测冲突", "关键操作使用强一致性，非关键操作接受最终一致性"],
+  "common_mistakes": ["不告知用户数据可能不是最新的", "所有场景都追求强一致性导致性能下降", "不处理并发写入的冲突", "忽略最终一致性的延迟窗口对业务的影响"],
+  "error_cases": [{"error": "用户刚创建的数据在另一个端看不到", "solution": "实现写后读一致性策略，或在UI层显示提示信息，或使用版本向量检测并解决冲突"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_distributed-systems", "system-design_cap-theorem"], "next_skills": ["system-design_cqrs-es", "system-design_event-sourcing"], "related_skills": ["system-design_distributed-transactions", "system-design_cqrs-es"], "scenarios": ["分布式系统数据同步", "跨地域复制", "事件驱动架构"]},
+  "related_terms": ["distributed-systems", "cap-theorem", "cqrs-es", "event-sourcing"],
+  "tags": ["consistency", "distributed", "cap-theorem", "architecture"],
+  "source": "分布式系统理论"
+}

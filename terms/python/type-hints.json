@@ -1,0 +1,32 @@
+{
+  "id": "python_type_hints",
+  "term": "Type Hints",
+  "translation": "类型提示",
+  "layer": "术语层",
+  "category": "python",
+  "sub_category": "类型系统",
+  "difficulty": "beginner",
+  "definition": "类型提示是Python 3.5+引入的可选类型标注语法，允许开发者为变量、函数参数和返回值添加类型信息。Python本身不做运行时类型检查，但可用于静态类型检查工具（如mypy）和IDE自动补全。",
+  "actual_meaning": "类型提示在现代Python开发中已成为标准实践，尤其在大型项目和团队协作中。它不会影响运行时性能，但能显著提升代码可维护性、IDE支持和bug发现能力。FastAPI等框架大量依赖类型提示来实现自动文档生成和请求验证。",
+  "when_used": "1. 函数签名标注参数和返回值类型，提升代码可读性\n2. 大型项目的静态类型检查，提前发现类型错误\n3. 配合FastAPI等框架实现自动API文档和参数验证\n4. IDE智能提示和自动补全，提升开发效率",
+  "example": "```python\nfrom typing import Optional, List, Dict\n\n# 函数类型提示\ndef greet(name: str, times: int = 1) -> str:\n    return (f\"Hello, {name}! \") * times\n\n# 复杂类型\ndef process_users(\n    users: List[Dict[str, str]],\n    active_only: bool = True\n) -> List[str]:\n    return [u[\"name\"] for u in users if not active_only or u.get(\"active\")]\n\n# Optional类型（可为None）\ndef find_user(user_id: int) -> Optional[dict]:\n    # 返回dict或None\n    ...\n\n# Python 3.10+ 新语法（使用|代替Union）\ndef fetch(url: str, timeout: float | None = None) -> bytes:\n    ...\n```",
+  "common_misunderstanding": "1. 认为类型提示会影响运行时性能——实际上Python解释器会忽略类型提示，不影响执行速度\n2. 认为添加类型提示后Python会做类型检查——Python本身不做检查，需要mypy等工具\n3. 混淆typing.Optional和参数默认值——Optional[X]等价于Union[X, None]，表示可以为None",
+  "error_cases": [
+    {
+      "error": "mypy类型检查报错",
+      "description": "传入与类型提示不匹配的值时，mypy会报错但Python运行时不报错",
+      "solution": "修正类型或使用typing.cast进行类型断言"
+    },
+    {
+      "error": "循环类型引用",
+      "description": "类方法中引用自身类型时会出现NameError（Python 3.7之前）",
+      "solution": "使用from __future__ import annotations或字符串形式'ClassName'"
+    }
+  ],
+  "related_terms": ["python_mypy", "python_typing_module", "python_static_analysis"],
+  "tags": ["python", "类型系统", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

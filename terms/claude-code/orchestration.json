@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_orchestration",
+  "term": "Orchestration",
+  "translation": "编排",
+  "layer": "Agent层",
+  "category": "claude-code",
+  "difficulty": "expert",
+  "definition": "协调多个 Claude Code 实例或子代理协同完成复杂任务的能力。",
+  "actual_meaning": "高级用法，通过编排多个代理实现大规模自动化开发任务。",
+  "when_used": "需要并行处理多个独立子任务、大规模项目改造时。",
+  "example": "```bash\n# 使用编排处理大规模任务\n# 将项目拆分为独立模块，每个模块由独立代理处理\n\n# 编排脚本示例\nfor module in auth user payment; do\n  claude \"重构 $module 模块\" &\ndone\nwait\n```",
+  "best_practices": ["确保子任务间无依赖冲突", "监控各代理执行状态", "合理分配资源"],
+  "common_mistakes": ["任务间存在资源竞争", "缺乏统一的进度监控"],
+  "error_cases": [{"error": "多个代理修改同一文件导致冲突", "solution": "确保任务划分明确，每个代理操作独立文件集"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["claude-code_subagent", "claude-code_ci-integration"], "next_skills": [], "related_skills": ["claude-code_task-decomposition"], "scenarios": ["大规模重构", "多模块并行开发"]},
+  "related_terms": ["claude-code_subagent", "claude-code_ci-integration"],
+  "tags": ["orchestration", "agent", "并行"],
+  "source": "Claude Code 高级用法"
+}

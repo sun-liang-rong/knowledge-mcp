@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_esm_export",
+  "term": "ESM Export",
+  "translation": "ESM 导出",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 中使用 ES Modules 的 export 语法导出模块成员，支持命名导出和默认导出。",
+  "actual_meaning": "ESM export 分为命名导出（export { name }）和默认导出（export default）。命名导出可以有多个，导入时使用 {} 解构；默认导出只能有一个，导入时自定义名称。ESM 导出是活绑定（live binding），导入方始终获取最新值。export {} from './other.js' 实现再导出。",
+  "when_used": "1. 模块公共 API 定义\n2. 工具库导出\n3. 组件导出\n4. 再导出组织模块接口",
+  "example": "```javascript\n// 命名导出\nexport const PI = 3.14159;\nexport function add(a, b) { return a + b; }\nexport class Calculator { /* ... */ }\n\n// 聚合导出\nconst name = 'Alice';\nconst age = 30;\nexport { name, age };\n\n// 重命名导出\nexport { name as userName };\n\n// 默认导出\nexport default class App { /* ... */ }\n// 或\nconst App = class { /* ... */ };\nexport default App;\n\n// 再导出\nexport { readFile, writeFile } from 'node:fs/promises';\nexport { default as express } from 'express';\nexport * from './utils.js';\nexport * as utils from './utils.js';\n\n// 活绑定示例\n// counter.js\nexport let count = 0;\nexport function increment() { count++; }\n\n// main.js\nimport { count, increment } from './counter.js';\nconsole.log(count); // 0\nincrement();\nconsole.log(count); // 1（活绑定，获取最新值）\n```",
+  "best_practices": ["优先使用命名导出而非默认导出", "使用再导出组织模块的公共 API", "默认导出用于单个主要导出（如类、函数）", "避免混合默认导出和命名导出"],
+  "common_mistakes": ["默认导出的名称在导入时可任意改变影响重构", "忘记 export 导致函数外部不可见", "ESM 导出是活绑定而非值拷贝", "CommonJS 的 module.exports 与 ESM export 不同"],
+  "error_cases": [{"error": "Named export 'xxx' not found", "solution": "检查导出文件中是否正确使用了 export 关键字"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["esm-import"], "next_skills": ["esm-dynamic-import"], "related_skills": ["module-resolution", "commonjs-require"], "scenarios": ["模块化", "API 设计", "代码组织"]},
+  "related_terms": ["esm-import", "commonjs-require", "module-resolution"],
+  "tags": ["nodejs", "ESM", "模块", "导出"],
+  "source": "开发者知识图谱"
+}

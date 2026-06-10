@@ -1,0 +1,20 @@
+{
+  "id": "react_hoc-pattern",
+  "term": "Higher-Order Component (HOC)",
+  "translation": "高阶组件",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "一个接收组件并返回新组件的函数，用于在不修改原组件的情况下添加额外功能，是React中复用组件逻辑的高级技术。",
+  "实际_meaning": "在实际开发中用于权限注入、路由增强、状态连接（如connect）、主题注入等横切关注点。React 18+中常被hook取代。",
+  "实际_meaning": "在实际开发中用于权限注入、路由增强、状态连接（如connect）、主题注入等横切关注点。React 18+中常被hook取代。",
+  "when_used": "需要为多个组件添加相同功能（如权限、日志、主题）、连接Redux store、增强第三方组件时使用。",
+  "example": "function withAuth(WrappedComponent) {\n  return function AuthComponent(props) {\n    const { user } = useAuth()\n    if (!user) return <Navigate to=\"/login\" />\n    return <WrappedComponent {...props} user={user} />\n  }\n}\nconst ProtectedDashboard = withAuth(Dashboard)",
+  "best_practices": ["优先使用自定义hook替代HOC", "透传ref使用forwardRef", "保留displayName便于调试"],
+  "common_mistakes": ["HOC在render中调用导致组件重建", "未透传props导致数据丢失", "多个HOC嵌套导致调试困难"],
+  "error_cases": [{"error": "HOC包装后组件丢失ref", "solution": "使用forwardRef将ref透传给被包装组件"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["react_component", "react_render-props"], "next_skills": ["react_library-dev", "react_patterns"], "related_skills": ["react_render-props", "react_compound-component"], "scenarios": ["权限控制", "Redux连接", "日志注入"]},
+  "related_terms": ["render-props", "custom hooks", "forwardRef", "compose"],
+  "tags": ["设计模式", "高阶组件", "复用", "模式"],
+  "source": "React官方文档"
+}

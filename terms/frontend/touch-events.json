@@ -1,0 +1,19 @@
+{
+  "id": "frontend_touch_events",
+  "term": "Touch Events",
+  "translation": "触摸事件",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "Touch Events API 处理触摸屏设备上的触摸交互，包括 touchstart、touchmove、touchend、touchcancel 事件。",
+  "actual_meaning": "触摸事件支持多点触控，通过 touches、targetTouches、changedTouches 获取触摸点信息。推荐使用 Pointer Events 替代以获得更好的兼容性。",
+  "when_used": "移动设备交互、手势识别、滑动操作、缩放功能时。",
+  "example": "element.addEventListener('touchstart', (e) => {\n  e.preventDefault();\n  const touch = e.touches[0];\n  console.log(`触摸点: ${touch.clientX}, ${touch.clientY}`);\n});\n\nelement.addEventListener('touchmove', (e) => {\n  const touches = e.touches;\n  if (touches.length === 2) {\n    // 双指缩放\n  }\n});",
+  "best_practices": ["考虑使用 Pointer Events 替代", "使用 passive: true 优化滚动性能", "处理 touchcancel 事件"],
+  "common_mistakes": ["touchstart 未设置 passive 导致滚动卡顿", "不处理多点触控的手指索引", "忽略 touchcancel 的清理逻辑"],
+  "error_cases": [{"error": "触摸页面时滚动不流畅", "solution": "在 touchmove 监听器中使用 { passive: true } 选项"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mouse-events"], "next_skills": ["pointer-events"], "related_skills": ["drag-drop-api"], "scenarios": ["移动端交互", "手势操作", "滑动组件"]},
+  "related_terms": ["pointer-events", "mouse-events"],
+  "tags": ["events", "touch", "mobile"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Touch_events"
+}

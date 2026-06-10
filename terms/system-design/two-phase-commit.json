@@ -1,0 +1,19 @@
+{
+  "id": "system-design_two-phase-commit",
+  "term": "Two-Phase Commit (2PC)",
+  "translation": "两阶段提交",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "分布式事务协议，通过准备阶段(Prepare)和提交阶段(Commit)确保所有参与者要么全部提交要么全部回滚，实现分布式原子性。",
+  "actual_meaning": "2PC在实际开发中用于跨数据库或跨服务的事务一致性保障，但存在阻塞问题和单点故障风险，性能开销较大。",
+  "when_used": "当需要跨多个数据库或微服务保证事务一致性时使用2PC，但应评估性能影响和可用性风险。",
+  "example": "// 2PC协调者伪代码\npublic class TwoPhaseCommitCoordinator {\n  public boolean execute(List<Participant> participants, Transaction tx) {\n    // Phase 1: Prepare\n    for (Participant p : participants) {\n      if (!p.prepare(tx)) {\n        rollbackAll(participants, tx);\n        return false;\n      }\n    }\n    // Phase 2: Commit\n    for (Participant p : participants) {\n      p.commit(tx);\n    }\n    return true;\n  }\n}\n\n// XA事务示例\n// XA START 'tx1';\n// INSERT INTO db1.orders ...;\n// XA END 'tx1';\n// XA PREPARE 'tx1';\n// XA COMMIT 'tx1';",
+  "best_practices": ["设置合理的超时时间", "记录事务日志支持恢复", "尽量减少参与者的数量", "考虑使用TCC或Saga作为替代"],
+  "common_mistakes": ["忽略协调者单点故障", "不处理Prepare阶段的超时", "在高并发场景过度使用2PC"],
+  "error_cases": [{"error": "协调者崩溃导致参与者阻塞", "solution": "使用带超时的prepare和恢复日志"}, {"error": "网络分区导致部分参与者未收到commit", "solution": "实现事务日志和恢复机制"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_distributed-transactions", "database_acid"], "next_skills": ["system-design_three-phase-commit"], "related_skills": ["system-design_saga-pattern"], "scenarios": ["跨库事务", "分布式数据一致性", "金融交易"]},
+  "related_terms": ["distributed-transactions", "saga-pattern", "xa-transaction"],
+  "tags": ["distributed", "transaction", "consensus"],
+  "source": "Distributed Systems - Maarten van Steen"
+}

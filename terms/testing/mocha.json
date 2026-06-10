@@ -1,0 +1,37 @@
+{
+  "id": "testing_mocha",
+  "term": "Mocha",
+  "translation": "测试框架",
+  "layer": "框架层",
+  "category": "testing",
+  "sub_category": "测试框架",
+  "difficulty": "beginner",
+  "definition": "Node.js生态中经典的灵活测试框架，提供describe/it结构、生命周期钩子和多种报告器。",
+  "actual_meaning": "Mocha是Node.js最早的主流测试框架，采用灵活的模块化设计。它只提供测试结构（describe/it/before/after），断言库（如Chai）和mock库（如Sinon）需要自行搭配。支持同步和异步测试、多种报告器（spec、dot、nyan等）。虽然Jest已成为主流，但Mocha在一些老项目和需要灵活配置的场景中仍在使用。",
+  "when_used": "1. 需要灵活搭配断言库的测试框架时\n2. 维护使用Mocha的遗留项目时\n3. 需要自定义测试报告格式时\n4. Node.js后端项目测试时\n5. 需要精细控制测试执行流程时",
+  "example": "```javascript\nconst { expect } = require('chai');\nconst sinon = require('sinon');\n\ndescribe('用户服务', () => {\n  let sandbox;\n\n  before(() => {\n    // 全局准备，只执行一次\n    sandbox = sinon.createSandbox();\n  });\n\n  after(() => {\n    // 全局清理\n  });\n\n  beforeEach(() => {\n    // 每个测试前重置\n    sandbox.restore();\n  });\n\n  afterEach(() => {\n    // 每个测试后清理\n  });\n\n  describe('getUser', () => {\n    it('应该返回指定用户', async () => {\n      sandbox.stub(UserModel, 'findById').resolves({ id: 1, name: '张三' });\n\n      const user = await userService.getUser(1);\n      expect(user.name).to.equal('张三');\n    });\n\n    it('用户不存在时应抛出错误', async () => {\n      sandbox.stub(UserModel, 'findById').resolves(null);\n\n      try {\n        await userService.getUser(999);\n        expect.fail('应该抛出错误');\n      } catch (err) {\n        expect(err.message).to.equal('用户不存在');\n      }\n    });\n  });\n\n  // 跳过或只运行特定测试\n  describe.skip('未完成的测试', () => {\n    it('TODO', () => {});\n  });\n\n  describe.only('专注测试', () => {\n    it('只运行这个', () => {\n      expect(true).to.be.true;\n    });\n  });\n});\n```\n\n```javascript\n// .mocharc.yml\nrequire:\n  - ts-node/register\n  - test/setup.ts\nspec: 'test/**/*.test.ts'\ntimeout: 10000\nreporter: spec\nexit: true\n```",
+  "common_misunderstanding": "1. Mocha自带断言：Mocha只是测试框架，断言需要Chai或其他库\n2. Mocha比Jest慢：Mocha本身没有性能问题，差距在于配置和并行策略\n3. Mocha已过时：虽然Jest更流行，但Mocha在Node.js后端项目中仍广泛使用",
+  "error_cases": [
+    {
+      "error": "Error: Timeout of 2000ms exceeded",
+      "description": "测试未在默认时间内完成",
+      "solution": "使用this.timeout(ms)或mocha --timeout 10000增加超时时间"
+    },
+    {
+      "error": "describe is not defined",
+      "description": "Mocha的全局函数未注入",
+      "solution": "确认mocha已安装并正确运行，或在配置中设置globals"
+    },
+    {
+      "error": "异步测试未等待完成",
+      "description": "异步测试未返回Promise或未调用done回调",
+      "solution": "返回Promise或使用async/await，或使用done()回调"
+    }
+  ],
+  "related_terms": ["chai", "sinon", "jest", "bdd", "tdd", "unit-testing"],
+  "tags": ["testing", "软件测试", "测试框架", "Node.js", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

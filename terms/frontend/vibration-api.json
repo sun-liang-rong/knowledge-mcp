@@ -1,0 +1,19 @@
+{
+  "id": "frontend_vibration_api",
+  "term": "Vibration API",
+  "translation": "振动 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "beginner",
+  "definition": "Vibration API 提供了控制设备振动硬件的能力，用于提供触觉反馈。",
+  "actual_meaning": "navigator.vibrate() 接受毫秒数或数组来控制振动模式。仅在移动设备上支持，需要用户交互触发。用于增强用户体验反馈。",
+  "when_used": "游戏反馈、通知提醒、错误提示、按钮点击触觉反馈时。",
+  "example": "// 振动 200ms\nnavigator.vibrate(200);\n\n// 振动模式：振200ms，停100ms，振200ms\nnavigator.vibrate([200, 100, 200]);\n\n// 停止振动\nnavigator.vibrate(0);\n\n// 游戏中碰撞反馈\nfunction onCollision() {\n  navigator.vibrate(50);\n}",
+  "best_practices": ["简短振动提供即时反馈", "使用振动模式表达不同含义", "提供关闭振动的选项"],
+  "common_mistakes": ["在桌面浏览器上调用无效果但不报错", "振动时间过长影响用户体验", "未检查 API 支持性"],
+  "error_cases": [{"error": "vibrate 不生效", "solution": "确认设备支持振动 API，桌面浏览器通常不支持此功能"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["notification-api"], "related_skills": ["fullscreen-api"], "scenarios": ["游戏反馈", "表单验证提示", "按钮触觉反馈"]},
+  "related_terms": ["notification-api"],
+  "tags": ["api", "vibration", "mobile"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Vibration_API"
+}

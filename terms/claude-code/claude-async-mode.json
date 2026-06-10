@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-async-mode",
+  "term": "Claude Code Async Mode",
+  "translation": "Claude Code异步模式",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "Claude Code以非阻塞方式执行任务，允许用户在等待Claude响应时继续其他工作",
+  "actual_meaning": "在某些场景下（如长时间运行的Bash命令），Claude Code使用后台执行模式。用户可以在命令运行期间继续输入其他指令。通过run_in_background参数控制",
+  "when_used": "长时间运行的构建/测试命令、服务器启动、大批量文件处理",
+  "example": "// 后台运行长时间命令\nBash('npm run build', run_in_background=true)\n// Claude继续处理其他任务\n// 构建完成后收到通知",
+  "best_practices": ["长时间命令使用后台执行", "设置完成后通知机制", "避免同时运行过多后台任务"],
+  "common_mistakes": ["所有命令都用后台模式导致难以追踪", "后台任务失败未及时发现"],
+  "error_cases": [{"error": "后台任务失败但未及时发现", "solution": "设置完成后检查机制，或使用前台模式执行关键命令"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["claude-batch-mode"], "next_skills": [], "related_skills": ["claude-timeout-handling"], "scenarios": ["后台执行", "并行任务"]},
+  "related_terms": ["claude-batch-mode", "claude-timeout-handling"],
+  "tags": ["async", "background", "non-blocking", "parallel"],
+  "source": "Claude Code文档"
+}

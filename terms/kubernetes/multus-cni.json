@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_multus_cni",
+  "term": "Multus CNI",
+  "translation": "Multus 多网卡容器网络接口",
+  "layer": "架构层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Multus 是 Kubernetes 的多网卡 CNI 元插件，允许 Pod 同时连接多个网络接口，每个接口使用不同的 CNI 插件。",
+  "actual_meaning": "Multus 作为 CNI 调度器，将多个 CNI 插件（如 macvlan、sriov、bridge）组合使用，为 Pod 提供多网络平面能力。",
+  "when_used": "需要分离管理和数据网络、NFV/电信场景、高性能计算、混合网络拓扑。",
+  "example": "apiVersion: k8s.cni.cncf.io/v1\nkind: NetworkAttachmentDefinition\nmetadata:\n  name: macvlan-conf\nspec:\n  config: '{\"cniVersion\":\"0.3.1\",\"type\":\"macvlan\",\"master\":\"eth0\",\"mode\":\"bridge\",\"ipam\":{\"type\":\"host-local\",\"subnet\":\"10.1.0.0/16\"}}'\n---\napiVersion: v1\nkind: Pod\nmetadata:\n  annotations:\n    k8s.v1.cni.cncf.io/networks: macvlan-conf",
+  "best_practices": ["明确规划多网络拓扑", "使用 NetworkAttachmentDefinition 管理网络配置", "监控多网卡 Pod 的路由表"],
+  "common_mistakes": ["默认网络注解错误导致 Pod 无法启动", "多网卡路由冲突", "未正确配置 IPAM 导致 IP 冲突"],
+  "error_cases": [{"error": "Multus failed to delegate", "solution": "检查 NetworkAttachmentDefinition 配置和底层 CNI 插件是否正确安装"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["bridge-cni"], "next_skills": ["sr-iov-cni", "macvlan-cni"], "related_skills": ["whereabouts-cni"], "scenarios": ["多网络平面", "NFV", "高性能网络"]},
+  "related_terms": ["sr-iov-cni", "macvlan-cni", "bridge-cni", "whereabouts-cni"],
+  "tags": ["kubernetes", "cni", "multus", "multi-network"],
+  "source": "https://github.com/k8snetworkplumbingwg/multus-cni"
+}

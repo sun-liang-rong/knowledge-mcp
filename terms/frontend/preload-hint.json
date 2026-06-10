@@ -1,0 +1,19 @@
+{
+  "id": "frontend_preload_hint",
+  "term": "Preload Hint",
+  "translation": "预加载提示",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "通过 <link rel='preload'> 告知浏览器当前页面需要但浏览器扫描器无法发现的关键资源，使其尽早开始下载。",
+  "actual_meaning": "preload 告诉浏览器「这个资源在当前导航中一定会用到，请立即以指定优先级下载」。适用于 CSS 中引用的字体、JS 动态加载的模块、首屏关键图片等。与 prefetch 不同，preload 是当前导航必用资源。浏览器必须遵守 preload 提示，否则会触发控制台警告。",
+  "when_used": "1. 预加载关键字体文件\n2. 预加载 LCP 图片\n3. 预加载关键 CSS 和 JS\n4. 预加载动态 import 的模块",
+  "example": "```html\n<!-- 预加载关键图片 -->\n<link rel='preload' href='/hero.webp' as='image' type='image/webp'>\n\n<!-- 预加载关键 CSS -->\n<link rel='preload' href='/critical.css' as='style'>\n\n<!-- 预加载关键 JavaScript -->\n<link rel='preload' href='/app.js' as='script'>\n\n<!-- 预加载字体 -->\n<link rel='preload' href='/fonts/inter.woff2' as='font' type='font/woff2' crossorigin>\n\n<!-- 预加载动态模块 -->\n<link rel='preload' href='/chunks/dashboard.js' as='script'>\n\n<!-- 响应式预加载 -->\n<link rel='preload' href='/hero-mobile.webp' as='image' media='(max-width: 767px)'>\n<link rel='preload' href='/hero-desktop.webp' as='image' media='(min-width: 768px)'>\n```\n```javascript\n// HTTP 头方式预加载\n// Link: </critical.css>; rel=preload; as=style\n// Link: </app.js>; rel=preload; as=script\n```",
+  "best_practices": ["仅预加载真正关键的资源，过多预加载反而降低优先级", "字体预加载必须带 crossorigin 属性", "使用 type 属性帮助浏览器过滤不支持的格式", "配合 fetchpriority='high' 进一步提升优先级"],
+  "common_mistakes": ["预加载了大量非关键资源导致带宽争抢", "字体预加载缺少 crossorigin 导致双重下载", "preload 后未实际使用触发控制台警告", "混淆 preload（当前页面）和 prefetch（未来页面）"],
+  "error_cases": [{"error": "The resource was preloaded using link preload but not used within a few seconds", "solution": "检查预加载的资源是否在页面中被实际使用，移除未使用的 preload"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["render-blocking"], "next_skills": ["modulepreload", "prefetch-hint"], "related_skills": ["preconnect-hint", "asset-compression"], "scenarios": ["LCP 优化", "字体加载", "关键资源优先级"]},
+  "related_terms": ["prefetch-hint", "preconnect-hint", "modulepreload"],
+  "tags": ["frontend", "性能", "加载", "资源提示"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-safety",
+  "term": "Codex Safety",
+  "translation": "Codex 安全",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "使用 Codex API 时的安全最佳实践，包括代码安全审查、敏感信息保护和生成内容验证。",
+  "actual_meaning": "AI 生成的代码可能包含安全漏洞、硬编码凭据或不安全的实践。Codex 安全涵盖了从输入验证到输出审查的全流程安全控制。",
+  "when_used": "在生产环境中使用 AI 生成的代码、处理敏感数据、或构建面向用户的 AI 工具时。",
+  "example": "```python\nimport re\nfrom openai import OpenAI\n\nclass CodexSafetyChecker:\n    \"\"\"Codex 输出安全检查器\"\"\"\n    \n    SENSITIVE_PATTERNS = [\n        r'(?i)(password|secret|api_key)\\s*[=:]\\s*[\"\\'][^\"\\']+[\"\\']',\n        r'(?i)(eval|exec)\\s*\\(.*\\)',\n        r'(?i)__import__\\s*\\(',\n    ]\n    \n    @classmethod\n    def check_output(cls, code: str) -> dict:\n        issues = []\n        for pattern in cls.SENSITIVE_PATTERNS:\n            if re.search(pattern, code):\n                issues.append(f\"Potential security issue: {pattern}\")\n        \n        return {\n            \"safe\": len(issues) == 0,\n            \"issues\": issues\n        }\n    \n    @classmethod\n    def sanitize_output(cls, code: str) -> str:\n        # 移除硬编码的敏感信息\n        code = re.sub(r'(?i)(password|secret|api_key)\\s*[=:]\\s*[\"\\'][^\"\\']+[\"\\']',\n                      r'\\1 = os.environ.get(\"\\1.upper()\")', code)\n        return code\n```",
+  "best_practices": ["始终审查 AI 生成的代码再使用", "使用静态分析工具检查安全问题", "不在 prompt 中包含敏感信息"],
+  "common_mistakes": ["直接使用 AI 生成的代码不审查", "在 prompt 中包含 API key 或密码", "不检查生成代码中的安全漏洞"],
+  "error_cases": [{"error": "Generated code contains hardcoded secrets", "solution": "使用环境变量替换硬编码值"}, {"error": "Generated code uses unsafe functions", "solution": "使用安全的替代函数如 subprocess.run 替代 os.system"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-api", "codex-rate-limits"], "next_skills": ["codex-sandbox", "codex-agents"], "related_skills": ["codex-sandbox", "codex-approval"], "scenarios": ["安全审查", "合规检查", "生产部署"]},
+  "related_terms": ["codex-sandbox", "codex-approval"],
+  "tags": ["security", "safety", "review"],
+  "source": "https://platform.openai.com/docs/safety-best-practices"
+}

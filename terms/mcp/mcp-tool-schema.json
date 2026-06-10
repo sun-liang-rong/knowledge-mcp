@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_tool_schema",
+  "term": "MCP Tool Input Schema",
+  "translation": "MCP工具输入模式",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP工具定义中描述输入参数的JSON Schema，定义了工具接受的参数名称、类型、是否必填、取值范围等约束，是LLM正确调用工具的关键依据。",
+  "actual_meaning": "每个MCP工具都必须提供inputSchema字段，使用JSON Schema格式描述参数结构。LLM根据这个schema决定如何构造工具调用参数。schema的质量直接影响LLM调用的准确性。",
+  "when_used": "定义MCP工具接口、优化LLM工具调用准确性、验证工具输入参数。",
+  "example": "# 工具定义中的inputSchema\n{\n  \"name\": \"create_document\",\n  \"description\": \"创建新文档\",\n  \"inputSchema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"title\": {\n        \"type\": \"string\",\n        \"description\": \"文档标题\",\n        \"minLength\": 1,\n        \"maxLength\": 200\n      },\n      \"content\": {\n        \"type\": \"string\",\n        \"description\": \"文档内容（Markdown格式）\"\n      },\n      \"tags\": {\n        \"type\": \"array\",\n        \"items\": {\"type\": \"string\"},\n        \"description\": \"文档标签\"\n      }\n    },\n    \"required\": [\"title\", \"content\"]\n  }\n}",
+  "best_practices": ["为每个参数添加description帮助LLM理解", "使用required标记必填参数", "添加类型约束和取值范围限制非法输入"],
+  "common_mistakes": ["缺少description导致LLM无法理解参数含义", "类型定义过于宽松导致非法输入", "嵌套结构过于复杂导致LLM构造参数困难"],
+  "error_cases": [{"error": "LLM传入了类型不匹配的参数", "solution": "在Server端做参数类型验证，对不匹配的输入返回清晰的错误提示"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-tools"], "next_skills": ["mcp-annotations", "mcp-discovery"], "related_skills": ["mcp-error-handling"], "scenarios": ["工具接口设计", "LLM工具调用优化", "参数验证"]},
+  "related_terms": ["mcp-tools", "mcp-discovery", "mcp-error-handling"],
+  "tags": ["mcp", "schema", "tools", "api-design"],
+  "source": "MCP Specification - Tool Schema & JSON Schema"
+}

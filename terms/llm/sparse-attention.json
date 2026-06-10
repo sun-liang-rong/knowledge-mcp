@@ -1,0 +1,19 @@
+{
+  "id": "llm_sparse-attention",
+  "term": "Sparse Attention",
+  "translation": "稀疏注意力",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "通过限制注意力计算的范围来降低标准自注意力的O(n²)复杂度，只计算部分token对之间的注意力。",
+  "actual_meaning": "标准自注意力需要计算所有token对之间的注意力，复杂度为O(n²)。稀疏注意力通过预定义或学习的模式只计算重要的注意力连接。常见模式包括局部窗口注意力（Local）、全局注意力（Global）、条纹注意力（Striped）等。BigBird、Longformer等模型使用稀疏注意力处理长序列。",
+  "when_used": "1. 处理超长文档\n2. 降低长序列的计算成本\n3. 实现高效Transformer\n4. 音频和基因组序列处理\n5. 长上下文LLM",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\nimport math\n\nclass LocalAttention(nn.Module):\n    \"\"\"局部窗口注意力\"\"\"\n    def __init__(self, d_model, n_heads, window_size=256):\n        super().__init__()\n        self.n_heads = n_heads\n        self.d_head = d_model // n_heads\n        self.window_size = window_size\n        \n        self.qkv = nn.Linear(d_model, 3 * d_model)\n        self.out = nn.Linear(d_model, d_model)\n    \n    def forward(self, x):\n        B, T, D = x.shape\n        qkv = self.qkv(x).reshape(B, T, 3, self.n_heads, self.d_head)\n        q, k, v = qkv.permute(2, 0, 3, 1, 4).unbind(0)\n        \n        # 局部窗口注意力\n        output = torch.zeros_like(q)\n        for i in range(0, T, self.window_size):\n            end = min(i + self.window_size, T)\n            # 当前窗口的query\n            q_window = q[:, :, i:end]\n            # 使用完整的key和value（或仅窗口内）\n            k_window = k[:, :, max(0, i - self.window_size):end]\n            v_window = v[:, :, max(0, i - self.window_size):end]\n            \n            att = (q_window @ k_window.transpose(-2, -1)) / math.sqrt(self.d_head)\n            att = F.softmax(att, dim=-1)\n            output[:, :, i:end] = att @ v_window\n        \n        output = output.transpose(1, 2).reshape(B, T, D)\n        return self.out(output)\n\nclass LongformerAttention(nn.Module):\n    \"\"\"Longformer: 局部 + 全局注意力\"\"\"\n    def __init__(self, d_model, n_heads, window_size=256, global_tokens=4):\n        super().__init__()\n        self.n_heads = n_heads\n        self.d_head = d_model // n_heads\n        self.window_size = window_size\n        self.global_tokens = global_tokens\n        \n        self.qkv = nn.Linear(d_model, 3 * d_model)\n        self.out = nn.Linear(d_model, d_model)\n    \n    def forward(self, x):\n        B, T, D = x.shape\n        # 前global_tokens个token作为全局token\n        # 其余token使用局部窗口注意力\n        # 全局token可以attend所有token\n        # 局部token只能attend窗口内的token + 全局token\n        pass  # 完整实现省略\n\n# 稀疏注意力模式\n# 1. 固定模式: 局部窗口、条纹、扩张\n# 2. 学习模式: Routing Transformer\n# 3. 混合模式: Longformer (局部+全局)\n```",
+  "best_practices": ["根据序列长度选择合适的稀疏模式", "局部窗口大小根据任务调整", "保留部分全局token保证信息流通", "结合Flash Attention进一步优化"],
+  "common_mistakes": ["窗口太小丢失长距离依赖", "全局token太少导致信息瓶颈", "不考虑硬件特性导致实际加速有限", "稀疏模式与任务不匹配"],
+  "error_cases": [{"error": "长距离信息丢失", "solution": "增加全局token或使用层次化注意力"}, {"error": "实际加速不明显", "solution": "使用Flash Attention或硬件友好的稀疏模式"}, {"error": "性能下降明显", "solution": "调整稀疏比例，混合使用密集和稀疏注意力"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["attention", "transformer", "flash-attention"], "next_skills": ["long-context", "linear-attention"], "related_skills": ["flash-attention", "long-context", "transformer"], "scenarios": ["长文档处理", "高效推理", "序列建模"]},
+  "related_terms": ["flash-attention", "long-context", "attention", "transformer"],
+  "tags": ["LLM", "注意力", "稀疏计算", "长序列"],
+  "source": "Longformer(Beltagy et al. 2020), BigBird(Zaheer et al. 2020)"
+}

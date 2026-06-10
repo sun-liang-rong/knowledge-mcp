@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_bull-nestjs",
+  "term": "NestJS Bull",
+  "translation": "NestJS Bull 队列",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "NestJS 与 Bull 队列的集成，实现基于 Redis 的任务队列和后台作业处理。",
+  "actual_meaning": "Bull 是基于 Redis 的任务队列库，NestJS 通过 @nestjs/bull 提供深度集成，支持延迟任务、优先级、重试和并发控制。",
+  "when_used": "需要处理耗时任务、实现后台作业、或需要任务队列功能时。",
+  "example": "```typescript\nimport { BullModule, Process, Processor } from '@nestjs/bull';\nimport { Queue, Job } from 'bull';\n\n// 队列配置\n@Module({\n  imports: [\n    BullModule.forRoot({\n      redis: { host: 'localhost', port: 6379 },\n    }),\n    BullModule.registerQueue({\n      name: 'email',\n      defaultJobOptions: {\n        attempts: 3,\n        backoff: { type: 'exponential', delay: 1000 },\n      },\n    }),\n  ],\n})\nexport class AppModule {}\n\n// 队列处理器\n@Processor('email')\nexport class EmailProcessor {\n  @Process('send')\n  async handleSend(job: Job<{ to: string; subject: string; body: string }>) {\n    const { to, subject, body } = job.data;\n    // 发送邮件\n    console.log(`Sending email to ${to}`);\n    return { sent: true };\n  }\n}\n\n// 使用队列\n@Injectable()\nexport class EmailService {\n  constructor(@InjectQueue('email') private emailQueue: Queue) {}\n\n  async sendEmail(to: string, subject: string, body: string) {\n    await this.emailQueue.add('send', { to, subject, body }, {\n      delay: 5000, // 延迟 5 秒\n      priority: 1, // 优先级\n    });\n  }\n}\n```",
+  "best_practices": ["配置重试策略处理失败任务", "使用延迟任务处理异步操作", "监控队列状态和任务执行"],
+  "common_mistakes": ["不处理任务失败", "不配置重试策略"],
+  "error_cases": [{"error": "Job failed", "solution": "检查错误日志并调整重试策略"}, {"error": "Redis connection failed", "solution": "检查 Redis 服务状态"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["module", "scheduling-nestjs"], "next_skills": [], "related_skills": ["scheduling-nestjs", "microservices-nestjs"], "scenarios": ["任务队列", "后台作业", "异步处理"]},
+  "related_terms": ["scheduling-nestjs", "microservices-nestjs"],
+  "tags": ["bull", "queue", "redis", "jobs"],
+  "source": "https://docs.nestjs.com/techniques/queues"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_query-cache",
+  "term": "Query Cache",
+  "translation": "查询缓存",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "数据库层面缓存SELECT查询及其结果集的机制，当相同查询再次执行时直接返回缓存结果而不需要重新执行。",
+  "actual_meaning": "MySQL 5.7曾内置查询缓存但在8.0中移除，因为表级失效粒度太粗。PostgreSQL通过pg_buffercache和应用层缓存实现类似效果。现代方案更多依赖Redis等外部缓存。",
+  "when_used": "读多写少且查询重复率高的场景；需要减轻数据库CPU压力；作为应用缓存层的补充。",
+  "example": "-- MySQL 5.7查询缓存（已废弃）\nSET GLOBAL query_cache_type = 1;\nSET GLOBAL query_cache_size = 1048576;\n\n-- 现代替代方案：使用Redis缓存查询结果\n-- 或使用连接池的prepared statement cache\n-- PostgreSQL shared_buffers相当于数据页缓存\nSHOW shared_buffers;",
+  "best_practices": ["在应用层实现查询结果缓存", "使用Redis/Memcached作为查询缓存", "对热点查询实现细粒度缓存失效", "合理设置缓存过期时间"],
+  "common_mistakes": ["依赖数据库内置查询缓存（大多数已废弃）", "缓存失效策略不当导致返回过期数据", "缓存粒度太粗导致频繁失效", "不考虑缓存对内存的占用"],
+  "error_cases": [{"error": "MySQL查询缓存在高并发写入场景下反而降低性能", "solution": "MySQL 8.0已移除查询缓存，改用应用层缓存（Redis）实现更灵活的缓存策略"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_caching", "database_query-optimization"], "next_skills": ["database_materialized-views", "database_caching"], "related_skills": ["database_caching", "database_materialized-views"], "scenarios": ["数据库查询优化", "缓存架构设计", "高读取场景性能提升"]},
+  "related_terms": ["caching", "query-optimization", "materialized-views", "redis"],
+  "tags": ["query-cache", "caching", "performance", "mysql"],
+  "source": "数据库缓存机制"
+}

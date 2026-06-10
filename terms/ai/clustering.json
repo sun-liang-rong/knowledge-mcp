@@ -1,0 +1,21 @@
+{
+  "id": "clustering",
+  "term": "Clustering",
+  "translation": "聚类",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "intermediate",
+  "definition": "聚类是一种无监督学习任务，将数据对象分成若干组（簇），使得同一簇内的对象相似度高，不同簇间相似度低。",
+  "actual_meaning": "在实际开发中，聚类用于发现数据的内在分组结构。常用算法包括K-Means（基于距离）、DBSCAN（基于密度）、层次聚类等。K-Means最常用但需要预设簇数；DBSCAN能自动发现任意形状的簇且能识别噪声点。聚类结果通常需要结合业务知识来解释和验证。",
+  "when_used": "1. 客户分群，根据消费行为将客户分为不同群体\n2. 图像分割，将像素按颜色/纹理分组\n3. 文档聚类，将相似文章自动归类\n4. 异常检测，远离所有簇的点可能是异常值",
+  "example": "```python\nfrom sklearn.cluster import KMeans, DBSCAN\nfrom sklearn.metrics import silhouette_score\nimport numpy as np\n\n# K-Means聚类\nkmeans = KMeans(n_clusters=5, random_state=42, n_init=10)\nlabels = kmeans.fit_predict(X)\n\n# 使用轮廓系数评估聚类质量\nscore = silhouette_score(X, labels)\nprint(f\"轮廓系数: {score:.4f}\")  # 越接近1越好\n\n# DBSCAN聚类（自动确定簇数）\ndbscan = DBSCAN(eps=0.5, min_samples=5)\ndb_labels = dbscan.fit_predict(X)\nn_clusters = len(set(db_labels)) - (1 if -1 in db_labels else 0)\nprint(f\"发现簇数: {n_clusters}, 噪声点: {list(db_labels).count(-1)}\")\n```",
+  "common_misunderstanding": "1. 认为K-Means总能找到最优解，实际上它对初始中心敏感且只能发现球形簇\n2. 忽略特征标准化，不同量纲的特征会导致距离计算偏差",
+  "error_cases": [{"error": "K值选择不当", "description": "簇数设置不合理导致聚类结果无意义", "solution": "使用肘部法则、轮廓系数或Gap Statistic辅助选择"}, {"error": "密度不均导致DBSCAN失效", "description": "数据密度差异大时单一eps参数难以适用", "solution": "使用HDBSCAN或调整参数，先标准化数据"}],
+  "related_terms": ["unsupervised_learning", "kmeans", "dbscan", "dimensionality_reduction"],
+  "tags": ["ai", "人工智能", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

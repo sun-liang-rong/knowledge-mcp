@@ -1,0 +1,19 @@
+{
+  "id": "ai_loss_function",
+  "term": "Loss Function",
+  "translation": "损失函数",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "衡量模型预测值与真实值之间差距的函数，是模型优化的目标。",
+  "actual_meaning": "训练的核心驱动力。不同类型任务使用不同损失函数：分类用交叉熵，回归用MSE，排序用对比损失等。损失函数的选择直接影响模型学到什么。",
+  "when_used": "任何模型训练都必须定义损失函数；选择合适的损失函数是建模的第一步；自定义损失函数可以注入领域知识。",
+  "example": "import torch.nn as nn\n# 分类\ncls_loss = nn.CrossEntropyLoss()\n# 回归\nreg_loss = nn.MSELoss()\n# 二分类\nbin_loss = nn.BCEWithLogitsLoss()\n# 多任务：组合损失\ntotal_loss = cls_loss(pred_cls, target_cls) + 0.5 * reg_loss(pred_val, target_val)",
+  "best_practices": ["分类任务首选CrossEntropyLoss", "回归任务MSE或HuberLoss", "多任务学习中对不同损失设置权重", "自定义损失函数需要确保可微分"],
+  "common_mistakes": ["损失函数与任务类型不匹配", "多任务损失权重未调优", "自定义损失函数数值不稳定"],
+  "error_cases": [{"error": "损失不下降", "solution": "检查损失函数是否与任务匹配"}, {"error": "梯度爆炸", "solution": "添加梯度裁剪或使用更鲁棒的损失函数"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["gradient-descent"], "next_skills": ["cross-entropy", "contrastive-loss"], "related_skills": ["optimizer", "learning-rate"], "scenarios": ["模型训练", "损失函数设计"]},
+  "related_terms": ["cross-entropy", "gradient-descent", "regularization"],
+  "tags": ["核心概念", "训练", "优化"],
+  "source": "深度学习基础"
+}

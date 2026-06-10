@@ -1,0 +1,32 @@
+{
+  "id": "system_design_saga_pattern",
+  "term": "Saga Pattern",
+  "translation": "Saga模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "分布式事务",
+  "difficulty": "advanced",
+  "definition": "Saga模式是一种管理分布式事务的模式，将长事务拆分为一系列本地事务，每个本地事务有对应的补偿操作。如果某个步骤失败，按逆序执行前面步骤的补偿操作来实现最终一致性。",
+  "actual_meaning": "在微服务架构中，跨服务的分布式事务无法使用传统的2PC（两阶段提交），Saga模式通过本地事务+补偿操作来实现最终一致性。它有两种实现方式：编排式（Choreography，服务间事件驱动）和协调式（Orchestration，由中央协调器控制）。",
+  "when_used": "1. 跨多个微服务的业务流程（如电商下单涉及订单、库存、支付、物流）\n2. 长时间运行的业务流程（如贷款审批）\n3. 需要最终一致性而非强一致性的场景\n4. 替代2PC分布式事务的方案",
+  "example": "```\n# 电商下单Saga - 编排式\n\n# 正向流程:\n# 创建订单 -> 扣减库存 -> 创建支付 -> 确认物流\n\n# 补偿流程（支付失败时）:\n# 取消物流 -> 退款 -> 恢复库存 -> 取消订单\n\n# 事件流:\n# OrderCreated -> InventoryReserved -> PaymentProcessed -> DeliveryConfirmed\n\n# 如果PaymentProcessed失败:\n# PaymentFailed -> InventoryReleased -> OrderCancelled\n```\n\n```python\n# 协调式Saga实现\nclass CreateOrderSaga:\n    def __init__(self):\n        self.steps = [\n            SagaStep(\n                action=self.create_order,\n                compensation=self.cancel_order\n            ),\n            SagaStep(\n                action=self.reserve_inventory,\n                compensation=self.release_inventory\n            ),\n            SagaStep(\n                action=self.process_payment,\n                compensation=self.refund_payment\n            ),\n            SagaStep(\n                action=self.confirm_delivery,\n                compensation=self.cancel_delivery\n            ),\n        ]\n\n    async def execute(self, order_data):\n        completed_steps = []\n        try:\n            for step in self.steps:\n                result = await step.action(order_data)\n                completed_steps.append(step)\n                order_data.update(result)\n            return {'status': 'completed', 'order': order_data}\n        except Exception as e:\n            # 按逆序执行补偿操作\n            for step in reversed(completed_steps):\n                try:\n                    await step.compensation(order_data)\n                except Exception:\n                    # 补偿失败需要人工介入\n                    self.notify_admin(step, order_data)\n            return {'status': 'failed', 'error': str(e)}\n\nclass SagaStep:\n    def __init__(self, action, compensation):\n        self.action = action\n        self.compensation = compensation\n\n# 各步骤实现\nasync def create_order(self, data):\n    order = await self.order_service.create(data)\n    return {'order_id': order.id}\n\nasync def cancel_order(self, data):\n    await self.order_service.cancel(data['order_id'])\n\nasync def reserve_inventory(self, data):\n    await self.inventory_service.reserve(data['items'])\n    return {'reservation_id': '...' }\n\nasync def release_inventory(self, data):\n    await self.inventory_service.release(data['reservation_id'])\n\nasync def process_payment(self, data):\n    payment = await self.payment_service.charge(data)\n    return {'payment_id': payment.id}\n\nasync def refund_payment(self, data):\n    await self.payment_service.refund(data['payment_id'])\n```",
+  "common_misunderstanding": "1. 忘记实现补偿操作——每个正向操作都必须有对应的补偿，否则无法回滚\n2. 补偿操作幂等性——补偿可能被重试，必须保证多次执行结果一致\n3. 混淆Saga和本地事务——Saga是跨服务的最终一致性方案，不提供ACID保证",
+  "error_cases": [
+    {
+      "error": "补偿操作失败",
+      "description": "回滚时补偿操作执行失败，系统处于不一致状态",
+      "solution": "补偿操作必须幂等且可重试，极端情况需记录异常进入人工处理队列"
+    },
+    {
+      "error": "死锁",
+      "description": "多个Saga同时运行，互相等待对方释放资源",
+      "solution": "使用超时机制和资源排序（按固定顺序获取资源）避免死锁"
+    }
+  ],
+  "related_terms": ["distributed_transaction", "two_phase_commit", "event_sourcing", "compensating_transaction"],
+  "tags": ["system-design", "分布式事务", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

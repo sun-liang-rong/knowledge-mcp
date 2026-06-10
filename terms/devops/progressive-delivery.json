@@ -1,0 +1,19 @@
+{
+  "id": "devops_progressive-delivery",
+  "term": "Progressive Delivery",
+  "translation": "渐进式交付",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "将新版本逐步推送给越来越多用户的发布策略，结合功能开关、金丝雀发布和流量控制来最小化发布风险。",
+  "actual_meaning": "渐进式交付是 CI/CD 的进化版，核心是\"逐步放量、自动验证、快速回滚\"。通过 Flagger、Argo Rollouts 等工具自动化整个过程，基于实时指标自动决定是否继续推进发布。",
+  "when_used": "高流量服务的新版本发布、需要严格控制发布风险的场景、需要基于指标自动决策的发布流程。",
+  "example": "# Argo Rollouts 渐进式交付\napiVersion: argoproj.io/v1alpha1\nkind: Rollout\nspec:\n  strategy:\n    canary:\n      steps:\n        - setWeight: 5\n        - pause: {duration: 10m}\n        - setWeight: 20\n        - pause: {duration: 10m}\n        - setWeight: 50\n        - pause: {duration: 10m}\n        - setWeight: 80\n        - pause: {duration: 10m}\n      analysis:\n        templates:\n          - templateName: success-rate\n        startingStep: 1",
+  "best_practices": ["每一步都基于指标自动决定是否继续", "回滚条件明确定义（错误率、延迟阈值等）", "结合功能开关实现更细粒度的发布控制", "记录每一步的指标数据用于后续分析"],
+  "common_mistakes": ["渐进步骤设置过少失去渐进意义", "没有配置自动回滚条件", "监控指标不够全面导致误判", "回滚速度不够快导致影响扩大"],
+  "error_cases": [{"error": "金丝雀阶段检测到错误率升高但未自动回滚", "solution": "检查分析模板的阈值设置，确保回滚条件配置正确"}, {"error": "渐进式发布耗时过长影响紧急修复", "solution": "保留紧急全量发布的快速通道"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["deployment-strategy", "monitoring-stack", "feature-flag"], "next_skills": ["chaos-engineering", "sre"], "related_skills": ["canary-deployment", "feature-flag", "argo-cd"], "scenarios": ["电商大促前的新版本灰度发布", "移动端 API 的渐进式升级", "数据库迁移的渐进式执行"]},
+  "related_terms": ["deployment-strategy", "canary-deployment", "feature-flag", "gitops"],
+  "tags": ["devops", "deployment", "progressive", "delivery"],
+  "source": "渐进式交付实践"
+}

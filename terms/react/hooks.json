@@ -1,0 +1,51 @@
+{
+  "id": "react_hooks",
+  "term": "React Hooks",
+  "translation": "React Hooks",
+  "category": "react",
+  "sub_category": "核心概念",
+  "difficulty": "intermediate",
+  "definition": "React 16.8引入的特性，允许在函数组件中使用状态和其他React特性。",
+  "实际含义": "Hooks彻底改变了React开发方式，让函数组件拥有了类组件的能力。最常用的Hooks包括useState（状态管理）、useEffect（副作用处理）、useContext（上下文访问）、useRef（引用DOM或值）、useMemo和useCallback（性能优化）。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["react_basics", "javascript"],
+    "next_skills": ["custom_hooks", "state_management"],
+    "related_skills": ["react", "typescript", "performance"],
+    "scenarios": ["组件状态管理", "副作用处理", "性能优化"]
+  },
+  "when_used": [
+    "函数组件需要管理状态时",
+    "需要处理副作用（API调用、订阅等）时",
+    "需要访问Context时",
+    "需要优化性能时"
+  ],
+  "example": "```tsx\n// 1. useState - 状态管理\nimport { useState } from 'react';\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  \n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button onClick={() => setCount(count + 1)}>Increment</button>\n      <button onClick={() => setCount(prev => prev - 1)}>Decrement</button>\n    </div>\n  );\n}\n\n// 2. useEffect - 副作用处理\nimport { useEffect, useState } from 'react';\n\nfunction UserProfile({ userId }: { userId: string }) {\n  const [user, setUser] = useState(null);\n  const [loading, setLoading] = useState(true);\n  \n  useEffect(() => {\n    const fetchUser = async () => {\n      try {\n        setLoading(true);\n        const response = await fetch(`/api/users/${userId}`);\n        const data = await response.json();\n        setUser(data);\n      } catch (error) {\n        console.error('Failed to fetch user:', error);\n      } finally {\n        setLoading(false);\n      }\n    };\n    \n    fetchUser();\n    \n    // 清理函数\n    return () => {\n      // 清理操作\n    };\n  }, [userId]); // 依赖数组\n  \n  if (loading) return <div>Loading...</div>;\n  if (!user) return <div>User not found</div>;\n  \n  return <div>{user.name}</div>;\n}\n\n// 3. useContext - 上下文访问\nimport { createContext, useContext } from 'react';\n\nconst ThemeContext = createContext('light');\n\nfunction ThemedButton() {\n  const theme = useContext(ThemeContext);\n  \n  return (\n    <button className={`btn-${theme}`}>\n      Themed Button\n    </button>\n  );\n}\n\n// 4. useRef - DOM引用\nimport { useRef } from 'react';\n\nfunction TextInput() {\n  const inputRef = useRef<HTMLInputElement>(null);\n  \n  const focusInput = () => {\n    inputRef.current?.focus();\n  };\n  \n  return (\n    <div>\n      <input ref={inputRef} type=\"text\" />\n      <button onClick={focusInput}>Focus Input</button>\n    </div>\n  );\n}\n\n// 5. useMemo - 性能优化\nimport { useMemo } from 'react';\n\nfunction ExpensiveComponent({ data }: { data: number[] }) {\n  // 只在data变化时重新计算\n  const processedData = useMemo(() => {\n    return data.map(item => {\n      // 耗时的计算\n      return item * 2;\n    });\n  }, [data]);\n  \n  return <div>{processedData.join(', ')}</div>;\n}\n\n// 6. useCallback - 函数缓存\nimport { useCallback } from 'react';\n\nfunction Parent() {\n  const [count, setCount] = useState(0);\n  \n  // 只在count变化时重新创建函数\n  const handleClick = useCallback(() => {\n    console.log('Clicked', count);\n  }, [count]);\n  \n  return <Child onClick={handleClick} />;\n}\n\nconst Child = React.memo(({ onClick }: { onClick: () => void }) => {\n  console.log('Child rendered');\n  return <button onClick={onClick}>Click me</button>;\n});\n\n// 7. 自定义Hook\nfunction useLocalStorage<T>(key: string, initialValue: T) {\n  const [storedValue, setStoredValue] = useState<T>(() => {\n    try {\n      const item = window.localStorage.getItem(key);\n      return item ? JSON.parse(item) : initialValue;\n    } catch (error) {\n      return initialValue;\n    }\n  });\n  \n  const setValue = (value: T | ((val: T) => T)) => {\n    try {\n      const valueToStore = value instanceof Function ? value(storedValue) : value;\n      setStoredValue(valueToStore);\n      window.localStorage.setItem(key, JSON.stringify(valueToStore));\n    } catch (error) {\n      console.error(error);\n    }\n  };\n  \n  return [storedValue, setValue] as const;\n}\n\n// 使用自定义Hook\nfunction App() {\n  const [name, setName] = useLocalStorage('name', '');\n  \n  return (\n    <input\n      value={name}\n      onChange={(e) => setName(e.target.value)}\n    />\n  );\n}\n\n// 8. useReducer - 复杂状态管理\nimport { useReducer } from 'react';\n\ninterface State {\n  count: number;\n  step: number;\n}\n\ntype Action = \n  | { type: 'increment' }\n  | { type: 'decrement' }\n  | { type: 'setStep'; payload: number };\n\nfunction reducer(state: State, action: Action): State {\n  switch (action.type) {\n    case 'increment':\n      return { ...state, count: state.count + state.step };\n    case 'decrement':\n      return { ...state, count: state.count - state.step };\n    case 'setStep':\n      return { ...state, step: action.payload };\n    default:\n      return state;\n  }\n}\n\nfunction Counter() {\n  const [state, dispatch] = useReducer(reducer, { count: 0, step: 1 });\n  \n  return (\n    <div>\n      <p>Count: {state.count}</p>\n      <button onClick={() => dispatch({ type: 'increment' })}>+</button>\n      <button onClick={() => dispatch({ type: 'decrement' })}>-</button>\n    </div>\n  );\n}\n```",
+  "common_misunderstanding": [
+    "Hooks可以在任何地方调用：Hooks只能在函数组件或自定义Hook中调用",
+    "useEffect总是执行：依赖数组控制执行时机",
+    "useMemo总是提高性能：过度使用可能适得其反"
+  ],
+  "error_cases": [
+    {
+      "error": "无限循环",
+      "description": "useEffect依赖设置不当导致无限重新渲染",
+      "solution": "正确设置依赖数组，使用useCallback/useMemo缓存"
+    },
+    {
+      "error": "闭包陷阱",
+      "description": "在事件处理器或定时器中访问过期的状态值",
+      "solution": "使用useRef保存最新值，或使用函数式更新"
+    },
+    {
+      "error": "内存泄漏",
+      "description": "useEffect中未清理订阅或定时器",
+      "solution": "在useEffect返回的清理函数中取消订阅"
+    }
+  ],
+  "related_terms": ["react", "useState", "useEffect", "useContext", "custom_hooks"],
+  "tags": ["React", "Hooks", "函数组件", "状态管理"],
+  "source": "React官方文档, React Hooks RFC, Dan Abramov博客",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

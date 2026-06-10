@@ -1,0 +1,21 @@
+{
+  "id": "backend_message_queue",
+  "term": "Message Queue",
+  "translation": "消息队列",
+  "layer": "概念层",
+  "category": "backend",
+  "sub_category": "分布式系统",
+  "difficulty": "intermediate",
+  "definition": "消息队列是一种异步通信机制，生产者将消息发送到队列中，消费者从队列中取出处理，实现系统间的解耦、异步处理和流量削峰。",
+  "actual_meaning": "消息队列是分布式系统的核心基础设施。它将同步的请求-响应模式转变为异步的消息传递，实现生产者和消费者的解耦。常用的消息队列包括RabbitMQ（功能丰富）、Apache Kafka（高吞吐流处理）、Redis Stream（轻量级）、RocketMQ（阿里开源）。典型应用包括异步任务处理、事件驱动架构、日志收集和流数据处理。",
+  "when_used": "1. 耗时操作异步化（发送邮件、图片处理、生成报表）\n2. 系统间解耦，降低服务间直接依赖\n3. 高并发场景下的流量削峰填谷",
+  "example": "```javascript\n// 生产者 - 发送任务到队列\nconst amqp = require('amqplib');\n\nasync function publishTask(task) {\n  const conn = await amqp.connect('amqp://localhost');\n  const ch = await conn.createChannel();\n  await ch.assertQueue('tasks', { durable: true });\n  ch.sendToQueue('tasks', Buffer.from(JSON.stringify(task)), {\n    persistent: true\n  });\n}\n\n// 消费者 - 从队列取出任务处理\nasync function consumeTasks() {\n  const conn = await amqp.connect('amqp://localhost');\n  const ch = await conn.createChannel();\n  await ch.assertQueue('tasks', { durable: true });\n  ch.prefetch(10); // 每次取10条\n  ch.consume('tasks', async (msg) => {\n    const task = JSON.parse(msg.content.toString());\n    await processTask(task);\n    ch.ack(msg);\n  });\n}\n```",
+  "common_misunderstanding": "1. 消息队列可以解决所有性能问题——消息队列引入了额外的复杂度和延迟，不是所有场景都适用\n2. 消息一定不会丢失——需要配合持久化、确认机制和死信队列才能保证可靠投递",
+  "error_cases": [{"error": "消息堆积", "description": "消费者处理速度跟不上生产者，队列持续增长", "solution": "增加消费者实例、优化消费逻辑、设置队列容量告警"}, {"error": "消息重复消费", "description": "消费者处理成功但确认失败，消息被重新投递", "solution": "实现消费端幂等性（如数据库唯一键去重）"}],
+  "related_terms": ["kafka", "rabbitmq", "event-driven", "dead-letter-queue"],
+  "tags": ["backend", "分布式系统", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

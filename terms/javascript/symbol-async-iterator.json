@@ -1,0 +1,19 @@
+{
+  "id": "js_symbol_async_iterator",
+  "term": "Symbol.asyncIterator",
+  "translation": "异步迭代器协议",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "定义对象异步迭代行为的内置 Symbol，使对象可以通过 for await...of 循环异步消费数据。",
+  "actual_meaning": "Symbol.asyncIterator 是异步迭代协议的键名。实现该方法的对象返回一个异步迭代器，其 next() 方法返回 Promise<{ value, done }>。配合 for await...of 使用。常见实现包括：ReadableStream、异步生成器函数、数据库查询结果流。",
+  "when_used": "1. 异步数据流消费\n2. 分页 API 数据遍历\n3. WebSocket 消息处理\n4. 文件流逐行读取",
+  "example": "```javascript\n// 自定义异步迭代器\nclass AsyncRange {\n  constructor(start, end) {\n    this.start = start;\n    this.end = end;\n  }\n\n  [Symbol.asyncIterator]() {\n    let current = this.start;\n    const end = this.end;\n    return {\n      async next() {\n        await new Promise(r => setTimeout(r, 100)); // 模拟异步\n        if (current <= end) {\n          return { value: current++, done: false };\n        }\n        return { done: true };\n      }\n    };\n  }\n}\n\n// 使用 for await...of\nfor await (const num of new AsyncRange(1, 5)) {\n  console.log(num); // 1, 2, 3, 4, 5（每 100ms 一个）\n}\n\n// 异步生成器（更简洁）\nasync function* fetchPages(url) {\n  let page = 1;\n  while (true) {\n    const res = await fetch(`${url}?page=${page}`);\n    const data = await res.json();\n    if (data.length === 0) return;\n    yield data;\n    page++;\n  }\n}\n\nfor await (const pageData of fetchPages('/api/items')) {\n  processItems(pageData);\n}\n\n// ReadableStream 异步迭代\nconst reader = response.body.getReader();\nconst stream = {\n  [Symbol.asyncIterator]() {\n    return {\n      async next() {\n        const { done, value } = await reader.read();\n        return { done, value: new TextDecoder().decode(value) };\n      }\n    };\n  }\n};\n```",
+  "best_practices": ["使用异步生成器简化异步迭代器实现", "for await...of 自动调用 return() 清理资源", "处理迭代过程中的错误", "大流数据使用异步迭代避免内存溢出"],
+  "common_mistakes": ["在同步 for...of 中使用异步迭代器", "忘记异步迭代器的 next() 返回 Promise", "未处理迭代中的错误导致静默失败", "混淆 Symbol.iterator 和 Symbol.asyncIterator"],
+  "error_cases": [{"error": "xxx is not iterable", "solution": "确保对象实现了 Symbol.asyncIterator 方法，使用 for await...of"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["symbol-iterator", "async-await"], "next_skills": ["iterator-helpers"], "related_skills": ["generators", "streaming"], "scenarios": ["数据流", "分页遍历", "异步消费"]},
+  "related_terms": ["symbol-iterator", "generators", "async-await"],
+  "tags": ["javascript", "ES2018", "异步", "迭代器"],
+  "source": "开发者知识图谱"
+}

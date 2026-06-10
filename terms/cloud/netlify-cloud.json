@@ -1,0 +1,19 @@
+{
+  "id": "cloud_netlify_cloud",
+  "term": "Netlify",
+  "translation": "Netlify前端部署平台",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "beginner",
+  "definition": "专注于静态站点和Jamstack应用的全托管部署平台，提供Git集成、表单处理、身份认证和Serverless Functions。",
+  "actual_meaning": "Netlify是Jamstack架构的先驱平台。支持Git推送自动部署、PR预览、分支部署。Netlify Functions提供Serverless Functions。Forms处理表单提交无需后端。Identity提供用户认证。Split Testing支持A/B测试。CDN全球分发。适合内容站点和前端应用。",
+  "when_used": "1. 静态站点部署\n2. Jamstack应用\n3. 前端表单处理\n4. 内容站点和博客",
+  "example": "```bash\n# 安装Netlify CLI\nnpm install -g netlify-cli\n\n# 部署\nnetlify deploy\n\n# 生产部署\nnetlify deploy --prod\n\n# netlify.toml配置\n# [build]\n#   command = \"npm run build\"\n#   publish = \"dist\"\n#   functions = \"netlify/functions\"\n#\n# [[redirects]]\n#   from = \"/api/*\"\n#   to = \"/.netlify/functions/:splat\"\n#   status = 200\n#\n# [[headers]]\n#   for = \"/*\"\n#   [headers.values]\n#     X-Frame-Options = \"DENY\"\n```",
+  "best_practices": ["使用netlify.toml版本管理配置", "配置Headers提升安全性", "使用Forms处理表单无需后端"],
+  "common_mistakes": ["构建命令配置错误导致部署失败", "Functions大小超过限制", "重定向规则配置不当导致404"],
+  "error_cases": [{"error": "Build failed", "solution": "检查构建日志和netlify.toml配置"}, {"error": "Function timeout", "solution": "Netlify Functions最长10秒，优化逻辑或使用Background Functions"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["vercel-cloud"], "related_skills": ["vercel-cloud"], "scenarios": ["静态站点部署", "Jamstack应用"]},
+  "related_terms": [],
+  "tags": ["cloud", "Netlify", "前端", "Jamstack", "静态站点"],
+  "source": "开发者知识图谱"
+}

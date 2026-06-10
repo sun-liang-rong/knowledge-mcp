@@ -1,0 +1,27 @@
+{
+  "id": "react_remix",
+  "term": "Remix",
+  "translation": "Remix 全栈框架",
+  "layer": "框架层",
+  "category": "react",
+  "sub_category": "全栈框架",
+  "difficulty": "intermediate",
+  "definition": "Remix是一个基于React的全栈Web框架，由React Router团队开发，强调Web标准、渐进增强和嵌套路由，现在已合并到React Router v7中作为框架模式存在。",
+  "actual_meaning": "Remix的核心理念是利用Web平台原生能力（如表单提交、HTTP缓存、Fetch API），而非在客户端重新实现。它采用loader（服务端数据获取）和action（服务端数据变更）模式，支持嵌套路由并行数据加载、错误边界、乐观UI更新。Remix支持多种部署环境（Node、Cloudflare Workers、Deno等）。v2版本后Remix与React Router合并，React Router v7内置了Remix的全栈能力。",
+  "when_used": "1. 构建需要服务端渲染和数据加载的全栈应用\n2. 重视Web标准和渐进增强，希望表单等交互在JS加载前也能工作\n3. 需要嵌套路由并行加载数据，优化页面加载性能",
+  "example": "```jsx\n// app/routes/users.tsx (Remix v2 / React Router v7)\nimport { json } from '@remix-run/node';\nimport { useLoaderData, Form, useActionData } from '@remix-run/react';\nimport type { LoaderFunctionArgs, ActionFunctionArgs } from '@remix-run/node';\n\n// 服务端数据加载\nexport async function loader({ request }: LoaderFunctionArgs) {\n  const users = await db.user.findMany();\n  return json({ users });\n}\n\n// 服务端表单处理\nexport async function action({ request }: ActionFunctionArgs) {\n  const formData = await request.formData();\n  const name = formData.get('name') as string;\n  await db.user.create({ data: { name } });\n  return json({ success: true });\n}\n\n// 组件\nexport default function Users() {\n  const { users } = useLoaderData<typeof loader>();\n  const actionData = useActionData<typeof action>();\n\n  return (\n    <div>\n      <h1>用户列表</h1>\n      <Form method=\"post\">\n        <input name=\"name\" placeholder=\"用户名\" />\n        <button type=\"submit\">添加</button>\n      </Form>\n      <ul>\n        {users.map(user => <li key={user.id}>{user.name}</li>)}\n      </ul>\n    </div>\n  );\n}\n```",
+  "common_misunderstanding": "1. 认为Remix和Next.js功能完全相同，实际上Remix更强调Web标准和渐进增强，Next.js更侧重React生态的SSR/SSG\n2. 认为Remix已停止维护，实际上Remix已合并到React Router v7中继续发展",
+  "error_cases": [
+    {
+      "error": "Form submission not working without JavaScript",
+      "description": "表单提交依赖客户端JS，未正确使用Form组件",
+      "solution": "使用Remix的Form组件替代HTML form，确保action函数正确处理POST请求"
+    }
+  ],
+  "related_terms": ["react_react-router", "react_nextjs"],
+  "tags": ["react", "全栈框架", "SSR", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "networking_multicast",
+  "term": "Multicast",
+  "translation": "组播",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "将数据包同时发送给一组接收者的网络传输方式",
+  "actual_meaning": "组播通过 D 类 IP 地址（224.0.0.0 - 239.255.255.255）实现一对多传输，路由器只在有接收者的分支复制数据包",
+  "when_used": "IPTV、视频会议、金融数据分发、集群通信等需要一对多传输的场景",
+  "example": "# 加入组播组（Linux）\nip maddr add 239.0.0.1 dev eth0\n# 使用 iperf 测试组播\niperf -s -u -B 239.0.0.1\niperf -c 239.0.0.1 -u -T 1 -t 10\n# 网络设备配置（Cisco）\nip pim sparse-mode\nip igmp join-group 239.0.0.1",
+  "best_practices": ["使用 PIM-SM 稀疏模式减少网络流量", "配置 IGMP 管理组成员", "限制组播范围防止广播风暴"],
+  "common_mistakes": ["未配置组播路由导致跨子网失败", "防火墙阻止组播流量", "未限制 TTL 导致组播泄露"],
+  "error_cases": [{"error": "组播数据包无法跨路由器传输", "solution": "确认路由器启用了组播路由协议（PIM），检查 IGMP 配置"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["ip-address"], "next_skills": ["anycast"], "related_skills": ["anycast", "igmp"], "scenarios": ["视频分发", "集群通信", "金融数据分发"]},
+  "related_terms": ["anycast", "igmp"],
+  "tags": ["multicast", "networking", "routing"],
+  "source": "RFC 1112"
+}

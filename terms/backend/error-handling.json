@@ -1,0 +1,28 @@
+{
+  "id": "backend_error_handling",
+  "term": "Error Handling",
+  "translation": "错误处理",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "后端错误处理是捕获、记录和向客户端返回结构化错误响应的机制，确保错误不会泄露敏感信息。",
+  "actual_meaning": "将内部异常转换为对客户端友好的错误响应，同时记录详细日志供排查。",
+  "when_used": "所有API处理流程中，是后端服务的基础能力。",
+  "example": "class APIError(Exception):\n    def __init__(self, status_code, message, detail=None):\n        self.status_code = status_code\n        self.message = message\n        self.detail = detail\n\n@app.exception_handler(APIError)\ndef handle_api_error(request, exc):\n    return JSONResponse(\n        status_code=exc.status_code,\n        content={'error': exc.message, 'detail': exc.detail}\n    )",
+  "best_practices": [
+    "定义统一的错误响应格式",
+    "生产环境不暴露堆栈信息给客户端",
+    "使用HTTP状态码准确表示错误类型"
+  ],
+  "common_mistakes": [
+    "所有错误都返回500",
+    "将内部错误细节暴露给客户端"
+  ],
+  "error_cases": [
+    {"error": "未捕获的异常导致服务崩溃", "solution": "添加全局异常处理器兜底"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api", "exceptions"], "next_skills": ["logging-backend", "monitoring"], "related_skills": ["exceptions", "middleware"], "scenarios": ["API开发", "故障排查"]},
+  "related_terms": ["exceptions", "logging-backend", "response-serialization"],
+  "tags": ["错误处理", "API设计", "可靠性"],
+  "source": "后端开发最佳实践"
+}

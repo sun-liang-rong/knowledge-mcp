@@ -1,0 +1,19 @@
+{
+  "id": "ai_feature_selection",
+  "term": "Feature Selection",
+  "translation": "特征选择",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "从原始特征中选择最有价值的子集，去除冗余或无关特征，以提升模型性能、减少过拟合和加速训练。",
+  "actual_meaning": "在实际开发中，特征选择方法分为过滤法（基于统计指标）、包装法（基于模型性能）和嵌入法（训练过程中选择）。好的特征选择可以显著提升模型效果和可解释性。",
+  "when_used": "特征维度高、需要减少过拟合、提升模型可解释性、加速训练时使用。",
+  "example": "# 过滤法\nfrom sklearn.feature_selection import SelectKBest, f_classif\nselector = SelectKBest(f_classif, k=20)\nX_selected = selector.fit_transform(X, y)\n# 嵌入法\nfrom sklearn.linear_model import LassoCV\nlasso = LassoCV(cv=5).fit(X, y)\nselected = np.where(lasso.coef_ != 0)[0]",
+  "best_practices": ["结合多种方法进行特征选择", "使用交叉验证评估特征子集", "保留领域知识认为重要的特征"],
+  "common_mistakes": ["在测试集上进行特征选择", "特征选择与模型训练不独立", "过度删除特征丢失信息"],
+  "error_cases": [{"error": "特征选择后模型性能下降", "solution": "检查选择方法是否合适，可能删除了重要特征"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["feature-engineering", "feature-importance"], "next_skills": ["dimensionality-reduction"], "related_skills": ["feature-importance", "pca"], "scenarios": ["降维", "模型优化"]},
+  "related_terms": ["feature-importance", "dimensionality-reduction", "feature-engineering"],
+  "tags": ["feature", "selection", "dimensionality"],
+  "source": "特征工程实践"
+}

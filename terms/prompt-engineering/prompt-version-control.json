@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-version-control",
+  "term": "Prompt Version Control",
+  "translation": "提示版本控制",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "对提示的变更历史进行追踪、管理和控制的系统，类似代码版本控制但面向提示的特殊需求。",
+  "actual_meaning": "Prompt Version Control在实际开发中确保提示的可追溯性、可回滚性和团队协作效率，是生产级AI应用的基础能力。",
+  "when_used": "当团队协作开发提示、需要追踪变更历史或管理多个环境的提示版本时使用。",
+  "example": "// Prompt Version Control\nconst promptRegistry = {\n  'customer-support': {\n    current: 'v2.3',\n    versions: [\n      {\n        version: 'v2.3',\n        prompt: '...',\n        changelog: '添加退货政策处理',\n        author: 'alice',\n        createdAt: '2024-06-01',\n        metrics: { successRate: 0.96 }\n      },\n      {\n        version: 'v2.2',\n        prompt: '...',\n        changelog: '优化多语言支持',\n        author: 'bob',\n        createdAt: '2024-05-15',\n        metrics: { successRate: 0.94 }\n      }\n    ]\n  }\n};\n\n// Git-like操作\npromptManager.commit('customer-support', newPrompt, '添加退款处理逻辑');\npromptManager.diff('v2.2', 'v2.3');\npromptManager.rollback('v2.2');\npromptManager.branch('experiment/new-format');",
+  "best_practices": ["每次变更记录changelog", "关联效果指标", "支持diff比较", "分支管理实验性修改"],
+  "common_mistakes": ["不记录changelog", "版本号不规范", "不关联效果指标"],
+  "error_cases": [{"error": "版本冲突", "solution": "实现合并策略和冲突解决机制"}, {"error": "找不到问题版本", "solution": "保留完整的版本历史和效果指标"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-engineering_prompt-rollback"], "next_skills": ["prompt-engineering_prompt-diff"], "related_skills": ["prompt-engineering_prompt-ci-cd"], "scenarios": ["团队协作", "变更管理", "审计追踪"]},
+  "related_terms": ["prompt-rollback", "prompt-diff", "prompt-ci-cd"],
+  "tags": ["version-control", "collaboration", "management"],
+  "source": "PromptOps最佳实践"
+}

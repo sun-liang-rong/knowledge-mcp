@@ -1,0 +1,37 @@
+{
+  "id": "database_replication",
+  "term": "Replication",
+  "translation": "复制",
+  "layer": "概念层",
+  "category": "database",
+  "sub_category": "高可用",
+  "difficulty": "advanced",
+  "definition": "将数据从一个数据库服务器复制到一个或多个服务器的技术，用于提高可用性和读取性能。",
+  "actual_meaning": "数据库复制是实现高可用和读扩展的核心技术。主从复制中，主库处理写操作，从库同步主库数据并处理读请求。复制可以是同步的（强一致但慢）或异步的（高性能但可能丢数据）。在生产环境中，复制是数据库架构的基础组件。",
+  "when_used": "1. 需要数据库高可用时\n2. 需要读写分离提升性能时\n3. 需要数据备份和灾难恢复时\n4. 需要跨地域部署降低延迟时\n5. 需要数据分析而不影响主库时",
+  "example": "```yaml\n# MySQL主从复制配置\n# 主库配置 (my.cnf)\nserver-id=1\nlog-bin=mysql-bin\nbinlog-format=ROW\nsync_binlog=1\ninnodb_flush_log_at_trx_commit=1\n\n# 从库配置 (my.cnf)\nserver-id=2\nrelay-log=relay-bin\nread_only=1\nsuper_read_only=1\n```\n\n```sql\n-- MySQL主从复制设置\n-- 主库创建复制用户\nCREATE USER 'repl'@'%' IDENTIFIED BY 'password';\nGRANT REPLICATION SLAVE ON *.* TO 'repl'@'%';\n\n-- 从库配置\nCHANGE MASTER TO\n  MASTER_HOST='master_host',\n  MASTER_USER='repl',\n  MASTER_PASSWORD='password',\n  MASTER_LOG_FILE='mysql-bin.000001',\n  MASTER_LOG_POS=0;\n\nSTART SLAVE;\nSHOW SLAVE STATUS;\\G\n```\n\n```typescript\n// Node.js中检测复制延迟\nimport mysql from 'mysql2/promise';\n\nasync function checkReplicationLag(slavePool: mysql.Pool) {\n  const [rows] = await slavePool.query('SHOW SLAVE STATUS');\n  const status = (rows as any[])[0];\n  const lag = status.Seconds_Behind_Master;\n\n  if (lag === null) {\n    console.error('复制已停止');\n  } else if (lag > 10) {\n    console.warn(`复制延迟: ${lag}秒`);\n  } else {\n    console.log(`复制正常，延迟: ${lag}秒`);\n  }\n  return lag;\n}\n\n// 根据延迟选择读库\nasync function readWithLagAwareness(\n  masterPool: mysql.Pool,\n  slavePool: mysql.Pool,\n  query: string,\n  maxLag: number = 5\n) {\n  const lag = await checkReplicationLag(slavePool);\n\n  if (lag === null || lag > maxLag) {\n    // 延迟过大，从主库读取\n    return masterPool.query(query);\n  }\n  return slavePool.query(query);\n}\n```",
+  "common_misunderstanding": "1. 复制等于备份：复制不能替代备份，误删数据也会同步到从库\n2. 从库永远一致：异步复制存在延迟，从库数据可能滞后\n3. 复制自动故障转移：需要额外工具如MHA、Orchestrator或ProxySQL实现自动切换",
+  "error_cases": [
+    {
+      "error": "复制延迟过大",
+      "description": "从库数据严重落后于主库",
+      "solution": "检查从库性能瓶颈，优化大事务，考虑并行复制"
+    },
+    {
+      "error": "复制中断",
+      "description": "从库SQL线程或IO线程停止",
+      "solution": "检查SHOW SLAVE STATUS中的错误信息，修复后重新启动复制"
+    },
+    {
+      "error": "数据不一致",
+      "description": "主从数据出现差异",
+      "solution": "使用pt-table-checksum检查，pt-table-sync修复"
+    }
+  ],
+  "related_terms": ["master-slave", "binlog", "high-availability", "failover", "read-write-splitting"],
+  "tags": ["数据库", "复制", "高可用", "主从架构"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

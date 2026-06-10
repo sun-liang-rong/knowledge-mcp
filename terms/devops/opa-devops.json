@@ -1,0 +1,19 @@
+{
+  "id": "devops_opa_devops",
+  "term": "Open Policy Agent (OPA)",
+  "translation": "开放策略代理",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "CNCF毕业的通用策略引擎，使用Rego语言定义策略，可集成到Kubernetes、API网关、CI/CD等多种场景。",
+  "actual_meaning": "OPA是一个通用的策略引擎，将策略决策从业务逻辑中解耦。Rego是其声明式策略语言。在Kubernetes中通过Gatekeeper集成，作为Admission Webhook执行策略。支持数据查询、策略评估和决策日志。可用于API授权、资源准入、数据过滤等多种场景。",
+  "when_used": "1. Kubernetes资源准入控制\n2. API授权和访问控制\n3. CI/CD策略检查\n4. Terraform/IaC合规检查",
+  "example": "```rego\n# Rego策略：只允许特定Registry\npackage kubernetes.admission\n\ndeny[msg] {\n  input.request.kind.kind == \"Pod\"\n  container := input.request.object.spec.containers[_]\n  not startswith(container.image, \"registry.example.com/\")\n  msg := sprintf(\"Image '%v' is not from approved registry\", [container.image])\n}\n\n# Gatekeeper ConstraintTemplate\napiVersion: templates.gatekeeper.sh/v1\nkind: ConstraintTemplate\nmetadata:\n  name: k8sallowedrepos\nspec:\n  crd:\n    spec:\n      names:\n        kind: K8sAllowedRepos\n      validation:\n        openAPIV3Schema:\n          type: object\n          properties:\n            repos:\n              type: array\n              items:\n                type: string\n  targets:\n    - target: admission.k8s.gatekeeper.sh\n      rego: |\n        package k8sallowedrepos\n        violation[{\"msg\": msg}] {\n          container := input.review.object.spec.containers[_]\n          not startswith(container.image, input.parameters.repos[_])\n          msg := sprintf(\"Image %v not allowed\", [container.image])\n        }\n```",
+  "best_practices": ["从简单策略开始逐步增加复杂度", "使用OPA Playground测试Rego策略", "为策略编写单元测试"],
+  "common_mistakes": ["Rego语法错误导致策略不生效", "策略过于复杂导致性能问题", "未考虑所有资源类型导致策略遗漏"],
+  "error_cases": [{"error": "Rego compilation error", "solution": "使用opa check命令验证Rego语法"}, {"error": "Policy not enforced", "solution": "检查Gatekeeper配置和Constraint资源是否正确创建"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["policy-engine", "admission-webhook"], "next_skills": [], "related_skills": ["kyverno"], "scenarios": ["Kubernetes策略管理", "API授权"]},
+  "related_terms": ["devops_policy_engine", "devops_kyverno"],
+  "tags": ["devops", "OPA", "策略", "Kubernetes", "CNCF"],
+  "source": "开发者知识图谱"
+}

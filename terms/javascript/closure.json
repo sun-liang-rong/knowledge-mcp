@@ -1,0 +1,25 @@
+{
+  "id": "js_closure",
+  "term": "Closure",
+  "translation": "闭包",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "函数能够访问其定义时所在的词法作用域，即使函数在该作用域之外执行。",
+  "actual_meaning": "闭包是JavaScript的核心概念。当一个函数内部定义了另一个函数，内部函数可以访问外部函数的变量，即使外部函数已经执行完毕。闭包常用于数据封装、回调函数、模块模式等场景。",
+  "when_used": "1. 数据封装和私有变量\n2. 回调函数和事件处理\n3. 模块模式\n4. 函数柯里化\n5. 防抖和节流",
+  "example": "```javascript\n// 1. 基础闭包\nfunction createCounter() {\n  let count = 0;\n  return {\n    increment: () => ++count,\n    decrement: () => --count,\n    getCount: () => count\n  };\n}\n\nconst counter = createCounter();\ncounter.increment();\ncounter.increment();\nconsole.log(counter.getCount()); // 2\n\n// 2. 数据封装\nfunction createPerson(name) {\n  let age = 0;\n  return {\n    getName: () => name,\n    getAge: () => age,\n    setAge: (newAge) => { age = newAge; }\n  };\n}\n\n// 3. 函数柯里化\nfunction multiply(a) {\n  return function(b) {\n    return a * b;\n  };\n}\nconst double = multiply(2);\ndouble(5); // 10\n\n// 4. 防抖\nfunction debounce(fn, delay) {\n  let timer;\n  return function(...args) {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn.apply(this, args), delay);\n  };\n}\n\n// 5. 模块模式\nconst Module = (function() {\n  let private = 0;\n  return {\n    publicMethod: () => ++private\n  };\n})();\n```",
+  "best_practices": ["避免内存泄漏", "及时释放不需要的引用", "使用闭包实现私有变量"],
+  "common_mistakes": ["循环中的闭包问题", "闭包导致内存泄漏", "不理解词法作用域"],
+  "error_cases": [{"error": "循环变量共享", "solution": "使用let或IIFE创建独立作用域"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "scope"],
+    "next_skills": ["higher_order_functions", "design_patterns"],
+    "related_skills": ["scope", "prototype", "this"],
+    "scenarios": ["数据封装", "回调函数", "模块化"]
+  },
+  "related_terms": ["scope", "lexical_environment", "garbage_collection", "memory_leak"],
+  "tags": ["JavaScript", "核心概念", "闭包"],
+  "source": "MDN JavaScript文档, JavaScript高级程序设计"
+}

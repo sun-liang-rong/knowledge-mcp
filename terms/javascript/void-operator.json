@@ -1,0 +1,19 @@
+{
+  "id": "javascript_void_operator",
+  "term": "void Operator",
+  "translation": "void 运算符",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "void 运算符对给定表达式求值并返回 undefined。无论操作数是什么值，void 总是返回 undefined。",
+  "actual_meaning": "void 在现代开发中很少使用，历史用途包括 void 0 获取 undefined（ES5 之前 undefined 可被覆盖）、void 在 href 中阻止页面跳转。现代代码中几乎不需要它。",
+  "when_used": "需要丢弃表达式的返回值、确保返回 undefined、void(0) 在旧式 HTML href 中使用。",
+  "example": "// void 总是返回 undefined\nvoid 0; // undefined\nvoid (1 + 2); // undefined\nvoid 'hello'; // undefined\nvoid function(){}(); // undefined\n\n// 历史用途：获取 undefined（ES5前）\n// 在 ES5 之前，undefined 可以被重新赋值\n// var undefined = 'oops'; // 可以被覆盖\n// 所以用 void 0 保证获取真正的 undefined\n\n// href 中使用\n// <a href=\"javascript:void(0)\">Click</a>\n\n// 现代用法：丢弃 Promise 结果\nvoid fetch('/api/log', { method: 'POST' });\n// 不关心结果，明确表示不需要 await",
+  "best_practices": ["现代代码中几乎不需要 void", "使用 void 丢弃 Promise 结果表示「fire and forget」", "不要使用 javascript:void(0)，使用事件监听器替代", "使用 undefined 关键字而非 void 0"],
+  "common_mistakes": ["在 href 中使用 javascript:void(0) 是不良实践", "误以为 void 是语句，它其实是运算符", "void 后面的表达式仍会被执行"],
+  "error_cases": [{"error": "void 的副作用", "solution": "void 后面的表达式仍会执行，只丢弃返回值"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_operators"], "next_skills": ["javascript_delete_operator"], "related_skills": ["javascript_null_undefined"], "scenarios": ["丢弃返回值", "历史代码维护"]},
+  "related_terms": ["undefined", "delete-operator", "operators"],
+  "tags": ["operator", "void", "undefined"],
+  "source": "ECMAScript Specification"
+}

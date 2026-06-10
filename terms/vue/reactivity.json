@@ -1,0 +1,51 @@
+{
+  "id": "vue_reactivity",
+  "term": "Reactivity System",
+  "translation": "响应式系统",
+  "category": "vue",
+  "sub_category": "核心机制",
+  "difficulty": "intermediate",
+  "definition": "Vue的核心机制，自动追踪数据变化并更新相关DOM。",
+  "实际含义": "Vue的响应式系统是其最核心的特性。Vue 2使用Object.defineProperty实现，Vue 3使用Proxy实现。当数据变化时，依赖该数据的组件会自动重新渲染。响应式系统包括响应式对象、计算属性、侦听器等。理解响应式原理对于编写高效Vue应用至关重要。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["vue_basics"],
+    "next_skills": ["vue_advanced", "performance"],
+    "related_skills": ["vue", "composition_api", "typescript"],
+    "scenarios": ["组件状态管理", "性能优化", "复杂逻辑处理"]
+  },
+  "when_used": [
+    "管理组件状态时",
+    "创建计算属性时",
+    "监听数据变化时",
+    "优化性能时"
+  ],
+  "example": "```vue\n<template>\n  <div>\n    <p>计数: {{ count }}</p>\n    <p>双倍: {{ doubleCount }}</p>\n    <p>全名: {{ fullName }}</p>\n    <button @click=\"increment\">增加</button>\n    <input v-model=\"firstName\" placeholder=\"名\">\n    <input v-model=\"lastName\" placeholder=\"姓\">\n  </div>\n</template>\n\n<script>\nimport { ref, computed, watch, watchEffect, reactive, toRefs } from 'vue';\n\nexport default {\n  setup() {\n    // 1. ref - 基础响应式引用\n    const count = ref(0);\n    const firstName = ref('张');\n    const lastName = ref('三');\n    \n    // 2. computed - 计算属性\n    const doubleCount = computed(() => count.value * 2);\n    \n    const fullName = computed({\n      get: () => `${firstName.value} ${lastName.value}`,\n      set: (newValue) => {\n        const names = newValue.split(' ');\n        firstName.value = names[0];\n        lastName.value = names[1] || '';\n      }\n    });\n    \n    // 3. watch - 侦听器\n    watch(count, (newValue, oldValue) => {\n      console.log(`count变化: ${oldValue} -> ${newValue}`);\n    }, { immediate: true });\n    \n    // 4. watchEffect - 自动追踪依赖\n    watchEffect(() => {\n      console.log(`当前计数: ${count.value}`);\n      console.log(`双倍: ${doubleCount.value}`);\n    });\n    \n    // 5. reactive - 对象响应式\n    const state = reactive({\n      user: {\n        name: '李四',\n        age: 25\n      },\n      items: ['a', 'b', 'c']\n    });\n    \n    // 6. toRefs - 解构响应式对象\n    const { user, items } = toRefs(state);\n    \n    // 7. 方法\n    const increment = () => {\n      count.value++;\n    };\n    \n    // 8. 深度侦听\n    watch(\n      () => state.user,\n      (newUser) => {\n        console.log('用户信息变化:', newUser);\n      },\n      { deep: true }\n    );\n    \n    // 9. 数组响应式\n    const addItem = () => {\n      state.items.push('d'); // 响应式\n    };\n    \n    // 10. 对象响应式注意事项\n    const addProperty = () => {\n      // Vue 3可以直接添加\n      state.user.email = 'test@example.com'; // 响应式\n    };\n    \n    return {\n      count,\n      firstName,\n      lastName,\n      fullName,\n      doubleCount,\n      increment,\n      state,\n      user,\n      items,\n      addItem,\n      addProperty\n    };\n  }\n};\n</script>\n\n<script setup>\n// Composition API with <script setup>\nimport { ref, computed, onMounted } from 'vue';\n\n// 响应式状态\nconst count = ref(0);\nconst items = ref([]);\n\n// 计算属性\nconst evenItems = computed(() => items.value.filter(item => item % 2 === 0));\n\n// 生命周期\nonMounted(() => {\n  console.log('组件已挂载');\n});\n\n// 方法\nconst increment = () => {\n  count.value++;\n};\n</script>\n```",
+  "common_misunderstanding": [
+    "Vue 2中直接修改数组索引：不会触发响应式更新",
+    "忘记.value：在setup中访问ref需要.value",
+    "过度使用watch：应该优先使用computed"
+  ],
+  "error_cases": [
+    {
+      "error": "视图不更新",
+      "description": "数据变化但视图没有重新渲染",
+      "solution": "检查是否正确使用响应式API，避免解构丢失响应式"
+    },
+    {
+      "error": "无限循环",
+      "description": "watch或computed导致无限更新",
+      "solution": "确保依赖正确，使用防抖或条件判断"
+    },
+    {
+      "error": "内存泄漏",
+      "description": "未清理的watch或事件监听器",
+      "solution": "使用onUnmounted清理，或使用watchEffect的返回函数"
+    }
+  ],
+  "related_terms": ["vue", "ref", "reactive", "computed", "watch", "composition_api"],
+  "tags": ["Vue", "响应式", "核心机制", "状态管理"],
+  "source": "Vue.js官方文档, Vue.js设计与实现, Vue Mastery教程",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

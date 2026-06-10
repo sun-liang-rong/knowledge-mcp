@@ -1,0 +1,19 @@
+{
+  "id": "backend_graphql_depth_limit",
+  "term": "GraphQL Depth Limiting",
+  "translation": "GraphQL 查询深度限制",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "限制 GraphQL 查询嵌套深度的安全机制，防止恶意深层嵌套查询导致服务器资源耗尽。",
+  "actual_meaning": "GraphQL 允许客户端自由组合查询，深度限制是防止 DoS 攻击的第一道防线，通常限制在 7-10 层。",
+  "when_used": "生产环境 GraphQL API 安全防护，防止恶意查询导致服务不可用。",
+  "example": "const depthLimit = require('graphql-depth-limit');\nconst server = new ApolloServer({\n  typeDefs,\n  resolvers,\n  validationRules: [depthLimit(10)]\n});",
+  "best_practices": ["配合复杂度分析一起使用", "根据实际业务设置合理深度", "记录被拒绝的查询以便分析"],
+  "common_mistakes": ["深度限制设置过严导致正常查询被拒", "仅使用深度限制不做复杂度分析", "未记录被拒绝的查询"],
+  "error_cases": [{"error": "Query exceeds maximum depth of 10", "solution": "简化查询嵌套结构或联系管理员调整限制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["graphql", "graphql-subscription"], "next_skills": ["graphql-complexity", "graphql-federation"], "related_skills": ["graphql-complexity"], "scenarios": ["API 安全防护", "查询优化", "生产环境部署"]},
+  "related_terms": ["graphql", "depth-limit", "security", "dos-protection"],
+  "tags": ["graphql", "security", "depth-limit", "api"],
+  "source": "GraphQL Security Best Practices"
+}

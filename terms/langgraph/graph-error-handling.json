@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_graph_error_handling",
+  "term": "Graph Error Handling",
+  "translation": "图错误处理",
+  "layer": "最佳实践层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph图中处理节点执行异常和图级错误的机制，包括节点级异常捕获、全局错误处理、重试策略、降级方案等，确保图的健壮执行。",
+  "实际_mean义": "图中的任何节点都可能抛出异常（LLM调用失败、工具执行错误等）。LangGraph提供了retry_policy在编译时配置重试策略，也可以在节点内部用try-except捕获异常并返回降级结果，避免整个图因单节点失败而终止。",
+  "when_used": "生产环境图的健壮性保障、需要自动重试和降级的场景。",
+  "example": "from langgraph.pregel import RetryPolicy\n\n# 编译时配置重试策略\napp = graph.compile(\n    retry_policy=RetryPolicy(max_attempts=3, initial_backoff=1.0)\n)\n\n# 节点级错误处理\ndef safe_agent_node(state: AgentState):\n    try:\n        response = llm.invoke(state['messages'])\n        return {'messages': [response]}\n    except RateLimitError:\n        return {'messages': [AIMessage(content='服务繁忙，请稍后重试')]}\n    except Exception as e:\n        return {'messages': [AIMessage(content=f'处理出错: {str(e)}')]}\n\n# 全局错误处理节点\ndef error_handler(state: AgentState):\n    return {'messages': [AIMessage(content='遇到问题，已切换到安全模式')]}",
+  "best_practices": ["编译时配置RetryPolicy处理瞬时故障", "节点内捕获异常返回降级结果", "建立全局错误处理节点兜底"],
+  "common_mistakes": ["节点未捕获异常导致整个图终止", "重试策略配置不当导致无效重试", "错误信息不传递给用户导致体验差"],
+  "error_cases": [{"error": "LLM API连续超时导致图执行阻塞", "solution": "配置RetryPolicy的指数退避，设置最大重试次数，失败后返回缓存结果或提示用户"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["graph-compile", "graph-builder"], "next_skills": ["graph-deployment", "graph-testing"], "related_skills": ["agent-error-handling", "checkpoint-lg"], "scenarios": ["生产环境健壮性", "错误恢复", "降级策略"]},
+  "related_terms": ["agent-error-handling", "graph-deployment", "graph-compile"],
+  "tags": ["langgraph", "error-handling", "robustness", "production"],
+  "source": "LangGraph Documentation - Error Handling"
+}

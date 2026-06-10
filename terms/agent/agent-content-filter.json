@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-content-filter",
+  "term": "Agent Content Filter",
+  "translation": "Agent内容过滤器",
+  "layer": "框架层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "对Agent交互中的所有内容（输入、输出、中间结果）进行分类和过滤的统一机制",
+  "actual_meaning": "不同于输入/输出过滤器的单向检查，内容过滤器是统一的内容安全系统。使用分类模型对内容进行多维度评估（毒性、偏见、事实性、相关性），支持自定义过滤规则和阈值",
+  "when_used": "全面的内容安全管理、合规性检查、品牌安全保护",
+  "example": "content_filter = {\n  classifier: 'moderation-model-v2',\n  categories: {\n    toxicity: { threshold: 0.7, action: 'block' },\n    bias: { threshold: 0.8, action: 'warn' },\n    pii: { threshold: 0.9, action: 'redact' },\n    factual_error: { threshold: 0.6, action: 'flag_for_review' }\n  },\n  apply_to: ['input', 'output', 'tool_results']\n};",
+  "best_practices": ["对所有内容通道应用统一过滤", "使用机器学习模型而非纯规则", "支持阈值动态调整", "提供过滤结果的解释"],
+  "common_mistakes": ["分类模型不够准确导致大量误判", "只过滤输出不过滤中间结果", "过滤规则不随业务变化更新"],
+  "error_cases": [{"error": "合法的技术讨论被标记为有毒内容", "solution": "使用领域特定的分类器或设置领域白名单"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["agent-safety"], "next_skills": ["agent-jailbreak-defense"], "related_skills": ["agent-input-filter", "agent-output-filter"], "scenarios": ["内容安全", "合规检查"]},
+  "related_terms": ["agent-input-filter", "agent-output-filter", "agent-safety"],
+  "tags": ["filter", "content", "moderation", "safety"],
+  "source": "Agent架构设计"
+}

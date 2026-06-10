@@ -1,0 +1,19 @@
+{
+  "id": "javascript_revealing_module",
+  "term": "Revealing Module Pattern",
+  "translation": "揭示模块模式",
+  "layer": "架构层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "揭示模块模式是模块模式的变体，在模块底部通过对象字面量集中定义公共接口，将所有函数定义在私有作用域中，最后「揭示」需要公开的方法。",
+  "actual_meaning": "比传统模块模式更清晰，代码底部一目了然地看到哪些是公共 API。所有函数在同一作用域定义，可以互相调用。",
+  "when_used": "需要清晰的模块接口定义、封装私有状态、在旧环境中使用模块化时。",
+  "example": "const ShoppingCart = (function() {\n  let items = []; // 私有\n  let discount = 0; // 私有\n\n  // 所有函数在私有作用域定义\n  function addItem(item) {\n    items.push(item);\n  }\n\n  function removeItem(id) {\n    items = items.filter(item => item.id !== id);\n  }\n\n  function getTotal() {\n    return items.reduce((sum, item) => sum + item.price, 0) * (1 - discount);\n  }\n\n  function setDiscount(rate) {\n    discount = Math.min(Math.max(rate, 0), 1);\n  }\n\n  function getItems() {\n    return [...items]; // 返回副本\n  }\n\n  // 揭示公共接口\n  return {\n    addItem,\n    removeItem,\n    getTotal,\n    setDiscount,\n    getItems\n  };\n})();\n\nShoppingCart.addItem({ id: 1, name: 'Book', price: 29.99 });\nShoppingCart.getTotal(); // 29.99\nShoppingCart.items; // undefined（私有）",
+  "best_practices": ["在文件底部集中定义公共接口", "私有函数之间可以互相调用", "返回接口对象应简洁明了", "现代项目使用 ES Module 替代"],
+  "common_mistakes": ["在揭示对象中使用函数表达式而非引用", "忘记私有函数可以访问私有变量", "返回的对象与内部状态共享引用"],
+  "error_cases": [{"error": "公共方法访问不到私有变量", "solution": "确保方法定义在 IIFE 内部而非揭示对象中"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_module_pattern", "javascript_closure"], "next_skills": ["javascript_es_modules"], "related_skills": ["javascript_singleton_pattern"], "scenarios": ["模块封装", "API 设计", "旧项目维护"]},
+  "related_terms": ["module-pattern", "es-modules", "IIFE"],
+  "tags": ["pattern", "module", "revealing", "encapsulation"],
+  "source": "Design Patterns"
+}

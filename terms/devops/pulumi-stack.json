@@ -1,0 +1,19 @@
+{
+  "id": "devops_pulumi-stack",
+  "term": "Pulumi Stack",
+  "translation": "Pulumi 堆栈",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "Pulumi Stack 是 Pulumi 中的部署实例，代表一个独立的环境配置（如 dev、staging、prod），拥有自己的配置值和状态。",
+  "actual_meaning": "Stack 是 Pulumi 管理多环境的核心抽象，每个 Stack 维护独立的基础设施状态和配置。",
+  "when_used": "需要管理同一项目的不同环境（开发、测试、生产）的基础设施时使用。",
+  "example": "# 创建和切换 stack\npulumi stack init dev\npulumi stack select dev\npulumi config set aws:region us-east-1\npulumi config set app:db_password secret123 --secret\n\n# 部署 stack\npulumi up\n\n# 查看 stack 输出\npulumi stack output",
+  "best_practices": ["使用 Pulumi Cloud 管理 Stack 状态", "敏感配置使用 --secret 标记加密", "使用 stack references 跨 Stack 引用资源", "在 CI/CD 中通过环境变量选择 Stack"],
+  "common_mistakes": ["Stack 状态存储在本地导致团队无法共享", "未加密敏感配置值", "删除 Stack 时未先销毁资源"],
+  "error_cases": [{"error": "stack 'prod' not found", "solution": "使用 pulumi stack init prod 创建 Stack 或 pulumi stack select 切换"}, {"error": "conflict: another update is currently in progress", "solution": "等待当前更新完成或使用 pulumi cancel 取消进行中的更新"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["infrastructure-as-code"], "next_skills": ["pulumi-state", "pulumi-component"], "related_skills": ["terraform", "cloudformation"], "scenarios": ["多环境管理", "基础设施部署", "团队协作"]},
+  "related_terms": ["pulumi-state", "pulumi-provider", "pulumi-component"],
+  "tags": ["pulumi", "infrastructure-as-code", "multi-environment"],
+  "source": "Pulumi Documentation"
+}

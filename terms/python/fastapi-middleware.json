@@ -1,0 +1,19 @@
+{
+  "id": "python_fastapi-middleware",
+  "term": "FastAPI Middleware",
+  "translation": "FastAPI 中间件",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "FastAPI 中间件是在请求处理前后执行的函数，基于 Starlette 的中间件系统，支持 CORS、HTTPS 重定向、GZip 压缩等内置中间件。",
+  "actual_meaning": "中间件在每个请求的处理链中插入逻辑，用于日志记录、认证检查、请求计时等跨切面关注点。",
+  "when_used": "需要在所有请求前后执行统一逻辑（如日志、计时、CORS）时使用。",
+  "example": "from fastapi import FastAPI, Request\nfrom fastapi.middleware.cors import CORSMiddleware\nimport time\n\napp = FastAPI()\n\n# CORS 中间件\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=['*'],\n    allow_credentials=True,\n    allow_methods=['*'],\n    allow_headers=['*'],\n)\n\n# 自定义中间件\n@app.middleware('http')\nasync def add_timing(request: Request, call_next):\n    start = time.perf_counter()\n    response = await call_next(request)\n    duration = time.perf_counter() - start\n    response.headers['X-Process-Time'] = str(duration)\n    return response",
+  "best_practices": ["CORS 中间件放在最前面", "中间件中使用 try/except 避免阻塞请求", "使用 BaseHTTPMiddleware 创建可复用中间件", "中间件逻辑保持轻量"],
+  "common_mistakes": ["中间件顺序错误导致 CORS 不生效", "中间件中执行耗时操作影响所有请求", "中间件异常未正确处理导致 500 错误"],
+  "error_cases": [{"error": "CORS error: No 'Access-Control-Allow-Origin' header", "solution": "确保 CORSMiddleware 已正确配置且在其他中间件之前添加"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["fastapi"], "next_skills": ["fastapi-security"], "related_skills": ["express-middleware", "django-middleware"], "scenarios": ["CORS 配置", "请求日志", "性能监控", "认证检查"]},
+  "related_terms": ["fastapi-depends", "fastapi-security"],
+  "tags": ["fastapi", "middleware", "cors", "asgi"],
+  "source": "FastAPI Documentation"
+}

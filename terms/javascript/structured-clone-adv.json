@@ -1,0 +1,19 @@
+{
+  "id": "javascript_structured_clone_adv",
+  "term": "Advanced structuredClone",
+  "translation": "structuredClone 高级用法",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "structuredClone 的高级用法包括自定义克隆（structuredClone with transfer）、处理循环引用、克隆特殊类型、以及 transferable 对象的使用。",
+  "actual_meaning": "structuredClone 是 Web 平台的标准深拷贝方案，支持循环引用、Date、RegExp、Map、Set、ArrayBuffer 等类型，但不能克隆函数、DOM 节点和某些特殊对象。",
+  "when_used": "需要深拷贝复杂对象、在 Worker 间传递数据、处理循环引用的数据结构时使用。",
+  "example": "// 基本深拷贝（支持特殊类型）\nconst original = {\n  date: new Date(),\n  regex: /test/gi,\n  map: new Map([['key', 'value']]),\n  set: new Set([1, 2, 3]),\n  buffer: new ArrayBuffer(8),\n  nested: { a: { b: { c: 1 } } }\n};\nconst clone = structuredClone(original);\n\n// 处理循环引用\nconst circular = { name: 'root' };\ncircular.self = circular; // 循环引用\nconst cloned = structuredClone(circular); // 正常工作\nconsole.log(cloned.self === cloned); // true\n\n// 使用 transferable（零拷贝）\nconst buffer = new ArrayBuffer(1024 * 1024);\nconst clone2 = structuredClone(buffer, { transfer: [buffer] });\nconsole.log(buffer.byteLength); // 0（已转移）\n\n// 不支持的类型\ntry {\n  structuredClone({ fn: () => {} }); // Error!\n} catch (e) {\n  console.log('Cannot clone functions');\n}",
+  "best_practices": ["使用 structuredClone 替代 JSON.parse(JSON.stringify())", "使用 transfer 选项进行零拷贝传递", "不能克隆的类型需要手动处理", "在 Worker 通信中使用 transferable"],
+  "common_mistakes": ["尝试克隆函数或 DOM 节点", "忘记 transfer 后原对象变为不可用", "在不支持的环境中需要 polyfill"],
+  "error_errors": [{"error": "Failed to execute 'structuredClone': ... cannot be cloned", "solution": "函数、DOM 节点等不可克隆类型需要从数据中移除"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_deep_clone", "javascript_structured_clone"], "next_skills": ["javascript_array_buffer_transfer"], "related_skills": ["javascript_web_workers", "javascript_shared_arraybuffer"], "scenarios": ["深拷贝", "Worker 通信", "数据传递"]},
+  "related_terms": ["structured-clone", "deep-clone", "ArrayBuffer", "transfer"],
+  "tags": ["structured-clone", "deep-clone", "transfer", "web-api"],
+  "source": "HTML Specification"
+}

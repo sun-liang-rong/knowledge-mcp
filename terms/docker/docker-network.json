@@ -1,0 +1,37 @@
+{
+  "id": "docker_docker_network",
+  "term": "Docker Network",
+  "translation": "Docker网络",
+  "layer": "术语层",
+  "category": "docker",
+  "sub_category": "网络通信",
+  "difficulty": "intermediate",
+  "definition": "Docker提供的容器网络模型，用于管理容器之间以及容器与外部网络之间的通信。",
+  "actual_meaning": "Docker网络决定了容器如何相互通信以及如何与外部世界通信。Docker提供三种内置网络驱动：bridge（桥接网络，默认模式，容器间通过虚拟网桥通信）、host（共享宿主机网络栈，性能最好但隔离性差）、none（无网络，完全隔离）。自定义网络还能提供自动DNS解析，使容器可以通过服务名互相访问。",
+  "when_used": "1. 多个容器之间需要通信时，如Web应用连接数据库\n2. 需要隔离不同应用的网络流量时\n3. 容器需要对外暴露服务或访问外部网络时",
+  "example": "```bash\n# 创建自定义桥接网络\ndocker network create mynetwork\n\n# 查看所有网络\ndocker network ls\n\n# 查看网络详情\ndocker network inspect mynetwork\n\n# 将容器连接到网络\ndocker run -d --name db \\\n  --network mynetwork \\\n  postgres:15\n\n# 运行时连接已有网络\ndocker network connect mynetwork mycontainer\n\n# 断开网络连接\ndocker network disconnect mynetwork mycontainer\n\n# 使用自定义网络，容器可通过名称访问\ndocker run -d --name app \\\n  --network mynetwork \\\n  -e DB_HOST=db \\\n  myapp:latest\n\n# 删除网络\ndocker network rm mynetwork\n\n# 清理未使用的网络\ndocker network prune\n```\n\n```yaml\n# docker-compose.yml中的网络配置\nversion: '3.8'\nservices:\n  web:\n    build: .\n    networks:\n      - frontend\n      - backend\n\n  api:\n    build: ./api\n    networks:\n      - backend\n\n  db:\n    image: postgres:15\n    networks:\n      - backend\n\n  nginx:\n    image: nginx:alpine\n    ports:\n      - \"80:80\"\n    networks:\n      - frontend\n\nnetworks:\n  frontend:\n    driver: bridge\n  backend:\n    driver: bridge\n    internal: true  # 不允许访问外部网络\n```",
+  "common_misunderstanding": "1. 使用默认bridge网络时容器间无法通过名称通信，应创建自定义网络\n2. 混淆端口映射和网络连接，-p是将容器端口映射到宿主机，--network是加入特定网络\n3. 在生产环境使用host网络模式，虽然性能好但丧失了网络隔离性",
+  "error_cases": [
+    {
+      "error": "容器间无法通信",
+      "description": "容器在同一网络但互相ping不通",
+      "solution": "确认容器在同一自定义网络中，检查是否有防火墙规则阻止通信"
+    },
+    {
+      "error": "DNS解析失败",
+      "description": "容器无法通过服务名访问其他容器",
+      "solution": "确保使用自定义网络（非默认bridge），检查容器名和服务名是否正确"
+    },
+    {
+      "error": "端口冲突",
+      "description": "启动容器时报端口已被占用",
+      "solution": "使用docker port检查端口占用，更换映射端口或停止冲突的容器"
+    }
+  ],
+  "related_terms": ["docker_container", "docker_docker_compose", "docker_dockerfile"],
+  "tags": ["docker", "网络", "容器通信", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

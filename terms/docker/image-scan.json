@@ -1,0 +1,19 @@
+{
+  "id": "docker_image_scan",
+  "term": "Image Scan",
+  "translation": "镜像安全扫描",
+  "layer": "工具层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "对 Docker 镜像进行漏洞扫描的安全工具，检测镜像中操作系统包和应用依赖的已知安全漏洞 (CVE)。",
+  "actual_meaning": "镜像扫描是容器安全的关键环节。常用工具包括 Trivy、Snyk、Grype 以及 Docker Scout。应在 CI/CD 中集成并在部署前执行。",
+  "when_used": "镜像发布前安全检查、CI/CD 安全门禁、定期安全审计、漏洞修复验证。",
+  "example": "# Trivy 扫描\ntrivy image myapp:latest\n# Docker Scout\nscout cves myapp:latest\n# CI 集成\ntrivy image --exit-code 1 --severity HIGH,CRITICAL myapp:latest",
+  "best_practices": ["CI/CD 中集成镜像扫描", "设置严重级别阈值阻断高危漏洞", "定期扫描已部署镜像", "生成 SBOM 满足合规要求"],
+  "common_mistakes": ["仅在构建时扫描不持续监控", "忽略低级别漏洞的累积风险", "扫描结果未及时修复"],
+  "error_cases": [{"error": "CVE database outdated", "solution": "更新漏洞数据库 trivy image --download-db-only"}, {"error": "scan timeout", "solution": "增加超时时间或使用缓存加速扫描"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-image", "docker-security"], "next_skills": ["docker-scout", "content-trust"], "related_skills": ["docker-scout", "docker-security"], "scenarios": ["CI/CD 安全门禁", "漏洞管理", "合规报告"]},
+  "related_terms": ["docker-scout", "docker-security", "content-trust", "docker-registry"],
+  "tags": ["docker", "security", "scanning", "vulnerability", "cve"],
+  "source": "https://docs.docker.com/engine/scan/"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "devops_release_management",
+  "term": "Release Management",
+  "translation": "发布管理",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "规划、协调和控制软件从开发到生产环境的发布过程的实践。",
+  "实际_meaning": "发布管理涵盖发布计划、版本管理、发布审批、部署执行、发布后验证等环节。现代发布管理趋向自动化：使用语义化版本自动确定版本号，使用conventional-commits自动生成变更日志，使用CI/CD自动执行发布流程。工具包括GitHub Releases、semantic-release、release-please等。",
+  "when_used": "1. 制定软件发布计划时\n2. 协调多个团队的发布节奏时\n3. 需要标准化发布流程时\n4. 需要管理发布审批流程时",
+  "example": "```yaml\n# GitHub Actions自动发布\nname: Release\non:\n  push:\n    branches: [main]\n\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '20'\n      - run: npm ci\n      - run: npm run build\n      - run: npx semantic-release\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}\n```\n\n```json\n// release-please配置\n// .release-please-manifest.json\n{\n  \"packages\": {\n    \".\": {\n      \"release-type\": \"node\",\n      \"package-name\": \"my-app\"\n    }\n  }\n}\n```\n\n```bash\n# 创建GitHub Release\ncurl -X POST https://api.github.com/repos/owner/repo/releases \\\n  -H \"Authorization: token $GITHUB_TOKEN\" \\\n  -d '{\n    \"tag_name\": \"v2.0.0\",\n    \"name\": \"Release 2.0.0\",\n    \"body\": \"## What\\'s Changed\\n- Feature A\\n- Fix B\",\n    \"draft\": false,\n    \"prerelease\": false\n  }'\n```",
+  "best_practices": [
+    "使用自动化工具管理版本号和变更日志",
+    "定义清晰的发布审批流程",
+    "使用发布分支（release branch）隔离发布准备",
+    "发布前进行完整的回归测试",
+    "维护详细的CHANGELOG"
+  ],
+  "common_mistakes": [
+    "手动管理版本号容易出错",
+    "没有标准化的发布流程导致发布混乱",
+    "发布后没有监控和验证"
+  ],
+  "error_cases": [
+    {"error": "发布到错误的环境", "solution": "使用环境变量和密钥区分环境，配置发布审批流程"},
+    {"error": "npm publish失败", "solution": "检查包名是否已存在，版本号是否重复，npm token是否有效"}
+  ],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["ci-cd", "semantic-versioning"],
+    "next_skills": ["deployment-strategy", "gitops"],
+    "related_skills": ["semantic-versioning", "changelog", "github-actions"],
+    "scenarios": ["软件发布", "版本管理", "发布审批"]
+  },
+  "related_terms": ["devops_semantic_versioning", "devops_ci_cd"],
+  "tags": ["devops", "release", "versioning", "management"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cloud_kms",
+  "term": "Key Management Service (KMS)",
+  "translation": "密钥管理服务",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS 提供的托管密钥管理服务，用于创建和管理加密密钥，保护数据安全。",
+  "actual_meaning": "KMS 是 AWS 加密体系的核心，提供托管密钥（CMK）的创建、轮换和访问控制。几乎所有 AWS 服务（S3、EBS、RDS、Lambda 等）都集成 KMS 实现数据加密。支持信封加密模式处理大量数据。",
+  "when_used": "数据加密（静态和传输中）、密钥轮换和管理、跨服务的统一加密策略、合规要求的加密保护。",
+  "example": "# KMS 加密操作\n# 创建 CMK\naws kms create-key \\\n  --description \"My application key\" \\\n  --key-usage ENCRYPT_DECRYPT\n\n# 加密数据\naws kms encrypt \\\n  --key-id alias/my-key \\\n  --plaintext fileb://secret.txt \\\n  --output text --query CiphertextBlob\n\n# 使用信封加密（Python）\nimport boto3\nkms = boto3.client('kms')\nresponse = kms.generate_data_key(KeyId='alias/my-key', KeySpec='AES_256')\nplaintext_key = response['Plaintext']\nencrypted_key = response['CiphertextBlob']",
+  "best_practices": ["使用别名（Alias）管理密钥便于轮换", "启用自动密钥轮换（每年一次）", "最小权限原则控制密钥访问", "使用信封加密处理大量数据降低成本"],
+  "common_mistakes": ["密钥策略过于宽松", "未启用自动密钥轮换", "直接使用 KMS 加密大量数据（成本高）", "删除密钥前未确认所有数据已解密"],
+  "error_cases": [{"error": "AccessDeniedException: User not authorized", "solution": "检查 KMS Key Policy 和 IAM Policy 是否允许该操作"}, {"error": "加密操作延迟高", "solution": "KMS 有请求配额限制，使用信封加密减少 KMS 调用次数"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["iam"], "next_skills": ["secrets-manager", "cloudtrail"], "related_skills": ["iam", "s3", "cloudtrail"], "scenarios": ["S3 数据加密", "数据库加密", "密钥轮换管理"]},
+  "related_terms": ["iam", "secrets-manager", "s3", "cloudtrail"],
+  "tags": ["cloud", "security", "encryption", "aws"],
+  "source": "AWS KMS 文档"
+}

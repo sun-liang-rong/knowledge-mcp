@@ -1,0 +1,19 @@
+{
+  "id": "linux_cgroup-io",
+  "term": "cgroup IO Controller",
+  "translation": "cgroup IO 控制器",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "cgroup IO 控制器用于限制和分配进程组的磁盘 I/O 带宽，支持 IOPS 和带宽限制。",
+  "actual_mean性": "cgroup IO 控制器防止某个进程的磁盘 I/O 影响其他进程，是容器 I/O 隔离的基础。",
+  "when_used": "需要限制进程的磁盘 I/O 时使用。",
+  "example": "# cgroup v2 IO 限制\n# 设置读取带宽限制（100MB/s）\necho '8:0 rbps=104857600' | sudo tee /sys/fs/cgroup/my-app/io.max\n\n# 设置写入带宽限制（50MB/s）\necho '8:0 wbps=52428800' | sudo tee /sys/fs/cgroup/my-app/io.max\n\n# 设置 IOPS 限制\necho '8:0 riops=1000 wiops=500' | sudo tee /sys/fs/cgroup/my-app/io.max\n\n# 设置 IO 权重\necho '50' | sudo tee /sys/fs/cgroup/my-app/io.weight\n\n# 查看 IO 统计\ncat /sys/fs/cgroup/my-app/io.stat\n\n# Docker 中限制 IO\ndocker run --device-write-bps /dev/sda:50mb my-image\ndocker run --device-read-iops /dev/sda:1000 my-image",
+  "best_practices": ["使用 io.max 设置带宽硬限制", "使用 io.weight 设置相对权重", "监控 io.stat 了解实际 I/O 使用", "根据存储设备类型调整限制"],
+  "common_mistakes": ["设备号不正确导致限制无效", "IOPS 限制过低导致性能下降", "未考虑存储设备的实际带宽"],
+  "error_cases": [{"error": "IO throttled", "solution": "增加 io.max 限制或优化应用 I/O 模式"}, {"error": "Invalid device number", "solution": "使用 lsblk 确认设备号"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["cgroup"], "next_skills": ["cgroup-net"], "related_skills": ["ionice"], "scenarios": ["容器 I/O 限制", "磁盘带宽控制", "IOPS 限制"]},
+  "related_terms": ["cgroup-cpu", "cgroup-memory"],
+  "tags": ["cgroup", "io", "resource-management", "containers"],
+  "source": "Linux Kernel Documentation - cgroup v2"
+}

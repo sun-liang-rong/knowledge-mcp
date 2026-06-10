@@ -1,0 +1,19 @@
+{
+  "id": "frontend_prefetch_hint",
+  "term": "Prefetch Hint",
+  "translation": "预获取提示",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "通过 <link rel='prefetch'> 告知浏览器用户可能在未来导航中需要的资源，在空闲时以最低优先级下载并缓存。",
+  "actual_meaning": "prefetch 是投机性预加载，浏览器在空闲带宽时以 Lowest 优先级下载资源并存入 HTTP 缓存。适用于下一页的 JS/CSS、用户可能点击的链接对应的页面资源。与 preload 不同，prefetch 不保证一定使用，浏览器可以忽略。Speculation Rules API 是 prefetch 的现代替代。",
+  "when_used": "1. 预获取下一页的资源\n2. 预获取用户可能访问的页面\n3. 预获取懒加载模块的资源\n4. SPA 路由切换前预获取",
+  "example": "```html\n<!-- 预获取下一页资源 -->\n<link rel='prefetch' href='/next-page.js'>\n<link rel='prefetch' href='/next-page.css'>\n\n<!-- 预获取懒加载图片 -->\n<link rel='prefetch' href='/gallery-large.webp'>\n```\n```javascript\n// JS 动态预获取\nfunction prefetchPage(url) {\n  const link = document.createElement('link');\n  link.rel = 'prefetch';\n  link.href = url;\n  document.head.appendChild(link);\n}\n\n// 路由级预获取（React Router 示例）\nconst Dashboard = React.lazy(() => import('./Dashboard'));\nfunction Nav() {\n  return (\n    <Link\n      to='/dashboard'\n      onMouseEnter={() => import('./Dashboard')}\n    >\n      Dashboard\n    </Link>\n  );\n}\n\n// Speculation Rules API（现代替代）\n<script type='speculationrules'>\n{\n  \"prefetch\": [{\"urls\": [\"/about\", \"/products\"]}]\n}\n</script>\n```",
+  "best_practices": ["结合用户行为（hover、scroll）触发预获取", "使用 Speculation Rules API 替代手动 prefetch", "预获取的资源应有合理的缓存策略", "监控预获取命中率评估效果"],
+  "common_mistakes": ["将 prefetch 当作 preload 使用（优先级低，可能来不及）", "预获取过多资源浪费带宽", "prefetch 的资源缓存策略不当导致重复下载", "在慢网络下 prefetch 反而拖慢当前页面"],
+  "error_cases": [{"error": "prefetch 的资源未命中", "solution": "检查用户是否实际访问了预获取的页面，优化触发时机"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["preload-hint"], "next_skills": ["service-worker-cache"], "related_skills": ["preconnect-hint", "modulepreload"], "scenarios": ["SPA 路由预加载", "用户行为预测", "页面切换加速"]},
+  "related_terms": ["preload-hint", "preconnect-hint", "modulepreload"],
+  "tags": ["frontend", "性能", "加载", "资源提示"],
+  "source": "开发者知识图谱"
+}

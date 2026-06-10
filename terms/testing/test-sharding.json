@@ -1,0 +1,19 @@
+{
+  "id": "testing_test-sharding",
+  "term": "Test Sharding",
+  "translation": "测试分片",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "将测试套件拆分为多个分片在不同机器或容器上并行执行的技术，用于加速大型项目的CI执行。",
+  "实际_mean义": "测试分片将测试套件分成N份，每份在独立的CI runner上运行。所有分片并行执行，取最慢的分片时间作为总时间。支持按文件、按测试数量或按历史执行时间分片。GitHub Actions、CircleCI等都支持矩阵策略实现分片。",
+  "when_used": "1. 大型测试套件CI加速\n2. 多runner并行执行\n3. CI时间优化",
+  "example": "```yaml\n# GitHub Actions测试分片\ncode\nname: Test Sharding\non: [push, pull_request]\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        shard: [1, 2, 3, 4]\n        total-shards: [4]\n    \n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 20\n      - run: npm ci\n      - name: Run tests (shard ${{ matrix.shard }}/${{ matrix.total-shards }})\n        run: npx vitest --shard=${{ matrix.shard }}/${{ matrix.total-shards }}\n        \n  # 合并结果\n  report:\n    needs: test\n    runs-on: ubuntu-latest\n    if: always()\n    steps:\n      - name: Merge reports\n        run: |\n          # 合并所有分片的测试报告\n          npx vitest --merge-reports\n```\n\n```javascript\n// Vitest分片配置\n// npx vitest --shard=1/4  # 第1个分片（共4个）\n// npx vitest --shard=2/4  # 第2个分片\n// npx vitest --shard=3/4  # 第3个分片\n// npx vitest --shard=4/4  # 第4个分片\n\n// 智能分片 - 基于历史执行时间\nasync function createBalancedShards(tests, numShards) {\n  // 获取历史执行时间\n  const timings = await getTestTimings();\n  \n  // 按执行时间排序\n  const sorted = tests.sort((a, b) => \n    (timings[b] || 1000) - (timings[a] || 1000)\n  );\n  \n  // 贪心算法分配\n  const shards = Array.from({ length: numShards }, () => ({\n    tests: [],\n    totalTime: 0\n  }));\n  \n  for (const test of sorted) {\n    // 找到总时间最小的分片\n    const minShard = shards.reduce((min, shard) => \n      shard.totalTime < min.totalTime ? shard : min\n    );\n    \n    minShard.tests.push(test);\n    minShard.totalTime += timings[test] || 1000;\n  }\n  \n  return shards;\n}\n\n// 并行度计算\nfunction calculateOptimalShards(totalTests, avgTestTime, targetTime) {\n  // 分片数 = ceil(总测试数 * 平均时间 / 目标时间)\n  return Math.ceil((totalTests * avgTestTime) / targetTime);\n}\n```",
+  "best_practices": ["基于执行时间平衡分片", "合并所有分片的测试报告", "监控各分片执行时间差异", "根据CI时间目标调整分片数"],
+  "common_mistakes": ["分片不均匀导致某些分片过慢", "不合并测试报告", "分片数过多增加开销", "不考虑启动时间"],
+  "error_cases": [{"error": "分片不均衡", "solution": "使用基于时间的智能分片"}, {"error": "报告不完整", "solution": "配置报告合并步骤"}, {"error": "CI时间未改善", "solution": "分析瓶颈分片，优化测试"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["test-parallel", "test-ci"], "next_skills": ["test-ci", "ci-optimization"], "related_skills": ["test-parallel", "test-ci", "github-actions"], "scenarios": ["CI加速", "大型项目优化", "多runner并行"]},
+  "related_terms": ["test-parallel", "test-ci", "github-actions"],
+  "tags": ["测试", "测试分片", "CI优化", "并行执行"],
+  "source": "Vitest分片文档, CI/CD最佳实践"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "git_git-worktree-list",
+  "term": "git worktree list",
+  "translation": "Git工作树列表",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "列出与当前仓库关联的所有工作树（worktree），显示每个工作树的路径、当前分支和HEAD提交。",
+  "actual_meaning": "worktree list是管理多个工作树的入口命令。每个Git仓库可以有多个工作树，分别检出不同的分支，实现并行开发。list命令帮助了解当前仓库有哪些活跃的工作树。",
+  "when_used": "1. 查看仓库中所有工作树\n2. 管理并行开发环境\n3. 确认工作树的分支状态\n4. 清理前检查活动工作树\n5. 调试worktree相关问题",
+  "example": "```bash\n# 列出所有工作树\ngit worktree list\n# /home/user/project          abc1234 [main]\n# /home/user/project-feature  def5678 [feature]\n# /home/user/project-hotfix   ghi9012 [hotfix]\n\n# 详细模式\ngit worktree list --verbose\n\n# 包含前缀路径\ngit worktree list --porcelain\n# 输出机器可读格式\n\n# 过滤已锁定的工作树\ngit worktree list | grep -v locked\n\n# 添加新工作树\ngit worktree add ../feature-work feature-branch\n\n# 列出后添加\ngit worktree list\ngit worktree add -b hotfix ../hotfix-work main\n\ngit worktree list\n```",
+  "best_practices": ["定期list检查是否有遗忘的工作树", "用--porcelain格式便于脚本解析", "清理不用的工作树释放磁盘空间"],
+  "common_mistakes": ["不检查list就删除目录导致工作树损坏", "混淆worktree和submodule", "不理解主目录也是一个worktree"],
+  "error_cases": [{"error": "工作树显示为bare", "solution": "检查.git文件是否正确指向主仓库"}, {"error": "list显示损坏的工作树", "solution": "用git worktree repair或手动删除"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["git-worktree"], "next_skills": ["git-worktree-move", "git-worktree-remove"], "related_skills": ["git-branch"], "scenarios": ["并行开发", "多分支管理"]},
+  "related_terms": ["git-worktree-move", "git-worktree-remove", "worktree"],
+  "tags": ["git", "worktree", "list", "management"],
+  "source": "Git官方文档 git-worktree(1)"
+}

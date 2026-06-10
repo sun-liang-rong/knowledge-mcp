@@ -1,0 +1,19 @@
+{
+  "id": "security_compliance",
+  "term": "Compliance",
+  "translation": "合规性",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "确保组织的信息安全实践符合相关法律法规、行业标准和合同要求的过程。",
+  "actual_meaning": "合规性是企业安全的基础要求。主要标准包括：GDPR（欧盟数据保护）、SOC2（服务组织控制）、HIPAA（医疗信息保护）、PCI DSS（支付卡安全）、ISO27001（信息安全管理体系）。合规不仅是法律要求，也是建立客户信任的基础。",
+  "when_used": "1. 数据保护合规（GDPR）\n2. 支付安全合规（PCI DSS）\n3. 医疗信息合规（HIPAA）\n4. 云服务合规（SOC2）\n5. 信息安全管理体系（ISO27001）",
+  "example": "```javascript\n// GDPR合规实施\n\n// 1. 数据最小化 - 只收集必要数据\nconst userDataSchema = {\n  email: { required: true, purpose: 'authentication' },\n  name: { required: true, purpose: 'identification' },\n  phone: { required: false, purpose: 'contact' }\n};\n\n// 2. 用户同意管理\nconst consentSchema = {\n  userId: String,\n  purposes: [{\n    purpose: String,  // 'marketing', 'analytics', 'personalization'\n    granted: Boolean,\n    timestamp: Date,\n    version: String\n  }]\n};\n\napp.post('/api/consent', async (req, res) => {\n  const { purposes } = req.body;\n  await Consent.updateOne(\n    { userId: req.user.id },\n    { purposes, updatedAt: new Date() },\n    { upsert: true }\n  );\n  res.json({ message: 'Consent updated' });\n});\n\n// 3. 数据访问请求（DSAR）\napp.get('/api/my-data', authenticate, async (req, res) => {\n  const userData = await User.findById(req.user.id);\n  const orders = await Order.find({ userId: req.user.id });\n  const logs = await AuditLog.find({ userId: req.user.id });\n  \n  res.json({\n    personal: userData,\n    orders,\n    activityLogs: logs,\n    exportedAt: new Date()\n  });\n});\n\n// 4. 数据删除权（被遗忘权）\napp.delete('/api/my-account', authenticate, async (req, res) => {\n  await User.findByIdAndUpdate(req.user.id, { \n    deleted: true,\n    deletedAt: new Date()\n  });\n  // 异步删除关联数据\n  await deleteUserData(req.user.id);\n  res.json({ message: 'Account scheduled for deletion' });\n});\n\n// 5. 数据泄露通知\nasync function notifyDataBreach(incident) {\n  // 72小时内通知监管机构\n  await notifyRegulator({\n    organization: process.env.COMPANY_NAME,\n    incident,\n    affectedUsers: incident.affectedCount,\n    measures: incident.mitigationSteps\n  });\n  \n  // 通知受影响用户\n  await sendBreachNotification(incident.affectedUsers, {\n    what: incident.description,\n    impact: incident.dataTypes,\n    actions: incident.userActions\n  });\n}\n```",
+  "best_practices": ["从项目开始就考虑合规要求", "实施隐私设计（Privacy by Design）", "定期进行合规审计", "保持合规文档更新"],
+  "common_mistakes": ["事后补救合规问题", "合规文档不更新", "不培训员工合规意识", "忽略跨境数据传输合规"],
+  "error_cases": [{"error": "合规违规", "solution": "进行差距分析，制定整改计划"}, {"error": "数据泄露", "solution": "启动事件响应，按要求通知"}, {"error": "审计不通过", "solution": "识别不合规项，优先整改"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["security-basics", "legal-basics"], "next_skills": ["security-audit", "privacy-engineering"], "related_skills": ["gdpr", "soc2", "security-audit"], "scenarios": ["数据保护", "支付安全", "云服务合规"]},
+  "related_terms": ["gdpr", "soc2", "hipaa", "pci-dss", "iso27001"],
+  "tags": ["安全", "合规", "数据保护", "法规"],
+  "source": "GDPR, SOC2, HIPAA, PCI DSS, ISO27001"
+}

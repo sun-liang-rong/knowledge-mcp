@@ -1,0 +1,19 @@
+{
+  "id": "networking_icmp",
+  "term": "ICMP (Internet Control Message Protocol)",
+  "translation": "互联网控制消息协议",
+  "layer": "术语层",
+  "category": "networking",
+  "difficulty": "beginner",
+  "definition": "用于在 IP 网络中发送控制消息和错误报告的协议",
+  "actual_meaning": "ICMP 用于网络诊断（ping、traceroute）和错误报告（目的不可达、超时等），是网络排障的基础工具",
+  "when_used": "网络连通性测试、路径追踪、网络故障诊断",
+  "example": "# ping 测试连通性\nping -c 4 8.8.8.8\n# traceroute 追踪路径\ntraceroute example.com\n# Windows\ntracert example.com\n# ICMP 类型\n# Type 0: Echo Reply\n# Type 3: Destination Unreachable\n# Type 8: Echo Request\n# Type 11: Time Exceeded\n# MTR 综合诊断\nmtr example.com",
+  "best_practices": ["使用 ping 作为基础连通性测试", "使用 traceroute 定位网络路径问题", "了解常见 ICMP 类型含义"],
+  "common_mistakes": ["防火墙阻止 ICMP 导致 ping 失败", "误以为 ping 不通就是网络不通", "忽略 ICMP 错误消息中的有用信息"],
+  "error_cases": [{"error": "ping 超时但服务可访问", "solution": "检查防火墙是否阻止 ICMP，使用 TCP 端口探测替代"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["ip-address"], "next_skills": ["igmp"], "related_skills": ["arp", "ip-address"], "scenarios": ["网络诊断", "连通性测试"]},
+  "related_terms": ["ip-address", "arp"],
+  "tags": ["icmp", "ping", "diagnostics"],
+  "source": "RFC 792"
+}

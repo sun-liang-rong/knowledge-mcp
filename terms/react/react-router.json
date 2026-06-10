@@ -1,0 +1,27 @@
+{
+  "id": "react_react-router",
+  "term": "React Router",
+  "translation": "路由",
+  "layer": "框架层",
+  "category": "react",
+  "sub_category": "路由",
+  "difficulty": "beginner",
+  "definition": "React Router是React生态中最主流的路由库，负责管理应用中的页面导航和URL映射，支持声明式路由配置、嵌套路由、动态路由参数、路由守卫等功能。",
+  "actual_meaning": "React Router v6采用基于React组件的声明式路由定义方式，核心组件包括BrowserRouter、Routes、Route、Link、NavLink等。它使用嵌套路由和Outlet实现页面布局嵌套，支持loader和action实现数据预加载（与框架集成时）。useNavigate、useParams、useSearchParams等Hook用于编程式导航和参数获取。",
+  "when_used": "1. 构建多页面SPA应用，需要URL与页面组件的映射\n2. 需要嵌套布局（如侧边栏+内容区）的管理后台\n3. 需要路由参数、查询参数、路由守卫等导航功能",
+  "example": "```jsx\nimport { BrowserRouter, Routes, Route, Link, useParams, useNavigate, Outlet } from 'react-router-dom';\n\n// 基础路由配置\nfunction App() {\n  return (\n    <BrowserRouter>\n      <nav>\n        <Link to=\"/\">首页</Link>\n        <Link to=\"/about\">关于</Link>\n        <Link to=\"/users\">用户</Link>\n      </nav>\n      <Routes>\n        <Route path=\"/\" element={<Home />} />\n        <Route path=\"/about\" element={<About />} />\n        <Route path=\"/users\" element={<Layout />}>\n          <Route index element={<UserList />} />\n          <Route path=\":id\" element={<UserDetail />} />\n        </Route>\n      </Routes>\n    </BrowserRouter>\n  );\n}\n\n// 嵌套路由布局\nfunction Layout() {\n  return (\n    <div>\n      <h1>用户管理</h1>\n      <Outlet /> {/* 子路由渲染位置 */}\n    </div>\n  );\n}\n\n// 路由参数\nfunction UserDetail() {\n  const { id } = useParams();\n  const navigate = useNavigate();\n  return (\n    <div>\n      <h2>用户 {id}</h2>\n      <button onClick={() => navigate('/users')}>返回列表</button>\n    </div>\n  );\n}\n```",
+  "common_misunderstanding": "1. 混淆React Router v5和v6的API，v6使用element代替component，使用Routes代替Switch\n2. 认为React Router只支持浏览器环境，实际上还有react-router-native支持React Native",
+  "error_cases": [
+    {
+      "error": "useNavigate may be used only in the context of a Router",
+      "description": "在BrowserRouter外部使用了useNavigate等路由Hook",
+      "solution": "确保使用路由Hook的组件位于BrowserRouter组件的子树中"
+    }
+  ],
+  "related_terms": ["react_nextjs"],
+  "tags": ["react", "路由", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

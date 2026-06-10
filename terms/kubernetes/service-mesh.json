@@ -1,0 +1,37 @@
+{
+  "id": "kubernetes_service_mesh",
+  "term": "Service Mesh",
+  "translation": "服务网格",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "sub_category": "网络",
+  "difficulty": "advanced",
+  "definition": "Service Mesh是一种基础设施层，通过在每个服务实例旁部署代理（sidecar），透明地处理服务间通信的安全、可观测性和流量管理。",
+  "actual_meaning": "Service Mesh将服务通信的复杂性从业务代码中抽离，下沉到基础设施层。每个Pod注入一个sidecar代理（如Envoy），所有出入流量都经过代理处理。Service Mesh提供两大核心功能：数据平面（Data Plane）负责实际的流量转发、负载均衡、熔断；控制平面（Control Plane）负责配置分发、证书管理、策略下发。主流实现包括Istio（功能最全）、Linkerd（轻量简洁）、Cilium Service Mesh（基于eBPF）。",
+  "when_used": "1. 微服务架构中统一管理服务间通信\n2. 实现金丝雀发布、蓝绿部署等高级流量管理\n3. 自动实现mTLS加密，保障服务间通信安全\n4. 获取服务间的调用链路、延迟、错误率等可观测数据",
+  "example": "```yaml\n# Istio流量管理示例 - 金丝雀发布\napiVersion: networking.istio.io/v1beta1\nkind: VirtualService\nmetadata:\n  name: myapp-vs\nspec:\n  hosts:\n    - myapp\n  http:\n    - match:\n        - headers:\n            x-canary:\n              exact: \"true\"\n      route:\n        - destination:\n            host: myapp\n            subset: v2\n    - route:\n        - destination:\n            host: myapp\n            subset: v1\n          weight: 90\n        - destination:\n            host: myapp\n            subset: v2\n          weight: 10\n---\napiVersion: networking.istio.io/v1beta1\nkind: DestinationRule\nmetadata:\n  name: myapp-dr\nspec:\n  host: myapp\n  subsets:\n    - name: v1\n      labels:\n        version: v1\n    - name: v2\n      labels:\n        version: v2\n```\n\n```yaml\n# Istio安全策略 - 强制mTLS\napiVersion: security.istio.io/v1beta1\nkind: PeerAuthentication\nmetadata:\n  name: default\n  namespace: production\nspec:\n  mtls:\n    mode: STRICT\n```\n\n```bash\n# 安装Istio\nistioctl install --set profile=default\n\n# 为命名空间启用sidecar自动注入\nkubectl label namespace production istio-injection=enabled\n\n# 查看Istio组件状态\nistioctl analyze\nkubectl get pods -n istio-system\n\n# 查看流量路由\nistioctl proxy-config routes <pod-name> -n production\n```",
+  "common_misunderstanding": "1. 认为Service Mesh可以替代API Gateway，两者关注点不同——Mesh处理东西向流量，Gateway处理南北向流量\n2. 在服务数量很少（少于10个）时引入Service Mesh，增加了不必要的复杂性\n3. 忽视sidecar代理带来的额外资源开销和延迟，需要合理配置资源限制",
+  "error_cases": [
+    {
+      "error": "服务间通信突然中断",
+      "description": "mTLS配置变更导致证书不匹配",
+      "solution": "检查PeerAuthentication策略，确认sidecar代理正常运行，使用istioctl proxy-status排查"
+    },
+    {
+      "error": "Pod启动时应用无法连接依赖服务",
+      "description": "sidecar代理尚未就绪但应用已开始运行",
+      "solution": "配置holdApplicationUntilProxyStarts或使用istio-proxy的startupProbe"
+    },
+    {
+      "error": "高延迟和CPU占用",
+      "description": "Sidecar代理资源消耗过大",
+      "solution": "调整sidecar的资源限制，优化Envoy配置，考虑使用Cilium eBPF方案减少开销"
+    }
+  ],
+  "related_terms": ["kubernetes_service", "kubernetes_ingress", "kubernetes_network_policy"],
+  "tags": ["kubernetes", "网络", "微服务", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

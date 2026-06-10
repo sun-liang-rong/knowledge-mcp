@@ -1,0 +1,21 @@
+{
+  "id": "pe_prompt_chaining",
+  "term": "Prompt Chaining",
+  "translation": "提示链",
+  "layer": "框架层",
+  "category": "prompt-engineering",
+  "sub_category": "提示词设计",
+  "difficulty": "intermediate",
+  "definition": "将复杂任务分解为多个简单步骤，每个步骤的输出作为下一步的输入，串联多个提示词完成任务。",
+  "actual_meaning": "Prompt Chaining通过任务分解来处理复杂问题。每个步骤专注于一个子任务，降低了单步的复杂度，提高了整体可靠性。在实际应用中，常用于文档处理流水线、多阶段分析和复杂推理任务。",
+  "when_used": "1. 复杂文档处理和分析\n2. 多阶段数据转换\n3. 需要中间验证的推理\n4. 长文本生成和编辑",
+  "example": "```\n步骤1: 提取文档中的关键信息\n步骤2: 对关键信息进行分类\n步骤3: 根据分类结果生成摘要\n步骤4: 翻译摘要为目标语言\n```",
+  "common_misunderstanding": "1. 链条过长导致错误累积\n2. 忽略中间结果的质量检查\n3. 不考虑延迟和成本的增加",
+  "error_cases": [{"error": "错误传播", "description": "早期步骤的错误在后续步骤中放大", "solution": "在每个步骤后添加验证和纠错机制"}],
+  "related_terms": ["prompt_template", "sequential_prompting", "task_decomposition", "pipeline"],
+  "tags": ["prompt-engineering", "提示词设计", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

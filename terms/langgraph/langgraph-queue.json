@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-queue",
+  "term": "LangGraph Queue",
+  "translation": "LangGraph队列",
+  "layer": "架构层",
+  "category": "langgraph",
+  "difficulty": "advanced",
+  "definition": "LangGraph中使用消息队列管理图执行请求的机制，支持异步处理、负载均衡和请求缓冲，使用Redis/RabbitMQ等实现。",
+  "实际_meaning": "在实际开发中用于高并发场景下的请求缓冲、异步处理、任务分发和负载均衡。",
+  "实际_meaning": "在实际开发中用于高并发场景下的请求缓冲、异步处理、任务分发和负载均衡。",
+  "when_used": "高并发Agent服务、需要异步处理大量请求、需要任务优先级和重试机制时使用。",
+  "example": "# 使用Redis作为消息队列\nimport redis\nimport json\n\nr = redis.Redis()\n\n# 生产者：将任务放入队列\ndef enqueue_task(task_data):\n    r.lpush('langgraph:tasks', json.dumps(task_data))\n\n# 消费者：从队列取出并执行\ndef worker():\n    while True:\n        _, task = r.brpop('langgraph:tasks')\n        task_data = json.loads(task)\n        try:\n            result = graph.invoke(task_data['input'])\n            r.set(f\"result:{task_data['id']}\", json.dumps(result))\n        except Exception as e:\n            r.lpush('langgraph:failed', task)",
+  "best_practices": ["使用死信队列处理失败任务", "配置消费者并发数", "监控队列长度和处理速度"],
+  "common_mistakes": ["队列积压导致响应延迟", "未处理消费者崩溃的情况", "消息丢失导致任务遗漏"],
+  "error_cases": [{"error": "队列积压严重", "solution": "增加消费者数量，优化任务处理速度，配置队列最大长度"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["langgraph_deploy", "langgraph_schedule"], "next_skills": ["langgraph_scale", "langgraph_distributed"], "related_skills": ["langgraph_schedule", "langgraph_deploy"], "scenarios": ["高并发", "异步处理", "负载均衡"]},
+  "related_terms": ["Redis Queue", "RabbitMQ", "Celery", "task-queue"],
+  "tags": ["队列", "异步", "高并发", "分布式"],
+  "source": "LangGraph官方文档"
+}

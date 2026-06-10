@@ -1,0 +1,19 @@
+{
+  "id": "javascript_optional_catch_binding",
+  "term": "Optional Catch Binding",
+  "translation": "可选的 catch 绑定",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "ES2019 特性，允许 catch 语句省略错误参数绑定，即 catch {} 而非 catch(e) {}，在不需要使用错误对象时使代码更简洁。",
+  "actual_meaning": "当 catch 块不需要访问错误对象时，可以省略参数，避免未使用变量的 lint 警告，使代码更干净。",
+  "when_used": "catch 块只需要处理错误但不需要错误详情时使用，如简单的重试逻辑或降级处理。",
+  "example": "// ES2019 之前\ntry {\n  JSON.parse(str);\n} catch (e) {\n  // e 未使用，lint 会警告\n  console.log('Invalid JSON');\n}\n\n// ES2019 之后\ntry {\n  JSON.parse(str);\n} catch {\n  console.log('Invalid JSON');\n}\n\n// 实际应用\nasync function fetchData(url) {\n  try {\n    return await fetch(url);\n  } catch {\n    return fetch(fallbackUrl);\n  }\n}",
+  "best_practices": ["不需要错误对象时使用 catch {}", "需要错误信息时仍然使用 catch(e)", "配合 ESLint 的 no-unused-vars 规则使用"],
+  "common_mistakes": ["在需要错误信息时误用了 catch {}", "某些旧环境不支持此语法"],
+  "error_cases": [{"error": "Unexpected token", "solution": "检查运行环境是否支持 ES2019，必要时使用 Babel 转译"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["javascript_error_handling"], "next_skills": ["javascript_error_cause", "javascript_aggregate_error"], "related_skills": ["javascript_async_await"], "scenarios": ["错误降级处理", "重试逻辑", "日志记录"]},
+  "related_terms": ["try-catch", "error-cause", "es2019"],
+  "tags": ["error-handling", "es2019", "catch", "syntax"],
+  "source": "ECMAScript 2019"
+}

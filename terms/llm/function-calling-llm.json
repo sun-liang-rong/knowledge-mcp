@@ -1,0 +1,19 @@
+{
+  "id": "llm_function_calling_llm",
+  "term": "Function Calling",
+  "translation": "函数调用",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "LLM根据用户请求决定调用哪个外部函数并生成调用参数的能力。",
+  "actual_meaning": "连接LLM与外部工具的桥梁。模型不直接执行函数，而是输出结构化的函数名和参数JSON，由应用层执行后将结果返回给模型。是构建Agent和工具使用的核心机制。",
+  "when_used": "需要LLM访问实时数据(天气、搜索)；执行数据库查询；调用外部API；构建AI Agent。",
+  "example": "import openai\ntools = [{\n    'type': 'function',\n    'function': {\n        'name': 'get_weather',\n        'description': '获取指定城市的天气',\n        'parameters': {\n            'type': 'object',\n            'properties': {\n                'city': {'type': 'string', 'description': '城市名'}\n            },\n            'required': ['city']\n        }\n    }\n}]\nresponse = openai.chat.completions.create(\n    model='gpt-4',\n    messages=[{'role': 'user', 'content': '北京天气怎么样？'}],\n    tools=tools,\n    tool_choice='auto'\n)\n# 模型返回: tool_calls=[{function: get_weather, arguments: {city: '北京'}}]",
+  "best_practices": ["函数描述要清晰准确", "参数使用JSON Schema严格定义", "处理模型可能调用错误函数的情况", "限制可调用函数数量避免混淆"],
+  "common_mistakes": ["函数描述模糊导致模型调用错误", "未处理模型不调用任何函数的情况", "未验证模型生成的参数是否合法"],
+  "error_cases": [{"error": "模型调用了错误的函数", "solution": "改进函数描述，使其更明确区分"}, {"error": "模型生成的参数格式错误", "solution": "添加参数验证和重试机制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-prompt", "structured-output"], "next_skills": ["agent-pattern", "tool-use"], "related_skills": ["react-pattern", "structured-output"], "scenarios": ["Agent开发", "工具集成", "API编排"]},
+  "related_terms": ["structured-output", "system-prompt", "react-pattern"],
+  "tags": ["工具使用", "Agent", "API"],
+  "source": "OpenAI/Anthropic Function Calling"
+}

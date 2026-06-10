@@ -1,0 +1,19 @@
+{
+  "id": "javascript_immutable_update",
+  "term": "Immutable Update",
+  "translation": "不可变更新",
+  "layer": "最佳实践层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "不可变更新是指在不修改原数据的前提下创建新数据的技术。通过展开运算符、解构赋值、数组非变异方法等实现数据的「更新」。",
+  "actual_meaning": "在 React、Redux、Vue（Pinia）等框架中，状态更新必须是不可变的，否则框架无法检测到变化。不可变更新是状态管理的核心实践。",
+  "when_used": "React state 更新、Redux reducer、Vue 响应式数据、任何需要保持数据不可变的场景。",
+  "example": "// 对象不可变更新\nconst user = { name: 'Alice', age: 25, address: { city: 'Beijing' } };\n\n// 浅层更新\nconst updated = { ...user, age: 26 };\n\n// 深层更新\nconst deepUpdated = {\n  ...user,\n  address: { ...user.address, city: 'Shanghai' }\n};\n\n// 数组不可变更新\nconst items = [1, 2, 3];\nconst added = [...items, 4]; // 添加\nconst removed = items.filter(i => i !== 2); // 删除\nconst updated2 = items.map(i => i === 2 ? 20 : i); // 更新\n\n// ES2023 非变异方法\nconst sorted = items.toSorted((a, b) => a - b);\nconst reversed = items.toReversed();\nconst spliced = items.toSpliced(1, 1, 'a');\n\n// Immer（简化深层更新）\nimport { produce } from 'immer';\nconst nextState = produce(user, draft => {\n  draft.address.city = 'Shanghai'; // 看起来是变异，实际产生新对象\n});",
+  "best_practices": ["React 中始终使用不可变更新", "使用展开运算符进行浅层更新", "深层更新考虑使用 Immer", "ES2023 使用 toSorted/toReversed/toSpliced"],
+  "common_mistakes": ["直接修改 state 对象", "深层嵌套更新时遗漏展开", "忘记数组的变异方法（push/splice/sort）"],
+  "error_cases": [{"error": "React 组件不重新渲染", "solution": "确保 state 更新创建了新引用，而非修改原对象"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_spread_rest", "javascript_immutability"], "next_skills": ["javascript_mutable_update"], "related_skills": ["javascript_deep_clone", "javascript_object_freeze_seal"], "scenarios": ["React state", "Redux reducer", "状态管理"]},
+  "related_terms": ["immutability", "spread-rest", "mutable-update", "structured-clone"],
+  "tags": ["immutable", "update", "state", "react"],
+  "source": "React/Redux Best Practices"
+}

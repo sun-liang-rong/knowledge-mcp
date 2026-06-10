@@ -1,0 +1,33 @@
+{
+  "id": "llm_context_window",
+  "term": "Context Window",
+  "translation": "上下文窗口",
+  "category": "llm",
+  "sub_category": "基础概念",
+  "difficulty": "beginner",
+  "definition": "大语言模型一次能处理的最大token数量，包括输入和输出。",
+  "actual_meaning": "上下文窗口决定了模型能'看到'多少内容。例如GPT-4 Turbo有128k token的上下文窗口，意味着一次对话可以处理约10万字的文本。窗口大小直接影响模型能处理的任务复杂度。",
+  "when_used": "1. 处理长文档时需要考虑窗口限制\n2. 设计多轮对话策略时\n3. 实现RAG系统时需要控制检索内容长度\n4. 优化提示词结构时",
+  "example": "```python\nimport openai\n\n# 计算可用上下文空间\ndef calculate_available_context(model, prompt_tokens, max_output_tokens=4096):\n    context_limits = {\n        'gpt-4': 8192,\n        'gpt-4-turbo': 128000,\n        'gpt-3.5-turbo': 16385,\n        'claude-3-opus': 200000,\n    }\n    \n    total_limit = context_limits.get(model, 4096)\n    available = total_limit - prompt_tokens - max_output_tokens\n    \n    return {\n        'total_limit': total_limit,\n        'prompt_tokens': prompt_tokens,\n        'max_output_tokens': max_output_tokens,\n        'available_tokens': max(0, available),\n        'usage_percentage': (prompt_tokens / total_limit) * 100\n    }\n\n# 使用示例\nresult = calculate_available_context('gpt-4-turbo', 50000)\nprint(f'已使用: {result[\"usage_percentage\"]:.1f}%')\nprint(f'剩余可用: {result[\"available_tokens\"]} tokens')\n```",
+  "common_misunderstanding": "1. 混淆上下文窗口和记忆：窗口是单次处理能力，不是长期记忆\n2. 忽略输出token占用：输出也占用窗口空间\n3. 以为越大越好：过大的上下文会增加成本和延迟\n4. 忽略模型差异：不同模型窗口大小差异很大",
+  "error_cases": [
+    {
+      "error": "上下文溢出",
+      "description": "输入内容超过模型上下文窗口限制",
+      "solution": "实现文本分块、摘要或选择性检索策略"
+    },
+    {
+      "error": "性能下降",
+      "description": "使用接近窗口极限的长上下文导致响应变慢",
+      "solution": "优化上下文内容，只保留最相关的信息"
+    }
+  ],
+  "related_terms": ["token", "tokenizer", "long_context", "rag", "chunking"],
+  "upstream_concepts": ["Transformer架构", "注意力机制"],
+  "downstream_concepts": ["RAG系统", "长文档处理", "对话系统"],
+  "tags": ["LLM", "基础概念", "性能限制", "成本控制"],
+  "source": "OpenAI文档, Anthropic文档, Google DeepMind论文",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_graph-query",
+  "term": "Graph Query",
+  "translation": "图查询",
+  "layer": "术语层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "在图数据库中通过遍历节点和边来查询关系数据的方式，擅长处理多跳关系查询和路径分析。",
+  "actual_meaning": "图查询在实际开发中用于社交网络关系分析、推荐系统、欺诈检测等需要深度关系推理的场景。",
+  "when_used": "当查询涉及复杂关系网络、最短路径、社区发现或多层关联分析时使用图查询。",
+  "example": "// Neo4j Cypher - 查找用户的朋友的朋友\nMATCH (user:Person {name: '张三'})-[:FRIEND]->(friend)-[:FRIEND]->(fof)\nWHERE NOT (user)-[:FRIEND]->(fof)\nAND user <> fof\nRETURN fof.name, COUNT(*) AS commonFriends\nORDER BY commonFriends DESC\nLIMIT 10;",
+  "best_practices": ["使用索引加速节点查找", "限制遍历深度避免性能爆炸", "利用PROFILE分析查询计划", "合理设计节点标签和关系类型"],
+  "common_mistakes": ["不加限制的全图遍历", "将图数据库当作关系数据库使用", "忽略关系方向导致查询错误"],
+  "error_cases": [{"error": "深度遍历导致内存溢出", "solution": "设置最大遍历深度和使用LIMIT限制结果集"}, {"error": "全图扫描导致超时", "solution": "添加索引并使用参数化查询"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_graph-database"], "next_skills": ["database_cypher-query", "database_gremlin-query"], "related_skills": ["database_sparql"], "scenarios": ["社交网络分析", "知识图谱", "推荐系统", "欺诈检测"]},
+  "related_terms": ["graph-database", "cypher-query", "gremlin-query"],
+  "tags": ["graph", "query", "traversal"],
+  "source": "Neo4j图数据库文档"
+}

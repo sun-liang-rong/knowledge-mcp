@@ -1,0 +1,19 @@
+{
+  "id": "security_devsecops_pipeline",
+  "term": "DevSecOps Pipeline",
+  "translation": "DevSecOps 流水线",
+  "layer": "架构层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "DevSecOps 流水线是将安全工具和检查集成到 CI/CD 管道中的自动化流程，在代码提交到部署的每个阶段执行安全验证。",
+  "actual_meaning": "DevSecOps 流水线实现了安全自动化，包括代码提交时的 SAST、构建时的 SCA、部署前的 DAST 和容器扫描、运行时的安全监控。",
+  "when_used": "建立自动化安全检查、CI/CD 安全集成、持续安全保障。",
+  "example": "# GitLab CI DevSecOps 示例\nstages:\n  - sast\n  - dependency\n  - container\n  - dast\n\nsast:\n  stage: sast\n  script: semgrep --config=auto .\n\ndependency-scan:\n  stage: dependency\n  script: trivy fs --scanners vuln .\n\ncontainer-scan:\n  stage: container\n  script: trivy image myapp:latest",
+  "best_practices": ["安全检查失败时阻止部署", "优化扫描速度避免阻塞开发", "建立安全基线和例外管理"],
+  "common_mistakes": ["安全扫描耗时过长阻塞流水线", "误报过多导致开发者疲劳", "未区分严重程度统一阻断"],
+  "error_cases": [{"error": "安全扫描导致构建时间过长", "solution": "使用增量扫描、缓存和异步扫描优化性能"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["security-testing-sdl"], "next_skills": ["security-orchestration"], "related_skills": ["shift-left-security", "security-testing-sdl"], "scenarios": ["CI/CD 安全", "自动化安全", "持续安全"]},
+  "related_terms": ["shift-left-security", "security-testing-sdl", "security-orchestration"],
+  "tags": ["security", "devsecops", "pipeline", "automation"],
+  "source": "https://owasp.org/www-project-devsecops-guideline/"
+}

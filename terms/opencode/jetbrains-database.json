@@ -1,0 +1,19 @@
+{
+  "id": "opencode_jetbrains-database",
+  "term": "JetBrains Database Tools",
+  "translation": "JetBrains数据库工具",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "JetBrains IDE内置的数据库管理工具，支持连接、查询、管理各种数据库（MySQL、PostgreSQL、MongoDB等）。",
+  "actual_meaning": "Database Tools是JetBrains IDE的杀手级功能。它提供完整的数据库管理界面，包括SQL编辑器、数据查看器、Schema编辑器、数据导入导出、ER图生成等。",
+  "when_used": "1. 数据库查询\n2. Schema管理\n3. 数据导入导出\n4. SQL开发\n5. 数据库设计",
+  "example": "```bash\n# 数据库工具使用\n# 1. 打开Database工具窗口\n# View > Tool Windows > Database\n\n# 2. 添加数据源\n# + > Data Source > MySQL/PostgreSQL/...\n# 输入连接信息\n\n# 3. 执行查询\n# 打开SQL控制台\n# 输入SQL\n# Ctrl+Enter 执行\n```\n\n```sql\n-- SQL编辑器功能\n-- 1. 代码补全\nSELECT * FROM users WHERE\n-- 自动提示列名\n\n-- 2. 查询结果\n-- 表格显示\n-- 导出CSV/JSON/SQL\n\n-- 3. 执行计划\nEXPLAIN SELECT * FROM users WHERE id = 1;\n-- 图形化显示\n\n-- 4. 数据编辑\n-- 直接在结果中编辑数据\n-- 生成UPDATE语句\n```\n\n```bash\n# 数据库功能\n# 1. Schema同步\n# 比较本地和远程Schema\n# 生成迁移脚本\n\n# 2. ER图\n# 右键数据库 > Diagrams > Show Visualization\n\n# 3. 数据导入\n# 右键表 > Import Data\n# 支持CSV/JSON/SQL\n\n# 4. 数据导出\n# 右键表 > Export Data\n# 支持多种格式\n```",
+  "best_practices": ["使用代码补全减少错误", "查看执行计划优化查询", "使用ER图理解数据模型"],
+  "common_mistakes": ["不查看执行计划", "直接编辑生产数据", "不使用事务"],
+  "error_cases": [{"error": "Connection failed", "solution": "检查连接信息和网络"}, {"error": "Query timeout", "solution": "优化查询或增加超时"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["jetbrains-ai"], "next_skills": [], "related_skills": [], "scenarios": ["数据库开发", "数据管理"]},
+  "related_terms": [],
+  "tags": ["jetbrains", "database", "sql", "data"],
+  "source": "JetBrains文档 Database Tools"
+}

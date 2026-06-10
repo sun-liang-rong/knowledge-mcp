@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_buildx_inspect",
+  "term": "Docker Buildx Inspect",
+  "translation": "Docker Buildx 检查构建器",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "docker buildx inspect 命令用于查看构建器实例的详细信息，包括驱动类型、支持的平台、节点列表和状态。",
+  "actual_meaning": "诊断和验证构建器配置的主要工具，显示构建器的能力和支持的目标平台列表。",
+  "when_used": "验证构建器配置是否正确、排查跨平台构建问题、检查多节点构建器状态。",
+  "example": "docker buildx inspect mybuilder\ndocker buildx inspect --bootstrap",
+  "best_practices": ["创建构建器后立即 inspect 验证", "检查支持的平台列表确认目标架构", "使用 --bootstrap 同时启动构建器"],
+  "common_mistakes": ["忽略 inspect 输出中的平台列表", "未检查节点状态就进行远程构建"],
+  "error_cases": [{"error": "builder not found", "solution": "使用 docker buildx ls 列出所有构建器"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["docker-buildx-create"], "next_skills": ["docker-buildx-prune"], "related_skills": ["docker-buildx-ls"], "scenarios": ["构建器诊断", "平台支持验证", "多节点状态检查"]},
+  "related_terms": ["docker-buildx-create", "docker-buildx-ls"],
+  "tags": ["docker", "buildx", "diagnostics"],
+  "source": "https://docs.docker.com/engine/reference/commandline/buildx_inspect/"
+}

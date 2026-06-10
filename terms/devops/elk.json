@@ -1,0 +1,21 @@
+{
+  "id": "devops_elk",
+  "term": "ELK Stack",
+  "translation": "ELK Stack（日志系统）",
+  "layer": "框架层",
+  "category": "devops",
+  "sub_category": "DevOps",
+  "difficulty": "intermediate",
+  "definition": "ELK Stack是由Elasticsearch、Logstash和Kibana三个开源工具组成的日志管理和分析平台，用于日志的采集、存储、搜索和可视化。",
+  "actual_meaning": "ELK是业界最经典的日志管理方案。Logstash负责日志采集和转换（现在常用轻量级的Filebeat替代），Elasticsearch负责分布式存储和全文搜索，Kibana提供可视化仪表板和日志查询界面。现在Elastic官方推出了Elastic Stack概念，加入了Beats采集器和APM Server，功能更加全面。",
+  "when_used": "1. 需要集中管理和搜索海量应用日志\n2. 需要对日志进行实时分析和可视化\n3. 安全审计和合规要求需要日志归档和检索\n4. 需要自建日志基础设施而非使用云服务",
+  "example": "```yaml\n# docker-compose部署ELK示例\nversion: '3.8'\nservices:\n  elasticsearch:\n    image: docker.elastic.co/elasticsearch/elasticsearch:8.12.0\n    environment:\n      - discovery.type=single-node\n      - xpack.security.enabled=false\n    ports:\n      - 9200:9200\n    volumes:\n      - es_data:/usr/share/elasticsearch/data\n\n  kibana:\n    image: docker.elastic.co/kibana/kibana:8.12.0\n    ports:\n      - 5601:5601\n    depends_on:\n      - elasticsearch\n\n  filebeat:\n    image: docker.elastic.co/beats/filebeat:8.12.0\n    volumes:\n      - ./filebeat.yml:/usr/share/filebeat/filebeat.yml:ro\n      - /var/log:/var/log:ro\n      - /var/lib/docker/containers:/var/lib/docker/containers:ro\n\nvolumes:\n  es_data:\n```",
+  "common_misunderstanding": "1. 认为ELK只能做日志——Elasticsearch是通用搜索引擎，也可用于APM、安全分析（SIEM）、指标监控\n2. 认为ELK部署简单——生产环境的Elasticsearch集群需要仔细规划分片、副本、内存和存储",
+  "error_cases": [{"error": "Elasticsearch集群状态RED", "description": "有分片未分配，通常是节点故障或磁盘空间不足", "solution": "检查集群健康状态（_cluster/health），排查节点可用性和磁盘水位线（disk watermark）"}, {"error": "日志写入性能下降", "description": "索引过大或写入量超出集群处理能力", "solution": "使用ILM（索引生命周期管理）自动轮转索引，调整bulk写入批次大小和刷新间隔"}],
+  "related_terms": ["loki", "datadog", "prometheus", "grafana", "opentelemetry"],
+  "tags": ["devops", "DevOps", "logging", "search", "observability", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

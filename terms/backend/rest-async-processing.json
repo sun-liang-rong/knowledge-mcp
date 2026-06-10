@@ -1,0 +1,19 @@
+{
+  "id": "backend_rest-async-processing",
+  "term": "REST Async Processing",
+  "translation": "REST 异步处理",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "REST Async Processing 是处理耗时操作的模式，服务器立即返回 202 Accepted 和任务状态 URL，客户端轮询或通过 Webhook 获取结果。",
+  "actual_meaning": "异步处理解决了 REST API 中耗时操作阻塞请求的问题，遵循 HTTP 语义返回 202 状态码。",
+  "when_used": "API 操作需要较长时间完成时使用，如报表生成、数据导入等。",
+  "example": "# 客户端发起异步请求\nPOST /api/reports/generate\nContent-Type: application/json\n\n# 服务器立即响应\nHTTP/1.1 202 Accepted\nLocation: /api/tasks/abc123\n{\n  \"taskId\": \"abc123\",\n  \"status\": \"processing\",\n  \"estimatedCompletion\": \"2024-01-01T12:00:00Z\"\n}\n\n# 客户端轮询\nGET /api/tasks/abc123\n{\n  \"taskId\": \"abc123\",\n  \"status\": \"completed\",\n  \"result\": { \"downloadUrl\": \"/api/reports/abc123.pdf\" }\n}",
+  "best_practices": ["使用 202 Accepted 状态码", "返回 Location 头部指向任务状态", "提供 estimatedCompletion 时间", "支持 Webhook 回调减少轮询"],
+  "common_mistakes": ["返回 200 而非 202", "未提供任务状态查询接口", "任务结果未设置过期时间"],
+  "error_cases": [{"error": "Task not found", "solution": "任务可能已过期，设置合理的 TTL 并在过期后返回 410 Gone"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["rest-api"], "next_skills": ["rest-webhook"], "related_skills": ["rest-polling", "rest-callback"], "scenarios": ["报表生成", "数据导入", "图片处理"]},
+  "related_terms": ["rest-webhook", "rest-callback", "rest-polling"],
+  "tags": ["rest", "async", "background-jobs", "api-design"],
+  "source": "REST API Design Patterns"
+}

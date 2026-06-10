@@ -1,0 +1,19 @@
+{
+  "id": "backend_grpc-interceptor",
+  "term": "gRPC Interceptor",
+  "translation": "gRPC 拦截器",
+  "layer": "框架层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "gRPC Interceptor 是在 gRPC 调用前后执行的中间件，支持服务端拦截器和客户端拦截器，用于日志、认证、监控等。",
+  "actual_meaning": "Interceptor 是 gRPC 的 AOP 机制，类似 HTTP 中间件，可以在请求处理链中插入通用逻辑。",
+  "when_used": "需要为 gRPC 服务添加日志、认证、监控等通用功能时使用。",
+  "example": "# Python gRPC 服务端拦截器\nimport grpc\nfrom grpc import ServerInterceptor\n\nclass LoggingInterceptor(ServerInterceptor):\n    def intercept_service(self, continuation, handler_call_details):\n        method = handler_call_details.method\n        print(f'gRPC call: {method}')\n\n        handler = continuation(handler_call_details)\n        if handler is None:\n            return None\n\n        if isinstance(handler, grpc.unary_unary_rpc_method_handler):\n            return grpc.unary_unary_rpc_method_handler(\n                self._wrap_unary(handler.unary_unary),\n                request_deserializer=handler.request_deserializer,\n                response_serializer=handler.response_serializer,\n            )\n        return handler\n\n    def _wrap_unary(self, behavior):\n        def wrapper(request, context):\n            try:\n                return behavior(request, context)\n            except Exception as e:\n                context.abort(grpc.StatusCode.INTERNAL, str(e))\n        return wrapper\n\nserver = grpc.server(\n    futures.ThreadPoolExecutor(max_workers=10),\n    interceptors=[LoggingInterceptor()]\n)",
+  "best_practices": ["拦截器链顺序影响执行顺序", "使用 metadata 传递认证信息", "在拦截器中记录请求耗时", "使用 Context Propagation 传递追踪信息"],
+  "common_mistakes": ["拦截器中执行耗时操作影响所有调用", "未处理拦截器中的异常导致服务不可用", "拦截器顺序错误导致认证未生效"],
+  "error_cases": [{"error": "UNAUTHENTICATED: metadata missing", "solution": "在拦截器中检查并验证认证 metadata"}, {"error": "Interceptor chain error", "solution": "检查拦截器注册顺序和异常处理"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["grpc"], "next_skills": ["grpc-metadata"], "related_skills": ["middleware", "grpc-deadline"], "scenarios": ["日志记录", "认证授权", "性能监控", "错误处理"]},
+  "related_terms": ["grpc-metadata", "grpc-deadline"],
+  "tags": ["grpc", "interceptor", "middleware", "aop"],
+  "source": "gRPC Documentation"
+}

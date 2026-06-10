@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-workspace",
+  "term": "VS Code Workspace",
+  "translation": "VS Code工作区",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "VS Code的工作区概念，代表一个项目的完整开发环境，包括文件夹、设置、扩展配置和调试配置。",
+  "actual_meaning": "Workspace是VS Code的项目容器。它包含.vscode/目录下的配置文件（settings.json、launch.json、tasks.json），定义了项目特定的设置。支持单文件夹和多文件夹工作区。",
+  "when_used": "1. 项目配置管理\n2. 团队共享设置\n3. 多仓库开发\n4. 扩展配置\n5. 调试和任务配置",
+  "example": "```json\n// .vscode/settings.json\n{\n  \"editor.formatOnSave\": true,\n  \"editor.defaultFormatter\": \"esbenp.prettier-vscode\",\n  \"editor.codeActionsOnSave\": {\n    \"source.fixAll.eslint\": \"explicit\"\n  },\n  \"typescript.preferences.importModuleSpecifier\": \"relative\",\n  \"files.exclude\": {\n    \"**/node_modules\": true,\n    \"**/dist\": true\n  }\n}\n```\n\n```json\n// 工作区文件 (.code-workspace)\n{\n  \"folders\": [\n    {\"path\": \"./frontend\"},\n    {\"path\": \"./backend\"},\n    {\"path\": \"./shared\"}\n  ],\n  \"settings\": {\n    \"editor.formatOnSave\": true\n  },\n  \"extensions\": {\n    \"recommendations\": [\n      \"esbenp.prettier-vscode\",\n      \"dbaeumer.vscode-eslint\"\n    ]\n  }\n}\n```\n\n```bash\n# 打开工作区\ncode my-project.code-workspace\n\n# 打开文件夹\ncode ./my-project\n```",
+  "best_practices": ["将.vscode/提交到git", "使用.code-workspace管理多仓库", "团队统一工作区设置"],
+  "common_mistakes": ["不提交.vscode/导致团队设置不一致", "个人设置放在工作区设置中", "不使用.code-workspace管理多仓库"],
+  "error_cases": [{"error": "Settings not applied", "solution": "检查settings.json位置和优先级"}, {"error": "Extensions not recommended", "solution": "在.code-workspace中配置extensions.recommendations"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vscode"], "next_skills": ["vscode-multi-root"], "related_skills": ["vscode-extensions"], "scenarios": ["项目配置", "团队协作"]},
+  "related_terms": ["vscode-multi-root", "vscode-extensions"],
+  "tags": ["vscode", "workspace", "configuration", "project"],
+  "source": "VS Code文档 Workspaces"
+}

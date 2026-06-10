@@ -1,0 +1,20 @@
+{
+  "id": "react_compound-component",
+  "term": "Compound Component",
+  "translation": "复合组件",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "一种组件设计模式，多个相关组件共享隐式状态协同工作，通过组合使用而非大量props来提供灵活的API。",
+  "实际_meaning": "在实际开发中用于设计灵活的UI组件库，如Tabs、Select、Menu等，用户可以自由组合子组件的顺序和内容。",
+  "实际_meaning": "在实际开发中用于设计灵活的UI组件库，如Tabs、Select、Menu等，用户可以自由组合子组件的顺序和内容。",
+  "when_used": "设计UI组件库、需要高度灵活的组件API、需要自定义子组件渲染顺序时使用。",
+  "example": "<Tabs>\n  <Tabs.List>\n    <Tabs.Tab>标签1</Tabs.Tab>\n    <Tabs.Tab>标签2</Tabs.Tab>\n  </Tabs.List>\n  <Tabs.Panel>内容1</Tabs.Panel>\n  <Tabs.Panel>内容2</Tabs.Panel>\n</Tabs>\n// 内部通过Context共享状态",
+  "best_practices": ["使用Context在父子组件间共享状态", "将相关子组件挂载到父组件上（Tabs.Tab）", "提供合理的默认行为"],
+  "common_mistakes": ["子组件必须放在特定位置才能工作", "未处理子组件缺失的情况", "Context值变化导致不必要重渲染"],
+  "error_cases": [{"error": "子组件无法获取父组件状态", "solution": "确保子组件在正确的Context Provider内使用，检查Context是否正确创建"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["react_context-pattern", "react_component"], "next_skills": ["react_render-props", "react_library-dev"], "related_skills": ["react_context-pattern", "react_render-props"], "scenarios": ["组件库设计", "Tabs", "Select", "Menu"]},
+  "related_terms": ["Context", "render-props", "component-patterns", "implicit-state"],
+  "tags": ["设计模式", "组件设计", "组件库", "复合组件"],
+  "source": "React设计模式社区"
+}

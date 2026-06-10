@@ -1,0 +1,19 @@
+{
+  "id": "llm_openai_api",
+  "term": "OpenAI API",
+  "translation": "OpenAI API",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "OpenAI提供的GPT模型API接口，是行业事实标准的LLM API格式。",
+  "actual_meaning": "最广泛使用的LLM API，其消息格式(messages数组)已成为行业标准。支持GPT-4o、o1等模型，提供对话、嵌入、图像生成、语音等能力。许多其他提供商兼容OpenAI API格式。",
+  "when_used": "调用GPT系列模型；作为LLM应用开发的起点；许多兼容API的参考格式。",
+  "example": "from openai import OpenAI\nclient = OpenAI(api_key='sk-...')\n# 基本对话\nresponse = client.chat.completions.create(\n    model='gpt-4o',\n    messages=[\n        {'role': 'system', 'content': '你是一个助手'},\n        {'role': 'user', 'content': '什么是Transformer？'}\n    ],\n    temperature=0.7,\n    max_tokens=500\n)\nprint(response.choices[0].message.content)\n# Embedding\nembedding = client.embeddings.create(\n    model='text-embedding-3-small',\n    input='Hello world'\n)",
+  "best_practices": ["使用官方openai SDK", "API Key通过环境变量传入", "使用structured output确保输出格式", "监控token使用量控制成本"],
+  "common_mistakes": ["API Key硬编码在代码中", "未处理rate limit错误", "messages格式错误导致API报错"],
+  "error_cases": [{"error": "Rate limit exceeded", "solution": "添加指数退避重试，或申请提高限额"}, {"error": "Invalid request format", "solution": "检查messages格式是否符合API规范"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["function-calling-llm", "structured-output"], "related_skills": ["claude-api", "litellm"], "scenarios": ["API开发", "应用构建"]},
+  "related_terms": ["claude-api", "litellm", "system-prompt"],
+  "tags": ["API", "OpenAI", "标准"],
+  "source": "OpenAI Documentation"
+}

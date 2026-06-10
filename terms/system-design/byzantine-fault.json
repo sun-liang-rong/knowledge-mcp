@@ -1,0 +1,19 @@
+{
+  "id": "system-design_byzantine-fault",
+  "term": "Byzantine Fault",
+  "translation": "拜占庭故障",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "expert",
+  "definition": "节点可能出现任意行为的故障，包括发送矛盾信息、伪造消息等恶意行为",
+  "actual_meaning": "比崩溃故障更难处理，需要拜占庭容错(BFT)算法，区块链系统的核心假设",
+  "when_used": "区块链、军事系统、金融结算",
+  "example": "// 拜占庭容错需要 3f+1 个节点容忍 f 个恶意节点\nfunction bftConsensus(nodes, proposal) {\n  const n = nodes.length;\n  const f = Math.floor((n - 1) / 3);\n  const votes = collectVotes(nodes, proposal);\n  if (votes >= 2 * f + 1) {\n    return commit(proposal);\n  }\n}",
+  "best_practices": ["BFT需要至少3f+1个节点", "使用消息验证和签名"],
+  "common_mistakes": ["在非对抗环境中使用BFT导致性能浪费"],
+  "error_cases": [{"error": "节点伪造消息导致错误共识", "solution": "使用数字签名验证消息来源"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["分布式共识", "密码学"], "next_skills": ["consensus-sd"], "related_skills": ["crash-fault"], "scenarios": ["区块链", "军事系统"]},
+  "related_terms": ["crash-fault", "consensus-sd"],
+  "tags": ["安全", "容错", "区块链"],
+  "source": "分布式系统理论"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "database_prisma",
+  "term": "Prisma",
+  "translation": "Prisma ORM框架",
+  "layer": "框架层",
+  "category": "database",
+  "sub_category": "ORM",
+  "difficulty": "intermediate",
+  "definition": "下一代Node.js和TypeScript ORM框架，通过声明式Schema定义数据库模型，自动生成类型安全的客户端。",
+  "actual_meaning": "Prisma通过Schema文件定义数据模型，自动生成迁移文件和类型安全的查询客户端。它支持PostgreSQL、MySQL、SQLite、MongoDB等数据库，提供直观的API和优秀的TypeScript支持。Prisma的Schema即文档特性使得团队协作更加高效，是现代Node.js项目的首选ORM。",
+  "when_used": "1. 使用TypeScript开发Node.js项目时\n2. 需要类型安全的数据库查询时\n3. 需要自动生成数据库迁移时\n4. 需要快速原型开发时\n5. 团队需要统一的数据库访问方式时",
+  "example": "```prisma\n// schema.prisma\ngenerator client {\n  provider = \"prisma-client-js\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel User {\n  id        Int      @id @default(autoincrement())\n  name      String\n  email     String   @unique\n  posts     Post[]\n  profile   Profile?\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  @@index([email])\n}\n\nmodel Post {\n  id        Int      @id @default(autoincrement())\n  title     String\n  content   String?\n  published Boolean  @default(false)\n  author    User     @relation(fields: [authorId], references: [id])\n  authorId  Int\n  tags      Tag[]\n  createdAt DateTime @default(now())\n}\n\nmodel Profile {\n  id     Int    @id @default(autoincrement())\n  bio    String\n  user   User   @relation(fields: [userId], references: [id])\n  userId Int    @unique\n}\n\nmodel Tag {\n  id    Int    @id @default(autoincrement())\n  name  String @unique\n  posts Post[]\n}\n```\n\n```typescript\nimport { PrismaClient } from '@prisma/client';\n\nconst prisma = new PrismaClient();\n\n// 创建用户和关联数据\nconst user = await prisma.user.create({\n  data: {\n    name: 'John',\n    email: 'john@example.com',\n    profile: { create: { bio: '开发者' } },\n    posts: {\n      create: [\n        { title: '第一篇文章', content: 'Hello World' },\n        { title: '第二篇文章', content: 'Prisma教程' }\n      ]\n    }\n  },\n  include: { profile: true, posts: true }\n});\n\n// 复杂查询\nconst posts = await prisma.post.findMany({\n  where: {\n    published: true,\n    author: { name: { contains: 'John' } },\n    tags: { some: { name: 'TypeScript' } }\n  },\n  include: {\n    author: { select: { name: true } },\n    tags: true\n  },\n  orderBy: { createdAt: 'desc' },\n  take: 10,\n  skip: 0\n});\n\n// 聚合查询\nconst stats = await prisma.post.aggregate({\n  _count: true,\n  _avg: { id: true },\n  where: { published: true }\n});\n\n// 事务\nconst result = await prisma.$transaction([\n  prisma.user.update({ where: { id: 1 }, data: { name: 'Jane' } }),\n  prisma.post.deleteMany({ where: { authorId: 1, published: false } })\n]);\n\n// 交互式事务\nconst transfer = await prisma.$transaction(async (tx) => {\n  const sender = await tx.account.update({\n    where: { id: 1 },\n    data: { balance: { decrement: 100 } }\n  });\n  const receiver = await tx.account.update({\n    where: { id: 2 },\n    data: { balance: { increment: 100 } }\n  });\n  return { sender, receiver };\n});\n```",
+  "common_misunderstanding": "1. Prisma只是查询构建器：Prisma是一个完整的ORM，包含迁移、数据建模和类型生成\n2. Prisma不适合复杂查询：Prisma支持原生SQL查询作为后备方案\n3. Prisma性能差：Prisma的查询性能与手写SQL接近",
+  "error_cases": [
+    {
+      "error": "N+1查询问题",
+      "description": "循环中执行数据库查询导致大量SQL请求",
+      "solution": "使用include预加载关联数据，或使用DataLoader批处理"
+    },
+    {
+      "error": "Schema不同步",
+      "description": "数据库结构与Prisma Schema不一致",
+      "solution": "运行prisma db pull同步数据库，或prisma migrate dev应用迁移"
+    },
+    {
+      "error": "类型推断错误",
+      "description": "生成的类型与实际数据不匹配",
+      "solution": "运行prisma generate重新生成客户端"
+    }
+  ],
+  "related_terms": ["orm", "typeorm", "sequelize", "drizzle", "database-migration"],
+  "tags": ["数据库", "Prisma", "ORM", "TypeScript", "Node.js"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

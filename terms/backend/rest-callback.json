@@ -1,0 +1,19 @@
+{
+  "id": "backend_rest-callback",
+  "term": "REST Callback",
+  "translation": "REST 回调",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "REST Callback 是客户端在发起异步请求时提供回调 URL，任务完成后服务器调用该 URL 返回结果的模式。",
+  "actual_meaning": "Callback 比轮询更高效，客户端不需要持续查询任务状态，服务器主动推送结果。",
+  "when_used": "异步操作完成后需要通知调用方时使用。",
+  "example": "# 客户端发起带回调的请求\nPOST /api/reports/generate\n{\n  \"format\": \"pdf\",\n  \"callbackUrl\": \"https://myapp.com/webhook/report-ready\"\n}\n\n# 服务器响应\nHTTP/1.1 202 Accepted\n{\n  \"taskId\": \"abc123\",\n  \"status\": \"processing\"\n}\n\n# 任务完成后服务器回调\nPOST https://myapp.com/webhook/report-ready\n{\n  \"taskId\": \"abc123\",\n  \"status\": \"completed\",\n  \"downloadUrl\": \"https://api.example.com/reports/abc123.pdf\"\n}",
+  "best_practices": ["验证回调 URL 的可达性", "使用签名保护回调请求", "设置回调超时和重试机制", "提供回退轮询机制"],
+  "common_mistakes": ["未验证回调 URL 导致 SSRF 攻击", "回调失败未重试", "未提供回退机制导致回调 URL 不可达时无法获取结果"],
+  "error_cases": [{"error": "Callback URL unreachable", "solution": "实现重试机制并提供状态查询回退"}, {"error": "SSRF via callback URL", "solution": "验证回调 URL 不指向内部网络"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-async-processing"], "next_skills": ["rest-polling"], "related_skills": ["webhook", "rest-async-processing"], "scenarios": ["异步结果通知", "任务完成回调", "数据处理完成通知"]},
+  "related_terms": ["rest-webhook", "rest-async-processing"],
+  "tags": ["rest", "callback", "async", "integration"],
+  "source": "REST API Design Patterns"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "agent_perception_vision",
+  "term": "Agent Vision Perception",
+  "translation": "Agent视觉感知",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent通过视觉模型处理和理解图像、视频等视觉信息的能力",
+  "actual_meaning": "在实际开发中，Agent利用视觉语言模型(VLM)、目标检测、OCR等技术从视觉输入中提取结构化信息",
+  "when_used": "当任务涉及图像理解、文档解析、UI分析或视频处理时",
+  "example": "```python\ndef perceive_vision(image, task):\n    # 图像描述\n    description = vlm.describe(image)\n    # 目标检测\n    objects = detector.detect(image)\n    # OCR文字提取\n    text = ocr.extract(image)\n    return {\n        'description': description,\n        'objects': objects,\n        'text': text,\n        'task_relevant': filter_by_task(task, objects, text)\n    }\n```",
+  "best_practices": ["选择适合任务的视觉模型", "预处理图像提高识别质量", "多模型结果融合提高准确性", "缓存视觉处理结果降低成本"],
+  "common_mistakes": ["图像分辨率过低影响识别", "未处理图像中的噪声和干扰", "忽略视觉模型的局限性"],
+  "error_cases": [{"error": "OCR识别错误导致下游任务失败", "solution": "使用多引擎OCR并交叉验证结果"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-perception-multimodal"], "next_skills": [], "related_skills": ["agent-perception-text", "agent-action-browser"], "scenarios": ["文档处理", "UI自动化", "图像分析"]},
+  "related_terms": ["agent-perception-multimodal", "multimodal-rag"],
+  "tags": ["perception", "vision", "multimodal"],
+  "source": "Computer Vision + VLM Research"
+}

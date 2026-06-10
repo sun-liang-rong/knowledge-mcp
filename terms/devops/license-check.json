@@ -1,0 +1,19 @@
+{
+  "id": "devops_license_check",
+  "term": "License Check",
+  "translation": "许可证检查",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "自动化检查项目依赖的开源许可证是否符合组织策略和法律要求的过程。",
+  "actual_meaning": "许可证检查是软件合规的重要环节。不同的开源许可证（MIT、Apache 2.0、GPL、AGPL等）有不同的使用限制。GPL和AGPL具有传染性，可能要求衍生作品也开源。工具如FOSSA、license-checker、scancode等可自动扫描依赖树并生成许可证报告。",
+  "when_used": "1. CI/CD中的许可证合规检查\n2. 引入新依赖前的许可证审查\n3. 合规审计中的许可证报告\n4. 避免许可证法律风险",
+  "example": "```bash\n# npm许可证检查\nnpx license-checker --summary\nnpx license-checker --failOn \"GPL-3.0;AGPL-3.0\"\n\n# Python许可证检查\npip-licenses --format=json --with-urls\n\n# Go许可证检查\ngo-licenses check ./...\n\n# FOSSA集成\nfossa analyze\nfossa test\n```",
+  "best_practices": ["在CI/CD中配置许可证白名单/黑名单", "定期审查新引入依赖的许可证", "使用工具自动生成许可证报告"],
+  "common_mistakes": ["忽略传递依赖的许可证（依赖的依赖）", "许可证白名单配置过于宽松", "未考虑许可证的传染性要求"],
+  "error_cases": [{"error": "License violation detected", "solution": "替换为兼容许可证的依赖库，或获取商业授权"}, {"error": "Unknown license", "solution": "手动检查该依赖的LICENSE文件，必要时联系法律团队"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dependency-check"], "next_skills": ["compliance-scan"], "related_skills": ["sbom-devops"], "scenarios": ["依赖许可证审计", "法律合规检查"]},
+  "related_terms": ["devops_dependency_check"],
+  "tags": ["devops", "合规", "许可证", "开源", "法律"],
+  "source": "开发者知识图谱"
+}

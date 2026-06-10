@@ -1,0 +1,20 @@
+{
+  "id": "vue_define-model",
+  "term": "defineModel",
+  "translation": "定义模型",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "Vue 3.4+提供的编译器宏，简化v-model双向绑定在组件中的实现，自动处理props和emit。",
+  "实际_meaning": "在实际开发中大幅简化了自定义组件实现v-model的样板代码，无需手动定义props和emit即可实现双向绑定。",
+  "actual_meaning": "在实际开发中大幅简化了自定义组件实现v-model的样板代码，无需手动定义props和emit即可实现双向绑定。",
+  "when_used": "自定义表单组件需要支持v-model双向绑定时使用，如输入框、选择器、开关等。",
+  "example": "<script setup>\nconst model = defineModel()\nconst count = defineModel('count', { default: 0 })\n</script>\n<template>\n  <input v-model=\"model\" />\n  <button @click=\"count++\">{{ count }}</button>\n</template>",
+  "best_practices": ["使用defineModel替代手动定义modelValue prop和update:modelValue emit", "为defineModel提供默认值和类型声明", "使用多个命名defineModel实现多个v-model绑定"],
+  "common_mistakes": ["在Vue 3.3及以下版本使用defineModel", "忘记在父组件使用v-model而非:model-value", "defineModel的名称与props冲突"],
+  "error_cases": [{"error": "defineModel is not defined", "solution": "确保Vue版本>=3.4，且在<script setup>中使用"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vue_composition-api", "vue_v-model"], "next_skills": ["vue_form-validation", "vue_component-patterns"], "related_skills": ["vue_v-model", "vue_composition-api"], "scenarios": ["表单组件", "自定义输入组件", "双向绑定"]},
+  "related_terms": ["v-model", "modelValue", "defineProps", "defineEmits"],
+  "tags": ["v-model", "编译器宏", "Vue 3.4", "双向绑定"],
+  "source": "Vue.js官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "llm_few_shot_format",
+  "term": "Few-shot Format",
+  "translation": "少样本格式",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "在提示中提供少量示例来引导LLM输出格式和风格的提示工程技术。",
+  "actual_meaning": "在实际开发中，few-shot format通过在prompt中包含2-5个输入输出示例，让LLM学习期望的输出模式。示例的质量和代表性直接影响输出效果。是提升LLM特定任务表现的有效方法。",
+  "when_used": "需要特定输出格式、提升任务准确性、引导模型行为时使用。",
+  "example": "messages = [\n    {'role': 'system', 'content': 'Extract sentiment from reviews. Output JSON.'},\n    {'role': 'user', 'content': 'Review: This product is amazing!'},\n    {'role': 'assistant', 'content': '{\"sentiment\": \"positive\", \"confidence\": 0.95}'},\n    {'role': 'user', 'content': 'Review: Terrible quality, broke after one day.'},\n    {'role': 'assistant', 'content': '{\"sentiment\": \"negative\", \"confidence\": 0.98}'},\n    {'role': 'user', 'content': 'Review: It works fine, nothing special.'},\n    # 期望输出: {\"sentiment\": \"neutral\", \"confidence\": 0.7}\n]",
+  "best_practices": ["选择多样化的代表性示例", "示例格式保持一致", "3-5个示例通常足够"],
+  "common_mistakes": ["示例数量过多浪费token", "示例质量差或有误导性", "示例格式不一致"],
+  "error_cases": [{"error": "模型只复制示例格式但内容错误", "solution": "增加多样化示例或调整示例复杂度"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-message-format", "prompt-engineering"], "next_skills": ["zero-shot-format", "chain-of-thought-format"], "related_skills": ["zero-shot-format", "chain-of-thought-format"], "scenarios": ["格式引导", "任务优化"]},
+  "related_terms": ["zero-shot-format", "chain-of-thought-format", "few-shot-learning"],
+  "tags": ["few-shot", "prompt", "format"],
+  "source": "Brown et al. 2020 (GPT-3)"
+}

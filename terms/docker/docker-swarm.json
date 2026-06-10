@@ -1,0 +1,32 @@
+{
+  "id": "docker_docker_swarm",
+  "term": "Docker Swarm",
+  "translation": "Docker集群管理",
+  "layer": "框架层",
+  "category": "docker",
+  "sub_category": "容器化",
+  "difficulty": "advanced",
+  "definition": "Docker Swarm是Docker原生的集群管理和编排工具，可以将多个Docker主机组成一个虚拟的集群，统一管理容器的部署、扩展和负载均衡。",
+  "actual_meaning": "Docker Swarm内置在Docker引擎中，通过swarm mode将多台Docker主机组成集群。它采用Raft协议选举Leader节点，管理节点（manager）负责集群状态，工作节点（worker）负责运行容器。Swarm使用service抽象来定义期望状态，支持滚动更新和自动故障恢复。相比Kubernetes，Swarm更简单轻量，但生态和功能相对有限。",
+  "when_used": "1. 小型团队需要简单的容器编排方案\n2. 已有Docker基础设施，希望快速启用集群能力\n3. 对Kubernetes学习成本敏感的场景\n4. 开发测试环境的快速集群搭建",
+  "example": "```yaml\n# docker-stack.yml - Swarm服务定义\nversion: '3.8'\nservices:\n  web:\n    image: nginx:1.25\n    ports:\n      - \"80:80\"\n    deploy:\n      replicas: 3\n      update_config:\n        parallelism: 1\n        delay: 10s\n      restart_policy:\n        condition: on-failure\n    networks:\n      - frontend\n  api:\n    image: myapi:1.0\n    deploy:\n      replicas: 2\n    networks:\n      - frontend\n      - backend\nnetworks:\n  frontend:\n  backend:\n```\n\n```bash\n# 初始化Swarm集群\ndocker swarm init --advertise-addr 192.168.1.100\n\n# 加入工作节点\ndocker swarm join --token <token> 192.168.1.100:2377\n\n# 部署服务栈\ndocker stack deploy -c docker-stack.yml myapp\n\n# 查看服务状态\ndocker service ls\ndocker service ps myapp_web\n\n# 扩展服务副本\ndocker service scale myapp_web=5\n```",
+  "common_misunderstanding": "1. 认为Swarm可以完全替代Kubernetes，实际上Swarm功能较简单，不适合大规模复杂场景\n2. 忽视manager节点数量应为奇数（3或5），否则Raft共识不可靠\n3. 混淆Docker Compose和Docker Stack，Stack是Swarm模式下的部署方式",
+  "error_cases": [
+    {
+      "error": "swarm could not find a leader",
+      "description": "manager节点不足导致无法选举Leader",
+      "solution": "确保有奇数个manager节点（推荐3个），检查节点间网络连通性"
+    },
+    {
+      "error": "service update rolled back",
+      "description": "服务滚动更新失败后自动回滚",
+      "solution": "检查新版本镜像是否可用，确认health check配置正确，查看docker service logs"
+    }
+  ],
+  "related_terms": ["docker_docker_compose", "kubernetes_deployment", "kubernetes_service"],
+  "tags": ["docker", "集群", "编排", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

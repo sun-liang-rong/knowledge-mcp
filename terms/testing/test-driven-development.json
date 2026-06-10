@@ -1,0 +1,19 @@
+{
+  "id": "testing_test_driven_development",
+  "term": "Test-Driven Development",
+  "translation": "测试驱动开发",
+  "layer": "最佳实践层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "先写测试再写实现代码的开发方法论，遵循红-绿-重构循环。",
+  "actual_meaning": "TDD要求开发者先写失败的测试（红），再写最少代码让测试通过（绿），最后重构优化代码。确保代码始终有测试覆盖，且只写必要的代码。",
+  "when_used": "1. 新功能开发\n2. Bug修复\n3. 重构现有代码\n4. API设计",
+  "example": "```javascript\n// 1. 红：写失败的测试\ntest('should add two numbers', () => {\n  expect(add(1, 2)).toBe(3);\n});\n\n// 2. 绿：写最少代码让测试通过\nfunction add(a, b) {\n  return a + b;\n}\n\n// 3. 重构：优化代码结构\n// add函数已经足够简洁，无需重构\n```",
+  "best_practices": ["每次只写一个失败的测试", "保持测试快速执行"],
+  "common_mistakes": ["一次写太多测试", "跳过重构阶段"],
+  "error_cases": [{"error": "测试通过但实现有误", "solution": "增加边界条件和异常场景的测试"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["unit_testing"], "next_skills": ["integration_testing", "mocking"], "related_skills": ["refactoring", "clean_code"], "scenarios": ["功能开发", "代码重构"]},
+  "related_terms": ["unit_testing", "red_green_refactor", "mocking", "refactoring"],
+  "tags": ["testing", "methodology", "best-practices"],
+  "source": "开发者知识图谱"
+}

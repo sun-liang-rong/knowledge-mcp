@@ -1,0 +1,19 @@
+{
+  "id": "typescript_type_safe_orm",
+  "term": "Type-Safe ORM",
+  "translation": "类型安全的 ORM",
+  "layer": "架构层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "使用 TypeScript 类型推导实现的 ORM，从数据库 schema 自动生成类型，确保查询条件、返回结果和关联关系在编译时类型正确。",
+  "actual_meaning": "类型安全 ORM 通过 schema 定义生成 TypeScript 类型，查询构建器的每个方法（where、select、join 等）都约束输入输出类型。Prisma、Drizzle ORM、Kysely 是代表。相比运行时类型检查，类型安全 ORM 在编译时就能发现字段名错误、类型不匹配等问题。",
+  "when_used": "1. 数据库操作的类型安全\n2. 复杂查询的类型推导\n3. 关联查询的类型约束\n4. 数据库 schema 变更的类型同步",
+  "example": "```typescript\n// Prisma 示例\n// schema.prisma:\n// model User {\n//   id    Int     @id @default(autoincrement())\n//   name  String\n//   email String  @unique\n//   posts Post[]\n// }\n\nconst user = await prisma.user.findUnique({\n  where: { id: 1 },\n  include: { posts: true }\n});\n// user: { id: number; name: string; email: string; posts: Post[] } | null\n\n// Drizzle ORM 示例\nimport { pgTable, text, integer } from 'drizzle-orm/pg-core';\n\nconst users = pgTable('users', {\n  id: integer('id').primaryKey(),\n  name: text('name').notNull(),\n  email: text('email').notNull()\n});\n\nconst result = await db.select().from(users).where(eq(users.name, 'Alice'));\n// result: { id: number; name: string; email: string }[]\n\n// 手动类型安全查询构建器（简化示例）\ntype Where<T> = Partial<{ [K in keyof T]: T[K] | { in: T[K][] } }>;\n\nclass QueryBuilder<T> {\n  where(condition: Where<T>): this { /* ... */ return this; }\n  select<K extends keyof T>(...keys: K[]): Promise<Pick<T, K>[]> { /* ... */ }\n}\n```",
+  "best_practices": ["使用 Prisma 或 Drizzle 获得自动类型推导", "schema 变更后重新生成类型", "使用 select 只查询需要的字段减少数据传输", "结合 Zod 验证运行时输入"],
+  "common_mistakes": ["schema 和类型定义不同步", "过度使用 include/select 导致类型过于复杂", "忽略 null 和 undefined 的正确处理", "raw SQL 查询丢失类型信息"],
+  "error_cases": [{"error": "类型与数据库实际结构不匹配", "solution": "重新运行类型生成命令（prisma generate / drizzle-kit generate）"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["generics", "mapped-types"], "next_skills": [], "related_skills": ["type-safe-api-client", "branded-types-adv"], "scenarios": ["数据库操作", "查询构建", "schema 管理"]},
+  "related_terms": ["mapped-types", "generics", "prisma"],
+  "tags": ["typescript", "ORM", "数据库", "类型安全"],
+  "source": "开发者知识图谱"
+}

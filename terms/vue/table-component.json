@@ -1,0 +1,20 @@
+{
+  "id": "vue_table-component",
+  "term": "Table Component",
+  "translation": "表格组件",
+  "layer": "最佳实践层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "用于展示和操作结构化数据的Vue UI组件，支持排序、筛选、分页、固定列、展开行等功能。",
+  "实际_meaning": "在实际开发中用于数据管理后台、订单列表、用户管理、报表展示等场景，是中后台系统最核心的组件之一。",
+  "实际_meaning": "在实际开发中用于数据管理后台、订单列表、用户管理、报表展示等场景，是中后台系统最核心的组件之一。",
+  "when_used": "数据列表展示、数据管理后台、报表页面、订单/用户管理等场景。",
+  "example": "<el-table :data=\"tableData\" border stripe>\n  <el-table-column prop=\"name\" label=\"姓名\" sortable />\n  <el-table-column prop=\"date\" label=\"日期\" width=\"180\" />\n  <el-table-column label=\"操作\">\n    <template #default=\"{ row }\">\n      <el-button @click=\"edit(row)\">编辑</el-button>\n    </template>\n  </el-table-column>\n</el-table>",
+  "best_practices": ["大数据量使用虚拟滚动", "使用slot自定义列渲染", "配合分页组件控制单页数据量"],
+  "common_mistakes": ["表格数据量过大未分页或虚拟滚动", "未设置row-key导致选择状态混乱", "固定列和列宽设置不当导致布局错乱"],
+  "error_cases": [{"error": "表格展开行后滚动卡顿", "solution": "使用虚拟滚动或限制展开行数量，优化展开内容的渲染"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_component", "vue_scoped-slots"], "next_skills": ["vue_virtual-scroll", "vue_data-grid"], "related_skills": ["vue_pagination", "vue_virtual-scroll"], "scenarios": ["数据管理", "报表", "订单列表", "用户管理"]},
+  "related_terms": ["el-table", "el-table-column", "pagination", "virtual-scroll"],
+  "tags": ["UI组件", "表格", "数据展示", "中后台"],
+  "source": "Element Plus文档"
+}

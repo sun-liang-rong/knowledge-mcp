@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_prompt_versioning",
+  "term": "Prompt Versioning",
+  "translation": "提示版本管理",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "对prompt进行版本化管理，追踪变更历史，支持回滚和A/B测试。",
+  "actual_meaning": "生产级prompt管理的必备实践。prompt是代码资产，需要像管理代码一样管理。包括版本号、变更日志、评估指标、回滚能力等。",
+  "when_used": "团队协作维护prompt；上线新版本前的灰度发布；prompt效果回退时快速回滚；审计和合规要求。",
+  "example": "# Prompt版本管理结构\nprompt_registry = {\n    'customer-service-v2.1': {\n        'prompt': '你是一个客服助手...',\n        'version': '2.1',\n        'created': '2024-01-15',\n        'author': '张三',\n        'changelog': '添加了退款流程说明',\n        'metrics': {'accuracy': 0.92, 'format_rate': 0.98},\n        'status': 'production'\n    },\n    'customer-service-v2.2-beta': {\n        'status': 'staging',\n        'traffic': 0.1  # 10%流量\n    }\n}\n# 使用PromptHub等工具\n# from prompthub import PromptHub\n# prompt = PromptHub.get('customer-service', version='2.1')",
+  "best_practices": ["使用语义化版本号(major.minor.patch)", "每次变更记录changelog", "新版本先在staging环境验证", "保留快速回滚能力"],
+  "common_mistakes": ["prompt直接硬编码在代码中", "没有变更记录无法追溯", "直接全量上线不做灰度"],
+  "error_cases": [{"error": "新prompt版本导致效果下降", "solution": "快速回滚到上一个稳定版本"}, {"error": "多人同时修改prompt产生冲突", "solution": "使用版本管理系统和代码审查流程"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-scoring"], "next_skills": ["ab-testing-prompts", "prompt-management"], "related_skills": ["prompt-scoring", "ab-testing-prompts"], "scenarios": ["生产环境", "团队协作", "质量保证"]},
+  "related_terms": ["prompt-scoring", "ab-testing-prompts", "prompt-optimization"],
+  "tags": ["工程化", "版本管理", "生产实践"],
+  "source": "Prompt Engineering最佳实践"
+}

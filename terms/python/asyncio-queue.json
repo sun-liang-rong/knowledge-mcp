@@ -1,0 +1,19 @@
+{
+  "id": "python_asyncio-queue",
+  "term": "asyncio.Queue",
+  "translation": "asyncio 队列",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "asyncio.Queue 是异步安全的 FIFO 队列，支持生产者-消费者模式，提供 put/get 的异步版本和超时控制。",
+  "actual_meaning": "asyncio.Queue 是协程间通信的核心机制，用于解耦生产者和消费者协程。",
+  "when_used": "需要在多个协程之间传递数据或实现生产者-消费者模式时使用。",
+  "example": "import asyncio\n\nasync def producer(queue, id):\n    for i in range(3):\n        item = f'item-{id}-{i}'\n        await queue.put(item)\n        print(f'Produced: {item}')\n        await asyncio.sleep(0.5)\n\nasync def consumer(queue, id):\n    while True:\n        item = await queue.get()\n        print(f'Consumer {id} got: {item}')\n        await asyncio.sleep(1)\n        queue.task_done()\n\nasync def main():\n    queue = asyncio.Queue(maxsize=5)\n    producers = [asyncio.create_task(producer(queue, i)) for i in range(2)]\n    consumers = [asyncio.create_task(consumer(queue, i)) for i in range(3)]\n    await asyncio.gather(*producers)\n    await queue.join()\n    for c in consumers:\n        c.cancel()",
+  "best_practices": ["设置 maxsize 限制队列大小防止内存溢出", "使用 task_done() 标记任务完成", "使用 join() 等待所有任务处理完毕", "使用 Queue 优于直接传递列表"],
+  "common_mistakes": ["忘记调用 task_done() 导致 join() 永不返回", "未设置 maxsize 导致生产者速度远超消费者时内存增长", "在多线程中使用 asyncio.Queue（应使用 queue.Queue）"],
+  "error_cases": [{"error": "Queue.get() hangs forever", "solution": "使用 timeout 参数或确保生产者正确关闭"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["asyncio-task"], "next_skills": ["asyncio-event"], "related_skills": ["queue", "multiprocessing-queue"], "scenarios": ["生产者-消费者", "任务分发", "数据管道"]},
+  "related_terms": ["asyncio-event", "asyncio-condition"],
+  "tags": ["asyncio", "queue", "producer-consumer"],
+  "source": "Python asyncio Documentation"
+}

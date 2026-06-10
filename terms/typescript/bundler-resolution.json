@@ -1,0 +1,19 @@
+{
+  "id": "typescript_bundler_resolution",
+  "term": "Bundler Resolution",
+  "translation": "打包工具解析策略",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "bundler 是 TypeScript 5.0+ 新增的模块解析策略，适用于使用打包工具（Vite、esbuild、webpack）的项目。",
+  "实际含义": "moduleResolution: 'bundler' 允许省略文件扩展名、支持 package.json exports、不需要强制 .js 后缀。与实际打包工具行为一致，是前端项目的推荐配置。",
+  "when_used": "使用 Vite、esbuild、webpack 等打包工具的前端项目时。",
+  "example": "// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"module\": \"esnext\",\n    \"moduleResolution\": \"bundler\",\n    \"allowImportingTsExtensions\": true  // 允许导入 .ts 文件\n  }\n}\n\n// 可以省略扩展名\nimport { helper } from './utils';\n// 也可以使用 .ts 扩展名\nimport { helper } from './utils.ts';",
+  "best_practices": ["前端项目优先使用 bundler 策略", "配合 allowImportingTsExtensions 使用", "与打包工具配置保持一致"],
+  "common_mistakes": ["Node.js 项目误用 bundler 策略", "不理解 bundler 不适用于 Node.js 直接运行", "与 nodenext 策略混淆"],
+  "error_cases": [{"error": "bundler resolution requires module: esnext or node16", "solution": "确保 module 选项设置为 esnext 或 nodenext"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["module-resolution-ts"], "next_skills": [], "related_skills": ["node-next"], "scenarios": ["前端项目配置", "Vite 项目", "esbuild 项目"]},
+  "related_terms": ["module-resolution-ts", "node-next"],
+  "tags": ["tsconfig", "bundler", "module"],
+  "source": "https://www.typescriptlang.org/docs/handbook/modules/reference.html#bundler"
+}

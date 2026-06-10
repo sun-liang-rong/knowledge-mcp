@@ -1,0 +1,19 @@
+{
+  "id": "rag_evaluation",
+  "term": "RAG Evaluation",
+  "translation": "RAG评估",
+  "layer": "最佳实践层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "对RAG系统各环节效果进行量化评估的方法论和工具集，包括检索质量评估、生成质量评估、端到端效果评估等多个维度。",
+  "actual_meaning": "构建RAG系统的评估体系：检索端评估召回率、精确率、NDCG等；生成端评估忠实度、相关性、幻觉率等；端到端评估回答正确性、完整性。常用工具有RAGAS、DeepEval、TruLens等。",
+  "when_used": "RAG系统上线前的质量验证、持续优化的效果追踪、不同RAG策略的对比评估、生产环境的监控告警。",
+  "example": "from ragas import evaluate\nfrom ragas.metrics import faithfulness, answer_relevancy, context_precision\n\n# RAGAS评估示例\nresult = evaluate(\n    dataset=eval_dataset,\n    metrics=[faithfulness, answer_relevancy, context_precision]\n)\nprint(result)\n# {'faithfulness': 0.85, 'answer_relevancy': 0.92, 'context_precision': 0.78}",
+  "best_practices": ["构建高质量的评估数据集(问题+标准答案+相关文档)", "多维度评估而非单一指标", "建立评估基线并持续追踪趋势"],
+  "common_mistakes": ["只评估最终回答质量忽略检索质量", "评估数据集规模太小不具代表性", "将LLM-as-Judge的结果视为绝对标准"],
+  "error_cases": [{"error": "评估结果与用户实际体验不一致", "solution": "结合自动评估和人工评估，对评估指标与用户满意度做相关性分析"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["naive-rag"], "next_skills": ["faithfulness", "relevancy", "hallucination-detection"], "related_skills": ["context-precision", "context-recall", "answer-correctness"], "scenarios": ["RAG系统质量验证", "A/B测试评估", "生产环境监控"]},
+  "related_terms": ["faithfulness", "relevancy", "context-precision"],
+  "tags": ["rag", "evaluation", "metrics", "quality"],
+  "source": "RAGAS Framework - Es et al., 2023"
+}

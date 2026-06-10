@@ -1,0 +1,19 @@
+{
+  "id": "database_data-dictionary",
+  "term": "Data Dictionary",
+  "translation": "数据字典",
+  "layer": "术语层",
+  "category": "database",
+  "difficulty": "beginner",
+  "definition": "数据库系统中存储元数据的系统表集合，包含表结构、列定义、索引、约束等信息",
+  "actual_meaning": "MySQL的information_schema和performance_schema、PostgreSQL的pg_catalog、Oracle的数据字典视图",
+  "when_used": "查看表结构、查询数据库元信息、自动化工具获取schema",
+  "example": "-- 查询数据字典\n-- MySQL\nSELECT table_name, column_name, data_type\nFROM information_schema.columns\nWHERE table_schema = 'mydb';\n\n-- PostgreSQL\nSELECT tablename, indexname\nFROM pg_indexes\nWHERE schemaname = 'public';",
+  "best_practices": ["通过数据字典了解数据库结构", "利用数据字典进行自动化操作"],
+  "common_mistakes": ["直接修改系统表", "不利用数据字典进行元数据管理"],
+  "error_cases": [{"error": "不了解数据字典导致重复造轮子", "solution": "熟悉数据库的系统视图和表"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["SQL基础"], "next_skills": ["data-catalog", "schema-evolution"], "related_skills": ["data-lineage"], "scenarios": ["数据库管理", "开发"]},
+  "related_terms": ["data-catalog", "schema-evolution"],
+  "tags": ["元数据", "数据库", "基础"],
+  "source": "数据库基础"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "llm_qwen_architecture",
+  "term": "Qwen Architecture",
+  "translation": "通义千问架构",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "阿里云开发的开源大语言模型架构，基于LLaMA架构改进，支持中英双语和多模态能力。",
+  "actual_meaning": "在实际开发中，Qwen系列（Qwen/Qwen1.5/Qwen2/Qwen2.5）在中文任务上表现优异。架构特点包括更大的词表（152K）、使用SwiGLU和RoPE、支持长上下文。Qwen2.5系列覆盖0.5B到72B多个规模。",
+  "when_used": "中文NLP任务、多语言应用、需要开源中文LLM时使用。",
+  "example": "from transformers import AutoModelForCausalLM, AutoTokenizer\nmodel = AutoModelForCausalLM.from_pretrained(\n    'Qwen/Qwen2.5-72B-Instruct',\n    device_map='auto',\n    torch_dtype=torch.bfloat16\n)\ntokenizer = AutoTokenizer.from_pretrained('Qwen/Qwen2.5-72B-Instruct')\nmessages = [{'role': 'system', 'content': 'You are a helpful assistant.'}, {'role': 'user', 'content': '你好'}]\ntext = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)",
+  "best_practices": ["使用官方chat template", "选择合适规模的模型", "利用Qwen的长上下文能力"],
+  "common_mistakes": ["不使用官方chat template导致效果差", "忽略中英文混合输入的特殊处理", "不考虑模型规模与任务复杂度的匹配"],
+  "error_cases": [{"error": "中文生成质量不佳", "solution": "使用Instruct版本，检查chat template是否正确"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["transformer", "llama-architecture"], "next_skills": ["deepseek-architecture"], "related_skills": ["llama-architecture", "deepseek-architecture"], "scenarios": ["中文NLP", "多语言应用"]},
+  "related_terms": ["llama-architecture", "deepseek-architecture"],
+  "tags": ["architecture", "qwen", "chinese"],
+  "source": "阿里云 2023"
+}

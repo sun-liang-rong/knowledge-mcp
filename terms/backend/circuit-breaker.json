@@ -1,0 +1,19 @@
+{
+  "id": "backend_circuit_breaker",
+  "term": "Circuit Breaker",
+  "translation": "熔断器",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "当服务调用失败达到阈值时自动切断请求，防止级联故障的保护模式。",
+  "actual_meaning": "熔断器像电路保险丝一样，在检测到下游服务故障率超过阈值时自动打开，快速失败而非等待超时。经过冷却期后进入半开状态试探恢复。",
+  "when_used": "1. 微服务间调用\n2. 外部API依赖\n3. 数据库连接保护",
+  "example": "```javascript\nclass CircuitBreaker {\n  constructor(fn, options = {}) {\n    this.fn = fn;\n    this.failureThreshold = options.threshold || 5;\n    this.resetTimeout = options.timeout || 60000;\n    this.state = 'CLOSED';\n    this.failures = 0;\n  }\n  async call(...args) {\n    if (this.state === 'OPEN') throw new Error('Circuit is open');\n    try {\n      const result = await this.fn(...args);\n      this.failures = 0;\n      return result;\n    } catch (e) {\n      this.failures++;\n      if (this.failures >= this.failureThreshold) {\n        this.state = 'OPEN';\n        setTimeout(() => this.state = 'HALF_OPEN', this.resetTimeout);\n      }\n      throw e;\n    }\n  }\n}\n```",
+  "best_practices": ["设置合理的失败阈值", "配合降级方案使用"],
+  "common_mistakes": ["阈值设置过敏感导致频繁熔断", "没有半开状态的探测机制"],
+  "error_cases": [{"error": "熔断后无法恢复", "solution": "检查resetTimeout和半开状态逻辑"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["microservices"], "next_skills": ["service_mesh"], "related_skills": ["rate_limiting", "retry_policy"], "scenarios": ["微服务保护", "容错设计"]},
+  "related_terms": ["rate_limiting", "bulkhead", "retry_policy", "resilience"],
+  "tags": ["architecture", "patterns", "resilience"],
+  "source": "开发者知识图谱"
+}

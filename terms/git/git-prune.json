@@ -1,0 +1,19 @@
+{
+  "id": "git_git-prune",
+  "term": "git prune",
+  "translation": "Git悬空对象清理",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "advanced",
+  "definition": "删除Git对象数据库中不再被任何引用指向的悬空对象（dangling objects），是gc的子操作之一。",
+  "actual_meaning": "prune专门清理不可达的对象，这些对象通常来自已删除的分支、被修改的提交（rebase/amend）等。通常由git gc自动调用，但也可手动执行以立即释放空间。需谨慎使用，因为删除后无法找回。",
+  "when_used": "1. 清理rebase/amend产生的旧对象\n2. 删除分支后释放空间\n3. 仓库中有大量悬空对象\n4. 确认不需要找回旧提交后\n5. 配合gc优化仓库",
+  "example": "```bash\n# 清理悬空对象\ngit prune\n\n# 预览将被清理的对象\ngit prune --dry-run\n\n# 清理过期对象（默认2周前）\ngit prune --expire=2.weeks.ago\n\n# 清理所有悬空对象\ngit prune --expire=now\n\n# 详细输出\ngit prune --verbose\n\n# 安全流程\necho \"Checking dangling objects...\"\ngit fsck --dangling\necho \"These will be removed:\"\ngit prune --dry-run\nread -p \"Continue? (y/n) \" confirm\nif [ \"$confirm\" = \"y\" ]; then\n  git prune\nfi\n\n# 配合reflog一起清理\ngit reflog expire --expire=now --all\ngit prune\n\ngit gc\n\n# 仅清理特定类型\ngit prune --expire=now --progress\n```",
+  "best_practices": ["先用--dry-run预览再执行", "先确认不需要找回旧提交", "通常直接用git gc而非手动prune"],
+  "common_mistakes": ["不检查直接prune导致无法恢复", "在不理解后果的情况下频繁prune", "忽略reflog中的引用导致对象未被清理"],
+  "error_cases": [{"error": "对象仍然存在", "solution": "检查reflog是否还有引用，先执行reflog expire"}, {"error": "误删需要的对象", "solution": "如果刚执行，尝试从备份或远程恢复"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["git-fsck", "git-gc"], "next_skills": ["git-reflog-expire"], "related_skills": ["git-maintenance"], "scenarios": ["仓库清理", "存储优化"]},
+  "related_terms": ["git-gc", "git-fsck", "git-reflog-expire"],
+  "tags": ["git", "prune", "cleanup", "objects"],
+  "source": "Git官方文档 git-prune(1)"
+}

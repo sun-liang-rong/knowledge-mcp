@@ -1,0 +1,19 @@
+{
+  "id": "python_django_channels",
+  "term": "Django Channels",
+  "translation": "Django Channels",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "Django 的异步扩展框架，支持 WebSocket、HTTP2、长轮询等协议，通过 ASGI 接口实现 Django 的实时通信能力。",
+  "actual_meaning": "Channels 将 Django 从 WSGI 扩展到 ASGI，通过 Channel Layer 实现消息广播，支持 WebSocket 持久连接和异步视图。",
+  "when_used": "实时聊天、实时通知、在线协作、实时数据推送、游戏服务器等需要双向实时通信的场景。",
+  "example": "from channels.generic.websocket import AsyncWebsocketConsumer\nimport json\n\nclass ChatConsumer(AsyncWebsocketConsumer):\n    async def connect(self):\n        self.room_name = self.scope['url_route']['kwargs']['room_name']\n        await self.channel_layer.group_add(self.room_name, self.channel_name)\n        await self.accept()\n\n    async def receive(self, text_data):\n        data = json.loads(text_data)\n        await self.channel_layer.group_send(\n            self.room_name,\n            {'type': 'chat_message', 'message': data['message']}\n        )",
+  "best_practices": ["使用 Redis 作为 Channel Layer 后端", "为 WebSocket 连接添加认证中间件", "使用 group_send 实现消息广播"],
+  "common_mistakes": ["未配置 Channel Layer 导致无法广播", "WebSocket 中执行同步阻塞操作", "忘记处理连接断开的清理逻辑"],
+  "error_cases": [{"error": "ChannelLayerFull: Channel layer is full", "solution": "增加 Channel Layer 容量或优化消息处理速度"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["django-signals-adv", "websocket-server"], "next_skills": ["django-cache", "django-testing"], "related_skills": ["django-celery"], "scenarios": ["实时聊天", "在线通知", "实时数据看板"]},
+  "related_terms": ["django", "channels", "websocket", "asgi"],
+  "tags": ["django", "channels", "websocket", "realtime"],
+  "source": "Django Channels 官方文档"
+}

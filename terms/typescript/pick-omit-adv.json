@@ -1,0 +1,19 @@
+{
+  "id": "typescript_pick_omit_adv",
+  "term": "Pick/Omit (Advanced)",
+  "translation": "Pick/Omit 进阶用法",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "TypeScript 内置工具类型 Pick 和 Omit 的进阶用法，包括深层 Pick/Omit、条件 Pick、联合类型 Pick 等高级模式。",
+  "actual_meaning": "Pick<T, K> 从 T 中选取指定属性，Omit<T, K> 从 T 中排除指定属性。进阶用法：1) DeepPick/DeepOmit 处理嵌套对象；2) ConditionalPick 条件选取；3) PathPick 通过路径选取深层属性；4) 与 Partial/Required 组合使用。",
+  "when_used": "1. 创建子类型（API 响应的部分字段）\n2. 表单数据类型（排除计算字段）\n3. 深层属性选取\n4. 复杂类型变换的构建块",
+  "example": "```typescript\n// 深层 Pick\ntype DeepPick<T, Paths extends string> =\n  Paths extends `${infer Key}.${infer Rest}`\n    ? Key extends keyof T\n      ? { [K in Key]: DeepPick<T[K], Rest> }\n      : never\n    : Paths extends keyof T\n      ? { [K in Paths]: T[K] }\n      : never;\n\ninterface User {\n  name: string;\n  email: string;\n  address: {\n    city: string;\n    zip: string;\n  };\n}\n\ntype UserCity = DeepPick<User, 'address.city'>;\n// { address: { city: string } }\n\n// 条件 Pick\ntype ConditionalPick<T, Condition> = {\n  [K in keyof T as T[K] extends Condition ? K : never]: T[K]\n};\n\ntype StringProps = ConditionalPick<User, string>;\n// { name: string; email: string }\n\n// 条件 Omit\ntype ConditionalOmit<T, Condition> = {\n  [K in keyof T as T[K] extends Condition ? never : K]: T[K]\n};\n\n// 联合类型 Pick\ntype PickFromUnion<T, K extends T extends any ? keyof T : never> =\n  T extends any ? Pick<T, K> : never;\n\ntype Shape =\n  | { kind: 'circle'; radius: number; color: string }\n  | { kind: 'rect'; width: number; height: number; color: string };\n\ntype ShapeKind = PickFromUnion<Shape, 'kind' | 'color'>;\n// { kind: 'circle'; color: string } | { kind: 'rect'; color: string }\n\n// 常见组合\ntype PartialPick<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;\ntype RequiredPick<T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K>>;\n```",
+  "best_practices": ["使用映射类型 as 子句实现条件 Pick/Omit", "深层 Pick 使用递归条件类型", "与 Partial/Required 组合实现部分可选", "将复杂类型变换拆分为多个工具类型"],
+  "common_mistakes": ["深层 Pick 路径字符串写错导致类型错误", "联合类型 Pick 需要条件分发", "Omit 的键不存在不会报错但结果可能不符合预期", "忽略 Pick/Omit 对方法类型的影响"],
+  "error_cases": [{"error": "Type instantiation is excessively deep", "solution": "限制深层 Pick 的递归深度"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["utility-types", "mapped-types"], "next_skills": [], "related_skills": ["conditional-types", "mapped-types"], "scenarios": ["API 类型", "表单类型", "类型变换"]},
+  "related_terms": ["utility-types", "mapped-types", "conditional-types"],
+  "tags": ["typescript", "工具类型", "Pick", "Omit"],
+  "source": "开发者知识图谱"
+}

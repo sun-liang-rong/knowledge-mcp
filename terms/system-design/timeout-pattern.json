@@ -1,0 +1,32 @@
+{
+  "id": "timeout_pattern",
+  "term": "Timeout Pattern",
+  "translation": "超时模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "intermediate",
+  "definition": "超时模式是为远程调用或长时间操作设置最大等待时间，超时后主动放弃等待并返回错误或降级响应，防止资源被无限期占用。",
+  "actual_meaning": "在实际开发中，超时模式是分布式系统最基本的弹性策略。需要在三个层面设置超时：连接超时（建立连接的最长时间）、读取超时（等待响应的最长时间）、业务超时（整个操作的最大处理时间）。超时值应根据P99延迟设置，既不能太短导致正常请求失败，也不能太长导致资源浪费。",
+  "when_used": "1. 所有远程服务调用（HTTP、RPC、数据库查询）\n2. 消息队列的消费和发布操作\n3. 文件上传/下载和批处理任务",
+  "example": "```\n超时层次设置:\n\n[客户端] → connect_timeout: 3s\n         → read_timeout: 10s\n         → total_timeout: 30s\n\n[API网关]\n  /api/fast    → timeout: 2s   (查询类)\n  /api/medium  → timeout: 10s  (业务处理)\n  /api/slow    → timeout: 60s  (报表生成)\n\n级联超时计算:\n客户端 30s > 网关 25s > 服务A 20s > 服务B 15s\n(每层递减，确保上游不会先超时)\n```",
+  "common_misunderstanding": "1. 所有接口设置相同超时——不同类型操作的合理耗时差异巨大，应根据P99延迟分别设置\n2. 忽略级联超时——分布式调用链中，各层超时需要合理递减，否则上游先超时导致资源浪费",
+  "error_cases": [
+    {
+      "error": "超时值设置过短导致正常请求失败",
+      "description": "P99延迟为5秒，超时设置为3秒，大量正常请求超时",
+      "solution": "基于历史延迟数据（P99/P999）设置超时，留出适当余量"
+    },
+    {
+      "error": "超时后资源未释放",
+      "description": "HTTP请求超时后底层TCP连接仍占用线程等待",
+      "solution": "使用支持取消操作的HTTP客户端，超时后主动中断底层连接"
+    }
+  ],
+  "related_terms": ["retry-pattern", "circuit-breaker", "fallback-pattern", "resilience"],
+  "tags": ["system-design", "架构", "弹性", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

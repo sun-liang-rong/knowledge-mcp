@@ -1,0 +1,19 @@
+{
+  "id": "cloud_gcp_palm",
+  "term": "Google PaLM",
+  "translation": "Google PaLM大语言模型",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "Google开发的Pathways Language Model，具有强大的文本生成、代码生成和推理能力，通过Vertex AI和PaLM API提供访问。",
+  "actual_meaning": "PaLM（Pathways Language Model）是Google的大语言模型系列。PaLM 2是第二代版本，支持多语言理解和代码生成。通过Vertex AI Model Garden提供访问。已被Gemini系列逐步取代，但仍广泛用于文本生成、摘要、问答和代码辅助等场景。",
+  "when_used": "1. 文本生成和摘要\n2. 代码生成和辅助\n3. 多语言翻译和理解\n4. 对话式AI应用",
+  "example": "```python\nimport vertexai\nfrom vertexai.language_models import TextGenerationModel\n\nvertexai.init(project=\"my-project\", location=\"us-central1\")\n\nmodel = TextGenerationModel.from_pretrained(\"text-bison@002\")\n\nresponse = model.predict(\n    prompt=\"Explain the concept of quantum entanglement\",\n    temperature=0.2,\n    max_output_tokens=256,\n    top_p=0.8,\n    top_k=40\n)\n\nprint(response.text)\n\n# 聊天模式\nchat_model = ChatModel.from_pretrained(\"chat-bison@002\")\nchat = chat_model.start_chat()\nresponse = chat.send_message(\"Hello, how are you?\")\nprint(response.text)\n```",
+  "best_practices": ["使用合适的temperature控制输出多样性", "通过top_p和top_k控制采样策略", "使用system prompt设置模型行为"],
+  "common_mistakes": ["Prompt设计不当导致输出质量差", "temperature设置过高导致输出不稳定", "Token限制导致长文本被截断"],
+  "error_cases": [{"error": "Model not available", "solution": "检查PaLM模型在目标区域的可用性"}, {"error": "Quota exceeded", "solution": "申请增加配额或优化请求频率"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["gcp-vertex-ai"], "next_skills": ["gcp-gemini"], "related_skills": ["aws-bedrock"], "scenarios": ["AI应用开发", "文本生成"]},
+  "related_terms": ["cloud_gcp_vertex_ai", "cloud_gcp_gemini"],
+  "tags": ["cloud", "GCP", "PaLM", "AI", "大语言模型"],
+  "source": "开发者知识图谱"
+}

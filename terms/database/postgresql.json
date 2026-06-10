@@ -1,0 +1,51 @@
+{
+  "id": "database_postgresql",
+  "term": "PostgreSQL",
+  "translation": "PostgreSQL",
+  "category": "database",
+  "sub_category": "关系型数据库",
+  "difficulty": "intermediate",
+  "definition": "开源的对象关系型数据库系统，以其可靠性、功能丰富和性能著称。",
+  "实际含义": "PostgreSQL是最先进的开源关系型数据库，支持复杂查询、外键、触发器、视图、事务完整性等特性。它还支持JSON、数组、地理空间等高级数据类型。PostgreSQL适合需要复杂查询和数据完整性的应用。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["sql"],
+    "next_skills": ["database_optimization", "orm"],
+    "related_skills": ["sql", "database_design", "indexing"],
+    "scenarios": ["企业级应用", "复杂查询", "地理空间数据", "JSON数据"]
+  },
+  "when_used": [
+    "需要复杂查询时",
+    "需要数据完整性时",
+    "处理JSON数据时",
+    "地理空间应用时"
+  ],
+  "example": "```sql\n-- 1. 基础操作\nCREATE TABLE users (\n  id SERIAL PRIMARY KEY,\n  name VARCHAR(100) NOT NULL,\n  email VARCHAR(255) UNIQUE NOT NULL,\n  profile JSONB,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE INDEX idx_users_email ON users(email);\nCREATE INDEX idx_users_profile ON users USING GIN(profile);\n\n-- 2. JSON操作\nINSERT INTO users (name, email, profile) VALUES (\n  'John',\n  'john@example.com',\n  '{\"age\": 30, \"city\": \"New York\"}'\n);\n\n-- 查询JSON字段\nSELECT * FROM users WHERE profile->>'city' = 'New York';\nSELECT * FROM users WHERE profile->'age' > 25;\n\n-- 3. 数组操作\nCREATE TABLE posts (\n  id SERIAL PRIMARY KEY,\n  title VARCHAR(200),\n  tags TEXT[]\n);\n\nINSERT INTO posts (title, tags) VALUES (\n  'First Post',\n  ARRAY['javascript', 'typescript']\n);\n\n-- 查询数组\nSELECT * FROM posts WHERE 'javascript' = ANY(tags);\nSELECT * FROM posts WHERE tags @> ARRAY['typescript'];\n\n-- 4. 地理空间\nCREATE EXTENSION postgis;\n\nCREATE TABLE locations (\n  id SERIAL PRIMARY KEY,\n  name VARCHAR(100),\n  geom GEOMETRY(Point, 4326)\n);\n\nINSERT INTO locations (name, geom) VALUES (\n  'New York',\n  ST_SetSRID(ST_MakePoint(-74.006, 40.7128), 4326)\n);\n\n-- 查找附近的位置\nSELECT name FROM locations\nWHERE ST_DWithin(\n  geom,\n  ST_SetSRID(ST_MakePoint(-74.006, 40.7128), 4326),\n  1000 -- 1公里\n);\n\n-- 5. 窗口函数\nSELECT \n  name,\n  salary,\n  department,\n  RANK() OVER (PARTITION BY department ORDER BY salary DESC) as rank\nFROM employees;\n\n-- 6. CTE (公共表表达式)\nWITH active_users AS (\n  SELECT id, name\n  FROM users\n  WHERE status = 'active'\n),\nuser_orders AS (\n  SELECT user_id, COUNT(*) as order_count\n  FROM orders\n  GROUP BY user_id\n)\nSELECT u.name, COALESCE(o.order_count, 0) as orders\nFROM active_users u\nLEFT JOIN user_orders o ON u.id = o.user_id;\n\n-- 7. 事务\nBEGIN;\n\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\n\n-- 检查余额\nDO $$\nDECLARE\n  current_balance DECIMAL;\nBEGIN\n  SELECT balance INTO current_balance FROM accounts WHERE id = 1;\n  IF current_balance < 0 THEN\n    RAISE EXCEPTION 'Insufficient balance';\n  END IF;\nEND $$;\n\nCOMMIT;\n\n-- 8. 分区\nCREATE TABLE orders (\n  id SERIAL,\n  user_id INTEGER,\n  amount DECIMAL,\n  created_at TIMESTAMP\n) PARTITION BY RANGE (created_at);\n\nCREATE TABLE orders_2023 PARTITION OF orders\n  FOR VALUES FROM ('2023-01-01') TO ('2024-01-01');\n\nCREATE TABLE orders_2024 PARTITION OF orders\n  FOR VALUES FROM ('2024-01-01') TO ('2025-01-01');\n\n-- 9. 全文搜索\nALTER TABLE posts ADD COLUMN tsvector_column TSVECTOR;\n\nUPDATE posts SET tsvector_column = \n  to_tsvector('english', coalesce(title, '') || ' ' || coalesce(content, ''));\n\nCREATE INDEX idx_posts_fts ON posts USING GIN(tsvector_column);\n\nSELECT * FROM posts\nWHERE tsvector_column @@ to_tsquery('english', 'javascript & typescript');\n\n-- 10. 性能优化\nEXPLAIN ANALYZE SELECT * FROM users WHERE email = 'john@example.com';\n\n-- 查看查询计划\nEXPLAIN (FORMAT JSON) SELECT * FROM users WHERE email = 'john@example.com';\n```\n\n```typescript\n// 11. Node.js PostgreSQL\nimport { Pool } from 'pg';\n\nconst pool = new Pool({\n  host: 'localhost',\n  port: 5432,\n  database: 'mydb',\n  user: 'myuser',\n  password: 'mypassword',\n  max: 20,\n  idleTimeoutMillis: 30000\n});\n\n// 查询\nasync function getUsers() {\n  const result = await pool.query('SELECT * FROM users');\n  return result.rows;\n}\n\n// 参数化查询\nasync function getUserById(id: number) {\n  const result = await pool.query('SELECT * FROM users WHERE id = $1', [id]);\n  return result.rows[0];\n}\n\n// 事务\nasync function transferFunds(fromId: number, toId: number, amount: number) {\n  const client = await pool.connect();\n  \n  try {\n    await client.query('BEGIN');\n    \n    await client.query(\n      'UPDATE accounts SET balance = balance - $1 WHERE id = $2',\n      [amount, fromId]\n    );\n    \n    await client.query(\n      'UPDATE accounts SET balance = balance + $1 WHERE id = $2',\n      [amount, toId]\n    );\n    \n    await client.query('COMMIT');\n  } catch (error) {\n    await client.query('ROLLBACK');\n    throw error;\n  } finally {\n    client.release();\n  }\n}\n```",
+  "common_misunderstanding": [
+    "PostgreSQL比MySQL慢：PostgreSQL在复杂查询上通常更快",
+    "PostgreSQL不适合Web：PostgreSQL非常适合Web应用",
+    "PostgreSQL不支持JSON：PostgreSQL有强大的JSON支持"
+  ],
+  "error_cases": [
+    {
+      "error": "连接池耗尽",
+      "description": "所有连接都被占用",
+      "solution": "增加max连接数，优化查询性能"
+    },
+    {
+      "error": "查询慢",
+      "description": "查询执行时间过长",
+      "solution": "使用EXPLAIN分析，添加索引"
+    },
+    {
+      "error": "死锁",
+      "description": "多个事务相互等待",
+      "solution": "按固定顺序访问资源，设置超时"
+    }
+  ],
+  "related_terms": ["sql", "database", "orm", "indexing", "transactions"],
+  "tags": ["数据库", "PostgreSQL", "关系型数据库", "SQL"],
+  "source": "PostgreSQL官方文档, Prisma文档, TypeORM文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

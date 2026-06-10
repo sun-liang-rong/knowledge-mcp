@@ -1,0 +1,32 @@
+{
+  "id": "kubernetes_daemonset",
+  "term": "DaemonSet",
+  "translation": "守护进程集",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "sub_category": "工作负载",
+  "difficulty": "intermediate",
+  "definition": "DaemonSet确保在集群中所有（或指定的）节点上运行一个Pod副本，当新节点加入集群时自动在该节点上创建Pod，节点移除时自动清理。",
+  "actual_meaning": "DaemonSet是Kubernetes中用于运行节点级别守护进程的工作负载类型。与Deployment不同，DaemonSet不关心副本数，而是保证每个目标节点恰好运行一个Pod。典型用途包括：日志收集器（Fluentd/Filebeat）、节点监控Agent（Node Exporter）、网络插件（Calico/Flannel）、存储插件等。DaemonSet支持通过nodeSelector或nodeAffinity控制Pod调度到哪些节点。",
+  "when_used": "1. 在每个节点上部署日志收集Agent\n2. 部署节点级别的监控Exporters\n3. 运行CNI网络插件或CSI存储驱动\n4. 每个节点需要运行的系统级服务",
+  "example": "```yaml\n# DaemonSet示例 - 在每个节点部署Fluentd日志收集器\napiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: fluentd\n  namespace: kube-system\nspec:\n  selector:\n    matchLabels:\n      name: fluentd\n  template:\n    metadata:\n      labels:\n        name: fluentd\n    spec:\n      tolerations:\n        - key: node-role.kubernetes.io/control-plane\n          operator: Exists\n          effect: NoSchedule\n      containers:\n        - name: fluentd\n          image: fluent/fluentd:v1.16\n          resources:\n            limits:\n              memory: 200Mi\n            requests:\n              cpu: 100m\n              memory: 200Mi\n          volumeMounts:\n            - name: varlog\n              mountPath: /var/log\n            - name: containers\n              mountPath: /var/lib/docker/containers\n              readOnly: true\n      volumes:\n        - name: varlog\n          hostPath:\n            path: /var/log\n        - name: containers\n          hostPath:\n            path: /var/lib/docker/containers\n```\n\n```bash\n# 查看DaemonSet状态\nkubectl get daemonset -n kube-system\nkubectl describe daemonset fluentd -n kube-system\n\n# 查看DaemonSet的Pod分布\nkubectl get pods -l name=fluentd -n kube-system -o wide\n```",
+  "common_misunderstanding": "1. 将DaemonSet与Deployment混用，Deployment管理副本数，DaemonSet管理节点覆盖\n2. 忘记为DaemonSet配置tolerations，导致Pod无法调度到control-plane节点\n3. 在DaemonSet中设置replicas字段，该字段对DaemonSet无效",
+  "error_cases": [
+    {
+      "error": "DaemonSet Pod处于Pending状态",
+      "description": "节点资源不足或存在未容忍的Taint",
+      "solution": "检查节点资源使用情况，添加适当的tolerations，或使用nodeSelector限制目标节点"
+    },
+    {
+      "error": "新节点未自动部署Pod",
+      "description": "新节点加入后DaemonSet未自动创建Pod",
+      "solution": "检查DaemonSet的nodeSelector是否匹配新节点标签，确认调度器正常运行"
+    }
+  ],
+  "related_terms": ["kubernetes_deployment", "kubernetes_pod", "kubernetes_statefulset"],
+  "tags": ["kubernetes", "工作负载", "守护进程", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

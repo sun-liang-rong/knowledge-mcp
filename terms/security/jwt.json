@@ -1,0 +1,51 @@
+{
+  "id": "security_jwt",
+  "term": "JWT",
+  "translation": "JSON Web Token",
+  "category": "security",
+  "sub_category": "身份认证",
+  "difficulty": "intermediate",
+  "definition": "一种紧凑的、URL安全的令牌格式，用于在双方之间传递声明。",
+  "实际含义": "JWT是现代Web应用中广泛使用的身份验证和信息交换标准。它由三部分组成：头部（Header）、载荷（Payload）和签名（Signature）。JWT可以自包含用户信息，无需服务器存储会话状态，适合分布式系统和微服务架构。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["authentication", "cryptography"],
+    "next_skills": ["oauth", "session_management"],
+    "related_skills": ["authentication", "authorization", "api_security"],
+    "scenarios": ["用户认证", "API安全", "单点登录"]
+  },
+  "when_used": [
+    "实现用户认证时",
+    "构建API安全时",
+    "实现单点登录时",
+    "微服务间通信时"
+  ],
+  "example": "```typescript\n// 1. JWT生成和验证\nimport jwt from 'jsonwebtoken';\n\nconst SECRET_KEY = process.env.JWT_SECRET || 'your-secret-key';\nconst REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || 'your-refresh-secret';\n\n// 生成访问令牌\nfunction generateAccessToken(user: any): string {\n  const payload = {\n    sub: user.id,\n    email: user.email,\n    role: user.role,\n    iat: Math.floor(Date.now() / 1000),\n    exp: Math.floor(Date.now() / 1000) + (60 * 60) // 1小时过期\n  };\n  \n  return jwt.sign(payload, SECRET_KEY, { algorithm: 'HS256' });\n}\n\n// 生成刷新令牌\nfunction generateRefreshToken(user: any): string {\n  const payload = {\n    sub: user.id,\n    iat: Math.floor(Date.now() / 1000),\n    exp: Math.floor(Date.now() / 1000) + (7 * 24 * 60 * 60) // 7天过期\n  };\n  \n  return jwt.sign(payload, REFRESH_SECRET, { algorithm: 'HS256' });\n}\n\n// 验证令牌\nfunction verifyAccessToken(token: string): any {\n  try {\n    return jwt.verify(token, SECRET_KEY, { algorithms: ['HS256'] });\n  } catch (error) {\n    if (error.name === 'TokenExpiredError') {\n      throw new Error('Token expired');\n    }\n    throw new Error('Invalid token');\n  }\n}\n\n// 2. Express中间件\nimport { Request, Response, NextFunction } from 'express';\n\nfunction authenticateToken(req: Request, res: Response, next: NextFunction) {\n  const authHeader = req.headers['authorization'];\n  const token = authHeader && authHeader.split(' ')[1];\n  \n  if (!token) {\n    return res.status(401).json({ error: 'Access token required' });\n  }\n  \n  try {\n    const decoded = verifyAccessToken(token);\n    req.user = decoded;\n    next();\n  } catch (error) {\n    return res.status(403).json({ error: error.message });\n  }\n}\n\n// 3. 登录路由\napp.post('/auth/login', async (req: Request, res: Response) => {\n  const { email, password } = req.body;\n  \n  // 验证用户\n  const user = await User.findOne({ email });\n  if (!user || !await bcrypt.compare(password, user.password)) {\n    return res.status(401).json({ error: 'Invalid credentials' });\n  }\n  \n  // 生成令牌\n  const accessToken = generateAccessToken(user);\n  const refreshToken = generateRefreshToken(user);\n  \n  // 存储刷新令牌\n  await RefreshToken.create({\n    userId: user.id,\n    token: refreshToken,\n    expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)\n  });\n  \n  res.json({\n    accessToken,\n    refreshToken,\n    expiresIn: 3600\n  });\n});\n\n// 4. 刷新令牌路由\napp.post('/auth/refresh', async (req: Request, res: Response) => {\n  const { refreshToken } = req.body;\n  \n  if (!refreshToken) {\n    return res.status(400).json({ error: 'Refresh token required' });\n  }\n  \n  try {\n    // 验证刷新令牌\n    const decoded = jwt.verify(refreshToken, REFRESH_SECRET);\n    \n    // 检查令牌是否存在\n    const storedToken = await RefreshToken.findOne({\n      userId: decoded.sub,\n      token: refreshToken\n    });\n    \n    if (!storedToken) {\n      return res.status(403).json({ error: 'Invalid refresh token' });\n    }\n    \n    // 获取用户\n    const user = await User.findById(decoded.sub);\n    \n    // 生成新的访问令牌\n    const newAccessToken = generateAccessToken(user);\n    \n    res.json({\n      accessToken: newAccessToken,\n      expiresIn: 3600\n    });\n  } catch (error) {\n    return res.status(403).json({ error: 'Invalid refresh token' });\n  }\n});\n\n// 5. 登出路由\napp.post('/auth/logout', authenticateToken, async (req: Request, res: Response) => {\n  const { refreshToken } = req.body;\n  \n  // 删除刷新令牌\n  await RefreshToken.deleteOne({ userId: req.user.sub, token: refreshToken });\n  \n  res.json({ message: 'Logged out successfully' });\n});\n```\n\n```python\n# 6. Python JWT\nimport jwt\nfrom datetime import datetime, timedelta\nfrom functools import wraps\nfrom flask import request, jsonify\n\nSECRET_KEY = 'your-secret-key'\n\ndef generate_token(user_id: int, email: str, role: str) -> str:\n    payload = {\n        'sub': user_id,\n        'email': email,\n        'role': role,\n        'iat': datetime.utcnow(),\n        'exp': datetime.utcnow() + timedelta(hours=1)\n    }\n    return jwt.encode(payload, SECRET_KEY, algorithm='HS256')\n\ndef verify_token(token: str) -> dict:\n    try:\n        payload = jwt.decode(token, SECRET_KEY, algorithms=['HS256'])\n        return payload\n    except jwt.ExpiredSignatureError:\n        raise Exception('Token expired')\n    except jwt.InvalidTokenError:\n        raise Exception('Invalid token')\n\ndef token_required(f):\n    @wraps(f)\n    def decorated(*args, **kwargs):\n        token = request.headers.get('Authorization', '').replace('Bearer ', '')\n        \n        if not token:\n            return jsonify({'error': 'Token is missing'}), 401\n        \n        try:\n            payload = verify_token(token)\n            request.user = payload\n        except Exception as e:\n            return jsonify({'error': str(e)}), 401\n        \n        return f(*args, **kwargs)\n    return decorated\n\n@app.route('/api/profile')\n@token_required\ndef get_profile():\n    return jsonify({'user': request.user})\n```",
+  "common_misunderstanding": [
+    "JWT是安全的：JWT只是编码，不是加密，不要存储敏感信息",
+    "JWT无法撤销：可以使用黑名单或版本号",
+    "JWT总是比Session好：取决于场景"
+  ],
+  "error_cases": [
+    {
+      "error": "令牌泄露",
+      "description": "JWT被窃取后滥用",
+      "solution": "使用短期令牌，实现刷新机制"
+    },
+    {
+      "error": "重放攻击",
+      "description": "JWT被重复使用",
+      "solution": "使用JTI（JWT ID），检查令牌是否已使用"
+    },
+    {
+      "error": "密钥泄露",
+      "description": "签名密钥被泄露",
+      "solution": "使用强密钥，定期轮换"
+    }
+  ],
+  "related_terms": ["oauth", "authentication", "authorization", "token", "session"],
+  "tags": ["安全", "JWT", "身份认证", "API安全"],
+  "source": "JWT规范, jsonwebtoken文档, Auth0文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

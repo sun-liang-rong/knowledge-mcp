@@ -1,0 +1,19 @@
+{
+  "id": "github_github-copilot-custom-models",
+  "term": "GitHub Copilot Custom Models",
+  "translation": "GitHub Copilot自定义模型",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "advanced",
+  "definition": "GitHub Copilot的企业级功能，允许组织选择或配置不同的AI模型（如Claude、Gemini等）来驱动Copilot的代码补全和对话功能。",
+  "actual_meaning": "Copilot Custom Models让企业可以根据需求选择不同的底层模型。不同模型在代码理解、多语言支持、上下文窗口等方面各有优势。通过组织设置可以为不同团队分配不同模型。",
+  "when_used": "1. 组织需要特定模型的代码理解能力\n2. 多语言项目需要更强的语言支持\n3. 合规要求指定模型提供商\n4. A/B测试不同模型的效果\n5. 优化成本和性能平衡",
+  "example": "```\n# 在GitHub Organization设置中配置\n# Settings > Copilot > Policies\n# \n# Model selection:\n# - Default model: Claude Sonnet\n# - Allow model switching: Yes\n# - Available models:\n#   - GPT-4o\n#   - Claude Sonnet\n#   - Claude Haiku\n#   - Gemini Pro\n\n# 在VS Code中切换模型\n# Copilot Chat > Settings > Model\n# 选择: Claude Sonnet / GPT-4o / ...\n\n# API层面的模型选择\ncurl -X POST https://api.githubcopilot.com/chat/completions \\\n  -H \"Authorization: Bearer $TOKEN\" \\\n  -d '{\n    \"model\": \"claude-sonnet-4-20250514\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"...\"}]\n  }'\n```",
+  "best_practices": ["根据项目特点选择合适的模型", "定期评估模型效果和成本", "为不同任务类型配置不同模型"],
+  "common_mistakes": ["不考虑模型上下文窗口大小", "忽略不同模型的定价差异", "未测试就大规模切换模型"],
+  "error_cases": [{"error": "Model not available", "solution": "确认组织已启用该模型，检查订阅计划"}, {"error": "Rate limit exceeded", "solution": "检查组织级别的API配额"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["github-copilot-inline"], "next_skills": [], "related_skills": ["github-copilot-chat-agent"], "scenarios": ["企业配置", "模型优化"]},
+  "related_terms": ["github-copilot-inline", "github-copilot-chat-agent"],
+  "tags": ["github", "copilot", "models", "enterprise", "ai"],
+  "source": "GitHub Copilot Enterprise文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "javascript_math_object",
+  "term": "Math Object",
+  "translation": "Math 数学对象",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "JavaScript 内置的 Math 对象，提供数学常量和数学函数，所有属性和方法都是静态的，不能被实例化。",
+  "actual_meaning": "开发中用于数学运算的工具库，包含取整、随机数、三角函数、幂运算、最大最小值等常用数学操作。",
+  "when_used": "需要进行数学计算、生成随机数、取整、求最大最小值、三角函数运算等场景时使用。",
+  "example": "console.log(Math.PI); // 3.141592653589793\nconsole.log(Math.round(4.5)); // 5\nconsole.log(Math.floor(4.9)); // 4\nconsole.log(Math.ceil(4.1)); // 5\nconsole.log(Math.trunc(-4.9)); // -4\nconsole.log(Math.random()); // 0-1 随机数\nconsole.log(Math.max(1, 2, 3)); // 3\nconsole.log(Math.min(1, 2, 3)); // 1\nconsole.log(Math.pow(2, 10)); // 1024\nconsole.log(Math.sqrt(144)); // 12",
+  "best_practices": ["使用 Math.trunc() 取整而非位运算", "生成指定范围随机数: Math.floor(Math.random() * (max - min + 1)) + min", "使用 Math.max(...arr) 求数组最大值", "ES2025 可用 Math.sumPrecise() 进行精确求和"],
+  "common_mistakes": ["混淆 floor、ceil、trunc 对负数的处理", "忘记 Math.random() 不包含 1", "对大数组使用 Math.max(...arr) 可能导致栈溢出"],
+  "error_cases": [{"error": "Maximum call stack size exceeded", "solution": "对大数组使用 reduce 代替展开运算符: arr.reduce((a, b) => Math.max(a, b))"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["javascript_numbers"], "next_skills": ["javascript_number_methods"], "related_skills": ["javascript_type_coercion", "javascript_bit_operators"], "scenarios": ["游戏开发中的随机数", "数据可视化中的数学计算", "动画中的三角函数"]},
+  "related_terms": ["Number", "BigInt", "random"],
+  "tags": ["math", "built-in", "random", "constants"],
+  "source": "ECMAScript Specification"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-attribution",
+  "term": "Prompt Attribution",
+  "translation": "提示归因",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "分析和标识输出中哪些部分来源于输入上下文、哪些来源于模型自身知识的提示技术。",
+  "actual_meaning": "Prompt Attribution在实际开发中用于区分模型是从提供的上下文中获取信息还是依靠自身知识生成内容，帮助识别潜在幻觉。",
+  "when_used": "当需要明确区分信息来源、评估模型依赖程度或构建透明AI系统时使用提示归因。",
+  "example": "// Prompt Attribution实现\nconst attributionPrompt = `基于以下上下文回答问题，并对每句话标注信息来源:\n\n上下文:\n${context}\n\n问题: ${question}\n\n要求:\n- 来自上下文的信息标注: [CONTEXT]\n- 来自你自身知识的信息标注: [MODEL_KNOWLEDGE]\n- 无法确定来源的标注: [UNKNOWN]\n\n输出格式:\n{\n  \"answer\": \"回答内容\",\n  \"attribution\": [\n    {\"text\": \"具体文本\", \"source\": \"CONTEXT|MODEL_KNOWLEDGE|UNKNOWN\",\n     \"confidence\": 0.95}\n  ]\n}`;\n\n// 分析归因结果\nfunction analyzeAttribution(result) {\n  const contextRatio = result.attribution\n    .filter(a => a.source === 'CONTEXT').length / result.attribution.length;\n  \n  return {\n    contextDependence: contextRatio,\n    needsMoreContext: contextRatio < 0.5,\n    hallucinationRisk: contextRatio < 0.3 ? 'high' : 'low'\n  };\n}",
+  "best_practices": ["明确标注三种来源类型", "为归因添加置信度", "分析归因比例评估可靠性", "低上下文依赖时增加RAG检索"],
+  "common_mistakes": ["不区分来源导致无法评估可靠性", "归因标注不准确", "忽略模型自身知识的幻觉风险"],
+  "error_cases": [{"error": "模型将自身知识误标为来自上下文", "solution": "添加验证步骤检查标注的准确性"}, {"error": "归因比例过低", "solution": "增加检索的上下文量或优化检索质量"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-engineering_prompt-citation"], "next_skills": ["prompt-engineering_prompt-verifiability"], "related_skills": ["prompt-engineering_prompt-grounding"], "scenarios": ["AI透明度", "幻觉检测", "RAG质量评估"]},
+  "related_terms": ["prompt-citation", "prompt-grounding", "hallucination-detection"],
+  "tags": ["attribution", "transparency", "trust"],
+  "source": "Attribution in Language Models研究"
+}

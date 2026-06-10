@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-label",
+  "term": "Docker LABEL",
+  "translation": "Docker 标签指令",
+  "layer": "术语层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "Dockerfile 中的 LABEL 指令，为镜像添加键值对形式的元数据",
+  "actual_meaning": "用于存储镜像的版本、维护者、描述、许可证等信息，方便镜像管理和检索，替代已废弃的 MAINTAINER 指令",
+  "when_used": "需要为镜像添加元数据信息，用于镜像管理、自动化流程或文档记录时",
+  "example": "LABEL maintainer=\"team@example.com\"\nLABEL version=\"1.0\" description=\"Web application\"\nLABEL org.opencontainers.image.source=\"https://github.com/org/repo\"",
+  "best_practices": ["使用 OCI 标准标签前缀", "通过 ARG 动态设置版本标签", "使用多行 LABEL 提高可读性"],
+  "common_mistakes": ["使用已废弃的 MAINTAINER 指令", "标签值包含特殊字符未转义", "标签信息过时未更新"],
+  "error_cases": [{"error": "标签值中包含引号导致解析错误", "solution": "使用反斜杠转义或改用双引号包裹"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["dockerfile"], "next_skills": ["docker-arg"], "related_skills": ["docker-arg"], "scenarios": ["镜像元数据管理", "CI/CD 自动化标注"]},
+  "related_terms": ["dockerfile"],
+  "tags": ["build", "metadata", "label"],
+  "source": "Docker 官方文档"
+}

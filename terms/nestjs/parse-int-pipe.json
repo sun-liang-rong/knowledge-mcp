@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_parse-int-pipe",
+  "term": "Parse Int Pipe",
+  "translation": "整数解析管道",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "beginner",
+  "definition": "将字符串参数转换为整数的内置管道，转换失败时抛出400 Bad Request",
+  "actual_meaning": "用于路由参数中需要数字ID的场景，将URL中的字符串自动转为number类型。如果参数不是有效的整数，自动返回400错误",
+  "when_used": "路由参数中需要数字ID、分页参数、数量参数等",
+  "example": "@Get(':id')\nfindOne(@Param('id', ParseIntPipe) id: number) {\n  return this.userService.findOne(id);\n}",
+  "best_practices": ["始终对数字参数使用ParseIntPipe", "可以自定义错误消息", "配合@Param装饰器使用"],
+  "common_mistakes": ["忘记使用ParseIntPipe导致参数为字符串", "未处理NaN情况"],
+  "error_cases": [{"error": "Validation failed: numeric string is expected", "solution": "检查URL参数是否为有效数字字符串"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["pipe"], "next_skills": ["parse-bool-pipe", "parse-array-pipe"], "related_skills": ["validation-pipe", "parse-uuid-pipe"], "scenarios": ["路由ID参数", "分页参数"]},
+  "related_terms": ["pipe", "parse-bool-pipe", "parse-uuid-pipe"],
+  "tags": ["pipe", "parse", "int", "validation"],
+  "source": "NestJS官方文档"
+}

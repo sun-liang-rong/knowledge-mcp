@@ -1,0 +1,21 @@
+{
+  "id": "devops_slo",
+  "term": "SLO",
+  "translation": "SLO（服务水平目标）",
+  "layer": "概念层",
+  "category": "devops",
+  "sub_category": "DevOps",
+  "difficulty": "advanced",
+  "definition": "SLO（Service Level Objective，服务水平目标）是SRE体系中的核心概念，定义了服务可靠性的量化目标，通常以SLI（服务水平指标）在一定时间窗口内达标的比例表示。",
+  "actual_meaning": "SLO是连接业务需求和工程实践的桥梁。它基于SLI（实际测量的指标，如请求成功率、延迟P99等）设定目标值（如99.9%可用性），并留出Error Budget（错误预算）给团队用于发布和实验。当Error Budget充足时，团队可以大胆发布新功能；当预算耗尽时，必须优先修复可靠性问题。SLO帮助团队在功能迭代和系统可靠性之间找到平衡点。",
+  "when_used": "1. 定义和度量服务的可靠性目标\n2. 平衡功能迭代速度与系统稳定性\n3. 基于Error Budget做出发布决策\n4. SRE团队与产品团队就可靠性期望达成共识",
+  "example": "```yaml\n# SLO定义示例\napiVersion: sloth.slok.dev/v1\nkind: PrometheusServiceLevel\nmetadata:\n  name: my-app-slo\nspec:\n  service: \"my-app\"\n  slos:\n    - name: \"availability\"\n      objective: 99.9  # 三个9可用性\n      description: \"请求成功率SLO\"\n      sli:\n        events:\n          error_query: |\n            sum(rate(http_requests_total{\n              service=\"my-app\",\n              status=~\"5..\"\n            }[{{.window}}]))\n          total_query: |\n            sum(rate(http_requests_total{\n              service=\"my-app\"\n            }[{{.window}}]))\n      alerting:\n        name: MyAppHighErrorRate\n        labels:\n          severity: critical\n        annotations:\n          summary: \"MyApp SLO燃烧速率异常\"\n\n# Error Budget计算\n# 99.9% SLO -> 月度Error Budget = 0.1% = 43.2分钟\n# 如果本月已用30分钟，剩余预算 = 13.2分钟\n```",
+  "common_misunderstanding": "1. 认为SLO就是SLA——SLA是对外的合同承诺（通常带处罚条款），SLO是内部目标（通常比SLA更严格）\n2. 认为SLO越高越好——过高的SLO（如99.999%）会极大限制发布频率，团队应根据业务实际需求设定合理目标",
+  "error_cases": [{"error": "SLO设定脱离实际", "description": "设定过高的SLO目标导致Error Budget几乎为零，团队无法发布新功能", "solution": "基于历史数据和业务需求设定合理的SLO，初期可以保守一些，逐步优化"}, {"error": "SLI指标不能真实反映用户体验", "description": "选用了容易达标但不能反映真实可靠性的SLI指标", "solution": "选择面向用户视角的SLI（如请求成功率、延迟P99），而非系统层面指标（如CPU使用率）"}],
+  "related_terms": ["sli", "sla", "error_budget", "pagerduty", "prometheus", "sre"],
+  "tags": ["devops", "DevOps", "SRE", "reliability", "observability", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "networking_tcp_ip",
+  "term": "TCP/IP",
+  "translation": "TCP/IP（传输控制协议/网际协议）",
+  "layer": "术语层",
+  "category": "networking",
+  "sub_category": "网络协议",
+  "difficulty": "beginner",
+  "definition": "互联网通信的基础协议族，包含TCP（传输控制协议）和IP（网际协议）两个核心协议，定义了数据如何在网络中传输、路由和接收。",
+  "actual_meaning": "TCP/IP是互联网的基石。TCP负责在通信双方之间建立可靠的、有序的、错误校验的数据传输（三次握手建立连接，四次挥手断开连接）。IP负责数据包的寻址和路由。TCP/IP模型分为四层：应用层（HTTP、FTP、DNS）、传输层（TCP、UDP）、网络层（IP、ICMP）、网络接口层（以太网、WiFi）。开发者在日常工作中最常接触的是应用层的HTTP/HTTPS协议，但理解TCP/IP有助于排查网络问题和优化应用性能。",
+  "when_used": "1. 排查网络连接问题（ping不通、连接超时）时\n2. 理解HTTP/HTTPS通信原理时\n3. 配置负载均衡器和反向代理时\n4. 优化网络应用性能（如TCP连接池、Keep-Alive）时\n5. 配置防火墙规则和网络安全策略时",
+  "example": "```bash\n# 1. 常用网络诊断命令\n# 测试网络连通性\nping google.com\nping -c 4 192.168.1.1  # 发送4个包\n\n# 域名解析\nnslookup google.com\ndig google.com\ndig +short google.com\n\n# 路由追踪\ntraceroute google.com\nmtr google.com  # 实时路由追踪\n\n# 查看网络连接\nnetstat -tulnp        # 查看监听端口\nss -tulnp             # 更现代的替代命令\nss -tnp | grep :80    # 查看80端口的连接\n\n# 查看网络接口\nip addr               # 查看IP地址\nip route              # 查看路由表\nifconfig              # 旧命令（部分系统已弃用）\n\n# 2. TCP连接分析\n# 使用tcpdump抓包\ntcpdump -i eth0 port 80 -nn\ntcpdump -i eth0 host 192.168.1.100 -w capture.pcap\n\n# 使用curl测试HTTP\ncurl -v https://api.example.com  # 详细输出\ncurl -o /dev/null -s -w '%{time_total}\\n' https://api.example.com  # 请求耗时\n\n# 测试TCP端口连通性\ntelnet host port\nnc -zv host port          # netcat测试端口\nnc -zv host 80,443,8080   # 测试多个端口\n\n# 3. IP地址和子网\n# IPv4地址格式：192.168.1.100\n# 子网掩码：255.255.255.0 (/24)\n# CIDR表示法：192.168.1.0/24\n\n# 常见私有IP范围\n# 10.0.0.0/8        (10.0.0.0 - 10.255.255.255)\n# 172.16.0.0/12     (172.16.0.0 - 172.31.255.255)\n# 192.168.0.0/16    (192.168.0.0 - 192.168.255.255)\n\n# 4. 常用端口\n# 20/21  FTP\n# 22     SSH\n# 25     SMTP\n# 53     DNS\n# 80     HTTP\n# 443    HTTPS\n# 3306   MySQL\n# 5432   PostgreSQL\n# 6379   Redis\n# 8080   常用HTTP备用端口\n# 27017  MongoDB\n\n# 5. 防火墙配置\n# iptables\niptables -L -n                          # 查看规则\niptables -A INPUT -p tcp --dport 80 -j ACCEPT  # 允许80端口\niptables -A INPUT -p tcp --dport 22 -j ACCEPT   # 允许SSH\niptables -A INPUT -j DROP                # 拒绝其他\n\n# ufw (Ubuntu)\nufw status\nufw allow 80/tcp\nufw allow 443/tcp\nufw allow 22/tcp\nufw enable\n\n# firewalld (CentOS)\nfirewall-cmd --list-all\nfirewall-cmd --add-service=http --permanent\nfirewall-cmd --reload\n```\n\n```javascript\n// 6. Node.js中的TCP/IP编程\nconst net = require('net');\nconst http = require('http');\n\n// TCP服务器\nconst tcpServer = net.createServer((socket) => {\n  console.log('Client connected:', socket.remoteAddress);\n\n  socket.on('data', (data) => {\n    console.log('Received:', data.toString());\n    socket.write('Echo: ' + data);\n  });\n\n  socket.on('end', () => {\n    console.log('Client disconnected');\n  });\n});\n\ntcpServer.listen(3000, () => {\n  console.log('TCP server on port 3000');\n});\n\n// HTTP服务器（基于TCP）\nconst httpServer = http.createServer((req, res) => {\n  console.log(`${req.method} ${req.url}`);\n  console.log('Client IP:', req.socket.remoteAddress);\n  res.writeHead(200);\n  res.end('Hello World');\n});\n\nhttpServer.listen(8080);\n```\n\n```bash\n# 7. TCP/IP四层模型\n# ┌─────────────────────────────┐\n# │   应用层    │ HTTP, FTP, DNS, SMTP  │\n# ├─────────────────────────────┤\n# │   传输层    │ TCP, UDP              │\n# ├─────────────────────────────┤\n# │   网络层    │ IP, ICMP, ARP         │\n# ├─────────────────────────────┤\n# │  网络接口层 │ 以太网, WiFi, PPP     │\n# └─────────────────────────────┘\n```",
+  "common_misunderstanding": "1. 混淆TCP和UDP，TCP是可靠有序传输（如HTTP），UDP是快速无保证传输（如视频流、DNS查询）\n2. 忽略TCP三次握手和四次挥手，理解它们有助于排查连接超时和TIME_WAIT问题\n3. 以为端口号是随意的，0-1023是知名端口需要root权限，1024-49151是注册端口，49152-65535是动态端口",
+  "error_cases": [
+    {
+      "error": "Connection refused",
+      "description": "连接被拒绝，目标端口没有服务监听",
+      "solution": "确认目标服务是否启动，检查端口号是否正确，使用ss -tulnp确认端口监听状态"
+    },
+    {
+      "error": "Connection timeout",
+      "description": "连接超时，无法到达目标主机",
+      "solution": "检查网络连通性（ping），检查防火墙规则，使用traceroute查看路由"
+    },
+    {
+      "error": "TIME_WAIT堆积",
+      "description": "大量TCP连接处于TIME_WAIT状态",
+      "solution": "调整内核参数（tcp_tw_reuse），使用连接池复用连接，减少短连接"
+    }
+  ],
+  "related_terms": ["cloud_vpc", "linux_file_system"],
+  "tags": ["networking", "TCP/IP", "网络协议", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

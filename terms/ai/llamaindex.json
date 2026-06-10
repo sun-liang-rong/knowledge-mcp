@@ -1,0 +1,24 @@
+{
+  "id": "llamaindex",
+  "term": "LlamaIndex",
+  "translation": "LlamaIndex（RAG框架）",
+  "layer": "框架层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "intermediate",
+  "definition": "专注于检索增强生成（RAG）的数据框架，提供数据连接、索引构建、查询引擎等组件，帮助开发者将私有数据与大语言模型集成。",
+  "actual_meaning": "LlamaIndex（前身为GPT Index）专注于解决LLM无法访问私有数据的问题。它的核心工作流是：将文档通过Reader加载，用Index构建可检索的数据结构（向量索引、树形索引、关键词索引等），然后通过QueryEngine进行自然语言查询。与LangChain相比，LlamaIndex更专注于数据索引和检索场景，在RAG领域提供了更深入的优化（如Sentence Window Retrieval、Auto-merging Retrieval等高级检索策略）。",
+  "when_used": "1. 构建企业知识库问答系统（RAG）\n2. 将PDF、数据库、API等私有数据源接入LLM\n3. 需要高级检索策略的场景（多级索引、混合检索）\n4. 构建文档分析和摘要系统\n5. 与LlamaHub生态中的数据连接器集成",
+  "example": "```python\nfrom llama_index.core import VectorStoreIndex, SimpleDirectoryReader\n\n# 加载文档并构建索引\ndocuments = SimpleDirectoryReader('./data').load_data()\nindex = VectorStoreIndex.from_documents(documents)\n\n# 创建查询引擎并提问\nquery_engine = index.as_query_engine()\nresponse = query_engine.query('这份报告的主要结论是什么？')\nprint(response)\n\n# 也可作为检索器配合其他框架使用\nretriever = index.as_retriever(similarity_top_k=3)\nnodes = retriever.retrieve('关键词')\n```",
+  "common_misunderstanding": "1. 误以为LlamaIndex只能处理文本——它支持PDF、图片、数据库、API等多种数据源\n2. 误以为它与LangChain完全竞争——两者可以互补，LlamaIndex做检索，LangChain做编排",
+  "error_cases": [
+    {"error": "IndexError during retrieval returning empty results", "description": "索引为空或查询与索引内容不匹配", "solution": "确认文档已正确加载，检查embedding模型是否匹配，调整similarity_top_k参数"},
+    {"error": "RateLimitError from embedding API", "description": "构建索引时大量调用embedding API触发限流", "solution": "使用本地embedding模型（如Hugging Face的BGE系列），或配置retry和batch_size"}
+  ],
+  "related_terms": ["langchain", "rag", "vector-database", "embedding"],
+  "tags": ["ai", "人工智能", "RAG", "框架", "LLM", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-streaming-cc",
+  "term": "Claude Code Streaming",
+  "translation": "Claude Code流式传输",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "Claude Code通过流式传输逐步接收Claude的输出，实现实时显示效果",
+  "actual_meaning": "Claude的输出通过Server-Sent Events(SSE)流式传输到终端。用户可以实时看到Claude的思考和输出过程，无需等待完整响应。对于长输出显著改善用户体验",
+  "when_used": "所有Claude Code交互默认使用流式传输",
+  "example": "// 流式输出效果（用户看到的）\n> 让我分析这个文件...\n> [正在读取 src/main.ts]\n> 这个文件有以下几个问题:\n> 1. 第15行存在潜在的空指针...\n> 2. 第28行的循环可以优化...\n> [正在编辑 src/main.ts]",
+  "best_practices": ["流式传输是默认行为无需特别配置", "网络不稳定时可能中断", "长输出的流式显示改善等待体验"],
+  "common_mistakes": ["误以为需要手动启用流式传输", "网络问题导致流式中断以为Claude停止工作"],
+  "error_cases": [{"error": "流式传输中断，输出不完整", "solution": "检查网络连接，Claude Code会自动重试"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["claude-code"], "next_skills": [], "related_skills": ["claude-error-recovery"], "scenarios": ["实时交互", "用户体验"]},
+  "related_terms": ["claude-error-recovery"],
+  "tags": ["streaming", "real-time", "sse", "output"],
+  "source": "Claude Code文档"
+}

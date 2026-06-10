@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_custom-commands",
+  "term": "Custom Commands",
+  "translation": "自定义命令",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "用户定义的可重用命令模板，通过 /command-name 调用。",
+  "actual_meaning": "将常用的复杂提示词封装为可复用的命令，提高开发效率和团队一致性。",
+  "when_used": "有重复性的 AI 辅助任务需要标准化执行时。",
+  "example": "```markdown\n<!-- .claude/commands/review.md -->\n审查当前 git diff 中的变更:\n1. 检查代码风格一致性\n2. 发现潜在 bug\n3. 评估性能影响\n4. 提供改进建议\n\n$ARGUMENTS\n```",
+  "best_practices": ["命令文档化并提交到仓库", "保持命令粒度适中", "使用 $ARGUMENTS 传递参数"],
+  "common_mistakes": ["命令过于复杂难以维护", "未在团队中共享命令定义"],
+  "error_cases": [{"error": "自定义命令未被识别", "solution": "检查 .claude/commands/ 目录下文件是否存在且格式正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-code_claude-md"], "next_skills": ["claude-code_ci-integration"], "related_skills": ["claude-code_hooks"], "scenarios": ["团队代码审查标准化", "常见任务自动化"]},
+  "related_terms": ["claude-code_claude-md", "claude-code_hooks"],
+  "tags": ["commands", "customization", "模板"],
+  "source": "Claude Code 官方文档"
+}

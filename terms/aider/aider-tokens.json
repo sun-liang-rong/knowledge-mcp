@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-tokens",
+  "term": "Aider Token Usage",
+  "translation": "Aider Token 使用",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider 中的 token 消耗监控和管理，包括聊天历史、代码上下文和 API 调用的 token 统计。",
+  "actual_meaning": "理解 token 使用对于控制成本至关重要。Aider 提供 /tokens 命令实时显示当前会话的 token 消耗情况。",
+  "when_used": "监控 API 成本、优化上下文大小、或管理长会话的 token 消耗时。",
+  "example": "```bash\n# 查看 token 使用\ntokens\n# 输出示例:\n# Model: gpt-4-turbo\n# Chat tokens: 15,234\n# Repo map tokens: 3,456\n# Total cost: $0.45\n\n# 优化 token 使用\n# 1. 减少添加的文件数量\n/drop unnecessary-file.py\n\n# 2. 清空聊天历史\nclear\n\n# 3. 使用更小的上下文\naider --map-tokens 1024\n```",
+  "best_practices": ["定期检查 /tokens 监控成本", "大型项目限制 repo-map tokens", "在不需要历史时使用 /clear"],
+  "common_mistakes": ["不监控 token 导致意外高成本", "不清理不必要的上下文"],
+  "error_cases": [{"error": "Token limit exceeded", "solution": "使用 /clear 清空上下文或减少文件"}, {"error": "Unexpected high cost", "solution": "使用 /tokens 分析消耗来源"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-install", "aider-context"], "next_skills": ["aider-cost"], "related_skills": ["aider-cost", "aider-repo-map"], "scenarios": ["成本控制", "上下文优化"]},
+  "related_terms": ["aider-cost", "aider-context"],
+  "tags": ["tokens", "cost", "monitoring"],
+  "source": "https://aider.chat/docs/usage.html"
+}

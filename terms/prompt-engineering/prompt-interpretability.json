@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-interpretability",
+  "term": "Prompt Interpretability",
+  "translation": "提示可理解性",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "expert",
+  "definition": "分析和理解提示的不同部分如何影响模型输出的技术，通过消融实验、注意力分析等方法揭示提示与输出的因果关系。",
+  "actual_meaning": "Prompt Interpretability在实际开发中用于理解哪些提示组件对输出影响最大，指导提示优化方向。",
+  "when_used": "当需要深入理解提示工作机制、优化提示设计或调试提示问题时使用提示可理解性分析。",
+  "example": "// Prompt Interpretability分析\n// 1. 消融实验\nfunction ablationStudy(prompt, testCases) {\n  const components = extractComponents(prompt);\n  return components.map(comp => {\n    const withoutComp = removeComponent(prompt, comp);\n    const score = evaluate(withoutComp, testCases);\n    return {\n      component: comp,\n      impact: baseScore - score,\n      importance: (baseScore - score) / baseScore\n    };\n  });\n}\n\n// 2. 注意力分析\nfunction attentionAnalysis(prompt, model) {\n  const tokens = tokenize(prompt);\n  const attentionWeights = model.getAttentionWeights(prompt);\n  \n  return tokens.map((token, i) => ({\n    token,\n    weight: attentionWeights[i],\n    importance: 'high' | 'medium' | 'low'\n  }));\n}\n\n// 3. 提示组件重要性排序\nconst importance = ablationStudy(prompt, testCases)\n  .sort((a, b) => b.impact - a.impact);",
+  "best_practices": ["使用消融实验量化组件重要性", "结合注意力分析理解内部机制", "多维度分析(消融+注意力+梯度)", "将分析结果应用于提示优化"],
+  "common_mistakes": ["仅依赖单一分析方法", "不验证分析结果的可靠性", "分析结果不应用于优化"],
+  "error_cases": [{"error": "消融实验结果不稳定", "solution": "增加测试用例数量，多次实验取平均"}, {"error": "注意力权重不直接反映重要性", "solution": "结合多种分析方法交叉验证"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["prompt-engineering_prompt-explainability"], "next_skills": [], "related_skills": ["prompt-engineering_prompt-gradient"], "scenarios": ["提示研究", "模型理解", "提示调试"]},
+  "related_terms": ["prompt-explainability", "prompt-gradient", "attention"],
+  "tags": ["interpretability", "research", "analysis"],
+  "source": "Prompt Interpretability研究"
+}

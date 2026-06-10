@@ -1,0 +1,32 @@
+{
+  "id": "python_itertools",
+  "term": "itertools",
+  "translation": "迭代器工具",
+  "layer": "框架层",
+  "category": "python",
+  "sub_category": "Python",
+  "difficulty": "intermediate",
+  "definition": "itertools是Python标准库中提供高效迭代器构建工具的模块，包含一系列用于处理可迭代对象的函数，支持组合、排列、分组、切片等操作。",
+  "actual_meaning": "itertools模块提供三类工具：无限迭代器（count、cycle、repeat）、终止迭代器（chain、groupby、islice、takewhile）和组合迭代器（product、permutations、combinations）。这些函数返回惰性迭代器，内存效率极高。在数据处理、算法实现、组合问题求解等场景中非常实用。配合functools.reduce使用可实现强大的数据处理管道。",
+  "when_used": "1. 高效处理大量数据（惰性求值避免内存溢出）\n2. 组合数学问题（排列、组合、笛卡尔积）\n3. 数据分组和聚合操作\n4. 链接多个可迭代对象\n5. 实现滑动窗口和数据切片",
+  "example": "```python\nimport itertools\n\n# chain: 链接多个可迭代对象\na = [1, 2, 3]\nb = [4, 5, 6]\nprint(list(itertools.chain(a, b)))  # [1, 2, 3, 4, 5, 6]\n\n# combinations: 组合\nprint(list(itertools.combinations('ABC', 2)))\n# [('A', 'B'), ('A', 'C'), ('B', 'C')]\n\n# product: 笛卡尔积\nprint(list(itertools.product('AB', '12')))\n# [('A', '1'), ('A', '2'), ('B', '1'), ('B', '2')]\n\n# groupby: 分组\ndata = [('A', 1), ('A', 2), ('B', 3), ('B', 4)]\nfor key, group in itertools.groupby(data, key=lambda x: x[0]):\n    print(key, list(group))\n# A [('A', 1), ('A', 2)]\n# B [('B', 3), ('B', 4)]\n\n# islice: 惰性切片\nprint(list(itertools.islice(range(100), 5, 10)))  # [5, 6, 7, 8, 9]\n```",
+  "common_misunderstanding": "1. 忘记itertools函数返回的是迭代器，需要list()转换才能查看内容\n2. groupby要求数据已按key排序，否则结果不正确\n3. 在无限迭代器上直接转list会导致无限循环，应配合islice使用",
+  "error_cases": [
+    {
+      "error": "groupby结果不符合预期",
+      "description": "输入数据未按分组键排序，groupby只对连续相同元素分组",
+      "solution": "先用sorted()对数据按key排序，再使用groupby"
+    },
+    {
+      "error": "内存溢出",
+      "description": "对无限迭代器使用list()转换",
+      "solution": "使用islice限制元素数量，或在for循环中使用"
+    }
+  ],
+  "related_terms": ["python_functools", "python_generator", "python_iterator", "python_collections"],
+  "tags": ["python", "Python", "intermediate", "迭代器", "标准库", "函数式"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

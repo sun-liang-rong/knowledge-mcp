@@ -1,0 +1,27 @@
+{
+  "id": "react_suspense",
+  "term": "Suspense",
+  "translation": "悬念",
+  "layer": "概念层",
+  "category": "react",
+  "sub_category": "核心概念",
+  "difficulty": "intermediate",
+  "definition": "Suspense是React的内置组件，允许在子组件异步加载（如数据获取、代码分割）期间显示fallback加载状态，实现声明式的异步UI管理。",
+  "actual_meaning": "Suspense的核心作用是在组件树的某个部分\"挂起\"（suspended）时显示备选UI。它最初用于React.lazy的代码分割，React 18+扩展到数据获取场景。在Next.js App Router中，Suspense与服务端组件结合，通过loading.tsx文件自动实现流式渲染（Streaming）。配合startTransition可以避免Suspense fallback导致的已有内容闪烁。",
+  "when_used": "1. 使用React.lazy进行路由级别的代码分割，显示加载指示器\n2. 在Next.js中通过loading.tsx实现页面流式加载\n3. 包裹异步数据获取组件，声明式地处理加载状态",
+  "example": "```jsx\nimport { Suspense, lazy } from 'react';\n\n// 代码分割\nconst HeavyComponent = lazy(() => import('./HeavyComponent'));\n\nfunction App() {\n  return (\n    <Suspense fallback={<div>加载中...</div>}>\n      <HeavyComponent />\n    </Suspense>\n  );\n}\n\n// Next.js中使用\n// app/dashboard/loading.tsx\nexport default function Loading() {\n  return <Skeleton />;\n}\n\n// app/dashboard/page.tsx\nexport default async function Dashboard() {\n  const data = await fetchData(); // 挂起时显示loading.tsx\n  return <DashboardContent data={data} />;\n}\n\n// 嵌套Suspense实现渐进式加载\nfunction Page() {\n  return (\n    <div>\n      <Header />\n      <Suspense fallback={<SidebarSkeleton />}>\n        <Sidebar />\n      </Suspense>\n      <Suspense fallback={<ContentSkeleton />}>\n        <MainContent />\n      </Suspense>\n    </div>\n  );\n}\n```",
+  "common_misunderstanding": "1. 认为Suspense只能用于代码分割，实际上在React 18+中也支持数据获取场景\n2. 忽略Suspense边界的位置对用户体验的影响，fallback组件的位置决定了哪些UI部分会显示加载状态",
+  "error_cases": [
+    {
+      "error": "A component suspended while responding to synchronous input",
+      "description": "在同步事件处理中组件挂起，未使用startTransition包裹",
+      "solution": "使用startTransition包裹可能触发Suspense的状态更新，避免在用户输入时显示fallback"
+    }
+  ],
+  "related_terms": ["react_concurrent-mode", "react_server-components", "react_error-boundary"],
+  "tags": ["react", "核心概念", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

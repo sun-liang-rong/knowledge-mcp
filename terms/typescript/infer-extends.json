@@ -1,0 +1,19 @@
+{
+  "id": "typescript_infer_extends",
+  "term": "infer with extends constraint",
+  "translation": "带约束的 infer 推导",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "expert",
+  "definition": "TypeScript 4.7 引入的在 infer 声明中添加 extends 约束的能力，为推导出的类型变量添加上限约束。",
+  "actual_meaning": "传统 infer 无法约束推导结果的类型范围。infer T extends U 语法允许指定推导类型的上限，使推导更精确。典型应用：推导数组元素类型并确保是对象、推导函数参数并确保可赋值、从复杂结构中提取特定形状的子类型。",
+  "when_used": "1. 推导数组元素类型并约束形状\n2. 从联合类型中提取特定成员\n3. 推导函数参数并限定类型范围\n4. 从复杂类型中提取结构化子类型",
+  "example": "```typescript\n// 推导数组元素类型并约束为对象\ntype FirstObject<T extends unknown[]> =\n  T extends [infer F extends object, ...unknown[]] ? F : never;\n\ntype R1 = FirstObject<[{ a: 1 }, string]>; // { a: 1 }\ntype R2 = FirstObject<[string, number]>; // never\n\n// 推导 Promise 解包类型\ntype Awaited<T> =\n  T extends Promise<infer U extends {}> ? Awaited<U> : T;\n\n// 推导函数参数并约束\ntype FirstParam<T extends Function> =\n  T extends (arg: infer P extends string, ...args: any[]) => any ? P : never;\n\ntype P1 = FirstParam<(x: 'hello') => void>; // 'hello'\n\n// 从元组中提取数字类型元素\ntype NumberElements<T extends unknown[]> =\n  T extends [infer F extends number, ...infer Rest extends unknown[]]\n    ? [F, ...NumberElements<Rest>]\n    : [];\n\ntype NE = NumberElements<[1, 'a', 2, 'b', 3]>;\n// [1, 2, 3]\n\n// 约束推导结果为特定联合\ntype ExtractAction<T> =\n  T extends { type: infer K extends 'click' | 'submit' | 'change' }\n    ? K\n    : never;\n\ntype A1 = ExtractAction<{ type: 'click'; payload: string }>; // 'click'\n```",
+  "best_practices": ["使用 infer ... extends 精确约束推导结果", "结合递归条件类型处理嵌套结构", "用 extends 约束避免推导出过于宽泛的类型", "TypeScript 4.7+ 使用此特性"],
+  "common_mistakes": ["TypeScript 版本低于 4.7 不支持此语法", "约束过于严格导致推导结果为 never", "未考虑约束不满足时的回退类型", "与分配条件类型结合时的行为不直观"],
+  "error_cases": [{"error": "infer T extends U 语法错误", "solution": "确保 TypeScript 版本 >= 4.7"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["infer", "conditional-types-adv"], "next_skills": ["recursive-conditional"], "related_skills": ["generic-constraints", "type-safe-api-client"], "scenarios": ["精确类型推导", "结构化提取", "类型过滤"]},
+  "related_terms": ["infer", "conditional-types", "generic-constraints"],
+  "tags": ["typescript", "类型体操", "高级", "infer"],
+  "source": "开发者知识图谱"
+}

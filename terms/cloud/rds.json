@@ -1,0 +1,32 @@
+{
+  "id": "cloud_rds",
+  "term": "RDS",
+  "translation": "关系数据库服务",
+  "layer": "框架层",
+  "category": "cloud",
+  "sub_category": "云计算",
+  "difficulty": "intermediate",
+  "definition": "Amazon Relational Database Service，是AWS提供的托管关系数据库服务，支持MySQL、PostgreSQL、Oracle、SQL Server等多种数据库引擎。",
+  "actual_meaning": "RDS将传统关系数据库的运维工作（备份、补丁、故障恢复、扩展）交由AWS管理，开发者只需关注数据库设计和查询优化。支持自动备份、多可用区部署实现高可用、只读副本实现读写分离。在实际开发中，RDS是大多数Web应用的首选数据库方案，免去了自建数据库实例的运维负担。",
+  "when_used": "1. Web应用需要MySQL、PostgreSQL等关系型数据库时\n2. 希望数据库自动备份、自动打补丁、简化运维时\n3. 需要数据库高可用和灾备能力时\n4. 需要快速创建只读副本分担读取压力时",
+  "example": "```\n# 使用AWS CLI创建RDS实例\naws rds create-db-instance \\\n  --db-instance-identifier mydb \\\n  --db-instance-class db.t3.micro \\\n  --engine mysql \\\n  --master-username admin \\\n  --master-user-password YourPassword123 \\\n  --allocated-storage 20\n\n# Terraform配置示例\nresource \"aws_db_instance\" \"default\" {\n  allocated_storage    = 20\n  engine               = \"mysql\"\n  engine_version       = \"8.0\"\n  instance_class       = \"db.t3.micro\"\n  db_name              = \"mydb\"\n  username             = \"admin\"\n  password             = var.db_password\n  skip_final_snapshot  = true\n}\n```",
+  "common_misunderstanding": "1. 认为RDS和自建数据库性能完全相同：RDS有少量额外开销（如代理层），极高性能需求场景可能需要评估\n2. 认为RDS可以随意修改参数组：部分参数修改需要重启实例才能生效，应在维护窗口进行",
+  "error_cases": [
+    {
+      "error": "DBInstanceAlreadyExists",
+      "description": "尝试创建同名的RDS实例",
+      "solution": "使用不同的db-instance-identifier名称，或删除已有同名实例"
+    },
+    {
+      "error": "StorageFull",
+      "description": "RDS实例存储空间已满",
+      "solution": "开启存储自动扩展，或手动增加allocated-storage大小"
+    }
+  ],
+  "related_terms": ["cloud_aurora", "cloud_dynamodb", "cloud_ec2", "cloud_vpc"],
+  "tags": ["cloud", "云计算", "intermediate", "数据库", "关系型数据库"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

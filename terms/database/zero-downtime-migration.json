@@ -1,0 +1,19 @@
+{
+  "id": "database_zero-downtime-migration",
+  "term": "Zero-Downtime Migration",
+  "translation": "零停机迁移",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "expert",
+  "definition": "在不中断服务的情况下完成数据库Schema变更或数据迁移的技术",
+  "actual_meaning": "综合运用在线DDL、双写、渐进式切换等技术，是高可用系统的必备能力",
+  "when_used": "核心业务Schema变更、数据库升级、大表结构修改",
+  "example": "// 零停机迁移流程\n// 1. 准备阶段: 创建新结构\nawait db.createTable('orders_v2', newSchema);\n// 2. 双写阶段: 同时写入新旧表\nasync function writeOrder(order) {\n  await db.insert('orders', order);\n  await db.insert('orders_v2', transform(order));\n}\n// 3. 数据补齐: 迁移历史数据\nawait migrateExistingData('orders', 'orders_v2');\n// 4. 切换读: 读新表\n// 5. 停止旧写: 只写新表\n// 6. 清理旧表",
+  "best_practices": ["分步骤执行每步可回滚", "监控每步的数据一致性", "充分测试切换流程"],
+  "common_mistakes": ["数据迁移不完整", "切换过程中有数据丢失"],
+  "error_cases": [{"error": "切换后发现数据不一致", "solution": "数据校验脚本对比新旧表数据"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["Schema迁移", "在线DDL"], "next_skills": [], "related_skills": ["blue-green-schema", "expand-contract", "online-schema-change"], "scenarios": ["高可用系统", "核心业务变更"]},
+  "related_terms": ["online-schema-change", "expand-contract", "blue-green-schema"],
+  "tags": ["零停机", "迁移", "高可用"],
+  "source": "数据库运维"
+}

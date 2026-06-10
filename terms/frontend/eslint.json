@@ -1,0 +1,32 @@
+{
+  "id": "frontend_eslint",
+  "term": "ESLint",
+  "translation": "ESLint 代码检查工具",
+  "layer": "框架层",
+  "category": "frontend",
+  "sub_category": "前端开发",
+  "difficulty": "beginner",
+  "definition": "可插拔的 JavaScript/TypeScript 静态代码分析工具，用于发现代码中的问题并强制执行统一的编码规范。",
+  "actual_meaning": "ESLint 在不运行代码的情况下通过 AST（抽象语法树）分析源码，检测潜在的 bug、不规范的写法和安全问题。它通过规则（Rule）系统实现高度可定制，配合 Prettier 可形成完整的代码质量保障体系。现代前端项目几乎都会配置 ESLint，并在 CI 流水线和 Git Hooks 中强制执行。",
+  "when_used": "1. 团队项目需要统一代码风格和质量标准时\n2. 希望在编码阶段就发现潜在 bug 和不良模式时\n3. CI/CD 流水线中自动检查代码质量时\n4. TypeScript 项目需要额外的类型检查规则时",
+  "example": "```javascript\n// eslint.config.js (Flat Config, ESLint 9+)\nimport js from '@eslint/js';\nimport tsPlugin from '@typescript-eslint/eslint-plugin';\n\nexport default [\n  js.configs.recommended,\n  {\n    rules: {\n      'no-unused-vars': 'error',\n      'no-console': 'warn',\n      'prefer-const': 'error',\n      '@typescript-eslint/no-explicit-any': 'warn',\n    },\n  },\n];\n```",
+  "common_misunderstanding": "1. 认为 ESLint 和 Prettier 功能相同，实际上 ESLint 负责代码质量规则，Prettier 负责格式化\n2. 认为禁用 ESLint 规则就是解决问题，应该先理解规则存在的原因再决定是否调整",
+  "error_cases": [
+    {
+      "error": "ESLint 和 Prettier 规则冲突",
+      "description": "两者对同一格式问题给出矛盾的修复建议",
+      "solution": "安装 eslint-config-prettier 禁用与 Prettier 冲突的 ESLint 规则"
+    },
+    {
+      "error": "无法识别 TypeScript 语法",
+      "description": "默认 ESLint 不支持 TypeScript 语法解析",
+      "solution": "安装 @typescript-eslint/parser 和 @typescript-eslint/eslint-plugin"
+    }
+  ],
+  "related_terms": ["prettier", "babel"],
+  "tags": ["frontend", "前端", "代码质量", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

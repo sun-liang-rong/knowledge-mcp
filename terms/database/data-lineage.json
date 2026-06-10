@@ -1,0 +1,19 @@
+{
+  "id": "database_data-lineage",
+  "term": "Data Lineage",
+  "translation": "数据血缘/数据沿袭",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "追踪数据从源头到目的地的完整流转路径，包括数据的转换、聚合和衍生关系",
+  "actual_meaning": "数据治理的核心能力，帮助理解数据来源、影响分析和问题排查",
+  "when_used": "数据质量管理、合规审计、影响分析、数据治理",
+  "example": "-- 数据血缘示例:\n-- source_db.raw_orders\n--   -> etl_process.clean_orders\n--     -> warehouse.order_facts\n--       -> report.monthly_revenue\n\n-- 使用Apache Atlas追踪\n-- 表级血缘: orders -> order_metrics\n-- 列级血缘: orders.amount -> metrics.revenue",
+  "best_practices": ["自动采集血缘信息", "支持表级和列级血缘", "血缘可视化"],
+  "common_mistakes": ["手动维护血缘信息容易过时", "只记录表级不记录列级血缘"],
+  "error_cases": [{"error": "数据异常时无法追溯数据来源", "solution": "建立完整的数据血缘链路"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["数据仓库", "ETL"], "next_skills": ["data-governance", "data-catalog"], "related_skills": ["data-dictionary"], "scenarios": ["数据治理", "合规"]},
+  "related_terms": ["data-governance", "data-catalog", "data-dictionary"],
+  "tags": ["数据治理", "血缘", "元数据"],
+  "source": "数据工程"
+}

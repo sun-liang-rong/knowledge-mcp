@@ -1,0 +1,19 @@
+{
+  "id": "cloud_translate",
+  "term": "Cloud Translation",
+  "translation": "云翻译",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "beginner",
+  "definition": "Cloud Translation 是 Google Cloud 的机器翻译服务，支持 130+ 种语言的文本翻译，提供基础版（API）和高级版（AutoML）两种模式。",
+  "actual_meaning": "Translation API 利用 Google 翻译技术为应用提供多语言支持，高级版支持自定义翻译模型。",
+  "when_used": "需要将文本翻译为其他语言或构建多语言应用时使用。",
+  "example": "from google.cloud import translate_v3 as translate\n\nclient = translate.TranslationServiceClient()\nparent = 'projects/my-project/locations/global'\n\nresponse = client.translate_text(\n    parent=parent,\n    contents=['Hello, world!'],\n    mime_type='text/plain',\n    source_language_code='en',\n    target_language_code='zh-CN',\n)\n\nfor translation in response.translations:\n    print(f'Translation: {translation.translated_text}')",
+  "best_practices": ["使用术语表保持专业术语翻译一致性", "使用批量翻译 API 减少 API 调用次数", "使用 AutoML Translation 训练领域特定模型", "缓存翻译结果减少重复调用"],
+  "common_mistakes": ["未指定源语言导致自动检测不准确", "忽略编码问题导致特殊字符翻译错误", "未使用术语表导致专业术语翻译不一致"],
+  "error_cases": [{"error": "Invalid target language code", "solution": "检查语言代码是否正确（如 zh-CN 而非 zh）"}, {"error": "Text too long for translation", "solution": "拆分长文本或使用批量翻译 API"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["natural-language"], "related_skills": ["speech-to-text", "document-ai"], "scenarios": ["多语言网站", "内容本地化", "跨语言搜索", "文档翻译"]},
+  "related_terms": ["natural-language", "speech-to-text"],
+  "tags": ["translation", "nlp", "localization", "google-cloud"],
+  "source": "Google Cloud Translation Documentation"
+}

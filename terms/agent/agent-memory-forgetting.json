@@ -1,0 +1,19 @@
+{
+  "id": "agent_memory_forgetting",
+  "term": "Agent Memory Forgetting",
+  "translation": "Agent记忆遗忘",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent主动或被动地丢弃不再需要的记忆，以优化存储和提高检索效率的机制",
+  "actual_meaning": "在实际系统中实现基于时间衰减、访问频率和重要性评分的记忆淘汰策略，模拟人类的遗忘曲线",
+  "when_used": "当记忆存储量过大影响性能，或需要清理过时信息时",
+  "example": "```python\ndef forget_memories(threshold=0.1):\n    for memory in long_term_store:\n        score = (memory.importance * 0.4 + \n                 recency_score(memory) * 0.3 + \n                 access_frequency(memory) * 0.3)\n        if score < threshold:\n            long_term_store.archive(memory)\n```",
+  "best_practices": ["使用软遗忘(归档)而非硬删除", "基于多维度评分决定遗忘", "保留遗忘日志供审计", "定期清理但设置保护期"],
+  "common_mistakes": ["直接删除导致无法恢复", "遗忘策略过于激进丢失重要信息", "未考虑不同记忆类型的差异化遗忘"],
+  "error_cases": [{"error": "关键安全相关信息被自动遗忘", "solution": "为安全类记忆设置保护标记，排除在遗忘策略之外"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-memory-consolidation", "agent-memory-retrieval"], "next_skills": [], "related_skills": ["agent-memory-long", "agent-cost"], "scenarios": ["长期运行Agent的记忆管理", "资源受限环境"]},
+  "related_terms": ["agent-memory-consolidation", "agent-memory-long"],
+  "tags": ["memory", "forgetting", "optimization"],
+  "source": "Ebbinghaus Forgetting Curve + AI Memory Research"
+}

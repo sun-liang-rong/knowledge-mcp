@@ -1,0 +1,19 @@
+{
+  "id": "database_foreign-keys",
+  "term": "Foreign Keys",
+  "translation": "外键",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "beginner",
+  "definition": "用于建立和强制两个表之间数据引用完整性的约束，确保外键列的值必须在被引用表的主键或唯一键中存在。",
+  "actual_meaning": "维护数据完整性但会带来额外的写入开销和锁竞争。高并发系统中有时在应用层维护引用完整性以提升性能。",
+  "when_used": "需要确保数据引用完整性；需要级联删除或更新；数据一致性要求高的业务系统。",
+  "example": "-- 创建外键\nCREATE TABLE orders (\n  id SERIAL PRIMARY KEY,\n  user_id INT NOT NULL,\n  amount DECIMAL,\n  CONSTRAINT fk_user\n    FOREIGN KEY (user_id) REFERENCES users(id)\n    ON DELETE CASCADE\n    ON UPDATE RESTRICT\n);\n\n-- 级联选项：CASCADE, RESTRICT, SET NULL, SET DEFAULT, NO ACTION",
+  "best_practices": ["在OLTP系统中使用外键保证数据完整性", "合理选择级联操作策略", "外键列上创建索引以加速JOIN和约束检查", "评估高并发场景中外键对写入性能的影响"],
+  "common_mistakes": ["外键列没有索引导致JOIN和删除操作慢", "级联删除误删关联数据", "大批量导入时外键约束导致性能下降", "某些NoSQL和分库分表场景无法使用外键"],
+  "error_cases": [{"error": "INSERT/UPDATE报错violates foreign key constraint", "solution": "检查引用的记录是否存在，或先插入被引用表的记录，注意插入顺序"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["database_index"], "next_skills": ["database_normalization", "database_denormalization"], "related_skills": ["database_normalization", "database_views"], "scenarios": ["关系型数据库设计", "数据完整性维护", "多表关联查询"]},
+  "related_terms": ["normalization", "index", "acid"],
+  "tags": ["foreign-key", "referential-integrity", "constraint", "relational"],
+  "source": "SQL基础"
+}

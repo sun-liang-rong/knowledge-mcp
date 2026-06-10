@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-reasoning-tree",
+  "term": "Agent Reasoning Tree",
+  "translation": "Agent推理树",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent在多个推理分支上并行探索，评估不同路径的可能性后选择最优分支",
+  "actual_meaning": "类似蒙特卡洛树搜索(MCTS)的思想。在推理的关键节点分叉，探索多个可能的推理路径，通过评估函数选择最有希望的路径继续深入。Tree-of-Thought的体现",
+  "when_used": "需要探索多种可能性的决策、创意生成、方案比较",
+  "example": "reasoning_tree = {\n  root: '如何优化系统性能',\n  branches: [\n    { path: '前端优化', children: ['代码分割', '懒加载', '缓存策略'], score: 7 },\n    { path: '后端优化', children: ['数据库索引', '查询优化', '缓存'], score: 8 },\n    { path: '基础设施', children: ['CDN', '负载均衡', '数据库读写分离'], score: 6 }\n  ],\n  selected: '后端优化'\n};",
+  "best_practices": ["限制分支数量避免指数爆炸", "使用评估函数剪枝低质量分支", "在有足够信息时尽早收敛"],
+  "common_mistakes": ["分支过多导致计算开销过大", "评估函数不准确导致选错分支", "过早剪枝丢失好方案"],
+  "error_cases": [{"error": "推理树过深导致token消耗过大", "solution": "设置最大深度限制，使用评估函数在浅层剪枝"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-reasoning-chain"], "next_skills": ["agent-reasoning-graph"], "related_skills": ["agent-planning-deliberative"], "scenarios": ["方案探索", "创意生成"]},
+  "related_terms": ["agent-reasoning-chain", "agent-reasoning-graph"],
+  "tags": ["reasoning", "tree", "tot", "exploration"],
+  "source": "Agent架构设计"
+}

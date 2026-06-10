@@ -1,0 +1,19 @@
+{
+  "id": "js_atomics",
+  "term": "Atomics",
+  "translation": "原子操作",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "expert",
+  "definition": "提供 SharedArrayBuffer 上原子操作的静态方法，确保多线程环境下的数据一致性。",
+  "actual_meaning": "Atomics 提供在 SharedArrayBuffer 上的安全原子操作（add、sub、and、or、xor、load、store、exchange、compareExchange）和线程同步原语（wait、notify）。原子操作保证不会被其他线程中断，是 SharedArrayBuffer 的配套 API。",
+  "when_used": "1. Web Workers 共享内存\n2. 多线程数据同步\n3. 自旋锁实现\n4. 生产者-消费者队列",
+  "example": "```javascript\n// 主线程\nconst sharedBuffer = new SharedArrayBuffer(1024);\nconst sharedArray = new Int32Array(sharedBuffer);\n\n// 原子操作\nAtomics.add(sharedArray, 0, 1);     // 原子加\nAtomics.sub(sharedArray, 0, 1);     // 原子减\nAtomics.store(sharedArray, 0, 42);  // 原子存储\nconst val = Atomics.load(sharedArray, 0); // 原子读取\n\n// 原子比较交换（CAS）\nconst oldVal = Atomics.compareExchange(sharedArray, 0, 42, 100);\n// 如果 sharedArray[0] === 42，则设为 100，返回 42\n\n// 线程同步\nAtomics.wait(sharedArray, 0, 0); // 阻塞等待直到 sharedArray[0] !== 0\nAtomics.notify(sharedArray, 0, 1); // 唤醒 1 个等待的线程\n\n// Worker 中\n// self.onmessage = (e) => {\n//   const sharedArray = new Int32Array(e.data);\n//   Atomics.store(sharedArray, 0, 1);\n//   Atomics.notify(sharedArray, 0);\n// };\n\n// 自旋锁\nfunction acquireLock(lock, index) {\n  while (Atomics.compareExchange(lock, index, 0, 1) !== 0) {\n    Atomics.wait(lock, index, 1);\n  }\n}\n\nfunction releaseLock(lock, index) {\n  Atomics.store(lock, index, 0);\n  Atomics.notify(lock, index, 1);\n}\n```",
+  "best_practices": ["仅在多线程场景使用 Atomics", "配合 SharedArrayBuffer 使用", "避免忙等待（busy wait），使用 wait/notify", "理解内存序（memory order）的影响"],
+  "common_mistakes": ["在普通 ArrayBuffer 上使用 Atomics", "wait/notify 的索引是元素索引而非字节索引", "未处理 Atomics.wait 的返回值（'ok'/'not-equal'/'timed-out'）", "在主线程调用 Atomics.wait 会阻塞"],
+  "error_cases": [{"error": "Atomics operation requires an integer typed array", "solution": "确保使用 Int32Array 或 BigInt64Array"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["shared-arraybuffer", "web-workers"], "next_skills": [], "related_skills": ["dataview", "typed-array"], "scenarios": ["多线程同步", "共享内存", "并发控制"]},
+  "related_terms": ["shared-arraybuffer", "web-workers", "typed-array"],
+  "tags": ["javascript", "ES2017", "多线程", "原子操作"],
+  "source": "开发者知识图谱"
+}

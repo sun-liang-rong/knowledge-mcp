@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_passport",
+  "term": "Passport.js",
+  "translation": "Passport.js",
+  "layer": "框架层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Passport.js 是 Node.js 最流行的认证中间件，支持 500+ 种认证策略（本地、OAuth、JWT 等）。",
+  "实际含义": "Passport 通过策略模式实现认证，每种认证方式是一个独立策略包。支持 session 和 token 两种认证模式，与 Express 深度集成。",
+  "when_used": "用户登录认证、OAuth 社交登录、JWT API 认证、多策略认证时。",
+  "example": "const passport = require('passport');\nconst LocalStrategy = require('passport-local').Strategy;\nconst JwtStrategy = require('passport-jwt').Strategy;\n\n// 本地策略\npassport.use(new LocalStrategy(\n  (username, password, done) => {\n    User.findOne({ username }, (err, user) => {\n      if (err) return done(err);\n      if (!user || !user.verifyPassword(password)) {\n        return done(null, false);\n      }\n      return done(null, user);\n    });\n  }\n));\n\n// Express 中使用\napp.post('/login',\n  passport.authenticate('local', { session: false }),\n  (req, res) => res.json({ user: req.user })\n);",
+  "best_prategies": ["选择合适的认证策略", "使用 session 序列化减少数据库查询", "配合 bcrypt 处理密码"],
+  "common_mistakes": ["不理解策略的工作原理", "session 配置不安全", "不处理认证失败的情况"],
+  "error_cases": [{"error": "passport.authenticate 未触发回调", "solution": "检查策略配置，确保 done 回调被正确调用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["express"], "next_skills": ["jsonwebtoken-node"], "related_skills": ["bcrypt-node"], "scenarios": ["用户认证", "社交登录", "API 认证"]},
+  "related_terms": ["jsonwebtoken-node", "bcrypt-node"],
+  "tags": ["authentication", "middleware", "security"],
+  "source": "https://www.passportjs.org/"
+}

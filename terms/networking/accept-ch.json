@@ -1,0 +1,19 @@
+{
+  "id": "networking_accept_ch",
+  "term": "Accept-CH Header",
+  "translation": "Accept-CH 响应头",
+  "layer": "术语层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "Accept-CH 是 HTTP 响应头，服务器通过它告诉浏览器在后续请求中应发送哪些 Client Hints 头部。",
+  "actual_meaning": "Accept-CH 实现了 Client Hints 的按需请求机制，避免浏览器默认发送所有高熵提示，平衡功能性和隐私性。",
+  "when_used": "启用 Client Hints 功能、自适应内容服务、设备能力检测。",
+  "example": "HTTP/1.1 200 OK\nAccept-CH: DPR, Width, Viewport-Width\nAccept-CH-Lifetime: 86400\nVary: DPR, Width, Viewport-Width",
+  "best_practices": ["配合 Accept-CH-Lifetime 设置缓存时间", "在 Vary 头部中列出请求的提示", "仅请求实际使用的提示"],
+  "common_mistakes": ["未设置 Vary 头部导致 CDN 缓存错误", "Accept-CH-Lifetime 设置过长", "请求浏览器不支持的提示"],
+  "error_cases": [{"error": "Client Hints 不生效", "solution": "确认 Accept-CH 头部格式正确，检查浏览器是否支持请求的提示类型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["client-hints"], "next_skills": ["viewport-segmentation"], "related_skills": ["client-hints"], "scenarios": ["Client Hints 配置", "自适应服务", "CDN 优化"]},
+  "related_terms": ["client-hints", "viewport-segmentation"],
+  "tags": ["networking", "http", "headers", "client-hints"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept-CH"
+}

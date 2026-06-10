@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-review",
+  "term": "Prompt Review",
+  "translation": "提示审查",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "在提示变更合入生产环境前进行人工和自动化审查的流程，确保变更质量、安全性和效果。",
+  "actual_meaning": "Prompt Review在实际开发中是提示质量保证的关键环节，类似代码审查(Code Review)但针对提示的特殊检查点。",
+  "when_used": "当提示变更需要合入主分支、部署到生产环境或影响大量用户时进行审查。",
+  "example": "// Prompt Review检查清单\nconst reviewChecklist = {\n  // 功能检查\n  functional: [\n    '新功能是否正确实现',\n    '边界情况是否处理',\n    '输出格式是否符合预期'\n  ],\n  \n  // 安全检查\n  security: [\n    '是否防范prompt injection',\n    '是否处理敏感信息',\n    '是否有适当的guardrails'\n  ],\n  \n  // 效果检查\n  quality: [\n    '测试用例是否通过',\n    'A/B测试结果是否显著',\n    '是否有性能回退'\n  ],\n  \n  // 成本检查\n  cost: [\n    'token使用量变化',\n    'API调用成本变化',\n    '是否值得改进'\n  ]\n};\n\n// 自动化审查\nasync function autoReview(promptChange) {\n  const results = {\n    linting: lintPrompt(promptChange),\n    security: scanForInjection(promptChange),\n    testing: runTestSuite(promptChange),\n    cost: estimateCostImpact(promptChange)\n  };\n  \n  return {\n    approved: Object.values(results).every(r => r.passed),\n    results\n  };\n}",
+  "best_practices": ["使用结构化检查清单", "结合自动化和人工审查", "关注安全和效果", "记录审查意见和决策"],
+  "common_mistakes": ["只关注功能不关注安全", "审查流程过于繁琐", "不记录审查决策"],
+  "error_cases": [{"error": "审查遗漏安全问题", "solution": "使用自动化安全扫描工具辅助"}, {"error": "审查流程阻塞开发", "solution": "设置SLA，紧急变更使用快速通道"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-engineering_prompt-merge"], "next_skills": ["prompt-engineering_prompt-ci-cd"], "related_skills": ["prompt-engineering_prompt-diff"], "scenarios": ["质量保证", "变更管理", "团队协作"]},
+  "related_terms": ["prompt-merge", "prompt-ci-cd", "prompt-version-control"],
+  "tags": ["review", "quality", "collaboration"],
+  "source": "PromptOps最佳实践"
+}

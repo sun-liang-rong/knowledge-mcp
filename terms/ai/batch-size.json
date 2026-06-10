@@ -1,0 +1,19 @@
+{
+  "id": "ai_batch_size",
+  "term": "Batch Size",
+  "translation": "批大小",
+  "layer": "术语层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "每次参数更新时使用的训练样本数量。",
+  "actual_meaning": "影响训练速度、内存占用和模型泛化能力的关键因素。大批量训练更稳定但需要更多显存，小批量训练引入更多噪声有助于跳出局部最优。",
+  "when_used": "训练模型时设定；需要根据GPU显存调整；梯度累积可在小显存下模拟大批量训练。",
+  "example": "dataloader = DataLoader(dataset, batch_size=32, shuffle=True)\n# 梯度累积：模拟batch_size=128\nfor i, batch in enumerate(dataloader):\n    loss = model(batch) / 4\n    loss.backward()\n    if (i + 1) % 4 == 0:\n        optimizer.step()\n        optimizer.zero_grad()",
+  "best_practices": ["从32开始尝试，逐步增大到显存允许的最大值", "使用梯度累积在小显存下模拟大批量", "大批量训练时同步增大学习率(线性缩放规则)", "使用混合精度训练减少显存占用"],
+  "common_mistakes": ["batch_size过大导致显存溢出(OOM)", "增大批量后未相应调整学习率", "忘记shuffle数据导致训练偏差"],
+  "error_cases": [{"error": "CUDA out of memory", "solution": "减小batch_size或使用梯度累积/混合精度训练"}, {"error": "训练收敛后泛化差", "solution": "可能batch_size过大，尝试减小或使用更大权重衰减"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["gradient-descent"], "next_skills": ["gradient-accumulation", "mixed-precision"], "related_skills": ["learning-rate", "epoch"], "scenarios": ["训练性能优化", "显存管理"]},
+  "related_terms": ["learning-rate", "epoch", "gradient-descent"],
+  "tags": ["训练", "超参数", "性能"],
+  "source": "深度学习基础"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "cloud_eks",
+  "term": "EKS",
+  "translation": "Kubernetes服务",
+  "layer": "框架层",
+  "category": "cloud",
+  "sub_category": "云计算",
+  "difficulty": "advanced",
+  "definition": "Amazon Elastic Kubernetes Service，是AWS提供的托管Kubernetes服务，负责Kubernetes控制平面的部署、运维和升级，让用户专注于应用部署而非集群管理。",
+  "actual_meaning": "EKS将Kubernetes控制平面（API Server、etcd、调度器等）作为托管服务提供，高可用部署在多个可用区。工作节点可选择托管节点组(Managed Node Group)、Fargate无服务器或自管理节点。EKS完全兼容原生Kubernetes API，已有的Kubernetes工作负载和kubectl命令可以直接迁移使用。在实际开发中，EKS适合已有Kubernetes经验的团队、需要跨云可移植性的项目、或需要使用Kubernetes原生生态工具（如Helm、Istio、ArgoCD）的场景。",
+  "when_used": "1. 团队已有Kubernetes经验和生态依赖，需要在AWS上运行时\n2. 需要跨云或多云可移植性，避免厂商锁定时\n3. 需要使用Kubernetes生态的高级特性（如服务网格、GitOps）时\n4. 需要大规模容器编排和复杂的调度策略时",
+  "example": "```\n# 创建EKS集群（使用eksctl）\n# eksctl create cluster \\\n#   --name my-cluster \\\n#   --region us-east-1 \\\n#   --nodes 3 \\\n#   --node-type t3.medium\n\n# Kubernetes部署示例（deployment.yaml）\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web-app\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: web-app\n  template:\n    metadata:\n      labels:\n        app: web-app\n    spec:\n      containers:\n        - name: web\n          image: 123456789.dkr.ecr.us-east-1.amazonaws.com/my-app:latest\n          ports:\n            - containerPort: 8080\n          resources:\n            requests:\n              cpu: \"250m\"\n              memory: \"256Mi\"\n            limits:\n              cpu: \"500m\"\n              memory: \"512Mi\"\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: web-service\nspec:\n  type: LoadBalancer\n  selector:\n    app: web-app\n  ports:\n    - port: 80\n      targetPort: 8080\n```",
+  "common_misunderstanding": "1. 认为EKS比ECS更强大：EKS和ECS各有优势，EKS提供更丰富的编排能力但运维复杂度更高，简单场景用ECS/Fargate更合适\n2. 认为EKS控制平面免费：EKS控制平面按集群收费（约$0.10/小时），加上工作节点费用，小规模应用成本可能较高",
+  "error_cases": [
+    {
+      "error": "Unauthorized",
+      "description": "kubectl无法连接EKS集群",
+      "solution": "运行aws eks update-kubeconfig更新kubeconfig，确保IAM用户/角色在aws-auth ConfigMap中被授权"
+    },
+    {
+      "error": "NodeNotReady",
+      "description": "工作节点状态异常，Pod无法调度",
+      "solution": "检查节点的kubelet日志、VPC CNI插件配置、子网可用IP数量、安全组规则是否放行节点间通信"
+    }
+  ],
+  "related_terms": ["cloud_ecs", "cloud_ec2", "cloud_fargate", "cloud_vpc", "cloud_ecr"],
+  "tags": ["cloud", "云计算", "advanced", "Kubernetes", "容器编排", "微服务"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "git_git-rev-parse",
+  "term": "git rev-parse",
+  "translation": "Git引用解析",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "将Git引用（分支名、标签、HEAD等）解析为对应的SHA-1哈希值，或输出Git仓库的配置信息。",
+  "actual_meaning": "rev-parse是Git的底层工具命令，常用于脚本和CI/CD中将人类可读的引用转换为完整的SHA-1哈希。它还可以获取仓库根目录、判断是否在Git仓库中等。",
+  "when_used": "1. Shell脚本中获取提交哈希\n2. 判断当前目录是否在Git仓库内\n3. 获取Git仓库根目录路径\n4. 获取分支的完整引用路径\n5. CI/CD中标记构建版本",
+  "example": "```bash\n# 获取HEAD的完整SHA-1\ngit rev-parse HEAD\n# 输出: abc1234def5678901234567890abcdef12345678\n\n# 获取短哈希\ngit rev-parse --short HEAD\n# 输出: abc1234\n\n# 获取分支的完整引用\ngit rev-parse --symbolic-full-name HEAD\n# 输出: refs/heads/main\n\n# 获取仓库根目录\ngit rev-parse --show-toplevel\n# 输出: /home/user/project\n\n# 判断是否在Git仓库中\ngit rev-parse --is-inside-work-tree\n# 输出: true\n\n# 获取.git目录位置\ngit rev-parse --git-dir\n\n# 解析相对引用\ngit rev-parse HEAD~3\n# 输出HEAD往前3个提交的哈希\n\n# 获取所有匹配的引用名\ngit rev-parse --all --symbolic | head\n```",
+  "best_practices": ["脚本中用--short获取短哈希以提高可读性", "用--show-toplevel获取仓库根目录避免路径问题", "结合--verify验证引用是否有效"],
+  "common_mistakes": ["对无效引用不加--verify导致脚本出错", "忽略rev-parse在detached HEAD状态下的行为", "在submodule中使用时未注意作用域"],
+  "error_cases": [{"error": "fatal: ambiguous argument", "solution": "引用名与文件名冲突时用--或完整路径区分"}, {"error": "unknown revision or path not in the working tree", "solution": "确认分支/标签已fetch到本地"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["git-branch", "git-commit"], "next_skills": ["git-cat-file", "git-hash-object"], "related_skills": ["git-merge-base", "git-log"], "scenarios": ["Shell脚本编写", "CI/CD集成"]},
+  "related_terms": ["git-cat-file", "git-hash-object", "git-merge-base"],
+  "tags": ["git", "plumbing", "reference", "scripting"],
+  "source": "Git官方文档 git-rev-parse(1)"
+}

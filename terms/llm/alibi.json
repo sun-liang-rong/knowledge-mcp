@@ -1,0 +1,19 @@
+{
+  "id": "llm_alibi",
+  "term": "ALiBi",
+  "translation": "ALiBi位置编码",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "Attention with Linear Biases，通过在注意力分数上添加与距离成比例的线性偏置来编码位置信息，无需额外的位置嵌入参数。",
+  "actual_meaning": "ALiBi不使用传统的位置编码，而是在注意力分数中减去一个与query-key距离成正比的惩罚项。距离越远，惩罚越大，使模型自然关注附近的token。每个注意力头使用不同的斜率，让不同头关注不同距离范围。ALiBi的优势是零参数开销和良好的长度外推能力。",
+  "when_used": "1. 需要长度外推的LLM\n2. 长文档处理\n3. 减少位置编码参数\n4. BLOOM等模型的位置编码方案",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport math\n\ndef get_alibi_slopes(n_heads):\n    \"\"\"计算每个头的ALiBi斜率\"\"\"\n    # 斜率按几何级数递减: 2^(-8/n), 2^(-16/n), ..., 2^(-8)\n    ratio = 2 ** (-8 / n_heads)\n    slopes = torch.tensor([ratio ** i for i in range(1, n_heads + 1)])\n    return slopes\n\ndef build_alibi_bias(seq_len, n_heads):\n    \"\"\"构建ALiBi偏置矩阵\"\"\"\n    slopes = get_alibi_slopes(n_heads)\n    \n    # 距离矩阵: [seq_len, seq_len]\n    positions = torch.arange(seq_len)\n    distance = positions.unsqueeze(0) - positions.unsqueeze(1)  # [i, j] = j - i\n    \n    # 只关注之前的token（因果掩码）\n    causal_mask = torch.triu(torch.ones(seq_len, seq_len), diagonal=1).bool()\n    \n    # 偏置 = -slope * |distance|\n    alibi_bias = -slopes.unsqueeze(-1).unsqueeze(-1) * distance.abs().unsqueeze(0)\n    \n    # 应用因果掩码\n    alibi_bias = alibi_bias.masked_fill(causal_mask.unsqueeze(0), float(\"-inf\"))\n    \n    return alibi_bias  # [n_heads, seq_len, seq_len]\n\nclass ALiBiAttention(nn.Module):\n    def __init__(self, d_model, n_heads):\n        super().__init__()\n        self.n_heads = n_heads\n        self.d_head = d_model // n_heads\n        \n        self.qkv = nn.Linear(d_model, 3 * d_model)\n        self.out = nn.Linear(d_model, d_model)\n    \n    def forward(self, x):\n        B, T, D = x.shape\n        qkv = self.qkv(x).reshape(B, T, 3, self.n_heads, self.d_head)\n        q, k, v = qkv.permute(2, 0, 3, 1, 4).unbind(0)\n        \n        # 注意力分数\n        att = (q @ k.transpose(-2, -1)) / math.sqrt(self.d_head)\n        \n        # 添加ALiBi偏置\n        alibi = build_alibi_bias(T, self.n_heads).to(x.device)\n        att = att + alibi.unsqueeze(0)\n        \n        att = torch.softmax(att, dim=-1)\n        output = att @ v\n        \n        output = output.transpose(1, 2).reshape(B, T, D)\n        return self.out(output)\n\n# ALiBi vs RoPE:\n# ALiBi: 零参数、长度外推好、实现简单\n# RoPE: 灵活性高、可扩展性好、主流选择\n```",
+  "best_practices": ["根据头数自动计算斜率", "结合因果掩码使用", "在需要长度外推的场景优先考虑", "监控不同头的距离敏感度"],
+  "common_mistakes": ["斜率计算公式错误", "不结合因果掩码导致信息泄露", "与RoPE混用导致位置编码冲突", "忽略不同头的斜率差异"],
+  "error_cases": [{"error": "外推效果差", "solution": "调整斜率基础值或使用动态ALiBi"}, {"error": "近处token注意力不足", "solution": "调整斜率衰减速度"}, {"error": "实现效率低", "solution": "预计算并缓存ALiBi偏置矩阵"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["attention", "transformer", "位置编码"], "next_skills": ["long-context", "rotary-embedding"], "related_skills": ["rotary-embedding", "attention", "transformer"], "scenarios": ["位置编码", "长序列", "长度外推"]},
+  "related_terms": ["rotary-embedding", "attention", "transformer", "long-context"],
+  "tags": ["LLM", "位置编码", "ALiBi", "Transformer"],
+  "source": "ALiBi(Press et al. 2021), BLOOM模型"
+}

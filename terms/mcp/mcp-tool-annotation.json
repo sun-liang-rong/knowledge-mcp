@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-tool-annotation",
+  "term": "MCP Tool Annotation",
+  "translation": "MCP工具注解",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中为工具添加的元数据注解，描述工具的行为特征(如只读、幂等、破坏性等)帮助LLM安全地使用工具。",
+  "actual_meaning": "MCP Tool Annotation在实际开发中帮助LLM和客户端判断工具的安全性，避免误用破坏性工具。",
+  "when_used": "当定义MCP工具时需要标注其行为特征(安全性、幂等性等)时使用工具注解。",
+  "example": "// MCP Tool Annotation定义\nconst tool = {\n  name: 'delete_user',\n  description: '删除用户账户',\n  inputSchema: {\n    type: 'object',\n    properties: {\n      userId: { type: 'string', description: '用户ID' }\n    },\n    required: ['userId']\n  },\n  annotations: {\n    title: '删除用户',\n    readOnlyHint: false,        // 非只读\n    destructiveHint: true,      // 破坏性操作\n    idempotentHint: true,       // 幂等操作\n    openWorldHint: false        // 不影响外部世界\n  }\n};\n\n// 客户端根据注解决定行为\nfunction shouldConfirm(tool) {\n  if (tool.annotations?.destructiveHint) {\n    return true;  // 破坏性操作需要用户确认\n  }\n  if (!tool.annotations?.readOnlyHint) {\n    return true;  // 非只读操作需要确认\n  }\n  return false;\n}",
+  "best_practices": ["准确标注工具的破坏性", "readOnlyHint用于安全提示", "idempotentHint帮助重试决策", "保持注解与实际行为一致"],
+  "common_mistakes": ["注解与实际行为不一致", "不标注破坏性操作", "忽略注解的安全提示"],
+  "error_cases": [{"error": "破坏性操作被自动执行", "solution": "正确设置destructiveHint并实现确认机制"}, {"error": "注解误导LLM", "solution": "确保注解准确反映工具行为"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-tool-output"], "next_skills": [], "related_skills": ["mcp_mcp-security"], "scenarios": ["安全控制", "用户体验", "工具发现"]},
+  "related_terms": ["mcp-tool", "mcp-security", "mcp-annotations"],
+  "tags": ["tool", "annotation", "safety"],
+  "source": "MCP规范 - Tool Annotations"
+}

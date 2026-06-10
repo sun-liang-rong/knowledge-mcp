@@ -1,0 +1,32 @@
+{
+  "id": "networking_http",
+  "term": "HTTP",
+  "translation": "超文本传输协议",
+  "layer": "概念层",
+  "category": "networking",
+  "sub_category": "网络",
+  "difficulty": "beginner",
+  "definition": "Hypertext Transfer Protocol（超文本传输协议），是互联网上应用最广泛的应用层协议，定义了客户端和服务器之间如何传输超文本（HTML、JSON、图片等）数据。",
+  "actual_meaning": "HTTP是无状态的请求/响应协议，每次请求独立，服务器默认不记住之前的交互状态。常见方法有GET（获取资源）、POST（提交数据）、PUT（更新资源）、DELETE（删除资源）。状态码表示请求结果：2xx成功、3xx重定向、4xx客户端错误、5xx服务器错误。HTTPS是在HTTP基础上加入TLS加密的安全版本。在实际开发中，HTTP是前后端通信、API接口、微服务交互的基础协议，理解其工作原理是Web开发的基本功。",
+  "when_used": "1. 前端与后端API进行数据交互时\n2. 调用第三方Web服务和API时\n3. 配置Web服务器（Nginx、Apache）时\n4. 理解和排查网络请求相关问题时",
+  "example": "```\n# HTTP请求示例\nGET /api/users/123 HTTP/1.1\nHost: api.example.com\nAuthorization: Bearer eyJhbGciOiJIUzI1NiIs...\nAccept: application/json\n\n# HTTP响应示例\nHTTP/1.1 200 OK\nContent-Type: application/json\nCache-Control: max-age=3600\n\n{\n  \"id\": 123,\n  \"name\": \"张三\",\n  \"email\": \"zhangsan@example.com\"\n}\n\n# 常见状态码\n# 200 OK - 请求成功\n# 201 Created - 资源创建成功\n# 301 Moved Permanently - 永久重定向\n# 400 Bad Request - 请求参数错误\n# 401 Unauthorized - 未认证\n# 403 Forbidden - 无权限\n# 404 Not Found - 资源不存在\n# 500 Internal Server Error - 服务器内部错误\n\n# curl命令示例\ncurl -X POST https://api.example.com/users \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\": \"张三\", \"email\": \"zhangsan@example.com\"}'\n```",
+  "common_misunderstanding": "1. 混淆HTTP和HTTPS：HTTP是明文传输，HTTPS通过TLS加密传输数据，生产环境必须使用HTTPS\n2. 认为GET请求没有请求体：HTTP规范允许GET有请求体，但大多数服务器框架会忽略它，应使用POST/PUT传输数据",
+  "error_cases": [
+    {
+      "error": "CORS错误",
+      "description": "浏览器控制台报Cross-Origin Request Blocked",
+      "solution": "服务器端配置Access-Control-Allow-Origin等CORS响应头，允许跨域请求"
+    },
+    {
+      "error": "413 Payload Too Large",
+      "description": "请求体超过服务器限制大小",
+      "solution": "调整服务器（如Nginx的client_max_body_size）或应用框架的请求体大小限制，或分块上传"
+    }
+  ],
+  "related_terms": ["networking_rest", "networking_websocket_protocol", "networking_dns", "networking_cdn"],
+  "tags": ["networking", "网络", "beginner", "HTTP", "协议", "Web"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

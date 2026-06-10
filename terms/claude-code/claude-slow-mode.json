@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-slow-mode",
+  "term": "Claude Code Slow Mode",
+  "translation": "Claude Code深度模式",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "使用较大、能力更强的模型（如Opus）处理任务的模式，优先输出质量和推理深度",
+  "actual_meaning": "在需要高质量输出的场景使用最强模型。响应较慢、成本较高，但推理能力、代码质量和问题解决能力更强。适合架构设计、复杂bug修复等",
+  "when_used": "架构设计、复杂调试、代码审查、安全分析",
+  "example": "// 使用Opus处理复杂任务\n/model opus\n\n// 适合的场景:\n// - 设计微服务架构\n// - 修复复杂的并发bug\n// - 安全漏洞分析\n// - 性能优化方案",
+  "best_practices": ["关键决策时使用深度模式", "评估成本效益后使用", "复杂推理任务优先选择"],
+  "common_mistakes": ["所有任务都用Opus造成浪费", "简单任务也等待长时间响应"],
+  "error_cases": [{"error": "Opus模式成本超出预算", "solution": "仅在关键任务使用Opus，日常使用Sonnet"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["claude-model-switch"], "next_skills": ["claude-plan-mode"], "related_skills": ["claude-fast-mode", "extended-thinking"], "scenarios": ["复杂推理", "架构设计"]},
+  "related_terms": ["claude-fast-mode", "claude-plan-mode", "extended-thinking"],
+  "tags": ["mode", "slow", "quality", "opus"],
+  "source": "Claude Code文档"
+}

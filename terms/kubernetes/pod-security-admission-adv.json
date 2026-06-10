@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_pod_security_admission_adv",
+  "term": "Pod Security Admission Advanced",
+  "translation": "Pod 安全准入高级配置",
+  "layer": "架构层",
+  "category": "kubernetes",
+  "difficulty": "expert",
+  "definition": "Pod Security Admission 的高级用法包括自定义准入配置、豁免特定工作负载、与 MutatingWebhook 集成实现精细策略控制。",
+  "actual_meaning": "在标准 Pod Security Admission 基础上进行扩展，解决标准模式无法满足的复杂安全需求，如特定系统命名空间的豁免。",
+  "when_used": "需要豁免系统组件的安全策略、自定义安全规则、与第三方安全工具集成。",
+  "example": "apiVersion: apiserver.config.k8s.io/v1\nkind: AdmissionConfiguration\nplugins:\n  - name: PodSecurity\n    configuration:\n      apiVersion: pod-security.admission.config.k8s.io/v1\n      kind: PodSecurityConfiguration\n      exemptions:\n        namespaces: [kube-system]\n        runtimeClasses: [trusted]\n        usernames: [system:serviceaccount:kube-system:daemon-set]",
+  "best_practices": ["最小化豁免范围", "记录所有豁免理由并定期审查", "结合审计日志监控安全策略执行情况"],
+  "common_mistakes": ["过度使用豁免降低安全效果", "未定期审查豁免配置", "忽略 exemptions 的安全影响"],
+  "error_cases": [{"error": "exemption configuration invalid", "solution": "检查 AdmissionConfiguration 格式和字段名称"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["pod-security-standards", "admission-webhook"], "next_skills": [], "related_skills": ["rbac", "network-policy"], "scenarios": ["高级安全策略", "系统组件豁免", "安全合规定制"]},
+  "related_terms": ["pod-security-standards", "admission-webhook", "rbac"],
+  "tags": ["kubernetes", "security", "admission", "advanced"],
+  "source": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+}

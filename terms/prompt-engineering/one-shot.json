@@ -1,0 +1,32 @@
+{
+  "id": "prompt-engineering_one-shot",
+  "term": "One-shot",
+  "translation": "单样本",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "sub_category": "提示技术",
+  "difficulty": "beginner",
+  "definition": "在提示词中提供一个示例来引导模型输出格式或风格的技术。",
+  "actual_meaning": "One-shot 是介于 Zero-shot 和 Few-shot 之间的提示策略，通过给模型展示一个完整的输入-输出示例，帮助模型理解任务要求。相比 Zero-shot 更可靠，比 Few-shot 更节省 Token。",
+  "when_used": "1. 需要模型按照特定格式输出时，如JSON、表格等\n2. 任务描述较复杂，仅靠文字说明模型难以理解时\n3. Token 预算有限但又需要提高输出质量时",
+  "example": "```\n请根据用户评价判断情感倾向。\n\n示例：\n评价：这家餐厅的菜品非常美味，服务也很好！\n情感：正面\n\n现在请分析：\n评价：等了一个小时才上菜，味道还很一般。\n情感：\n```",
+  "common_misunderstanding": "1. 认为 One-shot 一定比 Few-shot 效果差——对于简单任务，一个示例往往就够了\n2. 混淆 One-shot 和 Zero-shot，Zero-shot 完全不提供示例",
+  "error_cases": [
+    {
+      "error": "示例与实际任务不一致",
+      "description": "提供的示例格式或领域与实际输入差异太大，导致模型混淆",
+      "solution": "选择与实际任务最接近的代表性示例"
+    },
+    {
+      "error": "示例过长占用过多上下文",
+      "description": "单个示例内容过长，挤压了实际任务的空间",
+      "solution": "精简示例，保留核心格式和关键信息"
+    }
+  ],
+  "related_terms": ["zero-shot", "few-shot", "prompt-template"],
+  "tags": ["prompt-engineering", "提示技术", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

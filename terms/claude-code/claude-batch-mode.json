@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-batch-mode",
+  "term": "Claude Code Batch Mode",
+  "translation": "Claude Code批处理模式",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "Claude Code在非交互式环境中批量处理多个任务的工作模式",
+  "actual_meaning": "通过headless模式和脚本化调用，Claude Code可以批量处理任务。适合自动化代码审查、批量重构、CI/CD集成等场景。通过--print参数输出纯文本结果",
+  "when_used": "CI/CD集成、批量代码审查、自动化重构、脚本化工作流",
+  "example": "// 批量处理多个文件\nfor file in src/**/*.ts; do\n  claude --print \"审查 $file 的代码质量\" < $file >> review_report.txt\ndone\n\n// CI中的使用\nclaude --print \"检查此PR的潜在问题\" < diff.txt",
+  "best_practices": ["使用--print参数获取纯文本输出", "设置合理的超时时间", "错误处理和重试策略"],
+  "common_mistakes": ["交互式模式下运行批量任务", "未处理批量任务中的错误"],
+  "error_cases": [{"error": "批量处理中断导致部分任务未完成", "solution": "实现任务进度追踪和断点续传"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["headless-mode"], "next_skills": [], "related_skills": ["claude-async-mode", "ci-integration"], "scenarios": ["CI/CD", "自动化"]},
+  "related_terms": ["claude-async-mode", "headless-mode", "ci-integration"],
+  "tags": ["batch", "automation", "ci-cd", "headless"],
+  "source": "Claude Code文档"
+}

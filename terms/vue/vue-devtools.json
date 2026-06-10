@@ -1,0 +1,25 @@
+{
+  "id": "vue_devtools",
+  "term": "Vue DevTools",
+  "translation": "Vue开发者工具",
+  "layer": "工具层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "浏览器扩展，用于调试Vue.js应用",
+  "actual_meaning": "Vue DevTools提供组件树检查、状态查看、事件追踪、性能分析、路由调试等功能。是Vue开发必备工具，支持Vue 2和Vue 3",
+  "when_used": "1. 组件调试\n2. 状态检查\n3. 性能分析\n4. 路由调试",
+  "example": "```javascript\n// 安装: 从Chrome Web Store安装Vue.js devtools\n\n// 使用Performance标记\nimport { onRenderTracked, onRenderTriggered } from 'vue';\n\nonRenderTracked((event) => {\n  console.log('tracked:', event);\n});\n\nonRenderTriggered((event) => {\n  console.log('triggered:', event);\n});\n```",
+  "best_practices": ["使用最新版DevTools", "善用Performance面板", "使用自定义Inspector"],
+  "common_mistakes": ["忽略DevTools警告", "不检查性能面板", "不使用事件追踪"],
+  "error_cases": [{"error": "DevTools无法检测Vue应用", "solution": "确保Vue开发模式已启用，检查DevTools版本"}],
+  "skill_tree": {
+    "level": "beginner",
+    "prerequisites": ["vue-basics"],
+    "next_skills": ["performance-profiling", "debugging"],
+    "related_skills": ["chrome-devtools", "vue-performance"],
+    "scenarios": ["开发调试", "性能优化"]
+  },
+  "related_terms": ["vue", "debugging", "tools"],
+  "tags": ["Vue DevTools", "调试", "开发工具"],
+  "source": "Vue DevTools文档"
+}

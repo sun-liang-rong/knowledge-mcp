@@ -1,0 +1,19 @@
+{
+  "id": "rag_relevance_scoring",
+  "term": "Relevance Scoring",
+  "translation": "相关性评分",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "评估检索到的文档或chunk与查询之间相关程度的量化方法",
+  "actual_meaning": "在实际开发中，使用语义相似度、交叉编码器或LLM评估来计算查询与文档的相关性分数，用于排序和过滤",
+  "when_used": "在检索结果排序、过滤不相关内容或评估检索质量时",
+  "example": "```python\ndef relevance_scoring(query, documents):\n    scored = []\n    for doc in documents:\n        # 多维度评分\n        semantic_score = cosine_similarity(encode(query), encode(doc.text))\n        keyword_score = keyword_overlap(query, doc.text)\n        \n        # 使用交叉编码器精确评分\n        cross_score = cross_encoder.predict(query, doc.text)\n        \n        final_score = (semantic_score * 0.3 + \n                      keyword_score * 0.2 + \n                      cross_score * 0.5)\n        scored.append((doc, final_score))\n    \n    return sorted(scored, key=lambda x: x[1], reverse=True)\n```",
+  "best_practices": ["使用多维度综合评分", "交叉编码器比双编码器更准确", "根据阈值过滤低相关性结果", "持续优化评分权重"],
+  "common_mistakes": ["单一相似度指标不够准确", "评分阈值设置不合理", "未考虑文档质量因素"],
+  "error_cases": [{"error": "语义相似但内容不相关的文档获得高分", "solution": "增加交叉编码器验证和关键词匹配权重"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["reranking-model", "confidence-scoring"], "related_skills": ["cross-encoder", "bi-encoder"], "scenarios": ["检索排序", "质量过滤", "检索评估"]},
+  "related_terms": ["reranking-model", "cross-encoder", "cosine-similarity"],
+  "tags": ["relevance", "scoring", "ranking", "quality"],
+  "source": "Information Retrieval Scoring"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "backend_timeout",
+  "term": "Timeout",
+  "translation": "超时控制",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "超时控制是为操作设置最大等待时间，超时后自动取消操作并返回错误，防止无限等待。",
+  "actual_meaning": "避免单个慢请求占用过多资源导致整个服务响应变慢，是微服务间通信的必备机制。",
+  "when_used": "HTTP请求、数据库查询、远程调用、文件IO等可能阻塞的操作。",
+  "example": "import requests\n\ntry:\n    response = requests.get('http://api.example.com', timeout=(3.05, 30))\nexcept requests.Timeout:\n    logger.warning('Request timed out')",
+  "best_practices": [
+    "区分连接超时和读取超时",
+    "超时时间应小于调用方的超时时间",
+    "配合重试和熔断使用"
+  ],
+  "common_mistakes": [
+    "未设置超时导致请求无限等待",
+    "超时时间设置过长导致资源长时间占用"
+  ],
+  "error_cases": [
+    {"error": "连接池被慢请求耗尽", "solution": "设置合理的连接超时和读取超时"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api"], "next_skills": ["retry-policy", "circuit-breaker"], "related_skills": ["retry-policy", "circuit-breaker"], "scenarios": ["远程调用", "数据库查询"]},
+  "related_terms": ["retry-policy", "circuit-breaker"],
+  "tags": ["可靠性", "超时", "资源保护"],
+  "source": "微服务设计模式"
+}

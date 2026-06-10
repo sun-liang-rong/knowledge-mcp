@@ -1,0 +1,19 @@
+{
+  "id": "devops_error-budget",
+  "term": "Error Budget",
+  "translation": "错误预算",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "基于 SLO 计算出的允许不可用或出错的配额，用于平衡功能发布速度与系统可靠性之间的决策。",
+  "actual_meaning": "错误预算 = 1 - SLO。如果 SLO 是 99.9%，则每月有 0.1%（约 43 分钟）的错误预算。预算充足时团队可大胆发布新功能，预算耗尽时必须暂停发布、专注可靠性改进。它是 SRE 的核心决策机制。",
+  "when_used": "决定是否继续发布新功能时、评估系统可靠性健康度时、推动团队进行可靠性投资时。",
+  "example": "# 错误预算计算\nSLO = 99.9%\n月总分钟数 = 43200\n错误预算 = 43200 * 0.001 = 43.2 分钟/月\n\n# 决策规则\n- 错误预算剩余 > 50%：正常发布\n- 错误预算剩余 20-50%：发布需要额外 Review\n- 错误预算剩余 < 20%：冻结非关键发布\n- 错误预算耗尽：全力投入可靠性改进",
+  "best_practices": ["建立错误预算的可视化仪表盘", "错误预算政策需要管理层支持", "错误预算耗尽时的行动方案提前约定", "考虑错误预算的速率而非只看总量"],
+  "common_mistakes": ["错误预算计算不考虑维护窗口", "错误预算耗尽但缺乏配套行动", "不同服务使用相同的 SLO 和错误预算", "没有将错误预算与发布流程集成"],
+  "error_cases": [{"error": "错误预算快速消耗但团队无感知", "solution": "建立错误预算实时监控和告警，预算消耗速率异常时及时通知"}, {"error": "错误预算管理引发团队冲突", "solution": "错误预算是工程决策工具而非惩罚机制，需要管理层明确支持"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["sli-slo-sla", "sre"], "next_skills": ["change-management", "chaos-engineering"], "related_skills": ["sre", "sli-slo-sla", "deployment-strategy"], "scenarios": ["制定错误预算驱动的发布策略", "季度错误预算回顾与 SLO 调整", "基于错误预算推动可靠性投资"]},
+  "related_terms": ["sli-slo-sla", "sre", "change-management", "deployment-strategy"],
+  "tags": ["devops", "sre", "error-budget", "reliability"],
+  "source": "Google SRE Book"
+}

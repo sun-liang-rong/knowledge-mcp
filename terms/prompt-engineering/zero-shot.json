@@ -1,0 +1,21 @@
+{
+  "id": "pe_zero_shot",
+  "term": "Zero-shot",
+  "translation": "零样本",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "sub_category": "提示词设计",
+  "difficulty": "beginner",
+  "definition": "不提供任何示例，直接让模型完成任务的提示方式。",
+  "actual_meaning": "Zero-shot是最简单的提示方式，直接描述任务需求，不提供任何输入输出示例。适用于模型已经掌握的通用任务，如翻译、摘要等。在实际使用中，Zero-shot的效果取决于模型能力和任务复杂度的匹配程度。",
+  "when_used": "1. 任务简单明确，模型已有足够知识\n2. 快速原型验证\n3. 减少提示词长度和成本\n4. 处理通用任务如翻译、摘要",
+  "example": "```\n请将以下英文翻译成中文：\n\"The weather is beautiful today.\"\n```",
+  "common_misunderstanding": "1. 以为Zero-shot适用于所有任务\n2. 忽略模型对复杂任务的理解限制\n3. 不考虑任务描述的清晰度",
+  "error_cases": [{"error": "任务理解偏差", "description": "模型误解零样本提示中的任务要求", "solution": "增加更明确的任务描述和约束条件"}],
+  "related_terms": ["few_shot", "one_shot", "chain_of_thought", "prompt_template"],
+  "tags": ["prompt-engineering", "提示词设计", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

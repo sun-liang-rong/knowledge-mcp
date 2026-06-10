@@ -1,0 +1,19 @@
+{
+  "id": "javascript_mixin_pattern",
+  "term": "Mixin Pattern",
+  "translation": "混入模式",
+  "layer": "架构层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "Mixin 是一种代码复用模式，通过将多个行为（方法和属性）混合到类中，实现类似多重继承的效果。JavaScript 不支持多重继承，Mixin 提供了替代方案。",
+  "actual_meaning": "Mixin 允许将可复用的功能模块组合到类中，避免继承层次过深。Vue 2、早期 React 等框架广泛使用。",
+  "when_used": "需要在多个不相关的类之间共享功能、避免深层继承、实现可组合的行为时使用。",
+  "example": "// Mixin 工厂函数\nconst Serializable = (Base) => class extends Base {\n  serialize() {\n    return JSON.stringify(this);\n  }\n  deserialize(json) {\n    Object.assign(this, JSON.parse(json));\n  }\n};\n\nconst Loggable = (Base) => class extends Base {\n  log(message) {\n    console.log(`[${this.constructor.name}] ${message}`);\n  }\n};\n\n// 基类\nclass Entity {\n  constructor(name) { this.name = name; }\n}\n\n// 组合多个 Mixin\nclass User extends Serializable(Loggable(Entity)) {\n  constructor(name, email) {\n    super(name);\n    this.email = email;\n  }\n}\n\nconst user = new User('Alice', 'alice@example.com');\nuser.log('Created'); // [User] Created\nuser.serialize(); // '{\"name\":\"Alice\",\"email\":\"alice@example.com\"}'",
+  "best_practices": ["使用工厂函数模式创建 Mixin", "Mixin 应该是独立的、可组合的功能单元", "避免 Mixin 之间的依赖关系", "现代框架推荐使用组合式 API 替代 Mixin"],
+  "common_mistakes": ["Mixin 之间的命名冲突", "Mixin 隐式依赖基类的属性/方法", "过度使用 Mixin 导致代码难以追踪"],
+  "error_cases": [{"error": "Mixin 方法覆盖了同名方法", "solution": "使用 Symbol 或唯一方法名避免冲突，或明确指定调用顺序"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["javascript_class_inheritance", "javascript_class"], "next_skills": ["javascript_decorator_pattern"], "related_skills": ["javascript_composition", "javascript_factory_pattern"], "scenarios": ["可复用功能模块", "插件系统", "跨类共享行为"]},
+  "related_terms": ["class-inheritance", "composition", "decorator-pattern"],
+  "tags": ["mixin", "pattern", "composition", "reusable"],
+  "source": "Design Patterns"
+}

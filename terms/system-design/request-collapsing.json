@@ -1,0 +1,19 @@
+{
+  "id": "system-design_request-collapsing",
+  "term": "Request Collapsing",
+  "translation": "请求折叠",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "将一段时间窗口内的多个相似请求折叠为一次批量请求的优化模式，通过引入微小延迟换取吞吐量提升。",
+  "actual_meaning": "Request Collapsing与Request Coalescing的区别在于引入了时间窗口来收集请求，适合可以接受微小延迟的批量查询场景。",
+  "when_used": "当后端支持批量查询且请求可以接受微小延迟(如几毫秒)时使用Request Collapsing。",
+  "example": "// Request Collapsing实现\npublic class RequestCollapser<T> {\n  private final BlockingQueue<Request<T>> queue = new LinkedBlockingQueue<>();\n  private final Duration window;\n  \n  public CompletableFuture<T> submit(String key) {\n    CompletableFuture<T> future = new CompletableFuture<>();\n    queue.offer(new Request<>(key, future));\n    return future;\n  }\n  \n  @Scheduled(fixedDelay = 5)  // 5ms窗口\n  public void processBatch() {\n    List<Request<T>> batch = new ArrayList<>();\n    queue.drainTo(batch);\n    \n    if (batch.isEmpty()) return;\n    \n    // 按类型分组\n    Map<String, List<Request<T>>> grouped = batch.stream()\n      .collect(Collectors.groupingBy(Request::getKey));\n    \n    // 批量查询\n    Map<String, T> results = database.batchGet(grouped.keySet());\n    \n    // 分发结果\n    for (Request<T> req : batch) {\n      req.future.complete(results.get(req.getKey()));\n    }\n  }\n}\n\n// GraphQL DataLoader (典型的Request Collapsing)\nDataLoader<String, User> userLoader = new DataLoader<>(keys -> {\n  return userService.batchFindByIds(keys);  // 合并为一次批量查询\n});",
+  "best_practices": ["设置合理的时间窗口(通常1-10ms)", "实现批量查询的后端接口", "处理部分失败的情况", "监控窗口大小和合并率"],
+  "common_mistakes": ["时间窗口过大导致延迟不可接受", "不支持批量查询的后端无法获益", "批量过大导致单次查询超时"],
+  "error_cases": [{"error": "批量查询超时", "solution": "限制批量大小或分割大批次"}, {"error": "部分key查询失败", "solution": "为每个Future单独处理成功/失败"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_request-coalescing"], "next_skills": [], "related_skills": ["system-design_bulkhead-pattern"], "scenarios": ["GraphQL数据加载", "数据库批量查询", "微服务聚合"]},
+  "related_terms": ["request-coalescing", "bulkhead-pattern", "batch"],
+  "tags": ["performance", "batch", "optimization"],
+  "source": "Facebook DataLoader / GraphQL"
+}

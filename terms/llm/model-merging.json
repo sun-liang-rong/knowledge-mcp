@@ -1,0 +1,19 @@
+{
+  "id": "llm_model-merging",
+  "term": "Model Merging",
+  "translation": "模型合并",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "将多个独立训练的模型参数合并为一个模型的技术，无需额外训练即可组合不同模型的能力。",
+  "actual_meaning": "模型合并是一种低成本的模型增强方法。常见技术包括：线性插值（SLERP）、任务算术（Task Arithmetic）、TIES-Merging、DARE等。通过合并不同微调模型，可以组合多种能力（如代码+数学+对话），或合并不同语言的专家模型。不需要额外GPU训练。",
+  "when_used": "1. 合并多个微调模型的能力\n2. 创建多语言模型\n3. 组合不同专业领域模型\n4. 模型集合的高效替代\n5. 社区模型的快速组合",
+  "example": "```python\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\n# 权重平均合并\ndef simple_merge(model_paths, weights):\n    \"\"\"简单加权平均合并\"\"\"\n    models = [AutoModelForCausalLM.from_pretrained(p, torch_dtype=torch.float16) for p in model_paths]\n    \n    merged_state = {}\n    for key in models[0].state_dict():\n        merged_state[key] = sum(\n            w * m.state_dict()[key].float()\n            for w, m in zip(weights, models)\n        )\n    \n    merged_model = models[0]\n    merged_model.load_state_dict(merged_state)\n    return merged_model\n\n# SLERP合并（球面线性插值）\ndef slerp_merge(model_a, model_b, alpha=0.5):\n    \"\"\"SLERP: 在超球面上插值，保持向量范数\"\"\"\n    merged = {}\n    for key in model_a.state_dict():\n        t1 = model_a.state_dict()[key].float()\n        t2 = model_b.state_dict()[key].float()\n        \n        # 归一化\n        t1_norm = t1 / t1.norm()\n        t2_norm = t2 / t2.norm()\n        \n        # 计算角度\n        dot = (t1_norm * t2_norm).sum()\n        omega = torch.acos(torch.clamp(dot, -1, 1))\n        \n        # SLERP\n        sin_omega = torch.sin(omega)\n        if sin_omega.abs() > 1e-6:\n            merged[key] = (torch.sin((1 - alpha) * omega) / sin_omega) * t1 + \\\n                         (torch.sin(alpha * omega) / sin_omega) * t2\n        else:\n            merged[key] = (1 - alpha) * t1 + alpha * t2\n    \n    return merged\n\n# 使用mergekit工具\n# pip install mergekit\n# mergekit配置文件示例（yaml）:\n# models:\n#   - model: model_a\n#     parameters:\n#       weight: 0.6\n#   - model: model_b\n#     parameters:\n#       weight: 0.4\n# merge_method: slerp\n# dtype: float16\n\n# 命令行: mergekit-yaml config.yaml ./merged-output\n```",
+  "best_practices": ["选择相同架构和tokenizer的模型合并", "使用SLERP代替简单线性插值", "评估合并后模型的各项能力", "使用mergekit等成熟工具"],
+  "common_mistakes": ["合并不同架构的模型导致失败", "权重比例不当导致能力退化", "不评估合并效果直接使用", "忽略模型许可证兼容性"],
+  "error_cases": [{"error": "合并后性能下降", "solution": "调整权重比例，使用更高级的合并方法"}, {"error": "模型不兼容", "solution": "确保架构和tokenizer一致"}, {"error": "显存不足", "solution": "使用CPU合并或分层加载"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["llm", "fine-tuning", "lora"], "next_skills": ["model-distillation", "ensemble-methods"], "related_skills": ["lora", "fine-tuning", "quantization"], "scenarios": ["模型增强", "多语言合并", "能力组合"]},
+  "related_terms": ["model-distillation", "lora", "fine-tuning", "quantization"],
+  "tags": ["LLM", "模型合并", "权重插值", "模型增强"],
+  "source": "mergekit, TIES-Merging(Yadav et al. 2023), DARE"
+}

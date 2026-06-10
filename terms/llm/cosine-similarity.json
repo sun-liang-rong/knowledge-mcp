@@ -1,0 +1,19 @@
+{
+  "id": "llm_cosine_similarity",
+  "term": "Cosine Similarity",
+  "translation": "余弦相似度",
+  "layer": "术语层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "两个向量夹角的余弦值，衡量它们的方向相似性，范围[-1, 1]，1表示完全相同。",
+  "actual_meaning": "embedding向量相似度的标准度量方式。比欧氏距离更适合高维空间，不受向量长度影响。值越接近1越相似，0表示无关，-1表示相反。",
+  "when_used": "语义搜索中计算query与文档的相似度；RAG检索最相关文档；embedding模型评估；推荐系统中计算物品相似度。",
+  "example": "import numpy as np\n# 计算余弦相似度\ndef cosine_similarity(a, b):\n    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))\n# 批量计算\ndef batch_cosine_similarity(query, vectors):\n    query_norm = query / np.linalg.norm(query)\n    vecs_norm = vectors / np.linalg.norm(vectors, axis=1, keepdims=True)\n    return np.dot(vecs_norm, query_norm)\n# PyTorch版本\nimport torch\nimport torch.nn.functional as F\ndef cosine_sim_torch(a, b):\n    return F.cosine_similarity(a, b, dim=-1)",
+  "best_practices": ["归一化向量后点积即为余弦相似度", "大规模检索使用向量数据库的内置相似度计算", "考虑使用内积(IP)替代余弦相似度(归一化后等价)", "相似度阈值需要根据具体任务调优"],
+  "common_mistakes": ["向量未归一化就计算余弦相似度", "混淆余弦相似度和欧氏距离的适用场景", "高维向量的余弦相似度可能集中在0附近(维度灾难)"],
+  "error_cases": [{"error": "所有文档相似度都很接近", "solution": "检查embedding模型质量，或尝试内积相似度"}, {"error": "语义不相关的文档相似度很高", "solution": "embedding模型可能不适用当前领域，换用领域模型"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["embeddings"], "next_skills": ["vector-space", "vector-database"], "related_skills": ["embeddings", "vector-space"], "scenarios": ["语义搜索", "RAG检索"]},
+  "related_terms": ["embeddings", "vector-space", "cosine-similarity"],
+  "tags": ["数学", "相似度", "检索"],
+  "source": "向量数学"
+}

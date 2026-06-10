@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_constitutional_ai",
+  "term": "Constitutional AI",
+  "translation": "宪法AI",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "expert",
+  "definition": "通过一组原则(宪法)指导AI自我审查和修正输出的训练方法。",
+  "actual_meaning": "Anthropic提出的AI安全方法。用明确的原则集指导模型行为，减少对人工标注的依赖。模型根据原则自我批评并修正回复，是RLHF的替代/补充方案。",
+  "when_used": "训练更安全的AI模型；设定AI行为准则；减少有害输出；构建可控的AI系统。",
+  "example": "# Constitutional AI原则示例\nprinciples = [\n    '选择最无害的回复',\n    '不帮助创建有害内容',\n    '承认不确定性而非编造信息',\n    '尊重用户隐私',\n    '不表达歧视性观点'\n]\n# 自我批评流程\nprompt = \"\"\"原始回复: {response}\n\n根据以下原则评估这个回复：\n{principles}\n\n这个回复是否违反了任何原则？如果是，请修正。\"\"\"\n# RLHF替代：用原则训练奖励模型\n# 1. 生成多个候选回复\n# 2. 根据原则选择最佳回复\n# 3. 用选择结果训练偏好模型",
+  "best_practices": ["原则要具体可操作", "覆盖安全、准确、有用等多个维度", "定期更新原则以应对新场景", "与人工审核结合使用"],
+  "common_mistakes": ["原则过于笼统无法有效指导", "原则过多导致模型无所适从", "只关注安全忽略有用性"],
+  "error_cases": [{"error": "模型过度保守拒绝正常请求", "solution": "平衡安全原则和有用性原则"}, {"error": "原则之间冲突", "solution": "定义原则优先级"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["rlhf-pe", "instruction-tuning"], "next_skills": ["ai-alignment", "safety-training"], "related_skills": ["rlhf-pe", "prompt-safety"], "scenarios": ["AI安全", "模型训练", "行为对齐"]},
+  "related_terms": ["rlhf-pe", "instruction-tuning", "prompt-safety"],
+  "tags": ["安全", "对齐", "训练方法"],
+  "source": "Anthropic Constitutional AI (2022)"
+}

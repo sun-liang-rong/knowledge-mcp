@@ -1,0 +1,19 @@
+{
+  "id": "frontend_render_blocking",
+  "term": "Render-Blocking Resources",
+  "translation": "渲染阻塞资源",
+  "layer": "概念层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "在浏览器完成解析和执行之前会阻止页面首次渲染的资源，通常是位于 head 中的同步 CSS 和 JavaScript 文件。",
+  "actual_meaning": "浏览器遇到同步 <script> 标签时会暂停 HTML 解析并下载执行脚本；遇到 <link rel='stylesheet'> 时会阻塞渲染直到 CSS 加载完成（因为需要计算样式）。渲染阻塞资源直接影响 FCP 和 LCP。减少阻塞资源数量和大小是加载优化的核心。",
+  "when_used": "1. 优化 FCP 和 LCP 指标\n2. 分析页面加载瀑布图\n3. 优化 CSS 和 JavaScript 加载策略\n4. 确定关键资源优先级",
+  "example": "```html\n<!-- 渲染阻塞（默认行为） -->\n<link rel='stylesheet' href='styles.css'>\n<script src='app.js'></script>\n\n<!-- 非阻塞优化 -->\n<!-- 1. 内联关键 CSS -->\n<style>/* 首屏关键样式 */</style>\n<link rel='stylesheet' href='non-critical.css' media='print' onload='this.media=\"all\"'>\n\n<!-- 2. JavaScript 异步加载 -->\n<script src='analytics.js' async></script>\n<script src='app.js' defer></script>\n\n<!-- 3. 预加载关键资源 -->\n<link rel='preload' href='critical.css' as='style'>\n<link rel='preload' href='main.js' as='script'>\n\n<!-- 4. 条件加载 -->\n<link rel='stylesheet' href='desktop.css' media='(min-width: 768px)'>\n<link rel='stylesheet' href='mobile.css' media='(max-width: 767px)'>\n```\n```javascript\n// 使用 Lighthouse 检测渲染阻塞资源\n// npx lighthouse https://example.com\n// 审查 render-blocking-resources 审计项\n```",
+  "best_practices": ["内联关键 CSS 并异步加载非关键 CSS", "使用 defer/async 加载非关键 JavaScript", "使用 preload 提升关键资源加载优先级", "使用 media 属性条件加载 CSS"],
+  "common_mistakes": ["将所有 CSS 内联导致 HTML 体积过大", "defer 脚本的执行顺序不确定但被依赖", "async 脚本在加载完立即执行可能阻塞渲染", "忽略第三方脚本的阻塞影响"],
+  "error_cases": [{"error": "FCP > 3s", "solution": "分析渲染阻塞资源，内联关键 CSS，defer 非关键 JS，preload 关键资源"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["navigation-timing"], "next_skills": ["preload-hint", "asset-compression"], "related_skills": ["parser-blocking", "largest-contentful-paint"], "scenarios": ["FCP 优化", "加载策略", "资源优先级"]},
+  "related_terms": ["parser-blocking", "preload-hint", "largest-contentful-paint"],
+  "tags": ["frontend", "性能", "加载", "渲染"],
+  "source": "开发者知识图谱"
+}

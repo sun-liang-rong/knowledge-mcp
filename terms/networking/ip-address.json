@@ -1,0 +1,19 @@
+{
+  "id": "networking_ip_address",
+  "term": "IP Address",
+  "translation": "互联网协议地址",
+  "layer": "术语层",
+  "category": "networking",
+  "difficulty": "beginner",
+  "definition": "IP地址是网络中设备的唯一标识符，IPv4使用32位地址（如192.168.1.1），IPv6使用128位地址（如2001:db8::1），用于网络路由和设备寻址。",
+  "actual_meaning": "开发中经常需要处理IP地址的解析、验证、分类（公网/私网）、地理位置定位。理解IPv4和IPv6的区别对网络编程和服务器配置至关重要。",
+  "when_used": "服务器配置、网络安全、地理位置服务、日志分析、访问控制。",
+  "example": "# Python IP地址处理\nimport ipaddress\n\n# 验证IPv4\nip = ipaddress.ip_address('192.168.1.1')\nprint(ip.is_private)  # True\n\n# IPv6地址\nipv6 = ipaddress.ip_address('2001:db8::1')\nprint(ipv6.version)  # 6\n\n# 子网判断\nnetwork = ipaddress.ip_network('10.0.0.0/8')\nprint(ipaddress.ip_address('10.1.2.3') in network)  # True",
+  "best_practices": ["使用标准库处理IP地址而非字符串操作", "同时支持IPv4和IPv6", "私网IP不暴露在公网", "使用CIDR表示法配置网络"],
+  "common_mistakes": ["用字符串比较判断IP是否在同一网段", "忽略IPv6地址支持", "将IPv4-mapped IPv6地址混淆", "未考虑NAT对IP地址的影响"],
+  "error_cases": [{"error": "IPv6地址格式校验失败", "solution": "使用标准库解析而非正则表达式"}, {"error": "客户端IP获取不准确", "solution": "正确解析X-Forwarded-For和X-Real-IP头部"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["subnet", "vlan", "dns-resolution"], "related_skills": ["proxy-net", "load-balancer-net"], "scenarios": ["网络配置", "安全策略", "日志分析"]},
+  "related_terms": ["subnet", "vlan", "nat", "cidr"],
+  "tags": ["基础", "网络层", "寻址", "IPv4", "IPv6"],
+  "source": "RFC 791 / RFC 8200"
+}

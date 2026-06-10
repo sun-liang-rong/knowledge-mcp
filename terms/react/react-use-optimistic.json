@@ -1,0 +1,20 @@
+{
+  "id": "react_react-use-optimistic",
+  "term": "useOptimistic",
+  "translation": "乐观状态钩子",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "React 19提供的钩子，在异步操作进行中时显示乐观状态，操作完成后自动切换回实际状态，简化乐观更新的实现。",
+  "实际_meaning": "在实际开发中用于即时反馈用户操作的场景，如点赞后立即显示、添加购物车后立即更新数量，失败时自动回滚。",
+  "实际_meaning": "在实际开发中用于即时反馈用户操作的场景，如点赞后立即显示、添加购物车后立即更新数量，失败时自动回滚。",
+  "when_used": "需要即时UI反馈的异步操作：点赞、收藏、购物车、状态切换等。",
+  "example": "function OptimisticMessages({ messages, sendMessage }) {\n  const [optimisticMessages, addOptimistic] = useOptimistic(\n    messages,\n    (currentMessages, newMessage) => [...currentMessages, { text: newMessage, sending: true }]\n  )\n  return (\n    <div>\n      {optimisticMessages.map((msg, i) => (\n        <div key={i} style={{ opacity: msg.sending ? 0.5 : 1 }}>{msg.text}</div>\n      ))}\n      <button onClick={() => addOptimistic('Hello!')}>Send</button>\n    </div>\n  )\n}",
+  "best_practices": ["为乐观状态提供视觉区分（如降低透明度）", "配合Server Actions使用", "使用sending标志区分乐观和真实数据"],
+  "common_mistakes": ["乐观更新函数修改了原始状态", "未处理异步失败的情况", "乐观状态更新函数创建了新引用导致无限循环"],
+  "error_cases": [{"error": "乐观状态始终显示sending", "solution": "确保异步操作完成后状态正确切换，检查action函数是否正确resolve"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["react_use-transition", "react_server-actions"], "next_skills": ["react_concurrent-features", "react_form-patterns"], "related_skills": ["react_use-action-state", "react_form-action"], "scenarios": ["即时反馈", "社交互动", "购物车", "状态切换"]},
+  "related_terms": ["useActionState", "useTransition", "optimistic-lock", "Server Actions"],
+  "tags": ["React 19", "乐观更新", "用户体验", "异步"],
+  "source": "React官方文档"
+}

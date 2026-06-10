@@ -1,0 +1,19 @@
+{
+  "id": "database_plan-hint",
+  "term": "Plan Hint",
+  "translation": "计划提示",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "expert",
+  "definition": "比查询提示更细粒度的执行计划控制机制，可以指定具体的扫描方式、连接算法、并行策略等执行计划的各个组成部分。",
+  "actual_meaning": "计划提示在复杂调优场景中用于精确控制执行计划的每个步骤，如PG的pg_hint_plan扩展提供了完整的计划控制能力。",
+  "when_used": "当需要精确控制执行计划的每个步骤、验证特定计划的性能或解决优化器无法正确决策的复杂场景时使用。",
+  "example": "-- pg_hint_plan扩展\n/*+\n  Leading((o c) p)\n  HashJoin(o c)\n  IndexScan(o idx_customer)\n  SeqScan(c)\n  Parallel(p 4)\n*/\nSELECT * FROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE o.status = 'completed';\n\n-- 指定具体的并行度和扫描方式\n/*+\n  SeqScan(o)\n  Set(work_mem '256MB')\n*/\nSELECT * FROM orders o WHERE o.total > 1000;",
+  "best_practices": ["仅在测试环境中使用计划提示验证", "将验证过的计划固化到应用代码中", "监控计划提示的有效性", "使用注释记录提示的目的"],
+  "common_mistakes": ["在生产环境过度依赖计划提示", "不随数据变化调整计划提示", "忽略提示之间的冲突"],
+  "error_cases": [{"error": "计划提示相互冲突", "solution": "简化提示组合，逐一验证效果"}, {"error": "计划提示导致内存溢出", "solution": "调整work_mem和并行度参数"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["database_query-hint", "database_query-optimizer"], "next_skills": [], "related_skills": ["database_optimizer-trace"], "scenarios": ["复杂查询调优", "执行计划固定", "性能基准测试"]},
+  "related_terms": ["query-hint", "query-optimizer", "execution-plan"],
+  "tags": ["hint", "plan", "expert", "postgresql"],
+  "source": "pg_hint_plan扩展文档"
+}

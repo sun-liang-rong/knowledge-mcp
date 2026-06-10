@@ -1,0 +1,32 @@
+{
+  "id": "saml",
+  "term": "SAML",
+  "translation": "安全断言标记语言",
+  "layer": "框架层",
+  "category": "security",
+  "sub_category": "安全",
+  "difficulty": "advanced",
+  "definition": "SAML（Security Assertion Markup Language）是一种基于XML的开放标准，用于在身份提供商（IdP）和服务提供商（SP）之间交换认证和授权数据，主要实现企业级单点登录。",
+  "actual_meaning": "SAML在实际开发中主要用于企业级SSO场景。用户通过身份提供商（如Okta、Azure AD）登录后，IdP生成SAML断言（XML格式的数字签名文档）发送给服务提供商，SP验证断言后允许用户访问。相比OIDC，SAML更适合企业内部系统集成，而OIDC更适合互联网应用。SAML的配置和调试比OIDC更复杂，但在传统企业环境中仍然广泛使用。",
+  "when_used": "1. 企业内部多个应用的单点登录（如登录一次访问OA、CRM、ERP等）\n2. 与企业身份提供商（Active Directory、Okta、OneLogin）集成\n3. SaaS应用对接企业客户的身份系统\n4. 政府和金融机构的安全合规要求",
+  "example": "```javascript\n// 使用 passport-saml 实现 SAML SSO\nconst SamlStrategy = require('passport-saml').Strategy;\n\npassport.use(new SamlStrategy({\n  entryPoint: 'https://idp.example.com/sso/saml',\n  issuer: 'https://myapp.example.com',\n  cert: fs.readFileSync('idp-cert.pem', 'utf-8'),\n  callbackUrl: 'https://myapp.example.com/auth/saml/callback'\n}, (profile, done) => {\n  // profile 包含 SAML 断言中的用户属性\n  return done(null, {\n    id: profile.nameID,\n    email: profile.email,\n    displayName: profile.displayName\n  });\n}));\n\n// 发起 SSO 登录\napp.get('/auth/saml/login', passport.authenticate('saml'));\n\n// SAML 回调\napp.post('/auth/saml/callback',\n  passport.authenticate('saml', { failureRedirect: '/login' }),\n  (req, res) => res.redirect('/dashboard')\n);\n```",
+  "common_misunderstanding": "1. 认为SAML和OIDC可以随意互换 — SAML适合企业级SSO，OIDC适合互联网应用；选择应基于场景和合作方要求\n2. 认为SAML只做认证不做授权 — SAML断言可以包含属性声明，用于授权决策，但其主要用途确实是认证",
+  "error_cases": [
+    {
+      "error": "SAML Response签名验证失败",
+      "description": "IdP的证书与SP配置的证书不匹配",
+      "solution": "更新SP配置中的IdP证书；检查证书是否过期；确认使用的是正确的签名证书（非加密证书）"
+    },
+    {
+      "error": "Audience restriction验证失败",
+      "description": "SAML断言中的Audience与SP的EntityID不匹配",
+      "solution": "确保IdP配置中的SP EntityID与SP实际的entityId完全一致"
+    }
+  ],
+  "related_terms": ["openid_connect", "oauth2", "sso", "authentication", "xml"],
+  "tags": ["security", "安全", "advanced", "认证", "企业", "协议"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

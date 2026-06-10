@@ -1,0 +1,19 @@
+{
+  "id": "system-design_consistent-hashing-sd",
+  "term": "Consistent Hashing",
+  "translation": "一致性哈希",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "将数据和节点映射到同一个哈希环上，数据按顺时针方向分配到最近的节点",
+  "actual_meaning": "节点增减时只需迁移少量数据，是分布式缓存和分片的标准算法",
+  "when_used": "分布式缓存、负载均衡、分布式数据库分片",
+  "example": "// 一致性哈希实现\nclass ConsistentHash {\n  constructor(nodes, replicas = 100) {\n    this.ring = new Map();\n    for (const node of nodes) {\n      for (let i = 0; i < replicas; i++) {\n        const hash = this.hash(`${node}:${i}`);\n        this.ring.set(hash, node);\n      }\n    }\n    this.sortedKeys = [...this.ring.keys()].sort((a,b) => a-b);\n  }\n  getNode(key) {\n    const hash = this.hash(key);\n    const idx = this.sortedKeys.findIndex(k => k >= hash);\n    return this.ring.get(this.sortedKeys[idx % this.sortedKeys.length]);\n  }\n}",
+  "best_practices": ["使用虚拟节点提高均匀性", "选择好的哈希函数"],
+  "common_mistakes": ["节点少时数据分布不均", "不使用虚拟节点"],
+  "error_cases": [{"error": "节点增减后大量数据需要迁移", "solution": "使用虚拟节点，增减节点只影响环上相邻区间"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["哈希函数", "分布式基础"], "next_skills": ["virtual-nodes"], "related_skills": ["sharding-sd"], "scenarios": ["分布式缓存", "负载均衡"]},
+  "related_terms": ["virtual-nodes", "sharding-sd"],
+  "tags": ["算法", "分布式", "哈希"],
+  "source": "分布式系统设计"
+}

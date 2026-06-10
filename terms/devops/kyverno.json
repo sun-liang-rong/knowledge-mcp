@@ -1,0 +1,19 @@
+{
+  "id": "devops_kyverno",
+  "term": "Kyverno",
+  "translation": "Kyverno策略引擎",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "Kubernetes原生的策略引擎，使用YAML定义策略规则（而非专用语言），支持验证、变异、生成和数据清理四种策略类型。",
+  "actual_meaning": "Kyverno是CNCF孵化的Kubernetes策略引擎，最大特点是使用YAML而非Rego定义策略，降低了学习成本。支持四种策略：validate（验证资源）、mutate（修改资源）、generate（生成资源，如默认NetworkPolicy）和cleanup（清理过期资源）。通过Admission Webhook执行策略。",
+  "when_used": "1. 限制容器镜像来源\n2. 强制资源标签和注解\n3. 自动注入安全配置\n4. 生成默认资源（如NetworkPolicy）",
+  "example": "```yaml\napiVersion: kyverno.io/v1\nkind: ClusterPolicy\nmetadata:\n  name: require-labels\nspec:\n  validationFailureAction: enforce\n  background: true\n  rules:\n    - name: check-for-labels\n      match:\n        any:\n        - resources:\n            kinds: [\"Pod\"]\n      validate:\n        message: \"The label 'app.kubernetes.io/name' is required\"\n        pattern:\n          metadata:\n            labels:\n              app.kubernetes.io/name: \"?*\"\n    - name: mutate-image-digest\n      match:\n        any:\n        - resources:\n            kinds: [\"Pod\"]\n      mutate:\n        foreach:\n        - list: \"request.object.spec.containers\"\n          patchStrategicMerge:\n            spec:\n              containers:\n              - name: \"{{ element.name }}\"\n                image: \"{{ element.image }}\"\n```",
+  "best_practices": ["从audit模式开始观察策略影响", "使用test规则验证策略行为", "将策略作为代码版本管理"],
+  "common_mistakes": ["策略语法错误导致不生效", "enforce模式下策略过于严格阻塞正常部署", "未考虑现有资源的background扫描影响"],
+  "error_cases": [{"error": "Policy violation", "solution": "修改资源以符合策略要求，或调整策略规则"}, {"error": "Kyverno webhook timeout", "solution": "检查Kyverno Pod资源使用情况，调整webhook timeout配置"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["policy-engine", "admission-webhook"], "next_skills": [], "related_skills": ["opa-devops"], "scenarios": ["Kubernetes策略管理", "安全合规强制执行"]},
+  "related_terms": ["devops_policy_engine", "devops_opa_devops"],
+  "tags": ["devops", "Kubernetes", "策略", "Kyverno", "CNCF"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "llm_alibi_positional",
+  "term": "ALiBi Positional Encoding",
+  "translation": "ALiBi位置编码",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "通过在注意力分数上添加与距离成正比的线性偏置来编码位置信息的方法，无需学习位置嵌入。",
+  "actual_meaning": "在实际开发中，ALiBi（Attention with Linear Biases）不使用额外的位置嵌入参数，而是在注意力计算时减去与距离成正比的惩罚项。距离越远的token注意力权重越小，天然支持长度外推。",
+  "when_used": "需要简单高效的位置编码、长度外推场景、BLOOM等模型架构设计时使用。",
+  "example": "import torch\ndef alibi_bias(num_heads, max_len):\n    # 为每个头生成不同的斜率\n    slopes = 2 ** (-8 * torch.arange(1, num_heads + 1) / num_heads)\n    # 生成距离矩阵\n    positions = torch.arange(max_len)\n    distances = positions.unsqueeze(0) - positions.unsqueeze(1)  # [T, T]\n    # 生成偏置\n    bias = slopes.unsqueeze(-1).unsqueeze(-1) * distances.unsqueeze(0)\n    return bias  # [H, T, T]",
+  "best_practices": ["斜率按几何级数分配给不同头", "配合因果掩码使用", "简单任务优先考虑ALiBi"],
+  "common_mistakes": ["斜率设置不当导致远距离信息丢失", "与因果注意力掩码混淆", "不理解线性偏置的衰减效果"],
+  "error_cases": [{"error": "远距离信息衰减过快", "solution": "调整斜率范围或使用更大的head数"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["positional-encoding", "attention"], "next_skills": ["rotary-positional-encoding"], "related_skills": ["rotary-positional-encoding", "sliding-window-attention"], "scenarios": ["长度外推", "模型架构设计"]},
+  "related_terms": ["rotary-positional-encoding", "positional-encoding", "sliding-window-attention"],
+  "tags": ["positional-encoding", "attention", "linear-bias"],
+  "source": "Press et al. 2022"
+}

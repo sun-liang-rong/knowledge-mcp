@@ -1,0 +1,19 @@
+{
+  "id": "ai_stratified_split",
+  "term": "Stratified Split",
+  "translation": "分层抽样",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "在划分训练集和测试集时，保持各子集类别比例与原始数据集一致的抽样方法。",
+  "actual_meaning": "在实际开发中，分层抽样确保训练集和测试集的类别分布一致，对于类别不平衡的数据集尤为重要，避免某个类别在测试集中缺失或过多。",
+  "when_used": "分类任务数据集划分、类别不平衡场景、交叉验证时使用。",
+  "example": "from sklearn.model_selection import StratifiedKFold, train_test_split\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, stratify=y, random_state=42\n)\nskf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "best_practices": ["分类任务始终使用分层抽样", "检查划分后各类别比例", "多标签任务使用分组抽样"],
+  "common_mistakes": ["回归任务误用分层抽样", "划分后不验证类别比例", "小类别样本数少于折数"],
+  "error_cases": [{"error": "某个类别样本数少于交叉验证折数", "solution": "减少折数或合并稀有类别"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["cross-validation", "classification"], "next_skills": ["cross-validation"], "related_skills": ["data-augmentation", "active-learning"], "scenarios": ["数据集划分", "交叉验证"]},
+  "related_terms": ["cross-validation", "classification", "data-pipeline"],
+  "tags": ["sampling", "data-split", "stratification"],
+  "source": "scikit-learn文档"
+}

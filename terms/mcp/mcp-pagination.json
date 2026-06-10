@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_pagination",
+  "term": "MCP Pagination",
+  "translation": "MCP分页",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中对列表类请求（如tools/list、resources/list）的分页支持，通过cursor参数实现增量获取，避免一次性返回大量数据。",
+  "实际_mean义": "当Server提供的工具或资源数量很多时，一次性返回所有数据可能超出消息大小限制。MCP通过cursor实现游标分页：首次请求不带cursor，Server返回第一页数据和nextCursor；后续请求携带cursor获取下一页，直到没有nextCursor为止。",
+  "when_used": "Server提供大量工具或资源、资源列表可能动态增长、需要优化初始连接加载速度。",
+  "example": "# 分页获取工具列表\n# 第一页\nresult1 = await client.list_tools()  # 不带cursor\ntools_page1 = result1.tools\ncursor1 = result1.nextCursor\n\n# 下一页\nif cursor1:\n    result2 = await client.list_tools(cursor=cursor1)\n    tools_page2 = result2.tools\n    cursor2 = result2.nextCursor\n\n# 直到nextCursor为None表示获取完毕\nall_tools = tools_page1 + tools_page2 + ...",
+  "best_practices": ["合理设置每页大小平衡请求次数和单次负载", "Client端自动处理分页逻辑对上层透明", "缓存已获取的分页结果"],
+  "common_mistakes": ["不处理nextCursor导致只获取第一页", "假设固定分页大小", "分页过程中数据变更导致重复或遗漏"],
+  "error_cases": [{"error": "分页过程中Server新增了数据导致部分项目重复", "solution": "Server实现稳定的排序和游标机制，确保分页结果的一致性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-discovery", "mcp-tools"], "next_skills": ["mcp-batch"], "related_skills": ["mcp-resources"], "scenarios": ["大量工具列表", "资源目录浏览", "性能优化"]},
+  "related_terms": ["mcp-discovery", "mcp-batch", "mcp-tools"],
+  "tags": ["mcp", "pagination", "performance", "api-design"],
+  "source": "MCP Specification - Pagination"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_streaming-replication",
+  "term": "Streaming Replication",
+  "translation": "流式复制",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "主库将WAL变更实时流式传输到从库的复制方式，从库持续回放WAL保持同步",
+  "actual_meaning": "PostgreSQL的主要复制方式，延迟极低(毫秒级)，是高可用和读写分离的基础",
+  "when_used": "实时高可用、读写分离、灾备",
+  "example": "-- PostgreSQL Streaming Replication\n-- 主库配置\nALTER SYSTEM SET wal_level = 'replica';\nALTER SYSTEM SET max_wal_senders = 5;\n\n-- 从库创建\npg_basebackup -h master -D /var/lib/postgresql/standby\n\n-- 监控复制状态\nSELECT * FROM pg_stat_replication;",
+  "best_practices": ["配置同步流复制保护关键数据", "监控pg_stat_replication", "配置WAL归档作为兜底"],
+  "common_mistakes": ["网络不稳定导致复制中断", "不监控复制延迟"],
+  "error_cases": [{"error": "网络抖动导致从库断开复制", "solution": "配置WAL归档和复制槽确保WAL不被清理"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["物理复制", "WAL"], "next_skills": ["synchronous-replication", "cascading-replication"], "related_skills": ["physical-replication"], "scenarios": ["高可用", "实时同步"]},
+  "related_terms": ["synchronous-replication", "physical-replication", "cascading-replication"],
+  "tags": ["复制", "实时", "PostgreSQL"],
+  "source": "数据库运维"
+}

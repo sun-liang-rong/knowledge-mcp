@@ -1,0 +1,24 @@
+{
+  "id": "agent_agent_communication",
+  "term": "Agent Communication",
+  "translation": "智能体通信",
+  "layer": "架构层",
+  "category": "agent",
+  "sub_category": "多智能体",
+  "difficulty": "advanced",
+  "definition": "智能体通信是指多个AI智能体之间交换信息、共享状态和协调行动的机制，是构建多智能体协作系统的基础。",
+  "actual_meaning": "在多智能体系统中，智能体之间的通信模式直接影响系统的可靠性和效率。常见的通信模式包括：直接消息传递（智能体A将结果发送给智能体B）、共享状态（所有智能体读写同一个状态对象）、发布-订阅（智能体发布事件，订阅者响应）。在LangGraph中，多智能体通信通常通过共享的State对象和消息传递来实现。设计良好的通信协议能避免智能体之间的信息不对称和行动冲突。",
+  "when_used": "1. 构建多智能体协作系统，需要多个专精智能体协同完成任务\n2. 任务需要不同专业领域的智能体分工合作（如研究员、编码者、审查者）\n3. 需要实现智能体之间的任务委派和结果汇总",
+  "example": "```python\nfrom langgraph.graph import StateGraph, MessagesState\nfrom langchain_core.messages import HumanMessage\n\n# 多智能体通信架构\nbuilder = StateGraph(MessagesState)\n\n# 研究员智能体 - 负责信息收集\nbuilder.add_node(\"researcher\", researcher_agent)\n# 编码者智能体 - 负责代码实现\nbuilder.add_node(\"coder\", coder_agent)\n# 审查者智能体 - 负责质量审查\nbuilder.add_node(\"reviewer\", reviewer_agent)\n\n# 通过消息传递实现智能体间通信\nbuilder.add_edge(\"researcher\", \"coder\")\nbuilder.add_edge(\"coder\", \"reviewer\")\n# 审查不通过则返回编码者\nbuilder.add_conditional_edges(\n    \"reviewer\",\n    should_revise,\n    {\"revise\": \"coder\", \"approve\": END}\n)\n```",
+  "common_misunderstanding": "1. 以为智能体通信只是简单的消息转发，实际上需要考虑消息格式标准化、错误传播和状态同步等问题\n2. 认为所有多智能体系统都需要相同的通信模式，实际上应根据任务特性选择同步/异步、直接/间接等不同模式",
+  "error_cases": [
+    {"error": "信息在传递过程中丢失关键上下文", "description": "智能体A的结果经过压缩后传给智能体B，丢失了重要细节", "solution": "使用结构化的消息格式，保留完整的中间结果或使用共享状态存储"},
+    {"error": "智能体之间产生死循环", "description": "两个智能体互相委派任务，陷入无限循环", "solution": "设置最大跳转次数限制，使用路由逻辑检测循环并强制终止"}
+  ],
+  "related_terms": ["multi_agent", "task_decomposition", "subgraph", "agent_memory"],
+  "tags": ["agent", "多智能体", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

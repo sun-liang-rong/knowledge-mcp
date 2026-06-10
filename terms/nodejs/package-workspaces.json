@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_package_workspaces",
+  "term": "Package Workspaces",
+  "translation": "包工作区",
+  "layer": "架构层",
+  "category": "nodejs",
+  "difficulty": "advanced",
+  "definition": "npm/yarn/pnpm 的工作区功能，在单个仓库中管理多个相互依赖的包，共享 node_modules 和依赖安装。",
+  "actual_meaning": "Workspaces 允许在 monorepo 中管理多个包，各包可以相互引用（workspace: 协议），依赖提升到根 node_modules 减少重复安装。npm 7+、yarn、pnpm 都支持。工作区包之间使用符号链接连接。",
+  "when_used": "1. Monorepo 项目管理\n2. 多个相互依赖的包\n3. 共享依赖和配置\n4. 统一构建和测试",
+  "example": "```json\n// 根 package.json\n{\n  \"name\": \"my-monorepo\",\n  \"workspaces\": [\n    \"packages/*\",\n    \"apps/*\"\n  ]\n}\n\n// packages/utils/package.json\n{\n  \"name\": \"@my/utils\",\n  \"version\": \"1.0.0\"\n}\n\n// apps/web/package.json\n{\n  \"name\": \"@my/web\",\n  \"dependencies\": {\n    \"@my/utils\": \"workspace:*\"\n  }\n}\n```\n```bash\n# npm 工作区命令\nnpm install              # 安装所有依赖\nnpm run build -w @my/web  # 在指定工作区运行脚本\nnpm run test --workspaces # 在所有工作区运行脚本\nnpm ls -a               # 查看依赖树\n\n# pnpm workspace\n# pnpm-workspace.yaml:\n# packages:\n#   - 'packages/*'\n#   - 'apps/*'\n\n# workspace: 协议\n# \"@my/utils\": \"workspace:^1.0.0\"  -> 发布时转为 ^1.0.0\n# \"@my/utils\": \"workspace:*\"       -> 发布时转为 *\n```",
+  "best_practices": ["使用 workspace: 协议引用内部包", "根 package.json 使用 private: true", "使用 Turborepo 或 Nx 优化工作区构建", "统一 lint、test 和 build 配置"],
+  "common_mistakes": ["未使用 workspace: 协议导致发布后引用错误", "循环依赖导致构建失败", "未提升共享依赖导致版本不一致", "根 package.json 未设置 private"],
+  "error_cases": [{"error": "npm ERR! code ERESOLVE", "solution": "检查工作区间依赖版本是否冲突，使用 workspace: 协议"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["module-resolution", "npm-workspaces"], "next_skills": [], "related_skills": ["package-exports", "turborepo"], "scenarios": ["Monorepo", "多包管理", "共享依赖"]},
+  "related_terms": ["npm-workspaces", "turborepo", "package-exports"],
+  "tags": ["nodejs", "Monorepo", "工作区", "npm"],
+  "source": "开发者知识图谱"
+}

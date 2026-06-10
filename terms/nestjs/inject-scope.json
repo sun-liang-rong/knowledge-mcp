@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_inject-scope",
+  "term": "Inject Scope",
+  "translation": "注入作用域",
+  "layer": "概念层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "控制提供者实例的生命周期和共享范围，包括DEFAULT、REQUEST和TRANSIENT三种作用域",
+  "actual_meaning": "默认作用域下所有消费者共享同一个单例；REQUEST作用域为每个请求创建新实例；TRANSIENT作用域为每个注入点创建新实例。作用域选择直接影响性能和内存使用",
+  "when_used": "需要按请求隔离状态、避免单例状态污染、或优化内存使用时",
+  "example": "@Injectable({ scope: Scope.REQUEST })\nexport class RequestContextService {\n  constructor(private readonly request: Request) {}\n}",
+  "best_practices": ["默认使用DEFAULT单例以获得最佳性能", "仅在必须隔离请求状态时使用REQUEST", "避免在单例中注入REQUEST作用域的服务"],
+  "common_mistakes": ["在单例服务中注入REQUEST作用域的服务导致错误", "过度使用TRANSIENT导致内存浪费"],
+  "error_cases": [{"error": "ScopeMismatchException: 单例无法注入请求作用域", "solution": "将消费方也设为REQUEST作用域，或重构为不需要请求上下文"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["dependency-injection"], "next_skills": ["request-scoped", "transient-scoped", "default-scoped"], "related_skills": ["custom-provider", "module-ref"], "scenarios": ["请求级数据隔离", "多租户系统"]},
+  "related_terms": ["request-scoped", "transient-scoped", "default-scoped", "scope"],
+  "tags": ["di", "scope", "lifecycle", "singleton"],
+  "source": "NestJS官方文档"
+}

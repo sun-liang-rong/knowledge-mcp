@@ -1,0 +1,51 @@
+{
+  "id": "git_workflow",
+  "term": "Git Workflow",
+  "translation": "Git工作流",
+  "category": "git",
+  "sub_category": "团队协作",
+  "difficulty": "intermediate",
+  "definition": "团队使用Git进行协作开发的规范和流程。",
+  "实际含义": "Git工作流定义了团队如何使用Git进行协作，包括分支策略、代码审查、合并流程等。常见的工作流包括Git Flow、GitHub Flow、GitLab Flow、Trunk Based Development等。选择合适的工作流可以提高团队效率和代码质量。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["git_basics"],
+    "next_skills": ["ci_cd", "code_review"],
+    "related_skills": ["branching", "pull_request", "code_review"],
+    "scenarios": ["团队协作", "版本管理", "发布流程"]
+  },
+  "when_used": [
+    "团队协作开发时",
+    "管理版本发布时",
+    "代码审查流程时",
+    "自动化部署时"
+  ],
+  "example": "```bash\n# 1. GitHub Flow\n# 简单、轻量级的工作流，适合持续部署\n\n# 从main创建功能分支\ngit checkout -b feature/new-feature main\n\n# 开发并提交\ngit add .\ngit commit -m \"feat: add new feature\"\n\n# 推送到远程\ngit push origin feature/new-feature\n\n# 创建Pull Request\n# 在GitHub上创建PR，请求代码审查\n\n# 代码审查通过后合并\n# 通过GitHub界面合并PR\n\n# 删除功能分支\ngit branch -d feature/new-feature\ngit push origin --delete feature/new-feature\n\n# 2. Git Flow\n# 适合有明确发布周期的项目\n\n# 初始化Git Flow\ngit flow init\n\n# 开始新功能\ngit flow feature start new-feature\n# 开发完成后\ngit flow feature finish new-feature\n\n# 准备发布\ngit flow release start v1.2.0\n# 修复问题后\ngit flow release finish v1.2.0\n\n# 热修复\ngit flow hotfix start critical-bug\n# 修复后\ngit flow hotfix finish critical-bug\n\n# 3. Trunk Based Development\n# 适合高频发布、持续集成的团队\n\n# 所有人直接在main上开发\n# 使用短生命周期的功能分支（< 1天）\n# 使用特性开关控制未完成功能\n\n# 4. 提交规范\n# 使用Conventional Commits\ngit commit -m \"feat: add user authentication\"\ngit commit -m \"fix: resolve login bug\"\ngit commit -m \"docs: update README\"\ngit commit -m \"refactor: improve code structure\"\ngit commit -m \"test: add unit tests\"\ngit commit -m \"chore: update dependencies\"\n\n# 5. 分支保护规则\n# 在GitHub上设置分支保护\n# - 要求PR审查\n# - 要求状态检查通过\n# - 要求签名提交\n# - 禁止强制推送\n\n# 6. 自动化工作流\n# .github/workflows/ci.yml\n# name: CI\n# on:\n#   push:\n#     branches: [main]\n#   pull_request:\n#     branches: [main]\n# \n# jobs:\n#   test:\n#     runs-on: ubuntu-latest\n#     steps:\n#       - uses: actions/checkout@v3\n#       - name: Install dependencies\n#         run: npm ci\n#       - name: Run tests\n#         run: npm test\n#       - name: Run linter\n#         run: npm run lint\n\n# 7. 版本标签\ngit tag -a v1.0.0 -m \"Release version 1.0.0\"\ngit push origin v1.0.0\n\n# 8. 变基 vs 合并\n# 变基：线性历史，更清晰\ngit checkout feature\ngit rebase main\n\n# 合并：保留完整历史\ngit checkout main\ngit merge feature\n\n# 9. 解决冲突\ngit checkout feature\ngit rebase main\n# 解决冲突后\ngit add .\ngit rebase --continue\n\n# 10. 暂存更改\ngit stash\ngit stash list\ngit stash pop\n```",
+  "common_misunderstanding": [
+    "Git Flow总是最好的：小团队可能更适合GitHub Flow",
+    "变基总是比合并好：各有适用场景",
+    "提交信息不重要：好的提交信息有助于协作"
+  ],
+  "error_cases": [
+    {
+      "error": "合并冲突",
+      "description": "多人修改同一文件导致冲突",
+      "solution": "频繁拉取主分支变更，小批量提交"
+    },
+    {
+      "error": "分支混乱",
+      "description": "分支命名不规范，难以理解用途",
+      "solution": "建立分支命名规范：feature/、bugfix/、hotfix/"
+    },
+    {
+      "error": "提交历史混乱",
+      "description": "提交信息不清晰，难以追踪变更",
+      "solution": "使用Conventional Commits规范"
+    }
+  ],
+  "related_terms": ["git_flow", "github_flow", "pull_request", "code_review", "ci_cd"],
+  "tags": ["Git", "工作流", "团队协作", "版本控制"],
+  "source": "Atlassian Git教程, GitHub Flow, Git Flow",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "devops_gitlab_ci_artifacts",
+  "term": "GitLab CI Artifacts",
+  "translation": "GitLab CI 构建产物",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "beginner",
+  "definition": "GitLab CI中在Job之间传递文件和目录的机制，支持设置过期时间和依赖关系。",
+  "actual_meaning": "GitLab CI Artifacts用于在Job之间共享文件，如编译输出、测试报告、依赖缓存。通过artifacts:paths指定要保存的路径，artifacts:reports指定报告类型（JUnit、coverage等）。产物可通过dependencies或needs关键字控制传递。默认保留30天。",
+  "when_used": "1. 在build和deploy Job之间传递编译产物\n2. 上传测试报告到GitLab UI\n3. 传递代码覆盖率报告\n4. 保存构建日志供调试",
+  "example": "```yaml\nbuild:\n  stage: build\n  script:\n    - npm ci\n    - npm run build\n  artifacts:\n    paths:\n      - dist/\n      - build/\n    expire_in: 1 week\n\ntest:\n  stage: test\n  script:\n    - npm ci\n    - npm test\n  artifacts:\n    reports:\n      junit: reports/junit.xml\n      coverage_report:\n        coverage_format: cobertura\n        path: coverage/cobertura.xml\n    when: always\n\ndeploy:\n  stage: deploy\n  dependencies:\n    - build\n  script:\n    - deploy.sh\n```",
+  "best_practices": ["设置合理的expire_in避免存储浪费", "使用artifacts:reports上传标准格式报告", "用when: always确保测试失败也能上传报告"],
+  "common_mistakes": ["未设置expire_in使用默认30天导致存储膨胀", "paths路径错误导致产物为空", "依赖链断裂导致下游Job找不到产物"],
+  "error_cases": [{"error": "No artifacts found", "solution": "检查paths路径是否正确，上游Job是否成功执行"}, {"error": "Artifact too large", "solution": "单个Job产物最大1GB，使用dependencies控制传递范围"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["gitlab-ci"], "next_skills": ["gitlab-ci-cache"], "related_skills": ["github-actions-artifacts"], "scenarios": ["Job间文件传递", "测试报告展示"]},
+  "related_terms": ["devops_gitlab_ci"],
+  "tags": ["devops", "CI/CD", "GitLab", "构建产物", "artifacts"],
+  "source": "开发者知识图谱"
+}

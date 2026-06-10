@@ -1,0 +1,19 @@
+{
+  "id": "javascript_regexp_object",
+  "term": "RegExp Object",
+  "translation": "RegExp 正则表达式对象",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "JavaScript 内置的正则表达式构造函数，用于创建正则表达式对象，支持文本匹配、搜索、替换等模式匹配操作。",
+  "actual_meaning": "字符串模式匹配的核心工具，用于表单验证、文本解析、数据提取、字符串清洗等，是 JavaScript 中功能强大但语法复杂的 API。",
+  "when_used": "需要进行模式匹配、字符串搜索替换、输入验证（邮箱、手机号等）、文本解析、数据提取时使用。",
+  "example": "const regex = /\\d+/g;\nconst str = 'abc123def456';\nconsole.log(str.match(regex)); // ['123', '456']\nconsole.log(str.replace(regex, '*')); // 'abc*def*'\nconsole.log(regex.test('hello123')); // true\n\n// 命名捕获组\nconst dateRegex = /(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})/;\nconst match = '2026-06-09'.match(dateRegex);\nconsole.log(match.groups.year); // '2026'",
+  "best_practices": ["使用 RegExp 构造函数处理动态模式", "使用命名捕获组提高可读性", "避免在循环中创建正则对象", "使用 unicode 标志处理多语言匹配"],
+  "common_mistakes": ["忘记 g 标志导致 match 只返回第一个匹配", "正则中的特殊字符未转义", "贪婪匹配导致匹配结果不符合预期"],
+  "error_cases": [{"error": "Invalid regular expression", "solution": "检查正则语法，特殊字符需转义如 \\. \\* \\+ 等"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["javascript_strings", "javascript_string_methods"], "next_skills": ["javascript_regexp_lookbehind", "javascript_regexp_named_groups"], "related_skills": ["javascript_template_literals"], "scenarios": ["表单验证", "文本搜索替换", "数据解析", "URL 路由匹配"]},
+  "related_terms": ["RegExp", "String.prototype.match", "String.prototype.replace", "String.prototype.split"],
+  "tags": ["regex", "pattern-matching", "built-in", "validation"],
+  "source": "ECMAScript Specification"
+}

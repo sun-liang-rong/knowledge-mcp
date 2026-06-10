@@ -1,0 +1,21 @@
+{
+  "id": "frontend_css_grid",
+  "term": "CSS Grid",
+  "translation": "CSS网格布局",
+  "layer": "概念层",
+  "category": "frontend",
+  "sub_category": "CSS",
+  "difficulty": "intermediate",
+  "definition": "CSS的二维布局系统，可以同时控制行和列，创建复杂的网页布局。",
+  "actual_meaning": "CSS Grid是现代CSS布局的两大核心之一（另一个是Flexbox）。Grid擅长二维布局（同时控制行和列），Flexbox擅长一维布局。Grid支持grid-template-rows/columns定义网格结构，grid-area定义区域，fr单位分配空间。",
+  "when_used": "1. 整体页面布局\n2. 卡片网格\n3. 仪表盘布局\n4. 复杂的二维排列",
+  "example": "```css\n.dashboard {\n  display: grid;\n  grid-template-columns: 250px 1fr 1fr;\n  grid-template-rows: auto 1fr auto;\n  grid-template-areas:\n    \"sidebar header header\"\n    \"sidebar main   aside\"\n    \"sidebar footer footer\";\n  gap: 16px;\n  min-height: 100vh;\n}\n\n.sidebar { grid-area: sidebar; }\n.main { grid-area: main; }\n```",
+  "common_misunderstanding": "1. Grid和Flexbox不是互斥的\n2. Grid不是只适合大布局\n3. fr单位不是百分比",
+  "error_cases": [{"error": "布局溢出", "description": "内容超出网格单元格", "solution": "使用minmax()和auto-fit/auto-fill"}],
+  "related_terms": ["css_flexbox", "grid_template", "fr_unit", "responsive_design"],
+  "tags": ["frontend", "CSS", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

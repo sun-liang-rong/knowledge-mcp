@@ -1,0 +1,32 @@
+{
+  "id": "openid_connect",
+  "term": "OpenID Connect",
+  "translation": "身份认证",
+  "layer": "框架层",
+  "category": "security",
+  "sub_category": "安全",
+  "difficulty": "advanced",
+  "definition": "OpenID Connect（OIDC）是建立在OAuth 2.0之上的身份认证层，通过ID Token提供用户身份验证信息，是实现单点登录（SSO）和身份联邦的主流标准。",
+  "actual_meaning": "OpenID Connect在OAuth 2.0的授权流程基础上增加了身份认证功能。核心区别是OIDC在授权响应中除了返回access_token外，还返回一个id_token（JWT格式），包含用户的身份声明（如用户ID、邮箱、姓名等）。开发者通过验证id_token的签名和声明来确认用户身份。几乎所有现代身份提供商（Auth0、Keycloak、Azure AD）都支持OIDC。",
+  "when_used": "1. 实现第三方社交登录（Google、GitHub、微信登录）\n2. 企业单点登录（SSO）系统\n3. 微服务架构中的统一身份认证\n4. 需要获取用户基本信息（头像、邮箱等）的场景\n5. 多应用间共享登录状态",
+  "example": "```javascript\n// 使用 openid-client 库实现 OIDC 登录\nconst { Issuer, Strategy } = require('openid-client');\n\nasync function setupOIDC() {\n  // 发现OIDC配置\n  const issuer = await Issuer.discover('https://accounts.google.com');\n  const client = new issuer.Client({\n    client_id: process.env.OIDC_CLIENT_ID,\n    client_secret: process.env.OIDC_CLIENT_SECRET,\n    redirect_uris: ['http://localhost:3000/callback']\n  });\n\n  // Passport.js 策略\n  passport.use('oidc', new Strategy({ client }, (tokenSet, userinfo, done) => {\n    // tokenSet.id_token - 包含用户身份的JWT\n    // userinfo - 用户详细信息\n    return done(null, userinfo);\n  }));\n}\n\n// 路由\napp.get('/login', passport.authenticate('oidc', {\n  scope: 'openid email profile'\n}));\n\napp.get('/callback', passport.authenticate('oidc'), (req, res) => {\n  res.json({ user: req.user });\n});\n```",
+  "common_misunderstanding": "1. 混淆OIDC和OAuth 2.0 — OAuth 2.0只负责授权，OIDC在其上增加了认证层；需要确认用户身份时应使用OIDC\n2. 认为access_token可以代替id_token获取用户信息 — access_token是给资源服务器用的，id_token才是包含用户身份信息的",
+  "error_cases": [
+    {
+      "error": "id_token验证失败",
+      "description": "JWT签名验证不通过或token已过期",
+      "solution": "确保使用正确的JWKS端点获取公钥验证签名；检查时钟偏差；确认issuer和audience声明匹配"
+    },
+    {
+      "error": "nonce mismatch",
+      "description": "id_token中的nonce与请求时发送的不匹配",
+      "solution": "确保在认证请求中设置nonce，并在验证时检查匹配；使用session存储nonce"
+    }
+  ],
+  "related_terms": ["oauth2", "jwt", "saml", "sso", "authentication"],
+  "tags": ["security", "安全", "advanced", "认证", "协议"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

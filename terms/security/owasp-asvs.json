@@ -1,0 +1,19 @@
+{
+  "id": "security_owasp_asvs",
+  "term": "OWASP ASVS",
+  "translation": "OWASP 应用安全验证标准",
+  "layer": "框架层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "OWASP ASVS（Application Security Verification Standard）是定义 Web 应用安全需求和验证标准的框架，提供三个安全级别。",
+  "actual_meaning": "ASVS 为应用安全评估提供了全面的检查清单，比 OWASP Top 10 更详细，覆盖架构、认证、访问控制、输入验证等多个方面。",
+  "when_used": "应用安全评估、安全需求定义、安全测试基准、合规性验证。",
+  "example": "# ASVS 验证级别\nLevel 1: 低保障（自动化扫描）\nLevel 2: 中保障（大多数应用推荐）\nLevel 3: 高保障（关键应用）\n\n# 验证项示例\nV2.1.1: 验证密码最小长度 >= 12 字符",
+  "best_practices": ["根据应用风险等级选择 ASVS 级别", "将 ASVS 集成到 SDLC 中", "使用 ASVS 指导安全测试"],
+  "common_mistakes": ["选择不合适的验证级别", "仅关注 Level 1 忽略高级要求", "未将 ASVS 需求转化为具体测试用例"],
+  "error_cases": [{"error": "ASVS 验证覆盖不完整", "solution": "使用 ASVS 检查表确保所有适用的验证项都被覆盖"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["owasp-top10"], "next_skills": ["owasp-mastg"], "related_skills": ["owasp-top10", "security-testing-sdl"], "scenarios": ["安全评估", "安全需求", "合规验证"]},
+  "related_terms": ["owasp-top10", "owasp-mastg", "owasp-crs"],
+  "tags": ["security", "owasp", "asvs", "standards"],
+  "source": "https://owasp.org/www-project-application-security-verification-standard/"
+}

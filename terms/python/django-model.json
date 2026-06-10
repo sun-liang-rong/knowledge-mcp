@@ -1,0 +1,19 @@
+{
+  "id": "python_django-model",
+  "term": "Django Model",
+  "translation": "Django 模型",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "Django Model 是 Django ORM 的核心，用 Python 类定义数据库表结构，自动映射到关系数据库表，提供 CRUD 操作接口。",
+  "actual_meaning": "Model 将数据库表抽象为 Python 对象，开发者无需编写 SQL 即可操作数据库。",
+  "when_used": "定义应用数据结构和数据库交互逻辑时使用。",
+  "example": "from django.db import models\n\nclass Article(models.Model):\n    title = models.CharField(max_length=200)\n    content = models.TextField()\n    author = models.ForeignKey('auth.User', on_delete=models.CASCADE)\n    created_at = models.DateTimeField(auto_now_add=True)\n    updated_at = models.DateTimeField(auto_now=True)\n    is_published = models.BooleanField(default=False)\n\n    class Meta:\n        ordering = ['-created_at']\n        indexes = [models.Index(fields=['title', 'created_at'])]\n\n    def __str__(self):\n        return self.title\n\n    def publish(self):\n        self.is_published = True\n        self.save()",
+  "best_practices": ["为常用查询添加数据库索引", "使用 Meta 类定义排序和约束", "使用模型方法封装业务逻辑", "使用 select_related/prefetch_related 优化查询"],
+  "common_mistakes": ["N+1 查询问题未使用 prefetch_related", "在循环中执行 save() 导致多次数据库调用", "未添加索引导致查询性能差"],
+  "error_cases": [{"error": "OperationalError: table does not exist", "solution": "运行 python manage.py migrate 创建表"}, {"error": "IntegrityError: NOT NULL constraint failed", "solution": "检查必填字段是否已赋值或添加 default/null=True"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["django"], "next_skills": ["django-view", "django-admin"], "related_skills": ["sqlalchemy", "orm"], "scenarios": ["数据建模", "数据库操作", "API 开发"]},
+  "related_terms": ["django-view", "django-admin", "django-form"],
+  "tags": ["django", "orm", "model", "database"],
+  "source": "Django Documentation"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "linux_cgroup-memory",
+  "term": "cgroup Memory Controller",
+  "translation": "cgroup 内存控制器",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "advanced",
+  "definition": "cgroup Memory 控制器用于限制和监控进程组的内存使用，支持硬限制、软限制和 OOM 控制。",
+  "actual_mean性": "cgroup Memory 控制器是容器内存限制的基础，超出限制时触发 OOM killer 终止进程。",
+  "when_used": "需要限制进程的内存使用时使用。",
+  "example": "# cgroup v2 内存限制\n# 设置硬限制（512MB）\necho '536870912' | sudo tee /sys/fs/cgroup/my-app/memory.max\n\n# 设置高水位告警（400MB）\necho '419430400' | sudo tee /sys/fs/cgroup/my-app/memory.high\n\n# 设置低水位（256MB）\necho '268435456' | sudo tee /sys/fs/cgroup/my-app/memory.low\n\n# 查看内存使用\ncat /sys/fs/cgroup/my-app/memory.current\ncat /sys/fs/cgroup/my-app/memory.stat\n\n# 禁用 OOM killer（不推荐）\necho '1' | sudo tee /sys/fs/cgroup/my-app/memory.oom.group\n\n# Docker 中限制内存\ndocker run --memory=512m --memory-swap=1g my-image",
+  "best_practices": ["设置 memory.max 硬限制", "设置 memory.high 触发回收", "监控 memory.current 使用量", "使用 memory.swap.max 限制 swap"],
+  "common_mistakes": ["内存限制设置过低导致 OOM kill", "未设置 swap 限制导致 swap 滥用", "memory.low 设置过高影响其他 cgroup"],
+  "error_cases": [{"error": "Memory cgroup out of memory", "solution": "增加 memory.max 限制或优化应用内存使用"}, {"error": "OOM killed", "solution": "检查 dmesg 日志确认 OOM 原因并增加内存限制"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["cgroup"], "next_skills": ["cgroup-io"], "related_skills": ["cgroup-cpu"], "scenarios": ["容器内存限制", "内存监控", "OOM 防护"]},
+  "related_terms": ["cgroup-cpu", "cgroup-io"],
+  "tags": ["cgroup", "memory", "resource-management", "containers"],
+  "source": "Linux Kernel Documentation - cgroup v2"
+}

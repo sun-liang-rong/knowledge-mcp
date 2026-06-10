@@ -1,0 +1,32 @@
+{
+  "id": "system_design_api_gateway",
+  "term": "API Gateway",
+  "translation": "API网关",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "微服务架构",
+  "difficulty": "intermediate",
+  "definition": "API网关是微服务架构的统一入口点，负责请求路由、负载均衡、认证鉴权、限流熔断、协议转换、日志监控等横切关注点。客户端只需与网关交互，无需了解后端服务的具体地址和协议。",
+  "actual_meaning": "API网关是微服务架构中不可或缺的组件，它将通用的非业务逻辑从各服务中抽离出来统一处理。主流方案包括Kong（基于Nginx+Lua）、Spring Cloud Gateway（Java生态）、AWS API Gateway（云托管）和APISIX（高性能，国内流行）。",
+  "when_used": "1. 微服务架构的统一入口和流量管理\n2. 不同客户端（Web、App、小程序）需要不同的API适配\n3. 需要统一认证鉴权、限流、日志等基础设施\n4. BFF（Backend For Frontend）模式为不同端定制API",
+  "example": "```\n# API网关架构\n┌─────────┐   ┌─────────┐   ┌─────────┐\n│  Web端   │   │  App端   │   │ 小程序端  │\n└────┬─────┘   └────┬─────┘   └────┬─────┘\n     │              │              │\n     └──────────────┼──────────────┘\n                    ▼\n            ┌───────────────┐\n            │   API Gateway  │\n            │               │\n            │ • 路由分发      │\n            │ • 认证鉴权      │\n            │ • 限流熔断      │\n            │ • 请求转换      │\n            │ • 日志监控      │\n            └───────┬───────┘\n                    │\n     ┌──────────────┼──────────────┐\n     ▼              ▼              ▼\n┌──────────┐  ┌──────────┐  ┌──────────┐\n│ 用户服务  │  │ 订单服务  │  │ 商品服务  │\n└──────────┘  └──────────┘  └──────────┘\n```\n\n```yaml\n# Kong配置示例\n# 注册服务\ncurl -X POST http://localhost:8001/services \\\n  --data name=user-service \\\n  --data url=http://user-service:8080\n\n# 注册路由\ncurl -X POST http://localhost:8001/services/user-service/routes \\\n  --data paths[]=/api/users \\\n  --data methods[]=GET \\\n  --data methods[]=POST\n\n# 添加认证插件\ncurl -X POST http://localhost:8001/services/user-service/plugins \\\n  --data name=jwt\n\n# 添加限流插件\ncurl -X POST http://localhost:8001/services/user-service/plugins \\\n  --data name=rate-limiting \\\n  --data config.minute=100\n```\n\n```yaml\n# Spring Cloud Gateway配置\n# spring:\n#   cloud:\n#     gateway:\n#       routes:\n#         - id: user-service\n#           uri: lb://user-service\n#           predicates:\n#             - Path=/api/users/**\n#           filters:\n#             - StripPrefix=0\n#             - name: CircuitBreaker\n#               args:\n#                 fallbackUri: forward:/fallback/users\n#         - id: order-service\n#           uri: lb://order-service\n#           predicates:\n#             - Path=/api/orders/**\n```",
+  "common_misunderstanding": "1. 网关成为性能瓶颈——网关处理所有流量，必须高性能且可水平扩展\n2. 业务逻辑下沉到网关——网关只处理横切关注点，不应包含业务逻辑\n3. 单点故障——网关是所有请求的入口，必须高可用部署（多实例+负载均衡）",
+  "error_cases": [
+    {
+      "error": "网关超时",
+      "description": "后端服务响应慢导致网关超时返回504",
+      "solution": "配置合理的超时时间，使用熔断器快速失败，后端服务做异步化处理"
+    },
+    {
+      "error": "认证token解析失败",
+      "description": "JWT token过期或签名不匹配导致所有请求被拒",
+      "solution": "配置token刷新机制，网关认证失败时返回401而非500，配合降级策略"
+    }
+  ],
+  "related_terms": ["kong", "spring_cloud_gateway", "nginx", "bff", "service_mesh"],
+  "tags": ["system-design", "微服务架构", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

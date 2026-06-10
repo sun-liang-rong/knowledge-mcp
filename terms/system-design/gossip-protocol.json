@@ -1,0 +1,19 @@
+{
+  "id": "system-design_gossip-protocol",
+  "term": "Gossip Protocol",
+  "translation": "Gossip协议",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "基于流行病传播模型的分布式信息传播协议，节点随机选择其他节点交换信息，最终所有节点收敛到一致状态。",
+  "actual_meaning": "Gossip协议在实际开发中用于成员发现、故障检测和状态同步，被Cassandra、Redis Cluster、Consul等广泛采用。",
+  "when_used": "当需要在大规模分布式集群中进行成员管理、故障检测或最终一致性数据同步时使用Gossip协议。",
+  "example": "// Cassandra Gossip实现\n// 节点每秒随机选择1-3个节点交换状态\npublic class GossipService {\n  Map<InetAddress, HeartBeatState> endpointStateMap;\n  \n  void doGossipRound() {\n    // 1. 随机选择目标节点\n    List<InetAddress> targets = selectRandomEndpoints(3);\n    \n    // 2. 发送Digest消息(包含已知节点的摘要)\n    GossipDigest digest = createDigest();\n    for (InetAddress target : targets) {\n      sendUdp(digest, target);\n    }\n  }\n  \n  void onDigestReceived(GossipDigest remote) {\n    // 3. 比较摘要，请求/发送缺失信息\n    Map<InetAddress, HeartBeatState> delta = calculateDelta(remote);\n    if (!delta.isEmpty()) {\n      sendApplicationState(delta, sender);\n    }\n  }\n}",
+  "best_practices": ["设置合理的Gossip频率(通常1-3次/秒)", "使用摘要(Digest)减少数据传输", "实现Anti-Entropy修复机制", "监控收敛时间和网络开销"],
+  "common_mistakes": ["Gossip频率过高导致网络风暴", "不处理分区恢复后的一致性修复", "忽略消息冲突的处理"],
+  "error_cases": [{"error": "集群状态不收敛", "solution": "检查网络连通性，增加Anti-Entropy全量同步"}, {"error": "Gossip消息过多占用带宽", "solution": "降低Gossip频率，压缩消息内容"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_distributed-systems"], "next_skills": ["system-design_vector-clock"], "related_skills": ["system-design_eventual-consistency"], "scenarios": ["集群成员管理", "故障检测", "最终一致性同步"]},
+  "related_terms": ["distributed-systems", "eventual-consistency", "consul"],
+  "tags": ["distributed", "gossip", "eventual-consistency"],
+  "source": "Epidemic Algorithms for Replicated Database Maintenance"
+}

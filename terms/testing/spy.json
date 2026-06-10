@@ -1,0 +1,37 @@
+{
+  "id": "testing_spy",
+  "term": "Spy",
+  "translation": "间谍对象",
+  "layer": "概念层",
+  "category": "testing",
+  "sub_category": "测试技术",
+  "difficulty": "intermediate",
+  "definition": "监控和记录真实对象方法调用的测试替身，保留原始行为的同时收集调用信息。",
+  "actual_meaning": "Spy在不改变原始方法行为的前提下，记录方法的调用次数、参数和返回值。与Mock不同，Spy包装的是真实对象，适合验证代码是否正确调用了某些方法。Spy常用于测试事件触发、日志记录、回调调用等场景。",
+  "when_used": "1. 需要验证方法是否被调用时\n2. 需要保留原始方法行为时\n3. 测试事件触发或回调调用时\n4. 监控函数调用参数时\n5. 测试日志记录等副作用时",
+  "example": "```typescript\n// Jest中的Spy\ndescribe('Spy examples', () => {\n  test('spies on method call', () => {\n    const calculator = {\n      add: (a: number, b: number) => a + b,\n      log: (result: number) => console.log(result)\n    };\n\n    const spy = jest.spyOn(calculator, 'add');\n    const result = calculator.add(1, 2);\n\n    expect(result).toBe(3); // 原始行为不变\n    expect(spy).toHaveBeenCalledWith(1, 2); // 验证调用\n    expect(spy).toHaveBeenCalledTimes(1);\n\n    spy.mockRestore(); // 恢复原始实现\n  });\n\n  test('spies with mock implementation', () => {\n    const api = { getData: (url: string) => fetch(url) };\n\n    // 替换实现但仍可追踪\n    const spy = jest.spyOn(api, 'getData').mockResolvedValue({ data: 'mocked' } as any);\n\n    const result = await api.getData('/users');\n    expect(spy).toHaveBeenCalledWith('/users');\n    expect(result).toEqual({ data: 'mocked' });\n\n    spy.mockRestore();\n  });\n\n  test('spies on console.log', () => {\n    const logSpy = jest.spyOn(console, 'log').mockImplementation(() => {});\n\n    console.log('Hello');\n    console.log('World');\n\n    expect(logSpy).toHaveBeenCalledTimes(2);\n    expect(logSpy).toHaveBeenCalledWith('Hello');\n    expect(logSpy).toHaveBeenCalledWith('World');\n\n    logSpy.mockRestore();\n  });\n\n  test('spy on property getter', () => {\n    const obj = { get value() { return 42; } };\n\n    const spy = jest.spyOn(obj, 'value', 'get').mockReturnValue(100);\n\n    expect(obj.value).toBe(100);\n    expect(spy).toHaveBeenCalled();\n\n    spy.mockRestore();\n  });\n});\n```\n\n```python\n# Python中的Spy\nfrom unittest.mock import patch, MagicMock\n\ndef test_spy_on_method():\n    with patch.object(my_service, 'send_email') as mock_send:\n        mock_send.return_value = True\n\n        result = my_service.notify_user(user_id=1)\n\n        mock_send.assert_called_once_with(to='user@example.com', subject='Notification')\n        assert result == True\n\ndef test_spy_preserves_behavior():\n    original = my_service.calculate\n    with patch.object(my_service, 'calculate', wraps=my_service.calculate) as spy:\n        result = my_service.calculate(1, 2)\n\n        assert result == 3  # 原始行为不变\n        spy.assert_called_once_with(1, 2)  # 调用被记录\n```",
+  "common_misunderstanding": "1. Spy和Mock相同：Spy保留原始行为并监控，Mock完全替换行为\n2. Spy不需要恢复：使用spyOn后应调用mockRestore()恢复原始方法\n3. Spy只能用于已有方法：Spy也可以用于创建全新的监控函数",
+  "error_cases": [
+    {
+      "error": "Spy未恢复",
+      "description": "测试后Spy状态影响后续测试",
+      "solution": "在afterEach中调用jest.restoreAllMocks()或spy.mockRestore()"
+    },
+    {
+      "error": "Spy改变了原始行为",
+      "description": "错误使用mockImplementation导致原始方法不执行",
+      "solution": "如需保留原始行为，使用mockImplementation或wraps参数"
+    },
+    {
+      "error": "监控不存在的方法",
+      "description": "对不存在的方法创建Spy",
+      "solution": "确保目标对象上有该方法"
+    }
+  ],
+  "related_terms": ["mock", "stub", "fake", "test-double", "jest-spyon"],
+  "tags": ["测试", "Spy", "测试替身", "监控"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-logprobs",
+  "term": "Codex Log Probabilities",
+  "translation": "Codex对数概率",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "Codex API返回每个生成token的对数概率值，反映模型对其输出的确信度，用于质量评估和采样控制。",
+  "actual_meaning": "Logprobs显示模型在每个位置选择各token的概率分布。高logprob表示模型确信，低logprob表示不确定。可用于检测幻觉、评估输出质量、实现置信度过滤。",
+  "when_used": "1. 评估模型输出的置信度\n2. 检测可能的幻觉\n3. 实现置信度阈值过滤\n4. 多候选结果的排序\n5. 模型行为分析和调试",
+  "example": "```python\nfrom openai import OpenAI\nimport math\n\nclient = OpenAI()\n\n# 获取logprobs\nresponse = client.chat.completions.create(\n    model=\"gpt-4-turbo\",\n    messages=[{\"role\": \"user\", \"content\": \"What is 2+2?\"}],\n    logprobs=True,\n    top_logprobs=5  # 返回每个位置概率最高的5个候选\n)\n\nchoice = response.choices[0]\nprint(f\"Finish reason: {choice.finish_reason}\")\n\n# 分析每个token的概率\nfor token_info in choice.logprobs.content:\n    token = token_info.token\n    logprob = token_info.logprob\n    probability = math.exp(logprob)\n    print(f\"Token: '{token}' | LogProb: {logprob:.4f} | Prob: {probability:.4f}\")\n\n    # 显示top候选\n    if token_info.top_logprobs:\n        for alt in token_info.top_logprobs:\n            print(f\"  Alternative: '{alt.token}' ({math.exp(alt.logprob):.4f})\")\n\n# 计算平均置信度\ndef calculate_confidence(logprobs_content) -> float:\n    \"\"\"计算生成内容的平均置信度\"\"\"\n    probs = [math.exp(t.logprob) for t in logprobs_content]\n    return sum(probs) / len(probs)\n\nconfidence = calculate_confidence(choice.logprobs.content)\nprint(f\"Average confidence: {confidence:.4f}\")\n\n# 低置信度可能表示幻觉\nif confidence < 0.5:\n    print(\"Warning: Low confidence output, possible hallucination\")\n```",
+  "best_practices": ["用logprobs检测低置信度输出", "top_logprobs=3-5提供足够的候选信息", "结合语义分析而非仅依赖概率"],
+  "common_mistakes": ["不理解logprob是自然对数（负值）", "仅看单个token概率忽略整体", "对所有模型都请求logprobs（增加成本）"],
+  "error_cases": [{"error": "logprobs not supported", "solution": "确认模型支持logprobs参数"}, {"error": "概率值难以解释", "solution": "用math.exp转换为0-1的概率值"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-api"], "next_skills": [], "related_skills": ["codex-structured-output"], "scenarios": ["质量评估", "幻觉检测"]},
+  "related_terms": ["codex-streaming-response", "codex-structured-output"],
+  "tags": ["codex", "logprobs", "confidence", "quality"],
+  "source": "OpenAI API文档 Log Probabilities"
+}

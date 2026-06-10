@@ -1,0 +1,25 @@
+{
+  "id": "js_pattern_matching",
+  "term": "Pattern Matching",
+  "translation": "模式匹配",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "根据数据结构进行分支的语法（提案中）。",
+  "实际含义": "模式匹配是JavaScript的提案，提供了类似switch但更强大的语法。它可以匹配值、解构对象、执行守卫条件。模式匹配在函数式编程语言中很常见。",
+  "when_used": "1. 复杂条件分支\n2. 数据解构\n3. 函数式编程\n4. 状态机\n5. AST处理",
+  "example": "```javascript\n// 1. 基础模式匹配\nmatch (value) {\n  when (1): return 'one';\n  when (2): return 'two';\n  default: return 'other';\n}\n\n// 2. 对象匹配\nmatch (user) {\n  when ({ role: 'admin' }): return 'Admin';\n  when ({ role: 'user' }): return 'User';\n  default: return 'Guest';\n}\n\n// 3. 数组匹配\nmatch (array) {\n  when ([]): return 'empty';\n  when ([x]): return `one: ${x}`;\n  when ([x, y]): return `two: ${x}, ${y}`;\n  default: return 'many';\n}\n\n// 4. 守卫条件\nmatch (value) {\n  when (x if x > 0): return 'positive';\n  when (x if x < 0): return 'negative';\n  default: return 'zero';\n}\n\n// 5. 嵌套匹配\nmatch (data) {\n  when ({ type: 'user', name }): return `User: ${name}`;\n  when ({ type: 'post', title }): return `Post: ${title}`;\n  default: return 'Unknown';\n}\n\n// 6. 与解构结合\nmatch (response) {\n  when ({ status: 200, data }): return data;\n  when ({ status: 404 }): throw new Error('Not found');\n  when ({ status: 500 }): throw new Error('Server error');\n}\n\n// 7. 实际应用\n// 状态机\nfunction handleState(state) {\n  return match (state) {\n    when ('idle'): return start();\n    when ('loading'): return wait();\n    when ('success'): return complete();\n    when ('error'): return retry();\n  };\n}\n```",
+  "best_practices": ["使用模式匹配代替复杂if-else", "与解构结合", "保持简单"],
+  "common_mistakes": ["不理解模式匹配", "过度复杂", "不支持polyfill"],
+  "error_cases": [{"error": "模式匹配不支持", "solution": "使用switch或if-else"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "destructuring"],
+    "next_skills": ["functional_programming"],
+    "related_skills": ["destructuring", "switch", "functional_programming"],
+    "scenarios": ["复杂条件", "状态机", "数据处理"]
+  },
+  "related_terms": ["destructuring", "switch", "functional_programming", "ast"],
+  "tags": ["JavaScript", "模式匹配", "提案"],
+  "source": "TC39提案, Pattern Matching文档"
+}

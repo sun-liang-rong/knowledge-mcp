@@ -1,0 +1,32 @@
+{
+  "id": "prompt-engineering_citation",
+  "term": "Citation",
+  "translation": "引用",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "sub_category": "可靠性技术",
+  "difficulty": "intermediate",
+  "definition": "要求模型在回答中引用具体来源或出处，以便用户验证信息准确性的技术。",
+  "actual_meaning": "引用机制是提高 LLM 输出可信度的重要手段。在 RAG 系统中，模型被要求在回答中标注信息来源（如文档编号、段落位置），让用户可以追溯验证。这不仅提升了可信度，也便于定位和修正错误信息。",
+  "when_used": "1. 企业知识库问答系统，需要标注答案出处\n2. 学术写作辅助工具，需要引用文献\n3. 法律合规场景，需要信息可追溯",
+  "example": "```\n请根据以下文档回答问题，并标注引用来源。\n\n[文档A-第3段] 本公司数据保留期限为3年。\n[文档B-第1段] 用户有权要求删除个人数据。\n\n问题：公司数据保留多久？用户有什么权利？\n\n回答：根据文档A-第3段，公司数据保留期限为3年。根据文档B-第1段，用户有权要求删除个人数据。\n```",
+  "common_misunderstanding": "1. 认为模型会自动产生准确的引用——LLM 可能编造不存在的引用来源\n2. 认为引用功能是模型的内置能力——实际上需要在提示中明确设计引用格式和要求",
+  "error_cases": [
+    {
+      "error": "幻觉引用",
+      "description": "模型编造了不存在的文档编号或段落作为引用",
+      "solution": "后处理阶段验证引用是否真实存在于提供的来源中"
+    },
+    {
+      "error": "引用与内容不匹配",
+      "description": "模型引用了正确的来源，但引用的内容与实际文档不符",
+      "solution": "实现引用验证逻辑，对比引用内容与原始文档的一致性"
+    }
+  ],
+  "related_terms": ["grounding", "rag", "hallucination"],
+  "tags": ["prompt-engineering", "可靠性技术", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

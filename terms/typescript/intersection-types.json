@@ -1,0 +1,25 @@
+{
+  "id": "typescript_intersection_types",
+  "term": "Intersection Types",
+  "translation": "交叉类型",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "使用&符号组合多个类型为一个类型，要求同时满足所有类型",
+  "actual_meaning": "交叉类型将多个类型合并为一个，结果类型同时具有所有类型的属性。常用于mixin模式、组合接口、扩展已有类型",
+  "when_used": "1. 组合多个接口\n2. Mixin模式\n3. 扩展第三方类型\n4. 创建复合类型",
+  "example": "```typescript\n// 组合接口\ntype WithName = { name: string };\ntype WithAge = { age: number };\ntype WithEmail = { email: string };\n\ntype User = WithName & WithAge & WithEmail;\n\nconst user: User = {\n  name: 'Alice',\n  age: 30,\n  email: 'alice@example.com'\n};\n\n// Mixin模式\nfunction Timestamped<TBase extends new (...args: any[]) => any>(Base: TBase) {\n  return class extends Base {\n    createdAt = new Date();\n    updatedAt = new Date();\n  };\n}\n\nfunction Activatable<TBase extends new (...args: any[]) => any>(Base: TBase) {\n  return class extends Base {\n    isActive = false;\n    activate() { this.isActive = true; }\n    deactivate() { this.isActive = false; }\n  };\n}\n\nclass User {}\nconst EnhancedUser = Timestamped(Activatable(User));\n```",
+  "best_practices": ["交叉类型用于组合而非继承", "注意属性冲突的处理", "配合泛型使用更灵活"],
+  "common_mistakes": ["属性类型冲突导致never", "过度使用交叉类型导致类型复杂", "混淆交叉类型和联合类型"],
+  "error_cases": [{"error": "交叉类型属性变为never", "solution": "检查组合的类型是否有同名但不兼容的属性"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["typescript-interface", "typescript-union"],
+    "next_skills": ["mapped-types", "conditional-types"],
+    "related_skills": ["union-types", "generics"],
+    "scenarios": ["类型组合", "Mixin模式"]
+  },
+  "related_terms": ["union-types", "interface", "generics"],
+  "tags": ["TypeScript", "交叉类型", "类型组合"],
+  "source": "TypeScript Handbook"
+}

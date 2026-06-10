@@ -1,0 +1,27 @@
+{
+  "id": "react_tanstack-router",
+  "term": "TanStack Router",
+  "translation": "TanStack 路由",
+  "layer": "框架层",
+  "category": "react",
+  "sub_category": "路由",
+  "difficulty": "intermediate",
+  "definition": "TanStack Router（原React Location）是TanStack生态中的类型安全路由库，提供100%的TypeScript支持、嵌套路由、搜索参数类型化、路由加载器、预加载等功能。",
+  "actual_meaning": "TanStack Router的核心优势是类型安全的路由系统，搜索参数（search params）和路径参数都有完整的类型推断。它支持文件路由（通过@tanstack/router-plugin自动生成）、嵌套布局、路由级别的数据加载（loader）、路由预加载、搜索参数schema验证（配合Zod）等。相比React Router，TanStack Router更注重类型安全和开发者体验，适合TypeScript项目。",
+  "when_used": "1. TypeScript项目需要类型安全的路由，搜索参数和路径参数需要严格类型\n2. 需要路由级别的数据加载、预加载和缓存\n3. 项目使用TanStack生态（Query、Table等），希望保持一致性",
+  "example": "```jsx\nimport {\n  createRouter, createRoute, createRootRoute,\n  Outlet, Link, useNavigate, useSearch\n} from '@tanstack/react-router';\nimport { z } from 'zod';\n\n// 根路由\nconst rootRoute = createRootRoute({\n  component: () => (\n    <div>\n      <nav>\n        <Link to=\"/\">首页</Link>\n        <Link to=\"/users\">用户</Link>\n      </nav>\n      <Outlet />\n    </div>\n  ),\n});\n\n// 首页路由\nconst indexRoute = createRoute({\n  getParentRoute: () => rootRoute,\n  path: '/',\n  component: () => <h1>欢迎</h1>,\n});\n\n// 带搜索参数的路由\nconst usersRoute = createRoute({\n  getParentRoute: () => rootRoute,\n  path: '/users',\n  validateSearch: z.object({ page: z.number().default(1) }),\n  loader: async ({ search }) => {\n    const res = await fetch(`/api/users?page=${search.page}`);\n    return res.json();\n  },\n  component: () => {\n    const search = useSearch({ from: '/users' });\n    return <div>用户列表 第{search.page}页</div>;\n  },\n});\n\n// 组装路由树\nconst routeTree = rootRoute.addChildren([indexRoute, usersRoute]);\nconst router = createRouter({ routeTree });\n```",
+  "common_misunderstanding": "1. 认为TanStack Router只能用于SPA，实际上它也支持SSR\n2. 与React Router混淆，两者是不同的路由库，API和设计理念有差异",
+  "error_cases": [
+    {
+      "error": "Type error in search params",
+      "description": "搜索参数未通过validateSearch验证，导致类型不匹配",
+      "solution": "使用Zod等验证库定义search schema，确保URL参数与TypeScript类型一致"
+    }
+  ],
+  "related_terms": ["react_react-router", "react_remix"],
+  "tags": ["react", "路由", "TypeScript", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

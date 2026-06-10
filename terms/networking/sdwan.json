@@ -1,0 +1,19 @@
+{
+  "id": "networking_sdwan",
+  "term": "SD-WAN (Software-Defined WAN)",
+  "translation": "软件定义广域网",
+  "layer": "架构层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "通过软件定义方式管理和优化广域网连接的技术",
+  "actual_meaning": "SD-WAN 将控制平面与数据平面分离，通过集中控制器智能选择最优路径，支持混合链路（MPLS + Internet）",
+  "when_used": "企业分支机构互联、SaaS 优化、多链路负载均衡、云连接",
+  "example": "# SD-WAN 架构组件\n# - vManage: 集中管理控制器\n# - vSmart: 控制平面\n# - vEdge/cEdge: 数据平面设备\n# 配置示例（Cisco Viptela）\nvmanage# config\nvmanage(config)# vpn 0\nvmanage(config-vpn)# interface ge0/0\nvmanage(config-vpn-interface)# ip address 10.0.0.1/24\nvmanage(config)# omp\nvmanage(config-omp)# advertise connected",
+  "best_practices": ["混合使用 MPLS 和 Internet 链路", "配置应用感知路由", "使用零接触部署简化运维"],
+  "common_mistakes": ["过度依赖单链路", "未配置应用识别导致关键应用走低质量链路", "控制器单点故障"],
+  "error_cases": [{"error": "SD-WAN 隧道建立失败", "solution": "检查 WAN 链路连通性，确认控制器可达，检查证书和认证配置"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["mpls", "vpn-net"], "next_skills": ["zero-trust-network", "sase"], "related_skills": ["mpls", "zero-trust-network"], "scenarios": ["企业分支机构互联", "SaaS 优化", "混合 WAN"]},
+  "related_terms": ["mpls", "zero-trust-network", "sase"],
+  "tags": ["sdwan", "wan", "software-defined", "enterprise"],
+  "source": "SD-WAN 行业标准"
+}

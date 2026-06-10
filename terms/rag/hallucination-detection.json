@@ -1,0 +1,19 @@
+{
+  "id": "rag_hallucination_detection",
+  "term": "Hallucination Detection",
+  "translation": "幻觉检测",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "检测RAG系统生成的回答中是否存在与检索上下文或事实不符的虚构内容的技术和方法，是保证RAG系统可靠性的关键环节。",
+  "actual_meaning": "在RAG流程中增加幻觉检测步骤：将生成的回答与检索到的上下文逐句对比，标记无支撑依据的声明。可以使用NLI模型、LLM-as-Judge或规则匹配等方法实现。",
+  "when_used": "高可靠性场景（医疗、法律、金融）、RAG系统质量监控、自动化回答审核。",
+  "example": "from transformers import pipeline\n\n# 使用NLI模型检测幻觉\nnli = pipeline('text-classification', model='cross-encoder/nli-deberta-v3-base')\n\nfor claim in extract_claims(answer):\n    result = nli(f'{context} [SEP] {claim}')\n    if result['label'] == 'contradiction':\n        print(f'检测到幻觉: {claim}')\n    elif result['label'] == 'neutral':\n        print(f'无法验证: {claim}')",
+  "best_practices": ["结合多种检测方法提高准确率", "将幻觉检测集成到RAG管道中实时监控", "对检测到的幻觉做根因分析改进系统"],
+  "common_mistakes": ["将合理的推理推断误判为幻觉", "只做回答级别的检测不做声明级别的细粒度检测", "检测到幻觉后直接丢弃回答而非修正"],
+  "error_cases": [{"error": "幻觉检测模型将正确的跨句推理判断为幻觉", "solution": "引入推理链验证机制，允许基于上下文的合理推理，只标记明确矛盾的内容"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["faithfulness", "rag-evaluation"], "next_skills": ["citation-generation", "self-rag"], "related_skills": ["corrective-rag", "answer-correctness"], "scenarios": ["医疗问答安全审核", "金融报告生成质量保证", "自动化内容审核"]},
+  "related_terms": ["faithfulness", "corrective-rag", "citation-generation"],
+  "tags": ["rag", "safety", "quality", "hallucination"],
+  "source": "LLM Hallucination Detection Research"
+}

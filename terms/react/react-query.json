@@ -1,0 +1,27 @@
+{
+  "id": "react_react-query",
+  "term": "React Query",
+  "translation": "React Query 数据获取库",
+  "layer": "框架层",
+  "category": "react",
+  "sub_category": "数据获取",
+  "difficulty": "intermediate",
+  "definition": "React Query（现已更名为TanStack Query）是一个用于在React中获取、缓存和同步服务器状态的库，提供了自动缓存、后台刷新、分页、乐观更新等开箱即用的功能。",
+  "actual_meaning": "React Query的核心概念是将服务器状态（Server State）与客户端状态（Client State）区分开来管理。通过useQuery Hook获取数据，自动管理缓存、失效和重新获取；通过useMutation处理数据写入操作。它内置了请求去重、窗口聚焦重新获取、自动重试等机制，大幅简化了异步状态管理。v5版本引入了新的API，移除了部分旧特性。",
+  "when_used": "1. 应用需要频繁从服务器获取数据并展示，需要缓存和同步机制\n2. 需要处理分页、无限滚动、乐观更新等复杂数据获取场景\n3. 想要替代Redux中的异步逻辑，简化服务端状态管理",
+  "example": "```jsx\nimport { useQuery, useMutation, QueryClient, QueryClientProvider } from '@tanstack/react-query';\n\nconst queryClient = new QueryClient();\n\n// 获取数据\nfunction UserList() {\n  const { data, isLoading, error } = useQuery({\n    queryKey: ['users'],\n    queryFn: () => fetch('/api/users').then(res => res.json()),\n  });\n\n  if (isLoading) return <div>加载中...</div>;\n  if (error) return <div>出错了: {error.message}</div>;\n\n  return (\n    <ul>\n      {data.map(user => <li key={user.id}>{user.name}</li>)}\n    </ul>\n  );\n}\n\n// 提交数据\nfunction CreateUser() {\n  const queryClient = useQueryClient();\n  const mutation = useMutation({\n    mutationFn: (newUser) => fetch('/api/users', {\n      method: 'POST',\n      body: JSON.stringify(newUser),\n    }),\n    onSuccess: () => {\n      queryClient.invalidateQueries({ queryKey: ['users'] });\n    },\n  });\n\n  return (\n    <button onClick={() => mutation.mutate({ name: '张三' })}>\n      创建用户\n    </button>\n  );\n}\n\n// App入口\nfunction App() {\n  return (\n    <QueryClientProvider client={queryClient}>\n      <UserList />\n      <CreateUser />\n    </QueryClientProvider>\n  );\n}\n```",
+  "common_misunderstanding": "1. 将React Query当作全局状态管理工具，实际上它专门用于管理服务器状态，客户端UI状态应使用其他方案\n2. 在每个组件中重复发起相同的请求而不利用缓存，应通过相同的queryKey共享缓存数据",
+  "error_cases": [
+    {
+      "error": "Query data is stale immediately after fetch",
+      "description": "获取数据后立即显示为过期状态，可能是staleTime未配置",
+      "solution": "在useQuery中设置合理的staleTime（如staleTime: 5 * 60 * 1000），避免不必要的重新获取"
+    }
+  ],
+  "related_terms": ["react_swr", "react_redux"],
+  "tags": ["react", "数据获取", "缓存", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

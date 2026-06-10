@@ -1,0 +1,19 @@
+{
+  "id": "react_use_clipboard",
+  "term": "useClipboard",
+  "translation": "useClipboard 剪贴板钩子",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "自定义 Hook，封装 Clipboard API，提供复制文本到剪贴板和读取剪贴板内容的功能。",
+  "actual_meaning": "useClipboard 封装了 navigator.clipboard.writeText() 和 readText()，处理权限和兼容性问题。",
+  "when_used": "复制链接、复制代码、复制邀请码、一键复制功能等场景。",
+  "example": "import { useState, useCallback } from 'react';\n\nfunction useClipboard(timeout = 2000) {\n  const [copied, setCopied] = useState(false);\n\n  const copy = useCallback(async (text) => {\n    try {\n      await navigator.clipboard.writeText(text);\n      setCopied(true);\n      setTimeout(() => setCopied(false), timeout);\n      return true;\n    } catch {\n      setCopied(false);\n      return false;\n    }\n  }, [timeout]);\n\n  return { copied, copy };\n}\n\n// 使用\nfunction ShareButton() {\n  const { copied, copy } = useClipboard();\n  return (\n    <button onClick={() => copy(window.location.href)}>\n      {copied ? 'Copied!' : 'Copy Link'}\n    </button>\n  );\n}",
+  "best_practices": ["处理复制失败的情况", "显示复制成功反馈", "提供 fallback 方案"],
+  "common_mistakes": ["未处理 HTTPS 要求", "未处理权限被拒绝", "未显示复制状态反馈"],
+  "error_cases": [{"error": "NotAllowedError: Clipboard API requires secure context", "solution": "确保在 HTTPS 环境中使用，或使用 document.execCommand 降级"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["react-use-battery"], "next_skills": ["react-use-interval"], "related_skills": ["use-clipboard-vue"], "scenarios": ["一键复制", "分享链接", "复制代码"]},
+  "related_terms": ["react", "clipboard", "copy", "custom-hook"],
+  "tags": ["react", "clipboard", "copy", "hook"],
+  "source": "自定义 Hook 实践"
+}

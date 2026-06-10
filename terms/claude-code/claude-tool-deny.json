@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-tool-deny",
+  "term": "Claude Code Tool Deny",
+  "translation": "Claude Code工具拒绝",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "用户在Claude Code中拒绝Claude的工具调用请求的操作",
+  "actual_meaning": "当用户认为Claude请求的操作不安全、不必要或不符合预期时，可以选择拒绝。Claude会收到拒绝通知并尝试其他方式完成任务。是用户控制Agent行为的重要手段",
+  "when_used": "Claude请求的操作不符合预期时、潜在危险操作时、想让Claude换一种方式时",
+  "example": "Claude: 我想执行 rm -rf node_modules && npm install\nUser: [Deny] 不要删除，直接 npm install 就行",
+  "best_practices": ["拒绝时说明原因帮助Claude理解", "如果Claude反复请求同一操作，考虑将其加入blockedTools"],
+  "common_mistakes": ["频繁拒绝不给Claude替代方案", "拒绝后没有提供指导导致Claude无法继续"],
+  "error_cases": [{"error": "拒绝后Claude陷入重试循环", "solution": "明确告诉Claude你期望的操作方式"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["permission-system"], "next_skills": ["claude-blocked-tools"], "related_skills": ["claude-tool-approve"], "scenarios": ["安全控制", "行为引导"]},
+  "related_terms": ["claude-tool-approve", "claude-blocked-tools"],
+  "tags": ["tool", "deny", "permission", "safety"],
+  "source": "Claude Code文档"
+}

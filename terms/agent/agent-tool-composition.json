@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_tool_composition",
+  "term": "Agent Tool Composition",
+  "translation": "智能体工具组合",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "将多个基础工具组合为复合工具或工具链的技术，使Agent能够调用一个\"超级工具\"完成多步操作，减少Agent的推理轮次和延迟。",
+  "actual_meaning": "与其让Agent分5步调用5个工具，不如预组合一个复合工具一步完成。例如将\"搜索文档→提取关键信息→格式化输出\"组合为一个search_and_summarize工具。工具组合可以在Server端（MCP）或Agent框架端实现。",
+  "when_used": "高频使用的多步操作需要优化、减少Agent推理轮次降低延迟和成本、简化Agent的工具选择。",
+  "example": "# MCP Server端工具组合\n@server.tool()\ndef search_and_analyze(query: str, analysis_type: str = 'summary') -> dict:\n    \"\"\"搜索并分析文档（组合了搜索+分析两个操作）\"\"\"\n    # Step 1: 搜索\n    docs = search_documents(query)\n    # Step 2: 分析\n    analysis = analyze_documents(docs, analysis_type)\n    # Step 3: 格式化\n    return {\n        'query': query,\n        'documents_found': len(docs),\n        'analysis': analysis,\n        'key_findings': extract_key_findings(analysis)\n    }\n\n# LangChain工具组合\nfrom langchain.tools import StructuredTool\n\ncomposite_tool = StructuredTool.from_function(\n    func=search_and_analyze,\n    name='search_and_analyze',\n    description='搜索文档并分析，返回摘要和关键发现'\n)",
+  "best_practices": ["组合高频使用的工具序列", "复合工具仍保持单一职责原则", "同时保留基础工具供灵活使用"],
+  "common_mistakes": ["过度组合导致工具职责不清", "组合后失去了中间步骤的灵活性", "复合工具的描述不够清晰"],
+  "error_cases": [{"error": "复合工具中的某步失败导致整个操作失败", "solution": "实现部分失败的降级处理，返回已完成步骤的结果"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["tool-use-agent", "function-calling-agent"], "next_skills": ["agent-observability"], "related_skills": ["mcp-tools", "agent-cost"], "scenarios": ["工具链优化", "性能调优", "MCP Server设计"]},
+  "related_terms": ["mcp-tools", "tool-use-agent", "agent-cost"],
+  "tags": ["agent", "tool-composition", "optimization", "design-pattern"],
+  "source": "Agent Tool Design Patterns"
+}

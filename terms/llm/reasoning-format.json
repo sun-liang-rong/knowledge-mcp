@@ -1,0 +1,19 @@
+{
+  "id": "llm_reasoning_format",
+  "term": "Reasoning Format",
+  "translation": "推理格式",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "专门用于复杂推理任务的提示和输出格式，支持长思维链、自我反思和多步推理。",
+  "actual_meaning": "在实际开发中，推理格式是CoT的进阶，支持更长的推理链和自我修正。DeepSeek-R1等推理模型使用特殊token标记推理过程（<think>...</think>），可以控制是否输出推理过程。",
+  "when_used": "复杂数学问题、代码推理、多步逻辑推理、需要详细推理过程时使用。",
+  "example": "# DeepSeek-R1推理格式\nmessages = [{'role': 'user', 'content': 'Prove that the square root of 2 is irrational.'}]\nresponse = client.chat.completions.create(model='deepseek-reasoner', messages=messages)\n# 响应包含reasoning_content\nreasoning = response.choices[0].message.reasoning_content  # 推理过程\nanswer = response.choices[0].message.content  # 最终答案\n# 控制推理深度\nmessages = [{'role': 'user', 'content': 'Think carefully and show your detailed reasoning process: ...'}]",
+  "best_practices": ["对复杂问题使用推理模型", "允许模型自我修正", "评估推理过程的正确性"],
+  "common_mistakes": ["简单问题不需要深度推理", "不验证推理过程的逻辑", "推理token消耗过多"],
+  "error_cases": [{"error": "推理过程过长但最终答案错误", "solution": "使用self-consistency或投票验证"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["chain-of-thought-format"], "next_skills": ["code-format", "math-format"], "related_skills": ["chain-of-thought-format", "math-format"], "scenarios": ["数学证明", "代码推理"]},
+  "related_terms": ["chain-of-thought-format", "math-format"],
+  "tags": ["reasoning", "thinking", "format"],
+  "source": "DeepSeek-R1 / OpenAI o1"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "vue_options-api",
+  "term": "Options API",
+  "translation": "选项式API",
+  "layer": "概念层",
+  "category": "vue",
+  "sub_category": "组件模式",
+  "difficulty": "beginner",
+  "definition": "选项式API是Vue经典的组件编写方式，通过data、methods、computed、watch、生命周期钩子等选项对象来定义组件的逻辑和行为。",
+  "actual_meaning": "选项式API使用一个包含多个选项的对象来描述组件，每个选项负责组件的不同方面：data返回响应式数据，methods定义方法，computed定义计算属性，watch定义侦听器等。这种方式直观易懂，适合简单组件，但随着组件复杂度增加，同一功能的代码会分散在不同选项中。Vue 3仍然完全支持选项式API。",
+  "when_used": "1. 组件逻辑简单，不需要复杂的逻辑复用\n2. 团队从Vue 2迁移，习惯选项式写法\n3. 学习Vue入门阶段，理解基础概念",
+  "example": "```vue\n<template>\n  <div>\n    <p>{{ fullName }} - {{ age }}岁</p>\n    <button @click=\"incrementAge\">增加年龄</button>\n    <p>双倍年龄: {{ doubleAge }}</p>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      firstName: '张',\n      lastName: '三',\n      age: 25\n    };\n  },\n  computed: {\n    fullName() {\n      return this.firstName + this.lastName;\n    },\n    doubleAge() {\n      return this.age * 2;\n    }\n  },\n  methods: {\n    incrementAge() {\n      this.age++;\n    }\n  },\n  watch: {\n    age(newVal, oldVal) {\n      console.log(`年龄变化: ${oldVal} -> ${newVal}`);\n    }\n  },\n  mounted() {\n    console.log('组件已挂载');\n  }\n};\n</script>\n```",
+  "common_misunderstanding": "1. 认为Options API在Vue 3中已被废弃，实际上它仍然完全支持并可用于生产环境\n2. 在data中使用箭头函数定义方法，导致this指向错误",
+  "error_cases": [
+    {
+      "error": "Cannot read property 'xxx' of undefined",
+      "description": "在methods或computed中this指向错误，常见于使用箭头函数",
+      "solution": "methods和computed中的函数应使用普通函数声明而非箭头函数，确保this正确指向组件实例"
+    }
+  ],
+  "related_terms": ["vue_composition-api", "vue_reactivity", "vue_lifecycle"],
+  "tags": ["vue", "组件模式", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

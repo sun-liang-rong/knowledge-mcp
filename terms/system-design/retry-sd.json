@@ -1,0 +1,19 @@
+{
+  "id": "system-design_retry-sd",
+  "term": "Retry Pattern",
+  "translation": "重试模式",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "操作失败后自动重试，通常配合退避策略使用",
+  "actual_meaning": "处理临时性故障的核心手段，需要指数退避和抖动避免重试风暴",
+  "when_used": "网络请求、消息消费、数据库连接",
+  "example": "// 指数退避重试\nasync function retryWithBackoff(fn, maxRetries = 3) {\n  for (let i = 0; i < maxRetries; i++) {\n    try { return await fn(); }\n    catch (e) {\n      if (i === maxRetries - 1) throw e;\n      const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;\n      await sleep(delay);\n    }\n  }\n}",
+  "best_practices": ["使用指数退避加抖动", "设置最大重试次数", "只重试可重试的错误"],
+  "common_mistakes": ["不区分可重试和不可重试错误", "没有设置重试上限", "所有客户端同时重试形成重试风暴"],
+  "error_cases": [{"error": "重试风暴导致下游服务雪崩", "solution": "加入随机抖动，配合熔断器使用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["超时模式", "错误处理"], "next_skills": ["circuit-breaker-sd", "fallback-sd"], "related_skills": ["timeout-sd", "idempotency-sd"], "scenarios": ["网络调用", "消息处理"]},
+  "related_terms": ["timeout-sd", "circuit-breaker-sd", "idempotency-sd"],
+  "tags": ["容错", "可靠性"],
+  "source": "分布式系统设计"
+}

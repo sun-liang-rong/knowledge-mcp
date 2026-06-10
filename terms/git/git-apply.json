@@ -1,0 +1,19 @@
+{
+  "id": "git_git-apply",
+  "term": "git apply",
+  "translation": "Git补丁应用",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "应用由git diff或git format-patch生成的补丁文件到工作区或暂存区。",
+  "actual_meaning": "apply是Git的补丁应用工具，适用于无法直接push/pull的协作场景。它可以接受diff格式的补丁文件，将其应用到当前工作区。与git am不同，apply不创建提交，只修改工作区文件。",
+  "when_used": "1. 应用邮件列表发送的补丁\n2. 在无法直接推送的环境中协作\n3. 将补丁应用到不同分支\n4. 检查补丁是否能干净应用\n5. 批量应用多个补丁文件",
+  "example": "```bash\n# 生成补丁\ngit diff > changes.patch\n\n# 应用补丁\ngit apply changes.patch\n\n# 检查补丁是否能应用（dry-run）\ngit apply --check changes.patch\n\n# 应用到暂存区\ngit apply --index changes.patch\n\n# 统计模式\ngit apply --stat changes.patch\n\n# 反向应用（撤销补丁）\ngit apply -R changes.patch\n\n# 处理空白问题\ngit apply --whitespace=fix changes.patch\n\n# 应用多个补丁\ngit apply 0001-*.patch 0002-*.patch\n\n# 从stdin应用\ncat changes.patch | git apply\n\n# 应用format-patch生成的补丁\ngit format-patch HEAD~3\n# 生成0001-*.patch等文件\ngit apply 0001-*.patch\n# 或用git am创建提交\ngit am 0001-*.patch\n```",
+  "best_practices": ["先用--check检查是否能干净应用", "用--stat预览变更范围", "结合format-patch使用完整工作流"],
+  "common_mistakes": ["不检查直接apply导致部分应用", "混淆apply（不创建提交）和am（创建提交）", "路径不匹配导致apply失败"],
+  "error_cases": [{"error": "patch does not apply", "solution": "用--3way尝试三方合并，或手动调整"}, {"error": "already exists in working directory", "solution": "先提交或暂存当前修改"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["git-diff"], "next_skills": ["git-format-patch", "git-am"], "related_skills": ["git-diff-word"], "scenarios": ["补丁协作", "代码迁移"]},
+  "related_terms": ["git-format-patch", "git-am", "git-diff-word"],
+  "tags": ["git", "patch", "apply", "collaboration"],
+  "source": "Git官方文档 git-apply(1)"
+}

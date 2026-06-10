@@ -1,0 +1,19 @@
+{
+  "id": "testing_locust_test",
+  "term": "Locust",
+  "translation": "Locust性能测试框架",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "Python编写的开源负载测试工具，使用普通Python代码定义用户行为，支持分布式测试和Web UI监控。",
+  "actual_meaning": "Locust使用Python定义用户行为（User类和Task），语法简单直观。支持分布式测试（Master-Worker模式）。Web UI实时显示测试指标和图表。可测试HTTP、WebSocket和其他协议。通过locust-plugins支持gRPC、Kafka等。适合Python团队的性能测试。",
+  "when_used": "1. Python团队的性能测试\n2. 需要Web UI实时监控\n3. 分布式负载测试\n4. 自定义协议测试",
+  "example": "```python\nfrom locust import HttpUser, task, between, events\n\nclass WebsiteUser(HttpUser):\n    wait_time = between(1, 3)\n\n    @task(3)\n    def get_users(self):\n        with self.client.get(\"/api/users\", catch_response=True) as response:\n            if response.status_code == 200:\n                response.success()\n            else:\n                response.failure(f\"Status code: {response.status_code}\")\n\n    @task(1)\n    def create_user(self):\n        self.client.post(\"/api/users\", json={\n            \"name\": \"Test User\",\n            \"email\": \"test@example.com\"\n        })\n\n    def on_start(self):\n        \"\"\"登录\"\"\"\n        self.client.post(\"/api/login\", json={\n            \"username\": \"test\",\n            \"password\": \"test\"\n        })\n\n# 运行\n# locust -f locustfile.py --host=https://api.example.com\n# 打开 http://localhost:8089 查看Web UI\n```",
+  "best_practices": ["使用wait_time模拟真实用户思考时间", "使用catch_response处理自定义成功/失败逻辑", "使用on_start/on_stop处理测试前后的操作"],
+  "common_mistakes": ["未设置wait_time导致请求过于密集", "任务权重不合理导致负载分布不均", "未处理登录状态导致认证失败"],
+  "error_cases": [{"error": "Connection refused", "solution": "检查目标服务是否可用"}, {"error": "Locust runner not starting", "solution": "检查locustfile.py语法是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["performance-testing"], "next_skills": [], "related_skills": ["k6-test", "artillery-test"], "scenarios": ["Python性能测试", "分布式负载测试"]},
+  "related_terms": ["devops_load_testing"],
+  "tags": ["testing", "Locust", "Python", "负载测试", "Web UI"],
+  "source": "开发者知识图谱"
+}

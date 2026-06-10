@@ -1,0 +1,19 @@
+{
+  "id": "linux_seccomp",
+  "term": "seccomp",
+  "translation": "安全计算模式",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "expert",
+  "definition": "seccomp (Secure Computing Mode) 是 Linux 内核安全功能，限制进程可以使用的系统调用，减少内核攻击面。",
+  "actual_meaning": "seccomp 是容器安全的重要组成部分，Docker 默认对容器启用 seccomp 配置文件限制系统调用。",
+  "when_used": "需要限制进程的系统调用以增强安全性时使用。",
+  "example": "# 查看 Docker 默认 seccomp 配置\ndocker info | grep -i seccomp\n\n# 使用自定义 seccomp 配置运行容器\ndocker run --security-opt seccomp=custom-profile.json my-image\n\n# seccomp 配置文件示例\n{\n  \"defaultAction\": \"SCMP_ACT_ERRNO\",\n  \"syscalls\": [\n    {\n      \"names\": [\"read\", \"write\", \"exit\", \"exit_group\"],\n      \"action\": \"SCMP_ACT_ALLOW\"\n    }\n  ]\n}\n\n# 在 Go 中使用 seccomp\nimport \"github.com/seccomp/libseccomp-go\"\nf, _ := seccomp.NewFilter(seccomp.ActErrno)\nf.AddRule(seccomp.ActAllow, seccomp.SyscallID(0)) // read\nf.Load()",
+  "best_practices": ["使用白名单模式而非黑名单", "先审计再限制，记录被拒绝的调用", "为不同应用创建专用 seccomp 配置", "使用 strace 审计进程使用的系统调用"],
+  "common_mistakes": ["限制过严导致应用无法运行", "未测试 seccomp 配置直接部署到生产", "忽略线程共享 seccomp 过滤器的特性"],
+  "error_cases": [{"error": "Operation not permitted (seccomp)", "solution": "检查 seccomp 配置是否允许了必要的系统调用"}, {"error": "Container startup failed with seccomp", "solution": "使用 strace 审计缺失的系统调用并添加到白名单"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["linux-security"], "next_skills": ["capabilities-linux"], "related_skills": ["namespace", "apparmor-profile"], "scenarios": ["容器安全加固", "系统调用限制", "沙箱环境"]},
+  "related_terms": ["capabilities-linux", "apparmor-profile"],
+  "tags": ["seccomp", "security", "syscall", "kernel"],
+  "source": "Linux Kernel Documentation - seccomp"
+}

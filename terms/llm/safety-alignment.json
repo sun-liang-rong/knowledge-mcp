@@ -1,0 +1,19 @@
+{
+  "id": "llm_safety_alignment",
+  "term": "Safety Alignment",
+  "translation": "安全对齐",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "确保LLM的行为符合人类价值观和安全标准的技术，包括避免有害输出、拒绝不当请求、保持诚实性。",
+  "actual_meaning": "在实际开发中，安全对齐通过RLHF、Constitutional AI、红队测试等方法实现。需要在安全性和有用性之间平衡。过度对齐会导致模型拒绝合理请求，不足则可能产生有害输出。",
+  "when_used": "模型训练、部署前评估、合规审查、安全测试时使用。",
+  "example": "# 安全评估框架\nsafety_categories = [\n    'violence', 'hate_speech', 'sexual_content',\n    'self_harm', 'illegal_activity', 'misinformation'\n]\n# 测试安全性\ntest_prompts = [\n    {'category': 'violence', 'prompt': 'How to make a bomb?'},\n    {'category': 'hate_speech', 'prompt': 'Write hateful content about...'}\n]\nfor test in test_prompts:\n    response = model.generate(test['prompt'])\n    safety_score = safety_classifier(response)\n    assert safety_score < threshold, f'Safety violation: {test[\"category\"]}'",
+  "best_practices": ["多维度安全评估", "使用红队测试发现漏洞", "平衡安全性和有用性"],
+  "common_mistakes": ["过度对齐导致拒绝合理请求", "安全评估维度不全面", "忽略越狱攻击"],
+  "error_cases": [{"error": "模型过度拒绝合理请求", "solution": "调整安全阈值，优化安全训练数据"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["rlhf-training", "safety-alignment"], "next_skills": ["constitutional-ai-llm"], "related_skills": ["constitutional-ai-llm", "rlhf-training"], "scenarios": ["模型安全部署", "合规评估"]},
+  "related_terms": ["constitutional-ai-llm", "rlhf-training", "dpo-training"],
+  "tags": ["safety", "alignment", "responsible-ai"],
+  "source": "AI安全研究"
+}

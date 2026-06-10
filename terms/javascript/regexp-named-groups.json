@@ -1,0 +1,19 @@
+{
+  "id": "js_regexp_named_groups",
+  "term": "RegExp Named Capture Groups",
+  "translation": "正则表达式命名捕获组",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "ES2018 引入的正则表达式命名捕获组语法 (?<name>...)，通过名称而非索引引用捕获组，提高可读性。",
+  "actual_meaning": "命名捕获组使用 (?<name>pattern) 语法，捕获结果可通过 groups.name 访问。比位置索引更直观，特别在复杂正则中有多个捕获组时。在 String.prototype.replace 中可使用 $<name> 引用。",
+  "when_used": "1. 日期解析\n2. URL 路径参数提取\n3. 日志解析\n4. 复杂文本结构提取",
+  "example": "```javascript\n// 命名捕获组\nconst dateRe = /(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})/;\nconst match = '2024-03-15'.match(dateRe);\nconsole.log(match.groups); // { year: '2024', month: '03', day: '15' }\nconsole.log(match.groups.year); // '2024'\n\n// URL 路径解析\nconst urlRe = /^\\/(?<resource>\\w+)\\/(?<id>\\d+)(?:\\/(?<action>\\w+))?$/;\nconst urlMatch = '/users/123/edit'.match(urlRe);\nconsole.log(urlMatch.groups); // { resource: 'users', id: '123', action: 'edit' }\n\n// 替换中使用命名组\nconst result = '2024-03-15'.replace(dateRe, '$<month>/$<day>/$<year>');\nconsole.log(result); // '03/15/2024'\n\n// 结构化日志解析\nconst logRe = /\\[(?<level>\\w+)\\]\\s+(?<timestamp>[\\d:T-]+)\\s+(?<message>.+)/;\nconst log = '[ERROR] 2024-03-15T14:30:00 Connection timeout';\nconst logMatch = log.match(logRe);\nconsole.log(logMatch.groups);\n// { level: 'ERROR', timestamp: '2024-03-15T14:30:00', message: 'Connection timeout' }\n\n// 结构化赋值\nconst { year, month, day } = '2024-03-15'.match(dateRe).groups;\nconsole.log(year, month, day); // '2024' '03' '15'\n```",
+  "best_practices": ["使用有意义的组名描述捕获内容", "复杂正则优先使用命名组替代位置索引", "在 replace 中使用 $<name> 引用", "结合解构赋值简化代码"],
+  "common_mistakes": ["组名不能以数字开头", "组名不能包含特殊字符", "不同浏览器/引擎对组名的字符集支持不同", "命名组和位置索引可以同时使用"],
+  "error_cases": [{"error": "Invalid named capture group", "solution": "组名必须是有效的标识符（字母开头，仅含字母数字下划线）"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["regex"], "next_skills": ["regexp-lookbehind"], "related_skills": ["regexp-dotall", "regexp-unicode-property"], "scenarios": ["文本解析", "日志处理", "URL 路由"]},
+  "related_terms": ["regexp-lookbehind", "regexp-dotall", "regex"],
+  "tags": ["javascript", "ES2018", "正则", "命名组"],
+  "source": "开发者知识图谱"
+}

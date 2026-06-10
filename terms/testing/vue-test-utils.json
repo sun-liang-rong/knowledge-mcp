@@ -1,0 +1,37 @@
+{
+  "id": "testing_vue_test_utils",
+  "term": "Vue Test Utils",
+  "translation": "Vue测试工具",
+  "layer": "框架层",
+  "category": "testing",
+  "sub_category": "软件测试",
+  "difficulty": "intermediate",
+  "definition": "Vue.js官方提供的单元测试工具库，提供挂载组件、模拟交互和断言输出的API。",
+  "actual_meaning": "Vue Test Utils是Vue组件单元测试的官方工具，提供mount和shallowMount方法来创建组件实例。它封装了Vue的响应式系统，支持测试props、events、slots、Vuex/Pinia状态管理等。配合Jest或Vitest使用，是Vue项目测试的标准方案。",
+  "when_used": "1. 测试Vue组件逻辑时\n2. 测试组件props和events时\n3. 测试Vuex/Pinia集成时\n4. 测试组件插槽时\n5. 测试表单交互和验证时",
+  "example": "```javascript\nimport { mount, shallowMount } from '@vue/test-utils';\nimport Counter from './Counter.vue';\n\ntest('计数器增加功能', () => {\n  const wrapper = mount(Counter, {\n    props: { initialCount: 0 }\n  });\n\n  // 查找元素\n  const button = wrapper.find('button.increment');\n  expect(button.exists()).toBe(true);\n\n  // 触发事件\n  button.trigger('click');\n  expect(wrapper.text()).toContain('Count: 1');\n\n  // 检查 emitted 事件\n  expect(wrapper.emitted('update')).toHaveLength(1);\n  expect(wrapper.emitted('update')[0]).toEqual([1]);\n});\n\n// 测试组件插槽\ntest('渲染插槽内容', () => {\n  const wrapper = mount(Card, {\n    slots: {\n      default: '<p>卡片内容</p>',\n      header: '<h2>标题</h2>'\n    }\n  });\n\n  expect(wrapper.find('h2').text()).toBe('标题');\n  expect(wrapper.find('p').text()).toBe('卡片内容');\n});\n\n// 测试 Pinia store\nimport { createTestingPinia } from '@pinia/testing';\nimport UserProfile from './UserProfile.vue';\n\ntest('显示用户信息', () => {\n  const wrapper = mount(UserProfile, {\n    global: {\n      plugins: [createTestingPinia({\n        initialState: {\n          user: { name: '张三', role: 'admin' }\n        }\n      })]\n    }\n  });\n\n  expect(wrapper.text()).toContain('张三');\n});\n```",
+  "common_misunderstanding": "1. mount和shallowMount一样：mount渲染完整子组件树，shallowMount只渲染一层，性能更好但测试不完整\n2. Vue 2和Vue 3的API相同：Vue 3版本的API有较大变化，如createLocalVue被移除\n3. 必须用mount：简单组件可以用shallowMount减少渲染开销",
+  "error_cases": [
+    {
+      "error": "Cannot find element with selector",
+      "description": "选择器写错或元素未正确渲染",
+      "solution": "使用wrapper.html()查看渲染结果，检查选择器"
+    },
+    {
+      "error": "Do not mount components when using Pinia outside of \"app.use()\"",
+      "description": "Pinia未正确注入测试环境",
+      "solution": "使用createTestingPinia插件并配置global.plugins"
+    },
+    {
+      "error": "Wrapper methods not working after async update",
+      "description": "异步更新后断言未等待DOM更新",
+      "solution": "使用await wrapper.vm.$nextTick()或await flushPromises()"
+    }
+  ],
+  "related_terms": ["vue", "vitest", "jest", "unit-testing", "testing-library"],
+  "tags": ["testing", "软件测试", "Vue", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

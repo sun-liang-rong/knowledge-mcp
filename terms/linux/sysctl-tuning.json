@@ -1,0 +1,19 @@
+{
+  "id": "linux_sysctl-tuning",
+  "term": "sysctl Tuning",
+  "translation": "sysctl 调优",
+  "layer": "最佳实践层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "sysctl 是 Linux 内核参数的运行时调整工具，通过 /proc/sys/ 或 /etc/sysctl.conf 修改内核行为，优化网络、内存和安全配置。",
+  "实际_mean性": "sysctl 调优是服务器性能优化的重要环节，特别是网络参数对高并发服务影响显著。",
+  "when_used": "需要优化服务器网络性能或调整内核行为时使用。",
+  "example": "# 查看参数\nsysctl net.ipv4.tcp_max_syn_backlog\nsysctl -a | grep tcp\n\n# 临时设置\nsudo sysctl -w net.ipv4.ip_forward=1\nsudo sysctl -w net.core.somaxconn=65535\n\n# 永久设置 (/etc/sysctl.d/99-tuning.conf)\n# 网络优化\nnet.core.somaxconn = 65535\nnet.ipv4.tcp_max_syn_backlog = 65535\nnet.ipv4.tcp_fin_timeout = 15\nnet.ipv4.tcp_tw_reuse = 1\nnet.ipv4.ip_local_port_range = 1024 65535\nnet.core.netdev_max_backlog = 65535\n\n# 内存优化\nvm.swappiness = 10\nvm.overcommit_memory = 1\n\n# 应用配置\nsudo sysctl --system",
+  "best_practices": ["创建 /etc/sysctl.d/ 下的自定义配置文件", "修改后用 sysctl -p 测试", "记录每个参数的作用", "使用 benchmark 验证调优效果"],
+  "common_mistakes": ["参数拼写错误导致设置无效", "未测试直接应用到生产环境", "过度调优导致系统不稳定"],
+  "error_cases": [{"error": "No such file or directory", "solution": "检查内核是否编译了对应的模块"}, {"error": "Invalid argument", "solution": "检查参数值是否在有效范围内"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["linux-basics"], "next_skills": ["ulimit-cgroup"], "related_skills": ["kernel-module"], "scenarios": ["网络优化", "内存调优", "安全加固", "高并发配置"]},
+  "related_terms": ["ulimit-cgroup", "kernel-module"],
+  "tags": ["sysctl", "kernel", "tuning", "performance"],
+  "source": "Linux Kernel Documentation - sysctl"
+}

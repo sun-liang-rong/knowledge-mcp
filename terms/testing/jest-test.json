@@ -1,0 +1,19 @@
+{
+  "id": "testing_jest_test",
+  "term": "Jest",
+  "translation": "Jest测试框架",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "Facebook开发的JavaScript测试框架，提供开箱即用的测试运行器、断言库、Mock功能和代码覆盖率。",
+  "actual_meaning": "Jest是JavaScript生态中最流行的测试框架。内置测试运行器、断言库（expect）、Mock功能（jest.fn/jest.mock）和代码覆盖率。支持快照测试、并行执行和智能重试。零配置即可使用，支持TypeScript、React、Vue等。社区插件丰富。",
+  "when_used": "1. 单元测试\n2. 组件测试\n3. 快照测试\n4. Mock和Stub",
+  "example": "```javascript\n// sum.js\nfunction sum(a, b) {\n  return a + b;\n}\nmodule.exports = sum;\n\n// sum.test.js\nconst sum = require('./sum');\n\ndescribe('sum', () => {\n  test('adds 1 + 2 to equal 3', () => {\n    expect(sum(1, 2)).toBe(3);\n  });\n\n  test('handles negative numbers', () => {\n    expect(sum(-1, 1)).toBe(0);\n  });\n});\n\n// Mock示例\ndescribe('fetchData', () => {\n  test('fetches data from API', async () => {\n    const mockFetch = jest.fn().mockResolvedValue({\n      json: () => ({ data: 'test' })\n    });\n    global.fetch = mockFetch;\n\n    const result = await fetchData('/api/data');\n    expect(result).toEqual({ data: 'test' });\n    expect(mockFetch).toHaveBeenCalledWith('/api/data');\n  });\n});\n\n// 快照测试\ntest('component renders correctly', () => {\n  const tree = renderer.create(<Button label=\"Click\" />).toJSON();\n  expect(tree).toMatchSnapshot();\n});\n```",
+  "best_practices": ["使用describe组织测试用例", "使用jest.fn()和jest.mock()进行Mock", "配置collectCoverage生成覆盖率报告"],
+  "common_mistakes": ["Mock未清理导致测试间污染", "快照测试更新不及时导致误报", "异步测试未使用async/await"],
+  "error_cases": [{"error": "Cannot find module", "solution": "检查模块路径和jest配置中的moduleNameMapper"}, {"error": "Timeout", "solution": "增加jest.setTimeout或测试超时配置"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["vitest-test", "testing-library"], "related_skills": ["vitest-test"], "scenarios": ["单元测试", "组件测试"]},
+  "related_terms": ["testing_vitest_test"],
+  "tags": ["testing", "Jest", "单元测试", "JavaScript", "Facebook"],
+  "source": "开发者知识图谱"
+}

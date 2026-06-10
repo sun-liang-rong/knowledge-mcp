@@ -1,0 +1,19 @@
+{
+  "id": "github_github-step-output",
+  "term": "step outputs",
+  "translation": "GitHub Actions步骤输出",
+  "layer": "术语层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Actions中步骤（step）通过$GITHUB_OUTPUT文件设置的输出变量，可在同一作业的后续步骤中通过steps.<step_id>.outputs引用。",
+  "actual_meaning": "步骤输出是同一作业内步骤间传递数据的标准方式。通过id标识步骤，使用>> $GITHUB_OUTPUT写入键值对。替代了已废弃的set-output命令。",
+  "when_used": "1. 传递构建结果（镜像tag、版本号）\n2. 根据步骤结果条件化后续步骤\n3. 收集测试结果\n4. 动态计算参数\n5. 步骤间共享数据",
+  "example": "```yaml\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - id: version\n        run: |\n          VERSION=\"1.0.${{ github.run_number }}\"\n          echo \"version=$VERSION\" >> $GITHUB_OUTPUT\n          echo \"major=1\" >> $GITHUB_OUTPUT\n          echo \"minor=0\" >> $GITHUB_OUTPUT\n\n      - id: build\n        run: |\n          echo \"image=myapp:${{ steps.version.outputs.version }}\" >> $GITHUB_OUTPUT\n          echo \"digest=sha256:abc123\" >> $GITHUB_OUTPUT\n\n      - name: Use outputs\n        run: |\n          echo \"Version: ${{ steps.version.outputs.version }}\"\n          echo \"Image: ${{ steps.build.outputs.image }}\"\n          echo \"Digest: ${{ steps.build.outputs.digest }}\"\n\n      # 多行输出\n      - id: multiline\n        run: |\n          echo \"content<<EOF\" >> $GITHUB_OUTPUT\n          echo \"line 1\" >> $GITHUB_OUTPUT\n          echo \"line 2\" >> $GITHUB_OUTPUT\n          echo \"EOF\" >> $GITHUB_OUTPUT\n\n      - name: Read multiline\n        run: echo \"${{ steps.multiline.outputs.content }}\"\n```",
+  "best_practices": ["使用描述性的step id", "用echo ... >> $GITHUB_OUTPUT替代废弃的set-output", "多行内容使用EOF分隔符"],
+  "common_mistakes": ["使用已废弃的::set-output命令", "step id包含特殊字符", "输出值包含换行符未用EOF处理"],
+  "error_cases": [{"error": "steps context not available", "solution": "确保step id与引用一致"}, {"error": "Output not set", "solution": "确认使用>> $GITHUB_OUTPUT而非标准输出"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["actions-workflow"], "next_skills": ["github-job-output"], "related_skills": ["github-expression"], "scenarios": ["数据传递", "动态流水线"]},
+  "related_terms": ["github-job-output", "github-expression", "github-default-variables"],
+  "tags": ["github", "actions", "outputs", "steps"],
+  "source": "GitHub Actions文档 outputs"
+}

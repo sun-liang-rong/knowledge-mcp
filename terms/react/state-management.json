@@ -1,0 +1,51 @@
+{
+  "id": "react_state_management",
+  "term": "State Management",
+  "translation": "状态管理",
+  "category": "react",
+  "sub_category": "核心概念",
+  "difficulty": "intermediate",
+  "definition": "在React应用中管理共享状态的技术和模式。",
+  "实际含义": "状态管理是React应用架构的核心。随着应用规模增长，组件间共享状态变得复杂。React提供了useState、useContext等内置方案，社区提供了Redux、Zustand、Jotai等状态管理库。选择合适的方案取决于应用复杂度和团队偏好。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["react_hooks"],
+    "next_skills": ["redux", "zustand"],
+    "related_skills": ["react", "context", "hooks"],
+    "scenarios": ["复杂应用", "多组件共享状态", "异步操作"]
+  },
+  "when_used": [
+    "多个组件需要共享状态时",
+    "状态逻辑复杂时",
+    "需要状态持久化时",
+    "需要中间件支持时"
+  ],
+  "example": "```tsx\n// 1. useState - 本地状态\nimport { useState } from 'react';\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  \n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button onClick={() => setCount(count + 1)}>Increment</button>\n    </div>\n  );\n}\n\n// 2. useReducer - 复杂状态逻辑\nimport { useReducer } from 'react';\n\ninterface State {\n  count: number;\n  step: number;\n}\n\ntype Action = \n  | { type: 'increment' }\n  | { type: 'decrement' }\n  | { type: 'setStep'; payload: number };\n\nfunction reducer(state: State, action: Action): State {\n  switch (action.type) {\n    case 'increment':\n      return { ...state, count: state.count + state.step };\n    case 'decrement':\n      return { ...state, count: state.count - state.step };\n    case 'setStep':\n      return { ...state, step: action.payload };\n    default:\n      return state;\n  }\n}\n\nfunction Counter() {\n  const [state, dispatch] = useReducer(reducer, { count: 0, step: 1 });\n  \n  return (\n    <div>\n      <p>Count: {state.count}</p>\n      <button onClick={() => dispatch({ type: 'increment' })}>+</button>\n      <button onClick={() => dispatch({ type: 'decrement' })}>-</button>\n    </div>\n  );\n}\n\n// 3. Context API - 跨组件共享\nimport { createContext, useContext, useReducer } from 'react';\n\nconst ThemeContext = createContext<{\n  theme: string;\n  toggleTheme: () => void;\n} | null>(null);\n\nfunction themeReducer(state: string, action: { type: string }): string {\n  switch (action.type) {\n    case 'toggle':\n      return state === 'light' ? 'dark' : 'light';\n    default:\n      return state;\n  }\n}\n\nfunction ThemeProvider({ children }: { children: React.ReactNode }) {\n  const [theme, dispatch] = useReducer(themeReducer, 'light');\n  \n  const toggleTheme = () => dispatch({ type: 'toggle' });\n  \n  return (\n    <ThemeContext.Provider value={{ theme, toggleTheme }}>\n      {children}\n    </ThemeContext.Provider>\n  );\n}\n\nfunction useTheme() {\n  const context = useContext(ThemeContext);\n  if (!context) {\n    throw new Error('useTheme must be used within ThemeProvider');\n  }\n  return context;\n}\n\n// 4. Zustand - 轻量级状态管理\nimport { create } from 'zustand';\nimport { devtools, persist } from 'zustand/middleware';\n\ninterface TodoStore {\n  todos: { id: number; text: string; completed: boolean }[];\n  addTodo: (text: string) => void;\n  toggleTodo: (id: number) => void;\n  removeTodo: (id: number) => void;\n}\n\nconst useTodoStore = create<TodoStore>()(\n  devtools(\n    persist(\n      (set) => ({\n        todos: [],\n        \n        addTodo: (text) => set((state) => ({\n          todos: [...state.todos, {\n            id: Date.now(),\n            text,\n            completed: false\n          }]\n        })),\n        \n        toggleTodo: (id) => set((state) => ({\n          todos: state.todos.map(todo =>\n            todo.id === id ? { ...todo, completed: !todo.completed } : todo\n          )\n        })),\n        \n        removeTodo: (id) => set((state) => ({\n          todos: state.todos.filter(todo => todo.id !== id)\n        }))\n      }),\n      { name: 'todo-store' }\n    )\n  )\n);\n\nfunction TodoApp() {\n  const { todos, addTodo, toggleTodo, removeTodo } = useTodoStore();\n  \n  return (\n    <div>\n      {todos.map(todo => (\n        <div key={todo.id}>\n          <span\n            style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}\n            onClick={() => toggleTodo(todo.id)}\n          >\n            {todo.text}\n          </span>\n          <button onClick={() => removeTodo(todo.id)}>Delete</button>\n        </div>\n      ))}\n      <button onClick={() => addTodo('New Todo')}>Add</button>\n    </div>\n  );\n}\n\n// 5. Jotai - 原子状态\nimport { atom, useAtom } from 'jotai';\n\nconst countAtom = atom(0);\nconst doubleCountAtom = atom((get) => get(countAtom) * 2);\n\nfunction Counter() {\n  const [count, setCount] = useAtom(countAtom);\n  const [doubleCount] = useAtom(doubleCountAtom);\n  \n  return (\n    <div>\n      <p>Count: {count}</p>\n      <p>Double: {doubleCount}</p>\n      <button onClick={() => setCount(count + 1)}>Increment</button>\n    </div>\n  );\n}\n\n// 6. React Query - 服务端状态\nimport { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';\n\nfunction Users() {\n  const { data: users, isLoading } = useQuery({\n    queryKey: ['users'],\n    queryFn: () => fetch('/api/users').then(res => res.json())\n  });\n  \n  const queryClient = useQueryClient();\n  \n  const mutation = useMutation({\n    mutationFn: (newUser: any) =>\n      fetch('/api/users', {\n        method: 'POST',\n        body: JSON.stringify(newUser)\n      }),\n    onSuccess: () => {\n      queryClient.invalidateQueries({ queryKey: ['users'] });\n    }\n  });\n  \n  if (isLoading) return <div>Loading...</div>;\n  \n  return (\n    <div>\n      {users?.map((user: any) => (\n        <div key={user.id}>{user.name}</div>\n      ))}\n      <button onClick={() => mutation.mutate({ name: 'John' })}>\n        Add User\n      </button>\n    </div>\n  );\n}\n```",
+  "common_misunderstanding": [
+    "所有状态都需要全局管理：应该尽可能使用本地状态",
+    "状态管理库总是必要的：很多应用不需要额外的状态管理",
+    "Redux很复杂：Redux Toolkit大大简化了Redux"
+  ],
+  "error_cases": [
+    {
+      "error": "不必要的重新渲染",
+      "description": "状态变化导致大量组件重新渲染",
+      "solution": "使用选择器、memo、useMemo优化"
+    },
+    {
+      "error": "状态不一致",
+      "description": "多个状态源导致数据不一致",
+      "solution": "单一数据源，使用状态管理库"
+    },
+    {
+      "error": "性能问题",
+      "description": "状态更新频繁导致性能下降",
+      "solution": "批量更新，使用防抖，优化状态结构"
+    }
+  ],
+  "related_terms": ["react", "redux", "zustand", "jotai", "context", "hooks"],
+  "tags": ["React", "状态管理", "Redux", "Zustand"],
+  "source": "React官方文档, Redux文档, Zustand文档, Jotai文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

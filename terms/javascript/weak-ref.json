@@ -1,0 +1,32 @@
+{
+  "id": "js_weak_ref",
+  "term": "WeakRef",
+  "translation": "弱引用",
+  "layer": "概念层",
+  "category": "javascript",
+  "sub_category": "JavaScript核心",
+  "difficulty": "advanced",
+  "definition": "WeakRef 是一个弱引用对象，持有对另一个对象的弱引用，不会阻止该对象被垃圾回收。通过 deref() 方法获取被引用的对象，如果对象已被回收则返回 undefined。",
+  "actual_meaning": "在实际开发中，WeakRef 用于实现缓存、对象池等允许被引用对象被回收的场景。典型的用法是构建大型对象的缓存：当内存紧张时，缓存中的对象可以被 GC 自动回收，而不是像 Map 那样一直强引用导致内存增长。WeakRef 与 FinalizationRegistry 配合使用可以实现更完善的缓存淘汰策略。",
+  "when_used": "1. 实现大对象缓存，允许内存不足时自动回收\n2. 对象池/连接池中缓存对象引用，允许不活跃对象被回收\n3. 与 FinalizationRegistry 配合实现缓存淘汰通知\n4. 事件监听器中避免强引用导致的内存泄漏",
+  "example": "```javascript\n// 基本用法\nlet obj = { name: '大对象', data: new Array(1000000) };\nconst weakRef = new WeakRef(obj);\n\nconsole.log(weakRef.deref()); // { name: '大对象', ... }\n\nobj = null; // 移除强引用\n// GC 后 weakRef.deref() 将返回 undefined\n\n// 缓存示例\nconst cache = new Map();\nfunction getCachedObject(key, factory) {\n  const ref = cache.get(key);\n  if (ref) {\n    const obj = ref.deref();\n    if (obj) return obj; // 缓存命中\n  }\n  const newObj = factory();\n  cache.set(key, new WeakRef(newObj));\n  return newObj;\n}\n\n// 配合 FinalizationRegistry 清理缓存条目\nconst registry = new FinalizationRegistry((key) => {\n  cache.delete(key); // 对象被回收时清理缓存映射\n});\n```",
+  "common_misunderstanding": "1. 认为 WeakRef.deref() 返回的值是稳定的，实际上每次 deref() 都可能返回 undefined（如果对象已被回收），必须每次都检查\n2. 误用 WeakRef 做普通引用，对不应被回收的对象使用 WeakRef，导致对象被意外回收",
+  "error_cases": [
+    {
+      "error": "TypeError",
+      "description": "对非对象类型（如数字、字符串、Symbol）使用 WeakRef 构造",
+      "solution": "WeakRef 只能引用对象（包括函数和数组等），不能引用原始值"
+    },
+    {
+      "error": "对象被意外回收",
+      "description": "仅通过 WeakRef 引用对象，没有其他强引用，对象很快被 GC 回收",
+      "solution": "确保在需要长期使用的场景中保留强引用，WeakRef 仅作为辅助缓存机制"
+    }
+  ],
+  "related_terms": ["finalization-registry", "garbage-collection", "memory-management", "weakmap-weakset"],
+  "tags": ["javascript", "核心", "内存管理", "es2021", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

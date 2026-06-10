@@ -1,0 +1,32 @@
+{
+  "id": "ai_attention",
+  "term": "Attention Mechanism",
+  "translation": "注意力机制",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "网络架构",
+  "difficulty": "advanced",
+  "definition": "让模型在处理输入时动态关注最相关部分的计算机制，通过 Query、Key、Value 的交互实现。",
+  "actual_meaning": "注意力机制是 Transformer 架构的核心。Self-Attention 让序列中每个位置都能直接关注其他所有位置，解决了 RNN 的长距离依赖问题。多头注意力(Multi-Head Attention)让模型同时从不同角度关注信息。这是 GPT、Claude 等现代 LLM 的基础技术。",
+  "when_used": "1. 理解 Transformer 和 LLM 的核心工作原理\n2. 设计和优化注意力相关的模型架构\n3. 分析模型的可解释性(注意力权重可视化)",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\nimport math\n\nclass MultiHeadAttention(nn.Module):\n    def __init__(self, d_model=768, n_heads=12):\n        super().__init__()\n        self.d_model = d_model\n        self.n_heads = n_heads\n        self.d_k = d_model // n_heads\n\n        self.W_q = nn.Linear(d_model, d_model)\n        self.W_k = nn.Linear(d_model, d_model)\n        self.W_v = nn.Linear(d_model, d_model)\n        self.W_o = nn.Linear(d_model, d_model)\n\n    def forward(self, x, mask=None):\n        batch_size, seq_len, _ = x.shape\n\n        # 线性变换得到 Q, K, V\n        Q = self.W_q(x).view(batch_size, seq_len, self.n_heads, self.d_k).transpose(1, 2)\n        K = self.W_k(x).view(batch_size, seq_len, self.n_heads, self.d_k).transpose(1, 2)\n        V = self.W_v(x).view(batch_size, seq_len, self.n_heads, self.d_k).transpose(1, 2)\n\n        # 缩放点积注意力: Attention(Q,K,V) = softmax(QK^T / sqrt(d_k)) * V\n        scores = torch.matmul(Q, K.transpose(-2, -1)) / math.sqrt(self.d_k)\n        if mask is not None:\n            scores = scores.masked_fill(mask == 0, float('-inf'))\n        attn_weights = F.softmax(scores, dim=-1)\n        output = torch.matmul(attn_weights, V)\n\n        # 合并多头\n        output = output.transpose(1, 2).contiguous().view(batch_size, seq_len, self.d_model)\n        return self.W_o(output)\n```",
+  "common_misunderstanding": "1. 认为注意力权重就是模型的\"理解\"——注意力权重是计算产物，不完全代表语义理解\n2. 认为注意力机制只能处理文本——视觉 Transformer(ViT)将注意力应用于图像",
+  "error_cases": [
+    {
+      "error": "注意力计算复杂度过高",
+      "description": "Self-Attention 的复杂度是 O(n²)，长序列计算量巨大",
+      "solution": "使用 Flash Attention 优化，或采用稀疏注意力、线性注意力等高效变体"
+    },
+    {
+      "error": "注意力退化(Attention Collapse)",
+      "description": "深层 Transformer 中注意力分布过于均匀，失去区分能力",
+      "solution": "使用注意力温度缩放、残差连接、合适的初始化策略"
+    }
+  ],
+  "related_terms": ["transformer", "neural-network", "recurrent"],
+  "tags": ["ai", "网络架构", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

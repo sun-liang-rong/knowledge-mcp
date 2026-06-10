@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_envoy-proxy",
+  "term": "Envoy Proxy",
+  "translation": "Envoy 代理",
+  "layer": "架构层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "高性能的 L7 代理和通信总线，是 Istio、Gateway API 等项目的数据平面",
+  "actual_meaning": "Envoy 作为边车代理或网关代理，处理所有入站和出站流量，提供负载均衡、熔断、可观测性等功能",
+  "when_used": "理解服务网格数据平面工作原理，或直接配置 Envoy 代理时",
+  "example": "# Envoy 配置片段（通过 xDS API 动态下发）\nstatic_resources:\n  listeners:\n    - name: listener_0\n      address:\n        socket_address:\n          address: 0.0.0.0\n          port_value: 8080\n      filter_chains:\n        - filters:\n            - name: envoy.filters.network.http_connection_manager\n              typed_config:\n                \"@type\": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager\n                stat_prefix: ingress_http\n                route_config:\n                  virtual_hosts:\n                    - name: local_service\n                      domains: [\"*\"]\n                      routes:\n                        - match: { prefix: \"/\" }\n                          route: { cluster: some_service }",
+  "best_practices": ["了解 Envoy 的 xDS API 动态配置机制", "监控 Envoy 的管理端口 15000", "合理配置连接池和熔断参数"],
+  "common_mistakes": ["手动修改 Envoy 配置被控制面覆盖", "不了解 xDS 导致配置调试困难", "忽略 Envoy 自身资源消耗"],
+  "error_cases": [{"error": "Envoy 返回 503 NR (No Route)", "solution": "检查 Envoy 路由配置，使用 admin 接口 /config_dump 查看当前配置"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kubernetes_service-mesh"], "next_skills": ["kubernetes_istio-gateway"], "related_skills": ["kubernetes_istio-gateway", "kubernetes_telemetry"], "scenarios": ["服务网格数据面", "API 网关"]},
+  "related_terms": ["service-mesh", "istio-gateway", "istio-virtual-service"],
+  "tags": ["proxy", "service-mesh", "data-plane"],
+  "source": "https://www.envoyproxy.io/"
+}

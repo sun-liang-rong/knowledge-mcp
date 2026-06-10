@@ -1,0 +1,19 @@
+{
+  "id": "git_clean",
+  "term": "git clean",
+  "translation": "Git 清理",
+  "layer": "工具层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "Git 命令，删除工作目录中未被 Git 跟踪的文件，用于清理构建产物和临时文件。",
+  "actual_meaning": "git clean 删除未跟踪文件，操作不可逆。配合 -n 预览和 -f 强制执行。常用于清理构建产物、恢复干净的工作目录。",
+  "when_used": "清理构建产物、恢复干净工作目录、CI 环境清理、删除未跟踪的临时文件。",
+  "example": "# 预览将被删除的文件\ngit clean -n\n# 删除未跟踪文件\ngit clean -f\n# 删除未跟踪文件和目录\ngit clean -fd\n# 包含被 .gitignore 忽略的文件\ngit clean -fdx",
+  "best_practices": ["先用 -n 预览再执行", "使用 -d 同时清理目录", "谨慎使用 -x 删除被忽略文件", "配合 git reset --hard 恢复完全干净状态"],
+  "common_mistakes": ["忘记 -f 导致命令不执行", "误删重要未跟踪文件", "使用 -x 删除了 .env 等配置文件"],
+  "error_cases": [{"error": "clean requires -f or -n", "solution": "添加 -f 参数强制执行"}, {"error": "untracked file deleted unexpectedly", "solution": "使用 .gitignore 保护重要文件"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["branch"], "next_skills": ["git-archive"], "related_skills": ["git-archive", "git-bundle"], "scenarios": ["构建清理", "目录恢复", "CI 清理"]},
+  "related_terms": ["git-archive", "reset"],
+  "tags": ["git", "clean", "utility", "housekeeping"],
+  "source": "https://git-scm.com/docs/git-clean"
+}

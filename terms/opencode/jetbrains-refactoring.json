@@ -1,0 +1,19 @@
+{
+  "id": "opencode_jetbrains-refactoring",
+  "term": "JetBrains Refactoring",
+  "translation": "JetBrains重构",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "JetBrains IDE的重构工具集，支持安全的代码结构修改，包括重命名、提取方法、内联、移动等操作。",
+  "actual_meaning": "JetBrains的重构功能是业界最强大的之一。它理解代码语义，能安全地跨文件修改。重命名会更新所有引用，提取方法会正确处理变量作用域。",
+  "when_used": "1. 重命名变量/方法/类\n2. 提取方法/变量/常量\n3. 内联代码\n4. 移动类/方法\n5. 更改方法签名",
+  "example": "```bash\n# 重构快捷键\nShift+F6: 重命名\nCtrl+Alt+M: 提取方法\nCtrl+Alt+V: 提取变量\nCtrl+Alt+C: 提取常量\nCtrl+Alt+P: 提取参数\nF6: 移动\nCtrl+Alt+N: 内联\n\n# 重构操作\n# 1. 重命名 (Shift+F6)\n# - 更新所有引用\n# - 更新字符串中的引用\n# - 更新注释中的引用\n\n# 2. 提取方法 (Ctrl+Alt+M)\n# - 选择代码\n# - 输入方法名\n# - 自动处理参数和返回值\n\n# 3. 更改签名 (Ctrl+F6)\n# - 添加/删除参数\n# - 重命名参数\n# - 更改返回类型\n```\n\n```java\n// 重构示例\n// 原始代码\npublic void process() {\n    String name = user.getName();\n    int age = user.getAge();\n    System.out.println(name + \" is \" + age);\n}\n\n// 提取方法后\npublic void process() {\n    printUserInfo(user);\n}\n\nprivate void printUserInfo(User user) {\n    String name = user.getName();\n    int age = user.getAge();\n    System.out.println(name + \" is \" + age);\n}\n```\n\n```bash\n# 安全重构\n# 1. 重构前先运行测试\n# 2. 使用Preview查看变更\n# 3. 分步重构而非一次性\n# 4. 重构后验证\n```",
+  "best_practices": ["重构前先运行测试", "使用Preview查看变更范围", "小步重构"],
+  "common_mistakes": ["不看Preview直接重构", "重构后不运行测试", "一次性重构太多"],
+  "error_cases": [{"error": "Refactoring would break", "solution": "查看冲突并手动解决"}, {"error": "References not updated", "solution": "检查是否在字符串或注释中"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["jetbrains-inspection"], "next_skills": [], "related_skills": ["jetbrains-debugger"], "scenarios": ["代码重构", "安全修改"]},
+  "related_terms": ["jetbrains-inspection", "jetbrains-debugger"],
+  "tags": ["jetbrains", "refactoring", "code-quality"],
+  "source": "JetBrains文档 Refactoring"
+}

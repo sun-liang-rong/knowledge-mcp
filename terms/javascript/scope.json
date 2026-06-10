@@ -1,0 +1,25 @@
+{
+  "id": "js_scope",
+  "term": "JavaScript Scope",
+  "translation": "JavaScript作用域",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "变量和函数的可访问范围。",
+  "实际含义": "作用域决定了变量的可见性和生命周期。JavaScript有全局作用域、函数作用域、块级作用域。理解作用域对于避免变量冲突和理解闭包非常重要。",
+  "when_used": "1. 变量管理\n2. 闭包\n3. 模块化\n4. 命名冲突\n5. 内存管理",
+  "example": "```javascript\n// 1. 全局作用域\nconst global = 'global';\n\n// 2. 函数作用域\nfunction foo() {\n  const local = 'local';\n  console.log(local); // 'local'\n}\n// console.log(local); // ReferenceError\n\n// 3. 块级作用域\nif (true) {\n  let block = 'block';\n  const block2 = 'block';\n}\n// console.log(block); // ReferenceError\n\n// 4. var vs let/const\nfunction test() {\n  var a = 1; // 函数作用域\n  let b = 2; // 块级作用域\n  const c = 3; // 块级作用域\n}\n\n// 5. 作用域链\nfunction outer() {\n  const a = 1;\n  function inner() {\n    const b = 2;\n    console.log(a); // 访问外部作用域\n  }\n}\n\n// 6. 闭包\nfunction createCounter() {\n  let count = 0;\n  return {\n    increment: () => ++count,\n    getCount: () => count\n  };\n}\n\n// 7. 模块作用域\n// ES Modules有自己的作用域\nexport const name = 'John';\nimport { name } from './module';\n```",
+  "best_practices": ["使用const/let代替var", "最小化全局变量", "理解闭包"],
+  "common_mistakes": ["var变量提升", "块级作用域误解", "闭包内存泄漏"],
+  "error_cases": [{"error": "变量未定义", "solution": "检查作用域和声明"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript"],
+    "next_skills": ["closure", "modules"],
+    "related_skills": ["closure", "hoisting", "this"],
+    "scenarios": ["变量管理", "模块化", "闭包"]
+  },
+  "related_terms": ["closure", "hoisting", "block_scope", "function_scope"],
+  "tags": ["JavaScript", "作用域", "核心概念"],
+  "source": "MDN JavaScript文档, JavaScript高级程序设计"
+}

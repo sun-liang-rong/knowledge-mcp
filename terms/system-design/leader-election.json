@@ -1,0 +1,19 @@
+{
+  "id": "system-design_leader-election",
+  "term": "Leader Election",
+  "translation": "选主/领导者选举",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "在分布式集群中选出一个节点作为领导者，负责协调其他节点的工作",
+  "actual_meaning": "通过共识算法（如Raft）或协调服务（如ZooKeeper）实现，是很多分布式系统的基础机制",
+  "when_used": "数据库主从切换、任务调度、分布式锁",
+  "example": "// ZooKeeper选主\nfunction tryElect() {\n  const myPath = zk.create('/election/candidate-', { ephemeral: true, sequential: true });\n  const candidates = zk.getChildren('/election');\n  const smallest = candidates.sort()[0];\n  if (myPath.endsWith(smallest)) {\n    becomeLeader();\n  } else {\n    watchPrevious(candidates, myPath);\n  }\n}",
+  "best_practices": ["使用租约机制避免频繁选举", "选举期间停止写入", "快速检测旧主并降级"],
+  "common_mistakes": ["选举超时设置过短导致频繁选主", "新主产生后旧主不释放资源"],
+  "error_cases": [{"error": "双主同时写入导致数据不一致", "solution": "使用epoch/term编号，新主产生后旧主的写入被拒绝"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["共识算法", "分布式协调"], "next_skills": ["distributed-lock", "split-brain"], "related_skills": ["consensus-sd", "crash-fault"], "scenarios": ["数据库集群", "任务调度"]},
+  "related_terms": ["consensus-sd", "split-brain", "distributed-lock"],
+  "tags": ["分布式", "协调", "高可用"],
+  "source": "分布式系统设计"
+}

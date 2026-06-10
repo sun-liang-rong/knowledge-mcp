@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_istio-virtual-service",
+  "term": "Istio VirtualService",
+  "translation": "Istio 虚拟服务",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Istio 中定义流量路由规则的资源，将请求路由到不同版本的服务",
+  "actual_meaning": "VirtualService 配置流量的路由规则，支持基于请求头、URI、权重等条件的精细路由，是实现金丝雀发布和 A/B 测试的核心资源",
+  "when_used": "需要实现流量分割、金丝雀发布、故障注入或请求重定向时",
+  "example": "apiVersion: networking.istio.io/v1beta1\nkind: VirtualService\nmetadata:\n  name: my-vsvc\nspec:\n  hosts:\n    - my-service\n  http:\n    - match:\n        - headers:\n            x-canary:\n              exact: \"true\"\n      route:\n        - destination:\n            host: my-service\n            subset: v2\n    - route:\n        - destination:\n            host: my-service\n            subset: v1\n          weight: 90\n        - destination:\n            host: my-service\n            subset: v2\n          weight: 10",
+  "best_practices": ["先配置 DestinationRule 定义 subset", "使用 match 进行精确路由", "权重总和应为 100"],
+  "common_mistakes": ["hosts 与 DestinationRule 不匹配", "subset 未在 DestinationRule 中定义", "权重配置不正确导致流量分布不符预期"],
+  "error_cases": [{"error": "金丝雀流量未按预期分配", "solution": "检查 VirtualService 的 weight 配置，确认 DestinationRule 中定义了正确的 subset"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kubernetes_istio-gateway"], "next_skills": ["kubernetes_istio-destination-rule"], "related_skills": ["kubernetes_istio-destination-rule", "kubernetes_istio-gateway"], "scenarios": ["金丝雀发布", "A/B 测试", "故障注入"]},
+  "related_terms": ["istio-gateway", "istio-destination-rule"],
+  "tags": ["istio", "traffic-management", "canary"],
+  "source": "Istio 官方文档"
+}

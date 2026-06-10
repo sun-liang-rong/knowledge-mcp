@@ -1,0 +1,27 @@
+{
+  "id": "vue_provide-inject",
+  "term": "Provide/Inject",
+  "translation": "提供/注入",
+  "layer": "概念层",
+  "category": "vue",
+  "sub_category": "组件通信",
+  "difficulty": "intermediate",
+  "definition": "Provide/Inject是Vue提供的依赖注入机制，允许祖先组件向所有后代组件提供数据，无论组件层级多深，无需通过props逐层传递。",
+  "actual_meaning": "Provide在祖先组件中提供数据，Inject在任意深度的后代组件中注入并使用这些数据。它解决了跨多层组件传递数据时的prop drilling问题。在Composition API中使用provide()和inject()函数，在Options API中使用provide和inject选项。适合传递全局配置、主题、国际化等不常变化的数据。",
+  "when_used": "1. 向深层嵌套的子组件传递数据，避免prop drilling\n2. 提供全局配置如主题颜色、语言设置\n3. 封装组件库时，父组件向子组件共享上下文信息",
+  "example": "```vue\n<!-- 祖先组件 ThemeProvider.vue -->\n<script setup>\nimport { ref, provide } from 'vue';\n\nconst theme = ref('light');\nconst toggleTheme = () => {\n  theme.value = theme.value === 'light' ? 'dark' : 'light';\n};\n\nprovide('theme', {\n  theme,\n  toggleTheme\n});\n</script>\n\n<template>\n  <slot />\n</template>\n\n<!-- 深层后代组件 ThemedButton.vue -->\n<script setup>\nimport { inject } from 'vue';\n\n// inject可以提供默认值\nconst { theme, toggleTheme } = inject('theme', {\n  theme: ref('light'),\n  toggleTheme: () => {}\n});\n</script>\n\n<template>\n  <button :class=\"theme\" @click=\"toggleTheme\">\n    当前主题: {{ theme }}\n  </button>\n</template>\n\n<!-- 使用Symbol作为注入名（避免命名冲突） -->\n<script>\n// keys.ts\nexport const ThemeKey = Symbol('theme');\n</script>\n\n<script setup>\nimport { provide, inject } from 'vue';\nimport { ThemeKey } from './keys';\n\nprovide(ThemeKey, { theme: ref('light') });\nconst { theme } = inject(ThemeKey);\n</script>\n```",
+  "common_misunderstanding": "1. 认为provide/inject是响应式的，实际上provide的值默认不是响应式的，需要传入ref或reactive\n2. 滥用provide/inject替代所有组件通信，它适合\"提供者-消费者\"模式，不适合兄弟组件通信",
+  "error_cases": [
+    {
+      "error": "inject returns undefined",
+      "description": "inject未能获取到provide的数据，通常是因为provide未在inject的祖先组件中调用",
+      "solution": "确保provide在inject的祖先组件中调用，或提供inject的默认值作为兜底"
+    }
+  ],
+  "related_terms": ["vue_composition-api", "vue_context"],
+  "tags": ["vue", "组件通信", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

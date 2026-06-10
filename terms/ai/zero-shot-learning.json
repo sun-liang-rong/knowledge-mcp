@@ -1,0 +1,19 @@
+{
+  "id": "ai_zero-shot-learning",
+  "term": "Zero-Shot Learning",
+  "translation": "零样本学习",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "模型在没有见过任何目标类别样本的情况下，仅凭类别描述或属性就能识别新类别的能力。",
+  "actual_meaning": "零样本学习的核心是利用类别之间的语义关系进行知识迁移。传统方法通过属性描述或语义嵌入空间对齐视觉和语义特征。现代方法中，CLIP等视觉-语言模型通过大规模对比学习预训练，天然支持零样本分类。大语言模型的In-Context能力也属于零样本范式。",
+  "when_used": "1. 识别训练集中不存在的类别\n2. 开放域图像分类\n3. 多语言文本分类\n4. 新兴领域知识推理\n5. 图文匹配和检索",
+  "example": "```python\nimport torch\nfrom transformers import CLIPProcessor, CLIPModel\nfrom PIL import Image\n\n# 使用CLIP进行零样本图像分类\nclass ZeroShotClassifier:\n    def __init__(self, model_name=\"openai/clip-vit-large-patch14\"):\n        self.model = CLIPModel.from_pretrained(model_name)\n        self.processor = CLIPProcessor.from_pretrained(model_name)\n    \n    def classify(self, image_path, candidate_labels):\n        \"\"\"零样本图像分类\"\"\"\n        image = Image.open(image_path)\n        \n        # 构建文本提示\n        text_descriptions = [f\"a photo of a {label}\" for label in candidate_labels]\n        \n        inputs = self.processor(\n            text=text_descriptions,\n            images=image,\n            return_tensors=\"pt\",\n            padding=True\n        )\n        \n        with torch.no_grad():\n            outputs = self.model(**inputs)\n            logits = outputs.logits_per_image\n            probs = logits.softmax(dim=-1)\n        \n        results = {label: prob.item() for label, prob in zip(candidate_labels, probs[0])}\n        return dict(sorted(results.items(), key=lambda x: x[1], reverse=True))\n\n# 使用示例\nclassifier = ZeroShotClassifier()\n\nresult = classifier.classify(\n    \"cat.jpg\",\n    [\"cat\", \"dog\", \"bird\", \"car\", \"bicycle\"]\n)\nprint(\"分类结果:\")\nfor label, prob in result.items():\n    print(f\"  {label}: {prob:.4f}\")\n\n# 使用大语言模型进行零样本文本分类\ndef zero_shot_text_classify(text, labels, client):\n    prompt = f\"\"\"请将以下文本分类到给定类别之一。\n\n文本: {text}\n\n类别: {', '.join(labels)}\n\n请只输出类别名称:\"\"\"\n    \n    response = client.chat.completions.create(\n        model=\"gpt-4\",\n        messages=[{\"role\": \"user\", \"content\": prompt}],\n        temperature=0\n    )\n    return response.choices[0].message.content.strip()\n```",
+  "best_practices": ["使用预训练的视觉-语言模型如CLIP", "构建好的文本提示提升零样本性能", "候选标签描述尽量详细具体", "结合领域知识设计属性描述"],
+  "common_mistakes": ["期望零样本达到有监督训练同等性能", "标签描述过于简短缺乏语义信息", "忽略域偏移导致零样本效果差", "不区分封闭集和开放集零样本"],
+  "error_cases": [{"error": "域偏移严重", "solution": "使用领域相关的预训练模型或进行域适应"}, {"error": "相似类别混淆", "solution": "使用更精细的类别描述或层次化分类"}, {"error": "开放集识别失败", "solution": "引入未知类别检测机制，设置置信度阈值"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["深度学习", "transfer-learning", "contrastive-learning"], "next_skills": ["open-vocabulary-detection", "foundation-models"], "related_skills": ["few-shot-learning", "clip", "vision-transformer"], "scenarios": ["开放域分类", "图文检索", "多模态理解"]},
+  "related_terms": ["few-shot-learning", "clip", "transfer-learning", "contrastive-learning", "vision-transformer"],
+  "tags": ["AI", "零样本", "CLIP", "多模态"],
+  "source": "CLIP论文(Radford et al. 2021), Zero-Shot Learning Survey"
+}

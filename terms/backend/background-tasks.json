@@ -1,0 +1,28 @@
+{
+  "id": "backend_background_tasks",
+  "term": "Background Tasks",
+  "translation": "后台任务",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "后台任务是在HTTP请求响应周期之外异步执行的任务，用于处理耗时操作而不阻塞用户请求。",
+  "actual_meaning": "将邮件发送、报表生成、数据同步等耗时操作移到后台处理，提升API响应速度。",
+  "when_used": "发送邮件/通知、数据导出、定时任务、图像处理。",
+  "example": "# Celery示例\n@app.task\ndef send_email(to, subject, body):\n    smtp.send(to, subject, body)\n\nsend_email.delay('user@example.com', 'Welcome', 'Hello!')",
+  "best_practices": [
+    "任务函数应幂等可重试",
+    "设置任务超时和重试策略",
+    "监控任务队列长度"
+  ],
+  "common_mistakes": [
+    "任务函数中访问已关闭的数据库连接",
+    "任务结果未持久化导致丢失"
+  ],
+  "error_cases": [
+    {"error": "任务队列积压", "solution": "增加worker数量或优化任务执行时间"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["message-queue"], "next_skills": ["celery", "distributed-tasks"], "related_skills": ["retry-policy", "monitoring"], "scenarios": ["异步处理", "定时任务"]},
+  "related_terms": ["message-queue", "retry-policy", "celery"],
+  "tags": ["异步处理", "任务队列", "后台执行"],
+  "source": "后端开发最佳实践"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-checkpoint-postgres",
+  "term": "LangGraph Checkpoint Postgres",
+  "translation": "LangGraph Postgres检查点",
+  "layer": "框架层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "使用PostgreSQL作为LangGraph检查点存储的实现，支持高并发、持久化和生产级可靠性，是推荐的生产环境存储方案。",
+  "实际_meaning": "在实际开发中用于生产环境的Agent状态持久化，支持多实例部署、高并发访问和数据持久化。",
+  "实际_meaning": "在实际开发中用于生产环境的Agent状态持久化，支持多实例部署、高并发访问和数据持久化。",
+  "when_used": "生产环境部署、需要高并发支持、多实例部署、数据持久化要求高的场景。",
+  "example": "from langgraph.checkpoint.postgres import PostgresSaver\nimport os\nDB_URL = os.environ['DATABASE_URL']\ncheckpointer = PostgresSaver.from_conn_string(DB_URL)\ngraph = builder.compile(checkpointer=checkpointer)\n# 配置连接池\ncheckpointer = PostgresSaver.from_conn_string(\n  DB_URL,\n  pool_size=20,\n  max_overflow=10\n)",
+  "best_practices": ["使用连接池管理数据库连接", "配置适当的索引提升查询性能", "定期归档旧的检查点数据"],
+  "common_mistakes": ["未配置连接池导致连接耗尽", "未创建必要的数据库表", "检查点数据未定期清理导致表膨胀"],
+  "error_cases": [{"error": "Postgres连接超时", "solution": "检查数据库连接字符串，配置连接池大小，确保数据库服务可用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_checkpoint-sqlite", "langgraph_deploy"], "next_skills": ["langgraph_cloud", "langgraph_scale"], "related_skills": ["langgraph_checkpoint-redis", "langgraph_deploy"], "scenarios": ["生产部署", "高并发", "多实例"]},
+  "related_terms": ["PostgresSaver", "connection-pool", "checkpoint", "PostgreSQL"],
+  "tags": ["PostgreSQL", "检查点", "生产", "持久化"],
+  "source": "LangGraph官方文档"
+}

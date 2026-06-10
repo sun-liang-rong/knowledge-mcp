@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-self-correction",
+  "term": "Agent Self-Correction",
+  "translation": "Agent自我纠正",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent在发现自身输出或行为中的错误后，主动进行修正的能力",
+  "actual_meaning": "基于self-critique发现的问题，Agent自动调整输出、重新规划行动或修正推理。包括错误检测、原因分析、修正执行三个步骤。是Agent可靠性的重要保障",
+  "when_used": "代码生成后发现bug、回答中的事实错误、工具调用失败后的策略调整",
+  "example": "correction_loop:\n  output = agent.execute(task)\n  errors = agent.detect_errors(output)\n  if errors:\n    analysis = agent.analyze_root_cause(errors)\n    corrected = agent.fix(output, analysis)\n    if verify(corrected):\n      return corrected\n    elif attempts < MAX_ATTEMPTS:\n      goto correction_loop\n  else:\n    return output",
+  "best_practices": ["区分不同类型错误使用不同修正策略", "保留原始输出作为对比", "限制修正次数避免循环"],
+  "common_mistakes": ["修正引入新的错误", "未能正确诊断错误根因", "无限修正循环"],
+  "error_cases": [{"error": "修正后的输出比原始输出更差", "solution": "使用版本对比，保留最佳版本，避免过度修正"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-self-critique"], "next_skills": [], "related_skills": ["agent-reflection-adv", "agent-error-handling"], "scenarios": ["代码修复", "回答修正"]},
+  "related_terms": ["agent-self-critique", "agent-reflection-adv", "agent-error-handling"],
+  "tags": ["self-correction", "error-fix", "reliability", "loop"],
+  "source": "Agent架构设计"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-cli",
+  "term": "LangGraph CLI",
+  "translation": "LangGraph命令行工具",
+  "layer": "框架层",
+  "category": "langgraph",
+  "difficulty": "beginner",
+  "definition": "LangGraph提供的命令行工具，用于创建、开发、测试和部署LangGraph项目，支持本地开发服务器和Docker部署。",
+  "实际_meaning": "在实际开发中用于项目初始化、本地开发、构建Docker镜像、部署到LangGraph Cloud等日常开发流程。",
+  "实际_meaning": "在实际开发中用于项目初始化、本地开发、构建Docker镜像、部署到LangGraph Cloud等日常开发流程。",
+  "when_used": "项目初始化、本地开发测试、构建部署、Docker镜像构建时使用。",
+  "example": "# 安装CLI\npip install langgraph-cli\n# 本地开发\nlanggraph dev\n# 构建Docker镜像\nlanggraph build -t my-agent\n# 部署到LangGraph Cloud\nlanggraph deploy",
+  "best_practices": ["使用langgraph.json配置项目", "使用langgraph dev进行本地开发", "使用Docker部署确保环境一致性"],
+  "common_mistakes": ["未安装langgraph-cli导致命令不可用", "langgraph.json配置错误导致部署失败", "未正确指定Python版本"],
+  "error_cases": [{"error": "langgraph dev启动失败", "solution": "检查langgraph.json配置，确保依赖已安装，检查端口是否被占用"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["langgraph_basics"], "next_skills": ["langgraph_deploy", "langgraph_studio"], "related_skills": ["langgraph_deploy", "langgraph_studio"], "scenarios": ["项目管理", "本地开发", "部署"]},
+  "related_terms": ["langgraph-dev", "langgraph-build", "langgraph-deploy", "langgraph.json"],
+  "tags": ["CLI", "命令行", "开发工具", "部署"],
+  "source": "LangGraph官方文档"
+}

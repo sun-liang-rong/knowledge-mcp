@@ -1,0 +1,21 @@
+{
+  "id": "agent_reflection",
+  "term": "Agent Reflection",
+  "translation": "智能体反思",
+  "layer": "框架层",
+  "category": "agent",
+  "sub_category": "智能体架构",
+  "difficulty": "advanced",
+  "definition": "Agent对自身行为和结果进行评估和改进的能力，通过自我批评来提升输出质量。",
+  "actual_meaning": "反思能力让Agent从错误中学习。Agent执行任务后，评估结果质量，识别问题，生成改进建议，然后重新执行。Reflexion等框架专门实现了这种模式，显著提升了Agent在复杂任务中的表现。",
+  "when_used": "1. 提升代码生成质量\n2. 复杂推理任务\n3. 需要迭代改进的场景\n4. 减少人工干预",
+  "example": "```python\nclass ReflexionAgent:\n    def run(self, task, max_iterations=3):\n        for i in range(max_iterations):\n            result = self.execute(task)\n            reflection = self.reflect(task, result)\n            \n            if reflection.is_satisfactory:\n                return result\n            \n            task = self.revise_task(task, reflection)\n        return result\n    \n    def reflect(self, task, result):\n        prompt = f\"评估以下结果的质量：任务={task}, 结果={result}\"\n        return self.llm.evaluate(prompt)\n```",
+  "common_misunderstanding": "1. 反思不等于重复执行\n2. 需要明确的评估标准\n3. 过多反思循环浪费资源",
+  "error_cases": [{"error": "无限反思", "description": "Agent不断反思但无法改进", "solution": "设置最大迭代次数和收敛条件"}],
+  "related_terms": ["agent", "self_critique", "iterative_improvement", "reflexion"],
+  "tags": ["agent", "智能体架构", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

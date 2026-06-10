@@ -1,0 +1,32 @@
+{
+  "id": "system_design_event_sourcing",
+  "term": "Event Sourcing",
+  "translation": "事件溯源",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "数据持久化",
+  "difficulty": "expert",
+  "definition": "事件溯源是一种数据持久化模式，不存储实体的当前状态，而是存储导致状态变化的所有事件。实体的当前状态通过重播事件序列来重建。每个事件都是不可变的事实记录。",
+  "actual_meaning": "事件溯源提供了完整的审计追踪和时间旅行能力——可以重建任意时间点的系统状态。它天然适合金融系统（每笔交易都记录）、订单系统（状态变更追踪）和协作系统。常与CQRS结合使用，事件存储作为唯一数据源，读模型通过消费事件构建。",
+  "when_used": "1. 金融和银行系统（每笔交易必须可审计）\n2. 订单状态管理（完整状态变更历史）\n3. 协作编辑系统（如Google Docs的操作记录）\n4. 需要时间旅行调试的复杂业务系统",
+  "example": "```\n# 事件溯源 - 银行账户示例\n\n# 传统方式（存储当前状态）\n# accounts表: id=1, balance=500, updated_at=2026-06-08\n\n# 事件溯源方式（存储事件序列）\n# events表:\n# | id | aggregate_id | event_type    | data                        | timestamp |\n# | 1  | account-1    | AccountCreated | {\"initial_balance\": 1000}   | T1        |\n# | 2  | account-1    | MoneyWithdrawn | {\"amount\": 300}             | T2        |\n# | 3  | account-1    | MoneyDeposited | {\"amount\": 200}             | T3        |\n# | 4  | account-1    | MoneyWithdrawn | {\"amount\": 400}             | T4        |\n# 当前余额 = 1000 - 300 + 200 - 400 = 500\n```\n\n```python\n# 事件溯源实现\nclass Event:\n    def __init__(self, event_type, data, timestamp=None):\n        self.event_type = event_type\n        self.data = data\n        self.timestamp = timestamp or datetime.now()\n\nclass BankAccount:\n    def __init__(self):\n        self.balance = 0\n        self.events = []\n\n    def apply(self, event: Event):\n        if event.event_type == 'AccountCreated':\n            self.balance = event.data['initial_balance']\n        elif event.event_type == 'MoneyDeposited':\n            self.balance += event.data['amount']\n        elif event.event_type == 'MoneyWithdrawn':\n            self.balance -= event.data['amount']\n        self.events.append(event)\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"金额必须大于0\")\n        self.apply(Event('MoneyDeposited', {'amount': amount}))\n\n    def withdraw(self, amount):\n        if amount > self.balance:\n            raise ValueError(\"余额不足\")\n        self.apply(Event('MoneyWithdrawn', {'amount': amount}))\n\n# 从事件流重建状态\ndef rebuild_account(events):\n    account = BankAccount()\n    for event in events:\n        account.apply(event)\n    return account\n\n# 事件存储\nclass EventStore:\n    def __init__(self):\n        self.events = {}  # aggregate_id -> events\n\n    def append(self, aggregate_id, event):\n        if aggregate_id not in self.events:\n            self.events[aggregate_id] = []\n        self.events[aggregate_id].append(event)\n\n    def get_events(self, aggregate_id):\n        return self.events.get(aggregate_id, [])\n\n    def get_snapshot(self, aggregate_id):\n        return rebuild_account(self.get_events(aggregate_id))\n```",
+  "common_misunderstanding": "1. 事件溯源不适合所有场景——简单CRUD应用使用事件溯源会过度增加复杂性\n2. 事件不可变但可删除——事件不可修改，但在GDPR等合规场景下需要\"软删除\"或加密\n3. 事件版本演进——事件schema变化需要版本管理和向上兼容，否则旧事件无法重播",
+  "error_cases": [
+    {
+      "error": "事件重播性能差",
+      "description": "事件数量很大时重播所有事件重建状态太慢",
+      "solution": "定期创建快照（Snapshot），从最近的快照+后续事件重建"
+    },
+    {
+      "error": "事件schema变更",
+      "description": "事件结构变化后旧事件无法被新代码正确处理",
+      "solution": "使用事件版本号和Upcaster机制将旧事件转换为新格式"
+    }
+  ],
+  "related_terms": ["cqrs", "event_driven", "event_store", "domain_events", "snapshot"],
+  "tags": ["system-design", "数据持久化", "expert"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

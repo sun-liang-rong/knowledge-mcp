@@ -1,0 +1,51 @@
+{
+  "id": "backend_nestjs",
+  "term": "NestJS",
+  "translation": "NestJS",
+  "category": "backend",
+  "sub_category": "Node.js框架",
+  "difficulty": "intermediate",
+  "definition": "基于TypeScript的Node.js企业级框架，使用装饰器和依赖注入。",
+  "实际含义": "NestJS是Node.js生态中最成熟的框架之一，特别适合构建大型企业级应用。它借鉴了Angular的设计理念，使用装饰器、依赖注入、模块化等模式。NestJS支持REST、GraphQL、WebSocket、微服务等多种通信方式。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["typescript", "nodejs"],
+    "next_skills": ["microservices", "graphql"],
+    "related_skills": ["typescript", "decorators", "dependency_injection"],
+    "scenarios": ["企业级应用", "微服务架构", "API开发"]
+  },
+  "when_used": [
+    "构建企业级应用时",
+    "需要TypeScript支持时",
+    "构建微服务架构时",
+    "需要依赖注入时"
+  ],
+  "example": "```typescript\n// 1. 模块\nimport { Module } from '@nestjs/common';\nimport { TypeOrmModule } from '@nestjs/typeorm';\nimport { UsersController } from './users.controller';\nimport { UsersService } from './users.service';\nimport { User } from './entities/user.entity';\n\n@Module({\n  imports: [TypeOrmModule.forFeature([User])],\n  controllers: [UsersController],\n  providers: [UsersService],\n  exports: [UsersService]\n})\nexport class UsersModule {}\n\n// 2. 控制器\nimport { Controller, Get, Post, Put, Delete, Body, Param } from '@nestjs/common';\nimport { UsersService } from './users.service';\nimport { CreateUserDto, UpdateUserDto } from './dto';\nimport { ApiTags, ApiOperation } from '@nestjs/swagger';\n\n@ApiTags('users')\n@Controller('users')\nexport class UsersController {\n  constructor(private readonly usersService: UsersService) {}\n  \n  @Get()\n  @ApiOperation({ summary: '获取所有用户' })\n  async findAll() {\n    return this.usersService.findAll();\n  }\n  \n  @Get(':id')\n  @ApiOperation({ summary: '获取单个用户' })\n  async findOne(@Param('id') id: string) {\n    return this.usersService.findOne(+id);\n  }\n  \n  @Post()\n  @ApiOperation({ summary: '创建用户' })\n  async create(@Body() createUserDto: CreateUserDto) {\n    return this.usersService.create(createUserDto);\n  }\n  \n  @Put(':id')\n  @ApiOperation({ summary: '更新用户' })\n  async update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {\n    return this.usersService.update(+id, updateUserDto);\n  }\n  \n  @Delete(':id')\n  @ApiOperation({ summary: '删除用户' })\n  async remove(@Param('id') id: string) {\n    return this.usersService.remove(+id);\n  }\n}\n\n// 3. 服务\nimport { Injectable, NotFoundException } from '@nestjs/common';\nimport { InjectRepository } from '@nestjs/typeorm';\nimport { Repository } from 'typeorm';\nimport { User } from './entities/user.entity';\nimport { CreateUserDto, UpdateUserDto } from './dto';\n\n@Injectable()\nexport class UsersService {\n  constructor(\n    @InjectRepository(User)\n    private usersRepository: Repository<User>\n  ) {}\n  \n  async findAll(): Promise<User[]> {\n    return this.usersRepository.find();\n  }\n  \n  async findOne(id: number): Promise<User> {\n    const user = await this.usersRepository.findOne({ where: { id } });\n    if (!user) {\n      throw new NotFoundException(`User #${id} not found`);\n    }\n    return user;\n  }\n  \n  async create(createUserDto: CreateUserDto): Promise<User> {\n    const user = this.usersRepository.create(createUserDto);\n    return this.usersRepository.save(user);\n  }\n  \n  async update(id: number, updateUserDto: UpdateUserDto): Promise<User> {\n    const user = await this.findOne(id);\n    Object.assign(user, updateUserDto);\n    return this.usersRepository.save(user);\n  }\n  \n  async remove(id: number): Promise<void> {\n    const user = await this.findOne(id);\n    await this.usersRepository.remove(user);\n  }\n}\n\n// 4. DTO\nimport { IsString, IsEmail, IsOptional } from 'class-validator';\nimport { ApiProperty } from '@nestjs/swagger';\n\nexport class CreateUserDto {\n  @ApiProperty()\n  @IsString()\n  name: string;\n  \n  @ApiProperty()\n  @IsEmail()\n  email: string;\n  \n  @ApiProperty({ required: false })\n  @IsOptional()\n  @IsString()\n  bio?: string;\n}\n\n// 5. 实体\nimport { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn } from 'typeorm';\n\n@Entity()\nexport class User {\n  @PrimaryGeneratedColumn()\n  id: number;\n  \n  @Column()\n  name: string;\n  \n  @Column({ unique: true })\n  email: string;\n  \n  @Column({ nullable: true })\n  bio: string;\n  \n  @CreateDateColumn()\n  createdAt: Date;\n}\n\n// 6. 守卫\nimport { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';\nimport { JwtService } from '@nestjs/jwt';\n\n@Injectable()\nexport class AuthGuard implements CanActivate {\n  constructor(private jwtService: JwtService) {}\n  \n  canActivate(context: ExecutionContext): boolean {\n    const request = context.switchToHttp().getRequest();\n    const token = request.headers.authorization?.split(' ')[1];\n    \n    if (!token) {\n      return false;\n    }\n    \n    try {\n      const decoded = this.jwtService.verify(token);\n      request.user = decoded;\n      return true;\n    } catch (error) {\n      return false;\n    }\n  }\n}\n\n// 7. 拦截器\nimport { Injectable, NestInterceptor, ExecutionContext, CallHandler } from '@nestjs/common';\nimport { Observable } from 'rxjs';\nimport { tap } from 'rxjs/operators';\n\n@Injectable()\nexport class LoggingInterceptor implements NestInterceptor {\n  intercept(context: ExecutionContext, next: CallHandler): Observable<any> {\n    console.log('Before...');\n    \n    const now = Date.now();\n    return next\n      .handle()\n      .pipe(\n        tap(() => console.log(`After... ${Date.now() - now}ms`)),\n      );\n  }\n}\n\n// 8. 管道\nimport { PipeTransform, Injectable, BadRequestException } from '@nestjs/common';\n\n@Injectable()\nexport class ParseIntPipe implements PipeTransform<string, number> {\n  transform(value: string): number {\n    const val = parseInt(value, 10);\n    if (isNaN(val)) {\n      throw new BadRequestException(`Validation failed: ${value} is not a number`);\n    }\n    return val;\n  }\n}\n\n// 9. 微服务\nimport { Controller } from '@nestjs/common';\nimport { MessagePattern, Payload } from '@nestjs/microservices';\n\n@Controller()\nclass MathController {\n  @MessagePattern('sum')\n  sum(@Payload() data: number[]): number {\n    return data.reduce((a, b) => a + b, 0);\n  }\n}\n\n// 10. GraphQL\nimport { ObjectType, Field, ID, Resolver, Query } from '@nestjs/graphql';\n\n@ObjectType()\nclass UserGql {\n  @Field(() => ID)\n  id: number;\n  \n  @Field()\n  name: string;\n  \n  @Field()\n  email: string;\n}\n\n@Resolver()\nclass UsersResolver {\n  @Query(() => [UserGql])\n  async users() {\n    return this.usersService.findAll();\n  }\n}\n```",
+  "common_misunderstanding": [
+    "NestJS太复杂：学习曲线确实比Express陡峭，但提供了更好的架构",
+    "NestJS只适合大型项目：中型项目也能受益于其结构化设计",
+    "装饰器是魔法：装饰器只是语法糖，本质是元编程"
+  ],
+  "error_cases": [
+    {
+      "error": "依赖注入失败",
+      "description": "无法解析依赖项",
+      "solution": "检查模块导入，确保提供者已正确注册"
+    },
+    {
+      "error": "装饰器顺序错误",
+      "description": "装饰器执行顺序不符合预期",
+      "solution": "理解装饰器执行顺序：从下到上"
+    },
+    {
+      "error": "循环依赖",
+      "description": "模块之间相互依赖",
+      "solution": "使用forwardRef或重构模块结构"
+    }
+  ],
+  "related_terms": ["typescript", "decorators", "dependency_injection", "express"],
+  "tags": ["后端", "NestJS", "Node.js", "企业级"],
+  "source": "NestJS官方文档, NestJS示例",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

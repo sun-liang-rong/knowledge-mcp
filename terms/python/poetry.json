@@ -1,0 +1,27 @@
+{
+  "id": "python_poetry",
+  "term": "Poetry",
+  "translation": "Poetry包管理工具",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Poetry是一个现代的Python依赖管理和打包工具，使用pyproject.toml统一管理项目配置、依赖和构建。",
+  "actual_meaning": "替代pip+virtualenv+setuptools的全链路解决方案，提供依赖解析、锁文件和发布功能。",
+  "when_used": "需要更好的依赖解析、锁定依赖版本、发布Python包时。",
+  "example": "poetry init && poetry add requests && poetry install",
+  "best_practices": [
+    "提交poetry.lock到版本控制",
+    "使用poetry add/remove管理依赖而非手动编辑pyproject.toml"
+  ],
+  "common_mistakes": [
+    "不提交lock文件导致团队依赖不一致",
+    "混合使用pip install和poetry add"
+  ],
+  "error_cases": [
+    {"error": "依赖解析冲突", "solution": "使用poetry show --tree查看依赖树，调整版本约束"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["pip", "virtual-environments"], "next_skills": ["pyproject-toml", "packaging"], "related_skills": ["pipenv", "conda"], "scenarios": ["项目依赖管理", "包发布"]},
+  "related_terms": ["pip", "pyproject-toml", "virtual-environments"],
+  "tags": ["包管理", "依赖管理", "构建工具"],
+  "source": "Poetry官方文档"
+}

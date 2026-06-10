@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_parse-bool-pipe",
+  "term": "Parse Bool Pipe",
+  "translation": "布尔值解析管道",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "beginner",
+  "definition": "将字符串参数转换为布尔值的内置管道，支持true/false字符串",
+  "actual_meaning": "将查询参数或路由参数中的'true'/'false'/'1'/'0'字符串转换为JavaScript布尔值。转换失败时抛出400错误",
+  "when_used": "查询参数中需要布尔开关（如?active=true, ?includeDeleted=false）",
+  "example": "@Get()\nfindAll(@Query('active', ParseBoolPipe) active: boolean) {\n  return this.userService.findAll({ active });\n}",
+  "best_practices": ["用于查询参数的布尔转换", "明确文档说明支持的true/false值格式"],
+  "common_mistakes": ["期望它支持'yes'/'no'/'on'/'off'等值", "未处理undefined的可选参数"],
+  "error_cases": [{"error": "Validation failed: boolean string is expected", "solution": "确保参数值为'true'/'false'/'1'/'0'之一"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["pipe"], "next_skills": ["parse-array-pipe"], "related_skills": ["parse-int-pipe", "validation-pipe"], "scenarios": ["查询参数布尔转换"]},
+  "related_terms": ["pipe", "parse-int-pipe", "parse-array-pipe"],
+  "tags": ["pipe", "parse", "boolean", "validation"],
+  "source": "NestJS官方文档"
+}

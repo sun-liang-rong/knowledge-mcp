@@ -1,0 +1,19 @@
+{
+  "id": "security_siem_integration",
+  "term": "SIEM Integration",
+  "translation": "SIEM 集成",
+  "layer": "架构层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "SIEM（Security Information and Event Management）集成是将各类安全数据源的日志和事件聚合到 SIEM 平台进行统一分析和告警。",
+  "actual_meaning": "SIEM 是 SOC 的核心平台，通过关联分析多源日志发现安全威胁，主流方案包括 Splunk、Elastic SIEM、Microsoft Sentinel 等。",
+  "when_used": "SOC 建设、安全监控、合规性日志管理、威胁检测。",
+  "example": "# SIEM 数据源集成\n- 防火墙日志\n- IDS/IPS 告警\n- 服务器系统日志\n- 应用安全日志\n- 身份认证日志\n- 云平台审计日志\n\n# 检测规则示例\nSELECT source_ip, COUNT(*) as failed_logins\nFROM authentication_events\nWHERE status = 'failed'\nGROUP BY source_ip\nHAVING COUNT(*) > 10",
+  "best_practices": ["标准化日志格式便于关联分析", "建立合理的告警阈值减少误报", "定期审查和优化检测规则"],
+  "common_mistakes": ["日志量过大导致存储成本激增", "告警规则过于宽松导致漏报", "未及时更新检测规则"],
+  "error_cases": [{"error": "SIEM 检测到大量误报", "solution": "调整检测规则阈值，增加上下文信息减少误报"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["incident-response"], "next_skills": ["security-orchestration", "soar-integration"], "related_skills": ["soar-integration", "blue-team-ops"], "scenarios": ["SOC 建设", "安全监控", "合规管理"]},
+  "related_terms": ["soar-integration", "security-orchestration", "blue-team-ops"],
+  "tags": ["security", "siem", "monitoring", "soc"],
+  "source": "https://www.splunk.com/en_us/solutions/solution-areas/siem.html"
+}

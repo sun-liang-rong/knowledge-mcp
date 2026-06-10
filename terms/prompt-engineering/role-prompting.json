@@ -1,0 +1,21 @@
+{
+  "id": "pe_role_prompting",
+  "term": "Role Prompting",
+  "translation": "角色提示",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "sub_category": "提示词设计",
+  "difficulty": "beginner",
+  "definition": "通过为模型指定特定角色来引导其输出风格、专业知识和行为模式的技术。",
+  "actual_meaning": "Role Prompting是最常用的提示技术之一。通过设定角色（如\"你是一位资深Python开发者\"），模型会以该角色的视角和专业知识来回答问题。角色设定应包含专业背景、沟通风格和行为准则。",
+  "when_used": "1. 需要特定领域专业知识\n2. 控制输出的语气和风格\n3. 模拟特定角色进行对话\n4. 教育和培训场景",
+  "example": "```\n你是一位有20年经验的数据库架构师。\n请以专业但易懂的方式解释分库分表策略，\n包括适用场景、优缺点和实施建议。\n```",
+  "common_misunderstanding": "1. 角色设定过于模糊\n2. 忽略角色与任务的匹配度\n3. 不考虑角色可能带来的偏见",
+  "error_cases": [{"error": "角色偏离", "description": "模型在长对话中偏离设定角色", "solution": "定期提醒角色设定或使用System Prompt固定"}],
+  "related_terms": ["system_prompt", "persona", "prompt_template", "style_transfer"],
+  "tags": ["prompt-engineering", "提示词设计", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

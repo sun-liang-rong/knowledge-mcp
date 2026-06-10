@@ -1,0 +1,19 @@
+{
+  "id": "llm_bpe_tokenizer",
+  "term": "BPE Tokenizer",
+  "translation": "字节对编码分词器",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "基于字节对编码(Byte Pair Encoding)算法的子词分词器，通过合并高频字符对构建词表。",
+  "actual_meaning": "GPT系列和大多数现代LLM使用的分词算法。在字符级和词级之间取得平衡，能处理未登录词(OOV)。词表大小通常为32K-100K，直接影响模型参数量和分词效率。",
+  "when_used": "训练自定义LLM时设计分词器；理解不同模型的token化差异；优化多语言场景的分词效率；tiktoken是OpenAI的高效BPE实现。",
+  "example": "from tokenizers import Tokenizer, models, trainers\n# 训练自定义BPE分词器\ntokenizer = Tokenizer(models.BPE())\ntrainer = trainers.BpeTrainer(\n    vocab_size=32000,\n    min_frequency=2,\n    special_tokens=['[PAD]', '[UNK]', '[CLS]', '[SEP]']\n)\ntokenizer.train(['data.txt'], trainer)\ntokenizer.save('custom-bpe.json')\n# 使用tiktoken(OpenAI)\nimport tiktoken\nenc = tiktoken.get_encoding('cl100k_base')  # GPT-4使用的编码",
+  "best_practices": ["词表大小32K-100K为常用范围", "多语言模型需要更大的词表", "使用tiktoken而非HuggingFace tokenizer处理OpenAI模型(速度差10倍)", "训练BPE时确保训练数据覆盖目标领域"],
+  "common_mistakes": ["词表太小导致分词过细(token浪费)", "词表太大导致embedding层参数过多", "训练数据不覆盖目标语言导致分词效率低"],
+  "error_cases": [{"error": "中文被拆成大量单字token", "solution": "使用词表更大或包含中文的tokenizer"}, {"error": "特殊符号被拆成多个token", "solution": "在训练数据中包含足够多的特殊符号样本"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["tokenization"], "next_skills": ["sentencepiece", "custom-tokenizer"], "related_skills": ["tokenization", "embeddings"], "scenarios": ["模型训练", "分词优化"]},
+  "related_terms": ["tokenization", "token", "context-window"],
+  "tags": ["分词器", "算法", "NLP"],
+  "source": "Sennrich et al. 2016"
+}

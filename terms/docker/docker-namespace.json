@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-namespace",
+  "term": "Linux Namespaces",
+  "translation": "Linux 命名空间",
+  "layer": "架构层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "Linux 内核功能，为进程提供隔离的系统资源视图，是容器隔离的核心机制",
+  "actual_meaning": "Docker 使用 PID、Network、Mount、UTS、IPC、User 等命名空间实现容器间的资源隔离，每个容器拥有独立的进程树、网络栈、文件系统视图",
+  "when_used": "理解容器隔离原理，排查容器间干扰问题时",
+  "example": "# 查看容器 PID 命名空间\ndocker inspect --format '{{.State.Pid}}' container_id\nnsenter -t <pid> -p -n -m\n# 查看命名空间\nls -la /proc/<pid>/ns/",
+  "best_practices": ["了解各类命名空间的作用", "使用 User namespace 增强安全", "合理配置 Network namespace"],
+  "common_mistakes": ["共享 PID namespace 导致容器间可互相看到进程", "未隔离 Network namespace 导致端口冲突", "不了解命名空间导致排查困难"],
+  "error_cases": [{"error": "容器内可以看到宿主机进程", "solution": "确认使用了独立的 PID 命名空间，检查是否使用了 --pid=host 参数"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["docker-container", "docker-security"], "next_skills": ["docker-cgroup"], "related_skills": ["docker-cgroup", "docker-namespace"], "scenarios": ["容器隔离原理", "安全隔离配置"]},
+  "related_terms": ["docker-cgroup", "docker-security"],
+  "tags": ["namespace", "kernel", "isolation", "security"],
+  "source": "Linux 内核文档"
+}

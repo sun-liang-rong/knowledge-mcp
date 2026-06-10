@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_conditional_edge",
+  "term": "Conditional Edge",
+  "translation": "条件边",
+  "layer": "术语层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中根据当前状态动态决定下一个目标节点的边。通过一个路由函数(router function)检查状态并返回目标节点名称，实现图中的条件分支和动态路由。",
+  "实际_mean义": "Conditional Edge是LangGraph实现动态决策的核心机制：在某个节点执行完后，路由函数检查State中的信息（如LLM是否有工具调用、任务是否完成等），返回下一步应该去的节点名。这实现了if-else的图级别控制流。",
+  "when_used": "Agent需要根据LLM输出决定是否调用工具、根据任务状态路由到不同处理分支、实现复杂的条件逻辑。",
+  "example": "# 条件边的路由函数\ndef route_agent(state: AgentState):\n    \"\"\"根据Agent的输出决定路由\"\"\"\n    last_message = state['messages'][-1]\n    \n    # LLM返回了工具调用\n    if hasattr(last_message, 'tool_calls') and last_message.tool_calls:\n        return 'tools'\n    \n    # 任务完成\n    if 'FINAL_ANSWER' in last_message.content:\n        return END\n    \n    # 需要人类确认\n    if needs_human_review(state):\n        return 'human_review'\n    \n    # 默认回到agent继续\n    return 'agent'\n\ngraph.add_conditional_edges('agent', route_agent, {\n    'tools': 'tools',\n    'human_review': 'human_review',\n    'agent': 'agent',\n    END: END\n})",
+  "best_practices": ["路由函数的返回值与目标节点映射要一致", "为所有可能的情况设置默认路由", "路由函数应简洁高效避免影响性能"],
+  "common_mistakes": ["路由函数返回了未映射的节点名", "条件分支遗漏了END路径", "路由逻辑过于复杂难以维护"],
+  "error_cases": [{"error": "路由函数返回值不在映射中导致图执行错误", "solution": "使用字典显式映射所有可能的返回值到目标节点，设置默认路由"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["edge-lg", "node-lg"], "next_skills": ["graph-builder", "react-graph"], "related_skills": ["state-graph", "graph-compile"], "scenarios": ["Agent工具调用路由", "条件分支工作流", "动态决策图"]},
+  "related_terms": ["edge-lg", "graph-builder", "react-graph"],
+  "tags": ["langgraph", "conditional", "routing", "dynamic"],
+  "source": "LangGraph Documentation - Conditional Edges"
+}

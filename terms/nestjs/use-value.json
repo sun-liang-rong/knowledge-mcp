@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_use-value",
+  "term": "Use Value",
+  "translation": "值提供者",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "beginner",
+  "definition": "直接将一个已存在的值或对象注册为提供者，不需要NestJS进行实例化",
+  "actual_meaning": "注入常量、配置对象、外部库实例等预先创建好的值。测试中也常用mock对象替换真实服务",
+  "when_used": "注入配置常量、第三方库实例、测试时mock服务",
+  "example": "{ provide: 'CONFIG', useValue: { apiUrl: 'https://api.example.com', timeout: 5000 } }",
+  "best_practices": ["适合注入不可变配置", "测试中用于注入mock对象", "结合自定义Token使用"],
+  "common_mistakes": ["注入可变对象导致全局状态污染", "useValue的Token与其他提供者冲突"],
+  "error_cases": [{"error": "注入的对象被意外修改", "solution": "使用Object.freeze或深拷贝保护不可变值"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["custom-provider"], "next_skills": ["use-factory", "use-existing"], "related_skills": ["config-module"], "scenarios": ["常量注入", "测试mock"]},
+  "related_terms": ["custom-provider", "dependency-injection"],
+  "tags": ["di", "value", "constant", "mock"],
+  "source": "NestJS官方文档"
+}

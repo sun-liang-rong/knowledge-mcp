@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_mysql2",
+  "term": "mysql2",
+  "translation": "mysql2",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "mysql2 是 Node.js 的高性能 MySQL 客户端，是 mysql 包的更快替代品，支持 Promise 和 Prepared Statements。",
+  "实际含义": "mysql2 比 mysql 包快 2 倍，原生支持 Promise、连接池、Prepared Statements。API 与 mysql 兼容，可平滑迁移。",
+  "when_used": "MySQL/MariaDB 数据库操作、需要高性能 MySQL 驱动时。",
+  "example": "const mysql = require('mysql2/promise');\n\nconst pool = mysql.createPool({\n  host: 'localhost',\n  user: 'root',\n  password: 'password',\n  database: 'mydb',\n  waitForConnections: true,\n  connectionLimit: 10\n});\n\n// 参数化查询\nconst [rows] = await pool.execute(\n  'SELECT * FROM users WHERE status = ?',\n  ['active']\n);\n\n// Prepared Statement\nconst [results] = await pool.execute(\n  'INSERT INTO users (name, email) VALUES (?, ?)',\n  ['John', 'john@example.com']\n);",
+  "best_practices": ["使用 execute 而非 query 进行参数化查询", "使用连接池管理连接", "使用 mysql2/promise 获得 Promise 支持"],
+  "common_mistakes": ["使用 query 拼接 SQL", "不使用 execute 的 Prepared Statement", "不释放连接"],
+  "error_cases": [{"error": "ER_ACCESS_DENIED_ERROR", "solution": "检查数据库用户名密码和权限配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["knex"], "related_skills": ["pg-node"], "scenarios": ["MySQL", "MariaDB", "Web 应用"]},
+  "related_terms": ["pg-node", "knex", "prisma-client"],
+  "tags": ["database", "mysql", "sql"],
+  "source": "https://github.com/sidorares/node-mysql2"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "networking_client_hints",
+  "term": "Client Hints",
+  "translation": "客户端提示",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "Client Hints 是 HTTP 请求头机制，允许浏览器主动向服务器发送设备能力、用户偏好和网络条件等信息，实现自适应内容优化。",
+  "actual_meaning": "Client Hints 分为低熵（自动发送）和高熵（需服务器请求）两类，用于响应式图片、自适应格式和网络感知加载。",
+  "when_used": "自适应图片优化、响应式设计的服务器端优化、网络感知内容分发、设备能力检测。",
+  "example": "# 服务器请求高熵提示\nAccept-CH: DPR, Width, Viewport-Width, Downlink\n\n# 浏览器返回\nDPR: 2\nWidth: 1200\nViewport-Width: 1920\nDownlink: 10",
+  "best_practices": ["仅请求必要的 Client Hints", "设置 Accept-CH 缓存头部", "配合 Content-DPR 头部使用"],
+  "common_mistakes": ["请求过多高熵提示影响隐私", "未设置 Accept-CH-Lifetime 导致每次请求重复协商", "CDN 未透传 Client Hints"],
+  "error_cases": [{"error": "Client Hints 头部未发送", "solution": "确认服务器在响应中发送了 Accept-CH 头部，检查浏览器支持"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["http"], "next_skills": ["accept-ch"], "related_skills": ["viewport-segmentation"], "scenarios": ["自适应图片", "响应式优化", "网络感知加载"]},
+  "related_terms": ["accept-ch", "viewport-segmentation", "device-posture"],
+  "tags": ["networking", "http", "client-hints", "adaptive"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Client_hints"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-cost-tracking",
+  "term": "LangGraph Cost Tracking",
+  "translation": "LangGraph成本追踪",
+  "layer": "最佳实践层",
+  "category": "langgraph",
+  "difficulty": "advanced",
+  "definition": "LangGraph中追踪和分析LLM调用成本的机制，记录每次调用的token使用量和费用，支持成本报告和预算告警。",
+  "实际_meaning": "在实际开发中用于监控Agent的运行成本、分析不同模型的性价比、设置预算告警、生成成本报告。",
+  "实际_meaning": "在实际开发中用于监控Agent的运行成本、分析不同模型的性价比、设置预算告警、生成成本报告。",
+  "when_used": "生产环境成本监控、模型选型分析、预算管理、成本优化时使用。",
+  "example": "from dataclasses import dataclass\nfrom datetime import datetime\n\n@dataclass\nclass CostRecord:\n    timestamp: datetime\n    model: str\n    input_tokens: int\n    output_tokens: int\n    cost: float\n    request_id: str\n\ndef calculate_cost(model, input_tokens, output_tokens):\n    pricing = {\n        'gpt-4': {'input': 0.03, 'output': 0.06},\n        'gpt-3.5-turbo': {'input': 0.0015, 'output': 0.002}\n    }\n    p = pricing[model]\n    return (input_tokens * p['input'] + output_tokens * p['output']) / 1000",
+  "best_practices": ["记录每次LLM调用的成本", "设置日/月预算告警", "定期生成成本分析报告"],
+  "common_mistakes": ["未追踪成本导致意外高额账单", "成本计算未考虑不同模型的定价差异", "未设置预算告警"],
+  "error_cases": [{"error": "成本突然飙升", "solution": "检查是否有异常的高频调用，分析token使用是否合理，检查是否有循环调用"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["langgraph_token-budget", "langgraph_benchmark"], "next_skills": ["langgraph_optimization", "langgraph_model-selection"], "related_skills": ["langgraph_token-budget", "langgraph_model-selection"], "scenarios": ["成本监控", "预算管理", "成本优化"]},
+  "related_terms": ["cost-tracking", "token-usage", "budget-alert", "pricing"],
+  "tags": ["成本", "监控", "预算", "分析"],
+  "source": "LangGraph官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_nestjs-file-upload-validation",
+  "term": "NestJS File Upload Validation",
+  "translation": "NestJS 文件上传验证",
+  "layer": "最佳实践层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS 中对上传文件进行验证的方法，包括文件类型、大小和数量的限制。",
+  "actual_meaning": "文件上传验证是安全的重要环节，需要检查文件类型、大小、数量等，防止恶意文件上传。",
+  "when_used": "实现文件上传功能、需要验证上传文件的类型和大小时。",
+  "example": "```typescript\nimport { FileInterceptor, FilesInterceptor } from '@nestjs/platform-express';\nimport { ParseFilePipe, FileTypeValidator, MaxFileSizeValidator } from '@nestjs/common';\n\n// 单文件上传验证\n@Post('upload')\n@UseInterceptors(FileInterceptor('file'))\nasync uploadFile(\n  @UploadedFile(\n    new ParseFilePipe({\n      validators: [\n        new FileTypeValidator({ fileType: /(jpg|jpeg|png|gif)$/ }),\n        new MaxFileSizeValidator({ maxSize: 1024 * 1024 * 5 }), // 5MB\n      ],\n    }),\n  )\n  file: Express.Multer.File\n) {\n  return { filename: file.originalname, size: file.size };\n}\n\n// 多文件上传验证\n@Post('upload-multiple')\n@UseInterceptors(FilesInterceptor('files', 10)) // 最多 10 个文件\nasync uploadMultiple(\n  @UploadedFiles(\n    new ParseFilePipe({\n      validators: [\n        new FileTypeValidator({ fileType: /(jpg|jpeg|png|pdf)$/ }),\n        new MaxFileSizeValidator({ maxSize: 1024 * 1024 * 10 }), // 10MB\n      ],\n    }),\n  )\n  files: Express.Multer.File[]\n) {\n  return files.map(f => ({ filename: f.originalname, size: f.size }));\n}\n\n// 自定义验证器\n@Injectable()\nexport class CustomFileValidator implements FileValidator {\n  constructor(private readonly allowedMimes: string[]) {}\n\n  isValid(file: Express.Multer.File): boolean {\n    return this.allowedMimes.includes(file.mimetype);\n  }\n\n  buildErrorMessage(): string {\n    return `Allowed file types: ${this.allowedMimes.join(', ')}`;\n  }\n}\n```",
+  "best_practices": ["始终验证文件类型和大小", "限制上传文件数量", "使用白名单而非黑名单验证文件类型"],
+  "common_mistakes": ["不验证文件类型导致安全风险", "文件大小限制过大"],
+  "error_cases": [{"error": "File too large", "solution": "调整 MaxFileSizeValidator 配置"}, {"error": "Invalid file type", "solution": "检查 FileTypeValidator 配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["file-upload", "pipe"], "next_skills": [], "related_skills": ["file-upload", "nestjs-pipes-advanced"], "scenarios": ["文件上传", "安全验证", "存储管理"]},
+  "related_terms": ["file-upload", "pipe"],
+  "tags": ["file-upload", "validation", "security"],
+  "source": "https://docs.nestjs.com/techniques/file-upload"
+}

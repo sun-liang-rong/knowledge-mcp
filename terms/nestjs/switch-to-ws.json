@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_switch-to-ws",
+  "term": "Switch To WebSocket",
+  "translation": "切换到WebSocket上下文",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "将ArgumentsHost切换为WebSocket上下文，获取WebSocket客户端和数据对象",
+  "actual_meaning": "在WebSocket守卫、拦截器中，通过host.switchToWs()获取client对象和data数据。用于WebSocket特定的请求处理逻辑",
+  "when_used": "WebSocket消息处理、WebSocket守卫鉴权、WebSocket拦截器日志",
+  "example": "const wsContext = host.switchToWs();\nconst client = wsContext.getClient();\nconst data = wsContext.getData();",
+  "best_practices": ["配合@SubscribeMessage装饰器使用", "使用WsException抛出WebSocket异常", "验证client的认证状态"],
+  "common_mistakes": ["在HTTP处理器中调用switchToWs()", "未处理WebSocket连接断开的情况"],
+  "error_cases": [{"error": "client.send is not a function", "solution": "使用host.switchToWs().getClient()获取正确的WebSocket客户端对象"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["arguments-host"], "next_skills": [], "related_skills": ["switch-to-http", "ws-exception"], "scenarios": ["WebSocket鉴权", "消息过滤"]},
+  "related_terms": ["arguments-host", "switch-to-http", "ws-exception"],
+  "tags": ["websocket", "ws", "context", "gateway"],
+  "source": "NestJS官方文档"
+}

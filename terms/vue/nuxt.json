@@ -1,0 +1,27 @@
+{
+  "id": "vue_nuxt",
+  "term": "Nuxt.js",
+  "translation": "Vue框架",
+  "layer": "框架层",
+  "category": "vue",
+  "sub_category": "元框架",
+  "difficulty": "intermediate",
+  "definition": "Nuxt.js是基于Vue的全栈Web框架，提供SSR、SSG、文件系统路由、自动导入、服务端API等开箱即用的功能，是Vue生态中与Next.js对标的元框架。",
+  "actual_meaning": "Nuxt 3基于Vue 3、Vite和Nitro（服务端引擎）构建。它使用pages目录自动路由、composables目录自动导入组合式函数、components目录自动注册组件。Nuxt支持混合渲染策略（SSR/SSG/ISR/CSR），内置useFetch/useAsyncData进行数据获取，server目录定义服务端API。自动导入减少了import语句的编写。",
+  "when_used": "1. 需要SSR/SSG的内容型网站，如博客、电商、企业官网\n2. 需要全栈能力，服务端API和前端在同一项目中\n3. 希望开箱即用的约定式开发体验，减少配置工作",
+  "example": "```vue\n<!-- pages/index.vue - 文件系统路由自动生成 / 路由 -->\n<script setup>\n// 自动导入ref、computed等\nconst { data: posts, pending } = await useFetch('/api/posts');\n</script>\n\n<template>\n  <div>\n    <div v-if=\"pending\">加载中...</div>\n    <article v-for=\"post in posts\" :key=\"post.id\">\n      <h2>{{ post.title }}</h2>\n      <p>{{ post.summary }}</p>\n    </article>\n  </div>\n</template>\n```\n\n```typescript\n// server/api/posts.ts - 服务端API\nexport default defineEventHandler(async (event) => {\n  const query = getQuery(event);\n  const posts = await db.posts.findMany({\n    take: Number(query.limit) || 10\n  });\n  return posts;\n});\n```\n\n```typescript\n// nuxt.config.ts\nexport default defineNuxtConfig({\n  devtools: { enabled: true },\n  modules: ['@nuxtjs/tailwindcss', '@pinia/nuxt'],\n  routeRules: {\n    '/': { prerender: true },     // SSG\n    '/dashboard': { ssr: false }, // CSR\n    '/blog/**': { isr: 3600 }     // ISR\n  }\n});\n```",
+  "common_misunderstanding": "1. 认为Nuxt只是SSR工具，实际上它也支持纯CSR模式和静态站点生成\n2. 忘记Nuxt的自动导入特性，在<script setup>中手动import了自动导入的API",
+  "error_cases": [
+    {
+      "error": "Nuxt instance unavailable",
+      "description": "在Nuxt生命周期之外（如异步回调、第三方库中）使用了Nuxt组合式函数",
+      "solution": "确保useFetch等Nuxt组合式函数在setup或生命周期钩子中同步调用"
+    }
+  ],
+  "related_terms": ["vue_composition-api", "vue_pinia", "vue_reactivity"],
+  "tags": ["vue", "元框架", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

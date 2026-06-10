@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-cli",
+  "term": "Codex CLI",
+  "translation": "Codex 命令行工具",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "beginner",
+  "definition": "OpenAI Codex 的命令行界面工具，通过终端与 Codex 模型进行交互，执行代码生成和理解任务。",
+  "actual_meaning": "Codex CLI 是开发者在终端中直接使用 Codex 模型的入口，支持代码生成、解释、翻译等功能，可集成到开发工作流中。",
+  "when_used": "需要通过命令行快速生成代码、解释代码片段或将代码从一种语言翻译到另一种语言时。",
+  "example": "```bash\n# 使用 Codex CLI 生成代码\ncodex \"写一个 Python 函数来解析 JSON 文件\"\n\n# 代码翻译\ncodex --lang javascript \"将这段 Python 代码转换为 JavaScript\"\n\n# 代码解释\ncodex --explain \"./src/main.py\"\n```",
+  "best_practices": ["明确描述需求以获得更准确的生成结果", "使用 --lang 参数指定目标语言", "结合管道使用实现自动化"],
+  "common_mistakes": ["需求描述过于模糊导致生成结果不理想", "不验证生成代码的正确性"],
+  "error_cases": [{"error": "API key not configured", "solution": "设置 OPENAI_API_KEY 环境变量"}, {"error": "Rate limit exceeded", "solution": "实施请求间隔或升级 API 计划"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["terminal-basics"], "next_skills": ["codex-api", "codex-model-selection"], "related_skills": ["codex-completions", "codex-chat"], "scenarios": ["代码生成", "代码翻译", "快速原型"]},
+  "related_terms": ["codex-api", "codex-completions", "codex-chat"],
+  "tags": ["cli", "terminal", "code-generation"],
+  "source": "https://platform.openai.com/docs/guides/code-generation"
+}

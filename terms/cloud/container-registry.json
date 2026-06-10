@@ -1,0 +1,19 @@
+{
+  "id": "cloud_container-registry",
+  "term": "Container Registry",
+  "translation": "容器仓库",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "beginner",
+  "definition": "Google Container Registry (GCR) 是 Google Cloud 的 Docker 容器镜像托管服务，已逐步被 Artifact Registry 取代。",
+  "actual_meaning": "GCR 使用 gcr.io 域名托管 Docker 镜像，与 GKE 和 Cloud Build 深度集成，新项目建议使用 Artifact Registry。",
+  "when_used": "现有项目使用 GCR 存储容器镜像，新项目建议迁移到 Artifact Registry。",
+  "example": "# 推送镜像到 GCR\ndocker tag my-image gcr.io/my-project/my-image:v1\ndocker push gcr.io/my-project/my-image:v1\n\n# 列出镜像\ngcloud container images list --repository=gcr.io/my-project\n\n# 删除镜像\ngcloud container images delete gcr.io/my-project/my-image:v1",
+  "best_practices": ["迁移到 Artifact Registry 获得更多功能", "使用标签而非 latest 版本", "配置清理策略管理旧镜像", "使用 VPC Service Controls 限制访问"],
+  "common_mistakes": ["持续使用 GCR 而不迁移到 Artifact Registry", "使用 latest 标签导致部署不可追溯", "未清理旧镜像导致存储费用增长"],
+  "error_cases": [{"error": "denied: Token exchange failed", "solution": "重新配置 Docker 认证：gcloud auth configure-docker gcr.io"}, {"error": "manifest unknown", "solution": "检查镜像名称和标签是否正确"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["docker"], "next_skills": ["artifact-registry"], "related_skills": ["ecr", "docker-hub"], "scenarios": ["容器镜像存储", "CI/CD 集成"]},
+  "related_terms": ["artifact-registry", "gke"],
+  "tags": ["docker", "registry", "containers", "google-cloud"],
+  "source": "Google Container Registry Documentation"
+}

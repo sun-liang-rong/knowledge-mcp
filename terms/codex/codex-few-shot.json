@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-few-shot",
+  "term": "Codex Few-Shot Learning",
+  "translation": "Codex少样本学习",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "在Codex API的prompt中提供少量示例（examples），引导模型学习输入-输出的映射模式，无需微调即可适应特定任务。",
+  "actual_meaning": "Few-Shot是prompt engineering的核心技术。通过在messages中放入几个输入-输出示例，模型能快速学习任务格式和要求。比zero-shot更准确，比fine-tuning更灵活。",
+  "when_used": "1. 特定格式的数据提取\n2. 自定义分类任务\n3. 翻译风格控制\n4. 代码转换示例\n5. 特定领域的问答",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# Zero-Shot（无示例）\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[\n        {\"role\": \"user\", \"content\": \"Classify sentiment: 'This movie is great!'\"}\n    ]\n)\n\n# Few-Shot（带示例）\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"Classify sentiment as positive/negative/neutral.\"},\n        # 示例1\n        {\"role\": \"user\", \"content\": \"This movie is amazing!\"},\n        {\"role\": \"assistant\", \"content\": \"positive\"},\n        # 示例2\n        {\"role\": \"user\", \"content\": \"Terrible waste of time.\"},\n        {\"role\": \"assistant\", \"content\": \"negative\"},\n        # 示例3\n        {\"role\": \"user\", \"content\": \"It was okay, nothing special.\"},\n        {\"role\": \"assistant\", \"content\": \"neutral\"},\n        # 实际输入\n        {\"role\": \"user\", \"content\": \"I loved the ending but hated the beginning.\"}\n    ]\n)\n\n# 代码转换示例\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"Convert SQL to MongoDB aggregation pipeline.\"},\n        {\"role\": \"user\", \"content\": \"SELECT * FROM users WHERE age > 25\"},\n        {\"role\": \"assistant\", \"content\": '{\"collection\": \"users\", \"pipeline\": [{\"$match\": {\"age\": {\"$gt\": 25}}}]}'},\n        {\"role\": \"user\", \"content\": \"SELECT name, COUNT(*) FROM orders GROUP BY name HAVING COUNT(*) > 5\"}\n    ],\n    response_format={\"type\": \"json_object\"}\n)\n```\n\n```javascript\n// Few-Shot with dynamic examples\nfunction buildFewShotPrompt(input, examples) {\n  const messages = [\n    { role: 'system', content: 'Convert natural language to API calls.' }\n  ];\n  \n  for (const ex of examples) {\n    messages.push({ role: 'user', content: ex.input });\n    messages.push({ role: 'assistant', content: ex.output });\n  }\n  \n  messages.push({ role: 'user', content: input });\n  return messages;\n}\n```",
+  "best_practices": ["选择有代表性的示例", "示例覆盖不同情况（正例、负例、边界）", "保持示例格式一致"],
+  "common_mistakes": ["示例太少导致模式不清晰", "示例过多浪费token", "示例与实际输入格式不一致"],
+  "error_cases": [{"error": "Model overfits to examples", "solution": "增加示例多样性，添加边界案例"}, {"error": "Output format inconsistent", "solution": "确保所有示例输出格式一致"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-user-prompt"], "next_skills": ["codex-system-prompt"], "related_skills": ["codex-assistant-prompt"], "scenarios": ["Prompt优化", "任务适配"]},
+  "related_terms": ["codex-user-prompt", "codex-assistant-prompt", "codex-system-prompt"],
+  "tags": ["codex", "few-shot", "prompt-engineering", "learning"],
+  "source": "OpenAI Cookbook Few-Shot Learning"
+}

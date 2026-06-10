@@ -1,0 +1,38 @@
+{
+  "id": "devops_rollback",
+  "term": "Rollback",
+  "translation": "回滚",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "将系统恢复到之前正常运行状态的操作，通常在新版本部署出现问题时执行。",
+  "actual_meaning": "回滚是部署策略的安全网。有效的回滚需要：1) 快速（分钟级）；2) 可靠（回滚本身不能出错）；3) 数据兼容（数据库变更需要向后兼容）。回滚方式包括：Kubernetes的rollout undo、蓝绿部署的流量切换、GitOps的Git revert、数据库的backward migration等。",
+  "when_used": "1. 新版本部署后出现严重Bug时\n2. 监控指标异常需要快速恢复时\n3. 用户报告严重问题时",
+  "example": "```bash\n# Kubernetes回滚\n# 查看部署历史\nkubectl rollout history deployment/myapp\n\n# 回滚到上一个版本\nkubectl rollout undo deployment/myapp\n\n# 回滚到指定版本\nkubectl rollout undo deployment/myapp --to-revision=3\n\n# 查看回滚状态\nkubectl rollout status deployment/myapp\n\n# Helm回滚\nhelm history myapp\nhelm rollback myapp 1  # 回滚到版本1\n\n# ArgoCD回滚\nargocd app rollback myapp\n```\n\n```yaml\n# 数据库回滚脚本\n# 使用Flyway或Liquibase管理数据库迁移\n# V2__add_users_table.sql (向前迁移)\nCREATE TABLE users (\n  id SERIAL PRIMARY KEY,\n  email VARCHAR(255) UNIQUE NOT NULL,\n  created_at TIMESTAMP DEFAULT NOW()\n);\n\n# U2__drop_users_table.sql (回滚迁移)\nDROP TABLE IF EXISTS users;\n\n# 执行回滚\nflyway undo\nflyway -target=1 migrate  # 回迁到版本1\n```\n\n```bash\n# GitOps回滚\ngit revert HEAD\ngit push origin main\n# ArgoCD会自动同步到集群\n```",
+  "best_practices": [
+    "部署前确保有可执行的回滚计划",
+    "数据库变更必须向后兼容（expand-contract模式）",
+    "定期演练回滚流程",
+    "回滚后进行冒烟测试确认恢复",
+    "记录回滚原因，用于事后复盘"
+  ],
+  "common_mistakes": [
+    "数据库变更不兼容导致无法回滚",
+    "回滚后没有验证服务是否真正恢复",
+    "没有保留旧版本镜像导致无法回滚"
+  ],
+  "error_cases": [
+    {"error": "回滚失败，新旧版本都无法运行", "solution": "保持旧版本镜像可用，准备手动修复脚本，必要时手动干预"},
+    {"error": "数据库回滚导致数据丢失", "solution": "使用expand-contract模式，先扩展再收缩，回滚时只收缩不删除数据"}
+  ],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["kubernetes", "deployment-strategy"],
+    "next_skills": ["blue-green-deployment", "canary-deployment"],
+    "related_skills": ["deployment-strategy", "gitops", "helm"],
+    "scenarios": ["部署故障恢复", "紧急回滚", "版本管理"]
+  },
+  "related_terms": ["devops_rolling_deployment", "devops_blue_green_deployment", "devops_gitops"],
+  "tags": ["devops", "rollback", "deployment", "recovery"],
+  "source": "开发者知识图谱"
+}

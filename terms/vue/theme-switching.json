@@ -1,0 +1,20 @@
+{
+  "id": "vue_theme-switching",
+  "term": "Theme Switching",
+  "translation": "主题切换",
+  "layer": "最佳实践层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "在Vue应用中实现多套主题风格动态切换的技术，通过CSS变量、SCSS变量或组件库主题定制实现。",
+  "实际_meaning": "在实际开发中用于企业定制化、用户个性化偏好、品牌换肤等场景，需要确保切换时无闪烁、持久化用户选择。",
+  "实际_meaning": "在实际开发中用于企业定制化、用户个性化偏好、品牌换肤等场景，需要确保切换时无闪烁、持久化用户选择。",
+  "when_used": "企业客户定制主题、用户偏好设置、品牌换肤、多租户样式隔离等场景。",
+  "example": "const theme = ref('light')\nfunction toggleTheme() {\n  theme.value = theme.value === 'light' ? 'dark' : 'light'\n  document.documentElement.setAttribute('data-theme', theme.value)\n  localStorage.setItem('theme', theme.value)\n}\n// CSS\n// [data-theme='dark'] { --bg-color: #1a1a1a; --text-color: #fff; }",
+  "best_practices": ["使用CSS变量实现主题切换，避免运行时重算", "在<head>中内联初始化主题脚本避免闪烁", "将主题配置持久化到localStorage"],
+  "common_mistakes": ["主题切换时页面闪烁（FOUC）", "未处理组件库的主题同步切换", "主题切换后动态加载的样式未更新"],
+  "error_cases": [{"error": "页面刷新后主题恢复默认", "solution": "在HTML head中添加内联脚本读取localStorage并设置data-theme属性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_css", "vue_composition-api"], "next_skills": ["vue_dark-mode", "vue_multi-tenant"], "related_skills": ["vue_dark-mode", "vue_css-variables"], "scenarios": ["企业定制", "用户偏好", "品牌换肤"]},
+  "related_terms": ["CSS variables", "dark-mode", "theming", "data-attribute"],
+  "tags": ["主题", "CSS变量", "用户体验", "定制化"],
+  "source": "Vue社区最佳实践"
+}

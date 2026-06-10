@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_calibration",
+  "term": "Prompt Calibration",
+  "translation": "提示校准",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "通过系统化的测试和调整，使提示的输出符合预期的质量和风格标准",
+  "actual_meaning": "在实际开发中，通过A/B测试、人工评估和自动化指标，迭代优化提示以达到目标输出质量",
+  "when_used": "当需要确保提示在不同输入下产生一致、高质量的输出时",
+  "example": "```python\nclass PromptCalibrator:\n    def calibrate(self, prompt, test_cases, metrics):\n        best_prompt = prompt\n        best_score = 0\n        \n        for variation in self.generate_variations(prompt):\n            scores = []\n            for test in test_cases:\n                output = llm.generate(variation.format(**test.input))\n                score = evaluate(output, test.expected, metrics)\n                scores.append(score)\n            \n            avg_score = sum(scores) / len(scores)\n            if avg_score > best_score:\n                best_score = avg_score\n                best_prompt = variation\n        \n        return best_prompt, best_score\n```",
+  "best_practices": ["使用多样化的测试用例", "定义明确的评估指标", "迭代优化而非一次性调整", "记录校准过程和结果"],
+  "common_mistakes": ["测试用例不够多样化", "评估指标不合理", "过度拟合测试集"],
+  "error_cases": [{"error": "校准后的提示在新输入上表现差", "solution": "使用留出集验证泛化能力"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-augmentation-pe"], "next_skills": [], "related_skills": ["prompt-ensemble-pe", "prompt-evaluation"], "scenarios": ["质量保证", "生产部署前优化", "标准化输出"]},
+  "related_terms": ["prompt-calibration", "prompt-evaluation", "prompt-optimization"],
+  "tags": ["calibration", "quality", "testing", "optimization"],
+  "source": "Prompt Calibration Best Practices"
+}

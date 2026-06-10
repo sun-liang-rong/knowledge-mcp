@@ -1,0 +1,19 @@
+{
+  "id": "testing_lighthouse_ci",
+  "term": "Lighthouse CI",
+  "translation": "Lighthouse CI自动化审计",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "Google Lighthouse的CI集成版本，在CI/CD中自动化运行Web性能、可访问性、SEO和最佳实践审计。",
+  "actual_meaning": "Lighthouse CI将Lighthouse审计集成到CI/CD流水线中。可配置性能预算（如FCP<1.8s、LCP<2.5s）。支持多次运行取中位数、对比历史结果。通过Lighthouse Server存储和展示审计结果。是Web性能监控的标准工具。",
+  "when_used": "1. CI/CD中的Web性能门禁\n2. PR性能影响评估\n3. 可访问性合规检查\n4. SEO优化验证",
+  "example": "```bash\n# 安装\nnpm install -g @lhci/cli\n\n# 运行审计\nlhci autorun\n\n# 配置文件 lighthouserc.json\n# {\n#   \"ci\": {\n#     \"collect\": {\n#       \"url\": [\"http://localhost:3000/\"],\n#       \"numberOfRuns\": 3\n#     },\n#     \"assert\": {\n#       \"assertions\": {\n#         \"categories:performance\": [\"error\", {\"minScore\": 0.9}],\n#         \"categories:accessibility\": [\"warn\", {\"minScore\": 0.9}],\n#         \"first-contentful-paint\": [\"error\", {\"maxNumericValue\": 2000}],\n#         \"largest-contentful-paint\": [\"error\", {\"maxNumericValue\": 2500}]\n#       }\n#     },\n#     \"upload\": {\n#       \"target\": \"temporary-public-storage\"\n#     }\n#   }\n# }\n```",
+  "best_practices": ["配置性能预算作为CI门禁", "多次运行取中位数减少波动", "使用Lighthouse Server存储历史数据"],
+  "common_mistakes": ["单次运行结果波动大导致误报", "未配置assertions导致审计结果未被检查", "本地运行环境不稳定影响结果"],
+  "error_cases": [{"error": "Lighthouse assertion failed", "solution": "优化Web性能或调整assertions阈值"}, {"error": "Chrome not found", "solution": "在CI环境中安装Chrome或使用Puppeteer的Chrome"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["axe-core"], "related_skills": ["axe-core"], "scenarios": ["Web性能审计", "CI/CD性能门禁"]},
+  "related_terms": [],
+  "tags": ["testing", "Lighthouse", "性能", "Web Vitals", "CI"],
+  "source": "开发者知识图谱"
+}

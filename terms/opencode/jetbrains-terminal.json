@@ -1,0 +1,19 @@
+{
+  "id": "opencode_jetbrains-terminal",
+  "term": "JetBrains Terminal",
+  "translation": "JetBrains终端",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "JetBrains IDE的内置终端，支持多种shell（bash、zsh、PowerShell），与IDE深度集成。",
+  "actual_meaning": "JetBrains终端提供与IDE无缝集成的命令行体验。支持多标签、分屏、与IDE的文件导航联动。可以直接在终端中运行npm、git等命令。",
+  "when_used": "1. 运行命令行工具\n2. 执行npm/yarn命令\n3. Git操作\n4. 运行测试\n5. 部署脚本",
+  "example": "```bash\n# 终端操作\n# 打开终端\nAlt+F12 (Windows/Linux)\nOption+F12 (Mac)\n\n# 终端功能\n# 1. 多标签: + 按钮新建\n# 2. 分屏: 右键 > Split\n# 3. 停靠: 拖拽到编辑器区域\n\n# 终端设置\n# Settings > Tools > Terminal\n# - Shell path: /bin/zsh\n# - Tab name: 自定义\n# - Start directory: 项目目录\n```\n\n```bash\n# 常用命令\n# npm\nnpm install\nnpm run dev\nnpm test\n\n# git\ngit status\ngit add .\ngit commit -m \"message\"\n\n# docker\ndocker build -t app .\ndocker run -p 3000:3000 app\n\n# 项目特定\n./gradlew build\nmvn clean install\npython manage.py runserver\n```\n\n```bash\n# 终端与IDE集成\n# 1. 文件路径: Ctrl+点击文件路径打开\n# 2. 错误链接: 点击错误跳转到代码\n# 3. 代码补全: Tab补全文件名\n# 4. 历史命令: 上下箭头\n```",
+  "best_practices": ["使用分屏并行操作", "配置常用的shell", "利用IDE集成特性"],
+  "common_mistakes": ["不使用分屏", "不配置默认shell", "忽略终端设置"],
+  "error_cases": [{"error": "Terminal not opening", "solution": "检查Terminal设置和shell路径"}, {"error": "Command not found", "solution": "检查PATH环境变量"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["jetbrains-ai"], "next_skills": [], "related_skills": ["vscode-terminal-profile"], "scenarios": ["命令行操作", "开发工具"]},
+  "related_terms": ["vscode-terminal-profile"],
+  "tags": ["jetbrains", "terminal", "shell", "command-line"],
+  "source": "JetBrains文档 Terminal"
+}

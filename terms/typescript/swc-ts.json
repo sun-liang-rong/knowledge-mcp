@@ -1,0 +1,19 @@
+{
+  "id": "typescript_swc_ts",
+  "term": "SWC (TypeScript)",
+  "translation": "SWC (TypeScript)",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "SWC 是基于 Rust 的超快 TypeScript/JavaScript 编译器，可替代 tsc 和 Babel 进行代码转译。",
+  "实际含义": "SWC 的编译速度比 tsc 快 20-70 倍，支持 TypeScript、JSX、装饰器等。Next.js、Parcel 等框架已内置 SWC。通过 @swc/core 在项目中使用。",
+  "when_used": "需要极快编译速度、替代 Babel/tsc、在构建工具中使用时。",
+  "example": "// .swcrc 配置\n{\n  \"jsc\": {\n    \"parser\": {\n      \"syntax\": \"typescript\",\n      \"tsx\": true,\n      \"decorators\": true\n    },\n    \"transform\": {\n      \"legacyDecorator\": true\n    },\n    \"target\": \"es2020\"\n  },\n  \"module\": {\n    \"type\": \"es6\"\n  }\n}\n\n// 使用 SWC 运行 TypeScript\nnpx swc src -d dist\n\n// 作为 ts-node 替代\nnpx ts-node --swc script.ts",
+  "best_practices": ["使用 .swcrc 配置文件", "在 Jest 中使用 @swc/jest 加速测试", "构建时使用 SWC 替代 Babel"],
+  "common_mistakes": ["不理解 SWC 不做类型检查", "配置语法与 Babel 不同", "装饰器配置选项与 tsc 不完全兼容"],
+  "error_cases": [{"error": "SWC 装饰器行为与 tsc 不一致", "solution": "检查 .swcrc 中 legacyDecorator 和 emitDecoratorMetadata 配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ts-node"], "next_skills": ["esbuild-ts"], "related_skills": ["tsx-runner"], "scenarios": ["构建优化", "Jest 加速", "编译器迁移"]},
+  "related_terms": ["esbuild-ts", "ts-node"],
+  "tags": ["tooling", "compiler", "performance"],
+  "source": "https://swc.rs/"
+}

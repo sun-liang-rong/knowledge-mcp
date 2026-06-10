@@ -1,0 +1,19 @@
+{
+  "id": "js_proxy_revocable",
+  "term": "Proxy.revocable",
+  "translation": "可撤销代理",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "Proxy.revocable() 创建一个可撤销的 Proxy，返回包含 proxy 对象和 revoke 函数的对象，调用 revoke 后 proxy 失效。",
+  "actual_meaning": "Proxy.revocable(target, handler) 返回 { proxy, revoke }。调用 revoke() 后，proxy 的所有操作都会抛出 TypeError。适用于需要临时访问控制、安全沙箱、资源生命周期管理等场景。撤销是不可逆的。",
+  "when_used": "1. 临时访问授权后撤销\n2. 安全沙箱中限制对象访问\n3. 缓存失效机制\n4. 权限控制的时效性管理",
+  "example": "```javascript\n// 创建可撤销代理\nconst sensitiveData = { secret: 'classified', public: 'hello' };\nconst { proxy, revoke } = Proxy.revocable(sensitiveData, {\n  get(target, prop) {\n    if (prop === 'secret') {\n      throw new Error('Access denied');\n    }\n    return Reflect.get(target, prop);\n  }\n});\n\nconsole.log(proxy.public); // 'hello'\n// proxy.secret; // Error: Access denied\n\n// 撤销代理\nrevoke();\n\n// 撤销后所有操作都失败\n// proxy.public; // TypeError: Cannot perform 'get' on a proxy that has been revoked\n\n// 实际应用：临时访问令牌\nfunction createAccessToken(data, ttl) {\n  const { proxy, revoke } = Proxy.revocable(data, {\n    get(target, prop) {\n      return Reflect.get(target, prop);\n    }\n  });\n\n  setTimeout(revoke, ttl); // 超时自动撤销\n  return proxy;\n}\n\nconst token = createAccessToken({ userId: 1 }, 60000);\ntoken.userId; // 1\n// 60 秒后 token 失效\n```",
+  "best_practices": ["撤销后不再使用 proxy 对象", "使用 WeakRef 持有可撤销代理避免内存泄漏", "在 finally 块中调用 revoke 确保清理", "撤销操作不可逆，设计时考虑这一点"],
+  "common_mistakes": ["撤销后继续使用 proxy 导致 TypeError", "忘记调用 revoke 导致代理永久有效", "撤销是不可逆的，无法恢复", "混淆 revoke 和 proxy 的生命周期"],
+  "error_cases": [{"error": "Cannot perform 'get' on a proxy that has been revoked", "solution": "代理已被撤销，检查是否需要重新创建"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["proxy-handler"], "next_skills": [], "related_skills": ["weakref", "symbol-species"], "scenarios": ["访问控制", "安全沙箱", "令牌管理"]},
+  "related_terms": ["proxy-handler", "weakref", "proxy-reflect"],
+  "tags": ["javascript", "ES6", "Proxy", "安全"],
+  "source": "开发者知识图谱"
+}

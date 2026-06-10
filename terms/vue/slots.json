@@ -1,0 +1,27 @@
+{
+  "id": "vue_slots",
+  "term": "Slots",
+  "translation": "插槽",
+  "layer": "概念层",
+  "category": "vue",
+  "sub_category": "组件通信",
+  "difficulty": "intermediate",
+  "definition": "插槽是Vue组件的内容分发机制，允许父组件向子组件的指定位置插入任意内容，实现组件的灵活组合和复用。包括默认插槽、具名插槽和作用域插槽。",
+  "actual_meaning": "插槽让组件成为\"可插入内容的容器\"，父组件控制\"插什么\"，子组件控制\"在哪里插\"。默认插槽用于简单的内容替换，具名插槽（v-slot:name）用于多个插入点，作用域插槽（v-slot:name=\"slotProps\"）让子组件向父组件传递数据，常用于列表组件让使用者自定义每一项的渲染方式。",
+  "when_used": "1. 布局组件需要在不同位置插入不同内容（如Header、Body、Footer）\n2. 列表/表格组件需要让使用者自定义单元格的渲染方式\n3. 对话框/卡片等通用组件需要灵活的标题和内容定制",
+  "example": "```vue\n<!-- 子组件 Card.vue -->\n<template>\n  <div class=\"card\">\n    <!-- 具名插槽 -->\n    <header v-if=\"$slots.header\">\n      <slot name=\"header\" />\n    </header>\n\n    <!-- 默认插槽 -->\n    <main>\n      <slot />这是默认内容</slot>\n    </main>\n\n    <!-- 作用域插槽 -->\n    <footer>\n      <slot name=\"footer\" :count=\"itemCount\" :items=\"items\" />\n    </footer>\n  </div>\n</template>\n\n<!-- 父组件使用 -->\n<template>\n  <Card>\n    <!-- 具名插槽 -->\n    <template #header>\n      <h2>卡片标题</h2>\n    </template>\n\n    <!-- 默认插槽 -->\n    <p>这是卡片内容</p>\n\n    <!-- 作用域插槽 -->\n    <template #footer=\"{ count, items }\">\n      <span>共 {{ count }} 项</span>\n      <ul>\n        <li v-for=\"item in items\" :key=\"item.id\">{{ item.name }}</li>\n      </ul>\n    </template>\n  </Card>\n</template>\n```",
+  "common_misunderstanding": "1. 混淆具名插槽和作用域插槽的语法，作用域插槽需要在子组件slot上绑定数据\n2. 忘记作用域插槽的解构，直接使用slotProps.xxx访问数据",
+  "error_cases": [
+    {
+      "error": "Slot 'xxx' expects scope props",
+      "description": "使用作用域插槽时未正确接收子组件传递的数据",
+      "solution": "使用v-slot:name=\"props\"或#name=\"{ prop1, prop2 }\"解构接收数据"
+    }
+  ],
+  "related_terms": ["vue_directives", "vue_composition-api"],
+  "tags": ["vue", "组件通信", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

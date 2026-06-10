@@ -1,0 +1,19 @@
+{
+  "id": "ai_prompt_tuning",
+  "term": "Prompt Tuning",
+  "translation": "提示调优",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "通过优化连续的提示嵌入（而非离散的文本提示）来适配预训练模型的参数高效方法。",
+  "actual_meaning": "在实际开发中，提示调优只训练附加的提示向量，冻结原始模型参数。比全参数微调更轻量，适合大模型的多任务适配。每个任务只需存储少量提示参数。",
+  "when_used": "大模型多任务适配、资源受限场景、需要轻量级适配时使用。",
+  "example": "from peft import PromptTuningConfig, get_peft_model\nconfig = PromptTuningConfig(\n    task_type='SEQ_CLS',\n    num_virtual_tokens=20,\n    tokenizer_name_or_path='bert-base-uncased'\n)\nmodel = get_peft_model(base_model, config)\nmodel.print_trainable_parameters()\n# 只训练虚拟token的嵌入",
+  "best_practices": ["调整虚拟token数量", "使用soft prompt初始化", "结合任务描述提升效果"],
+  "common_mistakes": ["虚拟token数量过少效果差", "与硬提示混淆", "忽略初始化策略的影响"],
+  "error_cases": [{"error": "提示调优效果不如微调", "solution": "增加虚拟token数量或结合其他PEFT方法"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["fine-tuning-adv", "prompt-engineering"], "next_skills": ["prefix-tuning", "adapter-tuning"], "related_skills": ["prefix-tuning", "lora"], "scenarios": ["轻量级适配", "多任务学习"]},
+  "related_terms": ["prefix-tuning", "adapter-tuning", "fine-tuning-adv"],
+  "tags": ["peft", "prompt", "tuning"],
+  "source": "Lester et al. 2021"
+}

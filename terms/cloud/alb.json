@@ -1,0 +1,19 @@
+{
+  "id": "cloud_alb",
+  "term": "Application Load Balancer (ALB)",
+  "translation": "应用负载均衡器",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS 第七层（HTTP/HTTPS）负载均衡器，支持基于内容的路由、SSL 终止和 WebSocket。",
+  "actual_meaning": "ALB 是最常用的 AWS 负载均衡器，工作在应用层。支持基于路径（/api/* → 后端A）、主机名（api.example.com → 后端B）的智能路由。原生支持 WebSocket 和 gRPC，配合 Target Group 实现健康检查和流量分配。",
+  "when_used": "HTTP/HTTPS 应用的流量入口、微服务的路径路由、需要 SSL 终止的场景、WebSocket 应用。",
+  "example": "# ALB 路径路由配置\n# 路由 /api/* 到 API 服务\naws elbv2 create-rule \\\n  --listener-arn arn:aws:elasticloadbalancing:... \\\n  --priority 100 \\\n  --conditions '[{\"Field\":\"path-pattern\",\"Values\":[\"/api/*\"]}]' \\\n  --actions '[{\"Type\":\"forward\",\"TargetGroupArn\":\"arn:...:targetgroup/api-tg\"}]'\n\n# 路由 /static/* 到静态资源服务\naws elbv2 create-rule \\\n  --listener-arn arn:aws:elasticloadbalancing:... \\\n  --priority 200 \\\n  --conditions '[{\"Field\":\"path-pattern\",\"Values\":[\"/static/*\"]}]' \\\n  --actions '[{\"Type\":\"forward\",\"TargetGroupArn\":\"arn:...:targetgroup/static-tg\"}]'",
+  "best_practices": ["使用路径路由实现微服务统一入口", "配置 SSL 证书并强制 HTTPS 重定向", "启用访问日志用于安全审计和故障排查", "使用 WAF 保护 ALB 免受 Web 攻击"],
+  "common_mistakes": ["健康检查路径返回非 200 导致实例被移除", "未配置 HTTPS 监听器导致安全风险", "路由规则优先级配置错误", "Target Group 的 deregistration delay 未优化"],
+  "error_cases": [{"error": "ALB 返回 503 Service Unavailable", "solution": "检查 Target Group 中是否有健康的实例，确认健康检查配置"}, {"error": "HTTPS 证书配置后浏览器报不安全", "solution": "检查 ACM 证书状态，确认域名验证已完成"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ec2", "vpc"], "next_skills": ["auto-scaling-group", "cloudfront"], "related_skills": ["ec2", "auto-scaling-group", "route53"], "scenarios": ["微服务 API 网关入口", "HTTPS 终止和证书管理", "WebSocket 应用的负载均衡"]},
+  "related_terms": ["load-balancer-cloud", "ec2", "auto-scaling-group", "cloudfront"],
+  "tags": ["cloud", "load-balancer", "http", "aws"],
+  "source": "AWS ALB 文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "networking_ssl_tls_handshake",
+  "term": "SSL/TLS Handshake",
+  "translation": "SSL/TLS握手",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "SSL/TLS握手是在客户端和服务器之间建立加密连接的协商过程，包括协议版本协商、密码套件选择、证书验证和密钥交换，TLS 1.3将握手简化为1-RTT。",
+  "actual_meaning": "TLS握手是HTTPS连接建立的关键步骤，握手延迟直接影响首次连接速度。理解握手过程有助于排查证书问题、优化TLS配置和安全加固。",
+  "when_used": "HTTPS配置、安全审计、性能优化、证书问题排查、TLS版本和密码套件配置。",
+  "example": "# TLS握手流程（TLS 1.2）\n# 1. ClientHello -> 支持的TLS版本和密码套件\n# 2. ServerHello <- 选定的TLS版本和密码套件\n# 3. Server Certificate <- 服务器证书\n# 4. Client Key Exchange -> 预主密钥\n# 5. ChangeCipherSpec -> 切换到加密通信\n# 6. Finished -> 握手完成\n\n# 测试TLS配置\nopenssl s_client -connect example.com:443 -tls1_2\nopenssl s_client -connect example.com:443 -tls1_3\n\n# 查看证书信息\necho | openssl s_client -connect example.com:443 2>/dev/null | openssl x509 -text -noout",
+  "best_practices": ["使用TLS 1.2或TLS 1.3", "配置强密码套件，禁用弱算法", "启用OCSP Stapling加速证书验证", "实现HSTS强制HTTPS"],
+  "common_mistakes": ["使用过时的SSL 3.0/TLS 1.0", "密码套件配置不当允许弱加密", "未正确配置证书链", "忽略证书过期监控"],
+  "error_cases": [{"error": "SSL_HANDSHAKE_FAILURE", "solution": "检查TLS版本兼容性和密码套件配置"}, {"error": "证书验证失败", "solution": "检查证书是否过期、证书链是否完整、域名是否匹配"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["certificate-chain", "tcp-handshake"], "next_skills": ["ocsp", "http-strict-transport"], "related_skills": ["vpn-net", "proxy-net"], "scenarios": ["HTTPS配置", "安全加固", "证书管理"]},
+  "related_terms": ["certificate-chain", "ocsp", "tls", "hsts"],
+  "tags": ["安全", "加密", "HTTPS", "证书"],
+  "source": "RFC 8446 (TLS 1.3)"
+}

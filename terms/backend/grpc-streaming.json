@@ -1,0 +1,19 @@
+{
+  "id": "backend_grpc_streaming",
+  "term": "gRPC Streaming",
+  "translation": "gRPC 流式传输",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "gRPC 支持的三种流式传输模式：服务端流、客户端流和双向流，用于处理大量数据或实时通信场景。",
+  "actual_meaning": "基于 HTTP/2 的流式传输，比 REST 的请求-响应模式更适合实时数据推送、大文件传输等场景。",
+  "when_used": "实时日志推送、大文件上传、实时聊天、股票行情推送等需要流式处理的场景。",
+  "example": "// Proto 定义\nservice DataService {\n  rpc StreamData(Request) returns (stream Response);\n  rpc Upload(stream Chunk) returns (UploadStatus);\n  rpc Chat(stream Message) returns (stream Message);\n}",
+  "best_practices": ["合理控制流的生命周期", "实现错误恢复机制", "注意流的背压控制"],
+  "common_mistakes": ["未处理流中断", "内存溢出（未限制缓冲区）", "死锁（双向流阻塞）"],
+  "error_cases": [{"error": "RST_STREAM: stream reset", "solution": "实现重试机制和指数退避策略"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["grpc", "grpc-interceptor"], "next_skills": ["grpc-error-handling", "grpc-web"], "related_skills": ["websocket-server"], "scenarios": ["实时数据推送", "大文件传输", "双向通信"]},
+  "related_terms": ["grpc", "streaming", "http2", "protobuf"],
+  "tags": ["grpc", "streaming", "realtime", "performance"],
+  "source": "gRPC Documentation"
+}

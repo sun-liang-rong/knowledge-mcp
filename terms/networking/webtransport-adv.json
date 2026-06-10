@@ -1,0 +1,19 @@
+{
+  "id": "networking_webtransport_adv",
+  "term": "WebTransport Advanced",
+  "translation": "WebTransport 高级用法",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "WebTransport 是基于 HTTP/3 (QUIC) 的浏览器 API，提供双向流、不可靠数据报和单向流等高级传输能力，是 WebSocket 的现代替代方案。",
+  "actual_meaning": "WebTransport 结合了 WebSocket 的双向通信和 WebRTC 的不可靠传输能力，支持多路复用、0-RTT 和连接迁移，适合实时应用。",
+  "when_used": "实时游戏、音视频流传输、大规模实时数据推送、需要不可靠传输的场景。",
+  "example": "const transport = new WebTransport('https://example.com:443/wt');\nawait transport.ready;\nconst stream = await transport.createBidirectionalStream();\nconst writer = stream.writable.getWriter();\nawait writer.write(data);",
+  "best_practices": ["根据数据特性选择可靠流或不可靠数据报", "正确处理连接迁移事件", "使用 datagrams 实现低延迟传输"],
+  "common_mistakes": ["在需要可靠性时使用 datagrams", "未处理流的背压（backpressure）", "忽略浏览器兼容性"],
+  "error_cases": [{"error": "WebTransport connection failed", "solution": "确认服务器支持 HTTP/3 和 WebTransport，检查证书和端口配置"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["http3-connection", "websocket-protocol"], "next_skills": [], "related_skills": ["webrtc", "quic-protocol"], "scenarios": ["实时游戏", "流媒体", "大规模实时通信"]},
+  "related_terms": ["http3-connection", "websocket-protocol", "webrtc"],
+  "tags": ["networking", "webtransport", "http3", "realtime"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/WebTransport"
+}

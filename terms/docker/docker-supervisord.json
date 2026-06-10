@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-supervisord",
+  "term": "Supervisor",
+  "translation": "Supervisor 进程管理器",
+  "layer": "最佳实践层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "用 Python 编写的进程控制系统，可在容器中管理多个子进程",
+  "actual_meaning": "Supervisor 可以启动、监控和自动重启容器内的多个进程，是传统多进程容器方案之一，但不如 s6-overlay 轻量",
+  "when_used": "需要在单个容器中运行和管理多个服务进程时（如 Web 服务器 + 后台任务）",
+  "example": "FROM python:3.11-slim\nRUN pip install supervisor\nCOPY supervisord.conf /etc/supervisor/conf.d/\nCMD [\"supervisord\", \"-c\", \"/etc/supervisor/supervisord.conf\"]\n# supervisord.conf 中定义 [program:web] 和 [program:worker]",
+  "best_practices": ["优先考虑拆分为多个容器", "配置 supervisord 的自动重启策略", "将日志输出到 stdout/stderr"],
+  "common_mistakes": ["容器中 supervisor 本身挂掉无法恢复", "日志输出到文件导致无法 docker logs 查看", "进程退出后未配置自动重启"],
+  "error_cases": [{"error": "supervisord 子进程崩溃后未自动重启", "solution": "在 supervisord.conf 中设置 autorestart=true"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-init-process"], "next_skills": ["docker-s6-overlay"], "related_skills": ["docker-s6-overlay", "docker-tini"], "scenarios": ["多进程容器", "传统应用容器化"]},
+  "related_terms": ["docker-s6-overlay", "docker-init-process"],
+  "tags": ["process", "supervisor", "multi-process"],
+  "source": "http://supervisord.org/"
+}

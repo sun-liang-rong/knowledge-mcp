@@ -1,0 +1,19 @@
+{
+  "id": "networking_ambient_light",
+  "term": "Ambient Light Sensor",
+  "translation": "环境光传感器",
+  "layer": "术语层",
+  "category": "networking",
+  "difficulty": "beginner",
+  "definition": "Ambient Light Sensor API 读取设备环境光传感器的亮度值（lux），用于根据环境光线自动调整 UI。",
+  "actual_meaning": "基于 Generic Sensor Model 的环境光传感器 API，可以读取环境亮度并据此调整页面主题、亮度或显示效果。",
+  "when_used": "自动深色/浅色主题切换、屏幕亮度自适应、阅读模式亮度调节、环境感知应用。",
+  "example": "const sensor = new AmbientLightSensor({ frequency: 1 });\nsensor.addEventListener('reading', () => {\n  if (sensor.illuminance < 50) {\n    document.body.classList.add('dark-mode');\n  } else {\n    document.body.classList.remove('dark-mode');\n  }\n});\nsensor.start();",
+  "best_practices": ["设置合理的阈值区间避免频繁切换", "提供手动覆盖选项", "结合 prefers-color-scheme 使用"],
+  "common_mistakes": ["阈值设置不当导致主题频繁切换", "未提供手动覆盖", "忽略传感器不可用的回退"],
+  "error_cases": [{"error": "AmbientLightSensor not supported", "solution": "使用 prefers-color-scheme 媒体查询作为回退方案"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["sensor-api"], "next_skills": ["proximity-sensor"], "related_skills": ["sensor-api"], "scenarios": ["主题自适应", "亮度调节", "环境感知"]},
+  "related_terms": ["sensor-api", "proximity-sensor", "device-posture"],
+  "tags": ["networking", "sensor", "ambient-light", "web-api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/AmbientLightSensor"
+}

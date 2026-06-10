@@ -1,0 +1,19 @@
+{
+  "id": "cloud_cloud-profiler",
+  "term": "Cloud Profiler",
+  "translation": "云剖析器",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "Cloud Profiler 是 Google Cloud 的持续性能分析工具，通过 CPU 和堆分析帮助识别代码中的性能热点和内存泄漏。",
+  "actual_meaning": "Cloud Profiler 以极低的开销持续收集生产环境的性能数据，生成火焰图帮助开发者优化代码。",
+  "when_used": "需要分析生产环境的 CPU 使用率或内存分配热点时使用。",
+  "example": "# Go 集成\nimport \"cloud.google.com/go/profiler\"\nfunc main() {\n  profiler.Start(profiler.Config{\n    Service:        \"my-service\",\n    ServiceVersion: \"1.0.0\",\n    ProjectID:      \"my-project\",\n  })\n  // 应用代码\n}\n\n# Python 集成\nimport googlecloudprofiler\ngooglecloudprofiler.start(\n  service='my-service',\n  service_version='1.0.0',\n  project_id='my-project',\n)",
+  "best_practices": ["在生产环境启用 Profiler 持续收集数据", "使用标签区分不同版本或环境", "定期查看火焰图发现性能退化", "结合 Trace 定位端到端问题"],
+  "common_mistakes": ["仅在开发环境使用 Profiler 忽略生产环境", "Profiler 配置的服务名不一致导致数据分散", "未给服务账号 Profiler Agent 角色"],
+  "error_cases": [{"error": "Profiler agent failed to start: permission denied", "solution": "给服务账号添加 Cloud Profiler Agent 角色"}, {"error": "No profiling data available", "solution": "确认 Profiler agent 已正确初始化并运行"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["cloud-trace", "performance-optimization"], "next_skills": [], "related_skills": ["pprof", "async-profiler"], "scenarios": ["CPU 优化", "内存泄漏排查", "生产环境性能分析"]},
+  "related_terms": ["cloud-trace", "cloud-monitoring"],
+  "tags": ["profiling", "performance", "optimization", "google-cloud"],
+  "source": "Google Cloud Profiler Documentation"
+}

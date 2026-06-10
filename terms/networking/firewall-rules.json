@@ -1,0 +1,19 @@
+{
+  "id": "networking_firewall-rules",
+  "term": "Firewall Rules",
+  "translation": "防火墙规则",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "定义网络流量允许或拒绝的安全策略",
+  "actual_meaning": "防火墙规则基于源/目标 IP、端口、协议等条件控制流量，是网络安全的第一道防线",
+  "when_used": "服务器安全加固、网络访问控制、合规要求",
+  "example": "# UFW (Ubuntu)\nufw default deny incoming\nufw default allow outgoing\nufw allow 22/tcp\nufw allow 80/tcp\nufw allow 443/tcp\nufw enable\n# firewalld (CentOS)\nfirewall-cmd --permanent --add-service=http\nfirewall-cmd --permanent --add-service=https\nfirewall-cmd --permanent --add-rich-rule='rule family=ipv4 source address=10.0.0.0/8 port port=22 protocol=tcp accept'\nfirewall-cmd --reload",
+  "best_practices": ["默认拒绝所有入站流量", "仅开放必要端口", "记录被拒绝的连接日志"],
+  "common_mistakes": ["规则顺序错误导致安全漏洞", "未保存规则导致重启丢失", "开放过多端口"],
+  "error_cases": [{"error": "服务无法访问", "solution": "检查防火墙规则是否允许对应端口，确认规则顺序正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["port-forwarding"], "next_skills": ["iptables-rules", "nftables"], "related_skills": ["iptables-rules", "nftables"], "scenarios": ["服务器安全", "网络访问控制"]},
+  "related_terms": ["iptables-rules", "nftables"],
+  "tags": ["firewall", "security", "access-control"],
+  "source": "网络安全实践"
+}

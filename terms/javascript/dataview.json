@@ -1,0 +1,19 @@
+{
+  "id": "js_dataview",
+  "term": "DataView",
+  "translation": "数据视图",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "提供对 ArrayBuffer 的灵活读写接口，支持任意偏移量和数据类型，不强制对齐。",
+  "actual_meaning": "DataView 是 ArrayBuffer 的低级访问接口，可以在任意字节偏移量处读写不同类型的值（getInt8、getFloat64、setUint32 等）。与 TypedArray 不同，DataView 支持混合类型、任意偏移、大小端控制。常用于二进制协议解析、文件格式处理。",
+  "when_used": "1. 二进制协议解析\n2. 文件格式处理（图片、音频）\n3. 网络数据包解析\n4. 需要大小端控制的场景",
+  "example": "```javascript\n// 创建 DataView\nconst buffer = new ArrayBuffer(16);\nconst view = new DataView(buffer);\n\n// 写入不同类型的值\nview.setInt8(0, 127);           // 偏移 0，1 字节\nview.setInt16(1, 32767, true);  // 偏移 1，2 字节，小端\nview.setFloat32(3, 3.14, true); // 偏移 3，4 字节，小端\nview.setFloat64(7, 2.718281828); // 偏移 7，8 字节，大端\n\n// 读取\nconsole.log(view.getInt8(0));         // 127\nconsole.log(view.getInt16(1, true));   // 32767\nconsole.log(view.getFloat32(3, true)); // 3.14...\n\n// 解析二进制数据\nfunction parseHeader(buffer) {\n  const view = new DataView(buffer);\n  return {\n    magic: view.getUint32(0),      // 4 字节魔数\n    version: view.getUint16(4),     // 2 字节版本\n    flags: view.getUint16(6),       // 2 字节标志\n    length: view.getUint32(8)       // 4 字节长度\n  };\n}\n\n// 解析网络数据包\nconst packet = new ArrayBuffer(12);\nconst packetView = new DataView(packet);\npacketView.setUint8(0, 0x01);    // 类型\npacketView.setUint16(1, 100);    // 序列号\npacketView.setUint32(3, payload.length); // 负载长度\n```",
+  "best_practices": ["使用 DataView 解析二进制协议", "明确指定大小端（默认大端）", "使用 byteOffset 和 byteLength 控制范围", "混合类型数据优先使用 DataView 而非多个 TypedArray"],
+  "common_mistakes": ["忘记指定大小端参数（默认大端）", "偏移量超出 buffer 范围", "混淆 DataView 和 TypedArray 的使用场景", "读取字节数与写入不匹配"],
+  "error_cases": [{"error": "Offset is outside the bounds of the DataView", "solution": "检查偏移量 + 数据类型大小是否超出 ArrayBuffer 长度"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["arraybuffer", "typed-array"], "next_skills": [], "related_skills": ["shared-arraybuffer", "atomics"], "scenarios": ["二进制协议", "文件解析", "网络数据"]},
+  "related_terms": ["arraybuffer", "typed-array", "shared-arraybuffer"],
+  "tags": ["javascript", "ES6", "二进制", "ArrayBuffer"],
+  "source": "开发者知识图谱"
+}

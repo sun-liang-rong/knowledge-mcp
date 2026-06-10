@@ -1,0 +1,19 @@
+{
+  "id": "js_symbol_species",
+  "term": "Symbol.species",
+  "translation": "物种协议",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "定义派生对象构造函数的内置 Symbol，控制继承类在创建新实例时（如 map、filter、slice）使用哪个构造函数。",
+  "actual_meaning": "Symbol.species 是一个静态 getter，返回用于创建派生对象的构造函数。默认情况下，Array.prototype.map 返回与原数组同类型的数组，但子类可以通过 Symbol.species 控制返回类型。这允许子类的派生方法返回父类类型而非子类类型。",
+  "when_used": "1. 自定义集合类的派生方法\n2. 确保 map/filter 返回正确的类型\n3. 库设计中控制返回类型\n4. TypedArray 子类的行为控制",
+  "example": "```javascript\n// 默认行为\nclass MyArray extends Array {}\nconst my = new MyArray(1, 2, 3);\nconst mapped = my.map(x => x * 2);\nconsole.log(mapped instanceof MyArray); // true\n\n// 使用 Symbol.species 控制\nclass MyArray extends Array {\n  static get [Symbol.species]() {\n    return Array; // 派生方法返回普通 Array\n  }\n}\n\nconst my2 = new MyArray(1, 2, 3);\nconst mapped2 = my2.map(x => x * 2);\nconsole.log(mapped2 instanceof MyArray); // false\nconsole.log(mapped2 instanceof Array);  // true\n\n// Promise 的 Symbol.species\nclass MyPromise extends Promise {\n  static get [Symbol.species]() {\n    return Promise; // then 返回普通 Promise\n  }\n}\n\nconst p = new MyPromise(resolve => resolve(1));\nconst p2 = p.then(x => x * 2);\nconsole.log(p2 instanceof MyPromise); // false\nconsole.log(p2 instanceof Promise);  // true\n```",
+  "best_practices": ["理解 Symbol.species 影响的方法（map/filter/slice 等）", "库设计时考虑是否需要自定义 species", "返回 this.constructor 让子类自动继承", "注意 Symbol.species 不影响实例方法的返回值"],
+  "common_mistakes": ["不理解 Symbol.species 仅影响静态方法", "忘记 Symbol.species 是 getter 而非方法", "混淆 Symbol.species 和 Symbol.hasInstance", "子类未正确返回构造函数"],
+  "error_cases": [{"error": "派生方法返回了错误的类型", "solution": "检查 Symbol.species 的定义，确保返回正确的构造函数"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["class", "symbol-iterator"], "next_skills": [], "related_skills": ["symbol-has-instance", "symbol-to-primitive"], "scenarios": ["集合类设计", "库开发", "继承控制"]},
+  "related_terms": ["symbol-has-instance", "symbol-to-primitive", "class"],
+  "tags": ["javascript", "ES6", "Symbol", "继承"],
+  "source": "开发者知识图谱"
+}

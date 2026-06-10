@@ -1,0 +1,32 @@
+{
+  "id": "database_denormalization",
+  "term": "Denormalization",
+  "translation": "反规范化",
+  "layer": "概念层",
+  "category": "database",
+  "sub_category": "数据库",
+  "difficulty": "advanced",
+  "definition": "在规范化数据库的基础上，有意引入冗余数据以提高查询性能的数据库设计策略。",
+  "actual_meaning": "反规范化是用空间换时间的典型策略。当规范化设计导致大量JOIN查询影响性能时，通过在表中冗余存储关联数据来减少查询复杂度。常见手段包括：冗余常用字段、预计算汇总值、创建宽表等。读多写少的场景（如报表系统、数据仓库）特别适合反规范化。",
+  "when_used": "1. 读多写少且查询性能要求高的场景\n2. 数据仓库和报表系统设计时\n3. 需要减少复杂JOIN查询时\n4. 高并发读取场景下优化响应速度时\n5. 缓存层无法满足需求时",
+  "example": "```sql\n-- 规范化设计：查询订单需要JOIN\nSELECT o.order_id, c.name, c.phone, p.name, p.price, o.quantity\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nJOIN products p ON o.product_id = p.product_id;\n\n-- 反规范化：在订单表中冗余常用字段\nCREATE TABLE orders_denormalized (\n  order_id INT PRIMARY KEY AUTO_INCREMENT,\n  customer_id INT NOT NULL,\n  customer_name VARCHAR(100),  -- 冗余字段\n  customer_phone VARCHAR(20), -- 冗余字段\n  product_id INT NOT NULL,\n  product_name VARCHAR(100),  -- 冗余字段\n  product_price DECIMAL(10,2), -- 冗余字段\n  quantity INT NOT NULL,\n  total_amount DECIMAL(10,2)  -- 预计算字段\n);\n\n-- 查询简单高效，无需JOIN\nSELECT order_id, customer_name, product_name, total_amount\nFROM orders_denormalized;\n\n-- 反规范化后的挑战：需要同步冗余数据\n-- 当客户信息变更时，需要更新所有相关订单\nUPDATE orders_denormalized\nSET customer_name = '新名字'\nWHERE customer_id = 1;\n```",
+  "common_misunderstanding": "1. 反规范化就是设计不好：它是有意的性能优化策略，不是设计失误\n2. 反规范化后不需要同步数据：冗余数据必须有同步机制，否则会导致数据不一致\n3. 所有表都应该反规范化：只有读多写少且查询密集的表才适合",
+  "error_cases": [
+    {
+      "error": "数据不一致",
+      "description": "冗余字段的源数据变更后未同步更新所有副本",
+      "solution": "使用触发器、应用层同步或CDC（变更数据捕获）机制保持一致性"
+    },
+    {
+      "error": "写入性能下降",
+      "description": "每次写入需要更新多处冗余数据，写操作变慢",
+      "solution": "评估读写比例，只对读远多于写的表做反规范化"
+    }
+  ],
+  "related_terms": ["normalization", "data_warehouse", "join", "index", "caching"],
+  "tags": ["database", "数据库", "反规范化", "性能优化", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

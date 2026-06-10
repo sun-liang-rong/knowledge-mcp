@@ -1,0 +1,19 @@
+{
+  "id": "js_proxy_reflect_adv",
+  "term": "Proxy/Reflect (Advanced)",
+  "translation": "Proxy/Reflect 进阶用法",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "expert",
+  "definition": "Proxy 和 Reflect 的进阶用法，包括多层代理、性能优化、与框架响应式系统的深度集成。",
+  "actual_meaning": "进阶 Proxy/Reflect 包括：1) 多层嵌套代理实现深层响应式（Vue 3 reactive）；2) 使用 WeakMap 缓存代理避免重复创建；3) 代理函数调用实现 AOP；4) Reflect 保证正确的 receiver 绑定；5) 代理性能优化策略。",
+  "when_used": "1. 框架响应式系统\n2. AOP（面向切面编程）\n3. 数据验证层\n4. 权限控制中间件\n5. 日志和审计",
+  "example": "```javascript\n// 深层响应式（Vue 3 原理）\nconst reactiveMap = new WeakMap();\n\nfunction reactive(target) {\n  if (reactiveMap.has(target)) return reactiveMap.get(target);\n  const proxy = new Proxy(target, {\n    get(target, key, receiver) {\n      track(target, key); // 依赖收集\n      const result = Reflect.get(target, key, receiver);\n      if (typeof result === 'object' && result !== null) {\n        return reactive(result); // 递归代理\n      }\n      return result;\n    },\n    set(target, key, value, receiver) {\n      const oldValue = target[key];\n      const result = Reflect.set(target, key, value, receiver);\n      if (oldValue !== value) {\n        trigger(target, key); // 触发更新\n      }\n      return result;\n    }\n  });\n  reactiveMap.set(target, proxy);\n  return proxy;\n}\n\n// 代理函数调用（AOP）\nfunction wrapFunction(fn, { before, after }) {\n  return new Proxy(fn, {\n    apply(target, thisArg, args) {\n      before?.(args);\n      const result = Reflect.apply(target, thisArg, args);\n      after?.(result, args);\n      return result;\n    }\n  });\n}\n\nconst loggedFetch = wrapFunction(fetch, {\n  before: (args) => console.log('Fetching:', args[0]),\n  after: (result) => console.log('Fetched:', result.status)\n});\n\n// 权限控制代理\nfunction createProtectedObject(obj, permissions) {\n  return new Proxy(obj, {\n    get(target, key) {\n      if (!permissions.includes(key)) {\n        throw new Error(`Access denied: ${String(key)}`);\n      }\n      return Reflect.get(target, key);\n    },\n    set(target, key, value) {\n      if (!permissions.includes(key)) {\n        throw new Error(`Write denied: ${String(key)}`);\n      }\n      return Reflect.set(target, key, value);\n    }\n  });\n}\n```",
+  "best_practices": ["使用 WeakMap 缓存代理避免重复创建", "递归代理时设置深度限制", "使用 Reflect 保持正确的 this 绑定", "性能敏感场景评估代理开销"],
+  "common_mistakes": ["深层递归代理导致内存和性能问题", "忘记 Reflect 导致 this 绑定错误", "代理循环引用导致栈溢出", "代理性能开销在热路径中不可忽视"],
+  "error_cases": [{"error": "Maximum call stack size exceeded", "solution": "检查代理中是否存在循环引用或过度递归"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["proxy-handler", "proxy-revocable"], "next_skills": [], "related_skills": ["symbol-species", "weakref"], "scenarios": ["响应式系统", "AOP", "框架开发"]},
+  "related_terms": ["proxy-handler", "proxy-revocable", "symbol-species"],
+  "tags": ["javascript", "ES6", "Proxy", "高级"],
+  "source": "开发者知识图谱"
+}

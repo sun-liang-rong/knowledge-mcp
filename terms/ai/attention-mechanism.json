@@ -1,0 +1,19 @@
+{
+  "id": "ai_attention_mechanism",
+  "term": "Attention Mechanism",
+  "translation": "注意力机制",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "让模型动态关注输入中不同部分的权重分配机制，通过Query、Key、Value计算相关性。",
+  "actual_meaning": "Transformer架构的核心，彻底取代了RNN在NLP中的地位。自注意力允许序列中每个位置直接访问其他所有位置，解决了长距离依赖问题。",
+  "when_used": "Transformer模型的核心组件；序列到序列任务中对齐源和目标；图像中的区域注意力；跨模态对齐。",
+  "example": "import torch\nimport torch.nn.functional as F\n# 简化注意力计算\ndef attention(Q, K, V, mask=None):\n    d_k = Q.size(-1)\n    scores = torch.matmul(Q, K.transpose(-2, -1)) / (d_k ** 0.5)\n    if mask is not None:\n        scores = scores.masked_fill(mask == 0, float('-inf'))\n    weights = F.softmax(scores, dim=-1)\n    return torch.matmul(weights, V), weights",
+  "best_practices": ["使用缩放点积注意力(scaled dot-product)", "注意力分数需要除以sqrt(d_k)防止梯度消失", "使用mask处理变长序列和因果关系", "Flash Attention优化显存和速度"],
+  "common_mistakes": ["忘记缩放因子导致softmax输出过于尖锐", "未正确设置因果mask导致信息泄露", "注意力头数设置不合理导致性能不佳"],
+  "error_cases": [{"error": "注意力权重接近one-hot分布", "solution": "检查是否遗漏了sqrt(d_k)缩放"}, {"error": "训练时使用了未来信息", "solution": "确保使用因果注意力mask"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["softmax", "neural-network"], "next_skills": ["self-attention", "multi-head-attention", "positional-encoding"], "related_skills": ["transformer", "layer-normalization"], "scenarios": ["NLP模型设计", "序列建模", "多模态融合"]},
+  "related_terms": ["self-attention", "multi-head-attention", "transformer", "softmax"],
+  "tags": ["核心机制", "Transformer", "NLP"],
+  "source": "Attention Is All You Need (2017)"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "git_fetch_pull",
+  "term": "git fetch vs git pull",
+  "translation": "Git 获取与拉取",
+  "layer": "概念层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "git fetch 从远程下载更新但不合并，git pull 等于 fetch + merge。两者是 Git 远程协作的基础命令。",
+  "actual_meaning": "fetch 是安全的操作，只下载不修改工作区。pull 自动合并可能产生冲突。推荐先 fetch 查看变更再决定合并策略。",
+  "when_used": "同步远程更新、查看他人变更、分支同步、日常开发。",
+  "example": "# 安全获取远程更新\ngit fetch origin\ngit log main..origin/main  # 查看差异\n# 直接拉取并合并\ngit pull origin main\n# 拉取并 rebase\ngit pull --rebase origin main",
+  "best_practices": ["使用 fetch + merge 替代 pull", "pull 时使用 --rebase 保持线性历史", "定期 fetch 保持本地更新", "fetch 后用 diff 查看变更"],
+  "common_mistakes": ["直接 pull 不检查远程变更", "pull --rebase 冲突处理不当", "fetch 后忘记 merge"],
+  "error_cases": [{"error": "refusing to merge unrelated histories", "solution": "git pull --allow-unrelated-histories（谨慎使用）"}, {"error": "Your local changes would be overwritten", "solution": "git stash 保存本地更改后 pull"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["git-remote"], "next_skills": ["git-merge-strategy"], "related_skills": ["git-remote", "git-merge-strategy"], "scenarios": ["日常同步", "团队协作", "分支管理"]},
+  "related_terms": ["git-remote", "git-merge-strategy", "merge", "rebase"],
+  "tags": ["git", "fetch", "pull", "sync"],
+  "source": "https://git-scm.com/docs/git-fetch"
+}

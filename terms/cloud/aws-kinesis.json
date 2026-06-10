@@ -1,0 +1,19 @@
+{
+  "id": "cloud_aws_kinesis",
+  "term": "Amazon Kinesis",
+  "translation": "Amazon Kinesis数据流",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "AWS的实时数据流处理平台，包括Data Streams（数据流）、Data Firehose（数据投递）和Data Analytics（流分析）三个核心服务。",
+  "actual_meaning": "Kinesis是AWS实时数据处理的核心。Data Streams提供可扩展的流式数据摄入，支持多个消费者并行读取。Data Firehose提供零管理的数据投递到S3、Redshift等。Data Analytics提供SQL流处理能力。适合日志聚合、实时分析、IoT数据处理等高吞吐场景。",
+  "when_used": "1. 实时日志聚合和分析\n2. IoT设备数据流处理\n3. 实时指标计算和监控\n4. 视频流处理（Kinesis Video Streams）",
+  "example": "```python\nimport boto3\n\n# 写入Kinesis Data Streams\nkinesis = boto3.client('kinesis')\nkinesis.put_record(\n    StreamName='my-stream',\n    Data=json.dumps({'event': 'click', 'user_id': '123'}),\n    PartitionKey='user_id'\n)\n\n# 批量写入\nkinesis.put_records(\n    StreamName='my-stream',\n    Records=[\n        {'Data': json.dumps(event), 'PartitionKey': event['user_id']}\n        for event in events\n    ]\n)\n\n# Lambda消费Kinesis Stream\n# def handler(event, context):\n#     for record in event['Records']:\n#         payload = base64.b64decode(record['kinesis']['data'])\n#         data = json.loads(payload)\n#         process(data)\n```",
+  "best_practices": ["合理设置分片数以满足吞吐需求", "使用PartitionKey确保相关记录有序", "使用Enhanced Fan-out实现低延迟消费"],
+  "common_mistakes": ["分片数不足导致ThrottlingException", "PartitionKey选择不当导致热点分片", "未处理序列化错误导致消费失败"],
+  "error_cases": [{"error": "ThrottlingException", "solution": "增加分片数或使用批量写入减少请求频率"}, {"error": "Iterator age increasing", "solution": "增加消费者并发或分片数"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["lambda"], "next_skills": ["aws-glue"], "related_skills": ["aws-dynamodb-streams"], "scenarios": ["实时数据处理", "日志聚合分析"]},
+  "related_terms": ["cloud_lambda"],
+  "tags": ["cloud", "AWS", "Kinesis", "实时", "数据流"],
+  "source": "开发者知识图谱"
+}

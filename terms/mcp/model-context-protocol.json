@@ -1,0 +1,21 @@
+{
+  "id": "mcp_model_context_protocol",
+  "term": "Model Context Protocol",
+  "translation": "模型上下文协议",
+  "layer": "概念层",
+  "category": "mcp",
+  "sub_category": "MCP协议",
+  "difficulty": "intermediate",
+  "definition": "由Anthropic提出的开放标准协议，用于标准化AI模型与外部数据源和工具之间的通信。",
+  "actual_meaning": "MCP定义了AI应用与外部资源交互的标准方式，包括工具调用、资源访问和提示词模板。它采用JSON-RPC 2.0协议，支持stdio和SSE两种传输方式。MCP让AI助手能够安全地访问文件系统、数据库、API等外部资源。",
+  "when_used": "1. 构建可扩展的AI助手\n2. 集成外部工具和数据源\n3. 标准化AI应用的工具接口\n4. 多模型间的工具共享",
+  "example": "```json\n// MCP工具定义\n{\n  \"name\": \"read_file\",\n  \"description\": \"读取文件内容\",\n  \"inputSchema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"path\": {\"type\": \"string\"}\n    },\n    \"required\": [\"path\"]\n  }\n}\n```",
+  "common_misunderstanding": "1. MCP不是模型本身，而是通信协议\n2. 不同于OpenAI的Function Calling\n3. 安全性需要在传输层保证",
+  "error_cases": [{"error": "协议版本不兼容", "description": "客户端和服务端MCP版本不匹配", "solution": "使用版本协商机制确保兼容性"}],
+  "related_terms": ["mcp_server", "mcp_client", "tool_calling", "json_rpc"],
+  "tags": ["mcp", "MCP协议", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_cost",
+  "term": "Agent Cost Management",
+  "translation": "智能体成本管理",
+  "layer": "最佳实践层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "对Agent系统的运行成本进行监控、分析和优化的实践，主要成本来源包括LLM API调用费用、工具调用费用、计算资源费用等。",
+  "实际_mean义": "Agent成本主要由LLM token消耗决定：每次推理都消耗输入token（上下文）和输出token（回答），多轮对话和工具调用会使成本快速累积。需要从token优化、缓存策略、模型选择等维度控制成本。",
+  "when_used": "Agent系统成本控制和优化、大规模部署的成本评估、选择合适的模型和策略平衡效果与成本。",
+  "example": "class CostTracker:\n    def __init__(self):\n        self.total_cost = 0\n        self.cost_by_model = {}\n    \n    def track(self, model, input_tokens, output_tokens):\n        cost = self.calculate_cost(model, input_tokens, output_tokens)\n        self.total_cost += cost\n        self.cost_by_model[model] = self.cost_by_model.get(model, 0) + cost\n        return cost\n\n# 成本优化策略\n# 1. 使用小模型处理简单任务\n# 2. 实现语义缓存避免重复调用\n# 3. 压缩上下文减少输入token\n# 4. 设置每个请求的token上限\n# 5. 使用prompt caching减少重复上下文的费用",
+  "best_practices": ["建立成本预算和告警机制", "按任务复杂度选择合适的模型", "实现语义缓存减少重复调用", "使用prompt caching优化重复上下文的成本"],
+  "common_mistakes": ["不追踪成本直到账单超预期", "所有任务使用最贵的模型", "上下文管理不当导致token浪费"],
+  "error_cases": [{"error": "Agent陷入循环反复调用LLM导致成本飙升", "solution": "设置每个请求的最大迭代次数和token预算，超限后强制终止"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-observability", "agent-loop"], "next_skills": ["agent-latency"], "related_skills": ["agent-observability", "agent-evaluation"], "scenarios": ["成本优化", "预算控制", "大规模部署评估"]},
+  "related_terms": ["agent-latency", "agent-observability", "context-window"],
+  "tags": ["agent", "cost", "optimization", "production"],
+  "source": "LLM Cost Optimization Best Practices"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "devops_postmortem",
+  "term": "Postmortem",
+  "translation": "事后复盘",
+  "layer": "最佳实践层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "在事件（故障）发生后进行的结构化分析和总结，目的是从失败中学习并防止类似问题再次发生。",
+  "actual_meaning": "Postmortem 的核心原则是 Blameless（无责），关注系统和流程的改进而非个人过错。一份好的 Postmortem 包含时间线、根本原因分析（5 Whys）、影响范围和改进措施（Action Items）。",
+  "when_used": "每次 P0/P1 事件恢复后 48 小时内完成，作为组织学习和持续改进的重要机制。",
+  "example": "# Postmortem 模板\n## 事件概述\n- 日期：2024-01-15\n- 持续时间：45分钟\n- 影响范围：支付服务不可用，影响约 30% 用户\n- 严重级别：P0\n\n## 时间线\n- 14:00 监控告警触发\n- 14:05 On-Call 工程师响应\n- 14:20 定位到数据库连接池耗尽\n- 14:45 扩容连接池并重启服务\n\n## 根本原因\n数据库连接池配置未随流量增长而调整\n\n## Action Items\n1. 建立连接池监控告警 [负责人: 张三]\n2. 自动化连接池配置管理 [负责人: 李四]",
+  "best_practices": ["坚持 Blameless 原则，关注系统改进", "记录详细的时间线便于回顾分析", "使用 5 Whys 方法挖掘根本原因", "Action Items 必须有明确负责人和截止日期"],
+  "common_mistakes": ["将复盘变成追责大会", "只关注直接原因不深挖根本原因", "Action Items 没有跟踪落实", "不分享复盘结果导致组织无法学习"],
+  "error_cases": [{"error": "团队成员因害怕追责而不愿参与复盘", "solution": "强调 Blameless 文化，领导者以身作则分享自己的失误"}, {"error": "Action Items 执行后同类事件仍然发生", "solution": "检查 Action Items 是否真正解决了根本原因，而非只处理表面症状"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["incident-management"], "next_skills": ["sre", "error-budget", "chaos-engineering"], "related_skills": ["incident-management", "runbook", "sli-slo-sla"], "scenarios": ["数据库故障后分析改进措施", "安全事件复盘完善防护体系", "部署失败复盘优化发布流程"]},
+  "related_terms": ["incident-management", "blameless-culture", "runbook", "sre"],
+  "tags": ["devops", "postmortem", "reliability", "learning"],
+  "source": "SRE 实践"
+}

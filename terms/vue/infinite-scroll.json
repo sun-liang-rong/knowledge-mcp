@@ -1,0 +1,20 @@
+{
+  "id": "vue_infinite-scroll",
+  "term": "Infinite Scroll",
+  "translation": "无限滚动",
+  "layer": "最佳实践层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "当用户滚动到列表底部时自动加载更多数据的交互模式，实现无翻页的连续浏览体验。",
+  "实际_meaning": "在实际开发中用于社交媒体信息流、商品列表、评论列表等需要连续浏览的场景，通常配合虚拟滚动处理大数据量。",
+  "实际_meaning": "在实际开发中用于社交媒体信息流、商品列表、评论列表等需要连续浏览的场景，通常配合虚拟滚动处理大数据量。",
+  "when_used": "信息流类产品、商品列表、评论区、搜索结果等需要流畅浏览体验时使用。",
+  "example": "<div v-infinite-scroll=\"loadMore\" :infinite-scroll-disabled=\"loading || noMore\">\n  <div v-for=\"item in list\" :key=\"item.id\">{{ item.title }}</div>\n  <div v-if=\"loading\">加载中...</div>\n  <div v-if=\"noMore\">没有更多了</div>\n</div>",
+  "best_practices": ["使用IntersectionObserver替代scroll事件监听", "提供加载状态和结束状态提示", "配合防抖避免频繁触发请求"],
+  "common_mistakes": ["未禁用滚动导致重复触发加载", "未处理请求失败的重试机制", "列表容器高度设置不当导致无限触发"],
+  "error_cases": [{"error": "无限滚动持续触发，一直在加载", "solution": "正确设置disabled标志位，确保loading状态下不重复触发"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_directive", "vue_async"], "next_skills": ["vue_virtual-scroll", "vue_pagination"], "related_skills": ["vue_virtual-scroll", "vue_performance"], "scenarios": ["信息流", "商品列表", "评论区"]},
+  "related_terms": ["virtual-scroll", "IntersectionObserver", "pagination", "lazy-load"],
+  "tags": ["无限滚动", "用户体验", "数据加载", "列表"],
+  "source": "Vue社区最佳实践"
+}

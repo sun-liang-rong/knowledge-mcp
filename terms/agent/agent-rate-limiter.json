@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-rate-limiter",
+  "term": "Agent Rate Limiter",
+  "translation": "Agent速率限制器",
+  "layer": "框架层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "控制Agent请求频率和并发数的机制，防止过载和滥用",
+  "actual_meaning": "通过令牌桶、滑动窗口等算法限制单位时间内的请求数。可以按用户、API Key、IP等维度进行限制。保护Agent系统不被过度使用，确保服务稳定性",
+  "when_used": "API限流保护、用户配额管理、防止滥用和DDoS攻击",
+  "example": "rate_limiter = {\n  strategy: 'sliding_window',\n  limits: {\n    per_user: { requests: 100, window: '1m' },\n    per_ip: { requests: 500, window: '1m' },\n    global: { requests: 10000, window: '1m' }\n  },\n  on_limit_exceeded: {\n    action: 'reject',\n    response: { error: 'Rate limit exceeded', retry_after: 60 }\n  }\n};",
+  "best_practices": ["设置合理的限流阈值", "返回清晰的限流信息和重试时间", "支持不同层级的限流策略", "监控限流触发情况"],
+  "common_mistakes": ["限流阈值过低影响正常用户", "未区分不同优先级的请求", "限流信息不明确导致用户困惑"],
+  "error_cases": [{"error": "合法的高频用户被误限流", "solution": "实现分级限流策略，为VIP用户提供更高的配额"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["agent-safety"], "next_skills": [], "related_skills": ["agent-cost-tracker"], "scenarios": ["API保护", "配额管理"]},
+  "related_terms": ["agent-cost-tracker", "agent-safety"],
+  "tags": ["rate-limit", "throttle", "protection", "quota"],
+  "source": "Agent架构设计"
+}

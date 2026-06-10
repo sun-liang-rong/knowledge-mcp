@@ -1,0 +1,19 @@
+{
+  "id": "llm_long-context",
+  "term": "Long Context",
+  "translation": "长上下文",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "让大语言模型处理超长输入序列的技术，突破传统上下文窗口限制（如扩展到100K+token）。",
+  "actual_meaning": "长上下文技术包括位置编码扩展（RoPE插值、YaRN）、注意力优化（Flash Attention、滑动窗口）、架构改进（Ring Attention）和训练策略（渐进式长度训练）。GPT-4 Turbo支持128K，Claude 3支持200K，Gemini 1.5 Pro支持1M token。关键挑战包括注意力稀释、位置编码外推和推理效率。",
+  "when_used": "1. 处理长文档和书籍\n2. 大代码库理解和生成\n3. 长对话历史维护\n4. 多文档综合分析\n5. 视频和音频长序列理解",
+  "example": "```python\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\n# 加载支持长上下文的模型\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"meta-llama/Llama-3.1-8B-Instruct\",\n    torch_dtype=torch.float16,\n    device_map=\"auto\",\n    attn_implementation=\"flash_attention_2\"\n)\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-3.1-8B-Instruct\")\n\n# 处理长文本\ndef process_long_text(text, model, tokenizer, max_length=128000):\n    inputs = tokenizer(\n        text,\n        return_tensors=\"pt\",\n        truncation=True,\n        max_length=max_length\n    ).to(model.device)\n    \n    with torch.no_grad():\n        outputs = model.generate(\n            **inputs,\n            max_new_tokens=1024,\n            do_sample=False\n        )\n    \n    return tokenizer.decode(outputs[0][inputs[\"input_ids\"].shape[1]:], skip_special_tokens=True)\n\n# 使用YaRN扩展上下文\n# pip install yaRN\nfrom transformers import LlamaForCausalLM\n\n# 加载YaRN扩展后的模型\nmodel = LlamaForCausalLM.from_pretrained(\n    \"NousResearch/Yarn-Llama-2-7b-64k\",\n    torch_dtype=torch.float16\n)\n\n# 分块处理超长文本\ndef chunk_and_summarize(long_text, model, tokenizer, chunk_size=8000):\n    \"\"\"分块处理超长文本\"\"\"\n    tokens = tokenizer.encode(long_text)\n    summaries = []\n    \n    for i in range(0, len(tokens), chunk_size):\n        chunk = tokens[i:i+chunk_size]\n        chunk_text = tokenizer.decode(chunk)\n        \n        prompt = f\"请总结以下内容的关键信息：\\n\\n{chunk_text}\\n\\n总结：\"\n        summary = process_long_text(prompt, model, tokenizer)\n        summaries.append(summary)\n    \n    # 合并总结\n    combined = \"\\n\".join(summaries)\n    if len(tokenizer.encode(combined)) > chunk_size:\n        return chunk_and_summarize(combined, model, tokenizer, chunk_size)\n    \n    return combined\n```",
+  "best_practices": ["使用Flash Attention 2优化长序列计算", "渐进式训练逐步增加序列长度", "使用YaRN或NTK-aware方法扩展RoPE", "监控长序列中的注意力质量"],
+  "common_mistakes": ["直接外推导致性能崩溃", "忽略注意力稀释问题", "不使用高效注意力实现导致OOM", "长文本不做分块直接处理"],
+  "error_cases": [{"error": "位置编码外推失败", "solution": "使用YaRN或NTK-aware插值扩展"}, {"error": "注意力稀释", "solution": "使用检索增强或分块处理策略"}, {"error": "显存溢出", "solution": "使用Flash Attention，减少batch size"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["transformer", "rotary-embedding", "flash-attention"], "next_skills": ["infinite-context", "rag"], "related_skills": ["rotary-embedding", "flash-attention", "sparse-attention"], "scenarios": ["长文档处理", "代码理解", "多文档分析"]},
+  "related_terms": ["rotary-embedding", "flash-attention", "sparse-attention", "context-window"],
+  "tags": ["LLM", "长上下文", "序列长度", "效率优化"],
+  "source": "YaRN, Llama 3.1, Gemini 1.5, Claude 3"
+}

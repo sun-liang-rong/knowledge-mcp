@@ -1,0 +1,19 @@
+{
+  "id": "opencode_jetbrains-plugin",
+  "term": "JetBrains Plugin",
+  "translation": "JetBrains插件",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "beginner",
+  "definition": "JetBrains IDE的扩展系统，通过插件市场安装功能扩展，支持语言支持、主题、工具集成、AI助手等。",
+  "actual_meaning": "JetBrains插件生态系统丰富，支持IntelliJ IDEA、WebStorm、PyCharm等所有JetBrains IDE。插件可以添加语言支持、集成外部工具、自定义UI等。",
+  "when_used": "1. 安装语言支持\n2. 集成外部工具\n3. 自定义主题\n4. AI辅助编程\n5. 特定框架支持",
+  "example": "```bash\n# 安装插件\n# 1. Settings > Plugins > Marketplace\n# 2. 搜索插件名\n# 3. 点击Install\n\n# 推荐插件\n# AI助手\n- GitHub Copilot\n- JetBrains AI Assistant\n\n# 代码质量\n- SonarLint\n- Save Actions\n\n# 工具集成\n- Docker\n- Kubernetes\n- Database Tools\n\n# 框架支持\n- Spring Boot\n- React\n- Vue.js\n```\n\n```xml\n<!-- 项目级插件配置 -->\n<!-- .idea/externalDependencies.xml -->\n<project version=\"4\">\n  <component name=\"ExternalDependencies\">\n    <plugin id=\"com.github.copilot\" />\n    <plugin id=\"SonarLint\" />\n  </component>\n</project>\n```\n\n```bash\n# 命令行安装插件\n# Linux/Mac\nidea --install-plugin com.github.copilot\n\n# 或使用JetBrains Toolbox\n```\n\n```yaml\n# 推荐插件列表\nplugins:\n  ai:\n    - com.github.copilot\n    - com.jetbrains.intellijai\n  quality:\n    - org.sonarlint.idea\n    - com.dubreuia\n  tools:\n    - Docker\n    - com.intellij.kubernetes\n  themes:\n    - com.chrisrm.idea.MaterialThemeUI\n```",
+  "best_practices": ["团队共享推荐插件列表", "定期更新插件", "禁用不需要的插件"],
+  "common_mistakes": ["安装过多插件影响性能", "插件版本不兼容", "不更新插件"],
+  "error_cases": [{"error": "Plugin incompatible", "solution": "检查IDE版本和插件兼容性"}, {"error": "Plugin not found", "solution": "检查插件名和市场"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["jetbrains-ai"], "next_skills": [], "related_skills": ["jetbrains-ai"], "scenarios": ["IDE配置", "功能扩展"]},
+  "related_terms": ["jetbrains-ai", "jetbrains-inspection"],
+  "tags": ["jetbrains", "plugin", "ide", "extensions"],
+  "source": "JetBrains文档 Plugins"
+}

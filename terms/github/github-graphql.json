@@ -1,0 +1,19 @@
+{
+  "id": "github_graphql",
+  "term": "GitHub GraphQL API",
+  "translation": "GitHub GraphQL API",
+  "layer": "工具层",
+  "category": "github",
+  "difficulty": "advanced",
+  "definition": "GitHub 提供的 GraphQL API 接口，允许在单个请求中精确查询所需数据，避免 REST API 的过度获取问题。",
+  "actual_meaning": "GraphQL API 在需要获取关联数据时更高效，一次请求可获取仓库、Issue、PR、评论等嵌套数据。使用 GraphiQL 探索器在线调试。",
+  "when_used": "复杂数据查询、仪表板数据获取、减少 API 调用次数、自定义报告。",
+  "example": "# 使用 gh CLI 调用 GraphQL\ngh api graphql -f query='\n  query {\n    repository(owner: \"owner\", name: \"repo\") {\n      issues(last: 10) {\n        nodes {\n          title\n          state\n          author { login }\n        }\n      }\n    }\n  }\n'",
+  "best_practices": ["复杂查询优先使用 GraphQL", "使用 GraphiQL 探测器调试查询", "利用分页获取完整数据", "缓存频繁查询的结果"],
+  "common_mistakes": ["GraphQL 查询语法错误", "不了解分页机制导致数据不完整", "复杂查询性能问题"],
+  "error_cases": [{"error": "field not found", "solution": "使用 GraphiQL 探测器查看可用字段"}, {"error": "query complexity limit", "solution": "简化查询或使用分页"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["github-api"], "next_skills": [], "related_skills": ["github-api", "gh-cli"], "scenarios": ["数据仪表板", "复杂查询", "自动化报告"]},
+  "related_terms": ["github-api", "gh-cli"],
+  "tags": ["github", "api", "graphql", "query"],
+  "source": "https://docs.github.com/en/graphql"
+}

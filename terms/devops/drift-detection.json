@@ -1,0 +1,19 @@
+{
+  "id": "devops_drift-detection",
+  "term": "Drift Detection",
+  "translation": "漂移检测",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "检测基础设施实际状态与代码定义的期望状态之间偏差的过程和机制。",
+  "actual_meaning": "配置漂移是运维中的大敌：手动修改、紧急修复、临时调整都会导致实际状态与代码不一致。漂移检测通过定期对比代码定义与实际状态，发现并修正这些偏差。Terraform Plan 就是最常见的漂移检测工具。",
+  "when_used": "使用 IaC 管理基础设施时、定期审计环境一致性时、排查因配置不一致导致的问题时。",
+  "example": "# Terraform 漂移检测\nterraform plan  # 对比代码与实际状态\n\n# 输出示例：\n# ~ aws_security_group.web\n#   - ingress 规则被手动添加了 0.0.0.0/0:22\n#   这就是漂移！\n\n# AWS Config 漂移检测\n# 自动检测 CloudFormation Stack 的漂移\naws cloudformation detect-drift --stack-name my-stack",
+  "best_practices": ["定期执行漂移检测（CI 定时任务）", "漂移发现后自动创建修复工单", "禁止直接在控制台修改 IaC 管理的资源", "使用 Terraform Cloud/Enterprise 的 Sentinel 策略"],
+  "common_mistakes": ["只在部署时检测漂移而非持续监控", "发现漂移后手动修复而非通过代码修复", "忽略漂移告警导致偏差累积", "漂移检测覆盖范围不全"],
+  "error_cases": [{"error": "Terraform plan 显示大量意外变更", "solution": "逐个排查变更来源，区分合法变更和非法漂移，先修复非法漂移"}, {"error": "漂移检测本身产生误报", "solution": "排除动态生成的属性（如时间戳、状态字段），使用 lifecycle ignore_changes"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["infrastructure-as-code", "terraform"], "next_skills": ["policy-as-code", "gitops"], "related_skills": ["terraform", "infrastructure-as-code", "policy-as-code"], "scenarios": ["多团队共享基础设施的漂移监控", "合规审计中的配置一致性检查", "紧急修复后的漂移修复流程"]},
+  "related_terms": ["infrastructure-as-code", "terraform", "policy-as-code", "configuration-management-devops"],
+  "tags": ["devops", "infrastructure", "drift", "compliance"],
+  "source": "IaC 实践"
+}

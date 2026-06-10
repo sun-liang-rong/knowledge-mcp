@@ -1,0 +1,51 @@
+{
+  "id": "llm_fine_tuning",
+  "term": "Fine-tuning",
+  "translation": "微调",
+  "category": "llm",
+  "sub_category": "模型训练",
+  "difficulty": "advanced",
+  "definition": "在预训练模型的基础上，使用特定领域数据继续训练的过程。",
+  "实际含义": "微调是让通用LLM适应特定任务的关键技术。相比从头训练，微调成本更低、效果更好。常见的微调方法包括全参数微调、LoRA、QLoRA等。微调需要高质量的训练数据和合理的超参数设置。",
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["llm_basics", "machine_learning"],
+    "next_skills": ["rlhf", "model_deployment"],
+    "related_skills": ["llm", "training", "data_preparation"],
+    "scenarios": ["垂直领域应用", "特定任务优化", "模型定制"]
+  },
+  "when_used": [
+    "需要适应特定领域时",
+    "需要提高特定任务性能时",
+    "需要控制模型输出时",
+    "需要减少幻觉时"
+  ],
+  "example": "```python\n# 1. 使用Hugging Face微调\nfrom transformers import (\n    AutoModelForCausalLM,\n    AutoTokenizer,\n    TrainingArguments,\n    Trainer\n)\nfrom datasets import load_dataset\nimport torch\n\n# 加载模型和分词器\nmodel_name = \"meta-llama/Llama-2-7b-hf\"\nmodel = AutoModelForCausalLM.from_pretrained(\n    model_name,\n    torch_dtype=torch.float16,\n    device_map=\"auto\"\n)\ntokenizer = AutoTokenizer.from_pretrained(model_name)\n\n# 准备数据集\ndataset = load_dataset(\"json\", data_files=\"train.json\")\n\ndef preprocess_function(examples):\n    # 格式化输入\n    prompts = [f\"### Instruction:\\n{inst}\\n\\n### Response:\\n{out}\" \n               for inst, out in zip(examples[\"instruction\"], examples[\"output\"])]\n    \n    # Tokenize\n    model_inputs = tokenizer(\n        prompts,\n        max_length=512,\n        truncation=True,\n        padding=\"max_length\"\n    )\n    \n    model_inputs[\"labels\"] = model_inputs[\"input_ids\"].copy()\n    \n    return model_inputs\n\n# 预处理数据集\ntokenized_dataset = dataset.map(\n    preprocess_function,\n    batched=True,\n    remove_columns=dataset[\"train\"].column_names\n)\n\n# 训练参数\ntraining_args = TrainingArguments(\n    output_dir=\"./results\",\n    num_train_epochs=3,\n    per_device_train_batch_size=4,\n    gradient_accumulation_steps=4,\n    learning_rate=2e-5,\n    weight_decay=0.01,\n    warmup_steps=100,\n    logging_steps=10,\n    save_steps=500,\n    evaluation_strategy=\"steps\",\n    eval_steps=500,\n    load_best_model_at_end=True,\n    fp16=True\n)\n\n# 创建Trainer\ntrainer = Trainer(\n    model=model,\n    args=training_args,\n    train_dataset=tokenized_dataset[\"train\"],\n    eval_dataset=tokenized_dataset[\"validation\"],\n    tokenizer=tokenizer\n)\n\n# 开始训练\ntrainer.train()\n\n# 保存模型\ntrainer.save_model(\"./fine-tuned-model\")\n```\n\n```python\n# 2. 使用LoRA微调\nfrom peft import (\n    LoraConfig,\n    get_peft_model,\n    prepare_model_for_kbit_training,\n    TaskType\n)\nfrom transformers import BitsAndBytesConfig\n\n# 4-bit量化配置\nbnb_config = BitsAndBytesConfig(\n    load_in_4bit=True,\n    bnb_4bit_quant_type=\"nf4\",\n    bnb_4bit_compute_dtype=torch.float16,\n    bnb_4bit_use_double_quant=True\n)\n\n# 加载量化模型\nmodel = AutoModelForCausalLM.from_pretrained(\n    model_name,\n    quantization_config=bnb_config,\n    device_map=\"auto\"\n)\n\n# 准备模型\nmodel = prepare_model_for_kbit_training(model)\n\n# LoRA配置\nlora_config = LoraConfig(\n    task_type=TaskType.CAUSAL_LM,\n    r=16,  # 秩\n    lora_alpha=32,  # 缩放因子\n    lora_dropout=0.1,\n    target_modules=[\"q_proj\", \"v_proj\", \"k_proj\", \"o_proj\"],\n    bias=\"none\"\n)\n\n# 应用LoRA\nmodel = get_peft_model(model, lora_config)\n\n# 打印可训练参数\nmodel.print_trainable_parameters()\n# 输出: trainable params: 4,194,304 || all params: 6,742,609,920 || trainable%: 0.0622\n\n# 训练\ntrainer = Trainer(\n    model=model,\n    args=training_args,\n    train_dataset=tokenized_dataset[\"train\"],\n    tokenizer=tokenizer\n)\n\ntrainer.train()\n\n# 保存LoRA权重\nmodel.save_pretrained(\"./lora-weights\")\n```\n\n```python\n# 3. 数据准备\nimport json\n\n# 指令数据格式\ntraining_data = [\n    {\n        \"instruction\": \"将以下文本翻译成英文\",\n        \"input\": \"你好世界\",\n        \"output\": \"Hello World\"\n    },\n    {\n        \"instruction\": \"总结以下文本\",\n        \"input\": \"长文本...\",\n        \"output\": \"总结...\"\n    }\n]\n\n# 保存为JSON\nwith open('train.json', 'w', encoding='utf-8') as f:\n    json.dump(training_data, f, ensure_ascii=False, indent=2)\n\n# 4. 评估模型\nfrom datasets import load_metric\n\nmetric = load_metric(\"rouge\")\n\ndef compute_metrics(eval_pred):\n    predictions, labels = eval_pred\n    decoded_preds = tokenizer.batch_decode(predictions, skip_special_tokens=True)\n    decoded_labels = tokenizer.batch_decode(labels, skip_special_tokens=True)\n    \n    result = metric.compute(\n        predictions=decoded_preds,\n        references=decoded_labels,\n        use_stemmer=True\n    )\n    \n    return {k: round(v.mid.fmeasure * 100, 4) for k, v in result.items()}\n\n# 5. 使用Unsloth快速微调\nfrom unsloth import FastLanguageModel\n\n# 加载模型\nmodel, tokenizer = FastLanguageModel.from_pretrained(\n    model_name=\"unsloth/llama-2-7b-bnb-4bit\",\n    max_seq_length=2048,\n    dtype=None,\n    load_in_4bit=True\n)\n\n# 添加LoRA\nmodel = FastLanguageModel.get_peft_model(\n    model,\n    r=16,\n    target_modules=[\"q_proj\", \"v_proj\"],\n    lora_alpha=16,\n    lora_dropout=0,\n    bias=\"none\",\n    use_gradient_checkpointing=True,\n    random_state=3407\n)\n\n# 训练（速度提升2倍）\nfrom trl import SFTTrainer\n\ntrainer = SFTTrainer(\n    model=model,\n    train_dataset=dataset,\n    tokenizer=tokenizer,\n    args=TrainingArguments(\n        per_device_train_batch_size=2,\n        gradient_accumulation_steps=4,\n        warmup_steps=5,\n        max_steps=60,\n        learning_rate=2e-4,\n        fp16=True,\n        logging_steps=1,\n        output_dir=\"outputs\"\n    )\n)\n\ntrainer.train()\n```\n\n```yaml\n# 6. 微调配置示例\n# config.yaml\nmodel:\n  name: \"meta-llama/Llama-2-7b-hf\"\n  max_length: 2048\n  \ntraining:\n  epochs: 3\n  batch_size: 4\n  learning_rate: 2e-5\n  warmup_steps: 100\n  \nlora:\n  r: 16\n  alpha: 32\n  dropout: 0.1\n  target_modules: [\"q_proj\", \"v_proj\"]\n  \ndata:\n  train_file: \"train.json\"\n  val_file: \"val.json\"\n  max_samples: 10000\n```",
+  "common_misunderstanding": [
+    "微调总是有效：微调需要高质量数据",
+    "微调很便宜：GPU资源消耗大",
+    "微调可以修复所有问题：有些问题需要其他方法"
+  ],
+  "error_cases": [
+    {
+      "error": "过拟合",
+      "description": "模型在训练集上表现好但验证集差",
+      "solution": "增加数据多样性，使用正则化，减少训练轮数"
+    },
+    {
+      "error": "内存不足",
+      "description": "GPU内存不足导致训练失败",
+      "solution": "使用量化、LoRA、梯度累积等技术"
+    },
+    {
+      "error": "灾难性遗忘",
+      "description": "微调后模型丢失原有能力",
+      "solution": "使用较小学习率，混合原始数据训练"
+    }
+  ],
+  "related_terms": ["llm", "lora", "qlora", "training", "hugging_face"],
+  "tags": ["AI", "LLM", "微调", "模型训练"],
+  "source": "Hugging Face文档, LoRA论文, Unsloth文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

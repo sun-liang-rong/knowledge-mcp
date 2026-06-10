@@ -1,0 +1,19 @@
+{
+  "id": "cloud_api-gateway-cloud",
+  "term": "API Gateway",
+  "translation": "API 网关",
+  "layer": "架构层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "作为 API 统一入口的全托管服务，负责请求路由、协议转换、认证授权、限流和监控。",
+  "actual_meaning": "API Gateway 是微服务架构的前门，将多个后端服务统一封装为 API。它处理身份验证、请求验证、限流、缓存、CORS 等横切关注点，让后端服务专注于业务逻辑。AWS API Gateway、Kong、Apigee 是常见实现。",
+  "when_used": "构建 REST/GraphQL API 时、需要统一 API 入口时、Serverless 架构暴露 HTTP 接口时、需要 API 限流和认证时。",
+  "example": "# AWS API Gateway + Lambda\n# SAM Template\nResources:\n  MyApi:\n    Type: AWS::Serverless::Api\n    Properties:\n      StageName: prod\n      Auth:\n        DefaultAuthorizer: CognitoAuthorizer\n        Authorizers:\n          CognitoAuthorizer:\n            UserPoolArn: !GetAtt UserPool.Arn\n\n  GetUsersFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      Handler: getUsers.handler\n      Events:\n        GetUsers:\n          Type: Api\n          Properties:\n            RestApiId: !Ref MyApi\n            Path: /users\n            Method: GET",
+  "best_practices": ["使用 OpenAPI 规范定义 API", "实施请求验证减少无效请求到达后端", "配置合理的限流和缓存策略", "使用阶段变量管理不同环境"],
+  "common_mistakes": ["API Gateway 超时设置与后端不匹配", "未配置 CORS 导致前端跨域请求失败", "请求体过大未做分片处理", "忽略 API 版本管理策略"],
+  "error_cases": [{"error": "API Gateway 返回 429 Too Many Requests", "solution": "调整限流配置或使用 API Key 区分不同客户端的配额"}, {"error": "API Gateway 返回 504 Gateway Timeout", "solution": "检查后端服务响应时间，API Gateway 默认超时 29 秒"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["serverless-cloud", "lambda"], "next_skills": ["step-functions", "security-groups"], "related_skills": ["lambda", "serverless-cloud", "iam"], "scenarios": ["微服务 API 统一入口", "Serverless 应用暴露 REST API", "第三方 API 集成的代理层"]},
+  "related_terms": ["serverless-cloud", "lambda", "cloudfront", "iam"],
+  "tags": ["cloud", "api", "gateway", "microservices"],
+  "source": "API Gateway 实践"
+}

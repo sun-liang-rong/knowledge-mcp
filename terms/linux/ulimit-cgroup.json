@@ -1,0 +1,19 @@
+{
+  "id": "linux_ulimit-cgroup",
+  "term": "ulimit vs cgroup",
+  "translation": "ulimit 与 cgroup 对比",
+  "layer": "概念层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "ulimit 是 per-process 的资源限制机制，cgroup 是 per-group 的资源限制机制，两者在资源管理中有不同的适用场景。",
+  "实际_mean性": "ulimit 适合单进程限制，cgroup 适合容器和服务级别的资源管理。现代 Linux 推荐使用 cgroup。",
+  "when_used": "需要理解 Linux 资源限制机制并选择合适方案时了解。",
+  "example": "# ulimit 设置\nulimit -n 65535    # 最大打开文件数\nulimit -u 4096     # 最大进程数\nulimit -v 2097152  # 最大虚拟内存\n\n# 永久设置 (/etc/security/limits.conf)\n*    soft    nofile    65535\n*    hard    nofile    65535\nroot soft    nofile    65535\n\n# systemd 服务中设置\n[Service]\nLimitNOFILE=65535\nLimitNPROC=4096\n\n# cgroup 限制对比\necho '65535' | sudo tee /sys/fs/cgroup/my-app/max.open_files\necho '4096' | sudo tee /sys/fs/cgroup/my-app/pids.max",
+  "best_practices": ["使用 cgroup 限制容器资源", "使用 systemd Limit* 设置服务限制", "ulimit 适合交互式 shell 限制", "监控资源使用情况"],
+  "common_mistakes": ["ulimit 设置只对当前 shell 生效", "cgroup 和 ulimit 混淆使用", "systemd 服务未设置 LimitNOFILE"],
+  "error_cases": [{"error": "Too many open files", "solution": "增加 ulimit -n 或 cgroup 的文件描述符限制"}, {"error": "Cannot allocate memory", "solution": "检查 ulimit -v 和 cgroup 内存限制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["linux-basics"], "next_skills": ["cgroup-cpu"], "related_skills": ["cgroup", "sysctl-tuning"], "scenarios": ["资源限制", "容器资源管理", "服务配置"]},
+  "related_terms": ["cgroup", "sysctl-tuning"],
+  "tags": ["ulimit", "cgroup", "resource-limits", "performance"],
+  "source": "Linux Documentation"
+}

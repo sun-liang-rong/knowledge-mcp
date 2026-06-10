@@ -1,0 +1,38 @@
+{
+  "id": "github_fork",
+  "term": "Fork",
+  "translation": "复刻",
+  "category": "github",
+  "sub_category": "协作模式",
+  "difficulty": "beginner",
+  "definition": "在GitHub上创建他人仓库的个人副本，用于独立开发或贡献开源项目。",
+  "实际含义": "Fork是GitHub开源协作的核心机制。它允许你在自己的账户下拥有他人项目的完整副本，可以自由修改而不影响原项目。通过Pull Request，你可以将改进贡献回原项目。Fork模式是开源社区最流行的协作方式。",
+  "when_used": "1. 贡献开源项目时\n2. 基于他人项目开发时\n3. 实验性修改时\n4. 维护个人版本时\n5. 学习他人代码时",
+  "example": "```bash\n# 1. Fork仓库\n# 在GitHub网页上点击Fork按钮\n# 或使用GitHub CLI\ngh repo fork owner/repo\n\n# 2. 克隆Fork的仓库\ngit clone https://github.com/your-username/repo.git\ncd repo\n\n# 3. 添加上游仓库\ngit remote add upstream https://github.com/original-owner/repo.git\n\n# 4. 同步上游更改\n# 获取上游更新\ngit fetch upstream\n\n# 合并上游更改\ngit checkout main\ngit merge upstream/main\n\n# 或者rebase\ngit rebase upstream/main\n\n# 5. 创建功能分支\ngit checkout -b feature/my-feature\n\n# 6. 开发并提交\ngit add .\ngit commit -m \"feat: add my feature\"\n\n# 7. 推送到你的Fork\ngit push origin feature/my-feature\n\n# 8. 创建Pull Request\ngh pr create \\\n  --title \"feat: add my feature\" \\\n  --body \"This PR adds...\" \\\n  --base original-owner:main \\\n  --head your-username:feature/my-feature\n\n# 9. 保持Fork同步\n# 方法1：使用GitHub CLI\ngh repo sync your-username/repo\n\n# 方法2：手动同步\ngit fetch upstream\ngit checkout main\ngit merge upstream/main\ngit push origin main\n\n# 10. 处理Fork冲突\n# 如果PR有冲突\ngit fetch upstream\ngit checkout feature/my-feature\ngit rebase upstream/main\n# 解决冲突\ngit rebase --continue\ngit push origin feature/my-feature --force-with-lease\n\n# 11. Fork最佳实践\n# 保持Fork同步\n# 定期同步上游更改\n\n# 使用功能分支\n# 不要直接在main上开发\n\n# 编写清晰的PR\n# 说明你的更改和动机\n\n# 遵循项目规范\n# 阅读CONTRIBUTING.md\n\n# 12. Fork工作流程图\n# 原始仓库 (upstream)\n#     |\n#     | fork\n#     v\n# 你的Fork (origin)\n#     |\n#     | clone\n#     v\n# 本地仓库\n#     |\n#     | push\n#     v\n# 你的Fork (origin)\n#     |\n#     | PR\n#     v\n# 原始仓库 (upstream)\n\n# 13. 管理多个Fork\n# 查看所有远程\ngit remote -v\n\n# 添加多个上游\ngit remote add upstream1 https://github.com/user1/repo.git\ngit remote add upstream2 https://github.com/user2/repo.git\n\n# 从多个上游同步\ngit fetch upstream1\ngit fetch upstream2\n\n# 14. Fork的替代方案\n# 如果你有写权限，可以直接分支\n# 如果是组织项目，可以使用组织Fork\n\n# 15. 删除Fork\n# 在GitHub网页上进入Settings\n# 滚动到底部，删除仓库\n# 或使用GitHub CLI\ngh repo delete your-username/repo\n```\n\n```bash\n# 16. Fork自动化脚本\n#!/bin/bash\n\n# 同步Fork脚本\nREPO=\"your-username/repo\"\nUPSTREAM=\"original-owner/repo\"\n\n# 同步上游\ngit fetch upstream\ngit checkout main\ngit merge upstream/main\ngit push origin main\n\n# 清理已合并的分支\ngit branch --merged main | grep -v main | xargs git branch -d\n\n# 列出所有功能分支\ngit branch -r | grep -v main | grep origin\n\necho \"Fork synced successfully!\"\n```",
+  "common_misunderstanding": "1. Fork会修改原项目：Fork是独立的副本\n2. Fork后不需要同步：应该定期同步上游\n3. 直接在main上开发：应该使用功能分支\n4. 忽略CONTRIBUTING.md：应该阅读贡献指南\n5. 不回应PR反馈：应该积极改进",
+  "error_cases": [
+    {
+      "error": "Fork过时",
+      "description": "Fork与上游差异太大",
+      "solution": "定期同步，或重新Fork"
+    },
+    {
+      "error": "PR冲突",
+      "description": "PR与上游有冲突",
+      "solution": "更新分支，解决冲突"
+    },
+    {
+      "error": "权限问题",
+      "description": "无法推送或创建PR",
+      "solution": "检查GitHub权限设置"
+    }
+  ],
+  "related_terms": ["pull_request", "upstream", "clone", "remote", "branch", "merge", "rebase"],
+  "upstream_concepts": ["Git", "GitHub", "开源协作"],
+  "downstream_concepts": ["开源贡献", "社区参与", "项目维护"],
+  "tags": ["GitHub", "Fork", "开源", "协作"],
+  "source": "GitHub官方文档, GitHub协作指南, 开源贡献指南",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "python_pydantic-field",
+  "term": "Pydantic Field",
+  "translation": "Pydantic 字段",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "Pydantic Field 是用于自定义模型字段行为的函数，支持设置默认值、别名、描述、约束条件和 JSON Schema 元数据。",
+  "actual_meaning": "Field 提供了比类型注解更丰富的字段控制能力，如验证规则、序列化行为和文档生成。",
+  "when_used": "需要自定义字段的默认值、验证规则或序列化行为时使用。",
+  "example": "from pydantic import BaseModel, Field\nfrom typing import Optional\n\nclass Product(BaseModel):\n    name: str = Field(..., min_length=1, max_length=100, description='Product name')\n    price: float = Field(gt=0, description='Product price')\n    quantity: int = Field(default=0, ge=0, alias='qty')\n    description: Optional[str] = Field(None, max_length=500)\n    tags: list[str] = Field(default_factory=list)\n\n# ... 表示必填\n# gt/ge/lt/le 表示数值约束\n# min_length/max_length 表示字符串长度\n# alias 表示序列化/反序列化的字段名",
+  "best_practices": ["使用 ... 标记必填字段", "使用 description 生成文档", "使用 alias 处理 API 字段名与 Python 属性名不一致", "使用 default_factory 为可变类型提供默认值"],
+  "common_mistakes": ["可变类型直接赋默认值（应用 default_factory）", "alias 和字段名混淆", "约束条件不匹配业务规则"],
+  "error_cases": [{"error": "ValidationError: ensure this value is greater than 0", "solution": "检查 gt/ge 约束是否正确"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["pydantic"], "next_skills": ["pydantic-validator"], "related_skills": ["dataclass", "typing"], "scenarios": ["API 模型定义", "数据约束", "文档生成"]},
+  "related_terms": ["pydantic-v2", "pydantic-validator"],
+  "tags": ["pydantic", "field", "validation", "schema"],
+  "source": "Pydantic Documentation"
+}

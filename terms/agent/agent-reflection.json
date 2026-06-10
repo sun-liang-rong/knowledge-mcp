@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_reflection",
+  "term": "Agent Reflection",
+  "translation": "智能体反思",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent在执行过程中或完成后，对自身行为和结果进行审视、评估和改进的能力。通过反思发现问题、总结经验、调整后续策略。",
+  "实际_mean义": "Agent完成一步或整个任务后，回顾：做了什么？结果如何？有什么问题？下次如何改进？反思可以是执行中的实时反思（每步后检查），也可以是任务后的总结反思。Reflexion框架就是基于反思的Agent架构。",
+  "when_used": "需要自我纠错的场景、反复执行同一类任务需要持续改进、Agent执行结果不理想需要诊断。",
+  "example": "class ReflectiveAgent:\n    def run(self, task):\n        for attempt in range(max_attempts):\n            result = self.execute(task)\n            # 反思环节\n            reflection = self.reflect(task, result)\n            if reflection.success:\n                return result\n            # 将反思结果加入上下文\n            self.memory.add(f'上次尝试结果：{reflection.analysis}')\n            self.memory.add(f'改进建议：{reflection.suggestions}')\n        return result\n    \n    def reflect(self, task, result):\n        prompt = f'''请评估以下任务执行结果：\n任务：{task}\n结果：{result}\n\n分析：1)目标是否达成 2)存在什么问题 3)如何改进'''\n        return self.llm.invoke(prompt)",
+  "best_practices": ["反思要有明确的评估标准", "限制反思次数避免无限循环", "将反思结果结构化存储便于复用"],
+  "common_mistakes": ["反思流于形式没有实质性改进", "过度反思导致效率低下", "反思结果未被有效利用到后续行动中"],
+  "error_cases": [{"error": "Agent反复反思但无法找到改进方向", "solution": "设定最大反思次数，超过后使用备选策略或请求人类协助"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-reasoning", "agent-planning"], "next_skills": ["reflexion-agent"], "related_skills": ["agent-evaluation", "agent-state"], "scenarios": ["代码生成和调试", "写作和修改", "策略优化"]},
+  "related_terms": ["reflexion-agent", "agent-evaluation", "agent-planning"],
+  "tags": ["agent", "reflection", "self-improvement", "meta-cognition"],
+  "source": "Reflexion (Shinn et al., 2023)"
+}

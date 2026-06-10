@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_diff",
+  "term": "Prompt Diff",
+  "translation": "提示差异比较",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "比较两个提示版本之间的差异，展示新增、删除和修改的内容",
+  "actual_meaning": "在实际开发中，提供类似代码diff的提示对比视图，帮助开发者理解变更内容和影响",
+  "when_used": "当需要审查提示变更、比较不同版本效果或进行代码审查时",
+  "example": "```python\ndef prompt_diff(old_prompt, new_prompt):\n    # 结构化diff\n    old_sections = parse_prompt_sections(old_prompt)\n    new_sections = parse_prompt_sections(new_prompt)\n    \n    diff = {\n        'added': [],\n        'removed': [],\n        'modified': []\n    }\n    \n    for section in set(old_sections.keys()) | set(new_sections.keys()):\n        if section not in old_sections:\n            diff['added'].append((section, new_sections[section]))\n        elif section not in new_sections:\n            diff['removed'].append((section, old_sections[section]))\n        elif old_sections[section] != new_sections[section]:\n            diff['modified'].append((\n                section,\n                old_sections[section],\n                new_sections[section]\n            ))\n    \n    return diff\n```",
+  "best_practices": ["提供结构化的差异视图", "高亮关键变更", "展示变更影响分析", "支持交互式对比"],
+  "common_mistakes": ["只做文本diff忽略语义变更", "未展示变更影响", "diff结果不够直观"],
+  "error_cases": [{"error": "微小的格式变更被误报为重要变更", "solution": "实现语义级diff，忽略纯格式差异"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-version-control-pe"], "next_skills": ["prompt-review-pe"], "related_skills": ["prompt-merge-pe"], "scenarios": ["代码审查", "变更追踪", "版本对比"]},
+  "related_terms": ["prompt-diff", "prompt-version-control-pe", "prompt-review-pe"],
+  "tags": ["diff", "comparison", "review", "change-tracking"],
+  "source": "Version Control Patterns"
+}

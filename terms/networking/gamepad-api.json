@@ -1,0 +1,19 @@
+{
+  "id": "networking_gamepad_api",
+  "term": "Gamepad API",
+  "translation": "游戏手柄 API",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "beginner",
+  "definition": "Gamepad API 允许 Web 应用检测和读取连接的游戏手柄状态，包括按钮、摇杆和触觉反馈。",
+  "actual_meaning": "Web 游戏开发的核心 API，支持标准游戏手柄和非标准控制器，提供轮询和事件两种读取模式。",
+  "when_used": "Web 游戏开发、游戏手柄测试工具、无障碍输入设备支持、游戏控制映射。",
+  "example": "window.addEventListener('gamepadconnected', (e) => {\n  console.log('Gamepad connected:', e.gamepad.id);\n});\nfunction pollGamepad() {\n  const gamepads = navigator.getGamepads();\n  for (const gp of gamepads) {\n    if (gp) {\n      console.log('Buttons:', gp.buttons.map(b => b.pressed));\n      console.log('Axes:', gp.axes);\n    }\n  }\n  requestAnimationFrame(pollGamepad);\n}",
+  "best_practices": ["使用 requestAnimationFrame 循环轮询", "处理手柄连接/断开事件", "支持自定义按键映射"],
+  "common_mistakes": ["在游戏未聚焦时轮询浪费资源", "未处理手柄断开重连", "忽略不同手柄的按钮布局差异"],
+  "error_cases": [{"error": "Gamepad not detected", "solution": "确认手柄已连接并按过按钮（浏览器安全策略要求用户交互）"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["web-hid-api"], "related_skills": ["web-hid-api"], "scenarios": ["Web 游戏", "输入设备", "游戏测试"]},
+  "related_terms": ["web-hid-api", "web-usb-api"],
+  "tags": ["networking", "gamepad", "gaming", "web-api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API"
+}

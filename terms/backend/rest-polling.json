@@ -1,0 +1,20 @@
+{
+  "id": "backend_rest-polling",
+  "term": "REST Polling",
+  "翻译": "REST 轮询",
+  "translation": "REST 轮询",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "beginner",
+  "definition": "REST Polling 是客户端定期向服务器发送请求检查状态或获取新数据的模式，实现近实时更新。",
+  "actual_meaning": "Polling 是最简单的实时更新方案，但效率不如 WebSocket 和 SSE，适合低频更新场景。",
+  "when_used": "需要检查异步任务状态或获取低频更新数据时使用。",
+  "example": "# 客户端轮询任务状态\nasync function pollTask(taskId) {\n  const maxAttempts = 30;\n  let attempt = 0;\n\n  while (attempt < maxAttempts) {\n    const res = await fetch(`/api/tasks/${taskId}`);\n    const task = await res.json();\n\n    if (task.status === 'completed') return task.result;\n    if (task.status === 'failed') throw new Error(task.error);\n\n    await new Promise(r => setTimeout(r, Math.min(1000 * 2 ** attempt, 30000)));\n    attempt++;\n  }\n  throw new Error('Polling timeout');\n}\n\n# 服务器端\nGET /api/tasks/:id\n{\n  \"taskId\": \"abc123\",\n  \"status\": \"processing\",\n  \"progress\": 45,\n  \"estimatedRemaining\": 30\n}",
+  "best_practices": ["使用指数退避减少服务器压力", "设置最大轮询次数和超时", "返回进度信息减少客户端焦虑", "考虑使用 WebSocket/SSE 替代高频轮询"],
+  "common_mistakes": ["固定间隔轮询导致服务器压力过大", "未设置最大轮询次数导致无限轮询", "高频轮询影响服务器性能"],
+  "error_cases": [{"error": "Polling timeout", "solution": "增加超时时间或检查任务是否卡住"}, {"error": "Too many requests", "solution": "实现指数退避减少请求频率"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["rest-api"], "next_skills": ["rest-webhook"], "related_skills": ["long-polling", "server-sent-events"], "scenarios": ["任务状态查询", "数据同步", "进度展示"]},
+  "related_terms": ["long-polling", "rest-async-processing"],
+  "tags": ["rest", "polling", "status-check", "async"],
+  "source": "REST API Design Patterns"
+}

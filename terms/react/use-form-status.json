@@ -1,0 +1,19 @@
+{
+  "id": "react_use_form_status",
+  "term": "useFormStatus",
+  "translation": "表单状态Hook",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "React 19中获取当前表单提交状态的Hook，用于显示加载状态和禁用按钮。",
+  "actual_meaning": "useFormStatus让表单内的组件能够感知表单的提交状态，无需通过props传递，简化了表单提交的UI反馈逻辑。",
+  "when_used": "1. 提交按钮禁用和加载态\n2. 表单验证状态显示\n3. 进度指示器",
+  "example": "```javascript\nimport { useFormStatus } from 'react-dom';\n\nfunction SubmitButton() {\n  const { pending, data, method, action } = useFormStatus();\n  return (\n    <button disabled={pending} type=\"submit\">\n      {pending ? '提交中...' : '提交'}\n    </button>\n  );\n}\n\nfunction Form() {\n  return (\n    <form action={submitAction}>\n      <input name=\"email\" />\n      <SubmitButton />\n    </form>\n  );\n}\n```",
+  "best_practices": ["在表单内部组件中使用", "结合pending状态禁用交互"],
+  "common_mistakes": ["在表单外部使用获取不到状态", "忘记处理pending状态"],
+  "error_cases": [{"error": "useFormStatus返回初始值", "solution": "确保组件在form标签内部渲染"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["react_hooks"], "next_skills": ["server_actions"], "related_skills": ["use_optimistic"], "scenarios": ["表单处理", "UX优化"]},
+  "related_terms": ["server_actions", "use_optimistic", "react_19"],
+  "tags": ["react", "hooks", "forms"],
+  "source": "开发者知识图谱"
+}

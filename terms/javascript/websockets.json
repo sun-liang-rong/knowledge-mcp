@@ -1,0 +1,25 @@
+{
+  "id": "js_websockets",
+  "term": "WebSockets",
+  "translation": "WebSockets",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "全双工通信协议。",
+  "实际含义": "WebSocket提供客户端和服务器之间的持久连接，支持实时双向通信。它适用于聊天应用、实时数据、在线游戏、协作编辑等场景。",
+  "when_used": "1. 聊天应用\n2. 实时数据\n3. 在线游戏\n4. 协作编辑\n5. 通知推送",
+  "example": "```javascript\n// 1. 创建连接\nconst ws = new WebSocket('ws://localhost:8080');\n\n// 2. 事件处理\nws.onopen = () => {\n  console.log('Connected');\n  ws.send('Hello Server');\n};\n\nws.onmessage = (event) => {\n  console.log('Message:', event.data);\n};\n\nws.onclose = () => {\n  console.log('Disconnected');\n};\n\nws.onerror = (error) => {\n  console.error('Error:', error);\n};\n\n// 3. 发送数据\nws.send(JSON.stringify({ type: 'message', content: 'Hello' }));\n\n// 4. 重连机制\nfunction connect() {\n  const ws = new WebSocket('ws://localhost:8080');\n  \n  ws.onclose = () => {\n    setTimeout(connect, 1000);\n  };\n  \n  return ws;\n}\n\n// 5. 心跳机制\nfunction heartbeat(ws) {\n  setInterval(() => {\n    if (ws.readyState === WebSocket.OPEN) {\n      ws.send('ping');\n    }\n  }, 30000);\n}\n\n// 6. 二进制数据\nconst blob = new Blob(['Hello']);\nws.send(blob);\n\nconst buffer = new ArrayBuffer(8);\nws.send(buffer);\n```",
+  "best_practices": ["实现重连机制", "使用心跳检测", "处理二进制数据"],
+  "common_mistakes": ["不处理断开连接", "不实现重连", "内存泄漏"],
+  "error_cases": [{"error": "WebSocket连接失败", "solution": "检查服务器和网络"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "async"],
+    "next_skills": ["socket.io", "real_time"],
+    "related_skills": ["fetch", "sse", "real_time"],
+    "scenarios": ["实时通信", "在线游戏", "协作编辑"]
+  },
+  "related_terms": ["socket.io", "sse", "real_time", "protocol"],
+  "tags": ["JavaScript", "WebSocket", "实时通信"],
+  "source": "MDN JavaScript文档, WebSocket规范"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-json-schema",
+  "term": "Codex JSON Schema",
+  "translation": "Codex JSON Schema约束",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "使用JSON Schema标准定义Codex API输出的数据结构约束，确保模型返回的JSON符合预定义的格式。",
+  "actual_meaning": "JSON Schema在Codex中用于两种场景：Function Calling的参数定义和Structured Output的输出约束。它提供了类型检查、范围限制、枚举值等数据验证能力。",
+  "when_used": "1. 强制模型输出特定JSON格式\n2. 数据提取任务的输出约束\n3. API集成中的数据验证\n4. Function Calling参数定义\n5. 结构化数据生成",
+  "example": "```python\n# 使用response_format强制JSON输出\nresponse = client.chat.completions.create(\n    model=\"gpt-4-turbo\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"Extract user info as JSON\"},\n        {\"role\": \"user\", \"content\": \"John Doe, 30 years old, john@email.com\"}\n    ],\n    response_format={\n        \"type\": \"json_schema\",\n        \"json_schema\": {\n            \"name\": \"user_info\",\n            \"schema\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"name\": {\n                        \"type\": \"object\",\n                        \"properties\": {\n                            \"first\": {\"type\": \"string\"},\n                            \"last\": {\"type\": \"string\"}\n                        },\n                        \"required\": [\"first\", \"last\"]\n                    },\n                    \"age\": {\"type\": \"integer\", \"minimum\": 0},\n                    \"email\": {\"type\": \"string\", \"format\": \"email\"}\n                },\n                \"required\": [\"name\", \"age\", \"email\"],\n                \"additionalProperties\": false\n            }\n        }\n    }\n)\n\nimport json\nresult = json.loads(response.choices[0].message.content)\nprint(result[\"name\"][\"first\"])  # John\n```",
+  "best_practices": ["用additionalProperties:false严格约束", "required字段覆盖所有必要数据", "用format关键字增强验证"],
+  "common_mistakes": ["schema过于严格导致模型无法生成", "不设additionalProperties:false导致额外字段", "嵌套过深降低生成质量"],
+  "error_cases": [{"error": "JSON parse error", "solution": "检查schema是否合理，模型是否能生成匹配的JSON"}, {"error": "Schema validation failed", "solution": "放松schema约束或改进prompt引导"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": ["codex-structured-output", "codex-function-schema"], "related_skills": ["codex-json-mode"], "scenarios": ["数据提取", "API集成"]},
+  "related_terms": ["codex-structured-output", "codex-function-schema", "codex-json-mode"],
+  "tags": ["codex", "json", "schema", "validation"],
+  "source": "OpenAI API文档 Structured Outputs"
+}

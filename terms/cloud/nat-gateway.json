@@ -1,0 +1,19 @@
+{
+  "id": "cloud_nat-gateway",
+  "term": "NAT Gateway",
+  "translation": "NAT 网关",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS 托管的网络地址转换服务，允许私有子网中的资源访问互联网而阻止互联网主动发起的入站连接。",
+  "actual_meaning": "NAT Gateway 是私有子网访问互联网的桥梁。私有子网的实例没有公网 IP，通过 NAT Gateway 可以访问互联网（如下载更新、调用外部 API），但外部无法直接访问它们。每个可用区需要独立的 NAT Gateway。",
+  "when_used": "私有子网中的实例需要访问互联网时、Lambda 函数在 VPC 中需要调用外部 API 时。",
+  "example": "# VPC 路由表配置\n# 私有子网路由表\nDestination: 0.0.0.0/0 → Target: nat-0123456789abcdef0\n\n# 公有子网路由表\nDestination: 0.0.0.0/0 → Target: igw-0123456789abcdef0\n\n# NAT Gateway 创建\naws ec2 create-nat-gateway \\\n  --subnet-id subnet-public-1a \\\n  --allocation-id eipalloc-0123456789abcdef0",
+  "best_practices": ["每个可用区部署独立 NAT Gateway 实现高可用", "监控 NAT Gateway 的带宽和数据处理费用", "考虑使用 NAT Instance 替代以节省成本（低流量场景）", "使用 VPC Endpoint 减少不必要的 NAT 流量"],
+  "common_mistakes": ["只在一个可用区部署 NAT Gateway（单点故障）", "忽略 NAT Gateway 的带宽限制（最高 45Gbps）", "NAT Gateway 数据传输费用未预估", "路由表配置错误导致流量未走 NAT"],
+  "error_cases": [{"error": "私有子网实例无法访问互联网", "solution": "检查路由表是否指向 NAT Gateway，NAT Gateway 是否在公有子网且有弹性 IP"}, {"error": "NAT Gateway 成本异常高", "solution": "分析流量来源，考虑使用 VPC Endpoint 减少跨服务流量"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vpc", "security-groups"], "next_skills": ["auto-scaling-group", "load-balancer-cloud"], "related_skills": ["vpc", "ec2", "elastic-ip"], "scenarios": ["私有子网的互联网访问", "Lambda VPC 模式的外部调用", "混合云架构的出站流量管理"]},
+  "related_terms": ["vpc", "elastic-ip", "security-groups", "ec2"],
+  "tags": ["cloud", "networking", "nat", "aws"],
+  "source": "AWS VPC 文档"
+}

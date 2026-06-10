@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_runtime_class",
+  "term": "RuntimeClass",
+  "translation": "运行时类",
+  "layer": "架构层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Kubernetes 中定义不同容器运行时配置的资源对象，允许为 Pod 指定特定的容器运行时（如 gVisor、Kata Containers）。",
+  "actual_meaning": "RuntimeClass 实现运行时级别的安全隔离和性能差异化。不同安全级别的工作负载可使用不同运行时（如普通容器 vs 沙箱容器）。",
+  "when_used": "安全隔离（沙箱运行时）、性能差异化、合规要求、多运行时集群。",
+  "example": "apiVersion: node.k8s.io/v1\nkind: RuntimeClass\nmetadata:\n  name: gvisor\nhandler: runsc\nscheduling:\n  nodeSelector:\n    sandbox: \"true\"\n---\nspec:\n  runtimeClassName: gvisor\n  containers:\n    - name: app\n      image: myapp:latest",
+  "best_practices": ["不同安全级别使用不同 RuntimeClass", "配合节点标签选择合适的运行时节点", "测试运行时兼容性", "监控运行时性能差异"],
+  "common_mistakes": ["RuntimeClass handler 与节点配置不匹配", "未安装对应运行时导致 Pod 创建失败", "忽略运行时对性能的影响"],
+  "error_cases": [{"error": "RuntimeClass not found", "solution": "确认 RuntimeClass 已创建且名称正确"}, {"error": "handler not found on node", "solution": "确认节点上已安装对应运行时（如 containerd + gvisor）"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["pod"], "next_skills": [], "related_skills": ["pod", "taint-toleration"], "scenarios": ["安全沙箱", "多运行时管理", "合规隔离"]},
+  "related_terms": ["pod", "taint-toleration", "node"],
+  "tags": ["kubernetes", "runtime", "security", "sandbox"],
+  "source": "https://kubernetes.io/docs/concepts/containers/runtime-class/"
+}

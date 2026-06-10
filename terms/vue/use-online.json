@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_online",
+  "term": "useOnline",
+  "translation": "useOnline 在线状态钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "VueUse 提供的组合式函数，响应式地检测浏览器的在线/离线状态。",
+  "actual_meaning": "useOnline 是 useNetwork 的简化版本，只返回在线状态布尔值，适合简单的在线/离线检测。",
+  "when_used": "离线提示、断网重连、离线缓存策略、同步状态显示。",
+  "example": "import { useOnline } from '@vueuse/core';\n\nconst isOnline = useOnline();\n\n// 模板\n// <div v-if=\"!isOnline\" class=\"offline-banner\">\n//   You are offline. Some features may be unavailable.\n// </div>",
+  "best_practices": ["配合 useNetwork 获取详细信息", "离线时显示友好提示", "在线恢复时自动同步数据"],
+  "common_mistakes": ["仅依赖 navigator.onLine", "未处理网络恢复事件", "离线状态下仍发送请求"],
+  "error_cases": [{"error": "在线状态检测不准确", "solution": "navigator.onLine 只检测本地连接，不保证实际网络可达"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["use-network"], "next_skills": ["use-idle"], "related_skills": ["use-network"], "scenarios": ["离线提示", "断网重连", "同步状态"]},
+  "related_terms": ["vue", "vueuse", "online", "offline"],
+  "tags": ["vue", "vueuse", "online", "connectivity"],
+  "source": "VueUse 官方文档"
+}

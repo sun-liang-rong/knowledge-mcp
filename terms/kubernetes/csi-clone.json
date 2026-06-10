@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_csi_clone",
+  "term": "CSI Volume Cloning",
+  "translation": "CSI 卷克隆",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "CSI Volume Cloning 允许从已有的 PVC 克隆创建新的 PVC，利用存储后端的 copy-on-write 技术实现高效复制。",
+  "actual_meaning": "克隆操作在存储后端层面完成，比通过应用层复制数据更高效，适合快速创建相同数据内容的开发/测试环境。",
+  "when_used": "从生产数据创建测试环境、快速复制数据库、创建应用的独立数据副本。",
+  "example": "apiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: cloned-pvc\nspec:\n  accessModes:\n    - ReadWriteOnce\n  storageClassName: gp3\n  dataSource:\n    name: source-pvc\n    kind: PersistentVolumeClaim",
+  "best_practices": ["确认存储后端支持克隆", "使用 copy-on-write 存储类优化性能", "注意克隆卷与源卷的存储类一致性"],
+  "common_mistakes": ["跨存储类克隆失败", "未检查 CSI 驱动是否支持 CLONE_VOLUME 能力"],
+  "error_cases": [{"error": "VolumeClone source PVC not found", "solution": "确保源 PVC 存在且处于 Bound 状态"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["csi-driver", "persistent-volume-claim"], "next_skills": ["csi-expansion"], "related_skills": ["csi-snapshot"], "scenarios": ["测试环境创建", "数据复制", "开发工作流"]},
+  "related_terms": ["csi-driver", "csi-snapshot", "persistent-volume-claim"],
+  "tags": ["kubernetes", "storage", "csi", "clone"],
+  "source": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-cloning"
+}

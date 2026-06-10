@@ -1,0 +1,32 @@
+{
+  "id": "js_intersection_observer",
+  "term": "Intersection Observer",
+  "translation": "交叉观察器",
+  "layer": "概念层",
+  "category": "javascript",
+  "sub_category": "JavaScript核心",
+  "difficulty": "intermediate",
+  "definition": "IntersectionObserver 提供了一种异步观察目标元素与其祖先元素或视口（viewport）交叉状态变化的方法，常用于实现懒加载、无限滚动、广告曝光统计等功能。",
+  "actual_meaning": "在实际开发中，IntersectionObserver 最大的价值在于高效替代了基于 scroll 事件+getBoundingClientRect() 的滚动监听方案，避免了强制同步布局回流导致的性能问题。浏览器在空闲时异步计算元素交叉状态，大幅减少主线程负担。配合 threshold 参数可精确控制触发时机。",
+  "when_used": "1. 图片或组件的懒加载（进入视口时才加载）\n2. 无限滚动列表，底部元素进入视口时加载更多数据\n3. 广告元素曝光统计，判断广告是否真正被用户看到\n4. 页面锚点导航高亮，判断哪个章节在视口内\n5. 进入视口时触发动画效果",
+  "example": "```javascript\n// 懒加载图片\nconst observer = new IntersectionObserver((entries) => {\n  entries.forEach(entry => {\n    if (entry.isIntersecting) {\n      const img = entry.target;\n      img.src = img.dataset.src;\n      observer.unobserve(img);\n    }\n  });\n}, { rootMargin: '200px' }); // 提前200px开始加载\n\ndocument.querySelectorAll('img[data-src]').forEach(img => {\n  observer.observe(img);\n});\n\n// 无限滚动\nconst sentinel = document.querySelector('#sentinel');\nconst loadMore = new IntersectionObserver((entries) => {\n  if (entries[0].isIntersecting) {\n    fetchMoreItems();\n  }\n});\nloadMore.observe(sentinel);\n```",
+  "common_misunderstanding": "1. 认为 IntersectionObserver 能提供精确的像素级位置信息，实际上它只提供交叉比例（intersectionRatio）和大致边界\n2. 认为回调是实时同步的，实际上浏览器会在空闲时批量处理，存在轻微延迟",
+  "error_cases": [
+    {
+      "error": "回调不触发",
+      "description": "观察的元素被 display:none 或父元素高度为0，永远不会与视口交叉",
+      "solution": "确保被观察元素有实际的布局尺寸，或在元素可见后再开始观察"
+    },
+    {
+      "error": "内存泄漏",
+      "description": "元素移除后未调用 unobserve() 导致观察器保持引用",
+      "solution": "在元素卸载或完成加载后及时调用 observer.unobserve(element)"
+    }
+  ],
+  "related_terms": ["resize-observer", "mutation-observer", "performance-observer", "events"],
+  "tags": ["javascript", "核心", "dom-api", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

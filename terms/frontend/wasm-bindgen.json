@@ -1,0 +1,19 @@
+{
+  "id": "frontend_wasm_bindgen",
+  "term": "wasm-bindgen",
+  "translation": "wasm-bindgen",
+  "layer": "框架层",
+  "category": "frontend",
+  "difficulty": "expert",
+  "definition": "wasm-bindgen 是 Rust 生态中的工具库，用于在 Rust/WASM 和 JavaScript 之间生成绑定代码，实现双向互操作。",
+  "actual_meaning": "通过 #[wasm_bindgen] 宏标记需要导出的 Rust 函数和结构体，自动生成 JS 胶水代码。支持导入 JS 函数到 Rust、传递复杂类型（字符串、结构体）。",
+  "when_used": "Rust 编译为 WebAssembly、在 Web 中使用 Rust 库、性能关键模块用 Rust 实现时。",
+  "example": "// Rust 端\nuse wasm_bindgen::prelude::*;\n\n#[wasm_bindgen]\npub fn fibonacci(n: u32) -> u32 {\n    match n {\n        0 => 0,\n        1 => 1,\n        _ => fibonacci(n - 1) + fibonacci(n - 2),\n    }\n}\n\n#[wasm_bindgen]\npub struct Calculator { value: f64 }\n\n#[wasm_bindgen]\nimpl Calculator {\n    #[wasm_bindgen(constructor)]\n    pub fn new(value: f64) -> Calculator { Calculator { value } }\n    pub fn add(&mut self, x: f64) { self.value += x; }\n    pub fn get_value(&self) -> f64 { self.value }\n}",
+  "best_practices": ["使用 wasm-pack 简化构建流程", "最小化 WASM-JS 边界数据传输", "使用 serde-wasm-bindgen 处理复杂对象"],
+  "common_mistakes": ["频繁跨 WASM-JS 边界传输数据", "不使用 web-sys 访问 Web API", "忽略 WASM 包大小优化"],
+  "error_cases": [{"error": "wasm-bindgen: invalid type", "solution": "确保传递的类型实现了 IntoWasmAbi/FromWasmAbi trait"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["canvas-2d"], "next_skills": ["wasm-pack"], "related_skills": ["webgl", "webgpu"], "scenarios": ["性能优化", "Rust-Web 集成", "图像处理"]},
+  "related_terms": ["wasm-pack", "webgl"],
+  "tags": ["wasm", "rust", "tooling"],
+  "source": "https://rustwasm.github.io/wasm-bindgen/"
+}

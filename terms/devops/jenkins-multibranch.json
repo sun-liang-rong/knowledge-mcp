@@ -1,0 +1,19 @@
+{
+  "id": "devops_jenkins_multibranch",
+  "term": "Jenkins Multibranch Pipeline",
+  "translation": "Jenkins 多分支流水线",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "自动为Git仓库中的每个分支和PR创建独立的Pipeline Job，根据分支中是否存在Jenkinsfile来决定是否构建。",
+  "actual_meaning": "Multibranch Pipeline自动扫描仓库分支，为包含Jenkinsfile的分支创建对应的Job。支持Branch Sources插件（GitHub、Bitbucket等），自动发现PR并构建。每个分支有独立的构建历史和配置。分支删除后Job自动清理。",
+  "when_used": "1. 每个分支需要独立的CI/CD构建\n2. PR需要自动构建和验证\n3. 需要根据分支名执行不同的Pipeline\n4. 自动管理分支Job的生命周期",
+  "example": "```groovy\n// Jenkinsfile - 根据分支执行不同Pipeline\npipeline {\n    agent any\n    stages {\n        stage('Build') {\n            steps { sh 'npm ci && npm run build' }\n        }\n        stage('Test') {\n            steps { sh 'npm test' }\n        }\n        stage('Deploy Staging') {\n            when { branch 'develop' }\n            steps { sh 'deploy.sh staging' }\n        }\n        stage('Deploy Production') {\n            when { branch 'main' }\n            steps { sh 'deploy.sh production' }\n        }\n    }\n}\n// Jenkins配置：New Item -> Multibranch Pipeline\n// Branch Sources -> GitHub -> 填写仓库URL\n```",
+  "best_practices": ["使用when { branch }条件控制各分支的Pipeline行为", "配置合理的分支扫描触发间隔", "使用discover-prs策略自动构建PR"],
+  "common_mistakes": ["Jenkinsfile在非默认分支上不存在导致Job创建失败", "扫描间隔过短导致GitHub API限流", "未配置PR构建策略导致PR无法自动触发"],
+  "error_cases": [{"error": "No Jenkinsfile found", "solution": "确保目标分支根目录存在Jenkinsfile"}, {"error": "Branch scan timeout", "solution": "检查网络连接和Git仓库访问权限"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["jenkins", "jenkins-pipeline"], "next_skills": ["jenkins-shared-library"], "related_skills": ["github-actions-reusable"], "scenarios": ["PR自动验证", "多分支CI管理"]},
+  "related_terms": ["devops_jenkins", "devops_jenkins_pipeline"],
+  "tags": ["devops", "CI/CD", "Jenkins", "多分支", "PR构建"],
+  "source": "开发者知识图谱"
+}

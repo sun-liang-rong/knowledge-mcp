@@ -1,0 +1,19 @@
+{
+  "id": "react_use_optimistic",
+  "term": "useOptimistic",
+  "translation": "乐观更新Hook",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "React 19中实现乐观UI更新的Hook，在异步操作完成前先显示预期结果。",
+  "actual_meaning": "useOptimistic让UI在服务器响应前就显示操作结果，提升用户体验。如果操作失败，会自动回滚到之前的状态。",
+  "when_used": "1. 点赞/收藏功能\n2. 消息发送\n3. 购物车操作",
+  "example": "```javascript\nimport { useOptimistic } from 'react';\n\nfunction Messages({ messages, sendMessage }) {\n  const [optimisticMessages, addOptimistic] = useOptimistic(\n    messages,\n    (state, newMessage) => [...state, { text: newMessage, sending: true }]\n  );\n  async function handleSend(formData) {\n    addOptimistic(formData.get('message'));\n    await sendMessage(formData);\n  }\n  return (\n    <div>\n      {optimisticMessages.map((msg, i) => (\n        <div key={i} style={{ opacity: msg.sending ? 0.5 : 1 }}>{msg.text}</div>\n      ))}\n      <form action={handleSend}><input name=\"message\" /><button>Send</button></form>\n    </div>\n  );\n}\n```",
+  "best_practices": ["确保有回滚机制", "对乐观状态添加视觉区分"],
+  "common_mistakes": ["未处理失败回滚", "乐观状态与实际状态不同步"],
+  "error_cases": [{"error": "乐观更新后状态不一致", "solution": "确保异步操作完成后重新验证数据"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["react_hooks", "server_actions"], "next_skills": ["react_19_advanced"], "related_skills": ["use_transition"], "scenarios": ["即时反馈UI", "社交互动"]},
+  "related_terms": ["use_transition", "server_actions", "react_19"],
+  "tags": ["react", "hooks", "ux"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_compose_restart",
+  "term": "Docker Compose Restart",
+  "translation": "Docker Compose 重启策略",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "docker compose restart 命令用于重启已停止的服务容器，restart 策略定义容器退出后的自动重启行为。",
+  "actual_meaning": "restart 命令仅重启容器而不重建镜像，restart 策略（no/always/on-failure/unless-stopped）控制容器在主机重启或异常退出后的行为。",
+  "when_used": "配置变更需要重启服务生效、服务异常需要恢复、定义生产环境的重启策略。",
+  "example": "services:\n  web:\n    restart: unless-stopped\n    image: nginx\n\ndocker compose restart web",
+  "best_practices": ["生产环境使用 unless-stopped 策略", "配合健康检查使用", "避免使用 always 策略导致无限重启"],
+  "common_mistakes": ["将 restart 策略与 depends_on 混淆", "未区分 always 和 unless-stopped 的行为差异", "在开发环境使用 always 导致调试困难"],
+  "error_cases": [{"error": "容器持续重启循环", "solution": "检查应用日志，使用 restart: on-failure 并设置合理的最大重试次数"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["docker-compose-v2"], "next_skills": ["docker-compose-healthcheck", "docker-compose-depends-on"], "related_skills": ["docker-healthcheck"], "scenarios": ["服务运维", "开发调试", "生产部署"]},
+  "related_terms": ["docker-compose-healthcheck", "docker-compose-depends-on"],
+  "tags": ["docker", "compose", "restart", "ops"],
+  "source": "https://docs.docker.com/compose/reference/restart/"
+}

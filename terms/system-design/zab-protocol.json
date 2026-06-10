@@ -1,0 +1,19 @@
+{
+  "id": "system-design_zab-protocol",
+  "term": "ZAB Protocol (ZooKeeper Atomic Broadcast)",
+  "translation": "ZAB原子广播协议",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "expert",
+  "definition": "Apache ZooKeeper使用的原子广播协议，保证分布式系统中所有节点按相同顺序处理消息，通过Leader选举和顺序保证实现强一致性。",
+  "actual_meaning": "ZAB在实际开发中通过ZooKeeper提供分布式协调服务，包括配置管理、命名服务、分布式锁和选主功能。",
+  "when_used": "当使用ZooKeeper作为分布式协调服务时，底层通过ZAB协议保证数据一致性。",
+  "example": "// ZooKeeper客户端操作 (ZAB保证顺序一致性)\nZooKeeper zk = new ZooKeeper(\"host:2181\", 3000, watcher);\n\n// 创建节点 (通过ZAB广播到所有节点)\nzk.create(\"/locks/resource1\", data, OPEN_ACL_UNSAFE, CreateMode.EPHEMERAL_SEQUENTIAL);\n\n// 分布式锁实现\npublic void acquireLock() throws Exception {\n  String lockPath = zk.create(\"/locks/my-lock-\",\n    new byte[0], OPEN_ACL_UNSAFE,\n    CreateMode.EPHEMERAL_SEQUENTIAL);\n  \n  while (true) {\n    List<String> children = zk.getChildren(\"/locks\", false);\n    Collections.sort(children);\n    if (lockPath.endsWith(children.get(0))) {\n      return; // 获得锁\n    }\n    // 等待前一个节点删除\n    zk.exists(\"/locks/\" + children.get(0), true);\n  }\n}",
+  "best_practices": ["理解ZAB的顺序一致性保证", "合理设置会话超时", "使用临时节点实现故障自动检测", "避免ZooKeeper存储大量数据"],
+  "common_mistakes": ["将ZooKeeper当作通用数据库使用", "会话超时设置不合理导致频繁断连", "不理解ZAB与Raft的区别"],
+  "error_cases": [{"error": "ZooKeeper集群脑裂", "solution": "ZAB通过epoch机制防止脑裂，确保配置正确的集群节点数"}, {"error": "客户端频繁会话过期", "solution": "增加会话超时时间，检查网络稳定性"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["system-design_paxos", "system-design_distributed-systems"], "next_skills": [], "related_skills": ["system-design_raft-consensus"], "scenarios": ["分布式协调服务", "配置管理", "分布式锁"]},
+  "related_terms": ["paxos", "raft-consensus", "zookeeper", "consensus"],
+  "tags": ["distributed", "consensus", "zookeeper"],
+  "source": "ZooKeeper: Wait-free coordination - Flavio Junqueira"
+}

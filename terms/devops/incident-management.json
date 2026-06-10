@@ -1,0 +1,19 @@
+{
+  "id": "devops_incident-management",
+  "term": "Incident Management",
+  "translation": "事件管理",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "对生产环境故障和异常事件进行检测、响应、恢复和总结的标准化流程。",
+  "actual_meaning": "事件管理不是简单的修 Bug，而是一套包含事件分级、通知升级、指挥协调、恢复验证和事后复盘的完整流程。目标是最小化故障对业务的影响并持续改进。",
+  "when_used": "线上服务出现故障、监控告警触发、用户报告服务异常时启动事件管理流程。",
+  "example": "# 事件响应流程\n1. 检测：监控告警触发或用户报告\n2. 分级：根据影响范围确定 P0-P3 级别\n3. 通知：P0 立即电话通知，P1 即时通讯通知\n4. 响应：指定 Incident Commander 协调处理\n5. 恢复：执行 Runbook 或紧急修复\n6. 复盘：48小时内完成 Postmortem",
+  "best_practices": ["定义清晰的事件分级标准（P0-P3）", "指定 Incident Commander 角色统一指挥", "建立标准化的通知升级链路", "每次事件都进行无责复盘（Blameless Postmortem）"],
+  "common_mistakes": ["没有明确的事件分级导致响应混乱", "多人同时操作缺少统一指挥", "故障恢复后不做复盘", "复盘变成追责会议而非改进机会"],
+  "error_cases": [{"error": "告警风暴淹没真实事件", "solution": "配置告警聚合和抑制规则，建立告警分级机制"}, {"error": "跨团队协作效率低", "solution": "提前定义跨团队事件响应 Runbook，指定各团队联络人"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["monitoring-stack", "log-management"], "next_skills": ["postmortem", "runbook", "sre"], "related_skills": ["pagerduty", "slo", "on-call"], "scenarios": ["数据库主库宕机的应急响应", "DDoS 攻击的安全事件处理", "第三方服务故障的业务降级"]},
+  "related_terms": ["postmortem", "runbook", "on-call", "pagerduty", "slo"],
+  "tags": ["devops", "incident", "operations", "reliability"],
+  "source": "事件管理实践"
+}

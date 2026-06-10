@@ -1,0 +1,19 @@
+{
+  "id": "system-design_cache-aside",
+  "term": "Cache-Aside Pattern",
+  "translation": "旁路缓存模式",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "最常见的缓存模式，应用程序直接管理缓存和数据库的读写逻辑：读取时先查缓存，未命中则查数据库并更新缓存。",
+  "actual_meaning": "Cache-Aside是大多数Web应用的默认缓存模式，应用层控制缓存的加载和失效，灵活但需要处理一致性问题。",
+  "when_used": "当需要在Web应用中实现读取缓存加速，且可以接受短暂的数据不一致时使用Cache-Aside。",
+  "example": "// Cache-Aside模式实现\npublic User getUser(long userId) {\n  // 1. 先查缓存\n  String cacheKey = \"user:\" + userId;\n  User user = redis.get(cacheKey);\n  \n  if (user != null) {\n    return user;  // 缓存命中\n  }\n  \n  // 2. 缓存未命中，查数据库\n  user = userRepository.findById(userId);\n  \n  if (user != null) {\n    // 3. 写入缓存，设置TTL\n    redis.setex(cacheKey, 3600, serialize(user));\n  }\n  \n  return user;\n}\n\n// 更新时删除缓存而非更新\npublic void updateUser(User user) {\n  userRepository.save(user);\n  redis.del(\"user:\" + user.getId());  // 删除缓存\n}",
+  "best_practices": ["更新时删除缓存而非更新缓存", "设置合理的TTL", "处理缓存穿透和雪崩", "使用互斥锁防止缓存击穿"],
+  "common_mistakes": ["更新数据库后更新缓存(可能导致不一致)", "不设置TTL导致缓存永不过期", "缓存和数据库的更新顺序错误"],
+  "error_cases": [{"error": "缓存与数据库数据不一致", "solution": "使用先更新数据库再删除缓存的策略"}, {"error": "缓存击穿导致数据库压力骤增", "solution": "使用互斥锁或逻辑过期策略"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["database_caching"], "next_skills": ["system-design_read-through", "system-design_write-through"], "related_skills": ["system-design_write-behind"], "scenarios": ["Web应用缓存", "API响应缓存", "用户会话缓存"]},
+  "related_terms": ["caching", "redis", "read-through", "write-through"],
+  "tags": ["cache", "pattern", "web"],
+  "source": "Martin Fowler - Caching"
+}

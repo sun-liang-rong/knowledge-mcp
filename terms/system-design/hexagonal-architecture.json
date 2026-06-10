@@ -1,0 +1,32 @@
+{
+  "id": "hexagonal_architecture",
+  "term": "Hexagonal Architecture",
+  "translation": "六边形架构",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "expert",
+  "definition": "六边形架构（又称端口与适配器架构）是Alistair Cockburn提出的架构模式，通过端口(Port)和适配器(Adapter)将核心业务逻辑与外部依赖隔离，实现应用的可测试性和可替换性。",
+  "actual_meaning": "在实际开发中，六边形架构将系统分为内部（应用核心）和外部（驱动端/被驱动端）。核心应用通过端口定义交互协议，适配器实现端口来连接外部系统。驱动端（如REST API、CLI）主动调用应用，被驱动端（如数据库、消息队列）被应用调用。核心优势是任何外部组件都可以轻松替换。",
+  "when_used": "1. 需要同时支持多种接入方式（Web API、CLI、消息队列等）的系统\n2. 业务逻辑复杂且需要高可测试性的场景\n3. 需要频繁替换基础设施（数据库迁移、第三方服务切换等）",
+  "example": "```\n        [REST适配器]  [CLI适配器]  [测试适配器]\n             \\           |           /\n              \\          |          /\n    驱动端 -> [输入端口: OrderUseCase]\n                         |\n                  [应用核心]\n                         |\n    被驱动端 -> [输出端口: OrderRepository]\n              /          |          \\\n             /           |           \\\n    [PostgreSQL适配器] [MongoDB适配器] [内存适配器]\n\n端口是接口，适配器是实现\n```",
+  "common_misunderstanding": "1. 认为六边形架构必须是六边形——六边形只是示意图，实际是内外两层的抽象\n2. 混淆驱动端和被驱动端——驱动端主动调用应用（入站），被驱动端被应用调用（出站）",
+  "error_cases": [
+    {
+      "error": "端口定义过于具体，耦合了外部实现细节",
+      "description": "端口接口中包含了HTTP请求对象或数据库查询类型",
+      "solution": "端口应使用应用领域的语言定义，与外部技术无关"
+    },
+    {
+      "error": "适配器中混入了业务逻辑",
+      "description": "REST适配器中包含数据校验和业务规则判断",
+      "solution": "适配器只负责数据格式转换和协议适配，业务逻辑放在应用核心"
+    }
+  ],
+  "related_terms": ["clean-architecture", "onion-architecture", "ddd", "dependency-injection"],
+  "tags": ["system-design", "架构", "端口适配器", "expert"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

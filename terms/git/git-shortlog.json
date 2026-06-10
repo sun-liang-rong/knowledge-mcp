@@ -1,0 +1,19 @@
+{
+  "id": "git_shortlog",
+  "term": "git shortlog",
+  "translation": "Git 简短日志",
+  "layer": "工具层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "Git 命令，将 git log 输出按作者分组汇总，常用于生成贡献者统计和变更日志。",
+  "actual_meaning": "git shortlog 快速查看各贡献者的提交统计，支持按提交数排序。常用于开源项目的贡献者列表和 Release Notes 生成。",
+  "when_used": "生成贡献者统计、Release Notes、团队贡献分析、开源项目管理。",
+  "example": "# 按提交数排序\ngit shortlog -sn\n# 指定时间范围\ngit shortlog -sn --since=\"2024-01-01\"\n# 指定分支\ngit shortlog -sn main\n# 显示所有贡献者\ngit shortlog -sne",
+  "best_practices": ["使用 -s 仅显示统计", "使用 -n 按提交数排序", "配合 --since/--until 过滤时间", "用于生成 Release Notes"],
+  "common_mistakes": ["不加 -s 输出过于冗长", "忘记 -n 导致按字母排序", "混淆 git shortlog 和 git log --graph"],
+  "error_cases": [{"error": "no commits found", "solution": "检查分支和时间范围是否正确"}, {"error": "duplicate authors", "solution": "使用 .mailmap 文件合并同一作者的不同邮箱"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["git-grep"], "related_skills": ["git-grep"], "scenarios": ["贡献统计", "Release Notes", "团队分析"]},
+  "related_terms": ["git-grep", "git-blame"],
+  "tags": ["git", "shortlog", "statistics", "log"],
+  "source": "https://git-scm.com/docs/git-shortlog"
+}

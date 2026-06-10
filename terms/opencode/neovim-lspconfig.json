@@ -1,0 +1,19 @@
+{
+  "id": "opencode_neovim-lspconfig",
+  "term": "Neovim LSP Config",
+  "translation": "Neovim LSP配置",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "advanced",
+  "definition": "Neovim的Language Server Protocol (LSP)配置，通过nvim-lspconfig插件连接语言服务器，获得代码补全、跳转、诊断等IDE功能。",
+  "actual_meaning": "LSP是Neovim获得IDE功能的核心协议。nvim-lspconfig提供了预配置的语言服务器设置，支持Python、JavaScript、Go、Rust等主流语言。配合nvim-cmp实现自动补全。",
+  "when_used": "1. 代码自动补全\n2. 定义跳转\n3. 引用查找\n4. 实时诊断\n5. 代码重构",
+  "example": "```lua\n-- init.lua LSP配置\n\n-- 安装lspconfig\nlocal lspconfig = require('lspconfig')\n\n-- Python LSP\nlspconfig.pyright.setup {\n  on_attach = on_attach,\n  capabilities = capabilities,\n  settings = {\n    python = {\n      analysis = {\n        typeCheckingMode = \"basic\",\n        autoSearchPaths = true,\n        useLibraryCodeForTypes = true\n      }\n    }\n  }\n}\n\n-- TypeScript/JavaScript LSP\nlspconfig.ts_ls.setup {\n  on_attach = on_attach,\n  capabilities = capabilities\n}\n\n-- Go LSP\nlspconfig.gopls.setup {\n  on_attach = on_attach,\n  capabilities = capabilities\n}\n\n-- Rust LSP\nlspconfig.rust_analyzer.setup {\n  on_attach = on_attach,\n  capabilities = capabilities,\n  settings = {\n    ['rust-analyzer'] = {\n      checkOnSave = {\n        command = \"clippy\"\n      }\n    }\n  }\n}\n\n-- 通用on_attach函数\nlocal on_attach = function(client, bufnr)\n  local opts = {buffer = bufnr}\n  vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)\n  vim.keymap.set('n', 'gr', vim.lsp.buf.references, opts)\n  vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)\n  vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename, opts)\n  vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action, opts)\nend\n```",
+  "best_practices": ["为每种语言配置合适的LSP", "使用on_attach设置快捷键", "配合nvim-cmp实现补全"],
+  "common_mistakes": ["LSP未安装", "配置语法错误", "不设置on_attach快捷键"],
+  "error_cases": [{"error": "LSP not starting", "solution": "检查LSP服务器是否安装"}, {"error": "No completions", "solution": "确认capabilities传递给LSP"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["neovim-lsp"], "next_skills": ["neovim-cmp"], "related_skills": ["neovim-treesitter"], "scenarios": ["IDE功能", "代码智能"]},
+  "related_terms": ["neovim-cmp", "neovim-treesitter", "language-server"],
+  "tags": ["neovim", "lsp", "language-server", "ide"],
+  "source": "nvim-lspconfig文档"
+}

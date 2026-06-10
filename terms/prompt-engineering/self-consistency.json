@@ -1,0 +1,21 @@
+{
+  "id": "pe_self_consistency",
+  "term": "Self-Consistency",
+  "translation": "自洽性",
+  "layer": "框架层",
+  "category": "prompt-engineering",
+  "sub_category": "推理策略",
+  "difficulty": "advanced",
+  "definition": "通过多次采样不同推理路径，选择出现频率最高的答案作为最终结果的技术。",
+  "actual_meaning": "Self-Consistency通过多次独立推理来提高答案的可靠性。每次采样可能产生不同的推理路径，但正确答案往往会从多条路径中涌现。在实际应用中，通常采样5-20次，通过投票选择最一致的答案。",
+  "when_used": "1. 需要高可靠性的推理任务\n2. 减少单次推理的随机性\n3. 数学和逻辑问题求解\n4. 与CoT结合提升准确率",
+  "example": "```\n采样3次：\n推理1: 5+3=8, 8*2=16\n推理2: 5+3=8, 8*2=16\n推理3: 5+3=8, 8*3=24\n投票结果: 16 (出现2次)\n```",
+  "common_misunderstanding": "1. 采样次数越多不一定越好\n2. 忽略成本与收益的平衡\n3. 不适用于开放性问题",
+  "error_cases": [{"error": "多数投票失败", "description": "所有采样路径都出错", "solution": "结合其他验证机制如外部知识验证"}],
+  "related_terms": ["chain_of_thought", "tree_of_thought", "consistency_check", "majority_voting"],
+  "tags": ["prompt-engineering", "推理策略", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

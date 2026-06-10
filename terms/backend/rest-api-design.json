@@ -1,0 +1,19 @@
+{
+  "id": "backend_rest_api_design",
+  "term": "REST API Design",
+  "translation": "REST API 设计",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "遵循 REST 架构风格的 API 设计原则，包括资源命名、HTTP 方法语义、状态码使用、HATEOAS 等。",
+  "actual_meaning": "REST 不是一个标准，而是一组设计约束，好的 REST API 应该是无状态的、统一接口的、可缓存的。",
+  "when_used": "设计 Web API、前后端分离架构、微服务间通信、公开 API 设计。",
+  "example": "# RESTful 资源设计\nGET    /api/v1/users          # 获取列表\nPOST   /api/v1/users          # 创建资源\nGET    /api/v1/users/:id      # 获取单个\nPUT    /api/v1/users/:id      # 全量更新\nPATCH  /api/v1/users/:id      # 部分更新\nDELETE /api/v1/users/:id      # 删除",
+  "best_practices": ["使用名词复数命名资源", "正确使用 HTTP 方法语义", "合理使用 HTTP 状态码"],
+  "common_mistakes": ["URL 中包含动词", "所有操作都用 POST", "状态码使用不当"],
+  "error_cases": [{"error": "405 Method Not Allowed", "solution": "检查 HTTP 方法是否正确，确认路由配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api"], "next_skills": ["rest-versioning", "rest-pagination-adv"], "related_skills": ["rest-hateoas"], "scenarios": ["Web API 设计", "微服务通信", "公开 API"]},
+  "related_terms": ["rest", "api", "http", "resource"],
+  "tags": ["rest", "api", "design", "architecture"],
+  "source": "RESTful Web API Design"
+}

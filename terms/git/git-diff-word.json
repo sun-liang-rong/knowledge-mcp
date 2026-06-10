@@ -1,0 +1,19 @@
+{
+  "id": "git_git-diff-word",
+  "term": "git diff --word-diff",
+  "translation": "Git逐词差异对比",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "以单词为单位显示差异，而非默认的逐行差异，更适合查看文本文件中少量词语的变更。",
+  "actual_meaning": "逐词差异对于文档、README、注释等文本内容的审查特别有用。它精确高亮变化的单词而非整行，大幅提高代码审查和文档修改的可读性。",
+  "when_used": "1. 审查文档类文件的修改\n2. 查看注释或字符串的微小变更\n3. 对比markdown文件差异\n4. 代码审查中定位精确变更\n5. 合并前检查细微改动",
+  "example": "```bash\n# 逐词差异\ngit diff --word-diff\n\n# 仅显示变更部分\ngit diff --word-diff=porcelain\n\n# 颜色模式（默认）\ngit diff --word-diff=color\n\n# 对比两个提交的逐词差异\ngit diff HEAD~1 --word-diff -- README.md\n\n# 统计模式\ngit diff --word-diff=plain\n\n# 结合stat查看概览\ngit diff --stat HEAD~1\n\ngit diff --word-diff HEAD~1 -- docs/\n\n# 指定分词方式\ngit diff --word-diff-regex='[A-Za-z]+|[^A-Za-z\\s]+'\n\n# 对比分支间差异\ngit diff main..feature --word-diff -- '*.md'\n\n# 暂存区对比\ngit diff --cached --word-diff\n```",
+  "best_practices": ["审查文档时优先使用--word-diff", "用--word-diff=porcelain便于脚本解析", "结合路径限制范围"],
+  "common_mistakes": ["对代码使用逐词差异（行差异更合适）", "不指定文件类型导致大量输出", "混淆--word-diff和--color-words"],
+  "error_cases": [{"error": "输出难以阅读", "solution": "用--word-diff=color获得高亮显示"}, {"error": "二进制文件不显示差异", "solution": "对二进制文件使用--text强制文本比较"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["git-diff"], "next_skills": ["git-diff-color", "git-apply"], "related_skills": ["git-log-path"], "scenarios": ["代码审查", "文档维护"]},
+  "related_terms": ["git-diff-color", "git-apply"],
+  "tags": ["git", "diff", "word-diff", "review"],
+  "source": "Git官方文档 git-diff(1)"
+}

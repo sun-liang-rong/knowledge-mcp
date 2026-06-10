@@ -1,0 +1,19 @@
+{
+  "id": "python_fastapi_websocket_adv",
+  "term": "FastAPI WebSocket Advanced",
+  "translation": "FastAPI WebSocket 高级用法",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "FastAPI 中 WebSocket 的高级应用，包括连接管理、消息广播、心跳检测、异常处理和与依赖注入系统的集成。",
+  "actual_meaning": "FastAPI 的 WebSocket 基于 Starlette，支持全双工通信，可通过依赖注入实现认证，通过 Channel Layer 实现多实例广播。",
+  "when_used": "实时聊天、实时数据推送、在线协作、游戏服务器、股票行情推送等场景。",
+  "example": "from fastapi import FastAPI, WebSocket, WebSocketDisconnect\nfrom typing import List\n\napp = FastAPI()\n\nclass ConnectionManager:\n    def __init__(self):\n        self.active: List[WebSocket] = []\n\n    async def connect(self, ws: WebSocket):\n        await ws.accept()\n        self.active.append(ws)\n\n    async def broadcast(self, message: str):\n        for conn in self.active:\n            await conn.send_text(message)\n\nmanager = ConnectionManager()\n\n@app.websocket('/ws')\nasync def websocket_endpoint(ws: WebSocket):\n    await manager.connect(ws)\n    try:\n        while True:\n            data = await ws.receive_text()\n            await manager.broadcast(data)\n    except WebSocketDisconnect:\n        manager.active.remove(ws)",
+  "best_practices": ["实现心跳机制检测连接存活", "使用 ConnectionManager 管理连接", "处理 WebSocketDisconnect 异常"],
+  "common_mistakes": ["未处理连接断开导致内存泄漏", "广播时未检查连接状态", "WebSocket 中执行阻塞操作"],
+  "error_cases": [{"error": "WebSocketDisconnect: 客户端断开连接", "solution": "捕获 WebSocketDisconnect 异常并清理连接资源"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["fastapi-websocket", "fastapi-dependency-injection"], "next_skills": ["django-channels"], "related_skills": ["fastapi-middleware-adv"], "scenarios": ["实时聊天", "数据推送", "在线协作"]},
+  "related_terms": ["fastapi", "websocket", "realtime", "broadcast"],
+  "tags": ["fastapi", "websocket", "realtime", "advanced"],
+  "source": "FastAPI 官方文档"
+}

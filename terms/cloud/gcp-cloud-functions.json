@@ -1,0 +1,19 @@
+{
+  "id": "cloud_gcp_cloud_functions",
+  "term": "Google Cloud Functions",
+  "translation": "Google Cloud Functions函数计算",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Google Cloud的无服务器函数计算服务，支持事件驱动和HTTP触发，使用Node.js、Python、Go等语言编写。",
+  "actual_meaning": "Cloud Functions是Google的FaaS平台。Gen 2基于Cloud Run，支持更长执行时间和更多触发器。支持HTTP触发、Pub/Sub消息、Cloud Storage事件、Firestore变更等。与Cloud Run相比，Cloud Functions更适合简单的事件处理函数。",
+  "when_used": "1. HTTP API和Webhook\n2. 云存储事件处理\n3. Pub/Sub消息消费\n4. 数据库变更触发处理",
+  "example": "```javascript\n// Gen 2 Cloud Functions\nconst { onRequest } = require('firebase-functions/v2/https');\n\nexports.helloWorld = onRequest((request, response) => {\n  const name = request.query.name || 'World';\n  response.send(`Hello, ${name}!`);\n});\n\n// Pub/Sub触发\nconst { onMessagePublished } = require('firebase-functions/v2/pubsub');\n\nexports.processMessage = onMessagePublished('my-topic', (event) => {\n  const message = event.data.message.json;\n  console.log('Received:', message);\n});\n\n// Cloud Storage触发\nconst { onObjectFinalized } = require('firebase-functions/v2/storage');\n\nexports.onUpload = onObjectFinalized((event) => {\n  const file = event.data;\n  console.log(`File uploaded: ${file.name}`);\n});\n```",
+  "best_practices": ["使用Gen 2获得更好的性能和功能", "配置合适的内存和超时", "使用环境变量管理配置"],
+  "common_mistakes": ["函数超时导致执行中断", "冷启动延迟影响用户体验", "未处理函数重试导致重复执行"],
+  "error_cases": [{"error": "Function timeout", "solution": "增加超时配置或优化函数逻辑"}, {"error": "Out of memory", "solution": "增加内存配置或优化内存使用"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["gcp-cloud-run"], "related_skills": ["lambda", "azure-functions"], "scenarios": ["事件驱动处理", "简单API"]},
+  "related_terms": ["cloud_cloud_functions"],
+  "tags": ["cloud", "GCP", "Cloud Functions", "无服务器", "FaaS"],
+  "source": "开发者知识图谱"
+}

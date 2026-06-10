@@ -1,0 +1,38 @@
+{
+  "id": "devops_build_pipeline",
+  "term": "Build Pipeline",
+  "translation": "构建流水线",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "将代码从提交到部署的自动化流程，包括编译、测试、打包、部署等一系列阶段。",
+  "实际_meaning": "构建流水线是CI/CD的核心实现。典型的流水线包括：代码检出 -> 依赖安装 -> 编译构建 -> 单元测试 -> 集成测试 -> 代码质量检查 -> 安全扫描 -> 打包 -> 部署到staging -> E2E测试 -> 部署到生产。每个阶段可以并行或串行执行，失败时可以中断流水线。",
+  "when_used": "1. 建立CI/CD自动化流程时\n2. 需要标准化构建和部署流程时\n3. 需要在部署前进行多层质量检查时",
+  "example": "```yaml\n# GitHub Actions完整构建流水线\nname: Build Pipeline\n\non:\n  push:\n    branches: [main, develop]\n  pull_request:\n    branches: [main]\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '20'\n          cache: 'npm'\n      - run: npm ci\n      - run: npm run lint\n      - run: npm run test:unit\n      - run: npm run build\n      - uses: actions/upload-artifact@v4\n        with:\n          name: build\n          path: dist/\n\n  test:\n    needs: build\n    runs-on: ubuntu-latest\n    services:\n      postgres:\n        image: postgres:15\n        env:\n          POSTGRES_PASSWORD: test\n        ports:\n          - 5432:5432\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/download-artifact@v4\n        with:\n          name: build\n          path: dist/\n      - run: npm ci\n      - run: npm run test:integration\n\n  security:\n    needs: build\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm audit\n      - uses: aquasecurity/trivy-action@master\n        with:\n          scan-type: 'fs'\n          scan-ref: '.'\n\n  deploy-staging:\n    needs: [test, security]\n    if: github.ref == 'refs/heads/main'\n    runs-on: ubuntu-latest\n    environment: staging\n    steps:\n      - uses: actions/download-artifact@v4\n        with:\n          name: build\n          path: dist/\n      - run: ./deploy.sh staging\n```",
+  "best_practices": [
+    "流水线阶段尽量并行执行以缩短时间",
+    "快速失败：将快速的检查放在前面",
+    "每个阶段都生成可复用的制品",
+    "流水线即代码，存储在版本控制中",
+    "定期优化流水线执行时间"
+  ],
+  "common_mistakes": [
+    "流水线阶段太多导致执行时间过长",
+    "没有缓存依赖导致每次都重新下载",
+    "测试和构建环境不一致导致\"在我机器上能跑\""
+  ],
+  "error_cases": [
+    {"error": "流水线执行时间过长", "solution": "并行执行独立阶段，缓存依赖，使用增量构建"},
+    {"error": "流水线随机失败", "solution": "分析不稳定测试，增加重试机制，隔离测试环境"}
+  ],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["ci-cd", "git"],
+    "next_skills": ["deployment-strategy", "gitops"],
+    "related_skills": ["github-actions", "gitlab-ci", "jenkins"],
+    "scenarios": ["CI/CD自动化", "发布流程标准化", "质量门禁"]
+  },
+  "related_terms": ["devops_ci_cd", "devops_github_actions", "devops_gitlab_ci"],
+  "tags": ["devops", "pipeline", "ci-cd", "automation"],
+  "source": "开发者知识图谱"
+}

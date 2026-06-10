@@ -1,0 +1,51 @@
+{
+  "id": "docker_compose",
+  "term": "Docker Compose",
+  "translation": "Docker Compose",
+  "category": "docker",
+  "sub_category": "编排工具",
+  "difficulty": "intermediate",
+  "definition": "用于定义和运行多容器Docker应用的工具，通过YAML文件配置应用服务。",
+  "实际含义": "Docker Compose是本地开发和测试的利器。它允许用一个YAML文件定义多个服务、网络和卷，然后一键启动整个应用栈。相比直接使用docker命令，Compose更易于管理复杂的多容器应用。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["docker"],
+    "next_skills": ["kubernetes", "ci_cd"],
+    "related_skills": ["docker", "containerization", "microservices"],
+    "scenarios": ["本地开发环境", "微服务开发", "集成测试"]
+  },
+  "when_used": [
+    "本地开发环境搭建时",
+    "运行集成测试时",
+    "开发微服务应用时",
+    "演示应用部署时"
+  ],
+  "example": "```yaml\n# docker-compose.yml\nversion: '3.8'\n\nservices:\n  # Web应用\n  web:\n    build:\n      context: .\n      dockerfile: Dockerfile\n      args:\n        - NODE_ENV=development\n    ports:\n      - \"3000:3000\"\n    environment:\n      - NODE_ENV=development\n      - DATABASE_URL=postgresql://postgres:password@db:5432/myapp\n      - REDIS_URL=redis://redis:6379\n    volumes:\n      - .:/app\n      - /app/node_modules\n    depends_on:\n      db:\n        condition: service_healthy\n      redis:\n        condition: service_started\n    networks:\n      - app-network\n    restart: unless-stopped\n    healthcheck:\n      test: [\"CMD\", \"curl\", \"-f\", \"http://localhost:3000/health\"]\n      interval: 30s\n      timeout: 10s\n      retries: 3\n  \n  # PostgreSQL数据库\n  db:\n    image: postgres:15-alpine\n    environment:\n      - POSTGRES_DB=myapp\n      - POSTGRES_USER=postgres\n      - POSTGRES_PASSWORD=password\n    volumes:\n      - postgres_data:/var/lib/postgresql/data\n      - ./init.sql:/docker-entrypoint-initdb.d/init.sql\n    ports:\n      - \"5432:5432\"\n    networks:\n      - app-network\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n  \n  # Redis缓存\n  redis:\n    image: redis:7-alpine\n    command: redis-server --appendonly yes\n    volumes:\n      - redis_data:/data\n    ports:\n      - \"6379:6379\"\n    networks:\n      - app-network\n  \n  # Nginx反向代理\n  nginx:\n    image: nginx:alpine\n    ports:\n      - \"80:80\"\n      - \"443:443\"\n    volumes:\n      - ./nginx.conf:/etc/nginx/nginx.conf\n      - ./ssl:/etc/nginx/ssl\n    depends_on:\n      - web\n    networks:\n      - app-network\n\n# 网络配置\nnetworks:\n  app-network:\n    driver: bridge\n\n# 卷配置\nvolumes:\n  postgres_data:\n  redis_data:\n```\n\n```yaml\n# docker-compose.override.yml（本地开发覆盖）\nversion: '3.8'\n\nservices:\n  web:\n    build:\n      target: development\n    volumes:\n      - .:/app\n      - /app/node_modules\n    environment:\n      - DEBUG=*\n    command: npm run dev\n\n# docker-compose.prod.yml（生产环境覆盖）\nversion: '3.8'\n\nservices:\n  web:\n    build:\n      target: production\n    environment:\n      - NODE_ENV=production\n    deploy:\n      replicas: 3\n      resources:\n        limits:\n          cpus: '0.5'\n          memory: 512M\n```\n\n```bash\n# 常用命令\n# 启动所有服务\ndocker-compose up -d\n\n# 查看服务状态\ndocker-compose ps\n\n# 查看日志\ndocker-compose logs -f web\ndocker-compose logs -f --tail=100\n\n# 停止所有服务\ndocker-compose down\n\n# 停止并删除卷\ndocker-compose down -v\n\n# 重新构建服务\ndocker-compose build --no-cache\ndocker-compose up -d --build\n\n# 进入容器\ndocker-compose exec web bash\ndocker-compose exec db psql -U postgres\n\n# 扩展服务\ndocker-compose up -d --scale web=3\n\n# 使用多个配置文件\ndocker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d\n\n# 查看配置\ndocker-compose config\n\n# 运行一次性命令\ndocker-compose run web npm run migrate\ndocker-compose run web npm run seed\n```",
+  "common_misunderstanding": [
+    "Compose只用于生产环境：主要用于开发和测试",
+    "忽略depends_on：应该正确配置服务依赖",
+    "不使用健康检查：健康检查确保服务就绪"
+  ],
+  "error_cases": [
+    {
+      "error": "服务启动失败",
+      "description": "服务依赖的其他服务未就绪",
+      "solution": "使用healthcheck和depends_on条件"
+    },
+    {
+      "error": "端口冲突",
+      "description": "端口已被占用",
+      "solution": "修改端口映射或停止占用端口的服务"
+    },
+    {
+      "error": "卷权限问题",
+      "description": "容器内无法访问挂载的卷",
+      "solution": "检查文件权限，使用用户映射"
+    }
+  ],
+  "related_terms": ["docker", "dockerfile", "container", "service", "network", "volume"],
+  "tags": ["Docker", "Compose", "编排", "开发环境"],
+  "source": "Docker Compose官方文档, Docker最佳实践",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

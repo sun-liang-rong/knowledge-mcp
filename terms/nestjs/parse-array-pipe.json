@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_parse-array-pipe",
+  "term": "Parse Array Pipe",
+  "translation": "数组解析管道",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "将字符串参数转换为数组的内置管道，支持自定义分隔符和元素类型验证",
+  "actual_meaning": "用于将查询参数中的逗号分隔字符串（如?ids=1,2,3）转为数组。支持通过items选项指定数组元素类型，通过separator选项自定义分隔符",
+  "when_used": "批量操作的ID列表、多选过滤器、标签查询等需要数组参数的场景",
+  "example": "@Get()\nfindByIds(@Query('ids', new ParseArrayPipe({ items: Number, separator: ',' })) ids: number[]) {\n  return this.userService.findByIds(ids);\n}",
+  "best_practices": ["明确指定items类型", "使用optional允许空数组", "自定义错误消息"],
+  "common_mistakes": ["未指定items导致所有元素为字符串", "分隔符不匹配导致解析失败"],
+  "error_cases": [{"error": "Validation failed: array is expected", "solution": "检查参数格式是否为逗号分隔的字符串"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["parse-int-pipe", "parse-bool-pipe"], "next_skills": ["parse-enum-pipe"], "related_skills": ["validation-pipe"], "scenarios": ["批量操作", "多选过滤"]},
+  "related_terms": ["pipe", "parse-int-pipe", "parse-enum-pipe"],
+  "tags": ["pipe", "parse", "array", "validation"],
+  "source": "NestJS官方文档"
+}

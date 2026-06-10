@@ -1,0 +1,19 @@
+{
+  "id": "devops_log-management",
+  "term": "Log Management",
+  "translation": "日志管理",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "对系统和应用日志进行集中收集、存储、索引、搜索和分析的完整流程和工具体系。",
+  "actual_meaning": "日志管理是从分散在各服务器上的日志文件到统一可观测的转变。通过 ELK/Loki 等技术栈实现日志聚合，支持故障排查、安全审计和合规要求。",
+  "when_used": "排查线上问题时搜索日志、分析错误趋势、安全事件审计、满足合规日志保留要求。",
+  "example": "# Fluentd 采集日志并发送到 Elasticsearch\n<source>\n  @type tail\n  path /var/log/app/*.log\n  pos_file /var/log/fluentd.pos\n  tag app.*\n  <parse>\n    @type json\n  </parse>\n</source>\n<match app.**>\n  @type elasticsearch\n  host elasticsearch.example.com\n  port 9200\n</match>",
+  "best_practices": ["统一日志格式（JSON 结构化日志）", "合理设置日志级别避免日志爆炸", "日志中包含 traceId 支持链路追踪", "设置日志保留策略平衡存储成本和合规需求"],
+  "common_mistakes": ["日志级别设置不当（生产环境打 DEBUG 日志）", "日志中包含敏感信息（密码、token）", "没有集中管理导致多台服务器日志排查困难", "日志量过大未做采样导致存储成本过高"],
+  "error_cases": [{"error": "Elasticsearch 集群状态变红", "solution": "检查磁盘空间，清理过期索引，调整分片策略"}, {"error": "日志搜索超时", "solution": "优化索引 mapping，使用时间范围缩小搜索范围，配置热温冷分层"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["linux-basics", "docker"], "next_skills": ["monitoring-stack", "incident-management", "sre"], "related_skills": ["elk", "loki", "opentelemetry"], "scenarios": ["集中管理微服务日志", "通过日志分析定位性能瓶颈", "实现安全审计日志的合规存储"]},
+  "related_terms": ["logging", "elk", "loki", "opentelemetry", "monitoring"],
+  "tags": ["devops", "logging", "observability", "troubleshooting"],
+  "source": "日志管理实践"
+}

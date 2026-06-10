@@ -1,0 +1,19 @@
+{
+  "id": "typescript_template_literal_types_adv",
+  "term": "Template Literal Types (Advanced)",
+  "translation": "模板字面量类型（进阶）",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "expert",
+  "definition": "TypeScript 4.1 引入的高级模板字面量类型用法，结合条件类型、映射类型和递归实现复杂的字符串类型操作。",
+  "actual_meaning": "模板字面量类型支持字符串插值和联合类型展开，进阶用法包括：字符串模式匹配、路径参数提取、SQL 类型安全、路由类型推导等。结合 infer 关键字可从字符串中提取子类型，配合映射类型可实现对象键的字符串变换。",
+  "when_used": "1. 类型安全的路径参数提取\n2. SQL 查询字符串类型校验\n3. CSS 属性值类型约束\n4. 路由系统类型推导",
+  "example": "```typescript\n// 路径参数提取\ntype ExtractParams<T extends string> =\n  T extends `${string}:${infer Param}/${infer Rest}`\n    ? Param | ExtractParams<Rest>\n    : T extends `${string}:${infer Param}`\n      ? Param\n      : never;\n\ntype Params = ExtractParams<'/users/:id/posts/:postId'>;\n// 'id' | 'postId'\n\n// 字符串首字母大写\ntype Capitalize<S extends string> =\n  S extends `${infer First}${infer Rest}`\n    ? `${Uppercase<First>}${Rest}`\n    : S;\n\ntype Result = Capitalize<'hello'>; // 'Hello'\n\n// CSS 属性单位约束\ntype CSSValue = `${number}px` | `${number}em` | `${number}rem` | `${number}%`;\nconst width: CSSValue = '100px'; // OK\n// const bad: CSSValue = '100'; // Error\n\n// 类型安全的事件名\ntype EventName<T extends string> = `on${Capitalize<T>}`;\ntype ClickHandler = EventName<'click'>; // 'onClick'\n```",
+  "best_practices": ["从简单模式开始逐步构建复杂模板类型", "使用条件类型递归处理变长字符串", "结合 infer 提取模板中的结构化信息", "避免过度复杂的模板类型影响编译性能"],
+  "common_mistakes": ["递归模板类型没有终止条件导致无限递归", "联合类型展开导致类型膨胀", "过度复杂的模板类型降低 IDE 响应速度", "忽略模板类型在运行时无对应检查"],
+  "error_cases": [{"error": "Type instantiation is excessively deep and possibly infinite", "solution": "检查递归模板类型是否有正确的终止条件，限制递归深度"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["template-literal-types", "conditional-types-adv", "infer-extends"], "next_skills": [], "related_skills": ["recursive-template-literal", "type-safe-event-emitter"], "scenarios": ["类型安全路由", "SQL 类型", "CSS 类型约束"]},
+  "related_terms": ["template-literal-types", "conditional-types", "infer"],
+  "tags": ["typescript", "类型体操", "高级", "模板字面量"],
+  "source": "开发者知识图谱"
+}

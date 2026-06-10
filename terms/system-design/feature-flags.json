@@ -1,0 +1,19 @@
+{
+  "id": "system-design_feature-flags",
+  "term": "Feature Flags",
+  "translation": "功能开关/特性标志",
+  "layer": "最佳实践层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "在代码中设置的条件开关，允许在不重新部署的情况下动态开启或关闭功能，实现功能的渐进式发布和快速回滚。",
+  "actual_meaning": "将功能发布和代码部署解耦。支持按用户、百分比、环境等维度控制功能可见性。常见工具：LaunchDarkly、Flagsmith、Unleash。",
+  "when_used": "功能的渐进式发布；A/B测试；紧急功能开关；主干开发模式下功能隔离。",
+  "example": "// 功能开关服务\npublic class FeatureFlagService {\n  public boolean isEnabled(String flagName, UserContext ctx) {\n    FeatureFlag flag = getFlag(flagName);\n    switch (flag.getType()) {\n      case PERCENTAGE:\n        return hash(userId) % 100 < flag.getPercentage();\n      case WHITELIST:\n        return flag.getWhitelist().contains(userId);\n      case ENVIRONMENT:\n        return flag.getEnvironments().contains(currentEnv);\n      default:\n        return flag.isDefault();\n    }\n  }\n}\n\n// 使用\nif (featureFlagService.isEnabled(\"new-checkout-flow\", userCtx)) {\n  return newCheckoutFlow(order);\n} else {\n  return legacyCheckoutFlow(order);\n}",
+  "best_practices": ["建立功能开关的生命周期管理", "定期清理过期的功能开关", "功能开关配置外部化而非硬编码", "记录功能开关的变更审计日志"],
+  "common_mistakes": ["功能开关长期不清理导致代码复杂度爆炸", "开关状态变更没有灰度过程", "不测试开关的关闭路径", "功能开关本身成为单点故障"],
+  "error_cases": [{"error": "功能开关数量过多，代码中充斥if-else难以维护", "solution": "建立开关生命周期制度，每个开关设置过期日期，定期审计和清理无用开关"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_blue-green-deployment", "system-design_canary-deployment"], "next_skills": ["system-design_chaos-engineering", "system-design_observability"], "related_skills": ["system-design_canary-deployment", "system-design_blue-green-deployment"], "scenarios": ["渐进式功能发布", "A/B测试", "紧急功能回滚"]},
+  "related_terms": ["canary-deployment", "blue-green-deployment"],
+  "tags": ["feature-flags", "deployment", "ab-testing", "devops"],
+  "source": "持续交付实践"
+}

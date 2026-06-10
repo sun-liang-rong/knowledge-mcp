@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_async_hooks",
+  "term": "Async Hooks",
+  "translation": "异步钩子",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "advanced",
+  "definition": "Node.js 提供的用于追踪异步资源生命周期的 API，可以监听异步操作的创建、before、after 和 destroy 事件。",
+  "actual_meaning": "async_hooks 模块提供了 createHook() 函数注册回调，追踪 Promise、setTimeout、TCP 连接等异步资源的完整生命周期。主要回调：init（创建）、before（执行前）、after（执行后）、destroy（销毁）。AsyncLocalStorage 建立在 async_hooks 之上，是更推荐的异步上下文传播方式。",
+  "when_used": "1. 异步上下文传播（请求追踪）\n2. 异步操作的监控和调试\n3. 实现 AsyncLocalStorage\n4. 性能分析和追踪",
+  "example": "```javascript\nconst async_hooks = require('async_hooks');\n\n// 创建异步钩子\nconst hook = async_hooks.createHook({\n  init(asyncId, type, triggerAsyncId) {\n    console.log(`创建: ${type} (id=${asyncId}, trigger=${triggerAsyncId})`);\n  },\n  before(asyncId) {\n    console.log(`执行前: id=${asyncId}`);\n  },\n  after(asyncId) {\n    console.log(`执行后: id=${asyncId}`);\n  },\n  destroy(asyncId) {\n    console.log(`销毁: id=${asyncId}`);\n  }\n});\n\nhook.enable();\n\n// 异步操作会触发钩子\nsetTimeout(() => {\n  console.log('定时器执行');\n}, 100);\n\nPromise.resolve().then(() => {\n  console.log('Promise 执行');\n});\n\nhook.disable();\n\n// 性能影响较大，生产环境谨慎使用\n// 推荐使用 AsyncLocalStorage 替代直接使用 async_hooks\n```",
+  "best_practices": ["优先使用 AsyncLocalStorage 替代直接使用 async_hooks", "仅在开发和调试环境启用", "使用 enable()/disable() 控制生命周期", "注意异步钩子的性能开销"],
+  "common_mistakes": ["在生产环境持续启用异步钩子影响性能", "init 回调中的同步操作可能影响异步流程", "未处理 PromiseResolve 类型的钩子", "钩子回调中抛出异常导致无限递归"],
+  "error_cases": [{"error": "异步钩子导致性能下降", "solution": "仅在需要时启用，使用后及时 disable，考虑使用 AsyncLocalStorage 替代"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["event-loop"], "next_skills": ["async-local-storage"], "related_skills": ["diagnostics-channel", "perf-hooks"], "scenarios": ["请求追踪", "异步调试", "上下文传播"]},
+  "related_terms": ["async-local-storage", "diagnostics-channel", "event-loop"],
+  "tags": ["nodejs", "异步", "钩子", "追踪"],
+  "source": "开发者知识图谱"
+}

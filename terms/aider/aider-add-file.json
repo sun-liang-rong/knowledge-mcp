@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-add-file",
+  "term": "Aider Add File",
+  "translation": "Aider添加文件",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "通过/add命令将文件添加到Aider的编辑会话中，使AI能够读取和修改这些文件。",
+  "actual_meaning": "Add File是Aider的基本操作。只有添加到会话中的文件，AI才能看到其内容并进行修改。合理的文件选择对于AI理解上下文和生成正确修改至关重要。",
+  "when_used": "1. 添加要修改的文件\n2. 添加上下文文件\n3. 添加测试文件\n4. 添加配置文件\n5. 管理编辑范围",
+  "example": "```bash\n# 添加单个文件\n/add src/main.py\n\n# 添加多个文件\n/add src/main.py src/utils.py tests/test_main.py\n\n# 使用通配符\n/add src/**/*.py\n\n# 添加目录下所有文件\n/add src/\n\n# 添加当前目录\n/add .\n\n# 查看已添加的文件\n/files\n\n# 添加文件并开始修改\n/add src/auth.py\n> 添加JWT验证功能\n```\n\n```bash\n# 文件管理\n/add src/main.py     # 添加文件\n/drop src/main.py    # 移除文件\n/files               # 查看所有文件\n\n# 添加相关文件\n/add src/models/user.py src/schemas/user.py src/routes/users.py\n> 修改用户API的验证逻辑\n\n# 添加测试文件\n/add tests/test_users.py\n> 为新功能添加测试\n```\n\n```\n# 最佳文件组合\n# 修改文件 + 相关文件 + 测试文件\n/add src/api/users.ts src/models/user.ts tests/users.test.ts\n> 重构用户API\n```",
+  "best_practices": ["添加修改文件和相关上下文", "添加测试文件确保质量", "用/drop移除不需要的文件"],
+  "common_mistakes": ["添加过多文件浪费token", "不添加测试文件", "忘记添加相关的依赖文件"],
+  "error_cases": [{"error": "File not found", "solution": "检查文件路径是否正确"}, {"error": "Too many files", "solution": "只添加必要的文件，用/drop移除不需要的"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider"], "next_skills": ["aider-drop-file", "aider-list-files"], "related_skills": ["aider-context"], "scenarios": ["文件管理", "会话设置"]},
+  "related_terms": ["aider-drop-file", "aider-list-files"],
+  "tags": ["aider", "files", "add", "management"],
+  "source": "Aider文档 File Management"
+}

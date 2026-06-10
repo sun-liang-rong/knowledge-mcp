@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_fields-interceptor",
+  "term": "Fields Interceptor",
+  "translation": "字段拦截器",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "处理多个指定字段的文件上传拦截器，每个字段可上传一个文件",
+  "actual_meaning": "@UseInterceptors(FieldsInterceptor([...]))用于表单中包含多个不同用途的文件字段（如avatar和coverPhoto），每个字段对应一个文件",
+  "when_used": "表单中同时包含多个不同类型的文件字段",
+  "example": "@Post('profile')\n@UseInterceptors(FieldsInterceptor([\n  { name: 'avatar', maxCount: 1 },\n  { name: 'cover', maxCount: 1 }\n]))\nupdateProfile(@UploadedFiles() files: { avatar?: Express.Multer.File[], cover?: Express.Multer.File[] }) {\n  return this.userService.updateProfile(files);\n}",
+  "best_practices": ["为每个字段指定maxCount限制", "验证每个文件的类型和大小", "使用@UploadedFiles()接收多个文件"],
+  "common_mistakes": ["使用@UploadedFile()而非@UploadedFiles()", "字段名配置不匹配前端"],
+  "error_cases": [{"error": "files对象中某些字段为空", "solution": "检查前端form-data中的字段名是否与FieldsInterceptor配置一致"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["file-interceptor"], "next_skills": [], "related_skills": ["any-files-interceptor", "file-upload"], "scenarios": ["多字段表单上传", "用户资料编辑"]},
+  "related_terms": ["file-interceptor", "any-files-interceptor"],
+  "tags": ["interceptor", "file", "fields", "upload"],
+  "source": "NestJS官方文档"
+}

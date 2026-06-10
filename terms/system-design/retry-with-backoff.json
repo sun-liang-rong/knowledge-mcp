@@ -1,0 +1,19 @@
+{
+  "id": "system-design_retry-with-backoff",
+  "term": "Retry with Backoff",
+  "translation": "退避重试",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "请求失败后按指数增长的间隔时间进行重试的容错模式，通过逐渐增加等待时间避免在故障期间对后端造成更大压力。",
+  "actual_meaning": "Retry with Backoff是处理瞬时故障的标准策略，结合Jitter(随机抖动)可以有效避免惊群效应(Thundering Herd)。",
+  "when_used": "当调用的外部服务可能出现瞬时故障(网络超时、服务过载)且需要自动恢复时使用退避重试。",
+  "example": "// 指数退避 + Jitter\npublic class RetryWithBackoff {\n  private static final int MAX_RETRIES = 3;\n  private static final long BASE_DELAY = 1000; // 1秒\n  \n  public <T> T execute(Callable<T> operation) throws Exception {\n    Exception lastException = null;\n    \n    for (int attempt = 0; attempt <= MAX_RETRIES; attempt++) {\n      try {\n        return operation.call();\n      } catch (Exception e) {\n        lastException = e;\n        if (attempt < MAX_RETRIES) {\n          long delay = calculateDelay(attempt);\n          Thread.sleep(delay);\n        }\n      }\n    }\n    throw lastException;\n  }\n  \n  private long calculateDelay(int attempt) {\n    // 指数退避 + 随机Jitter\n    long exponential = BASE_DELAY * (long) Math.pow(2, attempt);\n    long jitter = (long) (exponential * Math.random());\n    return exponential + jitter;\n  }\n}\n\n// Spring Retry\n@Retryable(\n  value = {TransientException.class},\n  maxAttempts = 3,\n  backoff = @Backoff(delay = 1000, multiplier = 2)\n)\npublic String callExternalService() {\n  return externalClient.fetch();\n}",
+  "best_practices": ["始终添加Jitter避免惊群效应", "设置最大重试次数", "只重试幂等操作", "设置总超时时间防止无限重试"],
+  "common_mistakes": ["不加Jitter导致所有客户端同时重试", "重试非幂等操作导致重复执行", "不设最大重试次数"],
+  "error_cases": [{"error": "大量客户端同时重试导致雪崩", "solution": "添加随机Jitter分散重试时间"}, {"error": "重试导致延迟累积过长", "solution": "设置总超时时间和最大重试次数"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_retry-pattern"], "next_skills": ["system-design_circuit-breaker"], "related_skills": ["system-design_bulkhead-pattern"], "scenarios": ["API调用容错", "分布式事务重试", "消息消费重试"]},
+  "related_terms": ["retry-pattern", "circuit-breaker", "timeout-pattern"],
+  "tags": ["resilience", "retry", "fault-tolerance"],
+  "source": "Exponential Backoff and Jitter - AWS Architecture Blog"
+}

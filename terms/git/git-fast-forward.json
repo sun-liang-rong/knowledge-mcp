@@ -1,0 +1,19 @@
+{
+  "id": "git_fast_forward",
+  "term": "Fast-forward Merge",
+  "translation": "快进合并",
+  "layer": "概念层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "当目标分支是当前分支的直接后代时，Git 直接将指针移动到目标分支位置的合并方式，不产生合并提交。",
+  "actual_meaning": "快进合并是最简单的合并方式，仅移动 HEAD 指针。当不需要保留分支历史时使用 --ff-only 强制快进，或 --no-ff 强制创建合并提交。",
+  "when_used": "同步主分支到功能分支、简单的分支合并、线性历史维护。",
+  "example": "# 默认快进合并\ngit merge feature-branch\n# 强制快进（不能快进则失败）\ngit merge --ff-only feature-branch\n# 禁止快进（总是创建合并提交）\ngit merge --no-ff feature-branch",
+  "best_practices": ["了解 --ff-only 和 --no-ff 的区别", "Git 工作流中根据规范选择是否快进", "GitHub PR 默认使用 --no-ff", "简单同步使用快进合并"],
+  "common_mistakes": ["不了解快进和非快进的区别", "误用 --no-ff 创建不必要的合并提交", "--ff-only 失败时不知道如何处理"],
+  "error_cases": [{"error": "fatal: Not possible to fast-forward", "solution": "使用 rebase 后再合并，或使用 --no-ff"}, {"error": "diverge branches", "solution": "先 rebase 或使用普通 merge"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["merge", "branch"], "next_skills": ["git-flow"], "related_skills": ["git-flow", "github-flow"], "scenarios": ["分支同步", "工作流管理"]},
+  "related_terms": ["merge", "rebase", "git-flow"],
+  "tags": ["git", "merge", "fast-forward", "workflow"],
+  "source": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+}

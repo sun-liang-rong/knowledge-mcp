@@ -1,0 +1,25 @@
+{
+  "id": "js_fetch_api",
+  "term": "Fetch API",
+  "translation": "Fetch API",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "现代的网络请求API。",
+  "实际含义": "Fetch API是XMLHttpRequest的现代替代品。它基于Promise，提供了更简洁的接口。Fetch API用于API调用、文件上传、数据获取等场景。",
+  "when_used": "1. API调用\n2. 文件上传\n3. 数据获取\n4. 跨域请求\n5. 流式传输",
+  "example": "```javascript\n// 1. 基础请求\nconst response = await fetch('/api/data');\nconst data = await response.json();\n\n// 2. POST请求\nconst response = await fetch('/api/users', {\n  method: 'POST',\n  headers: {\n    'Content-Type': 'application/json'\n  },\n  body: JSON.stringify({ name: 'John' })\n});\n\n// 3. 错误处理\ntry {\n  const response = await fetch('/api/data');\n  if (!response.ok) {\n    throw new Error(`HTTP error! status: ${response.status}`);\n  }\n  const data = await response.json();\n} catch (error) {\n  console.error('Fetch error:', error);\n}\n\n// 4. 请求配置\nconst response = await fetch('/api/data', {\n  method: 'GET',\n  headers: {\n    'Authorization': 'Bearer token'\n  },\n  credentials: 'include', // 发送cookie\n  signal: AbortController.signal // 取消请求\n});\n\n// 5. 取消请求\nconst controller = new AbortController();\nsetTimeout(() => controller.abort(), 5000);\n\ntry {\n  const response = await fetch('/api/data', {\n    signal: controller.signal\n  });\n} catch (error) {\n  if (error.name === 'AbortError') {\n    console.log('Request aborted');\n  }\n}\n\n// 6. 文件上传\nconst formData = new FormData();\nformData.append('file', fileInput.files[0]);\n\nconst response = await fetch('/upload', {\n  method: 'POST',\n  body: formData\n});\n```",
+  "best_practices": ["总是检查response.ok", "使用AbortController", "处理网络错误"],
+  "common_mistakes": ["不检查response.ok", "不处理网络错误", "不理解CORS"],
+  "error_cases": [{"error": "Failed to fetch", "solution": "检查网络和CORS配置"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "promise"],
+    "next_skills": ["axios", "graphql"],
+    "related_skills": ["promise", "async_await", "cors"],
+    "scenarios": ["API调用", "数据获取", "文件上传"]
+  },
+  "related_terms": ["xmlhttprequest", "axios", "cors", "abort_controller"],
+  "tags": ["JavaScript", "Fetch", "网络请求"],
+  "source": "MDN JavaScript文档, Fetch API规范"
+}

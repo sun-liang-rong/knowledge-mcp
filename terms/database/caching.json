@@ -1,0 +1,51 @@
+{
+  "id": "database_caching",
+  "term": "Caching Strategy",
+  "translation": "缓存策略",
+  "category": "database",
+  "sub_category": "性能优化",
+  "difficulty": "advanced",
+  "definition": "使用缓存提高数据访问速度的设计模式和最佳实践。",
+  "实际含义": "缓存是提高系统性能的关键技术。常见的缓存策略包括Cache-Aside、Write-Through、Write-Behind、Read-Through等。选择合适的缓存策略需要考虑数据一致性、性能、复杂度等因素。",
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["redis", "database"],
+    "next_skills": ["distributed_caching", "cdn"],
+    "related_skills": ["redis", "performance", "architecture"],
+    "scenarios": ["高并发系统", "API加速", "数据库优化"]
+  },
+  "when_used": [
+    "数据库查询频繁时",
+    "API响应需要加速时",
+    "处理高并发请求时",
+    "减少后端负载时"
+  ],
+  "example": "```typescript\n// 1. Cache-Aside模式\nimport Redis from 'ioredis';\n\nconst redis = new Redis();\n\nasync function getUserWithCache(userId: string) {\n  const cacheKey = `user:${userId}`;\n  \n  // 1. 先查缓存\n  let user = await redis.get(cacheKey);\n  if (user) {\n    console.log('Cache hit');\n    return JSON.parse(user);\n  }\n  \n  // 2. 缓存未命中，查数据库\n  console.log('Cache miss');\n  user = await getUserFromDB(userId);\n  \n  // 3. 写入缓存\n  await redis.setex(cacheKey, 3600, JSON.stringify(user));\n  \n  return user;\n}\n\n// 2. Write-Through模式\nasync function updateUserWithWriteThrough(userId: string, data: any) {\n  // 1. 更新数据库\n  const user = await updateUserInDB(userId, data);\n  \n  // 2. 同步更新缓存\n  const cacheKey = `user:${userId}`;\n  await redis.setex(cacheKey, 3600, JSON.stringify(user));\n  \n  return user;\n}\n\n// 3. Write-Behind模式\nasync function updateUserWithWriteBehind(userId: string, data: any) {\n  // 1. 更新缓存\n  const cacheKey = `user:${userId}`;\n  await redis.setex(cacheKey, 3600, JSON.stringify(data));\n  \n  // 2. 异步更新数据库\n  updateUserInDB(userId, data).catch(console.error);\n  \n  return data;\n}\n\n// 4. 缓存穿透防护\nasync function getProductWithNullCache(productId: string) {\n  const cacheKey = `product:${productId}`;\n  \n  // 检查空值缓存\n  const cached = await redis.get(cacheKey);\n  if (cached === 'NULL') {\n    return null;\n  }\n  if (cached) {\n    return JSON.parse(cached);\n  }\n  \n  // 查询数据库\n  const product = await getProductFromDB(productId);\n  \n  if (product) {\n    await redis.setex(cacheKey, 3600, JSON.stringify(product));\n  } else {\n    // 缓存空值，防止缓存穿透\n    await redis.setex(cacheKey, 60, 'NULL');\n  }\n  \n  return product;\n}\n\n// 5. 缓存击穿防护（分布式锁）\nasync function getProductWithLock(productId: string) {\n  const cacheKey = `product:${productId}`;\n  const lockKey = `lock:${cacheKey}`;\n  \n  // 尝试从缓存获取\n  const cached = await redis.get(cacheKey);\n  if (cached) {\n    return JSON.parse(cached);\n  }\n  \n  // 尝试获取锁\n  const locked = await redis.set(lockKey, '1', 'EX', 10, 'NX');\n  \n  if (locked) {\n    try {\n      // 查询数据库\n      const product = await getProductFromDB(productId);\n      await redis.setex(cacheKey, 3600, JSON.stringify(product));\n      return product;\n    } finally {\n      await redis.del(lockKey);\n    }\n  } else {\n    // 等待其他进程更新缓存\n    await new Promise(resolve => setTimeout(resolve, 100));\n    return getProductWithLock(productId);\n  }\n}\n\n// 6. 缓存雪崩防护\nasync function getProductWithRandomTTL(productId: string) {\n  const cacheKey = `product:${productId}`;\n  \n  const cached = await redis.get(cacheKey);\n  if (cached) {\n    return JSON.parse(cached);\n  }\n  \n  const product = await getProductFromDB(productId);\n  \n  // 随机TTL，防止缓存雪崩\n  const ttl = 3600 + Math.floor(Math.random() * 600);\n  await redis.setex(cacheKey, ttl, JSON.stringify(product));\n  \n  return product;\n}\n\n// 7. 多级缓存\nimport NodeCache from 'node-cache';\n\nconst localCache = new NodeCache({ stdTTL: 60 });\n\nasync function getProductWithMultiLevelCache(productId: string) {\n  const cacheKey = `product:${productId}`;\n  \n  // L1: 本地缓存\n  let product = localCache.get(cacheKey);\n  if (product) {\n    return product;\n  }\n  \n  // L2: Redis缓存\n  const cached = await redis.get(cacheKey);\n  if (cached) {\n    product = JSON.parse(cached);\n    localCache.set(cacheKey, product);\n    return product;\n  }\n  \n  // L3: 数据库\n  product = await getProductFromDB(productId);\n  \n  // 写入缓存\n  localCache.set(cacheKey, product);\n  await redis.setex(cacheKey, 3600, JSON.stringify(product));\n  \n  return product;\n}\n\n// 8. 缓存失效策略\nasync function updateUser(userId: string, data: any) {\n  // 更新数据库\n  const user = await updateUserInDB(userId, data);\n  \n  // 删除缓存（而不是更新）\n  await redis.del(`user:${userId}`);\n  \n  return user;\n}\n\n// 9. 缓存预热\nasync function warmupCache() {\n  const products = await getAllProducts();\n  \n  for (const product of products) {\n    const cacheKey = `product:${product.id}`;\n    await redis.setex(cacheKey, 3600, JSON.stringify(product));\n  }\n  \n  console.log(`Warmed up ${products.length} products`);\n}\n\n// 10. 缓存装饰器\nfunction cacheable(ttl: number = 3600) {\n  return function (target: any, propertyKey: string, descriptor: PropertyDescriptor) {\n    const originalMethod = descriptor.value;\n    \n    descriptor.value = async function (...args: any[]) {\n      const cacheKey = `${propertyKey}:${JSON.stringify(args)}`;\n      \n      // 尝试从缓存获取\n      const cached = await redis.get(cacheKey);\n      if (cached) {\n        return JSON.parse(cached);\n      }\n      \n      // 执行原方法\n      const result = await originalMethod.apply(this, args);\n      \n      // 写入缓存\n      await redis.setex(cacheKey, ttl, JSON.stringify(result));\n      \n      return result;\n    };\n    \n    return descriptor;\n  };\n}\n\n// 使用装饰器\nclass ProductService {\n  @cacheable(3600)\n  async getProduct(id: string) {\n    return await getProductFromDB(id);\n  }\n}\n```",
+  "common_misunderstanding": [
+    "缓存总是提高性能：缓存不当可能导致数据不一致",
+    "缓存越多越好：过多缓存会增加复杂性",
+    "不需要考虑缓存失效：缓存失效策略很重要"
+  ],
+  "error_cases": [
+    {
+      "error": "缓存穿透",
+      "description": "大量请求访问不存在的数据",
+      "solution": "使用布隆过滤器或缓存空值"
+    },
+    {
+      "error": "缓存击穿",
+      "description": "热点数据过期导致大量请求打到数据库",
+      "solution": "使用分布式锁或永不过期策略"
+    },
+    {
+      "error": "缓存雪崩",
+      "description": "大量缓存同时过期导致数据库压力骤增",
+      "solution": "设置随机过期时间，使用多级缓存"
+    }
+  ],
+  "related_terms": ["redis", "cache", "performance", "database"],
+  "tags": ["数据库", "缓存", "性能优化", "Redis"],
+  "source": "Redis文档, 缓存设计模式, 高性能MySQL",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

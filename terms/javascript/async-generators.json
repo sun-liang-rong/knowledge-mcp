@@ -1,0 +1,19 @@
+{
+  "id": "javascript_async_generators",
+  "term": "Async Generators",
+  "translation": "异步生成器",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "使用 async function* 声明的函数，结合了 async 函数和生成器的特性，可以使用 await 和 yield，返回异步可迭代对象。",
+  "actual_meaning": "用于创建异步数据流，每次 yield 可以是 Promise，配合 for await...of 消费。适合分页数据获取、流式处理、事件流等场景。",
+  "when_used": "需要按需生成异步数据、实现分页遍历、流式处理大量数据、创建自定义异步数据源时使用。",
+  "example": "// 异步生成器函数\nasync function* asyncRange(start, end) {\n  for (let i = start; i <= end; i++) {\n    await new Promise(resolve => setTimeout(resolve, 100));\n    yield i;\n  }\n}\n\n// 消费\nfor await (const num of asyncRange(1, 5)) {\n  console.log(num); // 1, 2, 3, 4, 5（每个间隔100ms）\n}\n\n// 实际应用：分页获取\nasync function* fetchAllItems(baseUrl) {\n  let page = 1;\n  let hasMore = true;\n  while (hasMore) {\n    const res = await fetch(`${baseUrl}?page=${page}`);\n    const { items, total } = await res.json();\n    yield* items; // 逐个 yield\n    hasMore = page * 10 < total;\n    page++;\n  }\n}\n\nfor await (const item of fetchAllItems('/api/items')) {\n  console.log(item);\n}",
+  "best_practices": ["使用 yield* 委托给其他异步可迭代对象", "在生成器中使用 return 表示迭代结束", "配合 for await...of 消费", "使用 break 或 abort 提前终止以释放资源"],
+  "common_mistakes": ["忘记 async function* 声明", "混淆同步 yield 和异步 yield", "不处理生成器中的错误"],
+  "error_cases": [{"error": "Unexpected token '*'", "solution": "检查语法是否为 async function* name() {}"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["javascript_generators", "javascript_async_await", "javascript_iterators"], "next_skills": ["javascript_streaming"], "related_skills": ["javascript_async_iteration", "javascript_symbol_async_iterator"], "scenarios": ["分页数据遍历", "流式数据处理", "事件流处理"]},
+  "related_terms": ["generators", "async-await", "async-iteration", "Symbol.asyncIterator"],
+  "tags": ["async", "generator", "es2018", "stream"],
+  "source": "ECMAScript 2018"
+}

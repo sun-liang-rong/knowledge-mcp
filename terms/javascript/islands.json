@@ -1,0 +1,25 @@
+{
+  "id": "js_islands",
+  "term": "Islands Architecture",
+  "translation": "岛屿架构",
+  "layer": "架构层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "部分注水的前端架构模式。",
+  "实际含义": "Islands Architecture是一种新的前端架构模式，只对需要交互的组件进行注水，其余部分保持静态HTML。它减少了JavaScript大小，提高了性能。Astro框架使用这种架构。",
+  "when_used": "1. 内容网站\n2. 博客\n3. 电商\n4. 性能优化\n5. SEO",
+  "example": "```javascript\n// 1. Astro岛屿\n---\nimport Header from '../components/Header.astro';\nimport Hero from '../components/Hero.astro';\nimport Counter from '../components/Counter.tsx';\nimport Footer from '../components/Footer.astro';\n---\n<html>\n  <body>\n    <Header />\n    <Hero />\n    <Counter client:visible />\n    <Footer />\n  </body>\n</html>\n\n// 2. 注水指令\n// client:load - 立即注水\n// client:idle - 空闲时注水\n// client:visible - 可见时注水\n// client:media - 媒体查询时注水\n// client:only - 只在客户端渲染\n\n// 3. 好处\n// 更小的JavaScript\n// 更快的加载\n// 更好的SEO\n// 渐进增强\n\n// 4. 实现\n// Astro\n// Fresh (Deno)\n// Marko\n\n// 5. 与传统SPA对比\n// SPA: 整个应用注水\n// Islands: 只有交互部分注水\n\n// 6. 实际应用\n// 博客\n// 电商\n// 内容网站\n// 文档网站\n```",
+  "best_practices": ["使用Astro", "合理使用注水指令", "最小化JavaScript"],
+  "common_mistakes": ["过度注水", "不理解岛屿", "性能问题"],
+  "error_cases": [{"error": "岛屿架构错误", "solution": "检查注水指令"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "ssr"],
+    "next_skills": ["astro", "fresh"],
+    "related_skills": ["ssr", "performance", "seo"],
+    "scenarios": ["内容网站", "博客", "电商"]
+  },
+  "related_terms": ["astro", "fresh", "partial_hydration", "ssr"],
+  "tags": ["JavaScript", "岛屿架构", "前端架构"],
+  "source": "Astro文档, Islands Architecture论文"
+}

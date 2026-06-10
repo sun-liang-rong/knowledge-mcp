@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-diff",
+  "term": "Aider Diff",
+  "translation": "Aider 差异查看",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "查看 Aider AI 修改的代码差异，显示具体的增删改内容。",
+  "actual_meaning": "/diff 命令展示 AI 最近修改的详细差异，帮助开发者审查 AI 的编辑内容，确保修改符合预期。",
+  "when_used": "AI 修改后需要审查变更内容、在提交前确认修改、或调试 AI 行为时。",
+  "example": "```bash\n# 查看最近的修改\ndiff\n\n# 查看所有未提交的修改\ngit diff\n\n# 查看特定文件的修改\ngit diff main.py\n\n# 查看 AI 修改的统计\ngit diff --stat\n\n# 查看修改前后的对比\ngit diff --word-diff\n```",
+  "best_practices": ["每次 AI 修改后都查看 diff", "在重要修改前创建 checkpoint", "使用 /diff 配合 /undo 审查和回滚"],
+  "common_mistakes": ["不查看 diff 盲目接受修改", "忽略大范围意外修改"],
+  "error_cases": [{"error": "Diff shows unexpected changes", "solution": "使用 /undo 回滚并重新描述需求"}, {"error": "Cannot see diff", "solution": "检查 Git 状态确认有未提交的修改"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["aider-install", "aider-git"], "next_skills": ["aider-code-review"], "related_skills": ["aider-undo", "aider-git"], "scenarios": ["代码审查", "修改确认"]},
+  "related_terms": ["aider-undo", "aider-git"],
+  "tags": ["diff", "review", "git"],
+  "source": "https://aider.chat/docs/usage.html"
+}

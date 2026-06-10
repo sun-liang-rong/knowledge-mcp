@@ -1,0 +1,27 @@
+{
+  "id": "llm_temperature",
+  "term": "Temperature",
+  "translation": "温度",
+  "layer": "概念层",
+  "category": "llm",
+  "sub_category": "大语言模型",
+  "difficulty": "beginner",
+  "definition": "温度是控制模型输出随机性的参数，值越高输出越多样和创造，值越低输出越确定和保守。",
+  "actual_meaning": "Temperature通过缩放Token概率分布的logits来影响采样。温度为0时等同于贪心解码（总是选概率最高的Token），温度越高概率分布越平坦，低概率Token被选中的机会增加。一般创意任务用较高温度（0.7-1.0），精确任务用较低温度（0-0.3）。",
+  "when_used": "1. 创意写作时提高温度增加多样性\n2. 代码生成、数据提取时降低温度提高准确性\n3. 对话场景中平衡创造性和一致性",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 低温度 - 更确定性的输出\nresponse_factual = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"法国的首都是哪里？\"}],\n    temperature=0.0\n)\n\n# 高温度 - 更有创造性的输出\nresponse_creative = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"写一个科幻故事开头\"}],\n    temperature=0.9\n)\n```",
+  "common_misunderstanding": "1. Temperature不是控制回答长度的参数\n2. Temperature=0不意味着输出完全确定，不同运行可能仍有微小差异",
+  "error_cases": [
+    {
+      "error": "输出不稳定",
+      "description": "Temperature设置过高导致输出质量不可控",
+      "solution": "根据任务类型调整温度，精确任务用0-0.3，创意任务用0.7-1.0"
+    }
+  ],
+  "related_terms": ["sampling", "top_k", "nucleus_sampling"],
+  "tags": ["llm", "大语言模型", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

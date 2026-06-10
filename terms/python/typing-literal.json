@@ -1,0 +1,28 @@
+{
+  "id": "python_typing_literal",
+  "term": "typing.Literal",
+  "translation": "字面量类型",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "Literal类型限定变量只能取特定的字面量值，用于精确表达参数的合法取值。",
+  "actual_meaning": "替代字符串常量枚举的类型标注方案，让类型检查器验证传入的值是否在允许范围内。",
+  "when_used": "API参数限定特定字符串值、配置选项、状态码。",
+  "example": "from typing import Literal\ndef set_mode(mode: Literal['r', 'w', 'a']) -> None:\n    ...\n\nset_mode('r')  # OK\nset_mode('x')  # Type error",
+  "best_practices": [
+    "用于限制函数参数的合法值",
+    "配合Union组合多个Literal",
+    "用于字典的键类型标注"
+  ],
+  "common_mistakes": [
+    "Literal值类型不匹配（如传入变量而非字面量）",
+    "在运行时不会自动验证值"
+  ],
+  "error_cases": [
+    {"error": "类型检查器报告不兼容", "solution": "确认传入的是Literal声明的值之一"}
+  ],
+  "skill_tree": {"level": "senior", "prerequisites": ["type-hints", "typing-overload"], "next_skills": ["advanced-typing"], "related_skills": ["enum", "typing-final"], "scenarios": ["API设计", "配置类型安全"]},
+  "related_terms": ["typing-final", "typing-overload", "type-hints"],
+  "tags": ["类型系统", "字面量", "静态检查"],
+  "source": "PEP 586"
+}

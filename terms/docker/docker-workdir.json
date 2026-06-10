@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-workdir",
+  "term": "Docker WORKDIR",
+  "translation": "Docker 工作目录指令",
+  "layer": "术语层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "Dockerfile 中的 WORKDIR 指令，设置后续指令的工作目录",
+  "actual_meaning": "为 RUN、CMD、ENTRYPOINT、COPY、ADD 等指令设置默认工作目录，目录不存在时会自动创建",
+  "when_used": "需要指定应用的工作目录，避免使用绝对路径时",
+  "example": "WORKDIR /app\nCOPY . .\nRUN npm install\nCMD [\"node\", \"server.js\"]",
+  "best_practices": ["使用 WORKDIR 替代 RUN cd 和 RUN mkdir", "使用绝对路径确保明确性", "在 Dockerfile 开头设置工作目录"],
+  "common_mistakes": ["使用 RUN cd 切换目录（不会影响后续指令）", "WORKDIR 路径使用相对路径导致嵌套", "多次切换 WORKDIR 导致路径混乱"],
+  "error_cases": [{"error": "文件复制到错误位置", "solution": "检查 WORKDIR 设置，确保 COPY 目标路径正确"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["dockerfile"], "next_skills": ["docker-copy", "docker-cmd"], "related_skills": ["docker-copy", "docker-cmd"], "scenarios": ["应用目录设置", "构建流程组织"]},
+  "related_terms": ["dockerfile"],
+  "tags": ["build", "workdir", "filesystem"],
+  "source": "Docker 官方文档"
+}

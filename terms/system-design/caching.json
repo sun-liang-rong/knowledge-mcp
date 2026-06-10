@@ -1,0 +1,51 @@
+{
+  "id": "system_design_caching",
+  "term": "Caching",
+  "translation": "缓存",
+  "category": "system-design",
+  "sub_category": "性能优化",
+  "difficulty": "intermediate",
+  "definition": "将频繁访问的数据存储在快速访问位置的技术。",
+  "实际含义": "缓存是提高系统性能的关键技术。通过将热点数据存储在内存或边缘位置，减少对后端服务和数据库的访问。常见的缓存策略包括Cache-Aside、Write-Through、Write-Behind等。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["database", "performance"],
+    "next_skills": ["distributed_caching", "cdn"],
+    "related_skills": ["redis", "cdn", "memory_management"],
+    "scenarios": ["性能优化", "高并发系统", "API加速"]
+  },
+  "when_used": [
+    "数据库查询频繁时",
+    "API响应需要加速时",
+    "处理高并发请求时",
+    "减少后端负载时"
+  ],
+  "example": "```typescript\n// 1. 内存缓存\nimport NodeCache from 'node-cache';\n\nconst cache = new NodeCache({\n  stdTTL: 300, // 默认5分钟过期\n  checkperiod: 60 // 每分钟检查过期\n});\n\n// Cache-Aside模式\nasync function getUserWithCache(userId: string) {\n  const cacheKey = `user:${userId}`;\n  \n  // 1. 先查缓存\n  let user = cache.get(cacheKey);\n  if (user) {\n    console.log('Cache hit');\n    return user;\n  }\n  \n  // 2. 缓存未命中，查数据库\n  console.log('Cache miss');\n  user = await getUserFromDB(userId);\n  \n  // 3. 写入缓存\n  cache.set(cacheKey, user, 3600); // 1小时过期\n  \n  return user;\n}\n\n// 2. Redis缓存\nimport Redis from 'ioredis';\n\nconst redis = new Redis({\n  host: 'localhost',\n  port: 6379,\n  password: 'your-password'\n});\n\nasync function getProductWithCache(productId: string) {\n  const cacheKey = `product:${productId}`;\n  \n  // 尝试从缓存获取\n  const cached = await redis.get(cacheKey);\n  if (cached) {\n    return JSON.parse(cached);\n  }\n  \n  // 从数据库获取\n  const product = await getProductFromDB(productId);\n  \n  // 写入缓存，设置过期时间\n  await redis.setex(cacheKey, 3600, JSON.stringify(product));\n  \n  return product;\n}\n\n// 3. 缓存装饰器\nfunction cacheable(ttl: number = 300) {\n  return function (target: any, propertyKey: string, descriptor: PropertyDescriptor) {\n    const originalMethod = descriptor.value;\n    \n    descriptor.value = async function (...args: any[]) {\n      const cacheKey = `${propertyKey}:${JSON.stringify(args)}`;\n      \n      // 尝试从缓存获取\n      const cached = await redis.get(cacheKey);\n      if (cached) {\n        return JSON.parse(cached);\n      }\n      \n      // 执行原方法\n      const result = await originalMethod.apply(this, args);\n      \n      // 写入缓存\n      await redis.setex(cacheKey, ttl, JSON.stringify(result));\n      \n      return result;\n    };\n    \n    return descriptor;\n  };\n}\n\n// 使用装饰器\nclass ProductService {\n  @cacheable(3600)\n  async getProduct(id: string) {\n    return await getProductFromDB(id);\n  }\n}\n\n// 4. 缓存失效策略\n// 手动失效\nasync function updateUser(userId: string, data: any) {\n  // 更新数据库\n  await updateUserInDB(userId, data);\n  \n  // 清除缓存\n  await redis.del(`user:${userId}`);\n}\n\n// 批量失效\nasync function invalidateUserCache(userId: string) {\n  const keys = await redis.keys(`user:${userId}:*`);\n  if (keys.length > 0) {\n    await redis.del(...keys);\n  }\n}\n\n// 5. 缓存穿透防护\nasync function getProductWithNullCache(productId: string) {\n  const cacheKey = `product:${productId}`;\n  \n  const cached = await redis.get(cacheKey);\n  if (cached === 'NULL') {\n    return null; // 缓存的空值\n  }\n  if (cached) {\n    return JSON.parse(cached);\n  }\n  \n  const product = await getProductFromDB(productId);\n  \n  if (product) {\n    await redis.setex(cacheKey, 3600, JSON.stringify(product));\n  } else {\n    // 缓存空值，防止缓存穿透\n    await redis.setex(cacheKey, 60, 'NULL');\n  }\n  \n  return product;\n}\n\n// 6. 缓存击穿防护（分布式锁）\nasync function getProductWithLock(productId: string) {\n  const cacheKey = `product:${productId}`;\n  const lockKey = `lock:${cacheKey}`;\n  \n  const cached = await redis.get(cacheKey);\n  if (cached) {\n    return JSON.parse(cached);\n  }\n  \n  // 尝试获取锁\n  const locked = await redis.set(lockKey, '1', 'EX', 10, 'NX');\n  \n  if (locked) {\n    try {\n      const product = await getProductFromDB(productId);\n      await redis.setex(cacheKey, 3600, JSON.stringify(product));\n      return product;\n    } finally {\n      await redis.del(lockKey);\n    }\n  } else {\n    // 等待其他进程更新缓存\n    await new Promise(resolve => setTimeout(resolve, 100));\n    return getProductWithLock(productId);\n  }\n}\n```",
+  "common_misunderstanding": [
+    "缓存总是提高性能：缓存不当可能导致数据不一致",
+    "缓存越多越好：过多缓存会增加复杂性",
+    "不需要考虑缓存失效：缓存失效策略很重要"
+  ],
+  "error_cases": [
+    {
+      "error": "缓存穿透",
+      "description": "大量请求访问不存在的数据",
+      "solution": "使用布隆过滤器或缓存空值"
+    },
+    {
+      "error": "缓存击穿",
+      "description": "热点数据过期导致大量请求打到数据库",
+      "solution": "使用分布式锁或永不过期策略"
+    },
+    {
+      "error": "缓存雪崩",
+      "description": "大量缓存同时过期导致数据库压力骤增",
+      "solution": "设置随机过期时间，使用多级缓存"
+    }
+  ],
+  "related_terms": ["redis", "cdn", "performance", "database"],
+  "tags": ["系统设计", "缓存", "性能优化", "Redis"],
+  "source": "Redis文档, 系统设计面试, 高性能MySQL",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

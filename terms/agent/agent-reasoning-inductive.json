@@ -1,0 +1,19 @@
+{
+  "id": "agent_reasoning_inductive",
+  "term": "Inductive Reasoning",
+  "translation": "归纳推理",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "从具体观察和实例中总结出一般性规律或模式的推理方式",
+  "actual_meaning": "在实际开发中，Agent通过分析多个具体案例来发现规律、趋势或模式，用于预测和决策",
+  "when_used": "当需要从数据中发现模式、从少量样本中总结规律、或进行模式识别时",
+  "example": "```python\ndef inductive_reasoning(observations):\n    patterns = extract_common_patterns(observations)\n    rules = []\n    for pattern in patterns:\n        confidence = count_support(pattern, observations) / len(observations)\n        if confidence > threshold:\n            rules.append((pattern, confidence))\n    return generalize(rules)\n```",
+  "best_practices": ["使用足够多的样本", "验证归纳结论的泛化性", "量化归纳置信度", "持续更新归纳规则"],
+  "common_mistakes": ["样本量不足导致过拟合", "混淆相关性和因果性", "忽略反例和边界情况"],
+  "error_cases": [{"error": "归纳的规律在新数据上不成立", "solution": "增加验证集评估泛化能力，设置置信度阈值"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-reasoning-chain"], "next_skills": ["agent-reasoning-analogical"], "related_skills": ["agent-reasoning-abductive", "agent-active-learning"], "scenarios": ["数据分析", "模式识别", "趋势预测"]},
+  "related_terms": ["agent-reasoning", "agent-active-learning"],
+  "tags": ["reasoning", "inductive", "pattern-recognition"],
+  "source": "Logic + Machine Learning"
+}

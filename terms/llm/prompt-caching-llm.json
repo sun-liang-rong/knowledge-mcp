@@ -1,0 +1,19 @@
+{
+  "id": "llm_prompt-caching-llm",
+  "term": "Prompt Caching",
+  "translation": "提示缓存",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "LLM API层面的优化技术，对重复出现的提示前缀进行缓存，后续请求直接复用缓存结果，降低延迟和成本。",
+  "actual_meaning": "Prompt Caching是多个LLM提供商（Anthropic、OpenAI、Google）提供的API功能。当多个请求共享相同的前缀（如系统提示、长文档）时，只需对前缀计算一次KV缓存，后续请求直接复用。Anthropic的Prompt Caching可节省高达90%的输入token费用。适用于RAG、多轮对话、代码补全等场景。",
+  "when_used": "1. RAG系统中缓存长文档上下文\n2. 多轮对话缓存历史消息\n3. 代码助手缓存代码库上下文\n4. 批量处理共享系统提示\n5. 降低API调用成本",
+  "example": "```python\n# Anthropic Prompt Caching\nfrom anthropic import Anthropic\n\nclient = Anthropic()\n\n# 标记缓存断点 - 系统提示和长文档会缓存\nresponse = client.messages.create(\n    model=\"claude-sonnet-4-20250514\",\n    max_tokens=1024,\n    system=[\n        {\n            \"type\": \"text\",\n            \"text\": \"你是一个专业的技术文档助手。以下是我们公司的技术文档：\\n\" + long_document,\n            \"cache_control\": {\"type\": \"ephemeral\"}\n        }\n    ],\n    messages=[{\"role\": \"user\", \"content\": \"文档中的API认证方式是什么？\"}]\n)\n\nprint(f\"缓存创建: {response.usage.cache_creation_input_tokens}\")\nprint(f\"缓存命中: {response.usage.cache_read_input_tokens}\")\nprint(f\"输出: {response.content[0].text}\")\n\n# 后续请求复用缓存\nresponse2 = client.messages.create(\n    model=\"claude-sonnet-4-20250514\",\n    max_tokens=1024,\n    system=[\n        {\n            \"type\": \"text\",\n            \"text\": \"你是一个专业的技术文档助手。以下是我们公司的技术文档：\\n\" + long_document,\n            \"cache_control\": {\"type\": \"ephemeral\"}\n        }\n    ],\n    messages=[{\"role\": \"user\", \"content\": \"文档中的错误处理机制是什么？\"}]\n)\n# 此次请求会复用缓存，延迟更低，成本更低\n\n# Google Gemini Context Caching\nimport google.generativeai as genai\n\ngenai.configure(api_key=\"your-api-key\")\n\n# 创建缓存内容\ncached_content = genai.caching.CachedContent.create(\n    model=\"models/gemini-1.5-pro-002\",\n    display_name=\"knowledge-base\",\n    system_instruction=\"你是一个客服助手。\",\n    contents=[{\"role\": \"user\", \"parts\": [knowledge_base_text]}],\n    ttl=\"7200s\"\n)\n\n# 使用缓存\nmodel = genai.GenerativeModel.from_cached_content(cached_content)\nfor question in questions:\n    response = model.generate_content(question)\n    print(response.text)\n```",
+  "best_practices": ["将最长且最稳定的前缀标记为可缓存", "监控缓存命中率和成本节省", "合理设置缓存TTL", "在多轮对话中复用缓存前缀"],
+  "common_mistakes": ["缓存内容频繁变化导致命中率低", "不监控缓存成本可能反而增加开销", "缓存断点位置不当影响效果", "忽略最小缓存长度要求"],
+  "error_cases": [{"error": "缓存未命中", "solution": "确保前缀内容完全一致，检查缓存TTL"}, {"error": "成本未降低", "solution": "分析请求模式，优化缓存策略"}, {"error": "延迟未改善", "solution": "检查缓存是否生效，优化前缀大小"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["llm-api", "context-caching"], "next_skills": ["batch-api", "cost-optimization"], "related_skills": ["context-caching", "streaming", "rag"], "scenarios": ["成本优化", "延迟优化", "批量处理"]},
+  "related_terms": ["context-caching", "batch-api", "streaming", "prompt-engineering"],
+  "tags": ["LLM", "缓存", "API优化", "成本控制"],
+  "source": "Anthropic Prompt Caching, Google Gemini Context Caching"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ai_bayesian_optimization",
+  "term": "Bayesian Optimization",
+  "translation": "贝叶斯优化",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "基于贝叶斯定理的超参数优化方法，通过构建代理模型来指导搜索方向，平衡探索与利用。",
+  "actual_meaning": "在实际开发中，贝叶斯优化通过高斯过程等代理模型预测目标函数，选择最有潜力的参数组合进行评估，比随机搜索更高效地找到最优参数。",
+  "when_used": "每次评估代价较高、参数空间复杂、需要高效调优时使用。",
+  "example": "import optuna\ndef objective(trial):\n    lr = trial.suggest_float('lr', 1e-5, 1e-1, log=True)\n    n_layers = trial.suggest_int('n_layers', 1, 5)\n    return train_and_evaluate(lr, n_layers)\nstudy = optuna.create_study(direction='maximize')\nstudy.optimize(objective, n_trials=100)",
+  "best_practices": ["使用对数尺度采样学习率等参数", "设置合理的先验范围", "使用剪枝策略提前终止差试验"],
+  "common_mistakes": ["先验范围设置不合理", "代理模型选择不当", "忽略探索与利用的平衡"],
+  "error_cases": [{"error": "优化陷入局部最优", "solution": "增加随机探索比例或使用多起点策略"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["hyperparameter-tuning", "probability"], "next_skills": ["neural-architecture-search"], "related_skills": ["grid-search", "random-search"], "scenarios": ["高效超参数调优", "昂贵函数优化"]},
+  "related_terms": ["hyperparameter-tuning", "grid-search", "random-search"],
+  "tags": ["optimization", "bayesian", "tuning"],
+  "source": "Snoek et al. 2012"
+}

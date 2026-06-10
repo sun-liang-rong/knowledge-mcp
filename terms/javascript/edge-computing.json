@@ -1,0 +1,25 @@
+{
+  "id": "js_edge_computing",
+  "term": "Edge Computing",
+  "translation": "边缘计算",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "在靠近用户的边缘节点执行代码。",
+  "实际含义": "Edge Computing将代码部署到全球边缘节点，减少了延迟，提高了性能。Cloudflare Workers、Vercel Edge Functions、Deno Deploy等平台支持边缘计算。",
+  "when_used": "1. 低延迟应用\n2. API网关\n3. 内容分发\n4. 个性化\n5. A/B测试",
+  "example": "```javascript\n// 1. Cloudflare Workers\nexport default {\n  async fetch(request) {\n    return new Response('Hello World!');\n  }\n};\n\n// 2. Vercel Edge Functions\nexport const config = {\n  runtime: 'edge'\n};\n\nexport default function handler(request) {\n  return new Response('Hello World!');\n}\n\n// 3. Deno Deploy\nDeno.serve((request) => {\n  return new Response('Hello World!');\n});\n\n// 4. 实际应用\n// 地理定位\nconst country = request.headers.get('CF-IPCountry');\n\n// A/B测试\nconst bucket = Math.random() > 0.5 ? 'A' : 'B';\n\n// 个性化\nconst user = await getUser(request);\n\n// 5. 好处\n// 低延迟\n// 全球分布\n// 高可用\n// 成本低\n\n// 6. 限制\n// 无状态\n// 有限的API\n// 冷启动\n```",
+  "best_practices": ["使用边缘计算", "理解限制", "优化性能"],
+  "common_mistakes": ["不理解边缘计算", "过度使用", "性能问题"],
+  "error_cases": [{"error": "边缘计算错误", "solution": "检查平台限制"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "serverless"],
+    "next_skills": ["cloudflare_workers", "vercel_edge"],
+    "related_skills": ["serverless", "cdn", "performance"],
+    "scenarios": ["低延迟", "API网关", "内容分发"]
+  },
+  "related_terms": ["serverless", "cloudflare_workers", "vercel_edge", "deno_deploy"],
+  "tags": ["JavaScript", "边缘计算", "Serverless"],
+  "source": "Cloudflare Workers文档, Vercel文档"
+}

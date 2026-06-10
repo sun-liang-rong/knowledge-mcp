@@ -1,0 +1,21 @@
+{
+  "id": "frontend_shadow_dom",
+  "term": "Shadow DOM",
+  "translation": "影子DOM",
+  "layer": "概念层",
+  "category": "frontend",
+  "sub_category": "DOM",
+  "difficulty": "advanced",
+  "definition": "Shadow DOM是浏览器提供的一种DOM封装技术，它允许将一个隐藏的、独立的DOM树附加到一个元素上，实现样式和行为的完全隔离，是Web Components的核心技术之一。",
+  "actual_meaning": "Shadow DOM创建了一个封闭的DOM子树，外部的CSS选择器无法影响内部样式，内部的样式也不会泄漏到外部。浏览器原生元素（如video、input）就是用Shadow DOM实现的。开发者可以通过attachShadow()方法为自定义元素创建Shadow DOM，实现真正的组件级样式隔离。",
+  "when_used": "1. 构建需要样式隔离的可复用组件\n2. 开发嵌入式第三方Widget避免样式冲突\n3. 实现Web Components时需要封装内部结构",
+  "example": "```javascript\nconst host = document.getElementById('host');\nconst shadow = host.attachShadow({ mode: 'open' });\n\nshadow.innerHTML = `\n  <style>\n    /* 这些样式只影响Shadow DOM内部 */\n    p { color: red; font-weight: bold; }\n  </style>\n  <p>This is inside Shadow DOM</p>\n`;\n\n// 外部样式不会影响Shadow DOM内部\n// 内部样式也不会泄漏到外部\n```",
+  "common_misunderstanding": "1. Shadow DOM完全不可被外部访问——mode: 'open'时可以通过element.shadowRoot访问\n2. Shadow DOM和iframe一样是完全隔离的——Shadow DOM共享同一个JavaScript环境和事件系统",
+  "error_cases": [{"error": "Shadow DOM内表单元素不参与表单提交", "description": "Shadow DOM内的input等表单元素不会随宿主表单一起提交", "solution": "使用ElementInternals API将自定义元素关联到表单"}, {"error": "全局样式选择器失效", "description": "页面的CSS无法影响Shadow DOM内部元素", "solution": "使用::part()伪元素或CSS自定义属性穿透Shadow DOM边界"}],
+  "related_terms": ["web-components", "custom-elements", "css-scoping", "slot"],
+  "tags": ["frontend", "dom", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

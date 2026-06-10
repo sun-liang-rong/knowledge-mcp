@@ -1,0 +1,25 @@
+{
+  "id": "js_event_delegation",
+  "term": "Event Delegation",
+  "translation": "事件委托",
+  "layer": "最佳实践层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "利用事件冒泡机制，在父元素上处理子元素事件的技术。",
+  "实际含义": "事件委托利用事件冒泡，将事件监听器绑定到父元素，通过event.target判断触发事件的子元素。这减少了事件监听器数量，提高了性能，特别适合动态添加的元素。",
+  "when_used": "1. 列表项事件\n2. 动态元素\n3. 性能优化\n4. 大量元素\n5. 表格事件",
+  "example": "```javascript\n// 1. 基础事件委托\nconst list = document.getElementById('list');\nlist.addEventListener('click', (e) => {\n  if (e.target.tagName === 'LI') {\n    console.log(e.target.textContent);\n  }\n});\n\n// 2. 使用matches\nlist.addEventListener('click', (e) => {\n  if (e.target.matches('.item')) {\n    console.log(e.target.textContent);\n  }\n});\n\n// 3. 最近祖先\ndocument.addEventListener('click', (e) => {\n  const item = e.target.closest('.item');\n  if (item) {\n    console.log(item.textContent);\n  }\n});\n\n// 4. React事件委托\nfunction List() {\n  const handleClick = (e) => {\n    if (e.target.matches('.item')) {\n      console.log(e.target.textContent);\n    }\n  };\n  \n  return (\n    <ul onClick={handleClick}>\n      <li className=\"item\">Item 1</li>\n      <li className=\"item\">Item 2</li>\n    </ul>\n  );\n}\n\n// 5. 优势\n// 减少事件监听器数量\n// 自动处理动态元素\n// 更少内存使用\n// 更好性能\n```",
+  "best_practices": ["使用事件委托", "使用closest", "使用matches"],
+  "common_mistakes": ["不使用事件委托", "不处理冒泡", "性能问题"],
+  "error_cases": [{"error": "事件委托失效", "solution": "检查事件冒泡和target"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "events"],
+    "next_skills": ["performance_optimization", "react_events"],
+    "related_skills": ["events", "dom", "performance"],
+    "scenarios": ["列表事件", "动态元素", "性能优化"]
+  },
+  "related_terms": ["event_bubbling", "event_target", "closest", "matches"],
+  "tags": ["JavaScript", "事件委托", "最佳实践"],
+  "source": "MDN JavaScript文档, JavaScript性能优化"
+}

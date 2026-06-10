@@ -1,0 +1,19 @@
+{
+  "id": "devops_fluxcd-kustomization",
+  "term": "FluxCD Kustomization",
+  "translation": "FluxCD Kustomization",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "FluxCD Kustomization 是一个自定义资源，定义从 GitRepository 源获取的 Kustomize 清单如何被构建并应用到目标集群。",
+  "actual_meaning": "它将 Kustomize 构建过程与 Kubernetes 部署自动化结合，支持依赖排序、健康检查和变量替换。",
+  "when_used": "使用 Kustomize 管理多环境 Kubernetes 配置并需要自动化部署时使用。",
+  "example": "apiVersion: kustomize.toolkit.fluxcd.io/v1\nkind: Kustomization\nmetadata:\n  name: my-app\n  namespace: flux-system\nspec:\n  interval: 10m\n  sourceRef:\n    kind: GitRepository\n    name: my-app\n  path: ./overlays/production\n  prune: true\n  healthChecks:\n    - apiVersion: apps/v1\n      kind: Deployment\n      name: my-app\n      namespace: default",
+  "best_practices": ["配置 healthChecks 确保部署成功后再标记完成", "使用 dependsOn 管理资源部署顺序", "设置 prune 自动清理已删除的资源", "使用 targetNamespace 限制部署范围"],
+  "common_mistakes": ["path 指向错误的目录", "未配置 healthChecks 导致部署失败未被检测", "忽略 dependsOn 导致依赖资源未就绪就部署"],
+  "error_cases": [{"error": "kustomize build failed", "solution": "检查 Kustomization 文件语法和路径是否正确"}, {"error": "health check timed out", "solution": "检查应用健康状态，增加 timeout 配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["fluxcd-source", "kustomize"], "next_skills": ["fluxcd-notification"], "related_skills": ["argocd-sync", "kustomize"], "scenarios": ["多环境部署", "Kustomize 自动化", "依赖管理"]},
+  "related_terms": ["fluxcd-source", "fluxcd-helm"],
+  "tags": ["gitops", "fluxcd", "kustomize", "kubernetes"],
+  "source": "FluxCD Official Documentation"
+}

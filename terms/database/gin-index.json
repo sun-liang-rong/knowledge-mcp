@@ -1,0 +1,19 @@
+{
+  "id": "database_gin-index",
+  "term": "GIN Index (Generalized Inverted Index)",
+  "translation": "通用倒排索引",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "PostgreSQL中的通用倒排索引，为包含多个值的元素(如数组、全文搜索词、JSONB字段)建立索引，支持高效的内容搜索。",
+  "actual_meaning": "GIN索引是PostgreSQL全文搜索和JSONB查询的核心，将每个值映射到包含它的所有行，类似搜索引擎的倒排索引。",
+  "when_used": "当需要对数组、全文搜索、JSONB字段或hstore进行高效搜索时使用GIN索引。",
+  "example": "-- JSONB字段的GIN索引\nCREATE INDEX idx_metadata ON products USING GIN(metadata);\n\nSELECT * FROM products\nWHERE metadata @> '{\"color\": \"red\", \"size\": \"L\"}';\n\n-- 全文搜索GIN索引\nCREATE INDEX idx_fts ON articles USING GIN(to_tsvector('english', content));\n\nSELECT * FROM articles\nWHERE to_tsvector('english', content) @@ to_tsquery('english', 'database & optimization');\n\n-- 数组搜索\nCREATE INDEX idx_tags ON posts USING GIN(tags);\nSELECT * FROM posts WHERE tags @> ARRAY['postgresql'];",
+  "best_practices": ["对JSONB和全文搜索列使用GIN索引", "使用gin_trgm_ops扩展支持模糊匹配", "定期REINDEX维护索引", "对比GiST索引选择更合适的类型"],
+  "common_mistakes": ["在频繁更新的列上使用GIN索引导致写放大", "不理解GIN索引不支持精确匹配", "忽略了gin_pending_list的清理"],
+  "error_cases": [{"error": "GIN索引更新缓慢", "solution": "设置fastupdate=off或定期VACUUM清理pending list"}, {"error": "全文搜索结果不准确", "solution": "检查分词器配置和tsvector生成"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_index", "database_b-tree-index"], "next_skills": ["database_gist-index", "database_spgist-index"], "related_skills": ["database_bloom-index"], "scenarios": ["全文搜索", "JSONB查询", "标签过滤"]},
+  "related_terms": ["index", "gist-index", "bloom-index"],
+  "tags": ["index", "gin", "full-text-search", "postgresql"],
+  "source": "PostgreSQL GIN索引文档"
+}

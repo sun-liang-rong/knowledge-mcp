@@ -1,0 +1,19 @@
+{
+  "id": "networking_certificate-transparency",
+  "term": "Certificate Transparency",
+  "translation": "证书透明度",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "一个开放的框架，用于监控和审计 SSL/TLS 证书的颁发",
+  "actual_meaning": "CT 要求所有公开信任的证书必须记录到公共日志中，使域名所有者可以检测到未经授权的证书颁发",
+  "when_used": "管理域名安全、检测恶意证书颁发、满足合规要求时",
+  "example": "# 证书包含 SCT（签名证书时间戳）\n# Chrome 要求所有证书必须有 CT 日志\n# 查看证书 CT 信息\ncurl -vI https://example.com 2>&1 | grep -i \"ct\"\n# 使用 crt.sh 查询域名证书\ncurl https://crt.sh/?q=example.com",
+  "best_practices": ["监控 CT 日志检测未授权证书", "使用 CT 监控工具（如 crt.sh）", "配置 CAA 记录限制证书颁发"],
+  "common_mistakes": ["未监控 CT 日志错过安全事件", "不了解 CT 对证书颁发的影响", "忽略 CT 合规要求"],
+  "error_cases": [{"error": "检测到未知证书被颁发", "solution": "通过 CT 日志确认证书详情，如非授权则联系 CA 吊销"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["ssl-tls-handshake", "certificate-chain"], "next_skills": [], "related_skills": ["ocsp-stapling", "certificate-chain"], "scenarios": ["证书安全监控", "域名安全防护"]},
+  "related_terms": ["certificate-chain", "ocsp-stapling", "ocsp"],
+  "tags": ["security", "certificate", "audit"],
+  "source": "RFC 6962"
+}

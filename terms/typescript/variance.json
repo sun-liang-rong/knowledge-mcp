@@ -1,0 +1,19 @@
+{
+  "id": "typescript_variance",
+  "term": "Variance",
+  "translation": "型变",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "expert",
+  "definition": "描述泛型类型参数在子类型关系中如何变化的理论：协变（保持方向）、逆变（反转方向）、双变（两者都允许）、不变（不允许变化）。",
+  "actual_meaning": "TypeScript 的函数参数默认双变（strictFunctionTypes 开启后为逆变），返回值为协变。理解型变能解释许多看似奇怪的类型错误。",
+  "when_used": "当遇到函数赋值类型错误、泛型子类型关系不符合直觉时。",
+  "example": "// 协变：Dog extends Animal → Box<Dog> extends Box<Animal>\n// 逆变：Dog extends Animal → (x: Animal) => void extends (x: Dog) => void\n\ninterface Producer<T> { produce(): T; } // 协变\ninterface Consumer<T> { consume(item: T): void; } // 逆变\n\n// strictFunctionTypes 开启后函数参数逆变\nlet fn1: (x: Animal) => void;\nlet fn2: (x: Dog) => void;\nfn1 = fn2; // OK: 逆变\nfn2 = fn1; // Error",
+  "best_practices": ["开启 strictFunctionTypes 确保函数参数逆变", "协变位置用 readonly 修饰防止意外写入", "理解型变规则避免设计出类型不安全的 API"],
+  "common_mistakes": ["不理解为什么数组既是协变的又是不安全的", "在逆变位置使用联合类型导致意外行为", "混淆协变和逆变的方向"],
+  "error_cases": [{"error": "TS2322: Type '(x: Animal) => void' is not assignable to type '(x: Dog) => void'", "solution": "函数参数是逆变的，Animal 参数不能赋值给 Dog 参数位置"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["type-compatibility", "generics", "generic-constraints"], "next_skills": ["type-gymnastics"], "related_skills": ["type-compatibility", "conditional-types", "mapped-types"], "scenarios": ["泛型库设计", "类型系统深入理解", "复杂类型错误排查"]},
+  "related_terms": ["covariance", "contravariance", "bivariance", "invariance", "strictFunctionTypes"],
+  "tags": ["type-theory", "advanced", "subtyping"],
+  "source": "TypeScript Handbook"
+}

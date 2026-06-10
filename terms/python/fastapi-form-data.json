@@ -1,0 +1,19 @@
+{
+  "id": "python_fastapi_form_data",
+  "term": "FastAPI Form Data",
+  "translation": "FastAPI 表单数据",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "FastAPI 中处理 application/x-www-form-urlencoded 或 multipart/form-data 格式请求体的方式，使用 Form() 声明参数。",
+  "actual_meaning": "表单数据不能用 JSON Body 的方式解析，需要显式使用 Form() 标注参数，FastAPI 通过 python-multipart 库解析。",
+  "when_used": "传统 HTML 表单提交、OAuth2 密码模式登录、文件上传附带额外字段等场景。",
+  "example": "from fastapi import FastAPI, Form\n\napp = FastAPI()\n\n@app.post('/login/')\ndef login(username: str = Form(), password: str = Form()):\n    return {'username': username}",
+  "best_practices": ["安装 python-multipart 依赖", "使用 Form() 明确标注每个表单字段", "敏感字段如密码使用 Form() 而非 Query()"],
+  "common_mistakes": ["忘记安装 python-multipart 导致 400 错误", "将表单参数误声明为 Pydantic 模型", "未设置正确的 Content-Type"],
+  "error_cases": [{"error": "422 Error: There was an error parsing the body", "solution": "确保安装了 python-multipart 并使用 Form() 声明参数"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["fastapi-body-params"], "next_skills": ["fastapi-file-upload", "fastapi-security"], "related_skills": ["fastapi-file-upload"], "scenarios": ["表单登录", "传统表单提交", "OAuth2 认证"]},
+  "related_terms": ["fastapi", "form-data", "multipart"],
+  "tags": ["fastapi", "form-data", "http", "api"],
+  "source": "FastAPI 官方文档"
+}

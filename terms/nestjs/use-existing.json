@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_use-existing",
+  "term": "Use Existing",
+  "translation": "复用已有提供者",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "将一个已有提供者注册为新的Token的别名，不创建新实例而是复用已有实例",
+  "actual_meaning": "当你想用不同的Token引用同一个实例时使用，常见于跨模块共享服务或创建语义化别名",
+  "when_used": "跨模块共享服务实例、为服务创建别名Token、统一不同接口到同一实现",
+  "example": "{\n  provide: 'LoggerAlias',\n  useExisting: LoggerService\n}",
+  "best_practices": ["用于简化跨模块访问", "配合forwardRef处理循环依赖", "避免创建过多别名增加复杂度"],
+  "common_mistakes": ["引用的提供者未在当前模块或导入模块中注册", "别名链过长导致调试困难"],
+  "error_cases": [{"error": "UnknownDependenciesException: 找不到useExisting引用的提供者", "solution": "确保被引用的提供者已在当前或已导入模块中注册"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["custom-provider"], "next_skills": ["module-ref"], "related_skills": ["use-factory", "use-value"], "scenarios": ["模块间服务共享", "Token别名"]},
+  "related_terms": ["custom-provider", "use-factory", "module"],
+  "tags": ["di", "alias", "provider"],
+  "source": "NestJS官方文档"
+}

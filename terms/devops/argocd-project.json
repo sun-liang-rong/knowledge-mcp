@@ -1,0 +1,19 @@
+{
+  "id": "devops_argocd-project",
+  "term": "ArgoCD Project",
+  "translation": "ArgoCD 项目",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "ArgoCD Project (AppProject) 是 ArgoCD 中的多租户隔离机制，用于限制应用可以使用的源仓库、目标集群和部署资源类型。",
+  "actual_meaning": "在团队协作中，Project 用于实现权限隔离，防止某团队误部署到不属于自己的命名空间或集群。",
+  "when_used": "多团队共享 ArgoCD 实例，需要隔离不同团队的部署权限时使用。",
+  "example": "apiVersion: argoproj.io/v1alpha1\nkind: AppProject\nmetadata:\n  name: team-a\n  namespace: argocd\nspec:\n  sourceRepos:\n    - 'https://github.com/team-a/*'\n  destinations:\n    - server: https://kubernetes.default.svc\n      namespace: 'team-a-*'\n  clusterResourceWhitelist:\n    - group: ''\n      kind: Namespace",
+  "best_practices": ["为每个团队或业务线创建独立 Project", "限制 sourceRepos 防止引用非授权仓库", "使用 destinations 限制可部署的命名空间", "配置 RBAC 与 Project 结合实现细粒度权限"],
+  "common_mistakes": ["使用默认 project 部署生产应用", "sourceRepos 使用通配符过于宽泛", "未在 destinations 中配置命名空间导致部署失败"],
+  "error_cases": [{"error": "application repo is not permitted in project", "solution": "将仓库 URL 添加到 AppProject 的 sourceRepos 列表中"}, {"error": "application destination is not permitted in project", "solution": "将目标集群和命名空间添加到 AppProject 的 destinations 中"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["argocd-app"], "next_skills": ["argocd-sync", "policy-as-code"], "related_skills": ["rbac", "multi-tenancy"], "scenarios": ["多团队权限隔离", "生产环境保护", "合规性管理"]},
+  "related_terms": ["argocd-app", "argocd-sync"],
+  "tags": ["gitops", "rbac", "multi-tenancy", "argocd"],
+  "source": "ArgoCD Official Documentation"
+}

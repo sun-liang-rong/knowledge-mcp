@@ -1,0 +1,19 @@
+{
+  "id": "rag_character-splitter",
+  "term": "Character Splitter",
+  "translation": "字符分割器",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "beginner",
+  "definition": "按固定字符数分割文本的最简单分割策略，以指定的分隔符为断点将文本切分为固定大小的块。",
+  "actual_meaning": "Character Splitter是最快但最粗糙的分割方式，适合结构化程度低的纯文本，不考虑语义边界。",
+  "when_used": "当文档结构简单、对分割质量要求不高或需要快速处理大量文本时使用字符分割。",
+  "example": "// Character Splitter实现\nclass CharacterSplitter {\n  constructor(options = {}) {\n    this.chunkSize = options.chunkSize || 1000;\n    this.separator = options.separator || '\\n\\n';\n    this.chunkOverlap = options.chunkOverlap || 0;\n  }\n  \n  split(text) {\n    const chunks = [];\n    const parts = text.split(this.separator);\n    let current = '';\n    \n    for (const part of parts) {\n      if ((current + part).length > this.chunkSize) {\n        if (current) chunks.push(current.trim());\n        current = part;\n      } else {\n        current += (current ? this.separator : '') + part;\n      }\n    }\n    if (current) chunks.push(current.trim());\n    return chunks;\n  }\n}",
+  "best_practices": ["选择合适的分隔符(段落>句子>空格)", "设置适当的chunkOverlap", "仅用于简单文本场景"],
+  "common_mistakes": ["在复杂文档上使用导致语义断裂", "不设置overlap导致上下文丢失", "chunkSize设置不合理"],
+  "error_cases": [{"error": "分割后语义不完整", "solution": "改用RecursiveCharacterSplitter或语义分割"}, {"error": "块大小差异过大", "solution": "使用更细粒度的分隔符"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["rag_text-splitter"], "next_skills": ["rag_recursive-character-splitter"], "related_skills": ["rag_token-splitter"], "scenarios": ["简单文本处理", "快速原型", "批量处理"]},
+  "related_terms": ["text-splitter", "recursive-character-splitter"],
+  "tags": ["splitting", "basic", "simple"],
+  "source": "LangChain文档"
+}

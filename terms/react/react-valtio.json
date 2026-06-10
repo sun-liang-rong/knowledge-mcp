@@ -1,0 +1,20 @@
+{
+  "id": "react_react-valtio",
+  "term": "Valtio",
+  "translation": "Valtio代理状态",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "使用JavaScript Proxy实现的React状态管理库，提供可变式（mutable）API但内部自动处理不可变更新。",
+  "实际_meaning": "在实际开发中用于喜欢直接修改对象风格的开发者，API最简洁，直接修改proxy对象即可触发React更新。",
+  "实际_meaning": "在实际开发中用于喜欢直接修改对象风格的开发者，API最简洁，直接修改proxy对象即可触发React更新。",
+  "when_used": "偏好可变式API、需要快速原型开发、从Vue/Svelte迁移的团队。",
+  "example": "import { proxy, useSnapshot } from 'valtio'\nconst state = proxy({ count: 0, user: { name: '' } })\nfunction increment() { state.count++ }\nfunction setName(name) { state.user.name = name }\nfunction Counter() {\n  const snap = useSnapshot(state)\n  return <button onClick={increment}>{snap.count}</button>\n}",
+  "best_practices": ["使用useSnapshot获取只读快照", "在事件处理中直接修改proxy对象", "使用proxyWithComputed创建计算属性"],
+  "common_mistakes": ["在渲染中直接使用state而非snap", "解构snap导致失去响应性", "在异步回调中忘记使用state而非snap"],
+  "error_cases": [{"error": "修改state后组件未更新", "solution": "确保使用useSnapshot获取snap并在渲染中使用snap而非state"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["react_hooks", "react_state-management"], "next_skills": ["react_zustand", "react_jotai"], "related_skills": ["react_zustand", "react_state-management"], "scenarios": ["快速原型", "简单状态管理", "可变式API"]},
+  "related_terms": ["proxy", "useSnapshot", "proxyWithComputed", "Proxy"],
+  "tags": ["状态管理", "Valtio", "代理", "可变式"],
+  "source": "Valtio文档"
+}

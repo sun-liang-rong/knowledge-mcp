@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_ioredis",
+  "term": "ioredis",
+  "translation": "ioredis",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "ioredis 是功能丰富的 Redis 客户端，支持 Cluster、Sentinel、Lua 脚本、Pipeline 等高级功能。",
+  "实际含义": "ioredis 是 node-redis 的流行替代品，API 更简洁，对 Redis Cluster 和 Sentinel 支持更好。BullMQ 等库默认使用 ioredis。",
+  "when_used": "Redis Cluster/Sentinel 环境、需要高级 Redis 功能、配合 BullMQ 使用时。",
+  "example": "const Redis = require('ioredis');\n\n// 单实例\nconst redis = new Redis('redis://localhost:6379');\n\n// Cluster\nconst cluster = new Redis.Cluster([\n  { host: '127.0.0.1', port: 7000 },\n  { host: '127.0.0.1', port: 7001 }\n]);\n\n// 基本操作\nawait redis.set('key', 'value', 'EX', 3600);\nconst value = await redis.get('key');\n\n// Pipeline\nconst pipeline = redis.pipeline();\npipeline.set('a', 1);\npipeline.set('b', 2);\npipeline.get('a');\npipeline.get('b');\nconst results = await pipeline.exec();\n\n// Lua 脚本\ndisabledconst result = await redis.eval('return redis.call(\"get\", KEYS[1])', 1, 'mykey');",
+  "best_practices": ["Cluster 环境使用 ioredis", "使用 Pipeline 批量操作", "配置 retryStrategy 处理重连"],
+  "common_mistakes": ["不处理连接断开重连", "Cluster 模式下使用不支持的命令", "不使用 Pipeline 导致多次网络往返"],
+  "error_cases": [{"error": "ioredis 连接超时", "solution": "检查网络连接，配置 retryStrategy 和 connectTimeout"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["node-redis"], "next_skills": [], "related_skills": ["node-redis"], "scenarios": ["Redis 集群", "高可用", "高级功能"]},
+  "related_terms": ["node-redis", "bullmq"],
+  "tags": ["redis", "cluster", "client"],
+  "source": "https://github.com/redis/ioredis"
+}

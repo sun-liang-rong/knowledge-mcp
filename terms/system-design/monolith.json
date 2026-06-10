@@ -1,0 +1,32 @@
+{
+  "id": "monolith",
+  "term": "Monolith",
+  "translation": "单体应用",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "beginner",
+  "definition": "单体应用是指将所有功能模块打包在一个独立部署单元中的软件架构风格，所有组件共享同一个进程和数据库。",
+  "actual_meaning": "在实际开发中，单体应用意味着前端、后端、业务逻辑、数据访问层全部在一个代码仓库和部署包中。开发初期效率高，但随着代码膨胀，部署、扩展和维护成本急剧上升。微服务架构的对立面。",
+  "when_used": "1. 项目初期快速原型开发，团队规模较小\n2. 业务逻辑相对简单、不需要独立扩展的场景\n3. 需要快速验证商业模式的MVP阶段",
+  "example": "```\n用户请求 -> [Nginx] -> [单体应用]\n                        ├── 用户模块\n                        ├── 订单模块\n                        ├── 支付模块\n                        └── 通知模块\n                        所有模块共享同一个数据库\n```",
+  "common_misunderstanding": "1. 认为单体应用一定很糟糕——实际上对于小型项目和早期阶段，单体架构是最合理的选择\n2. 认为微服务一定优于单体——微服务引入了分布式复杂性，不是银弹",
+  "error_cases": [
+    {
+      "error": "单体应用模块间耦合严重",
+      "description": "模块之间直接调用，修改一个模块影响其他模块",
+      "solution": "使用分层架构或模块化单体，通过接口解耦模块依赖"
+    },
+    {
+      "error": "部署冲突和发布瓶颈",
+      "description": "所有功能绑定在一起发布，一个小改动需要重新部署整个应用",
+      "solution": "引入模块化单体或逐步拆分为微服务"
+    }
+  ],
+  "related_terms": ["microservices", "modular-monolith", "soa"],
+  "tags": ["system-design", "架构", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

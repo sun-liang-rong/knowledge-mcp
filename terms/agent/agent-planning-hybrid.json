@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-planning-hybrid",
+  "term": "Agent Hybrid Planning",
+  "translation": "Agent混合规划",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "结合反应式和审议式规划的优势，根据任务复杂度和环境动态性自动切换规划策略",
+  "actual_meaning": "简单或紧急的情况使用反应式快速响应，复杂任务使用审议式深思熟虑。通过监控执行效果动态调整策略。是实际生产环境中最实用的规划方式",
+  "when_used": "既有实时交互又有复杂推理的场景、需要兼顾效率和质量的任务",
+  "example": "hybrid_agent = {\n  mode: 'auto',\n  reactive_threshold: 0.3,  // 简单度阈值\n  evaluate: (task) => {\n    if task.complexity < 0.3:\n      return 'reactive'\n    elif task.urgency > 0.8:\n      return 'reactive'\n    else:\n      return 'deliberative'\n  }\n};",
+  "best_practices": ["根据任务特征自动选择策略", "保持两种模式间的无缝切换", "收集切换效果数据优化阈值"],
+  "common_mistakes": ["切换逻辑过于频繁导致振荡", "未正确评估任务复杂度", "两种模式的结果格式不统一"],
+  "error_cases": [{"error": "频繁切换规划模式导致行为不一致", "solution": "设置切换的最小间隔和确认机制，避免快速振荡"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["agent-planning-reactive", "agent-planning-deliberative"], "next_skills": [], "related_skills": ["agent-planning-hierarchical"], "scenarios": ["生产环境Agent", "复杂交互系统"]},
+  "related_terms": ["agent-planning-reactive", "agent-planning-deliberative", "agent-planning-hierarchical"],
+  "tags": ["planning", "hybrid", "adaptive", "strategy"],
+  "source": "Agent架构设计"
+}

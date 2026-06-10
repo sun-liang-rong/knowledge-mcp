@@ -1,0 +1,19 @@
+{
+  "id": "javascript_generator_pattern",
+  "term": "Generator Pattern",
+  "translation": "生成器模式",
+  "layer": "架构层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "使用生成器函数（function*）实现惰性求值和按需生成数据的模式。生成器可以暂停执行并在需要时恢复，适合处理大量数据或无限序列。",
+  "actual_meaning": "生成器模式利用生成器的惰性特性，只在需要时才计算下一个值，节省内存。常用于数据管道、分页、无限序列、状态机等。",
+  "when_used": "需要惰性求值、处理大数据集、实现无限序列、数据转换管道、状态机时使用。",
+  "example": "// 无限斐波那契序列\nfunction* fibonacci() {\n  let a = 0, b = 1;\n  while (true) {\n    yield a;\n    [a, b] = [b, a + b];\n  }\n}\n\nconst fib = fibonacci();\nfib.next().value; // 0\nfib.next().value; // 1\nfib.next().value; // 1\nfib.next().value; // 2\n\n// 数据管道\nfunction* filter(iterable, predicate) {\n  for (const item of iterable) {\n    if (predicate(item)) yield item;\n  }\n}\n\nfunction* map(iterable, transform) {\n  for (const item of iterable) {\n    yield transform(item);\n  }\n}\n\nconst result = [...map(filter(range(1, 100), n => n % 2 === 0), n => n * 2)];\n\n// 分页获取\nfunction* paginate(items, pageSize) {\n  for (let i = 0; i < items.length; i += pageSize) {\n    yield items.slice(i, i + pageSize);\n  }\n}",
+  "best_practices": ["使用生成器实现惰性数据管道", "配合 for...of 消费生成器", "使用 yield* 委托给其他生成器", "生成器是单次迭代，需要重复使用时重新创建"],
+  "common_mistakes": ["生成器只能迭代一次", "忘记生成器返回 { value, done }", "在生成器中使用 return 会设置最终值"],
+  "error_cases": [{"error": "生成器已耗尽", "solution": "每次需要新的迭代时重新调用生成器函数"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["javascript_generators", "javascript_iterators"], "next_skills": ["javascript_async_generators"], "related_skills": ["javascript_iterator_pattern", "javascript_functional_programming"], "scenarios": ["数据管道", "无限序列", "分页", "状态机"]},
+  "related_terms": ["generators", "iterators", "Symbol.iterator", "async-generators"],
+  "tags": ["pattern", "generator", "lazy", "pipeline"],
+  "source": "ECMAScript 2015"
+}

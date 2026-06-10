@@ -1,0 +1,25 @@
+{
+  "id": "react_use_reducer",
+  "term": "useReducer",
+  "translation": "Reducer钩子",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "React Hook，使用reducer模式管理复杂组件状态",
+  "actual_meaning": "useReducer是useState的替代方案，适用于复杂状态逻辑。通过dispatch动作来更新状态，状态转换逻辑集中在reducer函数中，便于测试和维护",
+  "when_used": "1. 复杂表单状态\n2. 多个相关状态\n3. 状态转换逻辑复杂\n4. 需要中间件",
+  "example": "```jsx\nimport { useReducer } from 'react';\n\nconst initialState = { items: [], loading: false, error: null };\n\nfunction cartReducer(state, action) {\n  switch (action.type) {\n    case 'ADD_ITEM':\n      return { ...state, items: [...state.items, action.payload] };\n    case 'REMOVE_ITEM':\n      return { ...state, items: state.items.filter(i => i.id !== action.payload) };\n    case 'SET_LOADING':\n      return { ...state, loading: action.payload };\n    default:\n      return state;\n  }\n}\n\nfunction ShoppingCart() {\n  const [state, dispatch] = useReducer(cartReducer, initialState);\n  return (\n    <div>\n      {state.items.map(item => (\n        <div key={item.id}>{item.name}\n          <button onClick={() => dispatch({ type: 'REMOVE_ITEM', payload: item.id })}>Remove</button>\n        </div>\n      ))}\n    </div>\n  );\n}\n```",
+  "best_practices": ["reducer函数保持纯净", "使用action type常量", "初始状态定义在组件外"],
+  "common_mistakes": ["在reducer中产生副作用", "直接修改state", "action type拼写错误"],
+  "error_cases": [{"error": "状态未更新", "solution": "确保reducer返回新对象而非修改原state"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["react-hooks", "state-management"],
+    "next_skills": ["context-api", "redux"],
+    "related_skills": ["use-state", "context-api"],
+    "scenarios": ["复杂状态管理", "表单处理"]
+  },
+  "related_terms": ["state-management", "hooks"],
+  "tags": ["useReducer", "状态管理", "React"],
+  "source": "React官方文档"
+}

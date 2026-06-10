@@ -1,0 +1,482 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2026-06-08",
+    "description": "开发者技能树 - 按成长路径组织的知识图谱"
+  },
+  
+  "growth_paths": [
+    {
+      "id": "junior",
+      "name": "初级开发者",
+      "name_en": "Junior Developer",
+      "description": "掌握编程基础，能完成明确的任务",
+      "duration": "0-2年",
+      "skills": ["html_css", "javascript", "git_basics", "react_basics", "nodejs_basics", "sql_basics", "api_basics", "testing_basics"]
+    },
+    {
+      "id": "mid",
+      "name": "中级开发者",
+      "name_en": "Mid-level Developer",
+      "description": "能独立完成模块，理解系统设计",
+      "duration": "2-5年",
+      "skills": ["typescript", "react_advanced", "nodejs_advanced", "database_advanced", "api_design", "testing_advanced", "performance_basics", "security_basics"]
+    },
+    {
+      "id": "senior",
+      "name": "高级开发者",
+      "name_en": "Senior Developer",
+      "description": "能设计系统，指导他人，解决复杂问题",
+      "duration": "5-8年",
+      "skills": ["system_design", "architecture_patterns", "performance_advanced", "security_advanced", "code_review", "mentoring", "technical_leadership"]
+    },
+    {
+      "id": "architect",
+      "name": "架构师",
+      "name_en": "Architect",
+      "description": "设计整体系统架构，做出技术决策",
+      "duration": "8年+",
+      "skills": ["distributed_systems", "microservices_architecture", "cloud_architecture", "enterprise_patterns", "technical_strategy", "cross_team_collaboration"]
+    },
+    {
+      "id": "devops",
+      "name": "DevOps工程师",
+      "name_en": "DevOps Engineer",
+      "description": "打通开发和运维，实现自动化",
+      "duration": "3年+",
+      "skills": ["linux_admin", "docker", "kubernetes", "ci_cd", "monitoring", "infrastructure_as_code", "site_reliability"]
+    },
+    {
+      "id": "ai_engineer",
+      "name": "AI工程师",
+      "name_en": "AI Engineer",
+      "description": "构建AI应用，集成LLM",
+      "duration": "2年+",
+      "skills": ["llm_basics", "prompt_engineering", "rag", "vector_databases", "model_fine_tuning", "ai_application_design"]
+    },
+    {
+      "id": "agent_engineer",
+      "name": "Agent工程师",
+      "name_en": "Agent Engineer",
+      "description": "构建智能体系统，设计Agent架构",
+      "duration": "1年+",
+      "skills": ["agent_architecture", "tool_calling", "memory_systems", "multi_agent", "agent_evaluation", "agent_deployment"]
+    }
+  ],
+  
+  "skill_nodes": {
+    "html_css": {
+      "name": "HTML/CSS",
+      "level": "junior",
+      "prerequisites": [],
+      "next_skills": ["javascript", "react_basics"],
+      "related_skills": ["responsive_design", "css_frameworks"],
+      "scenarios": ["构建静态网页", "实现响应式布局"]
+    },
+    "javascript": {
+      "name": "JavaScript",
+      "level": "junior",
+      "prerequisites": ["html_css"],
+      "next_skills": ["typescript", "react_basics", "nodejs_basics"],
+      "related_skills": ["dom_manipulation", "async_programming"],
+      "scenarios": ["实现交互功能", "处理异步操作"]
+    },
+    "git_basics": {
+      "name": "Git基础",
+      "level": "junior",
+      "prerequisites": [],
+      "next_skills": ["github_workflows", "branching_strategy"],
+      "related_skills": ["ci_cd"],
+      "scenarios": ["代码版本管理", "团队协作"]
+    },
+    "react_basics": {
+      "name": "React基础",
+      "level": "junior",
+      "prerequisites": ["javascript"],
+      "next_skills": ["react_advanced", "nextjs"],
+      "related_skills": ["vue_basics", "state_management"],
+      "scenarios": ["构建单页应用", "组件化开发"]
+    },
+    "nodejs_basics": {
+      "name": "Node.js基础",
+      "level": "junior",
+      "prerequisites": ["javascript"],
+      "next_skills": ["express", "nestjs", "api_basics"],
+      "related_skills": ["python_basics"],
+      "scenarios": ["构建REST API", "服务端渲染"]
+    },
+    "sql_basics": {
+      "name": "SQL基础",
+      "level": "junior",
+      "prerequisites": [],
+      "next_skills": ["database_advanced", "orm"],
+      "related_skills": ["nosql"],
+      "scenarios": ["数据查询", "表设计"]
+    },
+    "api_basics": {
+      "name": "API基础",
+      "level": "junior",
+      "prerequisites": ["nodejs_basics"],
+      "next_skills": ["api_design", "graphql"],
+      "related_skills": ["rest_api", "authentication"],
+      "scenarios": ["构建REST API", "前后端分离"]
+    },
+    "testing_basics": {
+      "name": "测试基础",
+      "level": "junior",
+      "prerequisites": ["javascript"],
+      "next_skills": ["testing_advanced", "tdd"],
+      "related_skills": ["ci_cd"],
+      "scenarios": ["编写单元测试", "测试驱动开发"]
+    },
+    
+    "typescript": {
+      "name": "TypeScript",
+      "level": "mid",
+      "prerequisites": ["javascript"],
+      "next_skills": ["react_advanced", "nestjs"],
+      "related_skills": ["type_system", "generics"],
+      "scenarios": ["类型安全开发", "大型项目开发"]
+    },
+    "react_advanced": {
+      "name": "React进阶",
+      "level": "mid",
+      "prerequisites": ["react_basics", "typescript"],
+      "next_skills": ["nextjs", "state_management"],
+      "related_skills": ["performance_optimization"],
+      "scenarios": ["复杂状态管理", "性能优化"]
+    },
+    "nodejs_advanced": {
+      "name": "Node.js进阶",
+      "level": "mid",
+      "prerequisites": ["nodejs_basics", "typescript"],
+      "next_skills": ["microservices", "nestjs"],
+      "related_skills": ["database_advanced"],
+      "scenarios": ["高并发服务", "微服务开发"]
+    },
+    "database_advanced": {
+      "name": "数据库进阶",
+      "level": "mid",
+      "prerequisites": ["sql_basics"],
+      "next_skills": ["system_design", "data_modeling"],
+      "related_skills": ["caching", "indexing"],
+      "scenarios": ["数据库优化", "数据建模"]
+    },
+    "api_design": {
+      "name": "API设计",
+      "level": "mid",
+      "prerequisites": ["api_basics"],
+      "next_skills": ["graphql", "microservices"],
+      "related_skills": ["system_design"],
+      "scenarios": ["设计RESTful API", "API版本管理"]
+    },
+    "testing_advanced": {
+      "name": "测试进阶",
+      "level": "mid",
+      "prerequisites": ["testing_basics"],
+      "next_skills": ["tdd", "e2e_testing"],
+      "related_skills": ["ci_cd"],
+      "scenarios": ["集成测试", "测试策略"]
+    },
+    "performance_basics": {
+      "name": "性能基础",
+      "level": "mid",
+      "prerequisites": ["javascript", "react_basics"],
+      "next_skills": ["performance_advanced", "caching"],
+      "related_skills": ["monitoring"],
+      "scenarios": ["前端性能优化", "数据库查询优化"]
+    },
+    "security_basics": {
+      "name": "安全基础",
+      "level": "mid",
+      "prerequisites": ["api_basics"],
+      "next_skills": ["security_advanced", "authentication"],
+      "related_skills": ["oauth", "jwt"],
+      "scenarios": ["防止XSS/CSRF", "用户认证"]
+    },
+    
+    "system_design": {
+      "name": "系统设计",
+      "level": "senior",
+      "prerequisites": ["database_advanced", "api_design", "nodejs_advanced"],
+      "next_skills": ["distributed_systems", "microservices_architecture"],
+      "related_skills": ["architecture_patterns"],
+      "scenarios": ["设计大规模系统", "技术选型"]
+    },
+    "architecture_patterns": {
+      "name": "架构模式",
+      "level": "senior",
+      "prerequisites": ["system_design"],
+      "next_skills": ["microservices_architecture", "enterprise_patterns"],
+      "related_skills": ["design_patterns"],
+      "scenarios": ["选择架构模式", "系统重构"]
+    },
+    "performance_advanced": {
+      "name": "性能进阶",
+      "level": "senior",
+      "prerequisites": ["performance_basics", "system_design"],
+      "next_skills": ["site_reliability", "caching"],
+      "related_skills": ["monitoring"],
+      "scenarios": ["系统性能调优", "容量规划"]
+    },
+    "security_advanced": {
+      "name": "安全进阶",
+      "level": "senior",
+      "prerequisites": ["security_basics", "system_design"],
+      "next_skills": ["enterprise_security"],
+      "related_skills": ["compliance"],
+      "scenarios": ["安全架构设计", "渗透测试"]
+    },
+    "code_review": {
+      "name": "代码审查",
+      "level": "senior",
+      "prerequisites": ["typescript", "testing_advanced"],
+      "next_skills": ["technical_leadership"],
+      "related_skills": ["coding_standards"],
+      "scenarios": ["审查团队代码", "建立代码规范"]
+    },
+    "mentoring": {
+      "name": "技术指导",
+      "level": "senior",
+      "prerequisites": ["code_review"],
+      "next_skills": ["technical_leadership"],
+      "related_skills": ["communication"],
+      "scenarios": ["指导初级开发者", "技术分享"]
+    },
+    "technical_leadership": {
+      "name": "技术领导力",
+      "level": "senior",
+      "prerequisites": ["mentoring", "system_design"],
+      "next_skills": ["technical_strategy"],
+      "related_skills": ["project_management"],
+      "scenarios": ["技术决策", "团队管理"]
+    },
+    
+    "distributed_systems": {
+      "name": "分布式系统",
+      "level": "architect",
+      "prerequisites": ["system_design"],
+      "next_skills": ["cloud_architecture"],
+      "related_skills": ["microservices_architecture"],
+      "scenarios": ["设计分布式架构", "解决一致性问题"]
+    },
+    "microservices_architecture": {
+      "name": "微服务架构",
+      "level": "architect",
+      "prerequisites": ["system_design", "architecture_patterns"],
+      "next_skills": ["cloud_architecture", "service_mesh"],
+      "related_skills": ["container_orchestration"],
+      "scenarios": ["微服务拆分", "服务治理"]
+    },
+    "cloud_architecture": {
+      "name": "云架构",
+      "level": "architect",
+      "prerequisites": ["distributed_systems", "microservices_architecture"],
+      "next_skills": ["enterprise_patterns"],
+      "related_skills": ["serverless", "kubernetes"],
+      "scenarios": ["云原生架构", "多云策略"]
+    },
+    "enterprise_patterns": {
+      "name": "企业级模式",
+      "level": "architect",
+      "prerequisites": ["cloud_architecture"],
+      "next_skills": ["technical_strategy"],
+      "related_skills": ["integration_patterns"],
+      "scenarios": ["企业系统集成", "遗留系统改造"]
+    },
+    "technical_strategy": {
+      "name": "技术战略",
+      "level": "architect",
+      "prerequisites": ["enterprise_patterns", "technical_leadership"],
+      "next_skills": [],
+      "related_skills": ["business_alignment"],
+      "scenarios": ["技术路线图", "技术选型决策"]
+    },
+    
+    "linux_admin": {
+      "name": "Linux管理",
+      "level": "devops",
+      "prerequisites": [],
+      "next_skills": ["docker", "monitoring"],
+      "related_skills": ["shell_scripting"],
+      "scenarios": ["服务器管理", "故障排查"]
+    },
+    "docker": {
+      "name": "Docker",
+      "level": "devops",
+      "prerequisites": ["linux_admin"],
+      "next_skills": ["kubernetes", "ci_cd"],
+      "related_skills": ["containerization"],
+      "scenarios": ["应用容器化", "开发环境标准化"]
+    },
+    "kubernetes": {
+      "name": "Kubernetes",
+      "level": "devops",
+      "prerequisites": ["docker"],
+      "next_skills": ["service_mesh", "site_reliability"],
+      "related_skills": ["container_orchestration"],
+      "scenarios": ["容器编排", "自动扩缩容"]
+    },
+    "ci_cd": {
+      "name": "CI/CD",
+      "level": "devops",
+      "prerequisites": ["git_basics", "docker"],
+      "next_skills": ["infrastructure_as_code"],
+      "related_skills": ["testing_advanced"],
+      "scenarios": ["自动化构建", "持续部署"]
+    },
+    "monitoring": {
+      "name": "监控",
+      "level": "devops",
+      "prerequisites": ["linux_admin"],
+      "next_skills": ["site_reliability"],
+      "related_skills": ["logging", "alerting"],
+      "scenarios": ["系统监控", "告警策略"]
+    },
+    "infrastructure_as_code": {
+      "name": "基础设施即代码",
+      "level": "devops",
+      "prerequisites": ["ci_cd", "kubernetes"],
+      "next_skills": ["site_reliability"],
+      "related_skills": ["terraform", "ansible"],
+      "scenarios": ["自动化部署", "环境管理"]
+    },
+    "site_reliability": {
+      "name": "站点可靠性工程",
+      "level": "devops",
+      "prerequisites": ["monitoring", "kubernetes"],
+      "next_skills": [],
+      "related_skills": ["incident_management"],
+      "scenarios": ["故障响应", "可用性保障"]
+    },
+    
+    "llm_basics": {
+      "name": "LLM基础",
+      "level": "ai_engineer",
+      "prerequisites": [],
+      "next_skills": ["prompt_engineering", "rag"],
+      "related_skills": ["machine_learning"],
+      "scenarios": ["理解LLM原理", "选择合适的模型"]
+    },
+    "prompt_engineering": {
+      "name": "提示工程",
+      "level": "ai_engineer",
+      "prerequisites": ["llm_basics"],
+      "next_skills": ["rag", "agent_architecture"],
+      "related_skills": ["llm_basics"],
+      "scenarios": ["设计提示词", "优化模型输出"]
+    },
+    "rag": {
+      "name": "检索增强生成",
+      "level": "ai_engineer",
+      "prerequisites": ["prompt_engineering"],
+      "next_skills": ["vector_databases", "agent_architecture"],
+      "related_skills": ["embeddings"],
+      "scenarios": ["构建知识库问答", "文档检索"]
+    },
+    "vector_databases": {
+      "name": "向量数据库",
+      "level": "ai_engineer",
+      "prerequisites": ["rag"],
+      "next_skills": ["model_fine_tuning"],
+      "related_skills": ["embeddings"],
+      "scenarios": ["向量存储", "语义搜索"]
+    },
+    "model_fine_tuning": {
+      "name": "模型微调",
+      "level": "ai_engineer",
+      "prerequisites": ["llm_basics", "vector_databases"],
+      "next_skills": ["ai_application_design"],
+      "related_skills": ["training_data"],
+      "scenarios": ["领域模型训练", "模型优化"]
+    },
+    "ai_application_design": {
+      "name": "AI应用设计",
+      "level": "ai_engineer",
+      "prerequisites": ["rag", "model_fine_tuning"],
+      "next_skills": ["agent_architecture"],
+      "related_skills": ["system_design"],
+      "scenarios": ["设计AI产品", "AI系统架构"]
+    },
+    
+    "agent_architecture": {
+      "name": "Agent架构",
+      "level": "agent_engineer",
+      "prerequisites": ["ai_application_design"],
+      "next_skills": ["tool_calling", "memory_systems"],
+      "related_skills": ["multi_agent"],
+      "scenarios": ["设计Agent系统", "Agent工作流"]
+    },
+    "tool_calling": {
+      "name": "工具调用",
+      "level": "agent_engineer",
+      "prerequisites": ["agent_architecture"],
+      "next_skills": ["multi_agent"],
+      "related_skills": ["api_design"],
+      "scenarios": ["实现工具集成", "API调用"]
+    },
+    "memory_systems": {
+      "name": "记忆系统",
+      "level": "agent_engineer",
+      "prerequisites": ["agent_architecture"],
+      "next_skills": ["multi_agent"],
+      "related_skills": ["vector_databases"],
+      "scenarios": ["实现长期记忆", "上下文管理"]
+    },
+    "multi_agent": {
+      "name": "多智能体",
+      "level": "agent_engineer",
+      "prerequisites": ["tool_calling", "memory_systems"],
+      "next_skills": ["agent_evaluation"],
+      "related_skills": ["distributed_systems"],
+      "scenarios": ["多Agent协作", "任务分解"]
+    },
+    "agent_evaluation": {
+      "name": "Agent评估",
+      "level": "agent_engineer",
+      "prerequisites": ["multi_agent"],
+      "next_skills": ["agent_deployment"],
+      "related_skills": ["testing_advanced"],
+      "scenarios": ["评估Agent性能", "质量保证"]
+    },
+    "agent_deployment": {
+      "name": "Agent部署",
+      "level": "agent_engineer",
+      "prerequisites": ["agent_evaluation"],
+      "next_skills": [],
+      "related_skills": ["ci_cd", "monitoring"],
+      "scenarios": ["Agent上线", "生产环境运维"]
+    }
+  },
+  
+  "learning_paths": {
+    "full_stack_path": {
+      "name": "全栈开发路径",
+      "steps": ["html_css", "javascript", "react_basics", "nodejs_basics", "sql_basics", "typescript", "react_advanced", "nodejs_advanced", "database_advanced", "system_design"]
+    },
+    "frontend_path": {
+      "name": "前端开发路径",
+      "steps": ["html_css", "javascript", "react_basics", "typescript", "react_advanced", "performance_basics", "performance_advanced"]
+    },
+    "backend_path": {
+      "name": "后端开发路径",
+      "steps": ["javascript", "nodejs_basics", "sql_basics", "typescript", "nodejs_advanced", "database_advanced", "api_design", "system_design"]
+    },
+    "devops_path": {
+      "name": "DevOps路径",
+      "steps": ["linux_admin", "docker", "kubernetes", "ci_cd", "monitoring", "infrastructure_as_code", "site_reliability"]
+    },
+    "ai_engineer_path": {
+      "name": "AI工程师路径",
+      "steps": ["llm_basics", "prompt_engineering", "rag", "vector_databases", "model_fine_tuning", "ai_application_design"]
+    },
+    "agent_engineer_path": {
+      "name": "Agent工程师路径",
+      "steps": ["llm_basics", "prompt_engineering", "rag", "ai_application_design", "agent_architecture", "tool_calling", "memory_systems", "multi_agent", "agent_evaluation", "agent_deployment"]
+    },
+    "architect_path": {
+      "name": "架构师路径",
+      "steps": ["system_design", "architecture_patterns", "distributed_systems", "microservices_architecture", "cloud_architecture", "enterprise_patterns", "technical_strategy"]
+    }
+  }
+}

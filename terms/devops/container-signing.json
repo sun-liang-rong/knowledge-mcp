@@ -1,0 +1,19 @@
+{
+  "id": "devops_container_signing",
+  "term": "Container Signing",
+  "translation": "容器签名",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "对容器镜像进行数字签名以确保其完整性和来源可信性的安全实践，是供应链安全的关键环节。",
+  "actual_meaning": "容器签名通过密码学手段确保镜像未被篡改且来源可信。主流方案包括Cosign（Sigstore生态）、Docker Content Trust（DCT/Notary）和GPG签名。签名后可配合Admission Controller在Kubernetes集群中强制验证签名，拒绝运行未签名或签名无效的镜像。",
+  "when_used": "1. CI/CD构建后自动签名镜像\n2. Kubernetes集群强制签名验证\n3. 合规要求的镜像完整性保证\n4. 多团队间的镜像信任链",
+  "example": "```bash\n# 使用Cosign签名\ncosign sign --key cosign.key registry.example.com/myapp:v1.0\n\n# 验证签名\ncosign verify --key cosign.pub registry.example.com/myapp:v1.0\n\n# Docker Content Trust\nexport DOCKER_CONTENT_TRUST=1\ndocker push registry.example.com/myapp:v1.0\n\n# Kubernetes中强制验证（配合Kyverno）\napiVersion: kyverno.io/v1\nkind: ClusterPolicy\nmetadata:\n  name: verify-image\ndata:\n  validate-image:\n    verifyImages:\n    - imageReferences: [\"registry.example.com/*\"]\n      attestors:\n      - entries:\n        - keys:\n            publicKeys: |-\n              -----BEGIN PUBLIC KEY-----...\n```",
+  "best_practices": ["在CI/CD中自动签名所有镜像", "使用Admission Controller强制验证", "使用keyless签名简化密钥管理"],
+  "common_mistakes": ["签名密钥泄露导致信任链破坏", "未在集群中强制验证签名", "签名后镜像被重新构建导致签名失效"],
+  "error_cases": [{"error": "Signature verification failed", "solution": "检查签名密钥是否正确，镜像是否被重新构建"}, {"error": "Unsigned image rejected", "solution": "确保CI/CD流水线中包含签名步骤"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["cosign", "sigstore"], "next_skills": ["admission-webhook", "policy-engine"], "related_skills": ["image-mutation"], "scenarios": ["镜像签名验证", "供应链安全"]},
+  "related_terms": ["devops_cosign", "devops_sigstore"],
+  "tags": ["devops", "安全", "容器", "签名", "供应链安全"],
+  "source": "开发者知识图谱"
+}

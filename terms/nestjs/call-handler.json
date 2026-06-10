@@ -1,0 +1,38 @@
+{
+  "id": "nestjs_call-handler",
+  "term": "CallHandler",
+  "translation": "调用处理器",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "CallHandler 是拦截器中用于调用下一个处理器的接口。它的 handle() 方法返回一个 Observable，拦截器可以在调用前后添加逻辑，也可以完全替换响应。",
+  "actual_meaning": "CallHandler 是连接拦截器和实际处理器的桥梁。调用 handle() 会触发后续处理器（控制器方法）的执行，返回的 Observable 包含了处理器的返回值。通过 RxJS 操作符可以对响应进行映射、缓存、错误处理等操作。",
+  "when_used": "拦截器中调用下游处理器、实现响应缓存、响应数据映射、超时处理。",
+  "example": "```typescript\nimport { Injectable, NestInterceptor, ExecutionContext, CallHandler } from '@nestjs/common';\nimport { Observable, throwError, TimeoutError } from 'rxjs';\nimport { timeout, catchError, map } from 'rxjs/operators';\n\n@Injectable()\nexport class TimeoutInterceptor implements NestInterceptor {\n  intercept(context: ExecutionContext, next: CallHandler): Observable<any> {\n    return next.handle().pipe(\n      timeout(5000),\n      catchError(err => {\n        if (err instanceof TimeoutError) {\n          return throwError(() => new RequestTimeoutException());\n        }\n        return throwError(() => err);\n      }),\n    );\n  }\n}\n\n@Injectable()\nexport class ResponseMappingInterceptor implements NestInterceptor {\n  intercept(context: ExecutionContext, next: CallHandler): Observable<any> {\n    return next.handle().pipe(\n      map(data => ({ success: true, data, timestamp: Date.now() })),\n    );\n  }\n}\n```",
+  "best_practices": [
+    "使用 RxJS 操作符处理 Observable 流",
+    "handle() 调用前的代码在处理器执行前运行，之后的在执行后运行",
+    "使用 catchError 处理异常，避免未处理的错误导致进程崩溃"
+  ],
+  "common_mistakes": [
+    "忘记调用 handle() 导致请求被拦截且无响应",
+    "未处理 Observable 中的错误导致订阅丢失",
+    "在 handle() 之前执行异步操作但未等待完成"
+  ],
+  "error_cases": [
+    {
+      "error": "请求超时无响应",
+      "solution": "确保拦截器中调用了 next.handle()，且未在 Observable 链中阻塞"
+    }
+  ],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["NestJS 拦截器", "RxJS Observable", "操作符"],
+    "next_skills": ["custom-interceptor", "caching-interceptor", "logging-interceptor"],
+    "related_skills": ["interceptor", "rxjs", "execution-context"],
+    "scenarios": ["响应缓存", "超时控制", "响应数据转换"]
+  },
+  "related_terms": ["nestjs_interceptor", "nestjs_execution-context", "nestjs_rxjs"],
+  "tags": ["interceptor", "call-handler", "rxjs", "core"],
+  "source": "https://docs.nestjs.com/interceptors"
+}

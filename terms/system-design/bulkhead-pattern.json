@@ -1,0 +1,19 @@
+{
+  "id": "system-design_bulkhead-pattern",
+  "term": "Bulkhead Pattern",
+  "translation": "隔舱模式",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "将系统资源隔离为独立的隔舱，防止一个组件的故障耗尽所有资源影响其他组件，源自轮船隔水舱的设计理念。",
+  "actual_meaning": "Bulkhead在实际开发中通过线程池隔离、信号量隔离或进程隔离来防止级联故障，是微服务容错的核心模式之一。",
+  "when_used": "当微服务调用多个下游服务且需要防止某个慢服务拖垮整个系统时使用Bulkhead。",
+  "example": "// Resilience4j Bulkhead配置\nBulkheadConfig config = BulkheadConfig.custom()\n  .maxConcurrentCalls(25)  // 最大并发数\n  .maxWaitDuration(Duration.ofMillis(500))  // 等待超时\n  .build();\n\nBulkhead bulkhead = Bulkhead.of(\"paymentService\", config);\n\n// 使用\nSupplier<String> decorated = Bulkhead\n  .decorateSupplier(bulkhead, () -> paymentService.charge(order));\n\ntry {\n  String result = decorated.get();\n} catch (BulkheadFullException e) {\n  // 隔舱已满，执行降级\n  return fallbackPayment(order);\n}\n\n// 线程池隔离\nExecutorService orderPool = Executors.newFixedThreadPool(10);\nExecutorService paymentPool = Executors.newFixedThreadPool(5);\n// order服务的问题不会影响payment服务的线程池",
+  "best_practices": ["为每个下游服务设置独立隔舱", "合理设置最大并发数", "配置等待超时而非无限等待", "监控隔舱使用率和拒绝率"],
+  "common_mistakes": ["所有服务共享同一个线程池", "最大并发数设置过大失去隔离效果", "不处理隔舱满时的降级"],
+  "error_cases": [{"error": "隔舱满导致请求被拒绝", "solution": "实现降级逻辑或增加隔舱容量"}, {"error": "隔舱隔离粒度太细导致资源浪费", "solution": "按服务优先级分组设置隔舱"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_circuit-breaker"], "next_skills": [], "related_skills": ["system-design_retry-with-backoff"], "scenarios": ["微服务容错", "多依赖系统", "资源隔离"]},
+  "related_terms": ["circuit-breaker", "retry-pattern", "timeout-pattern"],
+  "tags": ["resilience", "isolation", "microservices"],
+  "source": "Release It! - Michael Nygard"
+}

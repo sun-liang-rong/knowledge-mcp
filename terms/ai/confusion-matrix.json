@@ -1,0 +1,19 @@
+{
+  "id": "ai_confusion_matrix",
+  "term": "Confusion Matrix",
+  "translation": "混淆矩阵",
+  "layer": "术语层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "用于评估分类模型性能的矩阵，展示预测类别与真实类别的对应关系，包括真正例、真负例、假正例、假负例。",
+  "actual_meaning": "在实际开发中，混淆矩阵是分类任务的基础评估工具，通过它可以计算准确率、精确率、召回率、F1分数等指标，直观展示模型的分类错误模式。",
+  "when_used": "评估分类模型性能、分析错误类型、比较不同模型时使用。",
+  "example": "from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay\ny_pred = model.predict(X_test)\ncm = confusion_matrix(y_test, y_pred)\nConfusionMatrixDisplay(cm).plot()\n# TP, FP, FN, TN 从矩阵中读取",
+  "best_practices": ["多分类问题使用归一化混淆矩阵", "可视化展示更直观", "结合业务需求关注特定错误类型"],
+  "common_mistakes": ["混淆矩阵行列顺序搞反", "忽略类别不平衡对指标的影响", "只看对角线元素"],
+  "error_cases": [{"error": "混淆矩阵显示模型偏向多数类", "solution": "使用类别权重或重采样平衡数据集"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["classification"], "next_skills": ["precision-recall", "f1-score", "roc-auc"], "related_skills": ["precision-recall", "f1-score"], "scenarios": ["模型评估", "错误分析"]},
+  "related_terms": ["precision-recall", "f1-score", "roc-auc", "classification"],
+  "tags": ["evaluation", "metrics", "classification"],
+  "source": "模式识别与机器学习"
+}

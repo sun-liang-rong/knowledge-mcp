@@ -1,0 +1,19 @@
+{
+  "id": "llm_mistral_architecture",
+  "term": "Mistral Architecture",
+  "translation": "Mistral架构",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "Mistral AI开发的高效语言模型架构，使用滑动窗口注意力、GQA和RoPE，在7B规模上实现出色性能。",
+  "actual_meaning": "在实际开发中，Mistral 7B通过滑动窗口注意力实现高效长上下文处理。Mixtral 8x7B引入MoE。Mistral系列以效率著称，适合商业部署。支持函数调用和JSON输出。",
+  "when_used": "需要高效推理、商业部署、函数调用场景时使用。",
+  "example": "from mistral_inference.model import Transformer\nfrom mistral_inference.generate import generate\nfrom huggingface_hub import snapshot_download\nfrom pathlib import Path\n# 使用Mistral API\nfrom mistralai import Mistral\nclient = Mistral(api_key='your-key')\nresponse = client.chat.complete(\n    model='mistral-large-latest',\n    messages=[{'role': 'user', 'content': 'Hello'}]\n)",
+  "best_practices": ["利用滑动窗口注意力处理长序列", "使用函数调用扩展能力", "选择合适规模的模型"],
+  "common_mistakes": ["不理解滑动窗口的工作原理", "忽略MoE版本的特殊部署需求", "混淆社区版和官方版"],
+  "error_cases": [{"error": "推理速度不理想", "solution": "使用vLLM等高效推理框架"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["transformer", "sliding-window-attention"], "next_skills": ["mixtral-architecture"], "related_skills": ["llama-architecture", "mixtral-architecture"], "scenarios": ["商业部署", "高效推理"]},
+  "related_terms": ["mixtral-architecture", "sliding-window-attention", "llama-architecture"],
+  "tags": ["architecture", "mistral", "efficient"],
+  "source": "Mistral AI 2023"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "backend_rest_sorting_adv",
+  "term": "REST Advanced Sorting",
+  "translation": "REST 高级排序",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "REST API 的排序参数设计，支持单字段排序、多字段排序、升降序控制和动态排序字段选择。",
+  "actual_meaning": "排序参数设计需要考虑安全性（防止 SQL 注入）、性能（索引优化）和用户体验（默认排序）。",
+  "when_used": "列表排序、数据报表、搜索结果排序等场景。",
+  "example": "# 单字段排序\nGET /api/users?sort=name\n\n# 降序排序\nGET /api/users?sort=-created_at\n\n# 多字段排序\nGET /api/users?sort=role,-created_at,name\n\n# 响应格式\n{\n  \"data\": [...],\n  \"sort\": {\"field\": \"created_at\", \"order\": \"desc\"}\n}",
+  "best_practices": ["使用简洁的排序语法", "限制可排序字段白名单", "提供默认排序"],
+  "common_mistakes": ["允许任意字段排序（SQL 注入风险）", "未限制排序字段", "排序性能差（无索引）"],
+  "error_cases": [{"error": "400 Bad Request: invalid sort field", "solution": "检查排序字段是否在白名单中"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api-design", "sorting"], "next_skills": ["rest-field-selection", "rest-expand"], "related_skills": ["sorting"], "scenarios": ["列表排序", "报表排序", "搜索排序"]},
+  "related_terms": ["rest", "sorting", "order-by", "query"],
+  "tags": ["rest", "sorting", "query", "performance"],
+  "source": "REST API Sorting Patterns"
+}

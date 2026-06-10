@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_node_redis",
+  "term": "node-redis",
+  "translation": "node-redis",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "node-redis 是 Redis 官方维护的 Node.js 客户端库，提供完整的 Redis 命令支持。",
+  "实际含义": "node-redis v4+ 支持 Promise、集群、Pub/Sub、Lua 脚本等。是 Redis 官方推荐的 Node.js 客户端。",
+  "when_used": "缓存、会话存储、消息队列、排行榜、分布式锁时。",
+  "example": "const { createClient } = require('redis');\n\nconst client = createClient({ url: 'redis://localhost:6379' });\nclient.on('error', (err) => console.error('Redis error:', err));\nawait client.connect();\n\n// 基本操作\nawait client.set('user:1:name', 'Alice');\nconst name = await client.get('user:1:name');\n\n// 带过期时间\nawait client.setEx('session:abc', 3600, JSON.stringify({ userId: 1 }));\n\n// 哈希操作\nawait client.hSet('user:1', { name: 'Alice', age: '30' });\nconst user = await client.hGetAll('user:1');\n\n// 发布订阅\nawait client.subscribe('channel', (message) => {\n  console.log('Received:', message);\n});",
+  "best_practices": ["使用连接池管理连接", "设置 key 过期时间避免内存溢出", "使用 Pipeline 批量操作"],
+  "common_mistakes": ["不处理连接错误", "不设置过期时间", "大量操作不使用 Pipeline"],
+  "error_cases": [{"error": "Redis connection refused", "solution": "检查 Redis 服务是否运行，确认连接 URL 和端口"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["ioredis"], "related_skills": ["ioredis"], "scenarios": ["缓存", "会话", "消息队列"]},
+  "related_terms": ["ioredis"],
+  "tags": ["redis", "cache", "database"],
+  "source": "https://github.com/redis/node-redis"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "js_regexp_unicode_flag",
+  "term": "RegExp Unicode Flag (u)",
+  "translation": "正则 Unicode 标志",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "正则表达式的 u 标志，启用完整的 Unicode 支持，正确处理代理对和 Unicode 转义序列。",
+  "actual_meaning": "添加 u 标志后，正则表达式以 Unicode 模式运行：1) 正确处理代理对（emoji 等多字节字符）；2) 支持 Unicode 转义（\\u{1F600}）；3) 支持 Unicode 属性转义（\\p{...}）；4) 量词正确应用于完整字符而非代理对的一半。",
+  "when_used": "1. 匹配 emoji 和特殊字符\n2. 使用 Unicode 属性转义\n3. 正确处理代理对\n4. 国际化文本正则",
+  "example": "```javascript\n// 代理对处理\nconst emoji = '😀🎉';\n\n// 不使用 u 标志（错误）\nconsole.log(/^.$/.test(emoji[0])); // false（代理对被分成两个字符）\n\n// 使用 u 标志（正确）\nconsole.log(/^.$/u.test(emoji[0])); // true\n\n// Unicode 转义\nconsole.log(/\\u{1F600}/u.test('😀')); // true\nconsole.log(/\\u{4F60}\\u{597D}/u.test('你好')); // true\n\n// 量词对完整字符生效\nconsole.log(/^.{2}$/u.test('😀🎉')); // true（2 个 emoji）\nconsole.log(/^.{2}$/.test('😀🎉')); // false（4 个代理单元）\n\n// Unicode 属性转义需要 u 标志\nconsole.log(/\\p{L}/u.test('A')); // true\nconsole.log(/\\p{Emoji}/u.test('😀')); // true\n\n// 字符范围\nconsole.log(/[😀-🎉]/u.test('😁')); // true\n\n// 注意：u 模式下有些字符类行为不同\nconsole.log(/[\\w]/.test('你')); // false\nconsole.log(/[\\w]/u.test('你')); // false（\\w 不含 CJK）\n```",
+  "best_practices": ["处理 emoji 和非 ASCII 字符时始终使用 u 标志", "u 标志是 Unicode 属性转义的前提", "使用量词时注意 u 标志对代理对的影响", "ES6+ 项目默认使用 u 标志"],
+  "common_mistakes": ["不使用 u 标志导致代理对处理错误", "忘记 u 标志后 Unicode 转义不可用", "混淆 u 标志和 v 标志（ES2024，Unicode Sets）", "u 模式下字符类范围行为不同"],
+  "error_cases": [{"error": "Invalid Unicode escape sequence", "solution": "需要 u 标志才能使用 \\u{xxxx} 语法"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["regex"], "next_skills": ["regexp-unicode-property"], "related_skills": ["regexp-dotall", "regexp-named-groups"], "scenarios": ["emoji 处理", "国际化", "Unicode 文本"]},
+  "related_terms": ["regexp-unicode-property", "regexp-dotall", "regex"],
+  "tags": ["javascript", "ES6", "正则", "Unicode"],
+  "source": "开发者知识图谱"
+}

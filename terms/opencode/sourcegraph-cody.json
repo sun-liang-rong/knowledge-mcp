@@ -1,0 +1,19 @@
+{
+  "id": "opencode_sourcegraph-cody",
+  "term": "Sourcegraph Cody",
+  "translation": "Sourcegraph Cody AI",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "Sourcegraph 推出的 AI 编程助手，利用代码搜索和上下文理解能力提供精准的代码帮助。",
+  "actual_meaning": "Cody 的核心优势是与 Sourcegraph 代码搜索平台的深度集成，能够理解整个代码库的上下文，提供更准确的代码建议和解释。",
+  "when_used": "需要理解大型代码库、搜索代码模式、或需要基于项目上下文的 AI 辅助时。",
+  "example": "```json\n// Cody 功能:\n// - 代码库感知聊天\n// - 内联编辑\n// - 代码搜索增强\n// - 自定义命令\n\n// VS Code settings.json\n{\n  \"cody.enabled\": true,\n  \"cody.serverEndpoint\": \"https://sourcegraph.com\"\n}\n\n// 使用示例:\n// @repo 问: 这个项目的认证流程是怎样的？\n// /explain 解释选中的代码\n// /doc 生成文档\n// /test 生成测试\n```",
+  "best_practices": ["利用代码库搜索增强 AI 上下文", "使用 @repo 引用特定仓库", "配置自定义命令提高效率"],
+  "common_mistakes": ["不配置代码搜索导致上下文不足", "不了解 @ 引用的用法"],
+  "error_cases": [{"error": "Cannot access repository", "solution": "检查 Sourcegraph 认证和仓库配置"}, {"error": "Context too broad", "solution": "使用 @ 引用缩小上下文范围"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vscode-basics"], "next_skills": [], "related_skills": ["github-copilot-oc", "code-completion"], "scenarios": ["大型代码库", "代码搜索", "上下文感知"]},
+  "related_terms": ["github-copilot-oc"],
+  "tags": ["sourcegraph", "cody", "code-search"],
+  "source": "https://sourcegraph.com/cody"
+}

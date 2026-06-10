@@ -1,0 +1,19 @@
+{
+  "id": "cloud_x-ray",
+  "term": "X-Ray",
+  "translation": "X-Ray 分布式追踪",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS 提供的分布式追踪服务，用于分析和调试微服务架构中的请求链路和性能瓶颈。",
+  "actual_meaning": "X-Ray 通过在请求中注入追踪 ID，记录请求经过的每个服务和操作，生成服务地图和延迟分析。它帮助开发者理解微服务间的调用关系，快速定位性能瓶颈和错误源头。",
+  "when_used": "微服务架构的性能分析时、排查跨服务调用的延迟问题时、理解服务间依赖关系时。",
+  "example": "# AWS X-Ray SDK 使用\nimport boto3\nfrom aws_xray_sdk.core import xray_recorder\nfrom aws_xray_sdk.ext.flask.middleware import XRayMiddleware\nfrom flask import Flask\n\napp = Flask(__name__)\nXRayMiddleware(app, xray_recorder)\n\n@app.route('/api/users')\n@xray_recorder.capture('get_users')\ndef get_users():\n    # 子段追踪\n    subsegment = xray_recorder.current_subsegment()\n    subsegment.put_annotation('user_count', len(users))\n    return users",
+  "best_practices": ["为关键操作添加注解（Annotations）便于搜索", "使用子段（Subsegments）追踪外部调用", "合理设置采样率平衡成本和可见性", "结合 CloudWatch Logs 关联日志和追踪"],
+  "common_mistakes": ["采样率设置过低导致重要请求未被追踪", "X-Ray Daemon 未正确部署导致数据丢失", "注解和元数据使用不当导致搜索困难", "忽略对第三方服务调用的追踪"],
+  "error_cases": [{"error": "X-Ray 服务地图显示不完整", "solution": "确保所有服务都集成了 X-Ray SDK，检查 X-Ray Daemon 是否运行"}, {"error": "追踪数据延迟显示", "solution": "X-Ray 数据有几分钟的处理延迟，这是正常的"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["cloudwatch", "aws-basics"], "next_skills": ["step-functions"], "related_skills": ["cloudwatch", "lambda", "api-gateway-cloud"], "scenarios": ["微服务请求链路分析", "Lambda 函数冷启动分析", "API 响应延迟排查"]},
+  "related_terms": ["cloudwatch", "lambda", "api-gateway-cloud", "ecs"],
+  "tags": ["cloud", "tracing", "observability", "aws"],
+  "source": "AWS X-Ray 文档"
+}

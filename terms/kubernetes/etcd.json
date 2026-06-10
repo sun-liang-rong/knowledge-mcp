@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_etcd",
+  "term": "etcd",
+  "translation": "etcd 键值存储",
+  "layer": "架构层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Kubernetes 使用的分布式键值存储系统，作为集群的唯一数据存储后端，保存所有集群状态和配置数据。",
+  "actual_meaning": "etcd 是 K8s 集群的大脑，存储所有资源对象的状态。etcd 故障等于集群故障，因此备份 etcd 数据和保证其高可用是运维的关键任务。",
+  "when_used": "集群部署和运维、数据备份恢复、性能调优、集群升级、故障排查。",
+  "example": "# 备份 etcd\netcdctl snapshot save backup.db\n# 查看集群状态\netcdctl endpoint health --cluster\n# 恢复数据\netcdctl snapshot restore backup.db",
+  "best_practices": ["定期备份 etcd 数据", "生产环境部署 3 或 5 节点高可用", "监控 etcd 延迟和磁盘 I/O", "使用 SSD 存储提升性能"],
+  "common_mistakes": ["单节点 etcd 部署无高可用", "未定期备份 etcd 数据", "etcd 磁盘空间不足未清理"],
+  "error_cases": [{"error": "etcdserver: request timed out", "solution": "检查网络延迟和磁盘 I/O 性能"}, {"error": "etcd has no leader", "solution": "检查 etcd 集群成员状态，可能需要重启节点"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["kubectl"], "next_skills": [], "related_skills": ["persistent-volume-claim", "service-account"], "scenarios": ["集群安装", "备份恢复", "性能调优", "故障排查"]},
+  "related_terms": ["kubectl", "rbac", "service-account"],
+  "tags": ["kubernetes", "etcd", "storage", "cluster", "ha"],
+  "source": "https://etcd.io/"
+}

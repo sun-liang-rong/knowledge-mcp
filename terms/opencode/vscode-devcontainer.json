@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-devcontainer",
+  "term": "VS Code Dev Container",
+  "translation": "VS Code开发容器",
+  "layer": "概念层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "VS Code的开发容器规范，通过devcontainer.json定义标准化的开发环境，包括基础镜像、工具链、扩展和配置。",
+  "actual_meaning": "Dev Container将开发环境容器化，确保团队成员使用完全一致的环境。通过.devcontainer/devcontainer.json配置，支持自定义镜像、特性安装、端口转发等。",
+  "when_used": "1. 团队开发环境标准化\n2. 快速搭建开发环境\n3. 隔离项目依赖\n4. CI/CD一致性\n5. 开源项目贡献",
+  "example": "```json\n// .devcontainer/devcontainer.json\n{\n  \"name\": \"Python Dev Environment\",\n  \"image\": \"mcr.microsoft.com/devcontainers/python:3.11\",\n  \"features\": {\n    \"ghcr.io/devcontainers/features/node:1\": {\"version\": \"18\"},\n    \"ghcr.io/devcontainers/features/docker-in-docker:2\": {}\n  },\n  \"customizations\": {\n    \"vscode\": {\n      \"settings\": {\n        \"python.defaultInterpreterPath\": \"/usr/local/bin/python\",\n        \"editor.formatOnSave\": true\n      },\n      \"extensions\": [\n        \"ms-python.python\",\n        \"ms-python.vscode-pylance\",\n        \"charliermarsh.ruff\"\n      ]\n    }\n  },\n  \"forwardPorts\": [8000, 5432],\n  \"postCreateCommand\": \"pip install -r requirements.txt\",\n  \"postStartCommand\": \"echo 'Dev environment ready!'\",\n  \"remoteUser\": \"vscode\"\n}\n```\n\n```json\n// Docker Compose集成\n{\n  \"name\": \"Full Stack Dev\",\n  \"dockerComposeFile\": \"docker-compose.yml\",\n  \"service\": \"app\",\n  \"workspaceFolder\": \"/workspace\",\n  \"forwardPorts\": [3000, 5432]\n}\n```\n\n```bash\n# 打开Dev Container\ncode .\n# VS Code会提示: Reopen in Container\n\n# 或命令行\ndevcontainer open .\n```",
+  "best_practices": ["将.devcontainer/提交到git", "使用features而非自定义Dockerfile", "配置postCreateCommand安装依赖"],
+  "common_mistakes": ["镜像太大导致启动慢", "不配置forwardPorts", "扩展未在容器中安装"],
+  "error_cases": [{"error": "Container build failed", "solution": "检查Dockerfile和devcontainer.json语法"}, {"error": "Extensions not installed", "solution": "在customizations.vscode.extensions中声明"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vscode-remote"], "next_skills": [], "related_skills": ["vscode-workspace"], "scenarios": ["环境标准化", "团队协作"]},
+  "related_terms": ["vscode-remote", "vscode-workspace"],
+  "tags": ["vscode", "devcontainer", "docker", "standardization"],
+  "source": "VS Code文档 Dev Containers"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-tool-result",
+  "term": "Claude Code Tool Result",
+  "translation": "Claude Code工具结果",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code中工具执行后返回给Claude的结果数据",
+  "actual_meaning": "当Claude调用工具（如Read、Bash、Grep）后，工具执行的结果会作为消息返回给Claude。Claude根据这些结果决定下一步行动。结果可能包含文件内容、命令输出、错误信息等",
+  "when_used": "工具执行后的结果处理、调试工具执行问题、理解Claude的决策依据",
+  "example": "// Read工具的结果\n{\n  \"tool\": \"Read\",\n  \"result\": {\n    \"content\": \"import express from 'express';\\n...\",\n    \"lines\": 50\n  }\n}\n\n// Bash工具的结果\n{\n  \"tool\": \"Bash\",\n  \"result\": {\n    \"stdout\": \"added 15 packages\",\n    \"stderr\": \"\",\n    \"exit_code\": 0\n  }\n}",
+  "best_practices": ["关注工具结果中的错误信息", "大结果可能消耗大量上下文", "使用参数限制结果大小"],
+  "common_mistakes": ["忽略工具执行失败的结果", "不理解结果格式导致误判"],
+  "error_cases": [{"error": "工具结果过大消耗过多上下文", "solution": "使用offset/limit参数限制读取量，或使用Grep精确搜索"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["claude-tool-use-cc"], "next_skills": [], "related_skills": ["claude-error-recovery"], "scenarios": ["结果审查", "调试排查"]},
+  "related_terms": ["claude-tool-use-cc", "claude-error-recovery"],
+  "tags": ["tool", "result", "output", "execution"],
+  "source": "Claude Code文档"
+}

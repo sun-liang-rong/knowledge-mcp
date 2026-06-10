@@ -1,0 +1,19 @@
+{
+  "id": "python_fastapi-depends",
+  "term": "FastAPI Depends",
+  "translation": "FastAPI 依赖注入",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "FastAPI 的 Depends 是依赖注入系统的核心，声明路由处理函数所需的依赖项，FastAPI 自动解析和注入。",
+  "actual_meaning": "Depends 将通用逻辑（认证、数据库连接、参数解析）提取为可复用的依赖项，实现关注点分离。",
+  "when_used": "需要为路由处理函数注入认证、数据库连接、配置等共享逻辑时使用。",
+  "example": "from fastapi import FastAPI, Depends, HTTPException\n\napp = FastAPI()\n\nasync def get_current_user(token: str = Depends(oauth2_scheme)):\n    user = decode_token(token)\n    if not user:\n        raise HTTPException(status_code=401)\n    return user\n\nasync def get_db():\n    db = SessionLocal()\n    try:\n        yield db\n    finally:\n        db.close()\n\n@app.get('/users/me')\nasync def read_users_me(current_user = Depends(get_current_user)):\n    return current_user\n\n@app.get('/items')\nasync def read_items(db = Depends(get_db)):\n    return db.query(Item).all()",
+  "best_practices": ["使用 yield 依赖处理资源清理", "依赖项可以嵌套依赖其他依赖项", "使用 Depends 的 use_cache 参数控制缓存", "将依赖项放在单独模块中管理"],
+  "common_mistakes": ["yield 依赖中未正确处理异常", "依赖项返回 None 导致后续处理失败", "过度嵌套依赖导致调试困难"],
+  "error_cases": [{"error": "422 Unprocessable Entity: validation error", "solution": "检查依赖函数的参数类型注解是否正确"}, {"error": "dependency raised an exception", "solution": "检查依赖函数的实现和异常处理"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["fastapi"], "next_skills": ["fastapi-middleware", "fastapi-security"], "related_skills": ["dependency-injection", "sqlalchemy"], "scenarios": ["认证授权", "数据库连接", "参数验证", "权限控制"]},
+  "related_terms": ["fastapi-middleware", "fastapi-security"],
+  "tags": ["fastapi", "dependency-injection", "di"],
+  "source": "FastAPI Documentation"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ai_model_serving",
+  "term": "Model Serving",
+  "translation": "模型服务",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "将训练好的模型以服务形式对外提供推理能力的技术",
+  "actual_meaning": "包括模型加载、请求处理、批处理、负载均衡等工程实践",
+  "when_used": "在线推理、API服务、实时预测",
+  "example": "```python\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\nimport torch\nimport asyncio\nfrom typing import List\nimport uvicorn\n\napp = FastAPI()\n\n# 模型服务类\nclass ModelService:\n    def __init__(self, model_path):\n        self.model = torch.load(model_path)\n        self.model.eval()\n        self.lock = asyncio.Lock()\n    \n    async def predict(self, features):\n        async with self.lock:\n            with torch.no_grad():\n                input_tensor = torch.tensor([features])\n                output = self.model(input_tensor)\n                return output.numpy().tolist()\n    \n    async def predict_batch(self, batch_features):\n        async with self.lock:\n            with torch.no_grad():\n                input_tensor = torch.tensor(batch_features)\n                output = self.model(input_tensor)\n                return output.numpy().tolist()\n\nservice = ModelService('model.pth')\n\nclass PredictionRequest(BaseModel):\n    features: List[float]\n\nclass BatchRequest(BaseModel):\n    batch: List[List[float]]\n\n@app.post('/predict')\nasync def predict(request: PredictionRequest):\n    try:\n        result = await service.predict(request.features)\n        return {'prediction': result}\n    except Exception as e:\n        raise HTTPException(status_code=500, detail=str(e))\n\n@app.post('/predict/batch')\nasync def predict_batch(request: BatchRequest):\n    try:\n        results = await service.predict_batch(request.batch)\n        return {'predictions': results}\n    except Exception as e:\n        raise HTTPException(status_code=500, detail=str(e))\n\n# 使用gRPC服务（更高性能）\n# import grpc\n# from concurrent import futures\n```",
+  "best_practices": ["使用异步处理提高并发", "实现批处理接口", "添加健康检查"],
+  "common_mistakes": ["没有处理并发请求", "缺少超时机制", "没有监控服务状态"],
+  "error_cases": [{"error": "服务响应慢", "solution": "使用批处理、异步推理或GPU加速"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["Web服务", "异步编程", "模型训练"],
+    "next_skills": ["负载均衡", "微服务", "Kubernetes"],
+    "related_skills": ["API设计", "性能优化", "监控"],
+    "scenarios": ["在线推理", "实时预测", "API服务"]
+  },
+  "related_terms": ["ai_model_deployment", "ai_model_optimization", "ai_mlops"],
+  "tags": ["模型服务", "推理服务", "API", "工程化"],
+  "source": "模型服务实践"
+}

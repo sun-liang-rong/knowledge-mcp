@@ -1,0 +1,21 @@
+{
+  "id": "mcp_mcp_prompt",
+  "term": "MCP Prompt",
+  "translation": "MCP提示词模板",
+  "layer": "术语层",
+  "category": "mcp",
+  "sub_category": "MCP协议",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中定义的可复用提示词模板，支持参数化和动态生成。",
+  "actual_meaning": "MCP Prompt是预定义的提示词模板，可以根据参数动态生成。它让MCP Server能够提供专业的提示词能力，如代码审查模板、文档生成模板等。客户端可以列出可用的Prompt并获取生成的消息。",
+  "when_used": "1. 提供专业的提示词模板\n2. 标准化AI交互模式\n3. 复用最佳实践的提示词\n4. 动态生成上下文",
+  "example": "```json\n{\n  \"name\": \"code_review\",\n  \"description\": \"代码审查提示词\",\n  \"arguments\": [\n    {\"name\": \"language\", \"required\": true, \"description\": \"编程语言\"},\n    {\"name\": \"code\", \"required\": true, \"description\": \"待审查代码\"}\n  ]\n}\n```",
+  "common_misunderstanding": "1. Prompt不是Tool，不能执行操作\n2. 参数化让模板更灵活\n3. 需要考虑不同模型的兼容性",
+  "error_cases": [{"error": "模板渲染失败", "description": "参数缺失导致模板生成失败", "solution": "定义required参数和默认值"}],
+  "related_terms": ["mcp_server", "prompt_template", "mcp_tool"],
+  "tags": ["mcp", "MCP协议", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

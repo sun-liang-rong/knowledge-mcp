@@ -1,0 +1,32 @@
+{
+  "id": "ai_gradient-descent",
+  "term": "Gradient Descent",
+  "translation": "梯度下降",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "优化算法",
+  "difficulty": "intermediate",
+  "definition": "通过沿着损失函数梯度的反方向迭代更新参数，以最小化损失的优化算法。",
+  "actual_meaning": "梯度下降是训练神经网络最基本的优化算法。通过计算损失函数对参数的梯度(偏导数)，沿梯度反方向更新参数使损失减小。现代变体如 Adam、AdamW 结合了动量和自适应学习率，是 LLM 训练的标准选择。学习率是最重要的超参数。",
+  "when_used": "1. 训练任何神经网络模型\n2. 调整学习率等超参数优化训练效果\n3. 理解模型收敛和训练稳定性问题",
+  "example": "```python\nimport torch\n\n# 梯度下降的三种变体\n\n# 1. SGD (随机梯度下降)\noptimizer = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9)\n\n# 2. Adam (自适应学习率，最常用)\noptimizer = torch.optim.Adam(model.parameters(), lr=1e-3)\n\n# 3. AdamW (Adam + 权重衰减，LLM训练标准)\noptimizer = torch.optim.AdamW(model.parameters(), lr=2e-5, weight_decay=0.01)\n\n# 训练循环\nfor epoch in range(num_epochs):\n    for batch in dataloader:\n        optimizer.zero_grad()\n        output = model(batch.input)\n        loss = loss_fn(output, batch.target)\n        loss.backward()      # 计算梯度\n        optimizer.step()     # 更新参数\n```",
+  "common_misunderstanding": "1. 认为学习率越大训练越快——过大会导致震荡不收敛，过小会训练极慢\n2. 认为梯度下降一定能找到全局最优——非凸函数可能陷入局部最优",
+  "error_cases": [
+    {
+      "error": "损失不收敛",
+      "description": "训练过程中损失震荡或不下降",
+      "solution": "降低学习率，使用学习率预热(Warmup)，检查数据质量"
+    },
+    {
+      "error": "陷入局部最优",
+      "description": "损失卡在局部最小值无法继续下降",
+      "solution": "使用 Adam 等带动量的优化器，调整学习率调度策略"
+    }
+  ],
+  "related_terms": ["backpropagation", "neural-network", "regularization"],
+  "tags": ["ai", "优化算法", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-compose-networks",
+  "term": "Docker Compose Networks",
+  "translation": "Docker Compose 网络配置",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "在 Compose 文件中定义和管理自定义网络，控制服务间通信",
+  "actual_meaning": "通过自定义网络实现服务隔离和通信控制，支持桥接、覆盖等多种驱动，同一网络内的服务可通过服务名互相访问",
+  "when_used": "需要隔离不同服务组的网络通信，或跨多个 Compose 项目共享网络时",
+  "example": "services:\n  web:\n    image: nginx\n    networks:\n      - frontend\n      - backend\n  db:\n    image: postgres\n    networks:\n      - backend\nnetworks:\n  frontend:\n  backend:\n    driver: bridge",
+  "best_practices": ["按功能划分网络（前端、后端、数据库）", "仅将服务连接到必要的网络", "使用外部网络实现跨项目通信"],
+  "common_mistakes": ["所有服务使用默认网络导致无隔离", "未定义网络导致创建随机名称网络", "跨项目通信未使用外部网络"],
+  "error_cases": [{"error": "服务间无法通过服务名通信", "solution": "确认服务在同一自定义网络中，且使用服务名而非容器名"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-compose", "docker-network"], "next_skills": ["docker-swarm-service", "overlay-network"], "related_skills": ["bridge-network", "overlay-network"], "scenarios": ["微服务网络隔离", "多项目网络共享"]},
+  "related_terms": ["docker-compose", "docker-network", "bridge-network"],
+  "tags": ["compose", "network", "isolation"],
+  "source": "Docker 官方文档"
+}

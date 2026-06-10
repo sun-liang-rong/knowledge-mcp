@@ -1,0 +1,19 @@
+{
+  "id": "system-design_config-management",
+  "term": "Configuration Management",
+  "translation": "配置管理",
+  "layer": "最佳实践层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "集中管理和分发应用程序配置的机制，将配置从代码中分离出来，支持不同环境的配置差异和动态更新。",
+  "actual_meaning": "Kubernetes ConfigMap/Secret、Spring Cloud Config、Apollo、Nacos是常用方案。配置中心支持配置版本管理、灰度发布、实时推送。",
+  "when_used": "多环境（开发/测试/生产）配置管理；配置需要动态更新而不重启服务；敏感信息（密码、密钥）的安全管理。",
+  "example": "# Kubernetes ConfigMap\napiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: app-config\ndata:\n  application.yml: |\n    server:\n      port: 8080\n    database:\n      url: jdbc:postgresql://db:5432/mydb\n      pool-size: 20\n\n# 应用挂载配置\ncontainers:\n  - name: app\n    volumeMounts:\n      - name: config-volume\n        mountPath: /app/config\n    envFrom:\n      - configMapRef:\n          name: app-config\n# 敏感信息使用Secret\napiVersion: v1\nkind: Secret\nmetadata:\n  name: db-credentials\ntype: Opaque\ndata:\n  username: YWRtaW4=\n  password: cGFzc3dvcmQxMjM=",
+  "best_practices": ["配置与代码分离，通过环境变量或配置中心注入", "敏感信息使用Secret管理而非明文配置", "配置变更有审计日志和版本回滚能力", "配置更新支持灰度发布"],
+  "common_mistakes": ["配置硬编码在代码中或Docker镜像中", "敏感信息（密码、API Key）提交到代码仓库", "配置变更没有灰度过程导致全量影响", "不同环境配置不同步导致环境差异问题"],
+  "error_cases": [{"error": "配置更新后部分服务使用旧配置导致行为不一致", "solution": "实现配置的实时推送机制，或使用配置版本号确保所有实例使用相同版本"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_microservices", "system-design_blue-green-deployment"], "next_skills": ["system-design_feature-flags", "system-design_observability"], "related_skills": ["system-design_feature-flags", "system-design_service-discovery"], "scenarios": ["多环境配置管理", "敏感信息安全管理", "配置动态更新"]},
+  "related_terms": ["feature-flags", "service-discovery", "microservices"],
+  "tags": ["config-management", "kubernetes", "security", "devops"],
+  "source": "云原生最佳实践"
+}

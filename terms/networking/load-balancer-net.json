@@ -1,0 +1,19 @@
+{
+  "id": "networking_load_balancer_net",
+  "term": "Load Balancer",
+  "translation": "负载均衡器",
+  "layer": "架构层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "负载均衡器是将网络流量分发到多个后端服务器的设备或软件，提高应用可用性和扩展性，支持多种分发算法和健康检查机制。",
+  "actual_meaning": "负载均衡是高可用架构的核心组件。四层负载均衡（L4）基于IP/端口转发，七层负载均衡（L7）可基于URL/Header路由。常用工具有Nginx、HAProxy、云厂商SLB。",
+  "when_used": "多服务器部署、高并发场景、微服务路由、蓝绿部署、金丝雀发布。",
+  "example": "# HAProxy七层负载均衡\nglobal\n    maxconn 50000\n\nfrontend http_front\n    bind *:80\n    default_backend web_servers\n\nbackend web_servers\n    balance roundrobin\n    option httpchk GET /health\n    server web1 10.0.0.1:3000 check inter 5s fall 3\n    server web2 10.0.0.2:3000 check inter 5s fall 3\n    server web3 10.0.0.3:3000 check inter 5s fall 3 backup",
+  "best_practices": ["配置健康检查自动摘除故障节点", "使用会话保持或共享Session", "监控后端服务器负载", "配置适当的超时和重试策略"],
+  "common_mistakes": ["未配置健康检查导致流量发到故障节点", "会话保持配置不当导致负载不均", "忽略长连接的负载均衡策略", "负载均衡器成为单点故障"],
+  "error_cases": [{"error": "部分用户请求超时", "solution": "检查健康检查配置，确认故障节点已被摘除"}, {"error": "负载不均，部分服务器过载", "solution": "调整分发算法（leastconn替代roundrobin），检查会话保持配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["proxy-net", "dns-resolution"], "next_skills": ["cdn-net", "edge-computing-net"], "related_skills": ["reverse-proxy-net", "ssl-tls-handshake"], "scenarios": ["高可用部署", "微服务网关", "蓝绿发布"]},
+  "related_terms": ["reverse-proxy-net", "haproxy", "nginx", "slb"],
+  "tags": ["架构", "高可用", "扩展性", "流量分发"],
+  "source": "HAProxy / Nginx文档"
+}

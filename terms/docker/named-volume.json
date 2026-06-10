@@ -1,0 +1,19 @@
+{
+  "id": "docker_named_volume",
+  "term": "Named Volume",
+  "translation": "命名卷",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "由 Docker 管理的具名数据卷，数据存储在 Docker 管理的目录中，生命周期独立于容器。",
+  "actual_meaning": "命名卷是 Docker 推荐的持久化数据方式，由 Docker daemon 管理存储位置，支持卷驱动和备份，比 bind mount 更安全便携。",
+  "when_used": "数据库持久化存储、应用数据持久化、容器间共享数据、需要备份的数据。",
+  "example": "docker volume create mydata\ndocker run -d -v mydata:/var/lib/data postgres\ndocker volume ls\ndocker volume inspect mydata",
+  "best_practices": ["优先使用命名卷而非匿名卷", "为卷名使用有意义的命名", "定期备份重要数据卷", "使用卷驱动实现远程存储"],
+  "common_mistakes": ["删除容器时忘记保留卷", "混淆命名卷和 bind mount 的行为差异", "未备份导致数据丢失"],
+  "error_cases": [{"error": "volume already exists", "solution": "docker volume rm 删除或使用已存在的卷"}, {"error": "permission denied on volume", "solution": "检查容器内用户对挂载目录的权限"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["docker-volume"], "next_skills": ["bind-mount", "tmpfs-mount"], "related_skills": ["bind-mount", "docker-compose"], "scenarios": ["数据库部署", "数据持久化", "容器间数据共享"]},
+  "related_terms": ["bind-mount", "tmpfs-mount", "docker-volume", "docker-compose"],
+  "tags": ["docker", "volume", "storage", "persistence"],
+  "source": "https://docs.docker.com/storage/volumes/"
+}

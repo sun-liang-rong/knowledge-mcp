@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-local",
+  "term": "LangGraph Local",
+  "translation": "LangGraph本地部署",
+  "layer": "架构层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "在本地机器上运行LangGraph应用的方式，使用langgraph dev启动本地开发服务器，支持热重载和Studio调试。",
+  "实际_meaning": "在实际开发中用于日常开发调试，使用SQLite作为本地检查点存储，支持快速迭代和测试。",
+  "实际_meaning": "在实际开发中用于日常开发调试，使用SQLite作为本地检查点存储，支持快速迭代和测试。",
+  "when_used": "日常开发、调试Agent逻辑、测试图的执行流程、快速原型验证时使用。",
+  "example": "# 本地开发模式启动\nlanggraph dev\n# 使用SQLite作为本地检查点\nfrom langgraph.checkpoint.sqlite import SqliteSaver\ncheckpointer = SqliteSaver.from_conn_string(':memory:')\ngraph = builder.compile(checkpointer=checkpointer)",
+  "best_practices": ["使用langgraph dev进行热重载开发", "本地使用SQLite检查点，生产切换到Postgres", "使用Studio进行可视化调试"],
+  "common_mistakes": ["本地和生产使用不同的检查点存储导致行为不一致", "未正确配置本地环境变量", "本地测试未覆盖边界情况"],
+  "error_cases": [{"error": "本地启动后无法访问Studio", "solution": "检查端口配置，确保浏览器可以访问localhost:2024"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_basics", "langgraph_cli"], "next_skills": ["langgraph_deploy", "langgraph_cloud"], "related_skills": ["langgraph_studio", "langgraph_debug"], "scenarios": ["本地开发", "调试", "快速迭代"]},
+  "related_terms": ["langgraph-dev", "SQLite", "hot-reload", "Studio"],
+  "tags": ["本地开发", "调试", "SQLite", "开发环境"],
+  "source": "LangGraph官方文档"
+}

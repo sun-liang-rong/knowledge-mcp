@@ -1,0 +1,45 @@
+{
+  "id": "senior_system_design",
+  "term": "System Design",
+  "translation": "系统设计",
+  "category": "senior",
+  "sub_category": "架构设计",
+  "difficulty": "advanced",
+  "definition": "设计大规模分布式系统的知识和方法。",
+  "实际含义": "系统设计是高级开发者和架构师的核心技能。它包括需求分析、架构设计、技术选型、可扩展性设计等。系统设计能力决定了能否构建支撑百万用户的应用。",
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["database_advanced", "api_design", "nodejs_advanced"],
+    "next_skills": ["distributed_systems", "microservices_architecture", "architecture_patterns"],
+    "related_skills": ["performance_advanced", "security_advanced"],
+    "scenarios": ["设计大规模系统", "技术选型", "架构评审"]
+  },
+  "when_used": "1. 设计新系统时\n2. 技术选型时\n3. 架构评审时\n4. 系统重构时\n5. 面试时",
+  "example": "```markdown\n# 1. 系统设计流程\n\n## 需求分析\n- 功能需求：系统需要做什么？\n- 非功能需求：性能、可用性、扩展性\n- 约束条件：预算、时间、团队\n\n## 高层设计\n- 识别核心组件\n- 定义组件职责\n- 设计数据流\n\n## 详细设计\n- 数据库设计\n- API设计\n- 缓存策略\n- 消息队列\n\n## 扩展性设计\n- 水平扩展\n- 垂直扩展\n- 负载均衡\n\n# 2. 设计短链接服务\n\n## 需求\n- 创建短链接\n- 重定向到原链接\n- 统计点击次数\n\n## 高层设计\n┌─────────┐     ┌─────────┐     ┌─────────┐\n│  客户端  │────▶│  API服务 │────▶│  数据库  │\n└─────────┘     └─────────┘     └─────────┘\n                      │\n                      ▼\n                ┌─────────┐\n                │  缓存    │\n                └─────────┘\n\n## 数据库设计\nCREATE TABLE urls (\n  id BIGINT PRIMARY KEY,\n  short_code VARCHAR(10) UNIQUE,\n  original_url TEXT,\n  created_at TIMESTAMP,\n  expires_at TIMESTAMP\n);\n\nCREATE TABLE clicks (\n  id BIGINT PRIMARY KEY,\n  url_id BIGINT,\n  clicked_at TIMESTAMP,\n  ip_address VARCHAR(45),\n  user_agent TEXT\n);\n\n## 短码生成\n- 使用Base62编码\n- 使用自增ID + Base62\n- 使用随机字符串\n\n## 缓存策略\n- 使用Redis缓存热门链接\n- LRU淘汰策略\n- 缓存过期时间\n\n# 3. 设计社交媒体\n\n## 需求\n- 发布动态\n- 关注用户\n- 查看时间线\n\n## 高层设计\n┌─────────┐     ┌─────────┐     ┌─────────┐\n│  客户端  │────▶│  API服务 │────▶│  用户服务│\n└─────────┘     └─────────┘     └─────────┘\n                      │                 │\n                      ▼                 ▼\n                ┌─────────┐     ┌─────────┐\n                │ 动态服务 │◀───▶│ 关注服务 │\n                └─────────┘     └─────────┘\n                      │\n                      ▼\n                ┌─────────┐\n                │ 时间线服务│\n                └─────────┘\n\n## 数据模型\nUsers: id, name, email\nPosts: id, user_id, content, created_at\nFollows: follower_id, following_id\nTimeline: user_id, post_id, created_at\n\n## 时间线生成\n- 推模式：发布时写入粉丝时间线\n- 拉模式：读取时实时生成\n- 混合模式：活跃用户推模式\n\n# 4. 设计消息系统\n\n## 需求\n- 单聊\n- 群聊\n- 消息存储\n- 在线状态\n\n## 技术选型\n- WebSocket：实时通信\n- 消息队列：异步处理\n- NoSQL：消息存储\n- Redis：在线状态\n```\n\n```typescript\n// 5. 系统设计模式\n// 负载均衡\n// - 轮询\n// - 加权轮询\n// - 最小连接\n// - IP哈希\n\n// 缓存策略\n// - Cache-Aside\n// - Write-Through\n// - Write-Behind\n// - Read-Through\n\n// 数据库分片\n// - 水平分片\n// - 垂直分片\n// - 一致性哈希\n```",
+  "common_misunderstanding": "1. 系统设计只是画图：需要深入理解原理\n2. 没有标准答案：需要根据场景选择方案\n3. 只关注功能：非功能需求同样重要\n4. 忽略约束条件：需要考虑实际限制\n5. 不需要练习：系统设计需要大量练习",
+  "error_cases": [
+    {
+      "error": "过度设计",
+      "description": "设计过于复杂",
+      "solution": "根据实际需求设计"
+    },
+    {
+      "error": "忽略扩展性",
+      "description": "系统无法扩展",
+      "solution": "提前考虑扩展性"
+    },
+    {
+      "error": "单点故障",
+      "description": "系统存在单点故障",
+      "solution": "设计冗余和故障转移"
+    }
+  ],
+  "related_terms": ["distributed_systems", "microservices", "caching", "load_balancing", "database_sharding"],
+  "upstream_concepts": ["database_advanced", "api_design", "nodejs_advanced"],
+  "downstream_concepts": ["distributed_systems", "microservices_architecture", "architecture_patterns"],
+  "tags": ["高级", "系统设计", "架构"],
+  "source": "System Design Interview, Designing Data-Intensive Applications",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

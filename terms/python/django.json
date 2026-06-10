@@ -1,0 +1,32 @@
+{
+  "id": "python_django",
+  "term": "Django",
+  "translation": "Django框架",
+  "layer": "框架层",
+  "category": "python",
+  "sub_category": "Web框架",
+  "difficulty": "intermediate",
+  "definition": "Django是一个全功能的Python Web框架，遵循\"电池全包含\"理念，自带ORM、模板引擎、认证系统、管理后台等组件。采用MTV（Model-Template-View）架构模式。",
+  "actual_meaning": "Django是Python生态中最成熟、功能最完整的Web框架，特别适合需要快速开发的中大型Web应用。它的ORM、迁移系统和管理后台是杀手级功能。Instagram、Pinterest、Mozilla等知名项目都基于Django构建。",
+  "when_used": "1. 内容管理系统（CMS）和博客平台\n2. 电商网站和社交平台\n3. 需要强大管理后台的企业应用\n4. 需要完整用户认证和权限系统的项目",
+  "example": "```python\n# models.py - 定义数据模型\nfrom django.db import models\n\nclass Article(models.Model):\n    title = models.CharField(max_length=200)\n    content = models.TextField()\n    author = models.ForeignKey('auth.User', on_delete=models.CASCADE)\n    created_at = models.DateTimeField(auto_now_add=True)\n    is_published = models.BooleanField(default=False)\n\n    class Meta:\n        ordering = ['-created_at']\n\n    def __str__(self):\n        return self.title\n\n# views.py - 视图函数\nfrom django.shortcuts import render, get_object_or_404\nfrom django.http import JsonResponse\n\ndef article_list(request):\n    articles = Article.objects.filter(is_published=True)\n    data = [{\"title\": a.title, \"author\": a.author.username} for a in articles]\n    return JsonResponse(data, safe=False)\n\n# urls.py - 路由配置\nfrom django.urls import path\nurlpatterns = [\n    path('articles/', article_list, name='article-list'),\n]\n```",
+  "common_misunderstanding": "1. 认为Django只能做单体应用——Django支持微服务架构，配合DRF构建API服务\n2. 滥用Django ORM导致N+1查询问题——应使用select_related和prefetch_related\n3. 不了解Django中间件的执行顺序——中间件按照列表顺序处理请求，逆序处理响应",
+  "error_cases": [
+    {
+      "error": "N+1查询性能问题",
+      "description": "在循环中访问外键关联对象时，每条记录都会触发一次额外查询",
+      "solution": "使用select_related（一对一/多对一）或prefetch_related（多对多/一对多）进行预加载"
+    },
+    {
+      "error": "数据库迁移冲突",
+      "description": "多人协作时修改同一模型可能导致迁移文件冲突",
+      "solution": "使用makemigrations --merge合并迁移，或手动解决冲突后重新生成"
+    }
+  ],
+  "related_terms": ["python_drf", "python_orm", "python_flask", "python_fastapi"],
+  "tags": ["python", "Web框架", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

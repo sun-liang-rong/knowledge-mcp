@@ -1,0 +1,19 @@
+{
+  "id": "frontend_geolocation_api",
+  "term": "Geolocation API",
+  "translation": "地理位置 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "beginner",
+  "definition": "Geolocation API 提供了获取设备地理位置信息的能力，支持单次定位和持续追踪。",
+  "actual_meaning": "navigator.geolocation.getCurrentPosition() 获取当前位置，watchPosition() 持续追踪。需要用户授权，精度受设备和网络影响。",
+  "when_used": "地图定位、附近搜索、签到打卡、导航功能、本地化内容时。",
+  "example": "navigator.geolocation.getCurrentPosition(\n  (position) => {\n    const { latitude, longitude, accuracy } = position.coords;\n    console.log(`位置: ${latitude}, ${longitude}`);\n    console.log(`精度: ${accuracy}米`);\n  },\n  (error) => {\n    switch (error.code) {\n      case error.PERMISSION_DENIED:\n        console.log('用户拒绝授权');\n        break;\n      case error.POSITION_UNAVAILABLE:\n        console.log('位置不可用');\n        break;\n    }\n  },\n  { enableHighAccuracy: true, timeout: 10000 }\n);",
+  "best_practices": ["处理所有错误类型", "设置合理的超时时间", "提供手动输入位置的降级方案"],
+  "common_mistakes": ["不处理权限被拒绝的情况", "未设置超时导致长时间等待", "在桌面设备上期望高精度"],
+  "error_cases": [{"error": "Geolocation permission denied", "solution": "提供手动输入地址的降级方案，引导用户开启位置权限"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["notification-api"], "related_skills": ["web-share"], "scenarios": ["地图应用", "本地服务", "签到系统"]},
+  "related_terms": ["notification-api", "web-share"],
+  "tags": ["api", "geolocation", "browser"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API"
+}

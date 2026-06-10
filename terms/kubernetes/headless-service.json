@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_headless_service",
+  "term": "Headless Service",
+  "translation": "无头服务",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "intermediate",
+  "definition": "Kubernetes 中 clusterIP 设置为 None 的 Service，不分配虚拟 IP，DNS 直接返回后端 Pod 的 IP 列表。",
+  "actual_meaning": "Headless Service 让客户端直接与 Pod 通信而非通过 ClusterIP 负载均衡。适用于 StatefulSet 需要稳定网络标识、客户端需要感知所有后端 Pod 的场景。",
+  "when_used": "StatefulSet 网络标识、有状态服务（数据库集群）、客户端需要服务发现、自定义负载均衡。",
+  "example": "apiVersion: v1\nkind: Service\nmetadata:\n  name: mysql-headless\nspec:\n  clusterIP: None\n  selector:\n    app: mysql\n  ports:\n    - port: 3306\n# DNS: mysql-headless.default.svc.cluster.local → Pod IPs",
+  "best_practices": ["StatefulSet 配合 Headless Service 使用", "利用 DNS 记录实现服务发现", "客户端实现自定义负载均衡策略"],
+  "common_mistakes": ["普通无状态服务误用 Headless Service", "不了解 Headless Service 的 DNS 解析行为", "Headless Service 不提供负载均衡"],
+  "error_cases": [{"error": "no endpoints", "solution": "检查 selector 是否匹配 Pod labels"}, {"error": "DNS resolution returns multiple IPs", "solution": "Headless Service 正常行为，客户端需处理多 IP"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["service"], "next_skills": ["statefulset"], "related_skills": ["service", "statefulset"], "scenarios": ["数据库集群", "有状态服务", "服务发现"]},
+  "related_terms": ["service", "statefulset", "nodeport"],
+  "tags": ["kubernetes", "service", "headless", "dns", "stateful"],
+  "source": "https://kubernetes.io/docs/concepts/services-networking/service/#headless-services"
+}

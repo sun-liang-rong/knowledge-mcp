@@ -1,0 +1,19 @@
+{
+  "id": "rag_agentic_rag",
+  "term": "Agentic RAG",
+  "translation": "智能体RAG",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "expert",
+  "definition": "将AI Agent的规划、推理、工具调用和自我反思能力融入RAG流程，使检索不再是固定管道而是由Agent动态决策的自适应过程。",
+  "actual_meaning": "用Agent取代RAG的固定流水线：Agent分析查询→决定检索策略→执行检索→评估结果→决定是否需要额外检索或换种方式检索→综合多轮结果生成回答。Agent可以调用多种工具（搜索引擎、数据库、API等）获取信息。",
+  "when_used": "复杂多步推理问题、需要跨多个知识源综合信息、查询模式高度多样化的场景。",
+  "example": "from langchain.agents import AgentExecutor\n\ntools = [\n    VectorSearchTool(vectorstore),\n    WebSearchTool(),\n    SQLQueryTool(database),\n    KnowledgeGraphTool(kg)\n]\n\nagent = create_react_agent(llm, tools, system_prompt)\nexecutor = AgentExecutor(agent=agent, tools=tools)\n\n# Agent自主决定检索策略\nresult = executor.invoke({'input': '分析公司近三年的营收趋势并对比行业平均水平'})",
+  "best_practices": ["为Agent设计合理的工具集和检索策略", "设置推理步骤上限避免无限循环", "记录Agent的决策过程便于调试"],
+  "common_mistakes": ["Agent工具过多导致选择困难", "缺乏步骤限制导致Agent陷入循环", "Agent过度检索导致成本和延迟失控"],
+  "error_cases": [{"error": "Agent在多步检索中丢失原始查询意图", "solution": "在每步推理中注入原始查询上下文，使用系统提示词约束Agent行为"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["self-rag", "corrective-rag", "modular-rag"], "next_skills": [], "related_skills": ["adaptive-rag", "knowledge-graph-rag"], "scenarios": ["复杂研究性问答", "跨源信息综合", "企业智能助手"]},
+  "related_terms": ["self-rag", "adaptive-rag", "agent-loop"],
+  "tags": ["rag", "agent", "adaptive", "architecture"],
+  "source": "Agentic RAG Research - 2024"
+}

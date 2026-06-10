@@ -1,0 +1,32 @@
+{
+  "id": "github_projects",
+  "term": "Projects (项目管理)",
+  "translation": "项目管理看板",
+  "layer": "术语层",
+  "category": "github",
+  "sub_category": "项目管理",
+  "difficulty": "beginner",
+  "definition": "GitHub提供的项目管理工具，支持看板（Kanban）和表格视图，用于规划、追踪和管理Issues和Pull Requests的工作流程，帮助团队可视化项目进度。",
+  "actual_meaning": "GitHub Projects（V2版本）是一个灵活的项目管理工具，支持自定义字段、多种视图（看板、表格、路线图）和自动化工作流。它可以直接关联Issues和PRs，实时追踪任务状态。相比Jira等专业工具，GitHub Projects更适合中小型团队和开源项目，因为与代码仓库深度集成，无需在多个工具间切换。",
+  "when_used": "1. 用看板管理Sprint任务\n2. 规划版本发布路线图\n3. 跟踪Bug修复和功能开发进度\n4. 团队周会和迭代回顾",
+  "example": "```bash\n# 使用GitHub CLI管理Projects\n\n# 查看仓库的项目列表\ngit project list --owner @me\n\n# 创建项目\ngit project create --title \"Sprint 10\"\n\n# 将Issue添加到项目\ngit project item-add 1 --owner @me --url https://github.com/owner/repo/issues/123\n\n# 更新项目状态\n# 通过GitHub Web界面设置自定义字段和视图\n\n# 自动化工作流示例（在Projects设置中）\n# 当PR合并时，自动将关联Issue移到\"Done\"列\n# 当Issue被创建时，自动添加到\"Backlog\"列\n# 当Issue被指派时，自动移到\"In Progress\"列\n```",
+  "common_misunderstanding": "1. 认为GitHub Projects功能很弱：V2版本支持自定义字段、自动化和多种视图，功能已经相当完善\n2. 混淆Projects和Milestones：Milestones用于时间线管理，Projects用于工作流和状态管理",
+  "error_cases": [
+    {
+      "error": "Issue和Project不同步",
+      "description": "Issue状态更新后Project看板没有自动更新",
+      "solution": "配置Project自动化规则，确保状态变更时自动同步"
+    },
+    {
+      "error": "项目视图混乱",
+      "description": "看板中任务过多或分类不清",
+      "solution": "使用自定义字段（优先级、类型、迭代）分组，定期清理已完成任务"
+    }
+  ],
+  "related_terms": ["issues", "milestones", "labels", "scrum"],
+  "tags": ["github", "项目管理", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_application-context",
+  "term": "Application Context",
+  "translation": "应用上下文",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "Nest应用实例的抽象上下文，统一HTTP、WebSocket、微服务等不同传输层的生命周期管理",
+  "actual_meaning": "通过NestFactory.create()创建的INestApplication实例，提供统一的init、listen、close等生命周期方法。可获取底层HTTP适配器进行平台特定操作",
+  "when_used": "应用启动配置、自定义生命周期管理、集成测试中获取应用实例",
+  "example": "const app = await NestFactory.create(AppModule);\nawait app.init();\nconst httpAdapter = app.getHttpAdapter();\nconst instance = app.getHttpServer();",
+  "best_practices": ["使用app.init()进行初始化验证", "通过getHttpAdapter()获取平台特定功能", "在测试中使用createNestApplication"],
+  "common_mistakes": ["忘记await app.listen()导致端口未绑定", "在模块初始化时尝试获取应用上下文"],
+  "error_cases": [{"error": "应用启动但端口未监听", "solution": "确保await app.listen(port)被正确调用"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["module"], "next_skills": ["execution-context", "discover-service"], "related_skills": ["module-ref"], "scenarios": ["应用启动配置", "集成测试"]},
+  "related_terms": ["module-ref", "execution-context"],
+  "tags": ["application", "context", "lifecycle", "bootstrap"],
+  "source": "NestJS官方文档"
+}

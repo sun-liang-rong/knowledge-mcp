@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-frequency-penalty",
+  "term": "Codex Frequency Penalty",
+  "translation": "Codex频率惩罚",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "Codex API的频率惩罚参数，对频繁出现的token施加更大的惩罚，减少输出中的重复内容，值范围-2.0到2.0。",
+  "actual_meaning": "Frequency Penalty根据token已出现的频率按比例施加惩罚。出现越多的token被惩罚越重。与Presence Penalty的区别：FP按频率线性增加惩罚，PP只看是否出现过。",
+  "when_used": "1. 长文本生成减少重复\n2. 代码生成避免重复模式\n3. 翻译任务减少译文重复\n4. 摘要生成提高信息密度\n5. 对话中避免重复表达",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 无惩罚（默认）\nresponse_default = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"Write a long product description\"}],\n    max_tokens=500,\n    frequency_penalty=0.0\n)\n\n# 高频率惩罚 - 减少重复\nresponse_dedup = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"Write a long product description\"}],\n    max_tokens=500,\n    frequency_penalty=1.5\n)\n\n# 对比效果\nprint(\"Without penalty:\")\nprint(response_default.choices[0].message.content)\nprint(\"\\nWith penalty:\")\nprint(response_dedup.choices[0].message.content)\n\n# 代码生成中的应用\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"Generate test cases\"}],\n    frequency_penalty=0.8,  # 减少重复的测试模式\n    presence_penalty=0.3    # 鼓励覆盖新场景\n)\n\n# 翻译任务\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"Translate this text to Chinese...\"}],\n    frequency_penalty=0.5  # 减少译文中的重复表达\n)\n```",
+  "best_practices": ["长文本用frequency_penalty=0.5-1.0", "代码生成用中等值减少重复模式", "与presence_penalty组合使用"],
+  "common_mistakes": ["值过高导致语法不通顺", "与presence_penalty的作用混淆", "不适合短文本（效果不明显）"],
+  "error_cases": [{"error": "Output grammatically incorrect", "solution": "降低frequency_penalty值"}, {"error": "Still repetitive", "solution": "增加值或结合presence_penalty"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-presence-penalty"], "next_skills": [], "related_skills": ["codex-seed-parameter"], "scenarios": ["长文本生成", "代码生成"]},
+  "related_terms": ["codex-presence-penalty", "codex-seed-parameter"],
+  "tags": ["codex", "frequency-penalty", "repetition", "sampling"],
+  "source": "OpenAI API文档 Chat Completions"
+}

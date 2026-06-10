@@ -1,0 +1,21 @@
+{
+  "id": "svm",
+  "term": "SVM",
+  "translation": "支持向量机",
+  "layer": "框架层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "advanced",
+  "definition": "支持向量机(SVM)是一种监督学习算法，通过在特征空间中寻找最大间隔超平面来划分数据，利用核技巧可处理非线性分类问题。",
+  "actual_meaning": "在实际开发中，SVM通过寻找使得分类间隔最大的超平面来进行分类。核心概念包括支持向量（距离超平面最近的样本点）、核函数（将数据映射到高维空间以处理非线性问题）。常用核函数有线性核、多项式核和RBF（高斯）核。SVM在小数据集、高维特征场景下表现好，但对大规模数据集训练慢，且需要特征标准化。在深度学习兴起后，SVM在很多领域被神经网络取代。",
+  "when_used": "1. 小样本、高维特征的分类问题，如文本分类\n2. 需要明确决策边界的场景\n3. 二分类问题，尤其在特征维度高于样本数时\n4. 作为基线模型与其他算法对比",
+  "example": "```python\nfrom sklearn.svm import SVC\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.model_selection import GridSearchCV\n\n# SVM需要特征标准化，用Pipeline封装\nsvm_pipeline = Pipeline([\n    ('scaler', StandardScaler()),\n    ('svm', SVC(kernel='rbf', probability=True))\n])\n\n# 网格搜索调参\nparam_grid = {\n    'svm__C': [0.1, 1, 10, 100],\n    'svm__gamma': ['scale', 'auto', 0.01, 0.1]\n}\ngrid = GridSearchCV(svm_pipeline, param_grid, cv=5, scoring='accuracy')\ngrid.fit(X_train, y_train)\n\nprint(f\"最佳参数: {grid.best_params_}\")\nprint(f\"最佳准确率: {grid.best_score_:.4f}\")\nprint(f\"测试集准确率: {grid.score(X_test, y_test):.4f}\")\n```",
+  "common_misunderstanding": "1. 不做特征标准化就使用SVM，由于SVM基于距离计算，特征尺度会严重影响结果\n2. 认为SVM只能处理线性问题，实际上核函数可以处理复杂的非线性决策边界",
+  "error_cases": [{"error": "未标准化特征", "description": "不同特征量纲差异大导致SVM偏向大尺度特征", "solution": "始终使用StandardScaler对特征进行标准化"}, {"error": "大数据集训练极慢", "description": "SVM训练时间复杂度约O(n²)到O(n³)，大数据集不适用", "solution": "使用LinearSVC替代，或考虑随机森林、梯度提升等算法"}],
+  "related_terms": ["classification", "kernel_trick", "supervised_learning", "hyperplane"],
+  "tags": ["ai", "人工智能", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

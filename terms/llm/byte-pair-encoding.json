@@ -1,0 +1,19 @@
+{
+  "id": "llm_byte_pair_encoding",
+  "term": "Byte Pair Encoding",
+  "translation": "字节对编码",
+  "layer": "术语层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "通过迭代合并最频繁的字节对来构建子词词表的分词算法，是GPT系列模型使用的分词方法。",
+  "actual_meaning": "在实际开发中，BPE将文本分割为子词单元，平衡词表大小和分词粒度。GPT-2/3/4使用的tiktoken就是BPE实现。词表大小通常为32K-100K，影响模型的多语言能力和推理效率。",
+  "when_used": "训练新模型时选择分词器、理解token计费、多语言处理时使用。",
+  "example": "import tiktoken\n# GPT-4的BPE分词器\nenc = tiktoken.encoding_for_model('gpt-4')\ntokens = enc.encode('Hello, world!')  # [15339, 11, 1917, 0]\nprint(f'Token数量: {len(tokens)}')\nprint(f'每个token的成本: {len(tokens) * 0.00003} USD')\n# 训练自定义BPE\nfrom tokenizers import Tokenizer, models, trainers, pre_tokenizers\ntokenizer = Tokenizer(models.BPE())\ntokenizer.pre_tokenizer = pre_tokenizers.ByteLevel()\ntrainer = trainers.BpeTrainer(vocab_size=32000)\ntokenizer.train(['data.txt'], trainer)",
+  "best_practices": ["选择合适的词表大小", "使用字节级BPE处理未知字符", "评估分词器在目标语言上的效率"],
+  "common_mistakes": ["词表太小导致分词过细", "不处理多字节字符", "混淆BPE和WordPiece"],
+  "error_cases": [{"error": "多语言分词效率低", "solution": "增大词表或使用语言特定的预分词"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["tokenization"], "next_skills": ["sentencepiece", "wordpiece"], "related_skills": ["sentencepiece", "unigram-tokenizer"], "scenarios": ["分词器训练", "token计费优化"]},
+  "related_terms": ["sentencepiece", "wordpiece", "unigram-tokenizer", "tokenization"],
+  "tags": ["tokenization", "bpe", "subword"],
+  "source": "Sennrich et al. 2016"
+}

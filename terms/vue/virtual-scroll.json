@@ -1,0 +1,20 @@
+{
+  "id": "vue_virtual-scroll",
+  "term": "Virtual Scroll",
+  "translation": "虚拟滚动",
+  "layer": "最佳实践层",
+  "category": "vue",
+  "difficulty": "advanced",
+  "definition": "只渲染可视区域内的列表项的技术，通过监听滚动位置动态替换DOM节点，大幅减少DOM数量。",
+  "实际_meaning": "在实际开发中用于处理大数据量列表（万级以上），避免DOM节点过多导致页面卡顿，常见于聊天记录、交易流水、搜索结果等场景。",
+  "实际_meaning": "在实际开发中用于处理大数据量列表（万级以上），避免DOM节点过多导致页面卡顿，常见于聊天记录、交易流水、搜索结果等场景。",
+  "when_used": "列表数据量超过1000条、列表项DOM结构复杂、滚动出现明显卡顿时使用。",
+  "example": "<RecycleScroller\n  :items=\"largeList\"\n  :item-size=\"50\"\n  key-field=\"id\"\n  v-slot=\"{ item }\"\n>\n  <div class=\"list-item\">{{ item.name }}</div>\n</RecycleScroller>",
+  "best_practices": ["使用vue-virtual-scroller或@tanstack/vue-virtual等成熟库", "设置合理的缓冲区大小", "为列表项指定固定高度提升性能"],
+  "common_mistakes": ["列表项高度不固定导致滚动条跳动", "未设置key导致列表复用混乱", "缓冲区太小导致快速滚动时白屏"],
+  "error_cases": [{"error": "虚拟滚动列表滚动条位置不准确", "solution": "确保item-size与实际渲染高度一致，或使用动态高度模式"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["vue_list-rendering", "vue_performance"], "next_skills": ["vue_infinite-scroll", "vue_optimization"], "related_skills": ["vue_infinite-scroll", "vue_performance"], "scenarios": ["大数据列表", "聊天记录", "交易流水", "搜索结果"]},
+  "related_terms": ["vue-virtual-scroller", "@tanstack/vue-virtual", "infinite-scroll", "RecycleScroller"],
+  "tags": ["性能优化", "虚拟滚动", "大数据", "列表"],
+  "source": "vue-virtual-scroller文档"
+}

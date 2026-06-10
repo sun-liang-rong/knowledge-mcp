@@ -1,0 +1,19 @@
+{
+  "id": "system-design_virtual-nodes",
+  "term": "Virtual Nodes",
+  "translation": "虚拟节点",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "在一致性哈希中，每个物理节点对应多个虚拟节点，以实现更均匀的数据分布",
+  "actual_meaning": "解决少量物理节点导致的数据倾斜问题，虚拟节点越多分布越均匀，但会增加元数据开销",
+  "when_used": "一致性哈希、分布式缓存、分布式存储",
+  "example": "// 虚拟节点配置\nconst VIRTUAL_NODE_COUNT = 150;\nfor (const node of physicalNodes) {\n  for (let i = 0; i < VIRTUAL_NODE_COUNT; i++) {\n    const vnode = `${node}#VN${i}`;\n    hashRing.add(hash(vnode), node);\n  }\n}",
+  "best_practices": ["虚拟节点数量设置为100-200", "根据节点性能分配不同数量的虚拟节点"],
+  "common_mistakes": ["虚拟节点太少无法解决数据倾斜", "虚拟节点太多增加查找开销"],
+  "error_cases": [{"error": "节点性能不同但分配相同虚拟节点导致负载不均", "solution": "按节点权重分配虚拟节点数量"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["一致性哈希"], "next_skills": ["gossip-sd"], "related_skills": ["consistent-hashing-sd", "sharding-sd"], "scenarios": ["分布式缓存集群"]},
+  "related_terms": ["consistent-hashing-sd", "sharding-sd"],
+  "tags": ["算法", "分布式"],
+  "source": "分布式系统设计"
+}

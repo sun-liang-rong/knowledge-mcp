@@ -1,0 +1,21 @@
+{
+  "id": "pe_temperature",
+  "term": "Temperature",
+  "translation": "温度参数",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "sub_category": "参数调优",
+  "difficulty": "beginner",
+  "definition": "控制LLM输出随机性的参数，值越高输出越多样，值越低输出越确定。",
+  "actual_meaning": "Temperature是最重要的生成参数之一。temperature=0时模型总是选择最可能的token，适合代码生成和事实性任务；temperature=1时输出更随机，适合创意写作。实际使用中通常在0-1之间调节。",
+  "when_used": "1. 控制输出的创造性\n2. 代码生成需要低温度\n3. 创意写作需要高温度\n4. 调试和测试时用0",
+  "example": "```\n代码生成: temperature = 0\n数据分析: temperature = 0\n创意写作: temperature = 0.7-1.0\n头脑风暴: temperature = 1.0-1.2\n```",
+  "common_misunderstanding": "1. 温度不是越高越好\n2. 不同任务需要不同温度\n3. 温度=0不是完全确定性",
+  "error_cases": [{"error": "输出不稳定", "description": "相同输入产生不同输出", "solution": "设置temperature=0并使用seed参数"}],
+  "related_terms": ["top_p", "top_k", "sampling", "randomness"],
+  "tags": ["prompt-engineering", "参数调优", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

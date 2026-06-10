@@ -1,0 +1,19 @@
+{
+  "id": "python_dataclass",
+  "term": "dataclass",
+  "translation": "数据类",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Python 3.7+中通过装饰器自动生成__init__、__repr__等方法的类。",
+  "actual_meaning": "dataclass装饰器自动生成样板代码，让数据容器类的定义更简洁。支持默认值、类型注解、不可变模式和自定义比较方法。",
+  "when_used": "1. 数据传输对象\n2. 配置类\n3. 值对象\n4. 简单数据结构",
+  "example": "```python\nfrom dataclasses import dataclass, field\nfrom typing import List\n\n@dataclass\nclass User:\n    name: str\n    age: int\n    email: str = ''\n    tags: List[str] = field(default_factory=list)\n    \n    def greet(self):\n        return f'Hello, {self.name}!'\n\n# 自动生成__init__、__repr__、__eq__\nuser = User('张三', 25, 'zhangsan@example.com')\nprint(user)  # User(name='张三', age=25, email='...', tags=[])\n\n@dataclass(frozen=True)  # 不可变\nclass Point:\n    x: float\n    y: float\n```",
+  "best_practices": ["使用field(default_factory)处理可变默认值", "frozen=True用于不可变对象"],
+  "common_mistakes": ["直接使用可变对象作为默认值", "未导入field函数"],
+  "error_cases": [{"error": "TypeError: mutable default", "solution": "使用field(default_factory=list)代替直接=[]"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["python_basics", "classes"], "next_skills": ["pydantic"], "related_skills": ["typing", "attrs"], "scenarios": ["数据建模", "API开发"]},
+  "related_terms": ["pydantic", "typing", "namedtuple", "attrs"],
+  "tags": ["python", "data", "classes"],
+  "source": "开发者知识图谱"
+}

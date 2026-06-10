@@ -1,0 +1,19 @@
+{
+  "id": "testing_pa11y",
+  "term": "Pa11y",
+  "translation": "Pa11y无障碍测试工具",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "开源的Web无障碍测试工具，提供CLI和Node.js API，支持WCAG 2.1标准，可集成到CI/CD流水线。",
+  "actual_meaning": "Pa11y使用Puppeteer和axe-core进行无障碍测试。CLI工具简单易用，一行命令即可审计页面。Pa11y CI支持批量审计多个URL。Pa11y Dashboard提供Web界面展示审计结果。支持自定义WCAG级别和忽略规则。",
+  "when_used": "1. 快速无障碍审计\n2. CI/CD中的可访问性检查\n3. 批量页面审计\n4. 无障碍监控",
+  "example": "```bash\n# CLI审计单个页面\npa11y https://example.com\n\n# 指定WCAG级别\npa11y --standard WCAG2AA https://example.com\n\n# 批量审计\npa11y-ci\n\n# pa11y-ci配置 .pa11yci\n# {\n#   \"defaults\": {\n#     \"standard\": \"WCAG2AA\",\n#     \"timeout\": 30000\n#   },\n#   \"urls\": [\n#     \"http://localhost:3000/\",\n#     \"http://localhost:3000/about\",\n#     \"http://localhost:3000/contact\"\n#   ]\n# }\n```\n\n```javascript\n// Node.js API\nconst pa11y = require('pa11y');\n\nconst results = await pa11y('https://example.com', {\n  standard: 'WCAG2AA',\n  ignore: ['WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Fail'],\n  actions: [\n    'set field #username to admin',\n    'click element #submit',\n    'wait for url to be http://localhost/dashboard'\n  ]\n});\n\nconsole.log('Issues:', results.issues.length);\nresults.issues.forEach(issue => {\n  console.log(`[${issue.type}] ${issue.message}`);\n});\n```",
+  "best_practices": ["在CI中配置pa11y-ci批量审计", "使用actions模拟用户交互测试深层页面", "配置ignore规则排除误报"],
+  "common_mistakes": ["未等待页面加载完成就审计", "ignore规则过于宽松导致遗漏问题", "未配置标准级别使用默认值"],
+  "error_cases": [{"error": "Page failed to load", "solution": "检查URL是否正确，增加timeout配置"}, {"error": "Navigation timeout", "solution": "检查页面加载速度，增加timeout"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["axe-core"], "related_skills": ["axe-core"], "scenarios": ["无障碍审计", "CI/CD可访问性检查"]},
+  "related_terms": ["testing_axe_core"],
+  "tags": ["testing", "Pa11y", "无障碍", "WCAG", "CLI"],
+  "source": "开发者知识图谱"
+}

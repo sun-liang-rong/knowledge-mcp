@@ -1,0 +1,19 @@
+{
+  "id": "devops_gitlab_ci_environments",
+  "term": "GitLab CI Environments",
+  "translation": "GitLab CI 环境",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "GitLab CI中通过environment关键字定义部署目标环境，支持环境级别的变量、保护规则和部署历史追踪。",
+  "actual_meaning": "GitLab Environments是部署管理的核心概念。每个environment对应一个部署目标（如staging、production）。支持环境级别的变量覆盖、部署保护规则（需要审批）、自动停止（auto_stop_in）和部署历史。在GitLab UI中可查看每个环境的当前部署版本和历史。",
+  "when_used": "1. 定义staging/production等部署环境\n2. 需要环境级别的配置隔离\n3. 需要部署审批和保护\n4. 追踪每个环境的部署版本",
+  "example": "```yaml\nstaging:\n  stage: deploy\n  environment:\n    name: staging\n    url: https://staging.example.com\n    on_stop: stop-staging\n    auto_stop_in: 1 week\n  script:\n    - deploy-to-staging.sh\n  rules:\n    - if: $CI_COMMIT_BRANCH == \"develop\"\n\nproduction:\n  stage: deploy\n  environment:\n    name: production\n    url: https://example.com\n  script:\n    - deploy-to-production.sh\n  rules:\n    - if: $CI_COMMIT_BRANCH == \"main\"\n\nstop-staging:\n  stage: deploy\n  environment:\n    name: staging\n    action: stop\n  script:\n    - teardown-staging.sh\n  when: manual\n```",
+  "best_practices": ["为每个environment设置url方便快速访问", "使用auto_stop_in自动清理临时环境", "为生产环境配置部署保护规则"],
+  "common_mistakes": ["未配置on_stop导致临时环境无法清理", "environment name拼写不一致导致创建多个环境", "忘记在Settings中配置环境保护规则"],
+  "error_cases": [{"error": "Environment not created", "solution": "确保Job成功执行且environment关键字格式正确"}, {"error": "Protected environment blocked", "solution": "检查环境保护规则，确保部署者有权限"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["gitlab-ci"], "next_skills": ["gitlab-ci-services"], "related_skills": ["github-actions-variables"], "scenarios": ["多环境部署管理", "部署审批流程"]},
+  "related_terms": ["devops_gitlab_ci"],
+  "tags": ["devops", "CI/CD", "GitLab", "环境", "部署"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "backend_express",
+  "term": "Express",
+  "translation": "Express",
+  "category": "backend",
+  "sub_category": "Node.js框架",
+  "difficulty": "beginner",
+  "definition": "Node.js最流行的Web框架，用于构建Web应用和API。",
+  "actual_meaning": "Express是Node.js生态中最基础和最流行的Web框架。它提供了简洁的API来处理HTTP请求、路由、中间件等。Express的学习曲线低，生态系统丰富，是Node.js Web开发的入门首选。",
+  "skill_tree": {
+    "level": "backend",
+    "prerequisites": ["nodejs", "javascript"],
+    "next_skills": ["nestjs", "api_design"],
+    "related_skills": ["middleware", "routing", "rest_api"],
+    "scenarios": ["构建REST API", "Web应用开发", "微服务开发"]
+  },
+  "when_used": [
+    "构建REST API时",
+    "开发Web应用时",
+    "学习Node.js时",
+    "构建微服务时",
+    "原型开发时"
+  ],
+  "example": "```typescript\n// 1. 基础Express应用\nimport express, { Request, Response, NextFunction } from 'express';\n\nconst app = express();\nconst PORT = 3000;\n\n// 中间件\napp.use(express.json());\napp.use(express.urlencoded({ extended: true }));\n\n// 路由\napp.get('/', (req: Request, res: Response) => {\n  res.json({ message: 'Hello World' });\n});\n\napp.get('/api/users', async (req: Request, res: Response) => {\n  try {\n    const users = await getUsersFromDB();\n    res.json(users);\n  } catch (error) {\n    res.status(500).json({ error: 'Internal server error' });\n  }\n});\n\napp.post('/api/users', async (req: Request, res: Response) => {\n  try {\n    const { name, email } = req.body;\n    const user = await createUser({ name, email });\n    res.status(201).json(user);\n  } catch (error) {\n    res.status(400).json({ error: error.message });\n  }\n});\n\n// 2. 路由模块化\n// routes/users.ts\nimport { Router } from 'express';\nconst router = Router();\n\nrouter.get('/', getUsers);\nrouter.get('/:id', getUserById);\nrouter.post('/', createUser);\nrouter.put('/:id', updateUser);\nrouter.delete('/:id', deleteUser);\n\nexport default router;\n\n// app.ts\nimport userRoutes from './routes/users';\napp.use('/api/users', userRoutes);\n\n// 3. 中间件\n// 日志中间件\nconst logger = (req: Request, res: Response, next: NextFunction) => {\n  console.log(`${req.method} ${req.url} - ${new Date().toISOString()}`);\n  next();\n};\n\n// 认证中间件\nconst authenticate = (req: Request, res: Response, next: NextFunction) => {\n  const token = req.headers.authorization?.split(' ')[1];\n  \n  if (!token) {\n    return res.status(401).json({ error: 'No token provided' });\n  }\n  \n  try {\n    const decoded = jwt.verify(token, SECRET_KEY);\n    req.user = decoded;\n    next();\n  } catch (error) {\n    res.status(401).json({ error: 'Invalid token' });\n  }\n};\n\n// 错误处理中间件\nconst errorHandler = (err: Error, req: Request, res: Response, next: NextFunction) => {\n  console.error(err.stack);\n  res.status(500).json({ error: 'Something went wrong!' });\n};\n\napp.use(logger);\napp.use('/api/*', authenticate);\napp.use(errorHandler);\n\n// 4. 启动服务器\napp.listen(PORT, () => {\n  console.log(`Server running on port ${PORT}`);\n});\n```",
+  "common_misunderstanding": [
+    "Express功能少：Express有意保持简洁，通过中间件扩展",
+    "Express不安全：可以通过中间件增强安全",
+    "Express性能差：性能对于大多数场景足够",
+    "Express已过时：仍然是最流行的选择"
+  ],
+  "error_cases": [
+    {
+      "error": "中间件顺序错误",
+      "description": "中间件执行顺序不符合预期",
+      "solution": "注意中间件的注册顺序，先注册的先执行"
+    },
+    {
+      "error": "路由冲突",
+      "description": "多个路由匹配同一路径",
+      "solution": "调整路由顺序，使用更具体的路径"
+    },
+    {
+      "error": "错误处理缺失",
+      "description": "未捕获的错误导致服务器崩溃",
+      "solution": "实现错误处理中间件，使用try/catch"
+    }
+  ],
+  "related_terms": ["nodejs", "middleware", "routing", "rest_api", "nestjs"],
+  "tags": ["后端", "Express", "Node.js", "Web框架"],
+  "source": "Express官方文档, MDN Express教程",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

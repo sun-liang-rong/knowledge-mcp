@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_agent_graph",
+  "term": "Agent Graph",
+  "translation": "智能体图",
+  "layer": "架构层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "使用LangGraph构建的Agent执行图，通常包含Agent推理节点、工具执行节点、条件路由边，形成Agent-Tools的循环直到任务完成。是LangGraph最核心的应用模式。",
+  "实际_mean义": "Agent Graph是LangGraph中构建Agent的标准模式：START→Agent(LLM推理)→条件路由→如果有工具调用→Tool(执行工具)→回到Agent→...→如果无工具调用→END。结合Checkpoint可实现持久化和人机协同。",
+  "when_used": "构建基于LangGraph的AI Agent、需要精细控制Agent执行流程、需要持久化和人机协同能力。",
+  "example": "from langgraph.prebuilt import create_react_agent\n\n# 方式1: 使用预构建函数\napp = create_react_agent(\n    model=llm,\n    tools=[search, calculator],\n    checkpointer=MemorySaver()\n)\n\n# 方式2: 手动构建\ngraph = StateGraph(AgentState)\ngraph.add_node('agent', agent_node)\ngraph.add_node('tools', ToolNode(tools))\ngraph.add_edge(START, 'agent')\ngraph.add_conditional_edges('agent', should_use_tools, {'tools': 'tools', END: END})\ngraph.add_edge('tools', 'agent')\napp = graph.compile(checkpointer=checkpointer)",
+  "best_practices": ["简单场景用create_react_agent，复杂场景手动构建", "结合Checkpoint实现状态持久化", "设置recursion_limit防止无限循环"],
+  "common_mistakes": ["不设置recursion_limit导致Agent可能无限循环", "工具列表与LLM可用工具定义不一致", "不使用Checkpoint导致无法恢复状态"],
+  "error_cases": [{"error": "Agent循环执行但始终无法得出结论", "solution": "在系统提示词中明确终止条件，设置max_iterations限制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["graph-builder", "tool-node"], "next_skills": ["react-graph", "multi-agent-graph"], "related_skills": ["agent-loop", "function-calling-agent"], "scenarios": ["LangGraph Agent开发", "生产级Agent构建", "自定义Agent流程"]},
+  "related_terms": ["react-graph", "tool-node", "agent-loop"],
+  "tags": ["langgraph", "agent", "graph", "architecture"],
+  "source": "LangGraph Documentation - Agent"
+}

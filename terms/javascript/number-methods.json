@@ -1,0 +1,19 @@
+{
+  "id": "javascript_number_methods",
+  "term": "Number Methods",
+  "translation": "数字方法",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "JavaScript Number 构造函数和 Number.prototype 上用于数字处理和格式化的静态方法与实例方法。",
+  "actual_meaning": "用于数字验证、转换、精度控制和格式化的工具集，包括 isNaN、toFixed、parseInt 等常用方法。",
+  "when_used": "需要验证数字有效性、控制小数精度、数字与字符串互转、判断特殊数值（NaN、Infinity）时使用。",
+  "example": "const num = 123.456;\nconsole.log(num.toFixed(2)); // '123.46'\nconsole.log(Number.isNaN(NaN)); // true\nconsole.log(Number.isFinite(42)); // true\nconsole.log(Number.isInteger(42)); // true\nconsole.log(Number.parseInt('100px')); // 100\nconsole.log(Number.parseFloat('3.14')); // 3.14\nconsole.log(num.toPrecision(5)); // '123.46'\nconsole.log(num.toLocaleString('zh-CN')); // '123.456'",
+  "best_practices": ["使用 Number.isNaN() 而非全局 isNaN()", "使用 Number.parseInt() 而非全局 parseInt()", "toFixed() 返回字符串，需要时用 parseFloat 转换", "处理大数时使用 BigInt"],
+  "common_mistakes": ["混淆 parseInt 和 Number.parseInt 的行为差异", "忘记 toFixed 返回字符串类型", "使用 === 比较 NaN（永远为 false），应使用 Number.isNaN()"],
+  "error_cases": [{"error": "toFixed() digits argument must be between 0 and 100", "solution": "确保 toFixed 参数在 0-100 范围内"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["javascript_numbers"], "next_skills": ["javascript_math_object", "javascript_type_coercion"], "related_skills": ["javascript_string_methods", "javascript_equality_comparison"], "scenarios": ["金额计算", "表单数值验证", "数据展示格式化"]},
+  "related_terms": ["Number", "parseInt", "parseFloat", "isNaN", "BigInt"],
+  "tags": ["number", "built-in", "precision", "conversion"],
+  "source": "ECMAScript Specification"
+}

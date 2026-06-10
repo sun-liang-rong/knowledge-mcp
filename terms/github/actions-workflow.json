@@ -1,0 +1,19 @@
+{
+  "id": "github_actions_workflow",
+  "term": "GitHub Actions Workflow",
+  "translation": "GitHub Actions 工作流",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Actions 中定义 CI/CD 自动化流程的 YAML 配置文件，存储在 .github/workflows 目录下，由事件触发执行。",
+  "actual_meaning": "Workflow 是 GitHub Actions 的核心，定义触发条件、运行环境、执行步骤。支持矩阵构建、依赖作业、环境部署等高级功能。",
+  "when_used": "CI/CD 自动化、自动化测试、代码质量检查、自动部署、定时任务。",
+  "example": "name: CI\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 20\n      - run: npm ci\n      - run: npm test",
+  "best_practices": ["使用官方 actions 避免供应链攻击", "敏感信息使用 secrets", "缓存依赖加速构建", "使用 matrix 测试多版本"],
+  "common_mistakes": ["workflow 文件 YAML 语法错误", "secrets 在 fork PR 中不可用", "未设置 timeout 导致作业卡死"],
+  "error_cases": [{"error": "workflow syntax error", "solution": "使用 actionlint 工具检查 YAML 语法"}, {"error": "actions/checkout failed", "solution": "检查仓库权限和 actions 配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["actions"], "next_skills": ["github-reusable-workflows", "github-composite-actions"], "related_skills": ["github-secrets", "github-matrix"], "scenarios": ["CI/CD 流水线", "自动化测试", "自动部署"]},
+  "related_terms": ["actions", "github-secrets", "github-matrix", "github-artifacts"],
+  "tags": ["github", "actions", "workflow", "ci-cd"],
+  "source": "https://docs.github.com/en/actions/using-workflows"
+}

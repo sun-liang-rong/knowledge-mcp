@@ -1,0 +1,19 @@
+{
+  "id": "ai_residual_connection",
+  "term": "Residual Connection",
+  "translation": "残差连接",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "将子层的输入直接加到输出上：output = x + F(x)，形成跳跃连接。",
+  "actual_meaning": "深度网络训练的关键技术，解决了梯度消失问题，使得训练数百层的网络成为可能。Transformer的每一层都使用残差连接。直觉上让网络学习\"增量修改\"而非从零学习。",
+  "when_used": "深层网络中防止梯度消失；Transformer的每个子层(Attention和FFN)；ResNet系列架构的核心设计。",
+  "example": "import torch\nimport torch.nn as nn\nclass TransformerBlock(nn.Module):\n    def __init__(self, d_model):\n        super().__init__()\n        self.attention = MultiHeadAttention(d_model)\n        self.ffn = FeedForward(d_model)\n        self.norm1 = nn.LayerNorm(d_model)\n        self.norm2 = nn.LayerNorm(d_model)\n\n    def forward(self, x):\n        # 残差连接\n        x = x + self.attention(self.norm1(x))\n        x = x + self.ffn(self.norm2(x))\n        return x",
+  "best_practices": ["每层子结构都使用残差连接", "配合LayerNorm使用(Pre-Norm或Post-Norm)", "确保输入和输出维度一致(或使用投影)", "深层网络必须使用残差连接"],
+  "common_mistakes": ["输入输出维度不匹配导致无法相加", "忘记残差连接导致深层网络无法训练", "在不需要的地方使用残差连接增加复杂度"],
+  "error_cases": [{"error": "维度不匹配无法相加", "solution": "使用线性投影调整维度: x = x + proj(F(x))"}, {"error": "深层网络梯度消失", "solution": "确保正确使用残差连接和归一化"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["neural-network", "gradient-descent"], "next_skills": ["transformer", "dense-connection"], "related_skills": ["layer-normalization", "batch-normalization"], "scenarios": ["深度网络设计", "Transformer架构"]},
+  "related_terms": ["layer-normalization", "transformer", "batch-normalization"],
+  "tags": ["架构设计", "梯度流", "核心"],
+  "source": "Deep Residual Learning (2015)"
+}

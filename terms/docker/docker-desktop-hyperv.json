@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_desktop_hyperv",
+  "term": "Docker Desktop Hyper-V Backend",
+  "translation": "Docker Desktop Hyper-V 后端",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "Docker Desktop 使用 Hyper-V 作为虚拟化后端，在 Windows 上运行 Linux 容器，适用于不支持 WSL2 的 Windows 版本。",
+  "actual_meaning": "Hyper-V 后端是 Docker Desktop 的传统后端，WSL2 后端在性能和资源使用上更优，Hyper-V 主要用于兼容性场景。",
+  "when_used": "Windows 10 家庭版不支持 Hyper-V、需要与 Hyper-V 虚拟机共存、遗留配置兼容。",
+  "example": "# 在 Docker Desktop Settings > General 取消 'Use WSL 2 based engine'\n# 需要 Windows 10 Pro/Enterprise 且启用 Hyper-V",
+  "best_practices": ["优先使用 WSL2 后端", "确保 Hyper-V 功能已启用", "合理分配虚拟机资源"],
+  "common_mistakes": ["与 VirtualBox 等其他虚拟化工具冲突", "未启用 Hyper-V 功能", "资源分配不合理导致性能问题"],
+  "error_cases": [{"error": "Hyper-V not enabled", "solution": "在 Windows 功能中启用 Hyper-V，或使用 'bcdedit /set hypervisorlaunchtype auto'"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["docker-desktop-wsl"], "related_skills": ["container"], "scenarios": ["Windows 容器开发", "遗留系统兼容"]},
+  "related_terms": ["docker-desktop-wsl"],
+  "tags": ["docker", "desktop", "hyperv", "windows"],
+  "source": "https://docs.docker.com/desktop/install/windows-install/"
+}

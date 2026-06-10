@@ -1,0 +1,38 @@
+{
+  "id": "nestjs_lifecycle-hooks",
+  "term": "Lifecycle Hooks",
+  "translation": "生命周期钩子",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "生命周期钩子是 NestJS 在应用启动和关闭过程中调用的特殊方法。包括 onModuleInit、onApplicationBootstrap、onModuleDestroy、beforeApplicationShutdown 和 onApplicationShutdown。",
+  "actual_meaning": "生命周期钩子允许在应用的不同阶段执行初始化和清理逻辑。onModuleInit 用于模块初始化（如数据库连接），onModuleDestroy 用于清理资源（如关闭连接）。按模块依赖图的顺序依次调用。",
+  "when_used": "数据库连接初始化、资源清理、启动预热、优雅关闭。",
+  "example": "```typescript\nimport { Injectable, OnModuleInit, OnModuleDestroy, OnApplicationShutdown } from '@nestjs/common';\n\n@Injectable()\nexport class DatabaseService implements OnModuleInit, OnModuleDestroy {\n  private connection: Connection;\n\n  async onModuleInit() {\n    console.log('Module initializing...');\n    this.connection = await createConnection();\n  }\n\n  async onModuleDestroy() {\n    console.log('Module destroying...');\n    await this.connection.close();\n  }\n}\n\n// 优雅关闭\n@Injectable()\nexport class GracefulShutdownService implements OnApplicationShutdown {\n  async onApplicationShutdown(signal?: string) {\n    console.log(`Application shutting down (signal: ${signal})`);\n    // 清理资源\n  }\n}\n```",
+  "best_practices": [
+    "在 onModuleInit 中初始化资源，在 onModuleDestroy 中释放",
+    "使用 enableShutdownHooks() 启用优雅关闭",
+    "按依赖顺序正确实现生命周期钩子"
+  ],
+  "common_mistakes": [
+    "忘记调用 app.enableShutdownHooks() 导致关闭钩子不触发",
+    "在 onModuleInit 中执行长时间操作阻塞启动",
+    "未在 onModuleDestroy 中关闭数据库连接导致进程挂起"
+  ],
+  "error_cases": [
+    {
+      "error": "进程关闭后数据库连接未释放",
+      "solution": "在服务中实现 onModuleDestroy 或 onApplicationShutdown，关闭所有外部连接"
+    }
+  ],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["NestJS 模块", "NestJS 依赖注入"],
+    "next_skills": ["graceful-shutdown", "health-check", "application-events"],
+    "related_skills": ["module", "provider", "async-provider"],
+    "scenarios": ["数据库连接管理", "缓存预热", "优雅关闭"]
+  },
+  "related_terms": ["nestjs_module", "nestjs_provider", "nestjs_nest-factory"],
+  "tags": ["lifecycle", "hooks", "initialization", "shutdown"],
+  "source": "https://docs.nestjs.com/fundamentals/lifecycle"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-swarm",
+  "term": "Agent Swarm",
+  "translation": "Agent群体智能",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "大量简单Agent通过局部交互产生全局智能行为的群体系统，无需中央控制",
+  "actual_meaning": "受蚁群、蜂群等生物群体启发。每个Agent遵循简单的局部规则，通过信息素（共享信号）间接通信，涌现出复杂的全局行为。适用于大规模分布式任务",
+  "when_used": "大规模搜索优化、分布式任务执行、群体决策、去中心化系统",
+  "example": "swarm = {\n  population: 100,\n  agent_rules: {\n    move: 'toward_higher_pheromone',\n    deposit: 'pheromone_on_success',\n    evaporation: 0.1  // 信息素衰减率\n  },\n  emergence: 'optimal_path_found',\n  application: 'code_search_across_repos'\n};",
+  "best_practices": ["设计简单的局部交互规则", "控制群体规模避免资源耗尽", "设置信息素衰减机制避免过时信息干扰"],
+  "common_mistakes": ["局部规则设计不当导致群体行为失控", "群体规模过大导致成本过高", "缺乏收敛机制导致任务无法完成"],
+  "error_cases": [{"error": "群体陷入局部最优", "solution": "引入随机扰动或精英Agent引导全局搜索"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["agent-collaboration"], "next_skills": [], "related_skills": ["agent-hierarchy"], "scenarios": ["大规模搜索", "分布式优化"]},
+  "related_terms": ["agent-collaboration", "agent-hierarchy", "agent-competition"],
+  "tags": ["swarm", "emergence", "distributed", "optimization"],
+  "source": "Agent架构设计"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "penetration_testing",
+  "term": "Penetration Testing",
+  "translation": "渗透测试",
+  "layer": "概念层",
+  "category": "security",
+  "sub_category": "安全",
+  "difficulty": "advanced",
+  "definition": "渗透测试是一种模拟黑客攻击的安全评估方法，通过授权的攻击行为发现系统、网络或应用中的安全漏洞，评估防御能力并提供修复建议。",
+  "actual_meaning": "渗透测试在实际开发中是安全开发生命周期（SDL）的重要环节。测试人员在获得授权后，使用与黑客相同的工具和技术对系统进行攻击测试。测试范围包括网络层（端口扫描、服务漏洞）、应用层（OWASP Top 10漏洞）、社会工程学等。渗透测试报告会详细列出发现的漏洞、风险等级和修复建议。常见的测试工具有Burp Suite、Nmap、Metasploit等。",
+  "when_used": "1. 应用上线前的安全评估\n2. 定期安全审计（如年度安全检查）\n3. 重大安全事件后的应急评估\n4. 满足合规要求（如PCI DSS、等保测评）\n5. 收购或合并时对目标系统进行安全尽职调查",
+  "example": "```javascript\n// OWASP Top 10 常见漏洞清单（渗透测试重点）\nconst owaspTop10 = [\n  'A01: Broken Access Control（失效的访问控制）',\n  'A02: Cryptographic Failures（加密失败）',\n  'A03: Injection（注入攻击，如SQL注入、XSS）',\n  'A04: Insecure Design（不安全的设计）',\n  'A05: Security Misconfiguration（安全配置错误）',\n  'A06: Vulnerable Components（易受攻击的组件）',\n  'A07: Authentication Failures（认证失败）',\n  'A08: Data Integrity Failures（数据完整性失败）',\n  'A09: Logging Failures（日志和监控不足）',\n  'A10: SSRF（服务器端请求伪造）'\n];\n\n// 自动化安全扫描示例 (使用 helmet 做基础防护检查)\nconst helmet = require('helmet');\napp.use(helmet()); // 设置各种安全HTTP头\n\n// 检查依赖漏洞\n// npm audit\n// npx snyk test\n```\n```bash\n# 常用渗透测试工具\nnmap -sV -sC target.com        # 端口和服务扫描\nnikto -h http://target.com      # Web服务器漏洞扫描\nsqlmap -u \"http://target.com?id=1\"  # SQL注入检测\n```",
+  "common_misunderstanding": "1. 认为渗透测试一次就够了 — 安全是持续的过程，系统变化和新漏洞不断出现，需要定期进行\n2. 认为自动化扫描等于渗透测试 — 自动化工具只能发现已知漏洞，人工渗透测试能发现逻辑漏洞和复杂攻击链",
+  "error_cases": [
+    {
+      "error": "测试范围定义不清",
+      "description": "渗透测试未明确授权范围，可能导致测试行为越界或遗漏关键系统",
+      "solution": "签署详细的授权协议，明确测试范围、时间窗口、排除项和紧急联系方式"
+    },
+    {
+      "error": "测试报告漏洞未修复",
+      "description": "渗透测试报告交付后漏洞修复被搁置，安全风险依然存在",
+      "solution": "建立漏洞跟踪机制，按风险等级排优先级；将关键漏洞纳入Sprint计划；定期复测验证修复效果"
+    }
+  ],
+  "related_terms": ["vulnerability", "owasp", "security_audit", "waf"],
+  "tags": ["security", "安全", "advanced", "测试", "审计"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

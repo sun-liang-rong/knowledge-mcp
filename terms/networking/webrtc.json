@@ -1,0 +1,19 @@
+{
+  "id": "networking_webrtc",
+  "term": "WebRTC",
+  "translation": "Web 实时通信",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "浏览器原生支持的实时音视频和数据通信技术",
+  "actual_meaning": "WebRTC 提供浏览器间的 P2P 音视频流和数据通道，通过 ICE/STUN/TURN 穿越 NAT，支持加密传输",
+  "when_used": "构建视频会议、实时音视频通话、P2P 文件传输等应用时",
+  "example": "// 创建 PeerConnection\nconst pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });\n// 添加媒体流\nconst stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });\nstream.getTracks().forEach(track => pc.addTrack(track, stream));\n// 创建 Offer\nconst offer = await pc.createOffer();\nawait pc.setLocalDescription(offer);\n// ICE 候选\npc.onicecandidate = event => {\n  if (event.candidate) sendToSignalingServer(event.candidate);\n};",
+  "best_practices": ["使用 STUN/TURN 服务器处理 NAT 穿越", "实现信令服务器交换 SDP", "处理 ICE 连接状态变化"],
+  "common_mistakes": ["未部署 TURN 导致对称 NAT 环境失败", "SDP 交换时序错误", "未处理连接断开重连"],
+  "error_cases": [{"error": "WebRTC 连接建立失败", "solution": "检查 ICE 服务器配置，确认 STUN/TURN 服务器可达，排查防火墙限制"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["stun-turn", "sdp"], "next_skills": [], "related_skills": ["stun-turn", "ice-candidate", "sdp"], "scenarios": ["视频会议", "实时通话", "P2P 通信"]},
+  "related_terms": ["stun-turn", "ice-candidate", "sdp", "srtp"],
+  "tags": ["real-time", "video", "audio", "p2p"],
+  "source": "W3C WebRTC 规范"
+}

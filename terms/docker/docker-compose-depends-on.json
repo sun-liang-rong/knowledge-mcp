@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-compose-depends-on",
+  "term": "Docker Compose depends_on",
+  "translation": "Docker Compose 服务依赖",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "在 docker-compose.yml 中定义服务之间的启动依赖关系",
+  "actual_meaning": "控制容器启动顺序，但仅保证启动顺序不保证就绪状态，需配合 healthcheck 使用才能确保依赖服务真正可用",
+  "when_used": "应用依赖数据库、缓存等服务，需要确保它们先启动时",
+  "example": "services:\n  web:\n    image: app\n    depends_on:\n      db:\n        condition: service_healthy\n  db:\n    image: postgres\n    healthcheck:\n      test: pg_isready",
+  "best_practices": ["使用 condition: service_healthy 确保依赖就绪", "在应用层实现重连机制", "避免深层依赖链"],
+  "common_mistakes": ["仅使用简单 depends_on 导致连接失败", "依赖循环导致启动卡死"],
+  "error_cases": [{"error": "depends_on 服务已启动但应用连接失败", "solution": "使用 condition: service_healthy 配合 healthcheck 确保服务就绪"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["docker-compose"], "next_skills": ["docker-compose-healthcheck", "docker-compose-v3"], "related_skills": ["docker-compose-healthcheck"], "scenarios": ["多服务启动顺序控制", "数据库依赖管理"]},
+  "related_terms": ["docker-compose", "docker-compose-healthcheck"],
+  "tags": ["compose", "dependency", "orchestration"],
+  "source": "Docker 官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cloud_aws_titan",
+  "term": "Amazon Titan",
+  "translation": "Amazon Titan基础模型",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "AWS自研的基础模型系列，通过Amazon Bedrock提供，包括文本生成、文本嵌入、图像生成和多模态模型。",
+  "actual_meaning": "Titan是AWS自研的FM系列。Titan Text G1支持文本生成和理解。Titan Embeddings G1用于文本向量化（RAG场景）。Titan Image Generator用于图像生成和编辑。Titan Multimodal Embeddings支持图文混合检索。所有模型通过Bedrock API访问。",
+  "when_used": "1. 文本生成和摘要\n2. RAG场景的文本嵌入\n3. 图像生成和编辑\n4. 多模态搜索和检索",
+  "example": "```python\nimport boto3\nimport json\n\nclient = boto3.client('bedrock-runtime', region_name='us-east-1')\n\n# Titan文本嵌入\nresponse = client.invoke_model(\n    modelId='amazon.titan-embed-text-v1',\n    contentType='application/json',\n    body=json.dumps({\n        'inputText': 'Machine learning is a subset of AI'\n    })\n)\n\nembedding = json.loads(response['body'].read())['embedding']\nprint(f\"Embedding dimension: {len(embedding)}\")\n\n# Titan图像生成\nresponse = client.invoke_model(\n    modelId='amazon.titan-image-generator-v1',\n    contentType='application/json',\n    body=json.dumps({\n        'taskType': 'TEXT_IMAGE',\n        'textToImageParams': {\n            'text': 'A serene mountain landscape at sunset'\n        },\n        'imageGenerationConfig': {\n            'numberOfImages': 1,\n            'height': 512,\n            'width': 512\n        }\n    })\n)\n```",
+  "best_practices": ["使用Titan Embeddings进行RAG向量检索", "配合Knowledge Base使用Titan模型", "使用Titan Guardrails确保输出安全"],
+  "common_mistakes": ["嵌入维度不匹配导致检索失败", "图像生成参数不正确导致质量差", "未配置内容过滤导致不当输出"],
+  "error_cases": [{"error": "Model not available in region", "solution": "检查Titan模型在目标区域的可用性"}, {"error": "Input too long", "solution": "截断输入文本到模型的Token限制内"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["aws-bedrock"], "next_skills": [], "related_skills": ["azure-ai-services", "gcp-palm"], "scenarios": ["AI应用开发", "RAG嵌入"]},
+  "related_terms": ["cloud_aws_bedrock"],
+  "tags": ["cloud", "AWS", "Titan", "AI", "基础模型"],
+  "source": "开发者知识图谱"
+}

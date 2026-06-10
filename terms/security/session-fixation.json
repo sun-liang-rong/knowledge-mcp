@@ -1,0 +1,19 @@
+{
+  "id": "security_session-fixation",
+  "term": "Session Fixation",
+  "translation": "会话固定攻击",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "攻击者强制用户使用已知的会话ID，当用户登录后，攻击者就能劫持该用户的已认证会话。",
+  "actual_meaning": "会话固定攻击的流程：1.攻击者获取一个有效的会话ID、2.诱使用户使用该会话ID访问网站（通过URL参数或预设Cookie）、3.用户正常登录、4.攻击者使用已知的会话ID冒充已登录用户。防御方法是在登录成功后立即重新生成会话ID。",
+  "when_used": "1. Web应用会话管理\n2. 认证系统安全设计\n3. 安全审计\n4. 安全编码培训",
+  "example": "```javascript\n// 会话固定攻击示例和防御\n\n// 攻击场景:\n// 1. 攻击者访问网站获得sessionID=abc123\n// 2. 攻击者发送链接: https://site.com/login?sid=abc123\n// 3. 用户点击链接并登录\n// 4. 攻击者使用sessionID=abc123访问网站\n\n// 防御方法一：登录后重新生成Session ID\napp.post('/login', async (req, res) => {\n  const { email, password } = req.body;\n  const user = await authenticate(email, password);\n  \n  if (!user) {\n    return res.status(401).json({ error: 'Invalid credentials' });\n  }\n  \n  // 关键：登录成功后重新生成Session ID\n  req.session.regenerate((err) => {\n    if (err) {\n      return res.status(500).json({ error: 'Session error' });\n    }\n    \n    req.session.userId = user.id;\n    req.session.role = user.role;\n    \n    res.json({ message: 'Login successful' });\n  });\n});\n\n// 防御方法二：不接受URL中的Session ID\napp.use((req, res, next) => {\n  // 拒绝URL参数中的session ID\n  if (req.query.sid || req.query.sessionid) {\n    return res.status(400).json({ error: 'Session ID in URL not allowed' });\n  }\n  next();\n});\n\n// 防御方法三：验证Session绑定信息\napp.use((req, res, next) => {\n  if (req.session) {\n    // 验证IP绑定\n    if (req.session.ip && req.session.ip !== req.ip) {\n      req.session.destroy();\n      return res.status(401).json({ error: 'Session IP mismatch' });\n    }\n    \n    // 验证User-Agent绑定\n    if (req.session.userAgent && req.session.userAgent !== req.headers['user-agent']) {\n      req.session.destroy();\n      return res.status(401).json({ error: 'Session UA mismatch' });\n    }\n    \n    // 记录绑定信息\n    if (!req.session.ip) {\n      req.session.ip = req.ip;\n      req.session.userAgent = req.headers['user-agent'];\n    }\n  }\n  next();\n});\n\n// 防御方法四：使用安全的Session配置\napp.use(session({\n  secret: process.env.SESSION_SECRET,\n  genid: () => crypto.randomUUID(),  // 使用不可预测的ID\n  cookie: {\n    httpOnly: true,  // 防止JS访问\n    secure: true,    // 只通过HTTPS\n    sameSite: 'strict'  // 防止CSRF\n  }\n}));\n```",
+  "best_practices": ["登录后立即重新生成Session ID", "不接受URL参数传递Session ID", "绑定Session与客户端信息", "使用不可预测的Session ID生成算法"],
+  "common_mistakes": ["登录后不重新生成Session ID", "允许URL参数传递Session ID", "Session ID可预测", "不绑定Session与客户端信息"],
+  "error_cases": [{"error": "会话劫持", "solution": "登录后重新生成Session ID，绑定IP和UA"}, {"error": "Session ID泄露", "solution": "使用HttpOnly和Secure标志，不通过URL传递"}, {"error": "会话预测", "solution": "使用crypto生成不可预测的Session ID"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["session-management", "web-security"], "next_skills": ["jwt", "oauth2"], "related_skills": ["csrf", "cookie-flags", "jwt"], "scenarios": ["会话管理", "认证安全", "安全审计"]},
+  "related_terms": ["csrf", "cookie-flags", "session-management", "jwt"],
+  "tags": ["安全", "会话安全", "认证", "Web安全"],
+  "source": "OWASP Session Fixation, CWE-384"
+}

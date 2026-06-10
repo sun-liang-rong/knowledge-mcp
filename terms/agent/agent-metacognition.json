@@ -1,0 +1,19 @@
+{
+  "id": "agent_metacognition",
+  "term": "Agent Metacognition",
+  "translation": "Agent元认知",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "Agent对自身认知过程的监控、评估和调节能力，即'思考自己的思考'",
+  "actual_meaning": "在实际开发中，Agent能够评估自身推理质量、识别知识边界、调整策略选择，实现自我优化",
+  "when_used": "当需要Agent具备自我监控、自适应调整或评估自身能力边界时",
+  "example": "```python\ndef metacognitive_check(task, current_plan):\n    # 评估自身能力\n    confidence = assess_capability(task)\n    if confidence < 0.3:\n        return request_human_help(task)\n    # 监控推理质量\n    reasoning_quality = evaluate_reasoning(current_plan)\n    if reasoning_quality < threshold:\n        revised_plan = revise_strategy(current_plan)\n        return revised_plan\n    return current_plan\n```",
+  "best_practices": ["实现能力边界评估机制", "监控推理过程质量", "支持策略动态调整", "记录元认知决策过程"],
+  "common_mistakes": ["过度自信导致错误决策", "元认知开销过大影响效率", "未正确评估自身局限性"],
+  "error_cases": [{"error": "Agent高估自身能力执行不可能的任务", "solution": "基于历史表现校准自信度评估"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["agent-self-awareness", "agent-reflection-adv"], "next_skills": [], "related_skills": ["agent-self-critique", "agent-goal-management"], "scenarios": ["高级自主Agent", "自适应系统", "安全关键应用"]},
+  "related_terms": ["agent-self-awareness", "agent-reflection", "agent-self-critique"],
+  "tags": ["metacognition", "self-awareness", "advanced"],
+  "source": "Metacognitive AI Research"
+}

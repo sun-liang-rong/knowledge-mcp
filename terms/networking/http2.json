@@ -1,0 +1,19 @@
+{
+  "id": "networking_http2",
+  "term": "HTTP/2",
+  "translation": "超文本传输协议第2版",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "HTTP/2是HTTP协议的第二个主要版本，基于Google的SPDY协议，引入了多路复用、头部压缩、服务器推送等特性，显著提升了Web性能。",
+  "actual_meaning": "在实际开发中，HTTP/2通过单一TCP连接并行传输多个请求/响应，消除了HTTP/1.1的队头阻塞问题，减少连接建立开销，提升页面加载速度。",
+  "when_used": "需要优化Web应用性能、减少延迟、处理大量并发请求时使用。现代Web服务器和浏览器普遍支持。",
+  "example": "# Nginx启用HTTP/2\nserver {\n    listen 443 ssl http2;\n    server_name example.com;\n    ssl_certificate /path/to/cert.pem;\n    ssl_certificate_key /path/to/key.pem;\n}\n\n# 客户端请求\n# curl --http2 https://example.com",
+  "best_practices": ["配合TLS使用HTTP/2", "利用服务器推送预加载关键资源", "合并小资源以减少流数量", "合理设置优先级流控制"],
+  "common_mistakes": ["未启用TLS导致浏览器拒绝HTTP/2连接", "过度使用服务器推送造成带宽浪费", "未正确处理流优先级", "忽略头部压缩配置"],
+  "error_cases": [{"error": "浏览器不支持非加密的HTTP/2连接", "solution": "始终配置TLS证书，使用HTTPS"}, {"error": "服务器推送资源已缓存导致浪费", "solution": "实现条件推送，检查客户端缓存状态"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["http", "https", "tcp-ip"], "next_skills": ["http3", "quic", "load-balancer-net"], "related_skills": ["ssl-tls-handshake", "cdn-net"], "scenarios": ["Web性能优化", "API网关配置", "CDN配置"]},
+  "related_terms": ["http3", "quic", "spdy", "tls"],
+  "tags": ["协议", "性能", "Web", "多路复用"],
+  "source": "RFC 7540"
+}

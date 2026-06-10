@@ -1,0 +1,32 @@
+{
+  "id": "ai_overfitting",
+  "term": "Overfitting",
+  "translation": "过拟合",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "训练问题",
+  "difficulty": "intermediate",
+  "definition": "模型在训练数据上表现很好，但在未见过的测试数据上表现显著下降的现象。",
+  "actual_meaning": "过拟合是机器学习中最常见的问题之一。模型过度记忆了训练数据的噪声和细节，而非学习到泛化的规律。在 LLM 领域，微调时过拟合尤为常见——模型可能只学到了训练数据的风格而失去了通用能力。判断过拟合的关键指标是训练损失和验证损失的差距。",
+  "when_used": "1. 微调模型时发现训练损失低但验证损失高\n2. 模型在测试集上的表现远不如训练集\n3. 评估模型泛化能力时",
+  "example": "```python\nimport torch\nimport matplotlib.pyplot as plt\n\n# 监控过拟合的典型方法\ntrain_losses = []\nval_losses = []\n\nfor epoch in range(num_epochs):\n    # 训练\n    train_loss = train_one_epoch(model, train_loader)\n    train_losses.append(train_loss)\n\n    # 验证\n    val_loss = evaluate(model, val_loader)\n    val_losses.append(val_loss)\n\n    # 如果验证损失开始上升，说明过拟合\n    if len(val_losses) > 1 and val_losses[-1] > val_losses[-2]:\n        print(f\"Epoch {epoch}: 可能过拟合，验证损失上升\")\n\n# 绘制学习曲线\nplt.plot(train_losses, label='训练损失')\nplt.plot(val_losses, label='验证损失')\nplt.legend()\n```",
+  "common_misunderstanding": "1. 认为过拟合只在小数据集上发生——大模型在大数据集上也可能过拟合\n2. 认为训练损失为零是好事——通常意味着严重过拟合",
+  "error_cases": [
+    {
+      "error": "训练损失持续下降但验证损失上升",
+      "description": "经典的过拟合信号，模型在记忆训练数据",
+      "solution": "使用早停(Early Stopping)、增加正则化、使用 Dropout"
+    },
+    {
+      "error": "微调后模型通用能力下降",
+      "description": "在特定任务上表现好但其他任务变差",
+      "solution": "减少训练轮数、降低学习率、使用 LoRA 等参数高效方法"
+    }
+  ],
+  "related_terms": ["regularization", "dropout", "batch-normalization"],
+  "tags": ["ai", "训练问题", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

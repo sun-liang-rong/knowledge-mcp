@@ -1,0 +1,19 @@
+{
+  "id": "testing_flaky-test",
+  "term": "Flaky Test",
+  "translation": "不稳定测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "在相同代码和环境下时而通过时而失败的测试，是自动化测试的主要痛点之一。",
+  "实际_mean义": "Flaky tests降低团队对测试的信任度，浪费CI资源，减慢开发速度。常见原因包括：时序依赖、网络不稳定、共享状态、并发竞争、环境差异。识别和修复flaky tests是测试工程的重要工作。",
+  "when_used": "1. 测试稳定性维护\n2. CI/CD质量保障\n3. 测试工程改进",
+  "example": "```javascript\n// Flaky Test示例和修复\n\n// 问题1: 时序依赖（Flaky）\ntest('should update UI', () => {\n  render(<Counter />);\n  fireEvent.click(screen.getByRole('button'));\n  expect(screen.getByText('1')).toBeInTheDocument(); // 可能失败\n});\n\n// 修复: 使用waitFor\ntest('should update UI', async () => {\n  render(<Counter />);\n  fireEvent.click(screen.getByRole('button')));\n  await waitFor(() => {\n    expect(screen.getByText('1')).toBeInTheDocument();\n  });\n});\n\n// 问题2: 共享状态（Flaky）\nlet counter = 0;  // 共享状态\ntest('test A', () => { counter++; expect(counter).toBe(1); });\ntest('test B', () => { counter++; expect(counter).toBe(1); }); // 可能失败\n\n// 修复: 使用beforeEach重置\ntest('test A', () => {\n  let counter = 0;\n  counter++;\n  expect(counter).toBe(1);\n});\n\n// 问题3: 网络依赖（Flaky）\ntest('should fetch data', async () => {\n  const data = await fetch('https://api.example.com/data');\n  expect(data).toBeDefined(); // 网络不稳定\n});\n\n// 修复: 使用MSW mock\ntest('should fetch data', async () => {\n  server.use(\n    rest.get('/api/data', (req, res, ctx) => {\n      return res(ctx.json({ id: 1 }));\n    })\n  );\n  const data = await fetchData();\n  expect(data.id).toBe(1);\n});\n\n// 问题4: 并发竞争（Flaky）\ntest('should handle race condition', async () => {\n  const p1 = fetchData(1);\n  const p2 = fetchData(2);\n  const results = await Promise.all([p1, p2]);\n  expect(results[0].id).toBe(1); // 可能顺序不对\n});\n\n// 修复: 确定性测试\ntest('should handle concurrent requests', async () => {\n  const result = await fetchData(1);\n  expect(result.id).toBe(1);\n});\n\n// Flaky Test追踪\nconst flakyTests = new Map();\n\nfunction trackFlakyTest(testName, passed) {\n  const record = flakyTests.get(testName) || { failures: 0, total: 0 };\n  record.total++;\n  if (!passed) record.failures++;\n  record.flakyRate = record.failures / record.total;\n  flakyTests.set(testName, record);\n  \n  if (record.flakyRate > 0.1 && record.total > 10) {\n    console.warn(`Flaky test detected: ${testName} (${(record.flakyRate * 100).toFixed(1)}% failure rate)`);\n  }\n}\n```",
+  "best_practices": ["识别并标记flaky tests", "使用waitFor替代setTimeout", "mock外部依赖", "隔离测试状态"],
+  "common_mistakes": ["忽略flaky tests", "只用重试掩盖问题", "不追踪flaky率", "修复不彻底"],
+  "error_cases": [{"error": "测试频繁失败", "solution": "分析失败模式，修复根因"}, {"error": "CI不稳定", "solution": "隔离flaky tests，单独处理"}, {"error": "信任度下降", "solution": "优先修复高flaky率的测试"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["test-ci", "e2e-test"], "next_skills": ["test-retry", "test-stability"], "related_skills": ["test-retry", "test-ci", "e2e-test"], "scenarios": ["测试稳定性", "CI质量", "测试工程"]},
+  "related_terms": ["test-retry", "test-ci", "e2e-test"],
+  "tags": ["测试", "Flaky Test", "测试稳定性", "CI质量"],
+  "source": "Google Flaky Tests报告, Martin Fowler"
+}

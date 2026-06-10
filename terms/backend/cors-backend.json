@@ -1,0 +1,28 @@
+{
+  "id": "backend_cors_backend",
+  "term": "CORS (Cross-Origin Resource Sharing)",
+  "translation": "跨域资源共享",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "CORS是一种浏览器安全机制，允许服务器声明哪些外部源可以访问其资源，通过HTTP头控制跨域访问。",
+  "actual_meaning": "前后端分离架构中必须配置的安全策略，决定哪些域名的前端可以调用后端API。",
+  "when_used": "前后端分离部署、API开放给第三方、微服务间调用。",
+  "example": "Access-Control-Allow-Origin: https://example.com\nAccess-Control-Allow-Methods: GET, POST, PUT, DELETE\nAccess-Control-Allow-Headers: Content-Type, Authorization\nAccess-Control-Max-Age: 86400",
+  "best_practices": [
+    "不要使用Allow-Origin: *（除非是公开API）",
+    "限制允许的HTTP方法和请求头",
+    "设置合理的预检缓存时间"
+  ],
+  "common_mistakes": [
+    "Allow-Origin使用*但同时需要携带Cookie",
+    "OPTIONS预检请求未正确处理"
+  ],
+  "error_cases": [
+    {"error": "CORS error: No 'Access-Control-Allow-Origin' header", "solution": "服务端正确配置CORS中间件"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api", "middleware"], "next_skills": ["security", "api-gateway"], "related_skills": ["authentication", "reverse-proxy"], "scenarios": ["前后端分离", "API安全"]},
+  "related_terms": ["middleware", "reverse-proxy", "authentication"],
+  "tags": ["安全", "跨域", "HTTP头"],
+  "source": "MDN Web Docs"
+}

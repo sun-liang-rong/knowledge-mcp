@@ -1,0 +1,19 @@
+{
+  "id": "testing_fuzz-test",
+  "term": "Fuzz Test",
+  "translation": "模糊测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "advanced",
+  "definition": "通过向程序输入随机、畸形或意外的数据来发现安全漏洞、崩溃和未处理异常的自动化测试方法。",
+  "actual_mean义": "模糊测试（Fuzz Testing）是发现安全漏洞的有效方法。覆盖率引导的模糊测试（如AFL、libFuzzer）通过监控代码覆盖率来指导输入变异，高效探索程序路径。OSS-Fuzz为开源项目提供免费的持续模糊测试。",
+  "when_used": "1. 发现安全漏洞\n2. 解析器和编译器测试\n3. API输入验证\n4. 文件格式处理",
+  "example": "```javascript\n// JavaScript模糊测试\nimport { test, expect, fc } from '@fast-check/vitest';\n\n// 使用fast-check进行模糊测试\ntest('parser should never crash', () => {\n  fc.assert(\n    fc.property(\n      fc.string(),  // 随机字符串输入\n      (input) => {\n        try {\n          parseJSON(input);\n          return true;  // 不崩溃就是通过\n        } catch (e) {\n          if (e instanceof SyntaxError) return true;  // 语法错误是预期的\n          return false;  // 其他错误是非预期的\n        }\n      }\n    ),\n    { numRuns: 10000 }\n  );\n});\n\n// API模糊测试\nimport fetch from 'node-fetch';\n\nasync function fuzzAPI(baseUrl) {\n  const fuzzer = {\n    *generateInputs() {\n      // 生成各种畸形输入\n      yield null;\n      yield undefined;\n      yield '';\n      yield 'a'.repeat(1000000);  // 超长字符串\n      yield '<script>alert(1)</script>';  // XSS\n      yield \"' OR '1'='1\";  // SQL注入\n      yield '../../etc/passwd';  // 路径遍历\n      yield JSON.stringify({a: {b: {c: {d: 1}}}});  // 深层嵌套\n      // 随机Unicode\n      for (let i = 0; i < 1000; i++) {\n        yield String.fromCharCode(Math.random() * 65536);\n      }\n    }\n  };\n  \n  for (const input of fuzzer.generateInputs()) {\n    try {\n      const response = await fetch(`${baseUrl}/api/data`, {\n        method: 'POST',\n        body: JSON.stringify({ data: input }),\n        headers: { 'Content-Type': 'application/json' }\n      });\n      \n      if (response.status === 500) {\n        console.error(`Server error with input: ${JSON.stringify(input)}`);\n      }\n    } catch (error) {\n      console.error(`Crash with input: ${JSON.stringify(input)}`);\n    }\n  }\n}\n```",
+  "best_practices": ["使用覆盖率引导的模糊测试", "设置超时和内存限制", "对输入解析器重点测试", "持续运行模糊测试"],
+  "common_mistakes": ["不设置超时导致无限循环", "模糊范围太广效率低", "不分析发现的crash", "忽略边界条件"],
+  "error_cases": [{"error": "发现崩溃", "solution": "最小化输入用例，分析根因"}, {"error": "测试效率低", "solution": "使用覆盖率引导，缩小测试范围"}, {"error": "误报", "solution": "区分预期异常和非预期异常"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["unit-test", "security-basics"], "next_skills": ["property-based-test", "security-testing"], "related_skills": ["property-based-test", "security-test", "mutation-test"], "scenarios": ["安全测试", "解析器测试", "API测试"]},
+  "related_terms": ["property-based-test", "security-test", "afl", "libfuzzer"],
+  "tags": ["测试", "模糊测试", "安全测试", "自动化测试"],
+  "source": "AFL, libFuzzer, OSS-Fuzz, fast-check"
+}

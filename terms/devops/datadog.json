@@ -1,0 +1,21 @@
+{
+  "id": "devops_datadog",
+  "term": "Datadog",
+  "translation": "Datadog（监控平台）",
+  "layer": "框架层",
+  "category": "devops",
+  "sub_category": "DevOps",
+  "difficulty": "intermediate",
+  "definition": "Datadog是一个云端统一监控和安全平台，提供基础设施监控、APM（应用性能监控）、日志管理、安全监控等一体化可观测性解决方案。",
+  "actual_meaning": "Datadog的核心价值在于将Metrics、Traces、Logs三大可观测性数据统一在一个平台中，通过关联分析快速定位问题。它通过Agent采集主机和容器指标，支持自动发现服务和依赖关系图。Datadog提供丰富的仪表板、告警规则和AI驱动的异常检测（Watchdog），是企业级可观测性方案的代表。",
+  "when_used": "1. 需要统一的监控平台管理基础设施、应用和日志\n2. 微服务架构下需要端到端的APM追踪\n3. 需要智能告警和AI驱动的异常检测\n4. 多云或混合云环境的集中监控",
+  "example": "```yaml\n# Datadog Agent Helm values 配置示例\ndatadog:\n  apiKey: <YOUR_API_KEY>\n  site: datadoghq.com\n  apm:\n    portEnabled: true\n  logs:\n    enabled: true\n    containerCollectAll: true\n  processAgent:\n    enabled: true\n  clusterAgent:\n    enabled: true\n    metricsProvider:\n      enabled: true\n\n# 应用代码中集成APM\n# Python示例：ddtrace-run python app.py\n# 环境变量：DD_SERVICE=my-app DD_ENV=production\n```",
+  "common_misunderstanding": "1. 认为Datadog只做基础设施监控——实际上它涵盖APM、日志、安全、CI可视化等多个领域\n2. 认为Datadog的费用可控——在大规模环境下，按主机/日志量/自定义指标计费，费用增长可能很快",
+  "error_cases": [{"error": "Agent上报数据不完整", "description": "网络限制或API Key配置错误导致数据丢失", "solution": "检查Agent状态（datadog-agent status），确认API Key正确且网络可达Datadog站点"}, {"error": "自定义指标费用超预期", "description": "过多的自定义Metrics标签导致指标基数爆炸", "solution": "审查自定义指标的标签维度，使用DD_APM_MAX_TPS等参数限制采样率"}],
+  "related_terms": ["new_relic", "prometheus", "grafana", "elk", "opentelemetry"],
+  "tags": ["devops", "DevOps", "monitoring", "APM", "observability", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

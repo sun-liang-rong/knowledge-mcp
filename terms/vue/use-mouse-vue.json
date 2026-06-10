@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_mouse_vue",
+  "term": "useMouse",
+  "translation": "useMouse 鼠标位置钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "VueUse 提供的组合式函数，响应式地追踪鼠标位置，支持相对元素位置和触摸事件。",
+  "actual_meaning": "useMouse 返回响应式的 x、y 坐标，支持 sourceType 区分鼠标和触摸，支持 target 元素相对位置。",
+  "when_used": "自定义光标、拖拽功能、鼠标跟随动画、画板应用、坐标追踪。",
+  "example": "import { useMouse } from '@vueuse/core';\n\nconst { x, y, sourceType } = useMouse();\n\n// 相对于元素的位置\nconst target = ref(null);\nconst { x: relX, y: relY } = useMouse({ target });\n\n// 模板\n// <div>Mouse: {{ x }}, {{ y }}</div>\n// <div>Source: {{ sourceType }}</div>",
+  "best_practices": ["使用 target 获取相对位置", "支持触摸事件", "配合 CSS transform 使用"],
+  "common_mistakes": ["未处理触摸设备", "频繁更新导致性能问题", "坐标计算不正确"],
+  "error_cases": [{"error": "触摸设备上坐标不正确", "solution": "检查 sourceType 区分鼠标和触摸事件"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["vueuse"], "next_skills": ["use-keyboard"], "related_skills": ["use-draggable"], "scenarios": ["自定义光标", "拖拽", "画板"]},
+  "related_terms": ["vue", "vueuse", "mouse", "position"],
+  "tags": ["vue", "vueuse", "mouse", "interaction"],
+  "source": "VueUse 官方文档"
+}

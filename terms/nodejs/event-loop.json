@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_event_loop",
+  "term": "Event Loop",
+  "translation": "事件循环",
+  "layer": "概念层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js处理异步操作的核心机制，通过循环检查和执行回调实现非阻塞I/O。",
+  "actual_meaning": "事件循环是Node.js单线程处理并发的关键。它按阶段执行：timers→pending→poll→check→close callbacks，通过libuv库实现高效的异步I/O。",
+  "when_used": "1. 理解异步执行顺序\n2. 性能调优\n3. 避免阻塞事件循环",
+  "example": "```javascript\nconsole.log('1. 同步');\n\nsetTimeout(() => console.log('2. setTimeout'), 0);\n\nsetImmediate(() => console.log('3. setImmediate'));\n\nprocess.nextTick(() => console.log('4. nextTick'));\n\nPromise.resolve().then(() => console.log('5. Promise'));\n\n// 输出顺序：1, 4, 5, 2, 3\n```",
+  "best_practices": ["避免在回调中执行耗时同步操作", "使用worker_threads处理CPU密集任务"],
+  "common_mistakes": ["阻塞事件循环导致服务无响应", "不理解微任务和宏任务的执行顺序"],
+  "error_cases": [{"error": "请求响应变慢", "solution": "检查是否有同步阻塞操作在事件循环中"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["nodejs_basics"], "next_skills": ["streams", "worker_threads"], "related_skills": ["async_await", "promises"], "scenarios": ["性能优化", "异步编程"]},
+  "related_terms": ["libuv", "promises", "async_await", "worker_threads"],
+  "tags": ["nodejs", "async", "core"],
+  "source": "开发者知识图谱"
+}

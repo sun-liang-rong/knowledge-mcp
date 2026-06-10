@@ -1,0 +1,19 @@
+{
+  "id": "js_symbol_to_primitive",
+  "term": "Symbol.toPrimitive",
+  "translation": "类型转换协议",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "定义对象到原始值转换行为的内置 Symbol，替代已废弃的 valueOf 和 toString 的类型转换逻辑。",
+  "actual_meaning": "Symbol.toPrimitive 方法接收一个 hint 参数（'number'、'string' 或 'default'），返回对应的原始值。JavaScript 在需要原始值时自动调用：数学运算 hint='number'，字符串拼接 hint='string'，比较运算 hint='default'。",
+  "when_used": "1. 自定义对象的类型转换\n2. 货币对象的数学运算\n3. 日期对象的比较\n4. 库/框架的 API 设计",
+  "example": "```javascript\n// 自定义类型转换\nclass Money {\n  constructor(amount, currency) {\n    this.amount = amount;\n    this.currency = currency;\n  }\n\n  [Symbol.toPrimitive](hint) {\n    switch (hint) {\n      case 'number':\n        return this.amount;\n      case 'string':\n        return `${this.amount} ${this.currency}`;\n      default:\n        return this.amount;\n    }\n  }\n}\n\nconst price = new Money(99.99, 'USD');\nconsole.log(+price);        // 99.99 (number)\nconsole.log(`${price}`);    // '99.99 USD' (string)\nconsole.log(price + 10);    // 109.99 (default -> number)\nconsole.log(price > 50);    // true (default -> number)\n\n// 对比 valueOf/toString\nconst obj = {\n  valueOf() { return 1; },\n  toString() { return '2'; },\n  [Symbol.toPrimitive](hint) {\n    return hint === 'string' ? '3' : 4;\n  }\n};\nconsole.log(`${obj}`); // '3' (Symbol.toPrimitive 优先)\nconsole.log(+obj);     // 4\n```",
+  "best_practices": ["使用 Symbol.toPrimitive 替代 valueOf/toString", "处理所有三种 hint 类型", "default hint 应返回合理的默认值", "在类定义中实现此方法"],
+  "common_mistakes": ["忘记返回原始值（返回对象会报错）", "未处理 'default' hint", "混淆 Symbol.toPrimitive 和 valueOf 的优先级", "在 Symbol.toPrimitive 中抛出异常导致运算失败"],
+  "error_cases": [{"error": "Cannot convert object to primitive value", "solution": "确保 Symbol.toPrimitive 返回原始值（number/string/boolean）"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["type-coercion"], "next_skills": ["symbol-species"], "related_skills": ["symbol-has-instance", "proxy-handler"], "scenarios": ["类型转换", "自定义对象", "API 设计"]},
+  "related_terms": ["symbol-species", "type-coercion", "proxy-handler"],
+  "tags": ["javascript", "ES6", "Symbol", "类型转换"],
+  "source": "开发者知识图谱"
+}

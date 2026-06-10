@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_output_parsing",
+  "term": "Output Parsing",
+  "translation": "输出解析",
+  "layer": "框架层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "将LLM的非结构化文本输出转换为程序可处理的结构化数据的技术。",
+  "actual_meaning": "连接LLM和应用逻辑的桥梁。虽然structured output API更可靠，但许多场景仍需从自由文本中提取结构化信息。LangChain的OutputParser和Pydantic是常用工具。",
+  "when_used": "从LLM输出中提取分类标签、实体、数值；将自然语言转换为API参数；构建可靠的LLM应用管道。",
+  "example": "from pydantic import BaseModel\nfrom langchain.output_parsers import PydanticOutputParser\n\n# 定义输出结构\nclass Sentiment(BaseModel):\n    label: str\n    confidence: float\n    explanation: str\n\nparser = PydanticOutputParser(pydantic_object=Sentiment)\n\n# prompt中包含格式说明\nprompt = f\"\"\"分析以下文本的情感。\n{parser.get_format_instructions()}\n\n文本: {text}\"\"\"\n\n# 解析输出\nresult = parser.parse(llm_output)\nprint(result.label, result.confidence)\n\n# 正则表达式解析\nimport re\nmatch = re.search(r'Score: ([0-9.]+)', llm_output)\nscore = float(match.group(1)) if match else None",
+  "best_practices": ["优先使用structured output API而非后处理解析", "使用Pydantic定义严格的输出schema", "添加重试机制处理解析失败", "在prompt中提供输出示例"],
+  "common_mistakes": ["解析逻辑过于脆弱只适配一种格式", "未处理LLM输出不符合预期格式的情况", "使用正则表达式解析复杂嵌套结构"],
+  "error_cases": [{"error": "LLM输出格式不一致导致解析失败", "solution": "使用structured output API或添加重试+重新生成"}, {"error": "解析结果字段缺失", "solution": "在Pydantic模型中设置默认值"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["structured-output-pe", "json-mode"], "next_skills": ["chain-validation", "output-retry"], "related_skills": ["structured-output-pe", "json-mode"], "scenarios": ["数据提取", "API集成"]},
+  "related_terms": ["structured-output-pe", "json-mode", "function-calling-llm"],
+  "tags": ["数据处理", "工程化", "可靠性"],
+  "source": "LLM应用开发"
+}

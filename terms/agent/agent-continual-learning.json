@@ -1,0 +1,19 @@
+{
+  "id": "agent_continual_learning",
+  "term": "Agent Continual Learning",
+  "translation": "Agent持续学习",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "Agent在持续接收新任务和数据的同时保持已学知识不遗忘的学习范式",
+  "actual_meaning": "在实际开发中，通过经验回放、知识蒸馏、参数隔离等技术，使Agent能够不断学习新能力而不会灾难性遗忘旧知识",
+  "when_used": "当Agent需要在长期运行中不断适应新任务和新环境时",
+  "example": "```python\nclass ContinualLearner:\n    def __init__(self):\n        self.memory_buffer = ExperienceReplayBuffer()\n        self.knowledge_base = KnowledgeStore()\n    \n    def learn(self, new_experience):\n        # 存储新经验\n        self.memory_buffer.add(new_experience)\n        \n        # 经验回放防止遗忘\n        replay_samples = self.memory_buffer.sample(batch_size=32)\n        \n        # 更新模型\n        loss = self.model.train_step(new_experience, replay_samples)\n        \n        # 知识蒸馏\n        if should_distill():\n            self.distill_knowledge()\n        \n        return loss\n```",
+  "best_practices": ["使用经验回放防止遗忘", "实现渐进式知识整合", "监控遗忘指标", "定期评估旧任务表现"],
+  "common_mistakes": ["新知识覆盖旧知识导致灾难性遗忘", "知识库无限增长未清理", "未平衡新旧任务的学习权重"],
+  "error_cases": [{"error": "学习新任务后旧任务性能大幅下降", "solution": "增加旧任务经验回放比例，使用弹性权重整合(EWC)保护重要参数"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["agent-active-learning", "agent-transfer-learning"], "next_skills": [], "related_skills": ["agent-meta-learning", "agent-memory-consolidation"], "scenarios": ["长期运行Agent", "动态环境适应", "终身学习系统"]},
+  "related_terms": ["agent-active-learning", "agent-transfer-learning", "agent-meta-learning"],
+  "tags": ["learning", "continual", "lifelong", "anti-forgetting"],
+  "source": "Continual Learning Research"
+}

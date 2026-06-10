@@ -1,0 +1,19 @@
+{
+  "id": "js_object_groupby",
+  "term": "Object.groupBy",
+  "translation": "对象分组",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "ES2024 引入的静态方法，根据回调函数返回的键将数组元素分组为对象。",
+  "actual_meaning": "Object.groupBy() 接受数组和分组函数，返回以分组键为属性名、对应元素数组为值的对象。替代了 lodash 的 groupBy 和 Array.reduce 实现的分组逻辑。Map.groupBy() 返回 Map 而非普通对象。",
+  "when_used": "1. 数据分组统计\n2. 按类别组织数据\n3. 列表分页分组\n4. 数据分析",
+  "example": "```javascript\nconst people = [\n  { name: 'Alice', age: 25, city: 'Beijing' },\n  { name: 'Bob', age: 30, city: 'Shanghai' },\n  { name: 'Charlie', age: 25, city: 'Beijing' },\n  { name: 'David', age: 35, city: 'Shanghai' },\n  { name: 'Eve', age: 30, city: 'Beijing' }\n];\n\n// 按城市分组\nconst byCity = Object.groupBy(people, p => p.city);\nconsole.log(byCity);\n// {\n//   Beijing: [{ name: 'Alice', ... }, { name: 'Charlie', ... }, { name: 'Eve', ... }],\n//   Shanghai: [{ name: 'Bob', ... }, { name: 'David', ... }]\n// }\n\n// 按年龄段分组\nconst byAgeGroup = Object.groupBy(people, p => {\n  if (p.age < 30) return 'young';\n  if (p.age < 35) return 'middle';\n  return 'senior';\n});\nconsole.log(byAgeGroup);\n// { young: [...], middle: [...], senior: [...] }\n\n// 按状态分组\nconst tasks = [\n  { id: 1, status: 'todo', title: 'Task 1' },\n  { id: 2, status: 'done', title: 'Task 2' },\n  { id: 3, status: 'todo', title: 'Task 3' },\n  { id: 4, status: 'in-progress', title: 'Task 4' }\n];\n\nconst byStatus = Object.groupBy(tasks, t => t.status);\nconsole.log(byStatus);\n// { todo: [...], done: [...], 'in-progress': [...] }\n\n// 使用 Map.groupBy（键可以是任意类型）\nconst numbers = [1, 2, 3, 4, 5, 6];\nconst byParity = Map.groupBy(numbers, n => n % 2 === 0 ? 'even' : 'odd');\nconsole.log(byParity);\n// Map { 'odd' => [1, 3, 5], 'even' => [2, 4, 6] }\n```",
+  "best_practices": ["使用 Object.groupBy 替代 reduce 分组", "需要非字符串键时使用 Map.groupBy", "分组函数应返回一致的键值", "配合解构赋值简化代码"],
+  "common_mistakes": ["分组函数返回 undefined 会导致键为 'undefined'", "不支持旧环境需要 polyfill", "混淆 Object.groupBy 和 Map.groupBy", "分组函数返回的键会被转为字符串（Object.groupBy）"],
+  "error_cases": [{"error": "Object.groupBy is not a function", "solution": "需要 Node.js 21+ 或 polyfill"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["objects"], "next_skills": [], "related_skills": ["object-fromentries", "map-set"], "scenarios": ["数据分组", "统计分析", "列表组织"]},
+  "related_terms": ["object-fromentries", "objects", "map-set"],
+  "tags": ["javascript", "ES2024", "对象", "分组"],
+  "source": "开发者知识图谱"
+}

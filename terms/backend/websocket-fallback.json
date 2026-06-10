@@ -1,0 +1,19 @@
+{
+  "id": "backend_websocket_fallback",
+  "term": "WebSocket Fallback",
+  "translation": "WebSocket 降级方案",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "当 WebSocket 连接不可用时自动降级到其他实时通信方案（如 SSE、长轮询）的机制，确保在各种网络环境下都能通信。",
+  "actual_meaning": "某些企业防火墙或代理会阻止 WebSocket 连接，Socket.IO 等库会自动检测并降级到轮询模式。",
+  "when_used": "企业内网环境、严格防火墙环境、需要兼容旧浏览器、网络不稳定的移动端等场景。",
+  "example": "// Socket.IO 自动降级\nconst socket = io('https://api.com', {\n  transports: ['websocket', 'polling'], // 优先 WebSocket，失败则降级\n  upgrade: true,\n  rememberUpgrade: true\n});\n\nsocket.on('connect', () => {\n  console.log('Transport:', socket.io.engine.transport.name);\n});",
+  "best_practices": ["优先尝试 WebSocket，失败后降级", "使用 rememberUpgrade 避免重复探测", "降级方案需要实现相同的消息协议"],
+  "common_mistakes": ["未实现降级导致部分用户无法连接", "降级后性能下降未做优化", "降级方案的安全性不如 WebSocket"],
+  "error_cases": [{"error": "WebSocket 连接超时", "solution": "检查是否被代理/防火墙阻止，启用 polling 降级"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["websocket-server", "sse-retry"], "next_skills": ["websocket-scaling"], "related_skills": ["sse-retry", "long-polling-adv"], "scenarios": ["企业内网兼容", "网络不稳定环境", "浏览器兼容"]},
+  "related_terms": ["websocket", "fallback", "socket-io", "polling"],
+  "tags": ["websocket", "fallback", "compatibility", "realtime"],
+  "source": "Socket.IO 文档"
+}

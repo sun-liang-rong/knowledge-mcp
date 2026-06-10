@@ -1,0 +1,19 @@
+{
+  "id": "devops_buildah_devops",
+  "term": "Buildah",
+  "translation": "Buildah容器构建工具",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "Red Hat开发的OCI镜像构建工具，支持无root构建、无daemon构建，可直接操作镜像层，兼容Dockerfile和无Dockerfile构建。",
+  "actual_meaning": "Buildah是Podman生态的核心组件，提供了比Docker更细粒度的镜像构建能力。支持从Dockerfile构建（bud命令）和脚本化构建（从空镜像开始逐层添加）。无需守护进程，支持rootless模式。特别适合在受限环境中构建镜像，如OpenShift和Kubernetes。",
+  "when_used": "1. 无Docker daemon的CI/CD环境\n2. 需要rootless构建的受限环境\n3. 脚本化精细控制镜像层\n4. 与Podman生态集成",
+  "example": "```bash\n# 使用Dockerfile构建\nbuildah bud -t myapp:latest .\n\n# 无Dockerfile构建\ncontainer=$(buildah from fedora:latest)\nbuildah run $container dnf install -y nodejs\nbuildah copy $container app.js /app/app.js\nbuildah config --cmd 'node /app/app.js' $container\nbuildah commit $container myapp:latest\n\n# 推送到Registry\nbuildah push myapp:latest docker://registry.example.com/myapp:latest\n\n# rootless构建\nbuildah --storage-driver vfs bud -t myapp .\n```",
+  "best_practices": ["使用rootless模式提高安全性", "利用多阶段构建减小镜像体积", "配合Skopeo进行镜像分发"],
+  "common_mistakes": ["rootless模式下存储驱动配置不正确", "构建上下文路径错误", "未配置Registry认证导致推送失败"],
+  "error_cases": [{"error": "Permission denied", "solution": "检查存储目录权限或使用--storage-driver vfs"}, {"error": "Container not found", "solution": "使用buildah containers检查活跃容器列表"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker"], "next_skills": ["skopeo-devops", "crane"], "related_skills": ["kaniko"], "scenarios": ["无daemon构建", "OpenShift镜像构建"]},
+  "related_terms": ["devops_kaniko", "devops_skopeo_devops"],
+  "tags": ["devops", "容器", "Buildah", "Podman", "OCI"],
+  "source": "开发者知识图谱"
+}

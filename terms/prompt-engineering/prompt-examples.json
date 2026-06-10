@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_prompt_examples",
+  "term": "Prompt Examples",
+  "translation": "提示示例",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "difficulty": "beginner",
+  "definition": "在prompt中提供的输入-输出配对示例，用于引导LLM理解期望的行为模式。",
+  "actual_meaning": "few-shot learning的核心组成部分。示例质量直接影响输出质量。好的示例应该：覆盖典型场景、格式一致、难度递进、包含边界情况。",
+  "when_used": "few-shot学习的核心组件；定义输出格式和风格；处理边界情况；校准模型的输出质量。",
+  "example": "# 高质量示例设计\nexamples = [\n    {\n        'input': '这家餐厅的菜品很好吃，服务也很周到',\n        'output': '{\"sentiment\": \"positive\", \"confidence\": 0.95, \"aspects\": [\"菜品\", \"服务\"]}'\n    },\n    {\n        'input': '等了半小时才上菜，味道一般',\n        'output': '{\"sentiment\": \"negative\", \"confidence\": 0.85, \"aspects\": [\"等待时间\", \"味道\"]}'\n    },\n    {\n        'input': '环境还行，没什么特别的',\n        'output': '{\"sentiment\": \"neutral\", \"confidence\": 0.70, \"aspects\": [\"环境\"]}'\n    }\n]\n\n# 示例选择策略\n# 1. 随机选择(简单)\n# 2. 语义相似度选择(效果最好)\n# 3. 聚类采样(覆盖多样性)",
+  "best_practices": ["示例数量3-5个为宜", "覆盖不同类型的输入", "输出格式保持一致", "包含边界case的示例"],
+  "common_mistakes": ["示例太少无法引导模型", "示例全是简单case不含边界情况", "示例输出格式不一致导致模型困惑"],
+  "error_cases": [{"error": "模型输出格式与示例不一致", "solution": "检查示例格式是否统一"}, {"error": "模型只处理了示例中的类型", "solution": "增加更多类型覆盖的示例"}],
+  "skill_tree": {"level": "beginner", "prerequisites": [], "next_skills": ["few-shot-pe", "few-shot-order"], "related_skills": ["few-shot-pe", "few-shot-order"], "scenarios": ["few-shot设计", "输出引导"]},
+  "related_terms": ["few-shot-pe", "few-shot-order", "in-context-learning"],
+  "tags": ["基础", "few-shot", "示例设计"],
+  "source": "Prompt Engineering实践"
+}

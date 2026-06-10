@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-tool-approve",
+  "term": "Claude Code Tool Approve",
+  "translation": "Claude Code工具审批",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "用户在Claude Code中对工具调用请求进行逐次确认的交互机制",
+  "actual_meaning": "当Claude请求执行未预授权的工具时，用户会看到操作详情并可以选择批准(Approve)、拒绝(Deny)或始终允许(Always Allow)。是Claude Code安全模型的核心交互",
+  "when_used": "首次执行未授权工具时、执行有副作用的操作时、Bash命令执行前",
+  "example": "Claude: 我需要执行以下命令来安装依赖：\n> npm install express\n\n[Approve] [Deny] [Always Allow]",
+  "best_practices": ["仔细阅读工具调用内容再批准", "对常用命令使用Always Allow", "对不确定的操作选择Deny并询问"],
+  "common_mistakes": ["不看内容直接Approve", "对危险命令误选Always Allow", "频繁拒绝导致工作效率低下"],
+  "error_cases": [{"error": "批准了意外的危险操作", "solution": "使用blockedTools预先禁止危险操作，减少依赖人工审查"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["permission-system"], "next_skills": ["claude-allowed-tools"], "related_skills": ["claude-tool-deny", "claude-auto-accept"], "scenarios": ["安全交互", "权限管理"]},
+  "related_terms": ["claude-tool-deny", "claude-allowed-tools", "permission-system"],
+  "tags": ["tool", "approve", "permission", "interaction"],
+  "source": "Claude Code文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ai_clip",
+  "term": "CLIP",
+  "translation": "CLIP模型",
+  "layer": "框架层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "OpenAI提出的视觉-语言预训练模型，通过对比学习对齐图像和文本的表示空间，实现零样本图像分类。",
+  "actual_meaning": "CLIP（Contrastive Language-Image Pre-training）使用图像编码器和文本编码器，在4亿图文对上进行对比学习训练。训练后，CLIP可以在不微调的情况下对任意文本描述的图像进行分类（零样本）。CLIP的表示空间为多模态AI奠定了基础，被广泛用于图像检索、图像生成（DALL-E、Stable Diffusion）等任务。",
+  "when_used": "1. 零样本图像分类\n2. 图文检索\n3. 图像生成的文本条件\n4. 多模态表示学习\n5. 开放词汇目标检测",
+  "example": "```python\nimport torch\nfrom transformers import CLIPProcessor, CLIPModel\nfrom PIL import Image\n\n# 加载CLIP\nmodel = CLIPModel.from_pretrained(\"openai/clip-vit-large-patch14\")\nprocessor = CLIPProcessor.from_pretrained(\"openai/clip-vit-large-patch14\")\n\n# 零样本图像分类\nimage = Image.open(\"photo.jpg\")\nlabels = [\"a photo of a cat\", \"a photo of a dog\", \"a photo of a bird\"]\n\ninputs = processor(text=labels, images=image, return_tensors=\"pt\", padding=True)\n\nwith torch.no_grad():\n    outputs = model(**inputs)\n    logits = outputs.logits_per_image\n    probs = logits.softmax(dim=-1)\n\nfor label, prob in zip(labels, probs[0]):\n    print(f\"{label}: {prob:.4f}\")\n\n# 图文检索\ndef search_images(query, image_embeddings, model, processor, top_k=5):\n    \"\"\"用文本搜索图像\"\"\"\n    text_inputs = processor(text=[query], return_tensors=\"pt\", padding=True)\n    \n    with torch.no_grad():\n        text_features = model.get_text_features(**text_inputs)\n        text_features = text_features / text_features.norm(dim=-1, keepdim=True)\n    \n    similarities = (text_features @ image_embeddings.T).squeeze()\n    top_indices = similarities.argsort(descending=True)[:top_k]\n    \n    return top_indices, similarities[top_indices]\n\n# 提取图像特征用于下游任务\ndef get_image_embedding(image_path, model, processor):\n    image = Image.open(image_path)\n    inputs = processor(images=image, return_tensors=\"pt\")\n    \n    with torch.no_grad():\n        features = model.get_image_features(**inputs)\n        features = features / features.norm(dim=-1, keepdim=True)\n    \n    return features\n\n# 计算图文相似度\nimage_emb = get_image_embedding(\"photo.jpg\", model, processor)\ntext_inputs = processor(text=[\"sunset over ocean\"], return_tensors=\"pt\", padding=True)\ntext_emb = model.get_text_features(**text_inputs)\ntext_emb = text_emb / text_emb.norm(dim=-1, keepdim=True)\nsimilarity = (image_emb @ text_emb.T).item()\nprint(f\"图文相似度: {similarity:.4f}\")\n```",
+  "best_practices": ["使用提示词工程提升零样本性能", "对图像和文本特征进行归一化后计算相似度", "结合领域特定数据微调提升特定场景表现", "利用CLIP表示作为下游任务的特征输入"],
+  "common_mistakes": ["文本描述过于简短影响检索效果", "不归一化特征导致相似度计算不准确", "忽略CLIP对细粒度分类的局限性", "在小数据集上微调破坏预训练表示"],
+  "error_cases": [{"error": "细粒度分类差", "solution": "使用更详细的文本描述或微调模型"}, {"error": "组合性理解差", "solution": "使用Structured CLIP或添加属性描述"}, {"error": "偏见问题", "solution": "审查训练数据，使用去偏技术"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["vision-transformer", "contrastive-learning", "bert"], "next_skills": ["sam", "stable-diffusion", "multimodal-llm"], "related_skills": ["vision-transformer", "contrastive-learning", "zero-shot-learning"], "scenarios": ["图像检索", "零样本分类", "多模态AI"]},
+  "related_terms": ["vision-transformer", "contrastive-learning", "stable-diffusion", "zero-shot-learning"],
+  "tags": ["AI", "多模态", "CLIP", "视觉-语言"],
+  "source": "CLIP(Radford et al. 2021), OpenAI"
+}

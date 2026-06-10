@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-keybindings",
+  "term": "Claude Code Keybindings",
+  "translation": "Claude Code 快捷键",
+  "layer": "术语层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "Claude Code 交互界面中的键盘快捷键配置，用于提高操作效率。",
+  "actual_meaning": "快捷键让用户在 Claude Code 的交互界面中快速执行常用操作，如提交输入、中断执行、清空对话等。",
+  "when_used": "日常使用 Claude Code 时，通过快捷键快速执行常用操作。",
+  "example": "```bash\n# 常用快捷键\n# Enter - 提交输入\n# Ctrl+C - 中断当前操作\n# /compact - 压缩上下文\n# /clear - 清空对话\n# /model - 切换模型\n# /think - 启用思考模式\n# Escape - 取消当前输入\n\n# 自定义快捷键配置 (~/.claude/keybindings.json)\n{\n  \"keybindings\": {\n    \"submit\": \"Enter\",\n    \"interrupt\": \"Ctrl+C\"\n  }\n}\n```",
+  "best_practices": ["熟悉常用快捷键提高效率", "根据个人习惯自定义快捷键", "将快捷键配置同步到多设备"],
+  "common_mistakes": ["不知道 Ctrl+C 可以中断长操作", "不了解 / 命令的完整列表"],
+  "error_cases": [{"error": "Keybinding not working", "solution": "检查终端是否拦截了该快捷键"}, {"error": "Custom keybinding conflicts", "solution": "检查是否有与终端或其他工具冲突的快捷键"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["claude-cli"], "next_skills": ["claude-md-frontmatter", "claude-config-precedence"], "related_skills": ["cli-interface"], "scenarios": ["日常操作", "效率提升"]},
+  "related_terms": ["cli-interface", "claude-cli"],
+  "tags": ["keybindings", "shortcuts", "efficiency"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/keybindings"
+}

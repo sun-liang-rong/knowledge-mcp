@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_nestjs-cache-strategy",
+  "term": "NestJS Cache Strategy",
+  "translation": "NestJS 缓存策略",
+  "layer": "最佳实践层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "NestJS 中设计和实现缓存策略的方法，包括内存缓存、Redis 缓存和分布式缓存。",
+  "actual_meaning": "缓存策略需要考虑缓存粒度、过期时间、失效策略和一致性问题，是性能优化的关键。",
+  "when_used": "需要优化 API 响应时间、减少数据库查询、或实现分布式缓存时。",
+  "example": "```typescript\nimport { CacheModule, CacheInterceptor, CacheKey, CacheTTL } from '@nestjs/cache-manager';\n\n// 缓存配置\n@Module({\n  imports: [\n    CacheModule.register({\n      isGlobal: true,\n      store: 'redis',\n      host: 'localhost',\n      port: 6379,\n      ttl: 60 * 1000, // 1 分钟\n    }),\n  ],\n})\nexport class AppModule {}\n\n// 使用缓存装饰器\n@Controller('users')\nexport class UsersController {\n  // 方法级缓存\n  @Get()\n  @CacheKey('all_users')\n  @CacheTTL(30 * 1000) // 30 秒\n  @UseInterceptors(CacheInterceptor)\n  async findAll() {\n    return this.usersService.findAll();\n  }\n\n  // 手动缓存管理\n  @Get(':id')\n  async findOne(@Param('id') id: string) {\n    const cacheKey = `user_${id}`;\n    let user = await this.cacheManager.get<User>(cacheKey);\n    \n    if (!user) {\n      user = await this.usersService.findById(id);\n      await this.cacheManager.set(cacheKey, user, 60 * 1000);\n    }\n    \n    return user;\n  }\n\n  // 缓存失效\n  @Put(':id')\n  async update(@Param('id') id: string, @Body() dto: UpdateUserDto) {\n    const result = await this.usersService.update(id, dto);\n    await this.cacheManager.del(`user_${id}`);\n    return result;\n  }\n}\n```",
+  "best_practices": ["选择合适的缓存粒度", "设置合理的过期时间", "数据变更时及时清除缓存"],
+  "common_mistakes": ["缓存过期时间过长导致数据不一致", "不处理缓存穿透和雪崩"],
+  "error_cases": [{"error": "Cache not working", "solution": "检查缓存服务连接"}, {"error": "Stale data served", "solution": "确保数据变更时清除相关缓存"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["caching", "nestjs-interceptors-advanced"], "next_skills": [], "related_skills": ["caching", "redis-adapter"], "scenarios": ["性能优化", "分布式缓存", "API 加速"]},
+  "related_terms": ["caching", "redis-adapter"],
+  "tags": ["cache", "redis", "performance"],
+  "source": "https://docs.nestjs.com/techniques/caching"
+}

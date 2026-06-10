@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-hooks-patterns",
+  "term": "Claude Code Hooks Patterns",
+  "translation": "Claude Code 钩子模式",
+  "layer": "最佳实践层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "Claude Code 钩子(Hooks)的高级使用模式，包括预处理、后处理和条件拦截等场景。",
+  "actual_meaning": "Hooks 允许在 Claude Code 执行工具调用前后插入自定义脚本，实现自动格式化、安全检查、日志记录等功能，是扩展 Claude Code 行为的关键机制。",
+  "when_used": "需要在代码写入前自动格式化、在执行命令前进行安全校验、或在操作完成后触发通知时。",
+  "example": "```json\n// settings.json 中配置 hooks\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Write\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"eslint --fix $CLAUDE_FILE_PATH\"\n          }\n        ]\n      }\n    ],\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Bash\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"echo 'Command executed' >> ~/.claude/audit.log\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```",
+  "best_practices": ["使用 matcher 精确匹配工具类型", "在 PreToolUse 中执行代码格式化和 lint", "在 PostToolUse 中记录操作日志", "保持钩子脚本轻量避免阻塞"],
+  "common_mistakes": ["钩子脚本执行时间过长导致响应延迟", "未处理钩子脚本失败的情况", "matcher 过于宽泛匹配了不相关的工具"],
+  "error_cases": [{"error": "Hook execution timeout", "solution": "优化钩子脚本性能或增加超时时间"}, {"error": "Hook script not found", "solution": "确保钩子脚本路径正确且有执行权限"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["claude-cli", "hooks", "settings-json"], "next_skills": ["claude-config-precedence", "claude-teams"], "related_skills": ["claude-permissions-scope", "claude-config-precedence"], "scenarios": ["自动化工作流", "安全合规", "团队规范执行"]},
+  "related_terms": ["hooks", "settings-json", "permission-system"],
+  "tags": ["hooks", "automation", "workflow", "security"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/hooks"
+}

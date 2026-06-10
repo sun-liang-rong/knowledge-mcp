@@ -1,0 +1,24 @@
+{
+  "id": "nodejs_nestjs",
+  "term": "NestJS",
+  "translation": "NestJS框架",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Node.js",
+  "difficulty": "intermediate",
+  "definition": "一个渐进式Node.js框架，结合了面向对象编程(OOP)、函数式编程(FP)和函数响应式编程(FRP)的思想，底层默认基于Express，可切换为Fastify。",
+  "actual_meaning": "NestJS借鉴了Angular的架构思想，采用模块化、依赖注入和装饰器驱动的开发模式。它将应用组织为Module、Controller、Service三层结构，内置了大量企业级特性如管道、守卫、拦截器等，非常适合大型团队协作开发。",
+  "when_used": "1. 企业级中大型Node.js项目\n2. 团队需要统一的代码组织架构\n3. 需要内置的依赖注入和模块化系统\n4. 从Angular/Java Spring背景转向Node.js开发",
+  "example": "```javascript\nimport { Controller, Get, Injectable, Module } from '@nestjs/common';\n\n@Injectable()\nclass AppService {\n  getHello(): string {\n    return 'Hello NestJS!';\n  }\n}\n\n@Controller()\nclass AppController {\n  constructor(private readonly appService: AppService) {}\n\n  @Get()\n  getHello(): string {\n    return this.appService.getHello();\n  }\n}\n\n@Module({\n  controllers: [AppController],\n  providers: [AppService],\n})\nclass AppModule {}\n```",
+  "common_misunderstanding": "1. 误以为NestJS只能配合TypeScript使用，实际上也支持纯JavaScript\n2. 误以为NestJS只能基于Express，实际上可以通过适配器切换为Fastify获得更高性能",
+  "error_cases": [
+    {"error": "Nest can't resolve dependencies of the XService", "description": "依赖注入失败，通常是模块未正确注册Provider", "solution": "确保相关Service在对应Module的providers数组中注册"},
+    {"error": "UnknownDependenciesException", "description": "循环依赖导致注入失败", "solution": "使用forwardRef()打破循环依赖，或重构模块结构"}
+  ],
+  "related_terms": ["fastify", "express", "typescript", "prisma"],
+  "tags": ["nodejs", "Node.js", "framework", "enterprise", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

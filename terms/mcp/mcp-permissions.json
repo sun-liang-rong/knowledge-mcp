@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_permissions",
+  "term": "MCP Permissions",
+  "translation": "MCP权限",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "advanced",
+  "definition": "MCP协议中控制Client对Server提供的工具、资源和提示词模板的访问权限的机制，确保只有被授权的操作才能被执行。",
+  "actual_meaning": "MCP Server可以在不同粒度上控制权限：工具级别的调用权限、资源级别的读取权限、以及特定操作的执行权限。Client在调用前需要确认权限，Server在执行前需要验证授权。用户通常需要在Client端明确批准工具调用。",
+  "when_used": "需要控制AI对敏感操作的访问、实施最小权限原则、企业环境中合规性要求。",
+  "example": "# MCP权限控制示例\n# Client端权限配置\n{\n  \"permissions\": {\n    \"tools\": {\n      \"search_database\": \"allowed\",\n      \"delete_record\": \"requires_approval\",\n      \"send_email\": \"denied\"\n    },\n    \"resources\": {\n      \"file:///public/*\": \"allowed\",\n      \"file:///private/*\": \"denied\"\n    }\n  }\n}",
+  "best_practices": ["实施最小权限原则，默认拒绝敏感操作", "高风险操作要求用户显式确认", "定期审计权限配置和调用日志"],
+  "common_mistakes": ["权限配置过于宽松导致安全风险", "忽略资源级别的权限控制", "用户审批流程过于繁琐影响体验"],
+  "error_cases": [{"error": "LLM尝试调用未授权的工具导致操作失败", "solution": "在系统提示词中明确告知模型可用和不可用的工具范围"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["mcp-auth", "mcp-tools"], "next_skills": ["mcp-security"], "related_skills": ["mcp-annotations", "mcp-roots"], "scenarios": ["企业安全合规", "敏感操作审批", "多租户权限隔离"]},
+  "related_terms": ["mcp-security", "mcp-auth", "mcp-annotations"],
+  "tags": ["mcp", "permissions", "security", "access-control"],
+  "source": "MCP Specification - Security Best Practices"
+}

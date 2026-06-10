@@ -1,0 +1,20 @@
+{
+  "id": "vue_chart-integration",
+  "term": "Chart Integration",
+  "translation": "图表集成",
+  "layer": "最佳实践层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "在Vue应用中集成数据可视化图表的技术方案，常用ECharts、Chart.js、D3.js等库配合Vue封装组件使用。",
+  "实际_meaning": "在实际开发中用于数据仪表盘、统计报表、实时数据监控等场景，需要处理图表的响应式更新、主题适配、大量数据的性能优化。",
+  "实际_meaning": "在实际开发中用于数据仪表盘、统计报表、实时数据监控等场景，需要处理图表的响应式更新、主题适配、大量数据的性能优化。",
+  "when_used": "数据仪表盘、统计分析页面、实时监控大屏、报表可视化等场景。",
+  "example": "<template>\n  <div ref=\"chartRef\" style=\"width: 600px; height: 400px\"></div>\n</template>\n<script setup>\nimport { ref, onMounted, watch, onUnmounted } from 'vue'\nimport * as echarts from 'echarts'\nconst chartRef = ref(null)\nlet chart = null\nonMounted(() => {\n  chart = echarts.init(chartRef.value)\n  chart.setOption(option)\n})\n</script>",
+  "best_practices": ["使用markRaw避免ECharts实例被代理", "在组件卸载时调用dispose销毁图表实例", "使用ResizeObserver响应容器大小变化"],
+  "common_mistakes": ["图表实例被响应式代理导致报错", "组件卸载未销毁图表导致内存泄漏", "图表容器尺寸为0导致不显示"],
+  "error_cases": [{"error": "ECharts图表不显示", "solution": "检查容器是否有明确的宽高，确保在DOM挂载后初始化"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_component", "vue_lifecycle"], "next_skills": ["vue_dashboard", "vue_data-visualization"], "related_skills": ["vue_mark-raw", "vue_performance"], "scenarios": ["数据仪表盘", "报表", "实时监控", "数据大屏"]},
+  "related_terms": ["ECharts", "Chart.js", "D3.js", "data-visualization"],
+  "tags": ["图表", "数据可视化", "ECharts", "仪表盘"],
+  "source": "Vue社区最佳实践"
+}

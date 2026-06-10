@@ -1,0 +1,27 @@
+{
+  "id": "react_react-hook-form",
+  "term": "React Hook Form",
+  "translation": "React Hook Form 表单库",
+  "layer": "框架层",
+  "category": "react",
+  "sub_category": "表单管理",
+  "difficulty": "intermediate",
+  "definition": "React Hook Form是一个基于React Hook的表单管理库，通过非受控组件和ref注册表单字段，最小化重渲染次数，内置表单验证、错误处理和表单状态管理。",
+  "actual_meaning": "React Hook Form的核心是useForm Hook，通过register函数将表单字段注册到表单管理器，而非使用受控组件的onChange/value模式。这种方式减少了受控组件的重渲染，性能优于传统受控表单。它支持与Zod、Yup、Joi等验证库集成（通过resolver），提供useFormContext实现跨组件表单访问，useController用于集成第三方UI组件库。",
+  "when_used": "1. 表单字段较多、交互复杂，需要优化表单性能减少重渲染\n2. 需要复杂的表单验证逻辑，希望与Zod等验证库集成\n3. 使用Ant Design、MUI等UI组件库，需要统一管理表单状态",
+  "example": "```jsx\nimport { useForm, useFieldArray, FormProvider } from 'react-hook-form';\nimport { zodResolver } from '@hookform/resolvers/zod';\nimport { z } from 'zod';\n\n// 定义验证Schema\nconst schema = z.object({\n  name: z.string().min(2, '名字至少2个字符'),\n  email: z.string().email('邮箱格式不正确'),\n  tags: z.array(z.object({ value: z.string() })).min(1, '至少一个标签'),\n});\n\nfunction UserForm() {\n  const methods = useForm({\n    resolver: zodResolver(schema),\n    defaultValues: {\n      name: '',\n      email: '',\n      tags: [{ value: '' }],\n    },\n  });\n\n  const { register, handleSubmit, control, formState: { errors } } = methods;\n  const { fields, append, remove } = useFieldArray({ control, name: 'tags' });\n\n  const onSubmit = (data) => console.log(data);\n\n  return (\n    <FormProvider {...methods}>\n      <form onSubmit={handleSubmit(onSubmit)}>\n        <input {...register('name')} placeholder=\"名字\" />\n        {errors.name && <span>{errors.name.message}</span>}\n\n        <input {...register('email')} placeholder=\"邮箱\" />\n        {errors.email && <span>{errors.email.message}</span>}\n\n        {fields.map((field, index) => (\n          <div key={field.id}>\n            <input {...register(`tags.${index}.value`)} />\n            <button type=\"button\" onClick={() => remove(index)}>删除</button>\n          </div>\n        ))}\n        <button type=\"button\" onClick={() => append({ value: '' })}>添加标签</button>\n\n        <button type=\"submit\">提交</button>\n      </form>\n    </FormProvider>\n  );\n}\n```",
+  "common_misunderstanding": "1. 混淆register和Controller的使用场景，原生HTML元素用register，第三方组件用Controller\n2. 在每次渲染时调用watch()，应使用useWatch或在handleSubmit回调中获取值以避免不必要的重渲染",
+  "error_cases": [
+    {
+      "error": "Form values not updating on submit",
+      "description": "表单提交时获取的值不是最新输入的值，通常是register未正确展开导致",
+      "solution": "确保使用展开运算符 {...register('fieldName')} 将register返回的属性正确绑定到input元素"
+    }
+  ],
+  "related_terms": ["react_zod", "react_state-management"],
+  "tags": ["react", "表单", "性能优化", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_progress",
+  "term": "MCP Progress",
+  "translation": "MCP进度通知",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中的进度通知机制，允许长时间运行的操作向Client报告当前进度，包括已完成的进度比例(progress)和总工作量(total)。",
+  "actual_meaning": "当工具执行耗时较长时（如大文件处理、复杂查询），Server可以发送progress notification更新进度。Client接收后可以向用户展示进度条或状态更新。通过progressToken关联请求和进度通知。",
+  "when_used": "长时间运行的工具操作需要进度反馈、改善用户等待体验、监控异步任务执行状态。",
+  "example": "# Server端发送进度通知\n@server.tool()\ndef process_large_file(file_path: str, ctx: Context) -> str:\n    total_lines = count_lines(file_path)\n    for i, line in enumerate(read_lines(file_path)):\n        process(line)\n        # 每100行报告一次进度\n        if i % 100 == 0:\n            await ctx.report_progress(\n                progress=i,\n                total=total_lines,\n                message=f'已处理 {i}/{total_lines} 行'\n            )\n    return '处理完成'\n\n# Client端接收进度\n# notifications/progress {progressToken, progress, total, message}",
+  "best_practices": ["合理设置进度更新频率避免通知风暴", "提供有意义的进度消息", "在进度中包含剩余时间估算"],
+  "common_mistakes": ["进度通知过于频繁导致通信开销大", "不设置total导致Client无法显示百分比", "进度消息无意义（如只有数字）"],
+  "error_cases": [{"error": "进度通知阻塞了正常的MCP消息处理", "solution": "在独立的异步任务中发送进度通知，不阻塞主处理流程"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-tools", "mcp-lifecycle"], "next_skills": ["mcp-cancellation", "mcp-logging"], "related_skills": ["mcp-annotations"], "scenarios": ["文件处理进度", "数据导入导出", "批量操作反馈"]},
+  "related_terms": ["mcp-cancellation", "mcp-tools", "mcp-logging"],
+  "tags": ["mcp", "progress", "notification", "ux"],
+  "source": "MCP Specification - Progress"
+}

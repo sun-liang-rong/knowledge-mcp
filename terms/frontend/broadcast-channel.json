@@ -1,0 +1,19 @@
+{
+  "id": "frontend_broadcast_channel",
+  "term": "BroadcastChannel",
+  "translation": "广播频道",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "浏览器提供的同源页面间通信 API，允许不同标签页、窗口或 iframe 中的同源页面通过发布-订阅模式互相传递消息。",
+  "actual_meaning": "BroadcastChannel 创建一个命名频道，同源的所有页面都可以通过 postMessage 发送消息、通过 onmessage 事件接收消息。相比 localStorage 的 storage 事件，BroadcastChannel 更直观、支持传输更多数据类型、不需要依赖 localStorage 写入。但仅限同源页面通信，跨域需使用其他方案。",
+  "when_used": "1. 多标签页状态同步\n2. 一个标签页登出时通知其他标签页\n3. 跨标签页共享实时数据\n4. 单例模式确保只有一个标签页执行任务",
+  "example": "```javascript\n// 创建广播频道\nconst channel = new BroadcastChannel('app_channel');\n\n// 发送消息\nchannel.postMessage({ type: 'logout', userId: '123' });\n\n// 接收消息\nchannel.onmessage = (event) => {\n  if (event.data.type === 'logout') {\n    window.location.href = '/login';\n  }\n};\n\n// 单例模式：确保只有一个标签页执行后台任务\nconst lock = new BroadcastChannel('task_lock');\nlet isLeader = false;\nlock.onmessage = (e) => {\n  if (e.data === 'ping') lock.postMessage('pong');\n  if (e.data === 'pong') isLeader = false;\n};\nlock.postMessage('ping');\nsetTimeout(() => {\n  if (!isLeader) {\n    isLeader = true;\n    startBackgroundTask();\n  }\n}, 100);\n\n// 清理\nchannel.close();\n```",
+  "best_practices": ["使用有意义的频道名称", "通信完成后调用 close() 释放资源", "传输数据使用结构化克隆算法兼容的格式", "配合 MessageChannel 处理需要回复的场景"],
+  "common_mistakes": ["忘记 close() 导致资源泄漏", "跨域使用 BroadcastChannel 不生效", "传输不可克隆的对象（如 DOM 元素）", "未处理消息来源的区分"],
+  "error_cases": [{"error": "Failed to execute 'postMessage' on 'BroadcastChannel'", "solution": "传输的数据包含不可结构化克隆的类型，改用可序列化的数据"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["channel-messaging"], "next_skills": ["service-worker"], "related_skills": ["indexeddb", "local-storage"], "scenarios": ["多标签页同步", "跨页面通信", "单例模式"]},
+  "related_terms": ["channel-messaging", "service-worker", "local-storage"],
+  "tags": ["frontend", "通信", "多标签页"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "javascript_for_in",
+  "term": "for...in Loop",
+  "translation": "for...in 循环",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "for...in 语句遍历对象的所有可枚举属性键（包括继承的属性），以任意顺序迭代。",
+  "actual_meaning": "主要用于遍历对象的属性名，由于会遍历原型链上的属性，通常需要配合 hasOwnProperty 使用。遍历数组时不推荐使用。",
+  "when_used": "需要遍历对象的属性名、检查对象有哪些属性时使用。遍历数组应使用 for...of 或数组方法。",
+  "example": "const obj = { a: 1, b: 2, c: 3 };\n\n// 遍历对象属性\nfor (const key in obj) {\n  console.log(key, obj[key]); // 'a' 1, 'b' 2, 'c' 3\n}\n\n// 只遍历自身属性（排除继承属性）\nfor (const key in obj) {\n  if (obj.hasOwnProperty(key)) {\n    console.log(key, obj[key]);\n  }\n}\n\n// 不推荐用于数组\nconst arr = [10, 20, 30];\narr.foo = 'bar'; // 添加非数字属性\nfor (const key in arr) {\n  console.log(key); // '0', '1', '2', 'foo' 包含非数字键！\n}",
+  "best_practices": ["遍历对象时配合 hasOwnProperty 或 Object.hasOwn()", "遍历数组优先使用 for...of 或 forEach", "需要有序遍历使用 Object.keys/values/entries", "不要依赖 for...in 的迭代顺序"],
+  "common_mistakes": ["遍历数组时会包含原型链上的属性", "迭代顺序不保证（虽然现代引擎基本按插入顺序）", "会遍历继承的可枚举属性"],
+  "error_cases": [{"error": "遍历结果包含意外属性", "solution": "使用 hasOwnProperty 过滤或改用 Object.keys()"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_objects"], "next_skills": ["javascript_for_of", "javascript_object_keys_values_entries"], "related_skills": ["javascript_prototype", "javascript_in_operator"], "scenarios": ["对象属性遍历", "对象属性检查"]},
+  "related_terms": ["for...of", "Object.keys", "hasOwnProperty", "in-operator"],
+  "tags": ["loop", "iteration", "object", "enumeration"],
+  "source": "ECMAScript Specification"
+}

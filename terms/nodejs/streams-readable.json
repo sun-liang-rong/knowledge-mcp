@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_streams-readable",
+  "term": "Readable Stream",
+  "translation": "可读流",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 中可以从中读取数据的源流，如文件读取流、HTTP 请求体、标准输入等。",
+  "actual_meaning": "分为流动模式（flowing）和暂停模式（paused）。流动模式自动读取数据通过 data 事件传递；暂停模式需手动调用 read()。pipe() 自动切换为流动模式。",
+  "when_used": "读取文件、接收 HTTP 请求体、处理网络数据、读取用户输入。",
+  "example": "const fs = require('fs');\n\n// 流动模式\nconst rs = fs.createReadStream('large-file.txt', { encoding: 'utf8' });\nrs.on('data', (chunk) => console.log(chunk));\nrs.on('end', () => console.log('Done'));\n\n// 暂停模式\nconst rs2 = fs.createReadStream('file.txt');\nrs2.on('readable', () => {\n  let chunk;\n  while ((chunk = rs2.read()) !== null) {\n    console.log(chunk);\n  }\n});\n\n// 使用 pipe\nrs.pipe(process.stdout);",
+  "best_practices": ["大文件处理使用流式读取而非 readFile", "使用 pipe() 自动管理背压和数据流", "监听 error 事件处理读取失败"],
+  "common_mistakes": ["用 readFile 读取大文件导致内存溢出", "不处理背压导致数据丢失", "暂停模式下不监听 readable 事件"],
+  "error_cases": [{"error": "ERR_STREAM_READ_NOT_IMPLEMENTED", "solution": "自定义可读流必须实现 _read 方法"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["event-emitter"], "next_skills": ["streams-writable", "streams-transform"], "related_skills": ["streams-writable", "streams-pipeline"], "scenarios": ["大文件读取", "网络数据接收", "数据管道"]},
+  "related_terms": ["pipe", "data", "readable", "backpressure", "highWaterMark"],
+  "tags": ["stream", "io", "data-input"],
+  "source": "Node.js Documentation"
+}

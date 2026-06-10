@@ -1,0 +1,51 @@
+{
+  "id": "testing_e2e",
+  "term": "E2E Testing",
+  "translation": "端到端测试",
+  "category": "testing",
+  "sub_category": "测试方法",
+  "difficulty": "advanced",
+  "definition": "从用户角度测试整个应用程序流程的测试方法。",
+  "实际含义": "端到端测试（E2E）模拟真实用户操作，测试整个应用流程。它验证多个模块和系统的集成是否正确。E2E测试能发现单元测试和集成测试无法发现的问题，但执行速度慢、维护成本高。常用工具包括Cypress、Playwright、Selenium等。",
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["unit_testing", "integration_testing"],
+    "next_skills": ["ci_cd", "performance_testing"],
+    "related_skills": ["cypress", "playwright", "testing_library"],
+    "scenarios": ["验证用户流程", "回归测试", "跨浏览器测试"]
+  },
+  "when_used": [
+    "验证用户关键流程时",
+    "测试前后端集成时",
+    "测试跨浏览器兼容性时",
+    "回归测试时"
+  ],
+  "example": "```typescript\n// 1. Playwright E2E测试\nimport { test, expect } from '@playwright/test';\n\ntest.describe('User Login', () => {\n  test('should login successfully with valid credentials', async ({ page }) => {\n    // 访问登录页\n    await page.goto('/login');\n    \n    // 填写表单\n    await page.fill('[data-testid=email]', 'user@example.com');\n    await page.fill('[data-testid=password]', 'password123');\n    \n    // 点击登录按钮\n    await page.click('[data-testid=login-button]');\n    \n    // 验证登录成功\n    await expect(page).toHaveURL('/dashboard');\n    await expect(page.locator('[data-testid=welcome]')).toContainText('Welcome');\n  });\n  \n  test('should show error with invalid credentials', async ({ page }) => {\n    await page.goto('/login');\n    \n    await page.fill('[data-testid=email]', 'wrong@example.com');\n    await page.fill('[data-testid=password]', 'wrongpassword');\n    await page.click('[data-testid=login-button]');\n    \n    // 验证错误消息\n    await expect(page.locator('[data-testid=error]')).toBeVisible();\n    await expect(page.locator('[data-testid=error]')).toContainText('Invalid credentials');\n  });\n});\n\n// 2. 购物车E2E测试\ntest.describe('Shopping Cart', () => {\n  test('should complete checkout process', async ({ page }) => {\n    // 登录\n    await page.goto('/login');\n    await page.fill('[data-testid=email]', 'user@example.com');\n    await page.fill('[data-testid=password]', 'password123');\n    await page.click('[data-testid=login-button]');\n    \n    // 浏览商品\n    await page.goto('/products');\n    await page.click('[data-testid=product-1]');\n    \n    // 添加到购物车\n    await page.click('[data-testid=add-to-cart]');\n    await expect(page.locator('[data-testid=cart-count]')).toContainText('1');\n    \n    // 进入购物车\n    await page.click('[data-testid=cart-icon]');\n    await expect(page).toHaveURL('/cart');\n    \n    // 结账\n    await page.click('[data-testid=checkout-button]');\n    await page.fill('[data-testid=card-number]', '4242424242424242');\n    await page.fill('[data-testid=expiry]', '12/25');\n    await page.fill('[data-testid=cvv]', '123');\n    await page.click('[data-testid=place-order]');\n    \n    // 验证订单成功\n    await expect(page).toHaveURL('/order-confirmation');\n    await expect(page.locator('[data-testid=order-success]')).toBeVisible();\n  });\n});\n\n// 3. 自定义命令\n// support/commands.ts\ndeclare global {\n  namespace Cypress {\n    interface Chainable {\n      login(email: string, password: string): Chainable<void>;\n    }\n  }\n}\n\nCypress.Commands.add('login', (email, password) => {\n  cy.session([email, password], () => {\n    cy.visit('/login');\n    cy.get('[data-testid=email]').type(email);\n    cy.get('[data-testid=password]').type(password);\n    cy.get('[data-testid=login-button]').click();\n    cy.url().should('include', '/dashboard');\n  });\n});\n\n// 使用自定义命令\ndescribe('Dashboard', () => {\n  beforeEach(() => {\n    cy.login('user@example.com', 'password123');\n  });\n  \n  it('should display user info', () => {\n    cy.visit('/dashboard');\n    cy.get('[data-testid=user-name]').should('contain', 'John');\n  });\n});\n\n// 4. 页面对象模式\nclass LoginPage {\n  visit() {\n    cy.visit('/login');\n  }\n  \n  fillEmail(email: string) {\n    cy.get('[data-testid=email]').type(email);\n  }\n  \n  fillPassword(password: string) {\n    cy.get('[data-testid=password]').type(password);\n  }\n  \n  submit() {\n    cy.get('[data-testid=login-button]').click();\n  }\n  \n  login(email: string, password: string) {\n    this.visit();\n    this.fillEmail(email);\n    this.fillPassword(password);\n    this.submit();\n  }\n}\n\n// 使用页面对象\nconst loginPage = new LoginPage();\n\ntest('should login', () => {\n  loginPage.login('user@example.com', 'password123');\n  cy.url().should('include', '/dashboard');\n});\n```",
+  "common_misunderstanding": [
+    "E2E测试替代所有测试：应该与单元测试、集成测试配合",
+    "E2E测试很稳定：E2E测试容易受环境影响",
+    "测试越多越好：应该测试关键路径"
+  ],
+  "error_cases": [
+    {
+      "error": "测试不稳定",
+      "description": "测试时而通过时而失败",
+      "solution": "增加等待时间，使用稳定的选择器"
+    },
+    {
+      "error": "测试执行慢",
+      "description": "测试套件执行时间过长",
+      "solution": "并行执行，只测试关键路径"
+    },
+    {
+      "error": "维护成本高",
+      "description": "UI变更导致大量测试失败",
+      "solution": "使用页面对象模式，稳定的选择器"
+    }
+  ],
+  "related_terms": ["cypress", "playwright", "selenium", "testing_library"],
+  "tags": ["测试", "E2E", "Playwright", "Cypress"],
+  "source": "Playwright文档, Cypress文档, Testing Library文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

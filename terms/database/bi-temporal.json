@@ -1,0 +1,19 @@
+{
+  "id": "database_bi-temporal",
+  "term": "Bitemporal Data",
+  "translation": "双时态数据",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "expert",
+  "definition": "同时记录数据的有效时间(valid time)和事务时间(transaction time)两个维度的时间信息",
+  "actual_meaning": "Valid Time记录数据在现实世界中为真的时间，Transaction Time记录数据在数据库中被记录的时间，用于金融和合规领域",
+  "when_used": "金融交易记录、保险合同、法规合规、数据审计",
+  "example": "-- 双时态表\nCREATE TABLE contracts (\n  id INT,\n  amount DECIMAL,\n  valid_from DATE,  -- 有效开始时间\n  valid_to DATE,    -- 有效结束时间\n  trans_from TIMESTAMP, -- 事务开始时间\n  trans_to TIMESTAMP    -- 事务结束时间\n);\n\n-- 查询某合同在2023年的历史状态\nSELECT * FROM contracts\nWHERE id = 100\nAND valid_from <= '2023-12-31'\nAND valid_to > '2023-01-01'\nAND trans_from <= CURRENT_TIMESTAMP;",
+  "best_practices": ["理解两个时间维度的含义", "设计合理的索引", "制定数据保留策略"],
+  "common_mistakes": ["混淆valid time和transaction time", "不索引时间列导致查询慢"],
+  "error_cases": [{"error": "查询逻辑错误导致返回错误的历史版本", "solution": "明确区分两个时间维度的查询条件"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["时态查询", "数据库设计"], "next_skills": [], "related_skills": ["temporal-query", "data-lineage"], "scenarios": ["金融系统", "合规审计"]},
+  "related_terms": ["temporal-query", "flashback-query", "data-lineage"],
+  "tags": ["时态", "金融", "合规"],
+  "source": "数据库设计"
+}

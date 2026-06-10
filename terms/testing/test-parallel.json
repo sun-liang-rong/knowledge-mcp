@@ -1,0 +1,19 @@
+{
+  "id": "testing_test-parallel",
+  "term": "Test Parallel",
+  "translation": "并行测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "同时在多个进程或线程中运行测试用例以缩短总执行时间的技术。",
+  "实际_mean义": "并行测试利用多核CPU同时执行独立的测试。Jest默认使用worker进程并行，Vitest支持线程级并行。需要注意测试间的隔离，避免共享状态导致竞争条件。测试并行度通常设置为CPU核心数。",
+  "when_used": "1. 大型测试套件加速\n2. CI/CD时间优化\n3. 多核机器利用",
+  "example": "```javascript\n// Vitest并行配置\n// vitest.config.ts\nexport default defineConfig({\n  test: {\n    // 并行执行\n    pool: 'threads',  // 或 'forks', 'vmThreads'\n    poolOptions: {\n      threads: {\n        minThreads: 1,\n        maxThreads: 4  // 最大并行数\n      }\n    },\n    // 文件级并行\n    fileParallelism: true,\n    // 测试级并行（describe块内）\n    sequence: {\n      concurrent: true  // 同级测试并发执行\n    }\n  }\n});\n\n// 并行测试标记\ndescribe('Parallel Tests', () => {\n  // 这些测试会并行执行\n  it.concurrent('test 1', async () => {\n    await delay(1000);\n    expect(true).toBe(true);\n  });\n  \n  it.concurrent('test 2', async () => {\n    await delay(1000);\n    expect(true).toBe(true);\n  });\n  \n  it.concurrent('test 3', async () => {\n    await delay(1000);\n    expect(true).toBe(true);\n  });\n  // 总时间约1秒而非3秒\n});\n\n// Jest并行配置\n// jest.config.js\nmodule.exports = {\n  maxWorkers: '50%',  // 使用50%的CPU核心\n  // 或指定数量\n  // maxWorkers: 4\n};\n\n// 测试分片（CI中并行）\n// GitHub Actions matrix strategy:\n// strategy:\n//   matrix:\n//     shard: [1, 2, 3, 4]\n// - run: npx vitest --shard=${{ matrix.shard }}/4\n```",
+  "best_practices": ["并行度设置为CPU核心数", "确保测试间无共享状态", "使用文件级并行", "CI中使用矩阵策略分片"],
+  "common_mistakes": ["测试间有共享状态导致竞争", "并行度设置不当", "不测试并行稳定性", "忽略资源竞争问题"],
+  "error_cases": [{"error": "测试不稳定", "solution": "检查共享状态，确保测试隔离"}, {"error": "资源竞争", "solution": "使用独立数据库，避免端口冲突"}, {"error": "并行效率低", "solution": "优化测试粒度，合理分配任务"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["test-runner", "test-ci"], "next_skills": ["test-sharding", "test-ci"], "related_skills": ["test-sharding", "test-ci", "test-runner"], "scenarios": ["CI加速", "大型套件优化", "资源利用"]},
+  "related_terms": ["test-sharding", "test-ci", "test-runner"],
+  "tags": ["测试", "并行测试", "性能优化", "CI/CD"],
+  "source": "Vitest并行文档, Jest并行文档"
+}

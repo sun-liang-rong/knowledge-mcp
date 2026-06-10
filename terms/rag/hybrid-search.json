@@ -1,0 +1,21 @@
+{
+  "id": "rag_hybrid_search",
+  "term": "Hybrid Search",
+  "translation": "混合搜索",
+  "layer": "框架层",
+  "category": "rag",
+  "sub_category": "检索增强生成",
+  "difficulty": "intermediate",
+  "definition": "结合向量语义搜索和传统关键词搜索的检索策略，兼具两者优势。",
+  "actual_meaning": "Hybrid Search通过融合语义搜索和关键词搜索的结果来提升检索质量。语义搜索擅长理解意图，关键词搜索擅长精确匹配。使用RRF(Reciprocal Rank Fusion)等算法融合两路结果，能覆盖更多相关文档。",
+  "when_used": "1. 单一搜索方式效果不佳\n2. 查询包含专有名词\n3. 需要兼顾语义和精确匹配\n4. 提升检索的召回率",
+  "example": "```python\n# 语义搜索结果\nsemantic_results = vector_db.search(query, top_k=20)\n# 关键词搜索结果\nkeyword_results = bm25_search(query, top_k=20)\n# RRF融合\nfinal_results = reciprocal_rank_fusion([semantic_results, keyword_results])\n```",
+  "common_misunderstanding": "1. 融合权重需要根据场景调整\n2. 不是所有场景都需要混合搜索\n3. 忽略两路搜索的延迟累加",
+  "error_cases": [{"error": "结果冲突", "description": "两路搜索返回矛盾的结果", "solution": "使用更智能的融合算法和权重调整"}],
+  "related_terms": ["vector_search", "bm25", "reranking", "reciprocal_rank_fusion"],
+  "tags": ["rag", "检索增强生成", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

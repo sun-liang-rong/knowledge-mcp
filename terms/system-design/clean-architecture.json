@@ -1,0 +1,32 @@
+{
+  "id": "clean_architecture",
+  "term": "Clean Architecture",
+  "translation": "整洁架构",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "advanced",
+  "definition": "整洁架构是Robert C. Martin提出的分层架构模式，核心思想是依赖方向从外向内指向领域层，业务逻辑与框架、数据库、UI完全解耦。",
+  "actual_meaning": "在实际开发中，整洁架构将系统分为四层：实体层(Entities)包含核心业务规则；用例层(Use Cases)编排业务流程；接口适配层(Interface Adapters)做数据转换；框架与驱动层(Frameworks & Drivers)处理外部依赖。核心原则是依赖规则：内层不知道外层的存在，外层依赖内层的抽象。",
+  "when_used": "1. 需要长期维护、业务规则频繁变化的企业级系统\n2. 团队规模较大，需要明确的代码组织规范\n3. 需要独立于框架、数据库等外部依赖进行测试",
+  "example": "```\n外层 -> 内层依赖方向（依赖规则）:\n\n[框架/驱动层] Django, PostgreSQL, Redis\n    ↓\n[接口适配层] Controllers, Gateways, Presenters\n    ↓\n[用例层] CreateUser, PlaceOrder\n    ↓\n[实体层] User, Order, PaymentRule\n\n内层完全不知道外层的存在\n```",
+  "common_misunderstanding": "1. 认为整洁架构只适用于大型项目——中型项目也能从中受益，关键是合理划分边界\n2. 把分层理解为物理隔离——整洁架构的分层是逻辑上的依赖方向控制，不是必须拆成独立部署单元",
+  "error_cases": [
+    {
+      "error": "依赖方向反转：内层代码直接import外层模块",
+      "description": "领域实体直接依赖数据库ORM或Web框架",
+      "solution": "使用依赖注入和接口抽象，让外层实现内层定义的接口"
+    },
+    {
+      "error": "过度分层导致简单功能变得复杂",
+      "description": "一个简单的查询也要经过4层转换",
+      "solution": "对于简单CRUD可以适当简化层次，不必严格遵循所有分层"
+    }
+  ],
+  "related_terms": ["hexagonal-architecture", "solid", "onion-architecture", "ddd"],
+  "tags": ["system-design", "架构", "分层", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

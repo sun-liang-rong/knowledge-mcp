@@ -1,0 +1,21 @@
+{
+  "id": "codex_codex_model",
+  "term": "Codex",
+  "translation": "Codex代码模型",
+  "layer": "概念层",
+  "category": "codex",
+  "sub_category": "Codex模型",
+  "difficulty": "beginner",
+  "definition": "OpenAI开发的代码生成模型，基于GPT系列微调，能够理解自然语言并生成多种编程语言的代码。",
+  "actual_meaning": "Codex是GitHub Copilot的底层模型，支持数十种编程语言。它通过在大量开源代码上训练，掌握了编程模式和最佳实践。Codex已被GPT-4等更新模型取代，但其代码生成能力的基准仍然被广泛引用。",
+  "when_used": "1. 代码自动补全\n2. 自然语言转代码\n3. 代码解释和文档生成\n4. 代码翻译和重构",
+  "example": "```python\nimport openai\n\nresponse = openai.Completion.create(\n    model=\"code-davinci-002\",\n    prompt=\"# 计算斐波那契数列\\ndef fibonacci(n):\",\n    max_tokens=200\n)\nprint(response.choices[0].text)\n```",
+  "common_misunderstanding": "1. Codex已不是最新的代码模型\n2. 生成的代码需要人工审查\n3. 不理解业务逻辑，只理解代码模式",
+  "error_cases": [{"error": "代码幻觉", "description": "生成看似正确但有隐藏bug的代码", "solution": "始终进行代码审查和测试验证"}],
+  "related_terms": ["gpt_4", "github_copilot", "code_generation", "ai_assistant"],
+  "tags": ["codex", "Codex模型", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

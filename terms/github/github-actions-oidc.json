@@ -1,0 +1,19 @@
+{
+  "id": "github_github-actions-oidc",
+  "term": "GitHub Actions OIDC",
+  "translation": "GitHub Actions OIDC身份验证",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "advanced",
+  "definition": "GitHub Actions的OpenID Connect（OIDC）身份验证机制，允许工作流直接获取云服务（AWS、Azure、GCP）的临时凭证，无需存储长期密钥。",
+  "actual_meaning": "OIDC消除了在GitHub Secrets中存储云服务长期凭证的需求。工作流运行时自动获取JWT token，云服务验证token后颁发临时凭证。更安全且无需轮换密钥。",
+  "when_used": "1. AWS部署无需存储Access Key\n2. Azure/GCP的免密钥访问\n3. 多仓库共享云资源访问\n4. 合规要求禁止存储长期密钥\n5. 简化密钥管理流程",
+  "example": "```yaml\n# 在工作流中启用OIDC\npermissions:\n  id-token: write\n  contents: read\n\njobs:\n  deploy-aws:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Configure AWS credentials\n        uses: aws-actions/configure-aws-credentials@v4\n        with:\n          role-to-assume: arn:aws:iam::123456789012:role/github-actions\n          aws-region: ap-southeast-1\n\n      - name: Deploy to S3\n        run: aws s3 sync ./dist s3://my-bucket\n\n  deploy-azure:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: azure/login@v1\n        with:\n          client-id: ${{ secrets.AZURE_CLIENT_ID }}\n          tenant-id: ${{ secrets.AZURE_TENANT_ID }}\n          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}\n\n  deploy-gcp:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: google-github-actions/auth@v2\n        with:\n          workload_identity_provider: projects/123/locations/global/workloadIdentityPools/github/providers/github\n          service_account: github-actions@project.iam.gserviceaccount.com\n```",
+  "best_practices": ["优先使用OIDC而非长期密钥", "在云服务端限制信任的仓库和分支", "使用最小权限的IAM角色"],
+  "common_mistakes": ["忘记设置id-token: write权限", "云服务端信任配置不正确", "未限制可触发的分支"],
+  "error_cases": [{"error": "OIDC token not available", "solution": "确认permissions中包含id-token: write"}, {"error": "AssumeRoleWithWebIdentity failed", "solution": "检查云服务端的OIDC provider和trust policy配置"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["github-token-permissions", "github-environments"], "next_skills": [], "related_skills": ["github-secrets"], "scenarios": ["云部署", "安全管理"]},
+  "related_terms": ["github-token-permissions", "github-secrets", "github-environments"],
+  "tags": ["github", "actions", "oidc", "security", "cloud"],
+  "source": "GitHub Actions文档 OIDC"
+}

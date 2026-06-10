@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_mongoose-nestjs",
+  "term": "Mongoose Integration",
+  "translation": "Mongoose 集成",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS 与 Mongoose ODM 的集成，提供 MongoDB 数据库的类型安全操作。",
+  "actual_meaning": "Mongoose 是 MongoDB 最流行的 ODM，NestJS 通过 @nestjs/mongoose 模块提供深度集成，支持 Schema 定义和依赖注入。",
+  "when_used": "使用 MongoDB 数据库、需要 Schema 验证、或管理 MongoDB 文档关系时。",
+  "example": "```typescript\nimport { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';\nimport { HydratedDocument } from 'mongoose';\nimport { MongooseModule } from '@nestjs/mongoose';\n\n// Schema 定义\n@Schema()\nexport class User {\n  @Prop({ required: true })\n  name: string;\n\n  @Prop({ required: true, unique: true })\n  email: string;\n\n  @Prop({ default: Date.now })\n  createdAt: Date;\n}\n\nexport type UserDocument = HydratedDocument<User>;\nexport const UserSchema = SchemaFactory.createForClass(User);\n\n// 模块配置\n@Module({\n  imports: [\n    MongooseModule.forRoot('mongodb://localhost/nest'),\n    MongooseModule.forFeature([{ name: User.name, schema: UserSchema }]),\n  ],\n})\nexport class AppModule {}\n\n// Service 中使用\n@Injectable()\nexport class UsersService {\n  constructor(\n    @InjectModel(User.name)\n    private userModel: Model<UserDocument>,\n  ) {}\n\n  async findAll() {\n    return this.userModel.find().exec();\n  }\n\n  async create(data: CreateUserDto) {\n    return new this.userModel(data).save();\n  }\n}\n```",
+  "best_practices": ["使用装饰器定义 Schema", "使用 DTO 验证输入数据", "创建索引优化查询"],
+  "common_mistakes": ["不使用 exec() 导致查询不执行", "不创建索引导致查询慢"],
+  "error_cases": [{"error": "Model not registered", "solution": "检查 forFeature 配置"}, {"error": "Validation failed", "solution": "检查 Schema 验证规则"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["module", "dependency-injection"], "next_skills": [], "related_skills": ["typeorm-nestjs", "prisma-nestjs"], "scenarios": ["MongoDB 操作", "文档数据库", "Schema 管理"]},
+  "related_terms": ["typeorm-nestjs", "prisma-nestjs"],
+  "tags": ["mongoose", "mongodb", "odm"],
+  "source": "https://docs.nestjs.com/techniques/mongodb"
+}

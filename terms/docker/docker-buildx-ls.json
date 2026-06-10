@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_buildx_ls",
+  "term": "Docker Buildx List",
+  "translation": "Docker Buildx 列出构建器",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "beginner",
+  "definition": "docker buildx ls 命令列出所有可用的构建器实例及其状态、驱动、平台支持等信息。",
+  "actual_meaning": "管理构建器实例的基础命令，显示当前活动构建器（标有星号）、每个构建器的节点状态和健康状况。",
+  "when_used": "查看当前可用的构建器、确认构建器状态、选择要使用的构建器。",
+  "example": "docker buildx ls",
+  "best_practices": ["在切换构建器前先 ls 查看", "定期检查构建器健康状态", "清理不再使用的构建器实例"],
+  "common_mistakes": ["忽略构建器的错误状态", "未注意到构建器已失效"],
+  "error_cases": [{"error": "显示的构建器状态为 Error", "solution": "使用 docker buildx inspect 查看详情，必要时重建构建器"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["docker-multi-platform"], "next_skills": ["docker-buildx-create", "docker-buildx-use"], "related_skills": ["docker-buildx-inspect"], "scenarios": ["构建器管理", "环境状态检查"]},
+  "related_terms": ["docker-buildx-create", "docker-buildx-use", "docker-buildx-inspect"],
+  "tags": ["docker", "buildx", "management"],
+  "source": "https://docs.docker.com/engine/reference/commandline/buildx_ls/"
+}

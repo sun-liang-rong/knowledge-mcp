@@ -1,0 +1,19 @@
+{
+  "id": "cloud_speech-to-text",
+  "term": "Speech-to-Text",
+  "translation": "语音转文字",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Speech-to-Text 是 Google Cloud 的自动语音识别服务，将音频转换为文本，支持 125+ 种语言和实时流式转录。",
+  "actual_meaning": "Speech-to-Text 提供了将语音内容转化为可搜索、可分析文本的能力，支持多种音频格式和增强模型。",
+  "when_used": "需要将语音内容转换为文字，如会议记录、语音搜索或字幕生成时使用。",
+  "example": "from google.cloud import speech_v2\n\nclient = speech_v2.SpeechClient()\n\nwith open('audio.wav', 'rb') as f:\n    audio_content = f.read()\n\nconfig = speech_v2.RecognitionConfig(\n    auto_decoding_config=speech_v2.AutoDetectDecodingConfig(),\n    language_codes=['zh-CN', 'en-US'],\n    model='long',\n)\n\nrequest = speech_v2.RecognizeRequest(\n    recognizer='projects/my-project/locations/global/recognizers/_',\n    config=config,\n    content=audio_content,\n)\n\nresponse = client.recognize(request=request)\nfor result in response.results:\n    print(f'Transcript: {result.alternatives[0].transcript}')",
+  "best_practices": ["使用增强模型提高特定场景准确率", "配置说话人分离区分不同说话人", "使用流式 API 处理实时音频", "提供上下文提示提高专业术语识别率"],
+  "common_mistakes": ["音频质量差导致识别率低", "未指定正确的语言代码", "音频过长未使用长音频 API"],
+  "error_cases": [{"error": "Audio too long for synchronous recognition", "solution": "使用异步长音频识别 API 或流式 API"}, {"error": "No speech detected in audio", "solution": "检查音频文件质量和格式"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": [], "next_skills": ["natural-language"], "related_skills": ["translate", "text-to-speech"], "scenarios": ["会议转录", "语音搜索", "字幕生成", "客服分析"]},
+  "related_terms": ["natural-language", "translate"],
+  "tags": ["speech", "ai", "transcription", "google-cloud"],
+  "source": "Google Cloud Speech-to-Text Documentation"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "devops_argocd-repo",
+  "term": "ArgoCD Repository",
+  "translation": "ArgoCD 仓库配置",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "ArgoCD Repository 是在 ArgoCD 中注册的 Git 仓库连接配置，支持 HTTPS、SSH 和 GitHub App 等认证方式。",
+  "actual_meaning": "配置 ArgoCD 可以访问的 Git 仓库及其认证信息，是 Application 能够拉取清单的前提。",
+  "when_used": "需要让 ArgoCD 访问私有 Git 仓库时必须配置。",
+  "example": "apiVersion: v1\nkind: Secret\nmetadata:\n  name: repo-private\n  namespace: argocd\n  labels:\n    argocd.argoproj.io/secret-type: repository\nstringData:\n  type: git\n  url: https://github.com/org/private-repo.git\n  password: <token>\n  username: argocd",
+  "best_practices": ["使用 Kubernetes Secret 管理仓库凭证", "优先使用 GitHub App 或 Deploy Key 而非个人 Token", "定期轮换凭证", "使用 Projects 限制仓库访问范围"],
+  "common_mistakes": ["将凭证硬编码在 Application 资源中", "SSH key 格式不正确导致认证失败", "忘记给 Secret 添加 argocd.argoproj.io/secret-type 标签"],
+  "error_cases": [{"error": "repository not accessible", "solution": "检查仓库 URL 和认证凭证是否正确，确认 Secret 标签正确"}, {"error": "SSH key parse error", "solution": "确保 SSH 私钥格式正确，包含 BEGIN/END 标记"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["argocd-app"], "next_skills": ["argocd-sync"], "related_skills": ["gitops", "secrets-management"], "scenarios": ["私有仓库集成", "多仓库管理", "凭证轮换"]},
+  "related_terms": ["argocd-app", "external-secrets"],
+  "tags": ["gitops", "git", "authentication", "argocd"],
+  "source": "ArgoCD Official Documentation"
+}

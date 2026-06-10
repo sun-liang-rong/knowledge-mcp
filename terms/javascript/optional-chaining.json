@@ -1,0 +1,32 @@
+{
+  "id": "js_optional_chaining",
+  "term": "Optional Chaining",
+  "translation": "可选链",
+  "layer": "概念层",
+  "category": "javascript",
+  "sub_category": "JavaScript核心",
+  "difficulty": "beginner",
+  "definition": "可选链运算符（?.）允许读取位于连接对象链深处的属性值，而不必明确验证链中的每个引用是否有效。当引用为 null 或 undefined 时，表达式短路返回 undefined。",
+  "actual_meaning": "在实际开发中，?. 极大地简化了深层嵌套对象属性的安全访问，替代了以往需要多层 && 判断或 try-catch 的冗长写法。常用于访问 API 响应数据、DOM 元素属性、配置对象等可能存在缺失层级的场景，使代码更简洁且不易出错。",
+  "when_used": "1. 访问可能不存在的深层嵌套对象属性时\n2. 调用可能未定义的方法时\n3. 访问数组元素前判断数组是否存在\n4. 读取 API 响应中不确定的字段时",
+  "example": "```javascript\n// 对象属性访问\nconst city = user?.address?.city; // 如果 address 为 null/undefined，返回 undefined\n\n// 方法调用\nconst result = obj?.method?.(); // method 不存在时不报错\n\n// 数组访问\nconst first = arr?.[0]; // arr 为 null/undefined 时不报错\n\n// 动态属性\nconst value = obj?.[key]; // obj 不存在时不报错\n\n// 与空值合并配合\nconst name = user?.profile?.name ?? '未知用户';\n```",
+  "common_misunderstanding": "1. 认为 ?. 会处理所有类型的错误，实际上它只处理 null 和 undefined，其他错误（如对非对象使用属性访问）仍会抛出异常\n2. 滥用可选链，对每个属性都加 ?.，实际上如果某个属性一定存在，不应使用可选链，否则会掩盖真实的编程错误",
+  "error_cases": [
+    {
+      "error": "SyntaxError",
+      "description": "对赋值目标使用可选链，如 obj?.prop = value",
+      "solution": "可选链不能用于赋值，应先判断对象是否存在再赋值：if (obj) obj.prop = value;"
+    },
+    {
+      "error": "过度使用导致隐藏bug",
+      "description": "对确定存在的属性也使用 ?.，导致真正的类型错误被隐藏",
+      "solution": "只在属性确实可能为 null/undefined 时才使用可选链"
+    }
+  ],
+  "related_terms": ["nullish-coalescing", "null-undefined", "error-handling", "objects"],
+  "tags": ["javascript", "核心", "es2020", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

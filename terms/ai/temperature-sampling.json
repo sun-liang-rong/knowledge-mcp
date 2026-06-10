@@ -1,0 +1,20 @@
+{
+  "id": "ai_temperature_sampling",
+  "term": "Temperature Sampling",
+  "translation": "温度采样",
+  "layer": "算法层",
+  "category": "ai",
+  "intermediate": "intermediate",
+  "difficulty": "intermediate",
+  "definition": "通过温度参数T调整softmax输出的概率分布：T<1使分布更尖锐(更确定)，T>1使分布更平坦(更随机)。",
+  "actual_meaning": "控制LLM生成随机性的核心参数。temperature=0等价于贪心解码(最确定)，temperature=1为原始分布，越大输出越多样但可能越不连贯。",
+  "when_used": "LLM API调用时控制输出风格；需要确定性输出时设为0；需要创意输出时设为0.7-1.0；代码生成通常低温度，创意写作高温度。",
+  "example": "import openai\n# 低温度 - 确定性输出(代码生成、问答)\nresponse = openai.chat.completions.create(\n    model='gpt-4',\n    messages=[{'role': 'user', 'content': '写一个快排'}],\n    temperature=0.0\n)\n# 高温度 - 创意输出(故事、诗歌)\nresponse = openai.chat.completions.create(\n    model='gpt-4',\n    messages=[{'role': 'user', 'content': '写一首诗'}],\n    temperature=0.9\n)",
+  "best_practices": ["代码生成/问答: temperature=0", "一般对话: temperature=0.3-0.7", "创意写作: temperature=0.7-1.0", "可与top_p配合使用，通常只调一个"],
+  "common_mistakes": ["同时设置temperature和top_p导致行为不可预期", "temperature过高导致输出乱码", "需要确定性输出时未设为0"],
+  "error_cases": [{"error": "输出随机性过高，内容不连贯", "solution": "降低temperature到0.3-0.7"}, {"error": "多次调用结果不一致(需要一致性时)", "solution": "设置temperature=0"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["softmax", "top-k-sampling"], "next_skills": ["top-p-sampling", "repetition-penalty"], "related_skills": ["top-k-sampling", "beam-search"], "scenarios": ["LLM推理", "输出风格控制"]},
+  "related_terms": ["top-k-sampling", "softmax", "top-p"],
+  "tags": ["采样", "LLM", "超参数"],
+  "source": "LLM推理参数"
+}

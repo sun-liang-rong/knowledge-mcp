@@ -1,0 +1,19 @@
+{
+  "id": "js_typed_array",
+  "term": "Typed Array",
+  "translation": "类型化数组",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "提供对 ArrayBuffer 的类型化视图，以特定数据类型（如 Int32、Float64）读写二进制数据的数组类。",
+  "actual_meaning": "TypedArray 是一族构造函数（Int8Array、Uint8Array、Int16Array、Float32Array 等）的统称，它们以固定步长访问 ArrayBuffer。每种类型对应特定的字节大小和数值范围。TypedArray 支持大多数 Array 方法（map、filter、slice 等），但不支持 push/pop。",
+  "when_used": "1. 图像像素操作（Canvas ImageData）\n2. 音频数据处理（Web Audio API）\n3. WebGL 缓冲区\n4. 二进制协议实现\n5. 高性能数值计算",
+  "example": "```javascript\n// 创建 TypedArray\nconst int8 = new Int8Array([1, 2, 3]);\nconst uint8 = new Uint8Array(10); // 10 个元素\nconst float32 = new Float32Array([1.1, 2.2, 3.3]);\n\n// 共享底层 ArrayBuffer\nconst buffer = new ArrayBuffer(8);\nconst view1 = new Int32Array(buffer); // 偏移 0-3\nconst view2 = new Int32Array(buffer, 4); // 偏移 4-7\nview1[0] = 42;\nview2[0] = 100;\n\n// 图像像素操作\nconst canvas = document.createElement('canvas');\nconst ctx = canvas.getContext('2d');\nconst imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);\nconst pixels = imageData.data; // Uint8ClampedArray\n\nfor (let i = 0; i < pixels.length; i += 4) {\n  pixels[i] = 255 - pixels[i];     // R 反转\n  pixels[i + 1] = 255 - pixels[i + 1]; // G\n  pixels[i + 2] = 255 - pixels[i + 2]; // B\n  // pixels[i + 3] 是 Alpha\n}\nctx.putImageData(imageData, 0, 0);\n\n// 高性能计算\nconst data = new Float64Array(1000000);\nfor (let i = 0; i < data.length; i++) {\n  data[i] = Math.sin(i * 0.01);\n}\n```",
+  "best_practices": ["根据数据范围选择合适的 TypedArray 类型", "使用 Uint8Array 处理二进制数据", "TypedArray 的方法返回新数组而非修改原数组", "注意字节对齐和大小端问题"],
+  "common_mistakes": ["TypedArray 的 length 是元素数而非字节数", "不同类型的 TypedArray 看到相同 buffer 的不同视图", "TypedArray 不支持 push/pop", "混淆 Uint8Array 和 Uint8ClampedArray（溢出处理不同）"],
+  "error_cases": [{"error": "Invalid typed array length", "solution": "TypedArray 长度不能为负数或超过 ArrayBuffer 容量"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["arraybuffer"], "next_skills": ["dataview", "shared-arraybuffer"], "related_skills": ["atomics", "dataview"], "scenarios": ["图像处理", "音频处理", "WebGL"]},
+  "related_terms": ["arraybuffer", "dataview", "shared-arraybuffer"],
+  "tags": ["javascript", "ES6", "二进制", "数组"],
+  "source": "开发者知识图谱"
+}

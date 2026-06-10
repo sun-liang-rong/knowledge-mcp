@@ -1,0 +1,20 @@
+{
+  "id": "react_react-use-action-state",
+  "term": "useActionState",
+  "translation": "动作状态钩子",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "React 19提供的钩子，用于管理基于action的状态更新，自动处理pending状态、错误和表单数据，替代之前实验性的useFormState。",
+  "实际_meaning": "在实际开发中用于处理表单提交、Server Actions调用后的状态管理，返回当前状态、dispatch action函数和pending标志。",
+  "实际_meaning": "在实际开发中用于处理表单提交、Server Actions调用后的状态管理，返回当前状态、dispatch action函数和pending标志。",
+  "when_used": "表单需要服务端验证、操作后返回新状态、需要追踪action执行状态时使用。",
+  "example": "async function addToCart(prevState, productId) {\n  'use server'\n  const cart = await Cart.add(productId)\n  if (cart.error) return { error: cart.error }\n  return { success: true, cart }\n}\nfunction CartForm({ productId }) {\n  const [state, formAction, isPending] = useActionState(addToCart, null)\n  return (\n    <form action={formAction}>\n      <input type=\"hidden\" name=\"productId\" value={productId} />\n      <button disabled={isPending}>{isPending ? '添加中...' : '加入购物车'}</button>\n      {state?.error && <p>{state.error}</p>}\n    </form>\n  )\n}",
+  "best_practices": ["在action函数中返回有意义的状态", "使用isPending禁用交互", "初始状态应与action返回结构一致"],
+  "common_mistakes": ["action函数签名错误（应接收prevState和formData）", "未处理action中的异常", "初始状态与返回类型不匹配"],
+  "error_cases": [{"error": "useActionState状态未更新", "solution": "确保action函数返回新状态，检查action是否正确标记了'use server'"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["react_form-action", "react_server-actions"], "next_skills": ["react_use-optimistic", "react_server-actions-patterns"], "related_skills": ["react_form-action", "react_use-form-status"], "scenarios": ["表单验证", "Server Actions", "操作状态管理"]},
+  "related_terms": ["useFormStatus", "useOptimistic", "Server Actions", "form-actions"],
+  "tags": ["React 19", "表单", "Server Actions", "状态管理"],
+  "source": "React官方文档"
+}

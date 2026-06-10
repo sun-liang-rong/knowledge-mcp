@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_latency",
+  "term": "Agent Latency Optimization",
+  "translation": "智能体延迟优化",
+  "layer": "最佳实践层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "对Agent系统端到端响应时间的监控和优化，Agent延迟 = LLM推理延迟 + 工具调用延迟 + 网络延迟，多轮迭代会线性累积延迟。",
+  "实际_mean义": "Agent的延迟问题比普通LLM调用更严重：每轮循环都需要一次LLM推理（数百ms到数秒），加上工具调用延迟，复杂任务可能需要数秒到数十秒。优化方向包括：流式输出、并行工具调用、减少推理轮次、使用更快的模型等。",
+  "when_used": "Agent响应速度不满足用户体验要求、需要优化交互延迟、大规模部署的性能优化。",
+  "example": "# Agent延迟优化策略\n\n# 1. 流式输出 - 边生成边展示\nasync def stream_agent(agent, input):\n    async for chunk in agent.astream(input):\n        yield chunk  # 逐token输出\n\n# 2. 并行工具调用\nasync def parallel_tool_calls(tool_calls):\n    tasks = [execute_tool(tc) for tc in tool_calls]\n    return await asyncio.gather(*tasks)  # 并行执行\n\n# 3. 模型路由 - 简单任务用快模型\nrouter = ModelRouter(\n    simple='claude-haiku',    # 快速模型\n    complex='claude-opus'     # 强力模型\n)",
+  "best_practices": ["实现流式输出改善用户感知延迟", "独立工具调用并行执行", "按任务复杂度路由到不同速度的模型"],
+  "common_mistakes": ["忽略工具调用的延迟贡献", "串行执行可并行的工具调用", "不使用流式输出导致用户长时间等待"],
+  "error_cases": [{"error": "Agent多轮推理导致端到端延迟超过10秒", "solution": "优化推理轮次、并行化工具调用、使用更快的模型、实现中间结果流式展示"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-observability", "agent-loop"], "next_skills": ["agent-cost"], "related_skills": ["agent-cost", "streaming-lg"], "scenarios": ["用户体验优化", "实时交互Agent", "大规模部署性能"]},
+  "related_terms": ["agent-cost", "streaming-lg", "agent-observability"],
+  "tags": ["agent", "latency", "performance", "optimization"],
+  "source": "Agent Performance Optimization Patterns"
+}

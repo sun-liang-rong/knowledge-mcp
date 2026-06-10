@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-selection",
+  "term": "Prompt Selection",
+  "translation": "提示选择",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "从预定义的提示库中选择最适合当前输入的提示的策略，基于输入特征、历史效果或相似度匹配。",
+  "actual_meaning": "Prompt Selection在实际开发中用于在多个已优化的提示中动态选择，比固定提示更灵活，比动态生成更可控。",
+  "when_used": "当有多个针对不同场景优化的提示且需要根据输入动态选择时使用。",
+  "example": "// Prompt Selection实现\nconst promptLibrary = [\n  { id: 'technical', prompt: '你是技术专家...', keywords: ['代码', 'API', 'bug'] },\n  { id: 'business', prompt: '你是商业分析师...', keywords: ['市场', '收入', '策略'] },\n  { id: 'creative', prompt: '你是创意写手...', keywords: ['故事', '创意', '设计'] }\n];\n\nfunction selectPrompt(input) {\n  // 方法1: 关键词匹配\n  const scores = promptLibrary.map(p => {\n    const matchCount = p.keywords.filter(k => input.includes(k)).length;\n    return { ...p, score: matchCount };\n  });\n  return scores.sort((a, b) => b.score - a.score)[0];\n  \n  // 方法2: 向量相似度\n  const inputEmbedding = await embed(input);\n  return promptLibrary\n    .map(p => ({ ...p, similarity: cosine(inputEmbedding, p.embedding) }))\n    .sort((a, b) => b.similarity - a.similarity)[0];\n}",
+  "best_practices": ["维护提示库的效果评分", "使用向量相似度提高匹配准确性", "实现回退到默认提示", "定期更新提示库"],
+  "common_mistakes": ["提示库覆盖不全面", "选择逻辑过于简单", "不更新提示库导致过时"],
+  "error_cases": [{"error": "没有合适的提示可选", "solution": "实现默认提示和动态生成的降级"}, {"error": "选择错误的提示", "solution": "增加选择的评估指标和反馈机制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-engineering_prompt-routing"], "next_skills": ["prompt-engineering_prompt-ensemble"], "related_skills": ["prompt-engineering_prompt-routing"], "scenarios": ["多场景应用", "智能客服", "内容生成"]},
+  "related_terms": ["prompt-routing", "prompt-ensemble", "prompt-library"],
+  "tags": ["selection", "library", "dynamic"],
+  "source": "Prompt Selection策略"
+}

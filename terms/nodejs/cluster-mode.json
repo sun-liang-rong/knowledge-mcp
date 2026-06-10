@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_cluster_mode",
+  "term": "Cluster Mode",
+  "translation": "集群模式",
+  "layer": "架构层",
+  "category": "nodejs",
+  "difficulty": "advanced",
+  "definition": "Node.js 利用 cluster 模块创建多个工作进程共享同一端口，充分利用多核 CPU 提升服务吞吐量的运行模式。",
+  "actual_meaning": "Node.js 单线程只能使用一个 CPU 核心。Cluster 模式通过 fork 子进程实现多进程并行，主进程负责监听端口和分发请求，工作进程处理实际请求。生产环境通常使用 PM2 的 cluster 模式替代直接使用 cluster 模块。Cluster 适合 I/O 密集型应用，CPU 密集型应使用 Worker Threads。",
+  "when_used": "1. 生产环境充分利用多核 CPU\n2. HTTP 服务器高并发场景\n3. 配合 PM2 进行进程管理\n4. 实现进程级别的故障隔离",
+  "example": "```javascript\nconst cluster = require('cluster');\nconst http = require('http');\nconst numCPUs = require('os').cpus().length;\n\nif (cluster.isPrimary) {\n  console.log(`主进程 ${process.pid}`);\n  for (let i = 0; i < numCPUs; i++) {\n    cluster.fork();\n  }\n  cluster.on('exit', (worker) => {\n    console.log(`工作进程 ${worker.process.pid} 退出，重启...`);\n    cluster.fork();\n  });\n} else {\n  http.createServer((req, res) => {\n    res.end(`进程 ${process.pid} 响应`);\n  }).listen(8000);\n}\n\n// PM2 方式（推荐）\n// pm2 start app.js -i max\n// pm2 start app.js -i 4  // 指定进程数\n```",
+  "best_practices": ["生产环境使用 PM2 管理 cluster", "工作进程崩溃后自动重启", "使用 Redis 等外部存储共享状态", "监控每个工作进程的内存和 CPU 使用"],
+  "common_mistakes": ["在工作进程中监听端口导致冲突", "进程内存中存储状态导致重启后丢失", "fork 过多进程超过 CPU 核心数", "忽略进程间通信的序列化开销"],
+  "error_cases": [{"error": "EADDRINUSE: address already in use", "solution": "只有主进程应监听端口，工作进程通过 cluster 共享"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["event-loop", "process"], "next_skills": ["graceful-shutdown-node", "sticky-sessions"], "related_skills": ["worker-threads", "pm2"], "scenarios": ["高并发服务", "多核利用", "进程管理"]},
+  "related_terms": ["cluster", "worker-threads", "pm2", "sticky-sessions"],
+  "tags": ["nodejs", "集群", "并发", "多核"],
+  "source": "开发者知识图谱"
+}

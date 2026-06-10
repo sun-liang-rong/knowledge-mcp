@@ -1,0 +1,38 @@
+{
+  "id": "ai_rag",
+  "term": "RAG",
+  "translation": "检索增强生成",
+  "category": "ai",
+  "sub_category": "LLM应用",
+  "difficulty": "intermediate",
+  "definition": "Retrieval-Augmented Generation，结合检索系统和生成模型的技术，让LLM能够访问外部知识库。",
+  "actual_meaning": "RAG是解决LLM知识截止日期和幻觉问题的关键技术。它通过检索相关文档，将检索结果作为上下文提供给LLM，让模型基于真实数据生成回答。RAG系统包含文档处理、向量化、检索、重排序和生成等环节。",
+  "when_used": "1. 需要LLM访问最新信息时\n2. 减少LLM幻觉时\n3. 构建企业知识库问答系统时\n4. 需要引用来源的场景\n5. 处理专业领域知识时",
+  "example": "```python\nimport os\nfrom typing import List, Dict\nfrom langchain.document_loaders import TextLoader, PDFLoader\nfrom langchain.text_splitter import RecursiveCharacterTextSplitter\nfrom langchain.embeddings import OpenAIEmbeddings\nfrom langchain.vectorstores import Chroma\nfrom langchain.chat_models import ChatOpenAI\nfrom langchain.chains import RetrievalQA\nfrom langchain.prompts import PromptTemplate\n\nclass RAGSystem:\n    def __init__(self, model_name: str = \"gpt-4\"):\n        self.embeddings = OpenAIEmbeddings()\n        self.llm = ChatOpenAI(model_name=model_name, temperature=0)\n        self.vector_store = None\n        self.text_splitter = RecursiveCharacterTextSplitter(\n            chunk_size=1000,\n            chunk_overlap=200,\n            length_function=len,\n        )\n    \n    def load_documents(self, file_paths: List[str]):\n        \"\"\"加载并处理文档\"\"\"\n        documents = []\n        for file_path in file_paths:\n            if file_path.endswith('.pdf'):\n                loader = PDFLoader(file_path)\n            else:\n                loader = TextLoader(file_path)\n            documents.extend(loader.load())\n        \n        # 分块\n        texts = self.text_splitter.split_documents(documents)\n        \n        # 创建向量存储\n        self.vector_store = Chroma.from_documents(\n            documents=texts,\n            embedding=self.embeddings,\n            persist_directory=\"./chroma_db\"\n        )\n        \n        print(f\"已加载 {len(texts)} 个文本块\")\n    \n    def query(self, question: str, k: int = 4) -> Dict:\n        \"\"\"查询RAG系统\"\"\"\n        if not self.vector_store:\n            raise ValueError(\"请先加载文档\")\n        \n        # 检索相关文档\n        retriever = self.vector_store.as_retriever(\n            search_type=\"similarity\",\n            search_kwargs={\"k\": k}\n        )\n        \n        # 创建提示词模板\n        prompt_template = \"\"\"基于以下上下文回答问题。如果上下文中没有相关信息，请说\"我无法根据提供的信息回答\"。\n\n上下文:\n{context}\n\n问题: {question}\n\n回答:\"\"\"\n        \n        prompt = PromptTemplate(\n            template=prompt_template,\n            input_variables=[\"context\", \"question\"]\n        )\n        \n        # 创建RAG链\n        qa_chain = RetrievalQA.from_chain_type(\n            llm=self.llm,\n            chain_type=\"stuff\",\n            retriever=retriever,\n            return_source_documents=True,\n            chain_type_kwargs={\"prompt\": prompt}\n        )\n        \n        # 执行查询\n        result = qa_chain({\"query\": question})\n        \n        return {\n            \"answer\": result[\"result\"],\n            \"sources\": [doc.metadata for doc in result[\"source_documents\"]],\n            \"source_texts\": [doc.page_content[:200] for doc in result[\"source_documents\"]]\n        }\n\n# 使用示例\nrag = RAGSystem(model_name=\"gpt-4\")\n\n# 加载文档\nrag.load_documents([\n    \"company_handbook.pdf\",\n    \"product_docs.md\",\n    \"faq.txt\"\n])\n\n# 查询\nresult = rag.query(\"公司的年假政策是什么？\")\nprint(f\"回答: {result['answer']}\")\nprint(f\"来源: {result['sources']}\")\n\n# 高级RAG实现\nfrom langchain.retrievers import ContextualCompressionRetriever\nfrom langchain.retrievers.document_compressors import LLMChainExtractor\n\nclass AdvancedRAGSystem(RAGSystem):\n    def __init__(self, model_name: str = \"gpt-4\"):\n        super().__init__(model_name)\n        self.compressor = LLMChainExtractor.from_llm(self.llm)\n    \n    def query_with_reranking(self, question: str, k: int = 8) -> Dict:\n        \"\"\"带重排序的查询\"\"\"\n        # 检索更多文档\n        retriever = self.vector_store.as_retriever(\n            search_type=\"similarity\",\n            search_kwargs={\"k\": k}\n        )\n        \n        # 使用压缩器重排序\n        compression_retriever = ContextualCompressionRetriever(\n            base_compressor=self.compressor,\n            base_retriever=retriever\n        )\n        \n        # 执行查询\n        qa_chain = RetrievalQA.from_chain_type(\n            llm=self.llm,\n            chain_type=\"stuff\",\n            retriever=compression_retriever,\n            return_source_documents=True\n        )\n        \n        result = qa_chain({\"query\": question})\n        \n        return {\n            \"answer\": result[\"result\"],\n            \"sources\": [doc.metadata for doc in result[\"source_documents\"]]\n        }\n```",
+  "common_misunderstanding": "1. 以为RAG能完全消除幻觉：RAG只能减少，不能完全消除\n2. 忽略文档分块策略：分块太大或太小都会影响效果\n3. 不考虑向量数据库选择：不同场景需要不同的向量数据库\n4. 忽略检索质量：只关注生成模型而忽略检索效果\n5. 不评估RAG效果：需要建立评估指标",
+  "error_cases": [
+    {
+      "error": "检索不相关",
+      "description": "检索到的文档与问题不相关",
+      "solution": "优化嵌入模型，改进分块策略，使用混合检索"
+    },
+    {
+      "error": "上下文过长",
+      "description": "检索的文档过多导致超出上下文窗口",
+      "solution": "限制检索数量，使用压缩或摘要技术"
+    },
+    {
+      "error": "答案不准确",
+      "description": "LLM基于检索内容生成错误答案",
+      "solution": "优化提示词，要求引用来源，添加验证步骤"
+    }
+  ],
+  "related_terms": ["vector_database", "embedding", "chunking", "retrieval", "reranking", "llm", "prompt_engineering"],
+  "upstream_concepts": ["向量检索", "语义搜索", "文档处理"],
+  "downstream_concepts": ["知识库问答", "智能客服", "文档搜索", "企业AI应用"],
+  "tags": ["AI", "RAG", "LLM应用", "知识库", "检索系统"],
+  "source": "LangChain文档, LlamaIndex文档, RAG最佳实践论文",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

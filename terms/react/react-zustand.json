@@ -1,0 +1,20 @@
+{
+  "id": "react_react-zustand",
+  "term": "Zustand",
+  "translation": "Zustand状态管理",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "轻量级React状态管理库，使用简洁的API创建全局store，支持中间件、持久化和immer集成，无需Provider。",
+  "实际_meaning": "在实际开发中用于替代Redux的全局状态管理，API极简，无需Provider包裹，支持选择性订阅避免不必要的重渲染。",
+  "实际_meaning": "在实际开发中用于替代Redux的全局状态管理，API极简，无需Provider包裹，支持选择性订阅避免不必要的重渲染。",
+  "when_used": "需要全局状态管理但觉得Redux太重、中小型项目、需要跨组件共享状态时使用。",
+  "example": "import { create } from 'zustand'\nconst useStore = create((set) => ({\n  count: 0,\n  increment: () => set((state) => ({ count: state.count + 1 })),\n  decrement: () => set((state) => ({ count: state.count - 1 }))\n}))\n// 在组件中使用\nfunction Counter() {\n  const count = useStore((state) => state.count)\n  const increment = useStore((state) => state.increment)\n}",
+  "best_practices": ["使用选择器函数避免不必要的重渲染", "使用immer中间件简化不可变更新", "将store按功能拆分"],
+  "common_mistakes": ["未使用选择器导致整个store变化都重渲染", "在store外直接修改状态", "未使用shallow比较对象选择器"],
+  "error_cases": [{"error": "Zustand组件重渲染过于频繁", "solution": "使用选择器函数订阅特定状态，或使用shallow进行浅比较"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["react_hooks", "react_state-management"], "next_skills": ["react_jotai", "react_valtio"], "related_skills": ["react_jotai", "react_state-management"], "scenarios": ["全局状态", "跨组件共享", "中后台应用"]},
+  "related_terms": ["create", "useStore", "immer", "middleware"],
+  "tags": ["状态管理", "Zustand", "轻量级", "全局状态"],
+  "source": "Zustand文档"
+}

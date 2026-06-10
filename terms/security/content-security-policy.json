@@ -1,0 +1,19 @@
+{
+  "id": "security_content_security_policy",
+  "term": "Content-Security-Policy",
+  "translation": "内容安全策略",
+  "layer": "最佳实践层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "CSP是通过HTTP头部定义页面可加载的资源来源的安全机制，是防御XSS、数据注入和点击劫持的强有力手段。",
+  "actual_meaning": "CSP通过白名单机制限制脚本、样式、图片、字体等资源的加载来源。CSP Level 2引入了nonce和hash机制更精确控制脚本执行。",
+  "when_used": "Web应用安全防护、XSS防御、第三方脚本控制、合规要求。",
+  "example": "# 严格CSP配置\nContent-Security-Policy:\n    default-src 'self';\n    script-src 'self' 'nonce-abc123' https://cdn.example.com;\n    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;\n    img-src 'self' data: https:;\n    font-src 'self' https://fonts.gstatic.com;\n    connect-src 'self' https://api.example.com;\n    frame-ancestors 'self';\n    base-uri 'self';\n    form-action 'self';\n    upgrade-insecure-requests;\n\n# Nginx配置\nadd_header Content-Security-Policy \"default-src 'self'; script-src 'self' 'nonce-$request_id';\";\n\n# 报告模式（测试用）\nContent-Security-Policy-Report-Only: default-src 'self'; report-uri /csp-report;",
+  "best_practices": ["先用Report-Only模式测试", "使用nonce或hash替代unsafe-inline", "尽可能严格限制来源", "配合子资源完整性（SRI）使用"],
+  "common_mistakes": ["使用unsafe-inline降低安全性", "CSP过于宽松形同虚设", "未测试就直接强制执行CSP", "忽略内联事件处理器的CSP限制"],
+  "error_cases": [{"error": "CSP阻止合法资源加载", "solution": "检查浏览器控制台违规报告，添加合法来源"}, {"error": "CSP nonce不匹配", "solution": "确保每次请求生成新的nonce并在头部和标签中一致"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["xss", "clickjacking"], "next_skills": ["subresource-integrity", "http-strict-transport"], "related_skills": ["cors-security"], "scenarios": ["XSS防护", "安全头部配置", "合规审计"]},
+  "related_terms": ["xss", "clickjacking", "sri", "nonce"],
+  "tags": ["安全", "HTTP头部", "CSP", "XSS防护"],
+  "source": "W3C CSP Level 3"
+}

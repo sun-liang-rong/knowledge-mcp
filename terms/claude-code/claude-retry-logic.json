@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-retry-logic",
+  "term": "Claude Code Retry Logic",
+  "translation": "Claude Code重试逻辑",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code在API调用失败、网络错误或临时性故障时自动重试的机制",
+  "actual_meaning": "当Claude API返回错误（如429限流、500服务端错误、网络超时）时，Claude Code客户端会自动使用指数退避策略重试。避免因临时故障导致整个会话中断",
+  "when_used": "API限流、网络不稳定、服务端临时故障",
+  "example": "// 重试策略示例\nretry_config = {\n  max_retries: 3,\n  backoff: 'exponential',\n  retryable_errors: [429, 500, 502, 503, 504],\n  base_delay: 1000,\n  max_delay: 30000\n};",
+  "best_practices": ["了解重试机制减少手动干预", "持续失败时检查API状态", "考虑使用更低负载的模型"],
+  "common_mistakes": ["重试时不断发送相同请求加重负载", "未区分可重试和不可重试错误"],
+  "error_cases": [{"error": "持续返回429限流错误", "solution": "等待一段时间后重试，或降低请求频率，切换到Haiku模型"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["claude-error-recovery"], "next_skills": [], "related_skills": ["claude-timeout-handling"], "scenarios": ["API容错", "网络异常处理"]},
+  "related_terms": ["claude-error-recovery", "claude-timeout-handling"],
+  "tags": ["retry", "error", "resilience", "api"],
+  "source": "Claude Code文档"
+}

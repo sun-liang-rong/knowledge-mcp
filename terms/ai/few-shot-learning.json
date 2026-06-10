@@ -1,0 +1,19 @@
+{
+  "id": "ai_few-shot-learning",
+  "term": "Few-Shot Learning",
+  "translation": "小样本学习",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "通过极少量标注样本（通常1-10个）就能学习和泛化到新类别的机器学习方法。",
+  "actual_meaning": "小样本学习解决的核心问题是：当标注数据极其稀缺时，如何让模型有效学习。常见方法包括度量学习（如Siamese Network、Prototypical Network）、基于优化的方法（MAML）和基于数据增强的方法。在大模型时代，通过In-Context Learning，GPT等模型也展现了强大的少样本能力。",
+  "when_used": "1. 医疗影像诊断标注困难时\n2. 工业缺陷检测样本稀少时\n3. 新产品上线缺少历史数据时\n4. 个性化推荐冷启动阶段\n5. 特定领域NLP任务",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nclass PrototypicalNetwork(nn.Module):\n    \"\"\"原型网络：通过计算到类别原型的距离进行分类\"\"\"\n    def __init__(self, encoder):\n        super().__init__()\n        self.encoder = encoder\n    \n    def forward(self, support_x, support_y, query_x, n_way):\n        # 编码所有样本\n        support_emb = self.encoder(support_x)\n        query_emb = self.encoder(query_x)\n        \n        # 计算每个类的原型（均值向量）\n        prototypes = []\n        for c in range(n_way):\n            class_mask = (support_y == c)\n            prototype = support_emb[class_mask].mean(dim=0)\n            prototypes.append(prototype)\n        prototypes = torch.stack(prototypes)\n        \n        # 计算查询样本到各原型的欧氏距离\n        dists = torch.cdist(query_emb, prototypes)\n        \n        # 返回负距离作为logits（距离越近概率越高）\n        return -dists\n\n# 使用GPT进行Few-Shot Learning（In-Context Learning）\ndef few_shot_classify(examples, query, client):\n    \"\"\"通过提示词实现少样本分类\"\"\"\n    prompt = \"分类以下文本的情感。\\n\\n\"\n    for text, label in examples:\n        prompt += f\"文本: {text}\\n情感: {label}\\n\\n\"\n    prompt += f\"文本: {query}\\n情感:\"\n    \n    response = client.chat.completions.create(\n        model=\"gpt-4\",\n        messages=[{\"role\": \"user\", \"content\": prompt}],\n        temperature=0,\n        max_tokens=10\n    )\n    return response.choices[0].message.content.strip()\n\n# 示例：3-shot情感分类\nexamples = [\n    (\"这个产品太棒了！\", \"正面\"),\n    (\"质量很差，非常失望\", \"负面\"),\n    (\"性价比很高，推荐购买\", \"正面\")\n]\nresult = few_shot_classify(examples, \"还行吧，一般般\", client)\n```",
+  "best_practices": ["选择具有代表性的支持集样本", "使用预训练特征提取器提升泛化能力", "结合数据增强扩充小样本数据集", "评估时使用episodic evaluation方式"],
+  "common_mistakes": ["支持集样本不具代表性", "将小样本学习与零样本学习混淆", "忽略数据增强对小样本学习的提升作用", "评估方式不正确导致性能虚高"],
+  "error_cases": [{"error": "分类边界模糊", "solution": "增加对比学习或使用更好的距离度量"}, {"error": "原型计算偏差大", "solution": "使用加权原型或注意力机制改进原型计算"}, {"error": "域偏移", "solution": "进行域适应或使用领域相关的预训练模型"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["深度学习", "度量学习", "transfer-learning"], "next_skills": ["meta-learning", "zero-shot-learning"], "related_skills": ["siamese-network", "contrastive-learning", "data-augmentation"], "scenarios": ["小样本分类", "新类别识别", "冷启动推荐"]},
+  "related_terms": ["meta-learning", "zero-shot-learning", "siamese-network", "prototypical-networks", "transfer-learning"],
+  "tags": ["AI", "小样本学习", "少样本", "度量学习"],
+  "source": "Prototypical Networks(Snell et al. 2017), GPT In-Context Learning"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "react_suspense_list",
+  "term": "SuspenseList",
+  "translation": "Suspense 列表组件",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "React 的 SuspenseList 组件控制多个 Suspense 边界的显示顺序和加载状态协调，支持 revealOrder 和 tail 属性。",
+  "actual_meaning": "SuspenseList 解决了多个 Suspense 边界同时加载时的视觉闪烁问题，可以按顺序或一起显示加载结果。",
+  "when_used": "列表页面多个组件异步加载、需要控制加载顺序避免布局抖动、渐进式内容展示。",
+  "example": "import { SuspenseList, Suspense } from 'react';\n\nfunction Dashboard() {\n  return (\n    <SuspenseList revealOrder='forwards' tail='collapsed'>\n      <Suspense fallback={<Spinner />}>\n        <UserProfile />\n      </Suspense>\n      <Suspense fallback={<Spinner />}>\n        <RecentPosts />\n      </Suspense>\n      <Suspense fallback={<Spinner />}>\n        <Notifications />\n      </Suspense>\n    </SuspenseList>\n  );\n}",
+  "best_practices": ["使用 forwards 按顺序显示", "使用 tail='collapsed' 隐藏未就绪的 fallback", "与 React.lazy 配合使用"],
+  "common_mistakes": ["忘记设置 revealOrder 导致无序显示", "嵌套 SuspenseList 导致行为不可预测", "与 Concurrent Root 配合使用时的兼容性问题"],
+  "error_cases": [{"error": "SuspenseList 未生效", "solution": "确认使用了 Concurrent Root（createRoot）并设置了 revealOrder 属性"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["suspense", "react-concurrent-root"], "next_skills": ["react-suspense-with-transitions"], "related_skills": ["suspense", "react-lazy-pattern"], "scenarios": ["列表加载优化", "Dashboard 渐进加载", "布局抖动消除"]},
+  "related_terms": ["react", "suspense", "suspense-list", "loading"],
+  "tags": ["react", "suspense", "loading", "concurrent"],
+  "source": "React 官方文档"
+}

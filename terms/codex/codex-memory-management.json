@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-memory-management",
+  "term": "Codex Memory Management",
+  "translation": "Codex记忆管理",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "在Codex应用中管理对话历史和上下文记忆的策略，包括消息截断、摘要化、长期记忆存储等。",
+  "actual_meaning": "Codex模型没有真正的\"记忆\"，每次请求都需要完整的上下文。Memory Management解决如何在有限的上下文窗口中保留最重要的信息，包括滑动窗口、摘要、向量存储等策略。",
+  "when_used": "1. 长对话超出上下文限制\n2. 需要跨会话保持记忆\n3. Agent系统中的状态管理\n4. 多轮对话的质量优化\n5. 降低成本的同时保持质量",
+  "example": "```python\nfrom collections import deque\nimport openai\n\nclass ConversationMemory:\n    def __init__(self, max_messages=20, system_prompt=\"\"):\n        self.messages = deque(maxlen=max_messages)\n        self.system_prompt = system_prompt\n        if system_prompt:\n            self.messages.append({\"role\": \"system\", \"content\": system_prompt})\n\n    def add_message(self, role, content):\n        self.messages.append({\"role\": role, \"content\": content})\n\n    def get_messages(self):\n        return list(self.messages)\n\n    def summarize_and_reset(self, client):\n        \"\"\"摘要化历史并重置\"\"\"\n        summary_prompt = \"Summarize the key points of this conversation:\"\n        history_text = \"\\n\".join(\n            f\"{m['role']}: {m['content']}\" for m in self.messages\n            if m['role'] != 'system'\n        )\n\n        summary = client.chat.completions.create(\n            model=\"gpt-3.5-turbo\",\n            messages=[\n                {\"role\": \"user\", \"content\": f\"{summary_prompt}\\n{history_text}\"}\n            ]\n        ).choices[0].message.content\n\n        # 重置为摘要\n        self.messages.clear()\n        self.messages.append({\"role\": \"system\", \"content\": self.system_prompt})\n        self.messages.append({\"role\": \"system\", \"content\": f\"Previous conversation summary: {summary}\"})\n\n# 向量存储长期记忆\nfrom openai import OpenAI\nimport numpy as np\n\nclass VectorMemory:\n    def __init__(self):\n        self.client = OpenAI()\n        self.memories = []\n\n    def store(self, text: str):\n        embedding = self.client.embeddings.create(\n            input=text, model=\"text-embedding-3-small\"\n        ).data[0].embedding\n        self.memories.append({\"text\": text, \"embedding\": embedding})\n\n    def recall(self, query: str, top_k=3):\n        query_emb = self.client.embeddings.create(\n            input=query, model=\"text-embedding-3-small\"\n        ).data[0].embedding\n        # 计算相似度并返回top_k\n        similarities = [\n            np.dot(m[\"embedding\"], query_emb) for m in self.memories\n        ]\n        top_indices = np.argsort(similarities)[-top_k:][::-1]\n        return [self.memories[i][\"text\"] for i in top_indices]\n```",
+  "best_practices": ["滑动窗口保留最近的对话", "重要信息摘要化存储", "用向量数据库存储长期记忆"],
+  "common_mistakes": ["不截断历史导致超出token限制", "摘要丢失关键细节", "记忆检索不相关"],
+  "error_cases": [{"error": "Context window exceeded", "solution": "实现滑动窗口或摘要化策略"}, {"error": "记忆检索不准确", "solution": "优化embedding模型和相似度算法"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-context-window", "codex-token-counting"], "next_skills": ["codex-agent-loop"], "related_skills": ["codex-embedding-model"], "scenarios": ["聊天机器人", "Agent系统"]},
+  "related_terms": ["codex-context-window", "codex-token-counting", "codex-embedding-model"],
+  "tags": ["codex", "memory", "context", "conversation"],
+  "source": "OpenAI API最佳实践"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "networking_early_hints",
+  "term": "103 Early Hints",
+  "translation": "103 早期提示",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "103 Early Hints 是 HTTP 状态码，允许服务器在最终响应之前发送 Link 头部提示浏览器预加载资源，利用服务器思考时间并行加载。",
+  "actual_meaning": "Early Hints 解决了 Server Push 的缓存问题——浏览器可以根据缓存状态决定是否加载提示的资源，是 Server Push 的推荐替代方案。",
+  "when_used": "页面加载性能优化、CDN 预加载优化、替代 HTTP/2 Server Push。",
+  "example": "HTTP/1.1 103 Early Hints\nLink: </style.css>; rel=preload; as=style\nLink: </script.js>; rel=preload; as=script\n\nHTTP/1.1 200 OK\nContent-Type: text/html\n...",
+  "best_practices": ["仅提示关键渲染路径资源", "与 CDN 配合实现边缘预加载", "监控 Early Hints 的加载效果"],
+  "common_mistakes": ["提示资源过多导致带宽浪费", "未正确配置 CDN 透传 Early Hints", "Link 头部格式错误"],
+  "error_cases": [{"error": "Early Hints 未生效", "solution": "确认 CDN 和代理支持 103 状态码透传，检查 Link 头部格式"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["server-push", "http2"], "next_skills": ["priority-hints"], "related_skills": ["server-push", "cdn"], "scenarios": ["Web 性能优化", "CDN 优化", "首屏加载加速"]},
+  "related_terms": ["server-push", "priority-hints", "cdn"],
+  "tags": ["networking", "http", "performance", "preload"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/103"
+}

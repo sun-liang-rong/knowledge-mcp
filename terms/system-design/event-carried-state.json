@@ -1,0 +1,19 @@
+{
+  "id": "system-design_event-carried-state",
+  "term": "Event-Carried State Transfer",
+  "translation": "事件携带状态传输",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "事件中包含消费者所需的所有数据，消费者无需回调源服务",
+  "actual_meaning": "减少服务间耦合，消费者维护自己的数据副本，提高查询性能但增加存储开销和数据一致性挑战",
+  "when_used": "微服务数据同步、CQRS查询模型、离线处理",
+  "example": "// 事件携带状态\nconst orderCreatedEvent = {\n  type: 'ORDER_CREATED',\n  data: {\n    orderId: '123',\n    customerId: '456',\n    customerName: '张三', // 携带客户信息\n    items: [...],\n    totalAmount: 999\n  }\n};\n// 下游服务直接使用事件数据，无需查询客户服务",
+  "best_practices": ["只携带必要的数据", "注意数据隐私和安全", "监控事件大小"],
+  "common_mistakes": ["事件携带过多数据增大消息体积", "敏感数据未脱敏"],
+  "error_cases": [{"error": "事件中的数据过期导致下游数据不一致", "solution": "定期全量同步或使用CDC补充"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["事件驱动", "微服务"], "next_skills": ["event-notification"], "related_skills": ["change-data-capture", "event-sourcing"], "scenarios": ["微服务数据同步"]},
+  "related_terms": ["event-notification", "change-data-capture"],
+  "tags": ["事件", "解耦", "微服务"],
+  "source": "系统设计"
+}

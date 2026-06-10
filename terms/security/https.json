@@ -1,0 +1,32 @@
+{
+  "id": "security_https",
+  "term": "HTTPS (安全超文本协议)",
+  "translation": "安全超文本传输协议",
+  "layer": "术语层",
+  "category": "security",
+  "sub_category": "网络安全",
+  "difficulty": "beginner",
+  "definition": "HTTP的安全版本，通过TLS/SSL加密层在客户端和服务器之间建立加密通信通道，确保数据传输的机密性、完整性和身份验证。",
+  "actual_meaning": "HTTPS是现代Web开发的基础设施，所有生产环境网站都应使用HTTPS。它通过TLS握手建立加密连接，使用对称加密传输数据，非对称加密交换密钥。浏览器地址栏的锁头标志就是HTTPS的视觉体现，没有HTTPS的网站会被浏览器标记为不安全。",
+  "when_used": "1. 生产环境网站部署（必须使用HTTPS）\n2. API接口通信中保护敏感数据传输\n3. PWA应用和Service Worker要求必须使用HTTPS",
+  "example": "```javascript\n// Node.js 创建 HTTPS 服务器\nconst https = require('https');\nconst fs = require('fs');\n\nconst options = {\n  key: fs.readFileSync('private-key.pem'),\n  cert: fs.readFileSync('certificate.pem')\n};\n\nhttps.createServer(options, (req, res) => {\n  res.writeHead(200);\n  res.end('Hello Secure World!');\n}).listen(443);\n\n// Nginx 配置 HTTPS\n// server {\n//   listen 443 ssl;\n//   ssl_certificate /path/to/cert.pem;\n//   ssl_certificate_key /path/to/key.pem;\n// }\n```",
+  "common_misunderstanding": "1. 认为HTTPS会大幅降低性能：现代TLS握手已经非常高效，HTTP/2更是基于HTTPS，性能差异几乎可忽略\n2. 认为有了HTTPS就绝对安全：HTTPS只保护传输层，应用层漏洞（如SQL注入、XSS）仍然存在",
+  "error_cases": [
+    {
+      "error": "ERR_CERT_AUTHORITY_INVALID",
+      "description": "证书颁发机构不受信任，常见于自签名证书",
+      "solution": "使用Let's Encrypt等受信任CA签发证书，或在开发环境配置受信任的自签名证书"
+    },
+    {
+      "error": "ERR_CERT_DATE_INVALID",
+      "description": "证书已过期或尚未生效",
+      "solution": "检查证书有效期，使用certbot等工具设置自动续期"
+    }
+  ],
+  "related_terms": ["tls", "ssl", "certificate", "encryption"],
+  "tags": ["security", "网络安全", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

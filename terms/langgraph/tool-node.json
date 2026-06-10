@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_tool_node",
+  "term": "Tool Node",
+  "翻译": "工具节点",
+  "layer": "术语层",
+  "category": "langgraph",
+  "difficulty": "beginner",
+  "definition": "LangGraph中预构建的节点组件(ToolNode)，用于自动执行LLM返回的工具调用(tool_calls)。它解析LLM消息中的工具调用请求，执行对应工具，返回ToolMessage结果。",
+  "实际_mean义": "ToolNode是LangGraph中处理工具调用的标准节点：读取最后一条消息中的tool_calls，逐个调用对应的工具函数，将结果封装为ToolMessage返回。它处理了并行工具调用、错误处理等细节，开发者无需手动实现。",
+  "when_used": "构建带工具调用的Agent时作为标准工具执行节点、快速实现ReAct Agent的工具执行层。",
+  "example": "from langgraph.prebuilt import ToolNode\nfrom langchain_core.tools import tool\n\n@tool\ndef search(query: str) -> str:\n    \"\"\"搜索互联网\"\"\"\n    return web_search(query)\n\n@tool\ndef calculator(expression: str) -> str:\n    \"\"\"数学计算\"\"\"\n    return str(eval(expression))\n\n# 创建ToolNode\ntool_node = ToolNode([search, calculator])\n\n# 在图中使用\ngraph = StateGraph(AgentState)\ngraph.add_node('agent', agent_node)\ngraph.add_node('tools', tool_node)  # 使用ToolNode\ngraph.add_edge('tools', 'agent')",
+  "best_practices": ["传入的工具列表要与Agent系统提示词一致", "为工具添加错误处理避免ToolNode异常", "使用@tool装饰器定义工具便于类型检查"],
+  "common_mistakes": ["ToolNode的工具列表与LLM可用工具不一致", "工具执行异常未处理导致节点失败", "工具返回值格式不兼容LLM预期"],
+  "error_cases": [{"error": "ToolNode调用了LLM返回的不存在的工具名", "solution": "ToolNode内部会捕获此类错误并返回错误信息给LLM，确保工具列表完整"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["node-lg", "graph-builder"], "next_skills": ["react-graph", "agent-graph"], "related_skills": ["tool-use-agent", "function-calling-agent"], "scenarios": ["Agent工具执行", "ReAct Agent构建", "工具集成"]},
+  "related_terms": ["react-graph", "agent-graph", "node-lg"],
+  "tags": ["langgraph", "tool-node", "prebuilt", "agent"],
+  "source": "LangGraph Documentation - ToolNode"
+}

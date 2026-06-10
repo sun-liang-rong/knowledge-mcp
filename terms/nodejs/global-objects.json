@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_global-objects",
+  "term": "Global Objects",
+  "translation": "全局对象",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "Node.js 中无需 require 即可在任何模块中使用的内置对象，如 global、process、console、Buffer、__dirname 等。",
+  "actual_meaning": "Node.js 的全局作用域与浏览器不同。浏览器的全局对象是 window，Node.js 是 global。但 __dirname、__filename、module、exports、require 是模块作用域而非 global 属性。",
+  "when_used": "了解哪些 API 可以直接使用、区分全局对象和模块作用域变量。",
+  "example": "// 全局对象（可通过 global 访问）\nconsole.log(globalThis === global); // true\ntimeout = setTimeout(() => {}, 1000);\ninterval = setInterval(() => {}, 1000);\n\n// 模块作用域变量（不是 global 的属性）\nconsole.log(__dirname);   // 当前模块目录\nconsole.log(__filename);  // 当前模块文件路径\nconsole.log(module);       // 当前模块对象\nconsole.log(require);      // require 函数\n\n// 常用全局函数\nsetTimeout(() => {}, 1000);\nsetImmediate(() => {});\nqueueMicrotask(() => {});",
+  "best_practices": ["避免污染全局作用域，使用模块作用域", "使用 globalThis 而非 global 实现跨环境兼容", "不要在全局存储可变状态"],
+  "common_mistakes": ["以为 __dirname 是 global 的属性", "在 ES Module 中使用 __dirname（不存在，需要手动构建）", "在全局存储敏感信息"],
+  "error_cases": [{"error": "__dirname is not defined in ES module scope", "solution": "使用 import.meta.url 配合 fileURLToPath 获取目录路径"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["process", "require-vs-import"], "related_skills": ["process", "module-system"], "scenarios": ["环境初始化", "全局工具函数", "跨环境兼容"]},
+  "related_terms": ["global", "globalThis", "__dirname", "__filename", "process"],
+  "tags": ["global", "runtime", "built-in"],
+  "source": "Node.js Documentation"
+}

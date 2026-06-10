@@ -1,0 +1,19 @@
+{
+  "id": "security_cookie-flags",
+  "term": "Cookie Flags",
+  "translation": "Cookie安全标志",
+  "layer": "术语层",
+  "category": "security",
+  "difficulty": "beginner",
+  "definition": "Cookie的安全属性标志，用于控制Cookie的传输、访问和行为，是Web会话安全的重要组成部分。",
+  "actual_meaning": "Cookie安全标志包括：HttpOnly（禁止JavaScript访问，防XSS窃取）、Secure（只通过HTTPS传输）、SameSite（限制跨站发送，防CSRF）、Domain和Path（作用域限制）、Max-Age/Expires（过期时间）。正确配置这些标志是Web安全的基础。",
+  "when_used": "1. 会话管理\n2. 认证Cookie配置\n3. CSRF防护\n4. 安全审计\n5. 安全基线设置",
+  "example": "```javascript\n// 安全Cookie配置\n\n// Express.js Cookie配置\napp.use(session({\n  secret: process.env.SESSION_SECRET,\n  name: 'sessionId',  // 不使用默认名称\n  cookie: {\n    httpOnly: true,      // 禁止JS访问\n    secure: true,         // 只通过HTTPS\n    sameSite: 'strict',   // 限制跨站\n    maxAge: 24 * 60 * 60 * 1000,  // 24小时\n    domain: '.example.com',\n    path: '/'\n  },\n  resave: false,\n  saveUninitialized: false\n}));\n\n// 手动设置Cookie\nres.cookie('token', jwt, {\n  httpOnly: true,\n  secure: true,\n  sameSite: 'strict',\n  maxAge: 3600000,\n  path: '/api'\n});\n\n// SameSite值说明:\n// Strict - 完全禁止跨站发送\n// Lax - 允许顶级导航的GET请求跨站发送\n// None - 允许跨站发送（必须同时设置Secure）\n\n// Set-Cookie头部示例:\n// Set-Cookie: session=abc123; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=86400\n\n// 检查Cookie安全性\nfunction validateCookieSecurity(req) {\n  const cookies = req.cookies;\n  const issues = [];\n  \n  for (const [name, value] of Object.entries(cookies)) {\n    // 检查是否设置了HttpOnly\n    // 注意：服务端无法直接检查HttpOnly标志\n    // 但可以确保在设置时正确配置\n    \n    if (name.includes('token') || name.includes('session')) {\n      // 这些Cookie应该有安全标志\n      issues.push({ cookie: name, check: 'Should have HttpOnly, Secure, SameSite' });\n    }\n  }\n  \n  return issues;\n}\n\n// Nginx安全Cookie配置\n// proxy_cookie_path ~(.*) \"$1; HttpOnly; Secure; SameSite=Strict\";\n```",
+  "best_practices": ["所有认证Cookie必须设置HttpOnly和Secure", "使用SameSite=Strict或Lax", "不使用默认Cookie名称", "设置合理的过期时间"],
+  "common_mistakes": ["不设置HttpOnly导致XSS可窃取Cookie", "不设置Secure导致HTTP传输Cookie", "SameSite=None但不设置Secure", "Cookie过期时间过长"],
+  "error_cases": [{"error": "Cookie被窃取", "solution": "确保HttpOnly和Secure已设置"}, {"error": "CSRF攻击", "solution": "设置SameSite=Strict或使用CSRF Token"}, {"error": "跨站请求失败", "solution": "调整SameSite策略为Lax或None+Secure"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["http", "web-security"], "next_skills": ["csrf", "session-management", "jwt"], "related_skills": ["csrf", "xss", "session-fixation"], "scenarios": ["会话管理", "认证安全", "CSRF防护"]},
+  "related_terms": ["csrf", "xss", "session-fixation", "jwt"],
+  "tags": ["安全", "Cookie", "Web安全", "会话管理"],
+  "source": "OWASP Cookie安全指南, MDN Set-Cookie"
+}

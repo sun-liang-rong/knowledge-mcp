@@ -1,0 +1,19 @@
+{
+  "id": "github_github-copilot-docs",
+  "term": "GitHub Copilot for Docs",
+  "translation": "GitHub Copilot文档助手",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "beginner",
+  "definition": "GitHub Copilot在文档编写和查询中的AI辅助功能，支持自动生成代码文档、README、API文档，以及在GitHub Docs中进行自然语言问答。",
+  "actual_meaning": "Copilot Docs功能帮助开发者自动生成和维护项目文档。它能分析代码结构生成JSDoc/docstring，在GitHub Docs网站上回答技术问题，还能根据代码变更更新文档。",
+  "when_used": "1. 为函数/类自动生成文档注释\n2. 编写README和API文档\n3. 查询GitHub功能使用方法\n4. 生成changelog\n5. 代码库文档自动化",
+  "example": "```python\n# 在代码中使用Copilot生成文档\n# 输入函数后Copilot自动生成docstring\ndef calculate_metrics(data: list[float], window: int = 7) -> dict:\n    \"\"\"\n    Calculate rolling metrics for the given data.\n    \n    Args:\n        data: List of numerical values.\n        window: Size of the rolling window (default: 7).\n    \n    Returns:\n        Dictionary containing mean, std, min, max for each window.\n    \n    Raises:\n        ValueError: If data is empty or window is larger than data.\n    \"\"\"\n    # Copilot生成的实现...\n```\n\n```markdown\n<!-- Copilot can generate README sections -->\n<!-- Type a heading and Copilot suggests content -->\n## Installation\n\nnpm install @myorg/package\n\n## Quick Start\n\nimport { MyModule } from '@myorg/package';\nconst result = MyModule.process(data);\n```\n\n```\n# 在GitHub Docs网站上的问答示例\n# Q: How to set up branch protection rules?\n# Copilot回答会引用具体文档和步骤\n```",
+  "best_practices": ["将Copilot生成的文档作为起点再人工完善", "保持文档风格一致性", "利用Copilot保持文档与代码同步"],
+  "common_mistakes": ["不审查Copilot生成的文档就发布", "依赖AI生成的API文档可能遗漏边界情况", "忽略多语言文档需求"],
+  "error_cases": [{"error": "生成的文档不准确", "solution": "审查并修正，Copilot可能误解复杂逻辑"}, {"error": "Docs网站问答无结果", "solution": "重新表述问题或直接搜索文档"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["github-copilot-inline"], "next_skills": ["github-copilot-test"], "related_skills": ["github-copilot-pr"], "scenarios": ["文档编写", "知识查询"]},
+  "related_terms": ["github-copilot-inline", "github-copilot-pr"],
+  "tags": ["github", "copilot", "docs", "documentation", "ai"],
+  "source": "GitHub Copilot文档"
+}

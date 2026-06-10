@@ -1,0 +1,19 @@
+{
+  "id": "javascript_deep_clone",
+  "term": "Deep Clone",
+  "translation": "深拷贝",
+  "layer": "最佳实践层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "深拷贝创建一个对象的完全独立副本，包括所有嵌套的引用类型。修改副本不会影响原对象。",
+  "actual_meaning": "JavaScript 中引用类型的赋值只复制引用，深拷贝需要递归复制所有层级。structuredClone 是现代标准方案，替代了 JSON.parse(JSON.stringify())。",
+  "when_used": "需要完全独立的对象副本、避免引用共享导致的 bug、不可变状态更新时使用。",
+  "example": "// structuredClone（推荐，ES2024）\nconst original = { a: 1, b: { c: 2 }, d: [3, 4] };\nconst clone = structuredClone(original);\nclone.b.c = 99;\noriginal.b.c; // 2（不受影响）\n\n// JSON 方式（有限制）\nconst jsonClone = JSON.parse(JSON.stringify(original));\n// 不支持: undefined, 函数, Symbol, Date, RegExp, Map, Set, 循环引用\n\n// 手动实现\nfunction deepClone(obj, seen = new WeakMap()) {\n  if (obj === null || typeof obj !== 'object') return obj;\n  if (seen.has(obj)) return seen.get(obj); // 处理循环引用\n\n  if (obj instanceof Date) return new Date(obj);\n  if (obj instanceof RegExp) return new RegExp(obj);\n  if (obj instanceof Map) return new Map([...obj].map(([k, v]) => [deepClone(k), deepClone(v)]));\n\n  const clone = Array.isArray(obj) ? [] : {};\n  seen.set(obj, clone);\n  for (const key of Reflect.ownKeys(obj)) {\n    clone[key] = deepClone(obj[key], seen);\n  }\n  return clone;\n}",
+  "best_practices": ["优先使用 structuredClone", "JSON 方式适合简单对象但有限制", "注意循环引用的处理", "性能敏感场景考虑浅拷贝"],
+  "common_mistakes": ["JSON 方式丢失 undefined、函数、Symbol 等值", "JSON 方式不能处理 Date、RegExp 等特殊对象", "循环引用导致 JSON 方式报错"],
+  "error_cases": [{"error": "Converting circular structure to JSON", "solution": "使用 structuredClone 或手动深拷贝处理循环引用"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_objects", "javascript_shallow_clone"], "next_skills": ["javascript_immutable_update"], "related_skills": ["javascript_spread_rest", "javascript_structured_clone"], "scenarios": ["状态管理", "数据备份", "配置复制"]},
+  "related_terms": ["structured-clone", "shallow-clone", "JSON.parse"],
+  "tags": ["clone", "deep", "copy", "immutable"],
+  "source": "JavaScript Best Practices"
+}

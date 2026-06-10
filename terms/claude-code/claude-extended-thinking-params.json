@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-extended-thinking-params",
+  "term": "Extended Thinking Parameters",
+  "translation": "扩展思考参数",
+  "layer": "术语层",
+  "category": "claude-code",
+  "difficulty": "advanced",
+  "definition": "控制 Claude Code 扩展思考行为的参数集，包括 thinking budget 和 thinking type。",
+  "actual_meaning": "通过调整思考参数，可以控制 Claude 在回答前的推理深度。budget 越大，思考越深入但成本越高；thinking type 可以选择流式或批量输出。",
+  "when_used": "需要精确控制思考模式的资源消耗和输出方式时。",
+  "example": "```bash\n# 通过环境变量设置思考预算\nexport CLAUDE_THINKING_BUDGET=10000\n\n# 在 API 调用中指定\nclaude --thinking --thinking-budget 5000 \"分析这个架构问题\"\n\n# 在代码中配置\nconst result = await claude.run({\n  prompt: '优化数据库查询',\n  thinking: {\n    type: 'enabled',\n    budget_tokens: 8000\n  }\n});\n```",
+  "best_practices": ["根据任务复杂度调整 thinking budget", "简单任务使用较低 budget 节省成本", "监控实际 thinking token 消耗并优化"],
+  "common_mistakes": ["设置过高的 budget 导致不必要的成本", "不理解 budget 与实际消耗的关系"],
+  "error_cases": [{"error": "Thinking budget exceeded", "solution": "增加 budget 或简化任务描述"}, {"error": "No thinking output", "solution": "确认模型支持 extended thinking 且参数正确"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["claude-thinking-mode", "claude-model-routing"], "next_skills": ["cost-optimization"], "related_skills": ["extended-thinking", "token-usage"], "scenarios": ["性能调优", "成本控制"]},
+  "related_terms": ["extended-thinking", "claude-thinking-mode", "token-usage"],
+  "tags": ["thinking", "parameters", "configuration"],
+  "source": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking"
+}

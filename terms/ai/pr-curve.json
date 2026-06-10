@@ -1,0 +1,19 @@
+{
+  "id": "ai_pr_curve",
+  "term": "PR Curve",
+  "translation": "精确率-召回率曲线",
+  "layer": "术语层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "以召回率为横轴、精确率为纵轴绘制的曲线，展示不同分类阈值下精确率和召回率的关系。",
+  "actual_meaning": "在实际开发中，PR曲线在类别不平衡场景下比ROC曲线更有参考价值，因为它聚焦于正类的表现。PR曲线下面积（AP）是常用的综合指标。",
+  "when_used": "类别不平衡数据集评估、选择最优分类阈值、比较模型在正类上的表现时使用。",
+  "example": "from sklearn.metrics import precision_recall_curve, average_precision_score\nprecisions, recalls, thresholds = precision_recall_curve(y_test, y_scores)\nap = average_precision_score(y_test, y_scores)\nplt.plot(recalls, precisions, label=f'AP = {ap:.3f}')\nplt.xlabel('Recall')\nplt.ylabel('Precision')",
+  "best_practices": ["不平衡数据集使用PR曲线而非ROC", "结合业务需求选择阈值", "使用平均精确率（AP）作为综合指标"],
+  "common_mistakes": ["在平衡数据集上过度关注PR曲线", "忽略阈值的选择", "混淆AP和AUC-PR"],
+  "error_cases": [{"error": "PR曲线波动剧烈", "solution": "增加测试数据量或使用插值平滑"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["precision-recall", "roc-auc"], "next_skills": ["log-loss"], "related_skills": ["roc-auc", "f1-score"], "scenarios": ["不平衡数据评估", "阈值优化"]},
+  "related_terms": ["precision-recall", "roc-auc", "f1-score"],
+  "tags": ["metrics", "evaluation", "precision-recall"],
+  "source": "信息检索评估"
+}

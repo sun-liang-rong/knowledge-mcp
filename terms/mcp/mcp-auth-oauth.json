@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-auth-oauth",
+  "term": "MCP OAuth Authentication",
+  "translation": "MCP OAuth认证",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "advanced",
+  "definition": "MCP协议中使用OAuth 2.0进行身份认证的机制，支持标准的授权码流程和客户端凭据流程。",
+  "actual_meaning": "MCP OAuth在实际开发中用于需要第三方授权或单点登录的场景，是最安全的认证方式之一。",
+  "when_used": "当MCP服务需要集成第三方身份提供商、支持单点登录或需要细粒度权限控制时使用OAuth认证。",
+  "example": "// MCP OAuth配置\n// 服务端\nconst oauthConfig = {\n  authorizationEndpoint: 'https://auth.example.com/authorize',\n  tokenEndpoint: 'https://auth.example.com/token',\n  registrationEndpoint: 'https://auth.example.com/register',\n  scopes: ['mcp:read', 'mcp:write', 'mcp:admin']\n};\n\n// 客户端OAuth流程\nasync function authenticateWithOAuth() {\n  // 1. 注册客户端\n  const registration = await fetch(oauthConfig.registrationEndpoint, {\n    method: 'POST',\n    body: JSON.stringify({\n      client_name: 'My MCP Client',\n      redirect_uris: ['http://localhost:3000/callback']\n    })\n  });\n  \n  // 2. 获取授权码\n  const authUrl = `${oauthConfig.authorizationEndpoint}?\n    client_id=${registration.client_id}&\n    response_type=code&\n    scope=mcp:read mcp:write&\n    redirect_uri=http://localhost:3000/callback`;\n  \n  // 3. 用授权码换token\n  const token = await fetch(oauthConfig.tokenEndpoint, {\n    method: 'POST',\n    body: new URLSearchParams({\n      grant_type: 'authorization_code',\n      code: authorizationCode,\n      client_id: registration.client_id\n    })\n  });\n  \n  return token.access_token;\n}",
+  "best_practices": ["使用PKCE增强安全性", "实现token刷新机制", "限制scope的最小权限", "安全存储token"],
+  "common_mistakes": ["不使用PKCE", "token存储不安全", "scope权限过大"],
+  "error_cases": [{"error": "token过期", "solution": "实现自动刷新token机制"}, {"error": "授权被拒绝", "solution": "检查scope配置和用户授权"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["mcp_mcp-authentication"], "next_skills": ["mcp_mcp-auth-jwt"], "related_skills": ["mcp_mcp-auth-api-key"], "scenarios": ["第三方授权", "SSO集成", "细粒度权限"]},
+  "related_terms": ["mcp-auth", "mcp-authentication", "mcp-security"],
+  "tags": ["auth", "oauth", "security"],
+  "source": "MCP规范 - OAuth Authentication"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "vue_plugin",
+  "term": "Plugin",
+  "translation": "插件",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "Vue插件是包含install方法的对象或函数，用于向Vue应用添加全局级功能，如指令、组件、混入等。",
+  "actual_meaning": "在实际开发中用于封装可复用的全局功能模块，如UI组件库、路由、状态管理、HTTP客户端等都以插件形式集成。",
+  "when_used": "需要为应用添加全局功能、全局指令、全局组件、全局属性或进行全局配置时使用。",
+  "example": "const myPlugin = {\n  install(app, options) {\n    app.config.globalProperties.$myMethod = () => {}\n    app.directive('my-directive', { mounted(el) {} })\n    app.component('MyGlobal', MyComponent)\n  }\n}\napp.use(myPlugin, { /* options */ })",
+  "best_practices": ["使用provide/inject替代globalProperties传递数据", "为插件提供TypeScript类型声明", "支持配置选项增强灵活性"],
+  "common_mistakes": ["在插件中直接修改全局状态导致测试困难", "未提供插件卸载机制", "使用globalProperties传递响应式数据"],
+  "error_cases": [{"error": "插件注册的全局组件未生效", "solution": "确保在app.use()之后才使用相关组件，检查组件名是否正确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_component", "vue_directive"], "next_skills": ["vue_library-dev", "vue_composable"], "related_skills": ["vue_provide-inject", "vue_composable"], "scenarios": ["UI库开发", "全局功能扩展", "第三方集成"]},
+  "related_terms": ["app.use()", "install", "globalProperties", "provide/inject"],
+  "tags": ["插件", "全局功能", "扩展", "复用"],
+  "source": "Vue.js官方文档"
+}

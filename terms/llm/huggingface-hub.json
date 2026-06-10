@@ -1,0 +1,19 @@
+{
+  "id": "llm_huggingface-hub",
+  "term": "Hugging Face Hub",
+  "translation": "Hugging Face Hub",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "beginner",
+  "definition": "Hugging Face提供的模型、数据集和Spaces托管平台，是AI/ML领域最大的开源模型社区。",
+  "actual_meaning": "Hugging Face Hub托管了数十万个预训练模型，支持Git版本控制。用户可以通过transformers库一行代码加载模型，也可以上传自己的模型。Hub还提供推理API、模型评估、数据集托管和Spaces（应用部署）等功能。已成为LLM社区的事实标准平台。",
+  "when_used": "1. 下载和使用预训练模型\n2. 分享和发布自己的模型\n3. 管理模型版本\n4. 部署模型推理服务\n5. 协作开发AI项目",
+  "example": "```python\nfrom huggingface_hub import HfApi, hf_hub_download, login\n\n# 登录\nlogin(token=\"hf_your_token\")\n\n# 下载模型\nmodel_path = hf_hub_download(\n    repo_id=\"meta-llama/Llama-2-7b-hf\",\n    filename=\"model.safetensors\",\n    cache_dir=\"./models\"\n)\n\n# 使用transformers加载\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"meta-llama/Llama-2-7b-hf\",\n    token=\"hf_your_token\"  # 需要同意许可协议\n)\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-7b-hf\")\n\n# 上传模型\napi = HfApi()\n\n# 创建仓库\napi.create_repo(\n    repo_id=\"myusername/my-awesome-model\",\n    repo_type=\"model\",\n    private=False\n)\n\n# 上传文件\napi.upload_file(\n    path_or_fileobj=\"./my-model/config.json\",\n    path_in_repo=\"config.json\",\n    repo_id=\"myusername/my-awesome-model\"\n)\n\n# 整个目录上传\napi.upload_folder(\n    folder_path=\"./my-model\",\n    repo_id=\"myusername/my-awesome-model\",\n    commit_message=\"Initial model upload\"\n)\n\n# 上传训练好的模型\nmodel.save_pretrained(\"./my-model\")\ntokenizer.save_pretrained(\"./my-model\")\n\n# push_to_hub方法（最简单）\nmodel.push_to_hub(\"myusername/my-awesome-model\")\ntokenizer.push_to_hub(\"myusername/my-awesome-model\")\n\n# 搜索模型\nmodels = api.list_models(\n    filter=\"text-generation\",\n    sort=\"downloads\",\n    direction=-1,\n    limit=10\n)\nfor model in models:\n    print(f\"{model.id}: {model.downloads} downloads\")\n```",
+  "best_practices": ["使用model card详细描述模型", "上传safetensors格式", "设置合适的许可证", "使用Git LFS管理大文件"],
+  "common_mistakes": ["不写model card导致模型难以被发现", "上传pickle格式存在安全风险", "不设置许可证导致法律问题", "大文件不使用Git LFS"],
+  "error_cases": [{"error": "上传失败", "solution": "检查token权限，使用Git LFS"}, {"error": "下载速度慢", "solution": "使用镜像源或HF_ENDPOINT"}, {"error": "模型加载报错", "solution": "检查transformers版本和模型配置"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["llm", "python"], "next_skills": ["safetensors", "model-serving", "fine-tuning"], "related_skills": ["safetensors", "transformers", "model-registry"], "scenarios": ["模型下载", "模型发布", "团队协作"]},
+  "related_terms": ["safetensors", "transformers", "model-registry", "fine-tuning"],
+  "tags": ["LLM", "HuggingFace", "模型托管", "开源社区"],
+  "source": "Hugging Face Hub文档"
+}

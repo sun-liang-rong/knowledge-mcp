@@ -1,0 +1,19 @@
+{
+  "id": "git_git-reflog-expire",
+  "term": "git reflog expire",
+  "translation": "Git引用日志过期清理",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "advanced",
+  "definition": "设置reflog条目的过期策略，清理超过指定时间的引用日志记录，使相关对象可被gc回收。",
+  "actual_meaning": "reflog记录HEAD和分支引用的所有变更历史，是Git的安全网。reflog expire控制这些记录的保留时长。过期的reflog条目不再保护其引用的对象，使这些对象可被prune清理。",
+  "when_used": "1. 彻底清理旧的引用历史\n2. 配合gc/prune释放空间\n3. 安全删除敏感信息\n4. 仓库维护中的深度清理\n5. 减小仓库体积",
+  "example": "```bash\n# 过期清理所有reflog（默认90天）\ngit reflog expire --all\n\n# 过期清理HEAD的reflog\ngit reflog expire HEAD\n\n# 指定过期时间\ngit reflog expire --expire=30.days --all\n\n# 立即过期所有\ngit reflog expire --expire=now --all\n\n# 完整深度清理流程\ngit reflog expire --expire=now --all\ngit prune --expire=now\ngit gc --aggressive --prune=now\n\n# 仅清理工作分支的reflog\ngit reflog expire --expire=1.week refs/heads/feature\n\n# 打印将被清理的条目\ngit reflog expire --dry-run --expire=30.days --all\n\n# 配置默认过期时间\ngit config gc.reflogExpire 30.days\ngit config gc.reflogExpireUnreachable 15.days\n\n# 查看当前reflog\ngit reflog show --all | head -20\n```",
+  "best_practices": ["保留足够的reflog时间窗口以备恢复", "用--dry-run预览", "通常不需要手动操作，gc会自动处理"],
+  "common_mistakes": ["expire=now导致无法找回误删的提交", "不理解expire只是删除记录不删除对象", "在团队仓库中清除他人可能需要的引用"],
+  "error_cases": [{"error": "对象仍然无法被gc回收", "solution": "确认所有reflog和引用都已expire，再运行prune"}, {"error": "误删reflog", "solution": "reflog是本地的，从远程重新fetch可重建"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["git-reflog", "git-gc"], "next_skills": [], "related_skills": ["git-prune", "git-fsck"], "scenarios": ["深度清理", "安全管理"]},
+  "related_terms": ["git-reflog", "git-gc", "git-prune"],
+  "tags": ["git", "reflog", "expire", "cleanup"],
+  "source": "Git官方文档 git-reflog(1)"
+}

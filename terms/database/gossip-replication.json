@@ -1,0 +1,19 @@
+{
+  "id": "database_gossip-replication",
+  "term": "Gossip-Based Replication",
+  "translation": "基于Gossip的复制",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "expert",
+  "definition": "数据库节点之间使用Gossip协议传播数据变更，实现去中心化的最终一致性复制",
+  "actual_meaning": "Cassandra、Dynamo等使用Gossip进行成员管理和数据同步，无中心节点，天然容错",
+  "when_used": "去中心化数据库、集群成员管理、最终一致性复制",
+  "example": "// Cassandra Gossip复制\n// 节点间定期交换数据摘要\n// 每个节点维护其他节点的状态\nnodetool status\n// UN = Up/Normal\n// DN = Down/Normal\n\n// 数据复制策略\nclass NetworkTopologyStrategy {\n  replication_factor: 3\n  datacenter1: 3\n}",
+  "best_practices": ["设置合理的Gossip间隔", "监控集群状态一致性", "使用反熵机制修复数据"],
+  "common_mistakes": ["Gossip间隔太长导致状态不一致", "不使用反熵修复数据"],
+  "error_cases": [{"error": "网络分区后集群状态不一致", "solution": "使用反熵机制和读修复保证最终一致性"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["Gossip协议", "分布式数据库"], "next_skills": ["quorum-reads"], "related_skills": ["vector-clock-db", "crdt-db"], "scenarios": ["Cassandra", "DynamoDB"]},
+  "related_terms": ["quorum-reads", "vector-clock-db", "crdt-db"],
+  "tags": ["Gossip", "去中心化", "复制"],
+  "source": "数据库架构"
+}

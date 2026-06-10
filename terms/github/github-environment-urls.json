@@ -1,0 +1,19 @@
+{
+  "id": "github_github-environment-urls",
+  "term": "GitHub Environment URLs",
+  "translation": "GitHub环境URL",
+  "layer": "术语层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub部署环境（Environment）中配置的URL，部署成功后在PR和部署历史中显示为可点击的链接。",
+  "actual_meaning": "环境URL为每次部署提供可访问的地址。配置后会在Pull Request的部署状态中显示链接，方便审查者直接访问部署环境。支持动态URL（从步骤输出设置）。",
+  "when_used": "1. PR中显示预览环境链接\n2. 部署历史中记录访问地址\n3. 团队快速访问部署环境\n4. 审查者验证部署结果\n5. 自动化E2E测试入口",
+  "example": "```yaml\njobs:\n  deploy-preview:\n    runs-on: ubuntu-latest\n    environment:\n      name: preview\n      url: ${{ steps.deploy.outputs.url }}\n    steps:\n      - uses: actions/checkout@v4\n      - id: deploy\n        run: |\n          # 部署到预览环境\n          PREVIEW_URL=\"https://pr-${{ github.event.number }}.preview.example.com\"\n          echo \"url=$PREVIEW_URL\" >> $GITHUB_OUTPUT\n\n  deploy-staging:\n    runs-on: ubuntu-latest\n    environment:\n      name: staging\n      url: https://staging.example.com\n    steps:\n      - run: echo \"Deploying to staging\"\n\n  deploy-production:\n    runs-on: ubuntu-latest\n    environment:\n      name: production\n      url: https://example.com\n    steps:\n      - run: echo \"Deploying to production\"\n```\n\n```\n# 在仓库Settings > Environments中配置:\n# Environment: staging\n# URL: https://staging.example.com\n# \n# Environment: production  \n# URL: https://example.com\n# Protection rules: Required reviewers\n```",
+  "best_practices": ["使用动态URL反映实际部署地址", "在PR描述中自动添加预览链接", "环境URL与实际部署保持同步"],
+  "common_mistakes": ["静态URL在多次部署后过时", "未在environment配置中设置URL", "URL格式不正确导致链接失效"],
+  "error_cases": [{"error": "URL not showing in PR", "solution": "确认environment.name和environment.url都正确配置"}, {"error": "Dynamic URL empty", "solution": "检查步骤输出是否正确写入$GITHUB_OUTPUT"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["github-environments"], "next_skills": ["github-deployment-protection"], "related_skills": ["github-deployment-status"], "scenarios": ["预览部署", "多环境管理"]},
+  "related_terms": ["github-environments", "github-deployment-protection", "github-deployment-status"],
+  "tags": ["github", "actions", "environment", "url", "deployment"],
+  "source": "GitHub Actions文档 environments"
+}

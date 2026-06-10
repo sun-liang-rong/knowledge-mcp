@@ -1,0 +1,19 @@
+{
+  "id": "backend_rest-bulk-operations",
+  "term": "REST Bulk Operations",
+  "translation": "REST 批量操作",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "REST Bulk Operations 允许在单个 HTTP 请求中执行多个 CRUD 操作，减少网络往返次数。",
+  "actual_meaning": "批量操作解决了 REST API 需要多次请求才能完成批量数据处理的问题。",
+  "when_used": "需要批量创建、更新或删除多个资源时使用。",
+  "example": "# 批量创建\nPOST /api/users/bulk\nContent-Type: application/json\n[\n  { \"name\": \"Alice\", \"email\": \"alice@example.com\" },\n  { \"name\": \"Bob\", \"email\": \"bob@example.com\" }\n]\n\n# 响应\nHTTP/1.1 207 Multi-Status\nContent-Type: application/json\n{\n  \"results\": [\n    { \"status\": 201, \"data\": { \"id\": 1, \"name\": \"Alice\" } },\n    { \"status\": 201, \"data\": { \"id\": 2, \"name\": \"Bob\" } }\n  ]\n}\n\n# 批量操作使用 JSON:API 格式\nPATCH /api/users\n{\n  \"data\": [\n    { \"type\": \"users\", \"id\": \"1\", \"attributes\": { \"name\": \"Alice Updated\" } },\n    { \"type\": \"users\", \"id\": \"2\", \"attributes\": { \"name\": \"Bob Updated\" } }\n  ]\n}",
+  "best_practices": ["返回 207 Multi-Status 表示部分成功", "限制单次批量操作数量", "使用事务保证原子性", "提供详细的操作结果"],
+  "common_mistakes": ["未限制批量大小导致服务器超时", "部分失败时未返回详细错误", "未使用事务导致数据不一致"],
+  "error_cases": [{"error": "413 Payload Too Large", "solution": "减少单次批量操作数量"}, {"error": "Partial failure in bulk operation", "solution": "返回 207 状态码和每个操作的详细结果"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-api"], "next_skills": ["rest-async-processing"], "related_skills": ["rest-range-request"], "scenarios": ["批量数据导入", "批量状态更新", "批量删除"]},
+  "related_terms": ["rest-async-processing", "rest-bulk-operations"],
+  "tags": ["rest", "bulk", "batch", "api-design"],
+  "source": "REST API Design Patterns"
+}

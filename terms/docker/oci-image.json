@@ -1,0 +1,19 @@
+{
+  "id": "docker_oci_image",
+  "term": "OCI Image",
+  "translation": "OCI 镜像规范",
+  "layer": "架构层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "Open Container Initiative 定义的容器镜像格式标准，规范了镜像的清单(manifest)、配置(config)和层(layers)的存储格式。",
+  "actual_meaning": "OCI 镜像规范使容器镜像在不同运行时（Docker、containerd、Podman）间通用。Docker 镜像自 17.06 起默认兼容 OCI 格式。",
+  "when_used": "理解镜像内部结构、跨平台镜像分发、自定义镜像构建工具、镜像仓库实现。",
+  "example": "# 查看镜像 manifest\ndocker manifest inspect myapp:latest\n# 使用 skopeo 检查 OCI 镜像\nskopeo inspect docker://myapp:latest",
+  "best_practices": ["使用 OCI 兼容的镜像格式", "理解 manifest list 实现多架构支持", "使用标准标签策略", "配合 OCI 运行时规范使用"],
+  "common_mistakes": ["混淆 OCI image spec 和 runtime spec", "不了解 manifest list 的多架构支持", "自定义工具未遵循 OCI 规范"],
+  "error_cases": [{"error": "image operating system linux cannot be used on windows", "solution": "使用多架构 manifest 或平台特定镜像"}, {"error": "media type not supported", "solution": "确认镜像格式兼容 OCI 规范"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["docker-image", "docker-registry"], "next_skills": ["containerd", "runc"], "related_skills": ["containerd", "runc", "buildkit"], "scenarios": ["容器运行时开发", "镜像仓库实现", "多平台构建"]},
+  "related_terms": ["containerd", "runc", "docker-image", "buildkit"],
+  "tags": ["docker", "oci", "spec", "image", "standard"],
+  "source": "https://github.com/opencontainers/image-spec"
+}

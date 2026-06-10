@@ -1,0 +1,19 @@
+{
+  "id": "git_github_flow",
+  "term": "GitHub Flow",
+  "translation": "GitHub 工作流",
+  "layer": "最佳实践层",
+  "category": "git",
+  "difficulty": "beginner",
+  "definition": "一种简化的 Git 分支工作流，基于 main 分支和功能分支，通过 Pull Request 进行代码审查和合并。",
+  "actual_meaning": "GitHub Flow 以 main 分支为核心，所有开发在功能分支进行，通过 PR 审查后合并。适合持续部署的 Web 应用，比 Git Flow 简单得多。",
+  "when_used": "持续部署项目、Web 应用开发、小型团队协作、GitHub 平台项目。",
+  "example": "# GitHub Flow 流程:\n# 1. 从 main 创建功能分支\ngit checkout -b feature/login main\n# 2. 开发并提交\ngit commit -m \"feat: add login\"\n# 3. 推送并创建 PR\ngit push origin feature/login\n# 4. 代码审查后合并 PR\n# 5. 部署 main 分支",
+  "best_practices": ["main 分支始终可部署", "功能分支生命周期要短", "PR 必须经过审查", "合并后立即部署"],
+  "common_mistakes": ["功能分支存在时间过长", "PR 未经审查直接合并", "main 分支不可部署状态"],
+  "error_cases": [{"error": "branch out of date", "solution": "rebase 或 merge main 分支到功能分支"}, {"error": "merge conflict in PR", "solution": "本地解决冲突后推送更新"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["branch", "merge"], "next_skills": ["git-flow"], "related_skills": ["git-flow", "trunk-based"], "scenarios": ["Web 应用开发", "持续部署", "团队协作"]},
+  "related_terms": ["git-flow", "trunk-based", "branching-strategy"],
+  "tags": ["git", "workflow", "github-flow", "branching"],
+  "source": "https://docs.github.com/en/get-started/using-github/github-flow"
+}

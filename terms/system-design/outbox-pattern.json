@@ -1,0 +1,19 @@
+{
+  "id": "system-design_outbox-pattern",
+  "term": "Transactional Outbox Pattern",
+  "translation": "事务发件箱模式",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "将业务数据和消息写入同一数据库事务的outbox表，由异步进程发布到消息队列",
+  "actual_meaning": "保证数据库操作和消息发布的原子性，避免分布式事务，是微服务事件驱动的标准方案",
+  "when_used": "微服务事件发布、CDC、可靠消息",
+  "example": "// Outbox模式\nasync function createOrder(orderData) {\n  await db.transaction(async (tx) => {\n    await tx.insert('orders', orderData);\n    await tx.insert('outbox', {\n      aggregateId: orderData.id,\n      eventType: 'ORDER_CREATED',\n      payload: JSON.stringify(orderData),\n      createdAt: new Date()\n    });\n  });\n  // Debezium等CDC工具监听outbox表发布事件\n}",
+  "best_practices": ["outbox表与业务表在同一事务中写入", "使用CDC工具轮询outbox", "定期清理已发布的消息"],
+  "common_mistakes": ["不使用CDC而是轮询数据库", "outbox表不清理导致膨胀"],
+  "error_cases": [{"error": "CDC工具故障导致消息积压", "solution": "监控outbox表大小，设置告警阈值"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["事件驱动", "分布式事务"], "next_skills": ["inbox-pattern", "change-data-capture"], "related_skills": ["saga-sd", "event-sourcing"], "scenarios": ["微服务通信", "可靠事件"]},
+  "related_terms": ["inbox-pattern", "change-data-capture", "saga-sd"],
+  "tags": ["消息", "事务", "微服务"],
+  "source": "系统设计"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_error_handling",
+  "term": "MCP Error Handling",
+  "translation": "MCP错误处理",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议基于JSON-RPC 2.0的错误处理机制，定义了标准错误码（如-32600无效请求、-32601方法不存在、-32602参数错误等）和自定义错误码，确保错误信息的一致性传递。",
+  "actual_meaning": "MCP的错误分为标准JSON-RPC错误和MCP自定义错误。Server在处理失败时返回带有code、message和data的Error对象。Client需要统一处理各类错误，包括协议错误、工具执行错误和超时错误。",
+  "when_used": "MCP Server/Client开发中的错误处理、排查MCP通信问题、构建健壮的错误恢复机制。",
+  "example": "# MCP错误响应示例\n{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"error\": {\n    \"code\": -32000,\n    \"message\": \"Tool execution failed\",\n    \"data\": {\n      \"tool\": \"search_database\",\n      \"reason\": \"Connection timeout\",\n      \"details\": \"Database server unreachable\"\n    }\n  }\n}\n\n# Python错误处理\ntry:\n    result = await client.call_tool('search_database', {'query': 'test'})\nexcept McpError as e:\n    if e.code == -32000:  # Server error\n        handle_server_error(e)\n    elif e.code == -32602:  # Invalid params\n        handle_param_error(e)",
+  "best_practices": ["为所有工具实现完善的错误处理和错误码", "错误消息中包含可操作的诊断信息", "Client实现统一的错误处理和重试策略"],
+  "common_mistakes": ["错误消息过于模糊无法定位问题", "不区分可重试和不可重试错误", "忽略错误响应中的data字段丢失诊断信息"],
+  "error_cases": [{"error": "工具执行超时但无明确错误提示", "solution": "设置合理的超时时间，超时后返回明确的超时错误码和消息"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-protocol", "mcp-lifecycle"], "next_skills": ["mcp-security", "mcp-logging"], "related_skills": ["mcp-cancellation"], "scenarios": ["MCP Server开发", "错误恢复机制", "调试排查"]},
+  "related_terms": ["mcp-cancellation", "mcp-logging", "mcp-lifecycle"],
+  "tags": ["mcp", "error-handling", "json-rpc", "robustness"],
+  "source": "MCP Specification - Error Handling & JSON-RPC 2.0"
+}

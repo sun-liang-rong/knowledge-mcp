@@ -1,0 +1,19 @@
+{
+  "id": "ai_image_generation",
+  "term": "Image Generation",
+  "translation": "图像生成",
+  "layer": "应用层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "使用AI模型生成新图像的技术，包括GAN、VAE、Diffusion Model等多种方法。",
+  "actual_meaning": "在实际开发中，图像生成技术从GAN发展到Diffusion Model，后者在质量和多样性上取得了突破。Stable Diffusion等开源模型使得图像生成技术广泛应用。需要关注生成质量和计算效率。",
+  "when_used": "创意设计、数据增强、内容创作、游戏开发、广告设计时使用。",
+  "example": "from diffusers import StableDiffusionPipeline\npipe = StableDiffusionPipeline.from_pretrained('stabilityai/stable-diffusion-2-1')\npipe = pipe.to('cuda')\nimage = pipe('a beautiful sunset over mountains', num_inference_steps=50).images[0]\nimage.save('generated.png')",
+  "best_practices": ["选择合适的生成模型", "使用提示词工程优化生成结果", "评估生成质量使用FID等指标"],
+  "common_mistakes": ["生成图像的伦理和版权问题", "过度依赖模型忽略创意", "不评估生成多样性"],
+  "error_cases": [{"error": "生成图像质量低", "solution": "调整采样步数、使用更好的提示词或模型"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["gan-training", "variational-autoencoder", "diffusion-model"], "next_skills": ["text-to-image", "video-generation"], "related_skills": ["text-to-image", "style-transfer"], "scenarios": ["内容创作", "数据增强"]},
+  "related_terms": ["text-to-image", "gan-training", "diffusion-model", "stable-diffusion"],
+  "tags": ["generative", "image", "creation"],
+  "source": "生成模型综述"
+}

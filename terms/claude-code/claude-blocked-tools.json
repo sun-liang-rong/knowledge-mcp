@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-blocked-tools",
+  "term": "Claude Code Blocked Tools",
+  "translation": "Claude Code阻止的工具",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "在Claude Code权限系统中被明确禁止使用的工具列表，即使请求也会被拒绝",
+  "actual_meaning": "通过settings.json中的blockedTools配置，可以完全禁止特定工具或命令模式的执行。用于防止危险操作（如rm -rf、git push --force）或限制对敏感文件的访问",
+  "when_used": "防止危险操作、限制对敏感资源的访问、企业安全合规要求",
+  "example": "// settings.json\n{\n  \"blockedTools\": [\n    \"Bash(rm -rf *)\",\n    \"Bash(git push --force *)\",\n    \"Write(/etc/*)\",\n    \"Edit(/etc/*)\"\n  ]\n}",
+  "best_practices": ["明确列出所有危险操作", "结合allowedTools使用实现精确控制", "在企业环境中强制执行"],
+  "common_mistakes": ["blockedTools和allowedTools规则冲突", "阻止模式不够精确影响正常操作", "忘记在团队级别统一配置"],
+  "error_cases": [{"error": "正常操作被blockedTools意外阻止", "solution": "检查blockedTools规则是否过于宽泛，调整为更精确的模式"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["permission-system"], "next_skills": [], "related_skills": ["claude-allowed-tools", "denylist"], "scenarios": ["安全防护", "合规配置"]},
+  "related_terms": ["claude-allowed-tools", "permission-system", "denylist"],
+  "tags": ["tools", "blocked", "permissions", "security"],
+  "source": "Claude Code文档"
+}

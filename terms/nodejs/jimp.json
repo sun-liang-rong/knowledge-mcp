@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_jimp",
+  "term": "Jimp",
+  "translation": "Jimp",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "Jimp 是纯 JavaScript 实现的图像处理库，无需原生依赖，支持基本的图片操作。",
+  "实际含义": "Jimp 不需要编译原生模块（如 Sharp 的 libvips），安装简单但性能较低。适合轻量级图片处理或无法安装原生依赖的环境。",
+  "when_used": "轻量图片处理、无法安装原生依赖、简单图片操作时。",
+  "example": "const Jimp = require('jimp');\n\n// 读取并处理图片\nconst image = await Jimp.read('input.jpg');\nawait image\n  .resize(300, Jimp.AUTO)\n  .quality(80)\n  .greyscale()\n  .writeAsync('output.jpg');\n\n// 从 Buffer 创建\nconst buffer = await image.getBufferAsync(Jimp.MIME_PNG);",
+  "best_practices": ["轻量场景使用 Jimp 替代 Sharp", "使用 AUTO 保持宽高比", "使用 getBufferAsync 获取处理结果"],
+  "common_mistakes": ["在大量图片处理时使用 Jimp（性能差）", "不使用 async 版本方法", "忽略内存限制"],
+  "error_cases": [{"error": "Jimp 处理大图时卡顿", "solution": "对于大量或大尺寸图片，切换到 Sharp 库"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["sharp"], "related_skills": ["sharp", "canvas-node"], "scenarios": ["轻量图片处理", "无原生依赖环境", "简单操作"]},
+  "related_terms": ["sharp", "canvas-node"],
+  "tags": ["image", "pure-js", "cross-platform"],
+  "source": "https://github.com/jimp-dev/jimp"
+}

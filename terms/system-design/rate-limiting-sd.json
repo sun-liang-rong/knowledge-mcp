@@ -1,0 +1,19 @@
+{
+  "id": "system-design_rate-limiting-sd",
+  "term": "Rate Limiting",
+  "translation": "限流",
+  "layer": "最佳实践层",
+  "category": "system-design",
+  "difficulty": "intermediate",
+  "definition": "控制客户端在单位时间内可以发送的请求数量的机制，防止系统被过多请求压垮，保障服务的可用性和公平性。",
+  "actual_meaning": "常见算法：令牌桶(Token Bucket)、漏桶(Leaky Bucket)、滑动窗口(Sliding Window)、固定窗口(Fixed Window)。可在网关层或应用层实现。Redis+Lua是分布式限流的常见方案。",
+  "when_used": "API对外暴露需要防止滥用；保护后端服务不被压垮；实现不同用户等级的差异化服务；防止恶意攻击和爬虫。",
+  "example": "// 令牌桶限流器\npublic class TokenBucketRateLimiter {\n  private final double tokensPerSecond;\n  private final int maxTokens;\n  private double currentTokens;\n  private long lastRefillTime;\n\n  public synchronized boolean tryAcquire() {\n    refill();\n    if (currentTokens >= 1) {\n      currentTokens -= 1;\n      return true;\n    }\n    return false;\n  }\n\n  private void refill() {\n    long now = System.currentTimeMillis();\n    double tokensToAdd = (now - lastRefillTime) / 1000.0 * tokensPerSecond;\n    currentTokens = Math.min(maxTokens, currentTokens + tokensToAdd);\n    lastRefillTime = now;\n  }\n}\n\n// Redis分布式限流（Lua脚本）\n-- EVAL \"local current = redis.call('incr',KEYS[1]) if current > tonumber(ARGV[1]) then return 0 end if current == 1 then redis.call('expire',KEYS[1],ARGV[2]) end return 1\" 1 rate:key 100 60",
+  "best_practices": ["选择合适的限流算法匹配业务场景", "返回明确的限流响应（429状态码和Retry-After头）", "实现分布式限流保证集群层面的限制", "为不同用户等级设置不同的限流策略"],
+  "common_mistakes": ["限流阈值设置不合理导致正常用户被限制", "单机限流在集群环境不生效", "限流后没有返回友好的错误信息", "不区分恶意请求和正常高频请求"],
+  "error_cases": [{"error": "正常用户频繁被限流，体验差", "solution": "分析请求分布调整限流策略，实现用户级别的差异化限流，提供限流后的排队机制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["system-design_api-gateway-sd", "system-design_load-balancing"], "next_skills": ["system-design_chaos-engineering", "system-design_capacity-planning"], "related_skills": ["system-design_api-gateway-sd", "system-design_circuit-breaker"], "scenarios": ["API安全防护", "服务保护", "公平调度"]},
+  "related_terms": ["api-gateway-sd", "circuit-breaker", "throttling", "backpressure"],
+  "tags": ["rate-limiting", "security", "api", "protection"],
+  "source": "系统安全与可用性"
+}

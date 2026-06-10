@@ -1,0 +1,21 @@
+{
+  "id": "frontend_progressive_web_app",
+  "term": "Progressive Web App (PWA)",
+  "translation": "渐进式Web应用",
+  "layer": "概念层",
+  "category": "frontend",
+  "sub_category": "Web应用",
+  "difficulty": "beginner",
+  "definition": "PWA是一种利用现代Web技术构建的应用程序，结合了Web和原生应用的优势，提供离线访问、推送通知、安装到主屏幕等类原生体验。",
+  "actual_meaning": "PWA不是一种具体技术，而是一组技术理念和最佳实践的集合。它通过Service Worker实现离线缓存，通过Manifest文件支持安装到设备主屏幕，让Web应用具备接近原生应用的体验和可靠性。",
+  "when_used": "1. 需要为Web应用提供离线访问能力时\n2. 希望用户能将Web应用安装到手机主屏幕时\n3. 需要通过推送通知与用户保持互动时",
+  "example": "```javascript\n// manifest.json - PWA清单文件\n{\n  \"name\": \"我的PWA应用\",\n  \"short_name\": \"PWA\",\n  \"start_url\": \"/\",\n  \"display\": \"standalone\",\n  \"background_color\": \"#ffffff\",\n  \"theme_color\": \"#4285f4\",\n  \"icons\": [\n    {\n      \"src\": \"/icon-192.png\",\n      \"sizes\": \"192x192\",\n      \"type\": \"image/png\"\n    }\n  ]\n}\n\n// 注册Service Worker\nif ('serviceWorker' in navigator) {\n  navigator.serviceWorker.register('/sw.js');\n}\n```",
+  "common_misunderstanding": "1. PWA只能在Chrome中运行——实际上主流浏览器（Safari、Firefox、Edge）都支持PWA的核心功能，只是支持程度有差异\n2. PWA必须使用特定框架——PWA是技术理念，可以与React、Vue或原生JS结合使用",
+  "error_cases": [{"error": "PWA安装提示不出现", "description": "浏览器未显示添加到主屏幕的提示", "solution": "确保manifest.json配置正确、通过HTTPS提供服务、注册了Service Worker且满足浏览器的安装条件"}, {"error": "离线模式不生效", "description": "断网后应用无法加载", "solution": "检查Service Worker是否正确注册并缓存了必要资源"}],
+  "related_terms": ["service-worker", "web-app-manifest", "cache-api", "push-api"],
+  "tags": ["frontend", "web应用", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_project-context",
+  "term": "Project Context",
+  "translation": "项目上下文",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "Claude Code 理解和工作时所依赖的项目信息集合。",
+  "actual_meaning": "包括项目结构、代码风格、技术栈、CLAUDE.md 中的指令等，决定 Claude 对项目的理解深度。",
+  "when_used": "Claude 需要理解项目背景、技术选型、编码规范时。",
+  "example": "```bash\n# Claude 会自动扫描项目结构\n# 可通过 CLAUDE.md 补充上下文\n\n# 项目 CLAUDE.md 示例\n## 技术栈\n- React 18 + TypeScript\n- Node.js + Express\n- PostgreSQL\n\n## 编码规范\n- 使用 ESLint Airbnb 配置\n- 组件使用函数式写法\n```",
+  "best_practices": ["在 CLAUDE.md 中记录关键决策", "保持项目结构清晰", "及时更新项目文档"],
+  "common_mistakes": ["CLAUDE.md 信息过时", "项目结构混乱导致 Claude 理解困难"],
+  "error_cases": [{"error": "Claude 对项目上下文理解错误", "solution": "更新 CLAUDE.md 明确说明项目结构和规范"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["claude-code_cli-interface"], "next_skills": ["claude-code_claude-md", "claude-code_memory"], "related_skills": ["claude-code_claude-md"], "scenarios": ["新项目接入", "团队成员 onboarding"]},
+  "related_terms": ["claude-code_claude-md", "claude-code_memory"],
+  "tags": ["context", "project", "配置"],
+  "source": "Claude Code 官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_chaining_adv",
+  "term": "Advanced Prompt Chaining",
+  "translation": "高级提示链",
+  "layer": "架构层",
+  "category": "prompt-engineering",
+  "difficulty": "advanced",
+  "definition": "将多个提示串联为复杂管道，支持条件分支、错误处理和动态路由的高级编排技术",
+  "actual_meaning": "在实际开发中，超越简单的线性链，实现带有条件判断、并行执行、错误恢复和上下文传递的提示编排管道",
+  "when_used": "当单个提示无法完成复杂任务，需要多步骤协同且流程有分支逻辑时",
+  "example": "```python\nclass AdvancedPromptChain:\n    def __init__(self):\n        self.steps = []\n        self.branches = {}\n    \n    def add_step(self, name, prompt_fn, condition=None):\n        self.steps.append({'name': name, 'fn': prompt_fn, 'condition': condition})\n    \n    def execute(self, input_data):\n        context = {'input': input_data, 'results': {}}\n        \n        for step in self.steps:\n            # 条件判断\n            if step['condition'] and not step['condition'](context):\n                continue\n            \n            try:\n                result = step['fn'](context)\n                context['results'][step['name']] = result\n            except Exception as e:\n                context['error'] = e\n                return self.handle_error(context)\n        \n        return context['results']\n```",
+  "best_practices": ["设计清晰的链式依赖关系", "实现错误处理和回退", "传递必要的上下文信息", "支持链路可视化和调试"],
+  "common_mistakes": ["上下文传递不完整", "错误处理缺失导致链断裂", "链路过长导致延迟累积"],
+  "error_cases": [{"error": "中间步骤输出格式不符合下一步输入要求", "solution": "定义标准化的数据格式并在步骤间验证"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["prompt-chaining"], "next_skills": ["prompt-routing-pe"], "related_skills": ["prompt-ensemble-pe", "prompt-selection-pe"], "scenarios": ["复杂分析管道", "多步骤内容生成", "自动化工作流"]},
+  "related_terms": ["prompt-chaining", "prompt-routing-pe"],
+  "tags": ["chaining", "advanced", "orchestration", "pipeline"],
+  "source": "Advanced Prompt Engineering Patterns"
+}

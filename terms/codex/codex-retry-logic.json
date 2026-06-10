@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-retry-logic",
+  "term": "Codex Retry Logic",
+  "translation": "Codex重试逻辑",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "处理Codex API调用失败时的自动重试机制，包括指数退避、速率限制处理和错误分类。",
+  "actual_meaning": "Codex API可能因速率限制（429）、服务器错误（500/503）或网络问题失败。实现健壮的重试逻辑是生产环境的必备要求。OpenAI SDK内置了部分重试，但自定义场景需要手动实现。",
+  "when_used": "1. 生产环境的API调用\n2. 处理速率限制错误\n3. 网络不稳定时的重试\n4. 批量处理中的错误恢复\n5. 高可用性要求的场景",
+  "example": "```python\nimport time\nimport random\nfrom openai import OpenAI, RateLimitError, APIError, APITimeoutError\n\nclient = OpenAI()\n\ndef call_with_retry(\n    messages: list,\n    model: str = \"gpt-4\",\n    max_retries: int = 5,\n    base_delay: float = 1.0\n) -> str:\n    \"\"\"带指数退避的重试逻辑\"\"\"\n    for attempt in range(max_retries):\n        try:\n            response = client.chat.completions.create(\n                model=model,\n                messages=messages,\n                timeout=30\n            )\n            return response.choices[0].message.content\n\n        except RateLimitError as e:\n            # 429: 速率限制\n            if attempt == max_retries - 1:\n                raise\n            delay = base_delay * (2 ** attempt) + random.uniform(0, 1)\n            print(f\"Rate limited, retrying in {delay:.1f}s...\")\n            time.sleep(delay)\n\n        except APITimeoutError as e:\n            # 超时\n            if attempt == max_retries - 1:\n                raise\n            delay = base_delay * (2 ** attempt)\n            print(f\"Timeout, retrying in {delay:.1f}s...\")\n            time.sleep(delay)\n\n        except APIError as e:\n            # 500/503: 服务器错误\n            if e.status_code >= 500 and attempt < max_retries - 1:\n                delay = base_delay * (2 ** attempt)\n                print(f\"Server error {e.status_code}, retrying in {delay:.1f}s...\")\n                time.sleep(delay)\n            else:\n                raise\n\n    raise Exception(\"Max retries exceeded\")\n\n# 使用tenacity库简化\nfrom tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type\n\n@retry(\n    stop=stop_after_attempt(5),\n    wait=wait_exponential(multiplier=1, min=1, max=60),\n    retry=retry_if_exception_type((RateLimitError, APITimeoutError))\n)\ndef call_api(messages, model=\"gpt-4\"):\n    return client.chat.completions.create(model=model, messages=messages)\n```",
+  "best_practices": ["使用指数退避避免加重服务器负担", "区分可重试和不可重试错误", "设置最大重试次数避免无限循环"],
+  "common_mistakes": ["立即重试速率限制错误", "不区分客户端错误（4xx）和服务器错误（5xx）", "重试次数过多导致延迟过高"],
+  "error_cases": [{"error": "429 Rate Limit", "solution": "等待后重试，检查Retry-After头"}, {"error": "500 Internal Server Error", "solution": "短暂等待后重试，持续失败需报告"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api", "codex-error-handling"], "next_skills": ["codex-timeout-config"], "related_skills": ["codex-cost-calculation"], "scenarios": ["生产环境", "高可用系统"]},
+  "related_terms": ["codex-error-handling", "codex-timeout-config", "codex-rate-limits"],
+  "tags": ["codex", "retry", "resilience", "error-handling"],
+  "source": "OpenAI API最佳实践"
+}

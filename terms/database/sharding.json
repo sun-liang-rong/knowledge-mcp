@@ -1,0 +1,37 @@
+{
+  "id": "database_sharding",
+  "term": "Sharding",
+  "translation": "分片",
+  "layer": "架构层",
+  "category": "database",
+  "sub_category": "分布式架构",
+  "difficulty": "advanced",
+  "definition": "将数据库水平拆分到多个物理节点的技术，每个节点存储数据的一个子集。",
+  "actual_meaning": "分片是解决单库容量和性能瓶颈的核心方案。通过分片键将数据分布到多个数据库实例上，每个分片只处理自己负责的数据。分片策略包括范围分片、哈希分片、一致性哈希等。分片增加了架构复杂度，跨分片查询和事务处理是主要挑战。",
+  "when_used": "1. 单库数据量超过TB级别时\n2. 单库写入QPS超出承受能力时\n3. 需要水平扩展时\n4. 读写分离无法满足性能需求时\n5. 不同业务数据需要隔离时",
+  "example": "```typescript\n// 基于用户ID的哈希分片\nfunction getShardKey(userId: number, shardCount: number): number {\n  return userId % shardCount;\n}\n\nfunction getShardConnection(userId: number): string {\n  const shardIndex = getShardKey(userId, 4); // 4个分片\n  const shards = [\n    'mysql://shard0:3306/mydb',\n    'mysql://shard1:3306/mydb',\n    'mysql://shard2:3306/mydb',\n    'mysql://shard3:3306/mydb'\n  ];\n  return shards[shardIndex];\n}\n\n// 使用ShardingSphere配置分片\n```\n\n```yaml\n# ShardingSphere-JDBC YAML配置\nschemaName: sharding_db\ndataSources:\n  ds_0:\n    url: jdbc:mysql://localhost:3306/shard_0\n    username: root\n    password: root\n  ds_1:\n    url: jdbc:mysql://localhost:3306/shard_1\n    username: root\n    password: root\n\nshardingRule:\n  tables:\n    orders:\n      actualDataNodes: ds_$->{0..1}.orders_$->{0..3}\n      tableStrategy:\n        inline:\n          shardingColumn: order_id\n          algorithmExpression: orders_$->{order_id % 4}\n      keyGenerator:\n        type: SNOWFLAKE\n        column: order_id\n  defaultDatabaseStrategy:\n    inline:\n      shardingColumn: user_id\n      algorithmExpression: ds_$->{user_id % 2}\n```\n\n```typescript\n// 一致性哈希分片\nclass ConsistentHash<T> {\n  private ring: Map<number, T> = new Map();\n  private sortedKeys: number[] = [];\n\n  constructor(private virtualNodes: number = 150) {}\n\n  private hash(key: string): number {\n    let hash = 0;\n    for (let i = 0; i < key.length; i++) {\n      hash = (hash * 31 + key.charCodeAt(i)) >>> 0;\n    }\n    return hash;\n  }\n\n  addNode(node: T): void {\n    for (let i = 0; i < this.virtualNodes; i++) {\n      const key = this.hash(`${node}-${i}`);\n      this.ring.set(key, node);\n      this.sortedKeys.push(key);\n    }\n    this.sortedKeys.sort((a, b) => a - b);\n  }\n\n  getNode(dataKey: string): T {\n    const hash = this.hash(dataKey);\n    for (const key of this.sortedKeys) {\n      if (hash <= key) {\n        return this.ring.get(key)!;\n      }\n    }\n    return this.ring.get(this.sortedKeys[0])!;\n  }\n}\n```",
+  "common_misunderstanding": "1. 分片能解决所有性能问题：分片增加复杂度，简单问题应先考虑索引优化和读写分离\n2. 分片后不需要索引：每个分片内部仍然需要合理的索引\n3. 分片键可以随意选择：分片键决定数据分布，选择不当会导致热点问题",
+  "error_cases": [
+    {
+      "error": "跨分片查询慢",
+      "description": "查询需要聚合多个分片的数据",
+      "solution": "优化分片键设计，使用数据冗余或搜索引擎辅助查询"
+    },
+    {
+      "error": "数据倾斜",
+      "description": "某些分片数据量远大于其他分片",
+      "solution": "重新设计分片键，使用一致性哈希，考虑热点数据单独处理"
+    },
+    {
+      "error": "分布式事务",
+      "description": "跨分片事务一致性难以保证",
+      "solution": "使用Seata等分布式事务框架，或采用最终一致性方案"
+    }
+  ],
+  "related_terms": ["partition", "horizontal-scaling", "distributed-database", "consistent-hash", "sharding-sphere"],
+  "tags": ["数据库", "分片", "分布式", "水平扩展"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

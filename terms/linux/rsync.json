@@ -1,0 +1,19 @@
+{
+  "id": "linux_rsync",
+  "term": "rsync",
+  "translation": "远程同步",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "Linux 中用于高效文件同步和传输的工具，支持增量传输、压缩和断点续传。",
+  "actual_meaning": "rsync 是文件同步的首选工具。它只传输文件的差异部分（增量传输），比 scp 快得多。支持本地到本地、本地到远程、远程到远程的同步。常用于备份、部署和数据迁移。",
+  "when_used": "文件备份、应用部署、网站文件同步、大数据迁移。",
+  "example": "# 本地同步\nrsync -avz /source/ /destination/\n\n# 远程同步（上传）\nrsync -avz ./dist/ user@server:/var/www/html/\n\n# 远程同步（下载）\nrsync -avz user@server:/var/log/ ./backup/\n\n# 排除文件\nrsync -avz --exclude='node_modules' --exclude='.git' ./ project/\n\n# 删除目标中多余的文件\nrsync -avz --delete ./dist/ user@server:/var/www/html/\n\n# 模拟运行（不实际执行）\nrsync -avzn ./dist/ user@server:/var/www/html/\n\n# 限速传输\nrsync -avz --bwlimit=1000 ./data/ user@server:/data/",
+  "best_practices": ["使用 -a 归档模式保留权限和时间戳", "使用 -z 压缩传输减少带宽", "先用 -n 模拟运行确认同步内容", "使用 --delete 时要谨慎"],
+  "common_mistakes": ["源路径末尾 / 的差异导致目录结构不同", "使用 --delete 误删目标文件", "未使用 -a 导致权限信息丢失", "大量小文件同步时未使用 --compress"],
+  "error_cases": [{"error": "rsync: connection refused", "solution": "检查 SSH 服务和端口配置"}, {"error": "rsync 同步后文件权限不对", "solution": "使用 -a 模式保留权限，检查目标文件系统是否支持"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ssh", "scp"], "next_skills": ["tar", "gzip"], "related_skills": ["scp", "ssh", "tar"], "scenarios": ["Web 应用部署", "数据备份", "多服务器文件同步"]},
+  "related_terms": ["scp", "ssh", "tar"],
+  "tags": ["linux", "commands", "sync", "backup"],
+  "source": "Linux 命令手册"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "opencode_vscode-debug-adapter",
+  "term": "VS Code Debug Adapter",
+  "translation": "VS Code调试适配器",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "advanced",
+  "definition": "VS Code的调试适配器协议（DAP）实现，负责在编辑器和调试运行时之间通信，支持断点、变量查看、调用栈等调试功能。",
+  "actual_meaning": "Debug Adapter Protocol (DAP) 是VS Code调试系统的核心。每个语言/运行时需要实现自己的调试适配器。通过launch.json配置调试参数，支持多线程、远程调试、条件断点等高级功能。",
+  "when_used": "1. 配置项目调试环境\n2. 设置断点和条件断点\n3. 远程调试\n4. 多进程调试\n5. 自定义调试器",
+  "example": "```json\n// .vscode/launch.json\n{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"type\": \"node\",\n      \"request\": \"launch\",\n      \"name\": \"Debug Node.js\",\n      \"program\": \"${workspaceFolder}/src/index.js\",\n      \"args\": [\"--env=development\"],\n      \"env\": {\n        \"NODE_ENV\": \"development\"\n      },\n      \"console\": \"integratedTerminal\",\n      \"skipFiles\": [\"<node_internals>/**\"]\n    },\n    {\n      \"type\": \"python\",\n      \"request\": \"launch\",\n      \"name\": \"Debug Python\",\n      \"program\": \"${workspaceFolder}/main.py\",\n      \"args\": [\"--verbose\"],\n      \"env\": {\n        \"PYTHONPATH\": \"${workspaceFolder}\"\n      }\n    },\n    {\n      \"type\": \"chrome\",\n      \"request\": \"launch\",\n      \"name\": \"Debug Chrome\",\n      \"url\": \"http://localhost:3000\",\n      \"webRoot\": \"${workspaceFolder}/src\"\n    }\n  ]\n}\n```\n\n```json\n// 条件断点配置\n{\n  \"type\": \"node\",\n  \"request\": \"launch\",\n  \"name\": \"Conditional Debug\",\n  \"program\": \"${workspaceFolder}/src/app.js\",\n  \"skipFiles\": [\"<node_internals>/**\"],\n  \"breakpoints\": [\n    {\n      \"path\": \"${workspaceFolder}/src/handler.js\",\n      \"line\": 42,\n      \"condition\": \"userId === '123'\"\n    }\n  ]\n}\n```",
+  "best_practices": ["为项目配置launch.json", "使用条件断点减少中断", "配置skipFiles跳过库代码"],
+  "common_mistakes": ["launch.json配置错误", "不理解request类型（launch vs attach）", "环境变量未正确设置"],
+  "error_cases": [{"error": "Debugger not found", "solution": "安装对应语言的调试扩展"}, {"error": "Breakpoint not hit", "solution": "检查sourceMap和路径映射"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["vscode"], "next_skills": [], "related_skills": ["language-server"], "scenarios": ["调试开发", "问题排查"]},
+  "related_terms": ["language-server", "debug-adapter"],
+  "tags": ["vscode", "debug", "dap", "adapter"],
+  "source": "VS Code文档 Debug Adapter Protocol"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "frontend_css_variables",
+  "term": "CSS Variables",
+  "translation": "CSS变量",
+  "layer": "术语层",
+  "category": "frontend",
+  "sub_category": "CSS",
+  "difficulty": "beginner",
+  "definition": "CSS Variables（也称CSS自定义属性）是使用--前缀定义的可重用CSS值，通过var()函数引用，支持继承和动态修改，是构建主题系统和设计令牌的基础。",
+  "actual_meaning": "CSS变量不同于Sass/Less的预处理器变量，它是浏览器原生支持的运行时变量。最大的优势是可以用JavaScript动态修改，实现运行时主题切换。通常在:root选择器上定义全局变量（如颜色、间距、字体大小），形成设计令牌系统。",
+  "when_used": "1. 构建可切换的明暗主题系统\n2. 定义设计系统中的设计令牌（Design Tokens）\n3. 在组件间共享一致的样式值",
+  "example": "```css\n/* 定义CSS变量 */\n:root {\n  --color-primary: #4285f4;\n  --color-bg: #ffffff;\n  --color-text: #333333;\n  --spacing-md: 16px;\n  --font-size-base: 16px;\n}\n\n/* 暗色主题 */\n[data-theme='dark'] {\n  --color-bg: #1a1a1a;\n  --color-text: #e0e0e0;\n}\n\n/* 使用变量 */\nbody {\n  background-color: var(--color-bg);\n  color: var(--color-text);\n  font-size: var(--font-size-base);\n}\n\n.button {\n  background: var(--color-primary);\n  padding: var(--spacing-md);\n}\n```\n```javascript\n// JavaScript动态切换主题\ndocument.documentElement.dataset.theme = 'dark';\n// 或直接修改变量值\ndocument.documentElement.style.setProperty('--color-primary', '#ff6600');\n```",
+  "common_misunderstanding": "1. CSS变量和Sass变量是一样的——Sass变量在编译时替换，CSS变量在运行时生效，可以动态修改\n2. CSS变量性能差——现代浏览器对CSS变量的解析已经高度优化，性能影响微乎其微",
+  "error_cases": [{"error": "变量未生效显示回退值", "description": "var(--unknown, fallback)显示了回退值", "solution": "检查变量是否正确定义、选择器优先级是否正确、拼写是否一致"}, {"error": "变量不继承", "description": "子元素未获取到父元素定义的变量", "solution": "CSS变量默认继承，检查是否在正确的层级定义，或被更高优先级覆盖"}],
+  "related_terms": ["design-tokens", "theming", "sass-variables", "custom-properties"],
+  "tags": ["frontend", "css", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

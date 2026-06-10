@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_cli-interface",
+  "term": "CLI Interface",
+  "translation": "命令行界面",
+  "layer": "术语层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "Claude Code 的命令行交互界面，用户通过终端输入指令与 Claude 进行编程协作。",
+  "actual_meaning": "开发者在终端中直接与 Claude 对话，进行代码编写、调试、重构等操作的核心交互方式。",
+  "when_used": "需要 AI 辅助编程时，在终端启动 Claude Code 进行交互式开发。",
+  "example": "```bash\n# 启动 Claude Code\nclaude\n\n# 直接提问\nclaude \"帮我写一个快速排序算法\"\n\n# 管道输入\ncat main.py | claude \"检查这段代码的bug\"\n```",
+  "best_practices": ["使用清晰的自然语言描述需求", "分步骤提出复杂任务", "善用管道输入处理文件内容"],
+  "common_mistakes": ["一次性提出过于复杂的任务", "忽略 Claude 的上下文窗口限制"],
+  "error_cases": [{"error": "终端编码问题导致中文乱码", "solution": "设置终端编码为 UTF-8"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["终端基础操作"], "next_skills": ["claude-code_claude-md", "claude-code_prompt-caching"], "related_skills": ["claude-code_pipe-mode"], "scenarios": ["快速原型开发", "代码审查", "学习新语言"]},
+  "related_terms": ["claude-code_claude-md", "claude-code_pipe-mode"],
+  "tags": ["cli", "interface", "交互"],
+  "source": "Claude Code 官方文档"
+}

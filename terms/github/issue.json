@@ -1,0 +1,38 @@
+{
+  "id": "github_issue",
+  "term": "Issue",
+  "translation": "议题",
+  "category": "github",
+  "sub_category": "项目管理",
+  "difficulty": "beginner",
+  "definition": "GitHub中用于跟踪任务、bug、功能请求和讨论的工作单元。",
+  "实际含义": "Issue是GitHub项目管理的核心。它不仅是bug报告工具，更是任务管理、功能规划、讨论交流的平台。良好的Issue实践能提高项目管理效率，促进社区贡献。",
+  "when_used": "1. 报告bug时\n2. 请求新功能时\n3. 跟踪任务时\n4. 讨论设计方案时\n5. 管理项目时",
+  "example": "```bash\n# 1. 创建Issue\n# 使用GitHub CLI\ngh issue create \\\n  --title \"Bug: Login button not working\" \\\n  --body \"描述问题...\" \\\n  --label \"bug\" \\\n  --assignee @username\n\n# 2. Issue模板\n# .github/ISSUE_TEMPLATE/bug_report.md\n---\nname: Bug报告\nabout: 报告一个bug\nlabels: bug\n---\n\n## 描述\n请清晰描述bug是什么。\n\n## 复现步骤\n1. 前往 '...'\n2. 点击 '...'\n3. 滚动到 '...'\n4. 看到错误\n\n## 期望行为\n描述期望的行为。\n\n## 实际行为\n描述实际的行为。\n\n## 截图\n如果适用，添加截图。\n\n## 环境\n- OS: [e.g. Windows 10]\n- Browser: [e.g. Chrome 120]\n- Version: [e.g. 1.0.0]\n\n# .github/ISSUE_TEMPLATE/feature_request.md\n---\nname: 功能请求\nabout: 建议一个新功能\nlabels: enhancement\n---\n\n## 描述\n清晰描述功能是什么。\n\n## 动机\n为什么需要这个功能？\n\n## 解决方案\n描述期望的解决方案。\n\n## 替代方案\n描述考虑过的替代方案。\n\n## 其他信息\n任何其他相关信息。\n\n# 3. Issue管理\n# 查看Issue列表\ngh issue list\ngh issue list --label \"bug\"\ngh issue list --assignee @me\n\n# 查看Issue详情\ngh issue view 123\n\n# 关闭Issue\ngH issue close 123\ngh issue close 123 --comment \"Fixed in #456\"\n\n# 重新打开Issue\ngh issue reopen 123\n\n# 4. Issue标签\n# 创建标签\ngh label create \"bug\" --color \"d73a4a\" --description \"Something isn't working\"\ngh label create \"enhancement\" --color \"a2eeef\" --description \"New feature or request\"\ngh label create \"documentation\" --color \"0075ca\" --description \"Improvements or additions to documentation\"\ngh label create \"good first issue\" --color \"7057ff\" --description \"Good for newcomers\"\n\n# 添加标签\ngh issue edit 123 --add-label \"bug\" --add-label \"priority:high\"\n\n# 5. Issue分配\n# 分配给自己\ngh issue edit 123 --add-assignee @me\n\n# 分配给他人\ngh issue edit 123 --add-assignee @username\n\n# 6. Issue关联\n# 在PR中关联Issue\ngit commit -m \"fix: resolve login issue\n\nCloses #123\"\n\n# 在PR描述中关联\n# \"This PR fixes #123\"\n\n# 7. Issue项目板\n# 创建项目板\ngh project create --title \"Sprint 1\" --body \"Sprint 1 tasks\"\n\n# 将Issue添加到项目板\ngh issue edit 123 --add-project \"Sprint 1\"\n\n# 8. Issue自动化\n# .github/workflows/issue-triage.yml\nname: Issue Triage\non:\n  issues:\n    types: [opened]\n\njobs:\n  triage:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Add labels based on content\n        uses: actions/github-script@v6\n        with:\n          script: |\n            const title = context.payload.issue.title.toLowerCase();\n            const labels = [];\n            \n            if (title.includes('bug')) labels.push('bug');\n            if (title.includes('feature')) labels.push('enhancement');\n            if (title.includes('doc')) labels.push('documentation');\n            \n            if (labels.length > 0) {\n              await github.rest.issues.addLabels({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: context.issue.number,\n                labels: labels\n              });\n            }\n\n# 9. Issue最佳实践\n# 清晰的标题\n# 好：\"Bug: Login button returns 500 error\"\n# 差：\"Login doesn't work\"\n\n# 详细的描述\n# 包含复现步骤、期望行为、实际行为\n\n# 使用模板\n# 使用Issue模板确保信息完整\n\n# 及时响应\n# 24小时内响应新Issue\n\n# 10. Issue统计\n# 查看Issue统计\ngh issue list --state all --json state \\\n  | jq 'group_by(.state) | map({state: .[0].state, count: length})'\n\n# 平均关闭时间\ngh issue list --state closed --json closedAt,createdAt \\\n  | jq '.[] | (.closedAt | fromdateiso8601) - (.createdAt | fromdateiso8601)' \\\n  | jq -s 'add / length'\n```\n\n```typescript\n// 11. Issue与PR关联\n// 在PR描述中\n// This PR addresses #123\n// Fixes #123\n// Closes #123\n// Resolves #123\n\n// 在提交信息中\n// git commit -m \"fix: resolve login issue\n// \n// Closes #123\"\n```",
+  "common_misunderstanding": "1. Issue只是bug报告：Issue用于各种任务管理\n2. 忽略Issue模板：模板确保信息完整\n3. 不及时响应：应该尽快响应新Issue\n4. 不关闭已解决的Issue：应该及时关闭\n5. 不使用标签：标签帮助分类和筛选",
+  "error_cases": [
+    {
+      "error": "信息不足",
+      "description": "Issue缺少必要信息",
+      "solution": "使用模板，要求补充信息"
+    },
+    {
+      "error": "重复Issue",
+      "description": "多个Issue描述同一问题",
+      "solution": "搜索现有Issue，关闭重复项"
+    },
+    {
+      "error": "长期未关闭",
+      "description": "Issue长时间未解决",
+      "solution": "定期清理，关闭过时Issue"
+    }
+  ],
+  "related_terms": ["pull_request", "label", "assignee", "milestone", "project", "template"],
+  "upstream_concepts": ["GitHub仓库", "项目管理"],
+  "downstream_concepts": ["任务跟踪", "发布计划", "社区贡献"],
+  "tags": ["GitHub", "Issue", "项目管理", "任务跟踪"],
+  "source": "GitHub官方文档, GitHub项目管理指南",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

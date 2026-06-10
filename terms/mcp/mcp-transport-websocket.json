@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-transport-websocket",
+  "term": "MCP Transport WebSocket",
+  "translation": "MCP WebSocket传输",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议基于WebSocket的传输层实现，支持全双工通信和实时双向消息传递。",
+  "actual_meaning": "MCP WebSocket Transport在实际开发中用于需要实时双向通信的场景，支持服务端主动推送消息。",
+  "when_used": "当需要实时双向通信、服务端推送或长连接场景时使用WebSocket传输。",
+  "example": "// MCP WebSocket传输实现\nimport { WebSocketServer } from 'ws';\nimport { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';\n\nconst wss = new WebSocketServer({ port: 8080 });\n\nwss.on('connection', (ws) => {\n  const transport = new WebSocketTransport(ws);\n  const server = new McpServer({ name: 'my-server', version: '1.0.0' });\n  \n  // 注册工具和资源\n  registerTools(server);\n  \n  server.connect(transport);\n});\n\n// 客户端连接\nconst ws = new WebSocket('ws://localhost:8080');\nconst transport = new WebSocketTransport(ws);\nconst client = new McpClient();\nawait client.connect(transport);\n\n// 心跳保持\nsetInterval(() => {\n  if (ws.readyState === WebSocket.OPEN) {\n    ws.ping();\n  }\n}, 30000);",
+  "best_practices": ["实现心跳保活机制", "处理连接断开和重连", "限制消息大小", "实现认证和授权"],
+  "common_mistakes": ["不处理连接断开", "没有心跳导致连接被关闭", "消息过大导致传输失败"],
+  "error_cases": [{"error": "连接频繁断开", "solution": "实现自动重连和心跳机制"}, {"error": "消息堆积导致内存溢出", "solution": "实现背压控制和消息队列限制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-protocol"], "next_skills": ["mcp_mcp-transport-grpc"], "related_skills": ["mcp_sse-transport"], "scenarios": ["实时通信", "长连接", "双向推送"]},
+  "related_terms": ["mcp-protocol", "sse-transport", "websocket"],
+  "tags": ["transport", "websocket", "real-time"],
+  "source": "MCP规范 - WebSocket Transport"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "typescript_recursive_conditional",
+  "term": "Recursive Conditional Types",
+  "translation": "递归条件类型",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "expert",
+  "definition": "在条件类型中递归引用自身以处理任意深度的嵌套类型结构，是 TypeScript 类型体操的核心模式之一。",
+  "actual_meaning": "递归条件类型通过在 true 分支中再次调用自身，实现对深层嵌套类型（元组、Promise 链、嵌套对象等）的逐层处理。TypeScript 限制递归深度约 100 层（Type instantiation is excessively deep）。递归通常与 infer 结合使用，每一层提取一部分结构。",
+  "when_used": "1. 深层解包 Promise 链\n2. 递归处理嵌套元组\n3. 深层 Partial/Required\n4. 递归字符串处理",
+  "example": "```typescript\n// 深层解包 Promise\ntype DeepAwaited<T> =\n  T extends Promise<infer U> ? DeepAwaited<U> : T;\n\ntype D1 = DeepAwaited<Promise<Promise<Promise<string>>>>; // string\n\n// 深层 Partial\ntype DeepPartial<T> = T extends object\n  ? { [K in keyof T]?: DeepPartial<T[K]> }\n  : T;\n\ntype DP = DeepPartial<{ a: { b: { c: string } } }>;\n// { a?: { b?: { c?: string } } }\n\n// 递归元组处理\ntype Reverse<T extends unknown[]> =\n  T extends [infer F, ...infer Rest]\n    ? [...Reverse<Rest>, F]\n    : [];\n\ntype R1 = Reverse<[1, 2, 3]>; // [3, 2, 1]\n\n// 递归深度限制\ntype DeepReadonly<T, D extends number = 5> =\n  D extends 0\n    ? T\n    : T extends object\n      ? { readonly [K in keyof T]: DeepReadonly<T[K], Prev[D]> }\n      : T;\n\ntype Prev = [never, 0, 1, 2, 3, 4, 5];\n\n// 递归字符串类型\ntype Split<S extends string, D extends string> =\n  S extends `${infer F}${D}${infer R}`\n    ? [F, ...Split<R, D>]\n    : [S];\n\ntype S1 = Split<'a-b-c', '-'>; // ['a', 'b', 'c']\n```",
+  "best_practices": ["设置递归深度限制防止编译超时", "使用尾递归模式优化性能（TypeScript 4.5+）", "将递归类型拆分为独立的辅助类型", "在文档中说明递归深度限制"],
+  "common_mistakes": ["缺少终止条件导致无限递归", "递归深度超过 TypeScript 限制", "递归类型过于复杂影响编译性能", "未考虑空数组/空字符串等基本情况"],
+  "error_cases": [{"error": "Type instantiation is excessively deep and possibly infinite", "solution": "添加递归深度限制（使用计数器元组）或简化递归结构"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["conditional-types-adv", "infer-extends"], "next_skills": ["recursive-template-literal"], "related_skills": ["type-safe-builder", "type-safe-state-machine"], "scenarios": ["深层类型操作", "嵌套结构处理", "类型体操"]},
+  "related_terms": ["conditional-types-adv", "infer", "never"],
+  "tags": ["typescript", "类型体操", "高级", "递归"],
+  "source": "开发者知识图谱"
+}

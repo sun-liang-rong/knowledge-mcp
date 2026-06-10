@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_helm-hooks",
+  "term": "Helm Hooks",
+  "translation": "Helm 钩子",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Helm 中在 Chart 生命周期特定阶段执行的资源，如数据库迁移、备份等",
+  "actual_meaning": "Hooks 允许在安装、升级、删除等操作前后执行自定义任务，通过 annotations 指定执行时机和顺序",
+  "when_used": "需要在部署前后执行数据库迁移、数据备份、通知等任务时",
+  "example": "apiVersion: batch/v1\nkind: Job\nmetadata:\n  name: {{ include \"mychart.fullname\" . }}-db-migrate\n  annotations:\n    \"helm.sh/hook\": pre-upgrade,pre-install\n    \"helm.sh/hook-weight\": \"0\"\n    \"helm.sh/hook-delete-policy\": hook-succeeded\nspec:\n  template:\n    spec:\n      containers:\n        - name: migrate\n          image: \"{{ .Values.image.repository }}:{{ .Values.image.tag }}\"\n          command: [\"python\", \"manage.py\", \"migrate\"]\n      restartPolicy: Never",
+  "best_practices": ["使用 hook-weight 控制执行顺序", "设置 hook-delete-policy 清理完成的 hook", "为 hook 任务设置超时"],
+  "common_mistakes": ["hook 资源未设置正确的 hook annotation", "未清理 hook 资源导致命名空间混乱", "hook 失败阻塞整个部署"],
+  "error_cases": [{"error": "helm upgrade 被 hook 阻塞", "solution": "检查 hook 任务状态，必要时手动删除失败的 hook 资源"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kubernetes_helm-chart", "kubernetes_helm-template"], "next_skills": [], "related_skills": ["kubernetes_helm-chart"], "scenarios": ["数据库迁移", "部署前任务", "数据备份"]},
+  "related_terms": ["helm-chart", "helm-template"],
+  "tags": ["helm", "hooks", "lifecycle"],
+  "source": "Helm 官方文档"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "react_use-sync-external-store",
+  "term": "useSyncExternalStore",
+  "translation": "外部存储同步钩子",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "React 18提供的钩子，用于安全地订阅外部数据源（如Redux、Zustand等状态管理库），支持并发特性下的撕裂（tearing）防护。",
+  "实际_meaning": "在实际开发中用于将非React管理的外部状态（如第三方store、浏览器API）安全接入React的并发渲染模式。",
+  "实际_meaning": "在实际开发中用于将非React管理的外部状态（如第三方store、浏览器API）安全接入React的并发渲染模式。",
+  "when_used": "集成第三方状态管理库、订阅浏览器API（navigator.onLine、window.innerWidth）、使用非React的响应式系统时。",
+  "example": "import { useSyncExternalStore } from 'react'\nfunction useOnlineStatus() {\n  return useSyncExternalStore(\n    (callback) => {\n      window.addEventListener('online', callback)\n      window.addEventListener('offline', callback)\n      return () => { window.removeEventListener('online', callback)\n                     window.removeEventListener('offline', callback) }\n    },\n    () => navigator.onLine\n  )\n}",
+  "best_practices": ["为getSnapshot提供稳定的引用", "确保subscribe返回清理函数", "使用getServerSnapshot处理SSR"],
+  "common_mistakes": ["getSnapshot每次返回新对象导致无限重渲染", "subscribe未返回清理函数导致内存泄漏", "SSR时未提供getServerSnapshot"],
+  "error_cases": [{"error": "组件无限重渲染", "solution": "确保getSnapshot返回缓存值，仅在数据真正变化时返回新引用"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["react_hooks", "react_state-management"], "next_skills": ["react_zustand", "react_jotai"], "related_skills": ["react_context-pattern", "react_state-management"], "scenarios": ["第三方store集成", "浏览器API订阅", "并发模式兼容"]},
+  "related_terms": ["useTransition", "tearing", "external-store", "subscribe"],
+  "tags": ["React 18", "外部状态", "并发安全", "状态管理"],
+  "source": "React官方文档"
+}

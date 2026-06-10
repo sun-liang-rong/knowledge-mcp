@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-circuit-breaker",
+  "term": "MCP Circuit Breaker",
+  "translation": "MCP断路器",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "advanced",
+  "definition": "MCP客户端在检测到下游服务持续失败时自动停止发送请求的保护机制，避免级联故障。",
+  "actual_meaning": "MCP Circuit Breaker在实际开发中保护系统免受持续故障的影响，通过快速失败而非等待超时来提高系统韧性。",
+  "when_used": "当MCP服务器依赖的外部服务可能持续不可用时使用断路器保护。",
+  "example": "// MCP断路器实现\nclass CircuitBreaker {\n  constructor(options = {}) {\n    this.failureThreshold = options.failureThreshold || 5;\n    this.resetTimeout = options.resetTimeout || 30000;\n    this.state = 'CLOSED';  // CLOSED | OPEN | HALF_OPEN\n    this.failureCount = 0;\n    this.lastFailureTime = null;\n  }\n  \n  async execute(fn) {\n    if (this.state === 'OPEN') {\n      if (Date.now() - this.lastFailureTime > this.resetTimeout) {\n        this.state = 'HALF_OPEN';\n      } else {\n        throw new Error('Circuit breaker is OPEN');\n      }\n    }\n    \n    try {\n      const result = await fn();\n      this.onSuccess();\n      return result;\n    } catch (error) {\n      this.onFailure();\n      throw error;\n    }\n  }\n  \n  onSuccess() {\n    this.failureCount = 0;\n    this.state = 'CLOSED';\n  }\n  \n  onFailure() {\n    this.failureCount++;\n    this.lastFailureTime = Date.now();\n    if (this.failureCount >= this.failureThreshold) {\n      this.state = 'OPEN';\n    }\n  }\n}\n\n// 使用\nconst breaker = new CircuitBreaker({ failureThreshold: 5 });\nconst result = await breaker.execute(() => client.request(request));",
+  "best_practices": ["设置合理的失败阈值", "实现半开状态的探测", "监控断路器状态变化", "提供降级方案"],
+  "common_mistakes": ["阈值设置不合理", "不实现半开状态", "没有降级方案"],
+  "error_cases": [{"error": "断路器频繁开关", "solution": "调整阈值和重置超时时间"}, {"error": "断路器打开后服务已恢复", "solution": "实现半开状态探测机制"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["mcp_mcp-retry"], "next_skills": [], "related_skills": ["mcp_mcp-rate-limit"], "scenarios": ["服务保护", "级联故障防护", "韧性设计"]},
+  "related_terms": ["mcp-retry", "circuit-breaker", "resilience"],
+  "tags": ["circuit-breaker", "resilience", "protection"],
+  "source": "MCP断路器模式"
+}

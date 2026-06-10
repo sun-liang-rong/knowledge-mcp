@@ -1,0 +1,28 @@
+{
+  "id": "backend_helmet",
+  "term": "Helmet",
+  "translation": "HTTP安全头中间件",
+  "layer": "框架层",
+  "category": "backend",
+  "difficulty": "beginner",
+  "definition": "Helmet是一组设置HTTP安全相关头的中间件，帮助保护应用免受常见的Web安全漏洞攻击。",
+  "actual_meaning": "通过设置X-Content-Type-Options、X-Frame-Options、Content-Security-Policy等头，防范XSS、点击劫持等攻击。",
+  "when_used": "任何Web应用部署前的安全加固。",
+  "example": "// Express.js\nconst helmet = require('helmet');\napp.use(helmet());\n\n# FastAPI/Starlette\nfrom starlette.middleware import TrustedHostMiddleware\napp.add_middleware(TrustedHostMiddleware, allowed_hosts=['example.com'])",
+  "best_practices": [
+    "生产环境必须启用Helmet或等效中间件",
+    "根据应用需求自定义安全头配置",
+    "使用Content-Security-Policy限制资源加载来源"
+  ],
+  "common_mistakes": [
+    "开发环境和生产环境使用相同的CSP策略",
+    "盲目启用所有安全头导致功能异常"
+  ],
+  "error_cases": [
+    {"error": "页面样式/脚本不加载", "solution": "检查Content-Security-Policy是否过于严格"}
+  ],
+  "skill_tree": {"level": "junior", "prerequisites": ["middleware"], "next_skills": ["security-hardening", "cors-backend"], "related_skills": ["cors-backend", "authentication"], "scenarios": ["Web安全", "部署加固"]},
+  "related_terms": ["cors-backend", "middleware"],
+  "tags": ["安全", "HTTP头", "中间件"],
+  "source": "OWASP安全指南"
+}

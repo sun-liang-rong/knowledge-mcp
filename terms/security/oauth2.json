@@ -1,0 +1,32 @@
+{
+  "id": "oauth2",
+  "term": "OAuth 2.0",
+  "translation": "开放授权2.0",
+  "layer": "框架层",
+  "category": "security",
+  "sub_category": "安全",
+  "difficulty": "advanced",
+  "definition": "OAuth 2.0是一种开放标准的授权协议，允许第三方应用在用户授权下有限度地访问用户在另一服务上的资源，而无需暴露用户的账号密码。",
+  "actual_meaning": "OAuth 2.0在实际开发中是实现第三方登录和API授权的主流协议。它定义了四种授权模式：授权码模式（最安全，适用于Web应用）、隐式模式（适用于SPA，已不推荐）、客户端凭证模式（适用于服务端到服务端）、密码模式（仅适用于高度信任的客户端）。开发者通常使用授权码模式+PKCE来实现安全的用户授权流程。",
+  "when_used": "1. 第三方登录（用微信、GitHub、Google账号登录）\n2. 开放平台API授权（允许第三方应用访问用户数据）\n3. 单点登录（SSO）系统集成\n4. 微服务间的授权通信\n5. 移动应用访问后端API",
+  "example": "```javascript\n// OAuth 2.0 授权码模式流程 (Node.js/Express)\n\n// 1. 引导用户到授权页面\napp.get('/auth/github', (req, res) => {\n  const params = new URLSearchParams({\n    client_id: process.env.GITHUB_CLIENT_ID,\n    redirect_uri: 'http://localhost:3000/auth/callback',\n    scope: 'user:email',\n    state: generateState()  // 防CSRF\n  });\n  res.redirect(`https://github.com/login/oauth/authorize?${params}`);\n});\n\n// 2. 处理授权回调，用code换token\napp.get('/auth/callback', async (req, res) => {\n  const { code, state } = req.query;\n  if (state !== req.session.state) return res.status(403).send('State mismatch');\n\n  const tokenRes = await fetch('https://github.com/login/oauth/access_token', {\n    method: 'POST',\n    headers: {\n      'Content-Type': 'application/json',\n      'Accept': 'application/json'\n    },\n    body: JSON.stringify({\n      client_id: process.env.GITHUB_CLIENT_ID,\n      client_secret: process.env.GITHUB_CLIENT_SECRET,\n      code\n    })\n  });\n  const { access_token } = await tokenRes.json();\n  // 3. 使用 access_token 访问用户资源\n  const userRes = await fetch('https://api.github.com/user', {\n    headers: { Authorization: `Bearer ${access_token}` }\n  });\n  const user = await userRes.json();\n  res.json(user);\n});\n```",
+  "common_misunderstanding": "1. 混淆OAuth 2.0的授权和认证 — OAuth 2.0是授权协议，不提供身份认证；认证需要OpenID Connect\n2. 认为隐式模式安全 — 隐式模式将token暴露在URL中，现代应用应使用授权码模式+PKCE",
+  "error_cases": [
+    {
+      "error": "redirect_uri_mismatch",
+      "description": "回调地址与应用注册时配置的不一致",
+      "solution": "检查OAuth应用配置中的回调URL与代码中的redirect_uri完全一致（包括协议、端口、路径）"
+    },
+    {
+      "error": "invalid_grant",
+      "description": "授权码已过期或已被使用（授权码是一次性的）",
+      "solution": "确保授权码在有效期内使用；不要重复使用同一授权码；检查时钟同步"
+    }
+  ],
+  "related_terms": ["openid_connect", "jwt", "saml", "token", "authorization"],
+  "tags": ["security", "安全", "advanced", "授权", "协议"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

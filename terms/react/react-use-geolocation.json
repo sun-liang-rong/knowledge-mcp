@@ -1,0 +1,19 @@
+{
+  "id": "react_use_geolocation",
+  "term": "useGeolocation",
+  "translation": "useGeolocation 地理位置钩子",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "beginner",
+  "definition": "自定义 Hook，封装浏览器 Geolocation API，获取用户当前位置信息，支持持续监听位置变化。",
+  "actual_meaning": "useGeolocation 封装了 navigator.geolocation，自动处理权限请求、位置更新和错误状态。",
+  "when_used": "地图应用、LBS 服务、位置搜索、导航功能、附近的店铺/餐厅等场景。",
+  "example": "import { useState, useEffect } from 'react';\n\nfunction useGeolocation(options = {}) {\n  const [position, setPosition] = useState(null);\n  const [error, setError] = useState(null);\n  const [loading, setLoading] = useState(true);\n\n  useEffect(() => {\n    if (!navigator.geolocation) {\n      setError(new Error('Geolocation not supported'));\n      return;\n    }\n\n    const watcher = navigator.geolocation.watchPosition(\n      (pos) => { setPosition(pos.coords); setLoading(false); },\n      (err) => { setError(err); setLoading(false); },\n      options\n    );\n\n    return () => navigator.geolocation.clearWatch(watcher);\n  }, []);\n\n  return { position, error, loading };\n}",
+  "best_practices": ["处理权限被拒绝的情况", "使用 watchPosition 持续监听", "提供加载和错误状态"],
+  "common_mistakes": ["未处理浏览器不支持的情况", "未处理权限被拒绝", "高精度模式耗电"],
+  "error_cases": [{"error": "User denied Geolocation", "solution": "显示友好提示，提供手动输入位置的备选方案"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["react-use-media-query"], "next_skills": ["react-use-battery"], "related_skills": ["react-use-media-query"], "scenarios": ["地图定位", "LBS 服务", "附近搜索"]},
+  "related_terms": ["react", "geolocation", "location", "custom-hook"],
+  "tags": ["react", "geolocation", "location", "hook"],
+  "source": "自定义 Hook 实践"
+}

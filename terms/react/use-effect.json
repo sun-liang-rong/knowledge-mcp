@@ -1,0 +1,25 @@
+{
+  "id": "react_use_effect",
+  "term": "useEffect",
+  "translation": "副作用钩子",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "React Hook，用于处理组件的副作用操作",
+  "actual_meaning": "useEffect在组件渲染后执行副作用，如数据获取、订阅、手动DOM操作。通过依赖数组控制执行时机，返回清理函数防止内存泄漏",
+  "when_used": "1. 数据获取\n2. 事件监听\n3. 定时器\n4. 文档标题更新",
+  "example": "```jsx\nimport { useEffect, useState } from 'react';\n\nfunction UserProfile({ userId }) {\n  const [user, setUser] = useState(null);\n  \n  useEffect(() => {\n    const controller = new AbortController();\n    fetch(`/api/users/${userId}`, { signal: controller.signal })\n      .then(res => res.json())\n      .then(setUser);\n    return () => controller.abort();\n  }, [userId]);\n  \n  useEffect(() => {\n    const handler = () => console.log('resize');\n    window.addEventListener('resize', handler);\n    return () => window.removeEventListener('resize', handler);\n  }, []);\n  \n  return <div>{user?.name}</div>;\n}\n```",
+  "best_practices": ["始终返回清理函数", "正确设置依赖数组", "使用AbortController取消请求"],
+  "common_mistakes": ["依赖数组遗漏变量", "忘记清理副作用", "在effect中直接修改state导致无限循环"],
+  "error_cases": [{"error": "useEffect无限循环", "solution": "检查依赖数组，确保引用类型的值不会每次渲染都变化"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["react-hooks", "lifecycle"],
+    "next_skills": ["use-memo", "use-callback"],
+    "related_skills": ["use-layout-effect", "use-ref"],
+    "scenarios": ["数据获取", "副作用处理"]
+  },
+  "related_terms": ["hooks", "lifecycle", "data-fetching"],
+  "tags": ["useEffect", "React Hooks", "副作用"],
+  "source": "React官方文档"
+}

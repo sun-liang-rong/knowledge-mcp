@@ -1,0 +1,19 @@
+{
+  "id": "cloud_vertex-ai",
+  "term": "Vertex AI",
+  "translation": "Vertex AI",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "Vertex AI 是 Google Cloud 的统一机器学习平台，提供数据标注、模型训练、模型部署和 MLOps 全生命周期管理。",
+  "actual_meaning": "Vertex AI 将 Google 的 ML 基础设施和服务整合到一个平台，支持 AutoML 和自定义训练两种模式。",
+  "when_used": "需要构建、训练和部署机器学习模型时使用。",
+  "example": "# 训练自定义模型\nfrom google.cloud import aiplatform\n\naiplatform.init(project='my-project', location='us-central1')\njob = aiplatform.CustomContainerTrainingJob(\n    display_name='my-training',\n    container_uri='gcr.io/my-project/trainer:latest',\n    model_serving_container_image_uri='gcr.io/cloud-aiplatform/prediction/tf2-gpu.2-12:latest',\n)\nmodel = job.run(replica_count=1, machine_type='n1-standard-4', accelerator_type='NVIDIA_TESLA_T4')\n\n# 部署端点\nendpoint = model.deploy(machine_type='n1-standard-4', min_replica_count=1)",
+  "best_practices": ["使用 Feature Store 管理特征数据", "使用 Model Registry 版本化管理模型", "配置 A/B 测试验证模型效果", "使用 Pipelines 自动化 ML 工作流"],
+  "common_mistakes": ["训练数据集未正确划分导致过拟合", "模型部署的机器类型与训练不匹配", "未配置模型监控导致模型漂移未被发现"],
+  "error_cases": [{"error": "Training job failed: out of memory", "solution": "增加 worker 机器内存或减少 batch size"}, {"error": "Model deployment failed: container health check failed", "solution": "检查模型服务容器的启动和健康检查配置"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["machine-learning", "python"], "next_skills": ["automl"], "related_skills": ["sagemaker", "azure-ml"], "scenarios": ["模型训练", "模型部署", "MLOps", "AutoML"]},
+  "related_terms": ["automl", "vision-ai"],
+  "tags": ["ml", "ai", "machine-learning", "google-cloud"],
+  "source": "Google Vertex AI Documentation"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_validation-nestjs",
+  "term": "NestJS Validation",
+  "translation": "NestJS 数据验证",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS 使用 class-validator 和 class-transformer 进行声明式数据验证的机制。",
+  "actual_meaning": "通过 DTO 类上的装饰器定义验证规则，结合 ValidationPipe 自动验证请求数据。",
+  "when_used": "需要验证请求体、查询参数、或路径参数时。",
+  "example": "```typescript\nimport { IsString, IsEmail, IsNotEmpty, MinLength, IsOptional, IsEnum } from 'class-validator';\nimport { Type } from 'class-transformer';\n\nexport class CreateUserDto {\n  @IsString()\n  @IsNotEmpty()\n  @MinLength(2)\n  name: string;\n\n  @IsEmail()\n  email: string;\n\n  @IsString()\n  @MinLength(8)\n  password: string;\n\n  @IsOptional()\n  @IsEnum(Role)\n  role?: Role;\n}\n\n// 查询参数验证\nexport class QueryDto {\n  @IsOptional()\n  @Type(() => Number)\n  @IsInt()\n  @Min(1)\n  page?: number;\n\n  @IsOptional()\n  @Type(() => Number)\n  @IsInt()\n  @Min(1)\n  @Max(100)\n  limit?: number;\n}\n\n// 全局启用验证\napp.useGlobalPipes(new ValidationPipe({\n  whitelist: true,\n  forbidNonWhitelisted: true,\n  transform: true,\n}));\n\n// Controller 中使用\n@Post()\nasync create(@Body() dto: CreateUserDto) {\n  return this.usersService.create(dto);\n}\n```",
+  "best_practices": ["使用 class-validator 装饰器定义验证规则", "启用 whitelist 过滤未知字段", "使用 transform 自动类型转换"],
+  "common_mistakes": ["不启用 whitelist 导致多余字段", "不使用 @Type 导致类型转换失败"],
+  "error_cases": [{"error": "Validation failed", "solution": "检查 DTO 装饰器配置"}, {"error": "Property not transformed", "solution": "添加 @Type 装饰器"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["pipe", "nestjs-pipes-advanced"], "next_skills": ["swagger-nestjs"], "related_skills": ["pipe", "nestjs-pipes-advanced"], "scenarios": ["数据验证", "输入过滤", "API 安全"]},
+  "related_terms": ["pipe", "nestjs-pipes-advanced"],
+  "tags": ["validation", "dto", "class-validator"],
+  "source": "https://docs.nestjs.com/techniques/validation"
+}

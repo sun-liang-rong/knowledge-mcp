@@ -1,0 +1,19 @@
+{
+  "id": "system-design_lamport-clock",
+  "term": "Lamport Clock",
+  "translation": "Lamport时钟",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "一种为分布式系统中事件分配逻辑时间戳的机制，能够捕获事件间的偏序关系",
+  "actual_meaning": "每个节点维护单调递增的计数器，发送消息时携带时间戳，接收时取较大值加一，简单但无法检测并发",
+  "when_used": "分布式互斥、事件排序、因果一致性",
+  "example": "// Lamport时钟\nclass LamportClock {\n  constructor() { this.time = 0; }\n  tick() { return ++this.time; }\n  send() { return ++this.time; }\n  receive(remoteTime) {\n    this.time = Math.max(this.time, remoteTime) + 1;\n    return this.time;\n  }\n}",
+  "best_practices": ["配合唯一节点ID打破相同时间戳的平局", "用于全序广播"],
+  "common_mistakes": ["误用Lamport时钟判断并发事件", "不处理时间戳回绕"],
+  "error_cases": [{"error": "不同事件获得相同逻辑时间戳", "solution": "使用(时间戳, 节点ID)二元组做全序排列"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["分布式基础"], "next_skills": ["vector-clock-sd", "hybrid-logical-clock"], "related_skills": ["consensus-sd"], "scenarios": ["分布式锁", "事件排序"]},
+  "related_terms": ["vector-clock-sd", "hybrid-logical-clock"],
+  "tags": ["算法", "时钟", "逻辑时钟"],
+  "source": "分布式系统设计"
+}

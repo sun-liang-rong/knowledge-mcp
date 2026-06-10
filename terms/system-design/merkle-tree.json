@@ -1,0 +1,19 @@
+{
+  "id": "system-design_merkle-tree",
+  "term": "Merkle Tree",
+  "translation": "默克尔树",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "一种哈希树结构，叶节点存储数据块的哈希值，非叶节点存储子节点哈希的组合哈希，用于高效验证大量数据的完整性。",
+  "actual_meaning": "Merkle树在实际开发中用于分布式存储的数据一致性校验(如Cassandra的Anti-Entropy)、区块链和Git版本控制。",
+  "when_used": "当需要高效比较大量数据的一致性、验证数据完整性或实现去重时使用Merkle树。",
+  "example": "// Cassandra使用Merkle树进行数据同步\npublic class MerkleTree {\n  Node root;\n  \n  // 构建Merkle树\n  void build(List<DataBlock> blocks) {\n    List<Node> leaves = blocks.stream()\n      .map(b -> new Node(hash(b.getData())))\n      .collect(toList());\n    root = buildTree(leaves);\n  }\n  \n  // 比较两棵树找出差异\n  List<DataRange> diff(MerkleTree other) {\n    List<DataRange> diffs = new ArrayList<>();\n    diffHelper(this.root, other.root, diffs);\n    return diffs;\n  }\n  \n  void diffHelper(Node a, Node b, List<DataRange> diffs) {\n    if (a.hash.equals(b.hash)) return; // 子树一致\n    if (a.isLeaf()) {\n      diffs.add(a.range);\n      return;\n    }\n    diffHelper(a.left, b.left, diffs);\n    diffHelper(a.right, b.right, diffs);\n  }\n}",
+  "best_practices": ["选择合适的哈希函数(SHA-256)", "控制树的深度平衡精度和性能", "结合Anti-Entropy定期同步", "使用增量更新减少重建开销"],
+  "common_mistakes": ["树过深导致比较开销大", "哈希碰撞导致误判一致性", "不考虑节点加入/退出时的树重建"],
+  "error_cases": [{"error": "Merkle树比较结果不准确", "solution": "检查哈希函数的选择和数据编码一致性"}, {"error": "树重建开销过大", "solution": "实现增量更新，仅重建变化的分支"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_distributed-systems"], "next_skills": [], "related_skills": ["system-design_gossip-protocol"], "scenarios": ["分布式存储同步", "数据完整性验证", "区块链"]},
+  "related_terms": ["distributed-systems", "gossip-protocol", "hash"],
+  "tags": ["data-structure", "hash-tree", "integrity"],
+  "source": "Dynamo/Cassandra文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_deadlocks",
+  "term": "Deadlocks",
+  "translation": "死锁",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "两个或多个事务互相等待对方持有的锁资源，导致所有相关事务都无法继续执行的状态。",
+  "actual_meaning": "数据库通过死锁检测机制自动发现并回滚其中一个事务来打破死锁。应用层需要捕获死锁异常并重试。",
+  "when_used": "高并发事务操作相同数据行；多表更新顺序不一致；长事务持有锁时间过长。",
+  "example": "-- 事务1\nBEGIN;\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\n-- 等待锁 accounts(id=2)\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\n\n-- 事务2（同时执行）\nBEGIN;\nUPDATE accounts SET balance = balance - 50 WHERE id = 2;\n-- 等待锁 accounts(id=1)\nUPDATE accounts SET balance = balance + 50 WHERE id = 1;",
+  "best_practices": ["按固定顺序访问表和行以避免循环等待", "尽量缩短事务执行时间", "使用较低的事务隔离级别", "应用层实现死锁重试机制"],
+  "common_mistakes": ["不同事务以不同顺序更新相同资源集", "事务中包含不必要的操作延长持锁时间", "没有实现死锁重试逻辑", "忽略数据库的死锁日志和监控"],
+  "error_cases": [{"error": "ERROR: deadlock detected", "solution": "分析死锁日志确定冲突资源，统一事务访问资源的顺序，实现应用层重试机制，减少事务持有锁的时间"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_transaction", "database_acid"], "next_skills": ["database_lock-escalation", "database_mvcc"], "related_skills": ["database_lock-escalation", "database_transaction"], "scenarios": ["高并发转账系统", "批量数据处理", "多表联动更新"]},
+  "related_terms": ["transaction", "lock-escalation", "mvcc", "acid"],
+  "tags": ["deadlock", "transaction", "concurrency", "locking"],
+  "source": "数据库事务处理"
+}

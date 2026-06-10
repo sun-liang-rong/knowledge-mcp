@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_cheerio",
+  "term": "Cheerio",
+  "translation": "Cheerio",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "Cheerio 是服务器端的 jQuery 实现，用于解析和操作 HTML，适合网页抓取和数据提取。",
+  "实际含义": "Cheerio 解析 HTML 为 DOM 树，提供 jQuery 风格的选择器和操作 API。不执行 JavaScript，速度极快，适合静态页面解析。",
+  "when_used": "网页爬虫、HTML 解析、数据提取、模板渲染时。",
+  "example": "const cheerio = require('cheerio');\nconst axios = require('axios');\n\nconst { data } = await axios.get('https://example.com');\nconst $ = cheerio.load(data);\n\n// 提取数据\nconst titles = [];\n$('article h2').each((i, el) => {\n  titles.push({\n    title: $(el).text().trim(),\n    link: $(el).find('a').attr('href')\n  });\n});\n\n// 提取表格数据\nconst rows = [];\n$('table tr').each((i, row) => {\n  const cells = $(row).find('td').map((j, td) => $(td).text()).get();\n  if (cells.length) rows.push(cells);\n});",
+  "best_practices": ["使用 CSS 选择器提取数据", "配合 axios/fetch 获取页面", "使用 .text().trim() 获取干净文本"],
+  "common_mistakes": ["期望 Cheerio 执行 JavaScript", "不处理 HTML 编码", "选择器性能问题（过于复杂）"],
+  "error_cases": [{"error": "Cheerio 无法获取动态内容", "solution": "Cheerio 不执行 JS，需要使用 Puppeteer/Playwright 获取动态渲染的内容"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["jsdom"], "related_skills": ["puppeteer-node"], "scenarios": ["网页爬虫", "数据提取", "HTML 解析"]},
+  "related_terms": ["jsdom", "xml2js"],
+  "tags": ["html", "parser", "scraping"],
+  "source": "https://cheerio.js.org/"
+}

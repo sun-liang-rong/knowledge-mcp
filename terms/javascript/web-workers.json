@@ -1,0 +1,25 @@
+{
+  "id": "js_web_workers",
+  "term": "Web Workers",
+  "translation": "Web Workers",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "在后台线程运行JavaScript的机制。",
+  "实际含义": "Web Workers允许在后台线程执行JavaScript，不阻塞主线程。它适用于CPU密集型任务，如图像处理、数据分析、复杂计算。Worker通过postMessage通信。",
+  "when_used": "1. CPU密集型任务\n2. 图像处理\n3. 数据分析\n4. 复杂计算\n5. 后台处理",
+  "example": "```javascript\n// 1. 主线程\nconst worker = new Worker('worker.js');\n\nworker.postMessage({ data: [1, 2, 3] });\n\nworker.onmessage = (e) => {\n  console.log(e.data);\n};\n\n// 2. Worker线程\n// worker.js\nself.onmessage = (e) => {\n  const result = heavyComputation(e.data);\n  self.postMessage(result);\n};\n\n// 3. Shared Worker\nconst sharedWorker = new SharedWorker('shared-worker.js');\nsharedWorker.port.postMessage('Hello');\nsharedWorker.port.onmessage = (e) => {\n  console.log(e.data);\n};\n\n// 4. Service Worker\n// 注册\nnavigator.serviceWorker.register('/sw.js');\n\n// sw.js\nself.addEventListener('install', (event) => {\n  event.waitUntil(\n    caches.open('v1').then((cache) => {\n      return cache.addAll(['/index.html', '/style.css']);\n    })\n  );\n});\n\nself.addEventListener('fetch', (event) => {\n  event.respondWith(\n    caches.match(event.request).then((response) => {\n      return response || fetch(event.request);\n    })\n  );\n});\n\n// 5. 错误处理\nworker.onerror = (error) => {\n  console.error('Worker error:', error);\n};\n```",
+  "best_practices": ["合理使用Worker", "处理Worker错误", "使用Transferable对象"],
+  "common_mistakes": ["不理解同源限制", "频繁创建Worker", "不处理错误"],
+  "error_cases": [{"error": "Worker加载失败", "solution": "检查文件路径和同源策略"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "async"],
+    "next_skills": ["service_workers", "performance_optimization"],
+    "related_skills": ["async", "threads", "performance"],
+    "scenarios": ["后台计算", "图像处理", "离线应用"]
+  },
+  "related_terms": ["service_worker", "shared_worker", "transferable", "message_channel"],
+  "tags": ["JavaScript", "Web Workers", "多线程"],
+  "source": "MDN JavaScript文档, Web Workers规范"
+}

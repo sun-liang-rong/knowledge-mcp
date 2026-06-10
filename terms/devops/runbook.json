@@ -1,0 +1,19 @@
+{
+  "id": "devops_runbook",
+  "term": "Runbook",
+  "translation": "运维手册",
+  "layer": "最佳实践层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "针对特定运维场景或故障的标准操作步骤文档，用于指导工程师快速、一致地执行操作。",
+  "actual_meaning": "Runbook 是事件响应的\"剧本\"，将专家经验文档化为可执行的步骤。高级的 Runbook 可以被自动化执行（Runbook Automation），在告警触发时自动执行诊断和修复步骤。",
+  "when_used": "On-Call 工程师处理告警时、执行常规运维操作时、新成员处理不熟悉的系统时。",
+  "example": "# Runbook: Redis 主从切换\n## 触发条件\nRedis 主库连接超时告警\n\n## 操作步骤\n1. 确认主库状态：redis-cli -h master info replication\n2. 检查从库同步状态：redis-cli -h slave info replication\n3. 在从库执行：redis-cli slaveof NO ONE\n4. 更新配置中心的 Redis 连接地址\n5. 验证服务恢复正常\n6. 通知相关团队",
+  "best_practices": ["每个关键服务都应有对应的 Runbook", "Runbook 保持简洁，步骤可直接执行", "定期 Review 和更新 Runbook 内容", "逐步将手动 Runbook 转化为自动化脚本"],
+  "common_mistakes": ["Runbook 写完后再也没有更新", "步骤描述模糊不够具体", "没有验证 Runbook 步骤的正确性", "Runbook 存放分散难以查找"],
+  "error_cases": [{"error": "按照 Runbook 操作后问题未解决", "solution": "Runbook 应包含回退步骤和升级路径，无法解决时及时升级"}, {"error": "Runbook 步骤与实际环境不符", "solution": "建立 Runbook 定期审查机制，环境变更后同步更新"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["incident-management"], "next_skills": ["sre", "on-call"], "related_skills": ["incident-management", "postmortem", "on-call"], "scenarios": ["数据库主从切换的标准流程", "服务扩容的标准化操作", "证书过期的紧急更新步骤"]},
+  "related_terms": ["incident-management", "on-call", "postmortem", "sre"],
+  "tags": ["devops", "runbook", "operations", "documentation"],
+  "source": "运维实践"
+}

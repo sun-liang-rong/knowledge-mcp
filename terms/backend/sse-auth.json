@@ -1,0 +1,19 @@
+{
+  "id": "backend_sse_auth",
+  "term": "SSE Authentication",
+  "translation": "SSE 认证",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "Server-Sent Events 连接的身份验证机制，由于 EventSource API 不支持自定义请求头，通常通过 Cookie、查询参数或短连接 Token 实现。",
+  "actual_meaning": "SSE 的 EventSource 不支持设置 Authorization 头，需要在 URL 参数中传递 Token 或依赖 Cookie 认证，重连时需重新验证。",
+  "when_used": "需要认证的实时推送场景，如用户专属通知、私有数据流、需要鉴权的实时 API 等。",
+  "example": "// 方式1：URL 参数传递 Token\nconst es = new EventSource('/events?token=xxx');\n\n// 方式2：使用 fetch + ReadableStream 替代 EventSource\nconst response = await fetch('/events', {\n  headers: { 'Authorization': 'Bearer xxx' }\n});\nconst reader = response.body.getReader();",
+  "best_practices": ["使用一次性短 Token 而非长期 Token", "Cookie 认证配合 SameSite 属性", "使用 fetch API 替代 EventSource 以支持自定义头"],
+  "common_mistakes": ["Token 暴露在 URL 中被日志记录", "重连时 Token 已过期", "未限制 Token 的使用范围"],
+  "error_cases": [{"error": "SSE 连接被拒绝（401）", "solution": "检查 Token 是否有效，或改用 Cookie 认证"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["sse-retry", "authentication"], "next_skills": ["websocket-auth"], "related_skills": ["sse-retry"], "scenarios": ["认证推送", "私有数据流", "用户通知"]},
+  "related_terms": ["sse", "authentication", "token", "eventsource"],
+  "tags": ["sse", "auth", "security", "realtime"],
+  "source": "SSE 安全实践"
+}

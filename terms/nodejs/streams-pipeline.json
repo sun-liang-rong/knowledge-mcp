@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_streams-pipeline",
+  "term": "stream.pipeline",
+  "translation": "流管道",
+  "layer": "概念层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "stream.pipeline() 方法将多个流串联成处理管道，并自动处理错误传播和资源清理。",
+  "actual_meaning": "替代手动 pipe() 链的更安全方案。pipe() 在出错时不会自动清理流，pipeline() 会在错误时销毁所有流并调用回调。",
+  "when_used": "串联多个流进行数据处理（如读取->转换->压缩->写入），需要可靠的错误处理时。",
+  "example": "const { pipeline } = require('stream');\nconst fs = require('fs');\nconst zlib = require('zlib');\nconst { Transform } = require('stream');\n\nconst upper = new Transform({\n  transform(chunk, enc, cb) {\n    cb(null, chunk.toString().toUpperCase());\n  }\n});\n\npipeline(\n  fs.createReadStream('input.txt'),\n  upper,\n  zlib.createGzip(),\n  fs.createWriteStream('input.txt.gz'),\n  (err) => {\n    if (err) console.error('Pipeline failed:', err);\n    else console.log('Pipeline succeeded');\n  }\n);\n\n// Promise 版本\nconst { pipeline: pipelinePromise } = require('stream/promises');\nawait pipelinePromise(source, transform, destination);",
+  "best_practices": ["优先使用 pipeline 而非手动 pipe 链", "使用 stream/promises 版本配合 async/await", "在回调中处理错误做清理工作"],
+  "common_mistakes": ["使用 pipe() 时中间流出错导致后续流不清理", "不处理 pipeline 回调中的错误", "忘记 pipeline 会销毁所有流（不能重用）"],
+  "error_cases": [{"error": "ERR_STREAM_PREMATURE_CLOSE", "solution": "某个流在管道完成前被关闭，检查流的生命周期管理"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["streams-readable", "streams-writable", "streams-transform"], "next_skills": ["zlib"], "related_skills": ["streams-readable", "streams-writable", "streams-transform"], "scenarios": ["文件处理管道", "ETL 数据流", "压缩加密管道"]},
+  "related_terms": ["pipe", "pipeline", "stream/promises", "destroy"],
+  "tags": ["stream", "pipeline", "error-handling"],
+  "source": "Node.js 10.0+"
+}

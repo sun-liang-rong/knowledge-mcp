@@ -1,0 +1,19 @@
+{
+  "id": "devops_crane",
+  "term": "Crane",
+  "translation": "Crane镜像工具",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "Google开发的用于操作容器镜像的CLI工具，支持镜像复制、标签管理、内容检查等操作，专注于Registry交互。",
+  "actual_meaning": "Crane是go-containerregistry项目的一部分，提供了简洁的镜像操作接口。与Skopeo功能类似但API更简洁。支持cp（复制）、ls（列出标签）、digest（获取摘要）、delete（删除）、copy（跨Registry复制）等操作。特别适合脚本化和CI/CD中的镜像操作。",
+  "when_used": "1. CI/CD中的镜像标签管理\n2. 跨Registry镜像复制\n3. 获取镜像digest用于部署\n4. 批量清理过期镜像",
+  "example": "```bash\n# 复制镜像\ncrane cp nginx:latest registry.example.com/nginx:latest\n\n# 列出仓库标签\ncrane ls registry.example.com/myapp\n\n# 获取镜像digest\ncrane digest registry.example.com/myapp:v1.0\n\n# 删除镜像\ncrane delete registry.example.com/myapp:old-tag\n\n# 重新打标签\ncrane tag registry.example.com/myapp:v1.0 latest\n\n# 批量复制\ncrane copy --all src-registry/myapp dst-registry/myapp\n```",
+  "best_practices": ["使用crane digest获取精确的镜像引用", "配合gcrclean批量清理未使用镜像", "使用crane tag管理镜像标签"],
+  "common_mistakes": ["未配置认证导致Registry操作失败", "复制多架构镜像时未使用--all", "digest和tag混用导致部署不确定性"],
+  "error_cases": [{"error": "UNAUTHORIZED", "solution": "使用crane auth login配置Registry认证"}, {"error": "MANIFEST_UNKNOWN", "solution": "检查镜像标签是否存在，使用ls列出可用标签"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker"], "next_skills": ["cosign"], "related_skills": ["skopeo-devops"], "scenarios": ["镜像标签管理", "CI/CD镜像操作"]},
+  "related_terms": ["devops_skopeo_devops"],
+  "tags": ["devops", "容器", "Crane", "Google", "镜像管理"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ai_image_to_text",
+  "term": "Image-to-Text",
+  "translation": "图像到文本",
+  "layer": "应用层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "从图像生成描述性文本的技术，包括图像描述生成、视觉问答、OCR等任务。",
+  "actual_meaning": "在实际开发中，图像到文本模型使用视觉编码器（如ViT）和语言解码器的组合。BLIP、LLaVA等多模态模型实现了高质量的图像理解和文本生成。",
+  "when_used": "图像描述、视觉问答、无障碍辅助、内容理解、自动标注时使用。",
+  "example": "from transformers import BlipProcessor, BlipForConditionalGeneration\nprocessor = BlipProcessor.from_pretrained('Salesforce/blip-image-captioning-large')\nmodel = BlipForConditionalGeneration.from_pretrained('Salesforce/blip-image-captioning-large')\ninputs = processor(image, return_tensors='pt')\noutput = model.generate(**inputs, max_length=50)\ncaption = processor.decode(output[0], skip_special_tokens=True)",
+  "best_practices": ["使用预训练的多模态模型", "结合OCR处理含文字图像", "评估使用BLEU、CIDEr等指标"],
+  "common_mistakes": ["忽略图像预处理的差异", "生成描述过于通用", "不处理多语言需求"],
+  "error_cases": [{"error": "生成描述不准确", "solution": "使用更大的模型或微调提升领域特异性"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["image-classification", "transformer"], "next_skills": ["multimodal-model", "vision-language-model"], "related_skills": ["text-to-image", "multimodal-model"], "scenarios": ["图像描述", "视觉问答"]},
+  "related_terms": ["text-to-image", "multimodal-model", "vision-language-model"],
+  "tags": ["multimodal", "captioning", "vision-language"],
+  "source": "多模态AI"
+}

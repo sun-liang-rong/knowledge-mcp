@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-require-approve",
+  "term": "Claude Code Require Approve",
+  "translation": "Claude Code要求审批",
+  "layer": "框架层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "Claude Code要求用户对每个工具调用进行逐次确认的默认安全模式",
+  "actual_meaning": "默认模式下，Claude每次执行工具（特别是Bash命令和文件写入）前都需要用户确认。虽然效率较低，但提供了最高的安全保障。适合初次使用或处理敏感代码时",
+  "when_used": "处理敏感代码、初次使用Claude Code、不确定Claude行为时",
+  "example": "// 默认模式下的交互\nClaude: 我将执行 npm install express\n[Approve] [Deny] [Always Allow]\n\nUser: Approve\nClaude: 安装完成",
+  "best_practices": ["敏感项目使用此模式", "逐步对安全操作使用Always Allow", "保持对Bash命令的审批"],
+  "common_mistakes": ["对所有操作都审批导致效率极低", "应该用Always Allow的反复操作也逐次审批"],
+  "error_cases": [{"error": "频繁审批导致工作流程中断", "solution": "对安全的只读操作使用Always Allow，保持对写入和执行操作的审批"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["permission-system"], "next_skills": ["claude-auto-accept"], "related_skills": ["claude-tool-approve", "claude-tool-deny"], "scenarios": ["安全开发", "敏感代码处理"]},
+  "related_terms": ["claude-auto-accept", "claude-tool-approve"],
+  "tags": ["mode", "approve", "security", "default"],
+  "source": "Claude Code文档"
+}

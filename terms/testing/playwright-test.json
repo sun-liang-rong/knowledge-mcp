@@ -1,0 +1,19 @@
+{
+  "id": "testing_playwright_test",
+  "term": "Playwright Test",
+  "translation": "Playwright测试框架",
+  "layer": "框架层",
+  "category": "testing",
+  "difficulty": "intermediate",
+  "definition": "Microsoft开发的端到端测试框架，支持Chromium、Firefox和WebKit三大浏览器引擎，提供自动等待、网络拦截和并行执行。",
+  "actual_meaning": "Playwright Test是基于Playwright的测试运行器。支持TypeScript/JavaScript，提供自动等待机制（避免flaky测试）、网络请求拦截、多浏览器并行执行。内置HTML报告和Trace Viewer调试工具。支持Page Object Model、fixture系统和项目配置。",
+  "when_used": "1. Web应用端到端测试\n2. 跨浏览器兼容性测试\n3. API测试\n4. 可视化回归测试",
+  "example": "```javascript\nimport { test, expect } from '@playwright/test';\n\ntest.describe('User Login', () => {\n  test('should login successfully', async ({ page }) => {\n    await page.goto('/login');\n    await page.fill('#username', 'user@example.com');\n    await page.fill('#password', 'password123');\n    await page.click('button[type=\"submit\"]');\n    await expect(page).toHaveURL('/dashboard');\n    await expect(page.locator('.welcome-message')).toBeVisible();\n  });\n\n  test('should show error for invalid credentials', async ({ page }) => {\n    await page.goto('/login');\n    await page.fill('#username', 'invalid@example.com');\n    await page.fill('#password', 'wrong');\n    await page.click('button[type=\"submit\"]');\n    await expect(page.locator('.error-message')).toBeVisible();\n  });\n});\n\n// playwright.config.ts\n// export default defineConfig({\n//   projects: [\n//     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },\n//     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },\n//     { name: 'webkit', use: { ...devices['Desktop Safari'] } },\n//   ],\n//   retries: 2,\n//   workers: 4,\n// });\n```",
+  "best_practices": ["使用自动等待而非手动sleep", "使用Page Object Model组织测试代码", "配置Trace Viewer用于调试失败测试"],
+  "common_mistakes": ["使用page.waitForTimeout替代自动等待导致测试慢", "未配置重试导致flaky测试", "测试间共享状态导致依赖"],
+  "error_cases": [{"error": "Element not found", "solution": "使用更稳定的选择器或等待元素出现"}, {"error": "Test timeout", "solution": "增加超时配置或优化页面加载"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["e2e-testing"], "next_skills": ["playwright-component"], "related_skills": ["cypress-test"], "scenarios": ["E2E测试", "跨浏览器测试"]},
+  "related_terms": ["devops_playwright"],
+  "tags": ["testing", "Playwright", "E2E", "跨浏览器", "Microsoft"],
+  "source": "开发者知识图谱"
+}

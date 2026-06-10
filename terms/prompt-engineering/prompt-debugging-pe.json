@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_debugging",
+  "term": "Prompt Debugging",
+  "translation": "提示调试",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "系统化地识别和修复提示中导致输出问题的部分",
+  "actual_meaning": "在实际开发中，通过日志分析、对比测试、消融实验等方法定位提示问题并进行修复",
+  "when_used": "当提示输出不符合预期，需要定位和修复问题时",
+  "example": "```python\nclass PromptDebugger:\n    def debug(self, prompt, problematic_inputs):\n        findings = []\n        \n        # 1. 分段测试\n        segments = split_prompt(prompt)\n        for seg in segments:\n            impact = self.test_segment_impact(seg, problematic_inputs)\n            if impact.is_problematic:\n                findings.append(f\"问题段落: {seg}, 影响: {impact}\")\n        \n        # 2. 对比测试\n        similar_prompts = self.generate_similar_prompts(prompt)\n        for sp in similar_prompts:\n            results = self.test_all(sp, problematic_inputs)\n            if results.better_than(prompt):\n                findings.append(f\"改进方案: {sp}\")\n        \n        # 3. 边界测试\n        edge_cases = self.generate_edge_cases(problematic_inputs)\n        edge_results = self.test_all(prompt, edge_cases)\n        findings.append(f\"边界情况表现: {edge_results}\")\n        \n        return findings\n```",
+  "best_practices": ["分段隔离问题来源", "使用对比测试找到改进", "测试边界和边缘情况", "记录调试过程和发现"],
+  "common_mistakes": ["盲目修改不分析原因", "只测试正常输入忽略边缘情况", "修改后未回归测试"],
+  "error_cases": [{"error": "修复一个问题导致其他问题", "solution": "修改后进行全面回归测试"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["prompt-monitoring-pe"], "related_skills": ["prompt-evaluation", "prompt-iteration"], "scenarios": ["质量修复", "回归测试", "性能优化"]},
+  "related_terms": ["prompt-debugging", "prompt-evaluation", "prompt-iteration"],
+  "tags": ["debugging", "testing", "quality", "diagnosis"],
+  "source": "Prompt Debugging Best Practices"
+}

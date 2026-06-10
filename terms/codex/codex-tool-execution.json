@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-tool-execution",
+  "term": "Codex Tool Execution",
+  "translation": "Codex工具执行",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "接收Codex模型返回的工具调用请求，在本地执行函数并将结果返回给模型的过程。",
+  "actual_meaning": "Tool Execution是Function Calling的执行端。当模型决定调用工具时，它返回tool_calls消息，开发者需要解析参数、执行实际函数、将结果作为tool消息返回。这是一个请求-执行-响应的循环。",
+  "when_used": "1. 执行模型请求的API调用\n2. 运行数据库查询\n3. 调用第三方服务\n4. Agent循环中的工具执行\n5. 多步骤任务的自动执行",
+  "example": "```python\nimport json\nimport openai\n\nclient = openai.OpenAI()\n\n# 工具执行函数\ndef get_weather(city: str, unit: str = \"celsius\") -> dict:\n    # 实际调用天气API\n    return {\"city\": city, \"temp\": 25, \"unit\": unit, \"condition\": \"sunny\"}\n\n# 完整的工具调用循环\ndef chat_with_tools(user_message: str):\n    messages = [\n        {\"role\": \"system\", \"content\": \"You are a helpful assistant.\"},\n        {\"role\": \"user\", \"content\": user_message}\n    ]\n\n    response = client.chat.completions.create(\n        model=\"gpt-4\",\n        messages=messages,\n        tools=tools,\n        tool_choice=\"auto\"\n    )\n\n    # 检查是否需要执行工具\n    while response.choices[0].message.tool_calls:\n        tool_calls = response.choices[0].message.tool_calls\n        messages.append(response.choices[0].message)\n\n        for tool_call in tool_calls:\n            func_name = tool_call.function.name\n            args = json.loads(tool_call.function.arguments)\n\n            # 执行工具\n            if func_name == \"get_weather\":\n                result = get_weather(**args)\n            else:\n                result = {\"error\": \"Unknown function\"}\n\n            # 返回结果\n            messages.append({\n                \"role\": \"tool\",\n                \"tool_call_id\": tool_call.id,\n                \"content\": json.dumps(result, ensure_ascii=False)\n            })\n\n        # 继续对话\n        response = client.chat.completions.create(\n            model=\"gpt-4\",\n            messages=messages,\n            tools=tools\n        )\n\n    return response.choices[0].message.content\n```",
+  "best_practices": ["捕获工具执行中的异常", "限制工具执行时间", "验证模型传入的参数"],
+  "common_mistakes": ["不处理工具执行失败的情况", "tool_call_id传递错误", "不验证参数就直接执行"],
+  "error_cases": [{"error": "Tool execution timeout", "solution": "设置超时限制并返回错误信息"}, {"error": "Invalid arguments", "solution": "用JSON Schema验证参数后再执行"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-tool-definition"], "next_skills": ["codex-agent-loop"], "related_skills": ["codex-error-handling"], "scenarios": ["Agent开发", "自动化"]},
+  "related_terms": ["codex-tool-definition", "codex-agent-loop", "codex-error-handling"],
+  "tags": ["codex", "tools", "execution", "function-calling"],
+  "source": "OpenAI API文档 Function Calling"
+}

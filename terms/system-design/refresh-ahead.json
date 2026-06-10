@@ -1,0 +1,19 @@
+{
+  "id": "system-design_refresh-ahead",
+  "term": "Refresh-Ahead Pattern",
+  "translation": "预刷新模式",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "在缓存过期前异步刷新缓存内容的模式，确保热数据始终在缓存中，避免缓存过期导致的延迟毛刺。",
+  "actual_meaning": "Refresh-Ahead在实际开发中用于高频访问的热数据缓存，通过预测性刷新消除缓存过期的感知延迟。",
+  "when_used": "当缓存数据被高频访问且不能接受缓存过期导致的延迟时使用Refresh-Ahead。",
+  "example": "// Refresh-Ahead实现\nLoadingCache<String, Data> cache = Caffeine.newBuilder()\n  .maximumSize(10000)\n  .expireAfterWrite(Duration.ofMinutes(30))\n  .refreshAfterWrite(Duration.ofMinutes(20))  // 20分钟后异步刷新\n  .build(key -> loadFromDatabase(key));\n\n// 请求时:\n// - 0-20分钟: 直接返回缓存\n// - 20-30分钟: 返回旧缓存 + 异步刷新\n// - 30分钟+: 同步加载新数据\n\n// 自定义刷新策略\nExecutor refreshExecutor = Executors.newFixedThreadPool(2);\nLoadingCache<String, Data> cache = Caffeine.newBuilder()\n  .refreshAfterWrite(Duration.ofMinutes(20))\n  .executor(refreshExecutor)  // 指定刷新线程池\n  .build(key -> loadFromDatabase(key));",
+  "best_practices": ["设置refreshAfterWrite < expireAfterWrite", "使用独立线程池执行刷新", "监控刷新任务的执行情况", "处理刷新失败时返回旧数据"],
+  "common_mistakes": ["刷新和过期时间设置不合理", "刷新任务阻塞导致线程池耗尽", "不处理刷新异常"],
+  "error_cases": [{"error": "刷新任务堆积导致线程池满", "solution": "增大线程池或降低刷新频率"}, {"error": "刷新失败导致数据过期", "solution": "返回旧数据并设置告警"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_read-through", "system-design_cache-aside"], "next_skills": [], "related_skills": ["system-design_stale-while-revalidate"], "scenarios": ["热数据缓存", "高频访问API", "实时数据缓存"]},
+  "related_terms": ["cache-aside", "stale-while-revalidate", "read-through"],
+  "tags": ["cache", "pattern", "refresh"],
+  "source": "Caffeine缓存库文档"
+}

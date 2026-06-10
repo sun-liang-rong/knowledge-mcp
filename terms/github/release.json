@@ -1,0 +1,32 @@
+{
+  "id": "github_release",
+  "term": "Release",
+  "translation": "发布管理",
+  "layer": "框架层",
+  "category": "github",
+  "sub_category": "版本控制",
+  "difficulty": "beginner",
+  "definition": "GitHub的发布管理功能，基于Git标签创建软件发布版本，附带发布说明、变更日志和可下载的构建产物。",
+  "actual_meaning": "GitHub Release将Git标签与丰富的发布元数据关联起来，包括发布标题、说明、变更日志和附件（如编译后的二进制文件）。它是软件分发的重要渠道，用户可以从Release页面直接下载构建好的软件包。Release可以是正式版（Latest Release）、预发布版（Pre-release）或草稿（Draft），配合GitHub Actions可以实现自动化的发布流程。",
+  "when_used": "1. 发布软件的新版本\n2. 分发编译后的二进制文件\n3. 记录版本变更日志\n4. 标记里程碑版本",
+  "example": "```bash\n# 1. 通过gh创建Release\ngh release create v1.0.0 \\\n  --title \"v1.0.0 正式版\" \\\n  --notes \"## 新增功能\n- 用户登录\n- 数据导出\n\n## 修复\n- 修复分页bug\"\n\n# 2. 上传附件\ngh release create v1.0.0 \\\n  ./dist/app-linux \\\n  ./dist/app-windows.exe \\\n  ./dist/app-macos \\\n  --title \"v1.0.0\" \\\n  --notes \"首次发布\"\n\n# 3. 创建预发布版本\ngh release create v2.0.0-beta.1 \\\n  --prerelease \\\n  --title \"v2.0.0 Beta 1\" \\\n  --notes \"测试版本，不建议生产使用\"\n\n# 4. 编辑Release\ngh release edit v1.0.0 \\\n  --notes \"更新的发布说明\"\n\n# 5. 查看Release列表\ngh release list\n\n# 6. 下载Release资产\ngh release download v1.0.0\ngh release download v1.0.0 --pattern '*.exe'\n\n# 7. 删除Release\ngh release delete v1.0.0\n\n# 8. 自动化发布（GitHub Actions）\n```yaml\n# .github/workflows/release.yml\nname: Release\non:\n  push:\n    tags:\n      - 'v*'\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n      - run: npm ci && npm run build\n      - uses: softprops/action-gh-release@v2\n        with:\n          files: dist/**\n          generate_release_notes: true\n```\n\n```bash\n# 9. 自动生成Release说明\ngh release create v1.0.0 --generate-notes\n# 基于PR标题和标签自动生成变更日志\n```",
+  "common_misunderstanding": "1. Release就是Git标签：Release基于标签但包含更多信息（说明、附件等）\n2. Release只能包含代码：可以附加任何类型的构建产物\n3. 删除标签会删除Release：需要分别删除\n4. 所有Release都是正式版：可以标记为预发布或草稿",
+  "error_cases": [
+    {
+      "error": "创建失败",
+      "description": "标签已存在或权限不足",
+      "solution": "确认标签存在且有仓库写入权限"
+    },
+    {
+      "error": "附件上传失败",
+      "description": "文件过大或格式不支持",
+      "solution": "检查文件大小限制（GitHub限制2GB），使用Git LFS处理大文件"
+    }
+  ],
+  "related_terms": ["tag", "semantic_versioning", "actions", "changelog"],
+  "tags": ["github", "发布", "版本管理", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

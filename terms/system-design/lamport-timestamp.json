@@ -1,0 +1,19 @@
+{
+  "id": "system-design_lamport-timestamp",
+  "term": "Lamport Timestamp",
+  "translation": "Lamport时间戳",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "Leslie Lamport提出的逻辑时钟机制，通过简单的计数器规则为分布式系统中的事件分配全局顺序，满足因果一致性。",
+  "actual_meaning": "Lamport时间戳在实际开发中用于为分布式事件排序、实现因果一致性保证，比向量时钟更简单但无法检测并发事件。",
+  "when_used": "当需要为分布式事件建立全局顺序但不需要检测并发冲突时使用Lamport时间戳。",
+  "example": "// Lamport时间戳实现\npublic class LamportClock {\n  private long counter = 0;\n  \n  // 规则1: 本地事件前递增\n  public long localEvent() {\n    return ++counter;\n  }\n  \n  // 规则2: 发送消息时附带当前时间戳\n  public long sendMessage() {\n    return ++counter;\n  }\n  \n  // 规则3: 接收消息时取max+1\n  public long receiveMessage(long remoteTimestamp) {\n    counter = Math.max(counter, remoteTimestamp) + 1;\n    return counter;\n  }\n}\n\n// 使用场景: 分布式事件排序\nclass EventOrdering {\n  // 如果 a.happenedBefore(b) 为true\n  // 则 a.timestamp < b.timestamp\n  // 但反过来不一定成立\n  boolean happenedBefore(long tsA, long tsB) {\n    return tsA < tsB;\n  }\n}",
+  "best_practices": ["理解Lamport时钟只能检测因果关系", "结合节点ID打破时间戳平局", "不要用Lamport时钟检测并发", "在需要检测并发时使用向量时钟"],
+  "common_mistakes": ["用Lamport时钟检测并发事件", "不理解happens-before关系", "忽略时间戳平局的处理"],
+  "error_cases": [{"error": "两个并发事件的时间戳相同", "solution": "结合节点ID作为tie-breaker"}, {"error": "无法判断事件是否并发", "solution": "改用向量时钟(Vector Clock)"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_distributed-systems"], "next_skills": ["system-design_vector-clock"], "related_skills": ["system-design_gossip-protocol"], "scenarios": ["事件排序", "因果一致性", "分布式日志"]},
+  "related_terms": ["vector-clock", "distributed-systems", "logical-clock"],
+  "tags": ["distributed", "clock", "ordering"],
+  "source": "Time, Clocks, and the Ordering of Events - Lamport"
+}

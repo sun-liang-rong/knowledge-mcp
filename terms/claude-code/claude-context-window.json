@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-context-window",
+  "term": "Claude Code Context Window",
+  "translation": "Claude Code上下文窗口",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code单次请求中能处理的最大token数量，包括输入和输出的总和",
+  "actual_meaning": "Claude模型的上下文窗口大小决定了单次交互能处理的信息量。包括系统提示、对话历史、工具结果和生成的输出。超出限制需要通过/compact压缩或/clear清除",
+  "when_used": "处理大型代码库、长对话管理、评估是否需要压缩上下文",
+  "example": "// Claude 3.5 Sonnet: 200K tokens\n// 输入构成:\n// - 系统提示: ~3K tokens\n// - 对话历史: 可变\n// - 文件内容: 可变\n// - 工具结果: 可变\n// - 剩余输出空间: ~4K tokens",
+  "best_practices": ["关注token使用量避免接近上限", "使用/compact主动压缩", "大文件使用offset和limit参数读取"],
+  "common_mistakes": ["不关注token使用量突然遇到上限", "读取过大文件消耗大量上下文", "不使用/compact导致历史消息丢失"],
+  "error_cases": [{"error": "Context window exceeded: 上下文超出限制", "solution": "使用/compact压缩对话，或/clear重新开始"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["claude-code"], "next_skills": ["claude-token-count"], "related_skills": ["compact-command", "context-management"], "scenarios": ["上下文管理", "长会话优化"]},
+  "related_terms": ["claude-token-count", "compact-command", "context-management"],
+  "tags": ["context", "window", "token", "limit"],
+  "source": "Claude Code文档"
+}

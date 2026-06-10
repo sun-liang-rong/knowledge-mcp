@@ -1,0 +1,19 @@
+{
+  "id": "database_cascading-replication",
+  "term": "Cascading Replication",
+  "translation": "级联复制",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "从库不仅从主库接收WAL，还可以从其他从库接收WAL并转发给更下级从库",
+  "actual_meaning": "减轻主库的复制负担，适合大规模读集群场景",
+  "when_used": "大规模读集群、跨数据中心复制、减轻主库负载",
+  "example": "-- PostgreSQL级联复制\n-- 主库 -> 从库A(级联) -> 从库B/C/D\n-- 从库A配置\ncascade = on\n\n-- 架构:\n-- Master\n--   -> StandbyA (cascading)\n--     -> StandbyB\n--     -> StandbyC\n--     -> StandbyD",
+  "best_practices": ["控制级联层数避免延迟累积", "监控每层复制延迟", "关键数据走同步复制"],
+  "common_mistakes": ["级联层数太多导致延迟过大", "中间从库宕机影响下游"],
+  "error_cases": [{"error": "中间从库宕机导致下游从库数据陈旧", "solution": "配置备用级联源或自动切换"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["流式复制", "同步复制"], "next_skills": ["multi-master"], "related_skills": ["streaming-replication"], "scenarios": ["大规模集群", "跨数据中心"]},
+  "related_terms": ["streaming-replication", "synchronous-replication", "multi-master"],
+  "tags": ["复制", "级联", "扩展性"],
+  "source": "数据库运维"
+}

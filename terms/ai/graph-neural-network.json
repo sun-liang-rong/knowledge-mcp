@@ -1,0 +1,25 @@
+{
+  "id": "ai_graph_neural_network",
+  "term": "Graph Neural Network",
+  "translation": "图神经网络",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "在图结构数据上进行学习的神经网络，通过消息传递聚合邻居信息",
+  "actual_meaning": "处理非欧几里得数据，能够捕捉节点间的关系和图的拓扑结构",
+  "when_used": "社交网络分析、分子性质预测、推荐系统、知识图谱",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\nfrom torch_geometric.nn import GCNConv, GATConv\nfrom torch_geometric.data import Data\n\nclass GCN(nn.Module):\n    def __init__(self, in_channels, hidden_channels, out_channels):\n        super().__init__()\n        self.conv1 = GCNConv(in_channels, hidden_channels)\n        self.conv2 = GCNConv(hidden_channels, out_channels)\n    \n    def forward(self, x, edge_index):\n        x = self.conv1(x, edge_index)\n        x = F.relu(x)\n        x = F.dropout(x, p=0.5, training=self.training)\n        x = self.conv2(x, edge_index)\n        return F.log_softmax(x, dim=1)\n\nclass GAT(nn.Module):\n    def __init__(self, in_channels, hidden_channels, out_channels, heads=8):\n        super().__init__()\n        self.conv1 = GATConv(in_channels, hidden_channels, heads=heads)\n        self.conv2 = GATConv(hidden_channels * heads, out_channels, heads=1)\n    \n    def forward(self, x, edge_index):\n        x = F.elu(self.conv1(x, edge_index))\n        x = self.conv2(x, edge_index)\n        return x\n\n# 构建图数据\nedge_index = torch.tensor([[0, 1, 1, 2], [1, 0, 2, 1]], dtype=torch.long)\nx = torch.randn(3, 16)  # 3个节点，16维特征\ndata = Data(x=x, edge_index=edge_index)\n\n# 训练\nmodel = GCN(in_channels=16, hidden_channels=32, out_channels=2)\noptimizer = torch.optim.Adam(model.parameters(), lr=0.01)\n\n# 前向传播\noutput = model(data.x, data.edge_index)\n```",
+  "best_practices": ["选择合适的图卷积层", "使用图注意力机制", "处理大规模图数据"],
+  "common_mistakes": ["忽略图的稀疏性", "层数过多导致过平滑", "没有归一化特征"],
+  "error_cases": [{"error": "过平滑问题", "solution": "减少层数或使用残差连接"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["深度学习", "图论", "线性代数"],
+    "next_skills": ["图Transformer", "知识图谱嵌入", "几何深度学习"],
+    "related_skills": ["推荐系统", "社交网络分析", "分子生成"],
+    "scenarios": ["社交网络", "分子设计", "推荐系统"]
+  },
+  "related_terms": ["ai_knowledge_graph", "ai_graph_attention", "ai_geometric_deep_learning"],
+  "tags": ["图神经网络", "非欧数据", "消息传递", "深度学习"],
+  "source": "Kipf & Welling, 2017"
+}

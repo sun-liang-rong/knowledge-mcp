@@ -1,0 +1,32 @@
+{
+  "id": "frontend_css_modules",
+  "term": "CSS Modules",
+  "translation": "CSS 模块化方案",
+  "layer": "框架层",
+  "category": "frontend",
+  "sub_category": "前端开发",
+  "difficulty": "intermediate",
+  "definition": "一种 CSS 模块化方案，通过构建工具将 CSS 类名自动转换为唯一的局部作用域名称，从根本上避免全局样式冲突。",
+  "actual_meaning": "CSS Modules 在构建时将类名编译为哈希化的唯一标识符（如 .button 变为 .button_x3k2f），使得不同组件的同名样式互不干扰。它不需要额外的运行时库，只需打包工具支持（Webpack、Vite 开箱即用）。在 React 生态中被广泛使用，Vue 的 <style scoped> 实现原理也与之类似。",
+  "when_used": "1. 多人协作项目中需要避免 CSS 类名冲突时\n2. 组件化开发中需要样式局部作用域时\n3. 不想引入 CSS-in-JS 的运行时开销但需要样式隔离时\n4. 从全局 CSS 迁移到模块化方案时",
+  "example": "```javascript\n// Button.module.css\n.button {\n  background: #1890ff;\n  color: white;\n  padding: 8px 16px;\n}\n\n.disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n// Button.jsx\nimport styles from './Button.module.css';\n\nfunction Button({ disabled, children }) {\n  return (\n    <button\n      className={`${styles.button} ${disabled ? styles.disabled : ''}`}\n    >\n      {children}\n    </button>\n  );\n}\n```",
+  "common_misunderstanding": "1. 认为 CSS Modules 完全不能使用全局样式，实际上可以通过 :global() 选择器声明全局样式\n2. 认为 CSS Modules 和 CSS-in-JS 是同一类方案，实际上 CSS Modules 编译时处理无运行时开销",
+  "error_cases": [
+    {
+      "error": "样式类名未正确引用导致不生效",
+      "description": "使用字符串形式引用类名而非 styles.className",
+      "solution": "始终通过导入的 styles 对象访问类名，避免使用字符串字面量"
+    },
+    {
+      "error": "动态类名拼接冗长",
+      "description": "多个条件类名拼接时代码可读性差",
+      "solution": "使用 clsx 或 classnames 库简化条件类名拼接"
+    }
+  ],
+  "related_terms": ["styled-components", "css-variables", "sass"],
+  "tags": ["frontend", "前端", "CSS", "模块化", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

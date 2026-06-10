@@ -1,0 +1,19 @@
+{
+  "id": "security_input_sanitization",
+  "term": "Input Sanitization",
+  "translation": "输入净化",
+  "layer": "最佳实践层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "输入净化是对用户输入数据进行清洗、过滤和转义的过程，移除或转义潜在的恶意内容，防止XSS、注入等攻击。",
+  "actual_meaning": "输入净化是纵深防御的第一道防线。不同类型的数据需要不同的净化方式：HTML内容需用白名单标签过滤，命令参数需严格验证，SQL需参数化查询。",
+  "when_used": "表单输入处理、富文本编辑器、搜索框、API参数验证、文件名处理。",
+  "example": "# HTML净化 - 使用DOMPurify\nimport DOMPurify from 'dompurify';\nconst clean = DOMPurify.sanitize(userHtml, {\n    ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'a'],\n    ALLOWED_ATTR: ['href']\n});\n\n# 输入验证\nfunction validateInput(input) {\n    // 类型检查\n    if (typeof input !== 'string') return false;\n    // 长度限制\n    if (input.length > 1000) return false;\n    // 白名单字符\n    if (!/^[a-zA-Z0-9\\s\\-_]+$/.test(input)) return false;\n    return true;\n}\n\n# Python HTML净化\nfrom bleach import clean\nsafe_html = clean(user_input, tags=['b', 'i', 'a'], attributes={'a': ['href']})",
+  "best_practices": ["白名单优于黑名单", "输入验证+输出编码双重防护", "使用成熟的净化库（DOMPurify, bleach）", "服务端验证不能依赖客户端验证"],
+  "common_mistakes": ["仅做客户端验证", "黑名单过滤可被编码绕过", "不同类型输入使用相同的净化规则", "净化后未重新验证"],
+  "error_cases": [{"error": "过滤<script>标签后通过<img onerror>执行XSS", "solution": "使用DOMPurify白名单而非手动过滤"}, {"error": "Unicode编码绕过输入过滤", "solution": "先规范化Unicode再进行过滤"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["xss"], "next_skills": ["output-encoding", "parameterized-queries"], "related_skills": ["path-traversal", "command-injection"], "scenarios": ["Web应用防护", "富文本处理", "API安全"]},
+  "related_terms": ["xss", "output-encoding", "parameterized-queries", "validation"],
+  "tags": ["安全", "输入验证", "净化", "防护"],
+  "source": "OWASP"
+}

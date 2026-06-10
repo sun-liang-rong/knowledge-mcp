@@ -1,0 +1,19 @@
+{
+  "id": "cloud_cloud-functions",
+  "term": "Cloud Functions",
+  "translation": "云函数",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "beginner",
+  "definition": "Google Cloud Functions 是事件驱动的无服务器函数即服务（FaaS），支持 Node.js、Python、Go、Java 等运行时，按调用次数和执行时间计费。",
+  "actual_meaning": "Cloud Functions 将单个函数部署为 HTTP 端点或事件处理器，无需管理服务器，适合轻量级事件处理。",
+  "when_used": "需要响应 HTTP 请求、Cloud Storage 事件、Pub/Sub 消息等轻量级处理时使用。",
+  "example": "# Cloud Storage 触发器示例 (Python)\ndef process_upload(event, context):\n    file_name = event['name']\n    bucket = event['bucket']\n    print(f'File {file_name} uploaded to {bucket}')\n    # 处理文件\n    return f'Processed {file_name}'\n\n# 部署\ngcloud functions deploy process_upload \\\n  --runtime python311 \\\n  --trigger-bucket my-bucket \\\n  --memory 256MB",
+  "best_practices": ["函数保持单一职责", "使用环境变量管理配置", "设置超时时间和内存限制", "使用 Cloud Build 触发器自动化部署"],
+  "common_mistakes": ["函数执行超时未设置足够的 timeout", "依赖项未在 requirements.txt 中声明", "函数冷启动时间过长影响响应", "全局变量在实例间共享导致状态泄漏"],
+  "error_cases": [{"error": "Function execution timed out", "solution": "增加 --timeout 配置或优化函数执行效率"}, {"error": "Deployment failed: source upload too large", "solution": "减少依赖包大小或使用 Cloud Storage 上传源码"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["serverless"], "next_skills": ["cloud-run", "pubsub"], "related_skills": ["lambda", "azure-functions"], "scenarios": ["文件处理", "API 端点", "定时任务", "事件响应"]},
+  "related_terms": ["cloud-run", "pubsub", "cloud-scheduler"],
+  "tags": ["serverless", "faas", "google-cloud", "event-driven"],
+  "source": "Google Cloud Functions Documentation"
+}

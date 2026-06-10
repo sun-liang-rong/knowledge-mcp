@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_yarn",
+  "term": "Yarn",
+  "translation": "Yarn 包管理器",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Facebook 开发的 Node.js 包管理器，Yarn Classic (1.x) 是 npm 的替代品，Yarn Berry (2+) 引入了 Plug'n'Play 等创新机制。",
+  "实际含义": "Yarn 1.x 提供了更快的安装速度和确定性的锁文件。Yarn Berry (2+) 使用 PnP 模式消除 node_modules，通过 .pnp.cjs 解析依赖。",
+  "when_used": "当团队已使用 Yarn 或需要 PnP 零安装模式时使用。",
+  "example": "# Yarn Classic\nyarn init\nyarn add express\nyarn add -D typescript\nyarn dev\n\n# Yarn Berry\nyarn set version berry\nyarn install\nyarn dlx create-next-app my-app\n\n# Yarn workspaces (monorepo)\n// package.json\n{\n  \"workspaces\": [\"packages/*\"]\n}",
+  "best_practices": ["Yarn Berry 的 PnP 模式在大型 monorepo 中优势明显", "使用 yarn.lock 确保依赖一致性", "利用 Yarn workspaces 管理 monorepo"],
+  "common_mistakes": ["Yarn Classic 和 Berry 命令差异大导致混淆", "PnP 模式下某些依赖不兼容需要 fallback", "不理解 Yarn Berry 的 node_modules 不再默认存在"],
+  "error_cases": [{"error": "YN0001: Exception: Couldn't find the node_modules state", "solution": "运行 yarn install 或检查 .yarnrc.yml 配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["package-json", "npm-scripts"], "next_skills": ["turborepo"], "related_skills": ["pnpm", "npm-scripts", "package-json"], "scenarios": ["Monorepo 管理", "PnP 零安装", "企业级依赖管理"]},
+  "related_terms": ["npm", "pnpm", "PnP", "workspaces", "yarn.lock"],
+  "tags": ["package-manager", "monorepo", "pnp"],
+  "source": "Yarn Documentation"
+}

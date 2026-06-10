@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_httproute",
+  "term": "HTTPRoute",
+  "translation": "HTTP 路由",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Gateway API 中定义 HTTP 流量路由规则的资源，比 Ingress 提供更丰富的路由能力",
+  "actual_meaning": "HTTPRoute 支持基于路径、头部、查询参数的精细路由，支持流量分割、请求修改、响应修改等高级功能",
+  "when_used": "需要比 Ingress 更精细的流量控制，如金丝雀发布、A/B 测试、请求头修改时",
+  "example": "apiVersion: gateway.networking.k8s.io/v1\nkind: HTTPRoute\nmetadata:\n  name: my-route\nspec:\n  parentRefs:\n    - name: my-gateway\n  rules:\n    - matches:\n        - path:\n            type: PathPrefix\n            value: /api\n          headers:\n            - name: x-version\n              value: v2\n      backendRefs:\n        - name: api-v2\n          port: 80\n          weight: 90\n        - name: api-v3\n          port: 80\n          weight: 10",
+  "best_practices": ["使用 weight 实现金丝雀发布", "利用 header 匹配实现 A/B 测试", "使用 requestHeaderModifier 修改请求头"],
+  "common_mistakes": ["parentRefs 引用的 Gateway 不存在", "路径匹配类型选择错误", "流量分割权重配置不正确"],
+  "error_cases": [{"error": "路由规则不生效", "solution": "检查 parentRefs 是否正确引用 Gateway，确认 Gateway 已绑定到有效的 GatewayClass"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kubernetes_gateway-class", "kubernetes_ingress"], "next_skills": ["kubernetes_grpcroute"], "related_skills": ["kubernetes_grpcroute", "kubernetes_gateway-class"], "scenarios": ["金丝雀发布", "流量分割", "请求路由"]},
+  "related_terms": ["gateway-class", "grpcroute", "ingress"],
+  "tags": ["gateway-api", "routing", "traffic-management"],
+  "source": "Kubernetes Gateway API 文档"
+}

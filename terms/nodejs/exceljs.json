@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_exceljs",
+  "term": "ExcelJS",
+  "translation": "ExcelJS",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "ExcelJS 是 Node.js 的 Excel 文件读写库，支持 .xlsx 格式的创建、读取、修改和样式设置。",
+  "实际含义": "ExcelJS 支持创建复杂的 Excel 文件，包括样式、公式、图表、图片、数据验证等。支持流式读写大文件。",
+  "when_used": "Excel 报表生成、数据导出、Excel 文件解析、模板填充时。",
+  "example": "const ExcelJS = require('exceljs');\n\n// 创建 Excel\nconst workbook = new ExcelJS.Workbook();\nconst sheet = workbook.addWorksheet('销售报表');\n\nsheet.columns = [\n  { header: '产品', key: 'product', width: 20 },\n  { header: '数量', key: 'quantity', width: 10 },\n  { header: '金额', key: 'amount', width: 15 }\n];\n\nsheet.addRow({ product: '手机', quantity: 100, amount: 50000 });\n\n// 设置样式\nsheet.getRow(1).font = { bold: true };\n\nawait workbook.xlsx.writeFile('report.xlsx');\n\n// 读取 Excel\nconst wb = new ExcelJS.Workbook();\nawait wb.xlsx.readFile('data.xlsx');\nconst ws = wb.getWorksheet(1);\nws.eachRow((row, rowNum) => {\n  console.log(row.values);\n});",
+  "best_practices": ["使用流式 API 处理大文件", "设置列宽和样式提升可读性", "使用 addImage 添加图片"],
+  "common_mistakes": ["不设置列宽导致内容被截断", "大文件不使用流式处理", "不处理日期格式"],
+  "error_cases": [{"error": "Excel 文件损坏无法打开", "solution": "确保使用 writeFile 或 writeBuffer 完整写入，检查数据类型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["csv-parser"], "next_skills": ["pdf-lib"], "related_skills": ["csv-parser"], "scenarios": ["报表生成", "数据导出", "模板填充"]},
+  "related_terms": ["csv-parser", "pdf-lib"],
+  "tags": ["excel", "report", "data"],
+  "source": "https://github.com/exceljs/exceljs"
+}

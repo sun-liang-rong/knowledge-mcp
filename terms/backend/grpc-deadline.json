@@ -1,0 +1,19 @@
+{
+  "id": "backend_grpc-deadline",
+  "term": "gRPC Deadline",
+  "translation": "gRPC 截止时间",
+  "layer": "术语层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "gRPC Deadline 定义了 RPC 调用的超时时间，客户端设置 deadline，服务端检查剩余时间并决定是否继续处理。",
+  "actual_meaning": "Deadline 是 gRPC 的超时传播机制，客户端设置的 deadline 会传播到整个调用链，防止请求在链路中无限阻塞。",
+  "when_used": "需要为 gRPC 调用设置超时防止阻塞时使用。",
+  "example": "# Python 客户端设置 deadline\nimport grpc\n\n# 设置 5 秒超时\ntry:\n    response = stub.MyMethod(request, timeout=5.0)\nexcept grpc.RpcError as e:\n    if e.code() == grpc.StatusCode.DEADLINE_EXCEEDED:\n        print('Request timed out')\n\n# Python 服务端检查 deadline\ndef MyMethod(self, request, context):\n    if context.is_active():\n        # 检查剩余时间\n        remaining = context.time_remaining()\n        if remaining and remaining < 0.5:\n            context.abort(grpc.StatusCode.DEADLINE_EXCEEDED, 'Not enough time')\n        # 继续处理\n        return response",
+  "best_practices": ["客户端始终设置合理的 deadline", "服务端在长操作中检查 time_remaining()", "使用拦截器记录 deadline 使用情况", "级联调用时保持 deadline 传播"],
+  "common_mistakes": ["未设置 deadline 导致请求无限等待", "deadline 设置过短导致正常请求超时", "服务端未检查 deadline 导致资源浪费"],
+  "error_cases": [{"error": "DEADLINE_EXCEEDED", "solution": "增加 deadline 时间或优化服务端处理速度"}, {"error": "Request timeout but no deadline set", "solution": "为所有 gRPC 调用设置合理的 deadline"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["grpc"], "next_skills": ["grpc-load-balancing"], "related_skills": ["timeout", "grpc-interceptor"], "scenarios": ["超时控制", "调用链管理", "故障隔离"]},
+  "related_terms": ["grpc-interceptor", "grpc-metadata"],
+  "tags": ["grpc", "deadline", "timeout", "resilience"],
+  "source": "gRPC Documentation"
+}

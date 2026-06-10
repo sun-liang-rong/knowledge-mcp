@@ -1,0 +1,19 @@
+{
+  "id": "database_materialized-views",
+  "term": "Materialized Views",
+  "translation": "物化视图",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "将查询结果实际存储在磁盘上的数据库对象，定期或手动刷新以保持数据同步，本质是预计算的结果集缓存。",
+  "actual_meaning": "查询性能优于普通视图因为直接读取物化数据，但数据可能不是最新的。PostgreSQL原生支持，MySQL需要通过表+定时任务模拟。",
+  "when_used": "复杂报表查询需要快速响应；数据仓库中的聚合查询；读远多于写且可以接受一定延迟的场景。",
+  "example": "-- PostgreSQL物化视图\nCREATE MATERIALIZED VIEW monthly_sales AS\nSELECT\n  date_trunc('month', created_at) AS month,\n  SUM(amount) AS total_sales,\n  COUNT(*) AS order_count\nFROM orders\nGROUP BY date_trunc('month', created_at);\n\n-- 刷新物化视图\nREFRESH MATERIALIZED VIEW CONCURRENTLY monthly_sales;\n\n-- 查询物化视图（直接读取物化数据）\nSELECT * FROM monthly_sales WHERE month >= '2024-01-01';",
+  "best_practices": ["使用CONCURRENTLY选项实现不锁表刷新", "设置合理的刷新频率", "在物化视图上创建索引加速查询", "监控物化视图的刷新时间和数据新鲜度"],
+  "common_mistakes": ["不刷新导致查询到过期数据", "刷新时锁表影响查询可用性", "物化视图定义过于复杂导致刷新耗时过长", "忘记在物化视图上创建索引"],
+  "error_cases": [{"error": "REFRESH MATERIALIZED VIEW锁表导致查询阻塞", "solution": "使用CONCURRENTLY选项（需要唯一索引），或在业务低峰期刷新"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_views", "database_query-optimization"], "next_skills": ["database_replication", "database_caching"], "related_skills": ["database_views", "database_caching"], "scenarios": ["报表查询优化", "数据仓库聚合", "读多写少的查询加速"]},
+  "related_terms": ["views", "caching", "query-optimization", "postgresql"],
+  "tags": ["materialized-view", "performance", "reporting", "data-warehouse"],
+  "source": "PostgreSQL官方文档"
+}

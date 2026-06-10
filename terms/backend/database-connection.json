@@ -1,0 +1,32 @@
+{
+  "id": "backend_database_connection",
+  "term": "Database Connection",
+  "translation": "数据库连接",
+  "layer": "概念层",
+  "category": "backend",
+  "sub_category": "后端开发",
+  "difficulty": "intermediate",
+  "definition": "数据库连接是应用程序与数据库服务器之间建立的通信会话，通过该会话可以执行 SQL 查询、传输数据并获取结果。",
+  "actual_meaning": "在实际开发中，每次与数据库交互都需要先建立连接（TCP 握手、认证等），这个过程有一定开销。连接通过连接字符串（包含主机、端口、用户名、密码、数据库名等信息）来配置。每个连接占用数据库服务器的内存和文件描述符资源，因此不能无限制地创建。在生产环境中，通常通过连接池来管理和复用连接，而不是每次都新建和关闭。",
+  "when_used": "1. 应用启动时初始化数据库连接\n2. 处理每个 HTTP 请求时执行数据库查询\n3. 定时任务中批量操作数据库\n4. 数据库迁移和维护操作",
+  "example": "```javascript\n// 使用 mysql2 建立数据库连接\nconst mysql = require('mysql2/promise');\n\n// 创建单个连接\nconst connection = await mysql.createConnection({\n  host: 'localhost',\n  port: 3306,\n  user: 'root',\n  password: 'password',\n  database: 'my_app',\n  charset: 'utf8mb4'\n});\n\n// 执行查询\nconst [rows] = await connection.execute(\n  'SELECT * FROM users WHERE age > ?',\n  [18]\n);\n\n// 关闭连接\nawait connection.end();\n\n// Prisma 中的连接配置\n// .env 文件\n// DATABASE_URL=\"mysql://root:password@localhost:3306/my_app\"\n\n// 通过 Prisma Client 使用（自动管理连接）\nconst { PrismaClient } = require('@prisma/client');\nconst prisma = new PrismaClient();\nconst users = await prisma.user.findMany({ where: { age: { gt: 18 } } });\n```",
+  "common_misunderstanding": "1. 认为每个请求都需要创建新连接 — 频繁创建和销毁连接会严重影响性能，应使用连接池复用连接\n2. 认为连接字符串写在代码里没关系 — 数据库凭证不应硬编码在源码中，应使用环境变量或配置文件管理",
+  "error_cases": [
+    {
+      "error": "连接超时",
+      "description": "数据库服务器无响应或网络不稳定导致连接建立失败",
+      "solution": "检查数据库服务器状态和网络连通性，配置合理的连接超时时间和重试策略"
+    },
+    {
+      "error": "连接数超出限制",
+      "description": "应用创建的连接数超过数据库服务器允许的最大值",
+      "solution": "使用连接池限制最大连接数，及时关闭不再使用的连接，优化长事务减少连接占用时间"
+    }
+  ],
+  "related_terms": ["connection-pool", "orm", "database-driver"],
+  "tags": ["backend", "后端", "数据库", "连接", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

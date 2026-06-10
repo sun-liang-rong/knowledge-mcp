@@ -1,0 +1,19 @@
+{
+  "id": "opencode_cursor-rules",
+  "term": "Cursor Rules",
+  "translation": "Cursor规则",
+  "layer": "最佳实践层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "Cursor IDE的项目规则配置，通过.cursorrules文件定义AI的行为规范、代码风格、框架偏好等。",
+  "actual_meaning": "Cursor Rules让开发者可以为项目定制AI的行为。通过.cursorrules文件，可以指定代码风格、框架偏好、命名规范、禁止的操作等。类似Aider的.aider.conf.yml。",
+  "when_used": "1. 定义代码风格规范\n2. 指定框架偏好\n3. 约束AI行为\n4. 团队统一标准\n5. 项目特定配置",
+  "example": "```markdown\n# .cursorrules\n\n## 代码风格\n- 使用TypeScript而非JavaScript\n- 使用函数式组件而非类组件\n- 使用const而非let\n- 使用箭头函数\n\n## 命名规范\n- 变量: camelCase\n- 组件: PascalCase\n- 常量: UPPER_SNAKE_CASE\n- 文件: kebab-case\n\n## 框架偏好\n- 前端: React + TypeScript\n- 状态管理: Zustand\n- 样式: Tailwind CSS\n- 测试: Jest + Testing Library\n\n## 禁止操作\n- 不要使用any类型\n- 不要使用console.log（使用logger）\n- 不要修改node_modules\n- 不要提交.env文件\n\n## 注释规范\n- 函数必须有JSDoc注释\n- 复杂逻辑必须有行内注释\n- 使用中文注释\n```\n\n```json\n// Cursor Rules设置\n{\n  \"cursor.rules.enable\": true,\n  \"cursor.rules.path\": \".cursorrules\"\n}\n```\n\n```bash\n# .cursorrules位置\n# 项目根目录\n# .cursorrules\n\n# 全局规则\n# ~/.cursor/rules\n\n# 最佳实践\n# 1. 团队共享.cursorrules\n# 2. 提交到git\n# 3. 定期更新\n# 4. 保持简洁\n```",
+  "best_practices": ["团队共享.cursorrules", "提交到git", "保持规则简洁明确"],
+  "common_mistakes": ["规则过于复杂", "不更新规则", "不提交到git"],
+  "error_cases": [{"error": "Rules not applied", "solution": "检查.cursorrules文件位置"}, {"error": "AI ignoring rules", "solution": "规则描述更明确"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["cursor-ide"], "next_skills": [], "related_skills": ["cursor-context"], "scenarios": ["团队协作", "标准化"]},
+  "related_terms": ["cursor-context", "cursor-chat"],
+  "tags": ["cursor", "rules", "configuration", "standards"],
+  "source": "Cursor文档 Rules"
+}

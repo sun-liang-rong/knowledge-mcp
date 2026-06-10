@@ -1,0 +1,38 @@
+{
+  "id": "testing_mock",
+  "term": "Mock",
+  "translation": "模拟对象",
+  "category": "testing",
+  "sub_category": "测试技术",
+  "difficulty": "intermediate",
+  "definition": "在测试中创建假对象来模拟真实对象的行为。",
+  "实际含义": "Mock是测试中的重要技术，用于隔离被测试代码的依赖。通过Mock，可以控制依赖的行为，验证交互，模拟各种场景。Mock常用于单元测试和集成测试，特别是当依赖外部服务、数据库或复杂对象时。",
+  "when_used": "1. 测试依赖外部服务时\n2. 测试数据库操作时\n3. 测试异步操作时\n4. 测试错误场景时\n5. 提高测试速度时",
+  "example": "```javascript\n// 1. Jest Mock\n// 模拟函数\nconst mockFunction = jest.fn();\nmockFunction('arg1', 'arg2');\nexpect(mockFunction).toHaveBeenCalledWith('arg1', 'arg2');\n\n// 模拟返回值\nconst mockFunction = jest.fn().mockReturnValue('mocked value');\nexpect(mockFunction()).toBe('mocked value');\n\n// 模拟异步返回值\nconst mockAsync = jest.fn().mockResolvedValue('async value');\nconst result = await mockAsync();\nexpect(result).toBe('async value');\n\n// 模拟实现\nconst mockImplementation = jest.fn().mockImplementation((a, b) => a + b);\nexpect(mockImplementation(1, 2)).toBe(3);\n\n// 2. 模拟模块\njest.mock('./api', () => ({\n  fetchUser: jest.fn().mockResolvedValue({ id: 1, name: 'John' }),\n  fetchPosts: jest.fn().mockResolvedValue([{ id: 1, title: 'Post' }])\n}));\n\nimport { fetchUser, fetchPosts } from './api';\n\ntest('should fetch user', async () => {\n  const user = await fetchUser(1);\n  expect(user.name).toBe('John');\n  expect(fetchUser).toHaveBeenCalledWith(1);\n});\n\n// 3. 模拟类\nclass MockUserService {\n  findById = jest.fn();\n  create = jest.fn();\n  update = jest.fn();\n  delete = jest.fn();\n}\n\nconst mockUserService = new MockUserService();\nmockUserService.findById.mockResolvedValue({ id: 1, name: 'John' });\n\n// 4. 模拟HTTP请求\nimport axios from 'axios';\n\njest.mock('axios');\n\naxios.get.mockResolvedValue({\n  data: { id: 1, name: 'John' },\n  status: 200\n});\n\nconst response = await axios.get('/api/users/1');\nexpect(response.data.name).toBe('John');\n\n// 5. 模拟数据库\nconst mockDb = {\n  query: jest.fn(),\n  insert: jest.fn(),\n  update: jest.fn(),\n  delete: jest.fn()\n};\n\nmockDb.query.mockResolvedValue([{ id: 1, name: 'John' }]);\n\nconst users = await mockDb.query('SELECT * FROM users');\nexpect(users).toHaveLength(1);\n```\n\n```python\n# 6. Python Mock (unittest.mock)\nfrom unittest.mock import Mock, patch, MagicMock\nimport pytest\n\n# 创建Mock对象\nmock_service = Mock()\nmock_service.get_user.return_value = {'id': 1, 'name': 'John'}\n\nresult = mock_service.get_user(1)\nassert result == {'id': 1, 'name': 'John'}\nmock_service.get_user.assert_called_once_with(1)\n\n# 模拟异步函数\nasync_mock = MagicMock()\nasync_mock.fetch_data.return_value = {'data': 'test'}\n\n# 使用patch装饰器\n@patch('app.services.user_service.get_user')\ndef test_get_user(mock_get_user):\n    mock_get_user.return_value = {'id': 1, 'name': 'John'}\n    \n    result = get_user(1)\n    assert result['name'] == 'John'\n    mock_get_user.assert_called_once_with(1)\n\n# 使用上下文管理器\ndef test_create_user():\n    with patch('app.db.insert') as mock_insert:\n        mock_insert.return_value = 1\n        \n        result = create_user({'name': 'John'})\n        assert result['id'] == 1\n        mock_insert.assert_called_once()\n\n# 模拟异常\ndef test_api_error():\n    with patch('app.api.fetch') as mock_fetch:\n        mock_fetch.side_effect = ConnectionError('Network error')\n        \n        with pytest.raises(ConnectionError):\n            fetch_data()\n```\n\n```typescript\n// 7. TypeScript Mock\ntype UserService = {\n  findById(id: number): Promise<User | null>;\n  create(data: CreateUser): Promise<User>;\n  update(id: number, data: UpdateUser): Promise<User>;\n  delete(id: number): Promise<void>;\n};\n\nconst mockUserService: jest.Mocked<UserService> = {\n  findById: jest.fn(),\n  create: jest.fn(),\n  update: jest.fn(),\n  delete: jest.fn()\n};\n\n// 使用\nmockUserService.findById.mockResolvedValue({ id: 1, name: 'John' });\n\n// 8. Mock工厂\nfunction createMockUser(overrides = {}) {\n  return {\n    id: 1,\n    name: 'John',\n    email: 'john@example.com',\n    createdAt: new Date(),\n    ...overrides\n  };\n}\n\nconst mockUser = createMockUser({ name: 'Jane' });\n```\n\n```javascript\n// 9. 测试替身类型\n// Dummy: 传递但不使用\nconst dummy = {};\n\n// Stub: 提供固定返回值\nconst stub = jest.fn().mockReturnValue('fixed');\n\n// Mock: 验证交互\nconst mock = jest.fn();\nmock('arg');\nexpect(mock).toHaveBeenCalledWith('arg');\n\n// Spy: 监控调用\nconst spy = jest.spyOn(object, 'method');\nobject.method();\nexpect(spy).toHaveBeenCalled();\n\n// Fake: 简化实现\nclass FakeDatabase {\n  private data = new Map();\n  \n  async get(key: string) {\n    return this.data.get(key);\n  }\n  \n  async set(key: string, value: any) {\n    this.data.set(key, value);\n  }\n}\n```\n\n```javascript\n// 10. Mock最佳实践\n// 不要过度Mock\n// 好：Mock外部依赖\njest.mock('axios');\n\n// 不好：Mock内部实现\n// 应该测试行为，不是实现\n\n// 验证重要的交互\nexpect(mockService.sendEmail).toHaveBeenCalledWith(\n  expect.objectContaining({ to: 'user@example.com' })\n);\n\n// 使用工厂函数\nfunction createMockOrder(overrides = {}) {\n  return {\n    id: 1,\n    userId: 1,\n    items: [],\n    total: 0,\n    status: 'pending',\n    ...overrides\n  };\n}\n\n// 清理Mock\nafterEach(() => {\n  jest.clearAllMocks();\n});\n```\n\n```yaml\n# 11. Mock工具\n# JavaScript: Jest mocks, sinon, testdouble\n# Python: unittest.mock, pytest-mock, responses\n# Java: Mockito, EasyMock\n# .NET: Moq, NSubstitute\n```",
+  "common_misunderstanding": "1. Mock一切：只Mock必要的依赖\n2. Mock内部实现：应该Mock公共接口\n3. 不验证Mock：应该验证重要的交互\n4. Mock太复杂：保持Mock简单\n5. 不清理Mock：应该清理Mock状态",
+  "error_cases": [
+    {
+      "error": "Mock不匹配",
+      "description": "Mock的调用参数不匹配",
+      "solution": "检查Mock的期望和实际调用"
+    },
+    {
+      "error": "Mock泄漏",
+      "description": "Mock状态影响其他测试",
+      "solution": "每个测试后清理Mock"
+    },
+    {
+      "error": "过度Mock",
+      "description": "Mock太多导致测试无意义",
+      "solution": "只Mock必要的外部依赖"
+    }
+  ],
+  "related_terms": ["unit_testing", "stub", "spy", "fake", "test_double", "dependency_injection"],
+  "upstream_concepts": ["单元测试", "测试驱动开发", "依赖注入"],
+  "downstream_concepts": ["测试覆盖率", "测试质量", "持续集成"],
+  "tags": ["测试", "Mock", "测试替身", "单元测试"],
+  "source": "Jest文档, unittest.mock文档, Mockito文档",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

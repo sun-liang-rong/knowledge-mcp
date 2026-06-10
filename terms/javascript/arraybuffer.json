@@ -1,0 +1,19 @@
+{
+  "id": "js_arraybuffer",
+  "term": "ArrayBuffer",
+  "translation": "数组缓冲区",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "JavaScript 中表示固定长度的原始二进制数据缓冲区，是 TypedArray 和 DataView 的底层数据容器。",
+  "actual_meaning": "ArrayBuffer 分配一块固定大小的内存，不能直接读写，需要通过 TypedArray 或 DataView 访问。支持 transfer()（转移所有权，零拷贝）和 slice()（复制）。ArrayBuffer 的 byteLength 在创建后不可变。",
+  "when_used": "1. 二进制数据处理\n2. 文件读写（File API）\n3. 网络数据传输（WebSocket 二进制）\n4. 图像和音频处理\n5. WebAssembly 内存",
+  "example": "```javascript\n// 创建 ArrayBuffer\nconst buffer = new ArrayBuffer(16); // 16 字节\nconsole.log(buffer.byteLength); // 16\n\n// 通过 TypedArray 访问\nconst int32View = new Int32Array(buffer);\nint32View[0] = 42;\nint32View[1] = 100;\nconsole.log(int32View.length); // 4 (16 / 4)\n\n// 通过 DataView 访问\nconst view = new DataView(buffer);\nview.setFloat64(8, 3.14); // 偏移 8 字节写入 float64\n\n// 零拷贝转移\nconst newBuffer = buffer.transfer(); // 原 buffer 被分离\nconsole.log(buffer.detached); // true\n\n// 复制\nconst copy = buffer.slice(0, 8); // 复制前 8 字节\n\n// 文件读取\nconst file = new File(['hello'], 'test.txt');\nconst arrayBuffer = await file.arrayBuffer();\nconst text = new TextDecoder().decode(arrayBuffer);\n\n// WebSocket 二进制数据\nws.binaryType = 'arraybuffer';\nws.onmessage = (e) => {\n  const buffer = e.data; // ArrayBuffer\n  const view = new DataView(buffer);\n  const type = view.getUint8(0);\n};\n```",
+  "best_practices": ["使用 TypedArray 或 DataView 操作 ArrayBuffer", "使用 transfer() 进行零拷贝转移", "了解 ArrayBuffer 的内存对齐要求", "大缓冲区使用 SharedArrayBuffer 共享"],
+  "common_mistakes": ["直接读写 ArrayBuffer（需要通过 TypedArray/DataView）", "slice() 是拷贝，transfer() 是转移", "混淆 byteLength 和 TypedArray 的 length", "transfer 后原 buffer 被分离"],
+  "error_cases": [{"error": "Cannot perform Uint8Array.prototype.slice on a detached ArrayBuffer", "solution": "ArrayBuffer 已被 transfer，不能继续使用"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["typed-array", "dataview"], "related_skills": ["shared-arraybuffer", "atomics"], "scenarios": ["二进制数据", "文件处理", "网络传输"]},
+  "related_terms": ["typed-array", "dataview", "shared-arraybuffer"],
+  "tags": ["javascript", "ES6", "二进制", "内存"],
+  "source": "开发者知识图谱"
+}

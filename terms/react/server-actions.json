@@ -1,0 +1,19 @@
+{
+  "id": "react_server_actions",
+  "term": "Server Actions",
+  "translation": "服务器操作",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "React 19中允许客户端组件直接调用服务器端函数的机制。",
+  "actual_meaning": "Server Actions让开发者无需手动创建API端点，直接在组件中标记'use server'的异步函数，React会自动处理客户端到服务器的调用序列化和数据传输。",
+  "when_used": "1. 表单提交处理\n2. 数据变更操作\n3. 文件上传",
+  "example": "```javascript\n// app/actions.js\n'use server'\nexport async function addTodo(formData) {\n  const title = formData.get('title');\n  await db.todos.create({ title });\n  revalidatePath('/todos');\n}\n\n// app/todos/page.jsx\nimport { addTodo } from './actions';\n\nexport default function TodosPage() {\n  return (\n    <form action={addTodo}>\n      <input name=\"title\" />\n      <button type=\"submit\">Add</button>\n    </form>\n  );\n}\n```",
+  "best_practices": ["在Server Action中进行数据验证", "使用revalidatePath更新缓存"],
+  "common_mistakes": ["忘记'use server'指令", "在Server Action中使用浏览器API"],
+  "error_cases": [{"error": "Server Action调用失败", "solution": "检查函数是否标记'use server'且参数可序列化"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["react_basics", "nextjs"], "next_skills": ["react_rsc"], "related_skills": ["server_components"], "scenarios": ["表单处理", "数据变更"]},
+  "related_terms": ["server_components", "react_19", "nextjs"],
+  "tags": ["react", "server", "forms"],
+  "source": "开发者知识图谱"
+}

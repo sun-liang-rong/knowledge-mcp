@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-tool-definition",
+  "term": "Codex Tool Definition",
+  "translation": "Codex工具定义",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "在Codex API中定义可供模型调用的外部工具/函数，包括函数名、描述、参数的JSON Schema定义。",
+  "actual_meaning": "Tool Definition让Codex模型能够\"知道\"有哪些工具可用，以及每个工具的参数格式。模型根据用户请求决定是否调用工具、传递什么参数。是Function Calling和Agent系统的基础。",
+  "when_used": "1. 让模型调用外部API\n2. 执行数据库查询\n3. 调用自定义函数\n4. 构建Agent系统\n5. 扩展模型能力边界",
+  "example": "```python\nimport openai\n\nclient = openai.OpenAI()\n\n# 定义工具\ntools = [\n    {\n        \"type\": \"function\",\n        \"function\": {\n            \"name\": \"get_weather\",\n            \"description\": \"获取指定城市的天气信息\",\n            \"parameters\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"city\": {\n                        \"type\": \"string\",\n                        \"description\": \"城市名称，如\"北京\"\"\n                    },\n                    \"unit\": {\n                        \"type\": \"string\",\n                        \"enum\": [\"celsius\", \"fahrenheit\"],\n                        \"description\": \"温度单位\"\n                    }\n                },\n                \"required\": [\"city\"]\n            }\n        }\n    },\n    {\n        \"type\": \"function\",\n        \"function\": {\n            \"name\": \"search_database\",\n            \"description\": \"搜索产品数据库\",\n            \"parameters\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"query\": {\"type\": \"string\"},\n                    \"limit\": {\"type\": \"integer\", \"default\": 10}\n                },\n                \"required\": [\"query\"]\n            }\n        }\n    }\n]\n\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"北京今天天气怎么样？\"}],\n    tools=tools,\n    tool_choice=\"auto\"\n)\n```",
+  "best_practices": ["为每个参数提供清晰的description", "用required标记必需参数", "用enum约束可选值"],
+  "common_mistakes": ["description不够清晰导致模型调用错误", "参数类型定义不准确", "工具过多导致模型选择困难"],
+  "error_cases": [{"error": "模型不调用工具", "solution": "改进description使其更明确"}, {"error": "参数格式错误", "solution": "完善JSON Schema定义，添加更多约束"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-api", "codex-function-schema"], "next_skills": ["codex-tool-execution"], "related_skills": ["codex-agent-loop"], "scenarios": ["Agent开发", "API集成"]},
+  "related_terms": ["codex-tool-execution", "codex-function-schema", "codex-agent-loop"],
+  "tags": ["codex", "tools", "function-calling", "agent"],
+  "source": "OpenAI API文档 Function Calling"
+}

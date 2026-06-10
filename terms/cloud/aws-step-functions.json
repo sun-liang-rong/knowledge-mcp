@@ -1,0 +1,19 @@
+{
+  "id": "cloud_aws_step_functions",
+  "term": "AWS Step Functions",
+  "translation": "AWS 步骤函数",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "AWS的可视化工作流编排服务，使用Amazon States Language（ASL）定义状态机，协调多个AWS服务的执行顺序。",
+  "actual_meaning": "Step Functions通过状态机（State Machine）编排多个AWS服务的执行。支持顺序、并行、条件分支、循环和错误处理。每个状态可以调用Lambda、ECS、Glue等服务。提供可视化控制台查看执行流程和状态。支持Standard（长时间运行）和Express（高吞吐）两种工作流类型。",
+  "when_used": "1. 编排多步骤的ETL数据处理流程\n2. 协调微服务间的调用顺序\n3. 实现复杂业务流程自动化\n4. 错误处理和重试机制",
+  "example": "```json\n{\n  \"Comment\": \"Order Processing Workflow\",\n  \"StartAt\": \"ValidateOrder\",\n  \"States\": {\n    \"ValidateOrder\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"arn:aws:lambda:us-east-1:123456789:function:validate\",\n      \"Next\": \"ProcessPayment\",\n      \"Retry\": [{\"ErrorEquals\": [\"States.ALL\"], \"MaxAttempts\": 3}]\n    },\n    \"ProcessPayment\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"arn:aws:lambda:us-east-1:123456789:function:pay\",\n      \"Next\": \"ShipOrder\"\n    },\n    \"ShipOrder\": {\n      \"Type\": \"Task\",\n      \"Resource\": \"arn:aws:lambda:us-east-1:123456789:function:ship\",\n      \"End\": true\n    }\n  }\n}\n```",
+  "best_practices": ["使用Pass状态进行调试", "为每个Task配置Retry和Catch处理错误", "使用Express工作流处理高吞吐短时间任务"],
+  "common_mistakes": ["状态机定义语法错误导致创建失败", "未配置错误处理导致工作流中断", "Standard工作流成本高于Express工作流"],
+  "error_cases": [{"error": "State machine execution failed", "solution": "查看执行历史中具体失败的状态和错误信息"}, {"error": "Execution timeout", "solution": "检查是否有长时间运行的状态，调整超时配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["lambda"], "next_skills": ["aws-eventbridge"], "related_skills": ["aws-eventbridge"], "scenarios": ["工作流编排", "微服务协调"]},
+  "related_terms": ["cloud_lambda"],
+  "tags": ["cloud", "AWS", "工作流", "编排", "无服务器"],
+  "source": "开发者知识图谱"
+}

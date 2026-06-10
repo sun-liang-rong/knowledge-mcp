@@ -1,0 +1,19 @@
+{
+  "id": "llm_speculative_decoding",
+  "term": "Speculative Decoding",
+  "translation": "投机解码",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "使用小型草稿模型快速生成候选token序列，再由大模型并行验证的技术，在保持输出质量的同时加速推理。",
+  "actual_meaning": "在实际开发中，投机解码利用小模型（草稿模型）快速生成多个候选token，大模型一次性验证所有候选。接受率取决于草稿模型与大模型的一致性。可以实现2-3倍的推理加速。",
+  "when_used": "需要加速LLM推理、延迟敏感场景、有合适草稿模型时使用。",
+  "example": "def speculative_decode(target_model, draft_model, prompt, num_speculative=5):\n    tokens = encode(prompt)\n    while not eos:\n        # 草稿模型快速生成多个token\n        draft_tokens = []\n        for _ in range(num_speculative):\n            draft_token = draft_model.generate_one(tokens + draft_tokens)\n            draft_tokens.append(draft_token)\n        # 大模型并行验证\n        all_tokens = tokens + draft_tokens\n        logits = target_model(all_tokens)  # 一次前向传播\n        # 逐个验证草稿token\n        for i, draft_token in enumerate(draft_tokens):\n            if logits[len(tokens) + i].argmax() != draft_token:\n                # 拒绝后续所有token，使用大模型的预测\n                break\n        tokens = all_tokens[:len(tokens) + accepted_count + 1]",
+  "best_practices": ["选择与大模型分布接近的草稿模型", "调整投机token数量", "使用Medusa等多头草稿方法"],
+  "common_mistakes": ["草稿模型与大模型差异太大导致接受率低", "投机数量设置过多浪费计算", "不考虑额外的内存开销"],
+  "error_cases": [{"error": "投机解码反而变慢", "solution": "检查接受率，调整草稿模型或投机数量"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["decoding", "model-distillation"], "next_skills": ["assisted-generation"], "related_skills": ["assisted-generation", "structured-decoding"], "scenarios": ["推理加速", "延迟优化"]},
+  "related_terms": ["assisted-generation", "structured-decoding"],
+  "tags": ["decoding", "acceleration", "speculative"],
+  "source": "Leviathan et al. 2023"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "javascript_date_object",
+  "term": "Date Object",
+  "translation": "Date 日期对象",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "JavaScript 内置的 Date 构造函数，用于创建和操作日期与时间，基于 UTC 时间戳（自 1970-01-01 00:00:00 UTC 以来的毫秒数）。",
+  "actual_meaning": "处理日期时间的核心对象，用于获取当前时间、计算时间差、格式化日期、解析日期字符串等，但 API 设计存在诸多历史问题。",
+  "when_used": "需要获取当前时间、计算时间间隔、日期格式化、日期比较、倒计时、日志记录时间戳等场景。",
+  "example": "const now = new Date();\nconsole.log(now.getFullYear()); // 2026\nconsole.log(now.getMonth()); // 0-11，5 表示六月\nconsole.log(now.toISOString()); // ISO 8601 格式\nconsole.log(now.toLocaleDateString('zh-CN')); // 中文日期\n\nconst diff = new Date('2026-12-31') - new Date('2026-01-01');\nconst days = diff / (1000 * 60 * 60 * 24); // 364",
+  "best_practices": ["优先使用 ISO 8601 格式字符串解析日期", "注意月份从 0 开始（0=一月）", "复杂日期操作推荐使用 date-fns 或 dayjs 库", "使用 Intl.DateTimeFormat 进行国际化日期格式化"],
+  "common_mistakes": ["忘记 getMonth() 返回值从 0 开始", "new Date('2026-1-1') 在不同浏览器解析结果可能不同", "Date 对象是可变的，修改会影响原对象"],
+  "error_cases": [{"error": "Invalid Date", "solution": "检查日期字符串格式是否正确，推荐使用 ISO 8601 格式如 '2026-06-09T00:00:00Z'"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["javascript_types"], "next_skills": ["javascript_intl_datetimeformat", "javascript_temporal"], "related_skills": ["javascript_string_methods", "javascript_math_object"], "scenarios": ["日志时间戳", "倒计时功能", "日历应用", "定时任务"]},
+  "related_terms": ["Temporal", "Intl.DateTimeFormat", "setTimeout", "setInterval"],
+  "tags": ["date", "time", "built-in", "utc"],
+  "source": "ECMAScript Specification"
+}

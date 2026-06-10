@@ -1,0 +1,45 @@
+{
+  "id": "devops_docker",
+  "term": "Docker",
+  "translation": "Docker",
+  "category": "devops",
+  "sub_category": "容器化",
+  "difficulty": "intermediate",
+  "definition": "容器化平台，用于打包、分发和运行应用。",
+  "实际含义": "Docker是DevOps的核心工具。它将应用及其依赖打包成容器，确保在任何环境中都能一致运行。掌握Docker包括镜像、容器、Dockerfile、Compose等。这些知识是Kubernetes和云原生的基础。",
+  "skill_tree": {
+    "level": "devops",
+    "prerequisites": ["linux_admin"],
+    "next_skills": ["kubernetes", "ci_cd", "container_orchestration"],
+    "related_skills": ["microservices"],
+    "scenarios": ["应用容器化", "开发环境标准化", "CI/CD集成"]
+  },
+  "when_used": "1. 容器化应用时\n2. 标准化开发环境时\n3. 构建CI/CD流水线时\n4. 微服务部署时\n5. 云原生开发时",
+  "example": "```dockerfile\n# 1. 基础Dockerfile\nFROM node:18-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --only=production\nCOPY . .\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]\n```\n\n```dockerfile\n# 2. 多阶段构建\n# 阶段1：构建\nFROM node:18-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\n# 阶段2：生产\nFROM node:18-alpine\nWORKDIR /app\nCOPY --from=builder /app/dist ./dist\nCOPY --from=builder /app/node_modules ./node_modules\nEXPOSE 3000\nCMD [\"node\", \"dist/server.js\"]\n```\n\n```yaml\n# 3. Docker Compose\nversion: '3.8'\nservices:\n  app:\n    build: .\n    ports:\n      - \"3000:3000\"\n    environment:\n      - NODE_ENV=production\n      - DATABASE_URL=postgresql://user:pass@db:5432/mydb\n    depends_on:\n      - db\n      - redis\n  \n  db:\n    image: postgres:15\n    volumes:\n      - postgres_data:/var/lib/postgresql/data\n    environment:\n      - POSTGRES_DB=mydb\n      - POSTGRES_USER=user\n      - POSTGRES_PASSWORD=pass\n  \n  redis:\n    image: redis:7-alpine\n    ports:\n      - \"6379:6379\"\n\nvolumes:\n  postgres_data:\n```\n\n```bash\n# 4. 常用命令\n# 构建镜像\ndocker build -t myapp:1.0 .\n\n# 运行容器\ndocker run -d -p 3000:3000 --name myapp myapp:1.0\n\n# 查看容器\ndocker ps\ndocker ps -a\n\n# 查看日志\ndocker logs myapp\ndocker logs -f myapp\n\n# 进入容器\ndocker exec -it myapp /bin/sh\n\n# 停止/启动容器\ndocker stop myapp\ndocker start myapp\n\n# 删除容器\ndocker rm myapp\n\n# 删除镜像\ndocker rmi myapp:1.0\n\n# Docker Compose\ndocker-compose up -d\ndocker-compose down\ndocker-compose logs -f\n\n# 5. 最佳实践\n# 使用Alpine镜像\n# 多阶段构建\n# 合理使用缓存\n# 最小化镜像层\n# 使用.dockerignore\n```\n\n```yaml\n# 6. .dockerignore\nnode_modules\nnpm-debug.log\n.git\n.gitignore\n.env\nREADME.md\n```\n\n```yaml\n# 7. 健康检查\nFROM node:18-alpine\nHEALTHCHECK --interval=30s --timeout=3s \\\n  CMD curl -f http://localhost:3000/health || exit 1\n```",
+  "common_misunderstanding": "1. Docker是虚拟机：Docker是容器化\n2. 镜像越大越好：应该最小化镜像\n3. 忽略安全：应该使用非root用户\n4. 不需要.dockerignore：应该忽略不需要的文件\n5. Docker只用于生产：也用于开发环境",
+  "error_cases": [
+    {
+      "error": "镜像过大",
+      "description": "构建的镜像体积过大",
+      "solution": "使用多阶段构建和Alpine镜像"
+    },
+    {
+      "error": "容器无法访问",
+      "description": "无法访问容器内的服务",
+      "solution": "检查端口映射和网络配置"
+    },
+    {
+      "error": "数据丢失",
+      "description": "容器重启后数据丢失",
+      "solution": "使用Volume持久化数据"
+    }
+  ],
+  "related_terms": ["kubernetes", "container", "image", "dockerfile", "compose"],
+  "upstream_concepts": ["linux_admin"],
+  "downstream_concepts": ["kubernetes", "ci_cd", "container_orchestration"],
+  "tags": ["DevOps", "Docker", "容器化"],
+  "source": "Docker官方文档, Docker最佳实践",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

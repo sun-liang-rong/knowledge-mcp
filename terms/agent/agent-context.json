@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent_context",
+  "term": "Agent Context",
+  "translation": "智能体上下文",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "Agent可访问的所有信息的总和，包括用户指令、系统提示词、对话历史、工具定义、检索到的外部知识等，是Agent做出决策的信息基础。",
+  "实际_mean义": "Agent Context = System Prompt + 对话历史 + 工具描述 + 外部检索结果 + 用户元数据。上下文的质量和大小直接影响Agent的决策质量。需要在信息充分性和上下文窗口限制之间找到平衡。",
+  "when_used": "设计Agent的提示词工程、优化Agent的上下文管理策略、处理上下文窗口溢出问题。",
+  "example": "class AgentContextManager:\n    def build_context(self, user_input, history, tools):\n        context = {\n            'system': self.system_prompt,  # 系统指令\n            'tools': self.format_tools(tools),  # 工具描述\n            'history': self.compress_history(history),  # 压缩对话历史\n            'relevant_docs': self.retrieve(user_input),  # 检索相关文档\n            'user_info': self.get_user_metadata(),  # 用户信息\n        }\n        return self.fit_to_window(context)\n    \n    def compress_history(self, history):\n        if len(history) > MAX_HISTORY:\n            return history[-MAX_HISTORY:]  # 保留最近消息\n        return history",
+  "best_practices": ["系统提示词要清晰定义Agent的角色和行为边界", "实现上下文压缩避免窗口溢出", "优先保留与当前任务相关的上下文"],
+  "common_mistakes": ["上下文过长导致关键信息被忽略", "系统提示词不清晰导致Agent行为不稳定", "忽略工具描述的上下文占比"],
+  "error_cases": [{"error": "对话历史过长导致系统提示词和工具描述被截断", "solution": "实现优先级管理：系统提示词 > 工具描述 > 相关文档 > 对话历史"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-loop", "agent-state"], "next_skills": ["agent-planning", "agent-reasoning"], "related_skills": ["agent-state", "context-window"], "scenarios": ["Agent提示词工程", "上下文优化", "多轮对话管理"]},
+  "related_terms": ["agent-state", "context-window", "agent-memory"],
+  "tags": ["agent", "context", "prompt-engineering", "optimization"],
+  "source": "Agent Context Management Patterns"
+}

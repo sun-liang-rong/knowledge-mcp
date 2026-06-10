@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_chain_of_thought",
+  "term": "Chain of Thought",
+  "translation": "思维链",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "引导模型逐步推理而非直接给出答案的提示技术。",
+  "actual_meaning": "Chain of Thought通过在提示中要求模型展示推理步骤，显著提升复杂问题的准确率。模型会像人类一样分步思考，减少跳步导致的错误。",
+  "when_used": "1. 数学和逻辑推理\n2. 复杂问题分析\n3. 代码调试\n4. 决策支持",
+  "example": "```\n问题：一个商店有15个苹果，卖掉了8个，又进了12个，现在有多少？\n\n请一步步思考：\n1. 初始数量：15个苹果\n2. 卖掉后：15 - 8 = 7个\n3. 进货后：7 + 12 = 19个\n答案：19个苹果\n```",
+  "best_practices": ["在提示中明确要求逐步推理", "对复杂问题使用Few-shot CoT示例"],
+  "common_mistakes": ["简单问题不需要CoT反而浪费token", "未限制推理步骤数量"],
+  "error_cases": [{"error": "推理步骤中出现逻辑错误", "solution": "使用Self-Consistency多次采样取众数"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt_basics"], "next_skills": ["tree_of_thought", "self_consistency"], "related_skills": ["few_shot", "reasoning"], "scenarios": ["复杂推理", "问题分析"]},
+  "related_terms": ["few_shot", "tree_of_thought", "self_consistency", "reasoning"],
+  "tags": ["prompt-engineering", "reasoning", "techniques"],
+  "source": "开发者知识图谱"
+}

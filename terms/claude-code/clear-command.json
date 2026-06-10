@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_clear-command",
+  "term": "Clear Command",
+  "translation": "清除命令",
+  "layer": "术语层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "清除当前会话上下文的内置命令。",
+  "actual_meaning": "完全重置会话状态，开始新的对话。",
+  "when_used": "切换到完全不同的任务、需要全新上下文时。",
+  "example": "```bash\n# 清除当前上下文\n/clear\n```",
+  "best_practices": ["切换任务时使用", "在开始新的独立任务前清除"],
+  "common_mistakes": ["在任务进行中误用清除命令", "清除后忘记提供新任务的上下文"],
+  "error_cases": [{"error": "误清除正在进行任务的上下文", "solution": "使用 /compact 而非 /clear 来减少上下文"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["claude-code_cli-interface"], "next_skills": ["claude-code_context-management"], "related_skills": ["claude-code_compact-command"], "scenarios": ["任务切换", "会话重置"]},
+  "related_terms": ["claude-code_compact-command", "claude-code_context-management"],
+  "tags": ["clear", "context", "命令"],
+  "source": "Claude Code 官方文档"
+}

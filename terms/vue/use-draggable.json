@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_draggable",
+  "term": "useDraggable",
+  "translation": "useDraggable 拖拽钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "VueUse 提供的组合式函数，实现元素的拖拽移动功能，支持自定义拖拽手柄和边界限制。",
+  "actual_meaning": "useDraggable 封装了 mousedown/mousemove/mouseup 事件链，返回响应式的位置坐标和拖拽状态。",
+  "when_used": "拖拽面板、可拖拽卡片、自由布局、画板工具、弹窗拖拽。",
+  "example": "import { useDraggable } from '@vueuse/core';\nimport { ref } from 'vue';\n\nconst target = ref(null);\nconst { x, y, isDragging, style } = useDraggable(target, {\n  initialValue: { x: 100, y: 100 },\n  preventDefault: true\n});\n\n// 模板\n// <div ref=\"target\" :style=\"style\" class=\"draggable-panel\">\n//   Drag me!\n//   <span v-if=\"isDragging\">Dragging...</span>\n// </div>",
+  "best_practices": ["设置拖拽手柄区域", "限制拖拽边界", "支持触摸设备"],
+  "common_mistakes": ["未阻止默认行为导致文本选中", "拖拽时与其他事件冲突", "边界限制不正确"],
+  "error_cases": [{"error": "拖拽时文本被选中", "solution": "设置 preventDefault: true 或 CSS user-select: none"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["use-mouse-vue"], "next_skills": ["use-drop-zone"], "related_skills": ["use-mouse-vue"], "scenarios": ["拖拽面板", "自由布局", "弹窗拖拽"]},
+  "related_terms": ["vue", "vueuse", "draggable", "drag-drop"],
+  "tags": ["vue", "vueuse", "draggable", "interaction"],
+  "source": "VueUse 官方文档"
+}

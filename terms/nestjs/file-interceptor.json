@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_file-interceptor",
+  "term": "File Interceptor",
+  "translation": "文件拦截器",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "使用multer处理单文件上传的拦截器装饰器，将上传的文件注入到请求参数中",
+  "actual_meaning": "@UseInterceptors(FileInterceptor('file'))拦截multipart/form-data中的单个文件字段。文件对象会被注入到@UploadedFile()装饰器的参数中，包含buffer、mimetype、size等信息",
+  "when_used": "头像上传、文档上传、图片上传等单文件上传场景",
+  "example": "@Post('upload')\n@UseInterceptors(FileInterceptor('file'))\nuploadFile(@UploadedFile() file: Express.Multer.File) {\n  return { filename: file.originalname, size: file.size };\n}",
+  "best_practices": ["配合ParseFilePipe验证文件类型和大小", "配置multer存储策略", "使用cloud存储而非本地磁盘"],
+  "common_mistakes": ["未安装multer依赖", "字段名不匹配导致文件为空", "未限制文件大小导致内存溢出"],
+  "error_cases": [{"error": "file is undefined", "solution": "检查@UseInterceptors(FileInterceptor('fieldName'))中的字段名与前端发送的一致"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["interceptor"], "next_skills": ["fields-interceptor", "any-files-interceptor"], "related_skills": ["file-upload", "file-upload-validation"], "scenarios": ["单文件上传", "头像上传"]},
+  "related_terms": ["fields-interceptor", "any-files-interceptor", "file-upload"],
+  "tags": ["interceptor", "file", "upload", "multer"],
+  "source": "NestJS官方文档"
+}

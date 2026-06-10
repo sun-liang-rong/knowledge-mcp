@@ -1,0 +1,19 @@
+{
+  "id": "github_commit_status",
+  "term": "Commit Status",
+  "translation": "提交状态",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub 中外部服务（CI/CD、检查工具）为提交设置的状态标记，显示为 PR 上的绿色勾或红色叉，可作为合并条件。",
+  "actual_meaning": "Commit Status 是 CI/CD 与 GitHub 集成的标准化接口。通过 Status API 设置，支持 pending/success/failure/error 四种状态，是 required status checks 的基础。",
+  "when_used": "CI/CD 状态集成、代码质量检查、自动化测试结果、部署状态显示。",
+  "example": "# 使用 Status API 设置状态\ngh api repos/{owner}/{repo}/statuses/{sha} \\\n  -f state=success \\\n  -f target_url=\"https://ci.example.com/build/123\" \\\n  -f description=\"Build passed\" \\\n  -f context=\"ci/build\"",
+  "best_practices": ["每个 CI 步骤设置独立的状态", "target_url 链接到详细结果", "使用 context 区分不同检查", "配合 required status checks 使用"],
+  "common_mistakes": ["状态设置延迟导致 PR 显示异常", "context 名称不一致导致检查重复", "未处理 pending 状态超时"],
+  "error_cases": [{"error": "status check pending", "solution": "检查 CI 服务是否正常运行"}, {"error": "required status check not found", "solution": "确认 status context 名称与分支保护规则一致"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["actions"], "next_skills": ["github-branch-protection"], "related_skills": ["actions-workflow", "github-branch-protection"], "scenarios": ["CI/CD 集成", "状态检查", "合并门禁"]},
+  "related_terms": ["actions", "github-branch-protection", "pull-request"],
+  "tags": ["github", "status", "ci-cd", "integration"],
+  "source": "https://docs.github.com/en/rest/commits/statuses"
+}

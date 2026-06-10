@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-auto-test",
+  "term": "Aider Auto Test",
+  "translation": "Aider自动测试",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider在每次代码修改后自动运行测试命令的功能，通过--auto-test参数启用，实现测试驱动的开发循环。",
+  "actual_meaning": "Auto Test让Aider在每次修改后自动运行测试。如果测试失败，Aider会看到错误输出并尝试修复。这形成了自动化的\"修改-测试-修复\"循环，是TDD的理想工具。",
+  "when_used": "1. TDD开发流程\n2. 回归测试自动化\n3. 重构安全保障\n4. 持续集成前验证\n5. 复杂功能的迭代开发",
+  "example": "```bash\n# 启用auto-test\naider --auto-test --test-cmd 'pytest tests/ -v'\n\n# 指定快速测试\naider --auto-test --test-cmd 'pytest tests/unit/ -x'  # 失败即停\n\n# 在.aider.conf.yml中配置\necho 'auto-test: true' >> .aider.conf.yml\necho 'test-cmd: \"pytest\"' >> .aider.conf.yml\n\n# 临时禁用\n/auto-test off\n\n# 重新启用\n/auto-test on\n\n# 手动运行测试\n/test\n```\n\n```yaml\n# .aider.conf.yml\nauto-test: true\ntest-cmd: \"pytest tests/ -v --tb=short\"\n\n# 快速反馈配置\ntest-cmd: \"pytest tests/ -x -q --tb=line\"\n```\n\n```\n# Auto-test TDD工作流\n# Step 1: 编写失败的测试\n/add tests/test_auth.py\n> 编写login函数的测试用例\n\n# Step 2: AI生成测试代码\n# auto-test自动运行测试 → 失败\n\n# Step 3: 实现功能\n/add src/auth.py\n> 实现login函数\n\n# Step 4: AI生成实现\n# auto-test自动运行测试 → 通过\n# 自动提交\n```",
+  "best_practices": ["配合TDD流程使用", "测试命令应快速（<30秒）", "使用-x参数失败即停"],
+  "common_mistakes": ["测试命令太慢影响效率", "不看失败的测试输出", "测试覆盖不全面"],
+  "error_cases": [{"error": "Tests keep failing", "solution": "检查测试本身是否正确，可能需要手动干预"}, {"error": "Auto-test not running", "solution": "确认--auto-test和--test-cmd都已配置"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider-test-cmd"], "next_skills": [], "related_skills": ["aider-auto-lint"], "scenarios": ["TDD", "质量保证"]},
+  "related_terms": ["aider-test-cmd", "aider-auto-lint", "aider-auto-commit"],
+  "tags": ["aider", "auto-test", "tdd", "automation"],
+  "source": "Aider文档 Testing"
+}

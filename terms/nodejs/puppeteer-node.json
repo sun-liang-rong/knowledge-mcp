@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_puppeteer_node",
+  "term": "Puppeteer",
+  "translation": "Puppeteer",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Puppeteer 是 Google 维护的 Node.js 库，通过 DevTools Protocol 控制 Chrome/Chromium 浏览器。",
+  "实际含义": "Puppeteer 可以无头（headless）运行浏览器，用于网页截图、PDF 生成、自动化测试、爬虫等。直接控制 Chrome 获得最真实的浏览器行为。",
+  "when_used": "网页截图、PDF 生成、E2E 测试、爬虫、性能分析时。",
+  "example": "const puppeteer = require('puppeteer');\n\nconst browser = await puppeteer.launch();\nconst page = await browser.newPage();\n\nawait page.goto('https://example.com');\nawait page.waitForSelector('.content');\n\n// 截图\nawait page.screenshot({ path: 'page.png', fullPage: true });\n\n// 生成 PDF\nawait page.pdf({ path: 'page.pdf', format: 'A4' });\n\n// 执行页面操作\nconst title = await page.evaluate(() => document.title);\nconst links = await page.$$eval('a', els => els.map(e => e.href));\n\nawait browser.close();",
+  "best_practices": ["使用 page.evaluate 在浏览器上下文执行代码", "设置 viewport 模拟不同设备", "使用 waitForSelector 等待元素"],
+  "common_mistakes": ["不关闭 browser 导致进程泄漏", "不等待页面加载完成", "在 Docker 中未安装 Chromium 依赖"],
+  "error_cases": [{"error": "Chromium 启动失败", "solution": "在 Docker 中使用 --no-sandbox 参数或安装 Chromium 依赖"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["playwright-node"], "related_skills": ["cheerio"], "scenarios": ["网页截图", "E2E 测试", "爬虫"]},
+  "related_terms": ["playwright-node", "cheerio"],
+  "tags": ["browser", "automation", "testing"],
+  "source": "https://pptr.dev/"
+}

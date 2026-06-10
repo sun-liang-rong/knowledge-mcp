@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_claude-projects-workspace",
+  "term": "Claude Projects Workspace",
+  "translation": "Claude 项目工作区",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code 的项目感知工作区，自动识别项目结构、技术栈和代码组织方式。",
+  "actual_meaning": "Claude Code 会分析项目的 package.json、tsconfig.json、目录结构等文件来理解项目上下文，在 monorepo 中还能识别子项目边界。",
+  "when_used": "在项目中启动 Claude Code 时，它会自动加载项目上下文；在 monorepo 中需要指定工作范围时。",
+  "example": "```bash\n# Claude 自动识别项目类型\nclaude\n# -> 检测到 NestJS 项目，加载相关上下文\n\n# 在 monorepo 中指定子项目\ncd packages/api && claude\n\n# 使用 --project 指定项目路径\nclaude --project ./packages/frontend\n```",
+  "best_practices": ["在 monorepo 中从子项目目录启动 Claude", "确保 CLAUDE.md 在正确的项目层级", "使用 .claudeignore 排除无关文件"],
+  "common_mistakes": ["在 monorepo 根目录启动导致上下文过于宽泛", "忘记创建 .claudeignore 导致扫描过多无关文件"],
+  "error_cases": [{"error": "Claude not detecting project type", "solution": "确保 package.json 或项目配置文件在当前目录"}, {"error": "Too many files in context", "solution": "创建 .claudeignore 排除 node_modules、dist 等目录"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-cli", "claude-memory-types"], "next_skills": ["claude-subagent-delegation", "claude-teams"], "related_skills": ["project-context", "codebase-search"], "scenarios": ["monorepo 管理", "多项目开发"]},
+  "related_terms": ["project-context", "codebase-search", "context-management"],
+  "tags": ["workspace", "project", "monorepo"],
+  "source": "https://docs.anthropic.com/en/docs/claude-code/overview"
+}

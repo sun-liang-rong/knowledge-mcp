@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_plan-mode",
+  "term": "Plan Mode",
+  "translation": "规划模式",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code 中先制定计划再执行的工作模式。",
+  "actual_meaning": "Claude 先分析需求、设计方案，获得用户确认后再执行代码变更，减少返工。",
+  "when_used": "处理复杂需求、不确定的实现方案、需要架构设计时。",
+  "example": "```bash\n# 使用 plan mode\nclaude \"先规划一下如何实现这个功能，不要直接写代码\"\n\n# Claude 会输出:\n# 1. 需求分析\n# 2. 技术方案\n# 3. 文件变更列表\n# 4. 实现步骤\n# 等用户确认后才执行\n```",
+  "best_practices": ["复杂任务先规划后执行", "审查计划的完整性和可行性", "在计划阶段确认技术选型"],
+  "common_mistakes": ["跳过规划直接编码导致返工", "计划过于笼统失去指导意义"],
+  "error_cases": [{"error": "计划与实际实现不符", "solution": "在执行过程中及时更新计划"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-code_task-decomposition"], "next_skills": ["claude-code_subagent"], "related_skills": ["claude-code_task-decomposition"], "scenarios": ["架构设计", "复杂功能开发"]},
+  "related_terms": ["claude-code_task-decomposition", "claude-code_project-context"],
+  "tags": ["planning", "design", "模式"],
+  "source": "Claude Code 最佳实践"
+}

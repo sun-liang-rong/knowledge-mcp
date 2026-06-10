@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_cors",
+  "term": "CORS (Node.js)",
+  "translation": "跨域资源共享（Node.js）",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "在 Node.js 服务端配置 CORS 响应头，允许或限制跨域请求的中间件和配置方式。",
+  "actual_meaning": "CORS 是浏览器安全策略，跨域请求需要服务端设置 Access-Control-Allow-Origin 等响应头。Node.js 中使用 cors 中间件（Express/Koa）或手动设置头。预检请求（OPTIONS）需要特殊处理。生产环境应限制允许的源而非使用 * 通配符。",
+  "when_used": "1. 前后端分离项目的 API 服务\n2. 公开 API 允许第三方访问\n3. 微服务间通信\n4. CDN 资源跨域访问",
+  "example": "```javascript\n// Express cors 中间件\nconst cors = require('cors');\n\n// 开发环境：允许所有源\napp.use(cors());\n\n// 生产环境：限制允许的源\napp.use(cors({\n  origin: ['https://example.com', 'https://app.example.com'],\n  methods: ['GET', 'POST', 'PUT', 'DELETE'],\n  allowedHeaders: ['Content-Type', 'Authorization'],\n  credentials: true,\n  maxAge: 86400 // 预检缓存 24 小时\n}));\n\n// 动态源\napp.use(cors({\n  origin: (origin, callback) => {\n    const allowedOrigins = ['https://example.com'];\n    if (!origin || allowedOrigins.includes(origin)) {\n      callback(null, true);\n    } else {\n      callback(new Error('CORS not allowed'));\n    }\n  }\n}));\n\n// 手动设置\napp.use((req, res, next) => {\n  res.header('Access-Control-Allow-Origin', 'https://example.com');\n  res.header('Access-Control-Allow-Methods', 'GET, POST');\n  res.header('Access-Control-Allow-Headers', 'Content-Type');\n  if (req.method === 'OPTIONS') {\n    return res.sendStatus(204);\n  }\n  next();\n});\n```",
+  "best_practices": ["生产环境限制具体允许的源", "设置 maxAge 减少预检请求", "credentials: true 时不能使用 * 通配符", "只允许必要的 HTTP 方法"],
+  "common_mistakes": ["使用 * 通配符但同时需要 credentials", "预检请求（OPTIONS）未正确处理", "CORS 头设置顺序错误", "代理层（Nginx）和应用层重复设置 CORS"],
+  "error_cases": [{"error": "Access-Control-Allow-Origin header is missing", "solution": "确保 CORS 中间件在路由之前注册"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["http"], "next_skills": [], "related_skills": ["express", "tls"], "scenarios": ["API 服务", "前后端分离", "公开 API"]},
+  "related_terms": ["cors", "express", "http"],
+  "tags": ["nodejs", "安全", "跨域", "HTTP"],
+  "source": "开发者知识图谱"
+}

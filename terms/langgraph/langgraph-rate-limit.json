@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-rate-limit",
+  "term": "LangGraph Rate Limit",
+  "translation": "LangGraph速率限制",
+  "layer": "最佳实践层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中控制LLM API调用频率的机制，避免超出API提供商的速率限制，支持请求队列和令牌桶算法。",
+  "实际_meaning": "在实际开发中用于避免OpenAI等API的速率限制错误（429），确保多用户场景下的公平调度和成本控制。",
+  "实际_meaning": "在实际开发中用于避免OpenAI等API的速率限制错误（429），确保多用户场景下的公平调度和成本控制。",
+  "when_used": "高并发Agent服务、多用户共享API密钥、需要控制API成本时使用。",
+  "example": "import asyncio\nfrom collections import deque\nimport time\n\nclass RateLimiter:\n    def __init__(self, max_requests, time_window):\n        self.max_requests = max_requests\n        self.time_window = time_window\n        self.requests = deque()\n    \n    async def acquire(self):\n        now = time.time()\n        while self.requests and self.requests[0] < now - self.time_window:\n            self.requests.popleft()\n        if len(self.requests) >= self.max_requests:\n            sleep_time = self.requests[0] + self.time_window - now\n            await asyncio.sleep(sleep_time)\n        self.requests.append(time.time())",
+  "best_practices": ["使用令牌桶算法平滑请求", "在应用层做速率限制而非依赖API返回", "为不同的API设置不同的限制"],
+  "common_mistakes": ["未在应用层做速率限制导致频繁429", "速率限制设置过于保守浪费配额", "未考虑突发流量"],
+  "error_cases": [{"error": "频繁收到429速率限制错误", "solution": "在应用层实现速率限制，使用指数退避处理429错误"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_retry", "langgraph_deploy"], "next_skills": ["langgraph_cost-tracking", "langgraph_scale"], "related_skills": ["langgraph_retry", "langgraph_cost-tracking"], "scenarios": ["高并发", "成本控制", "API管理"]},
+  "related_terms": ["rate-limit", "token-bucket", "429", "throttling"],
+  "tags": ["速率限制", "并发控制", "API管理", "成本"],
+  "source": "LangGraph官方文档"
+}

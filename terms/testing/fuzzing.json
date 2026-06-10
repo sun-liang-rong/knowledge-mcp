@@ -1,0 +1,37 @@
+{
+  "id": "testing_fuzzing",
+  "term": "Fuzzing",
+  "translation": "模糊测试",
+  "layer": "概念层",
+  "category": "testing",
+  "sub_category": "软件测试",
+  "difficulty": "advanced",
+  "definition": "通过向程序输入大量随机、畸形或边界数据来发现崩溃、内存泄漏和安全漏洞的自动化测试技术。",
+  "actual_meaning": "模糊测试（Fuzz Testing）是一种自动化测试方法，通过生成随机或半随机的输入数据来探测程序的健壮性。它能发现常规测试难以覆盖的边界情况、崩溃、内存错误和安全漏洞。在JavaScript/Node.js生态中，有fast-check等属性测试库，以及Jazzer.js等专门的fuzzing工具。Google的OSS-Fuzz项目为开源项目提供免费的持续fuzzing服务。",
+  "when_used": "1. 安全关键型应用的漏洞检测时\n2. 解析器、编译器等处理复杂输入的组件测试时\n3. API接口的边界情况测试时\n4. 文件格式解析器的健壮性测试时\n5. 发现难以手动构造的极端输入时",
+  "example": "```javascript\n// 使用fast-check进行属性测试（模糊测试的一种）\nimport fc from 'fast-check';\nimport { sort } from './sort';\nimport { parseJSON } from './parser';\n\n// 属性：排序后数组长度不变\ntest('排序保持数组长度', () => {\n  fc.assert(\n    fc.property(\n      fc.array(fc.integer()),\n      (arr) => sort([...arr]).length === arr.length\n    )\n  );\n});\n\n// 属性：排序后元素有序\ntest('排序后元素有序', () => {\n  fc.assert(\n    fc.property(\n      fc.array(fc.integer()),\n      (arr) => {\n        const sorted = sort([...arr]);\n        for (let i = 1; i < sorted.length; i++) {\n          if (sorted[i] < sorted[i - 1]) return false;\n        }\n        return true;\n      }\n    )\n  );\n});\n\n// 对解析器进行fuzz测试\ntest('JSON解析器不会崩溃', () => {\n  fc.assert(\n    fc.property(\n      fc.string(),\n      (input) => {\n        try {\n          parseJSON(input);\n        } catch (e) {\n          // 抛出异常是可以接受的\n          // 但不应该崩溃或进入无限循环\n        }\n        return true;\n      }\n    ),\n    { numRuns: 10000 }\n  );\n});\n\n// 使用特定类型的数据生成器\ntest('日期解析健壮性', () => {\n  fc.assert(\n    fc.property(\n      fc.record({\n        year: fc.integer({ min: 1900, max: 2100 }),\n        month: fc.integer({ min: 1, max: 12 }),\n        day: fc.integer({ min: 1, max: 31 })\n      }),\n      ({ year, month, day }) => {\n        const result = parseDate(`${year}-${month}-${day}`);\n        expect(result).toBeDefined();\n      }\n    )\n  );\n});\n```",
+  "common_misunderstanding": "1. 模糊测试只是随机输入：现代fuzzing使用覆盖率引导等策略，智能生成有效输入\n2. 模糊测试能替代其他测试：它是补充手段，不能替代单元测试和集成测试\n3. 只适用于C/C++安全测试：JavaScript/Node.js项目同样可以受益于fuzzing\n4. 模糊测试很慢：fast-check等工具可以高效运行数万次测试",
+  "error_cases": [
+    {
+      "error": "测试运行时间过长",
+      "description": "fuzzing的迭代次数过多或输入范围过大",
+      "solution": "限制numRuns数量，缩小输入范围，使用fc.oneof选择特定生成器"
+    },
+    {
+      "error": "发现的bug难以复现",
+      "description": "随机生成的输入未被记录",
+      "solution": "使用fc.assert的seed参数固定随机种子，或配置examples记录失败用例"
+    },
+    {
+      "error": "覆盖率引导的fuzzing配置复杂",
+      "description": "Jazzer.js等工具需要特殊配置",
+      "solution": "从fast-check开始，渐进式引入更专业的fuzzing工具"
+    }
+  ],
+  "related_terms": ["property-testing", "unit-testing", "integration-testing", "performance-testing"],
+  "tags": ["testing", "软件测试", "模糊测试", "安全", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

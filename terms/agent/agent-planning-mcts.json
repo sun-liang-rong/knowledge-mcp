@@ -1,0 +1,19 @@
+{
+  "id": "agent_planning_mcts",
+  "term": "Monte Carlo Tree Search Planning",
+  "translation": "蒙特卡洛树搜索规划",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "使用蒙特卡洛树搜索算法进行Agent规划，通过模拟随机探索来评估不同行动路径的价值",
+  "actual_meaning": "在实际开发中，Agent通过选择、扩展、模拟和回传四个阶段反复探索决策树，在复杂多步任务中找到近优策略",
+  "when_used": "当决策空间庞大且难以穷举，如游戏策略、资源调度和复杂任务规划时",
+  "example": "```python\ndef mcts_plan(root_state, iterations=1000):\n    for _ in range(iterations):\n        node = select(root_state)\n        child = expand(node)\n        reward = simulate(child)\n        backpropagate(child, reward)\n    return best_child(root_state)\n\ndef ucb1(node):\n    return node.value / node.visits + \\\n           sqrt(2 * log(node.parent.visits) / node.visits)\n```",
+  "best_practices": ["合理设置模拟次数和超时", "优化模拟策略提高效率", "结合领域知识进行剪枝", "并行化模拟过程"],
+  "common_mistakes": ["模拟次数不足导致结果不稳定", "未正确实现UCB公式", "忽略终止状态的判断"],
+  "error_cases": [{"error": "MCTS在时间限制内无法收敛", "solution": "设置迭代上限和时间限制，采用渐进式策略"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["agent-planning-hierarchical"], "next_skills": [], "related_skills": ["agent-planning-beam", "agent-planning-astar"], "scenarios": ["游戏AI", "复杂调度问题", "多步推理任务"]},
+  "related_terms": ["agent-planning", "agent-planning-hierarchical"],
+  "tags": ["planning", "mcts", "search-algorithm", "decision"],
+  "source": "AlphaGo + Game AI Research"
+}

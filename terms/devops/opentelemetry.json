@@ -1,0 +1,21 @@
+{
+  "id": "devops_opentelemetry",
+  "term": "OpenTelemetry",
+  "translation": "OpenTelemetry（可观测性框架）",
+  "layer": "概念层",
+  "category": "devops",
+  "sub_category": "DevOps",
+  "difficulty": "advanced",
+  "definition": "OpenTelemetry（OTel）是CNCF的旗舰项目，提供统一的可观测性数据采集标准和工具集，涵盖Traces、Metrics、Logs三大信号类型，旨在消除厂商锁定。",
+  "actual_meaning": "OpenTelemetry合并了OpenTracing和OpenCensus两大标准，成为可观测性领域的事实标准。它提供SDK（代码插桩）、Collector（数据采集处理管道）和OTLP（数据传输协议）。开发者只需一次插桩，就能将数据发送到任意后端（Jaeger、Prometheus、Datadog、Grafana等）。OTel是实现可观测性战略的技术基础。",
+  "when_used": "1. 新项目需要统一的可观测性数据采集标准\n2. 需要避免厂商锁定，保持切换监控后端的灵活性\n3. 微服务架构需要标准化的Traces、Metrics、Logs采集\n4. 需要将多个监控系统的数据格式统一",
+  "example": "```yaml\n# OpenTelemetry Collector配置示例\nreceivers:\n  otlp:\n    protocols:\n      grpc:\n        endpoint: 0.0.0.0:4317\n      http:\n        endpoint: 0.0.0.0:4318\n  prometheus:\n    config:\n      scrape_configs:\n        - job_name: 'my-app'\n          scrape_interval: 10s\n\nprocessors:\n  batch:\n    timeout: 5s\n    send_batch_size: 1024\n\nexporters:\n  otlp/jaeger:\n    endpoint: jaeger:4317\n    tls:\n      insecure: true\n  prometheus:\n    endpoint: 0.0.0.0:8889\n  loki:\n    endpoint: http://loki:3100/loki/api/v1/push\n\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp/jaeger]\n    metrics:\n      receivers: [otlp, prometheus]\n      processors: [batch]\n      exporters: [prometheus]\n    logs:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [loki]\n```",
+  "common_misunderstanding": "1. 认为OpenTelemetry只是一个SDK——它包含SDK、Collector、协议标准（OTLP）三大组件\n2. 认为OpenTelemetry会增加大量性能开销——合理配置采样策略后，开销通常在可接受范围内",
+  "error_cases": [{"error": "Collector内存溢出", "description": "数据量超出Collector处理能力，缓冲队列积压导致OOM", "solution": "配置内存限制器（memory_limiter processor），调整batch大小，考虑水平扩展Collector"}, {"error": "自动插桩与手动插桩冲突", "description": "同时使用自动插桩和手动创建的Span导致链路断裂", "solution": "确保使用同一Tracer Provider，手动Span通过Context正确关联到自动插桩的Span"}],
+  "related_terms": ["jaeger", "prometheus", "grafana", "loki", "tempo", "datadog"],
+  "tags": ["devops", "DevOps", "observability", "CNCF", "standard", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

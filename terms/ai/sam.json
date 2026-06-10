@@ -1,0 +1,19 @@
+{
+  "id": "ai_sam",
+  "term": "SAM",
+  "translation": "SAM分割模型",
+  "layer": "框架层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "Meta AI提出的Segment Anything Model，能够根据点、框或文本提示对图像中的任意物体进行分割。",
+  "actual_meaning": "SAM是第一个真正的通用图像分割基础模型。它使用ViT作为图像编码器，提示编码器处理用户输入（点、框、文本），轻量级掩码解码器生成分割结果。SAM在SA-1B数据集（1100万图像、10亿掩码）上训练，展现出强大的零样本泛化能力。SAM 2进一步支持视频分割。",
+  "when_used": "1. 交互式图像分割\n2. 数据标注加速\n3. 医学影像分割\n4. 视频目标分割\n5. 开放词汇分割",
+  "example": "```python\nimport torch\nimport numpy as np\nfrom PIL import Image\nfrom segment_anything import SamPredictor, sam_model_registry\n\n# 加载SAM\nsam = sam_model_registry[\"vit_h\"](checkpoint=\"sam_vit_h_4b8939.pth\")\nsam.to(\"cuda\")\npredictor = SamPredictor(sam)\n\n# 加载图像\nimage = np.array(Image.open(\"photo.jpg\"))\npredictor.set_image(image)\n\n# 点提示分割\ninput_point = np.array([[500, 375]])  # 点击位置\ninput_label = np.array([1])           # 1=前景, 0=背景\n\nmasks, scores, logits = predictor.predict(\n    point_coords=input_point,\n    point_labels=input_label,\n    multimask_output=True  # 输出多个候选掩码\n)\n\n# 选择最佳掩码\nbest_mask = masks[scores.argmax()]\n\n# 框提示分割\ninput_box = np.array([100, 100, 400, 400])  # [x1, y1, x2, y2]\nmasks, scores, logits = predictor.predict(\n    box=input_box,\n    multimask_output=False\n)\n\n# 组合提示（点+框）\nmasks, scores, logits = predictor.predict(\n    point_coords=input_point,\n    point_labels=input_label,\n    box=input_box,\n    multimask_output=False\n)\n\n# 批量分割（自动分割整张图像）\nfrom segment_anything import SamAutomaticMaskGenerator\n\nmask_generator = SamAutomaticMaskGenerator(\n    model=sam,\n    points_per_side=32,\n    pred_iou_thresh=0.86,\n    stability_score_thresh=0.92,\n    min_mask_region_area=100\n)\n\nmasks = mask_generator.generate(image)\nprint(f\"检测到 {len(masks)} 个物体\")\n\n# 使用Transformers版本\nfrom transformers import SamModel, SamProcessor\n\nmodel = SamModel.from_pretrained(\"facebook/sam-vit-huge\")\nprocessor = SamProcessor.from_pretrained(\"facebook/sam-vit-huge\")\n```",
+  "best_practices": ["使用多点提示提升分割精度", "结合自动分割和交互式分割", "对结果进行后处理（形态学操作）", "使用SAM作为数据标注的辅助工具"],
+  "common_mistakes": ["不设置图像就直接预测导致错误", "提示点位置不精确导致分割不准", "忽略multimask_output参数的影响", "显存不足时不选择合适的模型大小"],
+  "error_cases": [{"error": "分割边界粗糙", "solution": "使用logits输出进行迭代优化"}, {"error": "遮挡物体分割差", "solution": "添加多个前景和背景点提示"}, {"error": "显存不足", "solution": "使用vit_b替代vit_h，或使用CPU推理"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["vision-transformer", "image-segmentation", "clip"], "next_skills": ["video-segmentation", "grounded-sam"], "related_skills": ["image-segmentation", "vision-transformer", "object-detection"], "scenarios": ["数据标注", "医学影像", "交互式分割"]},
+  "related_terms": ["image-segmentation", "vision-transformer", "clip", "object-detection"],
+  "tags": ["AI", "计算机视觉", "SAM", "分割模型"],
+  "source": "SAM(Kirillov et al. 2023), SAM 2, Meta AI"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_schema-migration",
+  "term": "Schema Migration",
+  "translation": "数据库迁移/Schema迁移",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "通过版本化的脚本管理数据库结构变更的过程，支持向前和回滚操作",
+  "actual_meaning": "使用Flyway、Liquibase等工具管理数据库版本，确保各环境schema一致",
+  "when_used": "应用部署、环境同步、数据库版本管理",
+  "example": "-- Flyway迁移脚本\n-- V1__create_users.sql\nCREATE TABLE users (\n  id BIGINT PRIMARY KEY AUTO_INCREMENT,\n  username VARCHAR(50) NOT NULL,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\n-- V2__add_email_to_users.sql\nALTER TABLE users ADD COLUMN email VARCHAR(255);",
+  "best_practices": ["迁移脚本版本化管理", "每个变更一个迁移文件", "迁移脚本必须是幂等的"],
+  "common_mistakes": ["直接手动修改数据库", "迁移脚本不可回滚"],
+  "error_cases": [{"error": "迁移脚本在不同环境执行结果不一致", "solution": "使用迁移工具管理版本，确保脚本幂等"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["SQL DDL", "版本管理"], "next_skills": ["schema-versioning", "zero-downtime-migration"], "related_skills": ["schema-evolution"], "scenarios": ["CI/CD", "环境管理"]},
+  "related_terms": ["schema-evolution", "schema-versioning"],
+  "tags": ["迁移", "版本", "DevOps"],
+  "source": "数据库运维"
+}

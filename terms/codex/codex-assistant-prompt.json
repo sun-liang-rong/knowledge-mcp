@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-assistant-prompt",
+  "term": "Codex Assistant Prompt",
+  "translation": "Codex助手响应",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "beginner",
+  "definition": "Codex API中助手角色的消息，是模型对用户请求的响应内容。在多轮对话中，历史助手响应作为上下文传入。",
+  "actual_meaning": "Assistant prompt是模型的输出，在多轮对话中需要作为历史消息传入以维持上下文连贯性。理解assistant角色的管理对于构建对话系统至关重要。",
+  "when_used": "1. 多轮对话中维持上下文\n2. 预填充助手响应引导输出\n3. Few-shot学习中的示例\n4. 对话历史管理\n5. 流式响应处理",
+  "example": "```python\n# 多轮对话中的assistant消息管理\nmessages = [\n    {\"role\": \"system\", \"content\": \"You are a Python tutor.\"},\n    {\"role\": \"user\", \"content\": \"Explain list comprehensions.\"},\n    {\"role\": \"assistant\", \"content\": \"List comprehensions are a concise way...\"},\n    {\"role\": \"user\", \"content\": \"Can you show a nested example?\"},\n    {\"role\": \"assistant\", \"content\": \"\"\"Here's a nested list comprehension:\nmatrix = [[1,2,3], [4,5,6], [7,8,9]]\nflattened = [x for row in matrix for x in row]\n# Result: [1,2,3,4,5,6,7,8,9]\"\"\"},\n    {\"role\": \"user\", \"content\": \"What about with conditions?\"}\n]\n\n# 预填充assistant响应引导格式\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"You output JSON.\"},\n        {\"role\": \"user\", \"content\": \"List 3 Python web frameworks.\"},\n        {\"role\": \"assistant\", \"content\": \"{\"}  # 预填充引导JSON输出\n    ]\n)\n\n# Few-shot with assistant examples\nmessages = [\n    {\"role\": \"system\", \"content\": \"Convert natural language to SQL.\"},\n    {\"role\": \"user\", \"content\": \"Find all users older than 25\"},\n    {\"role\": \"assistant\", \"content\": \"SELECT * FROM users WHERE age > 25;\"},\n    {\"role\": \"user\", \"content\": \"Count orders by user\"},\n    {\"role\": \"assistant\", \"content\": \"SELECT user_id, COUNT(*) as order_count FROM orders GROUP BY user_id;\"},\n    {\"role\": \"user\", \"content\": \"Find active users with no orders\"}\n]\n```",
+  "best_practices": ["管理对话历史长度避免超出上下文", "预填充assistant消息引导输出格式", "用few-shot示例提高输出质量"],
+  "common_mistakes": ["不截断历史导致超出token限制", "assistant消息格式与实际输出不一致", "预填充内容与期望格式矛盾"],
+  "error_cases": [{"error": "Context length exceeded", "solution": "截断或摘要化历史消息"}, {"error": "输出不连贯", "solution": "确保历史消息的逻辑一致性"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["codex-user-prompt"], "next_skills": ["codex-context-window"], "related_skills": ["codex-system-prompt"], "scenarios": ["对话系统", "聊天机器人"]},
+  "related_terms": ["codex-system-prompt", "codex-user-prompt", "codex-context-window"],
+  "tags": ["codex", "assistant", "conversation", "messages"],
+  "source": "OpenAI API文档 Chat Completions"
+}

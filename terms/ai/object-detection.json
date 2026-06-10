@@ -1,0 +1,19 @@
+{
+  "id": "ai_object-detection",
+  "term": "Object Detection",
+  "translation": "目标检测",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "在图像中定位并分类多个物体的计算机视觉任务，输出每个物体的边界框和类别标签。",
+  "actual_meaning": "目标检测从R-CNN系列（两阶段）发展到YOLO系列（单阶段），再到DETR（基于Transformer的端到端检测）。两阶段方法精度高但速度慢，单阶段方法速度快适合实时场景。YOLOv8、RT-DETR等最新模型在精度和速度上都达到了很高水平。",
+  "when_used": "1. 自动驾驶中的车辆和行人检测\n2. 安防监控中的异常行为识别\n3. 工业质检中的缺陷检测\n4. 零售中的商品识别\n5. 医学影像中的病灶定位",
+  "example": "```python\nfrom ultralytics import YOLO\nimport cv2\n\n# YOLOv8目标检测\nmodel = YOLO(\"yolov8n.pt\")  # nano版本，速度快\n\n# 推理\nresults = model(\"street.jpg\")\n\nfor result in results:\n    boxes = result.boxes\n    for box in boxes:\n        x1, y1, x2, y2 = box.xyxy[0].tolist()\n        confidence = box.conf[0].item()\n        class_id = int(box.cls[0].item())\n        class_name = model.names[class_id]\n        print(f\"{class_name}: {confidence:.2f} [{x1:.0f},{y1:.0f},{x2:.0f},{y2:.0f}]\")\n\n# 训练自定义数据集\nmodel = YOLO(\"yolov8n.pt\")\nmodel.train(data=\"custom_dataset.yaml\", epochs=100, imgsz=640)\n\n# DETR (Transformer-based)\nimport torch\nfrom transformers import DetrImageProcessor, DetrForObjectDetection\n\nprocessor = DetrImageProcessor.from_pretrained(\"facebook/detr-resnet-50\")\nmodel = DetrForObjectDetection.from_pretrained(\"facebook/detr-resnet-50\")\n\nimage = Image.open(\"street.jpg\")\ninputs = processor(images=image, return_tensors=\"pt\")\noutputs = model(**inputs)\n\nresults = processor.post_process_object_detection(\n    outputs, target_sizes=torch.tensor([(image.height, image.width)]),\n    threshold=0.9\n)[0]\n\nfor score, label, box in zip(results[\"scores\"], results[\"labels\"], results[\"boxes\"]):\n    print(f\"{model.config.id2label[label.item()]}: {score:.2f}\")\n```",
+  "best_practices": ["根据实时性需求选择一阶段或两阶段方法", "使用数据增强（Mosaic、MixUp）提升小目标检测", "评估使用mAP（平均精度均值）", "使用NMS或Soft-NMS处理重叠检测"],
+  "common_mistakes": ["置信度阈值设置不当导致误检或漏检", "忽略小目标和密集目标的特殊处理", "NMS阈值不当导致漏检", "训练数据标注质量差"],
+  "error_cases": [{"error": "小目标漏检", "solution": "使用多尺度特征融合（FPN），增加输入分辨率"}, {"error": "密集目标重叠", "solution": "使用Soft-NMS或CenterNet等anchor-free方法"}, {"error": "误检率高", "solution": "提高置信度阈值，增加负样本训练"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["卷积神经网络", "yolo", "anchor"], "next_skills": ["image-segmentation", "video-detection", "3d-detection"], "related_skills": ["image-segmentation", "image-classification", "tracking"], "scenarios": ["自动驾驶", "安防监控", "工业质检"]},
+  "related_terms": ["image-segmentation", "yolo", "detr", "nms", "anchor"],
+  "tags": ["AI", "计算机视觉", "目标检测", "实时检测"],
+  "source": "YOLO(Redmon et al.), DETR(Carion et al. 2020), Ultralytics"
+}

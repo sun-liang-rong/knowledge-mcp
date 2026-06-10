@@ -1,0 +1,19 @@
+{
+  "id": "vue_use-seo-meta",
+  "term": "useSeoMeta",
+  "translation": "SEO元数据钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "Nuxt 3提供的组合式函数，以类型安全的方式设置页面的SEO元标签，支持响应式数据绑定。",
+  "actual_meaning": "在实际开发中用于为每个页面设置title、description、og标签等SEO相关元数据，支持TypeScript类型检查，避免拼写错误。",
+  "when_used": "Nuxt页面需要设置SEO友好的meta标签、Open Graph社交分享标签、Twitter Card标签时使用。",
+  "example": "useSeoMeta({\n  title: '我的页面',\n  description: '页面描述',\n  ogTitle: '分享标题',\n  ogDescription: '分享描述',\n  ogImage: '/og-image.png',\n  twitterCard: 'summary_large_image'\n})",
+  "best_practices": ["为每个页面设置唯一的title和description", "使用响应式数据动态生成meta", "配置og:image提升社交分享效果"],
+  "common_mistakes": ["忘记设置og:image导致社交分享无图片", "title过长被搜索引擎截断", "description超出推荐长度160字符"],
+  "error_cases": [{"error": "SEO meta标签未出现在页面中", "solution": "确保在Nuxt页面或组件的setup中调用，检查Nuxt SEO模块是否正确安装"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["nuxt_basics", "vue_composition-api"], "next_skills": ["vue_ssg", "vue_ssr"], "related_skills": ["vue_use-head", "vue_ssg"], "scenarios": ["SEO优化", "社交分享", "页面标题管理"]},
+  "related_terms": ["useHead", "useServerSeoMeta", "og-tags", "twitter-card"],
+  "tags": ["SEO", "Nuxt", "元数据", "社交分享"],
+  "source": "Nuxt 3官方文档"
+}

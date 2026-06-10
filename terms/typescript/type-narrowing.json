@@ -1,0 +1,25 @@
+{
+  "id": "typescript_type_narrowing",
+  "term": "Type Narrowing",
+  "translation": "类型缩窄",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "通过条件检查将宽类型缩窄为更具体的类型",
+  "actual_meaning": "TypeScript的控制流分析能在条件分支中自动缩窄类型。包括typeof、instanceof、in操作符、相等性检查、truthiness检查和自定义类型守卫",
+  "when_used": "1. 处理联合类型\n2. 检查可选值\n3. 类型安全的条件逻辑\n4. 自定义类型守卫",
+  "example": "```typescript\n// typeof缩窄\nfunction process(value: string | number) {\n  if (typeof value === 'string') {\n    return value.toUpperCase();\n  }\n  return value.toFixed(2);\n}\n\n// instanceof缩窄\nfunction handleError(err: Error | string) {\n  if (err instanceof Error) {\n    return err.message;\n  }\n  return err;\n}\n\n// in操作符缩窄\ninterface Bird { fly(): void; }\ninterface Fish { swim(): void; }\n\nfunction move(animal: Bird | Fish) {\n  if ('fly' in animal) {\n    animal.fly();\n  } else {\n    animal.swim();\n  }\n}\n\n// 自定义类型守卫\nfunction isString(value: unknown): value is string {\n  return typeof value === 'string';\n}\n\nfunction example(value: string | number) {\n  if (isString(value)) {\n    return value.toUpperCase();\n  }\n  return value.toFixed(2);\n}\n```",
+  "best_practices": ["优先使用typeof/instanceof等内置检查", "自定义类型守卫使用'is'语法", "使用never检查穷尽性"],
+  "common_mistakes": ["类型守卫返回值类型不正确", "不处理null/undefined", "缩窄后又赋值导致类型拓宽"],
+  "error_cases": [{"error": "类型缩窄不生效", "solution": "检查条件是否被TypeScript识别为有效的类型守卫"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["typescript-union", "typescript-type-guard"],
+    "next_skills": ["discriminated-union", "exhaustive-check"],
+    "related_skills": ["type-guard", "never"],
+    "scenarios": ["联合类型处理", "类型安全"]
+  },
+  "related_terms": ["type-guard", "discriminated-union", "never"],
+  "tags": ["TypeScript", "类型缩窄", "控制流分析"],
+  "source": "TypeScript Handbook"
+}

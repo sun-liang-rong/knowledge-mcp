@@ -1,0 +1,19 @@
+{
+  "id": "llm_llama_architecture",
+  "term": "LLaMA Architecture",
+  "translation": "LLaMA架构",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "Meta开发的开源大语言模型架构，使用RMSNorm、SwiGLU激活、RoPE位置编码和GQA等现代技术。",
+  "actual_meaning": "在实际开发中，LLaMA系列（1/2/3）是开源LLM的基础架构，大量模型基于其架构或微调。LLaMA 2引入GQA，LLaMA 3使用更大词表和更多数据。架构设计已成为开源LLM的事实标准。",
+  "when_used": "构建开源LLM、微调基础模型、研究LLM架构时使用。",
+  "example": "# LLaMA架构关键组件\nclass LLaMABlock(nn.Module):\n    def __init__(self, d_model, n_heads, n_kv_heads):\n        self.attention_norm = RMSNorm(d_model)\n        self.ffn_norm = RMSNorm(d_model)\n        self.attention = GroupedQueryAttention(d_model, n_heads, n_kv_heads)\n        self.feed_forward = SwiGLU(d_model)\n    def forward(self, x):\n        h = x + self.attention(self.attention_norm(x))\n        out = h + self.feed_forward(self.ffn_norm(h))\n        return out",
+  "best_practices": ["使用RMSNorm替代LayerNorm", "SwiGLU激活函数效果更好", "RoPE位置编码支持长度外推"],
+  "common_mistakes": ["不理解RMSNorm和LayerNorm的区别", "忽略词表大小对模型的影响", "不使用GQA导致推理效率低"],
+  "error_cases": [{"error": "微调LLaMA后效果差", "solution": "检查学习率、数据质量和微调策略"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["transformer", "attention"], "next_skills": ["qwen-architecture", "mistral-architecture"], "related_skills": ["qwen-architecture", "mistral-architecture"], "scenarios": ["开源LLM开发", "模型微调"]},
+  "related_terms": ["qwen-architecture", "mistral-architecture", "grouped-query-attention"],
+  "tags": ["architecture", "llama", "open-source"],
+  "source": "Touvron et al. 2023"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_prompt_bias",
+  "term": "Prompt Bias",
+  "translation": "提示偏差",
+  "layer": "错误案例层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "prompt中的措辞、结构或示例导致LLM输出产生系统性偏差的现象。",
+  "actual_meaning": "prompt设计中常见的陷阱。包括：锚定效应(示例偏向某方向)、引导性提问(暗示期望答案)、位置偏差(偏好列表前面/后面的内容)、格式偏差(偏好某种输出格式)。",
+  "when_used": "评估prompt质量时检查偏差；设计公平的评估系统；构建无偏见的AI应用；A/B测试中的偏差控制。",
+  "example": "# 常见prompt偏差\n\n# 1. 引导性偏差\nbiased = '为什么Python是最好的语言？'  # 预设了结论\nunbiased = '比较Python和其他编程语言的优缺点'\n\n# 2. 锚定偏差\nbiased_examples = [\n    ('这个产品很好', '正面'),\n    ('这个产品很棒', '正面'),\n    ('这个产品不错', '正面'),  # 全是正面示例\n]\n\n# 3. 位置偏差\n# LLM倾向于选择列表中靠前或靠后的选项\n\n# 4. 格式偏差\n# 如果示例都是JSON输出，模型可能强制JSON化所有输出\n\n# 去偏差策略\ndebias_prompt = \"\"\"请客观分析以下问题，避免预设立场。\n考虑正反两方面的观点。\"\"\"",
+  "best_practices": ["使用中立措辞避免引导性提问", "示例覆盖不同类别和立场", "随机化选项顺序减少位置偏差", "定期审查prompt中的隐含假设"],
+  "common_mistakes": ["示例全是同一类型导致输出偏向", "提问方式暗示了期望答案", "忽略文化和社会偏见"],
+  "error_cases": [{"error": "输出总是偏向某一立场", "solution": "检查示例和措辞是否有引导性"}, {"error": "分类任务中某类总是被忽略", "solution": "确保训练示例中各类别平衡"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["few-shot-pe"], "next_skills": ["prompt-evaluation", "fairness-testing"], "related_skills": ["prompt-evaluation", "few-shot-order"], "scenarios": ["公平性评估", "prompt审查"]},
+  "related_terms": ["few-shot-order", "prompt-evaluation", "few-shot-pe"],
+  "tags": ["偏差", "公平性", "陷阱"],
+  "source": "Prompt公平性研究"
+}

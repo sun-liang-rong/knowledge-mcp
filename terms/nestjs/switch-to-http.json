@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_switch-to-http",
+  "term": "Switch To HTTP",
+  "translation": "切换到HTTP上下文",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "将ArgumentsHost切换为HTTP上下文，获取request、response和next对象",
+  "actual_meaning": "在守卫、拦截器、异常过滤器中，通过host.switchToHttp()获取HTTP特有的请求(request)、响应(response)和next函数",
+  "when_used": "需要在守卫/拦截器/过滤器中访问HTTP请求对象、响应对象时",
+  "example": "const ctx = host.switchToHttp();\nconst request = ctx.getRequest<Request>();\nconst response = ctx.getResponse<Response>();",
+  "best_practices": ["使用泛型指定Request/Response类型", "配合ArgumentsHost.getType()判断传输层", "在异常过滤器中最常用"],
+  "common_mistakes": ["在WebSocket处理器中调用switchToHttp()", "未对request做类型断言"],
+  "error_cases": [{"error": "TypeError: request.xxx is not a function", "solution": "确认当前是HTTP上下文，使用host.getType()验证"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["arguments-host", "execution-context"], "next_skills": ["switch-to-ws", "switch-to-rpc"], "related_skills": ["base-exception-filter"], "scenarios": ["HTTP请求处理", "异常处理"]},
+  "related_terms": ["arguments-host", "switch-to-ws", "switch-to-rpc"],
+  "tags": ["http", "context", "request", "response"],
+  "source": "NestJS官方文档"
+}

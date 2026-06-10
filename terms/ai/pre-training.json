@@ -1,0 +1,19 @@
+{
+  "id": "ai_pre_training",
+  "term": "Pre-training",
+  "translation": "预训练",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "在大规模无标注数据上训练模型学习通用表示的过程，为后续的微调或提示工程提供基础。",
+  "actual_meaning": "在实际开发中，预训练通常需要大量计算资源和数据。自监督学习（如MLM、CLM）是主要的预训练方式。预训练质量直接决定下游任务的上限。",
+  "when_used": "构建基础模型、学习通用表示、迁移学习的基础阶段时使用。",
+  "example": "# BERT预训练目标\n# Masked Language Modeling\ntokenizer = BertTokenizer.from_pretrained('bert-base-uncased')\ninputs = tokenizer('The [MASK] sat on the mat', return_tensors='pt')\n# 自回归预训练（GPT风格）\n# 预测下一个token\nloss = model(input_ids, labels=input_ids).loss",
+  "best_practices": ["使用大规模多样化数据", "选择合适的预训练目标", "监控预训练过程中的损失曲线"],
+  "common_mistakes": ["数据质量差影响预训练效果", "预训练目标与下游任务不匹配", "计算资源不足导致训练不充分"],
+  "error_cases": [{"error": "预训练损失不收敛", "solution": "检查数据质量、调整学习率和批大小"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["deep-learning", "self-supervised-learning"], "next_skills": ["fine-tuning-adv", "foundation-model"], "related_skills": ["transfer-learning", "self-supervised-learning"], "scenarios": ["模型训练", "表示学习"]},
+  "related_terms": ["fine-tuning-adv", "transfer-learning", "foundation-model"],
+  "tags": ["training", "pretraining", "self-supervised"],
+  "source": "预训练技术综述"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "agent_tool_creation_adv",
+  "term": "Agent Advanced Tool Creation",
+  "translation": "Agent高级工具创建",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "Agent根据需求自动生成、测试和注册新工具的高级能力",
+  "actual_meaning": "在实际开发中，Agent通过代码生成、API组合或函数合成等方式创建新工具，包括编写代码、测试验证和自动注册的完整流程",
+  "when_used": "当现有工具无法满足需求，或需要Agent具备自我扩展能力时",
+  "example": "```python\ndef create_advanced_tool(spec):\n    code = code_llm.generate_tool_code(spec)\n    tests = generate_test_cases(spec)\n    result = sandbox.execute(code, tests)\n    if result.passed:\n        tool = register_tool(code, spec.name, spec.description)\n        return tool\n    return retry_with_feedback(code, result.errors)\n```",
+  "best_practices": ["在沙箱环境中测试新工具", "自动生成工具文档和示例", "实现工具版本管理", "设置工具审核流程"],
+  "common_mistakes": ["未充分测试就注册工具", "生成的工具缺乏错误处理", "工具描述与实际功能不匹配"],
+  "error_cases": [{"error": "生成的工具代码存在安全漏洞", "solution": "在沙箱中执行安全扫描和测试，限制工具的系统权限"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["agent-tool-creation", "agent-tool-validation"], "next_skills": [], "related_skills": ["agent-tool-versioning", "agent-tool-testing"], "scenarios": ["自动化DevOps", "自适应Agent系统"]},
+  "related_terms": ["agent-tool-creation", "agent-tool-validation", "agent-tool-composition-adv"],
+  "tags": ["tool", "creation", "code-generation", "advanced"],
+  "source": "Voyager + ART Research"
+}

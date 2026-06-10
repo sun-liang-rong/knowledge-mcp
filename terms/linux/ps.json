@@ -1,0 +1,19 @@
+{
+  "id": "linux_ps",
+  "term": "ps",
+  "translation": "进程快照",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "Linux 中显示当前系统进程状态快照的命令，支持多种选项组合查看不同维度的进程信息。",
+  "actual_meaning": "ps 是进程管理的基础命令。ps aux 显示所有进程的详细信息，ps -ef 显示完整格式。配合 grep 可以精确查找进程。与 top 不同，ps 是静态快照而非实时监控。",
+  "when_used": "查找特定进程、查看进程详细信息、编写监控脚本、排查进程问题。",
+  "example": "# 查看所有进程\nps aux\nps -ef\n\n# 查找特定进程\nps aux | grep nginx\nps -ef | grep java\n\n# 显示进程树\nps auxf\nps -ejH\n\n# 查看特定进程的线程\nps -T -p 1234\n\n# 自定义输出格式\nps -eo pid,ppid,user,%cpu,%mem,cmd --sort=-%cpu | head -20\n\n# 查看特定用户的进程\nps -u www-data",
+  "best_practices": ["使用 ps aux 查看所有进程", "使用 --sort 按指定列排序", "配合 grep 精确查找", "使用 ps -eo 自定义输出格式"],
+  "common_mistakes": ["混淆 ps aux 和 ps -ef 的输出格式", "ps aux | grep 会匹配到 grep 自身进程", "不理解 STAT 列的含义", "未使用 --sort 导致结果难以分析"],
+  "error_cases": [{"error": "ps aux | grep 结果包含 grep 进程本身", "solution": "使用 ps aux | grep [n]ginx 或 pgrep nginx"}, {"error": "ps 输出截断", "solution": "使用 ps -eo pid,ppid,user,%cpu,%mem,args 加宽输出"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["linux-basics"], "next_skills": ["kill", "top"], "related_skills": ["top", "htop", "kill"], "scenarios": ["查找运行中的进程", "进程资源使用分析", "自动化监控脚本"]},
+  "related_terms": ["top", "htop", "kill"],
+  "tags": ["linux", "commands", "processes", "monitoring"],
+  "source": "Linux 命令手册"
+}

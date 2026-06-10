@@ -1,0 +1,19 @@
+{
+  "id": "git_git-maintenance",
+  "term": "git maintenance",
+  "translation": "Git仓库维护",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "Git 2.29+引入的仓库维护调度框架，可配置后台定期执行gc、prefetch、commit-graph等优化任务。",
+  "actual_meaning": "maintenance是Git的自动维护系统，替代手动运行gc/fsck等命令。它通过cron/systemd调度后台任务，自动优化仓库性能，包括预取远程更新、维护提交图、压缩对象库等。",
+  "when_used": "1. 大型仓库的性能优化\n2. 自动化仓库维护\n3. 团队共享仓库的定期保养\n4. CI/CD中的仓库优化\n5. 开发环境的初始配置",
+  "example": "```bash\n# 启用后台维护\ngit maintenance start\n\n# 停止后台维护\ngit maintenance stop\n\n# 手动运行一次维护\ngit maintenance run\n\n# 运行特定维护任务\ngit maintenance run --task=gc\n\ngit maintenance run --task=prefetch\ngit maintenance run --task=commit-graph\ngit maintenance run --task=loose-objects\ngit maintenance run --task=incremental-repack\n\n# 注册维护计划（系统级）\ngit maintenance register\n\n# 查看维护状态\ngit config --local maintenance.*\n\n# 完整维护流程\ngit maintenance start\n# 等效于定期运行:\n# - prefetch: 预取远程更新\n# - gc: 垃圾回收\n# - commit-graph: 更新提交图\n# - loose-objects: 打包松散对象\n# - incremental-repack: 增量重打包\n# - refs: 清理引用\n```",
+  "best_practices": ["在大型仓库中启用自动维护", "用--task指定单个任务进行调试", "团队共享仓库由管理员统一维护"],
+  "common_mistakes": ["不理解各任务的作用就盲目启用", "在CI环境中启用maintenance导致冲突", "忘记停止maintenance导致资源占用"],
+  "error_cases": [{"error": "maintenance is not enabled", "solution": "先执行git maintenance start启用"}, {"error": "task failed", "solution": "检查仓库完整性，先运行git fsck"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["git-gc", "git-fsck"], "next_skills": [], "related_skills": ["git-prune", "git-reflog-expire"], "scenarios": ["仓库优化", "团队运维"]},
+  "related_terms": ["git-gc", "git-fsck", "git-prune"],
+  "tags": ["git", "maintenance", "performance", "automation"],
+  "source": "Git官方文档 git-maintenance(1)"
+}

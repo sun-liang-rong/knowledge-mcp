@@ -1,0 +1,32 @@
+{
+  "id": "js_resize_observer",
+  "term": "Resize Observer",
+  "translation": "尺寸观察器",
+  "layer": "概念层",
+  "category": "javascript",
+  "sub_category": "JavaScript核心",
+  "difficulty": "intermediate",
+  "definition": "ResizeObserver 接口监视 Element 内容盒或边框盒或者 SVGElement 边界尺寸的变化，在元素大小改变时异步调用回调函数，替代了基于 window.resize 事件的方案。",
+  "actual_meaning": "在实际开发中，ResizeObserver 解决了无法高效监听单个元素尺寸变化的痛点。以往只能监听 window 的 resize 事件，无法检测容器大小变化（如侧边栏收起、flex 布局调整）。它对于响应式组件开发、图表自适应、文本截断检测等场景至关重要。回调在绘制前和布局后触发，避免了布局抖动。",
+  "when_used": "1. 响应式组件根据容器大小（而非视口大小）调整布局\n2. 图表库（如 ECharts、D3）根据容器尺寸自动重绘\n3. 文本溢出检测，元素变小时触发截断逻辑\n4. 编辑器或面板的拖拽调整大小后更新内部布局",
+  "example": "```javascript\n// 监听元素尺寸变化\nconst ro = new ResizeObserver((entries) => {\n  for (const entry of entries) {\n    const { width, height } = entry.contentRect;\n    console.log(`元素尺寸: ${width}x${height}`);\n    // 根据尺寸调整内部逻辑\n    chart.resize(width, height);\n  }\n});\n\nro.observe(document.querySelector('.chart-container'));\n\n// 停止观察\nro.disconnect();\n\n// React 中使用\nuseEffect(() => {\n  const ro = new ResizeObserver(handleResize);\n  ro.observe(containerRef.current);\n  return () => ro.disconnect();\n}, []);\n```",
+  "common_misunderstanding": "1. 认为 ResizeObserver 会监视所有后代元素的尺寸变化，实际上它只监视被 observe 的元素自身的内容盒/边框盒\n2. 认为回调会在每一帧都触发，实际上浏览器会对连续的尺寸变化进行合并，回调中的 entries 包含所有已变化元素",
+  "error_cases": [
+    {
+      "error": "无限循环",
+      "description": "在 ResizeObserver 回调中修改了被观察元素的尺寸，导致循环触发",
+      "solution": "浏览器有防止无限循环的机制（超过阈值会抛出错误），应在回调中避免直接修改被观察元素的尺寸"
+    },
+    {
+      "error": "ResizeObserver loop limit exceeded",
+      "description": "回调中不断触发尺寸变化导致浏览器限制",
+      "solution": "使用 requestAnimationFrame 将尺寸更新延迟到下一帧，避免同步修改"
+    }
+  ],
+  "related_terms": ["intersection-observer", "mutation-observer", "performance-observer", "events"],
+  "tags": ["javascript", "核心", "dom-api", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

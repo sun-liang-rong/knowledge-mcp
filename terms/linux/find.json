@@ -1,0 +1,19 @@
+{
+  "id": "linux_find",
+  "term": "find",
+  "translation": "文件查找",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "intermediate",
+  "definition": "Linux 中功能最强大的文件搜索命令，支持按名称、类型、大小、时间、权限等多种条件递归查找文件。",
+  "actual_meaning": "find 是 Linux 日常运维的瑞士军刀。它不仅能查找文件，还能对查找到的文件执行操作（-exec）。掌握 find 能大幅提升文件管理和问题排查效率。",
+  "when_used": "查找特定文件、清理过期文件、批量修改文件权限、排查磁盘空间问题。",
+  "example": "# 按名称查找\nfind /var/log -name \"*.log\" -type f\n\n# 按大小查找（大于 100MB）\nfind / -size +100M -type f\n\n# 按时间查找（7天前修改的文件）\nfind /tmp -mtime +7 -type f -delete\n\n# 查找并执行操作\nfind /var/www -name \"*.js\" -exec chmod 644 {} \\;\n\n# 查找空文件和目录\nfind /home -empty -type f\n\n# 按权限查找（不安全的 777 文件）\nfind /var/www -perm 777 -type f",
+  "best_practices": ["使用 -type f/d 限定文件或目录", "使用 -maxdepth 限制搜索深度", "配合 -exec 批量处理文件", "使用 -mtime/-atime 按时间筛选"],
+  "common_mistakes": ["在 / 目录无限制搜索导致系统负载高", "find -exec 中忘记转义 {} 和 ;", "混淆 -mtime（修改时间）和 -atime（访问时间）", "未使用 -type 限定导致结果过多"],
+  "error_cases": [{"error": "find: Permission denied", "solution": "使用 sudo 或添加 -readable 选项过滤无权限目录"}, {"error": "find 搜索结果过多", "solution": "使用 -maxdepth 限制深度，添加更多过滤条件"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["file-permissions", "chmod"], "next_skills": ["grep-linux", "xargs"], "related_skills": ["grep-linux", "xargs", "awk"], "scenarios": ["清理过期日志文件", "查找并修复文件权限", "批量重命名或移动文件"]},
+  "related_terms": ["grep-linux", "xargs", "chmod", "ls"],
+  "tags": ["linux", "commands", "search", "file-system"],
+  "source": "Linux 命令手册"
+}

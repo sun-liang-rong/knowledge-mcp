@@ -1,0 +1,19 @@
+{
+  "id": "llm_benchmark_eval",
+  "term": "Benchmark Evaluation",
+  "translation": "基准评估",
+  "layer": "框架层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "使用标准化数据集和指标评估LLM能力的系统性方法。",
+  "actual_meaning": "评估LLM的主要手段。常用基准包括：MMLU(知识)、HumanEval(代码)、MT-Bench(对话)、GSM8K(数学)等。基准分数是选择模型的重要参考，但不能完全代表实际使用效果。",
+  "when_used": "选择合适的LLM模型；评估微调效果；模型发布时的性能报告；研究论文的实验评估。",
+  "example": "# 常用LLM基准\nbenchmarks = {\n    'MMLU': '多领域知识测试(57个学科)',\n    'HumanEval': 'Python代码生成能力',\n    'GSM8K': '小学数学推理',\n    'MT-Bench': '多轮对话质量(GPT-4评分)',\n    'HellaSwag': '常识推理',\n    'TruthfulQA': '真实性评估'\n}\n# 使用lm-eval-harness评估\n# pip install lm-eval\n# lm_eval --model hf --model_args pretrained=gpt2 --tasks mmlu",
+  "best_practices": ["多个基准综合评估而非只看单一分数", "关注与目标任务相关的基准", "注意基准的数据泄露问题(train/test重叠)", "实际场景中做A/B测试验证基准结论"],
+  "common_mistakes": ["只看MMLU分数选模型", "忽略基准数据可能在训练集中(数据泄露)", "不同评估框架的分数不可直接比较"],
+  "error_cases": [{"error": "模型基准分高但实际效果差", "solution": "在真实数据上做评估，基准只是参考"}, {"error": "评估结果不可复现", "solution": "记录评估框架版本和具体配置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["model-card"], "next_skills": ["arena", "custom-eval"], "related_skills": ["model-card", "arena"], "scenarios": ["模型选型", "模型评估", "研究报告"]},
+  "related_terms": ["model-card", "arena", "benchmark-eval"],
+  "tags": ["评估", "基准", "选型"],
+  "source": "LLM评估方法"
+}

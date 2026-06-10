@@ -1,0 +1,19 @@
+{
+  "id": "devops_cert-manager-certificate",
+  "term": "cert-manager Certificate",
+  "translation": "cert-manager 证书",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "cert-manager Certificate 是声明式的证书资源，指定需要签发的域名、使用的 Issuer 以及证书存储的 Secret 名称。",
+  "actual_meaning": "Certificate 资源是用户申请证书的接口，cert-manager 会自动创建 CertificateRequest 并处理签发和续期流程。",
+  "when_used": "需要为 Ingress 或服务自动获取和续期 TLS 证书时使用。",
+  "example": "apiVersion: cert-manager.io/v1\nkind: Certificate\nmetadata:\n  name: example-com-tls\n  namespace: default\nspec:\n  secretName: example-com-tls-secret\n  issuerRef:\n    name: letsencrypt-prod\n    kind: Issuer\n  dnsNames:\n    - example.com\n    - www.example.com\n  duration: 2160h\n  renewBefore: 360h",
+  "best_practices": ["设置 renewBefore 确保在证书过期前续期", "一个 Certificate 对应一个 Secret", "使用 duration 控制证书有效期", "监控证书状态防止续期失败"],
+  "common_mistakes": ["secretName 与已有 Secret 名称冲突", "dnsNames 遗漏了子域名", "renewBefore 设置过短导致频繁续期", "未监控 Certificate Ready 状态"],
+  "error_cases": [{"error": "The certificate request has failed to complete and has been deleted", "solution": "检查 Issuer 配置和 DNS 记录是否正确"}, {"error": "certificate is up to date but secret not found", "solution": "检查 Secret 是否被手动删除，cert-manager 会自动重新签发"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["cert-manager-issuer"], "next_skills": ["cert-manager-cluster-issuer"], "related_skills": ["ingress", "tls-termination"], "scenarios": ["自动证书申请", "证书续期管理", "多域名证书"]},
+  "related_terms": ["cert-manager-issuer", "cert-manager-cluster-issuer"],
+  "tags": ["tls", "certificates", "security", "kubernetes"],
+  "source": "cert-manager Official Documentation"
+}

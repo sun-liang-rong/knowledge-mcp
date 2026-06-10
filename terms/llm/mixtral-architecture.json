@@ -1,0 +1,19 @@
+{
+  "id": "llm_mixtral_architecture",
+  "term": "Mixtral Architecture",
+  "translation": "Mixtral架构",
+  "layer": "架构层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "Mistral AI开发的稀疏MoE模型架构，每个MoE层有8个专家，每次选择2个专家处理每个token。",
+  "actual_meaning": "在实际开发中，Mixtral 8x7B总参数47B但每个token只使用13B参数的计算量。使用GQA和滑动窗口注意力，支持32K上下文。在多个基准测试上匹配或超过LLaMA 2 70B。",
+  "when_used": "需要高质量但高效推理的场景、研究MoE架构、部署大参数量模型时使用。",
+  "example": "from transformers import AutoModelForCausalLM, AutoTokenizer\ntokenizer = AutoTokenizer.from_pretrained('mistralai/Mixtral-8x7B-Instruct-v0.1')\nmodel = AutoModelForCausalLM.from_pretrained(\n    'mistralai/Mixtral-8x7B-Instruct-v0.1',\n    device_map='auto',\n    torch_dtype=torch.float16\n)\ninputs = tokenizer('Hello', return_tensors='pt').to('cuda')\noutputs = model.generate(**inputs, max_new_tokens=100)",
+  "best_practices": ["使用量化减少显存占用", "配置合适的设备映射", "评估专家利用率和负载均衡"],
+  "common_mistakes": ["不使用量化导致显存不足", "忽略MoE的特殊推理需求", "不理解每个token的实际计算量"],
+  "error_cases": [{"error": "推理速度不如预期", "solution": "检查专家路由效率，使用专门的MoE推理框架"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["sparse-moe", "switch-transformer", "mistral-architecture"], "next_skills": ["model-merging-llm"], "related_skills": ["sparse-moe", "mistral-architecture"], "scenarios": ["高效推理", "MoE部署"]},
+  "related_terms": ["sparse-moe", "switch-transformer", "mistral-architecture"],
+  "tags": ["moe", "architecture", "mistral"],
+  "source": "Mistral AI 2024"
+}

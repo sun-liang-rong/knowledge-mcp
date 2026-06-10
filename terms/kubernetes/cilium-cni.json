@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_cilium_cni",
+  "term": "Cilium CNI",
+  "translation": "Cilium 容器网络接口",
+  "layer": "架构层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Cilium 是基于 eBPF 的高性能 CNI 插件，提供网络连接、负载均衡、网络安全策略和可观测性功能，无需 sidecar 代理。",
+  "actual_meaning": "利用 eBPF 在 Linux 内核层面实现网络策略和负载均衡，性能优于 iptables，原生支持 Service Mesh 和 Hubble 可观测性。",
+  "when_used": "大规模集群网络方案、高性能网络需求、服务网格替代方案、深度网络可观测性。",
+  "example": "helm install cilium cilium/cilium --namespace kube-system \\\n  --set kubeProxyReplacement=true \\\n  --set hubble.enabled=true \\\n  --set hubble.relay.enabled=true \\\n  --set hubble.ui.enabled=true",
+  "best_practices": ["使用 kubeProxyReplacement 替代 kube-proxy", "启用 Hubble 获得网络可观测性", "逐步迁移 NetworkPolicy 到 CiliumNetworkPolicy"],
+  "common_mistakes": ["内核版本不满足 eBPF 要求", "与现有 iptables 规则冲突", "未正确配置 IPAM 模式"],
+  "error_cases": [{"error": "Cilium agent crashloop", "solution": "检查内核版本（>= 4.19.57）和必需的内核配置（CONFIG_BPF=y）"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["network-policy", "service-mesh"], "next_skills": ["service-mesh-adv"], "related_skills": ["calico-cni"], "scenarios": ["高性能网络", "服务网格", "网络安全"]},
+  "related_terms": ["calico-cni", "network-policy", "service-mesh"],
+  "tags": ["kubernetes", "cni", "ebpf", "networking"],
+  "source": "https://docs.cilium.io/"
+}

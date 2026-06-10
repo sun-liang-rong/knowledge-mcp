@@ -1,0 +1,27 @@
+{
+  "id": "vue_directives",
+  "term": "Directives",
+  "translation": "指令",
+  "layer": "术语层",
+  "category": "vue",
+  "sub_category": "模板语法",
+  "difficulty": "beginner",
+  "definition": "指令是Vue模板中带有v-前缀的特殊属性，用于在DOM元素上应用响应式行为，如条件渲染（v-if）、列表渲染（v-for）、事件绑定（v-on）、双向绑定（v-model）等。",
+  "actual_meaning": "Vue内置指令包括v-if/v-else-if/v-else（条件渲染）、v-show（显示/隐藏）、v-for（列表渲染）、v-bind（属性绑定，简写:）、v-on（事件绑定，简写@）、v-model（双向绑定）、v-slot（插槽）。指令可以带参数（v-bind:href）和修饰符（v-on:click.prevent）。开发者也可以注册自定义指令用于底层DOM操作。",
+  "when_used": "1. 根据条件显示或隐藏元素\n2. 遍历数组渲染列表\n3. 绑定DOM事件和表单双向绑定",
+  "example": "```vue\n<template>\n  <!-- v-if条件渲染 -->\n  <p v-if=\"isLoggedIn\">欢迎回来</p>\n  <p v-else>请登录</p>\n\n  <!-- v-show显示隐藏 -->\n  <div v-show=\"isVisible\">我可见</div>\n\n  <!-- v-for列表渲染 -->\n  <ul>\n    <li v-for=\"(item, index) in items\" :key=\"item.id\">\n      {{ index }}. {{ item.name }}\n    </li>\n  </ul>\n\n  <!-- v-bind属性绑定 -->\n  <img :src=\"imageUrl\" :alt=\"description\" />\n  <div :class=\"{ active: isActive, disabled: isDisabled }\"></div>\n\n  <!-- v-on事件绑定 -->\n  <button @click=\"handleClick\">点击</button>\n  <form @submit.prevent=\"handleSubmit\">提交</form>\n  <input @keyup.enter=\"handleEnter\" />\n\n  <!-- v-model双向绑定 -->\n  <input v-model=\"searchText\" />\n  <select v-model=\"selected\">\n    <option v-for=\"opt in options\" :value=\"opt.value\">{{ opt.label }}</option>\n  </select>\n\n  <!-- 自定义指令 -->\n  <input v-focus />\n</template>\n\n<script setup>\nimport { ref } from 'vue';\n\nconst searchText = ref('');\nconst items = ref([{ id: 1, name: '项目1' }]);\n\n// 自定义指令\nconst vFocus = {\n  mounted: (el) => el.focus()\n};\n</script>\n```",
+  "common_misunderstanding": "1. 在同一个元素上同时使用v-if和v-for，Vue 3中v-if优先级高于v-for，无法访问v-for的变量\n2. v-show和v-if混用概念，v-show只是CSS display切换，v-if是真正的条件渲染（销毁/重建）",
+  "error_cases": [
+    {
+      "error": "v-for requires key attribute",
+      "description": "v-for渲染列表时未提供唯一的key属性",
+      "solution": "始终为v-for添加:key绑定，使用唯一标识（如id）而非index"
+    }
+  ],
+  "related_terms": ["vue_composition-api", "vue_slots"],
+  "tags": ["vue", "模板语法", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

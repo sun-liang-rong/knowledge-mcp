@@ -1,0 +1,19 @@
+{
+  "id": "devops_rolling_deployment",
+  "term": "Rolling Deployment",
+  "translation": "滚动部署",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "一种逐步替换旧版本实例的部署策略，每次只更新一部分实例，直到所有实例都更新为新版本。",
+  "actual_meaning": "滚动部署是Kubernetes默认的部署策略。通过逐步用新版本Pod替换旧版本Pod来实现零停机更新。设置maxSurge和maxUnavailable控制更新速度。滚动部署实现简单，但发布过程中新旧版本同时运行，需要处理好版本兼容性。",
+  "when_used": "1. Kubernetes集群中的应用更新\n2. 不需要复杂的发布策略时\n3. 微服务的常规更新时",
+  "example": "```yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: myapp\nspec:\n  replicas: 5\n  strategy:\n    type: RollingUpdate\n    rollingUpdate:\n      maxSurge: 1\n      maxUnavailable: 0\n  template:\n    spec:\n      containers:\n      - name: myapp\n        image: myapp:2.0.0\n        readinessProbe:\n          httpGet:\n            path: /health\n            port: 8080\n```",
+  "best_practices": ["配置readinessProbe确保新Pod就绪后才接收流量", "合理设置maxSurge和maxUnavailable", "使用PodDisruptionBudget控制可用性"],
+  "common_mistakes": ["没有配置readinessProbe导致流量发送到未就绪的Pod", "maxUnavailable设置过大导致服务降级"],
+  "error_cases": [{"error": "滚动更新卡住不动", "solution": "检查新Pod的镜像拉取是否失败，资源配额是否足够"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["kubernetes-basics"], "next_skills": ["blue-green-deployment", "canary-deployment"], "related_skills": ["health-check", "load-balancing"], "scenarios": ["Kubernetes应用更新", "微服务版本升级"]},
+  "related_terms": ["devops_blue_green_deployment", "devops_canary_deployment"],
+  "tags": ["devops", "deployment", "kubernetes"],
+  "source": "开发者知识图谱"
+}

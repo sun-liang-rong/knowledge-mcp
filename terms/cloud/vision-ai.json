@@ -1,0 +1,19 @@
+{
+  "id": "cloud_vision-ai",
+  "term": "Vision AI",
+  "translation": "视觉 AI",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Vision AI 是 Google Cloud 的图像和视频分析服务，提供 OCR、标签检测、人脸识别、物体检测等预训练 API。",
+  "actual_meaning": "Vision AI 让应用能够理解图像内容，无需训练自定义模型即可实现图像分析功能。",
+  "when_used": "需要从图像中提取文字、识别物体或分析图像内容时使用。",
+  "example": "# Python SDK\nfrom google.cloud import vision_v1\n\nclient = vision_v1.ImageAnnotatorClient()\nimage = vision_v1.Image()\nimage.source.image_uri = 'gs://bucket/image.jpg'\n\n# 标签检测\nresponse = client.label_detection(image=image)\nfor label in response.label_annotations:\n    print(f'{label.description}: {label.score:.2f}')\n\n# OCR 文字识别\nresponse = client.text_detection(image=image)\nprint(response.text_annotations[0].description)",
+  "best_practices": ["使用 Product Search 构建视觉搜索引擎", "结合 Cloud Functions 实现自动图像处理", "使用 SAFE_SEARCH 检测不当内容", "批量处理使用异步 API"],
+  "common_mistakes": ["图像分辨率过低导致识别准确率差", "未处理 API 配额限制", "直接返回所有检测结果未做过滤"],
+  "error_cases": [{"error": "Image too large", "solution": "压缩图像或使用 GCS URI 而非直接上传"}, {"error": "Quota exceeded", "solution": "增加配额或实现客户端限流"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": [], "next_skills": ["vertex-ai"], "related_skills": ["automl", "natural-language"], "scenarios": ["OCR 文字识别", "图像分类", "内容审核", "文档处理"]},
+  "related_terms": ["natural-language", "document-ai"],
+  "tags": ["ai", "vision", "ocr", "google-cloud"],
+  "source": "Google Cloud Vision AI Documentation"
+}

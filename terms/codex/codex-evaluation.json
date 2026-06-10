@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-evaluation",
+  "term": "Codex Evaluation",
+  "translation": "Codex 评估",
+  "layer": "概念层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "对 Codex 模型生成的代码质量、准确性和适用性进行系统评估的方法和指标。",
+  "actual_meaning": "评估是持续改进 AI 辅助编程效果的关键，包括代码正确性、风格一致性、安全性和性能等多个维度。",
+  "when_used": "选择模型、优化 prompt、评估微调效果、或建立 AI 代码质量基线时。",
+  "example": "```python\nimport subprocess\nimport tempfile\nimport os\n\nclass CodexEvaluator:\n    \"\"\"Codex 输出质量评估器\"\"\"\n    \n    def evaluate(self, generated_code: str, test_cases: list) -> dict:\n        results = {\n            \"syntax_valid\": self.check_syntax(generated_code),\n            \"tests_passed\": self.run_tests(generated_code, test_cases),\n            \"complexity_score\": self.calculate_complexity(generated_code),\n            \"style_score\": self.check_style(generated_code),\n        }\n        results[\"overall_score\"] = self.calculate_overall(results)\n        return results\n    \n    def check_syntax(self, code: str) -> bool:\n        try:\n            compile(code, '<string>', 'exec')\n            return True\n        except SyntaxError:\n            return False\n    \n    def run_tests(self, code: str, tests: list) -> float:\n        with tempfile.NamedTemporaryFile(mode='w', suffix='.py', delete=False) as f:\n            f.write(code + \"\\n\" + \"\\n\".join(tests))\n            temp_path = f.name\n        \n        try:\n            result = subprocess.run(['python', temp_path], capture_output=True)\n            return result.returncode == 0\n        finally:\n            os.unlink(temp_path)\n```",
+  "best_practices": ["建立多维度的评估指标体系", "使用自动化测试验证代码正确性", "定期评估并比较不同模型/prompt 的效果"],
+  "common_mistakes": ["只评估语法正确性忽略功能正确性", "评估样本量太小不够代表性", "不持续跟踪评估结果"],
+  "error_cases": [{"error": "Evaluation tests are too lenient", "solution": "增加边界条件和异常场景的测试"}, {"error": "Evaluation is not representative", "solution": "扩大评估样本覆盖更多场景"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-api", "codex-fine-tuning"], "next_skills": [], "related_skills": ["codex-fine-tuning", "codex-safety"], "scenarios": ["模型选择", "质量保证", "持续改进"]},
+  "related_terms": ["codex-fine-tuning", "codex-safety"],
+  "tags": ["evaluation", "quality", "metrics"],
+  "source": "https://platform.openai.com/docs/guides/evals"
+}

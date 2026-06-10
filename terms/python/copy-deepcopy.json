@@ -1,0 +1,28 @@
+{
+  "id": "python_copy_deepcopy",
+  "term": "copy and deepcopy",
+  "translation": "浅拷贝与深拷贝",
+  "layer": "概念层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "copy()创建浅拷贝（引用级别的复制），deepcopy()创建深拷贝（递归复制所有嵌套对象）。",
+  "actual_meaning": "理解Python对象引用机制的关键——浅拷贝只复制顶层，深拷贝复制整个对象图，避免意外的共享可变状态。",
+  "when_used": "复制可变对象、避免副作用、实现不可变快照。",
+  "example": "import copy\na = [[1, 2], [3, 4]]\nb = copy.copy(a)      # 浅拷贝：b[0] is a[0]\nc = copy.deepcopy(a)  # 深拷贝：完全独立",
+  "best_practices": [
+    "默认使用deepcopy除非确定只需要浅拷贝",
+    "不可变对象（int, str, tuple）不需要拷贝",
+    "自定义类实现__copy__和__deepcopy__控制拷贝行为"
+  ],
+  "common_mistakes": [
+    "用浅拷贝复制嵌套可变对象导致修改相互影响",
+    "对不可变对象调用deepcopy浪费性能"
+  ],
+  "error_cases": [
+    {"error": "修改拷贝后原对象也被修改", "solution": "使用deepcopy替代浅拷贝"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["python_basics"], "next_skills": ["immutability", "functional-programming"], "related_skills": ["slots", "magic-methods"], "scenarios": ["数据保护", "函数式编程"]},
+  "related_terms": ["dataclasses-field"],
+  "tags": ["对象复制", "可变性", "内存管理"],
+  "source": "Python标准库copy模块"
+}

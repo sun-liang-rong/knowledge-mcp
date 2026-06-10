@@ -1,0 +1,32 @@
+{
+  "id": "python_context_manager",
+  "term": "Context Manager",
+  "translation": "上下文管理器",
+  "layer": "概念层",
+  "category": "python",
+  "sub_category": "资源管理",
+  "difficulty": "intermediate",
+  "definition": "上下文管理器是一种用于管理资源（如文件、数据库连接、锁）的协议，通过with语句确保资源的正确获取和释放。实现了__enter__和__exit__两个方法。",
+  "actual_meaning": "上下文管理器是Python中确保资源安全释放的核心机制，即使发生异常也能保证清理代码的执行。最常见的是文件操作中的with open()，以及数据库连接、线程锁、临时目录等场景。使用with语句可以让代码更安全、更简洁。",
+  "when_used": "1. 文件读写操作，确保文件正确关闭\n2. 数据库连接和事务管理，确保连接释放和事务提交/回滚\n3. 线程锁的获取和释放\n4. 临时修改全局状态（如环境变量、工作目录）并在结束后恢复",
+  "example": "```python\nfrom contextlib import contextmanager\n\n# 方式一：实现__enter__和__exit__方法\nclass Timer:\n    def __enter__(self):\n        import time\n        self.start = time.time()\n        return self\n\n    def __exit__(self, exc_type, exc_val, exc_tb):\n        import time\n        self.elapsed = time.time() - self.start\n        print(f\"耗时: {self.elapsed:.4f}秒\")\n        return False  # 不抑制异常\n\nwith Timer() as t:\n    sum(range(1000000))\n\n# 方式二：使用contextmanager装饰器\n@contextmanager\ndef managed_resource(name):\n    print(f\"获取资源: {name}\")\n    try:\n        yield name  # yield的值赋给as后的变量\n    finally:\n        print(f\"释放资源: {name}\")\n\nwith managed_resource(\"数据库连接\") as conn:\n    print(f\"使用 {conn}\")\n```",
+  "common_misunderstanding": "1. 认为with语句只能用于文件操作，实际上可以用于任何需要配对获取/释放操作的场景\n2. 不理解__exit__的返回值——返回True会抑制异常，返回False（默认）会继续传播异常\n3. 混淆contextmanager装饰器中yield的位置，认为yield之后的代码不会执行",
+  "error_cases": [
+    {
+      "error": "__exit__中返回True吞掉异常",
+      "description": "__exit__返回True时会抑制异常，可能导致问题被隐藏难以调试",
+      "solution": "除非有明确理由，__exit__应返回False或None，让异常正常传播"
+    },
+    {
+      "error": "contextmanager中yield后代码不执行",
+      "description": "使用@contextmanager时，如果with块中发生异常且未被捕获，yield之后的代码可能不执行",
+      "solution": "使用try/finally包裹yield，确保清理代码总能执行"
+    }
+  ],
+  "related_terms": ["python_with_statement", "python_resource_management", "python_decorator"],
+  "tags": ["python", "资源管理", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

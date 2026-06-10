@@ -1,0 +1,19 @@
+{
+  "id": "ai_semantic_segmentation",
+  "term": "Semantic Segmentation",
+  "translation": "语义分割",
+  "layer": "应用层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "对图像中的每个像素进行分类，将图像分割为不同语义区域的计算机视觉任务。",
+  "actual_meaning": "在实际开发中，语义分割使用编码器-解码器架构（如U-Net）或空洞卷积（如DeepLab）。不区分同类别的不同实例，常用于自动驾驶的场景理解和医学影像分析。",
+  "when_used": "自动驾驶场景理解、医学影像分析、卫星图像分析、人像分割时使用。",
+  "example": "import segmentation_models_pytorch as smp\nmodel = smp.Unet(encoder_name='resnet34', encoder_weights='imagenet', classes=num_classes)\n# 推理\noutput = model(image)  # [B, C, H, W]\npred_mask = output.argmax(dim=1)  # [B, H, W]",
+  "best_practices": ["使用预训练编码器", "Dice损失处理类别不平衡", "使用多尺度推理提升精度"],
+  "common_mistakes": ["忽略类别不平衡导致背景主导", "评估指标使用像素准确率而非IoU", "解码器过于简单导致边缘粗糙"],
+  "error_cases": [{"error": "分割边缘粗糙", "solution": "使用条件随机场后处理或注意力机制细化边缘"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["image-classification", "convolution", "u-net"], "next_skills": ["instance-segmentation"], "related_skills": ["object-detection-adv", "instance-segmentation"], "scenarios": ["场景理解", "医学影像"]},
+  "related_terms": ["instance-segmentation", "object-detection-adv", "image-classification"],
+  "tags": ["computer-vision", "segmentation", "pixel-level"],
+  "source": "计算机视觉"
+}

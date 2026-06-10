@@ -1,0 +1,19 @@
+{
+  "id": "devops_cert-manager-issuer",
+  "term": "cert-manager Issuer",
+  "translation": "cert-manager 签发者",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "cert-manager Issuer 是命名空间级别的证书签发者资源，定义如何向特定 CA（如 Let's Encrypt、Vault、Venafi）申请 TLS 证书。",
+  "actual_meaning": "Issuer 是 cert-manager 的核心配置，它告诉 cert-manager 使用哪个 ACME 服务器或 CA 来签发证书。",
+  "when_used": "需要自动签发和管理 Kubernetes 中的 TLS 证书时使用。",
+  "example": "apiVersion: cert-manager.io/v1\nkind: Issuer\nmetadata:\n  name: letsencrypt-prod\n  namespace: default\nspec:\n  acme:\n    server: https://acme-v2.api.letsencrypt.org/directory\n    email: admin@example.com\n    privateKeySecretRef:\n      name: letsencrypt-prod-key\n    solvers:\n      - http01:\n          ingress:\n            class: nginx",
+  "best_practices": ["先使用 staging 环境测试，再切换到 production", "为不同域名使用不同的 Issuer", "使用 ClusterIssuer 减少重复配置", "定期检查证书续期状态"],
+  "common_mistakes": ["直接使用 production ACME 导致速率限制", "solver 配置错误导致验证失败", "privateKeySecretRef 名称冲突导致覆盖"],
+  "error_cases": [{"error": "Failed to verify ACME account: acme: urn:ietf:params:acme:error:unauthorized", "solution": "检查 ACME 服务器 URL 和账户凭证是否正确"}, {"error": "Challenge failed: waiting for certificate", "solution": "检查 solver 配置，确认 Ingress 或 DNS 验证路径可达"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["kubernetes", "tls"], "next_skills": ["cert-manager-certificate", "cert-manager-cluster-issuer"], "related_skills": ["ingress", "tls-termination"], "scenarios": ["自动 TLS 证书签发", "Let's Encrypt 集成", "内部 CA 管理"]},
+  "related_terms": ["cert-manager-certificate", "cert-manager-cluster-issuer"],
+  "tags": ["tls", "certificates", "security", "kubernetes"],
+  "source": "cert-manager Official Documentation"
+}

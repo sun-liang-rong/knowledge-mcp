@@ -1,0 +1,19 @@
+{
+  "id": "security_security_testing_sdl",
+  "term": "Security Testing in SDLC",
+  "translation": "软件开发生命周期安全测试",
+  "layer": "最佳实践层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "SDLC 安全测试是在软件开发生命周期的各个阶段（需求、设计、开发、测试、部署、运维）集成安全测试活动。",
+  "actual_meaning": "将安全测试嵌入 SDLC 每个阶段，从需求阶段的威胁建模到运维阶段的渗透测试，实现安全左移和持续安全保障。",
+  "when_used": "建立安全开发生命周期、安全左移实践、合规性要求。",
+  "example": "# SDLC 安全活动\n需求: 安全需求分析 + 威胁建模\n设计: 架构安全审查\n开发: SAST + SCA + 代码审查\n测试: DAST + 渗透测试\n部署: 配置审查 + 镜像扫描\n运维: 漏洞管理 + 入侵检测",
+  "best_practices": ["为每个 SDLC 阶段定义安全检查点", "自动化安全测试减少人工依赖", "建立安全质量门禁"],
+  "common_mistakes": ["仅在测试阶段进行安全检查", "安全活动与开发流程脱节", "缺乏安全质量标准"],
+  "error_cases": [{"error": "安全测试发现大量问题导致发布延迟", "solution": "将安全测试左移到开发阶段，及早发现和修复问题"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["security-champion"], "next_skills": ["devsecops-pipeline"], "related_skills": ["shift-left-security", "devsecops-pipeline"], "scenarios": ["SDL 建设", "安全左移", "持续安全"]},
+  "related_terms": ["devsecops-pipeline", "shift-left-security", "security-champion"],
+  "tags": ["security", "sdlc", "testing", "devsecops"],
+  "source": "https://owasp.org/www-project-samm/"
+}

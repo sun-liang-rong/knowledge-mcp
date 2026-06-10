@@ -1,0 +1,19 @@
+{
+  "id": "vue_to-raw",
+  "term": "toRaw",
+  "translation": "获取原始对象",
+  "layer": "概念层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "返回由reactive或readonly代理的原始对象，用于绕过响应式代理直接操作底层数据。",
+  "actual_meaning": "在实际开发中用于需要临时跳出响应式系统进行数据操作的场景，如与第三方库交互、性能敏感的批量操作、避免不必要的深度追踪。",
+  "when_used": "第三方库需要原始对象、批量数据操作避免多次触发响应式更新、调试时查看原始数据。",
+  "example": "import { reactive, toRaw } from 'vue'\nconst state = reactive({ count: 0 })\nconst raw = toRaw(state)\nraw.count = 1 // 不触发响应式更新\nconsole.log(raw === state) // false，raw是原始对象",
+  "best_practices": ["仅在必要时使用toRaw跳出响应式", "不要长期持有toRaw返回的引用", "批量操作后使用reactive重新包装"],
+  "common_mistakes": ["使用toRaw后修改数据期望触发更新", "将toRaw结果长期缓存导致数据不同步", "误以为toRaw会创建深拷贝"],
+  "error_cases": [{"error": "toRaw修改数据后视图未更新", "solution": "toRaw返回的是原始对象，修改不会触发响应式。需要通过响应式引用来修改"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_reactive", "vue_reactivity"], "next_skills": ["vue_mark-raw", "vue_performance"], "related_skills": ["vue_mark-raw", "vue_shallow-ref"], "scenarios": ["第三方库集成", "批量操作", "调试"]},
+  "related_terms": ["reactive", "markRaw", "readonly", "Proxy"],
+  "tags": ["响应式", "原始对象", "底层API"],
+  "source": "Vue.js官方文档"
+}

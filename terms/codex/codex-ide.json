@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-ide",
+  "term": "Codex IDE Integration",
+  "translation": "Codex IDE 集成",
+  "layer": "框架层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "将 Codex 能力集成到各种 IDE 中，提供内联代码补全、智能建议和交互式编程辅助。",
+  "actual_meaning": "IDE 集成是 Codex 最直接的使用方式，开发者在编写代码时实时获得 AI 辅助，无需切换工具或中断工作流。",
+  "when_used": "日常编码时需要智能代码补全、快速生成代码片段或获取编码建议时。",
+  "example": "```json\n// VS Code settings.json\n{\n  \"github.copilot.enable\": true,\n  \"github.copilot.advanced\": {\n    \"model\": \"codex-davinci-002\",\n    \"temperature\": 0.2\n  }\n}\n\n// 使用场景:\n// 1. 输入注释后自动生成代码\n// 2. Tab 接受补全建议\n// 3. Ctrl+Enter 查看多个建议\n// 4. 内联聊天获取帮助\n```",
+  "best_practices": ["配置合适的触发条件避免过度建议", "使用快捷键高效接受或拒绝建议", "在隐私敏感项目中考虑禁用云端补全"],
+  "common_mistakes": ["不配置补全导致建议过于频繁", "盲目接受所有建议不检查质量"],
+  "error_cases": [{"error": "Copilot not showing suggestions", "solution": "检查扩展是否启用和网络连接"}, {"error": "Incorrect suggestions", "solution": "提供更多上下文或调整模型设置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": ["codex-copilot-integration"], "related_skills": ["codex-completions", "codex-chat"], "scenarios": ["日常编码", "快速原型", "代码补全"]},
+  "related_terms": ["codex-copilot-integration", "codex-completions"],
+  "tags": ["ide", "integration", "productivity"],
+  "source": "https://platform.openai.com/docs/tools/ide-integrations"
+}

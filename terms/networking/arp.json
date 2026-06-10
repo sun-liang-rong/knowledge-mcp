@@ -1,0 +1,19 @@
+{
+  "id": "networking_arp",
+  "term": "ARP (Address Resolution Protocol)",
+  "translation": "地址解析协议",
+  "layer": "术语层",
+  "category": "networking",
+  "difficulty": "beginner",
+  "definition": "将 IP 地址解析为 MAC 地址的协议，用于同一局域网内的通信",
+  "actual_meaning": "ARP 通过广播请求获取目标 IP 对应的 MAC 地址，是二层网络通信的基础协议",
+  "when_used": "局域网设备通信、网络故障排查、ARP 表管理",
+  "example": "# 查看 ARP 表\narp -a\n# 或使用 ip 命令\nip neigh show\n# 手动添加 ARP 条目\narp -s 192.168.1.100 00:11:22:33:44:55\n# ARP 抓包\ntcpdump -i eth0 arp\n# ARP 请求过程\n# 1. 谁有 192.168.1.100? Tell 192.168.1.1\n# 2. 192.168.1.100 is at 00:11:22:33:44:55",
+  "best_practices": ["监控 ARP 表异常变化", "使用静态 ARP 条目保护关键设备", "配置 ARP 防护防止 ARP 欺骗"],
+  "common_mistakes": ["ARP 欺骗导致中间人攻击", "ARP 表满导致新设备无法通信", "未配置 ARP 防护"],
+  "error_cases": [{"error": "ARP 欺骗导致网络异常", "solution": "使用 ARP 防护工具，配置静态 ARP 条目，启用交换机 DAI 功能"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["ip-address"], "next_skills": ["icmp"], "related_skills": ["icmp", "dhcp"], "scenarios": ["局域网通信", "网络故障排查"]},
+  "related_terms": ["ip-address", "icmp", "dhcp"],
+  "tags": ["arp", "mac-address", "layer2"],
+  "source": "RFC 826"
+}

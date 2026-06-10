@@ -1,0 +1,26 @@
+{
+  "id": "python_pyproject_toml",
+  "term": "pyproject.toml",
+  "translation": "Python项目配置文件",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "pyproject.toml是PEP 518定义的Python项目标准配置文件，统一指定项目元数据、构建系统和工具配置。",
+  "actual_meaning": "取代setup.py、setup.cfg、requirements.txt等分散配置，成为Python项目的单一真相源。",
+  "when_used": "创建新的Python项目、配置工具链（如mypy、black、pytest）。",
+  "example": "[build-system]\nrequires = [\"poetry-core\"]\nbuild-backend = \"poetry.core.masonry.api\"",
+  "best_practices": [
+    "将所有工具配置集中在pyproject.toml中",
+    "使用标准的[project]表定义元数据"
+  ],
+  "common_mistakes": [
+    "同时维护setup.py和pyproject.toml造成混乱"
+  ],
+  "error_cases": [
+    {"error": "构建工具找不到配置", "solution": "确认build-system表正确指定了build-backend"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["pip", "poetry"], "next_skills": ["packaging", "distribution"], "related_skills": ["setuptools", "flit"], "scenarios": ["项目配置", "包发布"]},
+  "related_terms": ["poetry", "pip", "virtual-environments"],
+  "tags": ["项目配置", "PEP标准", "构建系统"],
+  "source": "PEP 518"
+}

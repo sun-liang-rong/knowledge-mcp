@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_memory",
+  "term": "Memory",
+  "translation": "记忆系统",
+  "layer": "概念层",
+  "category": "claude-code",
+  "difficulty": "intermediate",
+  "definition": "Claude Code 在会话间持久化存储用户偏好和项目知识的机制。",
+  "actual_meaning": "通过 CLAUDE.md 文件实现跨会话记忆，让 Claude 记住用户的编码偏好、项目规范等。",
+  "when_used": "希望 Claude 在不同会话中保持一致的行为和知识时。",
+  "example": "```bash\n# Claude 会自动将学到的偏好保存到 CLAUDE.md\n# 也可以手动编辑\n\n# 全局记忆 (~/.claude/CLAUDE.md)\n我喜欢使用 TypeScript strict 模式\n代码审查时重点关注类型安全\n\n# 项目记忆 (项目根目录/CLAUDE.md)\n本项目使用 pnpm 作为包管理器\n测试框架使用 vitest\n```",
+  "best_practices": ["定期清理过时记忆", "区分全局和项目级记忆", "记忆内容应简洁明确"],
+  "common_mistakes": ["记忆文件过大影响性能", "记忆内容与实际项目不符"],
+  "error_cases": [{"error": "Claude 记住了错误的偏好", "solution": "编辑 CLAUDE.md 文件删除错误记忆"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["claude-code_project-context"], "next_skills": ["claude-code_multi-session"], "related_skills": ["claude-code_claude-md"], "scenarios": ["长期项目开发", "个人偏好管理"]},
+  "related_terms": ["claude-code_claude-md", "claude-code_project-context"],
+  "tags": ["memory", "persistence", "偏好"],
+  "source": "Claude Code 官方文档"
+}

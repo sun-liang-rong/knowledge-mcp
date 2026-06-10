@@ -1,0 +1,19 @@
+{
+  "id": "security_broken_authorization",
+  "term": "Broken Authorization",
+  "translation": "授权缺陷",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "授权缺陷是指应用在执行用户请求前未正确验证用户是否有权执行该操作的漏洞，包括IDOR（不安全的直接对象引用）、权限提升、功能级访问控制缺失。",
+  "actual_meaning": "授权缺陷是最高频的安全漏洞之一。IDOR通过修改请求中的ID参数访问他人数据是最常见的形式。垂直越权允许普通用户访问管理员功能。",
+  "when_used": "所有需要权限控制的API、数据访问接口、管理后台、资源操作接口。",
+  "example": "# IDOR漏洞\n# GET /api/users/123/orders - 返回订单数据\n# 攻击者改为 GET /api/users/456/orders - 获取他人订单\n\n# 防御代码\n@app.route('/api/users/<int:user_id>/orders')\n@require_auth\ndef get_orders(user_id):\n    # 校验当前用户是否有权访问\n    if current_user.id != user_id and not current_user.is_admin:\n        abort(403)\n    return Order.query.filter_by(user_id=user_id).all()\n\n# RBAC装饰器\ndef require_role(role):\n    def decorator(f):\n        @wraps(f)\n        def wrapper(*args, **kwargs):\n            if role not in current_user.roles:\n                abort(403)\n            return f(*args, **kwargs)\n        return wrapper\n    return decorator",
+  "best_practices": ["服务端强制验证权限而非依赖前端", "使用RBAC或ABAC统一权限管理", "API级别权限控制", "资源所有权验证"],
+  "common_mistakes": ["仅依赖前端隐藏按钮控制权限", "API仅验证登录未验证资源归属", "权限检查分散在各处不一致", "使用可预测的ID（自增整数）"],
+  "error_cases": [{"error": "通过修改URL中的ID访问他人数据", "solution": "服务端校验资源归属，使用UUID替代自增ID"}, {"error": "普通用户通过直接访问URL进入管理页面", "solution": "服务端中间件统一验证权限"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["broken-authentication", "rbac"], "next_skills": ["security-misconfiguration"], "related_skills": ["mass-assignment", "acl"], "scenarios": ["API安全", "权限系统设计", "安全审计"]},
+  "related_terms": ["rbac", "acl", "idor", "access-control"],
+  "tags": ["安全", "漏洞", "授权", "OWASP"],
+  "source": "OWASP Top 10"
+}

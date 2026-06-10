@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-browser",
+  "term": "Aider Browser UI",
+  "translation": "Aider 浏览器界面",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider 提供的 Web 浏览器界面，作为终端界面的替代方案进行交互。",
+  "actual_meaning": "浏览器界面为不习惯终端的开发者提供更友好的交互方式，支持代码高亮、diff 可视化等功能。",
+  "when_used": "不习惯终端操作、需要更好的代码可视化、或在远程环境中使用 Aider 时。",
+  "example": "```bash\n# 启动浏览器界面\naider --browser\n\n# 指定端口\naider --browser --port 8080\n\n# 浏览器界面功能:\n# - 代码高亮显示\n# - Diff 可视化\n# - 文件树浏览\n# - 聊天历史\n# - 快捷操作按钮\n\n# 在远程服务器上使用\nssh -L 8080:localhost:8080 server\naider --browser --port 8080\n```",
+  "best_practices": ["远程开发时使用浏览器界面", "利用 diff 可视化审查修改", "在团队演示时使用浏览器界面"],
+  "common_mistakes": ["不配置防火墙导致无法访问", "不使用 HTTPS 暴露安全风险"],
+  "error_cases": [{"error": "Browser UI not loading", "solution": "检查端口是否被占用"}, {"error": "Cannot connect remotely", "solution": "检查防火墙和 SSH 隧道配置"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["aider-install"], "next_skills": ["aider-config"], "related_skills": ["aider-diff"], "scenarios": ["远程开发", "团队演示", "可视化审查"]},
+  "related_terms": ["aider-config", "aider-diff"],
+  "tags": ["browser", "ui", "web"],
+  "source": "https://aider.chat/docs/usage/browser.html"
+}

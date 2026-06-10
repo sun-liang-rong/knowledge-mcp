@@ -1,0 +1,32 @@
+{
+  "id": "backend_repository_pattern",
+  "term": "Repository Pattern",
+  "translation": "仓储模式",
+  "layer": "概念层",
+  "category": "backend",
+  "sub_category": "后端开发",
+  "difficulty": "advanced",
+  "definition": "仓储模式是一种数据访问层的设计模式，通过定义统一的接口来封装数据存储的细节，使业务逻辑层与具体的数据存储实现解耦。",
+  "actual_meaning": "在实际开发中，仓储模式在业务逻辑和数据库之间加了一个抽象层。业务代码通过仓储接口（如 findById、save、delete）操作数据，不直接使用 ORM 或 SQL。这样做的好处是：业务逻辑不依赖具体的数据库实现，可以轻松切换数据源；测试时可以用内存仓储替代真实数据库；复杂的查询逻辑集中在仓储层，保持业务层的简洁。",
+  "when_used": "1. 需要将业务逻辑与数据访问逻辑分离\n2. 项目可能切换数据库（如从 MySQL 切换到 PostgreSQL）\n3. 需要对数据访问层进行单元测试\n4. 使用领域驱动设计（DDD）的复杂业务系统",
+  "example": "```javascript\n// 定义仓储接口\n// IUserRepository.js\nclass IUserRepository {\n  async findById(id) { throw new Error('Not implemented'); }\n  async findByEmail(email) { throw new Error('Not implemented'); }\n  async save(user) { throw new Error('Not implemented'); }\n  async delete(id) { throw new Error('Not implemented'); }\n}\n\n// 数据库仓储实现\n// UserRepository.js\nclass UserRepository extends IUserRepository {\n  constructor(prismaClient) {\n    super();\n    this.prisma = prismaClient;\n  }\n\n  async findById(id) {\n    return this.prisma.user.findUnique({ where: { id } });\n  }\n\n  async findByEmail(email) {\n    return this.prisma.user.findUnique({ where: { email } });\n  }\n\n  async save(userData) {\n    return this.prisma.user.upsert({\n      where: { id: userData.id || 0 },\n      update: userData,\n      create: userData\n    });\n  }\n\n  async delete(id) {\n    return this.prisma.user.delete({ where: { id } });\n  }\n}\n\n// 内存仓储实现（用于测试）\n// InMemoryUserRepository.js\nclass InMemoryUserRepository extends IUserRepository {\n  constructor() { super(); this.users = []; }\n  async findById(id) { return this.users.find(u => u.id === id); }\n  async save(user) {\n    const idx = this.users.findIndex(u => u.id === user.id);\n    if (idx >= 0) this.users[idx] = user;\n    else this.users.push(user);\n    return user;\n  }\n}\n\n// 业务层使用\nclass UserService {\n  constructor(userRepository) {\n    this.userRepo = userRepository;\n  }\n  async getUser(id) { return this.userRepo.findById(id); }\n}\n```",
+  "common_misunderstanding": "1. 认为仓储模式只是对 ORM 的简单封装 — 仓储模式的核心价值是定义领域概念的数据访问契约，而非简单的方法搬运\n2. 认为每个数据库表都需要一个仓储 — 仓储应该对应领域概念，而非数据库表，聚合根才需要仓储",
+  "error_cases": [
+    {
+      "error": "仓储层泄漏业务逻辑",
+      "description": "仓储方法中包含了业务判断逻辑，如 if (user.age < 18) throw ...",
+      "solution": "仓储层只负责数据的存取，业务规则应在领域模型或服务层中实现"
+    },
+    {
+      "error": "过度抽象导致性能问题",
+      "description": "为了遵循仓储模式的抽象，无法利用 ORM 的高级特性如批量操作和预加载",
+      "solution": "在接口中定义特定的业务查询方法，仓储实现中可以充分利用底层 ORM 的能力"
+    }
+  ],
+  "related_terms": ["unit-of-work", "dependency-injection", "orm", "domain-driven-design"],
+  "tags": ["backend", "后端", "设计模式", "DDD", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

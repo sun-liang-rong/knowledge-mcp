@@ -1,0 +1,19 @@
+{
+  "id": "python_django_queryset",
+  "term": "Django QuerySet",
+  "translation": "Django 查询集",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "Django ORM 中描述数据库查询的对象，具有惰性求值（Lazy Evaluation）特性，支持链式调用过滤、排序、聚合等操作。",
+  "actual_meaning": "QuerySet 在未实际迭代前不会执行 SQL 查询，链式调用会逐步构建查询条件，最终在需要结果时一次性执行。",
+  "when_used": "几乎所有数据库查询场景：列表查询、条件过滤、排序分页、聚合统计等。",
+  "example": "from .models import Article\n\n# 链式查询\narticles = Article.objects.filter(\n    status='published'\n).select_related(\n    'author'\n).order_by('-created_at')[:10]\n\n# QuerySet 是惰性的，此时才执行 SQL\nfor article in articles:\n    print(article.title)",
+  "best_practices": ["利用惰性求值构建复杂查询", "使用 only()/defer() 控制查询字段", "使用 exists() 替代 count() 检查存在性"],
+  "common_mistakes": ["过早求值（转为 list）导致无法继续链式调用", "多次遍历同一 QuerySet 导致重复查询", "使用 len() 而非 count() 导致全量加载"],
+  "error_cases": [{"error": "QuerySet is not iterable after filtering", "solution": "确保在正确的时机求值，避免在 QuerySet 已被缓存后再次过滤"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["django-model"], "next_skills": ["django-orm-adv", "django-rest-framework"], "related_skills": ["django-orm-adv"], "scenarios": ["列表查询", "分页过滤", "数据聚合"]},
+  "related_terms": ["django", "orm", "lazy-evaluation", "manager"],
+  "tags": ["django", "queryset", "orm", "database"],
+  "source": "Django 官方文档"
+}

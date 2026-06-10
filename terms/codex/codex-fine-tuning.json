@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-fine-tuning",
+  "term": "Codex Fine-tuning",
+  "translation": "Codex 微调",
+  "layer": "框架层",
+  "category": "codex",
+  "difficulty": "expert",
+  "definition": "使用特定代码库或编码风格对 Codex 模型进行微调，使其更好地适应特定项目或团队的编码习惯。",
+  "actual_meaning": "微调可以显著提高 Codex 在特定代码库上的表现，使其生成的代码更符合项目规范和团队风格。",
+  "when_used": "需要 Codex 生成符合特定编码规范的代码、处理领域特定的代码模式、或提高特定任务的准确性时。",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 准备微调数据\ntraining_data = [\n    {\"prompt\": \"创建用户服务\", \"completion\": \"@Injectable()\\nexport class UserService {\\n  constructor(private readonly repo: UserRepository) {}\\n}\"},\n    # ... 更多训练数据\n]\n\n# 创建微调任务\njob = client.fine_tuning.jobs.create(\n    training_file=\"file-abc123\",\n    model=\"gpt-3.5-turbo\",\n    hyperparameters={\n        \"n_epochs\": 3,\n        \"batch_size\": 1\n    }\n)\n```",
+  "best_practices": ["准备高质量的训练数据", "使用足够的训练样本（至少 100 条）", "在验证集上评估微调效果"],
+  "common_mistakes": ["训练数据质量差导致微调效果不佳", "过拟合训练数据", "不评估微调后模型的泛化能力"],
+  "error_cases": [{"error": "Fine-tuning job failed", "solution": "检查训练数据格式是否正确"}, {"error": "Overfitting detected", "solution": "减少训练轮数或增加训练数据多样性"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["codex-api", "codex-model-selection"], "next_skills": [], "related_skills": ["codex-embeddings", "codex-rag"], "scenarios": ["定制化模型", "领域适配", "编码规范"]},
+  "related_terms": ["codex-embeddings", "codex-model-selection"],
+  "tags": ["fine-tuning", "customization", "ml"],
+  "source": "https://platform.openai.com/docs/guides/fine-tuning"
+}

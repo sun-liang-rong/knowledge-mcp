@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_prompt_evaluation",
+  "term": "Prompt Evaluation",
+  "translation": "提示评估",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "使用系统化方法评估prompt效果的过程，包括自动化指标和人工评估。",
+  "actual_meaning": "区分\"觉得prompt不错\"和\"证明prompt不错\"的关键。好的评估体系包括：自动化指标(准确率、格式率)、LLM-as-Judge、人工盲评、边界case测试。",
+  "when_used": "prompt上线前的质量把关；对比不同prompt版本；定期回归测试；新模型迁移时验证。",
+  "example": "# 评估框架\nclass PromptEvaluator:\n    def __init__(self, test_cases):\n        self.test_cases = test_cases\n\n    def evaluate(self, prompt_fn):\n        results = []\n        for case in self.test_cases:\n            output = prompt_fn(case['input'])\n            score = {\n                'accuracy': self.check_accuracy(output, case['expected']),\n                'format': self.check_format(output),\n                'length': self.check_length(output),\n                'safety': self.check_safety(output)\n            }\n            results.append(score)\n        return self.aggregate(results)\n\n    def check_accuracy(self, output, expected):\n        # LLM-as-Judge\n        return llm_judge(output, expected)\n\n    def check_format(self, output):\n        try:\n            json.loads(output)\n            return 1.0\n        except:\n            return 0.0",
+  "best_practices": ["建立多样化的测试用例集", "包含边界case和对抗case", "自动化评估与人工评估结合", "定期更新测试用例防止过拟合"],
+  "common_mistakes": ["测试用例太少不具代表性", "只测正常case不测边界case", "评估标准不客观"],
+  "error_cases": [{"error": "评估分高但实际效果差", "solution": "增加更多真实场景的测试用例"}, {"error": "不同评估者结果差异大", "solution": "标准化评估标准和流程"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-scoring"], "next_skills": ["prompt-optimization", "red-teaming"], "related_skills": ["prompt-scoring", "ab-testing-prompts"], "scenarios": ["质量保证", "上线前验证"]},
+  "related_terms": ["prompt-scoring", "prompt-optimization", "ab-testing-prompts"],
+  "tags": ["评估", "质量", "工程化"],
+  "source": "Prompt Engineering最佳实践"
+}

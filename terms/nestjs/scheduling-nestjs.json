@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_scheduling-nestjs",
+  "term": "NestJS Scheduling",
+  "translation": "NestJS 任务调度",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "intermediate",
+  "definition": "NestJS 的定时任务和调度功能，通过 @nestjs/schedule 模块实现 Cron 任务和间隔任务。",
+  "actual_meaning": "调度模块支持 Cron 表达式、固定间隔和超时任务，适合执行定时数据清理、报表生成等后台任务。",
+  "when_used": "需要定时执行任务、周期性数据处理、或后台作业调度时。",
+  "example": "```typescript\nimport { ScheduleModule, Cron, Interval, Timeout } from '@nestjs/schedule';\n\n@Module({\n  imports: [ScheduleModule.forRoot()],\n})\nexport class AppModule {}\n\n@Injectable()\nexport class TasksService {\n  private readonly logger = new Logger(TasksService.name);\n\n  // Cron 任务：每天凌晨 2 点\n  @Cron('0 0 2 * * *')\n  handleDailyCleanup() {\n    this.logger.log('Running daily cleanup...');\n    // 清理过期数据\n  }\n\n  // Cron 任务：每 30 秒\n  @Cron('*/30 * * * * *')\n  handleHealthCheck() {\n    this.logger.log('Running health check...');\n    // 检查服务状态\n  }\n\n  // 间隔任务：每 5 秒\n  @Interval(5000)\n  handleInterval() {\n    this.logger.log('Running interval task...');\n  }\n\n  // 超时任务：启动后 10 秒执行\n  @Timeout(10000)\n  handleTimeout() {\n    this.logger.log('Running timeout task...');\n  }\n}\n```",
+  "best_practices": ["使用 Cron 表达式定义复杂调度", "在任务中添加日志记录", "处理任务异常避免影响其他任务"],
+  "common_mistakes": ["Cron 表达式格式错误", "不处理长时间运行的任务"],
+  "error_cases": [{"error": "Task not executing", "solution": "检查 Cron 表达式和模块配置"}, {"error": "Task timeout", "solution": "优化任务逻辑或拆分为更小的任务"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["module"], "next_skills": [], "related_skills": ["bull-nestjs"], "scenarios": ["定时任务", "数据清理", "报表生成"]},
+  "related_terms": ["bull-nestjs"],
+  "tags": ["scheduling", "cron", "tasks"],
+  "source": "https://docs.nestjs.com/techniques/task-scheduling"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "docker_non_root_user",
+  "term": "Non-root User",
+  "translation": "非 root 用户运行",
+  "layer": "安全层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "在 Dockerfile 中通过 USER 指令指定非 root 用户运行容器进程，降低容器逃逸后的安全风险。",
+  "actual_meaning": "默认 Docker 容器以 root 运行，一旦发生容器逃逸攻击者将获得主机 root 权限。使用非 root 用户是容器安全的基本要求。",
+  "when_used": "所有生产容器、Web 应用容器、微服务部署、安全合规要求。",
+  "example": "RUN addgroup -S app && adduser -S app -G app\nUSER app\nCMD [\"./app\"]",
+  "best_practices": ["所有生产镜像使用非 root 用户", "在 Dockerfile 中创建专用用户", "使用 --user 参数运行时指定用户", "配合 securityContext 在 K8s 中强制"],
+  "common_mistakes": ["创建用户后忘记设置文件权限", "应用需要绑定低端口但非 root 无法使用", "在构建阶段使用 USER 导致安装失败"],
+  "error_cases": [{"error": "permission denied", "solution": "RUN chown -R app:app /app 或使用 --chmod"}, {"error": "bind: permission denied on port 80", "solution": "使用 >1024 端口或 setcap 授权"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dockerfile", "docker-security"], "next_skills": ["rootless-docker", "seccomp-profile"], "related_skills": ["docker-security", "rootless-docker"], "scenarios": ["生产部署", "安全加固", "K8s Pod 安全"]},
+  "related_terms": ["docker-security", "rootless-docker", "seccomp-profile", "dockerfile"],
+  "tags": ["docker", "security", "user", "production"],
+  "source": "https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#user"
+}

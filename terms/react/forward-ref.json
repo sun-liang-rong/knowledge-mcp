@@ -1,0 +1,25 @@
+{
+  "id": "react_forward_ref",
+  "term": "forwardRef",
+  "translation": "Ref转发",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "React API，允许组件将ref转发给子组件的DOM元素",
+  "actual_meaning": "forwardRef让父组件直接访问子组件内部的DOM元素。常用于需要直接操作子组件DOM的场景，如表单焦点管理、测量元素尺寸等",
+  "when_used": "1. 表单组件焦点管理\n2. 测量元素尺寸\n3. 触发子组件DOM动画\n4. 集成第三方DOM库",
+  "example": "```jsx\nimport { forwardRef, useRef } from 'react';\n\nconst FancyInput = forwardRef((props, ref) => (\n  <div className=\"fancy-input\">\n    <input ref={ref} {...props} />\n  </div>\n));\n\nfunction Parent() {\n  const inputRef = useRef(null);\n  const focusInput = () => inputRef.current.focus();\n  return (\n    <>\n      <FancyInput ref={inputRef} placeholder=\"Type here...\" />\n      <button onClick={focusInput}>Focus Input</button>\n    </>\n  );\n}\n```",
+  "best_practices": ["仅在需要直接DOM访问时使用", "配合useImperativeHandle限制暴露的方法", "TypeScript中正确声明类型"],
+  "common_mistakes": ["过度使用forwardRef", "不处理ref为null的情况", "暴露过多DOM操作"],
+  "error_cases": [{"error": "Function components cannot have refs", "solution": "使用forwardRef包装组件"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["react-refs", "react-components"],
+    "next_skills": ["use-imperative-handle", "compound-components"],
+    "related_skills": ["use-ref", "use-imperative-handle"],
+    "scenarios": ["表单组件", "组件库开发"]
+  },
+  "related_terms": ["components", "refs"],
+  "tags": ["forwardRef", "Ref转发", "React"],
+  "source": "React官方文档"
+}

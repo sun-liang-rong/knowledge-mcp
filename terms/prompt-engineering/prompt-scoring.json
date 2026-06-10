@@ -1,0 +1,19 @@
+{
+  "id": "prompt_engineering_prompt_scoring",
+  "term": "Prompt Scoring",
+  "translation": "提示评分",
+  "layer": "最佳实践层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "对prompt的质量和效果进行量化评估的方法和流程。",
+  "actual_meaning": "系统化评估prompt效果的手段。可以用LLM-as-Judge(让另一个LLM评分)、人工评分、或自动化指标(准确率、格式符合率等)来评估。",
+  "when_used": "迭代优化prompt时评估改进效果；对比不同prompt版本；上线前的质量把关；团队协作时的标准统一。",
+  "example": "# LLM-as-Judge评分\njudge_prompt = \"\"\"请评估以下AI回复的质量，从1-5分打分。\n\n评估维度：\n1. 准确性(1-5): 信息是否正确\n2. 完整性(1-5): 是否回答了所有问题\n3. 格式(1-5): 是否符合要求的格式\n4. 有用性(1-5): 对用户是否有实际帮助\n\n问题: {question}\nAI回复: {response}\n\n输出JSON: {\"accuracy\": N, \"completeness\": N, \"format\": N, \"usefulness\": N, \"overall\": N}\"\"\"\n\n# 自动化评分\nmetrics = {\n    'format_compliance': check_json_format(output),\n    'length_compliance': 100 <= len(output) <= 200,\n    'keyword_coverage': count_keywords(output, required_keywords)\n}",
+  "best_practices": ["建立标准化的评分维度和标准", "使用多个评估方法交叉验证", "保留评估记录用于版本对比", "定期用新测试用例评估(防过拟合)"],
+  "common_mistakes": ["只用一个测试用例评估", "评分标准不一致导致无法对比", "忽略边界情况的评估"],
+  "error_cases": [{"error": "评分结果波动大", "solution": "增加测试用例数量，使用多评估者"}, {"error": "高分prompt在实际场景中效果差", "solution": "确保测试用例覆盖真实使用场景"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-optimization"], "next_skills": ["ab-testing-prompts", "prompt-versioning"], "related_skills": ["ab-testing-prompts", "prompt-optimization"], "scenarios": ["prompt优化", "质量保证"]},
+  "related_terms": ["prompt-optimization", "ab-testing-prompts", "prompt-versioning"],
+  "tags": ["评估", "质量", "工程化"],
+  "source": "Prompt Engineering最佳实践"
+}

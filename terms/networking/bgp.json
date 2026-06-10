@@ -1,0 +1,19 @@
+{
+  "id": "networking_bgp",
+  "term": "BGP (Border Gateway Protocol)",
+  "translation": "边界网关协议",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "expert",
+  "definition": "互联网核心路由协议，用于在自治系统（AS）之间交换路由信息",
+  "actual_meaning": "BGP 是互联网的路由基础，ISP 之间通过 BGP 交换路由表，决定数据包在互联网上的传输路径",
+  "when_used": "ISP 互联、多线接入、Anycast 部署、云服务多出口",
+  "example": "# BGP 配置示例（Cisco）\nrouter bgp 65001\n  neighbor 203.0.113.1 remote-as 65002\n  network 192.168.0.0 mask 255.255.0.0\n# 查看 BGP 路由\nshow ip bgp summary\nshow ip bgp neighbors",
+  "best_practices": ["使用路由过滤防止路由泄露", "配置 BGP 认证防止劫持", "监控 BGP 会话状态"],
+  "common_mistakes": ["未配置路由过滤导致路由泄露", "BGP 配置错误导致路由黑洞", "未监控 BGP 状态导致故障延迟发现"],
+  "error_cases": [{"error": "BGP 路由泄露导致流量黑洞", "solution": "使用 RPKI 验证路由来源，配置 prefix-list 过滤非法路由"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["ospf"], "next_skills": ["anycast", "mpls"], "related_skills": ["ospf", "mpls", "sdwan"], "scenarios": ["ISP 互联", "多线接入", "Anycast 部署"]},
+  "related_terms": ["ospf", "mpls", "anycast"],
+  "tags": ["bgp", "routing", "isp", "internet"],
+  "source": "RFC 4271"
+}

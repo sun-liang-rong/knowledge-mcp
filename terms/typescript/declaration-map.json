@@ -1,0 +1,19 @@
+{
+  "id": "typescript_declaration_map",
+  "term": "Declaration Map",
+  "translation": "声明文件映射",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "advanced",
+  "definition": "declarationMap 选项生成 .d.ts.map 文件，将声明文件映射回原始 TypeScript 源码。",
+  "实际含义": "开启 declarationMap 后，IDE 可以从 .d.ts 文件跳转到原始 .ts 源码，而非仅跳转到声明文件。提升库使用者的开发体验。",
+  "when_used": "开发 npm 库、monorepo 内部包、需要源码级调试时。",
+  "example": "// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"declaration\": true,\n    \"declarationMap\": true,\n    \"sourceMap\": true,\n    \"outDir\": \"./dist\"\n  }\n}\n\n// 发布时包含源码\n// package.json\n{\n  \"files\": [\"dist\", \"src\"]\n}",
+  "best_practices": ["库项目同时开启 sourceMap 和 declarationMap", "发布时包含 src 目录", "配合 source-map-ts 使用"],
+  "common_mistakes": ["未开启 declaration 就使用 declarationMap", "发布时不包含源码导致映射无效", "混淆 declarationMap 和 sourceMap"],
+  "error_cases": [{"error": "Go to definition 只跳转到 .d.ts", "solution": "开启 declarationMap 并确保 npm 包包含源码文件"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["composite-project"], "next_skills": [], "related_skills": ["source-map-ts"], "scenarios": ["库开发", "调试体验", "monorepo"]},
+  "related_terms": ["source-map-ts", "composite-project"],
+  "tags": ["tsconfig", "declaration", "debugging"],
+  "source": "https://www.typescriptlang.org/tsconfig#declarationMap"
+}

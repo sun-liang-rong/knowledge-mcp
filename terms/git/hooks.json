@@ -1,0 +1,32 @@
+{
+  "id": "git_hooks",
+  "term": "Git Hooks (Git钩子)",
+  "translation": "Git钩子",
+  "layer": "术语层",
+  "category": "git",
+  "sub_category": "自动化",
+  "difficulty": "intermediate",
+  "definition": "Git提供的在特定事件（如提交、推送、合并等）发生时自动触发执行自定义脚本的机制，用于强制执行代码规范、自动化测试和工作流控制。",
+  "actual_meaning": "Git Hooks存放在.git/hooks目录下，是普通的可执行脚本文件。常用的客户端钩子包括：pre-commit（提交前运行，常用于代码lint和格式化）、commit-msg（验证提交信息格式）、pre-push（推送前运行测试）。服务端钩子包括pre-receive、post-receive等。现代项目通常使用Husky等工具来管理Git Hooks，使其可以随项目代码一起版本控制和分发。",
+  "when_used": "1. 提交代码前自动运行ESLint/Prettier格式化\n2. 验证Commit Message是否符合规范（如Conventional Commits）\n3. 推送前自动运行单元测试\n4. 部署时通过服务端post-receive钩子自动构建",
+  "example": "```bash\n# .husky/pre-commit（使用Husky管理）\nnpx lint-staged\n\n# .husky/commit-msg（验证提交信息）\nnpx --no -- commitlint --edit $1\n\n# 原生Git Hook示例\n# .git/hooks/pre-commit\n#!/bin/sh\nnpm run lint\nif [ $? -ne 0 ]; then\n  echo \"Lint failed. Commit aborted.\"\n  exit 1\nfi\n\n# package.json 中配置 Husky 和 lint-staged\n# {\n#   \"husky\": {\n#     \"hooks\": {\n#       \"pre-commit\": \"lint-staged\",\n#       \"commit-msg\": \"commitlint -E HUSKY_GIT_PARAMS\"\n#     }\n#   },\n#   \"lint-staged\": {\n#     \"*.js\": [\"eslint --fix\", \"prettier --write\"],\n#     \"*.css\": [\"prettier --write\"]\n#   }\n# }\n\n# 常用的Git Hooks\n# pre-commit: 提交前执行，返回非0阻止提交\n# prepare-commit-msg: 编辑器打开前执行\n# commit-msg: 提交信息写入后执行\n# pre-push: 推送前执行\n# post-merge: 合并后执行（常用于npm install）\n# post-checkout: 切换分支后执行\n```",
+  "common_misunderstanding": "1. 认为.git/hooks下的脚本会被git push推送：Git Hooks是本地的，不会随仓库分发，需要使用Husky等工具管理\n2. 认为可以绕过Git Hooks：虽然可以用--no-verify跳过，但团队应建立规范不应随意跳过",
+  "error_cases": [
+    {
+      "error": "Permission denied when running hook",
+      "description": "钩子脚本没有执行权限",
+      "solution": "执行chmod +x .git/hooks/pre-commit赋予脚本执行权限"
+    },
+    {
+      "error": "Hook not running after clone",
+      "description": "克隆仓库后钩子没有自动生效",
+      "solution": "如果使用Husky，执行npm install时会自动安装hooks；原生hooks需要手动复制"
+    }
+  ],
+  "related_terms": ["husky", "lint-staged", "commitlint", "ci-cd"],
+  "tags": ["git", "自动化", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

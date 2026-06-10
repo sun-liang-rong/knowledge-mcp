@@ -1,0 +1,24 @@
+{
+  "id": "ts_typeof",
+  "term": "typeof",
+  "translation": "类型查询",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "TypeScript",
+  "difficulty": "intermediate",
+  "definition": "typeof 是 TypeScript 的类型查询操作符，用于在类型上下文中获取变量或属性的类型。它与 JavaScript 的 typeof 运算符语法相同，但在类型位置使用时返回的是 TypeScript 类型而非字符串。",
+  "actual_meaning": "TypeScript 的 typeof 在类型上下文中使用时，会提取值的类型信息。它常用于从已有值中获取类型，避免重复定义类型。与 keyof 结合使用可以实现强大的类型操作。typeof 在类型位置和值位置的行为完全不同：类型位置返回类型，值位置（JavaScript）返回字符串。",
+  "when_used": "1. 从已有变量或对象中提取类型，避免重复定义\n2. 配合 keyof 获取对象属性的联合类型\n3. 获取函数签名的类型\n4. 在泛型中引用已有值的类型",
+  "example": "```typescript\nconst config = {\n  host: 'localhost',\n  port: 3000,\n  debug: true\n};\n\ntype Config = typeof config;\n// { host: string; port: number; debug: boolean }\n\ntype ConfigKeys = keyof typeof config;\n// 'host' | 'port' | 'debug'\n\n// 获取函数类型\nfunction greet(name: string): string {\n  return `Hello, ${name}`;\n}\ntype GreetFn = typeof greet;\n// (name: string) => string\n\n// 从运行时值推断类型\nconst routes = {\n  home: '/',\n  about: '/about',\n  contact: '/contact'\n} as const;\ntype Route = typeof routes[keyof typeof routes];\n// '/' | '/about' | '/contact'\n```",
+  "common_misunderstanding": "1. 混淆 TypeScript 的 typeof 和 JavaScript 的 typeof——前者在类型位置返回类型，后者在值位置返回字符串\n2. 以为 typeof 只能用于基本类型——可以用于任何值，包括对象、函数、数组等\n3. 忘记 as const 会影响 typeof 的结果——使用 as const 后 typeof 会返回更窄的字面量类型",
+  "error_cases": [
+    {"error": "'typeof' expressions are not permitted in this context", "description": "在不允许使用 typeof 的位置使用了它", "solution": "typeof 只能在类型注解、类型别名等类型上下文中使用"},
+    {"error": "Cannot find name 'xxx'", "description": "typeof 引用了不存在的变量", "solution": "确保变量在使用 typeof 之前已声明"}
+  ],
+  "related_terms": ["keyof", "type-inference", "mapped-types", "as-const"],
+  "tags": ["typescript", "类型系统", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

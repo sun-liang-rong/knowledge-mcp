@@ -1,0 +1,19 @@
+{
+  "id": "frontend_mouse_events",
+  "term": "Mouse Events",
+  "translation": "鼠标事件",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "beginner",
+  "definition": "鼠标事件在用户使用鼠标与页面交互时触发，包括 click、dblclick、mousedown、mouseup、mousemove、mouseenter、mouseleave 等。",
+  "actual_meaning": "mouseenter/mouseleave 不冒泡且不触发子元素，mouseover/mouseout 会冒泡。推荐在大多数场景使用 pointer-events 替代。",
+  "when_used": "点击交互、悬停效果、拖拽操作、右键菜单时。",
+  "example": "const btn = document.getElementById('btn');\nbtn.addEventListener('click', (e) => {\n  console.log(`点击位置: ${e.clientX}, ${e.clientY}`);\n  console.log(`按下了: ${e.button}`); // 0=左键\n});",
+  "best_practices": ["使用 pointer-events 替代鼠标事件以支持触屏", "mouseenter/mouseleave 处理悬停避免冒泡问题", "使用 event.button 区分鼠标按键"],
+  "common_mistakes": ["混淆 mouseover 和 mouseenter 的冒泡行为", "mousemove 未做节流处理", "在触屏设备上仅依赖鼠标事件"],
+  "error_cases": [{"error": "悬停效果在子元素上闪烁", "solution": "使用 mouseenter/mouseleave 替代 mouseover/mouseout 避免冒泡触发"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["html"], "next_skills": ["pointer-events", "drag-drop-api"], "related_skills": ["keyboard-events", "touch-events"], "scenarios": ["UI 交互", "悬停效果", "拖拽操作"]},
+  "related_terms": ["pointer-events", "touch-events", "keyboard-events"],
+  "tags": ["events", "mouse", "dom"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-retry",
+  "term": "LangGraph Retry",
+  "translation": "LangGraph重试",
+  "layer": "最佳实践层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中处理暂时性错误的重试机制，当LLM API调用、工具执行等失败时自动重试，支持指数退避和最大重试次数。",
+  "实际_meaning": "在实际开发中用于处理LLM API限流、网络抖动、暂时性服务不可用等可恢复的错误。",
+  "实际_meaning": "在实际开发中用于处理LLM API限流、网络抖动、暂时性服务不可用等可恢复的错误。",
+  "when_used": "LLM API调用失败、工具执行暂时性错误、网络不稳定时使用。",
+  "example": "from langchain_core.runnables import RunnableLambda\nimport time\n\ndef retry_with_backoff(func, max_retries=3):\n    def wrapper(*args, **kwargs):\n        for attempt in range(max_retries):\n            try:\n                return func(*args, **kwargs)\n            except Exception as e:\n                if attempt == max_retries - 1:\n                    raise\n                time.sleep(2 ** attempt)\n    return wrapper\n\n# 或使用tenacity库\nfrom tenacity import retry, stop_after_attempt, wait_exponential\n@retry(stop=stop_after_attempt(3), wait=wait_exponential(min=1, max=10))\ndef call_llm(prompt):\n    return llm.invoke(prompt)",
+  "best_practices": ["使用指数退避避免加重服务压力", "设置最大重试次数避免无限重试", "区分可重试和不可重试的错误"],
+  "common_mistakes": ["重试间隔太短导致API限流加重", "对所有错误都重试（包括不可恢复的错误）", "未设置最大重试次数导致无限循环"],
+  "error_cases": [{"error": "重试后仍然失败", "solution": "检查错误类型，如果是不可恢复错误（如认证失败）则不重试，增加退避时间"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_error-handling", "langgraph_tool-node"], "next_skills": ["langgraph_timeout", "langgraph_fault-tolerance"], "related_skills": ["langgraph_timeout", "langgraph_error-handling"], "scenarios": ["API限流", "网络错误", "暂时性故障"]},
+  "related_terms": ["tenacity", "exponential-backoff", "rate-limit", "error-handling"],
+  "tags": ["重试", "容错", "指数退避", "稳定性"],
+  "source": "LangGraph官方文档"
+}

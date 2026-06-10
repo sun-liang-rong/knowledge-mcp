@@ -1,0 +1,25 @@
+{
+  "id": "js_async_await",
+  "term": "async/await",
+  "translation": "async/await",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "基于Promise的异步编程语法糖。",
+  "actual_meaning": "async/await让异步代码看起来像同步代码，提高了可读性和可维护性。async函数总是返回Promise，await用于等待Promise完成。它是处理异步操作的现代方式，比Promise链更清晰。",
+  "when_used": "1. 异步操作处理\n2. 网络请求\n3. 文件操作\n4. 数据库查询\n5. 串行异步任务",
+  "example": "```javascript\n// 1. 基础用法\nasync function fetchData() {\n  const response = await fetch('/api/data');\n  const data = await response.json();\n  return data;\n}\n\n// 2. 错误处理\nasync function fetchData() {\n  try {\n    const response = await fetch('/api/data');\n    return await response.json();\n  } catch (error) {\n    console.error(error);\n  }\n}\n\n// 3. 并发执行\nasync function fetchAll() {\n  const [users, posts] = await Promise.all([\n    fetch('/api/users').then(r => r.json()),\n    fetch('/api/posts').then(r => r.json())\n  ]);\n  return { users, posts };\n}\n\n// 4. 循环中的异步\nasync function processItems(items) {\n  const results = [];\n  for (const item of items) {\n    const result = await processItem(item);\n    results.push(result);\n  }\n  return results;\n}\n\n// 5. 并发循环\nasync function processItemsParallel(items) {\n  return Promise.all(items.map(item => processItem(item)));\n}\n\n// 6. 顶层await (ES2022)\nconst data = await fetch('/api/data');\n```",
+  "best_practices": ["使用try/catch处理错误", "并发执行使用Promise.all", "避免不必要的await"],
+  "common_mistakes": ["忘记await", "串行执行可并发任务", "不处理错误"],
+  "error_cases": [{"error": "忘记await导致Promise对象", "solution": "检查是否需要await"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "promise"],
+    "next_skills": ["error_handling", "performance_optimization"],
+    "related_skills": ["promise", "event_loop", "error_handling"],
+    "scenarios": ["异步操作", "网络请求", "数据处理"]
+  },
+  "related_terms": ["promise", "generator", "coroutine", "try_catch"],
+  "tags": ["JavaScript", "异步", "async/await"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

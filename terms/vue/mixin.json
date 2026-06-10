@@ -1,0 +1,19 @@
+{
+  "id": "vue_mixin",
+  "term": "Mixin",
+  "translation": "混入",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "intermediate",
+  "definition": "混入是Vue 2中分发组件可复用功能的灵活方式，将多个组件的共同选项合并到一个对象中。Vue 3中已被组合式函数取代。",
+  "actual_meaning": "在Vue 3的Composition API中已被composable函数取代，混入存在命名冲突、来源不明确、隐式依赖等问题。仅在维护Vue 2遗留代码时使用。",
+  "when_used": "维护Vue 2旧项目时使用。新项目应使用composable函数替代。",
+  "example": "// Vue 2 mixin（已过时）\nconst myMixin = {\n  data() { return { count: 0 } },\n  methods: { increment() { this.count++ } }\n}\nexport default { mixins: [myMixin] }",
+  "best_practices": ["新项目使用composable替代", "避免全局混入", "混入中使用明确的属性名避免冲突"],
+  "common_mistakes": ["多个混入同名属性冲突导致行为不可预测", "混入间存在隐式依赖难以维护", "滥用全局混入污染所有组件"],
+  "error_cases": [{"error": "混入的data属性与组件data同名被覆盖", "solution": "使用composable替代混入，或确保命名空间不冲突"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vue_options-api", "vue_component"], "next_skills": ["vue_composition-api", "vue_composable"], "related_skills": ["vue_composition-api", "vue_composable"], "scenarios": ["Vue 2维护", "代码复用"]},
+  "related_terms": ["composable", "composition-api", "extends", "global-mixin"],
+  "tags": ["混入", "代码复用", "Vue 2", "过时"],
+  "source": "Vue.js官方文档"
+}

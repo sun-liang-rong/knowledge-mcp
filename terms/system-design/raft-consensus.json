@@ -1,0 +1,19 @@
+{
+  "id": "system-design_raft-consensus",
+  "term": "Raft Consensus",
+  "translation": "Raft共识算法",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "一种易于理解的分布式共识算法，通过Leader选举、日志复制和安全性保证实现与Paxos等价的共识效果，被etcd、Consul等广泛采用。",
+  "actual_meaning": "Raft在实际开发中是分布式系统实现一致性的首选算法，通过Leader+Followers模型简化了理解和实现，Node.js的etcd客户端直接使用Raft。",
+  "when_used": "当需要实现分布式配置管理、分布式锁、选主或状态机复制时使用Raft算法。",
+  "example": "// Raft核心概念\n// 1. Leader选举: Follower超时未收到心跳 -> Candidate -> 投票 -> Leader\n// 2. 日志复制: Leader接收写请求 -> 追加日志 -> 复制到多数派 -> 提交\n// 3. 安全性: 只有包含所有已提交日志的节点才能当选Leader\n\n// etcd使用Raft\ndocker run -d --name etcd \\\n  -e ETCD_INITIAL_CLUSTER_STATE=new \\\n  quay.io/coreos/etcd\n\n// 客户端操作 (通过Raft保证一致性)\nEtcdClient client = EtcdClient.forEndpoint(\"localhost:2379\");\nclient.put(KeyValue.newBuilder().setKey(\"/config/db\")\n  .setValue(\"host=localhost\").build());\n// 写操作会通过Leader复制到多数派",
+  "best_practices": ["设置合理的选举超时避免频繁选主", "监控Leader的任期(Term)和日志一致性", "使用PreVote机制减少不必要的选举", "合理配置日志压缩策略"],
+  "common_mistakes": ["选举超时设置过短导致频繁选主", "不理解日志匹配(Log Matching)属性", "忽略网络分区对集群的影响"],
+  "error_cases": [{"error": "频繁Leader切换导致可用性下降", "solution": "增加选举超时时间，检查网络稳定性"}, {"error": "日志不一致导致复制延迟", "solution": "Leader会自动修复Followers的日志，监控一致性检查"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_paxos", "system-design_distributed-systems"], "next_skills": [], "related_skills": ["system-design_zab-protocol"], "scenarios": ["分布式配置中心", "分布式锁", "选主协议", "状态机复制"]},
+  "related_terms": ["paxos", "zab-protocol", "consensus", "etcd"],
+  "tags": ["distributed", "consensus", "raft"],
+  "source": "In Search of an Understandable Consensus Algorithm - Ongaro"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rag_graph_retrieval",
+  "term": "Graph Retrieval",
+  "translation": "图检索",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "利用图结构存储和检索知识，通过图遍历发现实体间关系和隐含连接",
+  "actual_meaning": "在实际开发中，将文档中的实体和关系构建为知识图谱，通过图查询和遍历找到与查询相关的多跳关系",
+  "when_used": "当查询涉及实体关系、因果链条或多跳推理时",
+  "example": "```python\ndef graph_retrieval(query):\n    # 提取查询中的实体\n    entities = extract_entities(query)\n    \n    # 在图中定位实体\n    entity_nodes = [graph.find_node(e) for e in entities]\n    \n    # 扩展邻域\n    subgraph = set()\n    for node in entity_nodes:\n        neighbors = graph.bfs(node, depth=2)\n        subgraph.update(neighbors)\n    \n    # 图遍历找相关路径\n    paths = graph.find_paths(entities, query)\n    \n    # 转换为文本上下文\n    context = subgraph_to_text(subgraph, paths)\n    return context\n```",
+  "best_practices": ["维护高质量的实体和关系抽取", "支持多跳图遍历", "图检索结果与向量检索融合", "定期更新图谱数据"],
+  "common_mistakes": ["图构建质量低影响检索效果", "遍历深度过大产生噪声", "未处理图中的歧义实体"],
+  "error_cases": [{"error": "图中实体消歧错误导致检索偏差", "solution": "实现实体消歧模块，结合上下文确认实体身份"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["knowledge-graph-retrieval"], "next_skills": [], "related_skills": ["entity-retrieval", "multi-hop-retrieval"], "scenarios": ["关系推理", "知识图谱问答", "实体分析"]},
+  "related_terms": ["knowledge-graph-retrieval", "entity-retrieval", "graph-rag"],
+  "tags": ["retrieval", "graph", "knowledge-graph", "relationship"],
+  "source": "Graph-based RAG Research"
+}

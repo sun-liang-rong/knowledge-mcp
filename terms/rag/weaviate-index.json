@@ -1,0 +1,19 @@
+{
+  "id": "rag_weaviate-index",
+  "term": "Weaviate Index",
+  "translation": "Weaviate向量索引",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "Weaviate开源向量数据库的索引系统，基于HNSW算法，支持多模态数据、GraphQL查询和自动向量化。",
+  "actual_meaning": "Weaviate在实际开发中以多模态支持和GraphQL接口著称，内置向量化模块简化了RAG管道的构建。",
+  "when_used": "当需要多模态向量检索、GraphQL接口或内置向量化能力时使用Weaviate。",
+  "example": "// Weaviate使用\nimport weaviate from 'weaviate-ts-client';\n\nconst client = weaviate.client({\n  scheme: 'https',\n  host: 'your-cluster.weaviate.network',\n  apiKey: new weaviate.ApiKey('YOUR_API_KEY')\n});\n\n// 创建集合\nawait client.schema\n  .classCreator()\n  .withClass({\n    class: 'Document',\n    vectorizer: 'text2vec-openai',  // 内置向量化\n    properties: [\n      { name: 'content', dataType: ['text'] },\n      { name: 'source', dataType: ['string'] }\n    ]\n  })\n  .do();\n\n// GraphQL查询\nconst result = await client.graphql\n  .get()\n  .withClassName('Document')\n  .withNearVector({ vector: queryEmbedding })\n  .withWhere({\n    operator: 'Equal',\n    path: ['source'],\n    valueString: 'guide.pdf'\n  })\n  .withLimit(10)\n  .do();",
+  "best_practices": ["利用内置向量化模块简化流程", "使用GraphQL进行复杂查询", "配置HNSW参数优化性能", "利用多模态能力处理图片"],
+  "common_mistakes": ["不利用内置向量化导致重复工作", "GraphQL查询过于复杂", "忽略HNSW参数调优"],
+  "error_cases": [{"error": "向量化失败", "solution": "检查向量化模块配置和API密钥"}, {"error": "查询性能差", "solution": "优化HNSW参数，添加过滤条件"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rag_vector-index"], "next_skills": [], "related_skills": ["rag_pinecone-index", "rag_qdrant-index"], "scenarios": ["多模态RAG", "GraphQL接口", "自动向量化"]},
+  "related_terms": ["vector-index", "vector-database", "graphql"],
+  "tags": ["index", "weaviate", "multimodal"],
+  "source": "Weaviate文档"
+}

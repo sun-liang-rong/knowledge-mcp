@@ -1,0 +1,19 @@
+{
+  "id": "docker_scout",
+  "term": "Docker Scout",
+  "translation": "Docker 安全扫描",
+  "layer": "工具层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "Docker 官方的镜像安全扫描和供应链管理工具，提供漏洞检测、SBOM 生成和策略合规检查。",
+  "actual_meaning": "Docker Scout 通过分析镜像层和依赖关系，识别已知 CVE 漏洞，帮助团队维护容器供应链安全。",
+  "when_used": "镜像发布前的安全审计、CI/CD 中集成安全检查、监控已部署镜像的新漏洞。",
+  "example": "docker scout cves myapp:latest\ndocker scout recommendations myapp:latest\n# 在 Docker Desktop 中查看 Scout 面板",
+  "best_practices": ["在 CI 流水线中集成 Scout 扫描", "定期扫描已部署的镜像", "配合 SBOM 生成满足合规要求", "设置漏洞严重级别阈值"],
+  "common_mistakes": ["忽略非关键漏洞的累积风险", "仅在构建时扫描而不持续监控", "未配置 Scout 账户导致功能受限"],
+  "error_cases": [{"error": "unable to scan image", "solution": "确认镜像已推送到支持的 registry 或本地存在"}, {"error": "authentication required", "solution": "运行 docker login 并确认 Scout 订阅状态"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-image", "docker-registry"], "next_skills": ["docker-security", "content-trust"], "related_skills": ["image-scan", "docker-security"], "scenarios": ["容器安全审计", "CI/CD 安全门禁", "合规性报告"]},
+  "related_terms": ["image-scan", "content-trust", "docker-security", "sbom"],
+  "tags": ["docker", "security", "scanning", "vulnerability"],
+  "source": "https://docs.docker.com/scout/"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "github_github-expression",
+  "term": "GitHub expression",
+  "translation": "GitHub Actions表达式",
+  "layer": "术语层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Actions的表达式语法，使用${{ }}包裹，支持上下文访问、函数调用、运算符和类型转换。",
+  "actual_meaning": "表达式是GitHub Actions的动态计算引擎。支持字符串、数字、布尔运算，内置format()、join()、contains()、startsWith()等函数，以及&&、||、!等逻辑运算符。",
+  "when_used": "1. 动态计算步骤参数\n2. 条件化执行\n3. 字符串操作和格式化\n4. 数组过滤和操作\n5. 类型转换和比较",
+  "example": "```yaml\nsteps:\n  # 字符串函数\n  - run: echo \"${{ format('Hello {0}!', github.actor) }}\"\n  - run: echo \"${{ contains(github.event.head_commit.message, 'deploy') }}\"\n  - run: echo \"${{ startsWith(github.ref, 'refs/tags/') }}\"\n  - run: echo \"${{ endsWith(matrix.os, 'latest') }}\"\n\n  # 数组操作\n  - run: echo \"${{ join(github.event.commits.*.message, ', ') }}\"\n  - run: echo \"${{ toJSON(matrix) }}\"\n\n  # 运算符\n  - run: echo \"${{ github.ref == 'refs/heads/main' }}\"\n  - run: echo \"${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}\"\n  - run: echo \"${{ !(matrix.os == 'windows-latest') }}\"\n\n  # 默认值和空值处理\n  - run: echo \"${{ inputs.env || 'staging' }}\"\n  - run: echo \"${{ github.event.pull_request.title || 'No title' }}\"\n\n  # 类型转换\n  - run: echo \"${{ fromJSON('{\"key\": \"value\"}').key }}\"\n  - run: echo \"${{ toJSON(steps.build.outputs) }}\"\n\n  # hashFiles函数\n  - run: echo \"${{ hashFiles('**/package-lock.json') }}\"\n\n  # 条件赋值\n  - run: echo \"${{ matrix.os == 'ubuntu-latest' && 'linux' || 'other' }}\"\n```",
+  "best_practices": ["用format()构建复杂字符串", "用fromJSON/toJSON处理JSON数据", "用hashFiles实现缓存键"],
+  "common_mistakes": ["字符串比较忘记用引号", "混淆==和=（表达式用==）", "不理解truthy/falsy值规则"],
+  "error_cases": [{"error": "Unexpected symbol", "solution": "检查${{ }}内语法，避免使用shell特殊字符"}, {"error": "Type mismatch", "solution": "确认比较双方类型一致，必要时显式转换"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["github-context"], "next_skills": ["github-if-condition"], "related_skills": ["github-default-variables"], "scenarios": ["动态工作流", "条件逻辑"]},
+  "related_terms": ["github-context", "github-if-condition", "github-default-variables"],
+  "tags": ["github", "actions", "expressions", "syntax"],
+  "source": "GitHub Actions文档 expressions"
+}

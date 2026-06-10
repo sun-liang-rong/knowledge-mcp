@@ -1,0 +1,19 @@
+{
+  "id": "ai_t_sne",
+  "term": "t-Distributed Stochastic Neighbor Embedding",
+  "translation": "t分布随机邻域嵌入",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "非线性降维方法，通过保持高维空间中数据点的邻域关系，将高维数据映射到低维空间用于可视化。",
+  "actual_meaning": "在实际开发中，t-SNE主要用于高维数据的2D/3D可视化，能很好地保持局部结构但不保持全局距离。不同运行结果可能不同，perplexity参数对结果影响大。",
+  "when_used": "高维数据可视化、探索数据聚类结构、展示模型嵌入时使用。",
+  "example": "from sklearn.manifold import TSNE\nimport matplotlib.pyplot as plt\ntsne = TSNE(n_components=2, perplexity=30, random_state=42)\nX_2d = tsne.fit_transform(X_high_dim)\nplt.scatter(X_2d[:, 0], X_2d[:, 1], c=labels, cmap='tab10')\nplt.title('t-SNE Visualization')",
+  "best_practices": ["先用PCA降到50维再用t-SNE", "尝试不同的perplexity值", "多次运行选择稳定结果"],
+  "common_mistakes": ["在高维数据上直接运行t-SNE", "过度解读t-SNE的簇间距离", "将t-SNE用于特征工程"],
+  "error_cases": [{"error": "t-SNE结果每次不同", "solution": "设置random_state，多次运行取稳定结果"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dimensionality-reduction", "pca"], "next_skills": ["umap"], "related_skills": ["pca", "umap"], "scenarios": ["数据可视化", "聚类探索"]},
+  "related_terms": ["pca", "umap", "dimensionality-reduction"],
+  "tags": ["visualization", "nonlinear", "embedding"],
+  "source": "van der Maaten & Hinton 2008"
+}

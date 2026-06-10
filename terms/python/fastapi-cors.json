@@ -1,0 +1,19 @@
+{
+  "id": "python_fastapi_cors",
+  "term": "FastAPI CORS Configuration",
+  "translation": "FastAPI CORS 跨域配置",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "FastAPI 中配置跨域资源共享（CORS）中间件，控制哪些域名可以访问 API，处理预检请求和响应头。",
+  "actual_meaning": "前后端分离部署时，浏览器会阻止跨域请求，需要通过 CORS 中间件添加正确的响应头来允许跨域访问。",
+  "when_used": "前后端分离部署、第三方 API 接入、微服务跨域调用等场景。",
+  "example": "from fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=['http://localhost:3000', 'https://example.com'],\n    allow_credentials=True,\n    allow_methods=['*'],\n    allow_headers=['*'],\n)",
+  "best_practices": ["生产环境指定具体的 allow_origins", "仅在需要时开启 allow_credentials", "限制 allow_methods 为实际使用的 HTTP 方法"],
+  "common_mistakes": ["使用 allow_origins=['*'] 配合 allow_credentials=True", "CORS 中间件添加顺序错误", "忘记处理 OPTIONS 预检请求"],
+  "error_cases": [{"error": "Access to XMLHttpRequest blocked by CORS policy", "solution": "检查 allow_origins 是否包含前端域名，确认中间件配置正确"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["fastapi"], "next_skills": ["fastapi-middleware-adv"], "related_skills": ["cors-backend"], "scenarios": ["前后端分离", "第三方接入", "微服务通信"]},
+  "related_terms": ["fastapi", "cors", "cross-origin", "middleware"],
+  "tags": ["fastapi", "cors", "security", "api"],
+  "source": "FastAPI 官方文档"
+}

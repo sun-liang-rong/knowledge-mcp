@@ -1,0 +1,21 @@
+{
+  "id": "cross_validation",
+  "term": "Cross Validation",
+  "translation": "交叉验证",
+  "layer": "框架层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "intermediate",
+  "definition": "交叉验证是一种模型评估方法，将数据分成多份，轮流使用其中一份作为验证集、其余作为训练集，多次评估取平均值以获得更可靠的性能估计。",
+  "actual_meaning": "在实际开发中，交叉验证是评估模型泛化能力的标准方法。最常用的是K折交叉验证（K-Fold），将数据分成K份，每次用K-1份训练、1份验证，重复K次。还有分层K折（Stratified K-Fold）保持各类别比例一致，适用于分类任务。交叉验证比单次划分训练/测试集更可靠，也是超参数调优的基础。",
+  "when_used": "1. 评估模型的泛化能力，避免单次划分的偶然性\n2. 超参数调优，结合GridSearchCV或RandomizedSearchCV\n3. 小数据集场景，充分利用有限数据\n4. 模型选择，比较不同算法的性能",
+  "example": "```python\nfrom sklearn.model_selection import (\n    cross_val_score, StratifiedKFold, GridSearchCV\n)\nfrom sklearn.ensemble import RandomForestClassifier\nimport numpy as np\n\n# K折交叉验证\nmodel = RandomForestClassifier(n_estimators=100, random_state=42)\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=cv, scoring='f1_weighted')\n\nprint(f\"5折交叉验证 F1: {scores.mean():.4f} +/- {scores.std():.4f}\")\n\n# 结合GridSearch进行超参数调优\nparam_grid = {'n_estimators': [50, 100, 200], 'max_depth': [3, 5, 10]}\ngrid_search = GridSearchCV(model, param_grid, cv=5, scoring='f1_weighted')\ngrid_search.fit(X, y)\nprint(f\"最佳参数: {grid_search.best_params_}\")\nprint(f\"最佳得分: {grid_search.best_score_:.4f}\")\n```",
+  "common_misunderstanding": "1. 在交叉验证之前做了数据预处理（如标准化），导致数据泄露\n2. 对时间序列数据使用随机K折，忽略了时间顺序导致用未来数据预测过去",
+  "error_cases": [{"error": "预处理中的数据泄露", "description": "在交叉验证前对整个数据集做标准化，验证集信息泄露到训练过程", "solution": "使用Pipeline将预处理和模型结合，确保每折独立预处理"}, {"error": "时间序列使用随机划分", "description": "时间序列数据随机划分导致用未来数据训练，评估结果虚高", "solution": "使用TimeSeriesSplit进行前向验证"}],
+  "related_terms": ["bias_variance", "hyperparameter_tuning", "model_selection", "feature_engineering"],
+  "tags": ["ai", "人工智能", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

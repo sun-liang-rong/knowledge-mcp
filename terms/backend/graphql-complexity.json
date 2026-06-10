@@ -1,0 +1,19 @@
+{
+  "id": "backend_graphql_complexity",
+  "term": "GraphQL Complexity Analysis",
+  "translation": "GraphQL 查询复杂度分析",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "通过计算查询中每个字段的复杂度来限制 GraphQL 查询的资源消耗，比深度限制更精确的防护手段。",
+  "actual_meaning": "每个字段有不同的复杂度成本，列表字段的复杂度还要乘以数量，总复杂度超过阈值则拒绝查询。",
+  "when_used": "需要精确控制 GraphQL API 资源消耗，防止昂贵查询影响整体服务性能。",
+  "example": "const { createComplexityRule } = require('graphql-query-complexity');\n\nconst rule = createComplexityRule({\n  maximumComplexity: 1000,\n  estimators: [\n    fieldExtensionsEstimator(),\n    simpleEstimator({ defaultComplexity: 1 })\n  ]\n});",
+  "best_practices": ["为每个字段设置合理的复杂度", "列表字段使用乘数计算", "提供复杂度查询端点供客户端预估"],
+  "common_mistakes": ["复杂度计算不准确", "阈值设置不合理", "未考虑数据库查询成本"],
+  "error_cases": [{"error": "Query complexity exceeds maximum of 1000", "solution": "减少查询字段或分批获取数据"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["graphql-depth-limit", "graphql-dataloader"], "next_skills": ["graphql-federation"], "related_skills": ["graphql-depth-limit"], "scenarios": ["API 性能防护", "成本控制", "查询优化"]},
+  "related_terms": ["graphql", "complexity", "query-cost", "rate-limiting"],
+  "tags": ["graphql", "performance", "complexity", "security"],
+  "source": "graphql-query-complexity"
+}

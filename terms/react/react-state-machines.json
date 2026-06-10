@@ -1,0 +1,20 @@
+{
+  "id": "react_react-state-machines",
+  "term": "State Machines in React",
+  "translation": "React状态机",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "在React中使用有限状态机管理复杂组件状态的技术，通过定义明确的状态和状态转换来避免无效状态和状态组合爆炸。",
+  "实际_meaning": "在实际开发中用于管理复杂UI状态（如多步骤表单、异步流程、复杂交互），使用XState等库实现可预测的状态转换。",
+  "实际_meaning": "在实际开发中用于管理复杂UI状态（如多步骤表单、异步流程、复杂交互），使用XState等库实现可预测的状态转换。",
+  "when_used": "复杂表单流程、多步骤向导、异步请求状态管理、复杂交互逻辑等场景。",
+  "example": "import { useMachine } from '@xstate/react'\nconst fetchMachine = createMachine({\n  initial: 'idle',\n  states: {\n    idle: { on: { FETCH: 'loading' } },\n    loading: { on: { SUCCESS: 'success', ERROR: 'error' } },\n    success: { on: { FETCH: 'loading' } },\n    error: { on: { RETRY: 'loading' } }\n  }\n})\nfunction DataFetcher() {\n  const [state, send] = useMachine(fetchMachine)\n  // state.matches('loading') 判断当前状态\n}",
+  "best_practices": ["使用XState可视化工具设计状态机", "将状态机与React组件分离", "使用状态机替代复杂的if-else逻辑"],
+  "common_mistakes": ["状态机设计过于复杂", "未考虑所有可能的状态转换", "在状态机外部直接修改状态"],
+  "error_cases": [{"error": "状态机卡在某个状态无法转换", "solution": "检查状态转换是否正确定义，确保事件名称匹配"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["react_state-management", "react_component"], "next_skills": ["react_xstate", "react_complex-forms"], "related_skills": ["react_state-management", "react_xstate"], "scenarios": ["复杂表单", "异步流程", "多步骤向导"]},
+  "related_terms": ["XState", "finite-state-machine", "statechart", "useMachine"],
+  "tags": ["状态机", "状态管理", "XState", "模式"],
+  "source": "XState文档"
+}

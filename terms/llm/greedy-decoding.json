@@ -1,0 +1,27 @@
+{
+  "id": "llm_greedy_decoding",
+  "term": "Greedy Decoding",
+  "translation": "贪心解码",
+  "layer": "概念层",
+  "category": "llm",
+  "sub_category": "大语言模型",
+  "difficulty": "intermediate",
+  "definition": "贪心解码是最简单的解码策略，每一步都选择概率最高的Token，确保输出最确定的结果。",
+  "actual_meaning": "贪心解码等价于temperature=0的采样，每步取argmax。优点是速度快、输出稳定、可复现；缺点是容易产生重复、缺乏多样性、可能错过全局最优序列。在需要精确和一致输出的场景（如代码生成、数据提取）中非常实用。",
+  "when_used": "1. 需要确定性输出的场景\n2. 代码生成和格式化输出\n3. 数据提取和分类任务\n4. 测试和调试时需要可复现结果",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# temperature=0 实现贪心解码\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[{\"role\": \"user\", \"content\": \"将以下JSON提取为Python字典: {\\\"name\\\": \\\"test\\\"}\"}],\n    temperature=0.0  # 贪心解码，输出最确定的结果\n)\n\nprint(response.choices[0].message.content)\n```",
+  "common_misunderstanding": "1. 贪心解码不保证全局最优，只保证每步局部最优\n2. temperature=0不一定完全确定性，某些模型仍有微小随机性",
+  "error_cases": [
+    {
+      "error": "输出重复单调",
+      "description": "贪心解码容易陷入重复模式",
+      "solution": "对创意任务使用带温度的采样而非贪心解码"
+    }
+  ],
+  "related_terms": ["decoding", "temperature", "sampling"],
+  "tags": ["llm", "大语言模型", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

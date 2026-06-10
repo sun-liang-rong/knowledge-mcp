@@ -1,0 +1,19 @@
+{
+  "id": "rag_splade",
+  "term": "SPLADE",
+  "translation": "SPLADE稀疏学习模型",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "通过学习稀疏词项权重生成可解释的稀疏表示，结合语义理解和传统倒排索引优势的检索模型",
+  "actual_meaning": "SPLADE学习每个token的重要性权重，生成稀疏向量表示，可以直接利用倒排索引进行高效检索，同时保留语义理解能力",
+  "when_used": "当需要语义理解能力但又要利用现有倒排索引基础设施时",
+  "example": "```python\nclass SPLADERetriever:\n    def __init__(self, model_name='splade-cocondenser-ensembledistil'):\n        self.model = SPLADEModel(model_name)\n    \n    def index(self, documents):\n        sparse_representations = []\n        for doc in documents:\n            # 生成稀疏表示 {term_id: weight}\n            sparse = self.model.encode_sparse(doc.text)\n            sparse_representations.append(sparse)\n        # 存入倒排索引\n        self.inverted_index.build(sparse_representations)\n    \n    def search(self, query, top_k=10):\n        query_sparse = self.model.encode_sparse(query)\n        # 利用倒排索引高效检索\n        candidates = self.inverted_index.retrieve(query_sparse)\n        # 计算相关性分数\n        scored = [(doc, dot_product(query_sparse, doc_sparse)) \n                  for doc, doc_sparse in candidates]\n        return sorted(scored, key=lambda x: x[1], reverse=True)[:top_k]\n```",
+  "best_practices": ["利用倒排索引实现高效检索", "稀疏表示天然可解释", "支持与BM25混合使用", "模型压缩减少计算开销"],
+  "common_mistakes": ["稀疏度过高影响检索效率", "权重校准不当", "未利用稀疏表示的可解释性"],
+  "error_cases": [{"error": "SPLADE模型在特定领域效果不佳", "solution": "在领域数据上微调SPLADE模型"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["bi-encoder", "bm25"], "next_skills": [], "related_skills": ["colbert", "bm25-adv"], "scenarios": ["语义检索", "混合检索", "可解释检索"]},
+  "related_terms": ["colbert", "bm25", "bi-encoder"],
+  "tags": ["splade", "sparse", "learned-sparse", "interpretable"],
+  "source": "SPLADE Research (Meta/Stanford)"
+}

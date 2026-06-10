@@ -1,0 +1,24 @@
+{
+  "id": "mcp_mcp_sampling",
+  "term": "MCP Sampling",
+  "translation": "MCP采样",
+  "layer": "框架层",
+  "category": "mcp",
+  "sub_category": "协议机制",
+  "difficulty": "advanced",
+  "definition": "MCP采样是Model Context Protocol中允许服务器请求客户端（MCP Host）执行LLM推理的一种机制，实现服务器端主动触发模型调用的能力。",
+  "actual_meaning": "MCP采样颠覆了传统的单向调用模式——不仅是客户端调用服务器，服务器也可以反向请求客户端进行模型推理。这使得MCP服务器能够在工具执行过程中需要模型决策时，利用宿主应用的模型能力来完成推理，而无需自行集成LLM。例如，一个代码分析服务器在发现复杂代码模式时，可以请求客户端的模型进行语义理解。采样请求由客户端最终决定是否批准，确保了用户对模型调用的控制权。",
+  "when_used": "1. MCP服务器在处理复杂任务时需要借助LLM进行推理决策\n2. 服务器需要利用宿主应用的模型能力，而非自行部署和管理LLM\n3. 实现需要多轮人机交互的复杂工具链",
+  "example": "```json\n// 服务器向客户端发送采样请求\n{\n  \"method\": \"sampling/createMessage\",\n  \"params\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": {\"type\": \"text\", \"text\": \"分析以下代码的复杂度...\"}\n      }\n    ],\n    \"maxTokens\": 1000,\n    \"includeContext\": \"thisServer\"\n  }\n}\n// 客户端决定是否批准并执行推理\n```",
+  "common_misunderstanding": "1. 以为MCP采样意味着服务器可以直接调用任意LLM，实际上它必须通过客户端代理执行，客户端可以拒绝请求\n2. 认为采样会绕过用户审批，实际上客户端应该在执行采样前获得用户批准",
+  "error_cases": [
+    {"error": "采样请求被客户端拒绝", "description": "宿主应用的安全策略不允许服务器请求模型推理", "solution": "确保MCP Host配置允许采样请求，或在服务器设计中将采样作为可选路径"},
+    {"error": "采样响应格式不符合预期", "description": "不同MCP Host返回的模型响应格式可能有差异", "solution": "在服务器端对采样响应进行健壮的解析和错误处理"}
+  ],
+  "related_terms": ["mcp_server", "mcp_client", "mcp_host", "tool_use"],
+  "tags": ["mcp", "协议机制", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

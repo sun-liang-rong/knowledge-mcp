@@ -1,0 +1,19 @@
+{
+  "id": "networking_wireguard",
+  "term": "WireGuard",
+  "translation": "WireGuard VPN",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "现代、高性能、简洁的 VPN 协议和软件",
+  "actual_meaning": "WireGuard 使用现代加密算法，代码量少（约 4000 行），性能优于 OpenVPN 和 IPsec，配置简单",
+  "when_used": "站点间 VPN、远程办公 VPN、容器网络、IoT 安全通信",
+  "example": "# 服务端配置\n# /etc/wireguard/wg0.conf\n[Interface]\nPrivateKey = <server-private-key>\nAddress = 10.0.0.1/24\nListenPort = 51820\nPostUp = iptables -A FORWARD -i wg0 -j ACCEPT\nPostDown = iptables -D FORWARD -i wg0 -j ACCEPT\n\n[Peer]\nPublicKey = <client-public-key>\nAllowedIPs = 10.0.0.2/32\n\n# 客户端配置\n[Interface]\nPrivateKey = <client-private-key>\nAddress = 10.0.0.2/24\nDNS = 8.8.8.8\n\n[Peer]\nPublicKey = <server-public-key>\nEndpoint = vpn.example.com:51820\nAllowedIPs = 0.0.0.0/0\nPersistentKeepalive = 25\n\n# 启动\nwg-quick up wg0\nwg show",
+  "best_practices": ["使用 wg-genconf 生成配置", "启用 PersistentKeepalive 保持连接", "限制 AllowedIPs 最小化隧道范围"],
+  "common_mistakes": ["密钥格式错误", "AllowedIPs 配置不当导致路由问题", "防火墙未开放 UDP 51820 端口"],
+  "error_cases": [{"error": "WireGuard 隧道无法建立", "solution": "检查密钥配对，确认防火墙允许 UDP 端口，检查 Endpoint 可达性"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vpn-net"], "next_skills": [], "related_skills": ["openvpn", "ipsec", "vpn-net"], "scenarios": ["现代 VPN 部署", "站点间互联"]},
+  "related_terms": ["openvpn", "ipsec", "vpn-net"],
+  "tags": ["vpn", "wireguard", "encryption"],
+  "source": "https://www.wireguard.com/"
+}

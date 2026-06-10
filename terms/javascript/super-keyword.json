@@ -1,0 +1,19 @@
+{
+  "id": "javascript_super_keyword",
+  "term": "super Keyword",
+  "translation": "super 关键字",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "super 关键字用于调用父类的构造函数或访问父类的方法。super() 调用父构造函数，super.method() 调用父类方法。",
+  "actual_meaning": "在类继承中，子类构造函数必须先调用 super() 才能使用 this。super 也用于在子类方法中调用被覆盖的父类方法。",
+  "when_used": "类继承中调用父构造函数、覆盖方法时调用父类原方法、对象字面量中引用原型方法。",
+  "example": "class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  speak() {\n    return `${this.name} makes a sound`;\n  }\n}\n\nclass Dog extends Animal {\n  constructor(name, breed) {\n    super(name); // 必须先调用 super\n    this.breed = breed;\n  }\n  speak() {\n    return super.speak() + ' - Woof!'; // 调用父类方法\n  }\n}\n\nconst dog = new Dog('Rex', 'Husky');\nconsole.log(dog.speak()); // 'Rex makes a sound - Woof!'\n\n// 对象字面量中使用\nconst parent = { greet() { return 'Hello'; } };\nconst child = {\n  __proto__: parent,\n  greet() {\n    return super.greet() + ' World';\n  }\n};",
+  "best_practices": ["子类构造函数必须在使用 this 之前调用 super()", "使用 super.method() 调用被覆盖的父类方法", "super 只能在派生类的构造函数和方法中使用", "super() 只能调用一次"],
+  "common_mistakes": ["子类构造函数忘记调用 super()", "在调用 super() 之前使用 this", "在普通函数中使用 super"],
+  "error_cases": [{"error": "Must call super constructor in derived class before accessing 'this'", "solution": "在子类构造函数的第一行调用 super()"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_class", "javascript_class_inheritance"], "next_skills": ["javascript_class_fields", "javascript_mixin_pattern"], "related_skills": ["javascript_prototype", "javascript_new_operator"], "scenarios": ["类继承", "方法覆盖", "构造函数链"]},
+  "related_terms": ["class-inheritance", "class", "extends", "constructor"],
+  "tags": ["super", "class", "inheritance", "es6"],
+  "source": "ECMAScript 2015"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "js_concurrent_features",
+  "term": "Concurrent Features",
+  "translation": "并发特性",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "React的并发渲染特性。",
+  "实际含义": "React并发特性允许React同时准备多个版本的UI，实现非阻塞渲染。它包括startTransition、useDeferredValue、Suspense等。并发特性提高了用户体验，特别是在大数据量渲染时。",
+  "when_used": "1. 大数据量渲染\n2. 搜索过滤\n3. 动画\n4. 路由切换\n5. 用户输入",
+  "example": "```javascript\n// 1. startTransition\nimport { startTransition } from 'react';\n\nfunction SearchBox() {\n  const [query, setQuery] = useState('');\n  const [results, setResults] = useState([]);\n  \n  const handleChange = (e) => {\n    setQuery(e.target.value);\n    startTransition(() => {\n      // 低优先级更新\n      setResults(filterResults(e.target.value));\n    });\n  };\n  \n  return (\n    <div>\n      <input value={query} onChange={handleChange} />\n      <Results results={results} />\n    </div>\n  );\n}\n\n// 2. useDeferredValue\nfunction SearchResults({ query }) {\n  const deferredQuery = useDeferredValue(query);\n  \n  return (\n    <div>\n      {deferredQuery ? (\n        <Results query={deferredQuery} />\n      ) : null}\n    </div>\n  );\n}\n\n// 3. Suspense\nfunction App() {\n  return (\n    <Suspense fallback={<Loading />}>\n      <SlowComponent />\n    </Suspense>\n  );\n}\n\n// 4. useTransition\nfunction TabContainer() {\n  const [isPending, startTransition] = useTransition();\n  const [tab, setTab] = useState('about');\n  \n  function selectTab(nextTab) {\n    startTransition(() => {\n      setTab(nextTab);\n    });\n  }\n  \n  return (\n    <div>\n      {isPending && <Spinner />}\n      <TabButton onClick={() => selectTab('about')} />\n      <TabButton onClick={() => selectTab('posts')} />\n      {tab === 'about' ? <About /> : <Posts />}\n    </div>\n  );\n}\n\n// 5. 好处\n// 非阻塞渲染\n// 更好的用户体验\n// 自动优先级\n// 支持中断\n```",
+  "best_practices": ["使用startTransition", "使用useDeferredValue", "理解优先级"],
+  "common_mistakes": ["不理解并发", "过度使用", "性能问题"],
+  "error_cases": [{"error": "并发特性错误", "solution": "检查React版本和用法"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "react"],
+    "next_skills": ["react_18", "performance_optimization"],
+    "related_skills": ["react", "suspense", "performance"],
+    "scenarios": ["大数据量", "搜索过滤", "用户输入"]
+  },
+  "related_terms": ["react", "suspense", "start_transition", "use_deferred_value"],
+  "tags": ["JavaScript", "并发特性", "React"],
+  "source": "React文档, React 18发布说明"
+}

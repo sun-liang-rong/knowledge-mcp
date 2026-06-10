@@ -1,0 +1,19 @@
+{
+  "id": "github_actions_runner",
+  "term": "GitHub Actions Runner",
+  "translation": "GitHub Actions 运行器",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "执行 GitHub Actions 工作流的计算环境，包括 GitHub 托管的共享运行器和用户自托管的专用运行器。",
+  "actual_meaning": "GitHub 托管运行器提供 ubuntu/windows/macos 环境，自托管运行器可在自有基础设施上运行，适合特殊硬件需求或安全要求。",
+  "when_used": "CI/CD 执行、自定义构建环境、GPU 计算、内网部署、合规环境。",
+  "example": "# 使用 GitHub 托管运行器\nruns-on: ubuntu-latest\n# 使用自托管运行器\nruns-on: [self-hosted, linux, gpu]\n# 使用标签匹配\nruns-on: [self-hosted, production]",
+  "best_practices": ["优先使用 GitHub 托管运行器", "自托管运行器使用标签管理", "运行器自动缩放节省成本", "定期更新运行器版本"],
+  "common_mistakes": ["自托管运行器安全配置不当", "未设置运行器标签导致作业分配错误", "共享运行器排队等待时间过长"],
+  "error_cases": [{"error": "no runners available", "solution": "检查自托管运行器是否在线且标签匹配"}, {"error": "runner job timeout", "solution": "增加 timeout-minutes 或优化构建流程"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["actions"], "next_skills": ["github-matrix"], "related_skills": ["actions-workflow", "github-artifacts"], "scenarios": ["CI/CD 执行", "自定义环境", "GPU 构建"]},
+  "related_terms": ["actions", "actions-workflow", "github-artifacts"],
+  "tags": ["github", "actions", "runner", "ci-cd"],
+  "source": "https://docs.github.com/en/actions/hosting-your-own-runners"
+}

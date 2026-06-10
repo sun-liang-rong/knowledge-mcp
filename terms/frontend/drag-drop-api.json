@@ -1,0 +1,19 @@
+{
+  "id": "frontend_drag_drop_api",
+  "term": "Drag and Drop API",
+  "translation": "拖放 API",
+  "layer": "术语层",
+  "category": "frontend",
+  "difficulty": "intermediate",
+  "definition": "HTML5 Drag and Drop API 提供了原生的拖放功能，允许用户通过拖拽在页面内或应用间传输数据。",
+  "actual_meaning": "拖放涉及 dragstart、drag、dragenter、dragover、dragleave、drop、dragend 等事件。dragover 必须 preventDefault 才能允许 drop。",
+  "when_used": "文件上传、列表排序、看板拖拽、跨窗口数据传输时。",
+  "example": "// 可拖拽元素\nelement.draggable = true;\nelement.addEventListener('dragstart', (e) => {\n  e.dataTransfer.setData('text/plain', item.id);\n});\n\n// 放置目标\ntarget.addEventListener('dragover', (e) => {\n  e.preventDefault(); // 必须阻止默认行为\n});\ntarget.addEventListener('drop', (e) => {\n  e.preventDefault();\n  const id = e.dataTransfer.getData('text/plain');\n  handleDrop(id);\n});",
+  "best_practices": ["dragover 中调用 preventDefault 允许放置", "使用 dataTransfer 管理传输数据", "提供拖拽视觉反馈（dragenter/dragleave）"],
+  "common_mistakes": ["忘记在 dragover 中 preventDefault", "不处理 dragend 清理状态", "在移动端不支持原生拖放"],
+  "error_cases": [{"error": "元素无法放置到目标区域", "solution": "确保 dragover 事件处理器中调用了 e.preventDefault()"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["pointer-events", "mouse-events"], "next_skills": ["clipboard-api"], "related_skills": ["touch-events"], "scenarios": ["文件拖拽上传", "列表排序", "看板拖拽"]},
+  "related_terms": ["clipboard-api", "pointer-events"],
+  "tags": ["api", "drag-drop", "dom"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API"
+}

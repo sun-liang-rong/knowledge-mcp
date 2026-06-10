@@ -1,0 +1,19 @@
+{
+  "id": "rag_bi_encoder",
+  "term": "Bi-Encoder",
+  "translation": "双编码器",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "分别对查询和文档进行独立编码，通过计算向量相似度进行匹配的模型架构",
+  "actual_meaning": "在实际RAG系统中，双编码器用于第一阶段快速检索，可以预计算文档向量索引，支持大规模实时检索",
+  "when_used": "用于RAG系统的第一阶段大规模召回，需要快速检索时",
+  "example": "```python\nfrom sentence_transformers import SentenceTransformer\n\nclass BiEncoderRetriever:\n    def __init__(self, model_name='all-MiniLM-L6-v2'):\n        self.model = SentenceTransformer(model_name)\n        self.index = None\n    \n    def index_documents(self, documents):\n        embeddings = self.model.encode([d.text for d in documents])\n        self.index = FAISSIndex(embeddings)\n        self.documents = documents\n    \n    def search(self, query, top_k=20):\n        query_emb = self.model.encode([query])\n        indices, scores = self.index.search(query_emb, top_k)\n        return [(self.documents[i], s) for i, s in zip(indices[0], scores[0])]\n```",
+  "best_practices": ["预计算文档向量建立索引", "选择适合领域的嵌入模型", "支持增量索引更新", "与交叉编码器配合形成两阶段检索"],
+  "common_mistakes": ["嵌入模型不适合目标领域", "未预计算导致检索延迟高", "向量索引不支持增量更新"],
+  "error_cases": [{"error": "嵌入模型对领域术语表示不准确", "solution": "对嵌入模型进行领域微调或使用领域专用模型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["embedding"], "next_skills": ["cross-encoder", "colbert"], "related_skills": ["vector-search", "reranking-model"], "scenarios": ["大规模检索", "实时搜索", "RAG第一阶段"]},
+  "related_terms": ["cross-encoder", "embedding", "vector-search"],
+  "tags": ["encoder", "bi-encoder", "embedding", "retrieval"],
+  "source": "Dense Retrieval Research"
+}

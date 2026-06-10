@@ -1,0 +1,19 @@
+{
+  "id": "rag_metadata_filtering",
+  "term": "Metadata Filtering",
+  "translation": "元数据过滤",
+  "layer": "概念层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "在向量检索的同时，利用文档的结构化元数据（如来源、日期、类别、作者等）进行预过滤或后过滤，缩小检索范围并提高结果相关性。",
+  "actual_meaning": "在检索流程中增加基于元数据的过滤条件，例如只搜索特定时间范围内的文档、特定类别的内容、或特定来源的资料。可以先过滤再检索（pre-filtering）或先检索再过滤（post-filtering）。",
+  "when_used": "知识库包含多种类型文档、需要按时间/来源/类别等维度限定检索范围、多租户系统需要数据隔离。",
+  "example": "from qdrant_client.models import Filter, FieldCondition, MatchValue\n\n# Qdrant元数据过滤示例\nresults = vectorstore.similarity_search(\n    query,\n    k=10,\n    filter=Filter(must=[\n        FieldCondition(key='source', match=MatchValue(value='technical_docs')),\n        FieldCondition(key='date', range={'gte': '2024-01-01'})\n    ])\n)",
+  "best_practices": ["为每个文档块添加丰富的元数据", "合理设计元数据schema覆盖业务场景", "对比pre-filtering和post-filtering的效果"],
+  "common_mistakes": ["元数据字段过多导致索引膨胀", "过滤条件过严导致召回率下降", "元数据不一致导致过滤结果不可靠"],
+  "error_cases": [{"error": "元数据缺失导致本应命中的文档被过滤掉", "solution": "对缺失元数据使用默认值，或在过滤条件中使用should(OR)逻辑包容缺失值"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["naive-rag", "vector-database"], "next_skills": ["multi-vector-retrieval", "hybrid-search"], "related_skills": ["document-loader", "chunking"], "scenarios": ["多租户数据隔离", "时间范围限定检索", "分类文档搜索"]},
+  "related_terms": ["vector-database", "hybrid-search", "document-loader"],
+  "tags": ["rag", "retrieval", "filtering", "metadata"],
+  "source": "Vector Database Metadata Filtering Best Practices"
+}

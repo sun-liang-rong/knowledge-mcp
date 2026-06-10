@@ -1,0 +1,19 @@
+{
+  "id": "python_fastapi_query_params",
+  "term": "FastAPI Query Parameters",
+  "translation": "FastAPI 查询参数",
+  "layer": "框架层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "FastAPI 中从 URL 查询字符串（?key=value）中提取的参数，函数中未在路径中声明的参数会自动被视为查询参数。",
+  "actual_meaning": "查询参数支持默认值、可选参数、列表参数等多种形式，FastAPI 自动进行类型转换和验证。",
+  "when_used": "列表过滤、分页、搜索、排序等需要传递可选或附加信息的场景。",
+  "example": "from fastapi import FastAPI, Query\n\napp = FastAPI()\n\n@app.get('/items/')\ndef list_items(skip: int = 0, limit: int = 10, q: str | None = None):\n    return {'skip': skip, 'limit': limit, 'q': q}",
+  "best_practices": ["为可选查询参数设置默认值", "使用 Query() 添加参数验证规则和描述", "列表参数使用 List 类型声明"],
+  "common_mistakes": ["将查询参数误声明为路径参数", "未设置默认值导致参数变为必填", "查询参数名拼写错误"],
+  "error_cases": [{"error": "422 Validation Error: value is not a valid integer", "solution": "确保查询参数值与声明的类型匹配，或添加类型转换"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["fastapi", "fastapi-path-params"], "next_skills": ["fastapi-body-params", "fastapi-form-data"], "related_skills": ["fastapi-path-params"], "scenarios": ["列表分页", "搜索过滤", "可选参数传递"]},
+  "related_terms": ["fastapi", "query-string", "pagination"],
+  "tags": ["fastapi", "query-params", "filtering", "api"],
+  "source": "FastAPI 官方文档"
+}

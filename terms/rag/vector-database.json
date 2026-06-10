@@ -1,0 +1,19 @@
+{
+  "id": "rag_vector_database",
+  "term": "Vector Database",
+  "translation": "向量数据库",
+  "layer": "框架层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "专门存储和检索高维向量的数据库，支持语义相似度搜索。",
+  "actual_meaning": "向量数据库将文本、图片等数据转换为向量嵌入存储，通过余弦相似度或欧氏距离进行近似最近邻搜索，是RAG系统的核心组件。",
+  "when_used": "1. RAG知识库检索\n2. 语义搜索\n3. 推荐系统\n4. 图片相似度搜索",
+  "example": "```python\nimport chromadb\n\nclient = chromadb.Client()\ncollection = client.create_collection('knowledge_base')\n\n# 添加文档\ncollection.add(\n    documents=['AI是人工智能的缩写', 'LLM是大语言模型'],\n    ids=['doc1', 'doc2']\n)\n\n# 语义搜索\nresults = collection.query(\n    query_texts=['什么是大模型'],\n    n_results=2\n)\n```",
+  "best_practices": ["选择合适的向量维度", "建立索引加速检索"],
+  "common_mistakes": ["向量维度太高导致存储浪费", "未定期更新向量索引"],
+  "error_cases": [{"error": "检索结果不相关", "solution": "检查embedding模型质量和chunk策略"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["embedding", "rag_basics"], "next_skills": ["hybrid_search", "reranking"], "related_skills": ["embedding", "chunking"], "scenarios": ["知识库", "语义搜索"]},
+  "related_terms": ["embedding", "chromadb", "pinecone", "milvus"],
+  "tags": ["rag", "database", "ai"],
+  "source": "开发者知识图谱"
+}

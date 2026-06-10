@@ -1,0 +1,19 @@
+{
+  "id": "cloud_cloud-sql",
+  "term": "Cloud SQL",
+  "translation": "Cloud SQL",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Cloud SQL 是 Google Cloud 托管的关系数据库服务，支持 MySQL、PostgreSQL 和 SQL Server，自动处理备份、复制和故障恢复。",
+  "actual_meaning": "Cloud SQL 将关系数据库的运维工作交给 Google，开发者只需关注数据库设计和查询优化。",
+  "when_used": "需要使用关系数据库但不想管理数据库服务器时使用。",
+  "example": "# 创建 PostgreSQL 实例\ngcloud sql instances create my-instance \\\n  --database-version=POSTGRES_15 \\\n  --tier=db-custom-2-8192 \\\n  --region=us-central1 \\\n  --availability-type=REGIONAL\n\n# 创建数据库和用户\ngcloud sql databases create mydb --instance=my-instance\ngcloud sql users create appuser --instance=my-instance --password=secret",
+  "best_practices": ["使用 REGIONAL availability-type 实现高可用", "配置自动备份和 PITR", "使用 Cloud SQL Proxy 连接而非公网 IP", "设置维护窗口避免高峰期"],
+  "common_mistakes": ["使用公网 IP 暴露数据库", "未配置自动备份导致数据丢失", "连接数过多未使用连接池", "未设置维护窗口导致意外中断"],
+  "error_cases": [{"error": "Too many connections", "solution": "使用连接池或增加 max_connections 配置"}, {"error": "Cloud SQL instance is not responding", "solution": "检查实例状态和磁盘空间，必要时重启实例"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["sql", "databases"], "next_skills": ["cloud-sql-read-replica"], "related_skills": ["rds", "aurora"], "scenarios": ["Web 应用数据库", "数据分析", "OLTP 工作负载"]},
+  "related_terms": ["cloud-storage", "memorystore"],
+  "tags": ["database", "sql", "managed-service", "google-cloud"],
+  "source": "Google Cloud SQL Documentation"
+}

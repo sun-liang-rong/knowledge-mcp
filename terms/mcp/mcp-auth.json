@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_auth",
+  "term": "MCP Authentication",
+  "translation": "MCP认证",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "advanced",
+  "definition": "MCP协议中的身份认证机制，用于验证连接到MCP Server的Client身份。MCP 2025-03-26版本基于OAuth 2.1框架定义了标准化的认证流程。",
+  "actual_meaning": "MCP Server通过OAuth 2.1验证Client身份，支持Authorization Code（用户授权）和Client Credentials（机器对机器）两种流程。Server发布OAuth Protected Resource Metadata，Client通过标准OAuth流程获取access token后请求服务。",
+  "when_used": "远程MCP Server需要身份验证、多租户环境下的访问控制、企业级MCP服务部署。",
+  "example": "# MCP OAuth认证流程\n# 1. Server发布元数据\n# GET /.well-known/oauth-authorization-server\n# 返回支持的授权方式和端点\n\n# 2. Client发起OAuth流程\n# POST /authorize → 获取authorization code\n# POST /token → 获取access_token\n\n# 3. Client使用token连接MCP Server\n# 请求头: Authorization: Bearer <access_token>",
+  "best_practices": ["使用HTTPS保护所有认证相关通信", "实施token过期和刷新机制", "记录认证日志便于安全审计"],
+  "common_mistakes": ["在非HTTPS环境下传递token", "token有效期设置过长增加泄露风险", "不验证token的scope权限"],
+  "error_cases": [{"error": "OAuth token过期导致MCP连接中断", "solution": "实现token自动刷新机制，在token过期前主动续期"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["mcp-protocol", "mcp-http"], "next_skills": ["mcp-permissions", "mcp-security"], "related_skills": ["mcp-lifecycle", "mcp-roots"], "scenarios": ["企业MCP服务认证", "多租户SaaS平台", "第三方工具授权"]},
+  "related_terms": ["mcp-security", "mcp-permissions", "mcp-lifecycle"],
+  "tags": ["mcp", "authentication", "oauth", "security"],
+  "source": "MCP Specification 2025-03-26 - Authorization"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "devops_cattle-vs-pets",
+  "term": "Cattle vs Pets",
+  "translation": "牲畜模式 vs 宠物模式",
+  "layer": "概念层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "描述两种基础设施管理理念的比喻：宠物模式下每台服务器都有名字和特殊身份，牲畜模式下服务器是可随意替换的无名个体。",
+  "actual_meaning": "宠物模式：服务器像宠物一样有名字（如 db-master-01），出了问题要\"救治\"。牲畜模式：服务器像牲畜一样有编号（如 web-abc123），出了问题直接\"替换\"。云原生架构天然倾向牲畜模式。",
+  "when_used": "设计系统架构时、决定服务器管理策略时、从传统架构向云原生迁移时。",
+  "example": "# 宠物模式（传统）\n- 服务器有名字：prod-db-master\n- 出问题：SSH 上去修\n- 扩容：手动配置新服务器\n- 配置漂移：每台都不同\n\n# 牲畜模式（云原生）\n- 服务器有编号：i-0abc123def456\n- 出问题：销毁并重建\n- 扩容：自动伸缩组自动创建\n- 配置一致：全部从同一镜像启动",
+  "best_practices": ["新项目采用牲畜模式设计", "有状态服务需要特殊处理（数据库、消息队列）", "将状态外置到托管服务或持久化存储", "逐步迁移而非一次性改造"],
+  "common_mistakes": ["盲目追求牲畜模式忽略有状态服务", "牲畜模式下仍保留手动修改习惯", "没有做好自动化导致替换流程缓慢", "日志和监控未外置导致实例丢失后无法排查"],
+  "error_cases": [{"error": "自动替换的实例无法正常启动", "solution": "检查启动脚本和初始化配置，确保新实例能完全自配置"}, {"error": "有状态服务数据丢失", "solution": "使用持久化卷或托管数据库服务，确保数据独立于实例生命周期"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["infrastructure-as-code", "docker"], "next_skills": ["immutable-infrastructure", "auto-scaling"], "related_skills": ["immutable-infrastructure", "infrastructure-as-code", "auto-scaling-group"], "scenarios": ["传统架构向云原生迁移", "设计无状态微服务架构", "自动化服务器管理策略"]},
+  "related_terms": ["immutable-infrastructure", "infrastructure-as-code", "auto-scaling-group", "environment-parity"],
+  "tags": ["devops", "infrastructure", "architecture", "cloud-native"],
+  "source": "云计算架构模式"
+}

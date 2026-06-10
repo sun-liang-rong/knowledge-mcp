@@ -1,0 +1,19 @@
+{
+  "id": "linux_chmod",
+  "term": "chmod",
+  "translation": "修改文件权限",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "Linux 命令，用于修改文件或目录的读、写、执行权限。",
+  "actual_meaning": "chmod 是最常用的权限管理命令。支持数字模式（chmod 755）和符号模式（chmod u+x）。理解数字权限的计算（r=4, w=2, x=1）是 Linux 基本功。",
+  "when_used": "设置脚本可执行权限、配置 Web 服务器文件权限、修复权限拒绝错误。",
+  "example": "# 数字模式\nchmod 755 script.sh    # rwxr-xr-x\nchmod 644 config.txt   # rw-r--r--\nchmod 600 id_rsa       # rw-------\n\n# 符号模式\nchmod u+x script.sh    # 给所有者添加执行权限\nchmod g-w file.txt     # 移除组的写权限\nchmod o+r file.txt     # 给其他用户添加读权限\nchmod a+r file.txt     # 给所有人添加读权限\n\n# 递归修改\nchmod -R 755 /var/www/html/\nchmod -R o-w /var/www/html/  # 移除其他用户的写权限",
+  "best_practices": ["脚本文件使用 755，配置文件使用 644", "敏感文件（密钥）使用 600", "避免使用 777 权限", "使用 -R 时要指定具体目录"],
+  "common_mistakes": ["给所有文件 777 权限", "忘记给目录添加 x 权限（无法 cd 进入）", "递归修改 / 权限导致系统崩溃", "不理解 umask 对新建文件权限的影响"],
+  "error_cases": [{"error": "bash: ./script.sh: Permission denied", "solution": "chmod +x script.sh 添加执行权限"}, {"error": "Web server 403 Forbidden", "solution": "chmod 644 文件和 chmod 755 目录"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["file-permissions"], "next_skills": ["find", "ssh"], "related_skills": ["chown", "file-permissions", "find"], "scenarios": ["部署后设置文件权限", "修复权限错误", "安全加固文件权限"]},
+  "related_terms": ["chown", "file-permissions", "find"],
+  "tags": ["linux", "commands", "permissions", "security"],
+  "source": "Linux 命令手册"
+}

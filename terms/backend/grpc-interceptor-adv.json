@@ -1,0 +1,19 @@
+{
+  "id": "backend_grpc_interceptor_adv",
+  "term": "gRPC Advanced Interceptors",
+  "translation": "gRPC 高级拦截器",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "gRPC 拦截器链的高级用法，包括认证拦截器、日志拦截器、重试拦截器、监控拦截器等的组合和实现。",
+  "actual_meaning": "拦截器是 gRPC 的中间件机制，可以在请求/响应的各个阶段注入逻辑，实现横切关注点的解耦。",
+  "when_used": "需要统一的认证机制、请求日志记录、性能监控、错误处理、重试策略等跨切面功能。",
+  "example": "// Go 拦截器链\nserver := grpc.NewServer(\n  grpc.ChainUnaryInterceptor(\n    loggingInterceptor,\n    authInterceptor,\n    recoveryInterceptor,\n    metricsInterceptor,\n  ),\n)",
+  "best_practices": ["注意拦截器的执行顺序", "拦截器应该是无状态的", "异常拦截器要放在最外层"],
+  "common_mistakes": ["拦截器顺序错误导致认证绕过", "拦截器中执行耗时操作", "未正确传播 context"],
+  "error_cases": [{"error": "拦截器不生效", "solution": "检查拦截器注册顺序和链式调用配置"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["grpc-interceptor", "grpc-metadata"], "next_skills": ["grpc-error-handling", "grpc-health-check"], "related_skills": ["middleware"], "scenarios": ["统一认证", "请求追踪", "性能监控"]},
+  "related_terms": ["grpc", "interceptor", "middleware", "chain"],
+  "tags": ["grpc", "interceptor", "middleware", "cross-cutting"],
+  "source": "gRPC Interceptor Patterns"
+}

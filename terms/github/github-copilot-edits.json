@@ -1,0 +1,19 @@
+{
+  "id": "github_github-copilot-edits",
+  "term": "GitHub Copilot Edits",
+  "translation": "GitHub Copilot多文件编辑",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Copilot的多文件编辑模式，允许通过自然语言描述对多个文件进行同时修改，支持跨文件重构和功能添加。",
+  "actual_meaning": "Edits模式是Copilot从单行补全到多文件编辑的进化。用户选择要编辑的文件，用自然语言描述修改意图，Copilot会同时修改多个文件并显示差异预览。适合跨文件的重构和功能开发。",
+  "when_used": "1. 跨多个文件添加新功能\n2. 重命名变量/函数（跨文件）\n3. 修改API接口并更新调用方\n4. 添加新的配置并更新相关文件\n5. 重构代码结构",
+  "example": "```\n# 在VS Code中使用Copilot Edits\n# 1. 打开Edits面板 (Ctrl+Shift+I)\n# 2. 选择要编辑的文件\n# 3. 输入修改描述\n\n# 示例操作:\n描述: \"将所有API调用从fetch改为axios，添加错误处理\"\n\n# Copilot会修改:\n# - package.json: 添加axios依赖\n# - src/api/client.ts: 创建axios实例\n# - src/services/user.ts: 替换fetch为axios\n# - src/services/product.ts: 替换fetch为axios\n# - src/utils/request.ts: 更新请求工具函数\n\n# 查看差异并接受/拒绝每个文件的修改\n\n# 另一个示例:\n描述: \"将项目从JavaScript迁移到TypeScript\"\n# Copilot会:\n# - 创建tsconfig.json\n# - 重命名.js为.ts文件\n# - 添加类型定义\n# - 修改构建配置\n```",
+  "best_practices": ["明确指定要修改的文件范围", "逐个审查每个文件的差异", "一次只描述一个修改意图"],
+  "common_mistakes": ["描述过于笼统导致不期望的修改", "不审查差异就接受全部修改", "一次要求过多修改导致质量下降"],
+  "error_cases": [{"error": "修改不符合预期", "solution": "更精确地描述需求，或分步进行"}, {"error": "某些文件未被修改", "solution": "手动将文件添加到编辑会话中"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["github-copilot-inline", "github-copilot-chat-agent"], "next_skills": ["github-copilot-next-edit"], "related_skills": ["github-copilot-pr"], "scenarios": ["重构", "跨文件修改"]},
+  "related_terms": ["github-copilot-inline", "github-copilot-next-edit", "github-copilot-chat-agent"],
+  "tags": ["github", "copilot", "edits", "refactoring", "ai"],
+  "source": "GitHub Copilot Edits文档"
+}

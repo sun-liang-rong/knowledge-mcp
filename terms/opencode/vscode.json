@@ -1,0 +1,21 @@
+{
+  "id": "opencode_vscode",
+  "term": "Visual Studio Code",
+  "translation": "VS Code编辑器",
+  "layer": "术语层",
+  "category": "opencode",
+  "sub_category": "开源代码工具",
+  "difficulty": "beginner",
+  "definition": "微软开发的免费开源代码编辑器，支持丰富的扩展生态系统，是目前最流行的代码编辑器。",
+  "actual_meaning": "VS Code通过扩展支持几乎所有编程语言和框架。其内置的Git集成、终端、调试器使其成为全栈开发的首选工具。AI编程扩展（如Copilot、Claude Code）进一步提升了开发效率。",
+  "when_used": "1. 日常代码编写\n2. 项目管理和导航\n3. 调试和测试\n4. Git版本控制",
+  "example": "```json\n// .vscode/settings.json\n{\n  \"editor.formatOnSave\": true,\n  \"editor.defaultFormatter\": \"esbenp.prettier-vscode\",\n  \"typescript.tsdk\": \"node_modules/typescript/lib\"\n}\n```",
+  "common_misunderstanding": "1. VS Code不是IDE，是编辑器\n2. 扩展过多可能影响性能\n3. 需要正确配置才能发挥最大效能",
+  "error_cases": [{"error": "扩展冲突", "description": "多个扩展功能冲突导致异常", "solution": "禁用冲突扩展或使用工作区配置"}],
+  "related_terms": ["extension", "intellisense", "debugger", "git_integration"],
+  "tags": ["opencode", "开源代码工具", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

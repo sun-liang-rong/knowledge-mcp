@@ -1,0 +1,25 @@
+{
+  "id": "js_destructuring",
+  "term": "Destructuring",
+  "translation": "解构赋值",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "从数组或对象中提取值并赋给变量的语法。",
+  "actual_meaning": "解构赋值是ES6引入的简洁语法，可以从数组或对象中快速提取值。它简化了代码，提高了可读性。在React、函数参数、API响应处理中广泛使用。",
+  "when_used": "1. 提取对象属性\n2. 函数参数\n3. API响应处理\n4. 数组操作\n5. 变量交换",
+  "example": "```javascript\n// 1. 对象解构\nconst { name, age } = { name: 'John', age: 25 };\nconst { name: userName } = { name: 'John' };\nconst { name = 'Default' } = {};\n\n// 2. 数组解构\nconst [first, second] = [1, 2, 3];\nconst [first, , third] = [1, 2, 3];\nconst [first, ...rest] = [1, 2, 3];\n\n// 3. 函数参数解构\nfunction greet({ name, age }) {\n  console.log(`${name} is ${age}`);\n}\n\n// 4. 嵌套解构\nconst { address: { city } } = { address: { city: 'NY' } };\n\n// 5. 变量交换\nlet a = 1, b = 2;\n[a, b] = [b, a];\n\n// 6. 函数返回值\nfunction getUser() {\n  return { name: 'John', age: 25 };\n}\nconst { name, age } = getUser();\n\n// 7. React中的使用\nconst { useState, useEffect } = React;\nconst { data, loading, error } = useFetch('/api/data');\n```",
+  "best_practices": ["使用默认值", "避免过度解构", "保持代码清晰"],
+  "common_mistakes": ["解构undefined", "嵌套过深", "变量名冲突"],
+  "error_cases": [{"error": "Cannot destructure property", "solution": "添加默认值或检查对象"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["javascript"],
+    "next_skills": ["spread_operator", "modules"],
+    "related_skills": ["spread_operator", "arrow_function", "template_literal"],
+    "scenarios": ["提取数据", "函数参数", "API处理"]
+  },
+  "related_terms": ["spread_operator", "rest_parameters", "default_values"],
+  "tags": ["JavaScript", "ES6", "解构"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

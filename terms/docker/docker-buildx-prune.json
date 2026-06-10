@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_buildx_prune",
+  "term": "Docker Buildx Prune",
+  "translation": "Docker Buildx 缓存清理",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "docker buildx prune 命令用于清理构建缓存，释放磁盘空间，支持按过滤条件选择性清理。",
+  "actual_meaning": "BuildKit 的缓存管理工具，比 docker system prune 更精细，可按构建器、时间、标签等条件清理缓存。",
+  "when_used": "磁盘空间不足需要清理构建缓存、CI 环境定期清理、维护构建缓存的健康状态。",
+  "example": "docker buildx prune -f\ndocker buildx prune --filter 'until=168h' --keep-storage 10GB",
+  "best_practices": ["定期在 CI 环境中清理缓存", "使用 --keep-storage 设置保留阈值", "按时间过滤保留最近的缓存"],
+  "common_mistakes": ["误删正在使用的构建缓存", "未区分不同构建器的缓存", "清理过于频繁导致构建变慢"],
+  "error_cases": [{"error": "缓存占用大量磁盘空间", "solution": "使用 docker buildx du 查看缓存使用情况后有针对性地清理"}],
+  "skill_tree": {"level": "intermediate", "prerequisites": ["docker-buildx-inspect"], "next_skills": ["docker-bake"], "related_skills": ["docker-cache"], "scenarios": ["磁盘空间管理", "CI 环境维护", "构建缓存优化"]},
+  "related_terms": ["docker-buildx-inspect", "docker-cache"],
+  "tags": ["docker", "buildx", "cache", "cleanup"],
+  "source": "https://docs.docker.com/engine/reference/commandline/buildx_prune/"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-function-schema",
+  "term": "Codex Function Schema",
+  "translation": "Codex函数模式定义",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "advanced",
+  "definition": "使用JSON Schema格式定义Codex Function Calling中函数的参数结构，确保模型生成的参数符合预期格式。",
+  "actual_meaning": "Function Schema是Function Calling的接口契约。它定义了函数接受哪些参数、参数类型、是否必需、取值范围等。好的schema能提高模型调用的准确率。",
+  "when_used": "1. 定义工具的参数约束\n2. 确保模型输出结构化数据\n3. 复杂参数的嵌套定义\n4. 枚举值的约束\n5. API接口文档生成",
+  "example": "```python\n# 复杂的函数Schema示例\ntools = [{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"create_task\",\n        \"description\": \"创建一个新任务\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"title\": {\n                    \"type\": \"string\",\n                    \"description\": \"任务标题\",\n                    \"maxLength\": 200\n                },\n                \"priority\": {\n                    \"type\": \"string\",\n                    \"enum\": [\"low\", \"medium\", \"high\", \"critical\"],\n                    \"description\": \"优先级\"\n                },\n                \"assignee\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"name\": {\"type\": \"string\"},\n                        \"email\": {\"type\": \"string\", \"format\": \"email\"}\n                    },\n                    \"required\": [\"name\"]\n                },\n                \"due_date\": {\n                    \"type\": \"string\",\n                    \"format\": \"date\",\n                    \"description\": \"截止日期 YYYY-MM-DD\"\n                },\n                \"tags\": {\n                    \"type\": \"array\",\n                    \"items\": {\"type\": \"string\"},\n                    \"description\": \"标签列表\"\n                },\n                \"estimated_hours\": {\n                    \"type\": \"number\",\n                    \"minimum\": 0,\n                    \"maximum\": 1000\n                }\n            },\n            \"required\": [\"title\", \"priority\"]\n        }\n    }\n}]\n```\n\n```json\n// JSON Schema参考\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"name\": {\"type\": \"string\", \"minLength\": 1},\n    \"age\": {\"type\": \"integer\", \"minimum\": 0},\n    \"email\": {\"type\": \"string\", \"format\": \"email\"},\n    \"role\": {\"type\": \"string\", \"enum\": [\"admin\", \"user\"]}\n  },\n  \"required\": [\"name\", \"email\"],\n  \"additionalProperties\": false\n}\n```",
+  "best_practices": ["为每个属性添加description", "用required标记必需参数", "用enum/constraints限制取值范围"],
+  "common_mistakes": ["description缺失导致模型理解错误", "required字段不完整", "嵌套schema过于复杂"],
+  "error_cases": [{"error": "Parameter type mismatch", "solution": "检查schema中的类型定义是否与实际函数一致"}, {"error": "Model ignores schema", "solution": "简化schema，增强description的清晰度"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["codex-tool-definition"], "next_skills": ["codex-json-schema", "codex-structured-output"], "related_skills": ["codex-function-calling"], "scenarios": ["API设计", "数据验证"]},
+  "related_terms": ["codex-json-schema", "codex-structured-output", "codex-function-calling"],
+  "tags": ["codex", "schema", "json-schema", "function-calling"],
+  "source": "OpenAI API文档 Function Calling"
+}

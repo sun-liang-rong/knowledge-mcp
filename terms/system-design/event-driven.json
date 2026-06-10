@@ -1,0 +1,32 @@
+{
+  "id": "system_design_event_driven",
+  "term": "Event-Driven",
+  "translation": "事件驱动",
+  "layer": "概念层",
+  "category": "system-design",
+  "sub_category": "架构模式",
+  "difficulty": "intermediate",
+  "definition": "事件驱动是一种架构模式，系统组件通过产生和响应事件来通信，而非直接调用。事件生产者不需要知道谁会处理事件，事件消费者也不需要知道事件从哪来，实现了高度解耦。",
+  "actual_meaning": "事件驱动架构是现代分布式系统的核心范式，广泛应用于微服务通信、实时数据处理、用户行为追踪等场景。Node.js的EventEmitter、浏览器的DOM事件、消息队列都是事件驱动的典型实现。它天然支持异步、松耦合和可扩展性。",
+  "when_used": "1. 微服务间异步通信（如订单创建后通知库存、支付、物流）\n2. 实时数据处理（如用户行为事件分析）\n3. 事件溯源（Event Sourcing）模式\n4. UI交互处理（DOM事件、Redux action）",
+  "example": "```javascript\n// Node.js EventEmitter\nconst EventEmitter = require('events');\n\nclass OrderService extends EventEmitter {\n    createOrder(orderData) {\n        const order = { id: Date.now(), ...orderData, status: 'created' };\n        // 保存订单...\n        this.emit('order.created', order); // 发布事件\n        return order;\n    }\n}\n\nconst orderService = new OrderService();\n\n// 订阅事件 - 各服务独立处理\norderService.on('order.created', (order) => {\n    inventoryService.deduct(order.productId, order.quantity);\n});\n\norderService.on('order.created', (order) => {\n    notificationService.sendEmail(order.userEmail, '订单已创建');\n});\n\norderService.on('order.created', (order) => {\n    analyticsService.track('order_created', order);\n});\n```\n\n```python\n# Python事件驱动（使用blinker库）\nfrom blinker import signal\n\norder_created = signal('order-created')\n\n@order_created.connect\ndef update_inventory(order, **kwargs):\n    inventory.deduct(order['product_id'], order['quantity'])\n\n@order_created.connect\ndef send_notification(order, **kwargs):\n    email.send(order['user_email'], '订单已创建')\n\n# 发送信号\norder_created.send(order={'id': 1, 'product_id': 100, 'user_email': 'test@example.com'})\n```\n\n```\n# 事件驱动架构\n┌─────────┐    ┌───────────┐    ┌─────────────┐\n│  订单    │───>│  事件总线   │───>│  库存服务    │\n│  服务    │    │ (Kafka/   │    └─────────────┘\n└─────────┘    │  Redis)   │    ┌─────────────┐\n               │           │───>│  通知服务    │\n               └───────────┘    └─────────────┘\n```",
+  "common_misunderstanding": "1. 事件驱动不等于异步——事件可以同步处理也可以异步处理，异步是常见但非必需的\n2. 事件风暴——事件过多且无治理会导致系统难以理解和调试，需要事件目录和版本管理\n3. 最终一致性的复杂性——事件驱动通常是最终一致性，业务需要能容忍短暂的不一致",
+  "error_cases": [
+    {
+      "error": "事件丢失",
+      "description": "事件发布后消费者未收到，导致数据不一致",
+      "solution": "使用可靠的消息中间件（如Kafka），实现Outbox模式确保事件可靠发布"
+    },
+    {
+      "error": "事件处理顺序错误",
+      "description": "并发消费导致事件处理顺序与产生顺序不一致",
+      "solution": "使用分区（partition）保证同一业务key的事件顺序消费"
+    }
+  ],
+  "related_terms": ["cqrs", "event_sourcing", "message_queue", "pub_sub", "event_bus"],
+  "tags": ["system-design", "架构模式", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

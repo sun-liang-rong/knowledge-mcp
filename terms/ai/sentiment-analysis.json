@@ -1,0 +1,25 @@
+{
+  "id": "ai_sentiment_analysis",
+  "term": "Sentiment Analysis",
+  "translation": "情感分析",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "判断文本中表达的情感倾向（正面、负面、中性）的NLP任务",
+  "actual_meaning": "是NLP最基础的应用之一，广泛用于产品评价、社交媒体监控、品牌分析",
+  "when_used": "产品评价分析、舆情监控、客户反馈分析",
+  "example": "```python\nfrom transformers import pipeline\nimport torch\n\n# 使用预训练模型\nclassifier = pipeline('sentiment-analysis', model='uer/roberta-base-finetuned-chinanews-chinese')\nresult = classifier('这个产品质量非常好，我很满意！')\nprint(result)\n\n# 自定义训练\nfrom transformers import AutoTokenizer, AutoModelForSequenceClassification\nfrom torch.utils.data import DataLoader, Dataset\n\nclass SentimentDataset(Dataset):\n    def __init__(self, texts, labels, tokenizer, max_length=128):\n        self.texts = texts\n        self.labels = labels\n        self.tokenizer = tokenizer\n        self.max_length = max_length\n    \n    def __len__(self):\n        return len(self.texts)\n    \n    def __getitem__(self, idx):\n        encoding = self.tokenizer(\n            self.texts[idx],\n            truncation=True,\n            padding='max_length',\n            max_length=self.max_length,\n            return_tensors='pt'\n        )\n        return {\n            'input_ids': encoding['input_ids'].squeeze(),\n            'attention_mask': encoding['attention_mask'].squeeze(),\n            'labels': torch.tensor(self.labels[idx])\n        }\n\n# 训练\nmodel = AutoModelForSequenceClassification.from_pretrained('bert-base-chinese', num_labels=3)\ntokenizer = AutoTokenizer.from_pretrained('bert-base-chinese')\ndataset = SentimentDataset(texts, labels, tokenizer)\ndataloader = DataLoader(dataset, batch_size=16, shuffle=True)\n```",
+  "best_practices": ["使用预训练模型进行迁移学习", "处理好类别不平衡", "考虑多标签分类"],
+  "common_mistakes": ["忽略讽刺和反语", "类别标签不均衡", "预处理过度"],
+  "error_cases": [{"error": "情感判断错误", "solution": "增加训练数据，使用更强大的预训练模型"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["NLP基础", "分类模型", "文本预处理"],
+    "next_skills": ["文本分类", "观点挖掘", "多情感分析"],
+    "related_skills": ["文本处理", "BERT", "迁移学习"],
+    "scenarios": ["产品评价", "舆情监控", "客户服务"]
+  },
+  "related_terms": ["ai_nlp", "ai_text_classification", "ai_bert"],
+  "tags": ["NLP", "情感分析", "文本分类", "应用"],
+  "source": "NLP应用实践"
+}

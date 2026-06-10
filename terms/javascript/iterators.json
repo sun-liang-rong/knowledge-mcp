@@ -1,0 +1,25 @@
+{
+  "id": "js_iterators",
+  "term": "Iterators",
+  "translation": "迭代器",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "定义如何遍历数据结构的协议。",
+  "实际含义": "迭代器是ES6引入的协议，定义了如何遍历数据结构。可迭代对象（如Array、Map、Set）实现了Symbol.iterator方法。理解迭代器有助于创建自定义数据结构和使用for...of循环。",
+  "when_used": "1. 自定义数据结构\n2. 惰性求值\n3. 异步迭代\n4. 生成器\n5. 遍历控制",
+  "example": "```javascript\n// 1. 迭代器协议\nconst iterator = {\n  next() {\n    return { value: 1, done: false };\n  }\n};\n\n// 2. 可迭代协议\nconst iterable = {\n  [Symbol.iterator]() {\n    let i = 0;\n    return {\n      next() {\n        return i < 3\n          ? { value: i++, done: false }\n          : { done: true };\n      }\n    };\n  }\n};\n\nfor (const value of iterable) {\n  console.log(value); // 0, 1, 2\n}\n\n// 3. 自定义可迭代对象\nclass Range {\n  constructor(start, end) {\n    this.start = start;\n    this.end = end;\n  }\n  \n  [Symbol.iterator]() {\n    let current = this.start;\n    const end = this.end;\n    \n    return {\n      next() {\n        return current <= end\n          ? { value: current++, done: false }\n          : { done: true };\n      }\n    };\n  }\n}\n\nfor (const num of new Range(1, 5)) {\n  console.log(num); // 1, 2, 3, 4, 5\n}\n\n// 4. 生成器\nfunction* fibonacci() {\n  let [a, b] = [0, 1];\n  while (true) {\n    yield a;\n    [a, b] = [b, a + b];\n  }\n}\n\nconst fib = fibonacci();\nfib.next().value; // 0\nfib.next().value; // 1\n\n// 5. 内置可迭代对象\n// Array, String, Map, Set, TypedArray, arguments\n\n// 6. 消费迭代器\nconst arr = [1, 2, 3];\nconst iter = arr[Symbol.iterator]();\niter.next(); // { value: 1, done: false }\n```",
+  "best_practices": ["使用生成器创建迭代器", "使用for...of遍历", "实现Symbol.iterator"],
+  "common_mistakes": ["不理解迭代器协议", "不理解done状态", "忘记实现Symbol.iterator"],
+  "error_cases": [{"error": "不可迭代", "solution": "实现Symbol.iterator方法"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "symbol"],
+    "next_skills": ["generators", "async_iterators"],
+    "related_skills": ["symbol", "generator", "for_of"],
+    "scenarios": ["自定义数据结构", "惰性求值", "遍历控制"]
+  },
+  "related_terms": ["symbol_iterator", "generator", "iterable", "for_of"],
+  "tags": ["JavaScript", "迭代器", "ES6"],
+  "source": "MDN JavaScript文档, ECMAScript规范"
+}

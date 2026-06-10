@@ -1,0 +1,32 @@
+{
+  "id": "frontend_bundler",
+  "term": "Bundler",
+  "translation": "打包工具",
+  "layer": "概念层",
+  "category": "frontend",
+  "sub_category": "前端开发",
+  "difficulty": "intermediate",
+  "definition": "将多个 JavaScript、CSS 等模块文件及其依赖关系打包成一个或多个可在浏览器中运行的产物的工具。",
+  "actual_meaning": "在实际开发中，打包工具负责解析 import/require 语句构建依赖图，对代码进行转换、压缩、分割等处理，最终输出浏览器可直接加载的静态资源。它是现代前端工程化的核心基础设施，几乎所有生产级项目都依赖打包工具。常见的打包工具有 Webpack、Vite、Rollup、esbuild、Turbopack 等。",
+  "when_used": "1. 项目需要使用 ES Modules、TypeScript、JSX 等浏览器不原生支持的语法时\n2. 需要将数百个模块文件合并、压缩以优化加载性能时\n3. 需要代码分割（Code Splitting）实现按需加载时\n4. 需要处理图片、字体等静态资源的导入时",
+  "example": "```javascript\n// webpack.config.js - 典型的打包工具配置\nmodule.exports = {\n  entry: './src/index.js',\n  output: {\n    filename: 'bundle.js',\n    path: path.resolve(__dirname, 'dist'),\n  },\n  module: {\n    rules: [\n      { test: /\\.jsx?$/, use: 'babel-loader' },\n      { test: /\\.css$/, use: ['style-loader', 'css-loader'] },\n    ],\n  },\n};\n```",
+  "common_misunderstanding": "1. 认为打包工具只是简单的文件合并，实际上它需要解析依赖图、处理模块系统差异、执行各种转换\n2. 认为所有项目都必须用打包工具，简单的 HTML/JS 项目可以直接使用原生 ES Modules，无需打包",
+  "error_cases": [
+    {
+      "error": "Module not found: Can't resolve 'xxx'",
+      "description": "打包工具在构建依赖图时找不到指定模块",
+      "solution": "检查模块路径是否正确，确认依赖是否已安装，检查 bundler 的 resolve 配置"
+    },
+    {
+      "error": "打包产物体积过大",
+      "description": "未正确配置代码分割或引入了不必要的依赖",
+      "solution": "启用 Tree Shaking、配置代码分割策略、分析打包产物找出大体积模块"
+    }
+  ],
+  "related_terms": ["webpack", "vite", "esbuild", "turbopack", "code-splitting"],
+  "tags": ["frontend", "前端", "工程化", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

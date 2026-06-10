@@ -1,0 +1,19 @@
+{
+  "id": "opencode_cursor-composer",
+  "term": "Cursor Composer",
+  "translation": "Cursor创作器",
+  "layer": "概念层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "Cursor IDE的多文件编辑功能，通过自然语言描述同时修改多个文件，支持跨文件重构和功能添加。",
+  "actual_meaning": "Composer是Cursor的核心差异化功能。它允许用自然语言描述修改意图，AI会同时修改多个相关文件。比单文件编辑更适合复杂的跨文件重构和功能开发。",
+  "when_used": "1. 跨文件重构\n2. 新功能开发\n3. API修改并更新调用方\n4. 配置文件同步\n5. 测试代码生成",
+  "example": "```\n# 在Cursor中使用Composer\n# 1. Ctrl+Shift+I 打开Composer\n# 2. 选择要修改的文件\n# 3. 输入修改描述\n\n# 示例操作:\n描述: \"将所有API调用从fetch改为axios\"\n\n# Composer会修改:\n# - package.json: 添加axios依赖\n# - src/api/client.ts: 创建axios实例\n# - src/services/user.ts: 替换fetch\n# - src/services/product.ts: 替换fetch\n\n# 查看差异并接受/拒绝\n\n# 另一个示例:\n描述: \"添加用户认证功能\"\n# Composer会:\n# - 创建 auth middleware\n# - 修改 routes 添加认证\n# - 创建 auth tests\n# - 更新配置文件\n```\n\n```json\n// Cursor Composer设置\n{\n  \"cursor.composer.autoApply\": true,\n  \"cursor.composer.showDiffs\": true,\n  \"cursor.composer.maxFiles\": 10\n}\n```\n\n```bash\n# Composer工作流\n# 1. 描述需求\n# 2. AI生成多文件修改\n# 3. 审查每个文件的差异\n# 4. 接受或拒绝修改\n# 5. 运行测试验证\n```",
+  "best_practices": ["明确指定要修改的文件", "逐个审查差异", "一次只描述一个修改意图"],
+  "common_mistakes": ["描述过于笼统", "不审查差异就接受", "一次要求过多修改"],
+  "error_cases": [{"error": "Composer not available", "solution": "确认Cursor版本支持Composer"}, {"error": "Changes incorrect", "solution": "更精确地描述需求"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["cursor-ide"], "next_skills": [], "related_skills": ["cursor-chat"], "scenarios": ["多文件编辑", "重构"]},
+  "related_terms": ["cursor-chat", "cursor-inline-edit"],
+  "tags": ["cursor", "composer", "multi-file", "ai"],
+  "source": "Cursor文档 Composer"
+}

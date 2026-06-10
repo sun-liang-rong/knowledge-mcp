@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_npm_workspaces",
+  "term": "npm Workspaces",
+  "translation": "npm 工作区",
+  "layer": "架构层",
+  "category": "nodejs",
+  "difficulty": "advanced",
+  "definition": "npm 7+ 内置的 monorepo 工作区功能，通过 package.json 的 workspaces 字段在单仓库中管理多个包。",
+  "actual_meaning": "npm workspaces 在根目录 npm install 时自动安装所有工作区依赖并提升到根 node_modules，通过符号链接连接各工作区包。支持 -w 参数在指定工作区执行命令，--workspaces 在所有工作区执行。workspace: 协议确保发布时版本正确替换。",
+  "when_used": "1. npm 原生 Monorepo 管理\n2. 小中型多包项目\n3. 统一依赖管理\n4. 简化构建和发布流程",
+  "example": "```json\n// 根 package.json\n{\n  \"private\": true,\n  \"workspaces\": [\n    \"packages/core\",\n    \"packages/ui\",\n    \"packages/utils\",\n    \"apps/web\",\n    \"apps/api\"\n  ]\n}\n\n// apps/web/package.json\n{\n  \"name\": \"@myorg/web\",\n  \"dependencies\": {\n    \"@myorg/core\": \"workspace:*\",\n    \"@myorg/ui\": \"workspace:*\",\n    \"react\": \"^18.0.0\"\n  }\n}\n```\n```bash\n# 安装依赖\nnpm install\n\n# 在指定工作区运行\nnpm run build -w @myorg/core\nnpm run test -w packages/ui\n\n# 在所有工作区运行\nnpm run lint --workspaces\nnpm run build --if-present --workspaces\n\n# 添加依赖到指定工作区\nnpm install lodash -w @myorg/core\nnpm install -D typescript -w @myorg/core\n\n# 运行脚本按拓扑排序\nnpm run build --workspaces --if-present\n```\n```javascript\n// 工作区之间的引用\nimport { helper } from '@myorg/core';\nimport { Button } from '@myorg/ui';\n```",
+  "best_practices": ["根 package.json 设置 private: true", "使用 workspace: 协议引用内部包", "--if-present 跳过没有对应脚本的工作区", "配合 npm run --workspaces 按拓扑排序执行"],
+  "common_mistakes": ["未设置 private: true 导致意外发布", "workspace: 协议版本不匹配", "循环依赖导致安装失败", "忽略工作区脚本执行顺序"],
+  "error_cases": [{"error": "npm ERR! workspaces not found", "solution": "确保 npm >= 7，检查 workspaces 字段配置"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["module-resolution"], "next_skills": ["package-workspaces"], "related_skills": ["package-exports", "turborepo"], "scenarios": ["Monorepo", "多包管理", "npm 原生"]},
+  "related_terms": ["package-workspaces", "turborepo", "pnpm"],
+  "tags": ["nodejs", "npm", "Monorepo", "工作区"],
+  "source": "开发者知识图谱"
+}

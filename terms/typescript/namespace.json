@@ -1,0 +1,24 @@
+{
+  "id": "ts_namespace",
+  "term": "Namespace",
+  "translation": "命名空间",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "TypeScript",
+  "difficulty": "intermediate",
+  "definition": "命名空间是一种将相关代码（类型、函数、类等）组织在一个逻辑分组下的 TypeScript 特性，用于避免全局命名冲突。",
+  "actual_meaning": "命名空间在早期 TypeScript 中用于组织代码和避免命名冲突，通过 export 暴露内部成员。在现代项目中，ES 模块已成为主流方案，命名空间主要用于声明文件（.d.ts）中组织全局类型，或在非模块化代码中划分作用域。实际开发中应优先使用模块系统。",
+  "when_used": "1. 在声明文件（.d.ts）中组织全局类型定义\n2. 为第三方库补充类型声明时合并命名空间\n3. 在不使用模块系统的遗留项目中组织代码",
+  "example": "```typescript\nnamespace Validation {\n  export interface StringValidator {\n    isAcceptable(s: string): boolean;\n  }\n\n  export class LettersOnlyValidator implements StringValidator {\n    isAcceptable(s: string): boolean {\n      return /^[A-Za-z]+$/.test(s);\n    }\n  }\n}\n\nconst validator = new Validation.LettersOnlyValidator();\nconsole.log(validator.isAcceptable('Hello')); // true\n```",
+  "common_misunderstanding": "1. 以为命名空间是模块系统的替代品——在现代项目中应优先使用 ES 模块\n2. 以为命名空间可以跨文件拆分而无需特殊配置——需要 outFile 或手动引用\n3. 混淆 namespace 和 module 的概念——在 TypeScript 中 module 通常指 ES 模块",
+  "error_cases": [
+    {"error": "Cannot find namespace 'XXX'", "description": "引用了未定义或未导入的命名空间", "solution": "确保命名空间已定义，或使用三斜杠指令 /// <reference path='...' /> 引入"},
+    {"error": "A namespace-style import cannot be called or constructed", "description": "尝试将命名空间当作函数调用或构造函数使用", "solution": "命名空间不是值，需使用其中导出的具体成员"}
+  ],
+  "related_terms": ["module", "declaration", "interface"],
+  "tags": ["typescript", "模块系统", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

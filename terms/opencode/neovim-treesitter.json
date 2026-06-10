@@ -1,0 +1,19 @@
+{
+  "id": "opencode_neovim-treesitter",
+  "term": "Neovim Tree-sitter",
+  "translation": "Neovim Tree-sitter语法解析",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "advanced",
+  "definition": "Neovim内置的Tree-sitter集成，提供增量语法解析、语法高亮、代码折叠和结构化编辑能力。",
+  "actual_meaning": "Tree-sitter是Neovim 0.5+的核心特性，提供比正则表达式更精确的语法解析。支持增量解析（只解析修改部分）、语法高亮、代码折叠、文本对象选择等。",
+  "when_used": "1. 精确的语法高亮\n2. 代码折叠\n3. 结构化选择和编辑\n4. 增量解析优化\n5. 代码导航",
+  "example": "```lua\n-- init.lua 配置\n\n-- 安装Tree-sitter解析器\nrequire('nvim-treesitter.configs').setup {\n  ensure_installed = {\n    \"lua\", \"python\", \"javascript\", \"typescript\",\n    \"html\", \"css\", \"json\", \"yaml\", \"bash\"\n  },\n  highlight = {\n    enable = true,  -- 启用语法高亮\n    additional_vim_regex_highlighting = false,\n  },\n  indent = {\n    enable = true  -- 启用智能缩进\n  },\n  incremental_selection = {\n    enable = true,\n    keymaps = {\n      init_selection = \"gnn\",\n      node_incremental = \"grn\",\n      scope_incremental = \"grc\",\n      node_decremental = \"grm\",\n    },\n  },\n  textobjects = {\n    select = {\n      enable = true,\n      lookahead = true,\n      keymaps = {\n        [\"af\"] = \"@function.outer\",\n        [\"if\"] = \"@function.inner\",\n        [\"ac\"] = \"@class.outer\",\n        [\"ic\"] = \"@class.inner\",\n      }\n    }\n  }\n}\n```\n\n```bash\n# 安装Tree-sitter解析器\n:TSInstall python\n:TSInstall javascript\n:TSInstall lua\n\n# 更新所有解析器\n:TSUpdate\n\n# 查看已安装解析器\n:TSInstallInfo\n```",
+  "best_practices": ["确保常用语言的解析器已安装", "使用textobjects增强选择", "启用indent智能缩进"],
+  "common_mistakes": ["解析器未安装导致高亮失效", "与旧的语法高亮冲突", "不更新解析器"],
+  "error_cases": [{"error": "Highlight not working", "solution": "运行:TSInstall <language>安装解析器"}, {"error": "Performance issues", "solution": "减少启用的解析器数量"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["neovim-lspconfig"], "next_skills": [], "related_skills": ["neovim-cmp"], "scenarios": ["语法高亮", "代码导航"]},
+  "related_terms": ["neovim-lspconfig", "tree-sitter"],
+  "tags": ["neovim", "tree-sitter", "syntax", "highlight"],
+  "source": "Neovim文档 Treesitter"
+}

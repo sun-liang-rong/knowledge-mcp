@@ -1,0 +1,20 @@
+{
+  "id": "react_render-props",
+  "term": "Render Props",
+  "translation": "渲染属性",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "一种组件模式，通过函数类型的prop将组件的内部状态和行为暴露给调用者自定义渲染逻辑。",
+  "实际_meaning": "在实际开发中用于创建可复用的行为组件（如鼠标追踪、数据获取），将逻辑和UI分离。React 18+中常被自定义hook取代。",
+  "实际_meaning": "在实际开发中用于创建可复用的行为组件（如鼠标追踪、数据获取），将逻辑和UI分离。React 18+中常被自定义hook取代。",
+  "when_used": "需要将可复用行为与UI分离、无法使用hook的class组件、设计组件库时使用。",
+  "example": "function MouseTracker({ render }) {\n  const [pos, setPos] = useState({ x: 0, y: 0 })\n  useEffect(() => {\n    const handler = (e) => setPos({ x: e.clientX, y: e.clientY })\n    window.addEventListener('mousemove', handler)\n    return () => window.removeEventListener('mousemove', handler)\n  }, [])\n  return render(pos)\n}\n// 使用\n<MouseTracker render={({ x, y }) => <p>鼠标: {x}, {y}</p>} />",
+  "best_practices": ["优先使用自定义hook替代render props", "使用children作为render函数", "避免在render props中创建内联函数导致重渲染"],
+  "common_mistakes": ["每次render都创建新的函数导致子组件重渲染", "嵌套过深导致callback地狱", "未考虑hook是更好的替代方案"],
+  "error_cases": [{"error": "render props组件性能差", "solution": "将render函数提取为变量或使用useCallback，或改用自定义hook"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["react_component", "react_context-pattern"], "next_skills": ["react_hoc-pattern", "react_library-dev"], "related_skills": ["react_compound-component", "react_hoc-pattern"], "scenarios": ["行为复用", "组件库设计", "逻辑共享"]},
+  "related_terms": ["HOC", "compound-component", "custom hooks", "children prop"],
+  "tags": ["设计模式", "渲染属性", "复用", "模式"],
+  "source": "React官方文档"
+}

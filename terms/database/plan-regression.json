@@ -1,0 +1,19 @@
+{
+  "id": "database_plan-regression",
+  "term": "Plan Regression",
+  "translation": "执行计划回退",
+  "layer": "错误案例层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "SQL查询的执行计划从优变劣，导致性能突然下降的现象",
+  "actual_meaning": "统计信息更新、数据库升级、数据量变化都可能导致计划回退，是生产环境性能事故的常见原因",
+  "when_used": "统计信息更新后、数据库版本升级后、数据分布大幅变化时",
+  "example": "-- 检测计划回退\n-- 1. 记录历史执行计划\n-- 2. 统计信息更新后对比\n-- 3. 发现从Index Scan变为Seq Scan\nSELECT * FROM plan_history\nWHERE sql_id = 'abc123'\nAND plan_changed = true;",
+  "best_practices": ["监控关键SQL的执行计划变化", "使用SQL Plan Baseline保护计划", "灰度发布统计信息更新"],
+  "common_mistakes": ["不监控执行计划", "批量更新统计信息导致大量计划回退"],
+  "error_cases": [{"error": "ANALYZE后关键查询变慢100倍", "solution": "使用SQL Plan Baseline回退到之前的最优计划"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["执行计划", "查询优化"], "next_skills": ["sql-plan-baseline"], "related_skills": ["plan-stability", "query-hints-db"], "scenarios": ["性能事故", "数据库运维"]},
+  "related_terms": ["plan-stability", "sql-plan-baseline"],
+  "tags": ["性能", "故障", "运维"],
+  "source": "数据库调优"
+}

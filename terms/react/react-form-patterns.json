@@ -1,0 +1,20 @@
+{
+  "id": "react_react-form-patterns",
+  "term": "React Form Patterns",
+  "translation": "React表单模式",
+  "layer": "最佳实践层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "React中处理表单的最佳实践模式，包括使用React Hook Form进行表单管理、Zod进行校验、Server Actions进行提交。",
+  "实际_meaning": "在实际开发中用于注册表单、搜索表单、配置表单、多步骤表单等场景，需要考虑性能、验证、错误处理和用户体验。",
+  "实际_meaning": "在实际开发中用于注册表单、搜索表单、配置表单、多步骤表单等场景，需要考虑性能、验证、错误处理和用户体验。",
+  "when_used": "任何包含表单的页面，特别是复杂表单、多步骤表单、需要实时验证的表单。",
+  "example": "import { useForm } from 'react-hook-form'\nimport { zodResolver } from '@hookform/resolvers/zod'\nimport { z } from 'zod'\nconst schema = z.object({ email: z.string().email(), password: z.string().min(8) })\nfunction LoginForm() {\n  const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(schema) })\n  return (\n    <form onSubmit={handleSubmit(onSubmit)}>\n      <input {...register('email')} />\n      {errors.email && <span>{errors.email.message}</span>}\n    </form>\n  )\n}",
+  "best_practices": ["使用React Hook Form减少重渲染", "使用Zod进行schema校验", "提供清晰的错误信息"],
+  "common_mistakes": ["不必要地使用受控组件导致大量重渲染", "校验规则与后端不一致", "未处理表单提交的loading状态"],
+  "error_cases": [{"error": "表单输入时页面卡顿", "solution": "使用React Hook Form的非受控模式，避免每次输入都触发重渲染"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["react_controlled-vs-uncontrolled", "react_hooks"], "next_skills": ["react_multi-step-form", "react_form-library"], "related_skills": ["react_controlled-vs-uncontrolled", "react_server-actions"], "scenarios": ["注册登录", "数据录入", "配置表单"]},
+  "related_terms": ["React Hook Form", "Zod", "Formik", "controlled-components"],
+  "tags": ["表单", "验证", "模式", "最佳实践"],
+  "source": "React Hook Form文档"
+}

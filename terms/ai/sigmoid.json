@@ -1,0 +1,19 @@
+{
+  "id": "ai_sigmoid",
+  "term": "Sigmoid",
+  "translation": "Sigmoid函数",
+  "layer": "术语层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "将实数映射到(0,1)区间的S型函数，公式为 σ(x) = 1/(1+e^(-x))。",
+  "actual_meaning": "早期神经网络的默认激活函数，现在主要用于二分类输出层和门控机制(LSTM、GRU的门)。在隐藏层中因梯度消失问题已基本被ReLU替代。",
+  "when_used": "二分类任务的输出层；LSTM/GRU中的门控机制；注意力机制中的门控；需要(0,1)输出的场景。",
+  "example": "import torch\nimport torch.nn as nn\n# 二分类输出\nlogit = model(input)  # 单个实数\nprobability = torch.sigmoid(logit)  # 转为概率\n# 二分类损失(推荐使用内置版本)\nloss_fn = nn.BCEWithLogitsLoss()  # 内部包含sigmoid\nloss = loss_fn(logit, target)",
+  "best_practices": ["二分类使用BCEWithLogitsLoss而非手动sigmoid+BCELoss", "不要在隐藏层中使用sigmoid(梯度消失)", "需要门控时使用sigmoid，需要概率分布时使用softmax"],
+  "common_mistakes": ["在深层网络隐藏层使用sigmoid导致梯度消失", "手动sigmoid后计算BCE损失导致数值不稳定", "混淆sigmoid和softmax的使用场景"],
+  "error_cases": [{"error": "深层网络训练时梯度接近零", "solution": "将隐藏层sigmoid替换为ReLU"}, {"error": "二分类损失计算出现NaN", "solution": "使用BCEWithLogitsLoss替代sigmoid+BCELoss"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["activation-function"], "next_skills": ["cross-entropy", "softmax"], "related_skills": ["relu", "softmax"], "scenarios": ["二分类", "门控机制"]},
+  "related_terms": ["relu", "softmax", "cross-entropy"],
+  "tags": ["激活函数", "基础"],
+  "source": "深度学习基础"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ai_roc_auc",
+  "term": "ROC-AUC",
+  "translation": "ROC曲线下面积",
+  "layer": "术语层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "ROC曲线（受试者工作特征曲线）下的面积，衡量分类模型在所有阈值下区分正负样本的能力，取值范围0.5-1.0。",
+  "actual_meaning": "在实际开发中，ROC-AUC是评估二分类模型的综合指标，不受阈值选择影响。AUC=0.5表示随机猜测，AUC=1.0表示完美分类。在类别严重不平衡时可能过于乐观。",
+  "when_used": "评估二分类模型整体性能、比较不同模型、类别相对平衡时使用。",
+  "example": "from sklearn.metrics import roc_auc_score, roc_curve\nauc = roc_auc_score(y_test, y_scores)\nfpr, tpr, thresholds = roc_curve(y_test, y_scores)\nplt.plot(fpr, tpr, label=f'AUC = {auc:.3f}')\nplt.plot([0, 1], [0, 1], 'k--')  # 随机基线",
+  "best_practices": ["结合PR曲线一起分析", "不平衡数据集优先使用PR-AUC", "使用置信区间评估AUC的可靠性"],
+  "common_mistakes": ["在严重不平衡数据集上过度依赖ROC-AUC", "混淆ROC-AUC和PR-AUC", "不理解AUC的随机基线是0.5"],
+  "error_cases": [{"error": "AUC接近0.5模型无区分能力", "solution": "检查特征质量、增加特征或更换模型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["precision-recall", "f1-score", "confusion-matrix"], "next_skills": ["pr-curve"], "related_skills": ["pr-curve", "log-loss"], "scenarios": ["模型评估", "模型比较"]},
+  "related_terms": ["pr-curve", "precision-recall", "f1-score", "confusion-matrix"],
+  "tags": ["metrics", "evaluation", "roc"],
+  "source": "信号检测理论"
+}

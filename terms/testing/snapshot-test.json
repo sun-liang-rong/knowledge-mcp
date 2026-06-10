@@ -1,0 +1,19 @@
+{
+  "id": "testing_snapshot-test",
+  "term": "Snapshot Test",
+  "translation": "快照测试",
+  "layer": "概念层",
+  "category": "testing",
+  "difficulty": "beginner",
+  "definition": "通过将组件或函数的输出与之前保存的快照进行比较来检测意外变更的测试方法。",
+  "actual_mean义": "快照测试主要用于UI组件测试。测试框架（Jest、Vitest）将组件渲染结果序列化为文本快照文件，后续测试运行时自动对比。如果输出变化，测试失败并显示差异。开发者审查差异后可以更新快照。",
+  "when_used": "1. React/Vue组件UI测试\n2. API响应格式验证\n3. 配置文件输出验证\n4. 防止意外的UI变更",
+  "example": "```javascript\n// Jest/Vitest快照测试\nimport { describe, it, expect } from 'vitest';\nimport { render } from '@testing-library/react';\nimport { Button, Card, UserProfile } from '../components';\n\n// 组件快照测试\ndescribe('Button Component', () => {\n  it('should match snapshot', () => {\n    const { container } = render(<Button variant=\"primary\">Click me</Button>);\n    expect(container).toMatchSnapshot();\n  });\n  \n  it('should match snapshot with disabled state', () => {\n    const { container } = render(<Button disabled>Disabled</Button>);\n    expect(container).toMatchSnapshot();\n  });\n});\n\n// 内联快照\ndescribe('Card Component', () => {\n  it('should render correctly', () => {\n    const { container } = render(<Card title=\"Test\" description=\"Description\" />);\n    expect(container).toMatchInlineSnapshot(`\n      <div>\n        <div class=\"card\">\n          <h3>Test</h3>\n          <p>Description</p>\n        </div>\n      </div>\n    `);\n  });\n});\n\n// API响应快照\ndescribe('User API', () => {\n  it('should return user data in expected format', async () => {\n    const user = await getUserById(1);\n    expect(user).toMatchInlineSnapshot({\n      id: expect.any(Number),\n      createdAt: expect.any(String)\n    }, `\n      {\n        \"id\": Any<Number>,\n        \"name\": \"John Doe\",\n        \"email\": \"john@example.com\",\n        \"createdAt\": Any<String>,\n      }\n    `);\n  });\n});\n\n// 更新快照\n// npx vitest --update\n// 或针对特定测试\n// npx vitest -u Button\n```",
+  "best_practices": ["快照文件提交到版本控制", "定期审查快照变更", "使用内联快照减少文件", "结合视觉回归测试"],
+  "common_mistakes": ["盲目更新快照不审查差异", "快照过大难以审查", "快照测试覆盖太多", "不清理过时的快照"],
+  "error_cases": [{"error": "快照频繁变化", "solution": "排除动态数据，使用序列化器控制输出"}, {"error": "快照过大", "solution": "使用内联快照或拆分测试"}, {"error": "快照审查困难", "solution": "在PR中仔细审查快照差异"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["unit-test", "react"], "next_skills": ["visual-regression", "component-testing"], "related_skills": ["visual-regression", "component-testing"], "scenarios": ["UI组件测试", "API格式验证", "回归测试"]},
+  "related_terms": ["visual-regression", "component-testing", "jest"],
+  "tags": ["测试", "快照测试", "UI测试", "回归测试"],
+  "source": "Jest快照测试, Vitest文档"
+}

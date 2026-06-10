@@ -1,0 +1,19 @@
+{
+  "id": "opencode_windsurf",
+  "term": "Windsurf IDE",
+  "translation": "Windsurf 编辑器",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "Codeium 推出的 AI 优先代码编辑器，强调流式 AI 编程体验和上下文感知。",
+  "actual_meaning": "Windsurf 以 Flow 模式为特色，AI 能够实时感知开发者的编码流程并主动提供帮助，而非被动等待命令。",
+  "when_used": "需要流畅的 AI 编程体验、偏好主动式 AI 辅助、或探索新型 AI 编辑器时。",
+  "example": "```json\n// Windsurf 特色功能:\n\n// 1. Cascade - 多步骤 AI 代理\n// AI 可以自主执行多个步骤完成复杂任务\n\n// 2. Flow 模式\n// AI 实时感知编码上下文，主动提供帮助\n\n// 3. 内联编辑\n// Cmd+I 选中代码进行 AI 编辑\n\n// 4. 聊天\n// Cmd+L 打开聊天面板\n\n// Windsurf 配置\n{\n  \"windsurf.ai.model\": \"claude-3.5-sonnet\",\n  \"windsurf.cascade.enabled\": true\n}\n```",
+  "best_practices": ["利用 Cascade 处理复杂多步骤任务", "在 Flow 模式下让 AI 主动帮助", "配置项目上下文提高准确性"],
+  "common_mistakes": ["不了解 Cascade 和普通聊天的区别", "不配置项目上下文"],
+  "error_cases": [{"error": "Cascade not working", "solution": "检查项目是否被正确索引"}, {"error": "Flow mode too intrusive", "solution": "调整 AI 主动帮助的频率设置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vscode-basics"], "next_skills": [], "related_skills": ["cursor-ide", "github-copilot-oc"], "scenarios": ["AI 编程", "流式开发", "多步骤任务"]},
+  "related_terms": ["cursor-ide", "codeium"],
+  "tags": ["windsurf", "ai-ide", "cascade"],
+  "source": "https://windsurf.ai"
+}

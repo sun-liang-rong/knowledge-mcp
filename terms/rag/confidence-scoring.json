@@ -1,0 +1,19 @@
+{
+  "id": "rag_confidence_scoring",
+  "term": "Confidence Scoring",
+  "translation": "置信度评分",
+  "layer": "最佳实践层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "对RAG系统生成的答案进行置信度评估，量化答案的可靠程度",
+  "actual_meaning": "在实际开发中，综合检索相关性、答案一致性、来源质量等多个信号计算答案的置信度分数，用于决定是否展示或需要人工确认",
+  "when_used": "当需要评估答案可靠性、决定是否展示给用户或需要人工审核时",
+  "example": "```python\ndef compute_confidence(answer, retrieval_results, query):\n    scores = {\n        'retrieval_relevance': max([r.score for r in retrieval_results]),\n        'answer_consistency': check_consistency(answer, retrieval_results),\n        'source_quality': avg([r.metadata.get('quality', 0.5) for r in retrieval_results]),\n        'self_evaluation': llm.evaluate_confidence(query, answer)\n    }\n    \n    # 加权综合\n    weights = {'retrieval_relevance': 0.3, 'answer_consistency': 0.3, \n               'source_quality': 0.2, 'self_evaluation': 0.2}\n    confidence = sum(scores[k] * weights[k] for k in scores)\n    \n    return {\n        'confidence': confidence,\n        'breakdown': scores,\n        'should_display': confidence > 0.6,\n        'needs_review': confidence < 0.4\n    }\n```",
+  "best_practices": ["综合多维度信号计算置信度", "设置置信度阈值触发不同行为", "校准置信度与实际准确率的关系", "持续监控和优化置信度模型"],
+  "common_mistakes": ["单一维度评估不可靠", "置信度与实际准确率不校准", "阈值设置不合理"],
+  "error_cases": [{"error": "高置信度答案实际错误", "solution": "增加人类反馈校准置信度模型，引入外部验证"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["source-attribution"], "next_skills": ["relevance-scoring"], "related_skills": ["faithfulness", "rag-evaluation"], "scenarios": ["可信RAG", "自动审核", "质量控制"]},
+  "related_terms": ["relevance-scoring", "faithfulness", "rag-evaluation"],
+  "tags": ["confidence", "scoring", "quality", "trust"],
+  "source": "Confidence Estimation Research"
+}

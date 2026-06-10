@@ -1,0 +1,19 @@
+{
+  "id": "networking_http-3-draft",
+  "term": "HTTP/3",
+  "translation": "HTTP/3 协议",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "advanced",
+  "definition": "基于 QUIC 协议的 HTTP 最新版本，解决 HTTP/2 的队头阻塞问题",
+  "actual_meaning": "HTTP/3 使用 UDP 代替 TCP 作为传输层，实现 0-RTT 连接建立、多路复用无队头阻塞、连接迁移等特性",
+  "when_used": "构建高性能 Web 应用，优化移动网络体验时",
+  "example": "# Nginx 配置 HTTP/3\nlisten 443 quic reuseport;\nadd_header Alt-Svc 'h3=\":443\"; ma=86400';\n# 验证\ncurl --http3 https://example.com\n# 检查协议\ncurl -sI --http3 https://example.com | grep -i alt-svc",
+  "best_practices": ["同时支持 HTTP/2 和 HTTP/3", "配置 Alt-Svc 头告知客户端", "使用支持 HTTP/3 的 CDN"],
+  "common_mistakes": ["仅支持 HTTP/3 忽略旧客户端", "UDP 端口未开放导致 QUIC 连接失败", "未配置 Alt-Svc 头"],
+  "error_cases": [{"error": "HTTP/3 连接失败回退到 HTTP/2", "solution": "检查防火墙是否允许 UDP 443 端口，确认服务器正确配置 QUIC"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["http3", "quic"], "next_skills": [], "related_skills": ["quic", "http2"], "scenarios": ["高性能 Web 服务", "移动网络优化"]},
+  "related_terms": ["http3", "quic", "http2"],
+  "tags": ["http", "quic", "performance", "protocol"],
+  "source": "RFC 9114"
+}

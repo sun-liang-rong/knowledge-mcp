@@ -1,0 +1,19 @@
+{
+  "id": "security_responsible_disclosure",
+  "term": "Responsible Disclosure",
+  "translation": "负责任披露",
+  "layer": "架构层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "负责任披露是安全研究人员在发现漏洞后，先通知受影响的组织并给予修复时间，再公开漏洞细节的协调披露流程。",
+  "actual_meaning": "负责任披露平衡了公众知情权和组织修复时间，通常给予 90 天的修复窗口期，是安全社区的道德标准。",
+  "when_used": "发现软件漏洞后的披露流程、与厂商协调修复时间、安全事件的公开沟通。",
+  "example": "# 负责任披露流程\n1. 发现漏洞并验证\n2. 通过安全联系人或 CERT 报告\n3. 给予合理修复时间（通常 90 天）\n4. 协助验证修复\n5. 公开披露漏洞细节",
+  "best_practices": ["查找厂商的安全联系信息", "保持与厂商的专业沟通", "遵守约定的披露时间表"],
+  "common_mistakes": ["直接公开漏洞细节未给修复时间", "与厂商沟通不当导致法律风险", "未记录沟通过程"],
+  "error_cases": [{"error": "厂商未响应漏洞报告", "solution": "通过 CERT 或平台（如 HackerOne）协调，记录多次联系尝试"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["bug-bounty"], "next_skills": ["cve-process"], "related_skills": ["bug-bounty", "cve-process"], "scenarios": ["漏洞披露", "厂商协调", "安全合规"]},
+  "related_terms": ["bug-bounty", "cve-process", "cvss-scoring"],
+  "tags": ["security", "disclosure", "ethics"],
+  "source": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ts_type_inference",
+  "term": "Type Inference",
+  "translation": "类型推断",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "TypeScript",
+  "difficulty": "intermediate",
+  "definition": "类型推断是 TypeScript 编译器根据上下文自动推导变量、表达式或函数返回值类型的能力，无需开发者显式标注类型。",
+  "actual_meaning": "类型推断是 TypeScript 最核心的能力之一，让开发者在享受类型安全的同时减少显式类型标注的冗余。编译器会从初始化值、函数返回语句、上下文（如事件回调参数）等多个维度推断类型。合理利用类型推断可以写出更简洁的代码，但有时需要显式标注来帮助编译器推断出更精确的类型。",
+  "when_used": "1. 声明变量时根据初始值自动推断类型\n2. 函数根据 return 语句自动推断返回类型\n3. 泛型调用时根据实参推断泛型参数\n4. 上下文类型推断（如事件处理器参数类型）",
+  "example": "```typescript\n// 基本类型推断\nlet name = 'TypeScript'; // 推断为 string\nlet count = 42;           // 推断为 number\nlet items = [1, 2, 3];    // 推断为 number[]\n\n// 函数返回类型推断\nfunction add(a: number, b: number) {\n  return a + b; // 返回类型推断为 number\n}\n\n// 泛型推断\nfunction identity<T>(arg: T): T {\n  return arg;\n}\nconst result = identity('hello'); // T 推断为 string\n```",
+  "common_misunderstanding": "1. 以为所有类型都需要显式标注——TypeScript 的类型推断可以自动推导大部分类型\n2. 以为类型推断总是最精确的——有时需要显式标注来获得更窄的类型（如字面量类型）\n3. 以为函数参数也能自动推断——函数参数通常需要显式标注类型",
+  "error_cases": [
+    {"error": "Type 'number' is not assignable to type 'string'", "description": "推断的类型与实际赋值不匹配", "solution": "检查赋值是否正确，或使用联合类型声明更宽泛的类型"},
+    {"error": "Variable 'xxx' implicitly has type 'any'", "description": "TypeScript 无法推断出变量类型", "solution": "启用 noImplicitAny 选项并显式标注类型，或提供足够的上下文信息"}
+  ],
+  "related_terms": ["type-assertion", "generics", "conditional-types"],
+  "tags": ["typescript", "类型系统", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

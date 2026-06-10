@@ -1,0 +1,19 @@
+{
+  "id": "security_owasp-top10",
+  "term": "OWASP Top 10",
+  "translation": "OWASP十大安全风险",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "beginner",
+  "definition": "OWASP（开放Web应用安全项目）发布的十大最关键Web应用安全风险清单，是Web安全的基础参考标准。",
+  "actual_meaning": "OWASP Top 10（2021版）包括：A01-访问控制失效、A02-加密机制失效、A03-注入、A04-不安全设计、A05-安全配置错误、A06-易受攻击和过时的组件、A07-身份和认证失败、A08-软件和数据完整性故障、A09-安全日志和监控失败、A10-服务端请求伪造。它是安全审计和开发培训的重要参考。",
+  "when_used": "1. Web应用安全审计\n2. 安全编码培训\n3. 渗透测试范围确定\n4. 安全架构设计参考\n5. 合规性检查",
+  "example": "```javascript\n// A01: 访问控制失效 - 反例\napp.get('/api/users/:id', async (req, res) => {\n  // 错误：未验证当前用户是否有权限访问该用户数据\n  const user = await User.findById(req.params.id);\n  res.json(user);\n});\n\n// 正确做法\napp.get('/api/users/:id', authenticate, async (req, res) => {\n  if (req.user.id !== req.params.id && !req.user.isAdmin) {\n    return res.status(403).json({ error: 'Forbidden' });\n  }\n  const user = await User.findById(req.params.id);\n  res.json(user);\n});\n\n// A03: 注入 - 反例\nconst query = `SELECT * FROM users WHERE name = '${req.body.name}'`;\n\n// 正确做法\nconst query = 'SELECT * FROM users WHERE name = ?';\ndb.query(query, [req.body.name]);\n\n// A05: 安全配置错误\n// 错误：使用默认密钥\napp.use(session({ secret: 'default-secret' }));\n\n// 正确：使用环境变量中的强密钥\napp.use(session({ \n  secret: process.env.SESSION_SECRET,\n  cookie: { secure: true, httpOnly: true, sameSite: 'strict' }\n}));\n\n// A07: 身份认证失败\n// 错误：不限制登录尝试\napp.post('/login', async (req, res) => {\n  const user = await authenticate(req.body);\n  // ...\n});\n\n// 正确：添加速率限制\nconst loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 5 });\napp.post('/login', loginLimiter, async (req, res) => { /* ... */ });\n```",
+  "best_practices": ["将OWASP Top 10纳入安全培训", "在代码审查中检查Top 10风险", "使用自动化工具扫描Top 10漏洞", "定期更新参考最新版本"],
+  "common_mistakes": ["只关注注入和XSS忽略其他风险", "安全配置使用默认值", "不做定期安全审计", "忽略安全日志和监控"],
+  "error_cases": [{"error": "访问控制失效", "solution": "实施最小权限原则，使用RBAC/ABAC"}, {"error": "注入攻击", "solution": "使用参数化查询和ORM"}, {"error": "敏感数据泄露", "solution": "加密存储和传输，不暴露错误详情"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["web-security基础"], "next_skills": ["penetration-testing-methodology", "threat-modeling"], "related_skills": ["xss", "csrf", "sql-injection"], "scenarios": ["安全审计", "安全培训", "渗透测试"]},
+  "related_terms": ["xss", "csrf", "sql-injection", "waf", "security-audit"],
+  "tags": ["安全", "OWASP", "Web安全", "安全标准"],
+  "source": "OWASP Top 10 (2021)"
+}

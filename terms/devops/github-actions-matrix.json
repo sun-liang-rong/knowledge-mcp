@@ -1,0 +1,19 @@
+{
+  "id": "devops_github_actions_matrix",
+  "term": "GitHub Actions Matrix Strategy",
+  "translation": "GitHub Actions 矩阵策略",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "使用matrix策略在多个操作系统、语言版本或配置组合上并行运行Job，自动生成多维测试矩阵。",
+  "actual_meaning": "Matrix strategy通过定义多维参数组合（如node-version x os），自动生成并行Job。每个组合独立运行，互不影响。支持include/exclude控制组合范围，fail-fast控制失败策略。是跨平台、跨版本测试的核心机制。",
+  "when_used": "1. 需要在多个Node.js/Python版本上测试\n2. 跨操作系统（Linux/macOS/Windows）兼容性测试\n3. 多数据库/多环境配置的集成测试\n4. 构建多平台Docker镜像",
+  "example": "```yaml\njobs:\n  test:\n    runs-on: ${{ matrix.os }}\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-latest, windows-latest, macos-latest]\n        node-version: [16, 18, 20]\n        exclude:\n          - os: macos-latest\n            node-version: 16\n        include:\n          - os: ubuntu-latest\n            node-version: 20\n            coverage: true\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n      - run: npm ci\n      - run: npm test\n      - name: Coverage\n        if: matrix.coverage\n        run: npm run coverage\n```",
+  "best_practices": ["使用fail-fast: false避免一个版本失败导致其他版本取消", "用exclude排除不需要的组合而非列出所有需要的", "用include添加特定配置的额外变量"],
+  "common_mistakes": ["矩阵组合过多导致CI时间过长和资源浪费", "忘记exclude不兼容的OS和版本组合", "在include中覆盖已有变量导致行为异常"],
+  "error_cases": [{"error": "Matrix value not defined", "solution": "确保matrix中引用的变量已正确定义"}, {"error": "Too many jobs", "solution": "矩阵组合数不超过256个Job的限制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["github-actions"], "next_skills": ["github-actions-cache", "github-actions-artifacts"], "related_skills": ["gitlab-ci-templates"], "scenarios": ["跨平台测试", "多版本兼容性验证"]},
+  "related_terms": ["devops_github_actions"],
+  "tags": ["devops", "CI/CD", "GitHub Actions", "矩阵", "并行测试"],
+  "source": "开发者知识图谱"
+}

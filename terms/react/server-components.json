@@ -1,0 +1,27 @@
+{
+  "id": "react_server-components",
+  "term": "Server Components",
+  "translation": "服务端组件",
+  "layer": "架构层",
+  "category": "react",
+  "sub_category": "渲染架构",
+  "difficulty": "advanced",
+  "definition": "React Server Components（RSC）是一种新的组件范式，允许组件在服务端执行和渲染，将HTML直接发送到客户端，同时支持将客户端组件以交互式岛（island）的方式嵌入服务端组件树中。",
+  "actual_meaning": "Server Components默认在Next.js App Router中启用，它们在服务端运行，可以直接访问数据库、文件系统等服务端资源，不会将组件代码打包到客户端bundle中。客户端组件通过'use client'指令标记，需要在客户端处理交互。RSC的核心理念是将服务端和客户端的能力在同一组件树中无缝混合，减少客户端JavaScript体积。",
+  "when_used": "1. 数据密集型页面，直接在服务端读取数据库，减少API层\n2. 需要SEO且内容不需要客户端交互的页面部分\n3. 需要访问服务端资源（文件系统、环境变量）的组件",
+  "example": "```jsx\n// Server Component (默认) - 在服务端执行\nasync function PostList() {\n  // 可以直接访问数据库\n  const posts = await db.posts.findMany();\n  \n  return (\n    <div>\n      {posts.map(post => (\n        <article key={post.id}>\n          <h2>{post.title}</h2>\n          {/* 嵌入客户端交互组件 */}\n          <LikeButton postId={post.id} />\n        </article>\n      ))}\n    </div>\n  );\n}\n\n// Client Component - 在客户端执行\n'use client';\nimport { useState } from 'react';\n\nfunction LikeButton({ postId }) {\n  const [liked, setLiked] = useState(false);\n  return (\n    <button onClick={() => setLiked(!liked)}>\n      {liked ? '已点赞' : '点赞'}\n    </button>\n  );\n}\n```",
+  "common_misunderstanding": "1. 认为Server Components只是SSR的别名，实际上RSC是独立于SSR的概念，SSR生成HTML字符串，RSC生成可序列化的组件树\n2. 在Server Component中使用useState、useEffect等客户端Hook导致报错",
+  "error_cases": [
+    {
+      "error": "useState can only be used in a Client Component",
+      "description": "在服务端组件中使用了客户端专属的Hook",
+      "solution": "在文件顶部添加'use client'指令将其转为客户端组件，或将交互部分提取为独立的客户端组件"
+    }
+  ],
+  "related_terms": ["react_nextjs", "react_suspense", "react_concurrent-mode"],
+  "tags": ["react", "渲染架构", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

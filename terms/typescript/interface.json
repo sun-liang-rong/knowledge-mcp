@@ -1,0 +1,32 @@
+{
+  "id": "typescript_interface",
+  "term": "Interface",
+  "translation": "接口",
+  "layer": "术语层",
+  "category": "typescript",
+  "sub_category": "类型系统",
+  "difficulty": "beginner",
+  "definition": "接口是TypeScript中用于定义对象结构契约的一种类型，它描述了对象应该具有哪些属性和方法，但不包含实现。接口可以被类实现（implements）或被对象字面量满足（结构化类型）。",
+  "actual_meaning": "接口是TypeScript类型系统的基础构建块，用于定义对象的形状（shape）。它支持声明合并（同名接口自动合并）、可选属性、只读属性、索引签名等特性。在实际开发中，接口广泛用于定义API的请求/响应类型、组件Props、函数参数等。",
+  "when_used": "1. 定义函数参数和返回值的对象结构\n2. 定义React/Vue组件的Props类型\n3. 定义API的请求体和响应体类型结构",
+  "example": "```typescript\n// 基础接口\ninterface User {\n  id: number;\n  name: string;\n  email?: string; // 可选属性\n  readonly createdAt: Date; // 只读属性\n}\n\n// 接口继承\ninterface Admin extends User {\n  role: 'admin';\n  permissions: string[];\n}\n\n// 函数接口\ninterface SearchFunc {\n  (keyword: string, page: number): Promise<User[]>;\n}\n\n// 索引签名\ninterface Cache {\n  [key: string]: any;\n}\n\n// 接口声明合并\ninterface Window {\n  myApp: { version: string; };\n}\n\n// 使用\nconst user: User = {\n  id: 1,\n  name: '张三',\n  createdAt: new Date()\n};\n```",
+  "common_misunderstanding": "1. 混淆interface和type，interface支持声明合并和extends，type支持联合类型和交叉类型\n2. 认为接口只能描述对象，实际上接口也可以描述函数签名和索引签名",
+  "error_cases": [
+    {
+      "error": "Property 'xxx' is missing in type 'User' but required in type 'Admin'",
+      "description": "对象字面量未满足接口定义的所有必填属性",
+      "solution": "补充缺失的属性，或将该属性标记为可选（加?后缀）"
+    },
+    {
+      "error": "Cannot assign to 'xxx' because it is a read-only property",
+      "description": "尝试修改readonly标记的属性",
+      "solution": "创建新对象代替修改，或移除readonly修饰符"
+    }
+  ],
+  "related_terms": ["typescript_type-alias", "typescript_generics", "typescript_enum"],
+  "tags": ["typescript", "类型系统", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

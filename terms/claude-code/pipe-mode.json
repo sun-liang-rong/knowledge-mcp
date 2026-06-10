@@ -1,0 +1,19 @@
+{
+  "id": "claude-code_pipe-mode",
+  "term": "Pipe Mode",
+  "translation": "管道模式",
+  "layer": "术语层",
+  "category": "claude-code",
+  "difficulty": "beginner",
+  "definition": "通过 Unix 管道将内容输入 Claude Code 进行处理的模式。",
+  "actual_meaning": "允许将其他命令的输出直接传给 Claude 处理，适合自动化脚本和流水线场景。",
+  "when_used": "需要将文件内容、命令输出等传递给 Claude 分析时。",
+  "example": "```bash\n# 分析 git diff\ngit diff | claude \"审查这些变更\"\n\n# 分析日志\ncat error.log | claude \"总结错误原因\"\n\n# 处理 curl 响应\ncurl -s api.example.com/data | claude \"解释这个JSON结构\"\n```",
+  "best_practices": ["结合 shell 脚本实现自动化", "用于 CI/CD 流水线中的代码审查"],
+  "common_mistakes": ["输入内容超过上下文窗口限制", "忘记处理管道中的二进制数据"],
+  "error_cases": [{"error": "管道输入被截断", "solution": "使用文件参数代替超长管道输入"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["Unix 管道基础"], "next_skills": ["claude-code_ci-integration"], "related_skills": ["claude-code_cli-interface"], "scenarios": ["自动化代码审查", "日志分析"]},
+  "related_terms": ["claude-code_cli-interface", "claude-code_ci-integration"],
+  "tags": ["pipe", "automation", "shell"],
+  "source": "Claude Code 官方文档"
+}

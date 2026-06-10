@@ -1,0 +1,19 @@
+{
+  "id": "docker_arg",
+  "term": "ARG",
+  "translation": "构建参数指令",
+  "layer": "术语层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "Dockerfile 中定义构建时可传入的参数变量，仅在镜像构建阶段有效，不会保留在最终镜像中。",
+  "actual_meaning": "ARG 允许在 docker build 时通过 --build-arg 注入变量，常用于指定基础镜像版本、编译选项、代理配置等。注意 ARG 在 FROM 之前定义可用于 FROM 指令。",
+  "when_used": "构建时需要灵活配置、多环境构建、指定依赖版本、配置构建代理。",
+  "example": "ARG NODE_VERSION=18\nFROM node:${NODE_VERSION}-alpine\nARG BUILD_DATE\n# docker build --build-arg NODE_VERSION=20 --build-arg BUILD_DATE=$(date) .",
+  "best_practices": ["为 ARG 提供默认值", "敏感信息不要用 ARG（会出现在镜像层历史中）", "在 FROM 之前定义的 ARG 可用于 FROM 指令", "配合 multi-stage-build 隔离构建参数"],
+  "common_mistakes": ["误以为 ARG 值会保存在运行时环境", "用 ARG 传递密码等敏感信息", "ARG 定义在 FROM 之前但未在之后重新声明就使用"],
+  "error_cases": [{"error": "ARG not available after FROM", "solution": "在 FROM 之后重新声明 ARG"}, {"error": "build arg not used", "solution": "检查 ARG 名称拼写和声明位置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dockerfile", "docker-cmd"], "next_skills": ["multi-stage-build", "docker-cache"], "related_skills": ["dockerfile", "multi-stage-build"], "scenarios": ["多版本构建", "CI/CD 参数化构建", "代理配置"]},
+  "related_terms": ["dockerfile", "docker-cmd", "docker-entrypoint", "multi-stage-build"],
+  "tags": ["docker", "dockerfile", "arg", "build"],
+  "source": "https://docs.docker.com/engine/reference/builder/#arg"
+}

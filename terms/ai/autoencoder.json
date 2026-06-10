@@ -1,0 +1,19 @@
+{
+  "id": "ai_autoencoder",
+  "term": "Autoencoder",
+  "translation": "自编码器",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "由编码器和解码器组成的神经网络，通过学习将输入压缩到低维表示再重建，用于降维、去噪和特征学习。",
+  "actual_meaning": "在实际开发中，自编码器通过无监督方式学习数据的低维表示（瓶颈层），可用于降维、异常检测（重建误差大的为异常）、去噪和数据生成。",
+  "when_used": "无监督特征学习、数据降维、异常检测、去噪、数据压缩时使用。",
+  "example": "import torch.nn as nn\nclass Autoencoder(nn.Module):\n    def __init__(self, input_dim, latent_dim):\n        super().__init__()\n        self.encoder = nn.Sequential(nn.Linear(input_dim, 128), nn.ReLU(), nn.Linear(128, latent_dim))\n        self.decoder = nn.Sequential(nn.Linear(latent_dim, 128), nn.ReLU(), nn.Linear(128, input_dim))\n    def forward(self, x):\n        z = self.encoder(x)\n        return self.decoder(z)",
+  "best_practices": ["使用去噪自编码器提升鲁棒性", "瓶颈层维度通过实验确定", "结合正则化防止恒等映射"],
+  "common_mistakes": ["瓶颈层维度过大导致恒等映射", "训练不充分导致重建质量差", "忽略解码器的激活函数选择"],
+  "error_cases": [{"error": "自编码器学到恒等映射", "solution": "减小瓶颈层维度或添加稀疏约束"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["neural-network", "dimensionality-reduction"], "next_skills": ["variational-autoencoder", "gan-training"], "related_skills": ["variational-autoencoder", "pca"], "scenarios": ["降维", "异常检测", "去噪"]},
+  "related_terms": ["variational-autoencoder", "dimensionality-reduction", "feature-engineering"],
+  "tags": ["generative", "unsupervised", "representation"],
+  "source": "深度学习"
+}

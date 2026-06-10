@@ -1,0 +1,32 @@
+{
+  "id": "python_pathlib",
+  "term": "pathlib",
+  "translation": "路径操作",
+  "layer": "框架层",
+  "category": "python",
+  "sub_category": "Python",
+  "difficulty": "beginner",
+  "definition": "pathlib是Python 3.4引入的标准库模块，提供面向对象的文件系统路径操作接口，是os.path的现代替代方案，代码更简洁、更Pythonic。",
+  "actual_meaning": "pathlib用Path对象封装了文件路径操作，支持/运算符拼接路径、链式调用方法、跨平台兼容。Path对象可以直接用于open()、with语句等场景。相比os.path，pathlib的代码更直观易读，是现代Python文件操作的推荐方式。支持PurePath（纯路径操作，不访问文件系统）和Path（实际路径操作）两种模式。",
+  "when_used": "1. 文件路径的构建和解析\n2. 文件和目录的存在性检查、创建、删除\n3. 遍历目录中的文件（glob匹配）\n4. 读写文件内容\n5. 获取文件属性（大小、修改时间等）",
+  "example": "```python\nfrom pathlib import Path\n\n# 创建路径\np = Path('data') / 'output' / 'result.txt'\nprint(p)  # data\\output\\result.txt（Windows）\n\n# 获取路径信息\nprint(p.name)      # result.txt\nprint(p.stem)      # result\nprint(p.suffix)    # .txt\nprint(p.parent)    # data\\output\nprint(p.resolve()) # 绝对路径\n\n# 文件操作\np.parent.mkdir(parents=True, exist_ok=True)  # 递归创建目录\np.write_text('Hello, World!')                 # 写入文本\ncontent = p.read_text()                       # 读取文本\nprint(content)\n\n# 遍历文件\nfor py_file in Path('.').glob('**/*.py'):  # 递归查找所有.py文件\n    print(py_file)\n\n# 判断类型\np = Path('.')\nprint(p.is_dir())    # True\nprint(p.is_file())   # False\nprint(p.exists())    # True\n```",
+  "common_misunderstanding": "1. 认为Path对象是字符串，实际上需要str()转换才能用于某些API\n2. 混淆resolve()和absolute()，resolve()会解析符号链接\n3. 忘记glob和rglob的区别，glob只匹配当前目录，rglob递归匹配子目录",
+  "error_cases": [
+    {
+      "error": "TypeError: expected str, bytes or os.PathLike object, not Path",
+      "description": "某些旧版API不接受Path对象",
+      "solution": "使用str(path)转换为字符串路径"
+    },
+    {
+      "error": "FileNotFoundError",
+      "description": "路径不存在时直接操作",
+      "solution": "先用path.exists()检查，或使用mkdir(parents=True, exist_ok=True)"
+    }
+  ],
+  "related_terms": ["python_os", "python_file_io", "python_glob", "python_shutil"],
+  "tags": ["python", "Python", "beginner", "文件操作", "路径", "标准库"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

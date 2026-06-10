@@ -1,0 +1,21 @@
+{
+  "id": "langgraph_streaming",
+  "term": "LangGraph Streaming",
+  "translation": "LangGraph流式输出",
+  "layer": "框架层",
+  "category": "langgraph",
+  "sub_category": "图工作流",
+  "difficulty": "intermediate",
+  "definition": "LangGraph支持的实时流式输出机制，让用户在Agent执行过程中逐步看到中间结果。",
+  "actual_meaning": "Streaming让用户不必等待整个工作流完成就能看到进展。LangGraph支持多种流式模式：stream_values（状态值）、stream_updates（增量更新）、stream_events（事件流）。这对于长时间运行的Agent任务尤为重要。",
+  "when_used": "1. 长时间运行的Agent任务\n2. 实时反馈用户体验\n3. 调试和监控工作流\n4. 前端进度展示",
+  "example": "```python\n# 流式执行\nasync for event in app.astream_events(input_state, config):\n    if event[\"event\"] == \"on_chain_stream\":\n        print(f\"节点 {event['name']} 输出: {event['data']}\")\n    elif event[\"event\"] == \"on_tool_start\":\n        print(f\"调用工具: {event['name']}\")\n```",
+  "common_misunderstanding": "1. Streaming不等于更快完成\n2. 需要前端配合展示\n3. 错误处理需要特殊考虑",
+  "error_cases": [{"error": "流中断", "description": "网络问题导致流式输出中断", "solution": "实现断点续传和错误恢复"}],
+  "related_terms": ["state_graph", "checkpoint", "async", "websocket"],
+  "tags": ["langgraph", "图工作流", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

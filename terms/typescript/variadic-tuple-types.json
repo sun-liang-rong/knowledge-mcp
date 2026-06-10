@@ -1,0 +1,24 @@
+{
+  "id": "ts_variadic_tuple_types",
+  "term": "Variadic Tuple Types",
+  "translation": "可变元组类型",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "TypeScript",
+  "difficulty": "advanced",
+  "definition": "可变元组类型是 TypeScript 4.0 引入的特性，允许在元组类型中使用展开运算符（...）来表示任意长度的元组部分，实现对元组结构的灵活组合和变换。",
+  "actual_meaning": "可变元组类型让泛型编程能够精确操作函数参数列表和元组结构。它通过在元组中使用 ...T 语法表示泛型展开，使得函数组合、柯里化、参数变换等高级模式能够保留完整的类型信息。这是 TypeScript 类型系统图灵完备性的重要支撑，也是工具库（如 Ramda、fp-ts）实现类型安全的基础。",
+  "when_used": "1. 实现类型安全的函数组合（compose, pipe）\n2. 构建柯里化函数的精确类型\n3. 操作函数参数列表类型（如添加、移除、重排参数）\n4. 实现高阶函数保留参数类型信息",
+  "example": "```typescript\n// 可变元组类型\ntype Arr = readonly unknown[];\n\nfunction concat<T extends Arr, U extends Arr>(\n  a: [...T],\n  b: [...U]\n): [...T, ...U] {\n  return [...a, ...b];\n}\n\nconst result = concat([1, 2], ['a', 'b']);\n// 类型: [number, number, string, string]\n\n// 函数参数前置\ntype Prepend<T extends Arr, U extends Arr> = [...T, ...U];\ntype Result = Prepend<[string, number], [boolean]>;\n// [string, number, boolean]\n\n// 提取元组尾部\ntype Tail<T extends Arr> = T extends [any, ...infer Rest] ? Rest : never;\ntype T1 = Tail<[string, number, boolean]>;\n// [number, boolean]\n```",
+  "common_misunderstanding": "1. 以为可变元组只能用于固定长度的元组——它可以表示任意长度的数组前缀/后缀\n2. 以为只能在元组类型字面量中使用——可以在泛型约束中使用 ...T 来操作泛型参数\n3. 混淆可变元组与普通的 rest 参数——可变元组是类型层面的概念，rest 参数是值层面的",
+  "error_cases": [
+    {"error": "A rest element type must be an array type", "description": "展开的泛型参数没有约束为数组类型", "solution": "为泛型参数添加 extends unknown[] 约束"},
+    {"error": "Source provides no match for required element at position X", "description": "元组展开时结构不兼容", "solution": "检查元组的长度和类型是否匹配，确保展开位置正确"}
+  ],
+  "related_terms": ["generics", "conditional-types", "infer", "utility-types"],
+  "tags": ["typescript", "类型系统", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "github_artifacts",
+  "term": "GitHub Artifacts",
+  "translation": "GitHub 构建产物",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "beginner",
+  "definition": "GitHub Actions 工作流中生成的文件产物，可在作业间传递或下载，保留期限默认 90 天。",
+  "actual_meaning": "Artifacts 用于在 workflow 的不同作业间传递文件（如构建产物、测试报告），也可供用户下载。使用 actions/upload-artifact 和 actions/download-artifact。",
+  "when_used": "构建产物传递、测试报告上传、日志归档、跨作业文件共享。",
+  "example": "# 上传产物\n- uses: actions/upload-artifact@v4\n  with:\n    name: build-output\n    path: dist/\n# 下载产物\n- uses: actions/download-artifact@v4\n  with:\n    name: build-output\n    path: dist/",
+  "best_practices": ["设置合理的保留天数", "产物名使用有意义的命名", "大文件考虑压缩", "敏感文件不要上传为产物"],
+  "common_mistakes": ["产物过大超出存储限制", "产物名冲突导致覆盖", "未设置保留天数浪费存储"],
+  "error_cases": [{"error": "artifact not found", "solution": "检查产物名称和上传作业是否成功"}, {"error": "artifact upload failed", "solution": "检查文件路径和存储配额"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["actions"], "next_skills": ["actions-workflow"], "related_skills": ["actions-workflow", "github-matrix"], "scenarios": ["构建产物管理", "跨作业传递", "测试报告"]},
+  "related_terms": ["actions", "actions-workflow"],
+  "tags": ["github", "artifacts", "ci-cd", "storage"],
+  "source": "https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts"
+}

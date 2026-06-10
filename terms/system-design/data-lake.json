@@ -1,0 +1,32 @@
+{
+  "id": "data_lake",
+  "term": "Data Lake",
+  "translation": "数据湖",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "系统设计",
+  "difficulty": "advanced",
+  "definition": "一个集中存储海量原始数据的存储库，可以存储结构化、半结构化和非结构化数据（如日志、图片、视频、JSON、CSV等），数据以其原始格式存储，在需要时再进行处理和分析。",
+  "actual_meaning": "数据湖的核心理念是\"先存储，后建模\"。在实际开发中，数据湖通常构建在低成本的对象存储（如 AWS S3、阿里云 OSS、HDFS）之上，支持 PB 级别的数据存储。与数据仓库不同，数据湖不要求数据在存储前就定义好 schema（Schema-on-Read），这使得它非常适合存储来自各种数据源的原始数据。常见的数据湖技术栈包括 Delta Lake、Apache Iceberg、Apache Hudi 等湖格式。",
+  "when_used": "1. 需要存储和处理海量多源异构数据（日志、埋点、IoT 数据等）时\n2. 数据科学家需要访问原始数据进行探索性分析和机器学习时\n3. 希望以低成本长期保留数据，未来可能的用途尚不明确时",
+  "example": "```\n# 使用 PySpark 将原始数据写入数据湖（S3 + Delta Lake 格式）\nfrom pyspark.sql import SparkSession\n\nspark = SparkSession.builder \\\n    .appName(\"DataLakeIngestion\") \\\n    .config(\"spark.sql.extensions\", \"io.delta.sql.DeltaSparkSessionExtension\") \\\n    .getOrCreate()\n\n# 读取原始 JSON 日志\nraw_logs = spark.read.json(\"s3://raw-bucket/app-logs/2026-06-08/*.json\")\n\n# 以 Delta 格式写入数据湖\nraw_logs.write \\\n    .format(\"delta\") \\\n    .mode(\"append\") \\\n    .partitionBy(\"event_date\") \\\n    .save(\"s3://data-lake/events/\")\n\n# 后续可以对数据湖中的数据进行 schema 定义和清洗\n# 形成 Bronze -> Silver -> Gold 的分层架构\n```",
+  "common_misunderstanding": "1. 误认为数据湖就是 Hadoop/HDFS，实际上 HDFS 只是数据湖的一种底层存储实现，现代数据湖更多构建在对象存储之上\n2. 误认为数据湖可以替代数据仓库，实际上两者互补：数据湖存储原始数据，数据仓库提供结构化查询，很多企业采用湖仓一体（Lakehouse）架构",
+  "error_cases": [
+    {
+      "error": "数据沼泽（Data Swamp）",
+      "description": "数据湖中堆积了大量无人管理、无元数据、无质量保障的数据，变成无法使用的数据沼泽",
+      "solution": "建立完善的数据目录（Data Catalog）和元数据管理，定义数据质量规则，定期清理无效数据"
+    },
+    {
+      "error": "查询性能差",
+      "description": "直接查询数据湖中的原始文件，性能远不如数据库",
+      "solution": "使用湖格式（Delta Lake/Iceberg）的索引、分区剪枝和 Z-Ordering 等优化技术"
+    }
+  ],
+  "related_terms": ["data-warehouse", "etl", "data-pipeline", "lakehouse"],
+  "tags": ["system-design", "架构", "大数据", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

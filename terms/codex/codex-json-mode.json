@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-json-mode",
+  "term": "Codex JSON Mode",
+  "translation": "Codex JSON 模式",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "Codex API 的 JSON 响应模式，确保输出始终为有效 JSON 格式，便于程序化解析。",
+  "actual_meaning": "JSON 模式消除了从自由文本中提取结构化数据的复杂性，对于构建需要可靠解析 AI 输出的应用至关重要。",
+  "when_used": "需要 Codex 返回结构化数据、构建 API 网关、或需要可靠解析输出时。",
+  "example": "```python\nfrom openai import OpenAI\nimport json\n\nclient = OpenAI()\n\n# 启用 JSON 模式\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    response_format={\"type\": \"json_object\"},\n    messages=[\n        {\"role\": \"system\", \"content\": \"Return a JSON object with code analysis results\"},\n        {\"role\": \"user\", \"content\": \"Analyze this function: def add(a, b): return a + b\"}\n    ]\n)\n\n# 输出保证是有效 JSON\nresult = json.loads(response.choices[0].message.content)\nprint(result)\n# {\"function_name\": \"add\", \"parameters\": [\"a\", \"b\"], \"complexity\": \"low\", ...}\n```",
+  "best_practices": ["在 system message 中指定期望的 JSON 结构", "始终验证返回的 JSON 是否符合预期 schema", "使用 response_format 确保输出格式"],
+  "common_mistakes": ["不指定 JSON 结构导致输出格式不稳定", "假设输出一定是有效 JSON 而不进行验证"],
+  "error_cases": [{"error": "Invalid JSON in response", "solution": "添加 JSON 验证和重试逻辑"}, {"error": "Missing required fields", "solution": "在提示中明确指定必需字段"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": ["codex-function-calling", "codex-agents"], "related_skills": ["codex-completions", "codex-chat"], "scenarios": ["结构化输出", "API 集成", "数据提取"]},
+  "related_terms": ["codex-function-calling", "codex-completions"],
+  "tags": ["json", "structured-output", "parsing"],
+  "source": "https://platform.openai.com/docs/guides/text-generation/json-mode"
+}

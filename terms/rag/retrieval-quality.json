@@ -1,0 +1,24 @@
+{
+  "id": "rag_retrieval_quality",
+  "term": "Retrieval Quality",
+  "translation": "检索质量",
+  "layer": "概念层",
+  "category": "rag",
+  "sub_category": "检索评估",
+  "difficulty": "advanced",
+  "definition": "检索质量是衡量RAG系统中检索器从知识库中找到与用户查询相关的文档片段的能力的综合指标。",
+  "actual_meaning": "检索质量直接决定了RAG系统生成答案的上限——如果检索不到正确的内容，大模型再强也无法给出正确答案。它通常通过召回率、精确率、MRR（平均倒数排名）等指标来评估。在实际开发中，优化检索质量往往比优化生成模型带来更大的效果提升。",
+  "when_used": "1. 构建和评估RAG系统时，需要量化检索组件的性能\n2. 对比不同检索策略（如向量检索vs关键词检索vs混合检索）的效果\n3. 在RAG管道中进行调优，确定最优的检索参数和配置",
+  "example": "```python\nfrom ragas.metrics import context_precision, context_recall\nfrom ragas import evaluate\n\n# 评估检索质量\nresult = evaluate(\n    dataset,\n    metrics=[context_precision, context_recall],\n)\nprint(result)\n# context_precision: 检索结果中相关内容的比例\n# context_recall: 相关内容被成功检索的比例\n```",
+  "common_misunderstanding": "1. 误以为检索质量只与向量模型有关，忽略了分块策略、查询改写等因素的综合影响\n2. 认为Top-K越大检索质量越高，实际上过大的K值会引入更多噪声，降低精确率",
+  "error_cases": [
+    {"error": "检索召回率高但精确率低", "description": "返回了大量文档但多数与查询不相关", "solution": "优化分块策略、调整相似度阈值、使用重排序器对结果进行二次过滤"},
+    {"error": "检索结果相关但不完整", "description": "只检索到了部分相关信息，缺少关键上下文", "solution": "增大分块大小、使用父文档检索策略或调整检索数量"}
+  ],
+  "related_terms": ["vector_search", "reranking", "semantic_chunking", "hybrid_search"],
+  "tags": ["rag", "检索评估", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

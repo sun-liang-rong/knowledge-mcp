@@ -1,0 +1,19 @@
+{
+  "id": "python_asyncio-wait",
+  "term": "asyncio.wait",
+  "translation": "asyncio 等待",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "asyncio.wait() 等待一组可等待对象完成，支持 FIRST_COMPLETED、FIRST_EXCEPTION 和 ALL_COMPLETED 三种返回条件。",
+  "actual_meaning": "wait 比 gather 更灵活，可以设置返回条件和超时，适合需要部分结果或超时处理的场景。",
+  "when_used": "需要等待多个异步任务但不需要全部完成，或需要超时控制时使用。",
+  "example": "import asyncio\n\nasync def fetch(url, delay):\n    await asyncio.sleep(delay)\n    return f'{url} done'\n\nasync def main():\n    tasks = [\n        asyncio.create_task(fetch('a', 2)),\n        asyncio.create_task(fetch('b', 1)),\n        asyncio.create_task(fetch('c', 3)),\n    ]\n    done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)\n    for t in done:\n        print(f'Completed: {t.result()}')\n    for t in pending:\n        t.cancel()",
+  "best_practices": ["使用 FIRST_COMPLETED 处理最快响应", "处理 pending 中的任务（取消或等待）", "使用 timeout 参数防止无限等待", "优先考虑 asyncio.gather() 如果需要所有结果"],
+  "common_mistakes": ["传入协程而非任务导致每次创建新任务", "未处理 pending 中的任务导致资源泄漏", "混淆 wait 和 gather 的返回值格式"],
+  "error_cases": [{"error": "Passing coroutines is forbidden, use tasks explicitly", "solution": "使用 asyncio.create_task() 包装协程再传入 wait"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["asyncio-task"], "next_skills": ["asyncio-as-completed"], "related_skills": ["asyncio-gather"], "scenarios": ["超时处理", "最快响应", "部分完成处理"]},
+  "related_terms": ["asyncio-as-completed", "asyncio-task"],
+  "tags": ["asyncio", "concurrency", "timeout"],
+  "source": "Python asyncio Documentation"
+}

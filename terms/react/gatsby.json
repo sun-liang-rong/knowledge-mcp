@@ -1,0 +1,27 @@
+{
+  "id": "react_gatsby",
+  "term": "Gatsby",
+  "translation": "Gatsby 静态站点生成",
+  "layer": "框架层",
+  "category": "react",
+  "sub_category": "静态站点生成",
+  "difficulty": "intermediate",
+  "definition": "Gatsby是一个基于React的静态站点生成器（SSG），通过GraphQL数据层聚合多源数据，在构建时生成优化的静态页面，内置图片优化、代码分割、PWA支持等功能。",
+  "actual_meaning": "Gatsby的核心机制是在构建时通过GraphQL查询数据源（CMS、API、文件等），生成静态HTML和优化资源。它拥有丰富的插件生态，支持从多种数据源（Contentful、WordPress、Markdown文件等）获取数据。Gatsby Cloud提供增量构建和预览功能。但近年来Gatsby的热度大幅下降，被Next.js、Astro等框架超越，Netlify收购后维护力度减弱。",
+  "when_used": "1. 构建内容驱动的静态网站（博客、文档、营销页面）\n2. 需要从多个数据源聚合内容并统一用GraphQL查询\n3. 对首屏加载性能和SEO有严格要求的项目",
+  "example": "```jsx\n// gatsby-node.js - 编程化创建页面\nexports.createPages = async ({ graphql, actions }) => {\n  const { createPage } = actions;\n  const result = await graphql(`\n    query {\n      allMarkdownRemark {\n        edges {\n          node {\n            frontmatter { slug }\n          }\n        }\n      }\n    }\n  `);\n\n  result.data.allMarkdownRemark.edges.forEach(({ node }) => {\n    createPage({\n      path: node.frontmatter.slug,\n      component: require.resolve('./src/templates/post.js'),\n      context: { slug: node.frontmatter.slug },\n    });\n  });\n};\n\n// src/pages/index.js - 页面组件\nimport { graphql, useStaticQuery } from 'gatsby';\nimport { GatsbyImage, getImage } from 'gatsby-plugin-image';\n\nexport default function IndexPage() {\n  const data = useStaticQuery(graphql`\n    query {\n      allMarkdownRemark(sort: { frontmatter: { date: DESC } }) {\n        edges {\n          node {\n            frontmatter { title, date }\n            excerpt\n          }\n        }\n      }\n    }\n  `);\n\n  return (\n    <ul>\n      {data.allMarkdownRemark.edges.map(({ node }) => (\n        <li key={node.id}>\n          <h2>{node.frontmatter.title}</h2>\n          <p>{node.excerpt}</p>\n        </li>\n      ))}\n    </ul>\n  );\n}\n```",
+  "common_misunderstanding": "1. 认为Gatsby只能做静态站点，实际上通过DSG（Deferred Static Generation）和SSR模式可以支持动态内容\n2. 选择Gatsby时未考虑其生态活跃度下降的趋势，新项目建议评估Next.js或Astro",
+  "error_cases": [
+    {
+      "error": "GraphQL query returns null for image",
+      "description": "图片查询返回null，通常是gatsby-plugin-image或gatsby-plugin-sharp未正确配置",
+      "solution": "确保在gatsby-config.js中安装并配置gatsby-plugin-image和gatsby-plugin-sharp插件"
+    }
+  ],
+  "related_terms": ["react_nextjs", "react_remix"],
+  "tags": ["react", "静态站点", "SSG", "GraphQL", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

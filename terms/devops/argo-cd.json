@@ -1,0 +1,21 @@
+{
+  "id": "devops_argo_cd",
+  "term": "Argo CD",
+  "translation": "Argo CD（GitOps工具）",
+  "layer": "框架层",
+  "category": "devops",
+  "sub_category": "DevOps",
+  "difficulty": "advanced",
+  "definition": "Argo CD是一个声明式的GitOps持续交付工具，以Git仓库作为应用期望状态的单一事实来源，自动将Kubernetes集群状态与Git仓库中的配置同步。",
+  "actual_meaning": "Argo CD实现了GitOps工作流的核心理念：所有环境配置存储在Git中，任何变更通过PR/MR进行审查，Argo CD自动检测Git变更并同步到Kubernetes集群。它支持多集群管理、自动漂移检测与修复、回滚能力，并提供直观的Web UI展示应用拓扑和同步状态。",
+  "when_used": "1. Kubernetes环境需要声明式的持续交付方案\n2. 需要GitOps工作流，以Git作为环境配置的单一事实来源\n3. 管理多个Kubernetes集群的应用部署\n4. 需要自动检测和修复集群配置漂移",
+  "example": "```yaml\n# Argo CD Application 示例\napiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata:\n  name: my-app\n  namespace: argocd\nspec:\n  project: default\n  source:\n    repoURL: https://github.com/org/k8s-manifests.git\n    targetRevision: main\n    path: apps/my-app/overlays/production\n  destination:\n    server: https://kubernetes.default.svc\n    namespace: my-app\n  syncPolicy:\n    automated:\n      prune: true\n      selfHeal: true\n    syncOptions:\n      - CreateNamespace=true\n```",
+  "common_misunderstanding": "1. 认为Argo CD只能管理Helm Charts——实际上支持Kustomize、Helm、Jsonnet、原生YAML等多种格式\n2. 认为GitOps就是用CI工具部署——GitOps的核心是声明式状态管理和自动同步，不是CI工具的延伸",
+  "error_cases": [{"error": "应用状态一直显示OutOfSync", "description": "Git仓库中的期望状态与集群实际状态不一致", "solution": "检查是否有手动kubectl操作改变了集群状态，启用自动同步和selfHeal，或手动触发同步"}, {"error": "同步失败提示权限不足", "description": "Argo CD的ServiceAccount没有足够的RBAC权限", "solution": "为目标Namespace创建合适的Role和RoleBinding，授予Argo CD所需的操作权限"}],
+  "related_terms": ["flux", "gitops", "kubernetes", "helm", "kustomize"],
+  "tags": ["devops", "DevOps", "GitOps", "Kubernetes", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

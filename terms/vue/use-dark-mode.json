@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_dark_mode",
+  "term": "useDark",
+  "translation": "useDark 暗色模式钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "VueUse 提供的组合式函数，响应式地管理暗色/亮色模式切换，支持系统偏好检测和持久化存储。",
+  "actual_meaning": "useDark 封装了 prefers-color-scheme 媒体查询和 localStorage 存储，自动在 html 元素上切换 class。",
+  "when_used": "主题切换、暗色模式、用户偏好设置。",
+  "example": "import { useDark, useToggle } from '@vueuse/core';\n\nconst isDark = useDark({\n  storageKey: 'theme',\n  valueDark: 'dark',\n  valueLight: 'light'\n});\n\nconst toggleDark = useToggle(isDark);\n\n// 模板\n// <button @click=\"toggleDark()\">\n//   {{ isDark ? 'Light Mode' : 'Dark Mode' }}\n// </button>",
+  "best_practices": ["使用 CSS 变量实现主题色", "尊重系统偏好", "持久化用户选择"],
+  "common_mistakes": ["硬编码颜色值", "未处理系统偏好变化", "切换时闪烁"],
+  "error_cases": [{"error": "暗色模式切换后样式不正确", "solution": "确保 CSS 使用 CSS 变量而非硬编码颜色"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["use-idle"], "next_skills": ["use-color-scheme"], "related_skills": ["use-color-scheme", "theme-switching"], "scenarios": ["主题切换", "暗色模式", "用户偏好"]},
+  "related_terms": ["vue", "vueuse", "dark-mode", "theme"],
+  "tags": ["vue", "vueuse", "dark-mode", "theme"],
+  "source": "VueUse 官方文档"
+}

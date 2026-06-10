@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-error-handling",
+  "term": "Codex Error Handling",
+  "translation": "Codex错误处理",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "处理Codex API调用中各种错误类型的策略，包括认证错误、速率限制、内容过滤、上下文超限等。",
+  "actual_meaning": "Codex API的错误类型多样，需要不同的处理策略。认证错误（401）需检查密钥，速率限制（429）需重试，内容过滤需调整prompt，上下文超限需截断。完善的错误处理是生产应用的基础。",
+  "when_used": "1. API调用的异常捕获\n2. 用户友好的错误提示\n3. 自动错误恢复\n4. 监控和告警\n5. 调试和问题排查",
+  "example": "```python\nfrom openai import (\n    OpenAI, AuthenticationError, PermissionDeniedError,\n    BadRequestError, RateLimitError, APIError, APITimeoutError\n)\nimport logging\n\nlogger = logging.getLogger(__name__)\n\ndef safe_api_call(messages, model=\"gpt-4\"):\n    client = OpenAI()\n    try:\n        response = client.chat.completions.create(\n            model=model, messages=messages\n        )\n        return {\"success\": True, \"content\": response.choices[0].message.content}\n\n    except AuthenticationError:\n        # 401: API密钥无效\n        logger.error(\"Invalid API key\")\n        return {\"success\": False, \"error\": \"认证失败，请检查API密钥\"}\n\n    except PermissionDeniedError:\n        # 403: 无权限访问模型\n        logger.error(\"Permission denied for model\")\n        return {\"success\": False, \"error\": \"无权限访问该模型\"}\n\n    except BadRequestError as e:\n        # 400: 请求格式错误或内容过滤\n        if \"context_length\" in str(e):\n            logger.warning(\"Context length exceeded\")\n            return {\"success\": False, \"error\": \"输入过长，请缩短内容\"}\n        elif \"content_filter\" in str(e):\n            logger.warning(\"Content filtered\")\n            return {\"success\": False, \"error\": \"内容触发安全过滤\"}\n        else:\n            logger.error(f\"Bad request: {e}\")\n            return {\"success\": False, \"error\": f\"请求错误: {e}\"}\n\n    except RateLimitError:\n        # 429: 速率限制\n        logger.warning(\"Rate limit exceeded\")\n        return {\"success\": False, \"error\": \"请求过于频繁，请稍后重试\"}\n\n    except APITimeoutError:\n        logger.warning(\"API timeout\")\n        return {\"success\": False, \"error\": \"请求超时，请重试\"}\n\n    except APIError as e:\n        # 500+: 服务器错误\n        logger.error(f\"API error: {e}\")\n        return {\"success\": False, \"error\": \"服务暂时不可用，请稍后重试\"}\n```",
+  "best_practices": ["为每种错误类型定义处理策略", "记录详细日志便于排查", "向用户展示友好的错误信息"],
+  "common_mistakes": ["捕获所有异常但不区分类型", "不记录错误详情导致无法排查", "错误信息直接暴露给用户"],
+  "error_cases": [{"error": "AuthenticationError", "solution": "检查OPENAI_API_KEY环境变量"}, {"error": "content_filter triggered", "solution": "调整prompt避免敏感内容"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-api"], "next_skills": ["codex-retry-logic"], "related_skills": ["codex-timeout-config"], "scenarios": ["生产应用", "可靠性工程"]},
+  "related_terms": ["codex-retry-logic", "codex-timeout-config", "codex-rate-limits"],
+  "tags": ["codex", "error-handling", "resilience"],
+  "source": "OpenAI API文档 Errors"
+}

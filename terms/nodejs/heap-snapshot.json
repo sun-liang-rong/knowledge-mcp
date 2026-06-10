@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_heap_snapshot",
+  "term": "Heap Snapshot",
+  "translation": "堆快照",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "advanced",
+  "definition": "V8 引擎堆内存的完整快照，记录所有 JavaScript 对象及其引用关系，用于分析内存泄漏和内存分布。",
+  "actual_meaning": "堆快照捕获某一时刻 V8 堆中所有对象的类型、大小和引用关系。通过对比两个快照可以发现持续增长的对象（内存泄漏）。Chrome DevTools 的 Memory 面板可以加载和分析 .heapsnapshot 文件。也可以在代码中通过 v8.writeHeapSnapshot() 生成。",
+  "when_used": "1. 排查内存泄漏\n2. 分析内存分布\n3. 优化内存使用\n4. 对比不同时间点的内存变化",
+  "example": "```javascript\nconst v8 = require('v8');\nconst fs = require('fs');\n\n// 方式 1：代码中生成堆快照\nconst snapshotFile = v8.writeHeapSnapshot();\nconsole.log('堆快照已保存到:', snapshotFile);\n\n// 方式 2：信号触发（需要 --heapsnapshot-signal=SIGUSR2）\n// node --heapsnapshot-signal=SIGUSR2 app.js\n// kill -SIGUSR2 <pid>  // 生成快照\n\n// 方式 3：Chrome DevTools 连接\n// node --inspect app.js\n// chrome://inspect -> Memory -> Take heap snapshot\n\n// 代码触发 GC 后生成快照\nif (global.gc) {\n  global.gc();\n}\nconst snapshotPath = v8.writeHeapSnapshot();\nconsole.log('GC 后快照:', snapshotPath);\n\n// 分析快照（使用 Chrome DevTools）\n// 1. 打开 chrome://inspect\n// 2. 加载 .heapsnapshot 文件\n// 3. Comparison 视图对比两个快照\n// 4. 按 Size Delta 排序找增长最多对象\n\n// 自动化内存分析\nfunction analyzeMemory() {\n  const stats = v8.getHeapStatistics();\n  console.log({\n    totalHeapSize: (stats.total_heap_size / 1024 / 1024).toFixed(1) + 'MB',\n    usedHeapSize: (stats.used_heap_size / 1024 / 1024).toFixed(1) + 'MB',\n    heapSizeLimit: (stats.heap_size_limit / 1024 / 1024).toFixed(1) + 'MB'\n  });\n}\n```",
+  "best_practices": ["在生产环境按需生成堆快照而非持续采集", "GC 后再生成快照排除临时对象干扰", "使用 Chrome DevTools 的 Comparison 视图对比快照", "关注 Retained Size 大的对象"],
+  "common_mistakes": ["堆快照文件很大（可达数百 MB），注意磁盘空间", "未触发 GC 导致快照包含大量临时对象", "在高流量时生成快照影响性能", "仅看 Shallow Size 忽略 Retained Size"],
+  "error_cases": [{"error": "JavaScript heap out of memory", "solution": "先增加堆大小 --max-old-space-size，然后生成快照分析泄漏"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["process-memory-usage"], "next_skills": ["cpu-profile"], "related_skills": ["inspector-protocol", "diagnostics-channel"], "scenarios": ["内存泄漏", "性能分析", "生产调试"]},
+  "related_terms": ["process-memory-usage", "cpu-profile", "inspector-protocol"],
+  "tags": ["nodejs", "内存", "调试", "性能"],
+  "source": "开发者知识图谱"
+}

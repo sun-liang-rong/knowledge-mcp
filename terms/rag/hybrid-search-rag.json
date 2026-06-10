@@ -1,0 +1,19 @@
+{
+  "id": "rag_hybrid_search_rag",
+  "term": "Hybrid Search RAG",
+  "translation": "混合搜索RAG",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "intermediate",
+  "definition": "在RAG系统中同时使用向量搜索和关键词搜索，融合两种检索结果以提高召回质量",
+  "actual_meaning": "在实际开发中，通过RRF或加权融合将语义搜索的语义理解和BM25等关键词搜索的精确匹配能力结合，取长补短",
+  "when_used": "当单一检索方式无法满足召回需求，需要兼顾语义理解和精确匹配时",
+  "example": "```python\ndef hybrid_search(query, alpha=0.5):\n    vector_results = vector_store.search(query, top_k=20)\n    keyword_results = bm25_search(query, top_k=20)\n    # RRF融合\n    fused = reciprocal_rank_fusion(vector_results, keyword_results, alpha)\n    return fused[:10]\n\ndef reciprocal_rank_fusion(results_a, results_b, alpha, k=60):\n    scores = {}\n    for rank, doc in enumerate(results_a):\n        scores[doc.id] = scores.get(doc.id, 0) + alpha / (k + rank + 1)\n    for rank, doc in enumerate(results_b):\n        scores[doc.id] = scores.get(doc.id, 0) + (1 - alpha) / (k + rank + 1)\n    return sorted(scores.items(), key=lambda x: x[1], reverse=True)\n```",
+  "best_practices": ["使用RRF或加权融合策略", "根据数据特点调整融合权重", "索引结构统一管理两种搜索", "监控各检索通道的贡献度"],
+  "common_mistakes": ["融合权重固定不调整", "两种索引数据不同步", "未评估融合效果是否优于单一检索"],
+  "error_cases": [{"error": "关键词搜索结果噪声大拉低整体质量", "solution": "对关键词搜索结果增加相关性阈值过滤"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["hybrid-search", "bm25"], "next_skills": ["ensemble-retrieval"], "related_skills": ["multi-index-retrieval", "reranking-model"], "scenarios": ["通用RAG系统", "企业搜索", "知识库问答"]},
+  "related_terms": ["hybrid-search", "bm25", "vector-search"],
+  "tags": ["retrieval", "hybrid", "fusion", "search"],
+  "source": "RAG System Design"
+}

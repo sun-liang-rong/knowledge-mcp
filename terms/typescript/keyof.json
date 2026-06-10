@@ -1,0 +1,24 @@
+{
+  "id": "ts_keyof",
+  "term": "keyof",
+  "translation": "关键字",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "TypeScript",
+  "difficulty": "intermediate",
+  "definition": "keyof 是 TypeScript 的索引类型查询操作符，用于获取某种类型的所有属性名组成的联合类型。",
+  "actual_meaning": "keyof 是 TypeScript 类型操作的基石之一，它将对象类型的属性名提取为联合类型。结合泛型使用时，可以实现类型安全的属性访问、动态属性取值等场景。keyof any 的结果是 string | number | symbol，因为对象的键可以是这三种类型。在工具类型（如 Record、Pick、Omit）中，keyof 被广泛使用。",
+  "when_used": "1. 实现类型安全的对象属性访问函数\n2. 配合泛型约束对象的键名\n3. 构建映射类型时遍历对象属性\n4. 与 typeof 结合获取对象的属性联合类型",
+  "example": "```typescript\ninterface User {\n  name: string;\n  age: number;\n  email: string;\n}\n\ntype UserKeys = keyof User; // 'name' | 'age' | 'email'\n\n// 类型安全的属性访问\nfunction getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\n\nconst user: User = { name: 'Alice', age: 30, email: 'a@b.com' };\nconst name = getProperty(user, 'name'); // 类型: string\nconst age = getProperty(user, 'age');   // 类型: number\n// getProperty(user, 'phone'); // 错误！'phone' 不在 keyof User 中\n```",
+  "common_misunderstanding": "1. 以为 keyof 返回的是运行时数组——keyof 是纯类型操作，不产生运行时值\n2. 以为 keyof 只能用于 interface——可以用于任何对象类型，包括 type 别名、类等\n3. 忽略 keyof 返回的类型可能包含 symbol 和 number 类型的键",
+  "error_cases": [
+    {"error": "Type 'K' cannot be used to index type 'T'", "description": "泛型参数 K 没有约束为 T 的键", "solution": "添加约束 K extends keyof T"},
+    {"error": "Argument of type 'string' is not assignable to parameter of type 'keyof User'", "description": "使用普通字符串访问类型安全的属性", "solution": "使用具体的字面量类型或泛型约束"}
+  ],
+  "related_terms": ["typeof", "mapped-types", "utility-types", "conditional-types"],
+  "tags": ["typescript", "类型系统", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

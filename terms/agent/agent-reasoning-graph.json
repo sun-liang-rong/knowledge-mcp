@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-reasoning-graph",
+  "term": "Agent Reasoning Graph",
+  "translation": "Agent推理图",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "expert",
+  "definition": "Agent使用图结构组织推理过程，支持非线性推理、跨分支引用和环形验证",
+  "actual_meaning": "突破链式和树式的线性约束，允许推理节点之间自由连接。支持从任意节点跳转、合并不同分支的结论、形成反馈环进行自验证。Graph-of-Thought的体现",
+  "when_used": "复杂系统分析、多因素关联推理、需要交叉验证的场景",
+  "example": "reasoning_graph = {\n  nodes: {\n    A: '分析系统瓶颈',\n    B: '数据库查询慢',\n    C: '缓存未命中率高',\n    D: '索引设计不合理',\n    E: '优化方案'\n  },\n  edges: [\n    { from: 'A', to: 'B', relation: 'identifies' },\n    { from: 'A', to: 'C', relation: 'identifies' },\n    { from: 'B', to: 'D', relation: 'caused_by' },\n    { from: 'C', to: 'D', relation: 'related_to' },\n    { from: 'D', to: 'E', relation: 'suggests' },\n    { from: 'E', to: 'A', relation: 'validates' }  // 反馈环\n  ]\n};",
+  "best_practices": ["定义清晰的节点和边类型", "使用图算法检测循环和死锁", "可视化推理过程便于调试"],
+  "common_mistakes": ["图过于复杂导致推理失控", "环形引用导致无限循环", "节点间语义关系不明确"],
+  "error_cases": [{"error": "推理图中存在无限循环", "solution": "设置最大迭代次数，检测并打破无意义的循环"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["agent-reasoning-tree"], "next_skills": [], "related_skills": ["agent-planning-hierarchical", "agent-memory-semantic"], "scenarios": ["复杂系统分析", "知识图谱推理"]},
+  "related_terms": ["agent-reasoning-chain", "agent-reasoning-tree"],
+  "tags": ["reasoning", "graph", "got", "non-linear"],
+  "source": "Agent架构设计"
+}

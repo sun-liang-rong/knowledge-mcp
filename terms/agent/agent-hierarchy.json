@@ -1,0 +1,19 @@
+{
+  "id": "agent_agent-hierarchy",
+  "term": "Agent Hierarchy",
+  "translation": "Agent层级结构",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "将Agent组织为层级结构，上级Agent负责规划和分配，下级Agent负责执行具体任务",
+  "actual_meaning": "类似企业组织架构。顶层是决策者（如Supervisor），中层是协调者，底层是执行者。每层只与直接上下级通信，降低系统的通信复杂度",
+  "when_used": "大型任务的组织管理、专业分工、控制复杂度",
+  "example": "hierarchy = {\n  level_0: { role: 'CEO_Agent', responsibility: '战略决策' },\n  level_1: [\n    { role: 'TechLead_Agent', responsibility: '技术方案', reports_to: 'CEO_Agent' },\n    { role: 'Product_Agent', responsibility: '需求分析', reports_to: 'CEO_Agent' }\n  ],\n  level_2: [\n    { role: 'Frontend_Agent', reports_to: 'TechLead_Agent' },\n    { role: 'Backend_Agent', reports_to: 'TechLead_Agent' }\n  ]\n};",
+  "best_practices": ["层级不宜过深（3-4层为佳）", "每层职责边界清晰", "支持跨层级的紧急通信通道"],
+  "common_mistakes": ["层级过深导致信息失真", "上层Agent成为瓶颈", "下层Agent缺乏自主性"],
+  "error_cases": [{"error": "层级间信息传递延迟导致决策滞后", "solution": "为紧急情况设置快速通道，允许下层Agent自主决策"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["agent-collaboration", "agent-supervisor"], "next_skills": ["agent-planning-hierarchical"], "related_skills": ["agent-swarm", "agent-delegation"], "scenarios": ["企业级Agent系统", "专业分工"]},
+  "related_terms": ["agent-swarm", "agent-supervisor", "agent-delegation"],
+  "tags": ["hierarchy", "organization", "structure", "management"],
+  "source": "Agent架构设计"
+}

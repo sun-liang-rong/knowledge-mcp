@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_reference-grant",
+  "term": "ReferenceGrant",
+  "translation": "引用授权",
+  "layer": "概念层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Gateway API 中的跨命名空间引用授权资源，控制哪些资源可以被其他命名空间引用",
+  "actual_meaning": "ReferenceGrant 实现了 Gateway API 中跨命名空间引用的安全控制，防止未经授权的跨命名空间资源引用",
+  "when_used": "Gateway 需要引用其他命名空间的 Service，或 HTTPRoute 需要引用其他命名空间的后端时",
+  "example": "apiVersion: gateway.networking.k8s.io/v1beta1\nkind: ReferenceGrant\nmetadata:\n  name: allow-gateway-ref\n  namespace: backend\nspec:\n  from:\n    - group: gateway.networking.k8s.io\n      kind: HTTPRoute\n      namespace: frontend\n  to:\n    - group: \"\"\n      kind: Service",
+  "best_practices": ["遵循最小授权原则", "限制 from 的 namespace 范围", "定期审查 ReferenceGrant 规则"],
+  "common_mistakes": ["忘记创建 ReferenceGrant 导致跨命名空间引用被拒绝", "from 配置过于宽泛", "未考虑 Gateway API 控制器的特殊权限需求"],
+  "error_cases": [{"error": "跨命名空间路由不生效", "solution": "在目标命名空间创建 ReferenceGrant 授权源命名空间的引用"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["kubernetes_httproute", "kubernetes_gateway-class"], "next_skills": [], "related_skills": ["kubernetes_network-policy", "kubernetes_rbac"], "scenarios": ["跨命名空间路由", "多租户网关管理"]},
+  "related_terms": ["httproute", "gateway-class", "network-policy"],
+  "tags": ["gateway-api", "security", "cross-namespace"],
+  "source": "Kubernetes Gateway API 文档"
+}

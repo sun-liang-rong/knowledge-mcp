@@ -1,0 +1,19 @@
+{
+  "id": "rag_source_attribution",
+  "term": "Source Attribution",
+  "translation": "来源归因",
+  "layer": "最佳实践层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "将生成答案中的每个声明准确归因到具体的来源文档或数据",
+  "actual_meaning": "在实际开发中，不仅标注引用来源，还要验证每个声明确实来自引用的来源，确保归因的准确性和完整性",
+  "when_used": "当需要高可信度的答案系统，如法律、医疗、金融等领域的RAG应用",
+  "example": "```python\ndef source_attribution(answer, source_documents):\n    # 分解答案为独立声明\n    claims = decompose_into_claims(answer)\n    \n    attributed = []\n    for claim in claims:\n        # 为每个声明找到最佳来源\n        best_source = None\n        best_score = 0\n        for doc in source_documents:\n            score = entailment_score(doc.text, claim)\n            if score > best_score:\n                best_score = score\n                best_source = doc\n        \n        attributed.append({\n            'claim': claim,\n            'source': best_source,\n            'confidence': best_score\n        })\n    \n    return attributed\n```",
+  "best_practices": ["声明级别的细粒度归因", "使用蕴含模型验证归因", "标记不可归因的声明", "归因置信度评分"],
+  "common_mistakes": ["归因粒度太粗", "未验证归因的准确性", "忽略无法归因的声明"],
+  "error_cases": [{"error": "声明被错误归因到不相关的来源", "solution": "使用蕴含模型严格验证声明与来源的一致性"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["citation-retrieval"], "next_skills": ["confidence-scoring"], "related_skills": ["faithfulness", "hallucination-detection"], "scenarios": ["可信RAG系统", "合规问答", "学术研究"]},
+  "related_terms": ["citation-retrieval", "faithfulness", "confidence-scoring"],
+  "tags": ["attribution", "source", "trust", "verification"],
+  "source": "Attribution Research"
+}

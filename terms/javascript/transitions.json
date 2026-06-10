@@ -1,0 +1,25 @@
+{
+  "id": "js_transitions",
+  "term": "Transitions",
+  "translation": "Transitions",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "React的状态过渡管理。",
+  "实际含义": "Transitions是React的特性，允许将状态更新标记为非紧急，实现平滑的用户交互。它与startTransition和useTransition配合使用，提高了用户体验。",
+  "when_used": "1. 搜索过滤\n2. 标签切换\n3. 大数据量\n4. 动画\n5. 路由切换",
+  "example": "```javascript\n// 1. startTransition\nfunction SearchBox() {\n  const [query, setQuery] = useState('');\n  const [results, setResults] = useState([]);\n  \n  const handleChange = (e) => {\n    // 紧急更新\n    setQuery(e.target.value);\n    \n    // 非紧急更新\n    startTransition(() => {\n      setResults(filterResults(e.target.value));\n    });\n  };\n  \n  return (\n    <div>\n      <input value={query} onChange={handleChange} />\n      <Results results={results} />\n    </div>\n  );\n}\n\n// 2. useTransition\nfunction Tabs() {\n  const [isPending, startTransition] = useTransition();\n  const [tab, setTab] = useState('home');\n  \n  function selectTab(nextTab) {\n    startTransition(() => {\n      setTab(nextTab);\n    });\n  }\n  \n  return (\n    <div>\n      <nav>\n        <button onClick={() => selectTab('home')}>Home</button>\n        <button onClick={() => selectTab('posts')}>Posts</button>\n      </nav>\n      {isPending && <Spinner />}\n      {tab === 'home' ? <Home /> : <Posts />}\n    </div>\n  );\n}\n\n// 3. useDeferredValue\nfunction SearchResults({ query }) {\n  const deferredQuery = useDeferredValue(query);\n  const isStale = query !== deferredQuery;\n  \n  return (\n    <div style={{ opacity: isStale ? 0.7 : 1 }}>\n      <Results query={deferredQuery} />\n    </div>\n  );\n}\n\n// 4. 好处\n// 平滑的用户体验\n// 自动优先级\n// 支持中断\n// 更好的性能\n```",
+  "best_practices": ["使用startTransition", "使用useTransition", "使用useDeferredValue"],
+  "common_mistakes": ["不理解Transitions", "过度使用", "不处理isPending"],
+  "error_cases": [{"error": "Transitions错误", "solution": "检查React版本和用法"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "react"],
+    "next_skills": ["concurrent_features", "performance"],
+    "related_skills": ["react", "suspense", "performance"],
+    "scenarios": ["搜索", "标签切换", "大数据量"]
+  },
+  "related_terms": ["start_transition", "use_transition", "use_deferred_value", "react"],
+  "tags": ["JavaScript", "Transitions", "React"],
+  "source": "React文档, React 18发布说明"
+}

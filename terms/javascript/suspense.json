@@ -1,0 +1,25 @@
+{
+  "id": "js_suspense",
+  "term": "Suspense",
+  "translation": "Suspense",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "React的异步渲染机制。",
+  "实际含义": "Suspense是React的特性，允许组件等待某些操作（如数据获取、代码分割）完成后再渲染。它提供了更好的用户体验和加载状态管理。",
+  "when_used": "1. 数据获取\n2. 代码分割\n3. 加载状态\n4. 异步组件\n5. 流式渲染",
+  "example": "```javascript\n// 1. 基础Suspense\nimport { Suspense } from 'react';\n\nfunction App() {\n  return (\n    <Suspense fallback={<Loading />}>\n      <AsyncComponent />\n    </Suspense>\n  );\n}\n\n// 2. 代码分割\nconst LazyComponent = React.lazy(() => import('./Component'));\n\nfunction App() {\n  return (\n    <Suspense fallback={<Loading />}>\n      <LazyComponent />\n    </Suspense>\n  );\n}\n\n// 3. 数据获取\nfunction ProfilePage() {\n  return (\n    <Suspense fallback={<h1>Loading...</h1>}>\n      <ProfileDetails />\n      <Suspense fallback={<h2>Loading posts...</h2>}>\n        <ProfileTimeline />\n      </Suspense>\n    </Suspense>\n  );\n}\n\n// 4. 错误边界\nfunction App() {\n  return (\n    <ErrorBoundary>\n      <Suspense fallback={<Loading />}>\n        <AsyncComponent />\n      </Suspense>\n    </ErrorBoundary>\n  );\n}\n\n// 5. 流式渲染\n// Next.js App Router\nexport default function Page() {\n  return (\n    <Suspense fallback={<Skeleton />}>\n      <SlowComponent />\n    </Suspense>\n  );\n}\n\n// 6. 好处\n// 更好的用户体验\n// 统一的加载状态\n// 支持流式渲染\n// 与服务端组件配合\n```",
+  "best_practices": ["使用Suspense管理加载状态", "与错误边界配合", "使用React.lazy"],
+  "common_mistakes": ["不使用错误边界", "过度嵌套Suspense", "不理解Suspense"],
+  "error_cases": [{"error": "Suspense错误", "solution": "使用错误边界捕获"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "react"],
+    "next_skills": ["react_server_components", "streaming"],
+    "related_skills": ["react", "error_boundary", "lazy_loading"],
+    "scenarios": ["数据获取", "代码分割", "加载状态"]
+  },
+  "related_terms": ["react", "error_boundary", "lazy_loading", "streaming"],
+  "tags": ["JavaScript", "Suspense", "React"],
+  "source": "React文档, Next.js文档"
+}

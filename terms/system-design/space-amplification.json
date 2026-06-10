@@ -1,0 +1,19 @@
+{
+  "id": "system-design_space-amplification",
+  "term": "Space Amplification",
+  "translation": "空间放大",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "LSM-Tree中实际磁盘占用空间与有效数据大小的比值，由多版本数据、已删除数据未清理和Compaction过程中的临时空间导致。",
+  "actual_meaning": "空间放大是LSM-Tree设计中的三大权衡因素之一(与写放大、读放大)，Universal Compaction空间放大高但写放大低。",
+  "when_used": "当评估存储空间使用效率或选择Compaction策略时需要考虑空间放大。",
+  "example": "// 空间放大计算\n// 空间放大 = 磁盘实际占用 / 有效数据大小\n\n// Leveled Compaction:\n// 空间放大 ≈ 1.1x (较好)\n// 因为每层数据不重叠\n\n// Universal Compaction:\n// 空间放大 ≈ 2x (临时空间)\n// 合并时需要临时空间\n\n// 优化空间放大\n// 1. 开启定期Compaction\noptions.setPeriodicCompactionSeconds(86400);\n\n// 2. 配置压缩\noptions.setCompression(CompressionType.LZ4_COMPRESSION);\n\n// 3. 删除过期数据的TTL\noptions.setTtl(30 * 24 * 3600);  // 30天\n\n// 监控空间使用\nlong liveDataSize = db.getLongProperty(\"rocksdb.estimate-live-data-size\");\nlong totalSstSize = db.getLongProperty(\"rocksdb.total-sst-files-size\");\ndouble spaceAmp = (double)totalSstSize / liveDataSize;",
+  "best_practices": ["监控空间放大系数(目标<1.5)", "使用压缩减少存储占用", "设置TTL自动清理过期数据", "选择合适的Compaction策略平衡三放"],
+  "common_mistakes": ["不监控空间使用导致磁盘满", "Universal Compaction不设置空间限制", "忽略已删除数据的清理"],
+  "error_cases": [{"error": "磁盘使用率持续增长", "solution": "检查是否有Compaction堆积，设置TTL清理过期数据"}, {"error": "空间放大超过2倍", "solution": "切换到Leveled Compaction或增加Compaction频率"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["system-design_write-amplification", "system-design_read-amplification"], "next_skills": [], "related_skills": ["system-design_compaction-strategy"], "scenarios": ["存储成本优化", "磁盘空间管理", "Compaction策略选择"]},
+  "related_terms": ["write-amplification", "read-amplification", "compaction-strategy"],
+  "tags": ["performance", "amplification", "storage"],
+  "source": "RocksDB调优指南"
+}

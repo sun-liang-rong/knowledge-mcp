@@ -1,0 +1,27 @@
+{
+  "id": "llm_logprobs",
+  "term": "Log Probabilities",
+  "translation": "对数概率",
+  "layer": "概念层",
+  "category": "llm",
+  "sub_category": "大语言模型",
+  "difficulty": "advanced",
+  "definition": "对数概率是模型为每个候选Token分配的概率值取自然对数的结果，用于衡量模型对输出的确信程度。",
+  "actual_meaning": "对数概率返回模型在每个位置上对各候选Token的概率估计（取对数）。值越接近0表示概率越高（越确信），负值越大表示概率越低。在API中通过logprobs参数开启，可用于评估模型置信度、检测幻觉、实现置信度过滤等高级场景。",
+  "when_used": "1. 评估模型输出的置信度\n2. 检测和过滤低置信度的幻觉输出\n3. 实现多候选排序和选择\n4. 研究模型的决策过程",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\nresponse = client.chat.completions.create(\n    model=\"gpt-4o\",\n    messages=[{\"role\": \"user\", \"content\": \"1+1等于多少\"}],\n    logprobs=True,\n    top_logprobs=5  # 返回每个位置概率最高的5个Token\n)\n\nfor token_info in response.choices[0].logprobs.content:\n    print(f\"Token: {token_info.token}\")\n    print(f\"  Log概率: {token_info.logprob}\")\n```",
+  "common_misunderstanding": "1. 对数概率是负数，不是0-1之间的概率值\n2. 不同模型的logprobs支持程度不同",
+  "error_cases": [
+    {
+      "error": "logprobs不可用",
+      "description": "部分模型或API不支持logprobs参数",
+      "solution": "确认模型支持logprobs，如gpt-4o、gpt-3.5-turbo-instruct等"
+    }
+  ],
+  "related_terms": ["probability", "temperature", "sampling"],
+  "tags": ["llm", "大语言模型", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

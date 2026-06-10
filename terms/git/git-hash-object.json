@@ -1,0 +1,19 @@
+{
+  "id": "git_git-hash-object",
+  "term": "git hash-object",
+  "translation": "Git对象哈希计算",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "advanced",
+  "definition": "计算文件内容的SHA-1哈希值，可选择将对象写入Git对象数据库。是Git内容寻址存储的基础。",
+  "actual_meaning": "hash-object实现了Git的核心理念——内容寻址。相同内容总是产生相同哈希，不同内容产生不同哈希。使用-w参数可以将文件写入对象库，理解此命令有助于理解Git如何追踪文件变更。",
+  "when_used": "1. 理解Git对象存储机制\n2. 手动将文件写入Git对象库\n3. 检查两个文件内容是否相同\n4. 编写Git相关工具时计算哈希\n5. 调试对象存储问题",
+  "example": "```bash\n# 计算文件的SHA-1哈希（不写入）\ngit hash-object file.txt\n# 输出: abc1234def5678...\n\n# 计算并写入对象库\ngit hash-object -w file.txt\n# 计算哈希并存储到.git/objects\n\n# 指定对象类型\ngit hash-object -t blob file.txt\n\n# 从标准输入计算\necho \"hello\" | git hash-object --stdin\n\n# 计算并存储stdin内容\necho \"hello\" | git hash-object -w --stdin\n\n# 模拟git add的过程\ngit hash-object -w src/main.java\n# 将文件写入对象库\n# 然后用git update-index更新暂存区\n\n# 多个文件\ngit ls-files -s | while read mode hash stage file; do\n  echo \"$file -> $hash\"\ndone\n```",
+  "best_practices": ["用--stdin从管道读取以提高灵活性", "理解-w参数的影响（永久存储对象）", "结合git update-index构建完整的add流程"],
+  "common_mistakes": ["误用-w导致对象库膨胀", "不理解哈希与文件路径无关只与内容有关", "忽略Git在哈希前添加的header信息"],
+  "error_cases": [{"error": "error: Unable to read sha1", "solution": "确认文件存在且可读"}, {"error": "对象库写入失败", "solution": "检查.git/objects目录权限"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["git-rev-parse"], "next_skills": ["git-cat-file", "git-write-tree"], "related_skills": ["git-update-index"], "scenarios": ["Git内部原理学习", "自定义Git工具开发"]},
+  "related_terms": ["git-cat-file", "git-update-index", "git-write-tree"],
+  "tags": ["git", "plumbing", "hash", "objects"],
+  "source": "Git官方文档 git-hash-object(1)"
+}

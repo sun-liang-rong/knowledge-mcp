@@ -1,0 +1,19 @@
+{
+  "id": "system-design_distributed-lock",
+  "term": "Distributed Lock",
+  "translation": "分布式锁",
+  "layer": "架构层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "在分布式环境中实现的互斥锁，确保同一时间只有一个客户端能持有锁",
+  "actual_meaning": "通过Redis、ZooKeeper或数据库实现，需要考虑锁续期、可重入、公平性等问题",
+  "when_used": "分布式任务调度、库存扣减、防止重复处理",
+  "example": "// Redis分布式锁 (Redlock)\nasync function acquireLock(key, ttl) {\n  const value = generateUUID();\n  const acquired = await redis.set(key, value, 'NX', 'PX', ttl);\n  if (acquired) {\n    startAutoRenew(key, value, ttl); // 自动续期\n    return { key, value };\n  }\n  return null;\n}\nasync function releaseLock(lock) {\n  // 使用Lua脚本保证原子性\n  await redis.eval(RELEASE_SCRIPT, lock.key, lock.value);\n}",
+  "best_practices": ["使用唯一标识防止误释放", "设置锁过期时间", "使用自动续期机制"],
+  "common_mistakes": ["不设置过期时间导致死锁", "不验证锁的持有者导致误释放"],
+  "error_cases": [{"error": "GC暂停导致锁过期后仍以为持有锁", "solution": "使用fencing token，写入时验证token有效性"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["Redis/ZooKeeper", "分布式基础"], "next_skills": ["consensus-sd"], "related_skills": ["leader-election"], "scenarios": ["分布式任务", "库存系统"]},
+  "related_terms": ["leader-election", "consensus-sd"],
+  "tags": ["分布式", "锁", "并发"],
+  "source": "分布式系统设计"
+}

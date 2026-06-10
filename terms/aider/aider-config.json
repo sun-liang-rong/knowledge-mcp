@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-config",
+  "term": "Aider Configuration",
+  "translation": "Aider 配置",
+  "layer": "概念层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider 的配置系统，包括命令行参数、.aider.conf.yml 配置文件和环境变量。",
+  "actual_meaning": "Aider 支持多层配置：命令行参数优先级最高，其次是项目级 .aider.conf.yml，最后是全局 ~/.aider.conf.yml。理解配置系统可以定制 Aider 的行为。",
+  "when_used": "需要定制 Aider 默认行为、配置常用模型、或设置项目特定选项时。",
+  "example": "```yaml\n# .aider.conf.yml (项目根目录)\nmodel: gpt-4-turbo\neditor-model: gpt-4-turbo\nauto-commits: true\ndirty-commits: false\ndark-mode: true\n\n# 环境变量\nexport AIDER_MODEL=gpt-4-turbo\nexport AIDER_AUTO_COMMITS=true\n\n# 命令行参数\naider --model gpt-4 --auto-commits --dark-mode\n```",
+  "best_practices": ["将项目配置提交到版本控制", "使用环境变量管理 API key", "在团队中统一配置"],
+  "common_mistakes": ["配置文件格式错误导致不生效", "API key 写入配置文件提交到 Git"],
+  "error_cases": [{"error": "Configuration not loaded", "solution": "检查 .aider.conf.yml 文件格式和位置"}, {"error": "Conflicting settings", "solution": "了解配置优先级：CLI > 项目 > 全局"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-install"], "next_skills": ["aider-models", "aider-modes"], "related_skills": ["aider-yaml"], "scenarios": ["项目配置", "团队统一", "效率优化"]},
+  "related_terms": ["aider-models", "aider-yaml", "aider-modes"],
+  "tags": ["configuration", "settings", "yaml"],
+  "source": "https://aider.chat/docs/config.html"
+}

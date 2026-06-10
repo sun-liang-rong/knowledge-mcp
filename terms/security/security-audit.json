@@ -1,0 +1,19 @@
+{
+  "id": "security_security-audit",
+  "term": "Security Audit",
+  "translation": "安全审计",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "系统化地检查和评估系统、应用或组织的安全控制措施是否有效、是否符合安全标准和最佳实践的过程。",
+  "actual_meaning": "安全审计包括代码安全审计（静态分析SAST、动态分析DAST）、配置审计（安全配置检查）、合规审计（符合GDPR/SOC2等标准）、日志审计（安全事件分析）。自动化工具（SonarQube、Semgrep、Checkmarx）结合人工审查是最佳实践。",
+  "when_used": "1. 合规性要求（SOC2、ISO27001）\n2. 定期安全评估\n3. 上线前安全检查\n4. 安全事件后复盘\n5. 第三方安全评估",
+  "example": "```javascript\n// 安全审计自动化\n\n// 1. 代码安全审计 - Semgrep规则\n// .semgrep.yml\n// rules:\n//   - id: no-eval\n//     pattern: eval(...)\n//     message: \"Avoid using eval() - potential code injection\"\n//     severity: ERROR\n//     languages: [javascript]\n//   \n//   - id: no-innerHTML\n//     pattern: $EL.innerHTML = $VAL\n//     message: \"Avoid innerHTML - potential XSS\"\n//     severity: WARNING\n//     languages: [javascript]\n\n// 2. 配置审计\nfunction auditSecurityConfig() {\n  const findings = [];\n  \n  // 检查环境变量\n  const requiredEnvVars = [\n    'JWT_SECRET',\n    'SESSION_SECRET',\n    'DATABASE_URL',\n    'ENCRYPTION_KEY'\n  ];\n  \n  for (const envVar of requiredEnvVars) {\n    if (!process.env[envVar]) {\n      findings.push({ type: 'missing-config', variable: envVar });\n    }\n  }\n  \n  // 检查安全头配置\n  const requiredHeaders = [\n    'Content-Security-Policy',\n    'X-Frame-Options',\n    'X-Content-Type-Options',\n    'Strict-Transport-Security'\n  ];\n  \n  // 检查依赖漏洞\n  // npm audit --json\n  \n  return findings;\n}\n\n// 3. 日志审计\nfunction auditSecurityLogs(logs) {\n  const alerts = [];\n  \n  // 检测暴力破解\n  const failedLogins = logs.filter(l => l.event === 'login_failed');\n  const ipCounts = {};\n  for (const log of failedLogins) {\n    ipCounts[log.ip] = (ipCounts[log.ip] || 0) + 1;\n    if (ipCounts[log.ip] > 10) {\n      alerts.push({ type: 'brute-force', ip: log.ip, count: ipCounts[log.ip] });\n    }\n  }\n  \n  // 检测异常访问\n  const adminAccess = logs.filter(l => l.path?.startsWith('/admin'));\n  for (const log of adminAccess) {\n    if (!log.user || log.user.role !== 'admin') {\n      alerts.push({ type: 'unauthorized-admin-access', ...log });\n    }\n  }\n  \n  return alerts;\n}\n\n// 4. 生成审计报告\nfunction generateAuditReport(findings) {\n  return {\n    date: new Date().toISOString(),\n    summary: {\n      critical: findings.filter(f => f.severity === 'critical').length,\n      high: findings.filter(f => f.severity === 'high').length,\n      medium: findings.filter(f => f.severity === 'medium').length,\n      low: findings.filter(f => f.severity === 'low').length\n    },\n    findings,\n    recommendations: generateRecommendations(findings)\n  };\n}\n```",
+  "best_practices": ["定期进行安全审计", "自动化和人工审查结合", "按风险等级优先处理", "跟踪审计发现的修复"],
+  "common_mistakes": ["审计流于形式", "只做自动化不做人工审查", "不跟踪修复进度", "审计范围不全面"],
+  "error_cases": [{"error": "审计遗漏", "solution": "使用多种工具，扩大审计范围"}, {"error": "误报过多", "solution": "调整规则，建立白名单"}, {"error": "修复不及时", "solution": "建立SLA，升级机制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["security-basics", "compliance"], "next_skills": ["threat-modeling", "penetration-testing-methodology"], "related_skills": ["vulnerability-scanning", "compliance", "security-headers"], "scenarios": ["合规审计", "安全评估", "代码审查"]},
+  "related_terms": ["vulnerability-scanning", "compliance", "owasp-top10", "security-headers"],
+  "tags": ["安全", "安全审计", "合规", "代码审查"],
+  "source": "NIST安全审计框架, OWASP代码审计指南"
+}

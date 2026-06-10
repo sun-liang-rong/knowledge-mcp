@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-compose-healthcheck",
+  "term": "Docker Compose Healthcheck",
+  "translation": "Docker Compose 健康检查",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "在 Compose 文件中为服务定义健康检查命令，用于判断容器是否真正就绪",
+  "actual_meaning": "通过定期执行命令检测服务健康状态，配合 depends_on condition 可实现启动顺序的真正就绪控制",
+  "when_used": "需要确保服务真正可接受请求后再启动依赖服务时",
+  "example": "services:\n  db:\n    image: postgres\n    healthcheck:\n      test: [\"CMD\", \"pg_isready\", \"-U\", \"postgres\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n      start_period: 30s",
+  "best_practices": ["设置合理的 start_period 避免误判", "使用轻量级检查命令", "调整 interval 平衡检测频率和开销"],
+  "common_mistakes": ["healthcheck 命令过于复杂", "start_period 设置过短", "忽略超时和重试次数配置"],
+  "error_cases": [{"error": "健康检查频繁失败导致服务反复重启", "solution": "增加 start_period 和 retries，确保服务有足够启动时间"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["docker-compose", "docker-healthcheck"], "next_skills": ["docker-compose-depends-on", "docker-swarm-service"], "related_skills": ["docker-compose-depends-on"], "scenarios": ["服务就绪检测", "编排启动顺序"]},
+  "related_terms": ["docker-compose", "docker-healthcheck"],
+  "tags": ["compose", "healthcheck", "monitoring"],
+  "source": "Docker 官方文档"
+}

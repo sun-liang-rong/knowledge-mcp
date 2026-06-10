@@ -1,0 +1,19 @@
+{
+  "id": "agent_planning_beam",
+  "term": "Beam Search Planning",
+  "translation": "束搜索规划",
+  "layer": "架构层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "在规划过程中同时维护多个候选路径，每步只保留评分最高的K条路径继续扩展",
+  "actual_meaning": "在实际开发中，Agent通过束搜索在规划空间中并行探索多个最有前景的方案，在质量与效率间取得平衡",
+  "when_used": "当需要在有限计算资源下找到高质量规划方案，如文本生成、序列决策等场景",
+  "example": "```python\ndef beam_search_plan(initial_state, beam_width=3, max_steps=10):\n    beams = [(initial_state, 0.0)]\n    for step in range(max_steps):\n        candidates = []\n        for state, score in beams:\n            for action in state.possible_actions():\n                next_state = state.apply(action)\n                new_score = score + action_score(action, state)\n                candidates.append((next_state, new_score))\n        beams = sorted(candidates, key=lambda x: x[1], reverse=True)[:beam_width]\n    return beams[0]\n```",
+  "best_practices": ["根据任务复杂度调整束宽度", "实现早期剪枝优化性能", "使用启发式函数评估路径", "支持动态束宽度调整"],
+  "common_mistakes": ["束宽度过小错过最优解", "评分函数设计不合理", "未处理路径间的依赖关系"],
+  "error_cases": [{"error": "束搜索陷入局部最优", "solution": "增加束宽度或引入随机扰动机制"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-planning-hierarchical"], "next_skills": ["agent-planning-mcts"], "related_skills": ["agent-planning-astar", "agent-reasoning-chain"], "scenarios": ["文本生成优化", "路径规划", "多步决策"]},
+  "related_terms": ["agent-planning", "agent-planning-astar"],
+  "tags": ["planning", "beam-search", "optimization"],
+  "source": "NLP + Search Algorithm Research"
+}

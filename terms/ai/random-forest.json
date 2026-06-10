@@ -1,0 +1,21 @@
+{
+  "id": "random_forest",
+  "term": "Random Forest",
+  "translation": "随机森林",
+  "layer": "框架层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "intermediate",
+  "definition": "随机森林是一种基于Bagging思想的集成学习算法，通过构建多棵决策树并综合其预测结果（投票或平均）来提高模型的准确性和稳定性。",
+  "actual_meaning": "在实际开发中，随机森林是最好用的机器学习算法之一。它通过两个随机性来保证多样性：每棵树使用自助采样(Bootstrap)的训练子集，每次分裂只考虑随机选取的特征子集。随机森林不需要太多超参数调优，对缺失值和异常值鲁棒，还能提供特征重要性排序。缺点是模型较大、预测速度较慢、可解释性不如单棵决策树。",
+  "when_used": "1. 需要快速得到一个不错的基线模型\n2. 特征重要性分析，了解哪些特征最有价值\n3. 对异常值和缺失值敏感度低的场景\n4. 分类和回归任务的通用选择",
+  "example": "```python\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import cross_val_score\nimport pandas as pd\nimport numpy as np\n\n# 训练随机森林\nrf = RandomForestClassifier(\n    n_estimators=200,\n    max_depth=10,\n    min_samples_leaf=5,\n    random_state=42,\n    n_jobs=-1\n)\nrf.fit(X_train, y_train)\n\n# 特征重要性分析\nimportance = pd.DataFrame({\n    'feature': feature_names,\n    'importance': rf.feature_importances_\n}).sort_values('importance', ascending=False)\nprint(\"Top 10 重要特征:\")\nprint(importance.head(10))\n\n# 交叉验证评估\nscores = cross_val_score(rf, X, y, cv=5, scoring='accuracy')\nprint(f\"\\n5折准确率: {scores.mean():.4f} +/- {scores.std():.4f}\")\n```",
+  "common_misunderstanding": "1. 认为n_estimators越大越好，实际上超过一定数量后提升有限且增加计算开销\n2. 不理解特征重要性的计算方式，基于不纯度的重要性可能偏向高基数特征",
+  "error_cases": [{"error": "特征重要性偏差", "description": "基于不纯度的特征重要性偏向连续特征和高基数类别特征", "solution": "使用排列重要性(Permutation Importance)或SHAP值"}, {"error": "内存占用过大", "description": "大量树和深树导致模型内存过大", "solution": "限制max_depth、减少n_estimators或使用模型压缩"}],
+  "related_terms": ["decision_tree", "ensemble", "bagging", "feature_importance"],
+  "tags": ["ai", "人工智能", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

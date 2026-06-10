@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-clipboard",
+  "term": "Aider Clipboard",
+  "translation": "Aider剪贴板集成",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "Aider的剪贴板集成功能，支持从剪贴板粘贴代码或错误信息，以及将AI输出复制到剪贴板。",
+  "actual_meaning": "Clipboard集成简化了Aider与其他工具的交互。可以粘贴错误日志、复制代码片段、快速分享AI输出。支持自动检测剪贴板内容类型。",
+  "when_used": "1. 粘贴错误信息\n2. 粘贴代码片段\n3. 复制AI输出\n4. 与其他编辑器交互\n5. 快速输入",
+  "example": "```bash\n# 从剪贴板粘贴\n/paste\n\n# 复制AI输出到剪贴板\n/copy\n\n# 使用剪贴板内容\n# 1. 复制错误日志到剪贴板\n# 2. 在aider中/paste\n# 3. AI分析错误并修复\n\n# 工作流示例\n# 1. 在终端复制错误信息\n# 2. 切换到aider\n/paste\n> 这个错误怎么修复？\n\n# 3. AI分析并给出修复\n# 4. 复制修复代码\n/copy\n```\n\n```bash\n# 剪贴板配置\n# 某些系统需要安装剪贴板工具\n# Linux: xclip 或 xsel\nsudo apt install xclip\n\n# macOS: pbcopy/pbpaste（内置）\n\n# Windows: clip（内置）\n```\n\n```\n# 典型使用场景\n# 场景1: 修复错误\n# 复制错误日志\nTraceback (most recent call last):\n  File \"main.py\", line 10\n    result = 1 / 0\nZeroDivisionError: division by zero\n\n# 在aider中粘贴\n/paste\n> 修复这个错误\n\n# 场景2: 代码审查\n# 复制代码片段\n/paste\n> 这段代码有什么问题？\n```",
+  "best_practices": ["用/paste快速输入错误信息", "用/copy保存AI的修复建议", "安装剪贴板工具确保兼容性"],
+  "common_mistakes": ["剪贴板工具未安装", "粘贴内容格式丢失", "不区分代码和普通文本"],
+  "error_cases": [{"error": "Clipboard not available", "solution": "安装xclip(Linux)或检查系统剪贴板"}, {"error": "Paste format wrong", "solution": "手动输入或检查剪贴板内容"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider"], "next_skills": [], "related_skills": ["aider-paste"], "scenarios": ["快速输入", "工具集成"]},
+  "related_terms": ["aider-paste"],
+  "tags": ["aider", "clipboard", "paste", "copy"],
+  "source": "Aider文档 Clipboard"
+}

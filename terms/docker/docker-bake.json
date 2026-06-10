@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker_bake",
+  "term": "Docker Bake",
+  "translation": "Docker Bake 构建编排",
+  "layer": "框架层",
+  "category": "docker",
+  "difficulty": "advanced",
+  "definition": "docker buildx bake 是一个高级构建命令，允许从 HCL、JSON 或 YAML 文件定义和执行多个镜像的构建任务，支持并行构建和构建依赖。",
+  "actual_meaning": "用于编排复杂的多镜像构建流程，支持构建矩阵、跨平台构建和远程构建缓存，适合 CI/CD 场景。",
+  "when_used": "多镜像项目的统一构建管理、CI/CD 中的并行构建优化、需要构建矩阵的跨平台场景。",
+  "example": "docker buildx bake -f docker-bake.hcl --push\ndocker buildx bake --set '*.platform=linux/amd64,linux/arm64'",
+  "best_practices": ["使用 HCL 格式定义构建配置", "利用构建矩阵减少重复配置", "配置远程构建缓存加速 CI"],
+  "common_mistakes": ["未正确定义构建依赖导致顺序错误", "忽略构建缓存配置导致重复构建", "HCL 语法错误难以排查"],
+  "error_cases": [{"error": "target not found in bake file", "solution": "检查 bake 文件中的 target 名称是否与命令参数匹配"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["docker-multi-platform", "docker-buildx-create"], "next_skills": ["docker-scout-sbom"], "related_skills": ["docker-compose-build"], "scenarios": ["CI/CD 构建编排", "跨平台构建", "多镜像项目管理"]},
+  "related_terms": ["docker-multi-platform", "docker-buildx-create"],
+  "tags": ["docker", "build", "buildx", "automation"],
+  "source": "https://docs.docker.com/build/bake/"
+}

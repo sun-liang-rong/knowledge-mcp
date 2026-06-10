@@ -1,0 +1,32 @@
+{
+  "id": "nodejs_buffer",
+  "term": "Buffer",
+  "translation": "缓冲区",
+  "layer": "概念层",
+  "category": "nodejs",
+  "sub_category": "数据处理",
+  "difficulty": "intermediate",
+  "definition": "Buffer是Node.js中用于处理二进制数据的类，表示固定长度的字节序列。它类似于整数数组，但对应V8堆外的原始内存。Buffer常用于处理文件、网络协议、图像等二进制数据。",
+  "actual_meaning": "JavaScript原生不支持二进制数据处理，Buffer是Node.js填补这一空白的核心机制。在处理TCP流、文件系统操作、加密解密、图像处理等场景中不可或缺。现代Node.js中也可使用TypedArray和ArrayBuffer，但Buffer在Node.js生态中仍然占主导地位。",
+  "when_used": "1. 读写二进制文件（图片、PDF等）\n2. 网络通信中的数据编解码\n3. 加密解密操作的数据输入输出\n4. 不同编码（UTF-8、Base64、Hex等）之间的转换",
+  "example": "```javascript\n// 创建Buffer\nconst buf1 = Buffer.from('Hello, 世界', 'utf8');   // 从字符串创建\nconst buf2 = Buffer.from([72, 101, 108, 108, 111]); // 从数组创建\nconst buf3 = Buffer.alloc(10);                       // 创建10字节零填充Buffer\nconst buf4 = Buffer.allocUnsafe(10);                 // 创建未初始化的10字节Buffer（更快）\n\n// Buffer转字符串\nconsole.log(buf1.toString('utf8'));    // 'Hello, 世界'\nconsole.log(buf1.toString('base64'));  // 'SGVsbG8sIOS4lueVjA=='\nconsole.log(buf1.toString('hex'));     // '48656c6c6f2c20e4b896e7958c'\n\n// Buffer操作\nconsole.log(buf1.length);           // 字节长度（不是字符长度）\nconsole.log(buf1[0]);               // 72 (H的ASCII码)\n\n// 拼接Buffer\nconst combined = Buffer.concat([buf1, buf2]);\n\n// 实际场景：读取图片并转Base64\nconst fs = require('fs');\nconst imageBuffer = fs.readFileSync('photo.jpg');\nconst base64Image = imageBuffer.toString('base64');\nconst dataUri = `data:image/jpeg;base64,${base64Image}`;\n```",
+  "common_misunderstanding": "1. 混淆Buffer长度和字符串长度——中文字符在UTF-8中占3字节，Buffer.length返回字节数而非字符数\n2. 使用Buffer()构造函数——已废弃，应使用Buffer.from()、Buffer.alloc()或Buffer.allocUnsafe()\n3. 不理解allocUnsafe的含义——它不初始化内存，可能包含旧数据，但性能更好",
+  "error_cases": [
+    {
+      "error": "编码错误导致乱码",
+      "description": "用错误的编码读取Buffer导致中文乱码",
+      "solution": "确保toString()的编码参数与数据实际编码一致，如buf.toString('utf8')"
+    },
+    {
+      "error": "Buffer溢出截断",
+      "description": "写入Buffer的数据超过其分配的长度",
+      "solution": "确保Buffer足够大，或使用Buffer.concat动态拼接"
+    }
+  ],
+  "related_terms": ["nodejs_stream", "nodejs_encoding", "nodejs_arraybuffer", "nodejs_binary"],
+  "tags": ["nodejs", "数据处理", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

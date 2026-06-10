@@ -1,0 +1,19 @@
+{
+  "id": "git_git-branch-graph",
+  "term": "git branch graph",
+  "translation": "Git分支图可视化",
+  "layer": "概念层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "通过git log的--graph参数以ASCII图形方式展示分支、合并和提交的拓扑结构。",
+  "actual_meaning": "分支图是理解Git仓库历史的最直观方式。通过--graph --oneline --all参数组合，可以在终端中看到完整的分支拓扑，帮助理解代码的合并关系和分支结构。",
+  "when_used": "1. 查看项目提交历史的分支结构\n2. 确认合并是否正确完成\n3. 代码审查时了解变更来源\n4. 团队协作中了解各分支状态\n5. 排查分支合并问题",
+  "example": "```bash\n# 基本分支图\ngit log --graph --oneline\n\n# 包含所有分支的完整图\ngit log --graph --oneline --all\n\n# 带颜色的分支图\ngit log --graph --oneline --all --decorate --color\n\n# 简化分支名\ngit log --graph --oneline --all --simplify-by-decoration\n\n# 自定义格式的分支图\ngit log --graph --format='%C(auto)%h %d %s %C(cyan)(%cr)'\n\n# 查看特定分支的图\ngit log --graph --oneline main..feature\n\n# 指定深度\ngit log --graph --oneline -20\n\n# 设置别名方便使用\ngit config --global alias.graph 'log --graph --oneline --all --decorate'\ngit graph\n\n# 使用第三方工具\ngitk --all &\n# 或\ntig\n```",
+  "best_practices": ["设置alias简化常用命令", "结合--decorate显示分支和标签", "用--simplify-by-decoration简化复杂历史"],
+  "common_mistakes": ["不加--all只看到当前分支", "忽略--decorate看不到分支指向", "在大型仓库中不指定范围导致输出过多"],
+  "error_cases": [{"error": "图中显示过多分支", "solution": "用--simplify-by-decoration或指定分支范围过滤"}, {"error": "颜色显示不正常", "solution": "添加--color=always或检查终端颜色支持"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["git-branch", "git-log"], "next_skills": ["git-merge", "git-rebase"], "related_skills": ["git-log-format"], "scenarios": ["团队协作", "代码审查"]},
+  "related_terms": ["git-log-format", "git-branch", "git-merge"],
+  "tags": ["git", "visualization", "graph", "log"],
+  "source": "Git官方文档 git-log(1)"
+}

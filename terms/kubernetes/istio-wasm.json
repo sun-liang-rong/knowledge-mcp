@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_istio_wasm",
+  "term": "Istio WebAssembly (Wasm)",
+  "translation": "Istio WebAssembly 扩展",
+  "layer": "架构层",
+  "category": "kubernetes",
+  "difficulty": "expert",
+  "definition": "Istio 支持通过 WebAssembly (Wasm) 插件扩展 Envoy 代理的功能，无需修改 Istio 或 Envoy 源码即可添加自定义流量处理逻辑。",
+  "actual_meaning": "Wasm 插件可以在不重启 sidecar 的情况下动态加载，支持用 Go、Rust、C++ 等语言编写自定义过滤器。",
+  "when_used": "自定义流量路由逻辑、请求/响应转换、自定义认证授权、协议适配。",
+  "example": "apiVersion: extensions.istio.io/v1alpha1\nkind: WasmPlugin\nmetadata:\n  name: custom-auth\nspec:\n  selector:\n    matchLabels:\n      app: my-app\n  url: oci://registry.example.com/wasm/auth:v1\n  phase: AUTHN",
+  "best_practices": ["使用 Wasm SDK 简化开发", "测试 Wasm 插件对性能的影响", "使用 OCI 镜像分发 Wasm 模块"],
+  "common_mistakes": ["Wasm 模块编译目标架构不匹配", "插件加载失败导致 503 错误", "未正确处理错误和超时"],
+  "error_cases": [{"error": "Wasm module failed to load", "solution": "检查 Wasm 模块 URL 是否可访问，确认模块与 Envoy ABI 版本兼容"}],
+  "skill_tree": {"level": "expert", "prerequisites": ["service-mesh", "istio-virtual-service"], "next_skills": [], "related_skills": ["istio-telemetry", "istio-security"], "scenarios": ["自定义流量处理", "协议适配", "安全扩展"]},
+  "related_terms": ["istio-virtual-service", "istio-telemetry", "envoy-proxy"],
+  "tags": ["kubernetes", "istio", "wasm", "extensibility"],
+  "source": "https://istio.io/latest/docs/tasks/extensibility/wasm-module-distribution/"
+}

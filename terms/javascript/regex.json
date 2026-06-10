@@ -1,0 +1,25 @@
+{
+  "id": "js_regex",
+  "term": "Regular Expressions",
+  "translation": "正则表达式",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "用于匹配字符串模式的工具。",
+  "实际含义": "正则表达式用于文本匹配、替换、提取。在表单验证、数据清洗、文本处理中广泛使用。掌握正则表达式是JavaScript开发的基本技能。",
+  "when_used": "1. 表单验证\n2. 文本替换\n3. 数据提取\n4. 日志分析\n5. 字符串处理",
+  "example": "```javascript\n// 1. 基础匹配\nconst regex = /hello/i;\nregex.test('Hello World'); // true\n\n// 2. 常用模式\n/^[a-zA-Z0-9]+$/  // 字母数字\n/^\\w+@\\w+\\.\\w+$/  // 邮箱\n/^1[3-9]\\d{9}$/  // 手机号\n/^https?:\\/\\//  // URL\n\n// 3. 方法\n'hello'.match(/l/g); // ['l', 'l']\n'hello'.replace(/l/g, 'L'); // 'heLLo'\n'hello'.split(/l/); // ['he', '', 'o']\n'hello world'.search(/world/); // 6\n\n// 4. 捕获组\nconst match = '2024-01-15'.match(/(\\d{4})-(\\d{2})-(\\d{2})/);\nmatch[1]; // '2024'\nmatch[2]; // '01'\nmatch[3]; // '15'\n\n// 5. 命名捕获组\nconst match = '2024-01-15'.match(/(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})/);\nmatch.groups.year; // '2024'\n\n// 6. 前瞻后顾\n/a(?=b)/  // a后面是b\n/a(?!b)/  // a后面不是b\n/(?<=a)b/  // b前面是a\n/(?<!a)b/  // b前面不是a\n\n// 7. 标志\n/g  // 全局匹配\n/i  // 忽略大小写\n/m  // 多行模式\n/s  // dotAll模式\n```",
+  "best_practices": ["使用命名捕获组", "避免过度复杂的正则", "测试正则表达式"],
+  "common_mistakes": ["贪婪匹配", "忘记转义", "性能问题"],
+  "error_cases": [{"error": "正则回溯导致性能问题", "solution": "优化正则表达式"}],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "string"],
+    "next_skills": ["text_processing", "data_validation"],
+    "related_skills": ["string", "pattern_matching", "text_processing"],
+    "scenarios": ["表单验证", "文本处理", "数据清洗"]
+  },
+  "related_terms": ["pattern", "capture_group", "lookahead", "lookbehind"],
+  "tags": ["JavaScript", "正则表达式", "字符串"],
+  "source": "MDN JavaScript文档, 正则表达式教程"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp_resources",
+  "term": "MCP Resources",
+  "translation": "MCP资源",
+  "layer": "概念层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中Server向Client暴露的数据资源，通过URI标识，提供只读的数据访问能力。资源类似于REST API中的GET端点，由应用程序（而非模型）决定何时获取。",
+  "actual_meaning": "MCP Resources是Server提供的\"名词\"——可读取的数据。例如文件内容、数据库记录、API数据等。与Tools不同，Resources通常由应用层主动获取而非由LLM决定。通过resources/list发现，resources/read读取。",
+  "when_used": "向AI提供上下文数据、暴露文件系统内容、提供可查询的数据源、构建RAG场景的数据访问层。",
+  "example": "from mcp.server import Server\n\nserver = Server('my-resources')\n\n@server.resource('file:///{path}')\ndef read_file(path: str) -> str:\n    \"\"\"读取文件内容\"\"\"\n    with open(path, 'r') as f:\n        return f.read()\n\n@server.resource('db://users/{user_id}')\ndef get_user(user_id: str) -> dict:\n    \"\"\"获取用户信息\"\"\"\n    return db.users.find_one({'id': user_id})",
+  "best_practices": ["使用有意义的URI scheme标识资源类型", "资源内容应为LLM可理解的文本格式", "对大资源考虑分页或摘要"],
+  "common_mistakes": ["Resources和Tools职责不清", "URI设计不规范导致路由困难", "资源返回原始二进制数据而非可读文本"],
+  "error_cases": [{"error": "资源返回数据过大超出上下文窗口", "solution": "实现资源摘要或分页机制，只返回当前需要的部分"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp-protocol", "mcp-tools"], "next_skills": ["mcp-prompts", "mcp-sampling"], "related_skills": ["mcp-roots", "mcp-discovery"], "scenarios": ["文件系统访问", "数据库查询", "API数据暴露"]},
+  "related_terms": ["mcp-tools", "mcp-prompts", "mcp-roots"],
+  "tags": ["mcp", "resources", "data-access"],
+  "source": "MCP Specification - Resources"
+}

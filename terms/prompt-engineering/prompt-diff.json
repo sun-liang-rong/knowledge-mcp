@@ -1,0 +1,19 @@
+{
+  "id": "prompt-engineering_prompt-diff",
+  "term": "Prompt Diff",
+  "translation": "提示差异比较",
+  "layer": "术语层",
+  "category": "prompt-engineering",
+  "difficulty": "intermediate",
+  "definition": "比较两个版本提示之间的差异的技术，高亮显示修改、添加和删除的部分，便于审查变更内容。",
+  "actual_meaning": "Prompt Diff在实际开发中用于提示变更的审查和理解，帮助团队快速了解新版本的改动内容和影响。",
+  "when_used": "当需要比较不同版本的提示差异、审查变更或理解修改内容时使用。",
+  "example": "// Prompt Diff实现\nfunction promptDiff(oldPrompt, newPrompt) {\n  return {\n    structural: {\n      added: ['新增: 退款处理指令'],\n      removed: ['删除: 旧版退货流程'],\n      modified: ['修改: 语气更友好']\n    },\n    semantic: {\n      intentChange: '新增退款场景处理',\n      styleChange: '语气从正式改为友好',\n      scopeChange: '覆盖更多退货原因'\n    },\n    metrics: {\n      tokenDelta: 150,  // 增加150 tokens\n      estimatedCostDelta: '+10%',\n      complexityDelta: '+5%'\n    }\n  };\n}\n\n// 可视化diff\nconst diffView = `\n--- v2.2\n+++ v2.3\n@@ -10,5 +10,8 @@\n 请用专业友好的语气回答客户问题。\n \n+如果客户询问退款，请按照以下流程处理:\n+1. 确认订单号和退货原因\n+2. 检查是否在退货期限内\n+\n 注意事项:\n-不要承诺无法兑现的事项\n+保持积极解决问题的态度\n`;",
+  "best_practices": ["同时展示结构和语义差异", "关联token和成本变化", "支持交互式浏览", "保存diff历史"],
+  "common_mistakes": ["只展示文本差异", "不分析语义变化", "diff格式不友好"],
+  "error_cases": [{"error": "diff过于复杂难以理解", "solution": "分层展示，先展示摘要再展示详细"}, {"error": "语义差异难以自动识别", "solution": "使用LLM辅助分析语义变化"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prompt-engineering_prompt-version-control"], "next_skills": ["prompt-engineering_prompt-merge"], "related_skills": ["prompt-engineering_prompt-review"], "scenarios": ["变更审查", "版本比较", "团队协作"]},
+  "related_terms": ["prompt-version-control", "prompt-merge", "prompt-review"],
+  "tags": ["diff", "comparison", "review"],
+  "source": "Prompt工具链"
+}

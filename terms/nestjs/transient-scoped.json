@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_transient-scoped",
+  "term": "Transient Scoped",
+  "translation": "瞬态作用域",
+  "layer": "概念层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "每次注入时都创建一个新的提供者实例，每个消费者获得独立的实例",
+  "actual_meaning": "与REQUEST作用域不同，TRANSIENT为每个注入点创建独立实例，而非每个请求共享一个。适用于需要为每个消费者维护独立状态的场景",
+  "when_used": "每个消费者需要独立的日志标签、独立的计数器、或需要隔离状态的服务",
+  "example": "@Injectable({ scope: Scope.TRANSIENT })\nexport class UniqueIdService {\n  private readonly id = Math.random();\n  getId() { return this.id; }\n}",
+  "best_practices": ["明确理解与REQUEST作用域的区别", "仅在每个注入点需要独立实例时使用", "注意内存增长"],
+  "common_mistakes": ["误认为TRANSIENT和REQUEST行为相同", "大量使用导致内存开销过大"],
+  "error_cases": [{"error": "实例状态意外共享", "solution": "确认使用了TRANSIENT而非DEFAULT作用域"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["inject-scope"], "next_skills": [], "related_skills": ["request-scoped", "default-scoped"], "scenarios": ["独立状态服务", "日志上下文隔离"]},
+  "related_terms": ["inject-scope", "request-scoped", "default-scoped"],
+  "tags": ["scope", "transient", "lifecycle"],
+  "source": "NestJS官方文档"
+}

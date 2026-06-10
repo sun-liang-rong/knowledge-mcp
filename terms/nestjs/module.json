@@ -1,0 +1,21 @@
+{
+  "id": "nestjs_module",
+  "term": "Module",
+  "translation": "模块",
+  "layer": "术语层",
+  "category": "nestjs",
+  "sub_category": "NestJS框架",
+  "difficulty": "beginner",
+  "definition": "NestJS中组织代码的基本单位，使用@Module装饰器定义，封装相关的控制器、服务和提供者。",
+  "actual_meaning": "Module是NestJS架构的核心概念。每个应用至少有一个根模块(AppModule)。模块通过imports声明依赖，通过exports暴露服务。良好的模块设计应该遵循高内聚低耦合原则，每个模块负责一个独立的功能域。",
+  "when_used": "1. 组织应用功能结构\n2. 管理依赖注入\n3. 实现代码复用\n4. 构建微服务模块",
+  "example": "```typescript\n@Module({\n  imports: [DatabaseModule, AuthModule],\n  controllers: [UserController],\n  providers: [UserService, UserRepository],\n  exports: [UserService]\n})\nexport class UserModule {}\n```",
+  "common_misunderstanding": "1. 模块不是文件，是逻辑分组\n2. 循环依赖需要特殊处理\n3. 全局模块应谨慎使用",
+  "error_cases": [{"error": "循环依赖", "description": "模块之间互相导入导致启动失败", "solution": "使用forwardRef()或重构模块结构"}],
+  "related_terms": ["nestjs_controller", "nestjs_service", "nestjs_provider", "dependency_injection"],
+  "tags": ["nestjs", "NestJS框架", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

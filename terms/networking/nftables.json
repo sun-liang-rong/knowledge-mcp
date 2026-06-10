@@ -1,0 +1,19 @@
+{
+  "id": "networking_nftables",
+  "term": "nftables",
+  "translation": "nftables 防火墙框架",
+  "layer": "术语层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "Linux 内核中替代 iptables 的新一代包过滤框架",
+  "actual_meaning": "nftables 提供更简洁的语法、更好的性能和原子规则更新，是 iptables 的继任者",
+  "when_used": "Linux 服务器防火墙配置、复杂规则管理、性能要求高的场景",
+  "example": "# nftables 规则示例\n# /etc/nftables.conf\ntable inet filter {\n  chain input {\n    type filter hook input priority 0; policy drop;\n    ct state established,related accept\n    iif lo accept\n    tcp dport { 22, 80, 443 } accept\n    icmp type echo-request accept\n  }\n  chain forward {\n    type filter hook forward priority 0; policy drop;\n  }\n  chain output {\n    type filter hook output priority 0; policy accept;\n  }\n}\n# 应用规则\nnft -f /etc/nftables.conf\n# 查看规则\nnft list ruleset",
+  "best_practices": ["使用 nftables 替代 iptables", "利用集合（set）简化规则", "使用原子规则更新避免中断"],
+  "common_mistakes": ["nftables 和 iptables 规则混用", "不了解新语法导致配置错误", "未迁移旧 iptables 规则"],
+  "error_cases": [{"error": "nftables 规则不生效", "solution": "检查规则语法，确认内核模块已加载，检查规则优先级"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["iptables-rules", "firewall-rules"], "next_skills": [], "related_skills": ["iptables-rules", "firewall-rules"], "scenarios": ["现代 Linux 防火墙", "规则管理优化"]},
+  "related_terms": ["iptables-rules", "firewall-rules"],
+  "tags": ["nftables", "firewall", "linux"],
+  "source": "nftables.wiki"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "llm_quantization",
+  "term": "Quantization",
+  "translation": "量化",
+  "layer": "概念层",
+  "category": "llm",
+  "difficulty": "advanced",
+  "definition": "将模型权重从高精度浮点数转换为低精度表示的技术，减少内存和计算需求。",
+  "actual_meaning": "量化通过降低模型权重的数值精度（如FP16→INT8→INT4），大幅减少模型体积和推理所需显存，使大模型能在消费级GPU上运行，代价是轻微的精度损失。",
+  "when_used": "1. 模型部署到消费级硬件\n2. 降低推理成本\n3. 边缘设备推理",
+  "example": "```python\nfrom transformers import AutoModelForCausalLM, BitsAndBytesConfig\n\n# 4bit量化配置\nquantization_config = BitsAndBytesConfig(\n    load_in_4bit=True,\n    bnb_4bit_compute_dtype=torch.float16,\n    bnb_4bit_quant_type='nf4',\n    bnb_4bit_use_double_quant=True\n)\n\nmodel = AutoModelForCausalLM.from_pretrained(\n    'meta-llama/Llama-2-7b',\n    quantization_config=quantization_config\n)\n```",
+  "best_practices": ["使用GPTQ/AWQ等先进量化方法", "量化后评估模型性能"],
+  "common_mistakes": ["过度量化导致质量严重下降", "未在目标硬件上测试量化效果"],
+  "error_cases": [{"error": "量化后模型输出质量差", "solution": "尝试更高精度或使用校准数据集的量化方法"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["llm_basics", "pytorch"], "next_skills": ["model_deployment"], "related_skills": ["model_compression", "inference_optimization"], "scenarios": ["模型部署", "成本优化"]},
+  "related_terms": ["gguf", "gptq", "awq", "pruning", "distillation"],
+  "tags": ["llm", "optimization", "deployment"],
+  "source": "开发者知识图谱"
+}

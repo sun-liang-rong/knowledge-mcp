@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_helm-values",
+  "term": "Helm Values",
+  "translation": "Helm 值配置",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "beginner",
+  "definition": "Helm Chart 中的 values.yaml 文件，定义模板的默认配置值",
+  "actual_meaning": "Values 是 Chart 的配置接口，用户通过覆盖 values 来自定义部署，支持多层覆盖（默认值 -> 自定义文件 -> --set 参数）",
+  "when_used": "安装或升级 Helm Chart 时自定义配置参数",
+  "example": "# values.yaml\nreplicaCount: 3\nimage:\n  repository: nginx\n  tag: \"1.25\"\n  pullPolicy: IfNotPresent\nservice:\n  type: ClusterIP\n  port: 80\nresources:\n  limits:\n    cpu: 500m\n    memory: 256Mi\n# 覆盖: helm install myrelease ./mychart --set replicaCount=5\n# 或: helm install myrelease ./mychart -f custom-values.yaml",
+  "best_practices": ["为所有值提供合理默认值", "使用 --values 文件而非 --set 传递复杂配置", "在 Chart README 中说明各参数含义"],
+  "common_mistakes": ["values.yaml 结构与模板引用不一致", "使用 --set 传递复杂对象困难", "未提供默认值导致安装失败"],
+  "error_cases": [{"error": "values 中的值未生效", "solution": "检查值的路径是否与模板中 .Values 引用一致"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["kubernetes_helm-chart"], "next_skills": ["kubernetes_helm-template"], "related_skills": ["kubernetes_helm-template", "kubernetes_helm-chart"], "scenarios": ["Chart 配置管理", "多环境部署"]},
+  "related_terms": ["helm-chart", "helm-template"],
+  "tags": ["helm", "values", "configuration"],
+  "source": "Helm 官方文档"
+}

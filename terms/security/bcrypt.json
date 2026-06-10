@@ -1,0 +1,32 @@
+{
+  "id": "bcrypt",
+  "term": "bcrypt",
+  "translation": "密码哈希",
+  "layer": "框架层",
+  "category": "security",
+  "sub_category": "安全",
+  "difficulty": "intermediate",
+  "definition": "bcrypt是一种基于Blowfish加密算法的密码哈希函数，内置盐值生成和自适应成本因子，专门用于安全地存储用户密码。",
+  "actual_meaning": "bcrypt在实际开发中是存储用户密码的推荐方案。它会自动为每个密码生成随机盐值并嵌入到哈希结果中，相同的密码会产生不同的哈希值，有效防止彩虹表攻击。bcrypt的设计使其计算速度较慢且可通过cost参数调整，这对抗暴力破解非常有利。相比MD5和SHA256等快速哈希函数，bcrypt更适合密码存储场景。",
+  "when_used": "1. 用户注册时对密码进行哈希存储\n2. 用户登录时验证密码是否正确\n3. 任何需要安全存储敏感字符串（如密钥）的场景\n4. 需要抵抗暴力破解和彩虹表攻击的密码存储",
+  "example": "```javascript\n// Node.js 使用 bcrypt\nconst bcrypt = require('bcrypt');\n\n// 用户注册：哈希密码\nasync function hashPassword(plainPassword) {\n  const saltRounds = 12;  // cost factor, 越大越安全但越慢\n  const hash = await bcrypt.hash(plainPassword, saltRounds);\n  return hash;\n  // 输出示例: $2b$12$LJ3m4ys1Gz2YdQz8Hg7OZeX8vQkF4aG5xT9W3R1Y6U8I2O4P6A8\n}\n\n// 用户登录：验证密码\nasync function verifyPassword(plainPassword, hash) {\n  const isMatch = await bcrypt.compare(plainPassword, hash);\n  return isMatch;  // true 或 false\n}\n\n// 实际使用\nconst password = 'MySecureP@ss123';\nconst hashed = await hashPassword(password);\nconsole.log(await verifyPassword(password, hashed));  // true\nconsole.log(await verifyPassword('wrong', hashed));    // false\n```",
+  "common_misunderstanding": "1. 认为bcrypt是加密算法 — bcrypt是单向哈希函数，无法解密还原原始密码；加密是可逆的，哈希是不可逆的\n2. 认为cost值越高越好 — cost值每增加1，计算时间翻倍；需要在安全性和性能间取平衡，推荐10-12",
+  "error_cases": [
+    {
+      "error": "密码验证总是返回false",
+      "description": "bcrypt.compare()与hash不匹配，可能是存储时截断了哈希值",
+      "solution": "确保数据库字段长度足够（bcrypt哈希需要60个字符）；检查存储过程中是否发生了字符串截断"
+    },
+    {
+      "error": "登录接口响应太慢",
+      "description": "bcrypt的cost值设置过高导致哈希计算耗时过长",
+      "solution": "适当降低saltRounds（推荐10-12）；记住密码哈希的安全性来自计算慢，但要在可接受范围内"
+    }
+  ],
+  "related_terms": ["salt", "hash", "password", "scrypt", "argon2"],
+  "tags": ["security", "安全", "intermediate", "密码", "哈希"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

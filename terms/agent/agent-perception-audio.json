@@ -1,0 +1,19 @@
+{
+  "id": "agent_perception_audio",
+  "term": "Agent Audio Perception",
+  "translation": "Agent听觉感知",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "advanced",
+  "definition": "Agent处理和理解音频、语音等听觉信息的能力",
+  "actual_meaning": "在实际开发中，Agent通过语音识别(ASR)、音频分析、情感检测等技术从音频输入中提取信息和意图",
+  "when_used": "当任务涉及语音交互、音频内容分析、会议记录或电话客服时",
+  "example": "```python\ndef perceive_audio(audio_stream):\n    # 语音转文字\n    transcript = asr.transcribe(audio_stream)\n    # 说话人识别\n    speaker = speaker_id.identify(audio_stream)\n    # 情感分析\n    emotion = emotion_detector.analyze(audio_stream)\n    return {\n        'transcript': transcript,\n        'speaker': speaker,\n        'emotion': emotion,\n        'intent': extract_intent(transcript)\n    }\n```",
+  "best_practices": ["使用流式处理降低延迟", "集成降噪预处理", "支持多语言识别", "结合上下文理解音频内容"],
+  "common_mistakes": ["未处理背景噪声", "忽略口音和方言差异", "音频采样率不匹配"],
+  "error_cases": [{"error": "语音识别在噪声环境下错误率高", "solution": "使用噪声抑制预处理和多模型投票机制"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["agent-perception-multimodal"], "next_skills": [], "related_skills": ["agent-perception-vision", "agent-perception-text"], "scenarios": ["语音助手", "会议转录", "电话客服"]},
+  "related_terms": ["agent-perception-multimodal"],
+  "tags": ["perception", "audio", "speech", "multimodal"],
+  "source": "Speech Recognition + Audio AI"
+}

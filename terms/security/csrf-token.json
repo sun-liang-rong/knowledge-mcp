@@ -1,0 +1,32 @@
+{
+  "id": "csrf_token",
+  "term": "CSRF Token",
+  "translation": "CSRF令牌",
+  "layer": "概念层",
+  "category": "security",
+  "sub_category": "安全",
+  "difficulty": "intermediate",
+  "definition": "CSRF令牌是一种随机生成的唯一值，嵌入在表单或请求头中，用于验证请求是否来自合法的用户操作，防止跨站请求伪造攻击。",
+  "actual_meaning": "在实际开发中，CSRF Token是服务端生成的一个一次性随机字符串，随页面渲染发送给客户端。客户端在发起状态变更请求（POST/PUT/DELETE）时必须携带此令牌，服务端验证令牌有效性后才执行操作。这是Web应用防御CSRF攻击的核心手段。",
+  "when_used": "1. 用户提交表单（登录、注册、修改信息等）时\n2. 执行敏感的AJAX请求（转账、删除数据、修改设置）时\n3. 任何会改变服务器状态的HTTP请求（POST/PUT/DELETE）时",
+  "example": "```javascript\n// Express.js 中使用 csurf 中间件\nconst csrf = require('csurf');\nconst csrfProtection = csrf({ cookie: true });\n\n// 路由中应用\napp.get('/form', csrfProtection, (req, res) => {\n  res.render('form', { csrfToken: req.csrfToken() });\n});\n\napp.post('/process', csrfProtection, (req, res) => {\n  // 验证通过才会执行到这里\n  res.send('数据已处理');\n});\n```\n```html\n<!-- 前端表单中嵌入 CSRF Token -->\n<form action=\"/process\" method=\"POST\">\n  <input type=\"hidden\" name=\"_csrf\" value=\"{{csrfToken}}\">\n  <input type=\"text\" name=\"username\">\n  <button type=\"submit\">提交</button>\n</form>\n```",
+  "common_misunderstanding": "1. 认为CSRF Token可以替代所有安全措施 — 它只防CSRF攻击，不防XSS、SQL注入等\n2. 认为GET请求也需要CSRF Token — 只有状态变更的请求（POST/PUT/DELETE）才需要，GET请求不应有副作用",
+  "error_cases": [
+    {
+      "error": "Token不匹配报错",
+      "description": "CSRF Token验证失败，通常是因为Token过期或Session丢失",
+      "solution": "检查Session配置，确保Cookie的SameSite属性设置正确；页面刷新时重新获取Token"
+    },
+    {
+      "error": "SPA应用中Token失效",
+      "description": "单页应用中Token可能在页面不刷新时过期",
+      "solution": "通过Meta标签或API响应头动态获取和更新Token，设置合理的Token过期时间"
+    }
+  ],
+  "related_terms": ["csp", "cookie", "session", "cors"],
+  "tags": ["security", "安全", "intermediate", "web", "防护"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

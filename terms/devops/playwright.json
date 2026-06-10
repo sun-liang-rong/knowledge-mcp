@@ -1,0 +1,32 @@
+{
+  "id": "devops_playwright",
+  "term": "Playwright",
+  "translation": "Playwright自动化测试框架",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "Microsoft开源的Web测试和自动化框架，支持Chromium、Firefox、WebKit三大浏览器引擎，提供跨浏览器测试能力。",
+  "actual_meaning": "Playwright是Selenium和Cypress的现代替代品。它支持所有主流浏览器（Chrome、Firefox、Safari），提供自动等待、网络拦截、多标签页支持等特性。与Cypress不同，Playwright支持多页面、多标签页场景，且支持多种编程语言（JavaScript、Python、Java、C#）。Playwright的测试速度比Selenium快得多。",
+  "when_used": "1. 需要跨浏览器兼容性测试时\n2. 需要测试多标签页或多窗口场景时\n3. 需要测试复杂的用户交互流程时\n4. 需要在CI/CD中运行自动化测试时",
+  "example": "```typescript\n// tests/login.spec.ts\nimport { test, expect } from '@playwright/test';\n\ntest.describe('用户登录', () => {\n  test.beforeEach(async ({ page }) => {\n    await page.goto('/login');\n  });\n\n  test('使用正确的凭据登录成功', async ({ page }) => {\n    await page.getByTestId('email').fill('user@example.com');\n    await page.getByTestId('password').fill('password123');\n    await page.getByTestId('submit').click();\n    \n    await expect(page).toHaveURL(/.*dashboard/);\n    await expect(page.getByTestId('welcome')).toContainText('欢迎');\n  });\n\n  test('拦截API响应', async ({ page }) => {\n    await page.route('**/api/products', route => {\n      route.fulfill({\n        status: 200,\n        body: JSON.stringify([\n          { id: 1, name: '产品A', price: 99 },\n          { id: 2, name: '产品B', price: 199 }\n        ])\n      });\n    });\n    \n    await page.goto('/products');\n    await expect(page.getByText('产品A')).toBeVisible();\n  });\n\n  test('截图和视频', async ({ page }) => {\n    await page.goto('/');\n    await page.screenshot({ path: 'screenshot.png', fullPage: true });\n  });\n});\n```\n\n```yaml\n# playwright.config.ts\nimport { defineConfig } from '@playwright/test';\n\nexport default defineConfig({\n  testDir: './tests',\n  fullyParallel: true,\n  retries: process.env.CI ? 2 : 0,\n  workers: process.env.CI ? 1 : undefined,\n  reporter: [['html'], ['junit', { outputFile: 'results.xml' }]],\n  use: {\n    baseURL: 'http://localhost:3000',\n    trace: 'on-first-retry',\n    screenshot: 'only-on-failure',\n    video: 'retain-on-failure',\n  },\n  projects: [\n    { name: 'chromium', use: { browserName: 'chromium' } },\n    { name: 'firefox', use: { browserName: 'firefox' } },\n    { name: 'webkit', use: { browserName: 'webkit' } },\n  ],\n});\n```\n\n```bash\n# 运行测试\nnpx playwright test\nnpx playwright test --project=chromium\nnpx playwright test --ui  # UI模式\nnpx playwright show-report  # 查看报告\n```",
+  "best_practices": "使用Locator API而非CSS选择器，启用trace录制便于调试，使用Page Object Model组织测试代码，在CI中并行运行测试",
+  "common_mistakes": [
+    "没有使用自动等待机制，手动添加waitForTimeout",
+    "测试之间共享状态导致随机失败",
+    "没有配置适当的超时时间"
+  ],
+  "error_cases": [
+    {"error": "Playwright测试在CI中失败但本地通过", "solution": "检查浏览器版本、屏幕分辨率、超时设置，使用trace调试"},
+    {"error": "测试选择器不稳定", "solution": "使用getByTestId、getByText等语义化选择器，避免使用CSS类名"}
+  ],
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "testing-basics"],
+    "next_skills": ["visual-testing", "accessibility-testing", "api-testing"],
+    "related_skills": ["cypress", "selenium", "e2e-testing"],
+    "scenarios": ["跨浏览器测试", "E2E自动化测试", "CI/CD集成测试"]
+  },
+  "related_terms": ["devops_cypress", "devops_e2e_testing"],
+  "tags": ["devops", "testing", "playwright", "automation"],
+  "source": "开发者知识图谱"
+}

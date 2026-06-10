@@ -1,0 +1,32 @@
+{
+  "id": "system_design_circuit_breaker",
+  "term": "Circuit Breaker",
+  "translation": "熔断器",
+  "layer": "架构层",
+  "category": "system-design",
+  "sub_category": "容错与韧性",
+  "difficulty": "advanced",
+  "definition": "熔断器是一种容错模式，当远程服务调用失败率超过阈值时自动\"熔断\"（停止调用），直接返回降级响应。经过冷却期后进入半开状态试探性放行部分请求，若成功率恢复则关闭熔断，否则继续熔断。",
+  "actual_meaning": "熔断器是微服务架构中防止级联故障的关键组件。当下游服务出现故障时，持续重试不仅无济于事，还会耗尽调用方的线程池和连接池，导致故障传播。熔断器配合降级策略（返回缓存数据、默认值、友好提示）可以保障核心链路的可用性。",
+  "when_used": "1. 调用不稳定的外部第三方服务\n2. 微服务间的远程调用保护\n3. 数据库连接池保护\n4. 配合重试、超时、降级等策略形成完整的容错体系",
+  "example": "```\n# 熔断器状态机\n\n  ┌──────────┐  失败率超阈值  ┌──────────┐  冷却时间到   ┌──────────┐\n  │  关闭     │ ───────────> │  打开     │ ──────────>  │  半开     │\n  │ (CLOSED) │              │  (OPEN)  │              │(HALF-OPEN)│\n  └──────────┘              └──────────┘              └──────────┘\n       │                         │                        │\n       │ 正常                     │ 继续熔断               │ 试探成功\n       └─────────────────────────┘<───────────────────────┘\n                                    试探失败\n```\n\n```python\n# Python熔断器实现\nclass CircuitBreaker:\n    CLOSED = 'CLOSED'\n    OPEN = 'OPEN'\n    HALF_OPEN = 'HALF_OPEN'\n\n    def __init__(self, failure_threshold=5, recovery_timeout=30):\n        self.state = self.CLOSED\n        self.failure_count = 0\n        self.failure_threshold = failure_threshold\n        self.recovery_timeout = recovery_timeout\n        self.last_failure_time = None\n\n    def call(self, func, *args, **kwargs):\n        if self.state == self.OPEN:\n            if self._should_try():\n                self.state = self.HALF_OPEN\n            else:\n                raise CircuitOpenError(\"熔断器已打开，请求被拒绝\")\n\n        try:\n            result = func(*args, **kwargs)\n            self._on_success()\n            return result\n        except Exception as e:\n            self._on_failure()\n            raise\n\n    def _on_success(self):\n        self.failure_count = 0\n        self.state = self.CLOSED\n\n    def _on_failure(self):\n        self.failure_count += 1\n        self.last_failure_time = time.time()\n        if self.failure_count >= self.failure_threshold:\n            self.state = self.OPEN\n\n    def _should_try(self):\n        return time.time() - self.last_failure_time > self.recovery_timeout\n\n# 使用示例\ncb = CircuitBreaker(failure_threshold=5, recovery_timeout=30)\n\ntry:\n    result = cb.call(requests.get, 'http://user-service/api/users/1', timeout=3)\nexcept CircuitOpenError:\n    # 熔断降级：返回缓存数据\n    result = cache.get('user:1')\n```\n\n```yaml\n# Spring Cloud配置\n# resilience4j:\n#   circuitbreaker:\n#     instances:\n#       userService:\n#         failure-rate-threshold: 50\n#         wait-duration-in-open-state: 30s\n#         sliding-window-size: 10\n#         permitted-number-of-calls-in-half-open-state: 3\n```",
+  "common_misunderstanding": "1. 熔断器只保护超时——它保护的是失败率，包括超时、异常、错误响应码等\n2. 不配置降级策略——熔断后没有降级方案，用户会看到错误页面\n3. 阈值设置不合理——阈值太低容易误熔断，太高失去保护作用",
+  "error_cases": [
+    {
+      "error": "熔断器误触发",
+      "description": "少量临时失败就触发熔断，影响正常请求",
+      "solution": "合理设置失败阈值和滑动窗口大小，区分不同类型的错误"
+    },
+    {
+      "error": "半开状态下试探失败导致雪崩",
+      "description": "半开状态放行的少量请求全部失败，继续熔断",
+      "solution": "设置半开状态允许的请求数量，并逐步增加放行比例"
+    }
+  ],
+  "related_terms": ["resilience4j", "hystrix", "retry_pattern", "timeout_pattern", "bulkhead"],
+  "tags": ["system-design", "容错与韧性", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

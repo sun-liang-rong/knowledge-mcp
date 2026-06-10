@@ -1,0 +1,19 @@
+{
+  "id": "agent_action_code",
+  "term": "Agent Code Action",
+  "translation": "Agent代码执行",
+  "layer": "概念层",
+  "category": "agent",
+  "difficulty": "intermediate",
+  "definition": "Agent生成并执行代码来完成任务的能力",
+  "actual_meaning": "在实际开发中，Agent根据任务需求编写代码，在安全沙箱中执行，处理执行结果和错误，实现自动化编程和数据处理",
+  "when_used": "当任务需要数据处理、计算、文件操作或自动化脚本时",
+  "example": "```python\ndef execute_code_action(task):\n    code = code_llm.generate(task)\n    # 沙箱执行\n    result = sandbox.run(code, timeout=30)\n    if result.error:\n        fixed_code = code_llm.fix(code, result.error)\n        result = sandbox.run(fixed_code, timeout=30)\n    return result.output\n```",
+  "best_practices": ["始终在沙箱中执行代码", "设置执行超时限制", "实现代码审查和安全检查", "处理执行结果和异常"],
+  "common_mistakes": ["直接执行未验证的代码", "未限制文件系统访问", "忽略代码执行的安全风险"],
+  "error_cases": [{"error": "生成的代码包含无限循环", "solution": "设置执行超时和资源限制"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["agent-action-shell"], "next_skills": [], "related_skills": ["agent-action-file", "agent-action-api"], "scenarios": ["数据处理", "自动化脚本", "代码生成"]},
+  "related_terms": ["agent-action-shell", "code-interpreter"],
+  "tags": ["action", "code", "execution", "sandbox"],
+  "source": "Code Interpreter + AutoGPT"
+}

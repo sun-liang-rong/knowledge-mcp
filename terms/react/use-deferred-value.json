@@ -1,0 +1,20 @@
+{
+  "id": "react_use-deferred-value",
+  "term": "useDeferredValue",
+  "translation": "延迟值钩子",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "React 18提供的钩子，接受一个值并返回该值的延迟版本，在高优先级更新完成后才更新。",
+  "实际_meaning": "在实际开发中用于延迟渲染非关键内容，如搜索结果列表在输入时保持旧内容显示直到新结果准备好，避免界面闪烁。",
+  "实际_meaning": "在实际开发中用于延迟渲染非关键内容，如搜索结果列表在输入时保持旧内容显示直到新结果准备好，避免界面闪烁。",
+  "when_used": "搜索结果延迟渲染、图表数据延迟更新、大型列表的延迟过滤等场景。",
+  "example": "function SearchResults({ query }) {\n  const deferredQuery = useDeferredValue(query)\n  const isStale = query !== deferredQuery\n  return (\n    <div style={{ opacity: isStale ? 0.7 : 1 }}>\n      <SlowList query={deferredQuery} />\n    </div>\n  )\n}",
+  "best_practices": ["配合memo优化延迟渲染的组件", "使用isStale状态提供视觉反馈", "与Suspense配合处理异步数据"],
+  "common_mistakes": ["过度使用导致所有更新都延迟", "未对延迟组件进行memo优化", "将useDeferredValue用作防抖替代品"],
+  "error_cases": [{"error": "延迟值导致UI显示过期数据", "solution": "使用isStale标记显示过渡状态，让用户感知到内容正在更新"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["react_use-transition", "react_use-memo"], "next_skills": ["react_suspense-pattern", "react_concurrent-features"], "related_skills": ["react_use-transition", "react_performance"], "scenarios": ["搜索延迟渲染", "图表延迟更新", "大列表过滤"]},
+  "related_terms": ["useTransition", "startTransition", "memo", "Suspense"],
+  "tags": ["并发特性", "性能优化", "React 18", "延迟渲染"],
+  "source": "React官方文档"
+}

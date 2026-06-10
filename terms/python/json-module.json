@@ -1,0 +1,28 @@
+{
+  "id": "python_json_module",
+  "term": "json module",
+  "translation": "JSON模块",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "beginner",
+  "definition": "json模块提供Python对象与JSON格式之间的序列化和反序列化功能。",
+  "actual_meaning": "处理JSON数据的标准工具，用于API通信、配置文件读写、数据持久化。",
+  "when_used": "处理API请求/响应、读写JSON配置文件、数据交换。",
+  "example": "import json\ndata = {'name': 'Alice', 'age': 30}\njson_str = json.dumps(data, ensure_ascii=False, indent=2)\nobj = json.loads(json_str)",
+  "best_practices": [
+    "中文数据使用ensure_ascii=False",
+    "处理用户输入的JSON时捕获JSONDecodeError",
+    "使用cls参数自定义序列化器"
+  ],
+  "common_mistakes": [
+    "json.dumps默认将中文转为ASCII转义",
+    "将datetime对象直接序列化导致TypeError"
+  ],
+  "error_cases": [
+    {"error": "TypeError: Object of type datetime is not JSON serializable", "solution": "实现自定义JSONEncoder"}
+  ],
+  "skill_tree": {"level": "junior", "prerequisites": ["python_basics"], "next_skills": ["csv-module", "sqlite3"], "related_skills": ["serialization", "pydantic"], "scenarios": ["API开发", "配置管理"]},
+  "related_terms": ["csv-module", "response-serialization"],
+  "tags": ["序列化", "JSON", "数据交换"],
+  "source": "Python标准库"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "github_discussions",
+  "term": "Discussions",
+  "translation": "讨论区",
+  "layer": "框架层",
+  "category": "github",
+  "sub_category": "版本控制",
+  "difficulty": "beginner",
+  "definition": "GitHub Discussions，仓库中的社区讨论功能，提供类似论坛的交流空间，适合开放性讨论、问答和知识分享，与Issue形成互补。",
+  "actual_meaning": "GitHub Discussions为仓库提供了一个结构化的社区交流平台。与Issue不同，Discussions更适合开放性的讨论、功能建议、问答交流等场景。它支持分类（Categories）、标签、标记最佳答案、投票等功能，可以将有价值的讨论转化为Issue。对于开源项目，Discussions是建立社区、收集反馈、提供支持的重要渠道。",
+  "when_used": "1. 开源项目的社区交流和支持\n2. 收集功能建议和反馈\n3. 用户问答和技术讨论\n4. 发布公告和社区通知",
+  "example": "```bash\n# 1. 启用Discussions\n# Settings -> General -> Features -> 勾选Discussions\n\n# 2. 使用gh管理Discussions\n# 查看讨论列表\ngh api repos/owner/repo/discussions\n\n# 3. 配置讨论分类\n# Settings -> Discussions -> Categories\n# 默认分类:\n# - General (常规)\n# - Ideas (想法)\n# - Q&A (问答)\n# - Show and tell (展示)\n\n# 4. 创建分类\n# 在仓库设置中添加自定义分类:\n# - Announcements (公告) - 只允许维护者发布\n# - Feature Requests (功能请求) - 开启投票\n# - Troubleshooting (问题排查) - Q&A格式\n\n# 5. Discussion与Issue的转换\n# 在讨论页面可以将讨论转为Issue\n# 适合当讨论中确定了需要实现的功能\n\n# 6. 使用Discussion Polls\n# 在讨论中创建投票\n# 适合收集社区对功能优先级的意见\n\n# 7. GitHub Discussions API\n# 获取讨论列表\ncurl -H \"Accept: application/vnd.github+json\" \\\n  https://api.github.com/repos/owner/repo/discussions\n\n# 8. Discussion模板\n# .github/DISCUSSION_TEMPLATE/\n# 配置讨论模板引导用户\n```\n\n```yaml\n# 配置Issue模板引导用户使用Discussion\n# .github/ISSUE_TEMPLATE/config.yml\nblank_issues_enabled: false\ncontact_links:\n  - name: 使用Discussion提问\n    url: https://github.com/owner/repo/discussions\n    about: 请在Discussion中提问，Issue仅用于报告bug\n```",
+  "common_misunderstanding": "1. Discussions替代Issue：两者定位不同，Issue用于可执行的任务，Discussion用于讨论\n2. 只能由维护者创建：默认所有仓库成员都可以创建讨论\n3. Discussion没有分类：支持自定义分类和模板\n4. Discussion不能转为Issue：可以将讨论转为Issue进行跟踪",
+  "error_cases": [
+    {
+      "error": "功能未启用",
+      "description": "仓库中看不到Discussions入口",
+      "solution": "在仓库Settings中启用Discussions功能"
+    },
+    {
+      "error": "讨论过于混乱",
+      "description": "缺乏分类导致讨论难以管理",
+      "solution": "配置讨论分类和模板，引导用户在正确的分类中发帖"
+    }
+  ],
+  "related_terms": ["issue", "pull_request", "github", "community"],
+  "tags": ["github", "社区", "讨论", "开源", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

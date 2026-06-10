@@ -1,0 +1,37 @@
+{
+  "id": "devops_github_actions",
+  "term": "GitHub Actions",
+  "translation": "GitHub Actions（GitHub自动化工作流）",
+  "layer": "框架层",
+  "category": "devops",
+  "sub_category": "CI/CD",
+  "difficulty": "beginner",
+  "definition": "GitHub提供的CI/CD和自动化平台，允许在GitHub仓库中定义工作流，响应代码推送、PR、Issue等事件自动执行构建、测试、部署等任务。",
+  "actual_meaning": "GitHub Actions是GitHub内置的自动化引擎。开发者在仓库的.github/workflows/目录下通过YAML文件定义工作流（Workflow），由事件（如push、pull_request、schedule）触发执行。工作流由一个或多个Job组成，每个Job运行在独立的Runner（虚拟机或容器）上。GitHub提供免费的公共仓库Runner，也支持自托管Runner。它深度集成GitHub生态，是目前最流行的CI/CD方案之一。",
+  "when_used": "1. 代码提交后自动运行测试和lint检查\n2. PR合并后自动构建和部署应用\n3. 定时执行自动化任务（如数据备份、安全扫描）\n4. 发布新版本时自动构建和推送Docker镜像\n5. 自动同步代码到其他平台或执行Issue管理",
+  "example": "```yaml\n# .github/workflows/ci.yml\nname: CI Pipeline\n\non:\n  push:\n    branches: [main, develop]\n  pull_request:\n    branches: [main]\n\nenv:\n  NODE_VERSION: '18'\n  REGISTRY: ghcr.io\n  IMAGE_NAME: ${{ github.repository }}\n\njobs:\n  lint-and-test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node-version: [16, 18, 20]\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n          cache: 'npm'\n\n      - name: Install dependencies\n        run: npm ci\n\n      - name: Run linter\n        run: npm run lint\n\n      - name: Run tests\n        run: npm test -- --coverage\n\n      - name: Upload coverage\n        if: matrix.node-version == 18\n        uses: codecov/codecov-action@v3\n\n  build-and-push:\n    needs: lint-and-test\n    runs-on: ubuntu-latest\n    if: github.ref == 'refs/heads/main'\n    permissions:\n      contents: read\n      packages: write\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Login to GHCR\n        uses: docker/login-action@v3\n        with:\n          registry: ${{ env.REGISTRY }}\n          username: ${{ github.actor }}\n          password: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Build and push Docker image\n        uses: docker/build-push-action@v5\n        with:\n          context: .\n          push: true\n          tags: |\n            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest\n            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}\n\n  deploy:\n    needs: build-and-push\n    runs-on: ubuntu-latest\n    environment: production\n    steps:\n      - name: Deploy to server\n        uses: appleboy/ssh-action@v1\n        with:\n          host: ${{ secrets.DEPLOY_HOST }}\n          username: ${{ secrets.DEPLOY_USER }}\n          key: ${{ secrets.DEPLOY_KEY }}\n          script: |\n            cd /opt/myapp\n            docker compose pull\n            docker compose up -d\n\n      - name: Notify Slack\n        if: always()\n        uses: 8398a7/action-slack@v3\n        with:\n          status: ${{ job.status }}\n          fields: repo,message,commit,author\n        env:\n          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}\n```\n\n```yaml\n# .github/workflows/release.yml - 发布工作流\nname: Release\n\non:\n  push:\n    tags:\n      - 'v*'\n\njobs:\n  release:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: write\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Create Release\n        uses: actions/create-release@v1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        with:\n          tag_name: ${{ github.ref }}\n          release_name: Release ${{ github.ref }}\n          draft: false\n          prerelease: false\n```",
+  "common_misunderstanding": "1. 把所有步骤放在一个Job中，应拆分为多个Job利用并行执行和缓存\n2. 在工作流文件中硬编码密钥，应使用GitHub Secrets存储敏感信息\n3. 忽略缓存的作用，对node_modules等依赖进行缓存可大幅加速构建",
+  "error_cases": [
+    {
+      "error": "Workflow不触发",
+      "description": "推送代码后工作流没有执行",
+      "solution": "检查on配置中的分支名是否匹配，确认工作流文件在默认分支上"
+    },
+    {
+      "error": "权限不足",
+      "description": "操作仓库或推送镜像时报403错误",
+      "solution": "在workflow中配置permissions字段，或在仓库Settings中检查Actions权限设置"
+    },
+    {
+      "error": "Secrets未定义",
+      "description": "引用的secrets值为空导致步骤失败",
+      "solution": "在仓库Settings -> Secrets and variables -> Actions中添加所需的Secrets"
+    }
+  ],
+  "related_terms": ["devops_ci_cd", "docker_dockerfile", "docker_docker_compose"],
+  "tags": ["devops", "CI/CD", "GitHub Actions", "自动化", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

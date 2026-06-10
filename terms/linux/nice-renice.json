@@ -1,0 +1,19 @@
+{
+  "id": "linux_nice-renice",
+  "term": "nice and renice",
+  "translation": "nice 和 renice",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "nice 和 renice 是调整进程 CPU 调度优先级的工具，nice 值范围 -20（最高优先级）到 19（最低优先级）。",
+  "实际_mean性": "nice 用于在启动进程时设置优先级，renice 用于修改运行中进程的优先级，影响 CPU 时间片分配。",
+  "when_used": "需要调整进程的 CPU 优先级时使用。",
+  "example": "# 以低优先级启动进程\nnice -n 10 ./cpu-intensive-task\n\n# 以高优先级启动（需要 root）\nsudo nice -n -10 ./important-task\n\n# 修改运行中进程的优先级\nrenice -n 5 -p $PID\nsudo renice -n -5 -p $PID\n\n# 查看进程 nice 值\nps -o pid,ni,comm -p $PID\n\n# 批量设置\nrenice -n 10 -u username",
+  "best_practices": ["后台任务使用较高的 nice 值", "关键服务使用较低的 nice 值", "监控 CPU 密集型进程的 nice 值", "结合 cgroup 获得更好的资源控制"],
+  "common_mistakes": ["nice 值理解颠倒（负数=高优先级）", "非 root 用户只能增加 nice 值", "仅依赖 nice 调节 CPU 不如 cgroup 精确"],
+  "error_cases": [{"error": "Permission denied (set negative nice)", "solution": "使用 sudo 或 root 权限设置负 nice 值"}, {"error": "renice: failed to set priority", "solution": "确认进程存在且有权限修改"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["linux-processes"], "next_skills": ["ionice"], "related_skills": ["ionice"], "scenarios": ["CPU 优先级调整", "后台任务管理", "批处理优化"]},
+  "related_terms": ["ionice", "cgroup-cpu"],
+  "tags": ["nice", "renice", "priority", "cpu-scheduling"],
+  "source": "Linux man pages - nice, renice"
+}

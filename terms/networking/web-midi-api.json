@@ -1,0 +1,19 @@
+{
+  "id": "networking_web_midi_api",
+  "term": "Web MIDI API",
+  "translation": "Web MIDI API",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "Web MIDI API 允许 Web 应用与 MIDI（Musical Instrument Digital Interface）设备通信，支持发送和接收 MIDI 消息。",
+  "actual_meaning": "Web MIDI API 使浏览器能够连接 MIDI 键盘、控制器、合成器等音乐设备，用于音乐创作、教育和表演应用。",
+  "when_used": "在线音乐创作工具、MIDI 控制器应用、音乐教育平台、现场表演控制。",
+  "example": "const access = await navigator.requestMIDIAccess();\nconst inputs = access.inputs;\nfor (const input of inputs.values()) {\n  input.onmidimessage = (event) => {\n    const [status, note, velocity] = event.data;\n    console.log('MIDI:', status, note, velocity);\n  };\n}",
+  "best_practices": ["正确解析 MIDI 消息格式", "处理 MIDI 设备热插拔", "使用 Web MIDI 连接器处理 SysEx 安全"],
+  "common_mistakes": ["MIDI 消息状态字节解析错误", "未处理设备连接/断开事件", "忽略 SysEx 安全提示"],
+  "error_cases": [{"error": "MIDI access denied", "solution": "检查浏览器 MIDI 权限设置，确认 MIDI 设备已连接"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": [], "related_skills": ["web-hid-api"], "scenarios": ["音乐创作", "MIDI 控制", "音乐教育"]},
+  "related_terms": ["web-hid-api", "web-usb-api"],
+  "tags": ["networking", "midi", "music", "web-api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Web_MIDI_API"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "typescript_readonly_deep",
+  "term": "Deep Readonly",
+  "translation": "深层只读",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "递归地将对象类型的所有属性（包括嵌套对象）标记为 readonly，实现深度不可变的类型约束。",
+  "actual_meaning": "TypeScript 内置的 Readonly<T> 只作用于第一层属性。Deep Readonly 递归处理所有嵌套层级，确保运行时不可变数据结构的类型安全。常用于 Redux state、配置对象、不可变数据操作。",
+  "when_used": "1. Redux/Vuex store 状态类型\n2. 配置对象的不可变约束\n3. 函数参数的深度只读约束\n4. 不可变数据结构的类型定义",
+  "example": "```typescript\n// Deep Readonly 实现\ntype DeepReadonly<T> = T extends object\n  ? { readonly [K in keyof T]: DeepReadonly<T[K]> }\n  : T;\n\n// 使用\ninterface State {\n  user: {\n    name: string;\n    settings: {\n      theme: string;\n      notifications: boolean;\n    };\n  };\n  items: string[];\n}\n\ntype ReadonlyState = DeepReadonly<State>;\n\nconst state: ReadonlyState = {\n  user: {\n    name: 'Alice',\n    settings: { theme: 'dark', notifications: true }\n  },\n  items: ['a', 'b']\n};\n\n// 所有层级都只读\n// state.user.name = 'Bob'; // Error\n// state.user.settings.theme = 'light'; // Error\n// state.items.push('c'); // Error\n\n// DeepReadonly 数组版本\ntype DeepReadonlyArray<T> = ReadonlyArray<DeepReadonly<T>>;\n\n// 配合 Immer 使用\nimport { produce } from 'immer';\n\nconst newState = produce(state, (draft) => {\n  draft.user.name = 'Bob'; // Immer draft 中可以修改\n});\n// newState 是 DeepReadonly 类型\n\n// 函数参数约束\nfunction processState(state: DeepReadonly<State>) {\n  console.log(state.user.name); // OK\n  // state.user.name = 'Bob'; // Error\n}\n```",
+  "best_practices": ["配合 Immer 等库管理不可变状态更新", "在 Redux reducer 参数中使用 DeepReadonly", "递归深度过大时限制递归层数", "注意 DeepReadonly 不影响运行时行为"],
+  "common_mistakes": ["误以为 DeepReadonly 在运行时防止修改", "数组方法（push/pop 等）在 DeepReadonly 下不可用", "嵌套深度过深导致类型计算缓慢", "DeepReadonly 后需要 as Mutable 进行修改"],
+  "error_cases": [{"error": "Cannot assign to readonly property", "solution": "使用 Immer 的 produce 或类型断言进行修改"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["readonly", "mapped-types"], "next_skills": [], "related_skills": ["readonly-arrays", "immutability"], "scenarios": ["状态管理", "不可变数据", "配置约束"]},
+  "related_terms": ["readonly", "readonly-arrays", "mapped-types"],
+  "tags": ["typescript", "类型系统", "只读", "不可变"],
+  "source": "开发者知识图谱"
+}

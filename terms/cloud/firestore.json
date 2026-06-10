@@ -1,0 +1,19 @@
+{
+  "id": "cloud_firestore",
+  "term": "Firestore",
+  "translation": "Firestore",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "intermediate",
+  "definition": "Firestore 是 Google Cloud 的无服务器 NoSQL 文档数据库，支持实时同步、离线模式和自动扩缩容。",
+  "actual_meaning": "Firestore 是移动和 Web 应用的首选数据库，提供实时数据同步和 SDK 支持，适合需要实时更新的应用。",
+  "when_used": "需要为移动/Web 应用提供实时数据同步和离线支持时使用。",
+  "example": "// 添加文档\nconst docRef = await addDoc(collection(db, 'users'), {\n  name: 'John',\n  email: 'john@example.com',\n  createdAt: serverTimestamp()\n});\n\n// 实时监听\nonSnapshot(query(collection(db, 'cities'), where('state', '==', 'CA')), (snapshot) => {\n  snapshot.docChanges().forEach((change) => {\n    if (change.type === 'added') console.log('New city:', change.doc.data());\n  });\n});",
+  "best_practices": ["合理设计文档结构避免深层嵌套", "使用复合索引优化复杂查询", "使用安全规则控制数据访问", "批量写入减少操作次数"],
+  "common_mistakes": ["文档嵌套过深导致查询受限", "未创建必要索引导致查询失败", "安全规则配置过于宽松导致数据泄露", "频繁小写入导致热点分区"],
+  "error_cases": [{"error": "FAILED_PRECONDITION: The query requires an index", "solution": "点击错误信息中的链接创建复合索引"}, {"error": "RESOURCE_EXHAUSTED: too much data", "solution": "减少文档大小或拆分大数据文档"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["nosql", "databases"], "next_skills": ["datastore"], "related_skills": ["dynamodb", "mongodb"], "scenarios": ["移动应用后端", "实时协作", "用户数据管理"]},
+  "related_terms": ["bigquery", "cloud-sql"],
+  "tags": ["nosql", "database", "realtime", "google-cloud"],
+  "source": "Google Cloud Firestore Documentation"
+}

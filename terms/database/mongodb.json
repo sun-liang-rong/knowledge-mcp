@@ -1,0 +1,51 @@
+{
+  "id": "database_mongodb",
+  "term": "MongoDB",
+  "translation": "MongoDB",
+  "category": "database",
+  "sub_category": "NoSQL数据库",
+  "difficulty": "intermediate",
+  "definition": "面向文档的NoSQL数据库，使用JSON-like格式存储数据。",
+  "实际含义": "MongoDB是最流行的NoSQL数据库，以其灵活性和可扩展性著称。它使用文档模型存储数据，支持嵌套结构、数组、动态schema。MongoDB适合处理非结构化数据、快速迭代开发、需要水平扩展的场景。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["database_basics"],
+    "next_skills": ["database_optimization", "sharding"],
+    "related_skills": ["nosql", "database", "aggregation"],
+    "scenarios": ["内容管理系统", "实时分析", "物联网", "移动应用"]
+  },
+  "when_used": [
+    "处理非结构化数据时",
+    "需要灵活的数据模型时",
+    "需要水平扩展时",
+    "快速迭代开发时"
+  ],
+  "example": "```javascript\n// 1. Node.js MongoDB (Mongoose)\nimport mongoose from 'mongoose';\n\n// 连接数据库\nawait mongoose.connect('mongodb://localhost:27017/myapp');\n\n// 定义Schema\nconst userSchema = new mongoose.Schema({\n  name: { type: String, required: true },\n  email: { type: String, required: true, unique: true },\n  age: { type: Number, min: 0 },\n  address: {\n    street: String,\n    city: String,\n    zip: String\n  },\n  tags: [String],\n  createdAt: { type: Date, default: Date.now }\n});\n\n// 添加索引\nuserSchema.index({ email: 1 });\nuserSchema.index({ 'address.city': 1, age: -1 });\n\n// 虚拟属性\nuserSchema.virtual('fullName').get(function() {\n  return `${this.firstName} ${this.lastName}`;\n});\n\n// 中间件\nuserSchema.pre('save', function(next) {\n  this.updatedAt = new Date();\n  next();\n});\n\n// 创建模型\nconst User = mongoose.model('User', userSchema);\n\n// CRUD操作\n// 创建\nconst user = await User.create({\n  name: 'John',\n  email: 'john@example.com',\n  age: 30\n});\n\n// 查询\nconst users = await User.find({ age: { $gte: 18 } });\nconst user = await User.findOne({ email: 'john@example.com' });\nconst user = await User.findById('507f1f77bcf86cd799439011');\n\n// 更新\nawait User.updateOne(\n  { email: 'john@example.com' },\n  { $set: { age: 31 } }\n);\n\n// 删除\nawait User.deleteOne({ email: 'john@example.com' });\n```\n\n```javascript\n// 2. 聚合管道\nconst pipeline = [\n  // 匹配\n  { $match: { status: 'active' } },\n  \n  // 关联查询\n  {\n    $lookup: {\n      from: 'orders',\n      localField: '_id',\n      foreignField: 'userId',\n      as: 'orders'\n    }\n  },\n  \n  // 添加字段\n  {\n    $addFields: {\n      orderCount: { $size: '$orders' },\n      totalSpent: { $sum: '$orders.amount' }\n    }\n  },\n  \n  // 分组\n  {\n    $group: {\n      _id: '$address.city',\n      avgAge: { $avg: '$age' },\n      count: { $sum: 1 }\n    }\n  },\n  \n  // 排序\n  { $sort: { count: -1 } },\n  \n  // 限制\n  { $limit: 10 }\n];\n\nconst result = await User.aggregate(pipeline);\n```\n\n```javascript\n// 3. 事务\nconst session = await mongoose.startSession();\n\ntry {\n  session.startTransaction();\n  \n  await User.create([{ name: 'John' }], { session });\n  await Order.create([{ userId: '123', amount: 100 }], { session });\n  \n  await session.commitTransaction();\n} catch (error) {\n  await session.abortTransaction();\n  throw error;\n} finally {\n  session.endSession();\n}\n```\n\n```python\n# 4. Python MongoDB (PyMongo)\nfrom pymongo import MongoClient\nfrom bson import ObjectId\n\n# 连接数据库\nclient = MongoClient('mongodb://localhost:27017/')\ndb = client['myapp']\nusers = db['users']\n\n# 插入文档\nuser_id = users.insert_one({\n    'name': 'John',\n    'email': 'john@example.com',\n    'age': 30\n}).inserted_id\n\n# 查询文档\nuser = users.find_one({'_id': ObjectId(user_id)})\nactive_users = list(users.find({'status': 'active'}))\n\n# 更新文档\nusers.update_one(\n    {'email': 'john@example.com'},\n    {'$set': {'age': 31}}\n)\n\n# 删除文档\nusers.delete_one({'email': 'john@example.com'})\n\n# 聚合\npipeline = [\n    {'$match': {'status': 'active'}},\n    {'$group': {'_id': '$city', 'count': {'$sum': 1}}},\n    {'$sort': {'count': -1}}\n]\nresult = list(users.aggregate(pipeline))\n```\n\n```yaml\n# 5. MongoDB配置\n# mongod.conf\nstorage:\n  dbPath: /var/lib/mongodb\n  journal:\n    enabled: true\n\nsystemLog:\n  destination: file\n  path: /var/log/mongodb/mongod.log\n  logAppend: true\n\nnet:\n  port: 27017\n  bindIp: 0.0.0.0\n\nsecurity:\n  authorization: enabled\n```\n\n```bash\n# 6. 常用命令\n# 连接数据库\nmongosh\nmongosh \"mongodb://localhost:27017/myapp\"\n\n# 备份\nmongodump --db myapp --out /backup\n\n# 恢复\nmongorestore --db myapp /backup/myapp\n\n# 导出\nmongoexport --db myapp --collection users --out users.json\n\n# 导入\nmongoimport --db myapp --collection users --file users.json\n```",
+  "common_misunderstanding": [
+    "MongoDB不需要schema：应该使用Mongoose等工具定义schema",
+    "MongoDB总是比SQL快：取决于查询模式",
+    "MongoDB不适合关系数据：可以使用嵌套文档或引用"
+  ],
+  "error_cases": [
+    {
+      "error": "连接失败",
+      "description": "无法连接到MongoDB",
+      "solution": "检查连接字符串，确保MongoDB服务运行"
+    },
+    {
+      "error": "查询慢",
+      "description": "查询执行时间过长",
+      "solution": "添加索引，优化查询条件"
+    },
+    {
+      "error": "内存不足",
+      "description": "MongoDB占用过多内存",
+      "solution": "配置WiredTiger缓存大小"
+    }
+  ],
+  "related_terms": ["nosql", "mongoose", "aggregation", "sharding", "replication"],
+  "tags": ["数据库", "MongoDB", "NoSQL", "文档数据库"],
+  "source": "MongoDB官方文档, Mongoose文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

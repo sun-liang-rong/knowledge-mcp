@@ -1,0 +1,19 @@
+{
+  "id": "js_regexp_unicode_property",
+  "term": "RegExp Unicode Property Escapes",
+  "translation": "正则 Unicode 属性转义",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "ES2018 引入的正则表达式 Unicode 属性转义（\\p{...}），根据 Unicode 字符属性（类别、脚本等）匹配字符。",
+  "actual_meaning": "Unicode 属性转义使用 \\p{Property=Value} 或 \\p{General_Category} 语法匹配 Unicode 字符。\\P{...} 匹配不满足属性的字符。常用属性：Letter（\\p{L}）、Number（\\p{N}）、Emoji（\\p{Emoji}）、Script（\\p{Script=Han}）。",
+  "when_used": "1. 匹配特定语言的文字\n2. 匹配 emoji\n3. 匹配数字和字母（多语言）\n4. 国际化文本验证",
+  "example": "```javascript\n// 匹配所有字母（多语言）\nconst letterRe = /^\\p{L}+$/u;\nconsole.log(letterRe.test('Hello')); // true\nconsole.log(letterRe.test('你好')); // true\nconsole.log(letterRe.test('Привет')); // true\nconsole.log(letterRe.test('123')); // false\n\n// 匹配汉字\nconst hanRe = /\\p{Script=Han}+/gu;\nconsole.log('Hello 你好 World 世界'.match(hanRe)); // ['你好', '世界']\n\n// 匹配 emoji\nconst emojiRe = /\\p{Emoji_Presentation}+/gu;\nconsole.log('Hello 👋🌍!'.match(emojiRe)); // ['👋', '🌍']\n\n// 匹配数字（包括全角）\nconst numRe = /\\p{N}+/gu;\nconsole.log('123 ４５六'.match(numRe)); // ['123', '４５', '六']\n\n// 匹配非字母数字\nconst specialRe = /\\P{L}\\P{N}/gu;\n\n// 验证用户名（允许中日韩文字）\nconst usernameRe = /^[\\p{L}\\p{N}_-]+$/u;\nconsole.log(usernameRe.test('用户_123')); // true\nconsole.log(usernameRe.test('user-name')); // true\nconsole.log(usernameRe.test('user@name')); // false\n```",
+  "best_practices": ["使用 u 标志启用 Unicode 模式", "优先使用 \\p{L} 替代 [a-zA-Z] 匹配字母", "使用 \\p{Emoji} 匹配 emoji", "查阅 Unicode 标准了解完整属性列表"],
+  "common_mistakes": ["忘记添加 u 标志", "属性名称大小写错误", "混淆 General Category 和 Script 属性", "不支持的属性名导致错误"],
+  "error_cases": [{"error": "Invalid Unicode property name", "solution": "检查属性名称拼写，确保使用正确的 Unicode 属性"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["regex", "regexp-unicode-flag"], "next_skills": [], "related_skills": ["regexp-named-groups", "regexp-dotall"], "scenarios": ["国际化", "emoji 处理", "文本验证"]},
+  "related_terms": ["regexp-unicode-flag", "regexp-named-groups", "regex"],
+  "tags": ["javascript", "ES2018", "正则", "Unicode"],
+  "source": "开发者知识图谱"
+}

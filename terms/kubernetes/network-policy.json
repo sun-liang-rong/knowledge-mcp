@@ -1,0 +1,32 @@
+{
+  "id": "kubernetes_network_policy",
+  "term": "Network Policy",
+  "translation": "网络策略",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "sub_category": "网络",
+  "difficulty": "advanced",
+  "definition": "Network Policy是Kubernetes中控制Pod之间网络通信的安全机制，通过定义入站（ingress）和出站（egress）规则来限制Pod的网络访问。",
+  "actual_meaning": "Network Policy类似于云安全组或防火墙规则，工作在Pod级别。默认情况下，Kubernetes中所有Pod可以互相通信。创建NetworkPolicy后，未被策略选中的Pod不受限制，被选中的Pod按规则限制。Network Policy需要CNI插件支持（如Calico、Cilium、Weave），原生的kubenet不支持。策略是累加的——如果有多个NetworkPolicy选中同一个Pod，所有策略的规则取并集。",
+  "when_used": "1. 实现微服务间的网络隔离，限制不必要的通信\n2. 满足安全合规要求，限制Pod只能访问特定服务\n3. 防止被入侵的Pod横向移动攻击\n4. 多租户环境下隔离不同命名空间的网络流量",
+  "example": "```yaml\n# NetworkPolicy示例 - 只允许frontend访问backend的8080端口\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: backend-policy\n  namespace: production\nspec:\n  podSelector:\n    matchLabels:\n      app: backend\n  policyTypes:\n    - Ingress\n    - Egress\n  ingress:\n    - from:\n        - podSelector:\n            matchLabels:\n              app: frontend\n        - namespaceSelector:\n            matchLabels:\n              env: production\n      ports:\n        - protocol: TCP\n          port: 8080\n  egress:\n    - to:\n        - podSelector:\n            matchLabels:\n              app: database\n      ports:\n        - protocol: TCP\n          port: 5432\n    - to:  # 允许DNS解析\n        - namespaceSelector: {}\n      ports:\n        - protocol: UDP\n          port: 53\n        - protocol: TCP\n          port: 53\n```\n\n```bash\n# 查看NetworkPolicy\nkubectl get networkpolicy -n production\nkubectl describe networkpolicy backend-policy -n production\n\n# 测试网络连通性\ncubectl exec -it test-pod -- curl backend:8080\n```",
+  "common_misunderstanding": "1. 创建NetworkPolicy但不配任何ingress/egress规则，会导致所有流量被拒绝\n2. 忘记允许DNS（端口53）出站规则，导致Pod无法解析服务名\n3. 认为NetworkPolicy可以跨命名空间控制，实际上需要用namespaceSelector",
+  "error_cases": [
+    {
+      "error": "NetworkPolicy创建后Pod间通信仍正常",
+      "description": "CNI插件不支持NetworkPolicy",
+      "solution": "确认使用Calico、Cilium等支持NetworkPolicy的CNI插件"
+    },
+    {
+      "error": "应用无法访问外部服务",
+      "description": "NetworkPolicy限制了出站流量但未配置egress规则",
+      "solution": "添加egress规则允许必要的出站流量，包括DNS和外部服务端口"
+    }
+  ],
+  "related_terms": ["kubernetes_service", "kubernetes_rbac", "kubernetes_pod"],
+  "tags": ["kubernetes", "网络", "安全", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

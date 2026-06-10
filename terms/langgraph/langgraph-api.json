@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-api",
+  "term": "LangGraph API",
+  "translation": "LangGraph API",
+  "layer": "框架层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph提供的HTTP API接口，用于与部署的LangGraph应用进行交互，支持运行图、管理状态、流式输出等操作。",
+  "实际_meaning": "在实际开发中用于将LangGraph图部署为服务后，客户端通过REST API调用图运行、获取结果、管理会话状态。",
+  "实际_meaning": "在实际开发中用于将LangGraph图部署为服务后，客户端通过REST API调用图运行、获取结果、管理会话状态。",
+  "when_used": "将LangGraph应用部署为API服务、客户端集成LangGraph后端、需要HTTP接口而非SDK调用时使用。",
+  "example": "# 启动LangGraph API服务器\nlanggraph serve\n# 调用API\ncurl -X POST http://localhost:2024/runs/stream \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"assistant_id\": \"agent\", \"input\": {\"messages\": [{\"role\": \"human\", \"content\": \"hello\"}]}}'",
+  "best_practices": ["使用环境变量管理API密钥", "配置适当的超时和重试", "使用流式端点获取实时输出"],
+  "common_mistakes": ["未正确配置认证信息", "请求体格式不符合API规范", "未处理流式响应的连接断开"],
+  "error_cases": [{"error": "API返回401 Unauthorized", "solution": "检查LANGGRAPH_API_KEY环境变量是否正确设置"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_basics", "langgraph_graph-builder"], "next_skills": ["langgraph_deploy", "langgraph_streaming-token"], "related_skills": ["langgraph_deploy", "langgraph_cli"], "scenarios": ["API部署", "客户端集成", "服务化"]},
+  "related_terms": ["langgraph-serve", "REST API", "streaming", "deployment"],
+  "tags": ["API", "部署", "HTTP", "服务"],
+  "source": "LangGraph官方文档"
+}

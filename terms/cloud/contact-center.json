@@ -1,0 +1,19 @@
+{
+  "id": "cloud_contact-center",
+  "term": "Contact Center AI",
+  "translation": "联络中心 AI",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "Contact Center AI (CCAI) 是 Google Cloud 的智能客服平台，结合 Dialogflow、Agent Assist 和 Insights 提供全渠道智能客服解决方案。",
+  "actual_meaning": "CCAI 将 AI 对话能力与传统联络中心系统集成，实现智能路由、实时辅助和对话分析。",
+  "when_used": "需要构建智能客服系统或增强现有联络中心能力时使用。",
+  "example": "# Dialogflow CX 创建 Agent\nfrom google.cloud import dialogflowcx_v3 as dialogflow\n\nclient = dialogflow.AgentsClient()\nagent = dialogflow.Agent(\n    display_name='my-agent',\n    default_language_code='zh',\n    time_zone='Asia/Shanghai',\n    description='Customer service agent'\n)\nparent = 'projects/my-project/locations/global'\nresponse = client.create_agent(parent=parent, agent=agent)\n\n# 检测意图\ndef detect_intent(text, session_id):\n    session = client.session_path('my-project', 'global', 'my-agent', session_id)\n    query_input = dialogflow.QueryInput(text=dialogflow.TextInput(text=text), language_code='zh')\n    return client.detect_intent(request={'session': session, 'query_input': query_input})",
+  "best_practices": ["使用 Dialogflow CX 构建复杂对话流程", "配置 Agent Assist 提供实时建议", "使用 Insights 分析对话数据", "集成虚拟坐席处理常见问题"],
+  "common_mistakes": ["训练短语不足导致意图识别率低", "未配置后备意图导致用户问题无法处理", "对话流程设计过于复杂导致用户体验差"],
+  "error_cases": [{"error": "Intent detection failed: no matching intent", "solution": "添加更多训练短语或配置默认回复"}, {"error": "Webhook timeout", "solution": "优化 Webhook 响应时间或增加超时配置"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["nlp", "conversational-ai"], "next_skills": [], "related_skills": ["natural-language", "speech-to-text"], "scenarios": ["智能客服", "语音导航", "对话分析", "坐席辅助"]},
+  "related_terms": ["natural-language", "speech-to-text", "translate"],
+  "tags": ["ai", "chatbot", "customer-service", "google-cloud"],
+  "source": "Google Cloud Contact Center AI Documentation"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_checkpoint_lg",
+  "term": "LangGraph Checkpoint",
+  "translation": "LangGraph检查点",
+  "layer": "概念层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph的状态持久化机制，在图执行的每个步骤后自动保存状态快照(Checkpoint)，支持从任意检查点恢复执行、时间旅行调试和状态回滚。",
+  "实际_mean义": "Checkpoint是LangGraph实现持久化和可恢复执行的基础。每次节点执行后，当前State被保存为一个Checkpoint。可以从中断处恢复、回溯到历史状态重试、或查看任意时刻的状态。支持多种后端存储（SQLite、PostgreSQL等）。",
+  "when_used": "需要持久化Agent状态、实现断点恢复、时间旅行调试、多用户会话管理。",
+  "example": "from langgraph.checkpoint.memory import MemorySaver\nfrom langgraph.checkpoint.sqlite import SqliteSaver\n\n# 内存检查点（开发用）\ncheckpointer = MemorySaver()\n\n# SQLite检查点（持久化）\ncheckpointer = SqliteSaver.from_conn_string(':memory:')\n\n# 编译图时传入checkpointer\napp = graph.compile(checkpointer=checkpointer)\n\n# 执行时指定thread_id\nconfig = {'configurable': {'thread_id': 'user-123'}}\nresult = app.invoke({'messages': [('user', '你好')]}, config)\n\n# 获取检查点历史\nhistory = list(checkpointer.list(config))\n# 可以从任意检查点恢复执行",
+  "best_practices": ["生产环境使用持久化存储（PostgreSQL等）", "为每个会话使用唯一的thread_id", "定期清理过期的检查点释放存储"],
+  "common_mistakes": ["开发时用MemorySaver生产时忘记换持久化存储", "thread_id管理不当导致状态混乱", "检查点数据无限增长未做清理"],
+  "error_cases": [{"error": "检查点存储满导致新状态无法保存", "solution": "实现检查点过期清理策略，保留最近N个检查点"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["graph-builder", "state-graph"], "next_skills": ["persistence-lg", "human-in-the-loop-lg"], "related_skills": ["graph-compile", "agent-state"], "scenarios": ["状态持久化", "会话管理", "断点恢复"]},
+  "related_terms": ["persistence-lg", "state-graph", "graph-compile"],
+  "tags": ["langgraph", "checkpoint", "persistence", "state"],
+  "source": "LangGraph Documentation - Checkpointing"
+}

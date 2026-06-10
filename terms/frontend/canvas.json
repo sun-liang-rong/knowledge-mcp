@@ -1,0 +1,21 @@
+{
+  "id": "frontend_canvas",
+  "term": "Canvas",
+  "translation": "画布",
+  "layer": "术语层",
+  "category": "frontend",
+  "sub_category": "图形渲染",
+  "difficulty": "intermediate",
+  "definition": "Canvas是HTML5提供的位图绘图API，通过JavaScript在画布上绘制图形、图像和动画，使用像素级操作实现2D图形渲染，适合游戏、数据可视化和图像处理。",
+  "actual_meaning": "Canvas提供了一个基于像素的2D绘图表面，所有绘制操作都是立即执行并栅格化的。一旦绘制完成就变成了像素数据，无法单独操作已绘制的图形对象（与SVG不同）。Canvas 2D API支持绘制路径、形状、文字、图像，以及像素级的getImageData/putImageData操作。",
+  "when_used": "1. 开发网页游戏和动画效果\n2. 实现数据可视化图表（柱状图、饼图等）\n3. 图像编辑和像素级处理（滤镜、裁剪）",
+  "example": "```javascript\nconst canvas = document.getElementById('canvas');\nconst ctx = canvas.getContext('2d');\n\n// 绘制矩形\nctx.fillStyle = '#4285f4';\nctx.fillRect(10, 10, 150, 100);\n\n// 绘制圆形\nctx.beginPath();\nctx.arc(200, 60, 50, 0, Math.PI * 2);\nctx.fillStyle = '#ea4335';\nctx.fill();\n\n// 绘制文字\nctx.font = '20px sans-serif';\nctx.fillStyle = '#333';\nctx.fillText('Hello Canvas', 10, 160);\n```",
+  "common_misunderstanding": "1. Canvas和SVG是可互换的——Canvas是位图、像素级操作，SVG是矢量、基于DOM节点，两者适用场景不同\n2. Canvas内容可以响应事件——Canvas绘图结果是像素，需要自己实现点击检测逻辑",
+  "error_cases": [{"error": "Canvas模糊问题", "description": "高DPI屏幕上Canvas绘制内容模糊", "solution": "根据devicePixelRatio缩放Canvas的实际像素尺寸，再用CSS缩放回显示尺寸"}, {"error": "内存泄漏", "description": "频繁创建和绘制大型Canvas导致内存增长", "solution": "及时释放不再使用的Canvas引用，复用Canvas对象"}],
+  "related_terms": ["svg", "webgl", "requestanimationframe", "offscreen-canvas"],
+  "tags": ["frontend", "图形渲染", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

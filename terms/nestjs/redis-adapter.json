@@ -1,0 +1,38 @@
+{
+  "id": "nestjs_redis-adapter",
+  "term": "Redis Adapter",
+  "translation": "Redis 适配器",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "Redis 适配器用于在多实例部署中实现 WebSocket 的跨进程消息传递和微服务通信。通过 @nestjs/platform-socket.io 和 @socket.io/redis-adapter 集成。",
+  "actual_meaning": "在水平扩展场景下，多个应用实例之间的 WebSocket 消息无法直接互通。Redis Adapter 将 Socket.io 的发布/订阅机制委托给 Redis，实现跨实例的消息广播。也用于微服务的 Redis 传输层。",
+  "when_used": "多实例 WebSocket 部署、微服务 Redis 通信、分布式会话管理、跨进程事件广播。",
+  "example": "```typescript\nimport { IoAdapter } from '@nestjs/platform-socket.io';\nimport { createAdapter } from '@socket.io/redis-adapter';\nimport { createClient } from 'redis';\n\nexport class RedisIoAdapter extends IoAdapter {\n  private adapterConstructor: ReturnType<typeof createAdapter>;\n\n  async connectToRedis(): Promise<void> {\n    const pubClient = createClient({ url: 'redis://localhost:6379' });\n    const subClient = pubClient.duplicate();\n    await Promise.all([pubClient.connect(), subClient.connect()]);\n    this.adapterConstructor = createAdapter(pubClient, subClient);\n  }\n\n  createIOServer(port: number, options?: any) {\n    const server = super.createIOServer(port, { ...options, cors: true });\n    server.adapter(this.adapterConstructor);\n    return server;\n  }\n}\n\n// main.ts\nconst redisIoAdapter = new RedisIoAdapter(app);\nawait redisIoAdapter.connectToRedis();\napp.useWebSocketAdapter(redisIoAdapter);\n```",
+  "best_practices": [
+    "使用独立的 Redis 实例作为消息代理",
+    "配置 Redis 连接池和重连策略",
+    "监控 Redis 内存使用避免 OOM"
+  ],
+  "common_mistakes": [
+    "未创建 Redis pub/sub 客户端对导致适配器初始化失败",
+    "Redis 连接断开未自动重连导致消息丢失",
+    "未正确配置 CORS 导致 WebSocket 跨域连接失败"
+  ],
+  "error_cases": [
+    {
+      "error": "WebSocket message not received on other instances",
+      "solution": "确认 Redis Adapter 正确配置，所有实例连接到同一 Redis 实例"
+    }
+  ],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["WebSocket 网关", "Redis", "Socket.io"],
+    "next_skills": ["kubernetes-websocket", "sticky-sessions", "pub-sub-redis"],
+    "related_skills": ["websocket", "microservice", "redis"],
+    "scenarios": ["多实例实时通信", "分布式 WebSocket", "跨进程广播"]
+  },
+  "related_terms": ["nestjs_websocket", "nestjs_redis", "nestjs_microservice"],
+  "tags": ["redis", "adapter", "websocket", "distributed"],
+  "source": "https://docs.nestjs.com/websockets/adapter"
+}

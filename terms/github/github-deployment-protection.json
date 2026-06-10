@@ -1,0 +1,19 @@
+{
+  "id": "github_github-deployment-protection",
+  "term": "Deployment protection rules",
+  "translation": "GitHub部署保护规则",
+  "layer": "概念层",
+  "category": "github",
+  "difficulty": "advanced",
+  "definition": "GitHub环境（Environment）的保护规则配置，包括必需审查者、等待计时器、分支限制等，防止未授权或未经审查的部署。",
+  "actual_meaning": "部署保护规则是生产环境安全的关键防线。通过配置审查者、等待时间和分支限制，确保只有经过批准的代码才能部署到关键环境。支持自定义部署保护规则（通过GitHub App）。",
+  "when_used": "1. 生产环境部署审批\n2. 关键环境的变更控制\n3. 合规要求的部署流程\n4. 防止意外部署\n5. 蓝绿部署的切换控制",
+  "example": "```yaml\n# 在仓库Settings > Environments中配置\n# Environment: production\n# \n# Protection rules:\n#   - Required reviewers: [devops-team]\n#   - Wait timer: 5 minutes\n#   - Allowed branches: [main, release/*]\n\n# 工作流中使用\ndeploy-production:\n  runs-on: ubuntu-latest\n  environment:\n    name: production\n    url: https://example.com\n  steps:\n    - name: Deploy\n      run: |\n        echo \"Deploying to production...\"\n        echo \"This requires approval from configured reviewers\"\n\n# 自定义保护规则（通过GitHub App）\n# 1. 创建GitHub App\n# 2. 实现deployment_protection_rule webhook\n# 3. 在环境中启用自定义规则\n# 4. App在收到部署事件时进行自定义检查\n```\n\n```yaml\n# 通过API创建自定义保护规则\n# POST /repos/{owner}/{repo}/environments/{name}/deployment_protection_rules\n{\n  \"app_id\": 123456,\n  \"environment_name\": \"production\"\n}\n```",
+  "best_practices": ["生产环境必须配置审查者", "使用等待计时器提供缓冲时间", "结合分支限制只允许从main部署"],
+  "common_mistakes": ["跳过保护规则直接部署", "审查者列表过长导致审批延迟", "不在所有关键环境中配置保护规则"],
+  "error_cases": [{"error": "Waiting for review", "solution": "通知审查者在GitHub UI中批准部署"}, {"error": "Branch not allowed", "solution": "从允许的分支创建部署，或更新分支限制"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["github-environment-urls", "github-environments"], "next_skills": ["github-deployment-status"], "related_skills": ["github-auto-deploy"], "scenarios": ["生产安全", "合规管理"]},
+  "related_terms": ["github-environment-urls", "github-deployment-status", "github-auto-deploy"],
+  "tags": ["github", "deployment", "protection", "security"],
+  "source": "GitHub Actions文档 deployment protection rules"
+}

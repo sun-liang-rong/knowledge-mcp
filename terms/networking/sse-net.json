@@ -1,0 +1,19 @@
+{
+  "id": "networking_sse_net",
+  "term": "Server-Sent Events",
+  "translation": "服务器推送事件",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "SSE是基于HTTP的服务器向客户端的单向流式通信机制，通过text/event-stream内容类型实现服务端持续推送事件，自动支持断线重连。",
+  "actual_meaning": "SSE比WebSocket更轻量，适合服务端单向推送场景（如通知、实时数据流）。基于HTTP天然支持代理、缓存，且浏览器自动处理重连。",
+  "when_used": "AI流式响应（ChatGPT风格）、实时通知、新闻推送、股票行情、构建日志流。",
+  "example": "// 服务端（Node.js）\napp.get('/events', (req, res) => {\n  res.setHeader('Content-Type', 'text/event-stream');\n  res.setHeader('Cache-Control', 'no-cache');\n  res.setHeader('Connection', 'keep-alive');\n  const interval = setInterval(() => {\n    res.write(`data: ${JSON.stringify({time: Date.now()})}\n\n`);\n  }, 1000);\n  req.on('close', () => clearInterval(interval));\n});\n\n// 客户端\nconst es = new EventSource('/events');\nes.onmessage = (e) => console.log(JSON.parse(e.data));",
+  "best_practices": ["设置合理的retry字段控制重连间隔", "使用Last-Event-ID实现断点续传", "配合CORS配置跨域访问", "实现事件ID避免重复处理"],
+  "common_mistakes": ["未正确设置Content-Type导致浏览器不识别", "忘记在数据末尾添加双换行符", "未处理客户端断开连接清理资源", "混淆text/event-stream和普通流式响应"],
+  "error_cases": [{"error": "浏览器不自动重连", "solution": "检查响应头中是否缺少retry字段，确保连接正确关闭"}, {"error": "Nginx代理缓冲SSE数据", "solution": "配置proxy_buffering off和X-Accel-Buffering: no"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["http", "websocket-net"], "next_skills": ["grpc-net", "graphql-net"], "related_skills": ["load-balancer-net", "proxy-net"], "scenarios": ["AI流式输出", "实时通知", "构建日志实时展示"]},
+  "related_terms": ["websocket-net", "eventsource", "streaming", "http"],
+  "tags": ["协议", "服务器推送", "单向", "流式"],
+  "source": "WHATWG HTML Living Standard"
+}

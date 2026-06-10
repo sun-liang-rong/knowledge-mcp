@@ -1,0 +1,19 @@
+{
+  "id": "networking_graphql_net",
+  "term": "GraphQL",
+  "translation": "图查询语言",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "GraphQL是Facebook开源的API查询语言，允许客户端精确指定所需数据结构，通过单一端点提供灵活的数据查询能力，解决了REST过度获取和不足获取的问题。",
+  "actual_meaning": "GraphQL让前端自主决定返回哪些字段，减少网络请求次数，通过Schema定义数据类型和关系，支持查询、变更和订阅三种操作类型。",
+  "when_used": "前端需要灵活数据获取、减少API请求次数、多端（Web/Mobile）共享API、复杂数据关联查询。",
+  "example": "# Schema定义\ntype User {\n  id: ID!\n  name: String!\n  posts: [Post!]\n}\ntype Query {\n  user(id: ID!): User\n  users(limit: Int): [User!]\n}\n\n# 查询\nquery {\n  user(id: \"1\") {\n    name\n    posts { title }\n  }\n}",
+  "best_practices": ["定义清晰的Schema和类型", "实现查询深度限制防止恶意查询", "使用DataLoader解决N+1问题", "缓存频繁查询的结果"],
+  "common_mistakes": ["未限制查询复杂度导致性能问题", "N+1查询未使用DataLoader", "过度使用Mutation", "Schema设计过于扁平或过于深层"],
+  "error_cases": [{"error": "查询复杂度过高导致服务器超时", "solution": "设置查询深度限制和复杂度分析"}, {"error": "N+1查询导致数据库压力过大", "solution": "使用DataLoader批量加载关联数据"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["rest-net", "http"], "next_skills": ["websocket-net", "sse-net"], "related_skills": ["grpc-net"], "scenarios": ["BFF层开发", "移动端API", "数据聚合服务"]},
+  "related_terms": ["rest-net", "apollo", "relay", "schema"],
+  "tags": ["API", "查询语言", "Facebook", "数据获取"],
+  "source": "graphql.org"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "networking_web_bluetooth_api",
+  "term": "Web Bluetooth API",
+  "translation": "Web 蓝牙 API",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "Web Bluetooth API 允许 Web 应用通过蓝牙低功耗（BLE）与附近的蓝牙设备通信，无需安装原生应用。",
+  "actual_meaning": "在浏览器中直接与物联网设备、可穿戴设备、医疗设备等蓝牙外设通信，降低了设备控制应用的开发门槛。",
+  "when_used": "物联网设备控制、可穿戴设备数据读取、蓝牙打印机连接、医疗设备监控。",
+  "example": "const device = await navigator.bluetooth.requestDevice({\n  filters: [{ services: ['heart_rate'] }]\n});\nconst server = await device.gatt.connect();\nconst service = await server.getPrimaryService('heart_rate');\nconst characteristic = await service.getCharacteristic('heart_rate_measurement');",
+  "best_practices": ["使用 GATT 服务 UUID 过滤设备", "处理连接断开和重连", "提示用户蓝牙权限"],
+  "common_mistakes": ["未处理蓝牙连接不稳定", "忽略浏览器和平台兼容性", "GATT 服务发现顺序错误"],
+  "error_cases": [{"error": "Bluetooth adapter not available", "solution": "确认设备有蓝牙硬件且浏览器支持 Web Bluetooth API（仅 Chromium）"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["web-usb-api", "web-nfc-api"], "related_skills": ["web-serial-api"], "scenarios": ["IoT 设备控制", "可穿戴设备", "医疗设备"]},
+  "related_terms": ["web-usb-api", "web-nfc-api", "web-serial-api"],
+  "tags": ["networking", "bluetooth", "iot", "web-api"],
+  "source": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API"
+}

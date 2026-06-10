@@ -1,0 +1,19 @@
+{
+  "id": "networking_tls",
+  "term": "TLS",
+  "translation": "传输层安全协议",
+  "layer": "概念层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "在客户端和服务器之间建立加密通信的安全协议，是HTTPS的基础。",
+  "actual_meaning": "TLS通过握手协商加密算法、验证服务器身份、交换密钥，建立安全的加密通道。TLS 1.3是当前最新版本，握手更快更安全。",
+  "when_used": "1. HTTPS网站\n2. API通信加密\n3. 邮件传输加密\n4. 数据传输保护",
+  "example": "```bash\n# 查看网站TLS证书\nopenssl s_client -connect example.com:443 -servername example.com\n\n# Nginx TLS配置\nserver {\n    listen 443 ssl;\n    ssl_certificate /etc/ssl/cert.pem;\n    ssl_certificate_key /etc/ssl/key.pem;\n    ssl_protocols TLSv1.2 TLSv1.3;\n    ssl_ciphers HIGH:!aNULL:!MD5;\n}\n```",
+  "best_practices": ["使用TLS 1.3", "定期更新证书", "禁用弱加密算法"],
+  "common_mistakes": ["使用自签名证书导致信任问题", "证书过期未及时更新"],
+  "error_cases": [{"error": "SSL证书验证失败", "solution": "检查证书是否过期或域名是否匹配"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["http_basics"], "next_skills": ["certificate_management"], "related_skills": ["https", "ssl"], "scenarios": ["网站安全", "API加密"]},
+  "related_terms": ["https", "ssl", "certificate", "encryption"],
+  "tags": ["networking", "security", "encryption"],
+  "source": "开发者知识图谱"
+}

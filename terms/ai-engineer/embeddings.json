@@ -1,0 +1,51 @@
+{
+  "id": "ai_embeddings",
+  "term": "Embeddings",
+  "translation": "嵌入向量",
+  "category": "ai_engineer",
+  "sub_category": "LLM基础",
+  "difficulty": "intermediate",
+  "definition": "将文本、图像等数据转换为高维向量表示的技术。",
+  "实际含义": "Embeddings是RAG和语义搜索的基础。它将文本转换为数字向量，使得语义相似的文本在向量空间中距离更近。常用的嵌入模型包括OpenAI Embeddings、Sentence Transformers、Cohere等。选择合适的嵌入模型对RAG系统效果至关重要。",
+  "skill_tree": {
+    "level": "ai_engineer",
+    "prerequisites": ["llm_basics"],
+    "next_skills": ["vector_databases", "rag"],
+    "related_skills": ["vector_search", "semantic_search", "nlp"],
+    "scenarios": ["语义搜索", "RAG系统", "文本分类", "聚类分析"]
+  },
+  "when_used": [
+    "构建RAG系统时",
+    "实现语义搜索时",
+    "文本分类和聚类时",
+    "推荐系统中"
+  ],
+  "example": "```typescript\n// 1. OpenAI Embeddings\nimport OpenAI from 'openai';\n\nconst openai = new OpenAI();\n\nasync function getEmbedding(text: string): Promise<number[]> {\n  const response = await openai.embeddings.create({\n    model: 'text-embedding-3-small',\n    input: text\n  });\n  \n  return response.data[0].embedding;\n}\n\n// 批量获取嵌入\nasync function getBatchEmbeddings(texts: string[]): Promise<number[][]> {\n  const response = await openai.embeddings.create({\n    model: 'text-embedding-3-small',\n    input: texts\n  });\n  \n  return response.data.map(item => item.embedding);\n}\n\n// 2. 计算余弦相似度\nfunction cosineSimilarity(a: number[], b: number[]): number {\n  const dotProduct = a.reduce((sum, val, i) => sum + val * b[i], 0);\n  const normA = Math.sqrt(a.reduce((sum, val) => sum + val * val, 0));\n  const normB = Math.sqrt(b.reduce((sum, val) => sum + val * val, 0));\n  return dotProduct / (normA * normB);\n}\n\n// 3. 语义搜索\nasync function semanticSearch(\n  query: string,\n  documents: { text: string; embedding: number[] }[],\n  topK: number = 3\n) {\n  const queryEmbedding = await getEmbedding(query);\n  \n  const results = documents.map(doc => ({\n    text: doc.text,\n    similarity: cosineSimilarity(queryEmbedding, doc.embedding)\n  }));\n  \n  return results\n    .sort((a, b) => b.similarity - a.similarity)\n    .slice(0, topK);\n}\n\n// 4. 使用LangChain\nimport { OpenAIEmbeddings } from '@langchain/openai';\nimport { MemoryVectorStore } from 'langchain/vectorstores/memory';\nimport { Document } from '@langchain/core/documents';\n\nasync function createVectorStore(docs: string[]) {\n  const embeddings = new OpenAIEmbeddings();\n  \n  const documents = docs.map(text => new Document({ pageContent: text }));\n  \n  const vectorStore = await MemoryVectorStore.fromDocuments(\n    documents,\n    embeddings\n  );\n  \n  return vectorStore;\n}\n\n// 查询\nasync function searchWithLangChain(query: string) {\n  const vectorStore = await createVectorStore(documents);\n  const results = await vectorStore.similaritySearchWithScore(query, 3);\n  \n  return results;\n}\n```\n\n```python\n# 5. Python Embeddings\nimport openai\nfrom sentence_transformers import SentenceTransformer\nimport numpy as np\n\n# OpenAI Embeddings\ndef get_openai_embedding(text: str) -> list[float]:\n    response = openai.embeddings.create(\n        model=\"text-embedding-3-small\",\n        input=text\n    )\n    return response.data[0].embedding\n\n# Sentence Transformers (本地模型)\nmodel = SentenceTransformer('all-MiniLM-L6-v2')\n\ndef get_local_embedding(text: str) -> np.ndarray:\n    return model.encode(text)\n\n# 批量嵌入\ndef get_batch_embeddings(texts: list[str]) -> np.ndarray:\n    return model.encode(texts)\n\n# 6. 余弦相似度\ndef cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:\n    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))\n\n# 7. 语义搜索\ndef semantic_search(query: str, documents: list[dict], top_k: int = 3):\n    query_embedding = get_local_embedding(query)\n    \n    results = []\n    for doc in documents:\n        similarity = cosine_similarity(query_embedding, doc['embedding'])\n        results.append({\n            'text': doc['text'],\n            'similarity': float(similarity)\n        })\n    \n    return sorted(results, key=lambda x: x['similarity'], reverse=True)[:top_k]\n```",
+  "common_misunderstanding": [
+    "嵌入向量越大越好：维度不是越高越好，需要平衡效果和效率",
+    "所有嵌入模型通用：不同模型适用于不同场景",
+    "嵌入不需要更新：随着数据变化，嵌入可能需要重新生成"
+  ],
+  "error_cases": [
+    {
+      "error": "嵌入质量差",
+      "description": "语义搜索结果不准确",
+      "solution": "尝试不同的嵌入模型，或对文本进行预处理"
+    },
+    {
+      "error": "成本过高",
+      "description": "大量文本嵌入产生高额API费用",
+      "solution": "使用本地模型，或缓存嵌入结果"
+    },
+    {
+      "error": "维度不匹配",
+      "description": "不同模型的嵌入维度不同",
+      "solution": "确保使用同一模型生成所有嵌入"
+    }
+  ],
+  "related_terms": ["vector_database", "rag", "semantic_search", "cosine_similarity"],
+  "tags": ["AI", "Embeddings", "向量", "语义搜索"],
+  "source": "OpenAI Embeddings文档, Sentence Transformers文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

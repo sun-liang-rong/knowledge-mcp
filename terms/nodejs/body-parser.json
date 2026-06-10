@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_body_parser",
+  "term": "Body Parser",
+  "translation": "请求体解析器",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "beginner",
+  "definition": "解析 HTTP 请求体（JSON、URL-encoded、multipart 等）的中间件，将原始字节转换为 JavaScript 对象。",
+  "actual_meaning": "Express 4.16+ 内置了 express.json() 和 express.urlencoded() 替代独立的 body-parser 包。请求体解析是 Web 框架的基础功能，将 POST/PUT 请求的 body 转换为可用的数据结构。multipart/form-data 需要 multer 等专用中间件。",
+  "when_used": "1. 解析 JSON 请求体\n2. 解析表单数据\n3. 文件上传\n4. API 请求参数处理",
+  "example": "```javascript\n// Express 内置解析（推荐）\nconst express = require('express');\nconst app = express();\n\n// JSON 请求体解析\napp.use(express.json({ limit: '10mb' }));\n\n// URL-encoded 表单解析\napp.use(express.urlencoded({ extended: true, limit: '10mb' }));\n\n// 纯文本解析\napp.use(express.text());\n\n// 使用\napp.post('/api/users', (req, res) => {\n  console.log(req.body); // 解析后的对象\n  console.log(req.body.name);\n  res.json({ received: req.body });\n});\n\n// 文件上传使用 multer\nconst multer = require('multer');\nconst upload = multer({ dest: 'uploads/' });\n\napp.post('/upload', upload.single('file'), (req, res) => {\n  console.log(req.file); // 文件信息\n  console.log(req.body); // 其他表单字段\n  res.json({ filename: req.file.filename });\n});\n\n// Koa 解析\nconst bodyParser = require('koa-bodyparser');\napp.use(bodyParser());\n```",
+  "best_practices": ["使用 Express 内置的 express.json() 替代 body-parser", "设置合理的 body 大小限制（limit）", "文件上传使用 multer 等专用库", "生产环境限制请求体大小防止内存攻击"],
+  "common_mistakes": ["忘记注册解析中间件导致 req.body 为 undefined", "未设置大小限制导致大请求消耗内存", "multipart/form-data 使用 express.json() 无法解析", "错误处理中间件未捕获解析错误"],
+  "error_cases": [{"error": "req.body is undefined", "solution": "确保 express.json() 或 express.urlencoded() 中间件已注册"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["express"], "next_skills": ["zod"], "related_skills": ["express", "http"], "scenarios": ["API 开发", "表单处理", "文件上传"]},
+  "related_terms": ["express", "http", "zod"],
+  "tags": ["nodejs", "Express", "中间件", "解析"],
+  "source": "开发者知识图谱"
+}

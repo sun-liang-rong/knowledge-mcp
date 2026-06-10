@@ -1,0 +1,20 @@
+{
+  "id": "react_react-lazy-pattern",
+  "term": "Lazy Loading Pattern",
+  "translation": "懒加载模式",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "使用React.lazy和Suspense实现组件按需加载的技术模式，在路由级别进行代码分割，减小初始包体积。",
+  "实际_meaning": "在实际开发中用于路由页面懒加载、大型组件按需加载、低优先级内容延迟加载，配合Suspense提供加载状态。",
+  "实际_meaning": "在实际开发中用于路由页面懒加载、大型组件按需加载、低优先级内容延迟加载，配合Suspense提供加载状态。",
+  "when_used": "路由页面代码分割、大型第三方组件按需加载、条件渲染的低优先级组件。",
+  "example": "const Dashboard = React.lazy(() => import('./Dashboard'))\nconst Settings = React.lazy(() => import('./Settings'))\nfunction App() {\n  return (\n    <Suspense fallback={<Loading />}>\n      <Routes>\n        <Route path=\"/dashboard\" element={<Dashboard />} />\n        <Route path=\"/settings\" element={<Settings />} />\n      </Routes>\n    </Suspense>\n  )\n}",
+  "best_practices": ["在路由级别进行懒加载", "使用Suspense包裹提供加载状态", "使用React DevTools的Profiler检查加载效果"],
+  "common_mistakes": ["未使用Suspense包裹lazy组件导致错误", "懒加载粒度太细导致过多网络请求", "命名导出不能直接用React.lazy"],
+  "error_cases": [{"error": "React.lazy只能用于default export", "solution": "创建中间文件重新导出，或使用具名导出的lazy包装"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["react_component", "react_suspense"], "next_skills": ["react_code-splitting", "react_performance"], "related_skills": ["react_suspense-pattern", "react_performance"], "scenarios": ["路由懒加载", "代码分割", "首屏优化"]},
+  "related_terms": ["React.lazy", "Suspense", "code-splitting", "import()"],
+  "tags": ["懒加载", "代码分割", "性能", "模式"],
+  "source": "React官方文档"
+}

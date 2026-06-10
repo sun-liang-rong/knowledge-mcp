@@ -1,0 +1,51 @@
+{
+  "id": "testing_tdd",
+  "term": "Test-Driven Development",
+  "translation": "测试驱动开发",
+  "category": "testing",
+  "sub_category": "开发方法",
+  "difficulty": "intermediate",
+  "definition": "先写测试，再写实现代码的开发方法。",
+  "实际含义": "TDD是一种软件开发方法，遵循'红-绿-重构'循环：先写失败的测试（红），再写代码让测试通过（绿），最后重构代码。TDD能提高代码质量、减少bug、支持重构、提供文档。TDD不是测试方法，而是设计方法。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["unit_testing"],
+    "next_skills": ["bdd", "refactoring"],
+    "related_skills": ["testing", "clean_code", "design_patterns"],
+    "scenarios": ["新功能开发", "重构", "API设计"]
+  },
+  "when_used": [
+    "开发新功能时",
+    "修复bug时",
+    "重构代码时",
+    "设计API时"
+  ],
+  "example": "```typescript\n// 1. TDD示例：实现计算器\n\n// 步骤1：写测试（红）\ndescribe('Calculator', () => {\n  let calculator: Calculator;\n  \n  beforeEach(() => {\n    calculator = new Calculator();\n  });\n  \n  test('should add two numbers', () => {\n    expect(calculator.add(1, 2)).toBe(3);\n  });\n  \n  test('should subtract two numbers', () => {\n    expect(calculator.subtract(5, 3)).toBe(2);\n  });\n  \n  test('should multiply two numbers', () => {\n    expect(calculator.multiply(2, 3)).toBe(6);\n  });\n  \n  test('should divide two numbers', () => {\n    expect(calculator.divide(6, 2)).toBe(3);\n  });\n  \n  test('should throw error when dividing by zero', () => {\n    expect(() => calculator.divide(1, 0)).toThrow('Division by zero');\n  });\n});\n\n// 步骤2：实现代码（绿）\nclass Calculator {\n  add(a: number, b: number): number {\n    return a + b;\n  }\n  \n  subtract(a: number, b: number): number {\n    return a - b;\n  }\n  \n  multiply(a: number, b: number): number {\n    return a * b;\n  }\n  \n  divide(a: number, b: number): number {\n    if (b === 0) {\n      throw new Error('Division by zero');\n    }\n    return a / b;\n  }\n}\n\n// 步骤3：重构\n// 代码已经简洁，无需重构\n\n// 2. TDD示例：实现用户服务\n\n// 步骤1：写测试\ndescribe('UserService', () => {\n  let userService: UserService;\n  let mockUserRepository: jest.Mocked<UserRepository>;\n  \n  beforeEach(() => {\n    mockUserRepository = {\n      findById: jest.fn(),\n      findByEmail: jest.fn(),\n      create: jest.fn(),\n      update: jest.fn(),\n      delete: jest.fn()\n    };\n    userService = new UserService(mockUserRepository);\n  });\n  \n  describe('createUser', () => {\n    it('should create user with valid data', async () => {\n      const userData = { name: 'John', email: 'john@example.com' };\n      mockUserRepository.findByEmail.mockResolvedValue(null);\n      mockUserRepository.create.mockResolvedValue({ id: 1, ...userData });\n      \n      const user = await userService.createUser(userData);\n      \n      expect(user.name).toBe('John');\n      expect(mockUserRepository.create).toHaveBeenCalledWith(userData);\n    });\n    \n    it('should throw error if email already exists', async () => {\n      const userData = { name: 'John', email: 'john@example.com' };\n      mockUserRepository.findByEmail.mockResolvedValue({ id: 1, ...userData });\n      \n      await expect(userService.createUser(userData))\n        .rejects.toThrow('Email already exists');\n    });\n  });\n  \n  describe('getUserById', () => {\n    it('should return user if found', async () => {\n      const user = { id: 1, name: 'John', email: 'john@example.com' };\n      mockUserRepository.findById.mockResolvedValue(user);\n      \n      const result = await userService.getUserById(1);\n      \n      expect(result).toEqual(user);\n    });\n    \n    it('should return null if not found', async () => {\n      mockUserRepository.findById.mockResolvedValue(null);\n      \n      const result = await userService.getUserById(999);\n      \n      expect(result).toBeNull();\n    });\n  });\n});\n\n// 步骤2：实现代码\nclass UserService {\n  constructor(private userRepository: UserRepository) {}\n  \n  async createUser(userData: CreateUser): Promise<User> {\n    const existingUser = await this.userRepository.findByEmail(userData.email);\n    if (existingUser) {\n      throw new Error('Email already exists');\n    }\n    return this.userRepository.create(userData);\n  }\n  \n  async getUserById(id: number): Promise<User | null> {\n    return this.userRepository.findById(id);\n  }\n}\n\n// 3. Python TDD\nclass TestShoppingCart:\n    def setup_method(self):\n        self.cart = ShoppingCart()\n    \n    def test_add_item(self):\n        self.cart.add_item('apple', 1.0, 2)\n        assert self.cart.get_item_count() == 2\n    \n    def test_remove_item(self):\n        self.cart.add_item('apple', 1.0, 2)\n        self.cart.remove_item('apple')\n        assert self.cart.get_item_count() == 0\n    \n    def test_calculate_total(self):\n        self.cart.add_item('apple', 1.0, 2)\n        self.cart.add_item('banana', 0.5, 3)\n        assert self.cart.calculate_total() == 3.5\n    \n    def test_apply_discount(self):\n        self.cart.add_item('apple', 1.0, 10)\n        self.cart.apply_discount(0.1)  # 10% discount\n        assert self.cart.calculate_total() == 9.0\n    \n    def test_empty_cart_total_is_zero(self):\n        assert self.cart.calculate_total() == 0\n\nclass ShoppingCart:\n    def __init__(self):\n        self.items = {}\n        self.discount = 0\n    \n    def add_item(self, name, price, quantity):\n        self.items[name] = {'price': price, 'quantity': quantity}\n    \n    def remove_item(self, name):\n        if name in self.items:\n            del self.items[name]\n    \n    def get_item_count(self):\n        return sum(item['quantity'] for item in self.items.values())\n    \n    def calculate_total(self):\n        total = sum(item['price'] * item['quantity'] for item in self.items.values())\n        return total * (1 - self.discount)\n    \n    def apply_discount(self, discount):\n        self.discount = discount\n```",
+  "common_misunderstanding": [
+    "TDD只是测试：TDD是设计方法",
+    "TDD很慢：熟练后速度不慢",
+    "100%覆盖率：不需要100%覆盖"
+  ],
+  "error_cases": [
+    {
+      "error": "测试太复杂",
+      "description": "测试代码比实现还复杂",
+      "solution": "简化测试，测试行为不是实现"
+    },
+    {
+      "error": "测试太慢",
+      "description": "测试执行时间过长",
+      "solution": "使用Mock，避免外部依赖"
+    },
+    {
+      "error": "测试不稳定",
+      "description": "测试时而通过时而失败",
+      "solution": "隔离测试，避免依赖外部状态"
+    }
+  ],
+  "related_terms": ["unit_testing", "refactoring", "red_green_refactor", "behavior_driven_development"],
+  "tags": ["测试", "TDD", "开发方法", "敏捷"],
+  "source": "Test-Driven Development: By Example, Kent Beck",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

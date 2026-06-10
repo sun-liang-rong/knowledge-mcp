@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-tool-output",
+  "term": "MCP Tool Output",
+  "translation": "MCP工具输出",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "intermediate",
+  "definition": "MCP协议中工具执行后返回的结果，支持多种内容类型(文本、图片、资源引用等)和错误报告。",
+  "actual_meaning": "MCP Tool Output在实际开发中决定了LLM如何理解和使用工具执行结果，结构化的输出有助于LLM正确解读。",
+  "when_used": "当工具执行完成后需要返回结果给LLM时使用工具输出格式。",
+  "example": "// MCP Tool Output格式\n// 成功输出\nconst successOutput = {\n  content: [\n    {\n      type: 'text',\n      text: '找到3条记录:\\n1. 张三 (ID: 123)\\n2. 李四 (ID: 456)'\n    }\n  ],\n  isError: false\n};\n\n// 包含图片的输出\nconst imageOutput = {\n  content: [\n    {\n      type: 'text',\n      text: '生成的图表:'\n    },\n    {\n      type: 'image',\n      data: base64ImageData,\n      mimeType: 'image/png'\n    }\n  ]\n};\n\n// 错误输出\nconst errorOutput = {\n  content: [\n    {\n      type: 'text',\n      text: '查询失败: 表不存在'\n    }\n  ],\n  isError: true\n};\n\n// 服务端返回\nserver.setRequestHandler(CallToolRequestSchema, async (request) => {\n  try {\n    const result = await executeTool(request.params);\n    return { content: [{ type: 'text', text: JSON.stringify(result) }] };\n  } catch (error) {\n    return {\n      content: [{ type: 'text', text: error.message }],\n      isError: true\n    };\n  }\n});",
+  "best_practices": ["使用结构化的文本输出", "错误时设置isError为true", "支持多种内容类型", "输出大小控制在合理范围"],
+  "common_mistakes": ["输出过大导致上下文溢出", "错误信息不清晰", "不使用isError标记"],
+  "error_cases": [{"error": "输出过大", "solution": "截断或摘要输出，提供详情链接"}, {"error": "LLM误解输出", "solution": "使用更结构化的输出格式"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["mcp_mcp-tool-input-schema"], "next_skills": ["mcp_mcp-tool-annotation"], "related_skills": ["mcp_mcp-tool"], "scenarios": ["工具结果返回", "错误处理", "多模态输出"]},
+  "related_terms": ["mcp-tool", "mcp-tool-input-schema", "mcp-content-types"],
+  "tags": ["tool", "output", "response"],
+  "source": "MCP规范 - Tool Output"
+}

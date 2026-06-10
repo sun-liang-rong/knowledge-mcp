@@ -1,0 +1,19 @@
+{
+  "id": "database_data-catalog",
+  "term": "Data Catalog",
+  "translation": "数据目录",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "集中管理和检索数据资产元数据的系统，帮助用户发现、理解和使用数据",
+  "actual_meaning": "数据治理的基础工具，提供数据发现、数据血缘、数据质量等能力，代表工具如Apache Atlas、DataHub",
+  "when_used": "数据发现、数据资产管理、数据治理",
+  "example": "// 数据目录功能\nconst catalog = {\n  search: '搜索表、列、标签',\n  discover: '发现相关数据集',\n  lineage: '查看数据血缘',\n  glossary: '业务术语表',\n  quality: '数据质量评分',\n  ownership: '数据负责人'\n};\n// 使用示例\ncatalog.search('订单金额'); // 找到orders.total_amount",
+  "best_practices": ["自动采集元数据", "支持全文搜索", "维护数据分类和标签"],
+  "common_mistakes": ["元数据不及时更新", "目录信息不准确"],
+  "error_cases": [{"error": "找不到数据或找不到数据负责人", "solution": "建立强制性的元数据录入流程"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["元数据", "数据管理"], "next_skills": ["data-governance", "data-lineage"], "related_skills": ["data-dictionary"], "scenarios": ["数据团队协作", "数据治理"]},
+  "related_terms": ["data-governance", "data-lineage", "data-dictionary"],
+  "tags": ["元数据", "数据发现", "治理"],
+  "source": "数据工程"
+}

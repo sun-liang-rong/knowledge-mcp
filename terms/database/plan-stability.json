@@ -1,0 +1,19 @@
+{
+  "id": "database_plan-stability",
+  "term": "Plan Stability",
+  "translation": "执行计划稳定性",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "确保SQL查询的执行计划在统计信息变化、数据库升级等情况下保持稳定的机制",
+  "actual_meaning": "通过SQL Plan Baseline、Outline等技术固定执行计划，防止计划回退导致性能下降",
+  "when_used": "数据库升级、统计信息更新、生产环境稳定性保障",
+  "example": "-- Oracle SQL Plan Baseline\n-- 捕获已知的好计划\nDECLARE\n  l_plans NUMBER;\nBEGIN\n  l_plans := DBMS_SPM.LOAD_PLANS_FROM_CURSOR_CACHE(\n    sql_id => 'abc123'\n  );\nEND;\n/",
+  "best_practices": ["上线前固定关键SQL的执行计划", "升级数据库前保存执行计划基线"],
+  "common_mistakes": ["不关注执行计划变化", "升级后未验证执行计划"],
+  "error_cases": [{"error": "统计信息更新导致关键SQL执行计划回退", "solution": "使用SQL Plan Baseline或Profile固定计划"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["查询优化", "执行计划"], "next_skills": ["sql-plan-baseline", "plan-regression"], "related_skills": ["query-hints-db"], "scenarios": ["数据库运维", "升级保障"]},
+  "related_terms": ["sql-plan-baseline", "plan-regression", "query-hints-db"],
+  "tags": ["稳定性", "执行计划", "运维"],
+  "source": "数据库调优"
+}

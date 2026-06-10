@@ -1,0 +1,19 @@
+{
+  "id": "git_git-send-email",
+  "term": "git send-email",
+  "translation": "Git邮件发送补丁",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "advanced",
+  "definition": "将format-patch生成的补丁通过SMTP邮件发送给指定收件人，是Linux内核等项目代码审查的标准工作流。",
+  "actual_meaning": "send-email实现了Git的邮件驱动开发工作流。开发者将提交转换为补丁邮件发送到邮件列表，维护者审查后用git am应用。虽然GitHub/GitLab更流行，但Linux内核等项目仍依赖此流程。",
+  "when_used": "1. 向Linux内核邮件列表提交补丁\n2. 使用邮件列表进行代码审查\n3. 向不使用GitHub的项目贡献代码\n4. 自动化发送补丁邮件\n5. 在受限网络环境中分享代码",
+  "example": "```bash\n# 配置SMTP\ngit config sendemail.smtpserver smtp.gmail.com\ngit config sendemail.smtpserverport 587\ngit config sendemail.smtpencryption tls\ngit config sendemail.smtpuser your@email.com\n\n# 发送补丁\ngit send-email --to maintainer@project.org 0001-fix.patch\n\n# 发送到邮件列表\ngit send-email \\\n  --to list@project.org \\\n  --cc reviewer1@org.com \\\n  --cc reviewer2@org.com \\\n  0001-*.patch\n\n# 发送format-patch生成的系列\ngit format-patch -3\n# 确认封面信\nvim 0000-cover-letter.patch\ngit send-email 000*.patch\n\n# dry-run测试\ngit send-email --dry-run 0001-*.patch\n\n# 续发补丁（带版本标记）\ngit format-patch -1 --subject-prefix='PATCH v2'\ngit send-email 0001-*.patch\n\n# 批量发送\ngit send-email *.patch\n```",
+  "best_practices": ["先用--dry-run测试", "用--cc抄送相关审查者", "配置别名简化常用收件人"],
+  "common_mistakes": ["忘记配置SMTP导致发送失败", "不加--dry-run直接发送出错", "补丁系列的顺序和编号错误"],
+  "error_cases": [{"error": "SMTP authentication failed", "solution": "检查SMTP凭据和应用专用密码"}, {"error": "补丁被邮件服务器拒绝", "solution": "检查邮件大小限制和附件格式"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["git-format-patch", "git-am"], "next_skills": ["git-request-pull"], "related_skills": ["git-commit"], "scenarios": ["内核开发", "邮件代码审查"]},
+  "related_terms": ["git-format-patch", "git-am", "git-request-pull"],
+  "tags": ["git", "email", "patch", "smtp", "kernel"],
+  "source": "Git官方文档 git-send-email(1)"
+}

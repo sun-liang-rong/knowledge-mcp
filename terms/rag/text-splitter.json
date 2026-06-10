@@ -1,0 +1,19 @@
+{
+  "id": "rag_text-splitter",
+  "term": "Text Splitter",
+  "translation": "文本分割器",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "beginner",
+  "definition": "将长文档分割为适合向量化和检索的小块(Chunk)的工具，是RAG管道中文档处理的基础组件。",
+  "actual_meaning": "Text Splitter在实际开发中决定了检索质量的上限，分割粒度过大导致检索不精确，过小导致上下文丢失。",
+  "when_used": "当需要将文档导入RAG系统、处理长文本或优化检索粒度时使用文本分割器。",
+  "example": "// LangChain TextSplitter\nimport { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';\n\nconst splitter = new RecursiveCharacterTextSplitter({\n  chunkSize: 1000,\n  chunkOverlap: 200,\n  separators: ['\\n\\n', '\\n', '。', '，', ' ']\n});\n\nconst docs = await splitter.splitDocuments(documents);\n\n// 输出示例\n// [\n//   { pageContent: '第一段内容...', metadata: { source: 'doc.pdf', chunk: 0 } },\n//   { pageContent: '第二段内容...', metadata: { source: 'doc.pdf', chunk: 1 } }\n// ]",
+  "best_practices": ["根据文档类型选择分割策略", "设置合理的chunkOverlap保持上下文连贯", "保留元数据(来源、页码)", "测试不同chunkSize的效果"],
+  "common_mistakes": ["chunkSize过大导致检索不精确", "不设置chunkOverlap导致语义断裂", "忽略不同文档格式的特殊处理"],
+  "error_cases": [{"error": "检索结果不相关", "solution": "减小chunkSize或使用语义分割"}, {"error": "答案不完整", "solution": "增加chunkOverlap或使用parent-child分割"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["rag_rag-pipeline"], "next_skills": ["rag_recursive-character-splitter", "rag_semantic-splitter"], "related_skills": ["rag_chunk-overlap"], "scenarios": ["文档导入", "长文本处理", "RAG优化"]},
+  "related_terms": ["chunking", "recursive-character-splitter", "semantic-splitter"],
+  "tags": ["splitting", "chunking", "preprocessing"],
+  "source": "LangChain文档"
+}

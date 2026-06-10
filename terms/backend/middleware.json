@@ -1,0 +1,21 @@
+{
+  "id": "backend_middleware",
+  "term": "Middleware",
+  "translation": "中间件",
+  "layer": "概念层",
+  "category": "backend",
+  "sub_category": "Web框架",
+  "difficulty": "beginner",
+  "definition": "中间件是在请求到达路由处理函数之前或响应发送给客户端之前执行的函数链，用于处理通用逻辑如日志记录、身份验证、错误处理和数据解析。",
+  "actual_meaning": "中间件模式是Web框架（Express、Koa、Gin等）的核心设计模式。请求像流水线一样经过一系列中间件函数，每个函数可以处理请求、修改上下文或终止链条。中间件的执行顺序很重要——通常按注册顺序执行。常见中间件包括body-parser、cors、helmet、morgan等。",
+  "when_used": "1. 统一处理请求日志记录\n2. 在路由之前验证用户身份和权限\n3. 统一错误处理和响应格式化",
+  "example": "```javascript\n// Express中间件示例\nconst express = require('express');\nconst app = express();\n\n// 日志中间件\napp.use((req, res, next) => {\n  console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);\n  next(); // 传递给下一个中间件\n});\n\n// 身份验证中间件\nfunction auth(req, res, next) {\n  const token = req.headers.authorization?.split(' ')[1];\n  if (!token) return res.status(401).json({ error: '未认证' });\n  try {\n    req.user = verifyToken(token);\n    next();\n  } catch (err) {\n    res.status(401).json({ error: 'Token无效' });\n  }\n}\n\n// 应用到特定路由\napp.get('/api/profile', auth, (req, res) => {\n  res.json(req.user);\n});\n\n// 全局错误处理中间件（4个参数）\napp.use((err, req, res, next) => {\n  console.error(err.stack);\n  res.status(500).json({ error: '服务器内部错误' });\n});\n```",
+  "common_misunderstanding": "1. 中间件只能在请求前执行——中间件可以在请求前后都执行（如修改响应后记录日志）\n2. 忘记调用next()没关系——不调用next()会导致请求挂起，客户端一直等待响应",
+  "error_cases": [{"error": "请求挂起不响应", "description": "某个中间件没有调用next()也没有发送响应", "solution": "确保每个中间件分支都调用next()或发送响应"}, {"error": "中间件执行顺序错误", "description": "需要认证的中间件放在了路由之后", "solution": "确保认证等前置中间件在路由注册之前use"}],
+  "related_terms": ["express", "koa", "interceptor", "filter"],
+  "tags": ["backend", "web框架", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

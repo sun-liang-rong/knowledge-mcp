@@ -1,0 +1,19 @@
+{
+  "id": "system-design_b-tree-variant",
+  "term": "B-Tree Variants",
+  "translation": "B树变体",
+  "layer": "概念层",
+  "category": "system-design",
+  "difficulty": "advanced",
+  "definition": "B树的各种优化变体，包括B+树(叶节点链表)、B*树(更高节点利用率)、B-link树(并发友好)等，针对不同场景优化性能。",
+  "actual_meaning": "在实际数据库系统中，B+树是最常用的索引结构(MySQL InnoDB、PostgreSQL)，叶节点形成有序链表支持范围查询。",
+  "when_used": "选择数据库索引结构时需要了解不同B树变体的特点和适用场景。",
+  "example": "// B+树特点:\n// - 所有数据在叶节点\n// - 叶节点通过链表连接\n// - 非叶节点只存储键值和指针\n\n// B*树特点:\n// - 节点至少2/3满(非1/2)\n// - 兄弟节点间有指针\n// - 分裂时先尝试重新分配\n\n// B-link树特点:\n// - 节点间有右链接\n// - 支持高并发访问\n// - PostgreSQL使用的变体\n\n// MySQL InnoDB B+树\nCREATE INDEX idx_customer ON orders(customer_id);\n-- 内部节点: [100 | 200 | 300]\n-- 叶节点: [90,95,100] <-> [101,150,200] <-> [201,250,300]",
+  "best_practices": ["理解B+树的范围查询优势", "了解填充因子对性能的影响", "选择适合工作负载的变体", "监控树的高度和节点利用率"],
+  "common_mistakes": ["混淆不同变体的特点", "不理解叶节点链表的作用", "忽略分裂/合并对写入性能的影响"],
+  "error_cases": [{"error": "B+树高度过高导致查询变慢", "solution": "减少树的高度，使用更大的页大小或压缩"}, {"error": "高并发写入导致锁竞争", "solution": "使用B-link树变体支持并发操作"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["database_b-tree-index"], "next_skills": ["system-design_lsm-tree"], "related_skills": ["system-design_skip-list"], "scenarios": ["数据库索引设计", "存储引擎优化", "文件系统索引"]},
+  "related_terms": ["b-tree-index", "lsm-tree", "index"],
+  "tags": ["data-structure", "b-tree", "storage"],
+  "source": "Database Internals - Alex Petrov"
+}

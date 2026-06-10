@@ -1,0 +1,25 @@
+{
+  "id": "js_web_storage",
+  "term": "Web Storage",
+  "translation": "Web存储",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "浏览器提供的客户端存储机制。",
+  "实际含义": "Web Storage包括localStorage和sessionStorage。localStorage持久化存储，sessionStorage会话级存储。它们用于保存用户偏好、缓存数据、表单草稿等。",
+  "when_used": "1. 用户偏好\n2. 缓存数据\n3. 表单草稿\n4. 购物车\n5. 登录状态",
+  "example": "```javascript\n// 1. localStorage\nlocalStorage.setItem('key', 'value');\nlocalStorage.getItem('key');\nlocalStorage.removeItem('key');\nlocalStorage.clear();\n\n// 2. sessionStorage\nsessionStorage.setItem('key', 'value');\nsessionStorage.getItem('key');\n\n// 3. 存储对象\nconst user = { name: 'John', age: 25 };\nlocalStorage.setItem('user', JSON.stringify(user));\nconst user = JSON.parse(localStorage.getItem('user'));\n\n// 4. 存储事件\nwindow.addEventListener('storage', (e) => {\n  console.log(e.key, e.oldValue, e.newValue);\n});\n\n// 5. 封装\nclass Storage {\n  constructor(storage) {\n    this.storage = storage;\n  }\n  \n  get(key, defaultValue = null) {\n    const item = this.storage.getItem(key);\n    return item ? JSON.parse(item) : defaultValue;\n  }\n  \n  set(key, value) {\n    this.storage.setItem(key, JSON.stringify(value));\n  }\n  \n  remove(key) {\n    this.storage.removeItem(key);\n  }\n}\n\nconst local = new Storage(localStorage);\nlocal.set('user', { name: 'John' });\n```",
+  "best_practices": ["存储前序列化", "处理存储限制", "使用封装类"],
+  "common_mistakes": ["不序列化对象", "超过存储限制", "不处理隐私模式"],
+  "error_cases": [{"error": "QuotaExceededError", "solution": "清理存储或使用IndexedDB"}],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["javascript"],
+    "next_skills": ["indexeddb", "cookies"],
+    "related_skills": ["json", "cookies", "indexeddb"],
+    "scenarios": ["数据持久化", "用户偏好", "缓存"]
+  },
+  "related_terms": ["localstorage", "sessionstorage", "cookies", "indexeddb"],
+  "tags": ["JavaScript", "存储", "浏览器"],
+  "source": "MDN JavaScript文档, Web Storage规范"
+}

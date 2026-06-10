@@ -1,0 +1,32 @@
+{
+  "id": "git_stash",
+  "term": "Stash (暂存)",
+  "translation": "储藏/暂存",
+  "layer": "术语层",
+  "category": "git",
+  "sub_category": "基础操作",
+  "difficulty": "beginner",
+  "definition": "Git提供的临时保存工作区和暂存区更改的功能，允许开发者快速切换分支或处理其他任务，而不必先提交当前的半成品代码。",
+  "actual_meaning": "Stash是开发中非常实用的工具。当你正在开发某个功能，突然需要切换到其他分支处理紧急Bug时，可以先stash保存当前工作，处理完后再恢复。Stash使用栈结构管理，可以保存多个暂存记录。需要注意的是，stash只保存已跟踪文件的更改，未跟踪的新文件默认不会被stash。",
+  "when_used": "1. 需要临时切换分支但不想提交半成品代码\n2. 拉取远程更新前暂存本地修改\n3. 临时处理紧急任务后恢复之前的工作",
+  "example": "```bash\n# 暂存当前更改\ngit stash\n\n# 暂存并添加描述信息\ngit stash push -m \"正在开发登录功能\"\n\n# 暂存包含未跟踪的文件\ngit stash -u\n\n# 暂存特定文件\ngit stash push -m \"部分暂存\" -- src/login.js src/auth.js\n\n# 查看暂存列表\ngit stash list\n\n# 恢复最近的暂存（不删除stash记录）\ngit stash apply\n\n# 恢复最近的暂存并删除记录\ngit stash pop\n\n# 恢复指定的暂存\ngit stash apply stash@{2}\n\n# 查看某个stash的内容\ngit stash show stash@{0}\ngit stash show -p stash@{0}\n\n# 删除某个暂存记录\ngit stash drop stash@{0}\n\n# 清空所有暂存记录\ngit stash clear\n```",
+  "common_misunderstanding": "1. 认为stash会保存所有文件：默认只保存已跟踪文件的修改，需要加-u参数才能包含未跟踪文件\n2. 认为stash是安全的长期存储：stash只是临时方案，不应长期依赖，重要更改应尽快提交",
+  "error_cases": [
+    {
+      "error": "error: Your local changes would be overwritten by stash",
+      "description": "stash时存在与暂存区冲突的更改",
+      "solution": "先git checkout恢复文件或git add暂存更改，再执行stash"
+    },
+    {
+      "error": "No stash entries found",
+      "description": "尝试恢复或操作stash但列表为空",
+      "solution": "使用git stash list确认是否有暂存记录，或确认是否已在其他分支pop了stash"
+    }
+  ],
+  "related_terms": ["branch", "checkout", "commit"],
+  "tags": ["git", "基础操作", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

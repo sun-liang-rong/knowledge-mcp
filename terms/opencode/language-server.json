@@ -1,0 +1,19 @@
+{
+  "id": "opencode_language-server",
+  "term": "Language Server Protocol",
+  "translation": "语言服务器协议",
+  "layer": "框架层",
+  "category": "opencode",
+  "difficulty": "advanced",
+  "definition": "Microsoft 定义的标准化协议，使编辑器能够通过统一接口获得代码智能功能。",
+  "实际_meaning": "LSP 是现代编辑器代码智能的基础，将语言分析能力从编辑器中解耦，一种语言服务器可以服务多个编辑器。",
+  "when_used": "配置编程语言支持、开发语言工具、或理解编辑器代码智能的底层机制时。",
+  "example": "```json\n// LSP 提供的功能:\n// - 代码补全 (textDocument/completion)\n// - 跳转定义 (textDocument/definition)\n// - 查找引用 (textDocument/references)\n// - 悬停信息 (textDocument/hover)\n// - 诊断信息 (textDocument/publishDiagnostics)\n// - 代码格式化 (textDocument/formatting)\n// - 代码重构 (textDocument/rename)\n\n// VS Code 中的语言服务器:\n// TypeScript: tsserver\n// Python: pylance/pyright\n// Rust: rust-analyzer\n// Go: gopls\n\n// 语言服务器配置示例\n{\n  \"typescript.server.useSyntaxServer\": \"auto\",\n  \"python.languageServer\": \"Pylance\"\n}\n```",
+  "best_practices": ["使用官方推荐的语言服务器", "保持语言服务器版本更新", "配置合适的服务器参数"],
+  "common_mistakes": ["语言服务器版本过旧导致问题", "多个语言服务器冲突"],
+  "error_cases": [{"error": "Language server crashed", "solution": "重启语言服务器或检查日志"}, {"error": "No IntelliSense", "solution": "确认语言服务器已正确安装和配置"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["code-completion", "code-navigation"], "next_skills": ["tree-sitter"], "related_skills": ["code-completion", "code-navigation"], "scenarios": ["语言支持配置", "工具开发", "编辑器扩展"]},
+  "related_terms": ["code-completion", "code-navigation", "tree-sitter"],
+  "tags": ["lsp", "protocol", "language-support"],
+  "source": "https://microsoft.github.io/language-server-protocol/"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "docker_cache",
+  "term": "Docker Build Cache",
+  "translation": "Docker 构建缓存",
+  "layer": "概念层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "Docker 构建过程中对每层指令的缓存机制，当指令和上下文未变化时复用已有层，避免重复构建。",
+  "actual_meaning": "构建缓存是 Docker 构建速度的关键。Docker 按指令顺序检查缓存，一旦某层缓存失效，其后所有层都会重新构建。理解缓存失效规则对优化构建至关重要。",
+  "when_used": "优化 CI/CD 构建速度、大型项目构建、频繁构建场景、依赖安装加速。",
+  "example": "# 先复制 package.json 再安装依赖，利用缓存\nCOPY package.json .\nRUN npm ci\nCOPY . .\n# BuildKit 缓存挂载\nRUN --mount=type=cache,target=/root/.npm npm ci",
+  "best_practices": ["将不常变化的指令放在前面", "先复制依赖声明文件再安装依赖", "使用 BuildKit 的 cache 挂载", "合理使用 .dockerignore 减少上下文变化"],
+  "common_mistakes": ["COPY . . 导致任何文件变化都使缓存失效", "不了解 ADD/COPY 的缓存失效规则", "在不需要时使用 --no-cache 完全禁用缓存"],
+  "error_cases": [{"error": "cache not used unexpectedly", "solution": "检查上下文文件是否有变化，使用 docker build --no-cache 测试"}, {"error": "stale cache causing build issues", "solution": "docker builder prune 清除缓存后重建"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dockerfile", "docker-image"], "next_skills": ["buildkit", "multi-stage-build"], "related_skills": ["buildkit", "dockerignore"], "scenarios": ["CI/CD 构建优化", "大型镜像构建", "依赖缓存"]},
+  "related_terms": ["dockerfile", "dockerignore", "buildkit", "multi-stage-build"],
+  "tags": ["docker", "build", "cache", "performance"],
+  "source": "https://docs.docker.com/build/cache/"
+}

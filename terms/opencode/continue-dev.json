@@ -1,0 +1,19 @@
+{
+  "id": "opencode_continue-dev",
+  "term": "Continue",
+  "translation": "Continue 开发助手",
+  "layer": "术语层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "开源的 AI 代码助手扩展，支持 VS Code 和 JetBrains，可连接多种 LLM 提供商。",
+  "actual_meaning": "Continue 的核心优势是开源和可配置性，支持本地模型、自定义上下文提供者和灵活的模型切换。",
+  "when_used": "需要开源 AI 助手、使用本地模型、或需要高度可定制的 AI 编程体验时。",
+  "example": "```json\n// continue/config.json\n{\n  \"models\": [\n    {\n      \"title\": \"Claude 3.5 Sonnet\",\n      \"provider\": \"anthropic\",\n      \"model\": \"claude-3-5-sonnet-20241022\",\n      \"apiKey\": \"env:ANTHROPIC_API_KEY\"\n    },\n    {\n      \"title\": \"Local Llama\",\n      \"provider\": \"ollama\",\n      \"model\": \"codellama\"\n    }\n  ],\n  \"tabAutocompleteModel\": {\n    \"title\": \"Tab Autocomplete\",\n    \"provider\": \"ollama\",\n    \"model\": \"starcoder2:3b\"\n  },\n  \"contextProviders\": [\n    {\"name\": \"codebase\", \"params\": {}},\n    {\"name\": \"docs\", \"params\": {}}\n  ]\n}\n```",
+  "best_practices": ["配置多个模型按需切换", "使用本地模型处理敏感代码", "配置上下文提供者增强代码理解"],
+  "common_mistakes": ["配置文件格式错误", "本地模型资源不足导致卡顿"],
+  "error_cases": [{"error": "Model not responding", "solution": "检查 API key 和网络连接"}, {"error": "Slow local model", "solution": "使用更小的模型或增加 GPU 资源"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["vscode-basics"], "next_skills": [], "related_skills": ["cline", "github-copilot-oc"], "scenarios": ["开源 AI 助手", "本地模型", "自定义配置"]},
+  "related_terms": ["cline", "codeium"],
+  "tags": ["continue", "open-source", "configurable"],
+  "source": "https://continue.dev"
+}

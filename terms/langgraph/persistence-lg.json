@@ -1,0 +1,19 @@
+{
+  "id": "langgraph_persistence_lg",
+  "term": "LangGraph Persistence",
+  "translation": "LangGraph持久化",
+  "layer": "概念层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中将图执行状态持久化到外部存储的能力，基于Checkpoint机制实现。使Agent状态在进程重启后可恢复，支持跨会话的状态管理和历史回溯。",
+  "实际_mean义": "Persistence让Agent状态不随进程消亡：每次状态更新都自动写入数据库，进程崩溃后可以从最后一个Checkpoint恢复。支持PostgreSQL、SQLite、Redis等多种存储后端。是构建生产级Agent的基础能力。",
+  "when_used": "生产环境Agent状态管理、多用户会话持久化、需要断点恢复的长任务。",
+  "example": "from langgraph.checkpoint.postgres import PostgresSaver\n\n# PostgreSQL持久化\ncheckpointer = PostgresSaver.from_conn_string(\n    'postgresql://user:pass@localhost:5432/agent_db'\n)\n\n# 创建表（首次）\ncheckpointer.setup()\n\n# 编译图\napp = graph.compile(checkpointer=checkpointer)\n\n# 跨会话状态恢复\nconfig = {'configurable': {'thread_id': 'session-abc'}}\n# 即使进程重启，也能恢复到上次的状态\nstate = app.get_state(config)\nprint(state.values)  # 上次的State",
+  "best_practices": ["选择合适的存储后端匹配性能需求", "实现存储连接池管理", "设置检查点数据的过期策略"],
+  "common_mistakes": ["不调用setup()导致表不存在", "存储连接配置不当导致性能问题", "不考虑存储的高可用性"],
+  "error_cases": [{"error": "数据库连接断开导致检查点保存失败", "solution": "实现连接重试和断路器模式，检查点保存失败时降级到内存缓存"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["checkpoint-lg"], "next_skills": ["human-in-the-loop-lg", "graph-deployment"], "related_skills": ["checkpoint-lg", "agent-state"], "scenarios": ["生产级Agent", "会话管理", "状态恢复"]},
+  "related_terms": ["checkpoint-lg", "state-graph", "graph-deployment"],
+  "tags": ["langgraph", "persistence", "database", "production"],
+  "source": "LangGraph Documentation - Persistence"
+}

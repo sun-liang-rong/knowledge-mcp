@@ -1,0 +1,32 @@
+{
+  "id": "backend_unit_of_work",
+  "term": "Unit of Work",
+  "translation": "工作单元",
+  "layer": "概念层",
+  "category": "backend",
+  "sub_category": "后端开发",
+  "difficulty": "advanced",
+  "definition": "工作单元是一种设计模式，用于维护受业务事务影响的对象列表，并协调变更的写入和并发问题的解决，确保一组操作要么全部成功，要么全部失败。",
+  "actual_meaning": "在实际开发中，工作单元模式将多个数据库操作组织在一个事务中执行。它追踪所有需要新增、修改和删除的实体，在业务操作完成后统一提交到数据库。如果中间任何一步失败，所有操作都会回滚。ORM 框架如 TypeORM、Entity Framework 内置了工作单元的实现（如 TypeORM 的 EntityManager.transaction()）。该模式在微服务中也用于 Saga 模式下的本地事务管理。",
+  "when_used": "1. 一个业务操作需要同时修改多张关联表的数据\n2. 需要确保数据一致性，避免部分成功部分失败\n3. 批量操作中减少数据库交互次数\n4. 配合仓储模式实现完整的数据访问层抽象",
+  "example": "```javascript\n// TypeORM 中的工作单元模式\nconst { DataSource } = require('typeorm');\n\n// 使用 transaction 确保数据一致性\nawait dataSource.transaction(async (entityManager) => {\n  // 创建订单\n  const order = entityManager.create(Order, {\n    userId: user.id,\n    totalAmount: 299.00,\n    status: 'pending'\n  });\n  await entityManager.save(order);\n\n  // 创建订单项\n  const orderItems = items.map(item =>\n    entityManager.create(OrderItem, {\n      orderId: order.id,\n      productId: item.productId,\n      quantity: item.quantity,\n      price: item.price\n    })\n  );\n  await entityManager.save(orderItems);\n\n  // 扣减库存\n  for (const item of items) {\n    await entityManager.decrement(\n      Product,\n      { id: item.productId },\n      'stock',\n      item.quantity\n    );\n  }\n\n  // 如果任何一步抛出异常，所有操作自动回滚\n});\n\n// 手动控制事务\nconst queryRunner = dataSource.createQueryRunner();\nawait queryRunner.connect();\nawait queryRunner.startTransaction();\ntry {\n  await queryRunner.manager.save(User, userData);\n  await queryRunner.manager.save(Profile, profileData);\n  await queryRunner.commitTransaction();\n} catch (err) {\n  await queryRunner.rollbackTransaction();\n} finally {\n  await queryRunner.release();\n}\n```",
+  "common_misunderstanding": "1. 认为工作单元就是数据库事务 — 工作单元是一个更高层的模式，它负责追踪变更并协调提交，事务是其底层实现手段\n2. 认为所有操作都需要工作单元 — 简单的单表 CRUD 操作不需要显式使用工作单元，只有涉及多表一致性操作时才有必要",
+  "error_cases": [
+    {
+      "error": "长事务导致锁等待",
+      "description": "工作单元中包含了耗时操作（如调用外部 API），导致数据库事务长时间持有锁",
+      "solution": "将耗时操作移到事务之外，先完成所有数据库操作提交事务后，再执行外部调用"
+    },
+    {
+      "error": "并发修改冲突",
+      "description": "多个请求同时修改同一条数据，导致数据不一致或覆盖",
+      "solution": "使用乐观锁（版本号）或悲观锁（SELECT FOR UPDATE）来处理并发冲突"
+    }
+  ],
+  "related_terms": ["repository-pattern", "transaction", "orm", "saga-pattern"],
+  "tags": ["backend", "后端", "设计模式", "事务", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

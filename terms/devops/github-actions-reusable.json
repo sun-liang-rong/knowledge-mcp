@@ -1,0 +1,19 @@
+{
+  "id": "devops_github_actions_reusable",
+  "term": "GitHub Actions Reusable Workflow",
+  "translation": "GitHub Actions 可复用工作流",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "通过workflow_call事件触发的可被其他工作流调用的工作流，支持输入参数、密钥和输出，实现工作流级别的复用。",
+  "actual_meaning": "Reusable Workflow是完整的工作流文件，通过workflow_call触发器暴露接口供其他工作流调用。与Composite Action不同，它运行在独立的Job中，有独立的运行环境。支持inputs、secrets和outputs三种接口，适合封装完整的CI/CD流水线。",
+  "when_used": "1. 多个项目需要统一的CI/CD流程\n2. 需要跨组织共享标准化部署流程\n3. 封装安全扫描、发布等完整流程\n4. 需要独立运行环境的复用场景",
+  "example": "```yaml\n# .github/workflows/reusable-deploy.yml\nname: Reusable Deploy\non:\n  workflow_call:\n    inputs:\n      environment:\n        required: true\n        type: string\n    secrets:\n      DEPLOY_KEY:\n        required: true\n    outputs:\n      deploy-url:\n        description: 'Deployed URL'\n        value: ${{ jobs.deploy.outputs.url }}\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: ${{ inputs.environment }}\n    outputs:\n      url: ${{ steps.deploy.outputs.url }}\n    steps:\n      - uses: actions/checkout@v4\n      - id: deploy\n        run: echo \"url=https://example.com\" >> $GITHUB_OUTPUT\n\n# 调用方：\n# jobs:\n#   deploy-prod:\n#     uses: ./.github/workflows/reusable-deploy.yml\n#     with:\n#       environment: production\n#     secrets:\n#       DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}\n```",
+  "best_practices": ["使用secrets: inherit继承调用方的secrets", "为outputs添加description", "在reusable workflow中使用permissions限制范围"],
+  "common_mistakes": ["在reusable workflow中引用github.event相关上下文（调用时不可用）", "忘记传递必要的secrets", "将workflow_call与其他触发器混用导致混乱"],
+  "error_cases": [{"error": "workflow not found", "solution": "确保reusable workflow在默认分支上存在且路径正确"}, {"error": "secret not passed", "solution": "调用时需显式传递secrets或使用secrets: inherit"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["github-actions", "github-actions-composite"], "next_skills": ["github-actions-matrix", "github-actions-artifacts"], "related_skills": ["gitlab-ci-templates"], "scenarios": ["统一组织CI/CD标准", "多项目共享部署流程"]},
+  "related_terms": ["devops_github_actions", "devops_github_actions_composite"],
+  "tags": ["devops", "CI/CD", "GitHub Actions", "复用", "workflow"],
+  "source": "开发者知识图谱"
+}

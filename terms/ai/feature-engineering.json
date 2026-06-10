@@ -1,0 +1,21 @@
+{
+  "id": "feature_engineering",
+  "term": "Feature Engineering",
+  "translation": "特征工程",
+  "layer": "框架层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "intermediate",
+  "definition": "特征工程是将原始数据转换为更适合机器学习模型使用的特征的过程，包括特征提取、特征选择、特征变换等步骤。",
+  "actual_meaning": "在实际开发中，特征工程往往是决定模型效果的关键因素，比选择算法更重要。主要工作包括：处理缺失值和异常值、类别特征编码（One-Hot、Label Encoding）、数值特征缩放（标准化、归一化）、特征组合与交叉、时间特征提取、文本特征提取（TF-IDF、词嵌入）等。好的特征工程能显著提升模型性能。",
+  "when_used": "1. 原始数据包含非数值信息需要编码，如城市、性别等类别特征\n2. 数值特征量纲差异大，需要标准化处理\n3. 从时间戳中提取小时、星期、节假日等有意义的特征\n4. 文本数据需要转化为数值向量",
+  "example": "```python\nimport pandas as pd\nfrom sklearn.preprocessing import StandardScaler, OneHotEncoder\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\n\n# 定义特征处理流水线\nnumeric_features = ['age', 'income', 'duration']\ncategorical_features = ['city', 'gender', 'education']\n\npreprocessor = ColumnTransformer(\n    transformers=[\n        ('num', StandardScaler(), numeric_features),\n        ('cat', OneHotEncoder(handle_unknown='ignore'), categorical_features)\n    ])\n\n# 构建完整的ML流水线\npipeline = Pipeline([\n    ('preprocessor', preprocessor),\n    ('classifier', RandomForestClassifier())\n])\n\npipeline.fit(X_train, y_train)\nprint(f\"测试集准确率: {pipeline.score(X_test, y_test):.4f}\")\n```",
+  "common_misunderstanding": "1. 认为深度学习不需要特征工程，实际上好的特征对深度学习也有帮助\n2. 在特征工程时使用了测试集信息（数据泄露），导致评估结果虚高",
+  "error_cases": [{"error": "数据泄露", "description": "在划分训练集之前进行标准化或编码，导致模型利用了未来信息", "solution": "使用Pipeline确保预处理只在训练集上fit，再transform测试集"}, {"error": "类别特征处理不当", "description": "对高基数类别特征使用One-Hot导致维度爆炸", "solution": "使用Target Encoding、频率编码或Embedding降维"}],
+  "related_terms": ["machine_learning", "feature_selection", "data_preprocessing", "cross_validation"],
+  "tags": ["ai", "人工智能", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

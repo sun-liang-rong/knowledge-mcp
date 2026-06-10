@@ -1,0 +1,19 @@
+{
+  "id": "security_sensitive_data_exposure",
+  "term": "Sensitive Data Exposure",
+  "translation": "敏感数据泄露",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "敏感数据泄露是指应用在存储、传输或处理过程中未正确保护敏感信息（如密码、信用卡号、个人信息），导致数据被未授权方获取。",
+  "actual_meaning": "敏感数据泄露的原因包括：未使用HTTPS传输、密码明文存储、日志记录敏感信息、API响应包含过多字段、错误信息暴露内部细节。",
+  "when_used": "数据存储设计、API响应设计、日志记录、文件处理、第三方集成。",
+  "example": "# 敏感数据泄露场景\n\n# 1. API响应暴露密码\n# 错误：返回完整用户对象\n{\"id\": 1, \"name\": \"张三\", \"password\": \"$2b$12$...\", \"ssn\": \"123-45-6789\"}\n# 正确：过滤敏感字段\n{\"id\": 1, \"name\": \"张三\"}\n\n# 2. 日志记录敏感信息\n# 错误\nlogger.info(f\"User login: {username}, password: {password}\")\n# 正确\nlogger.info(f\"User login: {username}\")\n\n# 3. 数据库字段加密\nfrom cryptography.fernet import Fernet\nkey = Fernet.generate_key()\nf = Fernet(key)\nencrypted = f.encrypt(b'sensitive data')\n\n# 4. 日志脱敏\ndef mask_card(card):\n    return card[:4] + '****' + card[-4:]",
+  "best_practices": ["传输层使用TLS加密", "密码使用bcrypt/argon2哈希", "API响应过滤敏感字段", "日志脱敏处理", "数据库敏感字段加密存储"],
+  "common_mistakes": ["API返回完整数据库对象", "日志中记录密码或token", "使用HTTP传输敏感数据", "密码使用MD5/SHA1哈希", "Git仓库包含密钥和凭证"],
+  "error_cases": [{"error": "API响应包含用户密码哈希", "solution": "使用序列化器过滤敏感字段"}, {"error": "日志中记录了信用卡号", "solution": "实现日志脱敏函数，敏感数据仅记录掩码"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["encryption", "hashing"], "next_skills": ["insufficient-logging", "security-misconfiguration"], "related_skills": ["parameterized-queries", "input-sanitization"], "scenarios": ["数据保护", "API安全", "合规要求"]},
+  "related_terms": ["encryption", "hashing", "pci-dss", "gdpr"],
+  "tags": ["安全", "数据保护", "OWASP", "隐私"],
+  "source": "OWASP Top 10"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ai_transformer_architecture",
+  "term": "Transformer Architecture",
+  "translation": "Transformer架构",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "advanced",
+  "definition": "基于自注意力机制的深度学习架构，是现代NLP和CV的基础",
+  "actual_meaning": "通过多头注意力和前馈网络并行处理序列数据，取代了RNN的顺序处理方式",
+  "when_used": "NLP任务、计算机视觉、多模态学习",
+  "example": "```python\nimport torch\nimport torch.nn as nn\nimport math\n\nclass MultiHeadAttention(nn.Module):\n    def __init__(self, d_model, n_heads):\n        super().__init__()\n        self.d_model = d_model\n        self.n_heads = n_heads\n        self.d_k = d_model // n_heads\n        \n        self.W_q = nn.Linear(d_model, d_model)\n        self.W_k = nn.Linear(d_model, d_model)\n        self.W_v = nn.Linear(d_model, d_model)\n        self.W_o = nn.Linear(d_model, d_model)\n    \n    def forward(self, query, key, value, mask=None):\n        batch_size = query.size(0)\n        \n        Q = self.W_q(query).view(batch_size, -1, self.n_heads, self.d_k).transpose(1, 2)\n        K = self.W_k(key).view(batch_size, -1, self.n_heads, self.d_k).transpose(1, 2)\n        V = self.W_v(value).view(batch_size, -1, self.n_heads, self.d_k).transpose(1, 2)\n        \n        scores = torch.matmul(Q, K.transpose(-2, -1)) / math.sqrt(self.d_k)\n        if mask is not None:\n            scores = scores.masked_fill(mask == 0, -1e9)\n        \n        attn = torch.softmax(scores, dim=-1)\n        output = torch.matmul(attn, V)\n        output = output.transpose(1, 2).contiguous().view(batch_size, -1, self.d_model)\n        \n        return self.W_o(output)\n```",
+  "best_practices": ["理解注意力机制的原理", "使用位置编码处理序列顺序", "合理设置头数和维度"],
+  "common_mistakes": ["忽略位置编码", "头数与维度不匹配", "没有使用掩码处理填充"],
+  "error_cases": [{"error": "注意力权重不集中", "solution": "检查缩放因子和掩码设置"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["深度学习", "注意力机制", "序列模型"],
+    "next_skills": ["BERT", "GPT", "Vision Transformer"],
+    "related_skills": ["NLP", "计算机视觉", "多模态学习"],
+    "scenarios": ["文本生成", "机器翻译", "图像分类"]
+  },
+  "related_terms": ["ai_attention", "ai_bert", "ai_positional_encoding"],
+  "tags": ["Transformer", "架构", "深度学习", "基础"],
+  "source": "Vaswani et al., 2017"
+}

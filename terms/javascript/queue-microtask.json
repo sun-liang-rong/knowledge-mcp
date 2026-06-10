@@ -1,0 +1,32 @@
+{
+  "id": "js_queue_microtask",
+  "term": "queueMicrotask",
+  "translation": "微任务队列",
+  "layer": "概念层",
+  "category": "javascript",
+  "sub_category": "JavaScript核心",
+  "difficulty": "advanced",
+  "definition": "queueMicrotask() 全局函数将一个微任务排入微任务队列，在当前任务完成后、下一个任务（宏任务）开始之前执行。它提供了一种比 Promise.resolve().then() 更语义化的方式来调度微任务。",
+  "actual_meaning": "在实际开发中，queueMicrotask 用于需要在当前同步代码执行完毕后立即执行、但在浏览器渲染或下一个宏任务之前的场景。常见用途包括批量合并状态更新、确保事件处理的完整性、以及需要以确定顺序执行的异步操作。它比 setTimeout(fn, 0) 优先级更高，更接近同步代码的执行时机。",
+  "when_used": "1. 批量合并多个同步触发的状态更新，避免多次渲染\n2. 确保 DOM 更新完成后、浏览器渲染前执行清理逻辑\n3. 库或框架内部实现批处理更新机制\n4. 需要比 setTimeout 更快、更确定的异步执行时机",
+  "example": "```javascript\n// 基本用法\nconsole.log('同步1');\nqueueMicrotask(() => {\n  console.log('微任务');\n});\nconsole.log('同步2');\n// 输出：同步1, 同步2, 微task\n\n// 批量处理示例\nlet pendingUpdates = [];\nfunction scheduleUpdate(update) {\n  if (pendingUpdates.length === 0) {\n    queueMicrotask(flushUpdates);\n  }\n  pendingUpdates.push(update);\n}\n\nfunction flushUpdates() {\n  const updates = pendingUpdates;\n  pendingUpdates = [];\n  updates.forEach(applyUpdate);\n}\n\n// 比 Promise.resolve().then() 更直观\nqueueMicrotask(() => {\n  // 在当前任务后、下一个宏任务前执行\n});\n```",
+  "common_misunderstanding": "1. 认为 queueMicrotask 和 setTimeout(fn, 0) 等价，实际上微任务优先级更高，在当前任务结束后立即执行，而 setTimeout 需要等所有微任务执行完并在下一个宏任务中执行\n2. 在微任务中不断添加新的微任务导致宏任务饥饿（Starvation），浏览器无法执行渲染",
+  "error_cases": [
+    {
+      "error": "微任务无限循环",
+      "description": "在微任务回调中不断调用 queueMicrotask，导致主线程被持续占用，页面无法渲染和响应",
+      "solution": "确保微任务链会终止，或改用 requestAnimationFrame/requestIdleCallback 进行分批处理"
+    },
+    {
+      "error": "浏览器兼容性",
+      "description": "旧版浏览器（如 IE11）不支持 queueMicrotask",
+      "solution": "使用 polyfill：const qM = typeof queueMicrotask === 'function' ? queueMicrotask : fn => Promise.resolve().then(fn);"
+    }
+  ],
+  "related_terms": ["event-loop", "promise", "request-animation-frame", "request-idle-callback"],
+  "tags": ["javascript", "核心", "事件循环", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

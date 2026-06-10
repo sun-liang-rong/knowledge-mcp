@@ -1,0 +1,20 @@
+{
+  "id": "langgraph_langgraph-timeout",
+  "term": "LangGraph Timeout",
+  "translation": "LangGraph超时",
+  "layer": "最佳实践层",
+  "category": "langgraph",
+  "difficulty": "intermediate",
+  "definition": "LangGraph中为LLM调用、工具执行和整个图运行设置超时限制的机制，防止长时间无响应阻塞系统。",
+  "实际_meaning": "在实际开发中用于防止LLM API长时间无响应、工具执行挂起、Agent陷入死循环等导致系统资源耗尽。",
+  "实际_meaning": "在实际开发中用于防止LLM API长时间无响应、工具执行挂起、Agent陷入死循环等导致系统资源耗尽。",
+  "when_used": "所有生产环境的Agent调用，特别是涉及外部API和工具执行的场景。",
+  "example": "from langchain_core.runnables import RunnableConfig\n\n# 设置LLM调用超时\nllm = ChatOpenAI(model='gpt-4', timeout=30)\n\n# 设置图运行超时\nconfig = RunnableConfig(\n  recursion_limit=25,\n  configurable={\"thread_id\": \"user-1\"}\n)\n\n# 在节点中设置超时\nimport asyncio\nasync def my_node(state):\n  try:\n    result = await asyncio.wait_for(\n      some_async_operation(),\n      timeout=10.0\n    )\n    return {\"result\": result}\n  except asyncio.TimeoutError:\n    return {\"error\": \"操作超时\"}",
+  "best_practices": ["为所有外部调用设置超时", "设置递归限制防止死循环", "超时后提供降级方案"],
+  "common_mistakes": ["未设置超时导致请求挂起", "超时时间设置不合理（太短导致正常请求失败）", "超时后未正确清理资源"],
+  "error_cases": [{"error": "图运行超时后无法恢复", "solution": "使用检查点保存中间状态，从上次成功的检查点恢复"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["langgraph_error-handling", "langgraph_node"], "next_skills": ["langgraph_fault-tolerance", "langgraph_retry"], "related_skills": ["langgraph_retry", "langgraph_fault-tolerance"], "scenarios": ["API超时", "死循环防护", "资源保护"]},
+  "related_terms": ["recursion-limit", "timeout", "asyncio.wait_for", "deadline"],
+  "tags": ["超时", "稳定性", "资源保护", "防护"],
+  "source": "LangGraph官方文档"
+}

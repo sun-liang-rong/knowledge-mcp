@@ -1,0 +1,20 @@
+{
+  "id": "react_react-portal-pattern",
+  "term": "Portal Pattern",
+  "translation": "传送门模式",
+  "layer": "概念层",
+  "category": "react",
+  "difficulty": "intermediate",
+  "definition": "使用ReactDOM.createPortal将子组件渲染到父组件DOM层级之外的DOM节点中的技术模式，常用于模态框、通知等。",
+  "实际_meaning": "在实际开发中用于模态框、Toast通知、Tooltip、下拉菜单等需要突破CSS层叠上下文和overflow限制的UI。",
+  "实际_meaning": "在实际开发中用于模态框、Toast通知、Tooltip、下拉菜单等需要突破CSS层叠上下文和overflow限制的UI。",
+  "when_used": "模态框、弹窗、通知、Tooltip、全屏遮罩、下拉菜单等需要脱离当前DOM层级的场景。",
+  "example": "function Modal({ children, onClose }) {\n  return ReactDOM.createPortal(\n    <div className=\"modal-overlay\" onClick={onClose}>\n      <div className=\"modal\" onClick={e => e.stopPropagation()}>\n        {children}\n      </div>\n    </div>,\n    document.body\n  )\n}",
+  "best_practices": ["事件冒泡仍然遵循React组件树而非DOM树", "使用CSS的pointer-events控制交互", "在SSR中检查document是否存在"],
+  "common_mistakes": ["以为Portal中的事件不会冒泡到父组件", "SSR时直接访问document报错", "Portal目标容器不存在"],
+  "error_cases": [{"error": "Portal在SSR时报document is not defined", "solution": "使用useEffect确保仅在客户端创建Portal，或使用动态导入"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["react_component", "react_dom"], "next_skills": ["react_modal-pattern", "react_tooltip"], "related_skills": ["react_component", "react_dom"], "scenarios": ["模态框", "通知", "Tooltip", "下拉菜单"]},
+  "related_terms": ["createPortal", "ReactDOM", "modal", "z-index"],
+  "tags": ["传送门", "DOM", "模式", "模态框"],
+  "source": "React官方文档"
+}

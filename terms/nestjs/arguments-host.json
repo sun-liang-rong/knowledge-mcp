@@ -1,0 +1,19 @@
+{
+  "id": "nestjs_arguments-host",
+  "term": "Arguments Host",
+  "translation": "参数宿主",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "封装当前请求/响应参数的宿主对象，提供跨传输层统一的参数访问接口",
+  "actual_meaning": "ExecutionContext的父接口，通过getArgs()获取原始参数数组。HTTP场景下args[0]=req, args[1]=res, args[2]=next。异常过滤器中使用最多",
+  "when_used": "异常过滤器中获取请求上下文、自定义拦截器中访问原始参数、跨传输层的通用处理",
+  "example": "@Catch()\nexport class AllExceptionsFilter implements ExceptionFilter {\n  catch(exception: unknown, host: ArgumentsHost) {\n    const ctx = host.switchToHttp();\n    const response = ctx.getResponse<Response>();\n    response.status(500).json({ message: exception.message });\n  }\n}",
+  "best_practices": ["在异常过滤器中优先使用ArgumentsHost", "使用switchToHttp/Ws/Rpc获取特定上下文", "通过getType()判断传输层类型"],
+  "common_mistakes": ["直接通过数组索引访问参数而不使用switchTo方法", "假设参数顺序在所有传输层中相同"],
+  "error_cases": [{"error": "args[0]在微服务中不是Request对象", "solution": "使用host.switchToHttp().getRequest()替代直接访问数组"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["execution-context"], "next_skills": ["base-exception-filter"], "related_skills": ["switch-to-http", "switch-to-ws", "switch-to-rpc"], "scenarios": ["异常处理", "跨传输层编程"]},
+  "related_terms": ["execution-context", "switch-to-http", "switch-to-ws", "switch-to-rpc"],
+  "tags": ["arguments", "host", "context", "transport"],
+  "source": "NestJS官方文档"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "git_git-stash-branch",
+  "term": "git stash branch",
+  "translation": "Git储藏分支恢复",
+  "layer": "术语层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "从储藏条目创建一个新分支，并在其上应用储藏的修改。解决在原分支上恢复stash可能冲突的问题。",
+  "actual_meaning": "stash branch创建一个基于储藏时提交点的新分支，然后在其上应用stash。这比直接stash pop更安全，因为新分支基于stash创建时的上下文，大幅减少冲突概率。",
+  "when_used": "1. stash pop出现冲突时\n2. 需要在独立分支上处理储藏的修改\n3. 从暂存的工作中开始新分支\n4. 确保stash应用在正确的上下文中\n5. 代码审查中提取临时修改",
+  "example": "```bash\n# 基本用法：从stash创建分支\ngit stash branch new-feature stash@{0}\n\n# 从特定stash创建分支\ngit stash branch fix-bug stash@{2}\n\n# 工作流程示例\ngit stash                    # 储藏当前修改\ngit checkout other-branch    # 切换分支做其他事\ngit checkout original-branch # 回来\ngit stash pop               # 如果冲突...\n# 改用branch方式\ngit stash branch stash-work stash@{0}\n# 在新分支上无冲突地应用\n\n# 从最新stash创建分支\ngit stash branch temp-fix\n\n# 查看stash列表选择\ngit stash list\n# stash@{0}: WIP on main: abc1234 Fix\ngit stash branch from-stash-0 stash@{0}\n\n# 删除已应用的stash\ngit stash drop stash@{0}\n```",
+  "best_practices": ["stash pop冲突时优先使用stash branch", "创建描述性的分支名", "应用后删除对应的stash条目"],
+  "common_mistakes": ["不指定stash编号导致使用错误的stash", "忘记删除已应用的stash", "在detached HEAD状态使用"],
+  "error_cases": [{"error": "branch already exists", "solution": "使用不同的分支名或先删除已有的同名分支"}, {"error": "stash does not exist", "solution": "用git stash list确认stash编号"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["stash", "git-branch"], "next_skills": [], "related_skills": ["git-worktree"], "scenarios": ["冲突处理", "并行开发"]},
+  "related_terms": ["stash", "git-branch", "git-worktree"],
+  "tags": ["git", "stash", "branch", "workflow"],
+  "source": "Git官方文档 git-stash(1)"
+}

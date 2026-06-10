@@ -1,0 +1,27 @@
+{
+  "id": "llm_embedding_model",
+  "term": "Embedding Model",
+  "translation": "嵌入模型",
+  "layer": "框架层",
+  "category": "llm",
+  "sub_category": "大语言模型",
+  "difficulty": "intermediate",
+  "definition": "嵌入模型是将文本转换为高维数值向量的模型，用于捕捉文本的语义信息，支持语义搜索、相似度计算等任务。",
+  "actual_meaning": "嵌入模型不生成文本，而是将输入映射为固定长度的浮点数向量。在RAG（检索增强生成）中，嵌入模型用于将文档和查询向量化，以便进行相似度检索。常用的模型有OpenAI text-embedding-3-small、BGE、M3E等。",
+  "when_used": "1. 构建RAG系统的文档检索模块\n2. 实现语义搜索功能\n3. 文本聚类和分类任务\n4. 计算文本相似度",
+  "example": "```python\nfrom openai import OpenAI\n\nclient = OpenAI()\n\n# 获取文本嵌入向量\nresponse = client.embeddings.create(\n    model=\"text-embedding-3-small\",\n    input=\"大语言模型改变了人工智能\"\n)\n\nvector = response.data[0].embedding\nprint(f\"向量维度: {len(vector)}\")\n```",
+  "common_misunderstanding": "1. 嵌入模型不能生成文本，它只输出数值向量\n2. 不同嵌入模型的向量维度不同，不能混用",
+  "error_cases": [
+    {
+      "error": "维度不匹配",
+      "description": "使用不同嵌入模型生成的向量进行相似度计算",
+      "solution": "确保所有文本使用同一嵌入模型生成向量"
+    }
+  ],
+  "related_terms": ["vector_database", "rag", "semantic_search"],
+  "tags": ["llm", "大语言模型", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "docker_docker-user",
+  "term": "Docker USER",
+  "translation": "Docker 用户指令",
+  "layer": "术语层",
+  "category": "docker",
+  "difficulty": "intermediate",
+  "definition": "Dockerfile 中的 USER 指令，指定后续指令和容器运行时的用户身份",
+  "actual_meaning": "设置容器进程的运行用户，避免以 root 身份运行应用，是容器安全的基本实践",
+  "when_used": "需要以非 root 用户运行应用以提高安全性时",
+  "example": "RUN groupadd -r appuser && useradd -r -g appuser appuser\nCOPY --chown=appuser:appuser . /app\nUSER appuser\nCMD [\"node\", \"server.js\"]",
+  "best_practices": ["始终以非 root 用户运行应用", "在 Dockerfile 末尾设置 USER", "使用 --chown 确保文件权限正确"],
+  "common_mistakes": ["在 USER 之后执行需要 root 权限的操作", "未创建用户导致 USER 指令失败", "忘记设置文件所有权导致权限错误"],
+  "error_cases": [{"error": "Permission denied when writing files", "solution": "使用 COPY --chown 设置正确的文件所有权，或在 USER 之前完成需要 root 的操作"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["dockerfile", "non-root-user"], "next_skills": ["docker-capabilities", "docker-read-only-rootfs"], "related_skills": ["non-root-user", "docker-capabilities"], "scenarios": ["容器安全加固", "生产镜像构建"]},
+  "related_terms": ["dockerfile", "non-root-user", "docker-security"],
+  "tags": ["security", "user", "permissions"],
+  "source": "Docker 官方文档"
+}

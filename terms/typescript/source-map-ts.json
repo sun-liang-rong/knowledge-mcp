@@ -1,0 +1,19 @@
+{
+  "id": "typescript_source_map_ts",
+  "term": "Source Map (TypeScript)",
+  "translation": "源码映射（TypeScript）",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "TypeScript 的 sourceMap 选项生成 .js.map 文件，将编译后的 JavaScript 映射回 TypeScript 源码，支持调试。",
+  "实际含义": "sourceMap: true 让调试器（浏览器 DevTools、Node.js inspector）能直接定位到 TypeScript 源码行，而非编译后的 JS。对开发和生产调试都很重要。",
+  "when_used": "开发调试、生产环境错误追踪、性能分析时。",
+  "example": "// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"sourceMap\": true,\n    \"inlineSources\": true  // 将源码内联到 source map\n  }\n}\n\n// 生产环境建议使用独立文件\n// .gitignore 中忽略 *.js.map\n// 上传 source map 到 Sentry 等错误追踪服务",
+  "best_practices": ["开发环境始终开启 sourceMap", "生产环境上传到错误追踪服务", "使用 inlineSources 方便调试"],
+  "common_mistakes": ["生产环境不生成 source map 导致无法追踪错误", "source map 文件暴露源码（通过错误追踪服务解决）", "混淆 sourceMap 和 declarationMap"],
+  "error_cases": [{"error": "断点无法命中 TypeScript 源码", "solution": "确认 sourceMap: true 且 .js.map 文件可访问"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["tsconfig"], "next_skills": ["declaration-map"], "related_skills": ["preserve-output"], "scenarios": ["调试", "错误追踪", "性能分析"]},
+  "related_terms": ["declaration-map"],
+  "tags": ["tsconfig", "debugging", "source-map"],
+  "source": "https://www.typescriptlang.org/tsconfig#sourceMap"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "github_github-workflow-inputs",
+  "term": "workflow inputs",
+  "translation": "GitHub工作流输入参数",
+  "layer": "术语层",
+  "category": "github",
+  "difficulty": "intermediate",
+  "definition": "GitHub Actions工作流的输入参数定义，支持在workflow_dispatch和workflow_call触发器中声明参数名称、类型、默认值和描述。",
+  "actual_meaning": "inputs定义了工作流接受的外部参数，支持string、boolean、number、choice等类型。通过${{ inputs.param_name }}在作业中引用。是构建灵活、可配置的CI/CD流水线的基础。",
+  "when_used": "1. 手动触发时传递自定义参数\n2. 可复用工作流的接口定义\n3. 条件化执行不同步骤\n4. 配置部署目标环境\n5. 控制构建选项",
+  "example": "```yaml\non:\n  workflow_dispatch:\n    inputs:\n      log_level:\n        description: 'Log level'\n        required: true\n        default: 'info'\n        type: choice\n        options:\n          - debug\n          - info\n          - warning\n          - error\n      run_tests:\n        description: 'Run tests before deploy'\n        required: false\n        type: boolean\n        default: true\n      target_port:\n        description: 'Application port'\n        required: false\n        type: number\n        default: 3000\n      image_tag:\n        description: 'Docker image tag'\n        required: true\n        type: string\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Set log level\n        run: echo \"LOG_LEVEL=${{ inputs.log_level }}\" >> $GITHUB_ENV\n\n      - name: Run tests\n        if: inputs.run_tests\n        run: npm test\n\n      - name: Build\n        run: |\n          docker build \\\n            --build-arg PORT=${{ inputs.target_port }} \\\n            -t app:${{ inputs.image_tag }} .\n```",
+  "best_practices": ["为每个input添加description", "设置合理的default值", "使用type约束输入格式"],
+  "common_mistakes": ["choice类型的options值不匹配", "number类型在表达式中是字符串", "required参数未提供默认值"],
+  "error_cases": [{"error": "Input required but not provided", "solution": "在dispatch或call时提供所有required参数"}, {"error": "Invalid input type", "solution": "检查input类型与传入值的匹配"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["github-workflow-dispatch"], "next_skills": ["github-workflow-outputs"], "related_skills": ["github-workflow-call"], "scenarios": ["参数化CI/CD", "可复用工作流"]},
+  "related_terms": ["github-workflow-dispatch", "github-workflow-call", "github-workflow-outputs"],
+  "tags": ["github", "actions", "inputs", "parameters"],
+  "source": "GitHub Actions文档 workflow_dispatch inputs"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "python_subprocess",
+  "term": "subprocess",
+  "translation": "子进程模块",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "intermediate",
+  "definition": "subprocess模块用于创建和管理子进程，执行外部命令并与其进行输入/输出交互。",
+  "actual_meaning": "在Python中调用系统命令、其他程序或脚本的标准方式，替代os.system。",
+  "when_used": "调用系统工具、执行shell命令、管道操作、自动化脚本。",
+  "example": "import subprocess\nresult = subprocess.run(['ls', '-la'], capture_output=True, text=True)\nprint(result.stdout)",
+  "best_practices": [
+    "优先使用subprocess.run()而非旧的Popen",
+    "使用列表参数而非shell=True避免命令注入",
+    "设置timeout防止进程挂起"
+  ],
+  "common_mistakes": [
+    "使用shell=True导致命令注入风险",
+    "不检查returncode导致错误被忽略"
+  ],
+  "error_cases": [
+    {"error": "subprocess.TimeoutExpired", "solution": "增加timeout参数或优化命令执行时间"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["python_basics"], "next_skills": ["asyncio", "multiprocessing"], "related_skills": ["os-module", "shutil"], "scenarios": ["系统自动化", "CI/CD脚本"]},
+  "related_terms": ["threading-lock", "multiprocessing"],
+  "tags": ["系统调用", "进程管理", "Shell命令"],
+  "source": "Python标准库"
+}

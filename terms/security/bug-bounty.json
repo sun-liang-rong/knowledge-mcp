@@ -1,0 +1,19 @@
+{
+  "id": "security_bug_bounty",
+  "term": "Bug Bounty",
+  "translation": "漏洞赏金计划",
+  "layer": "架构层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "漏洞赏金计划是组织邀请安全研究人员发现并报告安全漏洞的激励机制，提供经济奖励换取漏洞的负责任披露。",
+  "actual_meaning": "Bug Bounty 是补充传统安全测试的重要方式，通过众包安全测试扩大漏洞发现的覆盖面，主要平台有 HackerOne 和 Bugcrowd。",
+  "when_used": "组织安全测试、漏洞发现、安全社区协作、安全预算优化。",
+  "example": "# HackerOne 报告示例\nTitle: SQL Injection in /api/users endpoint\nSeverity: Critical (CVSS 9.8)\nSteps to Reproduce:\n1. Login as regular user\n2. Send GET /api/users?id=1' OR '1'='1\n3. Observe full user data dump",
+  "best_practices": ["制定清晰的范围和规则", "合理设置奖励等级", "及时响应和处理报告"],
+  "common_mistakes": ["范围定义不清导致争议", "响应过慢挫伤研究者积极性", "奖励不合理导致研究者流失"],
+  "error_cases": [{"error": "报告被质疑超出范围", "solution": "明确计划范围和排除项，使用 HackerOne 的标准范围模板"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["penetration-testing"], "next_skills": ["responsible-disclosure", "red-team-ops"], "related_skills": ["responsible-disclosure", "cve-process"], "scenarios": ["漏洞发现", "安全众测", "安全社区"]},
+  "related_terms": ["responsible-disclosure", "cve-process", "cvss-scoring"],
+  "tags": ["security", "bug-bounty", "disclosure"],
+  "source": "https://www.hackerone.com/"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "react_zod",
+  "term": "Zod",
+  "translation": "Zod 数据验证",
+  "layer": "框架层",
+  "category": "react",
+  "sub_category": "数据验证",
+  "difficulty": "intermediate",
+  "definition": "Zod是一个TypeScript优先的数据验证库，通过声明式Schema定义数据结构，自动推断TypeScript类型，支持运行时验证和编译时类型检查的统一。",
+  "actual_meaning": "Zod的核心理念是「定义一次，同时获得类型和验证」。通过z.object、z.string等API定义Schema，TypeScript自动推断出对应的类型（通过z.infer），运行时则用于验证数据是否符合Schema。Zod广泛用于表单验证（配合React Hook Form）、API请求/响应验证（配合tRPC、TanStack Router）、环境变量验证等场景。v4版本大幅减小了bundle体积，提升了性能。",
+  "when_used": "1. TypeScript项目需要统一类型定义和运行时验证\n2. 表单验证场景，与React Hook Form集成\n3. API数据验证，确保请求和响应符合预期结构\n4. 环境变量验证，确保启动时配置正确",
+  "example": "```typescript\nimport { z } from 'zod';\n\n// 定义Schema\nconst UserSchema = z.object({\n  name: z.string().min(2).max(50),\n  email: z.string().email(),\n  age: z.number().int().positive().optional(),\n  role: z.enum(['admin', 'user', 'guest']),\n  tags: z.array(z.string()).default([]),\n});\n\n// 自动推断TypeScript类型\ntype User = z.infer<typeof UserSchema>;\n// 等同于:\n// type User = {\n//   name: string;\n//   email: string;\n//   age?: number;\n//   role: 'admin' | 'user' | 'guest';\n//   tags: string[];\n// }\n\n// 运行时验证\nconst result = UserSchema.safeParse({\n  name: '张三',\n  email: 'zhangsan@example.com',\n  role: 'admin',\n});\n\nif (result.success) {\n  console.log(result.data); // 类型安全的User对象\n} else {\n  console.error(result.error.format()); // 详细的错误信息\n}\n\n// 与环境变量验证配合\nconst EnvSchema = z.object({\n  DATABASE_URL: z.string().url(),\n  NODE_ENV: z.enum(['development', 'production', 'test']),\n  PORT: z.coerce.number().default(3000),\n});\n\nconst env = EnvSchema.parse(process.env);\n```",
+  "common_misunderstanding": "1. 认为Zod只是前端表单验证库，实际上它广泛用于Node.js后端、API验证、配置验证等场景\n2. 在运行时使用z.infer定义类型而非从Schema推断，导致类型和验证逻辑不一致",
+  "error_cases": [
+    {
+      "error": "ZodError: Expected string, received number",
+      "description": "Schema定义的类型与实际数据不匹配",
+      "solution": "使用z.coerce进行类型转换（如z.coerce.string()），或在数据源处确保类型正确"
+    }
+  ],
+  "related_terms": ["react_react-hook-form", "react_tanstack-router"],
+  "tags": ["react", "数据验证", "TypeScript", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

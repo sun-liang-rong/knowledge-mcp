@@ -1,0 +1,28 @@
+{
+  "id": "backend_graceful_shutdown",
+  "term": "Graceful Shutdown",
+  "translation": "优雅停机",
+  "layer": "概念层",
+  "category": "backend",
+  "difficulty": "intermediate",
+  "definition": "优雅停机是服务收到终止信号后，完成处理中的请求、释放资源后再退出的过程。",
+  "actual_meaning": "避免强制终止导致请求中断、数据不一致或资源泄露，是生产服务的基本要求。",
+  "when_used": "服务部署更新、Pod缩容、进程重启。",
+  "example": "import signal\n\ndef shutdown_handler(sig, frame):\n    server.stop()       # 停止接受新连接\n    wait_for_requests() # 等待处理中的请求完成\n    db.close()          # 关闭数据库连接\n\nsignal.signal(signal.SIGTERM, shutdown_handler)",
+  "best_practices": [
+    "捕获SIGTERM信号触发停机流程",
+    "先从负载均衡器摘除再等待连接排空",
+    "设置最大等待超时避免无限等待"
+  ],
+  "common_mistakes": [
+    "未处理SIGTERM导致容器被强制杀死",
+    "停机时未关闭数据库连接导致连接泄露"
+  ],
+  "error_cases": [
+    {"error": "部署时部分请求返回502", "solution": "配置preStop钩子和terminationGracePeriodSeconds"}
+  ],
+  "skill_tree": {"level": "mid", "prerequisites": ["health-check"], "next_skills": ["zero-downtime-deployment", "kubernetes"], "related_skills": ["load-balancing", "monitoring"], "scenarios": ["服务部署", "Pod管理"]},
+  "related_terms": ["health-check", "load-balancing"],
+  "tags": ["运维", "部署", "可靠性"],
+  "source": "Kubernetes最佳实践"
+}

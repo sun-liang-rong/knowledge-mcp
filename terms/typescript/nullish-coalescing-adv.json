@@ -1,0 +1,19 @@
+{
+  "id": "typescript_nullish_coalescing_adv",
+  "term": "Nullish Coalescing (Advanced)",
+  "translation": "空值合并（进阶）",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "空值合并操作符 ?? 的进阶用法，包括与可选链结合、逻辑赋值、类型收窄效果和与逻辑或的区别。",
+  "actual_meaning": "?? 仅在左侧为 null 或 undefined 时返回右侧值，不处理其他 falsy 值（0、''、false）。进阶用法：1) ??= 逻辑赋值；2) 与 ?. 结合的链式默认值模式；3) 在类型收窄中排除 null/undefined；4) 与 || 的精确区别。",
+  "when_used": "1. 提供默认值但保留 0 和空字符串\n2. 配置合并\n3. 可选属性的默认值\n4. 链式 fallback 逻辑",
+  "example": "```typescript\n// ?? 与 || 的区别\nconst a = 0 ?? 42; // 0（null/undefined 才触发）\nconst b = 0 || 42; // 42（falsy 就触发）\nconst c = '' ?? 'default'; // ''\nconst d = '' || 'default'; // 'default'\nconst e = false ?? true; // false\nconst f = false || true; // true\n\n// ??= 逻辑赋值（仅当左侧为 null/undefined 时赋值）\nlet config = { timeout: 0 };\nconfig.timeout ??= 5000; // 不赋值，因为 0 不是 null/undefined\nlet opts: { retries?: number } = {};\nopts.retries ??= 3; // 赋值，因为 undefined\n\n// 链式 fallback\nfunction getTheme(user?: { theme?: string }) {\n  return user?.theme ?? localStorage.getItem('theme') ?? 'system';\n}\n\n// 类型收窄\ntype Options = {\n  cache?: boolean;\n  timeout?: number | null;\n};\n\nfunction mergeOptions(opts: Options) {\n  const cache = opts.cache ?? true; // boolean（排除了 undefined）\n  const timeout = opts.timeout ?? 3000; // number（排除了 undefined 和 null）\n  return { cache, timeout };\n}\n\n// ?? 链式模式\nfunction getApiUrl() {\n  return process.env.API_URL\n    ?? globalConfig?.apiUrl\n    ?? 'https://default-api.example.com';\n}\n```",
+  "best_practices": ["需要区分 0 和 undefined 时使用 ?? 而非 ||", "使用 ??= 简化条件赋值", "链式 ?? 提供多级 fallback", "配合 ?. 实现完整的 null 安全模式"],
+  "common_mistakes": ["混淆 ?? 和 || 的行为（0、''、false 处理不同）", "?? 不能与 && 或 || 直接组合（需要括号）", "误以为 ?? 处理所有 falsy 值", "在不需要区分 falsy 值时过度使用 ??"],
+  "error_cases": [{"error": "Unexpected token, expected \",\"", "solution": "?? 与 && 或 || 混用需要加括号：(a ?? b) || c"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["strict-null-checks", "optional-chaining"], "next_skills": ["logical-assignment"], "related_skills": ["optional-chaining-adv", "non-null-assertion"], "scenarios": ["默认值", "配置合并", "null 安全"]},
+  "related_terms": ["optional-chaining", "nullish-coalescing", "logical-assignment"],
+  "tags": ["typescript", "ES2020", "null 安全", "空值合并"],
+  "source": "开发者知识图谱"
+}

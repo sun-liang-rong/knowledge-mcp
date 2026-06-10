@@ -1,0 +1,19 @@
+{
+  "id": "cloud_aws_lambda_edge",
+  "term": "AWS Lambda@Edge",
+  "translation": "AWS Lambda边缘计算",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "在CloudFront边缘节点上运行Lambda函数的无服务器计算服务，支持在请求/响应的四个阶段执行自定义逻辑。",
+  "actual_meaning": "Lambda@Edge将Lambda函数部署到全球CloudFront边缘节点，实现低延迟的边缘计算。支持四个触发点：Viewer Request（查看者请求）、Origin Request（源站请求）、Origin Response（源站响应）、Viewer Response（查看者响应）。适合URL重写、A/B测试、身份验证、内容个性化等场景。",
+  "when_used": "1. 根据地理位置重定向用户\n2. 在边缘实现身份验证\n3. URL重写和路由\n4. A/B测试和内容个性化\n5. 边缘端的请求/响应修改",
+  "example": "```javascript\n// Lambda@Edge函数（Origin Request触发）\nexports.handler = async (event) => {\n  const request = event.Records[0].cf.request;\n  const headers = request.headers;\n\n  // 根据地理位置重定向\n  const country = headers['cloudfront-viewer-country']\n    ? headers['cloudfront-viewer-country'][0].value\n    : 'US';\n\n  if (country === 'CN') {\n    request.uri = '/zh' + request.uri;\n  }\n\n  return request;\n};\n```",
+  "best_practices": ["函数执行时间控制在5秒内（Viewer触发）或30秒内（Origin触发）", "避免在Lambda@Edge中执行复杂计算", "使用环境变量区分不同环境"],
+  "common_mistakes": ["函数超时导致CloudFront返回504错误", "函数部署区域错误（必须us-east-1）", "未考虑Lambda@Edge的限制（如无VPC支持）"],
+  "error_cases": [{"error": "Function timeout", "solution": "优化函数性能，减少外部调用"}, {"error": "Deployment region error", "solution": "Lambda@Edge函数必须在us-east-1区域创建"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["lambda", "cloudfront"], "next_skills": [], "related_skills": ["cloud_run"], "scenarios": ["边缘计算", "CDN自定义逻辑"]},
+  "related_terms": ["cloud_lambda"],
+  "tags": ["cloud", "AWS", "Lambda", "边缘计算", "CloudFront"],
+  "source": "开发者知识图谱"
+}

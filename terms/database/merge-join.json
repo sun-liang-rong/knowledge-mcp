@@ -1,0 +1,19 @@
+{
+  "id": "database_merge-join",
+  "term": "Merge Join",
+  "translation": "归并连接",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "对两个已排序的输入进行归并匹配的连接算法，类似归并排序的合并步骤",
+  "actual_meaning": "需要输入有序，适合已排序数据或可利用索引排序的场景，复杂度为O(n+m)",
+  "when_used": "有序数据连接、大表等值连接、范围连接",
+  "example": "-- Merge Join示意\n-- 两个输入已按连接列排序\n-- 同时遍历两个有序序列，匹配则输出\nSELECT * FROM orders o\nJOIN customers c ON o.customer_id = c.id\nORDER BY o.customer_id; -- 利用排序",
+  "best_practices": ["利用索引避免额外排序", "适合大表等值连接"],
+  "common_mistakes": ["输入未排序导致需要额外排序操作"],
+  "error_cases": [{"error": "排序操作消耗大量内存和IO", "solution": "确保连接列有排序索引"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["排序算法", "SQL连接"], "next_skills": ["sort-merge-join"], "related_skills": ["hash-join", "nested-loop-join"], "scenarios": ["大表连接", "有序数据"]},
+  "related_terms": ["sort-merge-join", "hash-join", "nested-loop-join"],
+  "tags": ["连接", "算法", "排序"],
+  "source": "数据库内部原理"
+}

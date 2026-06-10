@@ -1,0 +1,19 @@
+{
+  "id": "backend_graphql_relay",
+  "term": "GraphQL Relay",
+  "translation": "GraphQL Relay",
+  "layer": "框架层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "Relay 是 Facebook 开源的 GraphQL 客户端框架，提供标准化的分页、缓存和数据获取模式。",
+  "actual_meaning": "Relay 定义了一套 GraphQL Schema 规范（Connection 规范），确保客户端和服务器的一致性。",
+  "when_used": "React 应用使用 GraphQL、需要标准化分页、需要强大的客户端缓存。",
+  "example": "// Relay 查询\nconst usersQuery = graphql`\n  query UsersQuery($first: Int!, $after: String) {\n    users(first: $first, after: $after) {\n      edges {\n        node {\n          id\n          name\n        }\n        cursor\n      }\n      pageInfo {\n        hasNextPage\n        endCursor\n      }\n    }\n  }\n`;",
+  "best_practices": ["遵循 Relay Connection 规范", "使用 fragment 定义数据依赖", "合理使用 refetch 和 pagination container"],
+  "common_mistakes": ["未遵循 Connection 规范", "fragment 过度嵌套", "缓存策略不合理"],
+  "error_cases": [{"error": "Relay: Expected a connection", "solution": "确保 Schema 遵循 Relay Connection 规范"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["graphql", "graphql-cursor-pagination"], "next_skills": ["graphql-federation"], "related_skills": ["graphql-cursor-pagination"], "scenarios": ["React GraphQL 应用", "标准化分页", "客户端缓存"]},
+  "related_terms": ["graphql", "relay", "react", "pagination"],
+  "tags": ["graphql", "relay", "react", "client"],
+  "source": "Relay Documentation"
+}

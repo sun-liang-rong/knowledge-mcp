@@ -1,0 +1,19 @@
+{
+  "id": "codex_codex-token-counting",
+  "term": "Codex Token Counting",
+  "translation": "Codex Token计数",
+  "layer": "术语层",
+  "category": "codex",
+  "difficulty": "intermediate",
+  "definition": "计算Codex API请求和响应中的token数量，用于估算成本、管理上下文窗口和优化使用效率。",
+  "actual_meaning": "Token是Codex模型处理文本的基本单位，英文约4字符/token，中文约2字符/token。准确计数token对于成本控制和上下文管理至关重要。OpenAI提供tiktoken库进行精确计算。",
+  "when_used": "1. 估算API调用成本\n2. 确保不超出上下文限制\n3. 优化prompt长度\n4. 监控使用量\n5. 实现自动截断策略",
+  "example": "```python\nimport tiktoken\n\n# 方法1: 使用tiktoken计算\ndef num_tokens_from_string(string: str, model: str = \"gpt-4\") -> int:\n    encoding = tiktoken.encoding_for_model(model)\n    num_tokens = len(encoding.encode(string))\n    return num_tokens\n\n# 方法2: 计算完整消息的token数\ndef num_tokens_from_messages(messages: list, model: str = \"gpt-4\") -> int:\n    encoding = tiktoken.encoding_for_model(model)\n    tokens_per_message = 3  # 每条消息的固定开销\n    tokens_per_name = 1     # name字段的开销\n\n    num_tokens = 0\n    for message in messages:\n        num_tokens += tokens_per_message\n        for key, value in message.items():\n            num_tokens += len(encoding.encode(value))\n            if key == \"name\":\n                num_tokens += tokens_per_name\n    num_tokens += 3  # 回复的priming\n    return num_tokens\n\n# 方法3: 使用API返回的usage字段\nresponse = client.chat.completions.create(...)\nprint(f\"Prompt tokens: {response.usage.prompt_tokens}\")\nprint(f\"Completion tokens: {response.usage.completion_tokens}\")\nprint(f\"Total tokens: {response.usage.total_tokens}\")\n\n# 中英文token对比\nprint(num_tokens_from_string(\"Hello world\"))  # 约2\nprint(num_tokens_from_string(\"你好世界\"))  # 约2-4\nprint(num_tokens_from_string(\"Hello 你好\"))  # 约3\n```",
+  "best_practices": ["在发送前计算token避免超限", "使用usage字段获取实际消耗", "建立token使用监控"],
+  "common_mistakes": ["用字符数除以4估算中文token", "忽略消息格式的固定开销", "不考虑function/tool定义的token消耗"],
+  "error_cases": [{"error": "Token count mismatch", "solution": "确认使用正确的encoding模型"}, {"error": "Cost超出预算", "solution": "实现token预算控制和告警"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["codex-context-window"], "next_skills": ["codex-cost-calculation"], "related_skills": ["codex-memory-management"], "scenarios": ["成本控制", "性能优化"]},
+  "related_terms": ["codex-context-window", "codex-cost-calculation"],
+  "tags": ["codex", "tokens", "counting", "cost"],
+  "source": "OpenAI Cookbook Token计数"
+}

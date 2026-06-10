@@ -1,0 +1,24 @@
+{
+  "id": "nodejs_tsup",
+  "term": "tsup",
+  "translation": "tsup打包工具",
+  "layer": "框架层",
+  "category": "nodejs",
+  "sub_category": "Node.js",
+  "difficulty": "intermediate",
+  "definition": "基于esbuild的零配置TypeScript打包工具，专注于npm包的构建发布，自动生成CJS和ESM双格式产物及类型声明文件。",
+  "actual_meaning": "tsup解决了TypeScript库发布的核心痛点：自动生成CJS/ESM双格式、自动处理类型声明、零配置开箱即用。它底层使用esbuild实现极速构建，同时用tsc生成.d.ts类型文件，是当前发布npm包最受欢迎的打包方案之一。",
+  "when_used": "1. 发布npm包需要同时支持CJS和ESM\n2. TypeScript库需要自动生成类型声明\n3. 需要零配置的库打包方案\n4. 替代复杂的Rollup/Webpack库打包配置",
+  "example": "```javascript\n// tsup.config.ts\nimport { defineConfig } from 'tsup';\n\nexport default defineConfig({\n  entry: ['src/index.ts'],\n  format: ['cjs', 'esm'],\n  dts: true,\n  splitting: false,\n  sourcemap: true,\n  clean: true,\n  minify: true,\n  external: ['react'],\n});\n// package.json中:\n// \"main\": \"./dist/index.cjs\",\n// \"module\": \"./dist/index.mjs\",\n// \"types\": \"./dist/index.d.ts\"\n// 运行: tsup\n```",
+  "common_misunderstanding": "1. 误以为tsup是一个通用构建工具，实际上它专为npm库打包设计，不适合应用打包\n2. 误以为dts: true可以处理所有类型情况，实际上复杂的泛型和条件类型可能需要额外配置",
+  "error_cases": [
+    {"error": "DTS generation failed", "description": "类型声明生成失败", "solution": "检查tsconfig.json配置，确保composite和declaration选项正确设置"},
+    {"error": "Module not found in ESM output", "description": "ESM产物中模块引用路径不正确", "solution": "在package.json中配置exports字段，明确cjs和esm的入口"}
+  ],
+  "related_terms": ["esbuild", "rollup", "unbuild", "vite"],
+  "tags": ["nodejs", "Node.js", "bundler", "library", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

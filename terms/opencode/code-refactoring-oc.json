@@ -1,0 +1,19 @@
+{
+  "id": "opencode_code-refactoring-oc",
+  "term": "Code Refactoring",
+  "translation": "代码重构",
+  "layer": "最佳实践层",
+  "category": "opencode",
+  "difficulty": "intermediate",
+  "definition": "使用编辑器工具安全地修改代码结构而不改变其外部行为的技术。",
+  "actual_meaning": "现代编辑器通过 LSP 提供可靠的自动化重构操作，如重命名、提取函数、移动代码等，确保所有引用同步更新。",
+  "when_used": "改善代码结构、消除代码异味、或进行大规模代码整理时。",
+  "example": "```typescript\n// VS Code 重构操作:\n// 1. 重命名符号 (F2)\nfunction calculateTotal(items: Item[]): number {\n  return items.reduce((sum, item) => sum + item.price, 0);\n}\n// F2 -> rename to calculateOrderTotal\n\n// 2. 提取函数 (Ctrl+Shift+R -> Extract to function)\nfunction processOrder(order: Order) {\n  // 选中这段代码提取为独立函数\n  const subtotal = order.items.reduce((sum, item) => sum + item.price * item.qty, 0);\n  const tax = subtotal * 0.1;\n  const total = subtotal + tax;\n  return { subtotal, tax, total };\n}\n\n// 3. 提取变量\n// 选中表达式 -> Extract to variable\n\n// 4. 内联变量/函数\n// Inline variable/function\n```",
+  "best_practices": ["使用编辑器重构而非手动修改", "重构前确保有测试覆盖", "小步重构，频繁验证"],
+  "common_mistakes": ["手动重命名导致遗漏引用", "大范围重构后不运行测试"],
+  "error_cases": [{"error": "Rename failed", "solution": "检查符号是否在语言服务器索引中"}, {"error": "Refactoring broke code", "solution": "使用版本控制回滚并分步重构"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["code-navigation"], "next_skills": ["code-actions"], "related_skills": ["code-navigation", "code-actions"], "scenarios": ["代码清理", "架构优化", "技术债处理"]},
+  "related_terms": ["code-navigation", "code-actions"],
+  "tags": ["refactoring", "code-quality", "lsp"],
+  "source": "https://code.visualstudio.com/docs/editor/refactoring"
+}

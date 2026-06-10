@@ -1,0 +1,19 @@
+{
+  "id": "vue_use_preferred_languages",
+  "term": "usePreferredLanguages",
+  "translation": "usePreferredLanguages 偏好语言钩子",
+  "layer": "框架层",
+  "category": "vue",
+  "difficulty": "beginner",
+  "definition": "VueUse 提供的组合式函数，响应式地获取用户浏览器的偏好语言列表。",
+  "actual_meaning": "usePreferredLanguages 封装了 navigator.languages，返回用户偏好的语言数组，用于国际化。",
+  "when_used": "自动语言检测、i18n 初始化、多语言内容推荐。",
+  "example": "import { usePreferredLanguages } from '@vueuse/core';\n\nconst languages = usePreferredLanguages();\n\n// 自动选择语言\nconst defaultLocale = computed(() => {\n  const preferred = languages.value[0];\n  if (preferred.startsWith('zh')) return 'zh-CN';\n  if (preferred.startsWith('ja')) return 'ja';\n  return 'en';\n});",
+  "best_practices": ["配合 vue-i18n 使用", "提供 fallback 语言", "尊重用户的语言偏好"],
+  "common_mistakes": ["只取第一个语言", "未处理语言变体（zh-CN vs zh-TW）", "语言映射不完整"],
+  "error_cases": [{"error": "语言检测不准确", "solution": "检查完整的语言列表，处理语言变体"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["use-dark-mode"], "next_skills": ["use-color-scheme"], "related_skills": ["vue-i18n"], "scenarios": ["自动语言选择", "i18n 初始化", "多语言推荐"]},
+  "related_terms": ["vue", "vueuse", "i18n", "language"],
+  "tags": ["vue", "vueuse", "i18n", "language"],
+  "source": "VueUse 官方文档"
+}

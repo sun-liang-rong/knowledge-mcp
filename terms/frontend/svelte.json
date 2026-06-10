@@ -1,0 +1,51 @@
+{
+  "id": "frontend_svelte",
+  "term": "Svelte",
+  "translation": "Svelte",
+  "category": "frontend",
+  "sub_category": "前端框架",
+  "difficulty": "intermediate",
+  "definition": "编译时前端框架，将组件编译为高效的原生JavaScript。",
+  "实际含义": "Svelte是一种新型前端框架，它在编译时将组件转换为高效的命令式代码，而不是在运行时使用虚拟DOM。这意味着Svelte应用体积更小、性能更好。Svelte的语法简洁直观，学习曲线低。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["javascript", "html", "css"],
+    "next_skills": ["sveltekit", "state_management"],
+    "related_skills": ["frontend", "react", "vue"],
+    "scenarios": ["高性能应用", "小型项目", "嵌入式组件"]
+  },
+  "when_used": [
+    "需要高性能前端时",
+    "构建小型应用时",
+    "需要小体积bundle时",
+    "快速原型开发时"
+  ],
+  "example": "```svelte\n<!-- 1. 基础组件 -->\n<script>\n  let name = 'World';\n  let count = 0;\n  \n  function increment() {\n    count += 1;\n  }\n</script>\n\n<h1>Hello {name}!</h1>\n<p>Count: {count}</p>\n<button on:click={increment}>Increment</button>\n\n<style>\n  h1 {\n    color: purple;\n  }\n</style>\n\n<!-- 2. 响应式声明 -->\n<script>\n  let count = 0;\n  \n  // 响应式声明\n  $: doubled = count * 2;\n  $: quadrupled = doubled * 2;\n  \n  // 响应式语句\n  $: if (count > 10) {\n    console.log('Count is getting high!');\n  }\n  \n  function increment() {\n    count += 1;\n  }\n</script>\n\n<button on:click={increment}>Count: {count}</button>\n<p>Doubled: {doubled}</p>\n<p>Quadrupled: {quadrupled}</p>\n\n<!-- 3. Props -->\n<script>\n  export let name;\n  export let greeting = 'Hello';\n</script>\n\n<h1>{greeting}, {name}!</h1>\n\n<!-- 使用 -->\n<Greeting name=\"John\" greeting=\"Hi\" />\n\n<!-- 4. 事件 -->\n<script>\n  function handleClick(event) {\n    console.log('Clicked!', event);\n  }\n  \n  function handleKeydown(event) {\n    if (event.key === 'Enter') {\n      console.log('Enter pressed');\n    }\n  }\n</script>\n\n<button on:click={handleClick}>Click me</button>\n<input on:keydown={handleKeydown} />\n\n<!-- 5. 绑定 -->\n<script>\n  let name = '';\n  let checked = false;\n  let selected = 'apple';\n  let items = [];\n</script>\n\n<input bind:value={name} />\n<input type=\"checkbox\" bind:checked={checked} />\n<select bind:value={selected}>\n  <option>apple</option>\n  <option>banana</option>\n</select>\n\n<!-- 6. 生命周期 -->\n<script>\n  import { onMount, onDestroy, beforeUpdate, afterUpdate } from 'svelte';\n  \n  onMount(() => {\n    console.log('Component mounted');\n    \n    // 返回清理函数\n    return () => {\n      console.log('Component destroyed');\n    };\n  });\n  \n  beforeUpdate(() => {\n    console.log('Before update');\n  });\n  \n  afterUpdate(() => {\n    console.log('After update');\n  });\n</script>\n\n<!-- 7. Store -->\n<script>\n  import { writable, derived, readable } from 'svelte/store';\n  \n  // 可写Store\n  const count = writable(0);\n  \n  // 派生Store\n  const doubled = derived(count, $count => $count * 2);\n  \n  // 只读Store\n  const time = readable(new Date(), function start(set) {\n    const interval = setInterval(() => {\n      set(new Date());\n    }, 1000);\n    \n    return function stop() {\n      clearInterval(interval);\n    };\n  });\n  \n  function increment() {\n    count.update(n => n + 1);\n  }\n</script>\n\n<button on:click={increment}>{$count}</button>\n<p>Doubled: {$doubled}</p>\n<p>Time: {$time}</p>\n\n<!-- 8. 条件渲染 -->\n<script>\n  let loggedIn = false;\n</script>\n\n{#if loggedIn}\n  <p>Welcome back!</p>\n{:else}\n  <p>Please log in</p>\n{/if}\n\n<!-- 9. 列表渲染 -->\n<script>\n  let items = [\n    { id: 1, name: 'Apple' },\n    { id: 2, name: 'Banana' },\n    { id: 3, name: 'Cherry' }\n  ];\n</script>\n\n{#each items as item (item.id)}\n  <div>{item.name}</div>\n{/each}\n\n<!-- 10. 插槽 -->\n<!-- Card.svelte -->\n<div class=\"card\">\n  <slot /> <!-- 默认插槽 -->\n  <slot name=\"footer\" /> <!-- 命名插槽 -->\n</div>\n\n<!-- 使用 -->\n<Card>\n  <p>Card content</p>\n  <div slot=\"footer\">Footer content</div>\n</Card>\n\n<!-- 11. 动画 -->\n<script>\n  import { fade, fly, slide } from 'svelte/transition';\n  import { tweened } from 'svelte/motion';\n  \n  let visible = false;\n  \n  const progress = tweened(0, {\n    duration: 400,\n    easing: cubicOut\n  });\n</script>\n\n{#if visible}\n  <div transition:fade>Fading content</div>\n  <div transition:fly={{ y: 200 }}>Flying content</div>\n{/if}\n\n<button on:click={() => visible = !visible}>Toggle</button>\n\n<!-- 12. Context API -->\n<script>\n  import { setContext, getContext } from 'svelte';\n  \n  // 设置Context\n  setContext('theme', {\n    dark: false,\n    toggle: () => {}\n  });\n  \n  // 获取Context\n  const theme = getContext('theme');\n</script>\n```",
+  "common_misunderstanding": [
+    "Svelte不适合大型项目：SvelteKit支持大型应用",
+    "Svelte没有生态：Svelte生态正在快速发展",
+    "Svelte语法奇怪：Svelte语法更接近原生HTML/JS"
+  ],
+  "error_cases": [
+    {
+      "error": "响应式不更新",
+      "description": "变量变化但视图没有更新",
+      "solution": "使用$:响应式声明，或使用Store"
+    },
+    {
+      "error": "编译错误",
+      "description": "Svelte编译失败",
+      "solution": "检查语法，确保正确使用Svelte特性"
+    },
+    {
+      "error": "Store订阅问题",
+      "description": "Store更新但组件没有重新渲染",
+      "solution": "使用$store语法自动订阅"
+    }
+  ],
+  "related_terms": ["sveltekit", "frontend", "react", "vue", "compiler"],
+  "tags": ["前端", "Svelte", "框架", "编译器"],
+  "source": "Svelte官方文档, SvelteKit文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

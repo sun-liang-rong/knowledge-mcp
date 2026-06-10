@@ -1,0 +1,19 @@
+{
+  "id": "database_merge-replication",
+  "term": "Merge Replication",
+  "translation": "合并复制",
+  "layer": "架构层",
+  "category": "database",
+  "difficulty": "advanced",
+  "definition": "允许多个节点独立修改数据并在同步时自动合并变更的复制方式",
+  "actual_meaning": "SQL Server的特性，使用触发器追踪变更，同步时使用冲突解决器自动或手动处理冲突",
+  "when_used": "离线客户端同步、多站点数据分发、移动应用",
+  "example": "-- SQL Server Merge Replication\n-- 发布端\nEXEC sp_addmergepublication\n  @publication = 'MyPublication';\n\n-- 订阅端\nEXEC sp_addmergesubscription\n  @publication = 'MyPublication',\n  @subscriber = 'SubscriberServer';",
+  "best_practices": ["定义清晰的冲突解决策略", "监控合并代理状态", "定期验证数据一致性"],
+  "common_mistakes": ["冲突解决规则不当导致数据丢失", "不监控合并代理失败"],
+  "error_cases": [{"error": "合并复制冲突导致数据不一致", "solution": "使用冲突查看器手动解决或调整冲突解决优先级"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["SQL Server", "复制"], "next_skills": ["conflict-resolution"], "related_skills": ["multi-master", "last-write-wins"], "scenarios": ["离线同步", "SQL Server"]},
+  "related_terms": ["multi-master", "conflict-resolution", "last-write-wins"],
+  "tags": ["复制", "SQL Server", "合并"],
+  "source": "数据库架构"
+}

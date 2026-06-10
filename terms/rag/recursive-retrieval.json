@@ -1,0 +1,19 @@
+{
+  "id": "rag_recursive_retrieval",
+  "term": "Recursive Retrieval",
+  "translation": "递归检索",
+  "layer": "架构层",
+  "category": "rag",
+  "difficulty": "expert",
+  "definition": "递归地将检索结果作为新查询的输入，在文档结构中逐层深入获取更细粒度的信息",
+  "actual_meaning": "在实际开发中，先检索文档摘要确定相关文档，再在相关文档内检索章节，最后在章节内检索具体段落，逐层聚焦",
+  "when_used": "当需要从海量文档中精确定位信息，且文档有明确的层级结构时",
+  "example": "```python\ndef recursive_retrieval(query, levels=['summary', 'section', 'paragraph']):\n    current_results = None\n    \n    for level in levels:\n        if level == 'summary':\n            # 第一层：文档摘要级检索\n            relevant_docs = summary_index.search(query, top_k=5)\n            current_results = relevant_docs\n        elif level == 'section':\n            # 第二层：在相关文档内检索章节\n            section_query = enhance_query_with_context(query, current_results)\n            current_results = section_index.search(section_query, top_k=10)\n        elif level == 'paragraph':\n            # 第三层：段落级精确检索\n            para_query = enhance_query_with_context(query, current_results)\n            current_results = paragraph_index.search(para_query, top_k=5)\n    \n    return current_results\n```",
+  "best_practices": ["设计合理的检索层级", "每层检索结果作为下层的过滤条件", "控制每层返回数量", "支持层级间跳转"],
+  "common_mistakes": ["层级设计不合理导致检索效率低", "上层过滤过严丢失相关信息", "递归深度过大增加延迟"],
+  "error_cases": [{"error": "上层检索遗漏导致下层无法找到正确结果", "solution": "增加上层检索的召回率，或并行多条递归路径"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["iterative-retrieval", "multi-hop-retrieval"], "next_skills": [], "related_skills": ["chunk-hierarchical", "multi-index-retrieval"], "scenarios": ["大规模文档库", "层级知识检索", "深度研究"]},
+  "related_terms": ["iterative-retrieval", "chunk-hierarchical", "multi-index-retrieval"],
+  "tags": ["retrieval", "recursive", "hierarchical", "deep-search"],
+  "source": "Recursive Retrieval Research"
+}

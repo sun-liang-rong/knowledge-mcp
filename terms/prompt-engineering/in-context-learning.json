@@ -1,0 +1,32 @@
+{
+  "id": "prompt-engineering_in-context-learning",
+  "term": "In-Context Learning",
+  "translation": "上下文学习",
+  "layer": "概念层",
+  "category": "prompt-engineering",
+  "sub_category": "学习范式",
+  "difficulty": "intermediate",
+  "definition": "大语言模型通过在提示中提供示例来临时学习新任务，无需更新模型参数的能力。",
+  "actual_meaning": "上下文学习是大模型最独特的能力之一。模型在推理阶段通过阅读提示中的示例，能够理解新任务的模式并应用到未见过的输入上。这与传统的微调方式根本不同——无需训练，只需在 prompt 中提供足够的上下文信息。",
+  "when_used": "1. 使用 Few-shot 提示让模型学习特定的输出格式或风格\n2. 快速适配新任务而无需微调模型\n3. 让模型理解领域特定的术语和规则",
+  "example": "```\n将以下中文翻译为程序员风格的英文注释：\n\n中文：检查用户是否登录\n英文：// Check if user is authenticated\n\n中文：获取数据库连接\n英文：// Acquire database connection\n\n中文：处理空指针异常\n英文：\n```",
+  "common_misunderstanding": "1. 认为上下文学习会改变模型权重——实际上模型参数不变，只是利用了注意力机制\n2. 认为示例越多效果越好——过多示例可能引入噪声，还浪费 Token",
+  "error_cases": [
+    {
+      "error": "示例顺序影响结果",
+      "description": "研究表明上下文中示例的排列顺序会影响模型输出",
+      "solution": "将最相关的示例放在最后，或多次尝试不同顺序"
+    },
+    {
+      "error": "标签偏差(Label Bias)",
+      "description": "示例中类别分布不均衡会导致模型偏向多数类",
+      "solution": "保持示例中各类别的数量平衡"
+    }
+  ],
+  "related_terms": ["few-shot", "one-shot", "zero-shot"],
+  "tags": ["prompt-engineering", "学习范式", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

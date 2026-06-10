@@ -1,0 +1,19 @@
+{
+  "id": "security_cwe_mapping",
+  "term": "CWE Mapping",
+  "translation": "CWE 映射",
+  "layer": "框架层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "CWE（Common Weakness Enumeration）是对软件安全弱点的分类系统，CWE 映射是将漏洞关联到具体的软件弱点类型。",
+  "actual_meaning": "CWE 帮助理解漏洞的根本原因，指导开发人员从源头避免安全问题，CWE Top 25 列表是软件安全的参考基准。",
+  "when_used": "漏洞根因分析、安全培训、代码审查指导、安全工具检测规则开发。",
+  "example": "# CWE 映射示例\n漏洞: SQL Injection\nCWE-89: Improper Neutralization of Special Elements used in an SQL Command\n\n漏洞: XSS\nCWE-79: Improper Neutralization of Input During Web Page Generation",
+  "best_practices": ["将 CWE 映射集成到漏洞管理流程", "参考 CWE Top 25 制定安全培训计划", "使用 CWE 评估安全工具的覆盖度"],
+  "common_mistakes": ["CWE 分类过于宽泛", "忽略相关联的 CWE", "未将 CWE 反馈到开发流程"],
+  "error_cases": [{"error": "漏洞难以归类到单个 CWE", "solution": "使用 CWE 视图和关系图确定最相关的弱点类型"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["cve-process"], "next_skills": ["owasp-asvs"], "related_skills": ["cve-process", "owasp-top10"], "scenarios": ["漏洞分析", "安全培训", "工具评估"]},
+  "related_terms": ["cve-process", "cvss-scoring", "owasp-top10"],
+  "tags": ["security", "cwe", "weakness", "standards"],
+  "source": "https://cwe.mitre.org/"
+}

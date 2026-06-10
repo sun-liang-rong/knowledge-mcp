@@ -1,0 +1,37 @@
+{
+  "id": "testing_nock",
+  "term": "Nock",
+  "translation": "HTTP Mock",
+  "layer": "框架层",
+  "category": "testing",
+  "sub_category": "软件测试",
+  "difficulty": "intermediate",
+  "definition": "Node.js专用的HTTP请求拦截库，通过拦截http/https模块的请求来模拟后端API响应。",
+  "actual_meaning": "Nock通过拦截Node.js原生的http和https模块来mock HTTP请求，不需要启动真实的HTTP服务器。它可以精确匹配请求的URL、方法、请求体和请求头，并返回预定义的响应。适合后端服务测试中模拟外部API（如第三方支付、短信服务），也常用于前端项目的Node端测试。",
+  "when_used": "1. 测试中需要模拟外部HTTP API时\n2. 后端服务集成测试中隔离第三方服务时\n3. 测试API客户端代码时\n4. 模拟网络错误和超时场景时\n5. 录制和回放真实HTTP请求时",
+  "example": "```javascript\nconst nock = require('nock');\nconst axios = require('axios');\n\n// 基础mock\ndescribe('API客户端测试', () => {\n  afterEach(() => {\n    nock.cleanAll();\n  });\n\n  test('获取用户信息', async () => {\n    nock('https://api.example.com')\n      .get('/users/1')\n      .reply(200, { id: 1, name: '张三' });\n\n    const user = await fetchUser(1);\n    expect(user.name).toBe('张三');\n  });\n\n  test('模拟POST请求', async () => {\n    nock('https://api.example.com')\n      .post('/users', { name: '李四' })\n      .reply(201, { id: 2, name: '李四' });\n\n    const user = await createUser({ name: '李四' });\n    expect(user.id).toBe(2);\n  });\n\n  test('模拟网络错误', async () => {\n    nock('https://api.example.com')\n      .get('/users/1')\n      .replyWithError('连接超时');\n\n    await expect(fetchUser(1)).rejects.toThrow();\n  });\n\n  test('模拟延迟响应', async () => {\n    nock('https://api.example.com')\n      .get('/users/1')\n      .delay(1000)\n      .reply(200, { id: 1 });\n\n    // 测试超时逻辑\n  });\n});\n\n// 验证所有mock都被使用\nafterEach(() => {\n  expect(nock.isDone()).toBe(true);\n  nock.cleanAll();\n});\n```",
+  "common_misunderstanding": "1. Nock可以在浏览器中使用：Nock只能在Node.js环境中工作，浏览器端请用MSW\n2. Nock修改了fetch：Nock拦截的是底层http模块，fetch在Node.js中最终也会调用它\n3. 每次都要cleanAll：不清理会导致mock累积，但不会影响已匹配的请求",
+  "error_cases": [
+    {
+      "error": "Nock: No match for request",
+      "description": "请求的URL、方法或参数与mock不匹配",
+      "solution": "使用nock.interceptors查看已注册的拦截器，检查匹配条件"
+    },
+    {
+      "error": "Mocks not yet satisfied",
+      "description": "定义了mock但测试中没有触发对应请求",
+      "solution": "检查请求URL是否正确，或使用.nock()的optional()方法"
+    },
+    {
+      "error": "ESM模块不生效",
+      "description": "Nock拦截对ESM的import fetch不生效",
+      "solution": "使用nock 14+版本或配置node --experimental-vm-modules"
+    }
+  ],
+  "related_terms": ["msw", "mock", "sinon", "supertest", "integration-testing"],
+  "tags": ["testing", "软件测试", "HTTP Mock", "Node.js", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

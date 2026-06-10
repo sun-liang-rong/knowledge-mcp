@@ -1,0 +1,19 @@
+{
+  "id": "llm_top_p",
+  "term": "Top-P (Nucleus Sampling)",
+  "translation": "Top-P采样/核采样",
+  "layer": "术语层",
+  "category": "llm",
+  "difficulty": "intermediate",
+  "definition": "从累积概率达到P的最小token集合中采样，动态调整候选集大小。",
+  "actual_meaning": "比Top-K更灵活的采样策略。当模型很确定时候选集小(高概率token已累积到P)，不确定时候选集大。通常与temperature配合使用，一般只调其中一个。",
+  "when_used": "LLM文本生成控制随机性；比Top-K更推荐的采样方式；创意写作和对话生成。",
+  "example": "import openai\n# 低Top-P - 更确定\nresponse = openai.chat.completions.create(\n    model='gpt-4',\n    messages=[{'role': 'user', 'content': '解释量子计算'}],\n    top_p=0.1\n)\n# 高Top-P - 更多样\nresponse = openai.chat.completions.create(\n    model='gpt-4',\n    messages=[{'role': 'user', 'content': '写一个创意故事'}],\n    top_p=0.9\n)",
+  "best_practices": ["top_p=1.0为默认(不裁剪)", "需要确定性输出时设为0.1-0.3", "需要多样性时设为0.8-0.95", "通常与temperature二选一，不要同时调"],
+  "common_mistakes": ["同时设置temperature和top_p导致行为不可预测", "top_p设太小导致输出单调", "混淆Top-P和Top-K的含义"],
+  "error_cases": [{"error": "输出过于随机", "solution": "降低top_p值或降低temperature"}, {"error": "输出过于单调", "solution": "提高top_p值到0.9左右"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["temperature-sampling", "softmax"], "next_skills": ["repetition-penalty", "frequency-penalty"], "related_skills": ["temperature-sampling", "top-k-sampling"], "scenarios": ["文本生成", "输出风格控制"]},
+  "related_terms": ["temperature-sampling", "top-k-sampling", "frequency-penalty"],
+  "tags": ["采样", "API参数", "LLM"],
+  "source": "Holtzman et al. 2019"
+}

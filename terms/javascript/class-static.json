@@ -1,0 +1,19 @@
+{
+  "id": "javascript_class_static",
+  "term": "Static Class Members",
+  "translation": "类静态成员",
+  "layer": "术语层",
+  "category": "javascript",
+  "difficulty": "intermediate",
+  "definition": "static 关键字定义类的静态方法和静态属性，它们属于类本身而非实例，通过类名直接访问。",
+  "actual_meaning": "静态成员用于定义与类相关但不需要实例化的功能，如工厂方法、工具方法、常量、计数器等。",
+  "when_used": "需要工厂方法、工具函数、类级别常量、单例模式、不依赖实例的操作时使用。",
+  "example": "class MathUtils {\n  // 静态属性\n  static PI = 3.14159;\n  static instanceCount = 0;\n\n  // 静态方法\n  static clamp(value, min, max) {\n    return Math.min(Math.max(value, min), max);\n  }\n\n  // 工厂方法\n  static fromDegrees(degrees) {\n    return degrees * (MathUtils.PI / 180);\n  }\n\n  constructor() {\n    MathUtils.instanceCount++;\n  }\n}\n\nconsole.log(MathUtils.PI); // 3.14159\nconsole.log(MathUtils.clamp(15, 0, 10)); // 10\n\n// 静态方法中 this 指向类本身\nclass Base {\n  static create() {\n    return new this(); // this 是调用类（可能是子类）\n  }\n}\nclass Child extends Base {}\nChild.create(); // 返回 Child 实例",
+  "best_practices": ["使用 static 定义不依赖实例的方法", "静态方法中的 this 指向类本身（支持继承）", "使用静态方法实现工厂模式", "类常量使用 static 属性"],
+  "common_mistakes": ["在静态方法中访问实例属性", "实例不能直接调用静态方法", "继承时静态方法不会自动绑定到子类"],
+  "error_cases": [{"error": "TypeError: xxx is not a function", "solution": "确认是通过类名调用静态方法而非实例"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["javascript_class", "javascript_class_fields"], "next_skills": ["javascript_class_private", "javascript_singleton_pattern"], "related_skills": ["javascript_factory_pattern", "javascript_class_inheritance"], "scenarios": ["工具类", "工厂方法", "单例模式", "常量定义"]},
+  "related_terms": ["class", "class-fields", "class-private", "factory-pattern"],
+  "tags": ["class", "static", "method", "es6"],
+  "source": "ECMAScript 2015"
+}

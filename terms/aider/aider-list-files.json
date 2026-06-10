@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-list-files",
+  "term": "Aider List Files",
+  "translation": "Aider列出文件",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "通过/files命令查看当前Aider会话中所有已添加的文件列表，以及它们的读写状态。",
+  "actual_meaning": "List Files显示当前会话中AI可以访问的所有文件。区分只读文件（上下文）和可编辑文件（修改目标）。帮助开发者确认编辑范围是否正确。",
+  "when_used": "1. 确认当前编辑范围\n2. 检查文件状态\n3. 调试上下文问题\n4. 会话管理\n5. 审查AI可访问的文件",
+  "example": "```bash\n# 查看文件列表\n/files\n\n# 输出示例:\n# Added files:\n#   src/main.py (read-write)\n#   src/utils.py (read-write)\n#   tests/test_main.py (read-only)\n#   README.md (read-only)\n```\n\n```bash\n# 文件状态说明\n# read-write: AI可以读取和修改\n# read-only: AI只能读取，用于上下文\n\n# 管理文件\n/add src/main.py          # 添加为read-write\n/add --read-only README.md # 添加为read-only\n/drop src/old.py          # 移除文件\n/files                    # 查看列表\n```\n\n```\n# /files输出解析\nAdded files:\n  src/api/users.ts (read-write)   # AI可以修改\n  src/models/user.ts (read-write) # AI可以修改\n  src/types/user.ts (read-only)   # AI只能读取\n  package.json (read-only)        # AI只能读取\n\n# 检查:\n# 1. 是否包含所有需要修改的文件？\n# 2. 是否包含必要的上下文文件？\n# 3. 是否有多余的文件消耗token？\n```",
+  "best_practices": ["开始前/files确认范围", "用--read-only添加仅作为上下文的文件", "定期清理不需要的文件"],
+  "common_mistakes": ["不检查/files就开始修改", "所有文件都是read-write", "上下文文件未添加"],
+  "error_cases": [{"error": "File not showing", "solution": "用/add重新添加文件"}, {"error": "Wrong file state", "solution": "用--read-only或--read-write调整"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["aider-add-file"], "next_skills": [], "related_skills": ["aider-drop-file"], "scenarios": ["会话管理", "范围确认"]},
+  "related_terms": ["aider-add-file", "aider-drop-file"],
+  "tags": ["aider", "files", "list", "management"],
+  "source": "Aider文档 File Management"
+}

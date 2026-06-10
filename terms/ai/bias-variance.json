@@ -1,0 +1,21 @@
+{
+  "id": "bias_variance",
+  "term": "Bias-Variance",
+  "translation": "偏差-方差权衡",
+  "layer": "概念层",
+  "category": "ai",
+  "sub_category": "人工智能",
+  "difficulty": "advanced",
+  "definition": "偏差-方差权衡是机器学习中的核心概念，描述了模型复杂度与预测误差之间的关系。高偏差导致欠拟合，高方差导致过拟合，理想模型需要在两者之间找到平衡。",
+  "actual_meaning": "在实际开发中，偏差(Bias)衡量模型预测值与真实值的系统性偏离，反映模型的拟合能力；方差(Variance)衡量模型对训练数据变化的敏感度，反映模型的稳定性。总误差 = 偏差² + 方差 + 不可约噪声。简单模型（如线性回归）偏差高方差低（欠拟合），复杂模型（如深层决策树）偏差低方差高（过拟合）。正则化是控制偏差-方差权衡的关键手段。",
+  "when_used": "1. 模型欠拟合时，需要增加模型复杂度降低偏差\n2. 模型过拟合时，需要正则化或简化模型降低方差\n3. 选择模型复杂度时，通过验证集误差曲线找到最优点\n4. 集成学习（Bagging降方差，Boosting降偏差）",
+  "example": "```python\nfrom sklearn.model_selection import validation_curve\nfrom sklearn.tree import DecisionTreeClassifier\nimport numpy as np\n\n# 通过验证曲线观察偏差-方差权衡\nparam_range = range(1, 20)\ntrain_scores, val_scores = validation_curve(\n    DecisionTreeClassifier(random_state=42),\n    X, y,\n    param_name='max_depth',\n    param_range=param_range,\n    cv=5, scoring='accuracy'\n)\n\ntrain_mean = train_scores.mean(axis=1)\nval_mean = val_scores.mean(axis=1)\n\n# 找到验证集得分最高的深度\nbest_depth = param_range[np.argmax(val_mean)]\nprint(f\"最佳树深度: {best_depth}\")\nprint(f\"浅树(深度2) - 训练:{train_mean[0]:.4f} 验证:{val_mean[0]:.4f} -> 可能欠拟合\")\nprint(f\"深树(深度18) - 训练:{train_mean[-1]:.4f} 验证:{val_mean[-1]:.4f} -> 可能过拟合\")\n```",
+  "common_misunderstanding": "1. 认为降低偏差就一定能降低总误差，实际上可能增加方差导致过拟合\n2. 只关注训练误差，忽略验证误差的变化趋势",
+  "error_cases": [{"error": "持续增加模型复杂度", "description": "训练误差持续下降但验证误差开始上升，出现过拟合", "solution": "使用早停法、正则化、交叉验证选择最优复杂度"}, {"error": "正则化过度", "description": "正则化太强导致模型过于简单，偏差过高", "solution": "通过交叉验证调整正则化强度参数"}],
+  "related_terms": ["cross_validation", "overfitting", "underfitting", "regularization", "ensemble"],
+  "tags": ["ai", "人工智能", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

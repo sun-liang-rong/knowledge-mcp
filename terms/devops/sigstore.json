@@ -1,0 +1,19 @@
+{
+  "id": "devops_sigstore",
+  "term": "Sigstore",
+  "translation": "Sigstore签名生态",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "advanced",
+  "definition": "一组免费的软件签名、验证和审核工具集合，包含Cosign、Fulcio和Rekor三个核心组件，旨在改善软件供应链安全。",
+  "actual_meaning": "Sigstore是Linux基金会支持的软件供应链安全项目。Fulcio提供免费的短期代码签名证书（基于OIDC身份），Rekor提供不可篡改的透明日志，Cosign提供签名和验证工具。三者协同工作：开发者通过OIDC身份获取Fulcio证书，用Cosign签名，签名记录存储在Rekor日志中。",
+  "when_used": "1. 开源项目的软件签名\n2. 企业软件供应链安全\n3. 容器镜像和软件包签名\n4. 合规审计和可追溯性",
+  "example": "```bash\n# 安装Sigstore工具链\npip install sigstore\n\n# 签名Python包\nsigstore sign dist/my-package-1.0.tar.gz\n\n# 验证签名\nsigstore verify dist/my-package-1.0.tar.gz \\\n  --cert-identity user@example.com \\\n  --cert-oidc-issuer https://accounts.google.com\n\n# 检查Rekor日志\nrekor-cli search --sha $(sha256sum myapp.tar.gz | awk '{print $1}')\nrekor-cli get --log-index <index>\n```",
+  "best_practices": ["使用Sigstore的全栈工具链确保端到端安全", "配合GitHub Actions的OIDC实现无密钥CI签名", "定期审计Rekor日志验证签名完整性"],
+  "common_mistakes": ["Fulcio证书有效期短（约10分钟），不适合长期存储", "Rekor日志查询需要精确的SHA或index", "混用Cosign和Sigstore Python CLI的验证参数"],
+  "error_cases": [{"error": "OIDC token expired", "solution": "重新获取OIDC token或检查CI环境的OIDC配置"}, {"error": "Rekor entry not found", "solution": "使用正确的SHA256或log index查询"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["cosign"], "next_skills": ["container-signing", "sbom-devops"], "related_skills": ["compliance-scan"], "scenarios": ["软件供应链安全", "开源项目签名"]},
+  "related_terms": ["devops_cosign", "devops_container_signing"],
+  "tags": ["devops", "安全", "Sigstore", "供应链安全", "CNCF"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "security_open_redirect",
+  "term": "Open Redirect",
+  "translation": "开放重定向",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "开放重定向是应用将用户重定向到用户控制的任意URL而未充分验证的漏洞，常被用于钓鱼攻击和OAuth令牌窃取。",
+  "actual_meaning": "开放重定向看似低危，但结合钓鱼攻击和OAuth流程可造成严重危害。攻击者可构造看起来合法的URL将用户导向恶意网站。",
+  "when_used": "登录后跳转、OAuth回调、短链接服务、任何接受redirect参数的功能。",
+  "example": "# 攻击示例\ncurl -I \"https://trusted.com/login?redirect=https://evil.com\"\n# 302 Location: https://evil.com\n\n# OAuth令牌窃取\ncurl \"https://trusted.com/oauth/authorize?redirect_uri=https://evil.com/callback\"\n\n# 防御代码\nREDIRECT_WHITELIST = [\n    'https://app.com',\n    'https://app.example.com'\n]\n\nfunction safeRedirect(redirectUrl) {\n    try {\n        const url = new URL(redirectUrl, 'https://app.com');\n        if (REDIRECT_WHITELIST.some(d => url.origin === d)) {\n            return redirectUrl;\n        }\n    } catch (e) {}\n    return '/';\n}",
+  "best_practices": ["使用重定向目标白名单", "使用相对路径或路径标识符替代完整URL", "避免在重定向URL中传递敏感token", "对OAuth回调URL严格校验"],
+  "common_mistakes": ["仅检查URL是否包含允许域名（可被绕过）", "使用黑名单替代白名单", "允许协议相对URL（//evil.com）", "OAuth redirect_uri未精确匹配"],
+  "error_cases": [{"error": "通过URL包含合法域名绕过检查（evil.com.attacker.com）", "solution": "精确匹配origin而非字符串包含"}, {"error": "//evil.com绕过协议检查", "solution": "校验完整origin包含协议"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["http"], "next_skills": ["broken-authentication"], "related_skills": ["header-injection", "phishing"], "scenarios": ["Web应用防护", "OAuth安全", "安全审计"]},
+  "related_terms": ["csrf", "phishing", "oauth", "redirect"],
+  "tags": ["安全", "漏洞", "重定向", "钓鱼"],
+  "source": "OWASP"
+}

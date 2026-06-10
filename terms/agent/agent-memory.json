@@ -1,0 +1,24 @@
+{
+  "id": "agent_agent_memory",
+  "term": "Agent Memory",
+  "translation": "智能体记忆",
+  "layer": "概念层",
+  "category": "agent",
+  "sub_category": "记忆系统",
+  "difficulty": "intermediate",
+  "definition": "智能体记忆是AI智能体存储、管理和检索历史交互信息与知识的系统，使智能体能够在多次对话和任务执行中保持上下文连贯性和学习能力。",
+  "actual_meaning": "智能体记忆通常分为三个层次：短期记忆（当前对话的上下文窗口）、工作记忆（当前任务执行过程中的中间状态）和长期记忆（跨会话持久化的知识和经验）。短期记忆受限于模型的上下文窗口大小；工作记忆通常使用结构化数据存储任务进度；长期记忆则依赖向量数据库或键值存储来持久化。在LangGraph等框架中，记忆系统通过Checkpoint机制实现状态持久化和会话恢复。",
+  "when_used": "1. 智能体需要在多轮对话中记住之前的交互内容\n2. 长期运行的任务需要保存中间状态以便恢复\n3. 智能体需要从历史经验中学习以改进后续表现",
+  "example": "```python\nfrom langgraph.checkpoint.memory import MemorySaver\nfrom langgraph.graph import StateGraph\n\n# 创建记忆存储\nmemory = MemorySaver()\n\n# 构建带记忆的智能体图\nbuilder = StateGraph(AgentState)\nbuilder.add_node(\"agent\", agent_node)\nbuilder.add_node(\"tools\", tools_node)\nbuilder.add_edge(\"agent\", \"tools\")\n\n# 编译图时启用记忆\ngraph = builder.compile(checkpointer=memory)\n\n# 使用thread_id维护会话状态\nconfig = {\"configurable\": {\"thread_id\": \"user-123\"}}\nresult = graph.invoke({\"messages\": [user_msg]}, config)\n# 下次调用同一thread_id时，智能体会记住之前的状态\n```",
+  "common_misunderstanding": "1. 以为增大上下文窗口就能替代记忆系统，实际上上下文窗口是有限的且成本高昂\n2. 认为记忆系统只是简单的聊天记录存储，实际上它需要包含检索、遗忘和总结等智能管理机制",
+  "error_cases": [
+    {"error": "记忆膨胀导致性能下降", "description": "长期存储的记忆过多，检索时变慢且容易找到不相关的内容", "solution": "实现记忆摘要和过期清理机制，只保留关键信息"},
+    {"error": "上下文窗口溢出", "description": "加载过多历史记忆导致超出模型上下文限制", "solution": "对记忆进行压缩和摘要，只加载与当前任务最相关的记忆片段"}
+  ],
+  "related_terms": ["react_pattern", "langgraph", "vector_store", "context_window"],
+  "tags": ["agent", "记忆系统", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

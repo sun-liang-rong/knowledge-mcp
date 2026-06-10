@@ -1,0 +1,19 @@
+{
+  "id": "security_clickjacking",
+  "term": "Clickjacking",
+  "translation": "点击劫持",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "intermediate",
+  "definition": "点击劫持是通过在透明iframe中覆盖目标网站，诱骗用户点击看似无害的按钮而实际操作目标网站的攻击技术。",
+  "actual_meaning": "点击劫持可导致用户在不知情的情况下执行敏感操作，如修改密码、授权应用、转账等。防御主要通过X-Frame-Options和CSP frame-ancestors指令。",
+  "when_used": "所有Web应用都需要防护，特别是涉及敏感操作的页面。",
+  "example": "# 攻击页面示例\n<style>\n  iframe {\n    position: relative;\n    width: 500px;\n    height: 300px;\n    opacity: 0.0001;\n    z-index: 2;\n  }\n  .decoy {\n    position: absolute;\n    top: 85px; left: 65px;\n    z-index: 1;\n  }\n</style>\n<div class=\"decoy\">点击领取优惠券</div>\n<iframe src=\"https://bank.com/transfer?to=attacker\"></iframe>\n\n# 防御：设置X-Frame-Options\n# Nginx配置\nadd_header X-Frame-Options \"SAMEORIGIN\";\nadd_header Content-Security-Policy \"frame-ancestors 'self'\";",
+  "best_practices": ["设置X-Frame-Options: SAMEORIGIN", "使用CSP frame-ancestors指令", "敏感操作要求二次确认", "使用JavaScript frame-busting脚本作为补充"],
+  "common_mistakes": ["仅使用frame-busting脚本可被绕过", "X-Frame-Options配置为ALLOW-FROM（已废弃）", "子域名可嵌套父域名页面", "忽略移动端的点击劫持风险"],
+  "error_cases": [{"error": "X-Frame-Options被忽略", "solution": "同时配置CSP frame-ancestors作为双重防护"}, {"error": "同域名不同子域的点击劫持", "solution": "使用CSP frame-ancestors精确控制允许的域名"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["http"], "next_skills": ["content-security-policy", "cors-security"], "related_skills": ["xss", "csrf"], "scenarios": ["Web安全防护", "安全审计", "安全头部配置"]},
+  "related_terms": ["xss", "csrf", "csp", "x-frame-options"],
+  "tags": ["安全", "漏洞", "UI攻击", "点击劫持"],
+  "source": "OWASP"
+}

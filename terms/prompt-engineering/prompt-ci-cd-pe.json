@@ -1,0 +1,19 @@
+{
+  "id": "pe_prompt_ci_cd",
+  "term": "Prompt CI/CD",
+  "translation": "提示持续集成/持续部署",
+  "layer": "架构层",
+  "category": "prompt-engineering",
+  "difficulty": "expert",
+  "definition": "将提示的测试、验证和部署自动化，实现类似软件CI/CD的提示管理流程",
+  "actual_meaning": "在实际开发中，提示变更自动触发测试、质量评估、安全扫描和部署，确保每次变更都经过验证",
+  "when_used": "当团队需要标准化提示发布流程，实现自动化质量保证时",
+  "example": "```python\nclass PromptCICD:\n    def run_pipeline(self, prompt_change):\n        # 1. 自动化测试\n        test_results = self.run_tests(prompt_change)\n        if not test_results.passed:\n            return PipelineResult('FAILED', '测试失败', test_results)\n        \n        # 2. 质量评估\n        quality = self.evaluate_quality(prompt_change)\n        if quality.score < self.quality_threshold:\n            return PipelineResult('FAILED', '质量不达标', quality)\n        \n        # 3. 安全扫描\n        security = self.security_scan(prompt_change)\n        if security.has_critical:\n            return PipelineResult('FAILED', '安全问题', security)\n        \n        # 4. 金丝雀发布\n        self.canary_deploy(prompt_change)\n        \n        # 5. 监控健康\n        health = self.monitor_health(duration=timedelta(hours=1))\n        if health.is_healthy:\n            self.full_deploy(prompt_change)\n            return PipelineResult('SUCCESS', '部署成功')\n        else:\n            self.rollback()\n            return PipelineResult('ROLLED_BACK', '健康检查失败')\n```",
+  "best_practices": ["自动化全链路流程", "设置质量门禁", "集成安全扫描", "支持自动回滚"],
+  "common_mistakes": ["测试覆盖不全面", "质量阈值设置不合理", "缺少安全扫描环节"],
+  "error_cases": [{"error": "流水线通过但生产环境表现差", "solution": "增加生产环境监控和自动回滚机制"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["prompt-version-control-pe", "prompt-review-pe"], "next_skills": [], "related_skills": ["prompt-canary-pe", "prompt-rollback-pe"], "scenarios": ["企业级提示管理", "团队协作", "自动化发布"]},
+  "related_terms": ["prompt-ci-cd", "prompt-version-control-pe", "prompt-canary-pe"],
+  "tags": ["ci-cd", "automation", "pipeline", "devops"],
+  "source": "PromptOps CI/CD"
+}

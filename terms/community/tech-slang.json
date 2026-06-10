@@ -1,0 +1,38 @@
+{
+  "id": "community_tech_slang",
+  "term": "Tech Slang",
+  "translation": "技术俚语",
+  "category": "community",
+  "sub_category": "开发者文化",
+  "difficulty": "beginner",
+  "definition": "技术社区中常用的非正式术语、缩写和表达方式。",
+  "实际含义": "技术俚语是开发者社区文化的一部分。了解这些术语有助于更好地融入社区、理解技术讨论、阅读技术文章。这些术语通常源于英文，有些已被广泛接受，有些则是特定社区的用语。",
+  "when_used": "1. 阅读技术文章时\n2. 参与技术讨论时\n3. 面试交流时\n4. 开源社区参与时\n5. 技术会议交流时",
+  "example": "```markdown\n# 常见技术俚语\n\n## 1. 代码相关\n- **YAGNI**: You Aren't Gonna Need It（你不会需要它）\n  - 不要过度设计，只实现当前需要的功能\n  - 示例：\"这个功能以后可能用到，先不加，YAGNI\"\n\n- **DRY**: Don't Repeat Yourself（不要重复自己）\n  - 避免代码重复，提取公共逻辑\n  - 示例：\"这段代码重复了，应该DRY一下\"\n\n- **KISS**: Keep It Simple, Stupid（保持简单）\n  - 设计应该简单明了\n  - 示例：\"这个方案太复杂了，KISS原则\"\n\n- **RTFM**: Read The F*cking Manual（读手册）\n  - 建议先阅读文档\n  - 示例：\"这个问题文档里有，RTFM\"\n\n- **LGTM**: Looks Good To Me（看起来不错）\n  - 代码审查时表示认可\n  - 示例：\"LGTM，可以合并了\"\n\n- **WIP**: Work In Progress（进行中）\n  - 表示代码或功能还在开发中\n  - 示例：\"这是一个WIP PR，还没完成\"\n\n- **TBD**: To Be Determined（待定）\n  - 表示内容还未确定\n  - 示例：\"具体实现TBD\"\n\n- **FYI**: For Your Information（供你参考）\n  - 提供信息供参考\n  - 示例：\"FYI，这个API有更新\"\n\n## 2. 技术概念\n- **Heisenbug**: 难以重现的bug\n  - 观察时会改变行为的bug\n  - 示例：\"这个Heisenbug只在生产环境出现\"\n\n- **Bohrbug**: 可重现的bug\n  - 可以稳定重现的bug\n  - 示例：\"这是一个Bohrbug，步骤清晰\"\n\n- **Mandelbug**: 复杂到难以理解的bug\n  - 因果关系复杂的bug\n  - 示例：\"这个Mandelbug涉及多个系统\"\n\n- **Schrödinbug**: 设计缺陷\n  - 使用后才发现的设计问题\n  - 示例：\"这个函数一直有Schrödinbug\"\n\n## 3. 工作方式\n- **Rubber duck debugging**: 小黄鸭调试法\n  - 向别人（或鸭子）解释问题来找到解决方案\n  - 示例：\"让我用小黄鸭调试法想想\"\n\n- **Bike shedding**: 无关紧要的讨论\n  - 花大量时间讨论简单问题\n  - 示例：\"这个讨论在bike shedding\"\n\n- **Yak shaving**: 间接准备工作\n  - 为解决一个问题而做大量准备工作\n  - 示例：\"我在yak shaving，为了修这个bug\"\n\n- **Gold plating**: 过度工程化\n  - 添加不需要的功能\n  - 示例：\"这个功能在gold plating\"\n\n## 4. 技术决策\n- **Not Invented Here (NIH)**: 非我发明\n  - 拒绝使用外部解决方案\n  - 示例：\"这是NIH综合症\"\n\n- **Second System Effect**: 第二系统效应\n  - 第二个版本过度设计\n  - 示例：\"这个重构有第二系统效应\"\n\n- **Premature Optimization**: 过早优化\n  - 在不需要时进行优化\n  - 示例：\"这是过早优化\"\n\n## 5. 社区用语\n- **Ship it**: 发布它\n  - 表示代码可以发布了\n  - 示例：\"LGTM，ship it!\"\n\n- **Merge conflict**: 合并冲突\n  - Git合并时的冲突\n  - 示例：\"又遇到merge conflict了\"\n\n- **Breaking change**: 破坏性变更\n  - 不兼容的API变更\n  - 示例：\"这是一个breaking change\"\n\n- **Tech debt**: 技术债务\n  - 为快速开发而做的妥协\n  - 示例：\"这里有一些tech debt\"\n\n- **Refactor**: 重构\n  - 改善代码结构而不改变功能\n  - 示例：\"这段代码需要refactor\"\n\n## 6. 工具和框架\n- **Webpack**: 模块打包工具\n- **Babel**: JavaScript编译器\n- **ESLint**: 代码检查工具\n- **Prettier**: 代码格式化工具\n- **Docker**: 容器化平台\n- **Kubernetes (K8s)**: 容器编排平台\n- **React**: 前端UI库\n- **Vue**: 前端框架\n- **Node.js**: JavaScript运行时\n- **TypeScript**: JavaScript超集\n\n## 7. 缩写\n- **API**: Application Programming Interface\n- **CLI**: Command Line Interface\n- **GUI**: Graphical User Interface\n- **IDE**: Integrated Development Environment\n- **CI/CD**: Continuous Integration/Continuous Deployment\n- **ORM**: Object-Relational Mapping\n- **SQL**: Structured Query Language\n- **JSON**: JavaScript Object Notation\n- **YAML**: YAML Ain't Markup Language\n- **HTTP**: Hypertext Transfer Protocol\n- **HTTPS**: HTTP Secure\n- **REST**: Representational State Transfer\n- **GraphQL**: Graph Query Language\n- **gRPC**: Google Remote Procedure Call\n- **WebSocket**: Web通信协议\n\n## 8. 面试相关\n- **Big O**: 时间复杂度\n- **Whiteboard**: 白板编程\n- **Pair programming**: 结对编程\n- **Code review**: 代码审查\n- **Take-home**: 带回家的作业\n- **System design**: 系统设计面试\n- **Behavioral**: 行为面试\n- **Technical screen**: 技术筛选\n\n## 9. 职业相关\n- **Junior**: 初级开发者\n- **Mid-level**: 中级开发者\n- **Senior**: 高级开发者\n- **Staff**: 资深开发者\n- **Principal**: 首席开发者\n- **Architect**: 架构师\n- **Tech Lead**: 技术负责人\n- **Engineering Manager**: 工程经理\n- **VP of Engineering**: 工程副总裁\n- **CTO**: Chief Technology Officer\n\n## 10. 开源相关\n- **PR**: Pull Request\n- **Issue**: 问题/议题\n- **Fork**: 复刻\n- **Clone**: 克隆\n- **Star**: 收藏\n- **Watch**: 关注\n- **Contributor**: 贡献者\n- **Maintainer**: 维护者\n- **License**: 许可证\n- **README**: 项目说明文档\n- **CONTRIBUTING.md**: 贡献指南\n- **CHANGELOG.md**: 更新日志\n```\n\n```javascript\n// 在代码注释中使用\n// TODO: 需要完成的任务\ntodo('实现用户认证');\n\n// FIXME: 需要修复的问题\nfixme('这里有一个bug');\n\n// HACK: 临时解决方案\nhack('暂时这样处理');\n\n// XXX: 需要注意的问题\nxxx('这个逻辑需要重新考虑');\n\n// NOTE: 重要说明\nnote('这个函数有副作用');\n```",
+  "common_misunderstanding": "1. 俚语不重要：了解俚语有助于社区交流\n2. 所有人都懂：不同社区有不同的俚语\n3. 可以随意使用：应该注意场合和对象\n4. 只是缩写：很多俚语有深层含义\n5. 不需要学习：了解俚语有助于职业发展",
+  "error_cases": [
+    {
+      "error": "误解含义",
+      "description": "误用技术俚语导致沟通问题",
+      "solution": "不确定时先查证或询问"
+    },
+    {
+      "error": "过度使用",
+      "description": "在正式场合过度使用俚语",
+      "solution": "根据场合调整用语"
+    },
+    {
+      "error": "文化差异",
+      "description": "不同文化对俚语的理解不同",
+      "solution": "注意跨文化沟通"
+    }
+  ],
+  "related_terms": ["developer_community", "tech_culture", "communication", "terminology"],
+  "upstream_concepts": ["开发者文化", "技术社区"],
+  "downstream_concepts": ["技术交流", "社区参与", "职业发展"],
+  "tags": ["社区", "俚语", "文化", "沟通"],
+  "source": "Stack Overflow, GitHub, Hacker News, Reddit",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

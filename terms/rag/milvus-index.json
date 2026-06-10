@@ -1,0 +1,19 @@
+{
+  "id": "rag_milvus-index",
+  "term": "Milvus Index",
+  "translation": "Milvus向量索引",
+  "layer": "术语层",
+  "category": "rag",
+  "difficulty": "advanced",
+  "definition": "Milvus分布式向量数据库支持的多种索引类型集合，包括IVF_FLAT、IVF_PQ、HNSW、DISKANN等，针对不同场景优化。",
+  "actual_meaning": "Milvus在实际开发中提供了企业级的向量检索能力，支持多种索引类型和混合查询(向量+标量过滤)。",
+  "when_used": "当需要企业级分布式向量检索、支持多种索引类型或需要高可用时使用Milvus。",
+  "example": "// Milvus索引创建\nimport { MilvusClient } from '@zilliz/milvus2-sdk-node';\n\nconst client = new MilvusClient({ address: 'localhost:19530' });\n\n// 创建集合\nawait client.createCollection({\n  collection_name: 'documents',\n  fields: [\n    { name: 'id', data_type: 'Int64', is_primary_key: true },\n    { name: 'embedding', data_type: 'FloatVector', dim: 1536 },\n    { name: 'text', data_type: 'VarChar', max_length: 65535 },\n    { name: 'source', data_type: 'VarChar', max_length: 256 }\n  ]\n});\n\n// 创建HNSW索引\nawait client.createIndex({\n  collection_name: 'documents',\n  field_name: 'embedding',\n  index_type: 'HNSW',\n  metric_type: 'COSINE',\n  params: { M: 32, efConstruction: 200 }\n});\n\n// 混合查询\nconst results = await client.search({\n  collection_name: 'documents',\n  vectors: [queryEmbedding],\n  filter: 'source == \"guide.pdf\"',\n  limit: 10\n});",
+  "best_practices": ["根据数据规模选择索引类型", "使用分区优化查询", "配置副本提高可用性", "监控索引构建状态"],
+  "common_mistakes": ["索引类型选择不当", "不配置分区导致全表扫描", "忽略资源限制"],
+  "error_cases": [{"error": "索引构建失败", "solution": "检查内存和CPU资源，调整索引参数"}, {"error": "查询延迟高", "solution": "添加分区过滤，优化索引参数"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["rag_vector-index"], "next_skills": [], "related_skills": ["rag_pinecone-index", "rag_qdrant-index"], "scenarios": ["企业级向量检索", "大规模RAG", "混合查询"]},
+  "related_terms": ["vector-index", "vector-database", "hnsw-index"],
+  "tags": ["index", "milvus", "distributed"],
+  "source": "Milvus文档"
+}

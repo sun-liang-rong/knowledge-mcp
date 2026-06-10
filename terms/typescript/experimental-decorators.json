@@ -1,0 +1,19 @@
+{
+  "id": "typescript_experimental_decorators",
+  "term": "experimentalDecorators",
+  "translation": "实验性装饰器",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "experimentalDecorators 选项启用 TypeScript 的实验性装饰器语法，基于 TC39 Stage 2 提案。",
+  "实际含义": "这是旧版装饰器实现，广泛用于 NestJS、TypeORM、MobX 等框架。新的 Stage 3 装饰器（decorators-stage3）语法有所不同，但框架生态仍主要使用实验性版本。",
+  "when_used": "使用 NestJS、TypeORM、MobX、Angular 等框架时。",
+  "example": "// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"experimentalDecorators\": true,\n    \"emitDecoratorMetadata\": true\n  }\n}\n\n// 类装饰器\nfunction sealed(constructor: Function) {\n  Object.seal(constructor);\n  Object.seal(constructor.prototype);\n}\n\n@sealed\nclass Greeter {\n  greeting: string;\n  constructor(message: string) {\n    this.greeting = message;\n  }\n}",
+  "best_practices": ["使用框架时保持一致的装饰器版本", "配合 emitDecoratorMetadata 使用", "了解新旧装饰器的区别"],
+  "common_mistakes": ["混淆实验性装饰器和 Stage 3 装饰器", "忘记开启 emitDecoratorMetadata", "在库中强制要求装饰器版本"],
+  "error_cases": [{"error": "Decorators are not valid here", "solution": "在 tsconfig 中启用 experimentalDecorators: true"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["decorators"], "next_skills": ["emit-decorator-metadata"], "related_skills": ["decorators-stage3"], "scenarios": ["NestJS", "TypeORM", "Angular"]},
+  "related_terms": ["emit-decorator-metadata", "decorators", "decorators-stage3"],
+  "tags": ["tsconfig", "decorators", "experimental"],
+  "source": "https://www.typescriptlang.org/tsconfig#experimentalDecorators"
+}

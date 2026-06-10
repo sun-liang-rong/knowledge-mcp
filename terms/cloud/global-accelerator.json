@@ -1,0 +1,19 @@
+{
+  "id": "cloud_global-accelerator",
+  "term": "Global Accelerator",
+  "translation": "全球加速器",
+  "layer": "术语层",
+  "category": "cloud",
+  "difficulty": "advanced",
+  "definition": "AWS 提供的全球网络加速服务，通过 AWS 全球骨干网络优化用户到应用的网络路径，降低延迟。",
+  "actual_meaning": "Global Accelerator 为全球用户提供固定入口 IP，通过 AWS 全球骨干网将流量路由到最优的区域端点。与 CloudFront 不同，它加速的是非 HTTP 流量（TCP/UDP）和需要固定 IP 的场景。支持全球故障转移。",
+  "when_used": "全球用户的低延迟访问需求、需要固定 IP 的 TCP/UDP 应用、全球多区域部署的故障转移。",
+  "example": "# 创建 Global Accelerator\naws globalaccelerator create-accelerator \\\n  --name my-accelerator \\\n  --ip-address-type IPV4\n\n# 创建监听器\naws globalaccelerator create-listener \\\n  --accelerator-arn arn:aws:globalaccelerator::123456789:accelerator/abc123 \\\n  --port-ranges FromPort=80,ToPort=80 \\\n  --protocol TCP\n\n# 创建端点组\naws globalaccelerator create-endpoint-group \\\n  --listener-arn arn:aws:globalaccelerator::123456789:listener/abc123 \\\n  --endpoint-group-region us-east-1 \\\n  --endpoint-configurations EndpointId=arn:aws:elasticloadbalancing:...,Weight=100",
+  "best_practices": ["为全球用户分布的应用启用 Global Accelerator", "配合健康检查实现全球故障转移", "使用流量拨号（Traffic Dial）控制区域流量比例", "监控加速器的延迟和吞吐量指标"],
+  "common_mistakes": ["Global Accelerator 与 CloudFront 使用场景混淆", "未配置健康检查导致流量发送到不健康的端点", "固定 IP 地址变更后未更新 DNS", "端点组配置不当导致流量分配不均"],
+  "error_cases": [{"error": "Global Accelerator 延迟未改善", "solution": "检查端点组的健康状态，确认流量是否通过 AWS 骨干网"}, {"error": "流量未切换到健康的端点组", "solution": "检查健康检查配置和 Endpoint Group 的流量拨号设置"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["route53", "load-balancer-cloud"], "next_skills": ["cloudfront"], "related_skills": ["route53", "cloudfront", "load-balancer-cloud"], "scenarios": ["全球游戏服务器加速", "跨国企业应用的全球访问优化", "全球多区域部署的故障转移"]},
+  "related_terms": ["route53", "cloudfront", "load-balancer-cloud", "ec2"],
+  "tags": ["cloud", "networking", "acceleration", "aws"],
+  "source": "AWS Global Accelerator 文档"
+}

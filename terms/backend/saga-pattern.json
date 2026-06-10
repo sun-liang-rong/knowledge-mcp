@@ -1,0 +1,19 @@
+{
+  "id": "backend_saga_pattern",
+  "term": "Saga Pattern",
+  "translation": "Saga模式",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "expert",
+  "definition": "管理分布式事务的模式，将长事务拆分为一系列本地事务和补偿操作。",
+  "actual_meaning": "Saga模式通过编排或协同方式管理跨服务的业务流程，每个步骤有对应的补偿操作，失败时按逆序执行补偿来保证最终一致性。",
+  "when_used": "1. 跨服务订单流程\n2. 分布式事务场景\n3. 长时间运行的业务流程",
+  "example": "```javascript\n// 编排式Saga\nconst orderSaga = {\n  steps: [\n    { action: createOrder, compensate: cancelOrder },\n    { action: reserveInventory, compensate: releaseInventory },\n    { action: processPayment, compensate: refundPayment },\n    { action: confirmOrder, compensate: null }\n  ],\n  async execute(data) {\n    const completed = [];\n    for (const step of this.steps) {\n      try {\n        await step.action(data);\n        completed.push(step);\n      } catch (e) {\n        for (const s of completed.reverse()) {\n          if (s.compensate) await s.compensate(data);\n        }\n        throw e;\n      }\n    }\n  }\n};\n```",
+  "best_practices": ["确保补偿操作是幂等的", "使用状态机追踪Saga进度"],
+  "common_mistakes": ["补偿操作失败未处理", "Saga步骤间共享可变状态"],
+  "error_cases": [{"error": "补偿操作执行失败", "solution": "实现重试机制和死信队列"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["distributed_systems"], "next_skills": ["event_sourcing"], "related_skills": ["event_sourcing", "outbox_pattern"], "scenarios": ["电商订单", "支付流程"]},
+  "related_terms": ["event_sourcing", "outbox_pattern", "distributed_transaction"],
+  "tags": ["architecture", "patterns", "distributed"],
+  "source": "开发者知识图谱"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "junior_sql",
+  "term": "SQL Fundamentals",
+  "translation": "SQL基础",
+  "category": "junior",
+  "sub_category": "数据库",
+  "difficulty": "beginner",
+  "definition": "结构化查询语言的基础知识。",
+  "actual_meaning": "SQL是与关系型数据库交互的标准语言。掌握SQL基础包括增删改查（CRUD）、表设计、JOIN操作、聚合函数等。这些知识是后端开发和数据分析的基础。",
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": [],
+    "next_skills": ["database_advanced", "orm"],
+    "related_skills": ["nosql"],
+    "scenarios": ["数据查询", "表设计", "数据统计"]
+  },
+  "when_used": "1. 查询数据库时\n2. 设计数据库表结构时\n3. 数据统计分析时\n4. 数据迁移时\n5. 后端开发时",
+  "example": "```sql\n-- 1. 创建表\nCREATE TABLE users (\n  id INT PRIMARY KEY AUTO_INCREMENT,\n  name VARCHAR(100) NOT NULL,\n  email VARCHAR(100) UNIQUE NOT NULL,\n  age INT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE posts (\n  id INT PRIMARY KEY AUTO_INCREMENT,\n  user_id INT,\n  title VARCHAR(200) NOT NULL,\n  content TEXT,\n  FOREIGN KEY (user_id) REFERENCES users(id)\n);\n\n-- 2. 插入数据\nINSERT INTO users (name, email, age) VALUES ('John', 'john@example.com', 25);\nINSERT INTO users (name, email, age) VALUES ('Jane', 'jane@example.com', 30);\n\n-- 3. 查询数据\nSELECT * FROM users;\nSELECT name, email FROM users WHERE age > 25;\nSELECT * FROM users ORDER BY created_at DESC;\nSELECT * FROM users LIMIT 10;\n\n-- 4. 更新数据\nUPDATE users SET age = 26 WHERE name = 'John';\n\n-- 5. 删除数据\nDELETE FROM users WHERE id = 1;\n\n-- 6. JOIN操作\nSELECT users.name, posts.title\nFROM users\nJOIN posts ON users.id = posts.user_id;\n\n-- 7. 聚合函数\nSELECT COUNT(*) FROM users;\nSELECT AVG(age) FROM users;\nSELECT MAX(age), MIN(age) FROM users;\nSELECT user_id, COUNT(*) as post_count\nFROM posts\nGROUP BY user_id\nHAVING post_count > 5;\n\n-- 8. 子查询\nSELECT * FROM users\nWHERE id IN (SELECT user_id FROM posts);\n\n-- 9. 索引\nCREATE INDEX idx_users_email ON users(email);\n\n-- 10. 事务\nBEGIN;\nINSERT INTO users (name, email) VALUES ('Bob', 'bob@example.com');\nINSERT INTO posts (user_id, title) VALUES (LAST_INSERT_ID(), 'First Post');\nCOMMIT;\n```",
+  "common_misunderstanding": "1. SQL不重要：SQL是数据库操作的基础\n2. 索引越多越好：过多索引影响写入性能\n3. SELECT *性能好：应该只选择需要的列\n4. 不需要事务：事务保证数据一致性\n5. SQL注入不重要：SQL注入是严重安全漏洞",
+  "error_cases": [
+    {
+      "error": "SQL注入",
+      "description": "拼接SQL导致安全漏洞",
+      "solution": "使用参数化查询"
+    },
+    {
+      "error": "N+1查询问题",
+      "description": "循环中执行多次查询",
+      "solution": "使用JOIN或批量查询"
+    },
+    {
+      "error": "索引失效",
+      "description": "查询条件导致索引无法使用",
+      "solution": "优化查询条件"
+    }
+  ],
+  "related_terms": ["database_advanced", "orm", "mysql", "postgresql"],
+  "upstream_concepts": [],
+  "downstream_concepts": ["database_advanced", "orm", "data_modeling"],
+  "tags": ["初级", "SQL", "数据库"],
+  "source": "SQL教程, MySQL文档, PostgreSQL文档",
+  "verified": true,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

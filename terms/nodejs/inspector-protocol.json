@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_inspector_protocol",
+  "term": "Inspector Protocol",
+  "translation": "检查器协议",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "advanced",
+  "definition": "Node.js 内置的调试协议（基于 Chrome DevTools Protocol），允许通过 WebSocket 连接进行远程调试、性能分析和堆快照采集。",
+  "actual_meaning": "Node.js 使用 --inspect 或 --inspect-brk 标志启动检查器，默认监听 9229 端口。通过 Chrome DevTools 或 VS Code 连接进行调试。inspector 模块提供编程方式启动调试会话、设置断点、采集 CPU Profile 和堆快照。",
+  "when_used": "1. 远程调试 Node.js 应用\n2. 生产环境按需调试\n3. 编程方式采集性能数据\n4. VS Code 调试配置",
+  "example": "```javascript\n// 启动检查器\n// node --inspect app.js\n// node --inspect-brk app.js  // 在第一行暂停\n// node --inspect=0.0.0.0:9229 app.js  // 远程调试\n\nconst inspector = require('inspector');\nconst session = new inspector.Session();\nsession.connect();\n\n// 编程方式设置断点\nsession.post('Debugger.enable', () => {\n  session.post('Debugger.setBreakpoint', {\n    location: { scriptId: '1', lineNumber: 42 }\n  });\n});\n\n// 编程方式采集 CPU Profile\nsession.post('Profiler.enable', () => {\n  session.post('Profiler.start');\n  setTimeout(() => {\n    session.post('Profiler.stop', (err, { profile }) => {\n      require('fs').writeFileSync('profile.cpuprofile', JSON.stringify(profile));\n    });\n  }, 5000);\n});\n\n// 采集堆快照\nconst v8 = require('v8');\nconst snapshotPath = v8.writeHeapSnapshot();\nconsole.log('堆快照:', snapshotPath);\n\n// VS Code launch.json 配置\n// {\n//   \"type\": \"node\",\n//   \"request\": \"launch\",\n//   \"program\": \"${workspaceFolder}/app.js\",\n//   \"console\": \"integratedTerminal\"\n// }\n```",
+  "best_practices": ["生产环境使用 --inspect 而非 --inspect-brk", "限制检查器端口的网络访问", "使用 inspector.Session 编程方式采集数据", "配合 SSH 隧道进行远程调试"],
+  "common_mistakes": ["生产环境暴露检查器端口造成安全风险", "忘记 --inspect-brk 会暂停程序等待连接", "多个实例使用同一检查器端口导致冲突", "检查器连接后长时间未断开占用资源"],
+  "error_cases": [{"error": "EADDRINUSE: address already in use 9229", "solution": "使用 --inspect=0 指定随机端口，或检查是否有其他进程占用"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["heap-snapshot", "cpu-profile"], "next_skills": [], "related_skills": ["source-map", "diagnostics-channel"], "scenarios": ["远程调试", "性能分析", "生产排查"]},
+  "related_terms": ["heap-snapshot", "cpu-profile", "source-map"],
+  "tags": ["nodejs", "调试", "DevTools", "协议"],
+  "source": "开发者知识图谱"
+}

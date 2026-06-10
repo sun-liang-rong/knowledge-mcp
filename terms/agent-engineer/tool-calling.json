@@ -1,0 +1,51 @@
+{
+  "id": "agent_tool_calling",
+  "term": "Tool Calling",
+  "translation": "工具调用",
+  "category": "agent_engineer",
+  "sub_category": "Agent核心",
+  "difficulty": "advanced",
+  "definition": "AI Agent调用外部工具（API、函数、服务）来完成任务的能力。",
+  "实际含义": "工具调用是Agent的核心能力之一。它让LLM能够与外部世界交互，执行搜索、计算、数据库查询等操作。LangChain、OpenAI Function Calling等提供了标准化的工具调用接口。",
+  "skill_tree": {
+    "level": "agent_engineer",
+    "prerequisites": ["agent_architecture"],
+    "next_skills": ["multi_agent", "memory_systems"],
+    "related_skills": ["api_design", "function_calling"],
+    "scenarios": ["构建AI Agent", "实现自动化工作流", "集成外部服务"]
+  },
+  "when_used": [
+    "构建能执行操作的AI Agent时",
+    "实现自动化工作流时",
+    "集成外部API和服务时",
+    "构建智能助手时"
+  ],
+  "example": "```typescript\n// 1. OpenAI Function Calling\nimport OpenAI from 'openai';\n\nconst openai = new OpenAI();\n\n// 定义工具\nconst tools = [\n  {\n    type: 'function',\n    function: {\n      name: 'get_weather',\n      description: '获取指定城市的天气信息',\n      parameters: {\n        type: 'object',\n        properties: {\n          city: {\n            type: 'string',\n            description: '城市名称'\n          }\n        },\n        required: ['city']\n      }\n    }\n  },\n  {\n    type: 'function',\n    function: {\n      name: 'search_database',\n      description: '搜索数据库',\n      parameters: {\n        type: 'object',\n        properties: {\n          query: { type: 'string', description: '搜索查询' },\n          limit: { type: 'number', description: '返回结果数量' }\n        },\n        required: ['query']\n      }\n    }\n  }\n];\n\n// 执行工具调用\nasync function runAgent(userMessage: string) {\n  const response = await openai.chat.completions.create({\n    model: 'gpt-4',\n    messages: [{ role: 'user', content: userMessage }],\n    tools,\n    tool_choice: 'auto'\n  });\n  \n  const message = response.choices[0].message;\n  \n  // 检查是否有工具调用\n  if (message.tool_calls) {\n    for (const toolCall of message.tool_calls) {\n      const functionName = toolCall.function.name;\n      const args = JSON.parse(toolCall.function.arguments);\n      \n      // 执行工具\n      let result;\n      switch (functionName) {\n        case 'get_weather':\n          result = await getWeather(args.city);\n          break;\n        case 'search_database':\n          result = await searchDatabase(args.query, args.limit);\n          break;\n      }\n      \n      // 将结果返回给模型\n      const finalResponse = await openai.chat.completions.create({\n        model: 'gpt-4',\n        messages: [\n          { role: 'user', content: userMessage },\n          message,\n          {\n            role: 'tool',\n            tool_call_id: toolCall.id,\n            content: JSON.stringify(result)\n          }\n        ]\n      });\n      \n      return finalResponse.choices[0].message.content;\n    }\n  }\n  \n  return message.content;\n}\n\n// 2. LangChain工具定义\nimport { tool } from '@langchain/core/tools';\nimport { z } from 'zod';\n\nconst searchTool = tool(\n  async ({ query, limit }) => {\n    // 实现搜索逻辑\n    const results = await searchDatabase(query, limit);\n    return JSON.stringify(results);\n  },\n  {\n    name: 'search',\n    description: '搜索数据库获取信息',\n    schema: z.object({\n      query: z.string().describe('搜索查询'),\n      limit: z.number().optional().default(10).describe('返回结果数量')\n    })\n  }\n);\n\nconst calculatorTool = tool(\n  async ({ expression }) => {\n    try {\n      const result = eval(expression);\n      return JSON.stringify({ result });\n    } catch (error) {\n      return JSON.stringify({ error: '计算错误' });\n    }\n  },\n  {\n    name: 'calculator',\n    description: '执行数学计算',\n    schema: z.object({\n      expression: z.string().describe('数学表达式')\n    })\n  }\n);\n\n// 3. Agent执行循环\nimport { ChatOpenAI } from '@langchain/openai';\nimport { AgentExecutor, createOpenAIFunctionsAgent } from 'langchain/agents';\nimport { ChatPromptTemplate, MessagesPlaceholder } from '@langchain/core/prompts';\n\nasync function createAgent() {\n  const model = new ChatOpenAI({ modelName: 'gpt-4' });\n  const tools = [searchTool, calculatorTool];\n  \n  const prompt = ChatPromptTemplate.fromMessages([\n    ['system', '你是一个有用的助手，可以使用工具来完成任务。'],\n    new MessagesPlaceholder('chat_history'),\n    ['human', '{input}'],\n    new MessagesPlaceholder('agent_scratchpad')\n  ]);\n  \n  const agent = await createOpenAIFunctionsAgent({\n    llm: model,\n    tools,\n    prompt\n  });\n  \n  const executor = new AgentExecutor({\n    agent,\n    tools,\n    verbose: true,\n    maxIterations: 5 // 最多执行5次工具调用\n  });\n  \n  return executor;\n}\n\n// 使用Agent\nconst agent = await createAgent();\nconst result = await agent.invoke({\n  input: '北京今天天气怎么样？如果温度超过30度，计算需要喝多少升水（体重70kg）'\n});\n```",
+  "common_misunderstanding": [
+    "工具调用总是正确的：Agent可能错误地调用工具",
+    "不需要错误处理：工具调用可能失败，需要处理",
+    "工具越多越好：过多工具会降低Agent性能"
+  ],
+  "error_cases": [
+    {
+      "error": "工具调用失败",
+      "description": "工具执行过程中出错",
+      "solution": "实现错误处理和重试机制"
+    },
+    {
+      "error": "参数解析错误",
+      "description": "LLM生成的参数格式错误",
+      "solution": "使用Zod等库进行参数验证"
+    },
+    {
+      "error": "无限循环",
+      "description": "Agent反复调用同一工具",
+      "solution": "设置最大迭代次数，添加循环检测"
+    }
+  ],
+  "related_terms": ["agent", "function_calling", "langchain", "openai"],
+  "tags": ["AI", "Agent", "工具调用", "自动化"],
+  "source": "OpenAI Function Calling文档, LangChain工具文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "database_nested-loop-join",
+  "term": "Nested Loop Join",
+  "translation": "嵌套循环连接",
+  "layer": "概念层",
+  "category": "database",
+  "difficulty": "intermediate",
+  "definition": "对外表的每一行，扫描内表查找匹配行的连接算法",
+  "actual_meaning": "简单直观，适合小数据集或内表有索引的场景，大数据集时性能差",
+  "when_used": "小表连接大表(有索引)、OLTP查询、驱动表数据量小时",
+  "example": "-- Nested Loop Join示意\n-- 外表: customers (小表)\n-- 内表: orders (有索引)\n-- 对每个customer，用索引查找orders\nSELECT * FROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE c.city = '北京'; -- 小结果集驱动",
+  "best_practices": ["确保内表连接列有索引", "小结果集做外表"],
+  "common_mistakes": ["内表没有索引导致每次都全表扫描", "外表数据量大时性能极差"],
+  "error_cases": [{"error": "连接列无索引导致O(m*n)复杂度", "solution": "在内表连接列上创建索引"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["SQL连接", "索引"], "next_skills": ["hash-join", "index-nested-loop"], "related_skills": ["query-execution-plan"], "scenarios": ["OLTP查询", "索引优化"]},
+  "related_terms": ["hash-join", "index-nested-loop", "merge-join"],
+  "tags": ["连接", "算法", "查询优化"],
+  "source": "数据库内部原理"
+}

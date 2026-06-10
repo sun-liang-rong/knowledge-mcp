@@ -1,0 +1,25 @@
+{
+  "id": "js_currying",
+  "term": "Currying",
+  "translation": "柯里化",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "advanced",
+  "definition": "将多参数函数转换为一系列单参数函数的技术。",
+  "实际含义": "柯里化是函数式编程的重要概念。它将接受多个参数的函数转换为接受单个参数的函数链。柯里化可以实现函数复用、参数预设、延迟执行等功能。",
+  "when_used": "1. 函数式编程\n2. 函数复用\n3. 参数预设\n4. 延迟执行\n5. 组合函数",
+  "example": "```javascript\n// 1. 基础柯里化\nfunction add(a) {\n  return function(b) {\n    return a + b;\n  };\n}\nadd(1)(2); // 3\n\n// 2. 通用柯里化函数\nfunction curry(fn) {\n  return function curried(...args) {\n    if (args.length >= fn.length) {\n      return fn.apply(this, args);\n    }\n    return function(...args2) {\n      return curried.apply(this, args.concat(args2));\n    };\n  };\n}\n\nconst add = curry((a, b, c) => a + b + c);\nadd(1)(2)(3); // 6\nadd(1, 2)(3); // 6\nadd(1)(2, 3); // 6\n\n// 3. 实际应用\nconst log = curry((level, message) => {\n  console.log(`[${level}] ${message}`);\n});\n\nconst error = log('ERROR');\nconst warn = log('WARN');\n\nerror('Something failed');\nwarn('Warning message');\n\n// 4. 参数预设\nconst fetchFromApi = curry((baseUrl, endpoint) => {\n  return fetch(`${baseUrl}${endpoint}`);\n});\n\nconst fetchFromGithub = fetchFromApi('https://api.github.com');\nfetchFromGithub('/users');\nfetchFromGithub('/repos');\n\n// 5. 组合函数\nconst compose = (...fns) => x => fns.reduceRight((v, f) => f(v), x);\nconst pipe = (...fns) => x => fns.reduce((v, f) => f(v), x);\n\nconst add1 = x => x + 1;\nconst multiply2 = x => x * 2;\nconst subtract3 = x => x - 3;\n\nconst transform = pipe(add1, multiply2, subtract3);\ntransform(5); // 9\n```",
+  "best_practices": ["使用柯里化复用函数", "使用通用柯里化函数", "组合函数"],
+  "common_mistakes": ["不理解柯里化", "过度使用柯里化", "性能问题"],
+  "error_cases": [{"error": "柯里化错误", "solution": "检查函数参数数量"}],
+  "skill_tree": {
+    "level": "senior",
+    "prerequisites": ["javascript", "closure"],
+    "next_skills": ["functional_programming", "composition"],
+    "related_skills": ["closure", "higher_order_function", "composition"],
+    "scenarios": ["函数式编程", "函数复用", "参数预设"]
+  },
+  "related_terms": ["partial_application", "function_composition", "higher_order_function"],
+  "tags": ["JavaScript", "柯里化", "函数式编程"],
+  "source": "Mostly Adequate Guide, Functional Light JS"
+}

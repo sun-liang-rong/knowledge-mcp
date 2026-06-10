@@ -1,0 +1,19 @@
+{
+  "id": "devops_vagrant-vm",
+  "term": "Vagrant VM",
+  "translation": "Vagrant 虚拟机",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "beginner",
+  "definition": "Vagrant 是 HashiCorp 的开发环境管理工具，通过 Vagrantfile 声明式定义虚拟机配置，使用 VirtualBox、VMware 或 libvirt 等 provider 创建和管理虚拟机。",
+  "actual_meaning": "Vagrant 让团队可以共享一致的开发环境配置，避免 '在我机器上可以运行' 的问题。",
+  "when_used": "需要为团队创建一致的本地开发环境或测试环境时使用。",
+  "example": "Vagrant.configure(\"2\") do |config|\n  config.vm.box = \"ubuntu/jammy64\"\n  config.vm.network \"forwarded_port\", guest: 8080, host: 8080\n  config.vm.network \"private_network\", ip: \"192.168.56.10\"\n  config.vm.synced_folder \"./app\", \"/home/vagrant/app\"\n  config.vm.provision \"shell\", path: \"scripts/setup.sh\"\n  config.vm.provider \"virtualbox\" do |vb|\n    vb.memory = \"2048\"\n    vb.cpus = 2\n  end\nend",
+  "best_practices": ["使用 synced_folder 共享代码目录", "provisioner 脚本化环境初始化", "使用 box 版本锁定避免意外更新", "使用 vagrant snapshot 保存和恢复状态"],
+  "common_mistakes": ["忘记配置 synced_folder 导致代码不同步", "内存配置过小导致虚拟机运行缓慢", "未锁定 box 版本导致不同人使用不同版本"],
+  "error_cases": [{"error": "The box 'ubuntu/jammy64' could not be found", "solution": "检查 box 名称拼写，运行 vagrant box update 更新本地缓存"}, {"error": "Vagrant timed out while waiting for the machine to boot", "solution": "检查 BIOS 中的虚拟化是否启用，增加 boot timeout"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["virtualization"], "next_skills": ["packer-build", "docker"], "related_skills": ["packer-build", "ansible"], "scenarios": ["本地开发环境", "多机模拟集群", "环境标准化"]},
+  "related_terms": ["packer-build"],
+  "tags": ["vagrant", "virtualization", "development", "infrastructure"],
+  "source": "HashiCorp Vagrant Documentation"
+}

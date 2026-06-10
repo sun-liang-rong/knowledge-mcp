@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_streams-writable",
+  "term": "Writable Stream",
+  "translation": "可写流",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Node.js 中可以写入数据的目标流，如文件写入流、HTTP 响应、标准输出等。",
+  "实际含义": "必须实现 _write 方法。通过 write() 写入数据，end() 结束写入。背压机制确保数据消费者不会被淹没。",
+  "when_used": "写入文件、发送 HTTP 响应、向数据库写入数据、标准输出。",
+  "example": "const fs = require('fs');\n\n// 文件可写流\nconst ws = fs.createWriteStream('output.txt');\nws.write('Hello\\n');\nws.write('World\\n');\nws.end();\n\nws.on('finish', () => console.log('Write complete'));\nws.on('error', (err) => console.error(err));\n\n// 自定义可写流\nconst { Writable } = require('stream');\nclass MyWriter extends Writable {\n  _write(chunk, encoding, callback) {\n    process.stdout.write(chunk.toString().toUpperCase());\n    callback();\n  }\n}",
+  "best_practices": ["始终监听 error 事件", "使用 pipe() 自动处理背压", "写入完成后调用 end() 释放资源"],
+  "common_mistakes": ["write() 返回 false 时继续写入忽略背压", "不监听 error 事件", "忘记调用 end() 导致文件句柄泄漏"],
+  "error_cases": [{"error": "ERR_STREAM_WRITE_AFTER_END", "solution": "在调用 end() 后不能再 write()，需要创建新的流"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["streams-readable"], "next_skills": ["streams-transform", "streams-pipeline"], "related_skills": ["streams-readable", "streams-transform"], "scenarios": ["文件写入", "HTTP 响应", "日志输出"]},
+  "related_terms": ["write", "end", "pipe", "backpressure", "drain"],
+  "tags": ["stream", "io", "data-output"],
+  "source": "Node.js Documentation"
+}

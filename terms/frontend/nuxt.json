@@ -1,0 +1,51 @@
+{
+  "id": "frontend_nuxt",
+  "term": "Nuxt.js",
+  "translation": "Nuxt.js",
+  "category": "frontend",
+  "sub_category": "Vue框架",
+  "difficulty": "intermediate",
+  "definition": "基于Vue.js的全栈框架，支持服务端渲染、静态生成和API路由。",
+  "实际含义": "Nuxt.js是Vue生态中最流行的全栈框架，类似于React生态中的Next.js。它提供了开箱即用的服务端渲染（SSR）、静态站点生成（SSG）、自动路由、状态管理等功能。Nuxt.js简化了Vue应用的开发和部署，特别适合生产环境。",
+  "skill_tree": {
+    "level": "mid",
+    "prerequisites": ["vue", "typescript"],
+    "next_skills": ["ssr", "ssg", "deployment"],
+    "related_skills": ["vue", "typescript", "ssr"],
+    "scenarios": ["生产级Vue应用", "SEO优化", "全栈开发"]
+  },
+  "when_used": [
+    "构建生产级Vue应用时",
+    "需要SEO优化时",
+    "需要服务端渲染时",
+    "构建全栈应用时"
+  ],
+  "example": "```vue\n<!-- 1. 页面组件 -->\n<!-- pages/index.vue -->\n<template>\n  <div>\n    <h1>{{ title }}</h1>\n    <p>{{ description }}</p>\n  </div>\n</template>\n\n<script setup lang=\"ts\">\n// 自动导入\nconst title = ref('Welcome to Nuxt');\nconst description = ref('Build your next Vue.js application');\n\n// 服务端数据获取\nconst { data: posts } = await useFetch('/api/posts');\n</script>\n\n<!-- 2. 布局 -->\n<!-- layouts/default.vue -->\n<template>\n  <div>\n    <header>\n      <nav>\n        <NuxtLink to=\"/\">Home</NuxtLink>\n        <NuxtLink to=\"/about\">About</NuxtLink>\n      </nav>\n    </header>\n    <main>\n      <slot />\n    </main>\n    <footer>\n      <p>&copy; 2024 My App</p>\n    </footer>\n  </div>\n</template>\n\n<!-- 3. 组件 -->\n<!-- components/UserCard.vue -->\n<template>\n  <div class=\"user-card\">\n    <h3>{{ user.name }}</h3>\n    <p>{{ user.email }}</p>\n  </div>\n</template>\n\n<script setup lang=\"ts\">\ninterface User {\n  id: number;\n  name: string;\n  email: string;\n}\n\nconst props = defineProps<{\n  user: User;\n}>();\n</script>\n\n<!-- 4. 组合式函数 -->\n<!-- composables/useApi.ts -->\nexport function useApi<T>(url: string) {\n  const data = ref<T | null>(null);\n  const error = ref<Error | null>(null);\n  const loading = ref(true);\n  \n  const fetchData = async () => {\n    try {\n      loading.value = true;\n      const response = await $fetch<T>(url);\n      data.value = response;\n    } catch (e) {\n      error.value = e as Error;\n    } finally {\n      loading.value = false;\n    }\n  };\n  \n  onMounted(fetchData);\n  \n  return { data, error, loading, refresh: fetchData };\n}\n```\n\n```typescript\n// 5. API路由\n// server/api/users/index.ts\nexport default defineEventHandler(async (event) => {\n  const query = getQuery(event);\n  \n  // 查询数据库\n  const users = await prisma.user.findMany({\n    where: query.search ? {\n      name: { contains: query.search as string }\n    } : undefined,\n    take: Number(query.limit) || 10\n  });\n  \n  return users;\n});\n\n// server/api/users/[id].ts\nexport default defineEventHandler(async (event) => {\n  const id = getRouterParam(event, 'id');\n  \n  const user = await prisma.user.findUnique({\n    where: { id: Number(id) },\n    include: { posts: true }\n  });\n  \n  if (!user) {\n    throw createError({\n      statusCode: 404,\n      message: 'User not found'\n    });\n  }\n  \n  return user;\n});\n\n// 6. 中间件\n// middleware/auth.ts\nexport default defineNuxtRouteMiddleware((to, from) => {\n  const auth = useAuth();\n  \n  if (!auth.isAuthenticated && to.path !== '/login') {\n    return navigateTo('/login');\n  }\n});\n\n// 7. 插件\n// plugins/api.ts\nexport default defineNuxtPlugin(() => {\n  const config = useRuntimeConfig();\n  \n  const api = $fetch.create({\n    baseURL: config.public.apiBase,\n    onRequest({ options }) {\n      const token = useCookie('token');\n      if (token.value) {\n        options.headers.set('Authorization', `Bearer ${token.value}`);\n      }\n    }\n  });\n  \n  return {\n    provide: {\n      api\n    }\n  };\n});\n\n// 8. 状态管理\n// composables/useAuth.ts\nexport const useAuth = () => {\n  const user = useState<User | null>('user', () => null);\n  const isAuthenticated = computed(() => !!user.value);\n  \n  const login = async (credentials: LoginCredentials) => {\n    const { data } = await useFetch('/api/auth/login', {\n      method: 'POST',\n      body: credentials\n    });\n    \n    user.value = data.value?.user;\n    navigateTo('/dashboard');\n  };\n  \n  const logout = async () => {\n    await useFetch('/api/auth/logout', { method: 'POST' });\n    user.value = null;\n    navigateTo('/login');\n  };\n  \n  return { user, isAuthenticated, login, logout };\n};\n\n// 9. 配置\n// nuxt.config.ts\nexport default defineNuxtConfig({\n  devtools: { enabled: true },\n  \n  modules: [\n    '@nuxtjs/tailwindcss',\n    '@pinia/nuxt',\n    '@vueuse/nuxt'\n  ],\n  \n  runtimeConfig: {\n    apiSecret: process.env.API_SECRET,\n    public: {\n      apiBase: process.env.API_BASE || 'http://localhost:3000'\n    }\n  },\n  \n  nitro: {\n    preset: 'vercel'\n  }\n});\n```\n\n```bash\n# 10. 常用命令\n# 创建项目\nnpx nuxi@latest init my-app\n\n# 开发\nnpm run dev\n\n# 构建\nnpm run build\n\n# 预览\nnpm run preview\n\n# 生成静态站点\nnpm run generate\n```",
+  "common_misunderstanding": [
+    "Nuxt只是Vue的SSR：Nuxt提供了完整的全栈解决方案",
+    "Nuxt比Next.js差：两者各有优势，选择取决于技术栈",
+    "Nuxt不适合大型项目：Nuxt支持企业级应用开发"
+  ],
+  "error_cases": [
+    {
+      "error": "hydration错误",
+      "description": "服务端和客户端渲染不一致",
+      "solution": "确保服务端和客户端渲染结果一致"
+    },
+    {
+      "error": "数据获取问题",
+      "description": "useFetch在服务端和客户端行为不同",
+      "solution": "理解服务端和客户端数据获取的区别"
+    },
+    {
+      "error": "路由问题",
+      "description": "动态路由参数获取失败",
+      "solution": "使用useRoute()或getRouterParam()"
+    }
+  ],
+  "related_terms": ["vue", "ssr", "ssg", "api_routes", "composables"],
+  "tags": ["前端", "Nuxt.js", "Vue", "全栈"],
+  "source": "Nuxt.js官方文档, Vue.js文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

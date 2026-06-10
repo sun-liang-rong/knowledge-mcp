@@ -1,0 +1,24 @@
+{
+  "id": "ts_never",
+  "term": "never",
+  "translation": "永不类型",
+  "layer": "概念层",
+  "category": "typescript",
+  "sub_category": "TypeScript",
+  "difficulty": "advanced",
+  "definition": "never 是 TypeScript 的底部类型，表示永远不会发生的值的类型。它用于函数永远不会返回（总是抛出异常或无限循环）的情况，以及空的联合类型。",
+  "actual_meaning": "never 是 TypeScript 类型系统的底部类型，是所有类型的子类型。它在穷尽性检查（exhaustive checking）中至关重要：当 switch 语句覆盖了所有可能的 case 后，default 分支的值类型就是 never。never 也用于表示不可能的类型，如交叉类型产生的矛盾类型。理解 never 有助于编写更健壮的类型代码。",
+  "when_used": "1. 标记永远不返回的函数（抛出异常、无限循环）\n2. 穷尽性检查，确保联合类型的所有分支都被处理\n3. 条件类型中排除某些类型分支\n4. 表示不可能的类型状态",
+  "example": "```typescript\n// 永不返回的函数\nfunction throwError(msg: string): never {\n  throw new Error(msg);\n}\n\nfunction infiniteLoop(): never {\n  while (true) {}\n}\n\n// 穷尽性检查\ntype Shape = 'circle' | 'square' | 'triangle';\n\nfunction getArea(shape: Shape): number {\n  switch (shape) {\n    case 'circle': return Math.PI * 10;\n    case 'square': return 100;\n    case 'triangle': return 50;\n    default:\n      const _exhaustive: never = shape; // 如果遗漏 case，这里会报错\n      return _exhaustive;\n  }\n}\n\n// 条件类型中排除\ntype Exclude<T, U> = T extends U ? never : T;\ntype Result = Exclude<'a' | 'b' | 'c', 'a'>; // 'b' | 'c'\n```",
+  "common_misunderstanding": "1. 混淆 never 和 void——void 表示函数不返回值（返回 undefined），never 表示函数根本不返回\n2. 以为 never 没有实际用途——它在穷尽性检查和高级类型操作中不可或缺\n3. 以为空数组的类型是 never[]——空数组可以是 never[]，但更常见的是通过类型推断得到具体类型",
+  "error_cases": [
+    {"error": "Type 'X' is not assignable to type 'never'", "description": "将具体类型赋值给 never 类型的变量，通常出现在穷尽性检查中", "solution": "检查 switch/if 是否遗漏了联合类型的某个分支"},
+    {"error": "Unreachable code detected", "description": "在返回 never 的函数调用之后还有代码", "solution": "这是正常的——never 函数后的代码确实不可达，可以移除或调整逻辑"}
+  ],
+  "related_terms": ["void", "unknown", "conditional-types", "union-types"],
+  "tags": ["typescript", "类型系统", "advanced"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

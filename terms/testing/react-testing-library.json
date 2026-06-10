@@ -1,0 +1,37 @@
+{
+  "id": "testing_react_testing_library",
+  "term": "React Testing Library",
+  "translation": "React测试库",
+  "layer": "框架层",
+  "category": "testing",
+  "sub_category": "软件测试",
+  "difficulty": "intermediate",
+  "definition": "基于Testing Library的React专用测试工具，提供render和查询方法来测试React组件的用户交互行为。",
+  "actual_meaning": "React Testing Library是Testing Library生态中使用最广泛的包，它围绕React的render和act API封装了简洁的测试接口。核心函数render返回queries对象和rerender、unmount等工具。它鼓励测试组件的输出和行为而非内部状态，与React的hooks和并发特性深度集成。",
+  "when_used": "1. 测试React组件渲染输出时\n2. 测试用户交互（点击、输入、提交）时\n3. 测试组件的异步行为时\n4. 测试自定义hooks时\n5. 替代Enzyme进行组件测试时",
+  "example": "```javascript\nimport { render, screen, fireEvent, waitFor } from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport LoginForm from './LoginForm';\n\n// 测试表单交互\ntest('用户登录流程', async () => {\n  const onSubmit = jest.fn();\n  render(<LoginForm onSubmit={onSubmit} />);\n\n  // userEvent比fireEvent更接近真实用户行为\n  const user = userEvent.setup();\n\n  await user.type(screen.getByLabelText('用户名'), 'admin');\n  await user.type(screen.getByLabelText('密码'), '123456');\n  await user.click(screen.getByRole('button', { name: '登录' }));\n\n  expect(onSubmit).toHaveBeenCalledWith({\n    username: 'admin',\n    password: '123456'\n  });\n});\n\n// 测试自定义Hook\nimport { renderHook, act } from '@testing-library/react';\nimport useCounter from './useCounter';\n\ntest('useCounter hook', () => {\n  const { result } = renderHook(() => useCounter(0));\n\n  act(() => {\n    result.current.increment();\n  });\n\n  expect(result.current.count).toBe(1);\n});\n\n// 测试异步数据加载\ntest('显示用户数据', async () => {\n  render(<UserProfile userId={1} />);\n\n  expect(screen.getByText('加载中...')).toBeInTheDocument();\n\n  await waitFor(() => {\n    expect(screen.getByText('张三')).toBeInTheDocument();\n  });\n});\n```",
+  "common_misunderstanding": "1. 必须用fireEvent：userEvent更接近真实用户行为，推荐优先使用\n2. 测试组件状态：应该测试输出和行为，不要直接测试state\n3. snapshot测试足够：snapshot过于脆弱，应结合行为测试使用",
+  "error_cases": [
+    {
+      "error": "Not wrapped in act(...) warning",
+      "description": "组件有未等待的异步更新",
+      "solution": "使用waitFor或findBy等待异步操作完成"
+    },
+    {
+      "error": "useHref() may be used only in the context of a <Router>",
+      "description": "组件依赖路由上下文",
+      "solution": "使用MemoryRouter包装测试组件或创建自定义render函数"
+    },
+    {
+      "error": "userEvent.type输入不正确",
+      "description": "某些输入元素不支持直接type",
+      "solution": "使用userEvent.clear后再type，或使用fireEvent.change"
+    }
+  ],
+  "related_terms": ["testing-library", "jest", "vitest", "unit-testing", "integration-testing"],
+  "tags": ["testing", "软件测试", "React", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

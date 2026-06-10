@@ -1,0 +1,21 @@
+{
+  "id": "nestjs_service",
+  "term": "Service",
+  "translation": "服务",
+  "layer": "术语层",
+  "category": "nestjs",
+  "sub_category": "NestJS框架",
+  "difficulty": "beginner",
+  "definition": "NestJS中封装业务逻辑的类，使用@Injectable装饰器标记，支持依赖注入。",
+  "actual_meaning": "Service是NestJS中业务逻辑的核心承载者。它封装数据访问、业务规则和外部调用，通过依赖注入在Controller和其他Service中使用。好的Service设计应该单一职责、可测试、可复用。",
+  "when_used": "1. 封装业务逻辑\n2. 数据库操作\n3. 外部API调用\n4. 复杂计算和转换",
+  "example": "```typescript\n@Injectable()\nexport class UserService {\n  constructor(\n    @InjectRepository(User)\n    private userRepository: Repository<User>,\n    private emailService: EmailService,\n  ) {}\n\n  async create(dto: CreateUserDto): Promise<User> {\n    const user = this.userRepository.create(dto);\n    await this.userRepository.save(user);\n    await this.emailService.sendWelcome(user.email);\n    return user;\n  }\n\n  async findByEmail(email: string): Promise<User | null> {\n    return this.userRepository.findOne({ where: { email } });\n  }\n}\n```",
+  "common_misunderstanding": "1. Service不是简单的数据访问层\n2. 应该通过接口抽象Service\n3. 避免Service之间的循环依赖",
+  "error_cases": [{"error": "职责不清", "description": "Service承担了过多不相关的职责", "solution": "拆分为多个专注的Service"}],
+  "related_terms": ["nestjs_controller", "nestjs_module", "nestjs_provider", "dependency_injection"],
+  "tags": ["nestjs", "NestJS框架", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

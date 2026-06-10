@@ -1,0 +1,38 @@
+{
+  "id": "nestjs_parameter-decorator",
+  "term": "Parameter Decorator",
+  "translation": "参数装饰器",
+  "layer": "框架层",
+  "category": "nestjs",
+  "difficulty": "beginner",
+  "definition": "参数装饰器用于从请求中提取数据并注入到控制器方法参数中。NestJS 提供了 @Body()、@Param()、@Query()、@Headers()、@Req() 等内置参数装饰器。",
+  "actual_meaning": "参数装饰器在管道之前执行，负责从 HTTP 请求的不同部分提取数据。可以传入参数名提取特定字段，也可以不传参数获取整个对象。提取的值随后会经过管道处理后注入到方法参数。",
+  "when_used": "提取请求体、路径参数、查询参数、请求头、Cookie 等。",
+  "example": "```typescript\n@Post()\ncreate(@Body() body: CreateCatDto) { return body; }\n\n@Get(':id')\nfindOne(@Param('id', ParseIntPipe) id: number) { return { id }; }\n\n@Get()\nfindAll(\n  @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,\n  @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,\n) { return { page, limit }; }\n\n@Get()\ngetHeaders(@Headers('authorization') auth: string) { return auth; }\n```",
+  "best_practices": [
+    "使用 @Body('field') 提取特定字段而非整个 body",
+    "参数装饰器可串联管道实现提取+转换+验证",
+    "使用 @Req() 仅在需要访问底层请求对象时"
+  ],
+  "common_mistakes": [
+    "多个参数装饰器使用顺序错误",
+    "使用 @Param('id') 但路径中未定义 :id",
+    "查询参数未设置默认值导致 undefined"
+  ],
+  "error_cases": [
+    {
+      "error": "Validation failed (numeric string is expected)",
+      "solution": "确保使用 ParseIntPipe 或 ParseFloatPipe 将字符串参数转换为数字"
+    }
+  ],
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["NestJS 控制器", "HTTP 请求概念"],
+    "next_skills": ["custom-decorator", "validation-pipe", "composed-pipe"],
+    "related_skills": ["decorator", "pipe", "dto"],
+    "scenarios": ["API 参数提取", "请求数据解析", "参数类型转换"]
+  },
+  "related_terms": ["nestjs_decorator", "nestjs_pipe", "nestjs_dto"],
+  "tags": ["decorator", "parameter", "http", "core"],
+  "source": "https://docs.nestjs.com/controllers"
+}

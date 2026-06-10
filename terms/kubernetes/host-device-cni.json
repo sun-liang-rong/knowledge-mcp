@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_host_device_cni",
+  "term": "Host Device CNI",
+  "translation": "宿主机设备直通 CNI",
+  "layer": "框架层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Host Device CNI 将宿主机上的物理或虚拟网络接口直接移入 Pod 的网络命名空间，实现真正的设备直通。",
+  "actual_meaning": "比 Macvlan/IPVlan 更底层，直接将宿主机接口移入容器，零开销但会导致宿主机失去该接口的访问权。",
+  "when_used": "Pod 需要独占物理网卡、网络设备功能测试、特殊硬件设备的容器化使用。",
+  "example": "apiVersion: k8s.cni.cncf.io/v1\nkind: NetworkAttachmentDefinition\nmetadata:\n  name: host-device-conf\nspec:\n  config: '{\"cniVersion\":\"0.3.1\",\"type\":\"host-device\",\"device\":\"eth1\"}'",
+  "best_practices": ["确认接口移入后不影响宿主机网络", "配合 Multus 使用作为辅助网络", "使用 udev 规则确保设备名称一致"],
+  "common_mistakes": ["移走宿主机唯一管理接口导致失联", "未考虑接口移回的清理逻辑"],
+  "error_cases": [{"error": "device not found", "solution": "检查宿主机上是否存在指定的网络接口名称"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["multus-cni"], "next_skills": ["sr-iov-cni"], "related_skills": ["macvlan-cni", "ipvlan-cni"], "scenarios": ["设备直通", "网络测试", "硬件容器化"]},
+  "related_terms": ["multus-cni", "sr-iov-cni", "macvlan-cni"],
+  "tags": ["kubernetes", "cni", "host-device", "passthrough"],
+  "source": "https://github.com/containernetworking/plugins/tree/main/plugins/main/host-device"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ai_multi_head_attention",
+  "term": "Multi-Head Attention",
+  "translation": "多头注意力",
+  "layer": "架构层",
+  "category": "ai",
+  "difficulty": "intermediate",
+  "definition": "将注意力机制并行运行多次(多个头)，每个头学习不同的注意力模式，最后拼接输出。",
+  "actual_meaning": "Transformer的标准注意力实现方式。多个头可以分别关注语法关系、语义关系、位置关系等不同方面，比单一注意力更强大。计算量与单头注意力相同(每个头的维度是d_model/h)。",
+  "when_used": "Transformer模型的标准注意力层；交叉注意力中对齐不同模态；每层Transformer的标配组件。",
+  "example": "import torch\nimport torch.nn as nn\n# PyTorch内置实现\nmha = nn.MultiheadAttention(\n    embed_dim=512,\n    num_heads=8,\n    dropout=0.1,\n    batch_first=True\n)\n# 输出: (output, attention_weights)\noutput, attn_weights = mha(query, key, value, attn_mask=mask)\n# HuggingFace实现\nfrom transformers import AutoModel\nmodel = AutoModel.from_pretrained('bert-base-chinese')\n# 内部每层都包含多头注意力",
+  "best_practices": ["head数通常为d_model的因子(如512/8=64维/head)", "使用Flash Attention加速多头注意力计算", "可对不同头使用不同的dropout mask", "部分研究发现可以裁剪冗余头以提高效率"],
+  "common_mistakes": ["head数不能被d_model整除导致维度不匹配", "注意力dropout设置过高导致训练不稳定", "混淆num_heads和head_dim"],
+  "error_cases": [{"error": "embed_dim必须能被num_heads整除", "solution": "确保embed_dim % num_heads == 0"}, {"error": "注意力权重全为均匀分布", "solution": "检查是否有mask错误或学习率过大"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["self-attention", "attention-mechanism"], "next_skills": ["flash-attention", "grouped-query-attention"], "related_skills": ["layer-normalization", "residual-connection"], "scenarios": ["Transformer架构", "模型设计"]},
+  "related_terms": ["self-attention", "attention-mechanism", "transformer"],
+  "tags": ["Transformer", "架构组件"],
+  "source": "Attention Is All You Need (2017)"
+}

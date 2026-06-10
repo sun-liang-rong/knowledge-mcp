@@ -1,0 +1,51 @@
+{
+  "id": "api_rest_api",
+  "term": "REST API",
+  "translation": "REST API",
+  "category": "api",
+  "sub_category": "API设计",
+  "difficulty": "beginner",
+  "definition": "基于REST架构风格设计的API，使用HTTP方法进行资源操作。",
+  "实际含义": "REST（Representational State Transfer）是现代Web API的主流设计风格。它使用HTTP方法（GET、POST、PUT、DELETE）操作资源，通过URL定位资源，使用JSON或XML传输数据。REST API设计良好时，具有无状态、可缓存、统一接口等特点。",
+  "skill_tree": {
+    "level": "junior",
+    "prerequisites": ["http", "json"],
+    "next_skills": ["graphql", "api_design"],
+    "related_skills": ["http", "json", "api_design"],
+    "scenarios": ["Web API开发", "前后端分离", "微服务通信"]
+  },
+  "when_used": [
+    "构建Web API时",
+    "前后端分离开发时",
+    "微服务通信时",
+    "第三方API集成时"
+  ],
+  "example": "```javascript\n// 1. Express REST API\nimport express from 'express';\n\nconst app = express();\napp.use(express.json());\n\n// GET - 获取所有用户\napp.get('/api/users', async (req, res) => {\n  const { page = 1, limit = 10, search } = req.query;\n  \n  const users = await getUsers({ page, limit, search });\n  \n  res.json({\n    data: users,\n    pagination: {\n      page: parseInt(page),\n      limit: parseInt(limit),\n      total: await getUserCount()\n    }\n  });\n});\n\n// GET - 获取单个用户\napp.get('/api/users/:id', async (req, res) => {\n  const user = await getUserById(req.params.id);\n  \n  if (!user) {\n    return res.status(404).json({ error: 'User not found' });\n  }\n  \n  res.json(user);\n});\n\n// POST - 创建用户\napp.post('/api/users', async (req, res) => {\n  const { name, email } = req.body;\n  \n  // 验证\n  if (!name || !email) {\n    return res.status(400).json({ error: 'Name and email are required' });\n  }\n  \n  // 检查邮箱是否已存在\n  const existingUser = await getUserByEmail(email);\n  if (existingUser) {\n    return res.status(409).json({ error: 'Email already exists' });\n  }\n  \n  const user = await createUser({ name, email });\n  res.status(201).json(user);\n});\n\n// PUT - 更新用户\napp.put('/api/users/:id', async (req, res) => {\n  const { name, email } = req.body;\n  \n  const user = await updateUser(req.params.id, { name, email });\n  \n  if (!user) {\n    return res.status(404).json({ error: 'User not found' });\n  }\n  \n  res.json(user);\n});\n\n// DELETE - 删除用户\napp.delete('/api/users/:id', async (req, res) => {\n  const success = await deleteUser(req.params.id);\n  \n  if (!success) {\n    return res.status(404).json({ error: 'User not found' });\n  }\n  \n  res.status(204).send();\n});\n\n// 2. 错误处理中间件\napp.use((err, req, res, next) => {\n  console.error(err.stack);\n  \n  if (err.name === 'ValidationError') {\n    return res.status(400).json({ error: err.message });\n  }\n  \n  res.status(500).json({ error: 'Internal server error' });\n});\n\n// 3. 认证中间件\nfunction authenticate(req, res, next) {\n  const token = req.headers.authorization?.split(' ')[1];\n  \n  if (!token) {\n    return res.status(401).json({ error: 'No token provided' });\n  }\n  \n  try {\n    const decoded = jwt.verify(token, SECRET_KEY);\n    req.user = decoded;\n    next();\n  } catch (error) {\n    res.status(401).json({ error: 'Invalid token' });\n  }\n}\n\n// 使用认证中间件\napp.get('/api/profile', authenticate, (req, res) => {\n  res.json(req.user);\n});\n```\n\n```python\n# 4. FastAPI REST API\nfrom fastapi import FastAPI, HTTPException, Query\nfrom pydantic import BaseModel\nfrom typing import List, Optional\n\napp = FastAPI()\n\nclass UserCreate(BaseModel):\n    name: str\n    email: str\n\nclass UserResponse(BaseModel):\n    id: int\n    name: str\n    email: str\n\n@app.get(\"/api/users\", response_model=List[UserResponse])\nasync def list_users(\n    page: int = Query(1, ge=1),\n    limit: int = Query(10, ge=1, le=100),\n    search: Optional[str] = None\n):\n    users = await get_users(page, limit, search)\n    return users\n\n@app.get(\"/api/users/{user_id}\", response_model=UserResponse)\nasync def get_user(user_id: int):\n    user = await get_user_by_id(user_id)\n    if not user:\n        raise HTTPException(status_code=404, detail=\"User not found\")\n    return user\n\n@app.post(\"/api/users\", response_model=UserResponse, status_code=201)\nasync def create_user(user: UserCreate):\n    return await create_user_in_db(user)\n\n@app.put(\"/api/users/{user_id}\", response_model=UserResponse)\nasync def update_user(user_id: int, user: UserCreate):\n    return await update_user_in_db(user_id, user)\n\n@app.delete(\"/api/users/{user_id}\", status_code=204)\nasync def delete_user(user_id: int):\n    await delete_user_from_db(user_id)\n```\n\n```bash\n# 5. API测试\ncurl http://localhost:3000/api/users\ncurl http://localhost:3000/api/users/1\ncurl -X POST http://localhost:3000/api/users \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\": \"John\", \"email\": \"john@example.com\"}'\ncurl -X PUT http://localhost:3000/api/users/1 \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\": \"John Updated\"}'\ncurl -X DELETE http://localhost:3000/api/users/1\n```\n\n```markdown\n# 6. REST API设计最佳实践\n\n## URL设计\n- 使用名词复数：/users, /posts\n- 使用层级关系：/users/123/posts\n- 避免动词：用HTTP方法表示操作\n- 使用查询参数过滤：/users?status=active\n\n## HTTP方法\n- GET: 获取资源\n- POST: 创建资源\n- PUT: 更新整个资源\n- PATCH: 部分更新资源\n- DELETE: 删除资源\n\n## 状态码\n- 200: 成功\n- 201: 创建成功\n- 204: 删除成功（无内容）\n- 400: 请求错误\n- 401: 未授权\n- 403: 禁止访问\n- 404: 资源不存在\n- 409: 冲突\n- 500: 服务器错误\n\n## 响应格式\n```json\n{\n  \"data\": {...},\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 10,\n    \"total\": 100\n  },\n  \"links\": {\n    \"self\": \"/users?page=1\",\n    \"next\": \"/users?page=2\"\n  }\n}\n```\n```",
+  "common_misunderstanding": [
+    "REST只是HTTP：REST是架构风格，不只是HTTP",
+    "URL应该包含动词：应该用HTTP方法表示操作",
+    "所有响应都返回200：应该使用正确的状态码"
+  ],
+  "error_cases": [
+    {
+      "error": "URL设计混乱",
+      "description": "URL不符合REST规范",
+      "solution": "使用名词复数，避免动词"
+    },
+    {
+      "error": "状态码使用错误",
+      "description": "返回不正确的HTTP状态码",
+      "solution": "遵循HTTP状态码规范"
+    },
+    {
+      "error": "响应格式不一致",
+      "description": "不同端点返回格式不同",
+      "solution": "统一响应格式"
+    }
+  ],
+  "related_terms": ["http", "json", "api_design", "graphql"],
+  "tags": ["API", "REST", "Web开发", "后端"],
+  "source": "RESTful Web Services, Express文档, FastAPI文档",
+  "verified": true,
+  "created_at": "2026-06-08"
+}

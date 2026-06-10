@@ -1,0 +1,19 @@
+{
+  "id": "javascript_spread_rest",
+  "term": "Spread and Rest Operators",
+  "translation": "展开运算符和剩余参数",
+  "layer": "概念层",
+  "category": "javascript",
+  "difficulty": "beginner",
+  "definition": "展开运算符 (...) 将可迭代对象或对象展开为独立元素，剩余参数 (...) 将不定数量的参数收集为数组。语法相同但用途相反。",
+  "actual_meaning": "ES6 引入的最实用语法之一，展开用于浅拷贝、合并、传递参数；剩余参数用于收集函数参数、解构中收集剩余属性。",
+  "when_used": "展开: 数组/对象拷贝、合并、函数调用传参。剩余: 函数不定参数、解构收集剩余值。",
+  "example": "// 展开运算符\nconst arr = [1, 2, 3];\nconst copy = [...arr]; // [1, 2, 3]\nconst merged = [...arr, 4, 5]; // [1,2,3,4,5]\nMath.max(...arr); // 3\n\nconst obj = { a: 1 };\nconst objCopy = { ...obj, b: 2 }; // { a: 1, b: 2 }\n\n// 剩余参数\nfunction sum(...nums) {\n  return nums.reduce((a, b) => a + b, 0);\n}\nsum(1, 2, 3); // 6\n\n// 解构中的剩余\nconst [first, ...rest] = [1, 2, 3, 4];\nconst { id, ...data } = { id: 1, name: 'A', age: 25 };",
+  "best_practices": ["使用展开替代 Object.assign 进行浅拷贝", "函数参数使用剩余参数替代 arguments 对象", "展开对象时后面的属性会覆盖前面的同名属性", "注意展开是浅拷贝，嵌套对象仍共享引用"],
+  "common_mistakes": ["误以为展开是深拷贝", "对不可迭代对象使用展开会报错", "剩余参数必须是最后一个参数"],
+  "error_cases": [{"error": "XXX is not iterable", "solution": "确保被展开的对象实现了 Symbol.iterator 或是普通对象"}],
+  "skill_tree": {"level": "beginner", "prerequisites": ["javascript_arrays", "javascript_objects"], "next_skills": ["javascript_object_destructuring_adv", "javascript_deep_clone"], "related_skills": ["javascript_destructuring", "javascript_array_mutation"], "scenarios": ["数组合并", "对象拷贝", "函数参数处理", "不可变更新"]},
+  "related_terms": ["spread-operator", "destructuring", "Object.assign", "rest-parameters"],
+  "tags": ["spread", "rest", "es6", "operator"],
+  "source": "ECMAScript Specification"
+}

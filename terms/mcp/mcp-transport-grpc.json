@@ -1,0 +1,19 @@
+{
+  "id": "mcp_mcp-transport-grpc",
+  "term": "MCP Transport gRPC",
+  "translation": "MCP gRPC传输",
+  "layer": "术语层",
+  "category": "mcp",
+  "difficulty": "advanced",
+  "definition": "MCP协议基于gRPC的传输层实现，利用gRPC的高性能、流式传输和强类型契约实现MCP通信。",
+  "actual_meaning": "MCP gRPC Transport在实际开发中用于需要高性能、强类型和流式传输的企业级场景。",
+  "when_used": "当需要高性能MCP通信、流式传输或与gRPC生态集成时使用gRPC传输。",
+  "example": "// MCP gRPC传输定义\n// mcp.proto\nsyntax = \"proto3\";\n\nservice McpService {\n  rpc SendMessage(McpRequest) returns (McpResponse);\n  rpc StreamMessages(stream McpRequest) returns (stream McpResponse);\n}\n\nmessage McpRequest {\n  string method = 1;\n  bytes params = 2;\n  string id = 3;\n}\n\n// Node.js gRPC客户端\nconst grpc = require('@grpc/grpc-js');\nconst protoLoader = require('@grpc/proto-loader');\n\nconst packageDefinition = protoLoader.loadSync('mcp.proto');\nconst mcpProto = grpc.loadPackageDefinition(packageDefinition).mcp;\n\nconst client = new mcpProto.McpService(\n  'localhost:50051',\n  grpc.credentials.createInsecure()\n);\n\n// 双向流\nconst stream = client.StreamMessages();\nstream.on('data', (response) => {\n  handleMcpResponse(response);\n});\nstream.write({ method: 'tools/list', id: '1' });",
+  "best_practices": ["定义清晰的Proto契约", "利用双向流实现实时通信", "配置合适的超时和重试", "使用拦截器实现认证"],
+  "common_mistakes": ["Proto定义不规范", "不处理流式错误", "超时配置不合理"],
+  "error_cases": [{"error": "gRPC连接失败", "solution": "检查网络和TLS配置"}, {"error": "流式传输中断", "solution": "实现重连和断点续传"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["mcp_mcp-transport-websocket"], "next_skills": [], "related_skills": ["mcp_mcp-protocol"], "scenarios": ["高性能通信", "流式传输", "企业集成"]},
+  "related_terms": ["mcp-protocol", "mcp-transport-websocket", "grpc"],
+  "tags": ["transport", "grpc", "high-performance"],
+  "source": "MCP规范 - gRPC Transport"
+}

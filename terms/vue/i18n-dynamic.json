@@ -1,0 +1,20 @@
+{
+  "id": "vue_i18n-dynamic",
+  "term": "Dynamic i18n",
+  "translation": "动态国际化",
+  "layer": "最佳实践层",
+  "category": "vue",
+  "difficulty": "advanced",
+  "definition": "在Vue中动态加载语言包、运行时切换语言、按需加载翻译资源的国际化方案，使用vue-i18n实现。",
+  "实际_meaning": "在实际开发中用于多语言站点、用户语言偏好切换、动态加载语言包减少初始加载体积等场景。",
+  "实际_meaning": "在实际开发中用于多语言站点、用户语言偏好切换、动态加载语言包减少初始加载体积等场景。",
+  "when_used": "多语言网站、SaaS产品的语言切换、需要按需加载翻译资源时使用。",
+  "example": "import { useI18n } from 'vue-i18n'\nconst { locale, t } = useI18n()\nasync function switchLocale(lang) {\n  const messages = await import(`./locales/${lang}.json`)\n  i18n.global.setLocaleMessage(lang, messages.default)\n  locale.value = lang\n}",
+  "best_practices": ["使用懒加载语言包减少初始体积", "将翻译key按模块组织", "使用Composition API的useI18n"],
+  "common_mistakes": ["翻译key命名不规范导致维护困难", "未处理翻译缺失时的降级显示", "语言包过大未按路由分割"],
+  "error_cases": [{"error": "切换语言后页面部分文本未更新", "solution": "确保使用响应式的t()函数，避免在setup外缓存翻译结果"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["vue_i18n", "vue_async"], "next_skills": ["vue_ssg", "vue_seo"], "related_skills": ["vue_i18n", "vue_ssr"], "scenarios": ["多语言网站", "SaaS产品", "国际化应用"]},
+  "related_terms": ["vue-i18n", "locale", "lazy-load", "translation"],
+  "tags": ["国际化", "i18n", "多语言", "按需加载"],
+  "source": "vue-i18n文档"
+}

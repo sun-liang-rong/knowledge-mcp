@@ -1,0 +1,28 @@
+{
+  "id": "python_typing_protocol",
+  "term": "typing.Protocol",
+  "translation": "结构化协议类型",
+  "layer": "术语层",
+  "category": "python",
+  "difficulty": "advanced",
+  "definition": "typing.Protocol定义结构化子类型，任何实现了协议中声明的方法和属性的类都自动满足该协议。",
+  "actual_meaning": "静态类型的鸭子类型，不需继承即可实现接口兼容，是Python类型系统中最接近Go接口的机制。",
+  "when_used": "编写通用库、定义可扩展接口、实现依赖注入。",
+  "example": "from typing import Protocol, runtime_checkable\n\n@runtime_checkable\nclass Sized(Protocol):\n    def __len__(self) -> int: ...\n\ndef check(obj: Sized) -> bool:\n    return len(obj) > 0",
+  "best_practices": [
+    "使用@runtime_checkable支持运行时检查",
+    "Protocol类命名建议用形容词（如Sized, Drawable）",
+    "组合多个Protocol实现接口复用"
+  ],
+  "common_mistakes": [
+    "Protocol中的方法有实现体导致不符合预期",
+    "误以为需要显式继承Protocol"
+  ],
+  "error_cases": [
+    {"error": "isinstance检查在非runtime_checkable协议上报错", "solution": "添加@runtime_checkable装饰器"}
+  ],
+  "skill_tree": {"level": "senior", "prerequisites": ["protocols", "type-hints"], "next_skills": ["typing-overload", "advanced-typing"], "related_skills": ["abc", "interface"], "scenarios": ["库开发", "类型安全架构"]},
+  "related_terms": ["protocols", "abc", "typing-overload"],
+  "tags": ["类型系统", "协议", "结构化子类型"],
+  "source": "PEP 544"
+}

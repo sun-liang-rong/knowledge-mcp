@@ -1,0 +1,19 @@
+{
+  "id": "linux_grep-linux",
+  "term": "grep",
+  "translation": "文本搜索",
+  "layer": "术语层",
+  "category": "linux",
+  "difficulty": "beginner",
+  "definition": "Linux 中用于在文件或输入流中搜索匹配指定模式的文本行的命令。",
+  "actual_meaning": "grep 是 Linux 最常用的命令之一，用于日志分析、代码搜索和文本过滤。支持基本正则（BRE）和扩展正则（ERE），配合管道（|）可以实现强大的文本处理链。",
+  "when_used": "搜索日志中的错误信息、在代码中查找特定模式、过滤命令输出、分析配置文件。",
+  "example": "# 基本搜索\ngrep \"error\" /var/log/syslog\n\n# 忽略大小写\ngrep -i \"error\" /var/log/syslog\n\n# 递归搜索目录\ngrep -r \"TODO\" /var/www/html/\n\n# 显示行号\ngrep -n \"function\" app.js\n\n# 反向匹配（排除）\ngrep -v \"DEBUG\" app.log\n\n# 正则表达式\ngrep -E \"[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\" access.log\n\n# 统计匹配行数\ngrep -c \"ERROR\" app.log\n\n# 显示匹配上下文（前后各3行）\ngrep -B 3 -A 3 \"Exception\" app.log",
+  "best_practices": ["使用 -r 递归搜索代码仓库", "使用 -E 支持扩展正则表达式", "使用 -v 排除不需要的行", "使用 -c 统计匹配数量"],
+  "common_mistakes": ["忘记转义正则特殊字符（. * [ ] 等）", "在大文件中使用 grep 导致性能问题", "混淆 grep 和 egrep 的正则语法", "未使用 -i 忽略大小写导致遗漏结果"],
+  "error_cases": [{"error": "grep: No such file or directory", "solution": "检查文件路径是否正确"}, {"error": "grep 结果为空但确认内容存在", "solution": "检查是否需要 -i 忽略大小写，或使用 -r 递归搜索"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["linux-basics"], "next_skills": ["awk", "sed", "find"], "related_skills": ["awk", "sed", "find", "xargs"], "scenarios": ["日志错误分析", "代码模式搜索", "配置文件内容过滤"]},
+  "related_terms": ["awk", "sed", "find", "xargs"],
+  "tags": ["linux", "commands", "text-processing", "search"],
+  "source": "Linux 命令手册"
+}

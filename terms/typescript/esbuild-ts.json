@@ -1,0 +1,19 @@
+{
+  "id": "typescript_esbuild_ts",
+  "term": "esbuild (TypeScript)",
+  "translation": "esbuild (TypeScript)",
+  "layer": "术语层",
+  "category": "typescript",
+  "difficulty": "intermediate",
+  "definition": "esbuild 是基于 Go 的极速打包和编译工具，原生支持 TypeScript 转译。",
+  "实际含义": "esbuild 可以直接处理 TypeScript 文件（剥离类型注解），速度极快但不做类型检查。Vite 使用 esbuild 进行依赖预构建和 TypeScript 转译。",
+  "when_used": "快速构建、开发服务器转译、Vite 内部使用、替代 Babel 时。",
+  "example": "# 命令行使用\nnpx esbuild src/index.ts --bundle --outfile=dist/index.js --platform=node\n\n# 转译整个目录\nnpx esbuild src/**/*.ts --outdir=dist --format=esm\n\n// API 使用\nimport { build } from 'esbuild';\n\nawait build({\n  entryPoints: ['src/index.ts'],\n  bundle: true,\n  outfile: 'dist/index.js',\n  platform: 'node',\n  format: 'esm',\n  target: 'node18'\n});",
+  "best_practices": ["使用 esbuild 做转译，tsc 做类型检查", "配合 Vite 使用获得最佳开发体验", "使用 target 指定目标环境"],
+  "common_mistakes": ["用 esbuild 替代类型检查", "不理解 esbuild 不支持某些 TypeScript 特性（如 const enum 跨文件）", "配置 target 过低导致不必要的降级"],
+  "error_cases": [{"error": "const enum not supported across files", "solution": "使用 regular enum 替代 const enum，或使用 tsc 编译"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["ts-node"], "next_skills": ["swc-ts"], "related_skills": ["tsx-runner"], "scenarios": ["快速构建", "开发服务器", "打包优化"]},
+  "related_terms": ["swc-ts", "tsx-runner"],
+  "tags": ["tooling", "bundler", "performance"],
+  "source": "https://esbuild.github.io/"
+}

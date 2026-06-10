@@ -1,0 +1,19 @@
+{
+  "id": "nodejs_selenium_node",
+  "term": "Selenium WebDriver",
+  "translation": "Selenium WebDriver",
+  "layer": "术语层",
+  "category": "nodejs",
+  "difficulty": "intermediate",
+  "definition": "Selenium WebDriver 是经典的浏览器自动化工具，通过 WebDriver 协议控制浏览器，Node.js 版本通过 selenium-webdriver 包使用。",
+  "实际含义": "Selenium 支持几乎所有浏览器（包括旧版 IE），是行业标准的浏览器自动化方案。但 API 较旧，推荐新项目使用 Playwright。",
+  "when_used": "需要支持旧版浏览器、已有 Selenium 基础设施、企业级测试环境时。",
+  "example": "const { Builder, By, until } = require('selenium-webdriver');\n\nconst driver = await new Builder()\n  .forBrowser('chrome')\n  .build();\n\ntry {\n  await driver.get('https://example.com');\n  await driver.wait(until.elementLocated(By.id('login')), 10000);\n  \n  await driver.findElement(By.id('username')).sendKeys('user');\n  await driver.findElement(By.id('password')).sendKeys('pass');\n  await driver.findElement(By.css('button[type=submit]')).click();\n  \n  const title = await driver.getTitle();\n  console.log(title);\n} finally {\n  await driver.quit();\n}",
+  "best_practices": ["使用 WebDriverWait 替代 sleep", "在 finally 中关闭 driver", "使用 Page Object 模式组织测试"],
+  "common_mistakes": ["不使用显式等待导致测试不稳定", "不关闭 driver 导致进程残留", "依赖隐式等待"],
+  "error_cases": [{"error": "WebDriver session not created", "solution": "检查浏览器驱动版本是否匹配，确保 chromedriver 在 PATH 中"}],
+  "skill_tree": {"level": "mid", "prerequisites": [], "next_skills": ["playwright-node"], "related_skills": ["puppeteer-node"], "scenarios": ["跨浏览器测试", "企业测试", "遗留系统"]},
+  "related_terms": ["playwright-node", "puppeteer-node"],
+  "tags": ["testing", "automation", "browser"],
+  "source": "https://www.selenium.dev/documentation/webdriver/"
+}

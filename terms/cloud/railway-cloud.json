@@ -1,0 +1,19 @@
+{
+  "id": "cloud_railway_cloud",
+  "term": "Railway",
+  "translation": "Railway云部署平台",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "beginner",
+  "definition": "面向开发者的现代化云部署平台，支持从Git仓库一键部署应用和数据库，提供自动扩缩容和协作功能。",
+  "actual_meaning": "Railway以开发者体验为核心。支持从GitHub/GitLab一键部署。内置PostgreSQL、MySQL、Redis、MongoDB数据库。支持自定义Dockerfile和Nixpacks自动构建。提供环境变量管理、日志查看和协作功能。定价基于实际使用量，适合个人和小团队项目。",
+  "when_used": "1. 个人项目和原型部署\n2. 全栈应用一键部署\n3. 需要快速搭建开发环境\n4. 小团队的云基础设施",
+  "example": "```bash\n# 安装Railway CLI\nnpm install -g @railway/cli\n\n# 登录\nrailway login\n\n# 初始化项目\nrailway init\n\n# 部署\nrailway up\n\n# 添加数据库\nrailway add --database postgres\n\n# 查看日志\nrailway logs\n\n# 设置环境变量\nrailway variables set KEY=value\n\n# 连接数据库\nrailway connect postgres\n```",
+  "best_practices": ["使用环境变量管理敏感配置", "使用Railway模板快速搭建项目", "配置健康检查确保服务可用"],
+  "common_mistakes": ["未配置PORT环境变量导致服务无法启动", "数据库连接字符串使用localhost而非内网地址", "未设置健康检查导致部署状态不准确"],
+  "error_cases": [{"error": "Deployment failed", "solution": "检查构建日志和Dockerfile配置"}, {"error": "Service unhealthy", "solution": "配置正确的健康检查端点"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["render-cloud"], "related_skills": ["render-cloud", "fly-io"], "scenarios": ["个人项目部署", "全栈应用"]},
+  "related_terms": [],
+  "tags": ["cloud", "Railway", "PaaS", "部署", "开发者体验"],
+  "source": "开发者知识图谱"
+}

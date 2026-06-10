@@ -1,0 +1,19 @@
+{
+  "id": "typescript_type_acquisition",
+  "term": "Type Acquisition",
+  "translation": "类型获取",
+  "layer": "概念层",
+  "category": "typescript",
+  "difficulty": "beginner",
+  "definition": "Type Acquisition 是 TypeScript 自动获取 JavaScript 库类型定义的机制，通过 @types 包和自动类型获取配置。",
+  "实际含义": "默认情况下 TypeScript 会自动从 node_modules/@types 获取类型。可以通过 typeAcquisition 配置禁用或自定义行为。",
+  "when_used": "JavaScript 项目使用 TypeScript 检查、配置自动类型下载时。",
+  "example": "// jsconfig.json (JavaScript 项目)\n{\n  \"compilerOptions\": {\n    \"checkJs\": true\n  },\n  \"typeAcquisition\": {\n    \"enable\": true,\n    \"include\": [\"jquery\"],\n    \"exclude\": [\"lodash\"]\n  }\n}\n\n// 禁用自动类型获取\n{\n  \"typeAcquisition\": {\n    \"enable\": false\n  }\n}",
+  "best_practices": ["JS 项目使用 jsconfig.json 配置类型获取", "明确指定需要和排除的类型", "大型项目考虑手动管理 @types"],
+  "common_mistakes": ["不理解自动类型获取仅适用于 JS 项目", "类型获取导致意外的类型覆盖", "未安装需要的 @types 包"],
+  "error_cases": [{"error": "自动下载了不需要的类型定义", "solution": "在 typeAcquisition.exclude 中排除不需要的包"}],
+  "skill_tree": {"level": "junior", "prerequisites": [], "next_skills": ["@types", "DefinitelyTyped"], "related_skills": ["triple-slash"], "scenarios": ["JS 项目类型检查", "IDE 配置"]},
+  "related_terms": ["@types", "DefinitelyTyped"],
+  "tags": ["types", "configuration", "ide"],
+  "source": "https://www.typescriptlang.org/docs/handbook/type-checking-javascript-files.html"
+}

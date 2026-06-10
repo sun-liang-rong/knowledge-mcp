@@ -1,0 +1,32 @@
+{
+  "id": "js_structured_clone",
+  "term": "Structured Clone",
+  "translation": "结构化克隆",
+  "layer": "概念层",
+  "category": "javascript",
+  "sub_category": "JavaScript核心",
+  "difficulty": "intermediate",
+  "definition": "结构化克隆是一种递归算法，用于深度复制 JavaScript 对象，支持多种内置类型（如 Date、RegExp、Map、Set、ArrayBuffer 等），通过 structuredClone() 全局函数调用。",
+  "actual_meaning": "在实际开发中，structuredClone() 提供了可靠的深拷贝方案，取代了以往使用 JSON.parse(JSON.stringify()) 的 hack 写法。它能正确处理循环引用、Map/Set 等复杂类型，但不能克隆函数、DOM 节点或某些特殊对象（如 WeakMap）。",
+  "when_used": "1. 需要深拷贝包含复杂类型（Map、Set、Date、RegExp）的对象时\n2. 对象中存在循环引用需要复制时\n3. Web Worker 间传递数据（postMessage 内部使用结构化克隆）\n4. 需要确保修改副本不影响原对象时",
+  "example": "```javascript\n// 基本深拷贝\nconst original = { name: 'test', nested: { value: 42 } };\nconst copy = structuredClone(original);\ncopy.nested.value = 100;\nconsole.log(original.nested.value); // 42，不受影响\n\n// 支持复杂类型\nconst withMap = { data: new Map([['key', 'value']]) };\nconst cloned = structuredClone(withMap); // Map 也被正确克隆\n\n// 处理循环引用\nconst circular = {};\ncircular.self = circular;\nconst clonedCircular = structuredClone(circular); // 不会报错\n```",
+  "common_misunderstanding": "1. 认为 structuredClone 能克隆所有类型的对象，实际上函数、DOM 节点、Symbol 属性等不可克隆\n2. 认为它是 JSON.parse(JSON.stringify()) 的完全替代，实际上两者在 undefined 处理、循环引用等方面行为不同",
+  "error_cases": [
+    {
+      "error": "DataCloneError",
+      "description": "尝试克隆函数或包含函数的对象",
+      "solution": "结构化克隆不支持函数，需要移除函数属性或使用其他深拷贝库如 lodash.cloneDeep"
+    },
+    {
+      "error": "DataCloneError",
+      "description": "尝试克隆 DOM 节点",
+      "solution": "DOM 节点不可克隆，应手动重建 DOM 结构"
+    }
+  ],
+  "related_terms": ["objects", "memory-management", "web-workers"],
+  "tags": ["javascript", "核心", "es2022", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

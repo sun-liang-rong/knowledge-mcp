@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-architect-mode",
+  "term": "Aider Architect Mode",
+  "translation": "Aider架构师模式",
+  "layer": "概念层",
+  "category": "aider",
+  "difficulty": "intermediate",
+  "definition": "Aider的架构师模式，使用强模型（如GPT-4o/Claude）进行高层设计和规划，然后将具体编码交给弱模型执行，实现成本和质量的平衡。",
+  "actual_meaning": "Architect Mode采用\"先设计后实现\"的策略。强模型分析需求、设计方案、生成修改计划，弱模型（如GPT-4o-mini）执行具体的代码编辑。适合复杂功能开发，既保证设计质量又控制成本。",
+  "when_used": "1. 复杂功能的设计和实现\n2. 成本优化（减少强模型使用）\n3. 大型重构的规划\n4. 多文件修改的协调\n5. 架构决策和代码实现分离",
+  "example": "```bash\n# 启动architect模式\naider --architect\n\n# 指定架构师模型和编辑模型\naider --architect --model gpt-4o --editor-model gpt-4o-mini\n\n# 使用Claude作为架构师\naider --architect --model claude-3.5-sonnet --editor-model gpt-4o-mini\n\n# 在aider会话中切换到architect模式\n/architect\n\n# 使用示例\n# 用户: 添加一个用户认证模块，支持JWT\n# 架构师模型: \n#   1. 创建 src/auth/middleware.ts\n#   2. 创建 src/auth/jwt.ts  \n#   3. 修改 src/routes/user.ts\n#   4. 更新 package.json\n# 编辑模型: 执行具体代码修改\n```\n\n```yaml\n# .aider.conf.yml 配置\narchitect: true\nmodel: gpt-4o\neditor-model: gpt-4o-mini\n```",
+  "best_practices": ["用强模型做架构决策", "弱模型执行重复性编辑", "在.aider.conf.yml中配置默认模型"],
+  "common_mistakes": ["弱模型能力不足导致代码质量差", "不区分设计和实现任务", "忽略成本优化潜力"],
+  "error_cases": [{"error": "Editor model fails", "solution": "检查editor-model是否可用，回退到默认模型"}, {"error": "Architecture decisions wrong", "solution": "使用更强的architect model"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["aider-models", "aider-modes"], "next_skills": ["aider-editor-mode"], "related_skills": ["aider-code-mode"], "scenarios": ["复杂开发", "成本优化"]},
+  "related_terms": ["aider-editor-mode", "aider-code-mode", "aider-models"],
+  "tags": ["aider", "architect", "mode", "cost-optimization"],
+  "source": "Aider文档 Architect Mode"
+}

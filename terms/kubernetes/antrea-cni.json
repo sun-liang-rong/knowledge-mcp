@@ -1,0 +1,19 @@
+{
+  "id": "kubernetes_antrea_cni",
+  "term": "Antrea CNI",
+  "translation": "Antrea 容器网络接口",
+  "layer": "架构层",
+  "category": "kubernetes",
+  "difficulty": "advanced",
+  "definition": "Antrea 是基于 Open vSwitch (OVS) 的 Kubernetes CNI 插件，由 VMware 开发，提供高性能网络、网络策略和网络安全功能。",
+  "actual_meaning": "使用 OVS 作为数据平面，支持高级网络策略（Antrea NetworkPolicy）、流量加密、多集群网络和网络流可视化。",
+  "when_used": "需要 OVS 数据平面的场景、VMware 生态集成、高级网络策略需求、多集群网络。",
+  "example": "kubectl apply -f https://github.com/antrea-io/antrea/releases/download/v1.14.0/antrea.yml\n# 启用 NetworkPolicy\nkubectl apply -f https://github.com/antrea-io/antrea/releases/download/v1.14.0/antrea-networkpolicy-only.yml",
+  "best_practices": ["利用 OVS 的流表实现高性能策略", "使用 Antrea NetworkPolicy 获得比标准更丰富的策略能力", "启用 Flow Exporter 进行流量分析"],
+  "common_mistakes": ["OVS 版本与 Antrea 不兼容", "未正确配置 MTU 导致性能问题"],
+  "error_cases": [{"error": "antrea-agent CrashLoopBackOff", "solution": "检查 OVS 内核模块是否可用，确认 CNI 配置正确"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["network-policy", "calico-cni"], "next_skills": ["network-policy-adv"], "related_skills": ["cilium-cni"], "scenarios": ["OVS 网络", "高级网络策略", "VMware 集成"]},
+  "related_terms": ["calico-cni", "cilium-cni", "network-policy"],
+  "tags": ["kubernetes", "cni", "antrea", "ovs"],
+  "source": "https://antrea.io/docs/"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "networking_grpc_net",
+  "term": "gRPC",
+  "translation": "Google远程过程调用",
+  "layer": "框架层",
+  "category": "networking",
+  "difficulty": "intermediate",
+  "definition": "gRPC是Google开源的高性能RPC框架，基于HTTP/2协议和Protocol Buffers序列化，支持四种服务方法：一元调用、服务端流、客户端流和双向流。",
+  "actual_meaning": "gRPC在微服务架构中用于服务间通信，相比REST具有更高性能（二进制序列化、HTTP/2多路复用）和强类型约束，通过.proto文件定义服务接口自动生成多语言客户端代码。",
+  "when_used": "微服务间内部通信、需要高性能低延迟的RPC调用、多语言服务互操作、流式数据传输。",
+  "example": "// greet.proto\nsyntax = \"proto3\";\nservice Greeter {\n  rpc SayHello (HelloRequest) returns (HelloReply);\n  rpc SayHelloStream (HelloRequest) returns (stream HelloReply);\n}\nmessage HelloRequest { string name = 1; }\nmessage HelloReply { string message = 1; }",
+  "best_practices": ["使用.proto文件作为API契约", "合理设计消息结构避免嵌套过深", "实现健康检查和重试机制", "配置合理的超时和截止时间"],
+  "common_mistakes": ["未设置截止时间导致请求堆积", "忽略错误码的正确映射", "消息字段编号重用导致兼容性问题", "未处理流式调用的背压"],
+  "error_cases": [{"error": "DEADLINE_EXCEEDED错误频繁", "solution": "调整超时设置，检查服务端处理延迟"}, {"error": "UNAVAILABLE连接失败", "solution": "检查服务发现配置，确认目标服务可达，实现重试策略"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["http2", "protobuf"], "next_skills": ["graphql-net", "load-balancer-net"], "related_skills": ["rest-net", "websocket-net"], "scenarios": ["微服务通信", "实时数据推送", "跨语言服务集成"]},
+  "related_terms": ["protobuf", "rpc", "http2", "microservices"],
+  "tags": ["框架", "RPC", "微服务", "Protocol Buffers"],
+  "source": "grpc.io"
+}

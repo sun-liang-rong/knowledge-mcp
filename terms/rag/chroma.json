@@ -1,0 +1,24 @@
+{
+  "id": "rag_chroma",
+  "term": "Chroma",
+  "translation": "Chroma向量数据库",
+  "layer": "框架层",
+  "category": "rag",
+  "sub_category": "向量数据库",
+  "difficulty": "beginner",
+  "definition": "Chroma是一个开源的嵌入式向量数据库，专注于为AI应用提供简单易用的向量存储和检索能力，支持本地嵌入式部署和客户端-服务器模式。",
+  "actual_meaning": "Chroma以其极简的API设计和零配置体验著称，非常适合原型开发和小型项目。它可以直接嵌入Python应用中运行，也可以作为独立服务部署。Chroma内置了对多种嵌入模型的支持，可以直接存储和查询文本及向量。对于刚开始学习RAG开发的开发者来说，Chroma是最容易上手的向量数据库选择。",
+  "when_used": "1. RAG项目的早期原型开发和概念验证\n2. 数据量较小（百万级以下）的本地AI应用\n3. 需要零配置、开箱即用的向量存储方案",
+  "example": "```python\nimport chromadb\n\n# 创建Chroma客户端（嵌入式模式）\nclient = chromadb.Client()\n\n# 创建集合\ncollection = client.create_collection(\n    name=\"my_docs\",\n    metadata={\"hnsw:space\": \"cosine\"}\n)\n\n# 添加文档\ncollection.add(\n    documents=[\"RAG是检索增强生成的缩写\", \"向量数据库用于存储嵌入向量\"],\n    ids=[\"doc1\", \"doc2\"]\n)\n\n# 查询\nresults = collection.query(\n    query_texts=[\"什么是RAG？\"],\n    n_results=2\n)\n```",
+  "common_misunderstanding": "1. 以为Chroma适合大规模生产环境，实际上它更适合小到中等规模的应用，大规模场景建议使用Pinecone或Qdrant\n2. 认为Chroma只能本地使用，实际上它也支持客户端-服务器模式的远程部署",
+  "error_cases": [
+    {"error": "数据量增大后查询变慢", "description": "Chroma嵌入式模式在数据量超过一定规模后性能下降明显", "solution": "切换到客户端-服务器模式，或迁移到更适合大规模场景的向量数据库"},
+    {"error": "持久化数据丢失", "description": "使用临时模式创建的数据库在进程结束后数据消失", "solution": "使用PersistentClient并指定持久化路径"}
+  ],
+  "related_terms": ["pinecone", "qdrant", "weaviate", "vector_search", "embedding"],
+  "tags": ["rag", "向量数据库", "beginner"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "git_reset",
+  "term": "Reset (重置)",
+  "translation": "重置",
+  "layer": "术语层",
+  "category": "git",
+  "sub_category": "高级操作",
+  "difficulty": "intermediate",
+  "definition": "Git中用于将当前分支指针移动到指定提交的操作，同时可以选择性地重置暂存区和工作区，是撤销提交和修改历史的基本工具。",
+  "actual_meaning": "Git reset有三种模式，理解它们的区别至关重要：--soft只移动HEAD指针，保留暂存区和工作区的更改（适合重新组织提交）；--mixed（默认）移动HEAD并重置暂存区，但保留工作区更改（适合取消git add）；--soft移动HEAD并重置暂存区和工作区（危险，会丢失更改）。reset主要用于本地未推送的提交，已推送的提交应使用revert。",
+  "when_used": "1. 撤销最近几次本地提交重新组织代码\n2. 取消git add暂存的文件\n3. 丢弃工作区的所有更改回到干净状态",
+  "example": "```bash\n# --soft: 撤销提交但保留更改在暂存区\ngit reset --soft HEAD~1\n# 最近一次提交被撤销，更改仍在暂存区，可以重新提交\n\n# --mixed（默认）: 撤销提交和暂存，保留工作区更改\ngit reset HEAD~1\n# 等同于 git reset --mixed HEAD~1\n\n# --hard: 完全丢弃更改，回到指定提交状态\ngit reset --hard HEAD~1\n# 警告：此操作不可逆，所有未提交的更改将丢失\n\n# 取消暂存文件（从暂存区移除但保留工作区更改）\ngit reset HEAD file.js\n# Git 2.23+ 推荐用法\ngit restore --staged file.js\n\n# 重置到特定提交\ngit reset --hard abc1234\n\n# 重置单个文件\ngit reset HEAD~1 file.js\n```",
+  "common_misunderstanding": "1. 认为--hard只是危险操作：--hard确实会丢失更改，但--soft和--mixed是非常安全的撤销方式\n2. 认为reset会删除提交：reset只是移动指针，提交对象仍在.git中，可以通过git reflog找回（30天内）",
+  "error_cases": [
+    {
+      "error": "工作区更改丢失",
+      "description": "使用git reset --hard导致未提交的更改丢失",
+      "solution": "使用git reflog找到reset前的提交，再git reset --hard回去找回更改（限30天内）"
+    },
+    {
+      "error": "无法push到远程",
+      "description": "reset后本地历史与远程不一致",
+      "solution": "reset本地未推送的提交是安全的；已推送的提交reset后需要git push --force-with-lease（慎用）"
+    }
+  ],
+  "related_terms": ["revert", "reflog", "checkout", "restore"],
+  "tags": ["git", "高级操作", "intermediate"],
+  "source": "开发者知识图谱",
+  "verified": false,
+  "created_at": "2026-06-08",
+  "updated_at": "2026-06-08"
+}

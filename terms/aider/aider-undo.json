@@ -1,0 +1,19 @@
+{
+  "id": "aider_aider-undo",
+  "term": "Aider Undo",
+  "translation": "Aider 撤销",
+  "layer": "术语层",
+  "category": "aider",
+  "difficulty": "beginner",
+  "definition": "撤销 Aider 最近一次 AI 修改的功能，通过 Git 回滚实现。",
+  "actual_meaning": "/undo 命令会回滚最近一次 AI 创建的 Git commit，恢复文件到修改前的状态。这是 Aider 安全编辑的关键保障。",
+  "when_used": "AI 修改不符合预期、需要回退到之前的状态、或想重新尝试不同的修改方案时。",
+  "example": "```bash\n# 撤销最后一次 AI 修改\n/undo\n\n# 撤销后可以重新描述需求\n> 不对，请用不同的方式实现...\n\n# 查看 AI 修改历史\ngit log --oneline --grep=\"aider:\"\n\n# 回滚多个 AI 修改\ngit reset --hard HEAD~3  # 回滚最近 3 个 AI commit\n\n# 查看撤销前的修改\ngit diff HEAD~1\n```",
+  "best_practices": ["不满意时立即 /undo", "在大修改前确保有干净的 Git 状态", "查看 diff 确认修改内容后再继续"],
+  "common_mistakes": ["修改过多后才想起撤销", "撤销后不重新描述导致同样的问题"],
+  "error_cases": [{"error": "Nothing to undo", "solution": "确认是否有 AI 创建的 commit"}, {"error": "Undo lost important changes", "solution": "使用 git reflog 找回丢失的 commit"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["aider-install", "aider-git"], "next_skills": ["aider-diff"], "related_skills": ["aider-git", "aider-diff"], "scenarios": ["错误恢复", "迭代修改"]},
+  "related_terms": ["aider-git", "aider-diff"],
+  "tags": ["undo", "git", "recovery"],
+  "source": "https://aider.chat/docs/usage.html"
+}

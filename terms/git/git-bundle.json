@@ -1,0 +1,19 @@
+{
+  "id": "git_bundle",
+  "term": "git bundle",
+  "translation": "Git 打包",
+  "layer": "工具层",
+  "category": "git",
+  "difficulty": "intermediate",
+  "definition": "Git 命令，将仓库的部分或全部引用和对象打包为单个文件，可用于离线传输或备份。",
+  "actual_meaning": "git bundle 在无法访问网络时传输提交，相当于离线的 git fetch/pull。适合大型仓库迁移、离线环境更新、仓库备份。",
+  "when_used": "离线环境传输提交、仓库迁移、备份特定分支、受限网络环境更新。",
+  "example": "# 创建包含所有提交的 bundle\ngit bundle create repo.bundle main\n# 创建增量 bundle\ngit bundle create update.bundle main ^main~10\n# 从 bundle 克隆\ngit clone repo.bundle myrepo\n# 从 bundle 拉取\ngit fetch repo.bundle main",
+  "best_practices": ["使用增量 bundle 减少传输量", "验证 bundle 完整性 git bundle verify", "记录 bundle 包含的范围", "配合脚本自动化离线同步"],
+  "common_mistakes": ["bundle 范围不包含需要的提交", "忘记验证 bundle 完整性", "bundle 不包含所有分支"],
+  "error_cases": [{"error": "error: Repository lacks these prerequisite commits", "solution": "bundle 不包含足够的历史，扩大 bundle 范围"}, {"error": "fatal: early EOF", "solution": "bundle 文件可能损坏，重新创建"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["git-archive"], "next_skills": [], "related_skills": ["git-archive"], "scenarios": ["离线传输", "仓库迁移", "备份恢复"]},
+  "related_terms": ["git-archive", "git-lfs"],
+  "tags": ["git", "bundle", "offline", "transfer", "backup"],
+  "source": "https://git-scm.com/docs/git-bundle"
+}

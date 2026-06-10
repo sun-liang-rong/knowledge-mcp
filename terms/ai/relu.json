@@ -1,0 +1,19 @@
+{
+  "id": "ai_relu",
+  "term": "ReLU",
+  "translation": "修正线性单元",
+  "layer": "术语层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "f(x) = max(0, x)，将所有负值置零、正值保持不变的激活函数。",
+  "actual_meaning": "最常用的激活函数，计算简单且能缓解梯度消失问题。缺点是负值区域梯度为零(神经元死亡)。变体如LeakyReLU、GELU、SiLU解决了这个问题。",
+  "when_used": "隐藏层的标准激活函数选择；CNN和全连接网络的默认激活函数；Transformer的FFN层早期使用ReLU，现在更多用GELU。",
+  "example": "import torch.nn as nn\n# 标准ReLU\nlayer = nn.ReLU()\n# LeakyReLU - 负值有小梯度\nlayer = nn.LeakyReLU(negative_slope=0.01)\n# GELU - Transformer中常用\ngelu = nn.GELU()\n# SiLU/Swish - LLM中常用\nsilu = nn.SiLU()",
+  "best_practices": ["隐藏层默认使用ReLU或GELU", "输出层根据任务选择(分类用softmax，回归用线性)", "Transformer模型推荐GELU或SiLU", "配合BatchNorm使用效果更好"],
+  "common_mistakes": ["输出层错误使用ReLU", "大量负值输入导致神经元永久死亡(Dead ReLU)", "使用ReLU时不配合合适的权重初始化"],
+  "error_cases": [{"error": "部分神经元输出始终为0", "solution": "使用LeakyReLU替代，或检查学习率是否过大"}, {"error": "训练初期梯度爆炸", "solution": "配合BatchNorm或使用更温和的激活函数如GELU"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["neural-network"], "next_skills": ["batch-normalization", "residual-connection"], "related_skills": ["sigmoid", "softmax", "layer-normalization"], "scenarios": ["网络架构设计", "激活函数选择"]},
+  "related_terms": ["sigmoid", "softmax", "batch-normalization", "activation-function"],
+  "tags": ["激活函数", "神经网络", "基础"],
+  "source": "Nair & Hinton 2010"
+}

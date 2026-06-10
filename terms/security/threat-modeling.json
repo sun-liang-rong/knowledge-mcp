@@ -1,0 +1,19 @@
+{
+  "id": "security_threat-modeling",
+  "term": "Threat Modeling",
+  "translation": "威胁建模",
+  "layer": "概念层",
+  "category": "security",
+  "difficulty": "advanced",
+  "definition": "系统化地识别、量化和处理系统潜在安全威胁的结构化方法，是安全设计的核心实践。",
+  "actual_meaning": "威胁建模在系统设计阶段就考虑安全问题，比事后修补更高效。常用方法包括STRIDE（欺骗、篡改、抵赖、信息泄露、拒绝服务、权限提升）、DREAD（损害、可复现性、受影响用户、可发现性、可利用性）和PASTA。流程包括：绘制数据流图、识别威胁、评估风险、制定缓解措施。",
+  "when_used": "1. 新系统设计阶段\n2. 架构安全评审\n3. 安全需求分析\n4. 风险评估\n5. 安全架构设计",
+  "example": "```javascript\n// STRIDE威胁建模示例\n\n// S - Spoofing（欺骗）\n// 威胁：攻击者冒充合法用户\n// 缓解：多因素认证、token验证\nconst authMiddleware = (req, res, next) => {\n  const token = req.headers.authorization?.split(' ')[1];\n  if (!token) return res.status(401).json({ error: 'No token' });\n  \n  try {\n    const decoded = jwt.verify(token, process.env.JWT_SECRET);\n    req.user = decoded;\n    next();\n  } catch (err) {\n    res.status(401).json({ error: 'Invalid token' });\n  }\n};\n\n// T - Tampering（篡改）\n// 威胁：数据在传输或存储中被篡改\n// 缓解：HTTPS、数据签名、完整性校验\napp.use(helmet()); // 设置安全头\napp.use(cors({ origin: 'https://trusted-domain.com' }));\n\n// R - Repudiation（抵赖）\n// 威胁：用户否认执行过某操作\n// 缓解：审计日志、操作签名\nconst auditLog = (action) => (req, res, next) => {\n  logAudit({\n    user: req.user?.id,\n    action,\n    ip: req.ip,\n    timestamp: new Date(),\n    body: req.body\n  });\n  next();\n};\n\n// I - Information Disclosure（信息泄露）\n// 威胁：敏感信息被未授权访问\n// 缓解：加密、访问控制、最小化数据暴露\napp.get('/api/users/:id', authMiddleware, async (req, res) => {\n  const user = await User.findById(req.params.id).select('-password -ssn');\n  res.json(user);\n});\n\n// D - Denial of Service（拒绝服务）\n// 威胁：服务被过载导致不可用\n// 缓解：速率限制、资源限制\nconst rateLimit = require('express-rate-limit');\napp.use('/api/', rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));\n\n// E - Elevation of Privilege（权限提升）\n// 威胁：获得超出授权的权限\n// 缓解：最小权限原则、RBAC\nconst requireRole = (role) => (req, res, next) => {\n  if (req.user.role !== role) {\n    return res.status(403).json({ error: 'Insufficient permissions' });\n  }\n  next();\n};\n\n// 使用威胁建模工具\n// Microsoft Threat Modeling Tool\n// OWASP Threat Dragon\n// ThreatModeler\n```",
+  "best_practices": ["在设计阶段就开始威胁建模", "使用STRIDE系统化分析", "绘制数据流图辅助分析", "定期更新威胁模型"],
+  "common_mistakes": ["只在开发后期才考虑安全", "威胁分析不全面", "不更新威胁模型", "忽略业务逻辑威胁"],
+  "error_cases": [{"error": "遗漏关键威胁", "solution": "使用STRIDE完整检查，多人参与评审"}, {"error": "风险评估不准确", "solution": "使用DREAD量化评分，结合业务影响"}, {"error": "缓解措施不到位", "solution": "跟踪缓解措施实施，验证有效性"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["security-basics", "architecture"], "next_skills": ["security-audit", "penetration-testing-methodology"], "related_skills": ["attack-surface", "defense-in-depth", "security-audit"], "scenarios": ["安全设计", "架构评审", "风险评估"]},
+  "related_terms": ["attack-surface", "defense-in-depth", "security-audit", "owasp-top10"],
+  "tags": ["安全", "威胁建模", "安全设计", "STRIDE"],
+  "source": "Microsoft STRIDE, OWASP Threat Modeling, PASTA"
+}

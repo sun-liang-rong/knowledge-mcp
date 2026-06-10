@@ -1,0 +1,19 @@
+{
+  "id": "devops_monitoring-stack",
+  "term": "Monitoring Stack",
+  "translation": "监控技术栈",
+  "layer": "架构层",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "definition": "用于收集、存储、分析和可视化系统指标与告警的一组集成工具集合。",
+  "actual_meaning": "监控技术栈通常包括指标采集（Prometheus/Telegraf）、存储（InfluxDB/Thanos）、可视化（Grafana）和告警（Alertmanager）四个层次，共同构成可观测性基础设施。",
+  "when_used": "搭建运维监控平台、排查系统性能问题、设置业务指标告警、生成运维报告。",
+  "example": "# Prometheus + Grafana 监控栈 docker-compose\nservices:\n  prometheus:\n    image: prom/prometheus\n    volumes:\n      - ./prometheus.yml:/etc/prometheus/prometheus.yml\n  grafana:\n    image: grafana/grafana\n    ports:\n      - \"3000:3000\"\n  alertmanager:\n    image: prom/alertmanager",
+  "best_practices": ["分层设计：基础设施层、应用层、业务层分别监控", "统一指标命名规范（如 RED 方法、USE 方法）", "告警分级：P0-P3 不同严重程度对应不同通知渠道", "定期 Review 告警规则，减少告警疲劳"],
+  "common_mistakes": ["监控指标过多导致存储成本飙升", "告警阈值设置不合理产生大量误报", "只关注技术指标忽略业务指标", "没有定义清晰的 On-Call 响应流程"],
+  "error_cases": [{"error": "Prometheus 存储磁盘空间不足", "solution": "配置数据保留策略，使用远程存储（Thanos/Cortex）进行长期存储"}, {"error": "Grafana 仪表盘加载缓慢", "solution": "优化 PromQL 查询，使用录制规则预计算常用指标"}],
+  "skill_tree": {"level": "mid", "prerequisites": ["prometheus", "grafana", "linux-basics"], "next_skills": ["sli-slo-sla", "incident-management", "sre"], "related_skills": ["prometheus", "grafana", "elk", "jaeger"], "scenarios": ["搭建 Kubernetes 集群监控", "设置数据库性能监控告警", "构建业务大屏展示关键指标"]},
+  "related_terms": ["monitoring", "prometheus", "grafana", "alertmanager", "sli-slo-sla"],
+  "tags": ["devops", "monitoring", "observability", "alerting"],
+  "source": "可观测性实践"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cloud_aws_sagemaker",
+  "term": "Amazon SageMaker",
+  "translation": "Amazon SageMaker机器学习平台",
+  "layer": "框架层",
+  "category": "cloud",
+  "difficulty": "expert",
+  "definition": "AWS的全托管机器学习平台，提供数据准备、模型训练、调优、部署和监控的端到端ML工作流。",
+  "actual_meaning": "SageMaker是AWS最全面的ML服务。SageMaker Studio提供集成开发环境。支持内置算法和自定义训练脚本。SageMaker Pipelines实现MLOps自动化。SageMaker Endpoints提供实时和批量推理。SageMaker Feature Store管理特征数据。支持分布式训练、自动模型调优和A/B测试。",
+  "when_used": "1. 端到端机器学习项目\n2. 大规模模型训练和部署\n3. MLOps自动化流水线\n4. 实时和批量推理服务",
+  "example": "```python\nimport sagemaker\nfrom sagemaker import get_execution_role\n\nrole = get_execution_role()\nsession = sagemaker.Session()\n\n# 使用内置算法训练\nfrom sagemaker.estimator import Estimator\n\nestimator = Estimator(\n    image_uri=sagemaker.image_uris.retrieve('xgboost', session.boto_region_name),\n    role=role,\n    instance_count=1,\n    instance_type='ml.m5.xlarge',\n    output_path=f's3://{session.default_bucket()}/output'\n)\n\nestimator.set_hyperparameters(\n    max_depth=5,\n    eta=0.2,\n    num_round=100,\n    objective='binary:logistic'\n)\n\n# 训练\nestimator.fit({'train': train_data, 'validation': val_data})\n\n# 部署\npredictor = estimator.deploy(\n    initial_instance_count=1,\n    instance_type='ml.t2.medium'\n)\n```",
+  "best_practices": ["使用SageMaker Pipelines实现MLOps自动化", "使用Spot实例训练降低成本", "配置Model Monitor监控模型漂移"],
+  "common_mistakes": ["未配置自动扩缩容导致推理成本高", "训练数据未预处理导致模型质量差", "未使用Feature Store导致特征不一致"],
+  "error_cases": [{"error": "Training job failed", "solution": "检查CloudWatch日志中的训练错误"}, {"error": "Endpoint deployment timeout", "solution": "检查模型大小和实例类型是否匹配"}],
+  "skill_tree": {"level": "architect", "prerequisites": ["s3", "iam"], "next_skills": ["aws-bedrock"], "related_skills": ["gcp-vertex-ai"], "scenarios": ["ML模型训练", "MLOps自动化"]},
+  "related_terms": ["cloud_s3"],
+  "tags": ["cloud", "AWS", "SageMaker", "机器学习", "MLOps"],
+  "source": "开发者知识图谱"
+}

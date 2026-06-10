@@ -1,0 +1,20 @@
+{
+  "id": "react_react-xstate",
+  "term": "XState in React",
+  "translation": "React中的XState",
+  "layer": "框架层",
+  "category": "react",
+  "difficulty": "advanced",
+  "definition": "在React中使用XState库实现有限状态机和状态图，通过可视化工具设计状态转换，实现可预测的复杂状态管理。",
+  "实际_meaning": "在实际开发中用于管理复杂的业务流程（如订单状态、表单向导、异步操作），提供可测试、可文档化的状态转换逻辑。",
+  "实际_meaning": "在实际开发中用于管理复杂的业务流程（如订单状态、表单向导、异步操作），提供可测试、可文档化的状态转换逻辑。",
+  "when_used": "复杂业务流程、多步骤表单、异步操作状态管理、需要可视化状态图时使用。",
+  "example": "import { useMachine } from '@xstate/react'\nimport { createMachine } from 'xstate'\nconst toggleMachine = createMachine({\n  id: 'toggle',\n  initial: 'inactive',\n  states: {\n    inactive: { on: { TOGGLE: 'active' } },\n    active: { on: { TOGGLE: 'inactive' } }\n  }\n})\nfunction Toggle() {\n  const [state, send] = useMachine(toggleMachine)\n  return <button onClick={() => send({ type: 'TOGGLE' })}>{state.value}</button>\n}",
+  "best_practices": ["使用XState可视化工具（stately.ai）设计状态机", "将状态机定义与React组件分离", "使用interpreter进行测试"],
+  "common_mistakes": ["状态机设计过于复杂难以维护", "未考虑所有可能的事件和状态组合", "在组件外直接修改状态机状态"],
+  "error_cases": [{"error": "状态机事件未触发状态转换", "solution": "检查事件类型是否与状态机定义中的on属性匹配"}],
+  "skill_tree": {"level": "senior", "prerequisites": ["react_state-machines", "react_state-management"], "next_skills": ["react_complex-workflows", "react_actors"], "related_skills": ["react_state-machines", "react_zustand"], "scenarios": ["复杂流程", "订单状态", "表单向导"]},
+  "related_terms": ["useMachine", "createMachine", "state-machine", "stately.ai"],
+  "tags": ["状态机", "XState", "复杂逻辑", "可视化"],
+  "source": "XState文档"
+}

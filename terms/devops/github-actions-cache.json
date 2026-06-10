@@ -1,0 +1,19 @@
+{
+  "id": "devops_github_actions_cache",
+  "term": "GitHub Actions Cache",
+  "translation": "GitHub Actions 缓存",
+  "layer": "框架层",
+  "category": "devops",
+  "difficulty": "beginner",
+  "definition": "缓存依赖和构建中间产物以加速工作流执行的机制，基于actions/cache或各setup action内置的cache功能。",
+  "actual_meaning": "GitHub Actions Cache将node_modules、pip包、构建缓存等存储在GitHub的缓存服务中。缓存基于key匹配，支持restore-keys回退。缓存有10GB/仓库的上限，7天未访问自动过期。正确使用可将CI时间缩短50%以上。",
+  "when_used": "1. 缓存node_modules避免每次npm install\n2. 缓存Maven/Gradle依赖\n3. 缓存Docker层构建\n4. 缓存webpack/vite等构建工具的中间产物",
+  "example": "```yaml\n# 方式1：使用actions/cache\n- uses: actions/cache@v4\n  with:\n    path: ~/.npm\n    key: npm-${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}\n    restore-keys: |\n      npm-${{ runner.os }}-\n\n# 方式2：setup-node内置缓存\n- uses: actions/setup-node@v4\n  with:\n    node-version: 18\n    cache: 'npm'\n```",
+  "best_practices": ["使用hashFiles生成精确的缓存key", "设置restore-keys作为回退", "优先使用setup action内置缓存功能"],
+  "common_mistakes": ["缓存key不够精确导致使用过期缓存", "缓存node_modules而非包管理器的全局缓存目录", "未考虑缓存10GB上限导致缓存被驱逐"],
+  "error_cases": [{"error": "Cache limit exceeded", "solution": "清理不需要的缓存或优化缓存key减少条目"}, {"error": "Cache miss on every run", "solution": "检查hashFiles路径是否正确，确保lock文件存在"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["github-actions"], "next_skills": ["github-actions-matrix"], "related_skills": ["gitlab-ci-cache"], "scenarios": ["加速CI构建", "减少依赖下载时间"]},
+  "related_terms": ["devops_github_actions", "devops_github_actions_artifacts"],
+  "tags": ["devops", "CI/CD", "GitHub Actions", "缓存", "性能优化"],
+  "source": "开发者知识图谱"
+}

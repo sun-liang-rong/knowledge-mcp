@@ -1,0 +1,38 @@
+{
+  "id": "nestjs_cqrs",
+  "term": "CQRS",
+  "translation": "命令查询职责分离",
+  "layer": "架构层",
+  "category": "nestjs",
+  "difficulty": "advanced",
+  "definition": "CQRS（Command Query Responsibility Segregation）是一种将读写操作分离的架构模式。NestJS 通过 @nestjs/cqrs 包提供 Command、Query、Event 和 Saga 的实现。",
+  "actual_meaning": "CQRS 将操作分为 Command（写操作，返回 void）、Query（读操作，返回数据）和 Event（事件通知）。Command Handler 处理写逻辑，Query Handler 处理读逻辑，Saga 可以监听事件并触发新的 Command。",
+  "when_used": "复杂业务逻辑管理、事件溯源、读写分离、DDD 领域驱动设计。",
+  "example": "```typescript\nimport { CommandHandler, ICommandHandler, QueryHandler, IQueryHandler } from '@nestjs/cqrs';\n\n// Command\nexport class CreateCatCommand {\n  constructor(public readonly name: string, public readonly age: number) {}\n}\n\n@CommandHandler(CreateCatCommand)\nexport class CreateCatHandler implements ICommandHandler<CreateCatCommand> {\n  constructor(private repository: CatsRepository) {}\n\n  async execute(command: CreateCatCommand) {\n    const cat = new Cat(command.name, command.age);\n    await this.repository.save(cat);\n    return cat;\n  }\n}\n\n// Query\nexport class GetCatQuery {\n  constructor(public readonly id: string) {}\n}\n\n@QueryHandler(GetCatQuery)\nexport class GetCatHandler implements IQueryHandler<GetCatQuery> {\n  constructor(private repository: CatsRepository) {}\n\n  async execute(query: GetCatQuery) {\n    return this.repository.findById(query.id);\n  }\n}\n\n// Controller\n@Controller('cats')\nexport class CatsController {\n  constructor(private commandBus: CommandBus, private queryBus: QueryBus) {}\n\n  @Post()\n  create(@Body() dto: CreateCatDto) {\n    return this.commandBus.execute(new CreateCatCommand(dto.name, dto.age));\n  }\n\n  @Get(':id')\n  findOne(@Param('id') id: string) {\n    return this.queryBus.execute(new GetCatQuery(id));\n  }\n}\n```",
+  "best_practices": [
+    "Command 不返回数据（或仅返回 ID），Query 不修改状态",
+    "使用 Saga 处理跨聚合的复杂业务流程",
+    "为 Command 和 Query 定义清晰的 DTO"
+  ],
+  "common_mistakes": [
+    "在 Query Handler 中执行写操作违反 CQRS 原则",
+    "Command Handler 过于复杂应拆分为更小的 Command",
+    "忘记在模块中注册 Command Handler 和 Query Handler"
+  ],
+  "error_cases": [
+    {
+      "error": "CommandHandler not found",
+      "solution": "确保 Handler 类已通过 CqrsModule 注册，且 Command 类名与 Handler 装饰器中的类型匹配"
+    }
+  ],
+  "skill_tree": {
+    "level": "architect",
+    "prerequisites": ["DDD 概念", "事件驱动架构", "NestJS 模块"],
+    "next_skills": ["event-sourcing", "saga", "aggregate"],
+    "related_skills": ["event-emitter", "microservice", "ddd"],
+    "scenarios": ["复杂业务逻辑", "读写分离", "事件溯源"]
+  },
+  "related_terms": ["nestjs_event-emitter", "nestjs_command-bus", "nestjs_query-bus"],
+  "tags": ["cqrs", "architecture", "ddd", "event-driven"],
+  "source": "https://docs.nestjs.com/recipes/cqrs"
+}

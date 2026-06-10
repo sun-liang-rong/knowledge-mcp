@@ -1,0 +1,19 @@
+{
+  "id": "backend_grpc_metadata_adv",
+  "term": "gRPC Advanced Metadata",
+  "translation": "gRPC 高级元数据",
+  "layer": "架构层",
+  "category": "backend",
+  "difficulty": "advanced",
+  "definition": "gRPC 元数据的高级用法，包括认证信息传递、链路追踪、请求路由和自定义元数据的读写。",
+  "actual_meaning": "元数据是 gRPC 的 HTTP 头部机制，用于传递认证令牌、追踪 ID、请求来源等上下文信息。",
+  "when_used": "认证授权、分布式追踪、请求路由、灰度发布、A/B 测试等场景。",
+  "example": "// Go 服务端读取元数据\nfunc authInterceptor(ctx context.Context, req interface{}, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (interface{}, error) {\n  md, ok := metadata.FromIncomingContext(ctx)\n  if !ok {\n    return nil, status.Error(codes.Unauthenticated, \"missing metadata\")\n  }\n  token := md.Get(\"authorization\")[0]\n  // 验证 token...\n  return handler(ctx, req)\n}",
+  "best_practices": ["使用标准元数据键名（authorization、x-request-id）", "敏感信息通过元数据传递", "配合拦截器统一处理"],
+  "common_mistakes": ["元数据键名大小写敏感", "未处理元数据缺失", "元数据值未正确编码"],
+  "error_cases": [{"error": "missing metadata: authorization", "solution": "确保客户端在请求中携带认证元数据"}],
+  "skill_tree": {"level": "advanced", "prerequisites": ["grpc-interceptor"], "next_skills": ["grpc-interceptor-adv", "grpc-error-handling"], "related_skills": ["grpc-interceptor"], "scenarios": ["认证授权", "链路追踪", "灰度发布"]},
+  "related_terms": ["grpc", "metadata", "headers", "context"],
+  "tags": ["grpc", "metadata", "authentication", "tracing"],
+  "source": "gRPC Metadata Documentation"
+}

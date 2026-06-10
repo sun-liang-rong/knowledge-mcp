@@ -1,0 +1,19 @@
+{
+  "id": "ai_activation_function",
+  "term": "Activation Function",
+  "translation": "激活函数",
+  "layer": "概念层",
+  "category": "ai",
+  "difficulty": "beginner",
+  "definition": "在神经网络中引入非线性变换的函数，使网络能够拟合复杂的非线性关系。",
+  "actual_meaning": "没有激活函数，多层网络等价于单层线性变换。常用激活函数包括ReLU、GELU、SiLU、Sigmoid、Tanh等，各有适用场景。",
+  "when_used": "神经网络每一层的非线性变换；输出层根据任务选择不同激活函数；门控机制中使用sigmoid。",
+  "example": "import torch.nn as nn\n# 隐藏层激活函数\nhidden = nn.ReLU()(linear_output)\nhidden = nn.GELU()(linear_output)    # Transformer常用\nhidden = nn.SiLU()(linear_output)    # LLM常用\n# 输出层\noutput = nn.Softmax(dim=-1)(logits)  # 多分类\noutput = nn.Sigmoid()(logit)         # 二分类\noutput = logits                       # 回归(无激活)",
+  "best_practices": ["隐藏层用ReLU/GELU/SiLU", "输出层根据任务选择", "Transformer用GELU，现代LLM用SiLU", "避免在深层网络用Sigmoid/Tanh(梯度消失)"],
+  "common_mistakes": ["输出层错误使用ReLU截断负值", "深层网络使用Sigmoid导致梯度消失", "混淆不同激活函数的输出范围"],
+  "error_cases": [{"error": "深层网络训练困难", "solution": "检查激活函数是否导致梯度消失，换用ReLU系列"}, {"error": "输出范围不正确", "solution": "确认输出层激活函数与任务匹配"}],
+  "skill_tree": {"level": "junior", "prerequisites": ["neural-network"], "next_skills": ["relu", "sigmoid", "softmax", "batch-normalization"], "related_skills": ["loss-function", "gradient-descent"], "scenarios": ["网络设计", "模型调优"]},
+  "related_terms": ["relu", "sigmoid", "softmax", "neural-network"],
+  "tags": ["核心概念", "神经网络", "基础"],
+  "source": "深度学习基础"
+}
