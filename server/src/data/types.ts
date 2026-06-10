@@ -36,6 +36,19 @@ export interface CategoryData {
   subcategories: string[];
 }
 
+export type EdgeType = "related" | "prerequisite" | "next_skill" | "related_skill";
+
+export interface GraphEdge {
+  source: string;
+  target: string;
+  type: EdgeType;
+}
+
+export interface KnowledgeGraph {
+  edges: Map<string, GraphEdge[]>;
+  reverseEdges: Map<string, GraphEdge[]>;
+}
+
 export interface CategoriesFile {
   categories: CategoryData[];
   metadata: {
@@ -61,4 +74,5 @@ export interface AppData {
   categories: CategoryData[];
   termIndex: TermIndex[];
   termsByCategory: Map<string, TermData[]>;
+  graph: KnowledgeGraph;
 }

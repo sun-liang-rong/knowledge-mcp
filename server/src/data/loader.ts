@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve, join } from "node:path";
 import type { AppData, TermData, CategoriesFile, TermIndex } from "./types.js";
+import { buildGraph } from "./graph.js";
 
 function loadJsonFile<T>(filePath: string): T {
   const absPath = resolve(filePath);
@@ -94,5 +95,8 @@ export function loadData(baseDir: string): AppData {
     `Loaded ${terms.size} terms, ${categories.length} categories`
   );
 
-  return { terms, categories, termIndex, termsByCategory };
+  const appData: AppData = { terms, categories, termIndex, termsByCategory, graph: { edges: new Map(), reverseEdges: new Map() } };
+  buildGraph(appData);
+
+  return appData;
 }

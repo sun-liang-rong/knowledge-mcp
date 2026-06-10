@@ -1,6 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import type { AppData } from "../data/types.js";
+import type { AppData, EdgeType } from "../data/types.js";
 import { SearchEngine } from "../search/engine.js";
 
 export function registerTools(
@@ -118,13 +118,14 @@ export function registerTools(
   server.registerTool(
     "get_related_terms",
     {
-      description: "查询术语的关联术语图谱，支持递归展开",
+      description: "查询术语的关联术语图谱，支持递归展开和关系类型过滤",
       inputSchema: {
         id: z.string().describe("术语ID"),
         depth: z.number().optional().describe("递归深度，默认1，最大3"),
+        relation_type: z.enum(["related", "prerequisite", "next_skill", "related_skill"]).optional().describe("按关系类型过滤"),
       },
     },
-    async ({ id, depth }) => {
+    async ({ id, depth, relation_type }) => {
       const maxDepth = Math.min(depth ?? 1, 3);
       const term = data.terms.get(id);
       if (!term) {
@@ -133,48 +134,119 @@ export function registerTools(
           isError: true,
         };
       }
+
       const visited = new Set<string>();
-      const result: Array<{ id: string; term: string; translation: string; relation: string; depth: number }> = [];
+      const result: Array<{ id: string; term: string; translation: string; relation: string; type: EdgeType; depth: number }> = [];
 
-      function resolveRef(ref: string, category: string): string | undefined {
-        if (data.terms.has(ref)) return ref;
-        // Try hyphen -> underscore
-        const underscored = ref.replace(/-/g, "_");
-        if (data.terms.has(underscored)) return underscored;
-        // Try same-category prefix
-        const withPrefix = `${category}_${ref}`;
-        if (data.terms.has(withPrefix)) return withPrefix;
-        const withPrefixUnderscored = `${category}_${underscored}`;
-        if (data.terms.has(withPrefixUnderscored)) return withPrefixUnderscored;
-        // Try suffix match: find an ID ending with _<ref> or _<underscored>
-        for (const termId of data.terms.keys()) {
-          if (termId === `${category}_${ref}`) continue; // already tried
-          if (termId.endsWith(`_${ref}`) || termId.endsWith(`_${underscored}`)) return termId;
-        }
-        return undefined;
-      }
-
-      function collectRelated(currentId: string, currentDepth: number, relation: string) {
+      function collect(currentId: string, currentDepth: number, relation: string) {
         if (currentDepth > maxDepth || visited.has(currentId)) return;
         visited.add(currentId);
+        const outEdges = data.graph.edges.get(currentId) || [];
+        for (const edge of outEdges) {
+          if (relation_type && edge.type !== relation_type) continue;
+          if (visited.has(edge.target)) continue;
+          const targetTerm = data.terms.get(edge.target);
+          if (!targetTerm) continue;
+          result.push({
+            id: targetTerm.id,
+            term: targetTerm.term,
+            translation: targetTerm.translation,
+            relation,
+            type: edge.type,
+            depth: currentDepth,
+          });
+          collect(edge.target, currentDepth + 1, "indirect");
+        }
+      }
+      collect(id, 1, "direct");
+
+      return {
+        content: [{
+          type: "text" as const,
+          text: JSON.stringify({
+            root: { id: term.id, term: term.term, translation: term.translation },
+            depth: maxDepth,
+            related: result,
+          }, null, 2),
+        }],
+      };
+    }
+  );
+
+  // get_term_graph
+  server.registerTool(
+    "get_term_graph",
+    {
+      description: "获取术语的知识图谱子图，包含节点和边，支持可视化",
+      inputSchema: {
+        id: z.string().describe("术语ID"),
+        depth: z.number().optional().describe("展开深度，默认2，最大3"),
+        relation_type: z.enum(["related", "prerequisite", "next_skill", "related_skill"]).optional().describe("按关系类型过滤"),
+      },
+    },
+    async ({ id, depth, relation_type }) => {
+      const maxDepth = Math.min(depth ?? 2, 3);
+      const term = data.terms.get(id);
+      if (!term) {
+        return {
+          content: [{ type: "text" as const, text: JSON.stringify({ error: "Term not found", id }) }],
+          isError: true,
+        };
+      }
+
+      const visitedNodes = new Map<string, { id: string; term: string; translation: string; category: string; difficulty: string }>();
+      const collectedEdges: Array<{ source: string; target: string; type: EdgeType }> = [];
+
+      function collect(currentId: string, currentDepth: number) {
+        if (currentDepth > maxDepth) return;
         const currentTerm = data.terms.get(currentId);
         if (!currentTerm) return;
-        const related = currentTerm.related_terms || [];
-        for (const relRef of related) {
-          if (visited.has(relRef)) continue;
-          const resolvedId = resolveRef(relRef, currentTerm.category);
-          if (resolvedId && !visited.has(resolvedId)) {
-            const relTerm = data.terms.get(resolvedId);
-            if (relTerm) {
-              result.push({ id: relTerm.id, term: relTerm.term, translation: relTerm.translation, relation, depth: currentDepth });
-              collectRelated(resolvedId, currentDepth + 1, "indirect");
-            }
+
+        if (!visitedNodes.has(currentId)) {
+          visitedNodes.set(currentId, {
+            id: currentTerm.id,
+            term: currentTerm.term,
+            translation: currentTerm.translation,
+            category: currentTerm.category,
+            difficulty: currentTerm.difficulty,
+          });
+        }
+
+        if (currentDepth === maxDepth) return;
+
+        const outEdges = data.graph.edges.get(currentId) || [];
+        for (const edge of outEdges) {
+          if (relation_type && edge.type !== relation_type) continue;
+          if (!data.terms.has(edge.target)) continue;
+
+          collectedEdges.push({ source: edge.source, target: edge.target, type: edge.type });
+
+          if (!visitedNodes.has(edge.target)) {
+            collect(edge.target, currentDepth + 1);
           }
         }
       }
-      collectRelated(id, 1, "direct");
+      collect(id, 0);
+
+      // Deduplicate edges
+      const seenEdges = new Set<string>();
+      const uniqueEdges = collectedEdges.filter((e) => {
+        const key = `${e.source}->${e.target}:${e.type}`;
+        if (seenEdges.has(key)) return false;
+        seenEdges.add(key);
+        return true;
+      });
+
       return {
-        content: [{ type: "text" as const, text: JSON.stringify({ root: { id: term.id, term: term.term, translation: term.translation }, depth: maxDepth, related: result }, null, 2) }],
+        content: [{
+          type: "text" as const,
+          text: JSON.stringify({
+            root: id,
+            depth: maxDepth,
+            nodes: Array.from(visitedNodes.values()),
+            edges: uniqueEdges,
+          }, null, 2),
+        }],
       };
     }
   );
